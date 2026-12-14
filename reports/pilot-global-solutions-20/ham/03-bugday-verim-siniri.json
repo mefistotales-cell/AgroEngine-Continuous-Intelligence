@@ -1,0 +1,2825 @@
+{
+ "no": 3,
+ "ad": "bugday-verim-siniri",
+ "baslik": "Buğdayda verim sınırlarının aşılması",
+ "soru": "Yüksek buğday verimi sağlayan yetiştirme sistemleri, çeşitler ve saha deneyleri hangi sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "wheat yield gap high yield management field experiment"
+  ],
+  [
+   "tr",
+   "buğday verim açığı yüksek verim yetiştirme tekniği"
+  ],
+  [
+   "de",
+   "Weizen Ertragslücke Hochertrag Anbausystem Feldversuch"
+  ],
+  [
+   "fr",
+   "blé écart de rendement haut rendement itinéraire technique"
+  ],
+  [
+   "es",
+   "trigo brecha de rendimiento alto rendimiento manejo"
+  ],
+  [
+   "pt",
+   "trigo lacuna de produtividade alta produtividade manejo"
+  ],
+  [
+   "ja",
+   "コムギ 多収 栽培"
+  ],
+  [
+   "zh",
+   "小麦 产量差 高产 栽培"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "wheat yield gap high yield management field experiment",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "wheat yield gap high yield management field experiment",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "wheat yield gap high yield management field experiment",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "wheat yield gap high yield management field experiment",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "buğday verim açığı yüksek verim yetiştirme tekniği",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "buğday verim açığı yüksek verim yetiştirme tekniği",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "buğday verim açığı yüksek verim yetiştirme tekniği",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Weizen Ertragslücke Hochertrag Anbausystem Feldversuch",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Weizen Ertragslücke Hochertrag Anbausystem Feldversuch",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Weizen Ertragslücke Hochertrag Anbausystem Feldversuch",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "blé écart de rendement haut rendement itinéraire technique",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "blé écart de rendement haut rendement itinéraire technique",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "blé écart de rendement haut rendement itinéraire technique",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "trigo brecha de rendimiento alto rendimiento manejo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "trigo brecha de rendimiento alto rendimiento manejo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "trigo brecha de rendimiento alto rendimiento manejo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "trigo lacuna de produtividade alta produtividade manejo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "trigo lacuna de produtividade alta produtividade manejo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "trigo lacuna de produtividade alta produtividade manejo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "コムギ 多収 栽培",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "コムギ 多収 栽培",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "コムギ 多収 栽培",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "小麦 产量差 高产 栽培",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "小麦 产量差 高产 栽培",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "小麦 产量差 高产 栽培",
+   "durum": "sonuc_var",
+   "sayi": 9,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 208,
+ "tekil_aday": 90,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3389/fagro.2025.1732922",
+   "doi": "10.3389/fagro.2025.1732922",
+   "baslik": "Crop diversification with high-value perennial seed crops drives profitability in crop rotations in northwestern Canada",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Agronomy",
+   "url": "https://www.frontiersin.org/articles/10.3389/fagro.2025.1732922/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Intermittent inclusion of red clover (a perennial legume) and meadow bromegrass (a perennial vernalizing grass) in the cropping sequence increased CEY, gross revenue, gross margin, and agronomic NUE by 95-108%, 118-174%, 191-255%, and 21–77%, respectively, compared with alternating annual wheat-can…",
+     "sinif": "bulgu",
+     "birimler": [
+      "108%",
+      "174%",
+      "255%",
+      "77%"
+     ]
+    },
+    {
+     "cumle": "The N fertilization at 45 kg N ha-1 improved the yield and profitability across all cropping sequences, whereas the 90 kg N ha-1 rate did not result in significant economic benefits in comparison.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "45 kg",
+      "90 kg"
+     ]
+    },
+    {
+     "cumle": "Our results provide evidence that forage seed crop-based cropping systems have the potential to reduce reliance on external N inputs and enhance the economic efficiency of production systems.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1952966",
+   "doi": "10.3389/fpls.2026.1952966",
+   "baslik": "Innovative management program for achieving high yield and emission reduction: a case study of wheat/maize rotation production in the North China Plain.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1952966",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results Compared with the FP treatment, the IMP treatment significantly increased the grain yield, nitrogen use efficiency, and phosphorus use efficiency by 12.7%, 47.6%, and 47.7%, respectively, and decreased reactive nitrogen losses, greenhouse gas emissions, and nitrogen and carbon footprints by…",
+     "sinif": "bulgu",
+     "birimler": [
+      "11.0%",
+      "12.7%",
+      "20.5%",
+      "29.1%",
+      "38.1%",
+      "47.6%"
+     ]
+    },
+    {
+     "cumle": "Village-level scenario analysis indicated that the IMP treatment increased yield and economic benefits while reducing nutrient inputs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "3-year",
+     "two growing seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants10122612",
+   "doi": "10.3390/plants10122612",
+   "baslik": "In-Field Comparative Study of Landraces vs. Modern Wheat Genotypes under a Mediterranean Climate",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://www.mdpi.com/2223-7747/10/12/2612",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared to landraces, modern cultivars exhibited significantly higher grain yield (GY) across environments (+102%) reflecting the effect of the Green Revolution.",
+     "sinif": "bulgu",
+     "birimler": [
+      "102%"
+     ]
+    },
+    {
+     "cumle": "However, under the Gilat19 (L) environment, this productivity gap was significantly reduced (only +39%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "39%"
+     ]
+    },
+    {
+     "cumle": "Yet, this step should be taken only after establishing an adjustable field management protocol.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4148/2378-5977.7449",
+   "doi": "10.4148/2378-5977.7449",
+   "baslik": "Wheat Variety Response to Intensive vs. Standard Management Strategies to Narrow the Yield Gap in Kansas",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Kansas Agricultural Experiment Station Research Reports",
+   "url": "https://doi.org/10.4148/2378-5977.7449",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Farmer-reported wheat grain yield in Kansas is approximately 35 bushels per acre lower than the estimated yield potential of ~75 bushels per acre.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Our objective was to determine the influence of variety selection and management on grain yield to elucidate methods to decrease the wheat yield gap in Kansas.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Our results indicate that selecting varieties with resistance to major fungal diseases can sustainably narrow the wheat yield gap in most years, reducing the need for additional fungicide.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agwat.2026.110899",
+   "doi": "10.1016/j.agwat.2026.110899",
+   "baslik": "Optimizing micro-sprinkler water-nitrogen management improves winter wheat yield and nitrogen-use efficiency in the Huang-Huai-Hai Plain",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agricultural Water Management",
+   "url": "http://www.sciencedirect.com/science/article/pii/S037837742600781X",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Relative to the conventional high‑input W2N4 treatment, W2N2 increased GY by 8.90% and raised three core NUE metrics, including partial‑factor‑productivity of N by 63.37%, agronomic‑efficiency of N by 72.05%, and N recovery efficiency by 57.05%, while reducing nitrate‑N residue in the 100–200 cm so…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "57.05%",
+      "58.32%",
+      "63.37%",
+      "72.05%",
+      "8.90%"
+     ]
+    },
+    {
+     "cumle": "Under W2N2, targeted supplemental irrigation maintained the post‑anthesis N nutrition index (NNI) within the optimal range of 0.95–1.05 to support grain formation; meanwhile, it promoted stratified root architecture, enhancing the capacity to capture deep‑soil water and N and thereby improving NUE.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Results showed that W2N2 achieved multi‑dimensional synergistic improvements in GY, NUE, water‑use efficiency (WUE) and economic benefits.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0360932",
+   "doi": "10.1371/journal.pone.0360932",
+   "baslik": "Species-specific effects of post-wheat green manure incorporation on spring wheat yield and soil greenhouse gas emissions in an arid irrigated system.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0360932",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared with fallow, green manure incorporation numerically increased cumulative CO2 emissions by 7.29%-44.30% and GWP by 7.44%-39.64%, although treatment differences in GWP were not significant, with CO2 contributing more than 85% of total GWP.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "39.64%",
+      "44.30%",
+      "7.29%",
+      "7.44%",
+      "85%"
+     ]
+    },
+    {
+     "cumle": "It also increased grain yield by 2.96%-11.95%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "11.95%",
+      "2.96%"
+     ]
+    },
+    {
+     "cumle": "These results suggest that hairy vetch, common vetch, and forage oat are suitable for post-wheat incorporation in this region.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Compared with fallow, green manure incorporation numerically increased cumulative CO2 emissions by 7.29%-44.30% and GWP by 7.44%-39.64%, although treatment differences in GWP were not significant, with CO2 contributing more than 85% of total GWP."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1991013",
+   "doi": "10.3389/fpls.2026.1991013",
+   "baslik": "Water-nitrogen coupling reshapes surface rhizosphere microecology to drive water productivity and grain yield of winter wheat under drip fertigation in the North China Plain.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1991013",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This regime establishes a favorable root zone microenvironment, increasing microbial alpha diversity (bacteria and fungi) and key enzyme activities (urease and S-NAG) by 0.3-30.2% and 10.7-100.1%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100.1%",
+      "30.2%"
+     ]
+    },
+    {
+     "cumle": "Meanwhile, this resulted in a 1.3%-31.7% increase in total nitrogen content in the 0-40-centimeter soil layer.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1.3%",
+      "31.7%"
+     ]
+    },
+    {
+     "cumle": "These hormonal changes were accompanied by improved root architecture, with root weight density increasing by 38.9-47.1%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "47.1%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15172728",
+   "doi": "10.3390/plants15172728",
+   "baslik": "Combined Application of Controlled-Release Urea and Common Urea Improves Yield and Nitrogen Use Efficiency in Low-Gluten Wheat.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15172728",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that, compared with 100% common urea (CU100), 100% controlled-release urea (CRU100) increased grain yield by 8.51% in 2023 and 14.3% in 2024, while 80% controlled-release urea and 20% common urea (CRU80CU20) increased grain yield by 19.2% in 2023 and 23.3% in 2024.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100%",
+      "14.3%",
+      "19.2%",
+      "20%",
+      "23.3%",
+      "8.51%"
+     ]
+    },
+    {
+     "cumle": "These increases were accompanied by enhanced grain number per spike and dry matter accumulation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In conclusion, CRU80CU20 provided a favorable combination of high grain yield, high NUE, and lower grain protein content, indicating that it is a promising N management strategy for the production of low-gluten wheat.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s26237393",
+   "doi": "10.3390/s26237393",
+   "baslik": "Sensor-Informed Adaptive Irrigation Rationing to Maintain Shortage Distribution Under Water Scarcity.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s26237393",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15223547",
+   "doi": "10.3390/plants15223547",
+   "baslik": "Effects of On-Farm Pond Storage on Irrigation Timing, Kernel Number and Water Use of Drip-Irrigated Spring Wheat Under Canal Rotation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15223547",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Relative to CD, PD increased kernels per spike by 9-15%, grain yield by 12-14% (0.15-0.19 g more grain per spike) and evapotranspiration (ET) by 28 mm, without changing spike number or kernel weight.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "14%",
+      "15%",
+      "28 mm"
+     ]
+    },
+    {
+     "cumle": "Drip irrigation on canal dates did not affect yield and reduced irrigation by 106 mm, mainly through less estimated drainage.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "106 mm"
+     ]
+    },
+    {
+     "cumle": "PDR diverted 79 mm (19%) less water than CB, but its ET was not lower (+9 mm; 95% CI: -3 to 20 mm).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "19%",
+      "20 mm",
+      "79 mm",
+      "9 mm",
+      "95%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Drip irrigation on canal dates did not affect yield and reduced irrigation by 106 mm, mainly through less estimated drainage."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two-season"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15213382",
+   "doi": "10.3390/plants15213382",
+   "baslik": "Biostimulant-Mediated Enhancement of Growth, Yield, and Abiotic Stress Tolerance in Wheat and Barley: Mechanisms, Research Gaps, and Future Perspectives.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15213382",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy15051053",
+   "doi": "10.3390/agronomy15051053",
+   "baslik": "Optimized Agronomic Management in North China Plain to Maintain Wheat (<i>Triticum aestivum</i> L.) Yield While Reducing Water and Fertilizer Inputs",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://www.mdpi.com/2073-4395/15/5/1053",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Specifically, HHL increased the net photosynthetic rate (Pn), chlorophyll content, and leaf area index (LAI) at the flowering stage by 20.5%, 8.8%, and 11.1%, respectively, thereby boosting dry matter accumulation by 40.3% and yields by 10.9%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "10.9%",
+      "11.1%",
+      "20.5%",
+      "40.3%",
+      "8.8%"
+     ]
+    },
+    {
+     "cumle": "Furthermore, HHL reduced soil water evaporation by 12.1% and the total water consumption by 112.1 mm, while improving the WUE by 25.4% and nitrogen fertilizer partial productivity by 38.7%, alongside a 12.5% increase in economic benefits.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "112.1 mm",
+      "12.1%",
+      "12.5%",
+      "25.4%",
+      "38.7%"
+     ]
+    },
+    {
+     "cumle": "The results demonstrated that HHL significantly enhanced the root morphology in winter wheat compared to CK.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agsy.2023.103804",
+   "doi": "10.1016/j.agsy.2023.103804",
+   "baslik": "Opportunities to close wheat yield gaps in Nepal's Terai: Insights from field surveys, on-farm experiments, and simulation modeling",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Agricultural Systems",
+   "url": "https://doi.org/10.1016/j.agsy.2023.103804",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "While fields in the top 10th decile yield distribution had higher fertilizer use efficiencies and irrigation and seeding rates with similar overall production costs as average-yielding farmers.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Our results suggest a complementary set of agronomic interventions to increase wheat productivity among lower-yielding farms in the Terai including advancing the time of seeding by 7–10 days on average, increasing nitrogen fertilizer by 20 kg ha−1, and alleviating water stress by applying two addit…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10 days",
+      "20 kg"
+     ]
+    },
+    {
+     "cumle": "On-farm survey data suggests that yield and profit gaps under farmers' management (difference between the most productive (top 10th decile) and average wheat fields) were 1.60 t ha−1 and 348 USD ha−1 in the Terai region.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BD",
+     "DE",
+     "LB",
+     "MX",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31590/ejosat.1063624",
+   "doi": "10.31590/ejosat.1063624",
+   "baslik": "İleri Ekmeklik Buğday (Triticum aestivum L.) Hatlarının Verim, Verim Unsuru ve Kalite Özellikleri Bakımından Değerlendirilmesi",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "European Journal of Science and Technology",
+   "url": "https://doi.org/10.31590/ejosat.1063624",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "2018 growing seasons",
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ldr.3747",
+   "doi": "10.1002/ldr.3747",
+   "baslik": "Increasing soil organic carbon sequestration while closing the yield gap in Chinese wheat production",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Land Degradation and Development",
+   "url": "https://doi.org/10.1002/ldr.3747",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The yield of conventional farmers' practice (CM), operating with high fertilizer inputs, suboptimal management, and straw removal, was 5.3 Megagrams per hectare (Mg/ha), reaching 48% of yield potential (Yp, 11.0 Mg/ha) while reducing SOC sequestration during the year 2012–2019.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "48%"
+     ]
+    },
+    {
+     "cumle": "The IM procedure with optimized density, planting dates, and nutrient management increased yield to 8.0 Mg/ha (i.e., 73% of Yp), and increased SOC sequestration.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "73%"
+     ]
+    },
+    {
+     "cumle": "The IMsoil treatment further elevated wheat yield to 9.3 Mg/ha (i.e., 85% of Yp) by increasing spike number and pre‐anthesis dry matter accumulation.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "85%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4148/2378-5977.7617",
+   "doi": "10.4148/2378-5977.7617",
+   "baslik": "Reducing the Wheat Yield Gap Through Variety-Specific Management",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Kansas Agricultural Experiment Station Research Reports",
+   "url": "https://doi.org/10.4148/2378-5977.7617",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We have expanded the test to a paired-plot design in three VPT locations (Ellsworth, Conway Springs, and McPherson, KS) in the 2016–2017 growing season, where one plot is managed under standard management practice (SM) based on current farmer’s practice of each region with no fungicide application…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Our results indicate that selecting varieties with resistance to major fungal diseases can narrow the wheat yield gap in most years, reducing the need for additional fungicide.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "30 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31285/agro.22.1929",
+   "doi": "10.31285/agro.22.1929",
+   "baslik": "Wheat yield gap",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Agrociencia Uruguay",
+   "url": "https://doi.org/10.31285/agro.22.1929",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "10 years",
+     "20 years",
+     "50 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2017.08.012",
+   "doi": "10.1016/j.fcr.2017.08.012",
+   "baslik": "Water use efficiency and optimal supplemental irrigation in a high yield wheat field",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2017.08.012",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The optimal seasonal SI amount decreased with an increasing natural water supply throughout the growing season, and its contributions to the seasonal evapotranspiration ranged from 11% to 44%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "11%",
+      "44%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1626/jcs.82.215",
+   "doi": "10.1626/jcs.82.215",
+   "baslik": "Seasonal Water Needs in Potted Wheat and Irrigation Necessity for Wheat Fields in Seto Inland Sea Coast Polder",
+   "yil": 2013,
+   "dil": "ja",
+   "dergi": "Japanese Journal of Crop Science",
+   "url": "https://doi.org/10.1626/jcs.82.215",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24514/00002006",
+   "doi": "10.24514/00002006",
+   "baslik": "暖地で早播き栽培した秋播性早生コムギ品種イワイノダイチの生育特性・収量形成に基づいた栽培技術の開発",
+   "yil": 2007,
+   "dil": "ja",
+   "dergi": "九州沖縄農業研究センター報告",
+   "url": "https://repository.naro.go.jp/?action=repository_action_common_download&item_id=2098&item_no=1&attribute_id=22&file_no=1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This result suggests that the number of florets per spike is apt to decrease when seeded early since the mean temperature from the terminal spikelet stage to anthesis is lower when cultivars are seeded early. (3) Leaf and stem development of Iwainodaichi.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "However the number of spikes per area was similar among sowing dates and between cultivars since the number of nonproductive tillers increases as the number of emerged tillers increases. (5) Growth and yield formation of Iwainodaichi.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "These results suggest that in order to get a high grain yield of wheat in early sowing, a greater number of florets per area and a higher SPAD value during the ripening period are required, and, in this respect, late top-dressing is advantageous for Iwainodaichi. (2) Effects of low seeding rate on…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "In those two years, late top-dressing did not affect the number of florets per spike but increased the number of grains per spike and SPAD value during the ripening period.",
+    "The low seeding rate did not affect the culm length, the number of internodes, or the length of each internode, but increased the number of spikelets and florets per spike, leaf length and width, and diameter of internodes."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "four years",
+     "four-year",
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.11648/j.ijae.20200504.11",
+   "doi": "10.11648/j.ijae.20200504.11",
+   "baslik": "Analysis of Wheat Yield Gap and Variability in Ethiopia",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Journal of Agricultural Economics",
+   "url": "https://doi.org/10.11648/j.ijae.20200504.11",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The result indicates that the average wheat production level per hectare (2.7 tons/ha) has been on the increase with inter annual variability, but the yield level is very low as compared to that of the research station (6-7 tons/ha) and the estimated average potential (5 tons/ha) in highland areas…",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "It is recommended that site-specific wheat production management, technology requirement map, proper institutional support services and sustainable natural resource management following inter and intra-farm/plot variability.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The findings of the study revealed that use of improved technologies and production inputs, household assets, support services, and agro-ecologies were the primary factors that cause wheat yield variation in Ethiopia.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51891/rease.v12i11.32781",
+   "doi": "10.51891/rease.v12i11.32781",
+   "baslik": "IMPACTO DAS ALTAS TEMPERATURAS NO DESENVOLVIMENTO E PRODUTIVIDADE DA CULTURA DO TRIGO",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Revista Ibero-Americana de Humanidades, Ciências e Educação",
+   "url": "https://doi.org/10.51891/rease.v12i11.32781",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados indicaram que o estresse térmico afeta todas as etapas do ciclo, reduzindo o perfilhamento e a biomassa na fase vegetativa, causando abortamento floral e infertilidade do pólen na fase reprodutiva, e encurtando a janela de enchimento de grãos.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Concluiu-se que o estresse por calor compromete tanto o rendimento quanto a qualidade industrial dos grãos, evidenciando que o planejamento da época de semeadura com base no Zoneamento Agrícola de Risco Climático (ZARC), o manejo adequado e o uso de cultivares geneticamente tolerantes ao calor, são…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/revconv.19n.1-118",
+   "doi": "10.55905/revconv.19n.1-118",
+   "baslik": "Brusone do trigo no cerrado: desafios fitopatológicos e estratégias de manejo",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Contribuciones a las Ciencias Sociales",
+   "url": "https://doi.org/10.55905/revconv.19n.1-118",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15233779",
+   "doi": "10.3390/plants15233779",
+   "baslik": "From Conventional Wheat Breeding to Intelligent Precision Breeding: Technological Transition, Bottlenecks, and Future Pathways.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15233779",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.plaphe.2026.100290",
+   "doi": "10.1016/j.plaphe.2026.100290",
+   "baslik": "How close have historical domestication and modern breeding come to ideotypes for yield?",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant phenomics (Washington, D.C.)",
+   "url": "https://doi.org/10.1016/j.plaphe.2026.100290",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, the specific internode length and leaf insertion angle became smaller following domestication, while the historical ideotype suggested these traits should increase.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Our results show that historical changes to crop traits during domestication and landrace selection have converged on the ideotype by increasing the values of spike, internode and leaf carbon sink capacities.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15192936",
+   "doi": "10.3390/plants15192936",
+   "baslik": "Engineering Wheat for Compound Climate Extremes: Molecular Trade-Offs, Stress Memory, and Precision Genome Editing for Yield-Stable Resilience.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15192936",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2135/cropsci2018.04.0249",
+   "doi": "10.2135/cropsci2018.04.0249",
+   "baslik": "Agronomic Practices for Reducing Wheat Yield Gaps: A Quantitative Appraisal of Progressive Producers",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Crop Science",
+   "url": "https://doi.org/10.2135/cropsci2018.04.0249",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Seeding rate was negatively associated with Y a, as yield quantile 0.99 was 7.5 Mg ha −1 and decreased by 2.7 Mg ha −1 for every 100‐seed m −2 increase in seeding rate above 305 seeds m −2.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "We conclude that fields entered in yield contests have closed the exploitable Y G, and there are opportunities to improve Y a through improved management in regions with stagnant wheat yield.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2016.10.014",
+   "doi": "10.1016/j.fcr.2016.10.014",
+   "baslik": "Ethiopian wheat yield and yield gap estimation: A spatially explicit small area integrated data approach",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2016.10.014",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our findings suggest that woredas produce between 9.8 and 86.5% of their locally attainable wheat yields given their altitude, weather conditions, terrain, and plant health.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "86.5%"
+     ]
+    },
+    {
+     "cumle": "In conclusion, we believe the combination of field surveys with spatial data can be used to identify management priorities for improving production at a variety of administrative levels.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29133/yyutbd.236391",
+   "doi": "10.29133/yyutbd.236391",
+   "baslik": "Korumalı Toprak İşleme Sistemlerinde Yetiştirilen Buğday için Daha Yüksek Verim ve Ekonomik Faydalar",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.29133/yyutbd.236391",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Wheat sown under conservation till systems [zero till (ZT) and reduced till (RT)] had significantly higher grain yield (4457 and 4449 kgha ‑1 , respectively) than the wheat planted in conventional till system (CT) (4192 kg ha ‑1 ).",
+     "sinif": "bulgu",
+     "birimler": [
+      "4192 kg"
+     ]
+    },
+    {
+     "cumle": "Although, the highest grain yield (4566 kg ha ‑1 ) was recorded for wheat plots sown after deep tillage, this treatment had lower net returns (US$ 508) than the ones gained in conservation till systems (ZT and RT).",
+     "sinif": "bulgu",
+     "birimler": [
+      "4566 kg"
+     ]
+    },
+    {
+     "cumle": "Four tillage systems (The conventional tillage, reduced tillage, zero tillage, and deep tillage) were evaluated for their effects on soil organic matter, nutrients concentrations, yield, yield related traits and economic benefits in wheat crop.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PK",
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2022.772232",
+   "doi": "10.3389/fpls.2022.772232",
+   "baslik": "Modulation of Wheat Yield Components in Response to Management Intensification to Reduce Yield Gaps",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2022.772232",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "When crop density was reduced from 2.7 to 1.1 million plants per hectare in an otherwise high-input system, plants produced more productive tillers (with genotype-specific response); however, reduced green canopy cover at anthesis and reduced cumulative solar radiation intercepted during grain fill…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Treatments more intensive than EI were not warranted as EF or EI maximized yields at all environments, and practices that promote biomass and kernels m-2 are to be targeted for future increases in wheat yield.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Our objectives were to evaluate the yield response of commercial winter wheat genotypes to different management practices reflecting a stepwise increase in management intensity (including a reduction in crop density under high input), and to quantify how the different yield components modulate whea…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4148/2378-5977.7616",
+   "doi": "10.4148/2378-5977.7616",
+   "baslik": "Plant Population and Fungicide Treatment Reduce Winter Wheat Yield Gap in Kansas",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Kansas Agricultural Experiment Station Research Reports",
+   "url": "https://doi.org/10.4148/2378-5977.7616",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In Manhattan, the intensive control increased grain yield by 6 bu/a as compared to the standard control, mostly led by additional nitrogen, sulfur, increased population, and fungicide (3–6 bu/a).",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In Belleville and Hutchinson, foliar fungicide increased grain yield on average by 19 bu/a.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Our results suggest that integrated pest management should be preferred over an intensive program with prophylactic pesticide application.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5194/egusphere-egu2020-2640",
+   "doi": "10.5194/egusphere-egu2020-2640",
+   "baslik": "Substantial genetic yield gap estimated for wheat in Europe",
+   "yil": 2020,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.5194/egusphere-egu2020-2640",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Europe is the largest wheat producer, delivering about 35% of wheat globally, but European wheat's yield potential from genetic improvements is as yet unknown.",
+     "sinif": "arka plan",
+     "birimler": [
+      "35%"
+     ]
+    },
+    {
+     "cumle": "Heat and drought tolerance around flowering, optimal canopy structure and phenology, improved root water uptake and reduced leaf senescence under drought were identified as key traits for improvement.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31590/ejosat.738796",
+   "doi": "10.31590/ejosat.738796",
+   "baslik": "Türkiye’de Yetiştirilen Bazı Ekmeklik Buğday Çeşitlerinin Yarı Kurak İklim Koşullarında (T. Aestivum L.) Kalite Özellikleri İle Verim ve Verim Unsurlarının İncelenmesi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "European Journal of Science and Technology",
+   "url": "https://doi.org/10.31590/ejosat.738796",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "According to the first year of the trial; it was observed that grain yield, yield components and quality values decreased due to the precipitation about 1000 mm and low temperatures in the second year.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1000 mm"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:ensayos de manejo de cultivo en trigo convenio academiainta",
+   "doi": null,
+   "baslik": "Ensayos de manejo de cultivo en trigo – Convenio ACAdemiaINTA",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+   "url": "https://inta.gob.ar/documentos/ensayos-de-manejo-de-cultivo-en-trigo-%E2%80%93-convenio-academiainta-campana-2019",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.29133/yyutbd.495652",
+   "doi": "10.29133/yyutbd.495652",
+   "baslik": "Van İli Buğday Tarımının Türkiye ve Bölgedeki Yeri, Sorunları ve Çözüm Önerileri",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.29133/yyutbd.495652",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu engellerin bertaraf edilerek verim ve kalitenin arttırılabilmesi için uygulanacak bazı tedbirler, buğday üretiminde ilgili her kesimin tatmin olabileceği sonuçlar ortaya çıkaracaktır.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-019-40981-0",
+   "doi": "10.1038/s41598-019-40981-0",
+   "baslik": "Assessing yield gap in high productive countries by designing wheat ideotypes",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-019-40981-0",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v6i10.1339-1346.1825",
+   "doi": "10.24925/turjaf.v6i10.1339-1346.1825",
+   "baslik": "Determination and Assessments the Yield Gap Between the Wheat Yield and Potential Yield in Turkey",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v6i10.1339-1346.1825",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2017.02.012",
+   "doi": "10.1016/j.fcr.2017.02.012",
+   "baslik": "Spatio-temporal patterns of winter wheat yield potential and yield gap during the past three decades in North China",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2017.02.012",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2016.08.017",
+   "doi": "10.1016/j.fcr.2016.08.017",
+   "baslik": "Data rich yield gap analysis of wheat in Australia",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2016.08.017",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2015.00990",
+   "doi": "10.3389/fpls.2015.00990",
+   "baslik": "Yield and Production Gaps in Rainfed Wheat, Barley, and Canola in Alberta",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2015.00990",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Genetic selection with optimal crop management could increase yields of wheat, barley, and canola significantly, with estimated yield gains of 3.42, 1.92, and 1.65 million tons, respectively, each year under rainfed conditions in Alberta.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "We used 10 years of data (2005-2014) to understand yield variability and input efficiency at a farmers' specified level of management, and the yield potential under optimal management to suggest appropriate pathways for closing yield gaps.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "This paper identifies yield gaps and offers suggestions to improve efficiency in crop production.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA"
+    ],
+    "sure": [
+     "10 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1088/1748-9326/9/8/084017",
+   "doi": "10.1088/1748-9326/9/8/084017",
+   "baslik": "Quantifying yield gaps in wheat production in Russia",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Environmental Research Letters",
+   "url": "https://doi.org/10.1088/1748-9326/9/8/084017",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Overall, the results suggest yield gaps of 1.51–2.10 t ha −1 , or 44–52% of the yield potential under rainfed conditions.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "52%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2134/agronj14.0011",
+   "doi": "10.2134/agronj14.0011",
+   "baslik": "Yield Gap and Production Gap of Rainfed Winter Wheat in the Southern Great Plains",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Agronomy Journal",
+   "url": "https://doi.org/10.2134/agronj14.0011",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Production exhibited greater temporal variability than yield, and production gap may be a better indicator than yield gap for regions with highest potential to increase production.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2013.12.001",
+   "doi": "10.1016/j.fcr.2013.12.001",
+   "baslik": "Quantifying potential yield and lodging-related yield gaps for irrigated spring wheat in sub-tropical Australia",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2013.12.001",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29133/yyutbd.236278",
+   "doi": "10.29133/yyutbd.236278",
+   "baslik": "Türkiye’de Tescil Edilmiş Bazı Ekmeklik Buğday (Triticum aestivum L.) Çeşitlerinin Mardin - Kızıltepe Koşullarında Verim ve Bazı Verim Özelliklerinin Belirlenmesi",
+   "yil": 2014,
+   "dil": "tr",
+   "dergi": "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.29133/yyutbd.236278",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "13 growing seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s1413-70542009000400016",
+   "doi": "10.1590/s1413-70542009000400016",
+   "baslik": "Resposta de cultivares de trigo ao nitrogênio em relação às fontes e épocas de aplicação sob plantio direto e irrigação por aspersão",
+   "yil": 2009,
+   "dil": "pt",
+   "dergi": "Ciência e Agrotecnologia",
+   "url": "https://doi.org/10.1590/s1413-70542009000400016",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4025/actasciagron.v31i3.1048",
+   "doi": "10.4025/actasciagron.v31i3.1048",
+   "baslik": "Nitrogênio e redutor de crescimento em trigo de alta produtividade",
+   "yil": 2009,
+   "dil": "pt",
+   "dergi": "Acta Scientiarum. Agronomy",
+   "url": "https://doi.org/10.4025/actasciagron.v31i3.1048",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2009.11.016",
+   "doi": "10.1016/j.fcr.2009.11.016",
+   "baslik": "Closing the gap between actual and potential yield of rainfed wheat. The impacts of environment, management and cultivar",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2009.11.016",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:associer des itinéraires techniques de niveau d intrants variés à des variétés rustiques de blé tendre évaluation économique environnementale et énergétique",
+   "doi": null,
+   "baslik": "Associer des itinéraires techniques de niveau d'intrants variés à des variétés rustiques de blé tendre : évaluation économique, environnementale et énergétique",
+   "yil": 2008,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-01198625",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Ainsi, à partir de 1999, l’INRA, l’ITCF (puis ARVALIS-Institut du végétal), les sélectionneurs du GIE Club des Cinq et les chambres d’agriculture d’Indre-et-Loire et du Morbihan ont engagé une collaboration aﬁn d’évaluer l’intérêt des variétés rustiques conduites avec des itinéraires techniques à n…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.4067/s0365-28072007000300007",
+   "doi": "10.4067/s0365-28072007000300007",
+   "baslik": "Optimización de la Fertilización Nitrogenada para Trigo de Alto Potencial de Rendimiento en Andisoles de la Región de La Araucanía, Chile",
+   "yil": 2007,
+   "dil": "es",
+   "dergi": "Agricultura Técnica",
+   "url": "https://doi.org/10.4067/s0365-28072007000300007",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The optimal economic annual N dose (DOE) ranged between 239 and 253 kg ha -1 .",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "253 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-54052007000400007",
+   "doi": "10.1590/s0100-54052007000400007",
+   "baslik": "Danos em trigo causados pela infecção de Pyricularia grisea",
+   "yil": 2007,
+   "dil": "pt",
+   "dergi": "Summa Phytopathologica",
+   "url": "https://doi.org/10.1590/s0100-54052007000400007",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0006-87052010000400004",
+   "doi": "10.1590/s0006-87052010000400004",
+   "baslik": "Métodos para análise de adaptabilidade e estabilidade em cultivares de trigo no estado do Paraná",
+   "yil": 2010,
+   "dil": "pt",
+   "dergi": "Bragantia",
+   "url": "https://doi.org/10.1590/s0006-87052010000400004",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Concluiu-se que a metodologia de Lin e Binns é bastante discriminante e, quando associada ao Wi, oferece maior segurança na recomendação de cultivares com maior estabilidade.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 39,
+  "ornek": [
+   {
+    "baslik": "MANCHA MARROM E O CONTROLE POR FUNGICIDAS E PRODUTIVIDADE DO TRIGO NO PARANÁ1",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Interactive effects of biochar application and seeding rate on wheat (Triticum aestivum L.) yield and profitability in acidic highland soil…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Synchronizing Water and Nutrient Supply for Crop Production: Physiological Mechanisms, Technological Pathways, and the Case for Context-Spe…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Complex Systems Modelling for Adaptive Irrigation: A Markov Decision Process Framework for Multi-Sensor Environmental Feedback in Arid Agri…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Optimized Endospore Production and Carrier Formulations of Endophytic &lt;i&gt;Bacillus&lt;/i&gt; Species to Enhance Field Control of Wheat…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Multi-Level Insights into Soybean Heat Tolerance: Physiological Mechanisms, Molecular Regulation, Combined Stress Responses, and Breeding S…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Asociación de índices de vegetación RGB con rendimiento y dosis de nitrógeno en trigo harinero",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Brusone do trigo: mecanismos fisiológicos das plantas de trigo sob efeito de zinco",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Yarı kurak iklim şartlarında ekmeklik buğday (Triticum aestivum L.) çeşitlerinde verim ve bazı kalite unsurlarının belirlenmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Tokat – Zile Yöresinde Bazı Makarnalık Buğday Çeşitlerinin Kuru ve Sulu Koşullarda Verim ve Verim Özelliklerinin Belirlenmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Ekmeklik Buğday İleri Hatlarının Verim ve Verim Kriterlerinin İncelenmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Évaluation d'un pool génétique de Blé Dur en conditions de stress hydrique et thermique",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3389/fpls.2026.1952966",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13655077",
+   "durum": "okundu",
+   "sozcuk": 8838,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Compared with the FP treatment, the IMP treatment significantly increased the grain yield, nitrogen use efficiency, and phosphorus use efficiency by 12.7%, 47.6%, and 47.7%, respectively, and decreased reactive nitrogen losses, greenhouse gas emissions, and nitrogen and carbon footprints by 29.1%,…",
+     "sinif": "bulgu",
+     "birimler": [
+      "11.0%",
+      "12.7%",
+      "20.5%",
+      "29.1%",
+      "38.1%",
+      "47.6%"
+     ]
+    },
+    {
+     "cumle": "This study aimed to examine (1) the ability of the proposed IMP to increase yields and reduce the environmental impacts of the wheat/maize rotation system and (2) the role of the IMP in increasing production and decreasing emissions of smallholder farmers in a village scenario combined with the STB.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Compared with that in the FP treatment, the annual yield (wheat and maize) significantly increased by 12.7% on average in the IMP treatment (Figure 1a).",
+     "sinif": "bulgu",
+     "birimler": [
+      "12.7%"
+     ]
+    },
+    {
+     "cumle": "During the two growing seasons, compared with those in the FP treatment, the winter wheat yields in the IMP treatment increased by 13.1% and 12.4% (Figure 1a).",
+     "sinif": "bulgu",
+     "birimler": [
+      "12.4%",
+      "13.1%"
+     ]
+    },
+    {
+     "cumle": "The increase in winter wheat yield under the IMP treatment in 2020–2021 could be attributed mainly to substantial increases in the number of ears, the number of kernels per spike, and the 1000-kernel weight (Figure 1).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Additionally, the 1000-grain weight of winter wheat in the IMP treatment was significantly greater than that in the FP treatment from 2021–2022, with an increase of 7.4% (Figure 1d).",
+     "sinif": "bulgu",
+     "birimler": [
+      "1d",
+      "7.4%"
+     ]
+    },
+    {
+     "cumle": "During the two growing seasons, compared with those in the FP treatment, the maize yields in the IMP treatment significantly increased by 10.8% and 14.7% (Figure 1a).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "10.8%",
+      "14.7%"
+     ]
+    },
+    {
+     "cumle": "The number of ears in the IMP treatment was significantly greater than that in the FP treatment during both years, with an average increase of 16.6%, owing to the increased summer maize planting density under the innovative management program design (Figure 1b).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "16.6%"
+     ]
+    },
+    {
+     "cumle": "In the wheat/maize rotation system, compared with that in the FP treatment, the two-year average GLAI in the IMP treatment increased by 4.3%.",
+     "sinif": "bulgu",
+     "birimler": [
+      "4.3%"
+     ]
+    },
+    {
+     "cumle": "From 2021–2022, compared with those in the IMP treatment, the GLAI values in the FP treatment significantly increased by 25.4% at the JS and by 19.3% at the FS.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "19.3%",
+      "25.4%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Despite the different seeding rates between the two treatments, there was no significant difference in the number of wheat ears or the number of kernels per spike from 2021–2022 (Figures 1b, c).",
+    "ns: not significant (P > 0.05). * Significant at P < 0.05. ** Significant at P < 0.01.",
+    "During the 2020–2021 growing season, no significant changes were observed in the GLAI of wheat across all growth stages."
+   ],
+   "orneklem": [
+    "153 sites",
+    "500 trees",
+    "n=156"
+   ]
+  },
+  {
+   "doi": "10.4148/2378-5977.7449",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://newprairiepress.org/cgi/viewcontent.cgi?article=7449&context=kaesrr",
+   "durum": "ayrıştırılamadı: ValueError"
+  },
+  {
+   "doi": "10.1371/journal.pone.0360932",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13667824",
+   "durum": "okundu",
+   "sozcuk": 7696,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Compared with fallow, green manure incorporation numerically increased cumulative CO2 emissions by 7.29%−44.30% and GWP by 7.44%−39.64%, although treatment differences in GWP were not significant, with CO2 contributing more than 85% of total GWP.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "39.64%",
+      "44.30%",
+      "7.29%",
+      "7.44%",
+      "85%"
+     ]
+    },
+    {
+     "cumle": "It also increased grain yield by 2.96%−11.95%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "11.95%",
+      "2.96%"
+     ]
+    },
+    {
+     "cumle": "Specifically, this study aimed to address two scientific questions: (1) how different post-wheat green manure species affect soil CO2, CH4 and N2O emissions during the subsequent spring wheat season, and thereby alter GWP and GHGI; and (2) whether different green manure species can coordinate yield…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Gas sampling was conducted between 09:00 and 11:00 to reduce the influence of diurnal variation on flux estimation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Among them, the CO2 emission flux of the sesbania treatment was significantly higher than that of the other treatments (P < 0.05), reaching 974.30 mg m-2 h-1.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2 h"
+     ]
+    },
+    {
+     "cumle": "By the time of wheat filling (June 22nd), the CO2 emission fluxes rose again, and the green manure treatments increased by 19.65%−88.28% compared to the fallow treatment.",
+     "sinif": "bulgu",
+     "birimler": [
+      "19.65%",
+      "88.28%"
+     ]
+    },
+    {
+     "cumle": "From the jointing to booting stages (May 27 to June 2), irrigation increased soil moisture, causing CH4 fluxes to shift from negative to positive values and reach peak levels.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "During the first 10 d after sowing, N2O fluxes initially decreased and then increased, which was likely associated with basal fertilizer application and soil disturbance caused by tillage.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10 d"
+     ]
+    },
+    {
+     "cumle": "Following the first N top-dressing on May 12, N2O fluxes were measured on May 13 and May 27, with a marked increase observed on May 27; the forage oat treatment showed the lowest flux (122.68 μg m-2 h-1).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2 h"
+     ]
+    },
+    {
+     "cumle": "After the second N top-dressing on June 7, N2O fluxes increased markedly and reached their highest observed values on June 12, five days after top-dressing.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Compared with fallow, green manure incorporation numerically increased cumulative CO2 emissions by 7.29%−44.30% and GWP by 7.44%−39.64%, although treatment differences in GWP were not significant, with CO2 contributing more than 85% of total GWP.",
+    "Although no significant differences were detected among treatments, all green manure incorporation treatments increased cumulative CO2 emissions by 7.29%−44.30% compared with the fallow treatment.",
+    "CH4 fluxes also showed a weak but significant positive correlation with soil temperature (P < 0.05), whereas no significant correlation was observed between N2O fluxes and soil temperature."
+   ],
+   "orneklem": [
+    "18 plots"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 2408
+   },
+   {
+    "ad": "CGIAR",
+    "sayi": 2199
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 2185
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 2143
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 1911
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 1740
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 1617
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 1428
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 1357
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 1344
+   },
+   {
+    "ad": "Agricultural Research Service",
+    "sayi": 1182
+   },
+   {
+    "ad": "China Agricultural University",
+    "sayi": 1094
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 14096
+   },
+   {
+    "ad": "United States",
+    "sayi": 12797
+   },
+   {
+    "ad": "India",
+    "sayi": 7527
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 5092
+   },
+   {
+    "ad": "Germany",
+    "sayi": 4829
+   },
+   {
+    "ad": "France",
+    "sayi": 4120
+   },
+   {
+    "ad": "Australia",
+    "sayi": 3736
+   },
+   {
+    "ad": "Italy",
+    "sayi": 3582
+   },
+   {
+    "ad": "Canada",
+    "sayi": 3263
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 2809
+   },
+   {
+    "ad": "Spain",
+    "sayi": 2490
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 2287
+   }
+  ],
+  "turkiye": 1583
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 189.9,
+ "ram_mb_tepe": 29.7,
+ "ts": "2026-12-13T21:11:52Z",
+ "publish_enabled": false
+}
