@@ -300,3 +300,40 @@ def test_kalici_ogrenme_onceki_deneyimi_okur_sonra_yazar(tmp_path):
     assert all("kacinilacak" in v and v["deneyim"] for v in k2["deneyim"].values())
     assert k2["deneyim_kaydi"]["yeni_kosu"] is True
     assert ay.arastir(soru, simdi=t0, kuyruk=db)["deneyim_kaydi"]["yeni_kosu"] is False  # aynı koşu ikinci kez yazılmaz
+
+
+def test_ortak_ders_kaydi_bilim_motorunda_ve_kosu_kaydinda_uygulanir(tmp_path, monkeypatch):
+    """Öğrenme motoru bağlantısı: etkin dersler (D01 dışlama, D02/D08 cümle sınıfı, D03 kanıt tanımı, e-posta maskesi)
+    bilim motorunda uygulanır; aday dersler uygulanmaz, yalnız listelenir."""
+    from app import tob_belge
+    (tmp_path / "bilim").mkdir()
+    giris = lambda t, d: {"payload": {"title": t, "doi": d, "finding": "künye: bulgu metni okunmadı", "year": 2024}}  # noqa: E731
+    (tmp_path / "bilim" / "eksik_arastirma.json").write_text(json.dumps({"entries": [
+        giris("Wheat yield under drip irrigation in Adana", "10.1/a"),
+        giris("Wheat bran diet for cancer patients", "10.1/b")]}), encoding="utf-8")
+    belge = {"koken": "k1", "kaynak": "https://x.gov.tr/a.pdf", "baslik": "Buğdayda sulama", "urunler": ["wheat"],
+             "verim": [{"metin": "Damla sulamada verim kontrole göre %12 artarak 612 kg/da oldu (iletişim: a.b@ornek.org).",
+                        "sayfa": 3},
+                       {"metin": "Dünyada buğday üretimi küresel olarak artmaktadır.", "sayfa": 1}],
+             "ekonomik": [{"metin": "Maliyet düştü.", "sayfa": 4}]}
+    tumor = {**belge, "koken": "k2", "baslik": "Wheat and tumor growth", "verim": [], "ekonomik": []}
+    monkeypatch.setattr(tob_belge, "kanitlar", lambda durum, urunler: {"belgeler": [belge, tumor], "bagimsiz_koken": 2})
+    monkeypatch.setattr(ay, "TOB_DURUM", "x.sqlite3")
+    m = ay.motor_bilim({"urunler": ["wheat"], "anahtar_kelimeler": []}, data=tmp_path)
+    assert [k["doi"] for k in m["bulgu"]["kayitlar"]] == ["10.1/a"]
+    assert {(d["terim"], d["kaynak"]) for d in m["bulgu"]["dislanan"]} == {("cancer", "eksik_arastirma"), ("tumor", "tob_tagem")}
+    v = m["bulgu"]["tob_tagem"]["belgeler"][0]["verim"]
+    assert [x["sinif"] for x in v] == ["bulgu", "arka plan"] and "a.b@ornek.org" not in v[0]["metin"]
+    b = ay.adim_bilim({"sonuc": {"motorlar": {"bilim": {"durum": "tamam", **m}}}})
+    assert b["ders"]["dislanan"] == 2 and b["ders"]["kanit_sayilan_alinti"] == 1
+    assert b["ders"]["alinti_siniflari"] == {"bulgu": 1, "arka plan": 1, "nitel": 1}
+    oz = ay.ders_ozeti()
+    uygulanan = {d["id"] for d in oz["uygulanan"]}
+    assert {"D01", "D02", "D03", "D08", "D11"} <= uygulanan and "D10" in oz["aday"] and "D10" not in uygulanan
+    assert {"D04", "D06", "D09"} <= {d["id"] for d in oz["bu_yurutucude_yok"]}  # istemci, zamanlama, göreve özel dışlama
+
+
+def test_kosu_kaydi_ders_ozetini_tasir():
+    k = ay.arastir({**SORU, "motorlar": ["bilim"]}, simdi=SIMDI)
+    assert k["dersler"]["kaynak"] == "config/arastirma_dersleri.json" and k["dersler"]["uygulanan"]
+    assert "ders" in k["sonuc"]["bilim"] and "Ortak ders kaydı" in k["rapor"]["markdown"]

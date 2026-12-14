@@ -20,6 +20,10 @@ Adımlar:
   12 belirsizlik belirsizlikler ve saha kanıtı ihtiyaçları
   13 hafiza      doğrulanmış (resmî, özetli) bilgiler için hafıza adayları; hazineye yazılmaz
 
+Öğrenme: ortak ders kaydı (`app.arastirma_dersleri`, yalnız `etkin` dersler) bilim motorunda ve 7. adımda uygulanır
+(konu dışı başlık dışlama, alıntı cümle sınıfı, kanıt tanımı, kişisel veri maskesi); koşu kaydı `dersler` alanında
+uygulanan, karşılığı olmayan ve aday dersleri listeler. Deneyim belleği (`--kuyruk`) önceki koşuları okur ve yazar.
+
 Her çalışma için görev kimliği, adım başına kullanılan motorlar, kaynaklar, süre ve hata kaydı tutulur
 (`kayit.json`). Çıktılar iç analizdir: yayın yok, sitede görünmez.
 
@@ -617,24 +621,67 @@ def _anahtar_kelimeler(es):
 # TOB/TAGEM işlenmiş belgeleri (app.tob_belge; sunucuda DURUM/tob-erisim.sqlite3). Verilmezse okunmaz.
 TOB_DURUM = None
 
+# Ortak ders kaydının (config/arastirma_dersleri.json, app.arastirma_dersleri) bu yürütücüde uygulanan kural türleri.
+# Yalnız `etkin` dersler uygulanır; `aday` dersler editör onayı bekler ve yalnız listelenir.
+DERS_TURLERI = {"dislama": "bilim kayıtlarında konu dışı başlık ayrılır (silinmez, gerekçesiyle listelenir)",
+                "arka_plan_kalibi": "alıntı cümlesi arka plan sınıfına girer",
+                "bulgu_tanimi": "bulgu = sayı + karşılaştırma + birim",
+                "kanit_tanimi": "yalnız bulgu sınıfı cümle kanıt sayılır",
+                "desen": "terim eşleşmesi ortak desenle (sonunda boşluk = tam sözcük)"}
+
+
+def ders_ozeti(path=None):
+    """Koşu kaydı için: uygulanan etkin dersler, bu yürütücüde karşılığı olmayan etkin dersler ve adaylar."""
+    from app import arastirma_dersleri as ad
+    tum = ad.yukle(path or ad.YOL)
+    tur = lambda d: (d.get("kural") or {}).get("tur")  # noqa: E731
+    etkin = [d for d in tum if d.get("durum") == "etkin"]
+    return {"uygulanan": [{"id": d["id"], "tur": tur(d), "nasil": DERS_TURLERI[tur(d)]} for d in etkin
+                          if tur(d) in DERS_TURLERI and not (tur(d) == "dislama" and (d.get("kural") or {}).get("gorev"))],
+            "bu_yurutucude_yok": [{"id": d["id"], "tur": tur(d)} for d in etkin
+                                  if tur(d) not in DERS_TURLERI or (d.get("kural") or {}).get("gorev")],
+            "aday": [d["id"] for d in tum if d.get("durum") == "aday"],
+            "kaynak": "config/arastirma_dersleri.json"}
+
+
+def _dersli_alinti(x):
+    """TOB/TAGEM alıntısına ortak ders kaydıyla cümle sınıfı ekler; kişisel veri (e-posta) maskelenir."""
+    from app import arastirma_dersleri as ad
+    metin = ad.kisisel_temizle(x.get("metin") or "")
+    return {**x, "metin": metin, "sinif": ad.cumle_sinifi(metin)}
+
 
 def motor_bilim(es, data=DATA):
     yol = data / "bilim" / "eksik_arastirma.json"
+    from app import arastirma_dersleri as ad
     kel = _anahtar_kelimeler(es)
-    kayit = []
+    kayit, dislanan = [], []
     for e in json.loads(yol.read_text(encoding="utf-8"))["entries"]:
         p = e["payload"]
         metin = (p.get("title") or "").lower()  # arama sorgusu değil, yalnız yayının başlığı
         if any(re.search(rf"\b{re.escape(k)}\b", metin) for k in kel):
+            terim = ad.dislama_eslesmesi(p.get("title") or "")
+            if terim:  # ortak ders kaydı (dışlama): konu dışı; silinmez, gerekçesiyle ayrılır
+                dislanan.append({"baslik": p.get("title"), "doi": p.get("doi"), "terim": terim, "kaynak": "eksik_arastirma"})
+                continue
             kayit.append({"baslik": p.get("title"), "doi": p.get("doi"), "yil": p.get("year"),
                           "duzey": p.get("science_level"), "dogrulama": p.get("verification"),
                           "bulgu": p.get("finding"), "konum": p.get("location")})
-    bulgu = {"kayitlar": kayit}
+    bulgu = {"kayitlar": kayit, "dislanan": dislanan}
     kaynaklar = [_kaynak("Eksik araştırma kayıtları (#289, Europe PMC künye)", yol, tur="bilimsel_kunye")]
     uyari = ["DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."]
     if TOB_DURUM:
         from app import tob_belge
         tob = tob_belge.kanitlar(TOB_DURUM, es["urunler"])
+        belgeler = []
+        for b in tob["belgeler"]:
+            terim = ad.dislama_eslesmesi(b.get("baslik") or "")
+            if terim:
+                dislanan.append({"baslik": b.get("baslik"), "kaynak_adresi": b.get("kaynak"), "terim": terim, "kaynak": "tob_tagem"})
+                continue
+            belgeler.append({**b, "verim": [_dersli_alinti(x) for x in b.get("verim") or []],
+                             "ekonomik": [_dersli_alinti(x) for x in b.get("ekonomik") or []]})
+        tob = {**tob, "belgeler": belgeler}
         if tob["belgeler"]:
             bulgu["tob_tagem"] = tob
             kaynaklar.append(_kaynak("TOB/TAGEM kurumsal belgeleri (Docling, kural tabanlı alıntı)", TOB_DURUM,
@@ -907,7 +954,15 @@ def adim_bilim(ctx):
     for x in k:
         duzey[x["duzey"] or "belirsiz"] = duzey.get(x["duzey"] or "belirsiz", 0) + 1
     okunmamis = sum(1 for x in k if "okunmadı" in (x.get("bulgu") or ""))
-    return {"kayit": len(k), "duzey": duzey, "bulgu_metni_okunmamis": okunmamis,
+    siniflar = {}
+    for belge in (b["bulgu"].get("tob_tagem") or {}).get("belgeler", []):
+        for x in belge.get("verim", []) + belge.get("ekonomik", []):
+            siniflar[x["sinif"]] = siniflar.get(x["sinif"], 0) + 1
+    ders = {"dislanan": len(b["bulgu"].get("dislanan") or []), "alinti_siniflari": siniflar,
+            "kanit_sayilan_alinti": siniflar.get("bulgu", 0),
+            "not": "Ortak ders kaydı uygulandı: yalnız 'bulgu' sınıfı alıntı kanıt sayılır (D03, D08); konu dışı başlık "
+                   "dışlandı (D01). Sınıf otomatik çıkarımdır, editör doğrulaması değildir."}
+    return {"kayit": len(k), "duzey": duzey, "bulgu_metni_okunmamis": okunmamis, "ders": ders,
             "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
             "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış" if okunmamis == len(k) and k else
                      ("eşleşen kayıt yok" if not k else "kısmi")}
@@ -1216,6 +1271,10 @@ def adim_rapor(ctx):
     if "kayit" in bl:
         L += ["", "## Bilimsel kanıt", "", f"Eşleşen kayıt {bl['kayit']}; düzey {bl['duzey']}; bulgu metni okunmamış "
                                           f"{bl['bulgu_metni_okunmamis']}. Sonuç: {bl['sonuc']}. Bağımsızlık: {bl['bagimsizlik']}."]
+        d = bl.get("ders") or {}
+        if d:
+            L += ["", f"Ortak ders kaydı: konu dışı diye ayrılan kayıt {d['dislanan']}; TOB/TAGEM alıntı sınıfları "
+                      f"{d['alinti_siniflari'] or 'yok'}; kanıt sayılan alıntı {d['kanit_sayilan_alinti']}. {d['not']}"]
     tr = r.get("turkiye") or {}
     if tr:
         L += ["", "## Türkiye uyarlaması", "", f"Eksik etkenler: {', '.join(tr.get('missing', [])) or 'yok'}. {tr.get('not', '')}"]
@@ -1337,6 +1396,10 @@ def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None, kuyruk=None):
                               for m, x in mo.items()},
             "sonuc": {k: v for k, v in ctx["sonuc"].items() if k != "rapor"},
             "rapor": ctx["sonuc"].get("rapor"), "yayin": False, "site_gorunur": False, "ic_analiz": True}
+    try:
+        kayit["dersler"] = ders_ozeti()
+    except Exception as e:  # noqa: BLE001 — ders kaydı okunamazsa koşu düşmez
+        kayit["dersler"] = {"hata": f"{type(e).__name__}: {e}"[:200]}
     if kuyruk:
         ogren(kayit, kuyruk, simdi)
     return kayit
