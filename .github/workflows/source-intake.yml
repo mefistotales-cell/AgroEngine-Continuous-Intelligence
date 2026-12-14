@@ -157,6 +157,12 @@ jobs:
           OLLAMA_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OLLAMA_API_KEY || '' }}
           OLLAMA_HOST: ${{ vars.OLLAMA_HOST }}
           OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
+          # DeepSeek (ücretli, ön ödemeli; editör 11 Aralık 2026, pilot dönemi): yalnız PAID_PROVIDERS=deepseek ile;
+          # bakiye tabanı (DEEPSEEK_MIN_BALANCE_USD, varsayılan 2) altında istek gönderilmez. PR'da anahtar verilmez.
+          DEEPSEEK_API_KEY: ${{ github.event_name != 'pull_request' && (secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_KEY) || '' }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          DEEPSEEK_MIN_BALANCE_USD: ${{ vars.DEEPSEEK_MIN_BALANCE_USD }}
+          PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
           # Yönlendirici: sıra, ilk tercih ve günlük kota (ör. gemini=40,groq=200); kullanım arşivde kalıcı.
           MODEL_ORDER: ${{ vars.MODEL_ORDER }}
           MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
