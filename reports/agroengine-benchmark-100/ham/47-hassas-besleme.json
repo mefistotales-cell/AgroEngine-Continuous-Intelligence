@@ -1,0 +1,649 @@
+{
+ "no": 47,
+ "ad": "hassas-besleme",
+ "baslik": "Süt hayvanlarında hassas besleme",
+ "soru": "Hassas (bireysel) besleme teknolojileri süt verimini, yem verimliliğini ve azot atımını ölçülmüş hangi büyüklüklerde değiştirdi?",
+ "sorgular": [
+  [
+   "en",
+   "precision feeding dairy cows individual feeding feed efficiency nitrogen"
+  ],
+  [
+   "tr",
+   "süt ineği hassas besleme yem verimliliği"
+  ],
+  [
+   "de",
+   "Präzisionsfütterung Milchkühe Futtereffizienz"
+  ],
+  [
+   "fr",
+   "alimentation de précision vaches laitières efficacité alimentaire"
+  ],
+  [
+   "es",
+   "alimentación de precisión vacas lecheras eficiencia"
+  ],
+  [
+   "pt",
+   "alimentação de precisão vacas leiteiras eficiência alimentar"
+  ],
+  [
+   "ja",
+   "精密飼養 乳牛 飼料効率"
+  ],
+  [
+   "zh",
+   "精准饲喂 奶牛 饲料效率"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "precision feeding dairy cows individual feeding feed efficiency nitrogen",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "precision feeding dairy cows individual feeding feed efficiency nitrogen",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "precision feeding dairy cows individual feeding feed efficiency nitrogen",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "precision feeding dairy cows individual feeding feed efficiency nitrogen",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "süt ineği hassas besleme yem verimliliği",
+   "durum": "sonuc_var",
+   "sayi": 11,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "süt ineği hassas besleme yem verimliliği",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "süt ineği hassas besleme yem verimliliği",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Präzisionsfütterung Milchkühe Futtereffizienz",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Präzisionsfütterung Milchkühe Futtereffizienz",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Präzisionsfütterung Milchkühe Futtereffizienz",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "bağlantı: TimeoutError",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "alimentation de précision vaches laitières efficacité alimentaire",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "alimentation de précision vaches laitières efficacité alimentaire",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "alimentation de précision vaches laitières efficacité alimentaire",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "alimentación de precisión vacas lecheras eficiencia",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "alimentación de precisión vacas lecheras eficiencia",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "alimentación de precisión vacas lecheras eficiencia",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "alimentação de precisão vacas leiteiras eficiência alimentar",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "alimentação de precisão vacas leiteiras eficiência alimentar",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "alimentação de precisão vacas leiteiras eficiência alimentar",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "精密飼養 乳牛 飼料効率",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "精密飼養 乳牛 飼料効率",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "精密飼養 乳牛 飼料効率",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "精准饲喂 奶牛 饲料效率",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "精准饲喂 奶牛 饲料效率",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "精准饲喂 奶牛 饲料效率",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 195,
+ "tekil_aday": 19,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3168/jds.2021-21498",
+   "doi": "10.3168/jds.2021-21498",
+   "baslik": "Nitrogen isotopic discrimination as a biomarker of between-cow variation in the efficiency of nitrogen utilization for milk production: A meta-analysis",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "http://www.sciencedirect.com/science/article/pii/S0022030222002296",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In addition, repeatability estimates were calculated for each experiment to test the hypothesis of improved predictions when MNE and Δ15N measurements errors were lower.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16203248",
+   "doi": "10.3390/ani16203248",
+   "baslik": "Greenhouse Gas Emissions from Large-Scale Dairy Farms: Interannual Dynamics, Farm-Level Heterogeneity, and Key Determinants.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16203248",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Incorporating upstream emissions associated with feed production contributed an additional 0.427 kg CO 2 -eq kg -1 FPCM, yielding a total emission intensity of 1.287 kg CO 2 -eq kg -1 FPCM under the expanded system boundary, representing a 49.7% increase relative to the operational inventory.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.427 kg",
+      "1.287 kg",
+      "49.7%"
+     ]
+    },
+    {
+     "cumle": "Both herd size and energy consumption exhibited increasing trends throughout the study period, whereas the proportion of lactating cows relating to the total herd declined from 46.01% in 2021 to 44.32% in 2023, suggesting that the expansion of the overall herd exceeded the corresponding growth in t…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "44.32%",
+      "46.01%"
+     ]
+    },
+    {
+     "cumle": "Dietary starch was associated with manure N 2 O emissions, while feed efficiency was associated with higher energy-related GHG emissions.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "3-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2025-27597",
+   "doi": "10.3168/jds.2025-27597",
+   "baslik": "Graduate Student Literature Review: Rethinking concentrate feeding strategies for precision nutrition in lactating dairy cattle.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of dairy science",
+   "url": "https://doi.org/10.3168/jds.2025-27597",
+   "acik_erisim": false,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Whereas individualized concentrate feeding has demonstrated potential to reduce nutrient waste and environmental effect (e.g., 10% reduction in enteric CH 4 emissions and up to 40% decrease in urinary N excretion), evidence for consistent improvements in overall lactational performance remains limi…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "10%",
+      "40%"
+     ]
+    },
+    {
+     "cumle": "The dairy industry in the United States has undergone significant intensification over the past several decades, resulting in improved nutrient use efficiency and economic gains, largely driven by genetic selection, improved nutrition, and better management practices.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56238/sevened2026.027-059",
+   "doi": "10.56238/sevened2026.027-059",
+   "baslik": "Alimentação sustentável e resiliência na pecuária leiteira familiar do Centro do México",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Seven Editora eBooks",
+   "url": "https://doi.org/10.56238/sevened2026.027-059",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Devido a que a alimentação representa entre 50 e 70% dos custos de produção, sua otimização é fundamental para melhorar a rentabilidade, a sustentabilidade e a resiliência das unidades leiteiras.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "70%"
+     ]
+    },
+    {
+     "cumle": "Descrevem-se recomendações específicas para bezerras, novilhas, vacas em transição, vacas em lactação e vacas secas, destacando a necessidade de ajustar a alimentação para maximizar o crescimento, a produção de leite, a saúde e a eficiência reprodutiva.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2021-20841",
+   "doi": "10.3168/jds.2021-20841",
+   "baslik": "Algorithm development for individualized precision feeding of supplemental top dresses to influence feed efficiency of dairy cattle",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2021-20841",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The objective of this study was to develop and test 2 algorithms designed to improve feed efficiency of individual cows by supplementing total mixed rations (TMR) with varying types and amounts of top-dressed feedstuffs.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "However, algorithms designed to make feeding recommendations for specific animals are scarce.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This study yielded 2 candidate approaches for efficiency-focused, individualized feeding recommendations.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Feeding algorithm did not affect milk yield, milk fat yield, or milk protein yield."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3920/9789086866045_006",
+   "doi": "10.3920/9789086866045_006",
+   "baslik": "Automatic individual feeding systems for dairy cows: observations of facility utilization",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "Precision livestock farming '07",
+   "url": "https://doi.org/10.3920/9789086866045_006",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Automatic feeding decreased the feeding times with 4% and increased the time in the cubicles with 5%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "4%",
+      "5%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 13,
+  "ornek": [
+   {
+    "baslik": "Nutrigenomics in Dairy Cattle: Causes and Implications.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Why Do Dietary Saponins Produce Inconsistent Responses in Ruminants? A Review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "The Gut-Mammary Axis in Dairy Cattle: A Review of Gut Microbiota-Driven Influences on Lactation.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Balancing High Yield and Metabolic Health in Dairy Ruminants: The Central Hub Role of the Rumen Microbiota.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Effects of Precision Dietary Protein Reduction on Lactational Performance, Milk Fatty Acid Profile, and Antioxidant Status in Mid-Lactation…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Nutritional Strategies for Methane, Nitrogen, and Phosphorus Mitigation in Ruminants: Mechanisms, Applications, and Regional Adaptations.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sensor-Based Precision Feeding Systems in Animal Production: Technologies and Applications.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Balanced Animal Nutrition for Better Feeds, Healthy Animals, Safe Food, and a Healthy Planet: A One Health Perspective-An Invited Review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "From Genome to Phenome: Genotype × Environment Interactions in Organic and Conventional Dairy Systems and the Emergence of Genomically Opti…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Effects of replacing natural pasture hay with Napier grass on lactation performance and estimated methane emissions in dairy cows.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Nutritional solutions for appetite regulation in livestock and poultry: A review",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Amino acid nutrition of dairy cows: invited review.",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/ani16203248",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13700813",
+   "durum": "erişilemedi: HTTP 500: 2 yeniden denemeden sonra sürdü"
+  }
+ ],
+ "kurum_ulke": {
+  "atlandi": "D06 süre sınırı"
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 436.7,
+ "ram_mb_tepe": 217.1,
+ "ts": "2026-12-14T06:15:57Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": [
+   "tam_metin",
+   "kurum_ulke"
+  ]
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 0,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": []
+ },
+ "publish_enabled": false
+}
