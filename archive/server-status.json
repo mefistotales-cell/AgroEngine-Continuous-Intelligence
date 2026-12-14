@@ -21,27 +21,31 @@
   "github_schedule": {
     "status": "gecikme",
     "stale": [
+      "Source intake and category validation",
       "Server sync",
       "Health check"
     ],
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-14T12:10:18Z",
-        "age_h": 2.5,
+        "age_h": 5.5,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-14T13:15:16Z",
-        "age_h": 1.5,
+        "last": "2026-12-14T14:44:10Z",
+        "age_h": 3.0,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-14T12:11:18Z",
-        "age_h": 2.5,
+        "last": "2026-12-14T14:42:49Z",
+        "age_h": 3.0,
         "limit_h": 2
       }
     },
-    "checked_at": "20261214T144225Z",
+    "checked_at": "20261214T174142Z",
+    "kick_errors": {
+      "Source intake and category validation": "HTTPError: HTTP Error 422: Unprocessable Entity"
+    },
     "kicked": [
       "Server sync",
       "Health check"
@@ -63,10 +67,10 @@
       "nedenler": {}
     }
   },
-  "synced_at": "20261214T144304Z",
+  "synced_at": "20261214T174221Z",
   "server_sources": null,
   "kaynak_yonlendirme": {
-    "uretildi": "20261214T144304Z",
+    "uretildi": "20261214T174221Z",
     "kaynaklar": {
       "USDA AMS": "sunucu",
       "Farm Progress": "sunucu",
@@ -979,7 +983,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261214T144304Z",
+    "uretildi": "20261214T174221Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-updates-directive-concerning-fgis-fda-memorandum-understanding",
