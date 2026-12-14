@@ -1,0 +1,63 @@
+name: Stress test reports
+# 24 saatlik sunucu testi raporlarını sunucudan YALNIZCA OKUR ve test/server-stress-24h dalına
+# reports/server-stress-24h/ altında yazar. main ve data dallarına yazmaz. Ham veri, günlük, anahtar taşınmaz.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: stres-rapor
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      HOST: ${{ secrets.SERVER_HOST }}
+      PORT: ${{ secrets.SERVER_PORT }}
+      USER_NAME: ${{ secrets.SERVER_USER }}
+      FINGERPRINT: ${{ secrets.SERVER_HOST_FINGERPRINT }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: test/server-stress-24h
+      - name: Anahtar ve sunucu kimliği
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          python3 scripts/server/normalize_key.py > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts
+          seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
+          if [ -n "$FINGERPRINT" ] && [ "$seen" != "$FINGERPRINT" ]; then echo "::error::parmak izi uyuşmuyor"; exit 1; fi
+      - name: Raporları oku (yalnızca okuma, en çok 20 MB)
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no -o StrictHostKeyChecking=yes \
+              -o ConnectTimeout=20 "$USER_NAME@$HOST" \
+              'D=/var/lib/agroengine/stres/reports; if [ -d "$D" ]; then tar -C "$D" -czf - --exclude="*.tmp" .; fi' \
+              | head -c 20000001 > r.tgz
+          test "$(stat -c%s r.tgz)" -le 20000000 || { echo "::error::rapor paketi 20 MB'ı aşıyor"; exit 1; }
+          if [ ! -s r.tgz ]; then echo "rapor yok"; exit 0; fi
+          mkdir -p reports/server-stress-24h && tar -xzf r.tgz -C reports/server-stress-24h --no-same-owner
+          rm -f r.tgz
+          # Güvenlik: anahtar benzeri dize ya da 5 MB'ı aşan dosya varsa yazılmaz.
+          if grep -rIlE '(gsk_|sk-or-|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|_API_KEY=)' reports/server-stress-24h; then
+            echo "::error::anahtar benzeri dize bulundu; yazılmadı"; exit 1
+          fi
+          find reports/server-stress-24h -type f -size +5M | grep . && { echo "::error::5 MB'ı aşan dosya"; exit 1; } || true
+      - name: test/server-stress-24h dalına yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/server-stress-24h
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "Stres testi raporları $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:test/server-stress-24h
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f ~/.ssh/id_deploy

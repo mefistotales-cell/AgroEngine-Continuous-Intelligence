@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token'
+        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | ai-anahtar | stres-baslat | stres-durdur | stres-durum'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token]
+        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false
@@ -87,6 +87,33 @@ jobs:
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$USER_NAME@$HOST" 'echo anahtar-tamam'
+      - name: Yapay zekâ anahtarlarını sunucuya kur (deploy ve ai-anahtar)
+        # Editör kararı (14 Aralık 2026): yapay zekâ dahil her şey sunucuda. Anahtarlar ssh'nin standart girdisinden
+        # /etc/agroengine/ai.env'e (640 root:agroengine) yazılır; loga yalnız ad listesi düşer.
+        # Ücretli/kapalı sağlayıcılar (Anthropic, Mistral, SambaNova, Ollama) taşınmaz. DeepSeek sınırları kodda kalır.
+        if: inputs.step == 'deploy' || inputs.step == 'ai-anahtar'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
+          MODEL_ORDER: ${{ vars.MODEL_ORDER }}
+          MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
+          MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
+          DEEPSEEK_MIN_BALANCE_USD: ${{ vars.DEEPSEEK_MIN_BALANCE_USD }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ZERO_SPEND: ${{ vars.ZERO_SPEND }}
+        run: |
+          set -o pipefail
+          python3 scripts/server/ai_env.py | ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/ai.env.new && \
+               chgrp agroengine /etc/agroengine/ai.env.new && chmod 640 /etc/agroengine/ai.env.new && \
+               mv /etc/agroengine/ai.env.new /etc/agroengine/ai.env && echo ai-ortam-kuruldu'
       - name: İş başlatma anahtarını sunucuya kur (yalnızca dispatch-token)
         if: inputs.step == 'dispatch-token'
         env:
