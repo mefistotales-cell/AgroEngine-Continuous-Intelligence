@@ -44,7 +44,11 @@ def test_kapi_uc_kosul_birlikte():
 
 def test_depodaki_tum_kanallar_kapali_ve_kuresel_listede():
     cfg = pk.yukle()
-    assert all(not pk.acik_mi(k, lambda y: True)[0] for k in cfg["kanallar"])  # lisans doğrulanana kadar
+    for k in cfg["kanallar"]:
+        if k.get("anahtar_dosyasi"):  # anahtar isteyen kanallar lisans doğrulanıp anahtar konana kadar kapalı
+            assert not pk.acik_mi(k, lambda y: True)[0], k["ad"]
+        elif pk.acik_mi(k)[0]:  # açık kanal yalnız anahtarsız, lisansı doğrulanmış ve kararı yazılı olabilir
+            assert k["lisans_dogrulandi"] and "Editör kararı" in k["not"] and k["bicim"] == "epo_acik"
     adlar = {s["ad"] for s in json.loads((pk.ROOT / "config/kuresel_1000.json").read_text())["kaynaklar"]}
     assert {k["kuresel_ad"] for k in cfg["kanallar"]} <= adlar  # kanal kayıtlı kaynaktır, yeni liste açılmaz
 
@@ -159,10 +163,73 @@ def test_robots_api_adresini_yasaklarsa_istek_yok_ve_epo_anahtar_bicimi():
 
 
 def test_main_istemciyi_baglar_ama_depodaki_kapali_kanallar_sorgulanmaz(tmp_path, monkeypatch):
-    monkeypatch.setattr(pk, "sorgula", lambda *a, **k: pytest.fail("kapalı kanal sorgulandı"))
+    sorgulanan = []
+
+    def sahte(kanal, sorgu, **k):
+        if kanal["bicim"] != "epo_acik":
+            pytest.fail("kapalı kanal sorgulandı: " + kanal["ad"])
+        sorgulanan.append(kanal["ad"])
+        return {"kayitlar": []}
+    monkeypatch.setattr(pk, "sorgula", sahte)
     monkeypatch.setattr(pk, "kosul_olc", lambda url, **k: {"durum": "olculmedi"})
     import app.source_intake as si
     monkeypatch.setattr(si, "fetch_robots", lambda u: (b"", u))
     assert pk.main([str(tmp_path)]) == 0
     r = json.loads((tmp_path / pk.DOSYA).read_text())
-    assert all(not k["acik"] for k in r["kanallar"]) and r["kayitlar"] == []
+    assert [k["ad"] for k in r["kanallar"] if k["acik"]] == sorgulanan and len(sorgulanan) == 1
+    assert sum(not k["acik"] for k in r["kanallar"]) == 4 and r["kayitlar"] == []
+
+
+# ---------- EPO açık kanal (anahtarsız): SPARQL + yayın sunucusu (sahte ağ) ----------
+BELGE_XML = ('<?xml version="1.0"?><ep-patent-document date-publ="20261202" kind="B1"><SDOBI><B500>'
+             '<classification-ipcr><text>A01K   5/00        20060101AFI</text></classification-ipcr>'
+             '<classification-ipcr><text>B01F  27/00        20220101ALI</text></classification-ipcr>'
+             '<B540><B541>de</B541><B542>FUTTERMISCHWAGEN</B542><B541>en</B541><B542>FEED MIXING WAGON</B542></B540>'
+             '</B500><B700><B730><B731><snm>Strautmann &amp; Söhne</snm></B731></B730></B700></SDOBI>'
+             '<claims lang="de"><claim><claim-text>Futtermischwagen mit Rädern</claim-text></claim></claims>'
+             '<claims lang="en"><claim><claim-text>A feed mixing wagon comprising wheels.</claim-text></claim></claims>'
+             '</ep-patent-document>')
+SPARQL_YANIT = {"results": {"bindings": [{"no": {"value": "4666850"}, "tur": {"value": f"{pk._P}publicationKind_B1"},
+                                           "aile": {"value": "http://data.epo.org/linked-data/data/simple-family/123"},
+                                           "cpc": {"value": "A01K5-004 B01F27-00"}}]}}
+
+
+def test_cpc_kodu_ve_carsambalar():
+    assert pk.cpc_kodu("A01K5-004") == "A01K 5/004" and pk.cpc_kodu("bozuk") is None
+    assert [d.isoformat() for d in pk.carsambalar(SIMDI, 14)] == ["2026-12-09", "2026-12-02"]
+
+
+def test_epo_belge_ozeti_ingilizce_baslik_ve_istem_html_kodu_cozulur():
+    oz = pk.epo_belge_ozeti(BELGE_XML.encode())
+    assert oz["title"] == "FEED MIXING WAGON" and oz["ilk_istem"] == "A feed mixing wagon comprising wheels."
+    assert oz["applicants"] == ["Strautmann & Söhne"] and oz["ipc"] == ["A01K", "B01F"]
+    assert oz["publication_date"] == "2026-12-02"
+
+
+def test_epo_acik_kanal_bulur_okur_kayda_cevirir():
+    class Ag:
+        def __init__(self):
+            self.istekler = []
+
+        def __call__(self, req, timeout=60):
+            self.istekler.append(req.full_url)
+            if "/linked-data/query" in req.full_url:
+                return 200, {}, json.dumps(SPARQL_YANIT).encode()
+            return 200, {}, BELGE_XML.encode()
+    ag = Ag()
+    veri = pk.epo_acik_topla({**SORGU, "kanal_basina_en_cok": 1}, SIMDI, ag, {"User-Agent": pk.AGENT}, uyku=lambda s: None)
+    assert veri["bulunan"] == 1 and ag.istekler[-1].endswith("/patents/EP4666850NWB1/document.xml")
+    q = pk.urllib.parse.parse_qs(pk.urllib.parse.urlsplit(ag.istekler[0]).query)["query"][0]
+    assert '"2026-12-09"' in q and "def/cpc/A01B" in q and "def/cpc/C05" in q
+    kayit, gecersiz = pk.kayitlara_cevir("epo_acik", veri)
+    k = kayit[0]
+    assert gecersiz == 0 and k["publication_number"] == "EP4666850B1" and k["patent_family"] == "123"
+    assert k["legal_status"] == "tescil" and k["tarimla_ilgili"] is True and "A01K" in k["ipc_cpc"]
+    assert k["source"].startswith("https://data.epo.org/publication-server/") and k["ihlal_onerisi"] == "üretilmez"
+
+
+def test_epo_acik_robots_yasaklarsa_istek_yok():
+    ag = Ag()
+    with pytest.raises(pk.KanalHatasi, match="robots"):
+        pk.epo_acik_topla(SORGU, SIMDI, ag, {}, robots_fetch=lambda u: (b"User-agent: *\nDisallow: /\n", u), uyku=lambda s: None)
+    assert ag.istekler == []
