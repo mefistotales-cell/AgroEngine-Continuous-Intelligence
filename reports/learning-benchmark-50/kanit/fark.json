@@ -1,0 +1,624 @@
+{
+ "yayin_farki": [
+  {
+   "gorev": 22,
+   "doi": "10.1055/s-2007-1024338",
+   "baslik": "Raumluftbelastung durch flüchtige organische Verbindungen (VOCs) und gesundheitliche Beschwerden",
+   "K1": "belirsiz",
+   "K2": "dışlandı",
+   "neden": "dışlama terimi: patıent"
+  },
+  {
+   "gorev": 22,
+   "doi": "10.1055/s-0031-1272145",
+   "baslik": "Flüchtige organische Verbindungen in COPD",
+   "K1": "belirsiz",
+   "K2": "dışlandı",
+   "neden": "dışlama terimi: patient"
+  },
+  {
+   "gorev": 27,
+   "doi": "10.37609/akya.2104.c15996",
+   "baslik": "Obsesif Kompulsif Bozukluk ve\tBağırsak Mikrobiyotası",
+   "K1": "ilgili",
+   "K2": "dışlandı",
+   "neden": "dışlama terimi: patient"
+  },
+  {
+   "gorev": 27,
+   "doi": "10.12677/acm.2025.153603",
+   "baslik": "Research Progress of Gut Microbiota in Immunity and Breast Cancer",
+   "K1": "belirsiz",
+   "K2": "dışlandı",
+   "neden": "dışlama terimi: cancer"
+  }
+ ],
+ "cumle_farki": [
+  {
+   "gorev": 23,
+   "doi": "10.1155/2015/504603",
+   "cumle": "Likewise, compaction induced significant greater root biomass within the 0 to 70 cm depth with higher bulk density; root biomass at this depth was 2-fold greater compared to the uncompacted site.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 23,
+   "doi": "10.3389/fpls.2026.1958920",
+   "cumle": "Microbe-metabolite correlation analysis showed that the moderate-density treatment had the most complex interaction network (22 significant pairs), versus only 8 and 7 pairs in the two higher-density treatments, respectively.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 23,
+   "doi": "10.1186/s40068-026-00496-w",
+   "cumle": "The combined application of biochar and chemical fertilizer at recommended rates provided a balanced approach for supporting crop production while improving soil conditions (bulk density remained within 1.5-1.7 g cm⁻³ and nutrient concentrations increased relative to the baseline).",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 24,
+   "doi": "10.17921/1415-6938.2023v27n3p254-260",
+   "cumle": "The addition of phosphate fertilization increased the P contente, and the varieties were responsive, but RB 867515 was more responsive than CTC 9001 to producing of SDM and TDM.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 24,
+   "doi": "10.5846/stxb201811152470",
+   "cumle": "The results showed that:1) root length, root biomass, root-shoot ratio, root and whole plant P use efficiency of Chinese fir under low P supply were significantly higher than those under the normal or high P supply, while average root diameter was the opposite.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 24,
+   "doi": "10.5846/stxb201811152470",
+   "cumle": "2) The seedling height, root length, root surface area, specific root length, aboveground biomass, and whole plant P use efficiency were significantly higher in the heterogeneous P supply treatment than those in the homogeneous P supply treatment, while the average root diameter and root-shoot ratio",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 24,
+   "doi": "10.15446/acag.v63n2.36956",
+   "cumle": "La bioinoculación permitió disminuir la RF, a la mitad (12 g/unidad experimental) de la dosis más adecuada, sin afectar estadísticamente la media de las variables analizadas, igualmente, los contenidos de fósforo (15P) en los tejidos de las plantas inoculadas con las bacterias fueron superiores comp",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 24,
+   "doi": "10.1186/s12870-026-08681-w",
+   "cumle": "Although sole cropping with chemical fertilizer produced the highest seed yield for both species, the land equivalent ratio (LER) for the 1:1 and 1:2 intercropping systems was greater than 1 (1.13 and 1.17, respectively), indicating higher land use efficiency.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 25,
+   "doi": "10.5194/egusphere-egu24-9944",
+   "cumle": "High biochar amount additions of 40 Mg ha-1 combined with digestate, compost or synthetic fertilizer on a very sandy and nutrient-poor soil in northern Germany led to a short-term increase of SOC stocks of 61 Mg ha-1, 38 Mg ha-1 dissipated in the following four years, and after nine years the biocha",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 25,
+   "doi": "10.1002/jpln.201400058",
+   "cumle": "To effectively mitigate climate change by SOC sequestration, a net removal of C and storage in soil relative to atmospheric CO 2 must occur and persist for several hundred years to a few millennia.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 27,
+   "doi": "10.1128/msystems.00582-23",
+   "cumle": "Metabolite profiles showed that diarrheic calves exhibited a marked decrease in some purines (adenosine, adenine, 2'-deoxyguanosine, allantoate, deoxyinosine, and deoxyguanosine) and arachidonic acid (prostaglandin F2α and prostaglandin E2) compared to healthy calves.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 27,
+   "doi": "10.3390/ani16193088",
+   "cumle": "For growth performance, the colon-FMT calves exhibited significantly higher average daily gain from D29 to D56 ( p   p   p   p   p   p  = 0.05) were significantly lower in the colostrum-FMT group than the colon-FMT group; no intergroup differences were detected for other serum cytokines and immunogl",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 27,
+   "doi": "10.3390/ani16193088",
+   "cumle": "16S rRNA gene sequencing of D28 fecal samples revealed that the colon-FMT group possessed a significantly higher relative abundance of  Lactobacillus  compared with the other two treatments ( p   Lactobacillus , improved late-stage growth and sustained long-term intestinal health in pre-weaned calve",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 27,
+   "doi": "10.1186/s42523-026-00595-0",
+   "cumle": "Analysis of the gut microbiota of these cows revealed that, compared with CON, GYP improved the gut bacterial diversity and increased the relative abundances of UCG-002, Faecalibacterium, norank_f_F082, and Oscillibacter.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": "10.15517/rac.v47i2.56136",
+   "cumle": "Beta-hydroxybutyrate concentrations were higher for TG than for PG (p<0.05) on days 7 and 21 postpartum.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": "10.15517/rac.v47i2.56136",
+   "cumle": "Total solids and fat concentrations in milk were higher for TG than PG (p<0.05) on day 7 postpartum.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": "10.22456/1679-9216.92100",
+   "cumle": "The blood concentration of NEFA and BHB was significantly increased (P < 0.05) in the group of cows in early lactation compared to the other groups of cows.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": "10.22456/1679-9216.92100",
+   "cumle": "concentration and the serum AST, GGT and ALT activities were markedly increased (P < 0.01) in the lactation cows compared to the late pregnant cows.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": "10.3390/ani14050816",
+   "cumle": "Cows with a body condition score ≥3.75 on a 5-point scale at calving are at a greater risk of ketosis than those with lower body condition scores.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": null,
+   "cumle": "Earlyl-actation cows showed significantly higher (P (lt) 0.05) values of serum BHB and NEFA, and lower of (P (lt) 0.05) glycemia levels compared to mid-lactation cows.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": null,
+   "cumle": "Early-lactation cows showed lower blood serum concentrations of TG (P>0.05), ALB (P>0.05), TP (P (lt) 0.05), U (P>0.05) and GTT (P>0.05) activities and higher concentrations of TB (P>0.05) and AST activities (P (lt) 0.05), as compared to mid-lactation cows.",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": "10.2298/bah1601001d",
+   "cumle": "Early lactation as compared to mid lactating cows were found to have significantly higher (P<0.05) blood serum concentrations of NEFA, BHB and AST and lower blood serum concentrations of glucose (P<0.05) and TG (P>0.05).",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 29,
+   "doi": "10.56808/2985-1130.2552",
+   "cumle": "The blood serum of ketotic cows was found to have lower levels of T3 (p < 0.01), T4 (p < 0.05), insulin (p > 0.05), cortisol (p > 0.05), glucose (p < 0.01), TG (p <0.01) and total cholesterol (p < 0.05), and higher (p < 0.01) levels of NEFA and BHB, as compared to the blood levels in healthy pregnan",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  },
+  {
+   "gorev": 30,
+   "doi": "10.1038/s41598-024-78650-6",
+   "cumle": "Critical wavelength bands and VIs varied across disease progression stages, suggesting that pre-symptomatic disease detection relied more on changes in leaf water content (1400 nm) and plant defense hormone-mediated responses (750 nm) rather than changes in leaf pigments or internal structure (800-9",
+   "K1": true,
+   "K2": false,
+   "birim_var": false,
+   "arka_plan_K2": false,
+   "arka_plan_K1": false
+  }
+ ],
+ "yanlis_pozitif_yayin_B": [
+  {
+   "id": "y24-87",
+   "baslik": "Intercropping ajowan (Trachyspermum ammi L.) and Securigera (Securigera securidaca L.) enhances soil quality, biodiversity, and land use eff"
+  },
+  {
+   "id": "y24-12",
+   "baslik": "Organomineral ve kimyasal gübre ile farklı fosfor uygulamalarının silaj mısırın verimi ve fosfor kullanım etkinliği üzerine etkileri"
+  },
+  {
+   "id": "y25-37",
+   "baslik": "Biyokömür"
+  },
+  {
+   "id": "y27-29",
+   "baslik": "Obezitede Probiyotiklerin Glukoz ve Lipid Metabolizması Üzerine Etkisi"
+  },
+  {
+   "id": "y29-79",
+   "baslik": "Physiologie de la production de colostrum chez la truie"
+  }
+ ],
+ "yanlis_negatif_yayin_B": [
+  {
+   "id": "y21-12",
+   "baslik": "Sebze Tarımında Allelopati: Yabancı Ot, Nematod ve Zararlı Yönetimi İçin Bir Araç",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y21-31",
+   "baslik": "ALELOPATIA: DEFINIÇÕES, ASPECTOS QUIÍMICOS E APLICAÇÕES NO CONTROLE DE PLANTAS DANINHAS",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y21-22",
+   "baslik": "Alelopatia.",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y23-35",
+   "baslik": "Efeito do composto orgânico e compactação do solo no milho e nutrientes do solo",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y23-7",
+   "baslik": "The Effects of Soil Compaction and Different Tillage Systems on the Bulk Density and Moisture Content of Soil and the Yields of Winter Oilse",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y25-31",
+   "baslik": "Influencia del biocarbón aplicado al suelo sobre atributos de rendimiento y calidad de avena forrajera",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y28-6",
+   "baslik": "Contribution of Precision Livestock Farming Systems to the Improvement of Welfare Status and Productivity of Dairy Animals",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y28-50",
+   "baslik": "Yapay Zeka Teknolojilerinin Hayvancılıkta Kullanımı",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y29-18",
+   "baslik": "The Influence of Milk Yield, Milk Fat, Milk Protein and Solids-Not-Fat in Dairy Cows during Early and Peak Lactation Periods on the Concepti",
+   "karar": "dışlandı",
+   "neden": "konu ya da çözüm terimi yok"
+  },
+  {
+   "id": "y30-56",
+   "baslik": "Predicting sensitivity of recently harvested tomatoes and tomato sepals to future fungal infections.",
+   "karar": "belirsiz",
+   "neden": null
+  },
+  {
+   "id": "y30-7",
+   "baslik": "Early detection of pear black spot disease using hyperspectral imaging combined with CNN-Transformer model",
+   "karar": "belirsiz",
+   "neden": null
+  },
+  {
+   "id": "y30-9",
+   "baslik": "Early detection of the fungal disease \"apple scab\" using SWIR hyperspectral imaging",
+   "karar": "belirsiz",
+   "neden": null
+  }
+ ],
+ "yanlis_pozitif_cumle_B": [
+  {
+   "id": "c23-51-1",
+   "cumle": "The  15 N absorption of maize in both monoculture and maize/mung bean intercropping was significantly higher than that in maize/maize intercropping under no compaction, with increases of 120.34% and 122.03%, respectively."
+  }
+ ],
+ "yanlis_negatif_cumle_B": [
+  {
+   "id": "c21-44-2",
+   "cumle": "Sorghum root water extract had a significant effect on CAT activity in giant foxtail, with an increase of 98.82% under the S3 treatment compared with the SCK at 40 d.",
+   "A_K1_karari": false,
+   "birim_var": true,
+   "karsilastirma": true,
+   "konu_cozum_terimi": false
+  },
+  {
+   "id": "c23-6-1",
+   "cumle": "Shoot biomass of peas grown in heterogeneous soil at 1.55 g cm−3 increased by 65% when compared to homogenous soil, whereas barley and Arabidopsis shoot biomass did not differ significantly between any treatments.",
+   "A_K1_karari": false,
+   "birim_var": true,
+   "karsilastirma": true,
+   "konu_cozum_terimi": false
+  },
+  {
+   "id": "c24-22-0",
+   "cumle": "La bioinoculación permitió disminuir la RF, a la mitad (12 g/unidad experimental) de la dosis más adecuada, sin afectar estadísticamente la media de las variables analizadas, igualmente, los contenidos de fósforo (15P) en los tejidos de las plantas i",
+   "A_K1_karari": true,
+   "birim_var": false,
+   "karsilastirma": true,
+   "konu_cozum_terimi": true
+  },
+  {
+   "id": "c24-5-0",
+   "cumle": "The results revealed that, combined inoculation of onion with VAM and PSB significantly increased all the examined parameters during the study as compared to control as well as to their individual inoculations even when the P inoculation was reduced ",
+   "A_K1_karari": false,
+   "birim_var": true,
+   "karsilastirma": true,
+   "konu_cozum_terimi": false
+  },
+  {
+   "id": "c24-13-0",
+   "cumle": "Al comparar los resultados se encontraron diferencias estadísticas significativas en el porcentaje de fósforo soluble, el método A presentó mejores resultados con un porcentaje de 73,8% frente a 62% con la cepa UNH1 y en menor proporción con la cepa ",
+   "A_K1_karari": false,
+   "birim_var": true,
+   "karsilastirma": false,
+   "konu_cozum_terimi": true
+  },
+  {
+   "id": "c26-2-1",
+   "cumle": "At 30 °C, grain starch content decreased by 2.27% in ZY 309 and 2.70% in JH 5, lipid content decreased by 11.37% and 10.61%, respectively, whereas protein content increased by 11.46% and 9.92%, and coarse fiber content increased by 10.56% and 5.30%.",
+   "A_K1_karari": false,
+   "birim_var": true,
+   "karsilastirma": false,
+   "konu_cozum_terimi": true
+  },
+  {
+   "id": "c28-74-0",
+   "cumle": "Reported direct recognition accuracies range from 91.25% to 98.92%, but heterogeneous labels and predominantly internal validation prevent statistical pooling or claims of commercial generalisability.",
+   "A_K1_karari": false,
+   "birim_var": true,
+   "karsilastirma": false,
+   "konu_cozum_terimi": false
+  },
+  {
+   "id": "c29-11-0",
+   "cumle": "Early lactation as compared to mid lactating cows were found to have significantly higher (P<0.05) blood serum concentrations of NEFA, BHB and AST and lower blood serum concentrations of glucose (P<0.05) and TG (P>0.05).",
+   "A_K1_karari": true,
+   "birim_var": false,
+   "karsilastirma": true,
+   "konu_cozum_terimi": true
+  },
+  {
+   "id": "c30-3-0",
+   "cumle": "The proposed methodology allows the detection of affected trees three months before the appearance of visual symptoms, obtaining a precision higher than 0.9 with Random Forest and Support Vector Machine classifiers.",
+   "A_K1_karari": false,
+   "birim_var": false,
+   "karsilastirma": true,
+   "konu_cozum_terimi": false
+  },
+  {
+   "id": "c30-1-0",
+   "cumle": "Using VI data as features for machine learning improved overall classification performance by 26-37% as compared to the direct use of raw data.",
+   "A_K1_karari": false,
+   "birim_var": true,
+   "karsilastirma": true,
+   "konu_cozum_terimi": false
+  }
+ ],
+ "gorev": {
+  "21": {
+   "aday": 54,
+   "ham": 136,
+   "K0": {
+    "ilgili": 54,
+    "bulgu": 9
+   },
+   "K1": {
+    "ilgili": 34,
+    "bulgu": 2
+   },
+   "K2": {
+    "ilgili": 34,
+    "bulgu": 2
+   }
+  },
+  "22": {
+   "aday": 74,
+   "ham": 195,
+   "K0": {
+    "ilgili": 74,
+    "bulgu": 13
+   },
+   "K1": {
+    "ilgili": 38,
+    "bulgu": 1
+   },
+   "K2": {
+    "ilgili": 38,
+    "bulgu": 1
+   }
+  },
+  "23": {
+   "aday": 57,
+   "ham": 200,
+   "K0": {
+    "ilgili": 57,
+    "bulgu": 46
+   },
+   "K1": {
+    "ilgili": 39,
+    "bulgu": 9
+   },
+   "K2": {
+    "ilgili": 39,
+    "bulgu": 6
+   }
+  },
+  "24": {
+   "aday": 100,
+   "ham": 173,
+   "K0": {
+    "ilgili": 100,
+    "bulgu": 57
+   },
+   "K1": {
+    "ilgili": 83,
+    "bulgu": 9
+   },
+   "K2": {
+    "ilgili": 83,
+    "bulgu": 4
+   }
+  },
+  "25": {
+   "aday": 81,
+   "ham": 199,
+   "K0": {
+    "ilgili": 81,
+    "bulgu": 66
+   },
+   "K1": {
+    "ilgili": 27,
+    "bulgu": 5
+   },
+   "K2": {
+    "ilgili": 27,
+    "bulgu": 3
+   }
+  },
+  "26": {
+   "aday": 31,
+   "ham": 197,
+   "K0": {
+    "ilgili": 31,
+    "bulgu": 37
+   },
+   "K1": {
+    "ilgili": 20,
+    "bulgu": 1
+   },
+   "K2": {
+    "ilgili": 20,
+    "bulgu": 1
+   }
+  },
+  "27": {
+   "aday": 83,
+   "ham": 186,
+   "K0": {
+    "ilgili": 83,
+    "bulgu": 19
+   },
+   "K1": {
+    "ilgili": 33,
+    "bulgu": 4
+   },
+   "K2": {
+    "ilgili": 32,
+    "bulgu": 0
+   }
+  },
+  "28": {
+   "aday": 76,
+   "ham": 188,
+   "K0": {
+    "ilgili": 76,
+    "bulgu": 5
+   },
+   "K1": {
+    "ilgili": 14,
+    "bulgu": 0
+   },
+   "K2": {
+    "ilgili": 14,
+    "bulgu": 0
+   }
+  },
+  "29": {
+   "aday": 96,
+   "ham": 188,
+   "K0": {
+    "ilgili": 96,
+    "bulgu": 50
+   },
+   "K1": {
+    "ilgili": 49,
+    "bulgu": 14
+   },
+   "K2": {
+    "ilgili": 49,
+    "bulgu": 5
+   }
+  },
+  "30": {
+   "aday": 57,
+   "ham": 190,
+   "K0": {
+    "ilgili": 57,
+    "bulgu": 9
+   },
+   "K1": {
+    "ilgili": 25,
+    "bulgu": 2
+   },
+   "K2": {
+    "ilgili": 25,
+    "bulgu": 1
+   }
+  }
+ }
+}

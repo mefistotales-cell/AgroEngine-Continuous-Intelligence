@@ -114,6 +114,13 @@ def birim_sarti(path=YOL):
     return any((d.get("kural") or {}).get("tur") == "bulgu_tanimi" for d in _dersler(path))
 
 
+def gorev_ust_sn(path=YOL):
+    """Etkin zamanlama derslerinin görev başına üst süresi (D06); yoksa None."""
+    ust = [d["kural"]["gorev_basina_ust_sn"] for d in _dersler(path)
+           if (d.get("kural") or {}).get("tur") == "zamanlama" and d["kural"].get("gorev_basina_ust_sn")]
+    return min(ust) if ust else None
+
+
 def cumle_sinifi(c, ilgi_desen=None, path=YOL):
     """etkisiz/başarısız · arka plan · soruyla ilişkisiz (ilgi deseni verilirse) · bulgu · zayıf bulgu · nitel."""
     if SIFIR.search(c):
@@ -134,6 +141,10 @@ def dersleri_uygula(cfg, ders_listesi=None):
     uygulanan = []
     for d in etkin() if ders_listesi is None else ders_listesi:
         k = d.get("kural") or {}
+        if k.get("tur") == "zamanlama" and k.get("gorev_basina_ust_sn"):
+            cfg["gorev_ust_sn"] = min(k["gorev_basina_ust_sn"], cfg.get("gorev_ust_sn") or k["gorev_basina_ust_sn"])
+            uygulanan.append(d["id"])
+            continue
         if k.get("tur") != "dislama":
             if k.get("tur") in ("arka_plan_kalibi", "bulgu_tanimi"):
                 uygulanan.append(d["id"])
