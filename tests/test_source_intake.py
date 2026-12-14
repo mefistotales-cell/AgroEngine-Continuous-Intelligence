@@ -111,3 +111,44 @@ def test_robots_alias_host_is_approved_for_tuik(monkeypatch):
     assert calls[0]=="https://veriportali.tuik.gov.tr/robots.txt"
     assert r["status"]!="robots_unavailable_or_disallowed" and "Unapproved" not in str(r.get("error",""))
     robots_gate.clear()
+
+
+def test_turkce_tarih_tcmb_atom():
+    from app.source_intake import date_info, turkce_tarih
+    assert date_info("11 Ara 2026 10:00:00") == ("2026-12-11", "orta")      # saat dilimi yok: güven orta
+    assert date_info("3 Şub 2026") == ("2026-02-03", "orta")
+    assert date_info("5 AĞUSTOS 2026") == ("2026-08-05", "orta") and date_info("1 EKİM 2026")[0] == "2026-10-01"
+    assert date_info("Thu, 11 Dec 2026 10:00:00 +0300") == ("2026-12-11", "yüksek")  # RFC 822 yolu değişmedi
+    assert turkce_tarih("31 Şub 2026") is None and turkce_tarih("11 Kış 2026") is None
+
+
+def test_tcmb_atom_akisi_http_baglantisi_kendi_alaninda_yukseltilir():
+    raw = """<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title type="text"><![CDATA[Piyasa Katılımcıları Anketi (Aralık 2026)]]></title>
+<link rel="alternate" type="text/html" href="http://www.tcmb.gov.tr/wps/wcm/connect/tr/anket"></link>
+<published>11 Ara 2026 10:00:00</published></entry>
+<entry><title>Başka alan adındaki tarım haberi</title><link href="http://baska.example.org/haber"/>
+<published>11 Ara 2026 10:00:00</published></entry></feed>""".encode()
+    src = {"name": "TCMB", "region": "Türkiye", "language": "tr", "homepage": "https://tcmb.gov.tr/", "topics": ["finance", "economics"]}
+    items = parse_feed(raw, src, "2026-12-13")
+    assert [(i["url"], i["published"]) for i in items] == [("https://www.tcmb.gov.tr/wps/wcm/connect/tr/anket", "2026-12-11")]
+
+
+def test_agri_only_kisi_adi_ciftci_tarim_sayilmaz():
+    from app.category_map import is_agricultural
+    assert not is_agricultural("İçişleri Bakanı Çiftçi: Yeni göreve iadeler")
+    assert not is_agricultural("Bakan Çiftçi'den açıklama")
+    assert is_agricultural("Bakan Yumaklı: çiftçiye destek") and is_agricultural("Bakan Çiftçi çiftçilere müjde verdi")
+    assert is_agricultural("Çiftçi Kayıt Sistemi başvuruları")
+
+
+def test_tarim_suzgeci_kuresel_terimler():
+    """agri_only: İngilizce/Avrupa dillerinde tarıma özgü terimler; çok anlamlı sözcükler (plant, seed, Ağrı) tarım sayılmaz."""
+    from app.category_map import is_agricultural
+    for t in ("FAO Food Price Index declines in November, led by maize and sugar prices",
+              "Projected Cattle Finishing Breakeven Prices for 2027", "Irrigation scheduling in orchards",
+              "Elevage : la base nationale des opérateurs", "La cosecha de soja", "Rice export ban lifted"):
+        assert is_agricultural(t), t
+    for t in ("IMF raises global growth forecast", "Ağrı'da trafik kazası", "Power plant outage in Texas",
+              "Startup closes seed funding round", "Rice University study on batteries", "Price of gold rises"):
+        assert not is_agricultural(t), t

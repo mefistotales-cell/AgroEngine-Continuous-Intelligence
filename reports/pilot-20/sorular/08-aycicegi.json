@@ -1,0 +1,47 @@
+{
+ "id": "pilot20-aycicegi",
+ "soru": "Trakya ve Konya'da ayçiçeği üretiminde maliyet, verim, kuraklık ve fiyat riski nasıl; kuraklığa dayanıklı çeşit ve azaltılmış toprak işleme geliri korur mu?",
+ "urunler": [
+  "sunflower"
+ ],
+ "iller": [
+  "Edirne",
+  "Tekirdağ",
+  "Kırklareli",
+  "Konya"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "sunflower",
+  "Helianthus"
+ ],
+ "alternatifler": [
+  {
+   "ad": "kuraklığa dayanıklı çeşit",
+   "anahtar_kelimeler": [
+    "drought tolerant",
+    "drought tolerance"
+   ]
+  },
+  {
+   "ad": "azaltılmış toprak işleme",
+   "anahtar_kelimeler": [
+    "tillage",
+    "no-till"
+   ]
+  }
+ ]
+}

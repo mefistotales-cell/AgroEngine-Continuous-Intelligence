@@ -1,0 +1,40 @@
+{
+ "id": "pilot20-tagem",
+ "soru": "TAGEM ve bağlı araştırma enstitülerinin bilimsel yayınları hangi ürün ve konularda yoğunlaşıyor; açık erişim, lisans ve Türkiye için öncelikli araştırma açıkları neler?",
+ "urunler": [
+  "wheat",
+  "maize",
+  "cotton",
+  "citrus",
+  "dairy"
+ ],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "TAGEM",
+  "Agricultural Research"
+ ],
+ "alternatifler": [],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
+}

@@ -130,3 +130,22 @@ def test_alarm_when_not_kicked():
     assert health.github_alarm(gh) == ["Server sync"]
     assert health.github_alarm({"status": "ok"}) == [] and health.github_alarm({}) == []
     assert health.github_alarm(dict(_watch("Server sync", None), kicked=["Server sync"])) == ["Server sync"]
+
+
+def test_large_archive_file_read_from_blob(monkeypatch):
+    """1 MB'tan büyük dosyada içerik API'si content'i boş döndürür; blob API'sinden okunur (13 Aralık 2026 çöküşü)."""
+    import base64
+    import json as _json
+    api = health.GitHub("t", health.REPO)
+    payload = {"exported_at": "20261213T145557Z", "latest_run": {"status": "ok"}}
+    calls = []
+
+    def fake(m, path, p=None):
+        calls.append(path)
+        if path.startswith("/contents/"):
+            return {"content": "", "encoding": "none", "sha": "abc123", "size": 1_505_468}
+        assert path == "/git/blobs/abc123"
+        return {"content": base64.b64encode(_json.dumps(payload).encode()).decode(), "encoding": "base64"}
+    monkeypatch.setattr(api, "request", fake)
+    assert api.server_status() == payload
+    assert calls == ["/contents/archive/server-status.json?ref=data", "/git/blobs/abc123"]

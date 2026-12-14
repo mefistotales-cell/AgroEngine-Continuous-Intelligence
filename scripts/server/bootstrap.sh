@@ -125,7 +125,8 @@ ARCHIVE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Cont
 deploy() {
   REF="${DEPLOY_REF:?DEPLOY_REF gerekli (commit)}"
   say "Paketler"
-  apt-get -y -q install git python3-venv curl
+  # poppler-utils: pdftotext (Adana Ticaret Borsası günlük işlem PDF'leri; app.open_data)
+  apt-get -y -q install git python3-venv curl poppler-utils
   say "Servis kullanıcısı ve klasörler (yönetici yetkisi yok)"
   id agroengine >/dev/null 2>&1 || useradd --system --home-dir /var/lib/agroengine --shell /usr/sbin/nologin agroengine
   install -d -o agroengine -g agroengine -m 750 /var/lib/agroengine /var/lib/agroengine/runs
@@ -145,6 +146,25 @@ deploy() {
   if [ -f /opt/agroengine/app/requirements-server.txt ]; then
     /opt/agroengine/venv/bin/pip install -q --disable-pip-version-check -r /opt/agroengine/app/requirements-server.txt
   fi
+  # Docling (TOB/TAGEM belge işleme, app.tob_belge): ağır (torch CPU), yalnız editör kararıyla kurulur. Karar ya
+  # sunucudaki /etc/agroengine/docling-enabled dosyası ya da depodaki deploy/server/docling-enabled kaydıdır (editör
+  # kararı, 13 Aralık 2026, #419); depodaki kayıt sunucuya kopyalanır. Model dosyaları kurulumda bir kez indirilir
+  # (/var/lib/agroengine/docling-modeller); indirilemezse "ortam hatası" yazılır (docling-modeller.json), belge hatası
+  # sayılmaz. Docling kurulamazsa tob_belge metin tabanlı PDF'lerde pdfplumber ile sürer.
+  if [ -f /opt/agroengine/app/deploy/server/docling-enabled ]; then
+    install -d -m 755 /etc/agroengine
+    install -m 644 /opt/agroengine/app/deploy/server/docling-enabled /etc/agroengine/docling-enabled
+  fi
+  if [ -f /etc/agroengine/docling-enabled ]; then
+    /opt/agroengine/venv/bin/pip install -q --disable-pip-version-check --extra-index-url https://download.pytorch.org/whl/cpu \
+      -r /opt/agroengine/app/requirements-pdf.txt || echo "docling kurulamadı; tob_belge pdfplumber ile sürer"
+    if /opt/agroengine/venv/bin/python -c "import docling" 2>/dev/null; then
+      install -d -o agroengine -g agroengine -m 755 /var/lib/agroengine/docling-modeller
+      ( cd /opt/agroengine/app && runuser -u agroengine -- env HOME=/var/lib/agroengine /opt/agroengine/venv/bin/python -c \
+          'import sys; from app.tob_belge import modelleri_indir; sys.exit(modelleri_indir("/var/lib/agroengine/docling-modeller"))' ) \
+        || echo "ortam hatası: docling modelleri indirilemedi (docling-modeller.json)"
+    fi
+  fi
   chmod 755 /opt/agroengine/app/scripts/server/cycle.sh
   say "Arşiv (ilk kurulumda data dalından)"
   if [ ! -f /var/lib/agroengine/research.duckdb ]; then
@@ -157,7 +177,7 @@ deploy() {
   # GitHub zamanlayıcı bekçisi: saatte bir; anahtar (/etc/agroengine/github-dispatch.token) varsa gecikmiş işi başlatır
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-watch.service /opt/agroengine/app/deploy/systemd/agroengine-watch.timer /etc/systemd/system/
   systemctl daemon-reload
-  systemctl enable --now agroengine-cycle.timer
+  systemctl enable agroengine-cycle.timer && systemctl restart agroengine-cycle.timer  # değişen zamanlayıcı ayarı hemen geçerli
   systemctl enable --now agroengine-watch.timer
   if [ ! -f /var/lib/agroengine/service-start ]; then
     date -u +%Y-%m-%dT%H:%M:%SZ > /var/lib/agroengine/service-start

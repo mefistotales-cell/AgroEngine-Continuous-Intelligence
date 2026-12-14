@@ -1,0 +1,600 @@
+{
+ "not": "D08 doğrulama: sayı+karşılaştırma+konu terimi içeren cümleler (D08'in karar verdiği küme). bulgu: soruyla ilgili, karşılaştırmalı, nicel sonuç mu. Kural kararları yok.",
+ "etiketleyen": "Claude (dil modeli), 14 Aralık 2026; kural kararları görülmeden. Uzman değerlendirmesi değildir. Sınır durumlar: yalnız p değeri olan karşılaştırma bulgu sayıldı (sınav etiketiyle tutarlı); başka ürün (pirinç, şeker kamışı, patates) ya da sorulmayan çıktı (çimlenme, fitat, C vitamini) bulgu sayılmadı.",
+ "cumleler": [
+  {
+   "id": "d61-0-2",
+   "gorev": 61,
+   "cumle": "Likewise, the mean varroa mite infestation rate in modern bee hives (5.00±0.87) was higher than in traditional bee hives (2.60±5.96).",
+   "bulgu": false
+  },
+  {
+   "id": "d61-11-0",
+   "gorev": 61,
+   "cumle": "However, final infestation levels showed highly significant differences among treatments (<i>p</i> < 0.0001), with T1, T2, T3, and sublimated oxalic acid (T4) significantly reducing mite infestation compared with the control.",
+   "bulgu": true
+  },
+  {
+   "id": "d61-12-0",
+   "gorev": 61,
+   "cumle": "Based on the outbreaks of highly pathogenic avian influenza and foot-and-mouth disease in 2010, the Domestic Animal Infectious Diseases Control Law was revised for the purpose of strengthening the prevention against these infectious diseases on April 4, 2011.",
+   "bulgu": false
+  },
+  {
+   "id": "d61-87-0",
+   "gorev": 61,
+   "cumle": "At 33 °C, the formulation reduced thymol volatilization compared with free thymol.",
+   "bulgu": false
+  },
+  {
+   "id": "d61-0-1",
+   "gorev": 61,
+   "cumle": "The mite infestation rate in brood bee samples (5.58±0.77) was significantly higher than in the adult bees (1.93±0.17) (t = -4.9927, df = 233.67, p &lt; 0.001), indicating varroa mite likely prefers to invade caped brood larvae (pupae).",
+   "bulgu": false
+  },
+  {
+   "id": "d61-4-0",
+   "gorev": 61,
+   "cumle": "The glycerin-oxalic acid strips made of cellulose and cotton (2.3 mm) showed the highest efficacy, reducing the mite infestation by 17.79% compared to the control.",
+   "bulgu": true
+  },
+  {
+   "id": "d61-83-0",
+   "gorev": 61,
+   "cumle": "In attempts to control this mite, Spanish legislation (RD 608/2006) currently mandates one annual treatment in autumn, although this strategy often fails to prevent the parasite from compromising colony health.",
+   "bulgu": false
+  },
+  {
+   "id": "d61-83-1",
+   "gorev": 61,
+   "cumle": "Spring OA treatment produced a 96.7% reduction in the Varroa population relative to the 173.2% increase in the conventional group, decreasing the mite load to 10.3 mites/colony.",
+   "bulgu": true
+  },
+  {
+   "id": "d61-21-0",
+   "gorev": 61,
+   "cumle": "En diciembre, la TIVA en el grupo control se mantuvo igual a noviembre (5,1%), pero se incrementó en el grupo tratado con azúcar impalpable a 7,5%.",
+   "bulgu": true
+  },
+  {
+   "id": "d61-5-1",
+   "gorev": 61,
+   "cumle": "Although there were no initial differences in <i>Varroa destructor</i> infestation between the groups, ten weeks later, a significantly higher infestation was detected in the C group compared to both the QC1 group (<i>p</i> < 0.01) and the QC2 group (<i>p</i> = 0.003).",
+   "bulgu": true
+  },
+  {
+   "id": "d61-10-0",
+   "gorev": 61,
+   "cumle": "The birth rate of fluvalinate anti-mite strip treatment compared to the control treatment led to a 9.7% decrease in the birth rate.",
+   "bulgu": true
+  },
+  {
+   "id": "d61-0-0",
+   "gorev": 61,
+   "cumle": "The mite infestation rate in Amhara region (10.13±1.73) was significantly higher than both in Oromia (3.23±0.42) and in SNNPR (0.67±0.24) with varying ecological distribution among the three study regions.",
+   "bulgu": false
+  },
+  {
+   "id": "d61-83-2",
+   "gorev": 61,
+   "cumle": "Moreover, these colonies entered autumn with a 25-fold lower mite load, optimizing the final reduction in the mite population (98.7%) and achieving a minimal residual load (1.4 vs.",
+   "bulgu": true
+  },
+  {
+   "id": "d61-9-1",
+   "gorev": 61,
+   "cumle": "These findings suggest that six or eight oxalic acid (2 g/hive) vaporisations can effectively control varroa mite infestations in honey bees under field conditions, however beekeepers should be aware of potential impacts on worker bee mortality.",
+   "bulgu": false
+  },
+  {
+   "id": "d61-6-1",
+   "gorev": 61,
+   "cumle": "Likewise, the mean varroa mite infestation rate in modern bee hives (5.00±0.87) was higher than in traditional bee hives (2.60±5.96).",
+   "bulgu": false
+  },
+  {
+   "id": "d61-15-0",
+   "gorev": 61,
+   "cumle": "In the field tests, the product at 0.2% concentration reduced Varroa destructor infestation in Africanized honeybees and, therefore, may be used as a tool to control this pest.",
+   "bulgu": false
+  },
+  {
+   "id": "d61-6-0",
+   "gorev": 61,
+   "cumle": "The mite infestation rate (%) in brood bee samples (5.58±0.77) was significantly higher than in the adult bees (1.93±0.17) (t = -4.9927, df = 233.67, p &lt; 0.001), signifying varroa likely prefers to invade caped brood larvae (pupae) than adult bees.",
+   "bulgu": false
+  },
+  {
+   "id": "d61-19-0",
+   "gorev": 61,
+   "cumle": "Al evaluar la efectividad entre tratamientos, el ácido oxálico fue eficiente para controlar varroa tanto en estado de dispersión como en celda operculada (p<0.05), el timol fue el mejor para controlar varroa en dispersión (p<0.05) y su eficiencia para controlar varroa en celda operculada fue inferior al ácido oxálico pero superior al de la vaselina.",
+   "bulgu": true
+  },
+  {
+   "id": "d61-14-0",
+   "gorev": 61,
+   "cumle": "In comparison with untreated control colonies, mite mortality, which was evaluated throughout the pre-and post-treatment periods, increased significantly (p < 0.001) in both Apiguard and OA treated colonies.",
+   "bulgu": true
+  },
+  {
+   "id": "d61-20-0",
+   "gorev": 61,
+   "cumle": "Se determinó una mejor eficacia (95,1%) en el control de varroasis con el Ácido fórmico, sin afectar la población de abejas, tanto por el modo de acción selectivo del producto en la fase reproductiva y forética de las varroas, como por su largo periodo de acción, además de su bajo costo (8,2 dólares/colmena), por lo que se recomienda utilizar este producto para el control de Varroa destructor en Apis mellifera.",
+   "bulgu": true
+  },
+  {
+   "id": "d62-1-2",
+   "gorev": 62,
+   "cumle": "Use of ADCT + TS reduced the estimated incidence of at least 1 case of subclinical mastitis on all 8 farms, compared with use of ADCT alone.",
+   "bulgu": false
+  },
+  {
+   "id": "d62-4-1",
+   "gorev": 62,
+   "cumle": "Median somatic cell counts in milk at 31 d post partum were higher (P<0.05) in OP than CP cows (43000 and 28000 cells/ml, respectively), but were similar at 102 d post partum in OP and CP cows (45000 and 38000 cells/ml, respectively).",
+   "bulgu": true
+  },
+  {
+   "id": "d62-40-0",
+   "gorev": 62,
+   "cumle": "Çalışma sonuçlarına göre işletmelerden toplanan tank sütü somatik hücre sayılarının % 95’inin AB otoriteleri tarafından önerilen değerden düşük olduğu tesbit edilmiştir.",
+   "bulgu": false
+  },
+  {
+   "id": "d62-13-0",
+   "gorev": 62,
+   "cumle": "The statistical analysis showed a significant interaction between selective DCT and milk yield at last test-day in 2020; cows with a milk yield of 15 kg and administered ITS had a 0.1 higher (untransformed SCC of 19,000 cells/mL higher) first test-day logSCC compared with cows administered AB+ITS.",
+   "bulgu": true
+  },
+  {
+   "id": "d62-1-1",
+   "gorev": 62,
+   "cumle": "The odds of at least 1 case of subclinical mastitis (ISCC ≥250,000 cells/mL) were 1.9 times higher (95% CI: 1.4 to 2.6) with ADCT alone in the first 60 d of lactation compared with ADCT + TS.",
+   "bulgu": true
+  },
+  {
+   "id": "d62-8-0",
+   "gorev": 62,
+   "cumle": "Results: The level of IgA and CD8+in the non lactating mastitis group was higher than that in the healthy group (P < 0.05).",
+   "bulgu": false
+  },
+  {
+   "id": "d62-8-1",
+   "gorev": 62,
+   "cumle": "Using independent sample nonparametric rank sum test, the aver-age CD3+ rank of non lactating mastitis group was higher than that of the healthy population group, with a statistically significant difference (P < 0.05).",
+   "bulgu": false
+  },
+  {
+   "id": "d62-6-0",
+   "gorev": 62,
+   "cumle": "Healthy cows had significantly higher daily milk yields (25.73±1.0 L) than those with subclinical mastitis (20.95±1.21 L; p<0.01).",
+   "bulgu": false
+  },
+  {
+   "id": "d62-17-0",
+   "gorev": 62,
+   "cumle": "As hygienic quality protective factors generating a low CFU count in bulk tank floor tidiness, udder and teat washing, hand washing frequency, duration of teat sealing, wiping of sealing dip, presence of filter in the milk container, the use of disposable filters, milking the buffalo cows positive for mastitis towards the end of the milking process and cooling the milk at 4°C in less than 2 hours after milking was identified.",
+   "bulgu": false
+  },
+  {
+   "id": "d62-10-0",
+   "gorev": 62,
+   "cumle": "探究不同地区奶源病原菌群落多样性特征是搞清发病诱因和有效防控奶牛乳房炎的前提条件。利用Excel统计分析传统培养和常规鉴定获得的病原菌群落种群/类群数及其多样性。结果显示：北京、沈阳、石河子、渭南、徐州、上海病原菌群落种群/类群数S值为9、4、12、5、7、14。总计21个种群/类群中，3个为六地区共享、10个为二至五个地区共享、8个为某个地区独有。8个独有群中北京、石河子、徐州、上海分别占1、3、1、3个。不同地区病原菌群落多样性指数差异大，与种群/类群数S值有关。Shannon-Wiener丰富度指数(0.29~0.75)和Simpson优势度指数(0.65~0.91)随着S值变化分别有相反和相同的变化趋势，Pielou均匀度指数(1.10~1.50)随S值变化无明显规律。不同地区奶牛乳房炎病原菌群落多样性影响因素可能是多重的。建议统一研究尺度，搞清驱动奶牛乳房炎病原菌群落多样性的关键因素(气候与季节、畜群与个体、圈舍条件与卫生措施)。 It is a prerequisite for clarifying etiological factors and preventing and controlling bovine mastitis effectively to explore diversity of pathogenic microbiomes in mastitis",
+   "bulgu": false
+  },
+  {
+   "id": "d63-0-2",
+   "gorev": 63,
+   "cumle": "The hermetic PICS, ZeroFly® and Actellic Gold dust-treated PP bags maintained grain germination at 60%, which was lower than the initial 90%, while in untreated control, it reduced to 4.7%.",
+   "bulgu": false
+  },
+  {
+   "id": "d63-1-1",
+   "gorev": 63,
+   "cumle": "For farmers' personal consumption, when the quality is less critical, the use of hermetic bags is only more economical compared with other methods of storage for produce kept over 100 days.",
+   "bulgu": false
+  },
+  {
+   "id": "d63-5-0",
+   "gorev": 63,
+   "cumle": "Levels of aflatoxin in maize stored in the polypropylene bags were significantly higher (13.9 ppb–20 ppb) than in maize stored in the hermetic bags (0.90 ppb–2.6 ppb).",
+   "bulgu": true
+  },
+  {
+   "id": "d63-0-1",
+   "gorev": 63,
+   "cumle": "Throughout the 36-week storage trial, grain damage remained below 4% and weight loss below 3% in all the treatments except in the untreated PP bags in which it increased to 81.1 and 25.5%, respectively.",
+   "bulgu": false
+  },
+  {
+   "id": "d63-0-0",
+   "gorev": 63,
+   "cumle": "The six technologies used were: two ZeroFly® hermetic bag brands (laminated and non-laminated); Purdue Improved Crop Storage (PICS) bag; non-hermetic ZeroFly® bag; woven polypropylene (PP) bag containing maize grain treated with Actellic Gold® Dust (pirimiphos-methyl 1.6% + thiamethoxam 0.3%) and woven PP bag containing untreated grain.",
+   "bulgu": false
+  },
+  {
+   "id": "d63-58-1",
+   "gorev": 63,
+   "cumle": "Processing of rice in the IPRP chain and hermetic storage for 90 days reduced total aflatoxins by 9% compared to non-reduction in CPRP chain.",
+   "bulgu": false
+  },
+  {
+   "id": "d63-58-2",
+   "gorev": 63,
+   "cumle": "Conventionally processed and stored rice in jute bags after 90 days recorded at least twice higher percentage reductions of total fumonisin, nivalenol and tenuazonic acid compared to hermetically stored rice from the IPRP chain.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-17-0",
+   "gorev": 64,
+   "cumle": "Las aplicaciones individuales de hierro edáfico y foliar tuvieron efectos significativos (P < 0.0001), presentando la aplicación edáfica de 0.50 g de hierro los mayores incrementos de 17.38%, 20.69%, 10.93%, 5.82% y 2.84% del contenido de hierro, níquel, proteína, fibra cruda y capacidad antioxidante con respecto a la dosis sin hierro edáfico.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-25-0",
+   "gorev": 64,
+   "cumle": "Os resultados obtidos permitem concluir que a suplementação da solução nutritiva com 5 ou 10 mg L-1 de Zn possibilita o aumento no conteúdo de Zn nos tecidos de microverdes de beterraba, repolho roxo e manjericão desde o mínimo de 115% até o máximo de 586%, em relação ao conteúdo presente em microverdes produzidos com a mesma solução padrão com dose zero de Zn, sem haver redução do crescimento, produção e conteúdo de compostos fitoquímicos das plantas.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-9-1",
+   "gorev": 64,
+   "cumle": "Compared to the control, soil- and foliar-applied Zn significantly reduced phytate concentrations in the grains of all genotypes by 5.3% and 8.7% in 2021–2022, and by 8.7% and 10.5% in 2022–2023, respectively.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-17-1",
+   "gorev": 64,
+   "cumle": "La aplicación simultánea de hierro edáfico y foliar presentó diferencias estadísticas (P ≤ 0.05), presentando el mayor incremento de hierro (75.91%), níquel (30.61%), cenizas (114.69%), proteína (18.14%) y fibra cruda (15.34%) la aplicación de 100 mM foliar y 0.50 g edáfico con respecto a la combinación sin hierro.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-9-0",
+   "gorev": 64,
+   "cumle": "Soil-applied Zn could not produce significant increases in grain Zn concentration; however, increases of 45% and 47% were recorded with foliar-applied Zn compared to the unfertilized control in 2021–2022 and 2022–2023, respectively.",
+   "bulgu": true
+  },
+  {
+   "id": "d64-5-0",
+   "gorev": 64,
+   "cumle": "The application of ZnO<sub>NF</sub> significantly improved wheat plant growth as evidenced by increased plant height (14.5%), spikelets per spike (13.7%), and Zn use efficacy (611%) regardless of application methods as compared to control.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-5-2",
+   "gorev": 64,
+   "cumle": "These results elucidated that Zn nutrition with ZnONF was either at par with or higher than the conventional ZnSO<sub>4</sub> fertilizer application despite significantly reduced ZnO<sub>NF</sub> quantity, irrespective of the application method used.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-22-0",
+   "gorev": 64,
+   "cumle": "Results showed that the application of Zn fertilizer in soil increased grain yield of wheat significantly over control at 23 locations during both the years.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-104-0",
+   "gorev": 64,
+   "cumle": "Relative to nitrogen, phosphorus and potassium fertilizers, co-application of Zn and Fe increased grain Zn, Fe and protein concentrations by 27%, 41% and 25%, respectively.",
+   "bulgu": true
+  },
+  {
+   "id": "d64-16-0",
+   "gorev": 64,
+   "cumle": "during the stem elongation and milk-ripening stages increased grain yield by 13–15% compared to untreated control.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-103-1",
+   "gorev": 64,
+   "cumle": "Field evaluation showed that PGPR inoculation boosted yield by 15-18% and increased grain Zn/Fe by 15-20% in Akbar-19 and 25-28% in Khaista-17, consistently outperforming fertilizer-only controls across both seasons.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-3-2",
+   "gorev": 64,
+   "cumle": "A combination of plant growth-promoting rhizobacteria (PGPR) and NPs (seed priming) significantly improved shoot (up to 9%) and root length (up to 35%), wheat dry biomass (up to 96%), 100-grain weight (up to 28%), iron content (14%), and zinc content (4%) versus the recommended dose of fertilizer (RDF) control under a pot experiment.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-7-2",
+   "gorev": 64,
+   "cumle": "The effectiveness of foliar applied Zn-amino acid and ZnSO(4) were higher than Zn-EDTA and Zn-Citrate on improvement of Zn concentration, and reduction of phytic acid, as a results higher accumulation of bioavailable Zn in polished rice.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-96-0",
+   "gorev": 64,
+   "cumle": "In contrast, maximum economic efficiency was achieved at lower application rates (16.94 kg ha ⁻ ¹ Zn and 10.09 kg ha ⁻ ¹ Fe), reducing Fe input by 47.4% while maintaining more than 97% of the maximum predicted grain yield and increasing net profit.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-99-0",
+   "gorev": 64,
+   "cumle": "Data sources We performed a comprehensive literature search using 5 electronic databases: SCOPUS, Medline, CINAHL, Embase, and Web of Science, focusing on randomized controlled trials reporting the efficacy of zinc-biofortified staple crops in improving zinc status.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-33-0",
+   "gorev": 64,
+   "cumle": "Os tratamentos foram obtidos por combinações de formas de aplicação de Zn: (i) sem aplicação de Zn (controle); (ii) aplicação de Zn no solo (Zn-S); (iii) aplicação de Zn na folha (Zn-F) e (iv) aplicação de Zn no solo e na folha (Zn-S+F) e dois genótipos de trigo: CD 150 e BRS Guamirim.A aplicação de Zn aumentou a concentração do nutriente nos grãos, sendo as aplicações Zn-F e Zn-S+F mais eficiente neste aumento.O cultivar BRS Guamirim apresentou maior concentrações de Zn e Fe nos grãos, enquanto CD 150 obteve maior rendimento.A concentração de Zn nos grãos apresentou relação positiva com conce",
+   "bulgu": false
+  },
+  {
+   "id": "d64-15-0",
+   "gorev": 64,
+   "cumle": "Zinc spraying was more effective than soil fertilizer N application, the spray of Zn (with or without sucrose) increased grain Zn concentrations by 11.1–15.6 mg·kg−1 (27.1–38.1%), and increased grain Zn bioavailability, estimated using total daily absorbed Zn (TAZ) and molar ratios of PA/Zn) and PA × Ca/Zn, by 0.4–0.6 mg d−1 (28.6–42.9%), 23.1–27.4% and 24.0–28.0%, respectively.",
+   "bulgu": true
+  },
+  {
+   "id": "d64-32-0",
+   "gorev": 64,
+   "cumle": "Con las dosis de 7, 14 y 28 mM L-1 de Zn-EDTA se incrementó el rendimiento de grano por planta con respecto al testigo en un 53.29, 41.58 y 38.42%, respectivamente, mientras que con las mismas dosis de ZnSO4 el incremento fue de 27.80, 32.09 y 16.83%, respectivamente.",
+   "bulgu": false
+  },
+  {
+   "id": "d64-0-1",
+   "gorev": 64,
+   "cumle": "When compared with controls and based on the average of the two years’ results, spraying with the foliar Zn fertilizer remarkably decreased grain Cd concentrations (44.5%), Cd translocation from stem to grain (TFStem/Grain) (4.92%), the HRI values of Cd (45.5%), PA/Ca (27.8%), PA/Fe (21.4%) and PA/Mn (5.81%) under the T2 treatment (1000-fold dilution).",
+   "bulgu": false
+  },
+  {
+   "id": "d64-107-1",
+   "gorev": 64,
+   "cumle": "The treatment combining poultry litter (PL) with BMs yielded 21 t ha -1  of tubers-a 2.6-fold increase compared to the unfertilized control-and doubled Zn concentration to 20 mg kg -1  DM.",
+   "bulgu": false
+  },
+  {
+   "id": "d65-5-1",
+   "gorev": 65,
+   "cumle": "The number of moth catches was reduced in the plot treated with PB-Ropes @ 200 ropes /acre(3.40±0.34b) following 150 ropes treated plot (4.64 ± 0.37b) as compared to control block(40.47 ± 1.67a) .The results were further confirmed by % infestation in leftover bolls of the plot treated with PB-Ropes @ 200 ropes / acre (14.00 ± 0.57 b) following plot treated with PBRopes @ 150 ropes / acre (20.33 ± 0.88 b) as compared to control plot (63.00 ± 2.08 a).",
+   "bulgu": true
+  },
+  {
+   "id": "d65-1-1",
+   "gorev": 65,
+   "cumle": "Minimum mean percent green boll damage was observed in block-A i.e., 4.16 and 3.98% as compared with control block-B (12.47 and 13.42%), with percent reduction 66.64 and 70.34% during both years of study.",
+   "bulgu": true
+  },
+  {
+   "id": "d65-2-1",
+   "gorev": 65,
+   "cumle": "The average reduction in green boll damage, open boll damage end loculu damage due to bollworm and population of PBW larvae was 72.6 and 70.1, 68.9 ann 66.2, 76.2 and 75.4 and 52.3 and 56.7% over the control during 2005–06 and 2006–07, respectively.",
+   "bulgu": true
+  },
+  {
+   "id": "d65-0-2",
+   "gorev": 65,
+   "cumle": "The results reflected 1.56% damage in control field and 0.30% damage in treated field with a difference of 1.26 (80% reduction in damage in treated plots).",
+   "bulgu": true
+  },
+  {
+   "id": "d65-9-0",
+   "gorev": 65,
+   "cumle": "In 3 ha treated with the unbalanced blend in dispensers placed at the base of potato plants at a density of 1,227 dispensers/ha (equivalent to 86 g of pheromone/ha), male attraction was significantly reduced to monitoring traps by 94%, by 89% to traps with females, and mating of confined pairs was reduced by 67%, in comparison with a control area (1 ha untreated).",
+   "bulgu": false
+  },
+  {
+   "id": "d65-5-0",
+   "gorev": 65,
+   "cumle": "The significant decrease of % damage in green bolls was observed in the plot treated with PB-Ropes @ 200 ropes/ acre (4.73±0.57b) following 150 ropes treated plot (4.73±0.57 b) as compared to control block (31.04±2.42a).",
+   "bulgu": true
+  },
+  {
+   "id": "d65-3-0",
+   "gorev": 65,
+   "cumle": "The SPLAT technology module was found effective in confusing male population, recorded significantly least male moth catches (mean 4.49 male moth/trap/SMW) and reduced damage to flowers (5.46%), green bolls (4.83%), locules in green bolls (2.79%), open bolls (7.15%) and locules (3.66%) with less PBW larvae (1.11/20 green bolls), which resulted in to highest seed cotton yield of 22.58 q/ha as against 14.17 q/ha in control showing 59.35% yield increase over control.",
+   "bulgu": true
+  },
+  {
+   "id": "d65-10-0",
+   "gorev": 65,
+   "cumle": "Damage percentage was significantly reduced in treated fields as compared to control fields; Significant difference was observed in average seed cotton yield/ha.This study recommends the use of single application of pheromone dispenser at 50 days after crop sowing.",
+   "bulgu": false
+  },
+  {
+   "id": "d66-16-0",
+   "gorev": 66,
+   "cumle": "The reduction of fecal grain contamination (RCOF) was determined based on the specific formula, indicating a percentage greater than or equal to 95%.",
+   "bulgu": false
+  },
+  {
+   "id": "d66-94-1",
+   "gorev": 66,
+   "cumle": "Molecular techniques were associated with significantly higher odds of detecting resistance than the faecal egg count reduction test (OR = 4.04,  p   p   p   p  < 0.0001).",
+   "bulgu": false
+  },
+  {
+   "id": "d66-8-1",
+   "gorev": 66,
+   "cumle": "The present study reports lower than expected efficacy for ivermectin and moxidectin (based on the reduction in egg excretion after treatment) on European cattle farms, with confirmed anthelmintic resistance on 12.5% of the farms.",
+   "bulgu": false
+  },
+  {
+   "id": "d66-0-2",
+   "gorev": 66,
+   "cumle": "The TST scheme derived from the present results on the control of GIN infections should include anthelmintic treatment of ewes with BCS lower than ≈ 3 approximately five weeks before mating and lambing.",
+   "bulgu": false
+  },
+  {
+   "id": "d66-94-0",
+   "gorev": 66,
+   "cumle": "Benzimidazoles and macrocyclic lactones exhibited the highest prevalence of reported resistance (69.7% and 68.6%, respectively), whereas resistance to imidazothiazoles was significantly lower than that of benzimidazoles (OR = 0.66,  p   Haemonchus  spp.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-116-1",
+   "gorev": 67,
+   "cumle": "All treatments significantly improved crop yields over the control, with the 50:50 mixture achieving maximum yield for tomato (10.2 kg m -2 ) and lettuce (4.5 kg m -2 ), while P w -rich treatments were best for carrot yield.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-6-2",
+   "gorev": 67,
+   "cumle": "In addition, the ratios of nitrogen distributed toward fruits in N fertigation treatments were $3.7{\\sim}21.7%$ higher than that of control.",
+   "bulgu": true
+  },
+  {
+   "id": "d67-2-2",
+   "gorev": 67,
+   "cumle": "Compared with CF, T3 increased average contents of vitamin C and soluble solids in the fruits by 21.59% and 11.29%, respectively, while reducing fruit nitrate content by 9.13%. 【Conclusion】Considering yield, quality, and water and fertilizer use efficiency, drip-fertigating 2 016 m3/hm2 of water, 243 kg/hm2 of nitrogen, 135 kg/hm2 of P2O5 and 375 kg/hm2 of K2O is optimal for greenhouse tomato production in the study region and regions with similar conditions.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-20-0",
+   "gorev": 67,
+   "cumle": "O ácido fosfórico provocou aumento da acidez e elevados teores de fósforo no bulbo, principalmente até 30 cm de distância lateral e até 40 cm de profundidade, em relação ao ponto de gotejamento.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-32-0",
+   "gorev": 67,
+   "cumle": "The results revealed that drip irrigation @ 0.8 PEF on alternate day (lateral spacing 60 cm, dripperspacing 45 cm, dripper discharge 2 LPH, operating time 1 hour and 5 minutes with pressure 1.2 kg/cm2) and watersoluble fertilizer @ 75% of RDF (18.75-37.50 kg NP/ha) in five equal splits through fertigation at an interval of 8 days starting from 20 DAS and plant population @ 5.00 lakh/ha (spacing 20 cm x 10 cm) recorded significantly the higher pod yield, haulm yield and net returns, beside 23.45 per cent water and 25 per cent fertilizer saving as compared to conventional practices.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-18-1",
+   "gorev": 67,
+   "cumle": "A fertirrigação não alterou a qualidade tecnológica da cana-de-açúcar nos dois ciclos estudados e proporcionou incrementos na produção de colmos em relação à testemunha, de 43,5% e 67,2%, para o segundo e terceiro cortes, respectivamente.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-15-1",
+   "gorev": 67,
+   "cumle": "Ces conditions hydriques ont assuré une augmentation de la production pour le système d’irrigation goutte à goutte enterré en générale et en particulier pour celui dont la profondeur est de 0,35 m où le rendement a augmenté de 22,8% par rapport au mode de surface pour atteindre 134,72 q.ha-1.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-4-1",
+   "gorev": 67,
+   "cumle": "The amount of 15N accumulated in the 0-40 cm layer increased with the decreasing irrigation water and nitrogen supply, with an increase of 82.9–141.1% in APRD compared with that in CW1N1.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-36-0",
+   "gorev": 67,
+   "cumle": "Los principales resultados fueron: a) diferencias entre Wv medias dentro del lomo estadísticamente significativas respecto del eje vertical, pero no del eje horizontal; b) el drenaje favoreció el almacenaje y la uniformidad de distribución de la Wv; c) ambos goteos subterráneos produjeron volúmenes drenados, no así el goteo superficial; d) T2CD obtuvo los mayores rendimientos en peso y número de tomates, e) el drenaje prácticamente no varió el pH, disminuyó un 35.8% la CEex y un 17% la RAS, f) la respuesta productiva se asoció más con el riego que con la salinidad",
+   "bulgu": false
+  },
+  {
+   "id": "d67-23-0",
+   "gorev": 67,
+   "cumle": "The result demonstrates that dynamics of soil NO3--N and its response to drip fertigation and levels of N moved toward the fore soil moist, and the average soil NO3--N content with W3 treatment was 1.23 times higher than that of the W1 treatment in 0–60 cm at 43 days after transplanting.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-28-0",
+   "gorev": 67,
+   "cumle": "According to the analysis of nutrient change and yield, the water holding capacity of Jujube in mixed field (60% at germination stage, 60%~75% at flowering and setting stage, and 55% at maturity stage) was used as the control index of the lower limit of drip water.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-6-1",
+   "gorev": 67,
+   "cumle": "The ratio of fruits to the dry weight of whole plant was decreased with increasing N fertigation rates, but this ratio was $2.6{\\sim}5.3%$ higher in N fertigation treatments than in the control.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-111-0",
+   "gorev": 67,
+   "cumle": "Agronomic efficiency and partial factor productivity under optimized nitrogen treatments were 59.08%-231.95% higher than under conventional farmer practice.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-5-1",
+   "gorev": 67,
+   "cumle": "Compared with conventional flooding irrigation fertilization,fertilizer N and water inputs were reduced by 78% and 46%under drip fertigation system,while nitrogen partial productivity and irrigation water use efficiency were increased 5-fold and 2-fold,respectively.",
+   "bulgu": true
+  },
+  {
+   "id": "d67-14-0",
+   "gorev": 67,
+   "cumle": "A fertirrigação proporcionou aumento de produtividade comercial de frutos em relação à adubação convencional, quando foi aplicada a lâmina correspondente a 66% da ETo e proporcionou aumento na altura das plantas com a lâmina de 100% da ETo.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-4-0",
+   "gorev": 67,
+   "cumle": "The N absorption in AW2N2 decreased by 16.1%, while the tomato yield decreased by only 8.8% compared with CW1N1.",
+   "bulgu": true
+  },
+  {
+   "id": "d67-109-0",
+   "gorev": 67,
+   "cumle": "Reactive nitrogen (Nr) losses from fertilized agricultural soils remain one of the dominant drivers of groundwater nitrate contamination and nitrous oxide (N 2 O) emissions, yet mitigation strategies are largely designed around input optimization rather than control of in-soil nitrogen transformations.",
+   "bulgu": false
+  },
+  {
+   "id": "d67-1-0",
+   "gorev": 67,
+   "cumle": "Compared to conventional fertilization with flood irrigation, drip irrigation with reduced N application decreased average seasonal drainage, N leaching (nitrate and DON) and N2O emissions by 79.3 %, 84.6 % and 82.6 %, respectively.",
+   "bulgu": true
+  },
+  {
+   "id": "d67-2-1",
+   "gorev": 67,
+   "cumle": "In each treatment, we measured growth, yield, quality, and water and fertilizer use efficiency of tomatoes. 【Result】Compared with CF, T1 increased economic yield and dry matter weight of tomatoes by 25.65% and 16.98%, respectively, while reducing fruit nitrate content by 7.94% and increasing lycopene content by 63.76%; it also increased irrigation water use efficiency (IWUE) and partial factor productivity (PFP) of fertilizer by 14.05% and 14.01%, respectively.",
+   "bulgu": true
+  },
+  {
+   "id": "d68-7-0",
+   "gorev": 68,
+   "cumle": "A partial balance of N, which considered the supply of N by the leguminous biomass and the extraction of N by the corn harvest, indicated that the dry biomass production was significantly (p≤0.05) higher in rice bean and velvet bean (1290 and 1139 kg.ha-1) than in the common bean (470 kg.ha-1), with total contents of 35.4; 25.7 and 8.9 kg.ha-1 N, respectively.",
+   "bulgu": true
+  },
+  {
+   "id": "d68-22-0",
+   "gorev": 68,
+   "cumle": "Na ausência de adubação nitrogenada mineral, os incrementos de rendimento de grãos proporcionados por ervilhaca-comum, chícharo, tremoço-azul e ervilha-forrageira, em relação ao pousio invernal, foram de 1.277, 1.146, 919 e 575 kg ha-1 respectivamente.",
+   "bulgu": true
+  },
+  {
+   "id": "d68-18-0",
+   "gorev": 68,
+   "cumle": "Em relação à adubação nitrogenada, a massa de 100 grãos e a produtividade de grãos aumentaram linearmente com as doses de N em cobertura.",
+   "bulgu": false
+  },
+  {
+   "id": "d68-92-0",
+   "gorev": 68,
+   "cumle": "The results demonstrated that the improved field pea technology was provided a 71.1% yield advantage compared to the existing local practices.",
+   "bulgu": false
+  },
+  {
+   "id": "d68-0-2",
+   "gorev": 68,
+   "cumle": "Leguminous plants and forage turnip , presented productivity higher than 6.7 Mg ha-1 in the absence of mineral N, similar to the intercropping.",
+   "bulgu": false
+  },
+  {
+   "id": "d68-8-0",
+   "gorev": 68,
+   "cumle": "Cover crops increased organic corn grain yield by 28% compared to a weedy control.",
+   "bulgu": true
+  },
+  {
+   "id": "d68-10-1",
+   "gorev": 68,
+   "cumle": "Winter wheat yields were 10–15% lower in the RC fs than in other summer-seeded cover crop treatments.",
+   "bulgu": true
+  },
+  {
+   "id": "d68-10-0",
+   "gorev": 68,
+   "cumle": "Organic winter wheat yields were nitrogen-limited, averaging 27% lower than CK-C.",
+   "bulgu": true
+  },
+  {
+   "id": "d68-23-0",
+   "gorev": 68,
+   "cumle": "Yield of potato following the cultivation of all legumes was on average significantly higher (13 – 16 %) than the previous crop spring wheat.",
+   "bulgu": true
+  },
+  {
+   "id": "d68-12-0",
+   "gorev": 68,
+   "cumle": "Legumes produced significantly higher biomass and nitrogen (N) accumulation than non-legumes, with more than 96% of their N derived from the atmosphere, indicating strong N limitation in the system.",
+   "bulgu": true
+  }
+ ]
+}

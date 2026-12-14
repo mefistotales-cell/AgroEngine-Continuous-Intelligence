@@ -1,0 +1,292 @@
+{
+ "orneklem": {
+  "gorev": "61–68 (8 yeni konu)",
+  "aday": 760,
+  "etiketli_cumle": 99,
+  "olumlu": 35,
+  "kume": "sayı + karşılaştırma + konu terimi içeren, etkisiz kalıbı olmayan cümlelerin tamamı (D08'in karar verdiği küme)"
+ },
+ "etiketleyen": "Claude (dil modeli), 14 Aralık 2026; kural kararları görülmeden. Uzman değerlendirmesi değildir. Sınır durumlar: yalnız p değeri olan karşılaştırma bulgu sayıldı (sınav etiketiyle tutarlı); başka ürün (pirinç, şeker kamışı, patates) ya da sorulmayan çıktı (çimlenme, fitat, C vitamini) bulgu sayılmadı.",
+ "sonuc": {
+  "K1 (D08 kapalı)": {
+   "dp": 35,
+   "yp": 64,
+   "yn": 0,
+   "dn": 0,
+   "kesinlik": 0.354,
+   "duyarlilik": 1.0,
+   "f1": 0.522,
+   "ilgili_yayinlarda_bulgu_cumlesi": 81
+  },
+  "K2 (D08 açık, bugünkü etkin)": {
+   "dp": 28,
+   "yp": 40,
+   "yn": 7,
+   "dn": 24,
+   "kesinlik": 0.412,
+   "duyarlilik": 0.8,
+   "f1": 0.544,
+   "ilgili_yayinlarda_bulgu_cumlesi": 61
+  },
+  "K2 + D12 adayı": {
+   "dp": 30,
+   "yp": 44,
+   "yn": 5,
+   "dn": 20,
+   "kesinlik": 0.405,
+   "duyarlilik": 0.857,
+   "f1": 0.55,
+   "ilgili_yayinlarda_bulgu_cumlesi": 64
+  }
+ },
+ "karari_degisen_cumleler": [
+  {
+   "id": "d61-0-2",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Likewise, the mean varroa mite infestation rate in modern bee hives (5.00±0.87) was higher than in traditional bee hives (2.60±5.96)."
+  },
+  {
+   "id": "d61-11-0",
+   "etiket": true,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "However, final infestation levels showed highly significant differences among treatments (<i>p</i> < 0.0001), with T1, T2, T3, and sublimated oxalic acid (T4) significantly reducing mite infestation compared with the control."
+  },
+  {
+   "id": "d61-12-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Based on the outbreaks of highly pathogenic avian influenza and foot-and-mouth disease in 2010, the Domestic Animal Infectious Diseases Control Law was revised for the purpose of strengthening the prevention against these infectious diseases on April 4, 2011."
+  },
+  {
+   "id": "d61-0-1",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "The mite infestation rate in brood bee samples (5.58±0.77) was significantly higher than in the adult bees (1.93±0.17) (t = -4.9927, df = 233.67, p &lt; 0.001), indicating varroa mite likely prefers to invade caped brood larvae (pupae)."
+  },
+  {
+   "id": "d61-83-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "In attempts to control this mite, Spanish legislation (RD 608/2006) currently mandates one annual treatment in autumn, although this strategy often fails to prevent the parasite from compromising colony health."
+  },
+  {
+   "id": "d61-5-1",
+   "etiket": true,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Although there were no initial differences in <i>Varroa destructor</i> infestation between the groups, ten weeks later, a significantly higher infestation was detected in the C group compared to both the QC1 group (<i>p</i> < 0.01) and the QC2 group (<i>p</i> = 0.003)."
+  },
+  {
+   "id": "d61-0-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "The mite infestation rate in Amhara region (10.13±1.73) was significantly higher than both in Oromia (3.23±0.42) and in SNNPR (0.67±0.24) with varying ecological distribution among the three study regions."
+  },
+  {
+   "id": "d61-9-1",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "These findings suggest that six or eight oxalic acid (2 g/hive) vaporisations can effectively control varroa mite infestations in honey bees under field conditions, however beekeepers should be aware of potential impacts on worker bee mortality."
+  },
+  {
+   "id": "d61-6-1",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Likewise, the mean varroa mite infestation rate in modern bee hives (5.00±0.87) was higher than in traditional bee hives (2.60±5.96)."
+  },
+  {
+   "id": "d61-6-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "The mite infestation rate (%) in brood bee samples (5.58±0.77) was significantly higher than in the adult bees (1.93±0.17) (t = -4.9927, df = 233.67, p &lt; 0.001), signifying varroa likely prefers to invade caped brood larvae (pupae) than adult bees."
+  },
+  {
+   "id": "d61-19-0",
+   "etiket": true,
+   "K1": true,
+   "K2": false,
+   "K2_D12": true,
+   "cumle": "Al evaluar la efectividad entre tratamientos, el ácido oxálico fue eficiente para controlar varroa tanto en estado de dispersión como en celda operculada (p<0.05), el timol fue el mejor para controlar varroa en dispersión (p<0.05) y su eficiencia para controlar varroa en celda operculada fue inferio"
+  },
+  {
+   "id": "d61-14-0",
+   "etiket": true,
+   "K1": true,
+   "K2": false,
+   "K2_D12": true,
+   "cumle": "In comparison with untreated control colonies, mite mortality, which was evaluated throughout the pre-and post-treatment periods, increased significantly (p < 0.001) in both Apiguard and OA treated colonies."
+  },
+  {
+   "id": "d62-40-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Çalışma sonuçlarına göre işletmelerden toplanan tank sütü somatik hücre sayılarının % 95’inin AB otoriteleri tarafından önerilen değerden düşük olduğu tesbit edilmiştir."
+  },
+  {
+   "id": "d62-8-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": true,
+   "cumle": "Results: The level of IgA and CD8+in the non lactating mastitis group was higher than that in the healthy group (P < 0.05)."
+  },
+  {
+   "id": "d62-8-1",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": true,
+   "cumle": "Using independent sample nonparametric rank sum test, the aver-age CD3+ rank of non lactating mastitis group was higher than that of the healthy population group, with a statistically significant difference (P < 0.05)."
+  },
+  {
+   "id": "d62-10-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "探究不同地区奶源病原菌群落多样性特征是搞清发病诱因和有效防控奶牛乳房炎的前提条件。利用Excel统计分析传统培养和常规鉴定获得的病原菌群落种群/类群数及其多样性。结果显示：北京、沈阳、石河子、渭南、徐州、上海病原菌群落种群/类群数S值为9、4、12、5、7、14。总计21个种群/类群中，3个为六地区共享、10个为二至五个地区共享、8个为某个地区独有。8个独有群中北京、石河子、徐州、上海分别占1、3、1、3个。不同地区病原菌群落多样性指数差异大，与种群/类群数S值有关。Shannon-Wiener丰富度指数(0.29~0.75)和Simpson优势度指数(0.65~0.91)随着S值变化分别有相"
+  },
+  {
+   "id": "d63-5-0",
+   "etiket": true,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Levels of aflatoxin in maize stored in the polypropylene bags were significantly higher (13.9 ppb–20 ppb) than in maize stored in the hermetic bags (0.90 ppb–2.6 ppb)."
+  },
+  {
+   "id": "d64-5-2",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "These results elucidated that Zn nutrition with ZnONF was either at par with or higher than the conventional ZnSO<sub>4</sub> fertilizer application despite significantly reduced ZnO<sub>NF</sub> quantity, irrespective of the application method used."
+  },
+  {
+   "id": "d64-22-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Results showed that the application of Zn fertilizer in soil increased grain yield of wheat significantly over control at 23 locations during both the years."
+  },
+  {
+   "id": "d64-7-2",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "The effectiveness of foliar applied Zn-amino acid and ZnSO(4) were higher than Zn-EDTA and Zn-Citrate on improvement of Zn concentration, and reduction of phytic acid, as a results higher accumulation of bioavailable Zn in polished rice."
+  },
+  {
+   "id": "d64-99-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Data sources We performed a comprehensive literature search using 5 electronic databases: SCOPUS, Medline, CINAHL, Embase, and Web of Science, focusing on randomized controlled trials reporting the efficacy of zinc-biofortified staple crops in improving zinc status."
+  },
+  {
+   "id": "d64-33-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Os tratamentos foram obtidos por combinações de formas de aplicação de Zn: (i) sem aplicação de Zn (controle); (ii) aplicação de Zn no solo (Zn-S); (iii) aplicação de Zn na folha (Zn-F) e (iv) aplicação de Zn no solo e na folha (Zn-S+F) e dois genótipos de trigo: CD 150 e BRS Guamirim.A aplicação de"
+  },
+  {
+   "id": "d64-107-1",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": true,
+   "cumle": "The treatment combining poultry litter (PL) with BMs yielded 21 t ha -1  of tubers-a 2.6-fold increase compared to the unfertilized control-and doubled Zn concentration to 20 mg kg -1  DM."
+  },
+  {
+   "id": "d65-5-1",
+   "etiket": true,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "The number of moth catches was reduced in the plot treated with PB-Ropes @ 200 ropes /acre(3.40±0.34b) following 150 ropes treated plot (4.64 ± 0.37b) as compared to control block(40.47 ± 1.67a) .The results were further confirmed by % infestation in leftover bolls of the plot treated with PB-Ropes "
+  },
+  {
+   "id": "d65-5-0",
+   "etiket": true,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "The significant decrease of % damage in green bolls was observed in the plot treated with PB-Ropes @ 200 ropes/ acre (4.73±0.57b) following 150 ropes treated plot (4.73±0.57 b) as compared to control block (31.04±2.42a)."
+  },
+  {
+   "id": "d66-94-1",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": true,
+   "cumle": "Molecular techniques were associated with significantly higher odds of detecting resistance than the faecal egg count reduction test (OR = 4.04,  p   p   p   p  < 0.0001)."
+  },
+  {
+   "id": "d66-0-2",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "The TST scheme derived from the present results on the control of GIN infections should include anthelmintic treatment of ewes with BCS lower than ≈ 3 approximately five weeks before mating and lambing."
+  },
+  {
+   "id": "d67-20-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "O ácido fosfórico provocou aumento da acidez e elevados teores de fósforo no bulbo, principalmente até 30 cm de distância lateral e até 40 cm de profundidade, em relação ao ponto de gotejamento."
+  },
+  {
+   "id": "d67-109-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Reactive nitrogen (Nr) losses from fertilized agricultural soils remain one of the dominant drivers of groundwater nitrate contamination and nitrous oxide (N 2 O) emissions, yet mitigation strategies are largely designed around input optimization rather than control of in-soil nitrogen transformatio"
+  },
+  {
+   "id": "d68-18-0",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Em relação à adubação nitrogenada, a massa de 100 grãos e a produtividade de grãos aumentaram linearmente com as doses de N em cobertura."
+  },
+  {
+   "id": "d68-0-2",
+   "etiket": false,
+   "K1": true,
+   "K2": false,
+   "K2_D12": false,
+   "cumle": "Leguminous plants and forage turnip , presented productivity higher than 6.7 Mg ha-1 in the absence of mineral N, similar to the intercropping."
+  }
+ ]
+}

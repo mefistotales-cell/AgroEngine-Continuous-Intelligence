@@ -12,6 +12,10 @@ DATA = ROOT / "datasets/agtech"
 UNKNOWN = "bilinmiyor"
 ORIGINS = {"bağımsız saha", "üretici beyanı", "model", "kurum kaydı"}
 ADVICE = "verilmez"
+# 1-35 ilk kapsam; 36-39 V7 talimatı §3 (hassas ekim, dijital ikiz, gıda işleme otomasyonu, karar destek yazılımı).
+AREA_COUNT = 39
+# V7 §5 ve §14: prototip, saha denemesi ve ticari kullanım ayrı tutulur; patent başvurusu ürün sayılmaz.
+PROTOTYPE_STATES = {"kavram", "laboratuvar prototipi", "saha prototipi", "ön seri", "ticari ürün", UNKNOWN}
 
 # Birincil alan ve ek alanlar. Ekonomik sayı içermez.
 PILOT_AREA = {
@@ -73,6 +77,8 @@ TEXT_FIELDS = (
     "quality_effect",
     "farm_scale",
     "uncertainties",
+    "field_trial",
+    "commercial_use",
 )
 MEASURES = (
     "capex",
@@ -82,6 +88,7 @@ MEASURES = (
     "input_saving",
     "yield_gain",
     "payback",
+    "labour_saving",
 )
 
 
@@ -92,8 +99,8 @@ def load_config():
     weights = data["weights"]
     if sum(weights.values()) != 100:
         raise ValueError("Puan ağırlıkları 100 olmalı")
-    if len(data["areas"]) != 35 or len(set(data["areas"])) != 35:
-        raise ValueError("35 teknoloji alanı gerekli")
+    if len(data["areas"]) != AREA_COUNT or len(set(data["areas"])) != AREA_COUNT:
+        raise ValueError(f"{AREA_COUNT} teknoloji alanı gerekli")
     return data
 
 
@@ -193,11 +200,16 @@ def technology_record(raw):
         raise ValueError("Teknoloji adı gerekli")
     area_id = raw.get("area_id")
     names = areas()
-    if type(area_id) is not int or not 1 <= area_id <= 35:
-        raise ValueError("Alan 1-35 olmalı")
+    if type(area_id) is not int or not 1 <= area_id <= AREA_COUNT:
+        raise ValueError(f"Alan 1-{AREA_COUNT} olmalı")
     trl = trl_value(raw.get("trl"), raw.get("trl_basis"), raw.get("trl_source"))
     study_type = raw.get("study_type")
     market = market_guard(trl, bool(raw.get("market_product")), study_type)
+    prototype = raw.get("prototype_status") or UNKNOWN
+    if prototype not in PROTOTYPE_STATES:
+        raise ValueError("prototype_status tanımsız")
+    if prototype == "ticari ürün" and not market:
+        raise ValueError("Ticari ürün yalnız pazar ürünü koşulu (TRL 8+, güçlü çalışma) sağlanınca yazılır")
     record = {
         "name": name,
         "area_id": area_id,
@@ -215,6 +227,9 @@ def technology_record(raw):
         "trl": trl,
         "trl_basis": raw.get("trl_basis") or "",
         "market_product": market,
+        "prototype_status": prototype,
+        "field_trial": _text(raw.get("field_trial")),
+        "commercial_use": _text(raw.get("commercial_use")),
         "climate_land": _text(raw.get("climate_land")),
         "turkey_fit": _text(raw.get("turkey_fit")),
         "evidence_level": _text(raw.get("evidence_level")),

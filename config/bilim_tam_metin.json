@@ -1,5 +1,17 @@
 {
-  "note": "Bilimsel tam metin kanıt katmanı (app/comparison/science_fulltext.py). Yalnız OpenAlex'te CC lisanslı (işlenebilir) yayınlar. Kanal sırası: (1) Europe PMC açık erişim alt kümesi, JATS XML (resmî bilimsel veri kanalı; robots.txt ve Crawl-Delay'e uyulur); (2) izinli alan adındaki yayıncı PDF'i (robots.txt izin veriyorsa; Docling). Ham PDF/XML depoya ve data dalına girmez. Hazineye yalnız yapı, kısa kaynak alıntısı (özgün dilde) ve sayfa/bölüm/tablo yeri yazılır. Çıkarım kural tabanlıdır; yapay zekâ çağrılmaz.",
+  "note": "Bilimsel tam metin kanıt katmanı (app/comparison/science_fulltext.py). İşlenebilir: OpenAlex'te açık erişimli ve robots.txt'nin izin verdiği yayınlar; CC lisanslılar önce işlenir; lisansı belirtilmemiş ya da CC dışı lisanslı açık erişimli yayınlar yalnız bilgi çıkarımı için işlenir (kayıtta 'lisans: belirtilmemiş; kullanım: yalnız bilgi' ya da 'lisans: <ad>; kullanım: yalnız bilgi'). Ücretli ya da giriş gerektiren yayın, robots yasağı ve PDF yerine giriş/engel sayfası işlenmez. Kullanım yalnız bilgi çıkarımıdır (bulgu, sayı, yöntem, künye): yayın, yeniden dağıtım ve ticari kullanım yok (editör kararı, 13 Aralık 2026); siteye giden taslakta yalnız bulgu, sayı ve kaynak bağlantısı, editör onayıyla. Kanal sırası: (1) Europe PMC açık erişim alt kümesi, JATS XML (resmî bilimsel veri kanalı; robots.txt ve Crawl-Delay'e uyulur); (2) izinli alan adındaki yayıncı PDF'i (robots.txt izin veriyorsa; Docling). Ham PDF/XML depoya ve data dalına girmez. Hazineye yalnız yapı, kısa kaynak alıntısı (özgün dilde) ve sayfa/bölüm/tablo yeri yazılır. Çıkarım kural tabanlıdır; yapay zekâ çağrılmaz.",
+  "lisans_kurali": {
+    "karar": "Editör kararı, 13 Aralık 2026: resmî kurumların açık erişimli yayınlarının tümü yalnız bilgi amacıyla kullanılır; yayında kaynak bağlantısı verilir; ticari kullanım yok",
+    "cc_lisansli": "isle",
+    "diger_acik_erisim": "yalniz_bilgi",
+    "oncelik": "cc_once",
+    "kayit_notu": "lisans: belirtilmemiş; kullanım: yalnız bilgi",
+    "islenmez": [
+      "kapalı erişim (ücretli ya da giriş gerektiren): yalnız künye ve OpenAlex özeti",
+      "robots.txt yasağı",
+      "PDF yerine giriş ya da engel sayfası"
+    ]
+  },
   "europe_pmc": {
     "base": "https://www.ebi.ac.uk/europepmc/webservices/rest",
     "delay_seconds": 10,

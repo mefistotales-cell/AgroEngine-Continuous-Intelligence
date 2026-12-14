@@ -268,6 +268,37 @@ def _plan(c, r):
                      "yeniden denenmez; yeni kaynak ya da yöntem gerekir."}
 
 
+def eksik_deneyimi(db, eksikler):
+    """Yürütücünün bu koşudaki eksikleri için ÖNCEKİ koşuların deneyimi (koşu yazılmadan önce okunur): eksik başına
+    kaçınılacak kaynaklar ve kaynak başına geçmiş. Görev kuyruktaysa eksik ailesi planı (`_plan`), değilse yalnız o
+    eksiğin (`arg-…`) deneyimi. Deneyimi olmayan eksik listede yer almaz."""
+    out = {}
+    with baglan(db) as c:
+        for e in eksikler:
+            gid = _arg_kimligi(e)
+            r = c.execute("SELECT * FROM gorevler WHERE gorev_id=?", (gid,)).fetchone()
+            if r:
+                p = _plan(c, r)
+            else:
+                kay = {}
+                for kaynak, sonuc, olay in c.execute("SELECT kaynak, sonuc, olay FROM deneyim WHERE gorev_id=?", (gid,)):
+                    d = kay.setdefault(kaynak, {"basarisiz_olay": set(), "basarili": 0, "hata": 0})
+                    if sonuc in BASARISIZ_SONUC:
+                        d["basarisiz_olay"].add(olay)
+                    elif sonuc == "basarili":
+                        d["basarili"] += 1
+                    else:
+                        d["hata"] += 1
+                p = {"kacinilacak": sorted(k for k, d in kay.items() if not k.startswith("(") and d["basarili"] == 0
+                                           and len(d["basarisiz_olay"]) >= KACIN_ESIK),
+                     "deneyim": {k: {"basarisiz": len(d["basarisiz_olay"]), "basarili": d["basarili"], "hata": d["hata"]}
+                                 for k, d in sorted(kay.items())}}
+            if p.get("deneyim"):
+                out[gid] = {"konu": e.get("konu"), "urun": e.get("urun"), "il": e.get("il"),
+                            "kacinilacak": p["kacinilacak"], "deneyim": p["deneyim"]}
+    return out
+
+
 def plan(db, gorev_id):
     """Görev için deneyime dayalı plan: kaçınılacak kaynaklar, kalan önerilen kaynaklar, kaynak başına geçmiş."""
     with baglan(db) as c:

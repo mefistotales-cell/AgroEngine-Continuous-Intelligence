@@ -1,0 +1,53 @@
+{
+ "id": "pilot20-kucukbas-mera",
+ "soru": "Türkiye'de koyun ve keçi yetiştiriciliğinde mera kullanımı, yem maliyeti ve sıcak stresi işletme ekonomisini nasıl etkiliyor; mera ıslahı ve rotasyonlu otlatma kârlılığı artırır mı?",
+ "urunler": [
+  "sheep",
+  "goat"
+ ],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "pasture",
+  "rangeland",
+  "grazing",
+  "mera"
+ ],
+ "alternatifler": [
+  {
+   "ad": "rotasyonlu otlatma",
+   "anahtar_kelimeler": [
+    "rotational grazing"
+   ]
+  },
+  {
+   "ad": "mera ıslahı",
+   "anahtar_kelimeler": [
+    "pasture improvement",
+    "rangeland improvement"
+   ]
+  }
+ ],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
+}

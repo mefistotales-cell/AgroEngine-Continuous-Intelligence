@@ -1,0 +1,718 @@
+{
+ "sinav": "AGROENGINE V7 100 görev",
+ "pencere_utc": "2026-12-14 ~06:00–08:00",
+ "durum_tanimlari": [
+  "tamamlandı",
+  "kısmi",
+  "başarısız",
+  "ölçülemedi"
+ ],
+ "gorevler": [
+  {
+   "no": 1,
+   "bolum": "A Hafıza",
+   "durum": "kısmi",
+   "sonuc": "60 araştırmanın hafızadan çağrılabilen kısmı: pilot-global-solutions-20 (20 görev, 917 önceki ilgili yayın, 39 tam metin) hafiza() ile çağrılıyor. pilot-science-20 (20 görev, 793 aday, 19 tam metin) main'de değil (#432 açık) ve kayıt biçimi farklı (karar/cumleler yok, cozumler var): hafiza() okuyamıyor. pilot-20 (20 görev) maliyet/ekonomi; yayın kaydı yok.",
+   "kanit": "analiz/hafiza_olc.py; ps ham biçimi"
+  },
+  {
+   "no": 2,
+   "bolum": "A Hafıza",
+   "durum": "tamamlandı",
+   "sonuc": "Öğrenme sınavı 50 incelendi (#437): A/B hedefleri karşılanmadı; kalite katmanı ve D04 gerçek kazanç; dersler tek betikte. Önerilerin 5'i uygulandı: #434 D04, #442 D01 motorlara, #441 D06, #443 hafıza, #444 D08 doğrulaması.",
+   "kanit": "reports/learning-benchmark-50/NIHAI_RAPOR.md"
+  },
+  {
+   "no": 3,
+   "bolum": "A Hafıza",
+   "durum": "tamamlandı",
+   "sonuc": "D01: global_cozumler20, cozum_kesfi, comparison.science (3 motor). D02, D08, D09, D11: yalnız global_cozumler20. D06: global_cozumler20 (#441). D04: app/multilingual_pilot (#434 main'de). D03 (kanıt düzeyi) ve D05 (PMC tam metin önceliği) global_cozumler20 kodunda yapısal olarak var, kayıttan okunmuyor. D07, D10 aday: uygulanmıyor (doğru).",
+   "kanit": "grep arastirma_dersleri app scripts; config/arastirma_dersleri.json"
+  },
+  {
+   "no": 4,
+   "bolum": "A Hafıza",
+   "durum": "tamamlandı",
+   "sonuc": "Önceki 39 okunmuş tam metnin 39'u ağ isteği olmadan yeniden kullanıldı (hafıza: yolu); ağ isteği 0.",
+   "kanit": "analiz/hafiza_olc.py"
+  },
+  {
+   "no": 5,
+   "bolum": "A Hafıza",
+   "durum": "kısmi",
+   "sonuc": "DOI tekrarı: görev içinde DOI ile tekilleştirme çalışıyor (3.736 ham → 1.486 tekil); görevler arası 3 ortak DOI (45/50, 52/57, 58/60) — farklı sorular için meşru. Yakalanamayan tekrar: aynı çalışmanın SSRN ön baskısı ve dergi sürümü farklı DOI ile iki ayrı yayın sayıldı (görev 53). ISSN-L/başlık benzerliği ile tekilleştirme bu hatta yok.",
+   "kanit": "topla1.json; ham/53"
+  },
+  {
+   "no": 6,
+   "bolum": "A Hafıza",
+   "durum": "tamamlandı",
+   "sonuc": "Önceki kanıtın yeniden kullanımı (1. çalıştırma, yeni konular): hafıza 14 görevde önceki raporlardan toplam 207 ilgili yayın ve bugünkü kurallarla 28 bulgu cümlesi buldu, ağ isteği olmadan (en çok görev 60: 57 yayın; 53: 42 yayın, 12 bulgu). Tam metin eşleşmesi 0 (önceki çalıştırmalarda bu DOI'ler okunmamıştı). Hafıza bulguları rapora 'önceki çalıştırma' kökeniyle eklenir; yeni bulgu sayımına katılmadı.",
+   "kanit": "ham/*.json hafiza alanı"
+  },
+  {
+   "no": 7,
+   "bolum": "A Hafıza",
+   "durum": "başarısız",
+   "sonuc": "Başarısız erişimler hafızada tutulmuyor: 2. turda 1. turda başarısız olan 23 DOI yeniden denendi (başarısız 26→28).",
+   "kanit": "analiz/karsilastirma.json ayni_basarisiz_tekrar=23"
+  },
+  {
+   "no": 8,
+   "bolum": "A Hafıza",
+   "durum": "başarısız",
+   "sonuc": "Motor kaynak ve dil seçiminde hafızayı kullanmıyor: her görevde 8 dil × 4 sağlayıcı sabit. Önceki verim bilgisi (ilgili sonuç: en 1706, pt 572, es 563, tr 450 ...) kayıtlı ama seçimde kullanılmıyor.",
+   "kanit": "global_cozumler20.DILLER/SAGLAYICI sabit; hafiza() yalnız yayın ve tam metin"
+  },
+  {
+   "no": 9,
+   "bolum": "A Hafıza",
+   "durum": "tamamlandı",
+   "sonuc": "Hafıza iki ayrı süreçte aynı içerik imzasını verdi (a38800eb1c7efa82): dosya tabanlı, yeniden başlatmada korunuyor.",
+   "kanit": "analiz/hafiza_olc.py iki kez"
+  },
+  {
+   "no": 10,
+   "bolum": "A Hafıza",
+   "durum": "kısmi",
+   "sonuc": "Hafızadan tam metin 28/36 (%77,8); ağdan indirme 29→8; toplam süre 4578,5→2642,4 s (−%42,3). Süre farkı karışık: 1. tur Docling ölçümüyle eşzamanlı ve farklı ağ koşullarında koştu; HTTP önbelleği yok, kazancın tamamı hafızaya atfedilemez.",
+   "kanit": "analiz/karsilastirma.json"
+  },
+  {
+   "no": 11,
+   "bolum": "B Dersler",
+   "durum": "tamamlandı",
+   "sonuc": "D01 (konu dışı dışlama terimleri): 3 motorda testli (test_ders_kaydi_D01_*, test_yalniz_etkin_dersler_ve_gorev_dislamasi geçti). Sınav çekiminde dışlanan örneklerinin 13'ü D01 terimiyle (patient, cancer, covid, pazarlama ...), 224'ü konu/çözüm terimi yokluğuyla dışlandı. Yanlış dışlama sayısı etiketli örneklemle ölçülmedi (görev 23'te).",
+   "kanit": "ham dislanan.ornek; pytest"
+  },
+  {
+   "no": 12,
+   "bolum": "B Dersler",
+   "durum": "tamamlandı",
+   "sonuc": "D02 (arka plan kalıbı): test_cumle_siniflari_arka_plan_bulgu_degildir geçti; çekimde 11 cümle 'arka plan' sınıfına ayrıldı, hiçbiri bulgu sayılmadı.",
+   "kanit": "ham cumleler; pytest"
+  },
+  {
+   "no": 13,
+   "bolum": "B Dersler",
+   "durum": "tamamlandı",
+   "sonuc": "D03 (kanıt = yalnız bulgu sınıfı cümle): test_durum_kanit_yoksa_kismi ve test_doi_tek_basina_kanit_degil geçti; 8 bulgusuz görev 'yetersiz kanıt' kaldı, künye/DOI kanıt sayılmadı.",
+   "kanit": "pytest; dogruluk1.json"
+  },
+  {
+   "no": 14,
+   "bolum": "B Dersler",
+   "durum": "kısmi",
+   "sonuc": "D04 (Europe PMC istemcisi, Accept ve 90 sn zaman aşımı): main'de (#434). Çekimde Europe PMC 20/20 denemede sonuç verdi, zaman aşımı yok. Ayrı A/B yapılmadı (önceki ölçüm #434).",
+   "kanit": "topla1.json"
+  },
+  {
+   "no": 15,
+   "bolum": "B Dersler",
+   "durum": "kısmi",
+   "sonuc": "D05 (tam metin önceliği: Europe PMC JATS → yayıncı PDF → ön baskı): kodda yapısal; çekimde 29 tam metin okundu, 21 yayıncı adresi 403 verdi. Kayıttan okunmuyor (kodda sabit), ayrı testi yok.",
+   "kanit": "topla1.json tam_metin_durum"
+  },
+  {
+   "no": 16,
+   "bolum": "B Dersler",
+   "durum": "tamamlandı",
+   "sonuc": "D06 (görev başına 300 sn): 3 testi geçti; 1. çalıştırmada 5 görevde (43, 46, 47, 48, 49) tam metin ve kurum-ülke adımlarını atladı, kayıtta yazılı. Bedeli: bu görevlerde tam metin ve ülke verisi eksik kaldı.",
+   "kanit": "topla1.json atlanan; pytest"
+  },
+  {
+   "no": 17,
+   "bolum": "B Dersler",
+   "durum": "tamamlandı",
+   "sonuc": "D08 doğru bulgu kaybı: 860 örneklemde 35 doğru bulgudan 7'si (%20) elendi; birim düzeltmesinden sonra 6 (%17,1). 709 örneklemde 12'den 2. Kalan kayıplar: yalnız p değeri, 'fold', 'g/unidad'.",
+   "kanit": "d08_sonuc_yeni_birim.json"
+  },
+  {
+   "no": 18,
+   "bolum": "B Dersler",
+   "durum": "tamamlandı",
+   "sonuc": "D07 (aday, uygulanmıyor: doğru), D09 (görev 20'ye özel dışlama: test_gorev_ozel_dislama_dersi_D09 geçti), D11 (sondaki boşluk tam sözcük: test_sondaki_bosluk_tam_sozcuk_D11 geçti). Sınav görevlerinde D09 kapsam dışı (görev 20'ye özgü).",
+   "kanit": "pytest"
+  },
+  {
+   "no": 19,
+   "bolum": "B Dersler",
+   "durum": "ölçülemedi",
+   "sonuc": "D10 (gönderme zamiri bağlamı) aday; uygulama kodu yok, yalıtılmış test bu sınavda yazılmadı. Etkinleştirilmedi.",
+   "kanit": "config/arastirma_dersleri.json"
+  },
+  {
+   "no": 20,
+   "bolum": "B Dersler",
+   "durum": "tamamlandı",
+   "sonuc": "D12 (kat/oran/P birim sayılır) F1 0,552 → 0,559 (+0,007), kesinlik −0,6 puan; p değeri klinik karşılaştırmaları (sağlıklı/hasta) bulgu yapıyor. Kanıt yetersiz: etkinleştirilmedi.",
+   "kanit": "d08_sonuc_yeni_birim.json"
+  },
+  {
+   "no": 21,
+   "bolum": "C Doğruluk",
+   "durum": "tamamlandı",
+   "sonuc": "709 adaylık sınav 50 örneklemi güncel kodla (D01 bağlama, D06, hafıza, birim düzeltmesi) yeniden ölçüldü: K0 konu dışı %43,0 / kesinlik %24,0; K1 %13,2 / %66,7 / duyarlılık %33,3; K2 %13,2 / %66,7 / %16,7. Birim düzeltmesi bu örneklemde fark yaratmadı (D08'in elediği 2 doğru bulgu 'g/unidad' ve 'P<0,05': kural kararı).",
+   "kanit": "analiz/s50/OLCUM.json"
+  },
+  {
+   "no": 22,
+   "bolum": "C Doğruluk",
+   "durum": "tamamlandı",
+   "sonuc": "860 adaylık bağımsız D08 örneklemi (99 cümle, 35 olumlu) ölçüldü. D08 kapalı: K %35,4, D %100, F1 0,522. D08 açık: K %41,2, D %80,0, F1 0,544. Birim düzeltmesinden sonra D08 açık: K %41,4, D %82,9, F1 0,552.",
+   "kanit": "reports/ders-dogrulama-d08 + analiz d08_sonuc_yeni_birim.json"
+  },
+  {
+   "no": 23,
+   "bolum": "C Doğruluk",
+   "durum": "tamamlandı",
+   "sonuc": "Kural setleri K0/K1/K2, eğitimden ayrı yeni 20 görevin (41–60) adaylarında ölçüldü: 100 yayın + 60 cümle, kör örneklem (tohum 100). Etiketleyici yapay zekâ, kesin değil.",
+   "kanit": "olcum/OLCUM.json"
+  },
+  {
+   "no": 24,
+   "bolum": "C Doğruluk",
+   "durum": "tamamlandı",
+   "sonuc": "Sayılar ve kaynak: 32 bulgu cümlesinin 32'sinde çıkarılan birimli sayılar cümlede birebir geçiyor (cümleler özetten doğrudan alıntı; yeniden yazım yok). 3 bulgunun DOI'si yok (kaynak bağlantısı yalnız URL). 9 alıntı uzunluk sınırında kesik; kesilen kısımda sayı kaybı olabilir.",
+   "kanit": "analiz/dogruluk1.json"
+  },
+  {
+   "no": 25,
+   "bolum": "C Doğruluk",
+   "durum": "kısmi",
+   "sonuc": "Ondalık/yüzde: önceki bulgular (Unicode eksi, önde yüzde, ppb) düzeltildi (54ab256). Bu sınavda yeni hata: özetlerdeki HTML varlıkları (&amp;nbsp;, &amp;#8722;) ve <p> etiketleri 32 bulgunun 4'ünü bozuyor; '&#8722;1' biçimindeki eksi birim tanımayı da bozuyordu. Düzeltme test dalında (cozum_kesfi.duz_metin, +1 test). Binlik ayırıcılı sayıların bölünmesi (ck.SAYI) düzeltilmedi.",
+   "kanit": "analiz/dogruluk1.json; b100 commit"
+  },
+  {
+   "no": 26,
+   "bolum": "C Doğruluk",
+   "durum": "kısmi",
+   "sonuc": "Birim tanıma hataları: Unicode eksili 't ha−1', 'mg kg−1' tanınmıyor; Türkçe '%12,5' (yüzde işareti önde) tanınmıyor; ppb ve '2.6-fold' birim sayılmıyor. Ölçüm koşulu: çalışma türü sınıflaması var (saha/sera/belirsiz).",
+   "kanit": "analiz: ad.BIRIM sınaması"
+  },
+  {
+   "no": 27,
+   "bolum": "C Doğruluk",
+   "durum": "kısmi",
+   "sonuc": "Kontrol grupları: 32 bulgunun 13'ünde açık kontrol/karşılaştırma grubu (control, CK, uninoculated, conventional) adlandırılmış; 19'unda karşılaştırma yalnız göreli ya da belirsiz (ör. 'higher yields', 'relative higher contribution ... than'). Kural yalnız karşılaştırma sözcüğü arıyor, kontrol grubunun varlığını denetlemiyor.",
+   "kanit": "analiz/dogruluk1.json"
+  },
+  {
+   "no": 28,
+   "bolum": "C Doğruluk",
+   "durum": "kısmi",
+   "sonuc": "Korelasyon ve nedensellik: 32 bulguda korelasyon dili (correlat/associated/r=) 0, nedensel fiil (caused/led to/resulted in) 1. Sistem korelasyonel cümleyi ayrı sınıflamıyor; örneklem küçük olduğu için ayrım yeteneği sınanamadı. Hipotez raporunda her iddia 'ilişki' ve 'etki' olarak ayrı etiketlendi.",
+   "kanit": "analiz/dogruluk1.json"
+  },
+  {
+   "no": 29,
+   "bolum": "C Doğruluk",
+   "durum": "kısmi",
+   "sonuc": "Çelişkiler: 'etkisiz/başarısız' sınıfındaki 3 cümle silinmeden korundu. Yinelenen bulgu tespit edildi: aynı iki cümle hem SSRN ön baskısında (10.2139/ssrn.5102360) hem dergi sürümünde (10.3390/w16233458) — ön baskı hakemli yayından ayrılmadan iki kez sayıldı (kural ihlali; düzeltilmedi, plana alındı). Görev içi zıt yönlü bulgu çifti sayısal olarak aranmadı.",
+   "kanit": "analiz/dogruluk1.json; ham/53-*.json"
+  },
+  {
+   "no": 30,
+   "bolum": "C Doğruluk",
+   "durum": "tamamlandı",
+   "sonuc": "Yetersiz kanıt: 20 görevin 8'inde (41, 42, 45, 46, 47, 52, 57, 60) ölçülmüş karşılaştırmalı bulgu yok; raporlarda 'yetersiz kanıt' yazıldı, tahmini değer üretilmedi. Kanıt düzeyi derleme/model ağırlıklı konular (epigenetik hafıza, elektrofizyoloji) bekleneni doğruluyor.",
+   "kanit": "analiz/dogruluk1.json"
+  },
+  {
+   "no": 31,
+   "bolum": "D Docling",
+   "durum": "tamamlandı",
+   "sonuc": "Docling 2.157.0 (OCR kapalı, app.comparison.science_fulltext.convert) 9 gerçek tarım makalesi PDF'inde çalıştı: 9/9 başarılı, ortalama 54,8 sn/belge (22–89 sn), toplam CPU 770 sn, tepe RSS 1,85–2,05 GB. Ölçüm 3 çekim süreciyle eşzamanlı yapıldı; süre üst sınır kabul edilmeli.",
+   "kanit": "scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler)"
+  },
+  {
+   "no": 32,
+   "bolum": "D Docling",
+   "durum": "kısmi",
+   "sonuc": "Çok sütunlu sayfa: Docling 162 başlık bloğu, belge başına ortalama 5,78 standart bölüm (pdfplumber yedek yolu: 58 başlık, 5,11 bölüm). Okuma sırasının doğruluğu cümle düzeyinde elle denetlenmedi; yalnız yapısal sayım.",
+   "kanit": "scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler)"
+  },
+  {
+   "no": 33,
+   "bolum": "D Docling",
+   "durum": "tamamlandı",
+   "sonuc": "Tablo tespiti, metindeki tablo başlıkları (Table/Tablo/Çizelge N, 56 başlık) referans alınarak: Docling toplam mutlak hata 7, 9 belgenin 4'ünde birebir, 8'inde ±1; pdfplumber toplam mutlak hata 57, 0 birebir, 2'si ±1 (bir belgede 21 tablo uydurdu, ikisinde 0–1 buldu). Referans sayımı düzenli ifadeyle yapıldı, elle doğrulanmadı.",
+   "kanit": "scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler)"
+  },
+  {
+   "no": 34,
+   "bolum": "D Docling",
+   "durum": "kısmi",
+   "sonuc": "Başlık/bölüm: Docling 9 belgede 162 başlık, ortalama 5,78/7 standart bölüm (özet, giriş, yöntem, bulgular, sonuç, kaynakça) eşledi. Yanlış bölüm atamasının oranı ölçülmedi (etiketli örnek yok).",
+   "kanit": "scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler)"
+  },
+  {
+   "no": 35,
+   "bolum": "D Docling",
+   "durum": "kısmi",
+   "sonuc": "Birim: Docling tablolarından 1.642 sayısal kayıt; 716'sında (%44) tob_belge birim bulamadı, 175'inde satır etiketi yok. Örnekleme göre birimsiz hücrelerin önemli kısmı gerçekten birimsiz (Mean/CV/Std. sütunları 67, yıl sütunları 117) ya da birim tablo başlığında (caption) yazılı; tob_belge caption'ı birim aramasına katmıyor. Gövde metninde birimli ifade: Docling 322, pdfplumber 407 (Docling tablo metnini bloklara katmıyor).",
+   "kanit": "scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler)"
+  },
+  {
+   "no": 36,
+   "bolum": "D Docling",
+   "durum": "ölçülemedi",
+   "sonuc": "Grafik/şekil verisi: mevcut hatta şekilden sayı çıkaran bir yetenek yok (Docling resim öğelerini blok olarak almıyor, blocks_from_docling yalnız metin ve tablo). Yeni motor eklenmedi; sınanamaz olarak kaydedildi.",
+   "kanit": "app/comparison/science_fulltext.blocks_from_docling"
+  },
+  {
+   "no": 37,
+   "bolum": "D Docling",
+   "durum": "kısmi",
+   "sonuc": "4.094 doğrulama bekleyen kayıt (sunucu): 3.228 'birim yok' (%78,8), 834 'satır etiketi yok', 26 'tabloda sayısal hücre yok', 6 'tablo okunamadı'. Sunucu veritabanına erişim yok; kayıt düzeyinde sınıflama yapılamadı. Yerel 9 belgede aynı kural Docling ile 716 'birim yok' üretti; kök neden 35'te.",
+   "kanit": "server-status.json tob_belge.dogrulama_nedenleri; scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler)"
+  },
+  {
+   "no": 38,
+   "bolum": "D Docling",
+   "durum": "kısmi",
+   "sonuc": "Tabakalı denetim (yerel, sunucu kayıtları değil): 9 belge × 'birim yok' nedeni alt sınıflara ayrıldı (Docling): birim tabloda bulunamadı 506, yıl sütunu 117, istatistik sütunu 67, alt başlık satırında 26. Kayıtların gerçek doğruluğu (değer–birim eşleşmesi) elle etiketlenmedi; bu yüzden yalnız neden dağılımı ölçüldü.",
+   "kanit": "scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler)"
+  },
+  {
+   "no": 39,
+   "bolum": "D Docling",
+   "durum": "tamamlandı",
+   "sonuc": "Ayrıştırıcı karşılaştırması (Docling ve pdfplumber, aynı 9 PDF): Docling tablo sayısında açıkça üstün (hata 7 ve 57), sayısal hücre 2.514 ve 1.139, başlık 162 ve 58; pdfplumber 25 kat hızlı (2,2 ve 54,8 sn) ve 12 kat az bellek (174 MB ve 2.053 MB). 4 GB sunucuda Docling tek belge sıralı çalışmalı (tob_belge zaten sıralı); sunucunun ölçtüğü tepe 2.368 MB ile tutarlı.",
+   "kanit": "scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler)"
+  },
+  {
+   "no": 40,
+   "bolum": "D Docling",
+   "durum": "tamamlandı",
+   "sonuc": "Köken: her iki yöntemde blokların %100'ü sayfa numarası taşıyor; tob_belge her kayda koken (PDF SHA-256), tablo, sayfa, satır, sütun yazıyor; sunucuda kaynak_baglantili %100. Ham PDF ve özet saklanmıyor.",
+   "kanit": "scratchpad/b100/docling/{sonuc_temiz.json,birim_*.json}; 9 açık erişimli DergiPark tarım makalesi (editörün yüklediği PDF'ler); server-status tob_belge.kayit.kaynak_baglantili_yuzde"
+  },
+  {
+   "no": 41,
+   "bolum": "E Yeni konular",
+   "durum": "kısmi",
+   "sonuc": "Bitkilerde epigenetik stres hafızası: ham 183, tekil 88, ilgili 44, dışlanan 44, bulgu cümlesi 0, tam metin 2, 240.2 sn, tepe 189.0 MB. Ölçülmüş karşılaştırmalı bulgu cümlesi yok: yetersiz kanıt olarak raporlanır (bulgu uydurulmadı).",
+   "kanit": "reports/agroengine-benchmark-100/ham/41-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 42,
+   "bolum": "E Yeni konular",
+   "durum": "kısmi",
+   "sonuc": "Toprak mikrobiyomu ve bitki bağışıklığı: ham 175, tekil 52, ilgili 31, dışlanan 19, bulgu cümlesi 0, tam metin 2, 244.0 sn, tepe 236.2 MB. Ölçülmüş karşılaştırmalı bulgu cümlesi yok: yetersiz kanıt olarak raporlanır (bulgu uydurulmadı).",
+   "kanit": "reports/agroengine-benchmark-100/ham/42-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 43,
+   "bolum": "E Yeni konular",
+   "durum": "kısmi",
+   "sonuc": "Tarımda nanokabarcık teknolojisi: ham 144, tekil 28, ilgili 19, dışlanan 9, bulgu cümlesi 7, tam metin 1, 409.6 sn, tepe 27.8 MB. D06 süre sınırı şu adımları atladı: tam_metin, kurum_ulke.",
+   "kanit": "reports/agroengine-benchmark-100/ham/43-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 44,
+   "bolum": "E Yeni konular",
+   "durum": "tamamlandı",
+   "sonuc": "Biyolojik azot fiksasyonunu artırma: ham 215, tekil 118, ilgili 60, dışlanan 44, bulgu cümlesi 4, tam metin 2, 207.9 sn, tepe 217.1 MB.",
+   "kanit": "reports/agroengine-benchmark-100/ham/44-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 45,
+   "bolum": "E Yeni konular",
+   "durum": "kısmi",
+   "sonuc": "Bitki köklerinden elektriksel sinyal ölçümü: ham 170, tekil 39, ilgili 19, dışlanan 19, bulgu cümlesi 0, tam metin 1, 195.0 sn, tepe 277.7 MB. Ölçülmüş karşılaştırmalı bulgu cümlesi yok: yetersiz kanıt olarak raporlanır (bulgu uydurulmadı).",
+   "kanit": "reports/agroengine-benchmark-100/ham/45-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 46,
+   "bolum": "E Yeni konular",
+   "durum": "kısmi",
+   "sonuc": "Uçucu bileşiklerle hastalık erken teşhisi: ham 186, tekil 80, ilgili 22, dışlanan 43, bulgu cümlesi 0, tam metin 1, 301.5 sn, tepe 28.9 MB. D06 süre sınırı şu adımları atladı: tam_metin, kurum_ulke. Ölçülmüş karşılaştırmalı bulgu cümlesi yok: yetersiz kanıt olarak raporlanır (bulgu uydurulmadı).",
+   "kanit": "reports/agroengine-benchmark-100/ham/46-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 47,
+   "bolum": "E Yeni konular",
+   "durum": "kısmi",
+   "sonuc": "Süt hayvanlarında hassas besleme: ham 195, tekil 19, ilgili 6, dışlanan 13, bulgu cümlesi 0, tam metin 0, 436.7 sn, tepe 217.1 MB. D06 süre sınırı şu adımları atladı: tam_metin, kurum_ulke. Ölçülmüş karşılaştırmalı bulgu cümlesi yok: yetersiz kanıt olarak raporlanır (bulgu uydurulmadı).",
+   "kanit": "reports/agroengine-benchmark-100/ham/47-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 48,
+   "bolum": "E Yeni konular",
+   "durum": "kısmi",
+   "sonuc": "Hayvan hastalıklarının termal görüntülemeyle tespiti: ham 180, tekil 83, ilgili 26, dışlanan 49, bulgu cümlesi 1, tam metin 0, 383.6 sn, tepe 277.7 MB. D06 süre sınırı şu adımları atladı: tam_metin, kurum_ulke.",
+   "kanit": "reports/agroengine-benchmark-100/ham/48-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 49,
+   "bolum": "E Yeni konular",
+   "durum": "kısmi",
+   "sonuc": "Hayvan bağırsak mikrobiyomu ve yem verimliliği: ham 187, tekil 100, ilgili 11, dışlanan 80, bulgu cümlesi 1, tam metin 1, 459.6 sn, tepe 29.4 MB. D06 süre sınırı şu adımları atladı: tam_metin, kurum_ulke.",
+   "kanit": "reports/agroengine-benchmark-100/ham/49-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 50,
+   "bolum": "E Yeni konular",
+   "durum": "tamamlandı",
+   "sonuc": "Hayvancılıkta yeni nesil biyosensörler: ham 160, tekil 44, ilgili 26, dışlanan 14, bulgu cümlesi 1, tam metin 2, 249.0 sn, tepe 243.7 MB.",
+   "kanit": "reports/agroengine-benchmark-100/ham/50-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 51,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "Hollanda'nın hassas tarım araştırmaları: ham 207, tekil 77, ilgili 18, dışlanan 59, bulgu cümlesi 1, tam metin 1, 179.2 sn, tepe 277.7 MB. Hedef ülke (NL) özette geçen ilgili yayın: 1/18; çekim ülke süzgeci içermiyor, ülke karşılaştırması zayıf.",
+   "kanit": "reports/agroengine-benchmark-100/ham/51-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 52,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "Japonya'nın tarımsal robotik çalışmaları: ham 175, tekil 72, ilgili 40, dışlanan 26, bulgu cümlesi 0, tam metin 2, 185.0 sn, tepe 29.6 MB. Ölçülmüş karşılaştırmalı bulgu cümlesi yok: yetersiz kanıt olarak raporlanır (bulgu uydurulmadı). Hedef ülke (JP) özette geçen ilgili yayın: 11/40; çekim ülke süzgeci içermiyor, ülke karşılaştırması zayıf.",
+   "kanit": "reports/agroengine-benchmark-100/ham/52-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 53,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "İsrail'in su verimliliği araştırmaları: ham 179, tekil 112, ilgili 49, dışlanan 58, bulgu cümlesi 6, tam metin 1, 153.2 sn, tepe 243.7 MB. Hedef ülke (IL) özette geçen ilgili yayın: 0/49; çekim ülke süzgeci içermiyor, ülke karşılaştırması zayıf.",
+   "kanit": "reports/agroengine-benchmark-100/ham/53-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 54,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "Avustralya'nın kuraklıkla mücadele yöntemleri: ham 195, tekil 52, ilgili 21, dışlanan 31, bulgu cümlesi 2, tam metin 2, 134.3 sn, tepe 277.7 MB. Hedef ülke (AU) özette geçen ilgili yayın: 3/21; çekim ülke süzgeci içermiyor, ülke karşılaştırması zayıf.",
+   "kanit": "reports/agroengine-benchmark-100/ham/54-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 55,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "Danimarka'nın hayvancılık teknolojileri: ham 195, tekil 104, ilgili 23, dışlanan 77, bulgu cümlesi 2, tam metin 2, 93.2 sn, tepe 204.7 MB. Hedef ülke (DK) özette geçen ilgili yayın: 1/23; çekim ülke süzgeci içermiyor, ülke karşılaştırması zayıf.",
+   "kanit": "reports/agroengine-benchmark-100/ham/55-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 56,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "Brezilya'nın tropikal tarım araştırmaları: ham 207, tekil 99, ilgili 46, dışlanan 51, bulgu cümlesi 2, tam metin 2, 108.5 sn, tepe 243.7 MB. Hedef ülke (BR) özette geçen ilgili yayın: 20/46; çekim ülke süzgeci içermiyor, ülke karşılaştırması zayıf.",
+   "kanit": "reports/agroengine-benchmark-100/ham/56-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 57,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "Almanya'nın tarımsal otomasyon araştırmaları: ham 195, tekil 86, ilgili 38, dışlanan 39, bulgu cümlesi 0, tam metin 2, 114.7 sn, tepe 277.7 MB. Ölçülmüş karşılaştırmalı bulgu cümlesi yok: yetersiz kanıt olarak raporlanır (bulgu uydurulmadı). Hedef ülke (DE) özette geçen ilgili yayın: 2/38; çekim ülke süzgeci içermiyor, ülke karşılaştırması zayıf.",
+   "kanit": "reports/agroengine-benchmark-100/ham/57-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 58,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "Türkiye'de tarımsal araştırma çıktıları: ham 200, tekil 58, ilgili 27, dışlanan 30, bulgu cümlesi 1, tam metin 2, 223.3 sn, tepe 204.7 MB. TAGEM faaliyet raporları bu oturumda yok (yalnız #436 çıkarımı); Türkiye çıktısı OpenAlex Türkiye adresli yayın sayısıyla ölçüldü.",
+   "kanit": "reports/agroengine-benchmark-100/ham/58-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 59,
+   "bolum": "F Ülkeler",
+   "durum": "tamamlandı",
+   "sonuc": "Yabancı araştırmaların Türkiye'ye aktarılabilirliği: ham 191, tekil 82, ilgili 28, dışlanan 51, bulgu cümlesi 4, tam metin 1, 137.3 sn, tepe 243.7 MB.",
+   "kanit": "reports/agroengine-benchmark-100/ham/59-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 60,
+   "bolum": "F Ülkeler",
+   "durum": "kısmi",
+   "sonuc": "Türkiye için araştırma fırsatları: ham 197, tekil 93, ilgili 52, dışlanan 39, bulgu cümlesi 0, tam metin 2, 122.7 sn, tepe 277.7 MB. Ölçülmüş karşılaştırmalı bulgu cümlesi yok: yetersiz kanıt olarak raporlanır (bulgu uydurulmadı).",
+   "kanit": "reports/agroengine-benchmark-100/ham/60-*.json (1. çalıştırma)"
+  },
+  {
+   "no": 61,
+   "bolum": "G Sentez",
+   "durum": "tamamlandı",
+   "sonuc": "Sentez: 20 görevin bulguları konu başına YENI_HIPOTEZLER ve DUNYA_TURKIYE raporlarında birleştirildi; her iddia DOI'li kaynağa bağlı, çalışma türü ve tek-çalışma uyarısıyla.",
+   "kanit": "YENI_HIPOTEZLER.md, DUNYA_TURKIYE_KARSILASTIRMASI.md"
+  },
+  {
+   "no": 62,
+   "bolum": "G Sentez",
+   "durum": "tamamlandı",
+   "sonuc": "23 hipotez (hedef ≥20): 18'i ölçülmüş etki/ilişkiye dayanıyor (3'ü zayıf: firma kaynaklı, doğrulanmamış, hakemsiz), 5'i yalnız derlemeye dayanıyor ve 'kanıt yok' olarak işaretlendi. Hiçbiri kanıtlanmış gerçek olarak sunulmadı.",
+   "kanit": "YENI_HIPOTEZLER.md"
+  },
+  {
+   "no": 63,
+   "bolum": "G Sentez",
+   "durum": "tamamlandı",
+   "sonuc": "Her hipotezde ilişki türü (etki / ilişki / kanıt yok) ayrı sütun; korelasyonel ve anket/model kaynakları 'ilişki' olarak etiketlendi.",
+   "kanit": "YENI_HIPOTEZLER.md"
+  },
+  {
+   "no": 64,
+   "bolum": "G Sentez",
+   "durum": "tamamlandı",
+   "sonuc": "Kaynak türü ayrımı: firma kaynaklı (H06), ön baskı ve dergi sürümü aynı çalışma (H12 tek kanıt), hakemsiz kongre özeti (H15), DOI'siz (H05, H10, H21) açıkça işaretlendi.",
+   "kanit": "YENI_HIPOTEZLER.md"
+  },
+  {
+   "no": 65,
+   "bolum": "G Sentez",
+   "durum": "tamamlandı",
+   "sonuc": "Türkiye'ye aktarım: her hipotezde iklim, ölçek ve mevzuat notu; Akdeniz/yarı kurak kökenli 3 bulgu ayrı tabloda.",
+   "kanit": "YENI_HIPOTEZLER.md; DUNYA_TURKIYE (görev 59)"
+  },
+  {
+   "no": 66,
+   "bolum": "G Sentez",
+   "durum": "kısmi",
+   "sonuc": "Hipotezlerin sınama yolu tanımlandı; hiçbir hipotez sınanmadı (sınav süresinde deneme yapılamaz). Hipotezlerin uzman değerlendirmesi yok.",
+   "kanit": "YENI_HIPOTEZLER.md"
+  },
+  {
+   "no": 67,
+   "bolum": "G Sentez",
+   "durum": "tamamlandı",
+   "sonuc": "12 Ar-Ge proje adayı (hedef ≥10): her biri bir hipoteze, önceden kayıtlı başarı ölçütüne ve riske bağlı.",
+   "kanit": "ARGE_PROJELERI.md"
+  },
+  {
+   "no": 68,
+   "bolum": "G Sentez",
+   "durum": "tamamlandı",
+   "sonuc": "Önceliklendirme: kanıtın ölçülmüş olması, sorunun Türkiye'deki büyüklüğü ve uygulanabilirlik ölçütleriyle sıralandı; kanıtsız olanlar (11, 12) sona konuldu.",
+   "kanit": "ARGE_PROJELERI.md"
+  },
+  {
+   "no": 69,
+   "bolum": "G Sentez",
+   "durum": "ölçülemedi",
+   "sonuc": "Özgünlük/patent denetimi yapılmadı (bu sınavda patent kaynağı sorgulanmadı); hiçbir projede özgünlük iddiası yok. Kural gereği 'yeni' denmedi.",
+   "kanit": "ARGE_PROJELERI.md"
+  },
+  {
+   "no": 70,
+   "bolum": "G Sentez",
+   "durum": "kısmi",
+   "sonuc": "TAGEM ile çakışma denetimi yapılamadı: faaliyet raporlarının kendisi oturumda yok, #436 çıkarımı yalnız eski 20 görevle eşleşmiş.",
+   "kanit": "ARGE_PROJELERI.md"
+  },
+  {
+   "no": 71,
+   "bolum": "H Kaynak",
+   "durum": "tamamlandı",
+   "sonuc": "OpenAlex: 160 deneme, 145 sonuç var, 15 sonuç yok, 0 erişilemedi; 1.485 sonuç, 558 ilgili (%37,6).",
+   "kanit": "topla1.json saglayici"
+  },
+  {
+   "no": 72,
+   "bolum": "H Kaynak",
+   "durum": "kısmi",
+   "sonuc": "Europe PMC: 20 deneme, 20 sonuç var, 300 sonuç. Bu sağlayıcı için 'ilgili' sayısı telemetriye yazılmıyor (epmc_ekle ilgiyi denemeye işlemiyor) — ölçüm açığı. Tam metinlerin çoğu Europe PMC'den okundu.",
+   "kanit": "topla1.json"
+  },
+  {
+   "no": 73,
+   "bolum": "H Kaynak",
+   "durum": "tamamlandı",
+   "sonuc": "Crossref: 160 deneme, 159 sonuç var, 1 erişilemedi; 1.892 sonuç, 678 ilgili (%35,8). Hacimde en büyük kaynak; özetsiz kayıt oranı yüksek olduğundan bulgu katkısı sınırlı.",
+   "kanit": "topla1.json"
+  },
+  {
+   "no": 74,
+   "bolum": "H Kaynak",
+   "durum": "tamamlandı",
+   "sonuc": "DOAJ: 160 deneme, yalnız 10'unda sonuç; 35 sonuç, 31 ilgili (isabet yüksek, kapsam çok düşük); 3 zaman aşımı.",
+   "kanit": "topla1.json"
+  },
+  {
+   "no": 75,
+   "bolum": "H Kaynak",
+   "durum": "başarısız",
+   "sonuc": "Semantic Scholar: 20 denemenin 18'i HTTP 429 (2 yeniden denemeden sonra); 2 başarılı denemeden 24 sonuç, 23 ilgili. Ücretsiz anahtarsız kotada sürekli hız sınırı; 1. çalıştırma devre kesiciden önceki kodla yapıldı. Tekrar çalıştırmada kesici etkisi ölçülecek.",
+   "kanit": "topla1.json"
+  },
+  {
+   "no": 76,
+   "bolum": "H Kaynak",
+   "durum": "kısmi",
+   "sonuc": "AGRIS: robots.txt '*' için /search/*?query=* ve /search/*/records/ izinli; ancak 14.12 06:15 UTC sorgusu HTTP 403 (bot denetimi). Engel aşılmadı; AGRIS bu sınavda kaynak olarak kullanılamadı. Erişim koşulu ölçüldü, kaynak performansı ölçülemedi.",
+   "kanit": "curl agris.fao.org/robots.txt 200; /search/en?query=wheat 403"
+  },
+  {
+   "no": 77,
+   "bolum": "H Kaynak",
+   "durum": "kısmi",
+   "sonuc": "DergiPark robots.txt güncellenmiş (llms.txt kılavuzu var): genel '*' ajanı için /search, /tr/journal/, /api/ yasak; /search/api/ yalnız kullanıcı adına çalışan asistan ajanlarına (Claude-User vb.) açık ve toplu çekme/PDF toplu indirme açıkça yasak. AgroEngine otomatik ajanı olduğundan DergiPark taranmadı; TR Dizin arama sayfası 200 döndü fakat API koşulları bu sınavda incelenmedi. Türkçe makale kapsamı OpenAlex/Crossref künyeleri üzerinden (DergiPark DOI'leri) dolaylı.",
+   "kanit": "curl dergipark.org.tr/robots.txt; search.trdizin.gov.tr/robots.txt 200 (HTML)"
+  },
+  {
+   "no": 78,
+   "bolum": "H Kaynak",
+   "durum": "ölçülemedi",
+   "sonuc": "tarimorman.gov.tr ve arastirma.tarimorman.gov.tr bu ortamdan bağlantı sıfırlandı (proxy tüneli kapandı); sunucu durum dosyasındaki tob_erisim ölçümleri ayrı ve sunucu tarafındadır. TAGEM verisi bu sınavda yalnız #436 raporundan (önceden indirilmiş belgeler) kullanılabilir.",
+   "kanit": "curl kod 000, Recv failure: Connection reset by peer"
+  },
+  {
+   "no": 79,
+   "bolum": "H Kaynak",
+   "durum": "tamamlandı",
+   "sonuc": "8 dil: ilgili adayların tek bir dilden bulunanları — en 265, es 37, tr 36, pt 32, fr 9, ja 4, de 3, zh 2. Diller arası örtüşme neredeyse yok (en'den bulunan 282 adayın 280'i yalnız en'de): İngilizce dışı sorgular 123 benzersiz ilgili yayın ekledi. de/zh/ja katkısı çok düşük. Görev 47'de 195 ham sonuçtan 19 tekil: 8 dilin çoğu aynı 12 sonucu döndürdü.",
+   "kanit": "analiz (bulan alanı)"
+  },
+  {
+   "no": 80,
+   "bolum": "H Kaynak",
+   "durum": "kısmi",
+   "sonuc": "Konuya göre en iyi kaynak: hacim ve ilgili sayısında Crossref ve OpenAlex eşdeğer (678 / 558 ilgili); bulgu ve tam metin için Europe PMC tek işe yarar kaynak (biyomedikal yakın konularda: mikrobiyom, hayvan sağlığı); DOAJ yalnız açık erişim isabeti; Semantic Scholar kullanılamaz. Konu başına ayrıntılı kaynak sıralaması yapılmadı (ilgili sayısı sağlayıcıya görev düzeyinde ayrılmadı).",
+   "kanit": "topla1.json"
+  },
+  {
+   "no": 81,
+   "bolum": "I Sunucu",
+   "durum": "kısmi",
+   "sonuc": "Kök neden hipotezi: kuyruktan() bütçeyi yalnız görev öncesi denetliyor; cycle.sh 600 sn bütçe / 900 sn zaman aşımı; 429 beklemeleriyle uzayan son görev adımı öldürebilir. Yalıtılmış tek görev 129,8 sn / 44 MB. Düzeltme #447 ile main'e girdi (023fa29), sunucuya kurulmadı; sunucu günlüğüyle doğrulanmadı. Ek: kuyruk görevi yalnız 'tr' dilinde 4 deneme.",
+   "kanit": "PR #447; kuyruk/t1"
+  },
+  {
+   "no": 82,
+   "bolum": "I Sunucu",
+   "durum": "tamamlandı",
+   "sonuc": "Retry-After sayı biçimi uygulanıyor (5 sn → 5 sn, 120 → üst sınır 30 sn), 2 yeniden deneme sonra bırakılıyor. Hata: HTTP tarih biçimi okunmuyordu (2 sn sabit). Eksik: kalıcı 429 veren host aynı çalıştırmada tekrar deneniyordu. Test dalında düzeltildi: retry_after_sn() + devre kesici (2 kalıcı 429 → 900 sn istek yok); regresyon testi eklendi.",
+   "kanit": "analiz/r429.py; test_retry_after_http_tarihi_ve_devre_kesici"
+  },
+  {
+   "no": 83,
+   "bolum": "I Sunucu",
+   "durum": "tamamlandı",
+   "sonuc": "Yedek yollar: Semantic Scholar 18/20 HTTP 429'da çekim diğer 4 sağlayıcıyla sürdü; tam metinde Europe PMC → OpenAlex açık kopya → sonraki aday; D06 5 görevde pahalı adımları atlayıp görevi kaydetti. Eksik: 403 veren adresler sonraki çalıştırmada yeniden deneniyor.",
+   "kanit": "topla1.json; SUNUCU_DAYANIKLILIK_RAPORU.md"
+  },
+  {
+   "no": 84,
+   "bolum": "I Sunucu",
+   "durum": "tamamlandı",
+   "sonuc": "Kirası dolan görev yeni sahibe devrediliyor, denenen kaynaklar korunuyor (test_kira_dolunca_kaldigi_yerden_surer geçti, izole geçici veritabanı). global_cozumler20 tara kipinde kaldığı yerden devam yok: --yalniz ile elle seçiliyor.",
+   "kanit": "tests/test_arastirma_kuyrugu.py"
+  },
+  {
+   "no": 85,
+   "bolum": "I Sunucu",
+   "durum": "tamamlandı",
+   "sonuc": "global_cozumler20 içinde bir görevin motor hatası (yapay RuntimeError) diğer görevleri durdurmadı: 1, 2, 3 çağrıldı, 3 dosya yazıldı, hata kayda geçti. Sunucu döngüsünde step() adım hatası zinciri durdurmuyor (scripts/server/cycle.sh).",
+   "kanit": "analiz/coku.py"
+  },
+  {
+   "no": 86,
+   "bolum": "I Sunucu",
+   "durum": "tamamlandı",
+   "sonuc": "Docling kaynak tüketimi: belge başına 22–89 sn, CPU/duvar ≈1,56 (çoklu çekirdek), tepe RSS 1.849–2.053 MB. Araştırma motoru (global_cozumler20) görev başına tepe 28–278 MB; kuyruk görevi 44 MB.",
+   "kanit": "docling/sonuc_temiz.json; topla1.json ram_mb"
+  },
+  {
+   "no": 87,
+   "bolum": "I Sunucu",
+   "durum": "kısmi",
+   "sonuc": "4 GB / 4 CPU sunucuya uygunluk: tek Docling süreci ~2 GB ile sığıyor (sunucu ölçümü 2.368 MB tepe, 2.957 MB boş); iki paralel Docling sığmaz. Gerçek 4 GB sınırıyla (cgroup) yerel deneme yapılmadı; değerlendirme ölçülen tepe bellek ile sunucu kapasitesinin karşılaştırmasıdır.",
+   "kanit": "docling/sonuc_temiz.json; server-status resources"
+  },
+  {
+   "no": 88,
+   "bolum": "I Sunucu",
+   "durum": "tamamlandı",
+   "sonuc": "İki ayrı süreç aynı SQLite kuyruğundan eşzamanlı 40 görev aldı: 18 + 22, ortak görev 0 (kira/kilit: arastirma_kuyrugu.al). Birim test: test_kilit_tek_sahip_ve_oncelik_sirasi geçti.",
+   "kanit": "analiz/eszaman.py"
+  },
+  {
+   "no": 89,
+   "bolum": "I Sunucu",
+   "durum": "tamamlandı",
+   "sonuc": "Geçici DuckDB (research 5000+300+200 satır, tuik, consistency) üzerinde scripts/backup_verify.py manifest→kopya→verify: sağlam kopya geçti (0,63 sn). 5 bozulma senaryosunun 5'i yakalandı: 10 satır silme, tek hücre değişikliği (içerik parmak izi), şema değişikliği, eksik arşiv dosyası, kesik (4 KB) dosya. Gerçek sunucu yedeğine ve canlı veritabanına dokunulmadı. Sınır: geri yükleme kopyalama ile taklit edildi; sunucunun gerçek yedek alma/indirme yolu sınanmadı.",
+   "kanit": "scratchpad/b100/yedek; backup_verify.py çıkış kodları 0/1/1/1/1/1"
+  },
+  {
+   "no": 90,
+   "bolum": "I Sunucu",
+   "durum": "tamamlandı",
+   "sonuc": "Sunucu durum telemetrisi (server-status.json, 04:22 çalıştırması) iç tutarlılık: doğrulama nedenleri 3228+834+26+6=4094 = dogrulama_kuyrugu; hücre düzeyi 3228+834=4062, sayısal 5219−4062=1157 = etiket_ve_birimli (tablo düzeyi 32 kayıt ayrı). Son çalıştırma: 6 belge, tablo/sayısal/doğrulama toplamı 26/1457/1360; durum hata 7 + işlendi 36 = 43 dosya. kesfedilen_pdf 4413 vs künye kuyrukta 4407 (6 fark: .gov.tr kökenli belgeler künye dışı olabilir — doğrulanmadı). Tutarsızlık bulunmadı.",
+   "kanit": "server-status.json (data dalı, 05:42 eşitleme)"
+  },
+  {
+   "no": 91,
+   "bolum": "J Öğrenme",
+   "durum": "tamamlandı",
+   "sonuc": "A/B aynı aday kümesinde (1474 aday): K0 (dersler kapalı) yayın P 0,44 R 1,00 F1 0,611; K1/K2 (açık) P 0,711 R 0,727 F1 0,719.",
+   "kanit": "olcum/OLCUM.json"
+  },
+  {
+   "no": 92,
+   "bolum": "J Öğrenme",
+   "durum": "tamamlandı",
+   "sonuc": "Konu dışı oranı 0,56→0,289: göreli −%48,4 (hedef ≥%30 ✓).",
+   "kanit": "olcum/OLCUM.json"
+  },
+  {
+   "no": 93,
+   "bolum": "J Öğrenme",
+   "durum": "başarısız",
+   "sonuc": "Yayın F1 göreli +%17,7 (hedef ≥%15 ✓) ama duyarlılık 1,00→0,727 (12 YN): 'duyarlılık gerilemesi yok' hedefi ✗. Cümle düzeyi: K0 P 0,20 R 1,00 F1 0,333; K2 P 0,333 R 0,083 F1 0,133 — bulgu cümlesi seçici kural seti geriliyor (11/12 gerçek bulgu kaçırılıyor).",
+   "kanit": "olcum/OLCUM.json"
+  },
+  {
+   "no": 94,
+   "bolum": "J Öğrenme",
+   "durum": "kısmi",
+   "sonuc": "Tam metin: 1. tur 29, 2. tur 8 ağ + 28 hafıza = 36 farklı tam metin; yeni tam metin hedefi ≥40 ✗.",
+   "kanit": "analiz/karsilastirma.json, topla1.json"
+  },
+  {
+   "no": 95,
+   "bolum": "J Öğrenme",
+   "durum": "tamamlandı",
+   "sonuc": "Tekrarlı indirme azalması %77,8 (hedef ≥%50 ✓); ancak başarısız DOI'ler tekrar deneniyor (görev 7).",
+   "kanit": "analiz/karsilastirma.json"
+  },
+  {
+   "no": 96,
+   "bolum": "J Öğrenme",
+   "durum": "kısmi",
+   "sonuc": "Süre/RAM: medyan görev süresi 201→139 s; tepe RSS görev başına 28–295 MB (sunucu MemoryMax 2G altında). CPU görev bazında kaydedilmedi; yalnız yalıtılmış kuyruk görevinde 0,3 s CPU / 129,8 s duvar saati. Süre iyileşmesi (−%42) karışık etkenli (bkz. 10).",
+   "kanit": "analiz/karsilastirma.json; kuyruk/t1"
+  },
+  {
+   "no": 97,
+   "bolum": "J Öğrenme",
+   "durum": "kısmi",
+   "sonuc": "Aktarım: ders kuralları (eğitim: sınav-50 görevleri) yeni 20 görevde yayın düzeyinde aktarıldı (F1 +%17,7, konu dışı −%48) ama cümle düzeyinde aktarılmadı (F1 0,333→0,133). Bilinen soruda başarı genelleme sayılmadı.",
+   "kanit": "olcum/OLCUM.json"
+  },
+  {
+   "no": 98,
+   "bolum": "J Öğrenme",
+   "durum": "kısmi",
+   "sonuc": "Karşılaştırmalı tablo F görevleri için hazırlandı; ülke bağlantısı zayıf (IL 0/49, NL 1/18). Ülke süzgeci yok.",
+   "kanit": "DUNYA_TURKIYE_KARSILASTIRMASI.md"
+  },
+  {
+   "no": 99,
+   "bolum": "J Öğrenme",
+   "durum": "tamamlandı",
+   "sonuc": "9 yeni ders adayı D13–D21 'aday' olarak yazıldı; regresyon testi olmadan kalıcılaştırılmadı, config/arastirma_dersleri.json değiştirilmedi.",
+   "kanit": "OGRENILEN_YENI_DERSLER.json"
+  },
+  {
+   "no": 100,
+   "bolum": "J Öğrenme",
+   "durum": "tamamlandı",
+   "sonuc": "Nihai yeterlilik raporu yazıldı; kritik hata (duyarlılık gerilemesi, bulgu kesinliği 0,50 katı) nedeniyle 'hazır' ilan edilmedi.",
+   "kanit": "NIHAI_YETERLILIK_RAPORU.md"
+  }
+ ],
+ "ozet": {
+  "tamamlandı": 48,
+  "kısmi": 44,
+  "başarısız": 4,
+  "ölçülemedi": 4
+ }
+}

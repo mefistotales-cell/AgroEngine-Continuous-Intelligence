@@ -1,0 +1,273 @@
+{
+ "gorev": {
+  "gorev_id": "arg-37b3374a940231da",
+  "konu": "ekonomi",
+  "urun": "citrus",
+  "kapsam": "Adana",
+  "eksik": "Kira: kaynaklı fiyat bulunamadı",
+  "oncelik": "P0",
+  "puan": 80
+ },
+ "sure_sn": 96.6,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 66,
+  "ilgili_yayin": 20,
+  "cozum_cumlesi_olan": 14,
+  "olculmus_etki_olan": 8,
+  "acik_erisim": 17,
+  "turkiye_adresli": 0,
+  "dil_basina": {
+   "en": 10,
+   "es": 3,
+   "bilinmiyor": 2,
+   "pt": 2,
+   "fr": 2,
+   "tr": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=citrus%20reducing%20production%20cost",
+   "tr": "https://search.scielo.org/?q=narenciye%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://search.scielo.org/?q=c%C3%ADtricos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=citros%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://search.scielo.org/?q=agrumes%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://search.scielo.org/?q=Zitrus%20Senkung%20Produktionskosten"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=citrus%20reducing%20production%20cost",
+   "tr": "https://dergipark.org.tr/tr/search?q=narenciye%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=c%C3%ADtricos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=citros%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://dergipark.org.tr/tr/search?q=agrumes%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://dergipark.org.tr/tr/search?q=Zitrus%20Senkung%20Produktionskosten"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=citrus%20reducing%20production%20cost",
+   "tr": "https://hal.science/search/index/?q=narenciye%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://hal.science/search/index/?q=c%C3%ADtricos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=citros%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://hal.science/search/index/?q=agrumes%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://hal.science/search/index/?q=Zitrus%20Senkung%20Produktionskosten"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=citrus%20reducing%20production%20cost",
+   "tr": "https://agris.fao.org/search/en?query=narenciye%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=c%C3%ADtricos%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=citros%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://agris.fao.org/search/en?query=agrumes%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://agris.fao.org/search/en?query=Zitrus%20Senkung%20Produktionskosten"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "PMDS-YOLO: A Lightweight Deep Learning Model for Non-Destructive Citrus Fruit Diameter Estimation and Quality Grading.",
+   "yil": 2026,
+   "doi": "10.3390/foods15183211",
+   "url": "https://doi.org/10.3390/foods15183211",
+   "dergi": "Foods (Basel, Switzerland)",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The model incorporates four key improvements: width factor compression to 0.125 to eliminate channel redundancy; adoption of a MobileOne backbone embedded with the proposed multi-scale channel-spatial residual attention module (MCSR), which reduces parameter count while enhancing multi-scale feature",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Experimental results on a self-built citrus dataset show that PMDS-YOLO achieves only 0.58 M parameters and 86.41% mAP@0.5:0.95, representing a 76.4% reduction in parameter count and a 0.99 percentage point improvement in mAP over the baseline YOLOv13n.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In the diameter estimation stage, a quadratic polynomial regression calibration model reduces the MAE to 2.15 mm (R 2  = 0.85, RMSE = 3.16 mm) and achieves an overall grading accuracy of 57.0% in the grading evaluation, indicating that while the method demonstrates potential in diameter estimation a",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Extending vase life and reducing ethylene production in rose cut flowers using Calamondin (Citrus macrocarpa) extract",
+   "yil": 2025,
+   "doi": "10.22077/jhpr.2025.9319.1511",
+   "url": "https://jhpr.birjand.ac.ir/article_3740_b2d8c7b8bd23890f2e4aaa17b850c002.pdf",
+   "dergi": "Journal of Horticulture and Postharvest Research",
+   "dil": "en",
+   "ulkeler": [
+    "IR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Findings: Cut roses subjected to calamondin extract (20 ml/L) had a statistically longer vase life of 11.67 days (37.29% higher than the control), followed by bamboo wood vinegar (9.67 days or 13.76%), while untreated samples had 8.50 days (p value = 0.000).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "During the peak of ripening at day 7, calamondin treatments reduced the ethylene concentration by 10.60% and resulted in the highest carbon dioxide (0.87% vol), which was statistically different from the other treatments.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "This study was conducted to explore the potential of hydrating solutions in extending the vase life of roses and reducing the production of ethylene.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Cost Analysis of Using Cover Crops in Citrus Production",
+   "yil": 2023,
+   "doi": "10.21273/horttech05126-22",
+   "url": "https://doi.org/10.21273/horttech05126-22",
+   "dergi": "HortTechnology",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Considering the short-term savings from adopting cover crops, the per-acre cost of production increased by $107.3/acre or by 5.73% and constituted 5.42% of the total production cost during the first year of adoption.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "After the 2018–19 peak, the yield and quality for both ‘Valencia’ and non-‘Valencia’ oranges have decreased steadily.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The objective of our study was to analyze whether cover crops represent an economically feasible option for Florida citrus growers.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Efecto del fósforo y potasio en la producción de ácido cítrico utilizando una cepa de Aspergillus niger",
+   "yil": 2014,
+   "doi": "10.15446/acag.v63n3.35809",
+   "url": "https://doi.org/10.15446/acag.v63n3.35809",
+   "dergi": "Acta Agronómica",
+   "dil": "es",
+   "ulkeler": [
+    "CO"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Se evaluaron cinco tratamientos en un diseño completamente al azar con tres repeticiones en una estructura multifactorial completo aumentado 22 + punto central.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Los mejores resultados de rendimiento y productividad se obtuvieron con 329 mg/lt de P y 271 mg/L de K (tratamiento 2), equivalentes a 63.2% de rendimiento y 1.20 g/L por hora de productividad.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Se encontró que sólo el potasio es altamente significativo y que no existe interacción significativa entre K y P, adicionalmente los resultados obtenidos podrían generar una reducción en los costos de producción de ácido cítrico.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "<i>Citrus limon</i> Wastes from Part of the Eastern Cape Province in South Africa: Medicinal, Sustainable Agricultural, and Bio-Resource Potential",
+   "yil": 2024,
+   "doi": "10.3390/molecules29071675",
+   "url": "https://www.mdpi.com/1420-3049/29/7/1675",
+   "dergi": "Molecules",
+   "dil": "en",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The oils were evaluated for their in vitro antioxidant activity using 2,2-diphenyl-1-picrylhydrazyl (DPPH) and ferric-reducing antioxidant power methods.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The simulation study showed the cost of using dry lemon peel as an alternative to maize in livestock feed formulation to be ZAR 2.8 billion, compared against the higher cost of feed formulation with maize, which currently stands at ZAR 24.9 billion.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Redução sustentável",
+   "yil": 2009,
+   "doi": null,
+   "url": "https://periodicos.fgv.br/agroanalysis/article/view/26895",
+   "dergi": "AgroANALYSIS",
+   "dil": "pt",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "AgroanalysisA ECONOMIA mundial passa por uma crise fi nanceira sem precedentes nos últimos 80 anos.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "No entanto, em tempos de desaceleração da economia e de volatilidade, a gestão da redução de custos passa a ter um foco primordial nos negócios e deve ser estrategicamente estruturada e gerenciada.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "High-throughput DNA extraction from citrus young leaves in deep-well plates for multiplex PCR.",
+   "yil": 2026,
+   "doi": "10.1007/s11033-026-13038-5",
+   "url": "https://doi.org/10.1007/s11033-026-13038-5",
+   "dergi": "Molecular biology reports",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Methods The present work shows a streamlined adaptation of the Edwards DNA extraction method to a 96-deep-well plate format, designed to improve throughput while maintaining DNA quality suitable for PCR-based analyses.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Les agrumes : dossier du mois",
+   "yil": 2009,
+   "doi": null,
+   "url": "https://agritrop.cirad.fr/552781/",
+   "dergi": "Fruitrop (Ed. Française)",
+   "dil": "fr",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "La campagne d'agrumes d'hiver 2009-10 devrait permettre d'apporter une bouffée d'oxygène aux producteurs méditerranéens fragilisés par une succession de mauvais résultats économiques lors des campagnes antérieures.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

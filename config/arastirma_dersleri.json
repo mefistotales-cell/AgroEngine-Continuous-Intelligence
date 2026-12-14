@@ -1,0 +1,206 @@
+{
+  "note": "Araştırma motorlarının hata defteri. Her çalıştırma DERS_ADAYLARI.json üretir; editör onaylayınca ders buraya 'etkin' olarak eklenir. scripts/global_cozumler20.py etkin derslerin kurallarını çalışma başında uygular. Ders silinmez; geçersizse durum 'emekli' yapılır ve gerekçe yazılır.",
+  "dersler": [
+    {
+      "id": "D01",
+      "durum": "etkin",
+      "ilk_gorulme": "pilot-science-20 (13 Aralık 2026)",
+      "hata": "Konu dışı yayınlar (tıp, turizm, yangın) ilgili sayıldı; 5 görevde karıştı.",
+      "kural": {
+        "tur": "dislama",
+        "terimler": [
+          "cancer",
+          "tumor",
+          "tumour",
+          "patient",
+          "hospital",
+          "tourism",
+          "turizm",
+          "covid",
+          "marketing",
+          "pazarlama",
+          "dental",
+          "surgery",
+          "kanser"
+        ]
+      },
+      "onlem": "Yayın konu + çözüm + tarım bağlamı terimi taşımalı; dışlama terimi geçerse elenir."
+    },
+    {
+      "id": "D02",
+      "durum": "etkin",
+      "ilk_gorulme": "pilot-science-20",
+      "hata": "Arka plan cümleleri (dünya nüfusu, emisyon payı, pazar büyüklüğü) bilimsel bulgu sayıldı.",
+      "kural": {
+        "tur": "arka_plan_kalibi",
+        "kaliplar": [
+          "worldwide",
+          "globally",
+          "by 2050",
+          "projected",
+          "population growth",
+          "accounts for",
+          "market",
+          "billion"
+        ]
+      },
+      "onlem": "Bulgu = sayı + etki + karşılaştırma + soruyla ilişki; arka plan kalıbı taşıyan cümle bulgu değildir."
+    },
+    {
+      "id": "D03",
+      "durum": "etkin",
+      "ilk_gorulme": "pilot-science-20",
+      "hata": "DOI bulunması kanıt gibi puanlandı; puanlar gereğinden yüksek çıktı.",
+      "kural": {
+        "tur": "kanit_tanimi",
+        "deger": "yalnız bulgu sınıfı cümle"
+      },
+      "onlem": "Puan yerine kanıt düzeyi profili ve kalite kapıları."
+    },
+    {
+      "id": "D04",
+      "durum": "etkin",
+      "ilk_gorulme": "pilot-science-20",
+      "hata": "Europe PMC: tam metin API'si HTTP 406 (Accept: application/json), arama 18–45 sn yanıtla zaman aşımı.",
+      "kural": {
+        "tur": "istemci",
+        "accept": "json+xml+pdf",
+        "zaman_asimi_sn": {
+          "www.ebi.ac.uk": 90
+        }
+      },
+      "onlem": "Kalıcı düzeltme ayrı PR (ai/claude/epmc-accept)."
+    },
+    {
+      "id": "D05",
+      "durum": "etkin",
+      "ilk_gorulme": "pilot-science-20",
+      "hata": "Satır numaralı ön baskı PDF'lerinde pdfplumber cümleleri böldü; tam metin alıntıları eksik.",
+      "kural": {
+        "tur": "tam_metin_oncelik",
+        "sira": [
+          "Europe PMC JATS XML",
+          "yayıncı PDF",
+          "ön baskı PDF"
+        ]
+      },
+      "onlem": "Önce yapılandırılmış XML; sunucuda Docling (editör onayıyla)."
+    },
+    {
+      "id": "D06",
+      "durum": "etkin",
+      "ilk_gorulme": "pilot-global-solutions-20 (13 Aralık 2026)",
+      "hata": "Tek bir süreç yavaş görevlerde (Europe PMC) 60 dakikaya sığmadı.",
+      "kural": {
+        "tur": "zamanlama",
+        "gorev_basina_ust_sn": 300
+      },
+      "onlem": "Görevler süreçlere süreye göre dağıtılır; host başına toplam ≤1 istek/sn korunur."
+    },
+    {
+      "id": "D07",
+      "durum": "aday",
+      "ilk_gorulme": "pilot-global-solutions-20",
+      "hata": "Özetin başındaki 'RESUMO/ABSTRACT' etiketi ve sayfa/cilt numarası tek sayı olarak bulgu sınıfına girdi.",
+      "kural": {
+        "tur": "arka_plan_kalibi",
+        "kaliplar": [
+          "RESUMO",
+          "ABSTRACT",
+          "RESUMEN",
+          "ÖZET"
+        ]
+      },
+      "onlem": "Editör onayı bekliyor."
+    },
+    {
+      "id": "D08",
+      "durum": "etkin",
+      "ilk_gorulme": "pilot-global-solutions-20 (DERS_ADAYLARI: birimsiz bulgu, 5 görev)",
+      "hata": "Birimi olmayan sayılı cümleler (ör. '0.6 ETc ile kök uzunluğu arttı') bulgu sayıldı; kalite kapısı 'birim kaydı' kaldı.",
+      "kural": {
+        "tur": "bulgu_tanimi",
+        "deger": "sayı + etki + karşılaştırma + birim"
+      },
+      "onlem": "Birimsiz cümle 'zayıf bulgu' sınıfına iner (kod: cumle_sinifi)."
+    },
+    {
+      "id": "D09",
+      "durum": "etkin",
+      "ilk_gorulme": "pilot-global-solutions-20 görev 20 (Heron'un buhar türbini makalesi 'ilgili' sayıldı)",
+      "hata": "Geniş konu terimleri (agri, tarım) ve genel çözüm terimleri (buluş, invention) teknoloji tarihi yazısını ilgili yaptı; dışlama listesi sonradan genişletildiğinde eldeki adaylar yeniden denetlenmiyordu.",
+      "kural": {
+        "tur": "dislama",
+        "gorev": 20,
+        "terimler": [
+          "aerolipie",
+          "aeolipile",
+          "buhar türbini",
+          "steam turbine",
+          "metaverse",
+          "metaverso"
+        ]
+      },
+      "onlem": "ek_tur eldeki adayları güncel dışlama listesiyle yeniden denetler; görev 20'ye dışlama terimleri eklendi."
+    },
+    {
+      "id": "D10",
+      "durum": "aday",
+      "ilk_gorulme": "pilot-global-solutions-20 görev 06 (10.36899/japs.2026.1.0008)",
+      "hata": "'These modifications reduced floral injury rates to 17.8% ... compared with 28.2%' cümlesi önceki cümleye gönderme yaptığı için konu terimi içermiyor; 'soruyla ilişkisiz' sayıldı, oysa sorunun ana bulgusu.",
+      "kural": {
+        "tur": "cumle_baglami",
+        "deger": "Yayın düzeyinde konu + çözüm + tarım bağlamı denetimini geçen yayının özet cümlesinde soruyla ilişki yayından devralınır (gönderme zamirli cümleler bu kapsamın içindedir)."
+      },
+      "onlem": "Editör onayı bekliyor. Ölçüm (14 Aralık 2026, yapay zekâ etiketi, scripts/ders_olcumu.py K2→K3): sınav-100 örneklemi cümle F1 0,636→0,800; bağımsız sınav-50 örneklemi cümle P 0,75→0,875, R 0,25→0,583, F1 0,375→0,700. Yayın kararları değişmez."
+    },
+    {
+      "id": "D11",
+      "durum": "etkin",
+      "ilk_gorulme": "ders ölçümü (13 Aralık 2026): pilot-global-solutions-20 dışlama örneklerinde 26 yayın 'hasta' terimiyle dışlandı",
+      "hata": "Dışlama terimi 'hasta ' (sonunda boşluk) desen kurulurken kırpıldı ve sözcük başı eşleşmesiyle 'hastalık' kelimesini de yakaladı; Türkçe bitki ve hayvan hastalığı yayınları konu dışı sayıldı.",
+      "kural": {
+        "tur": "desen",
+        "deger": "Sonunda boşluk olan terim tam sözcüktür (app.arastirma_dersleri.desen)."
+      },
+      "onlem": "Ortak modülde düzeltildi; test: 'narenciye hastalıkları' dışlanmaz, 'hasta yatağı' dışlanır."
+    },
+    {
+      "id": "D21",
+      "durum": "aday",
+      "ilk_gorulme": "tob_belge doğrulama kuyruğu teşhisi (14 Aralık 2026): TURJAF 1808 tablolarında birim sütun başlığında değil tablo başlığında ya da üst başlıkta",
+      "hata": "Birimi yalnız tablo başlığında (caption) yazan tablolarda bütün hücreler 'birim yok' ile doğrulama kuyruğuna düşüyor.",
+      "kural": {
+        "tur": "tablo_birimi",
+        "deger": "Tablo başlığında tek bir açık birim yazıyorsa ve sütun başlığı ile satır etiketinde birim yoksa birim tablo başlığından alınır; kayıt birim_kaynagi: tablo_basligi taşır (tob_kurumlari.json belge_isleme.tablo_basligi_birimi)."
+      },
+      "onlem": "Editör onayı bekliyor; varsayılan kapalı. Açılmadan önce yanlış birim atanan hücre sayısı ölçülmeli (hedef 0); başlıkta birden çok birim varsa uygulanmaz."
+    },
+    {
+      "id": "D22",
+      "durum": "aday",
+      "ilk_gorulme": "bilim motoru künye denetimi (14 Aralık 2026): 70 künyenin 3'ü diş hekimliği yayını (10.1016/j.jdsr.2025.12.001, 10.1186/s12903-026-07688-x, 10.1186/s12903-026-08289-4)",
+      "hata": "Kök kanalı yıkaması ('irrigation activation'), implant ve tükürük çalışmaları 'irrigation' sözcüğüyle tarımsal sulama araştırması sanıldı; ortak dışlama listesinde diş hekimliği terimi yok.",
+      "kural": {
+        "tur": "dislama",
+        "terimler": [
+          "root canal",
+          "endodontic",
+          "endodontics",
+          "dental",
+          "dentistry",
+          "tooth",
+          "teeth",
+          "periodontal",
+          "orthodontic",
+          "dental implant",
+          "salivary",
+          "oral health",
+          "diş hekimliği",
+          "kök kanal"
+        ]
+      },
+      "onlem": "Editör onayı bekliyor. Etkin olursa ortak dışlamaya girer (cozum_kesfi, science, arastirma_yurutucu). 'dental' ve 'tooth' tarımda nadirdir; hayvan diş sağlığı yayınlarını da dışlar, yanlış negatif riski ölçülmeli."
+    }
+  ]
+}

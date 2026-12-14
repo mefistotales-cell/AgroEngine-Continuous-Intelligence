@@ -1,8 +1,12 @@
 [Unit]
-Description=AgroEngine araştırma döngüsü — 4 saatte bir
+Description=AgroEngine araştırma döngüsü — sürekli: önceki döngü bittikten 15 dk sonra (en geç 4 saatte bir)
 
 [Timer]
 OnBootSec=5min
+# Sürekli çalışma (13 Aralık 2026, editör kararı): döngü bitince 15 dk dinlenip yeniden başlar; kuyruk keşfi ve
+# TOB belge işleme her döngüde küçük partiyle ilerler. systemd aynı anda iki döngü başlatmaz. Kaynak başına hız
+# sınırları, robots kuralları ve adımların kendi periyot damgaları (günlük/haftalık adımlar) aynen geçerlidir.
+OnUnitInactiveSec=15min
 OnCalendar=*-*-* 00/4:17:00
 RandomizedDelaySec=300
 Persistent=true

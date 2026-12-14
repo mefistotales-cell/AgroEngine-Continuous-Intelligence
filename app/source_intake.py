@@ -12,7 +12,10 @@ from app.site_memory import canonical,inspect,read_inventory
 from app.category_map import classify,classify_topic,is_agricultural
 from app.sitemap_intake import discover as discover_sitemap
 
-KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss"}
+KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss",
+       # TCMB resmî Atom akışı (Alt menü > RSS; 13 Ara 2026): veri yayın takvimi (enflasyon, ödemeler dengesi, anketler).
+       # Tarihler Türkçe ("11 Ara 2026"), bağlantılar http:// → turkce_tarih ve kendi_https.
+       "TCMB":"https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/RSS/Veriler"}
 AGENT="AgroEngineResearch"
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.feeds=[]
@@ -74,6 +77,27 @@ def fetch(url,hosts,accept=ACCEPT_FEED,truncate=False):
             if not truncate:raise ValueError("Response too large")
             raw=raw[:2_000_000]
         return raw,r.url
+TR_AYLAR={"oca":1,"şub":2,"mar":3,"nis":4,"may":5,"haz":6,"tem":7,"ağu":8,"eyl":9,"eki":10,"kas":11,"ara":12}
+def turkce_tarih(s):
+    """'11 Ara 2026 10:00:00' / '11 Aralık 2026' (TCMB Atom akışları) → ISO gün; saat dilimi yazılmadığı için güven 'orta'.
+    Ay adı ya da kısaltması tanınmazsa ya da gün geçersizse None (tahmin yok)."""
+    m=re.fullmatch(r"(\d{1,2})\s+([^\W\d_]+)\s+(\d{4})(?:\s+\d{1,2}:\d\d(?::\d\d)?)?",s.strip())
+    if not m:return None
+    ay=TR_AYLAR.get(m.group(2).replace("İ","i").replace("I","ı").lower()[:3])
+    if not ay:return None
+    try:return datetime(int(m.group(3)),ay,int(m.group(1))).date().isoformat()
+    except ValueError:return None
+HAFTA_GUNLERI=("mon","tue","wed","thu","fri","sat","sun")
+def ay_gun_tarihi(s):
+    """Kaynağın kendisi ay/gün sırası beyan ettiğinde (kayıtta tarih_sirasi: "ay_gun"): 'Sat, 12/12/2026 - 09:47' → '2026-12-12'.
+    Tahmin yok: biçim tutmazsa, gün geçersizse ya da yazılı haftanın günü tarihle uyuşmazsa ValueError. Saat dilimi yazılmadığı
+    için güven date_info'da 'orta' kalır. Biçim uymayan (RFC 822/ISO) tarih olduğu gibi döner."""
+    m=re.fullmatch(r"(?:([A-Za-z]{3})[a-z]*,?\s+)?(\d{1,2})/(\d{1,2})/(\d{4})(?:\s*-?\s*\d{1,2}:\d\d(?::\d\d)?)?",(s or "").strip())
+    if not m:return s
+    try:d=datetime(int(m.group(4)),int(m.group(2)),int(m.group(3))).date()
+    except ValueError:raise ValueError("Ay/gün tarihi geçersiz") from None
+    if m.group(1) and m.group(1).lower()!=HAFTA_GUNLERI[d.weekday()]:raise ValueError("Haftanın günü tarihle uyuşmuyor")
+    return d.isoformat()
 def date_info(s):
     """Yayın tarihi ve güveni. Saat dilimli tarih UTC gününe çevrilir (Türkiye'de gece 00-03 arası yayınlar
     UTC'de önceki gündür; yerel tarih 'gelecek' sayılıp atılmamalı). Saat dilimsiz ya da yalnızca gün → 'orta'."""
@@ -81,6 +105,8 @@ def date_info(s):
     if not s:raise ValueError("Tarih yok")
     try:stamp=datetime.fromisoformat(s.replace("Z","+00:00"))
     except ValueError:
+        tr=turkce_tarih(s)
+        if tr:return tr,"orta"
         stamp=parsedate_to_datetime(s)
         if stamp is None:raise ValueError("Tarih çözülemedi")
     if stamp.tzinfo is None:
@@ -139,6 +165,12 @@ def truncated_feed(raw):
         if i>0 and (b"<rss" in raw[:4096] or b"<feed" in raw[:4096]):
             return raw[:i+len(end)]+close
     return None
+def kendi_https(link,source):
+    """Akışta http:// yazılmış bağlantı, kaynağın KENDİ alan adındaysa https'e yükseltilir (TCMB Atom akışları http
+    yazar, site https sunar). Başka alan adındaki http bağlantısı olduğu gibi kalır ve intake'te reddedilir."""
+    ev=(urllib.parse.urlsplit(source.get("homepage") or "").hostname or "").removeprefix("www.")
+    h=(urllib.parse.urlsplit(link).hostname or "").removeprefix("www.")
+    return https_upgrade(link) if ev and h==ev else link
 def parse_feed(raw,source,day):
     root=feed_root(raw);out=[]
     if root.tag.split("}")[-1] not in ("rss","feed","RDF"):raise ValueError("Not RSS/Atom")
@@ -149,6 +181,7 @@ def parse_feed(raw,source,day):
         try:
             link=val("link")
             if "link" in fields and not link:link=fields["link"].get("href","")
+            link=kendi_https(link,source)
             stamp=val("published") or val("pubDate") or val("date")
             title=val("title")
             summary=val("description") or val("summary") or val("content")
@@ -168,6 +201,7 @@ def build_item(source,day,link,title,stamp,summary):
         if not m:return None
         title=f"Eurostat veri güncellemesi: {m.group(0)} — {summary}".strip(" —")
     classification=classify_topic(title,summary,source.get("topics",[]))
+    if source.get("tarih_sirasi")=="ay_gun":stamp=ay_gun_tarihi(stamp)
     published,confidence=date_info(stamp)
     item=intake(dict(url=link,publisher=source["name"],title=title,published=published,region=source["region"],topic=classification["topic"],language=source["language"],topic_review_required=True),day)
     item["date_confidence"]=confidence
@@ -175,7 +209,7 @@ def build_item(source,day,link,title,stamp,summary):
 def read_api(source,day,hosts):
     """Resmî JSON API kanalı (app.api_kanallari); robots API alan adında denetlenir, engel aşılmaz."""
     from app import api_kanallari, robots_gate
-    url=api_kanallari.istek(source["api"],day)
+    url=api_kanallari.istek(source["api"],day,source)
     host=urllib.parse.urlsplit(url).hostname
     rp=robots_gate.rules_for(url,fetch_robots)
     if not rp.can_fetch(AGENT,url):raise ValueError("robots disallows API: "+rp.reason)
@@ -196,7 +230,23 @@ def read_source(source,day):
         first=erisim_onarim.onar(source,day,first,read_once)
     first.setdefault("homepage",source["homepage"])
     return first
+GUNLER=("pazartesi","sali","carsamba","persembe","cuma","cumartesi","pazar")
+GUNLUK="gunluk"
+GUNLUK_SAAT=range(4,8)  # UTC; sunucu döngüsü 00/4:17'de: günde tek döngü (04.17 UTC = 07.17 TSİ) bu aralığa düşer
+def haftalik_atla(source,day,saat=None):
+    """Kayıtta `okuma_gunu` varsa kaynak yalnız o gün okunur (haftalık; ör. dergi kanalları). "gunluk": her gün yalnız
+    GUNLUK_SAAT aralığındaki döngüde (günde bir kez). Diğer zamanlarda hiç istek gönderilmez; durum "ok" kalır (kaynak
+    hatası değildir, onarım zinciri tetiklenmez), `atlandi` nedeni yazar."""
+    g=source.get("okuma_gunu")
+    if g==GUNLUK:
+        saat=datetime.now(timezone.utc).hour if saat is None else saat
+        if saat in GUNLUK_SAAT:return None
+        return {"name":source["name"],"status":"ok","method":"gunluk","atlandi":f"günlük kaynak: yalnız {GUNLUK_SAAT.start:02d}-{GUNLUK_SAAT.stop:02d} UTC döngüsünde okunur","items":[]}
+    if not g or GUNLER.index(g)+1==datetime.fromisoformat(day).isoweekday():return None
+    return {"name":source["name"],"status":"ok","method":"haftalik","atlandi":f"haftalık kaynak: yalnız {g} okunur","items":[]}
 def read_once(source,day):
+    atla=haftalik_atla(source,day)
+    if atla:return atla
     home=source["homepage"];host=urllib.parse.urlsplit(home).hostname
     hosts={host,host.removeprefix("www."),"www."+host.removeprefix("www.")}
     from app import robots_gate
@@ -232,7 +282,8 @@ def read_once(source,day):
 YONLENDIRME_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/server-status.json"
 def sunucu_durumu(url=YONLENDIRME_URL,simdi=None,getir=None):
     """(yönlendirme, sunucu adayları): server-sync'in data dalına yazdığı server-status.json. Yalnız GitHub'da; dosya
-    alınamaz, bozuk ya da 24 saatten eskiyse ({}, {}) döner ve GitHub her kaynağı okur (bilgi akışı kopmaz)."""
+    alınamaz, bozuk ya da 24 saatten eskiyse ({}, {}) döner ve GitHub her kaynağı okur (yalnız sunucu kesintisinde acil yedek;
+    bilgi akışı kopmaz). Sunucu ilkesinde (`ilke: sunucu`) GitHub hiçbir kaynağı sorgulamaz (`*` anahtarı)."""
     import os
     if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("AGROENGINE_YONLENDIRME")=="0":return {},{}
     try:
@@ -242,9 +293,12 @@ def sunucu_durumu(url=YONLENDIRME_URL,simdi=None,getir=None):
         t=datetime.strptime(y["uretildi"],"%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
         if (now-t).total_seconds()>24*3600:return {},{}
         yon={k:v for k,v in (y.get("kaynaklar") or {}).items() if v in ("sunucu","github")}
+        if y.get("ilke")=="sunucu":
+            # Sunucu ilkesi: GitHub kaynak sorgulamaz, yalnız sunucunun okuduğunu işler ve yayınlar (data dalı).
+            yon={**{k:"sunucu" for k in yon},"*":"sunucu"}
         adaylar={}
         for c in (d.get("sunucu_adaylari") or {}).get("adaylar") or []:
-            if isinstance(c,dict) and yon.get(c.get("publisher"))=="sunucu":adaylar.setdefault(c["publisher"],[]).append(c)
+            if isinstance(c,dict) and yon.get(c.get("publisher"),yon.get("*"))=="sunucu":adaylar.setdefault(c["publisher"],[]).append(c)
         return yon,adaylar
     except Exception:return {},{}
 def yonlendirme(url=YONLENDIRME_URL,simdi=None,getir=None):
@@ -265,7 +319,7 @@ def run(output):
     def oku(s):
         # Dağıtık toplama: sunucunun düzenli okuduğu kaynak GitHub'da yeniden sorgulanmaz; sunucunun okuduğu adaylar
         # (server-status.json) işleme zincirine buradan girer, hazineye ayrıca paketle yazılır.
-        if yon.get(s["name"])=="sunucu":
+        if yon.get(s["name"],yon.get("*"))=="sunucu":
             return {"name":s["name"],"status":"sunucuda","items":sunucudan(sunucu_adaylari.get(s["name"],[]),day),"homepage":s["homepage"]}
         return read_source(s,day)
     with ThreadPoolExecutor(max_workers=8) as pool:results=list(pool.map(oku,sources))

@@ -1,0 +1,438 @@
+{
+ "aciklama": "Tarım ve Orman Bakanlığı, TAGEM ve bağlı kuruluşların bilimsel yayın künyeleri. Kurumlar ve künyeler scripts/tob_openalex.py ile OpenAlex'ten kodla üretilir; elle sayı yazılmaz. Kullanım yalnız bilgi çıkarımıdır (bulgu, sayı, yöntem, künye): yayın, yeniden dağıtım ve ticari kullanım yok (editör kararı, 13 Aralık 2026). Siteye giden taslakta yalnız bulgu, sayı ve kaynak bağlantısı yer alır; editör onayı şarttır.",
+ "kural": {
+  "kok_kurum": "I4405262973",
+  "alan_adlari": [
+   "tarimorman.gov.tr",
+   "tarim.gov.tr",
+   "ogm.gov.tr",
+   "dsi.gov.tr",
+   "tigem.gov.tr",
+   "tmo.gov.tr",
+   "esk.gov.tr"
+  ],
+  "iliski_turleri": [
+   "predecessor",
+   "successor",
+   "child"
+  ],
+  "gruplar": {
+   "tagem": [
+    "arastirma.tarimorman.gov.tr",
+    "arastirma.tarim.gov.tr",
+    "/tagem"
+   ],
+   "veteriner": [
+    "vetkontrol."
+   ],
+   "bagli_kurulus": [
+    "ogm.gov.tr",
+    "dsi.gov.tr",
+    "tigem.gov.tr",
+    "tmo.gov.tr",
+    "esk.gov.tr"
+   ]
+  },
+  "eski_adlar": [
+   "Tarım ve Köyişleri Bakanlığı",
+   "Ministry of Agriculture and Rural Affairs",
+   "Gıda Tarım ve Hayvancılık Bakanlığı"
+  ],
+  "adres_aramalari": [
+   {
+    "grup": "tmo",
+    "ad": "Toprak Mahsulleri Ofisi",
+    "ifadeler": [
+     "Toprak Mahsulleri Ofisi",
+     "Turkish Grain Board"
+    ]
+   },
+   {
+    "grup": "tigem",
+    "ad": "Tarım İşletmeleri Genel Müdürlüğü",
+    "ifadeler": [
+     "Tarım İşletmeleri Genel Müdürlüğü",
+     "General Directorate of Agricultural Enterprises"
+    ]
+   },
+   {
+    "grup": "esk",
+    "ad": "Et ve Süt Kurumu",
+    "ifadeler": [
+     "Et ve Süt Kurumu",
+     "Meat and Milk Board"
+    ]
+   },
+   {
+    "grup": "bakanlik",
+    "ad": "Tarım ve Orman Bakanlığı ve eski adları",
+    "ifadeler": [
+     "Tarım ve Orman Bakanlığı",
+     "Ministry of Agriculture and Forestry",
+     "Gıda Tarım ve Hayvancılık Bakanlığı",
+     "Tarım ve Köyişleri Bakanlığı"
+    ]
+   },
+   {
+    "grup": "tagem",
+    "ad": "TAGEM",
+    "ifadeler": [
+     "Tarımsal Araştırmalar ve Politikalar"
+    ]
+   },
+   {
+    "grup": "dsi",
+    "ad": "DSİ Genel Müdürlüğü",
+    "ifadeler": [
+     "Devlet Su İşleri",
+     "State Hydraulic Works"
+    ]
+   }
+  ]
+ },
+ "uretildi": "2026-12-13",
+ "kaynak": "https://api.openalex.org/institutions ve https://api.openalex.org/works (CC0 üst veri)",
+ "istek_sayisi": 81,
+ "eksik_aralik": [],
+ "kurumlar": [
+  {
+   "openalex": "I4405262973",
+   "ad": "Ministry of Agriculture and Forestry",
+   "ana_sayfa": "https://www.tarimorman.gov.tr",
+   "ror": "https://ror.org/00tmg5839",
+   "tur": "government",
+   "yayin": 2383,
+   "secim": [
+    "alan_adi",
+    "kok"
+   ],
+   "grup": "bakanlik",
+   "kunyede": 2340
+  },
+  {
+   "openalex": "I4210146749",
+   "ad": "Ministry of Food Agriculture and Livestock",
+   "ana_sayfa": "http://www.tarim.gov.tr/Sayfalar/EN/AnaSayfa.aspx",
+   "ror": "https://ror.org/04cdzx077",
+   "tur": "government",
+   "yayin": 767,
+   "secim": [
+    "alan_adi",
+    "soy_agaci",
+    "iliskili_kurum"
+   ],
+   "grup": "bakanlik",
+   "kunyede": 735
+  },
+  {
+   "openalex": "I4210105427",
+   "ad": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü",
+   "ana_sayfa": "https://www.tarimorman.gov.tr/TAGEM",
+   "ror": "https://ror.org/0174skq71",
+   "tur": "government",
+   "yayin": 718,
+   "secim": [
+    "alan_adi",
+    "soy_agaci",
+    "iliskili_kurum"
+   ],
+   "grup": "tagem",
+   "kunyede": 691
+  },
+  {
+   "openalex": "I4405262793",
+   "ad": "Plant Protection Central Research Institute",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/zmmae",
+   "ror": "https://ror.org/056f75089",
+   "tur": "government",
+   "yayin": 584,
+   "secim": [
+    "alan_adi",
+    "soy_agaci"
+   ],
+   "grup": "tagem",
+   "kunyede": 544
+  },
+  {
+   "openalex": "I4405255127",
+   "ad": "Su Ürünleri Merkez Araştırma Enstitüsü",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/sumae",
+   "ror": "https://ror.org/02n6s8k31",
+   "tur": "government",
+   "yayin": 542,
+   "secim": [
+    "alan_adi"
+   ],
+   "grup": "tagem",
+   "kunyede": 527
+  },
+  {
+   "openalex": "I4405259662",
+   "ad": "DSI Genel Mudurlugu",
+   "ana_sayfa": "https://www.dsi.gov.tr",
+   "ror": "https://ror.org/02h7ap815",
+   "tur": "government",
+   "yayin": 516,
+   "secim": [
+    "alan_adi"
+   ],
+   "grup": "bagli_kurulus",
+   "kunyede": 501
+  },
+  {
+   "openalex": "I4405253952",
+   "ad": "Black Sea Agricultural Research Institute",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/ktae/",
+   "ror": "https://ror.org/018681541",
+   "tur": "government",
+   "yayin": 476,
+   "secim": [
+    "alan_adi"
+   ],
+   "grup": "tagem",
+   "kunyede": 459
+  },
+  {
+   "openalex": "I4405272623",
+   "ad": "Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/yalovabahce",
+   "ror": "https://ror.org/04f525v13",
+   "tur": "government",
+   "yayin": 357,
+   "secim": [
+    "alan_adi",
+    "iliskili_kurum"
+   ],
+   "grup": "tagem",
+   "kunyede": 339
+  },
+  {
+   "openalex": "I4210163458",
+   "ad": "General Directorate of Forestry",
+   "ana_sayfa": "https://www.ogm.gov.tr/lang/en",
+   "ror": "https://ror.org/05fc6mp70",
+   "tur": "government",
+   "yayin": 324,
+   "secim": [
+    "alan_adi"
+   ],
+   "grup": "bagli_kurulus",
+   "kunyede": 298
+  },
+  {
+   "openalex": "I4405263252",
+   "ad": "Aegean Agricultural Research Institute",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/etae/Sayfalar/EN/Anasayfa.aspx",
+   "ror": "https://ror.org/04cbh4w91",
+   "tur": "government",
+   "yayin": 308,
+   "secim": [
+    "alan_adi",
+    "iliskili_kurum"
+   ],
+   "grup": "tagem",
+   "kunyede": 295
+  },
+  {
+   "openalex": "I4405257798",
+   "ad": "Alata Bahçe Kültürleri̇ Araştirma Ensti̇tüsü Müdürlüğü",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/alata",
+   "ror": "https://ror.org/05pf27s53",
+   "tur": "government",
+   "yayin": 285,
+   "secim": [
+    "alan_adi",
+    "soy_agaci"
+   ],
+   "grup": "tagem",
+   "kunyede": 279
+  },
+  {
+   "openalex": "I4405258191",
+   "ad": "Doğu Akdeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/dagtem",
+   "ror": "https://ror.org/008sahv08",
+   "tur": "government",
+   "yayin": 258,
+   "secim": [
+    "alan_adi",
+    "soy_agaci"
+   ],
+   "grup": "tagem",
+   "kunyede": 226
+  },
+  {
+   "openalex": "I4210146513",
+   "ad": "İstanbul Pendik Veteriner Kontrol Enstitüsü",
+   "ana_sayfa": "https://vetkontrol.tarim.gov.tr/pendik",
+   "ror": "https://ror.org/046h96256",
+   "tur": "government",
+   "yayin": 236,
+   "secim": [
+    "alan_adi",
+    "soy_agaci",
+    "iliskili_kurum"
+   ],
+   "grup": "veteriner",
+   "kunyede": 234
+  },
+  {
+   "openalex": "I4405281227",
+   "ad": "İzmir Bornova Veteriner Kontrol Enstitüsü",
+   "ana_sayfa": "https://vetkontrol.tarimorman.gov.tr/bornova",
+   "ror": "https://ror.org/042gez265",
+   "tur": "government",
+   "yayin": 162,
+   "secim": [
+    "alan_adi"
+   ],
+   "grup": "veteriner",
+   "kunyede": 160
+  },
+  {
+   "openalex": "I4405259273",
+   "ad": "Koyunculuk Araştırma Enstitüsü Müdürlüğü",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/koyunculuk",
+   "ror": "https://ror.org/020eh9934",
+   "tur": "government",
+   "yayin": 139,
+   "secim": [
+    "alan_adi",
+    "soy_agaci"
+   ],
+   "grup": "tagem",
+   "kunyede": 135
+  },
+  {
+   "openalex": "I4405290913",
+   "ad": "Gıda ve Yem Kontrol Merkez Araştırma Enstitüsü Müdürlüğü",
+   "ana_sayfa": "https://arastirma.tarimorman.gov.tr/bursagida",
+   "ror": "https://ror.org/03bnr0p08",
+   "tur": "government",
+   "yayin": 136,
+   "secim": [
+    "alan_adi",
+    "soy_agaci"
+   ],
+   "grup": "tagem",
+   "kunyede": 135
+  },
+  {
+   "openalex": "I4405279207",
+   "ad": "Orman ve Su İşleri Bakanlığı",
+   "ana_sayfa": "https://www.ormansu.gov.tr",
+   "ror": "https://ror.org/014q8ck30",
+   "tur": "government",
+   "yayin": 107,
+   "secim": [
+    "iliskili_kurum"
+   ],
+   "grup": "bakanlik",
+   "kunyede": 103
+  },
+  {
+   "openalex": "I4405272554",
+   "ad": "General Directorate of Nature Conservation and National Parks",
+   "ana_sayfa": "https://www.tarimorman.gov.tr/DKMP",
+   "ror": "https://ror.org/04b0q8n23",
+   "tur": "government",
+   "yayin": 87,
+   "secim": [
+    "alan_adi"
+   ],
+   "grup": "bakanlik",
+   "kunyede": 85
+  },
+  {
+   "openalex": "I4405253746",
+   "ad": "Konya Veterinary Control Institute",
+   "ana_sayfa": "https://vetkontrol.tarimorman.gov.tr/konya/Sayfalar/AnaSayfa.aspx",
+   "ror": "https://ror.org/011rc5898",
+   "tur": "government",
+   "yayin": 77,
+   "secim": [
+    "alan_adi"
+   ],
+   "grup": "veteriner",
+   "kunyede": 76
+  }
+ ],
+ "eski_adlar_sonucu": [
+  {
+   "ad": "Tarım ve Köyişleri Bakanlığı",
+   "sonuc": "kayıt yok"
+  },
+  {
+   "ad": "Ministry of Agriculture and Rural Affairs",
+   "sonuc": "kayıt yok"
+  },
+  {
+   "ad": "Gıda Tarım ve Hayvancılık Bakanlığı",
+   "sonuc": [
+    {
+     "openalex": "I4210146749",
+     "ad": "Ministry of Food Agriculture and Livestock"
+    }
+   ]
+  }
+ ],
+ "ozet": {
+  "kurum": 19,
+  "kurum_basina_yayin_toplami": 8462,
+  "openalex_kaydi": 7585,
+  "benzersiz_kunye": 7585,
+  "tekillestirme_orani_yuzde": 10.36,
+  "yil_2010_2026": 7123,
+  "acik_erisim": 5782,
+  "pdf_adresi": 4649,
+  "cc_lisansli_pdf": 2511,
+  "lisanssiz_acik_pdf": 2090,
+  "acik_pdf": 4649,
+  "kapali": 1803,
+  "yalniz_adres_eslesmesi": 213,
+  "grup": {
+   "bagli_kurulus": 2,
+   "bakanlik": 4,
+   "tagem": 10,
+   "veteriner": 3
+  }
+ },
+ "adres_aramalari_sonucu": [
+  {
+   "grup": "tmo",
+   "ad": "Toprak Mahsulleri Ofisi",
+   "yayin": 18,
+   "kurum_kaydinda_olmayan": 18
+  },
+  {
+   "grup": "tigem",
+   "ad": "Tarım İşletmeleri Genel Müdürlüğü",
+   "yayin": 36,
+   "kurum_kaydinda_olmayan": 33
+  },
+  {
+   "grup": "esk",
+   "ad": "Et ve Süt Kurumu",
+   "yayin": 26,
+   "kurum_kaydinda_olmayan": 15
+  },
+  {
+   "grup": "bakanlik",
+   "ad": "Tarım ve Orman Bakanlığı ve eski adları",
+   "yayin": 2503,
+   "kurum_kaydinda_olmayan": 88
+  },
+  {
+   "grup": "tagem",
+   "ad": "TAGEM",
+   "yayin": 114,
+   "kurum_kaydinda_olmayan": 0
+  },
+  {
+   "grup": "dsi",
+   "ad": "DSİ Genel Müdürlüğü",
+   "yayin": 486,
+   "kurum_kaydinda_olmayan": 57
+  }
+ ]
+}
