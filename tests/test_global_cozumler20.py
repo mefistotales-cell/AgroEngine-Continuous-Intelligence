@@ -152,3 +152,45 @@ def test_hafiza_onceki_calismadan_okur_ve_tam_metni_yeniden_indirmez(tmp_path):
     out = gc.tam_metin(None, [a], {}, SICAK, onceki=h["tam_metin"])  # ist=None: ağ isteği yapılsaydı hata verirdi
     assert out[0]["durum"] == "okundu" and out[0]["yol"].startswith("hafıza: eski-calisma/01-x")
     assert out[0]["cumleler"][0]["sinif"] == "bulgu"
+
+
+def _ham_basarisiz(tmp_path, ts, kayitlar):
+    import json
+    ham = tmp_path / "onceki" / "ham"
+    ham.mkdir(parents=True, exist_ok=True)
+    (ham / f"0{len(list(ham.iterdir())) + 1}-x.json").write_text(json.dumps({"ts": ts, "adaylar": [], "tam_metin": kayitlar}), encoding="utf-8")
+
+
+def test_basarisiz_erisim_hafizasi_kalici_hatalari_ayirir(tmp_path):
+    import time
+    simdi = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    _ham_basarisiz(tmp_path, simdi, [
+        {"doi": "10.1/a", "yol": "açık PDF https://pub.example/a.pdf", "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"},
+        {"doi": "10.1/b", "yol": "açık PDF https://pub.example/b.pdf", "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"},
+        {"doi": "10.1/c", "yol": "açık PDF https://x.example/c.pdf", "durum": "erişilemedi: HTTP 429: 2 yeniden denemeden sonra sürdü"},
+        {"doi": "10.1/d", "yol": "açık PDF https://x.example/d.pdf", "durum": "erişilemedi: HTTP 503: 2 yeniden denemeden sonra sürdü"},
+        {"doi": "10.1/e", "yol": "açık PDF https://y.example/e.pdf", "durum": "erişilemedi: HTTP 404: kaynak isteği reddetti"}])
+    _ham_basarisiz(tmp_path, "2025-01-01T00:00:00Z", [  # 30 günden eski: yeniden denenir
+        {"doi": "10.1/f", "yol": "açık PDF https://z.example/f.pdf", "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"}])
+    h = gc.hafiza(SICAK, kok=tmp_path)
+    assert sorted(h["basarisiz"]) == ["10.1/a", "10.1/b", "10.1/e"]  # 429/503 geçici, eski kayıt bayat
+    assert h["engelli_host"] == {"pub.example": 2}  # 404 izin reddi değildir; tek 403 host engeli sayılmaz
+
+
+def test_tam_metin_kalici_hatayi_ve_engelli_hostu_yeniden_istemez(tmp_path):
+    class Ist:
+        istenen = []
+
+        def json(self, url):
+            self.istenen.append(url)
+            return {"best_oa_location": {"pdf_url": "https://pub.example/yeni.pdf"}}
+
+        def ham(self, url):
+            raise AssertionError("engelli hosttan PDF istendi: " + url)
+    ist = Ist()
+    aday = [{"denetim": {"karar": "ilgili"}, "lisans": "cc-by", "doi": f"10.1/{x}", "acik_kopyalar": []} for x in "abcdefg"]
+    basarisiz = {f"10.1/{x}": {"durum": "erişilemedi: HTTP 403: kaynak isteği reddetti", "kaynak": "onceki/01-x"} for x in "abcde"}
+    out = gc.tam_metin(ist, aday, {}, SICAK, deneme_ust=2, basarisiz=basarisiz, engelli_host={"pub.example": 2})
+    assert [x["durum"].split(" (")[0] for x in out] == ["atlandı: hafızada kalıcı erişim hatası"] * 5 + \
+        ["atlandı: hafızada izin reddeden host"] * 2  # hafıza atlaması deneme hakkı tüketmez; f ve g yine denenir
+    assert len(ist.istenen) == 2

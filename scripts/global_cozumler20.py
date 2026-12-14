@@ -183,6 +183,33 @@ def epmc_ekle(ist, g, t, adaylar, n=15):
     return {"durum": "sonuc_var" if kayitlar else "sonuc_yok", "sayi": len(kayitlar), "yeni": yeni, "neden": None}
 
 
+# Başarısız erişim hafızası (acil düzeltme 2, 14 Aralık 2026). Sınav 100'de 1. turda erişilemeyen 23 DOI 2. turda
+# yeniden istendi. Kalıcı hatalar (izin yok, bulunamadı, robots, PDF değil) HAFIZA_GUN gün yeniden denenmez; geçici
+# hatalar (429, 5xx, bağlantı, zaman aşımı) her çalıştırmada yeniden denenir. Aynı hosttan HOST_ESIK kez izin reddi
+# (401/403/robots) alınmışsa o hosttaki başka belgeler de istenmez. Erişim engeli aşılmaz; yalnız boşa istek kesilir.
+KALICI = re.compile(r"HTTP (?:401|403|404|410|451)\b|robots\.txt|PDF değil|ayrıştırılamadı", re.I)
+ENGEL = re.compile(r"HTTP (?:401|403)\b|robots\.txt", re.I)
+HAFIZA_GUN, HOST_ESIK = 30, 2
+
+
+def kalici_hata(durum):
+    return bool(durum) and (durum.startswith("erişilemedi") or durum.startswith("ayrıştırılamadı")) and bool(KALICI.search(durum))
+
+
+def taze(ts, gun=HAFIZA_GUN, simdi=None):
+    """`ts` (ISO, Z) son `gun` gün içinde mi; tarihsiz kayıt taze sayılmaz (yeniden denenir)."""
+    try:
+        t = time.mktime(time.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+    except (TypeError, ValueError):
+        return False
+    return (simdi if simdi is not None else time.time()) - t <= gun * 86400
+
+
+def host(yol):
+    m = re.search(r"https?://([^/\s]+)", yol or "")
+    return m.group(1).lower() if m else None
+
+
 def hafiza(g, kok=None):
     """Aramadan önce hafıza: önceki çalıştırmaların ham kayıtlarında (reports/*/ham/*.json) bu göreve uyan ilgili
     yayınlar ve okunmuş tam metinler. Ağ isteği yok. Eşleşme başlıkta konu + çözüm terimiyle (özet depoda yok);
@@ -190,7 +217,7 @@ def hafiza(g, kok=None):
     kok = Path(kok or ROOT / "reports")
     konu, coz = desen(g["konu"]), desen(g["cozum"])
     ilgi_desen = desen(g["konu"] + g["cozum"])
-    yayin, tam = {}, {}
+    yayin, tam, basarisiz, engel = {}, {}, {}, {}
     for f in sorted(kok.glob("*/ham/*.json")):
         try:
             r = json.loads(f.read_text(encoding="utf-8"))
@@ -207,7 +234,14 @@ def hafiza(g, kok=None):
         for t in r.get("tam_metin") or []:
             if t.get("durum") == "okundu" and t.get("doi"):
                 tam.setdefault(t["doi"].lower(), {**t, "kaynak": kaynak})
-    return {"yayin": list(yayin.values()), "tam_metin": tam}
+            elif kalici_hata(t.get("durum")) and t.get("doi") and taze(r.get("ts")):
+                k = {"doi": t["doi"], "durum": t["durum"], "kaynak": kaynak, "ts": r.get("ts"), "host": host(t.get("yol"))}
+                basarisiz.setdefault(t["doi"].lower(), k)
+    for k in basarisiz.values():
+        if k["host"] and ENGEL.search(k["durum"]):
+            engel[k["host"]] = engel.get(k["host"], 0) + 1
+    return {"yayin": list(yayin.values()), "tam_metin": tam, "basarisiz": basarisiz,
+            "engelli_host": {h: n for h, n in engel.items() if n >= HOST_ESIK}}
 
 
 def cc_mi(lisans):
@@ -221,14 +255,18 @@ def pdf_metni(raw, sayfa=25):
         return "\n".join((pg.extract_text() or "") for pg in pdf.pages[:sayfa])
 
 
-def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5, bitis=None, onceki=None):
+def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5, bitis=None, onceki=None, basarisiz=None, engelli_host=None):
     """İlgili ve CC lisanslı adaylar: önce Europe PMC tam metin (PMC), yoksa OpenAlex'teki açık PDF.
     `bitis` (time.monotonic) geçildiyse yeni belge istenmez (D06). `onceki` (hafiza()["tam_metin"]): daha önce
-    okunmuş belge yeniden indirilmez, kaydı bugünkü kurallarla kullanılır."""
+    okunmuş belge yeniden indirilmez, kaydı bugünkü kurallarla kullanılır. `basarisiz`/`engelli_host`
+    (hafiza()): kalıcı hata veren DOI ya da izin reddeden host yeniden istenmez; atlanan kayıt deneme hakkı tüketmez."""
     out = []
+
+    def denenen():
+        return sum(not str(x.get("durum", "")).startswith("atlandı: hafıza") for x in out)
     ilgi_desen = desen(g["konu"] + g["cozum"])
     for a in adaylar:
-        if sum(x["durum"] == "okundu" for x in out) >= okuma_ust or len(out) >= deneme_ust:
+        if sum(x["durum"] == "okundu" for x in out) >= okuma_ust or denenen() >= deneme_ust:
             break
         if bitis is not None and time.monotonic() > bitis:
             out.append({"doi": None, "durum": "atlandı: D06 süre sınırı"})
@@ -239,6 +277,11 @@ def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5, bitis=None, onceki=
         if eski:
             out.append({**{k: v for k, v in eski.items() if k != "kaynak"}, "yol": f"hafıza: {eski['kaynak']} ({eski.get('yol')})",
                         "cumleler": [{**c, "sinif": cumle_sinifi(c["cumle"], ilgi_desen)} for c in eski.get("cumleler") or []]})
+            continue
+        hata = (basarisiz or {}).get((a.get("doi") or "").lower())
+        if hata:
+            out.append({"doi": a.get("doi"), "lisans": a.get("lisans"), "yol": f"hafıza: {hata['kaynak']}",
+                        "durum": f"atlandı: hafızada kalıcı erişim hatası ({hata['durum']})"})
             continue
         pmc = next((m.group(1).upper() for u in a.get("acik_kopyalar") or [] for m in [ck.PMC_URL.match(u or "")] if m), None)
         kayit = {"doi": a.get("doi"), "lisans": a.get("lisans"), "yol": None, "durum": None}
@@ -253,6 +296,10 @@ def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5, bitis=None, onceki=
                 if not pdf:
                     continue
                 kayit["yol"] = f"açık PDF {pdf}"
+                if host(pdf) in (engelli_host or {}):
+                    kayit["durum"] = f"atlandı: hafızada izin reddeden host ({host(pdf)}, {engelli_host[host(pdf)]} kez)"
+                    out.append(kayit)
+                    continue
                 raw = ist.ham(pdf)
                 if raw[:5] != b"%PDF-":
                     raise ValueError("PDF değil")
@@ -334,7 +381,8 @@ def tara(g, ortak, ist, n=12):
     sira = sorted(adaylar, key=lambda a: ({"ilgili": 0, "belirsiz": 1}.get(a["denetim"]["karar"], 2),
                                           a["denetim"].get("kanit_duzeyi", 9),
                                           -sum(c["sinif"] == "bulgu" for c in a["denetim"].get("cumleler") or []), -(a.get("yil") or 0)))
-    tm = tam_metin(ist, sira, t, g, bitis=t0 + ust if ust else None, onceki=haf["tam_metin"])
+    tm = tam_metin(ist, sira, t, g, bitis=t0 + ust if ust else None, onceki=haf["tam_metin"], basarisiz=haf["basarisiz"],
+                   engelli_host=haf["engelli_host"])
     if ust and any(x.get("durum") == "atlandı: D06 süre sınırı" for x in tm):
         atlanan.append("tam_metin")
         tm = [x for x in tm if x.get("durum") != "atlandı: D06 süre sınırı"]
@@ -350,7 +398,9 @@ def tara(g, ortak, ist, n=12):
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "uygulanan_dersler": ortak.get("uygulanan_dersler", []),
             "sure_siniri": {"ust_sn": ust, "atlanan": atlanan},
             "hafiza": {"onceki_ilgili_yayin": len(haf["yayin"]), "bugunku_kurallarla_bulgu": sum(len(y["bulgu"]) for y in haf["yayin"]),
-                       "yeniden_indirilmeyen_tam_metin": sum(str(x.get("yol", "")).startswith("hafıza:") for x in tm),
+                       "yeniden_indirilmeyen_tam_metin": sum(x.get("durum") == "okundu" and str(x.get("yol", "")).startswith("hafıza:") for x in tm),
+                       "atlanan_kalici_hata": sum(str(x.get("durum", "")).startswith("atlandı: hafıza") for x in tm),
+                       "engelli_host": haf["engelli_host"],
                        "ornek": [{k: y[k] for k in ("doi", "baslik", "kaynak")} | {"bulgu": y["bulgu"][:2]}
                                  for y in sorted(haf["yayin"], key=lambda y: -len(y["bulgu"]))[:10]]},
             "publish_enabled": False}
@@ -394,7 +444,9 @@ def ek_tur(g, ortak, ist, hedef, n=15):
             eklenen += 1
     okunan = sum(x.get("durum") == "okundu" for x in r["tam_metin"])
     if okunan < 2:
-        r["tam_metin"] += tam_metin(ist, sorted(yeniler, key=lambda a: a["denetim"].get("kanit_duzeyi", 9)), t, g, okuma_ust=2 - okunan)
+        haf = hafiza(g)
+        r["tam_metin"] += tam_metin(ist, sorted(yeniler, key=lambda a: a["denetim"].get("kanit_duzeyi", 9)), t, g, okuma_ust=2 - okunan,
+                                    onceki=haf["tam_metin"], basarisiz=haf["basarisiz"], engelli_host=haf["engelli_host"])
     r["adaylar"] += [sadelestir(a) for a in yeniler]
     r["adaylar"].sort(key=lambda a: ({"ilgili": 0, "belirsiz": 1}.get(a["karar"], 2), a.get("kanit_duzeyi", 9),
                                      -sum(c["sinif"] == "bulgu" for c in a["cumleler"]), -(a.get("yil") or 0)))
