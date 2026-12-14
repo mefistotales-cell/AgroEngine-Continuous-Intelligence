@@ -115,3 +115,8 @@ def test_hiz_yapilandirmada_ve_varsayilan_en_az_1sn():
     from app.dis_kaynak_erisim import ayar
     assert ayar()["aralik_sn"][m.HOST] >= 1.0
     assert isinstance(ErisimHatasi("x"), Exception)
+
+
+def test_varsayilan_istemcide_robots_kapisi_acik():
+    ist = m._istemci()
+    assert ist.robots_fetch is not None

@@ -9,7 +9,7 @@ robots.txt ve Retry-After KibarIstemci ile korunur. Bu modül kayıt değil aday
 import json
 import urllib.parse
 
-from app.dis_kaynak_erisim import ErisimHatasi, KibarIstemci, ayar
+from app.dis_kaynak_erisim import ErisimHatasi, KibarIstemci, ayar, varsayilan_robots_fetch
 
 V2_KATMAN = "Kaynak keşfi"  # motor envanteri (V2 §12) katmanı
 HOST = "api.datacite.org"
@@ -22,7 +22,7 @@ def _istemci(istemci=None, aralik=None, robots_fetch=None):
     if istemci is not None:
         return istemci
     cfg_aralik = (ayar().get("aralik_sn") or {})
-    return KibarIstemci(aralik={HOST: 1.0, **cfg_aralik, **(aralik or {})}, robots_fetch=robots_fetch)
+    return KibarIstemci(aralik={HOST: 1.0, **cfg_aralik, **(aralik or {})}, robots_fetch=robots_fetch or varsayilan_robots_fetch())
 
 
 def url_kur(sorgu, sayfa=1, boyut=25, oneki=OSF_ONEKI):
