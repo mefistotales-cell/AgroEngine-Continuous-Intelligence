@@ -1,14 +1,14 @@
 {
   "day": "2026-12-14",
   "status_counts": {
-    "aday": 19813,
+    "aday": 19947,
     "künye": 186,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 13728,
+      "aday": 13845,
       "künye": 186,
       "doğrulandı": 0,
       "editör onaylı": 9
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 818
+      "aday": 835
     }
   },
   "metrics": {
@@ -154,19 +154,19 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 168,
-    "cycle_success_rate": 88.5,
-    "_cycles": 78,
+    "cycle_success_rate": 88.9,
+    "_cycles": 81,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
-    "duplicate_rate": 0.12,
+    "duplicate_rate": 0.13,
     "duplicate_rate_eski_yontem": 0.23,
     "duplicate_detail": {
-      "satır": 581057,
-      "tekil": 580388,
-      "mükerrer": 669,
-      "çelişkili_anahtar": 321,
+      "satır": 581550,
+      "tekil": 580775,
+      "mükerrer": 775,
+      "çelişkili_anahtar": 356,
       "çelişkiler": [
         {
           "tablo": "open_data_records",
@@ -411,9 +411,9 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 10589,
-          "tekil": 10494,
-          "mükerrer": 95,
+          "satır": 10702,
+          "tekil": 10606,
+          "mükerrer": 96,
           "çelişkili anahtar": 0,
           "oran": 0.9
         },
@@ -453,11 +453,11 @@
           "oran": 0.0
         },
         "open_data_records": {
-          "satır": 12739,
-          "tekil": 12172,
-          "mükerrer": 567,
-          "çelişkili anahtar": 321,
-          "oran": 4.45
+          "satır": 13119,
+          "tekil": 12447,
+          "mükerrer": 672,
+          "çelişkili anahtar": 356,
+          "oran": 5.12
         }
       }
     },
@@ -764,7 +764,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 88.5,
+      "value": 88.9,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -788,7 +788,7 @@
     {
       "id": "duplicate_rate",
       "name": "Mükerrer bilgi oranı",
-      "value": 0.12,
+      "value": 0.13,
       "target": 0.99,
       "due": "2027-01-07",
       "status": "yolunda"
