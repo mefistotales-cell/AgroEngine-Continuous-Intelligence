@@ -11,6 +11,11 @@ WorkingDirectory=/opt/agroengine/app
 # Yapay zekâ anahtarları (Server bootstrap → deploy / ai-anahtar kurar; yoksa model adımları güvenli yedek yola düşer).
 EnvironmentFile=-/etc/agroengine/ai.env
 Environment=PYTHONUNBUFFERED=1
+# Editör (14 Aralık 2026 16.03 TSİ, "deep seek kullan sınır koyma"): yalnız bu test biriminde DeepSeek günlük çağrı
+# sınırı kaldırılır (çok büyük değer) ve bakiye tabanı 0 olur. Olağan döngüde 60/gün ve 2 USD tabanı aynen kalır.
+# Otomatik bakiye yükleme yoktur; bakiye biter ya da çağrı başarısız olursa yönlendirici Groq'a, sonra OpenRouter'a geçer.
+Environment=MODEL_DAILY_LIMITS=deepseek=1000000
+Environment=DEEPSEEK_MIN_BALANCE_USD=0
 # Test boyunca olağan döngü durur (iki yük birbirini ezmesin); test bitince ya da durdurulunca geri açılır.
 ExecStartPre=+/bin/systemctl stop agroengine-cycle.timer
 ExecStartPre=+/bin/sh -c 'while [ "$$(systemctl is-active agroengine-cycle.service)" = activating ] || systemctl is-active -q agroengine-cycle.service; do sleep 15; done'

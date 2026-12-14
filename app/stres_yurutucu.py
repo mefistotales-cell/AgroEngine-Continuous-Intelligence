@@ -493,6 +493,19 @@ def yz_saglayici_toplam(satirlar):
     return top
 
 
+def deepseek_bakiye():
+    """DeepSeek bakiyesi (USD), yalnız okuma; anahtar yoksa ya da okunamazsa None. Anahtar yazılmaz."""
+    key = os.environ.get("DEEPSEEK_API_KEY")
+    if not key:
+        return None
+    try:
+        from app import model_draft
+        model_draft.DEEPSEEK_BALANCE.pop("usd", None)
+        return model_draft.deepseek_balance(key)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def yz_kullanim(bas, bit):
     yol = os.environ.get("MODEL_USAGE_DB")
     if not yol or not Path(yol).exists():
@@ -568,6 +581,9 @@ def saatlik_rapor(y, bas, h):
     else:
         yz_metin = "sıra deepseek → groq → openrouter; " + ", ".join(
             "{} {} çağrı ({} başarılı)".format(ad, t[0], t[1]) for ad, t in yz_saglayici_toplam(yz).items())
+        bakiye = deepseek_bakiye()
+        yz_metin += "; DeepSeek bakiyesi: " + (f"{bakiye} USD" if bakiye is not None else "okunamadı")
+        yz_metin += "; test biriminde DeepSeek günlük sınır ve 2 USD tabanı kaldırıldı (editör 16.03), otomatik yükleme yok"
     sonraki = asama(y.cfg, h)["ad"]
     md = [f"# Saat {h:02d} ({p_bas} – {p_bit} UTC)", "",
           f"1. **Kapasite:** CPU ort. %{cpu['ort']} (en çok %{cpu['max']}, p95 %{cpu['p95']}); RAM ort. %{ram['ort']} (en çok %{ram['max']}); ölçüm {cpu['n']} dakika.",
