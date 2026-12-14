@@ -194,12 +194,16 @@ def pdf_metni(raw, sayfa=25):
         return "\n".join((pg.extract_text() or "") for pg in pdf.pages[:sayfa])
 
 
-def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5):
-    """İlgili ve CC lisanslı adaylar: önce Europe PMC tam metin (PMC), yoksa OpenAlex'teki açık PDF."""
+def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5, bitis=None):
+    """İlgili ve CC lisanslı adaylar: önce Europe PMC tam metin (PMC), yoksa OpenAlex'teki açık PDF.
+    `bitis` (time.monotonic) geçildiyse yeni belge istenmez (D06)."""
     out = []
     ilgi_desen = desen(g["konu"] + g["cozum"])
     for a in adaylar:
         if sum(x["durum"] == "okundu" for x in out) >= okuma_ust or len(out) >= deneme_ust:
+            break
+        if bitis is not None and time.monotonic() > bitis:
+            out.append({"doi": None, "durum": "atlandı: D06 süre sınırı"})
             break
         if a["denetim"]["karar"] != "ilgili" or not cc_mi(a.get("lisans")):
             continue
@@ -279,16 +283,27 @@ def hiz_siniri(paralel):
 def tara(g, ortak, ist, n=12):
     t, anahtar = terim_sozlugu(g)
     t0 = time.monotonic()
+    ust = ortak.get("gorev_ust_sn")  # D06: üst süre aşılınca pahalı adımlar atlanır, arama yarıda kesilmez
+    atlanan = []
+
+    def sure_var(adim):
+        if ust and time.monotonic() - t0 > ust:
+            atlanan.append(adim)
+            return False
+        return True
     sonuc = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=SAGLAYICI, diller=DILLER, n=n, t=t, metin_ust=0)
     adaylar = sonuc["adaylar"]
-    epmc = epmc_ekle(ist, g, t, adaylar)
+    epmc = epmc_ekle(ist, g, t, adaylar) if sure_var("europepmc") else {"durum": "atlandi", "neden": "D06 süre sınırı", "sayi": 0, "yeni": 0}
     for a in adaylar:
         a["denetim"] = denetle(a, g, ortak)
     sira = sorted(adaylar, key=lambda a: ({"ilgili": 0, "belirsiz": 1}.get(a["denetim"]["karar"], 2),
                                           a["denetim"].get("kanit_duzeyi", 9),
                                           -sum(c["sinif"] == "bulgu" for c in a["denetim"].get("cumleler") or []), -(a.get("yil") or 0)))
-    tm = tam_metin(ist, sira, t, g)
-    kur = kurumlar(ist, g["terim"]["en"])
+    tm = tam_metin(ist, sira, t, g, bitis=t0 + ust if ust else None)
+    if ust and any(x.get("durum") == "atlandı: D06 süre sınırı" for x in tm):
+        atlanan.append("tam_metin")
+        tm = [x for x in tm if x.get("durum") != "atlandı: D06 süre sınırı"]
+    kur = kurumlar(ist, g["terim"]["en"]) if sure_var("kurum_ulke") else {"atlandi": "D06 süre sınırı"}
     dis = [a for a in sira if a["denetim"]["karar"] == "dışlandı"]
     return {"no": g["no"], "ad": g["ad"], "baslik": g["baslik"], "soru": g["soru"], "sorgular": sonuc["sorgular"],
             "denemeler": sonuc["denemeler"] + [{"saglayici": "europepmc", "dil": "en", **epmc}],
@@ -298,6 +313,7 @@ def tara(g, ortak, ist, n=12):
             "tam_metin": tm, "kurum_ulke": kur, "robots_reddi": sonuc["robots_reddi"],
             "sure_sn": round(time.monotonic() - t0, 1), "ram_mb_tepe": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "uygulanan_dersler": ortak.get("uygulanan_dersler", []),
+            "sure_siniri": {"ust_sn": ust, "atlanan": atlanan},
             "publish_enabled": False}
 
 
