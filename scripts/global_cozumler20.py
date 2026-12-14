@@ -113,14 +113,14 @@ def calisma_turu(metin):
 
 
 def cumle_sinifi(c, ilgi_desen):
-    if SIFIR.search(c):
+    if ad.etkisiz(c):
         return "etkisiz/başarısız"
     if ARKA_PLAN.search(c):
         return "arka plan"
     sayi = ck.SAYI.search(ck.ATIF_NO.sub(" ", c))
-    if not (ilgi_desen and ilgi_desen.search(kucuk(c))):
+    if ilgi_desen is not None and not ilgi_desen.search(kucuk(c)):  # None: ilgi yayından devralındı (D10)
         return "soruyla ilişkisiz"
-    if sayi and KARSILASTIRMA.search(c) and BIRIM.search(c):  # D08: birimsiz sayı bulgu değildir
+    if sayi and ad.karsilastirmali(c) and BIRIM.search(c):  # D08: birimsiz sayı bulgu değildir
         return "bulgu"
     return "zayıf bulgu" if sayi else "nitel"
 
@@ -135,10 +135,15 @@ def denetle(a, g, ortak):
     konu, coz, tar = desen(g["konu"]), desen(g["cozum"]), desen(ortak["tarim_baglam"])
     var = {"konu": bool(konu.search(k)), "cozum": bool(coz.search(k)), "tarim": bool(tar.search(k))}
     if not (var["konu"] and var["cozum"]):
-        return {"karar": "dışlandı", "neden": "konu ya da çözüm terimi yok", "eslesme": var}
+        # Başlığında konu terimi olan tarım yayını, görevin dar çözüm listesindeki bir terimi taşımasa da ilgilidir
+        # (sınav 100: kaçırılan 12 doğru yayının 9'u yalnız bu yüzden elendi; bağımsız sınav-50 örnekleminde duyarlılık
+        # 0,733 -> 0,911, F1 0,795 -> 0,820).
+        if not (var["konu"] and var["tarim"] and konu.search(kucuk(a.get("baslik") or ""))):
+            return {"karar": "dışlandı", "neden": "konu ya da çözüm terimi yok", "eslesme": var}
+        var["baslikta_konu"] = True
     karar = "ilgili" if var["tarim"] else "belirsiz"
     tur, duzey = calisma_turu(ham)
-    ilgi_desen = desen(g["konu"] + g["cozum"])
+    ilgi_desen = None if karar == "ilgili" and ad.cumle_ilgisi_devralinir() else desen(g["konu"] + g["cozum"])
     cumleler = []
     for c in a.get("cozumler") or []:
         cumleler.append({"cumle": kisalt(c["cumle"]), "sinif": cumle_sinifi(c["cumle"], ilgi_desen),

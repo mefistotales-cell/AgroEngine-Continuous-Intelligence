@@ -152,3 +152,29 @@ def test_hafiza_onceki_calismadan_okur_ve_tam_metni_yeniden_indirmez(tmp_path):
     out = gc.tam_metin(None, [a], {}, SICAK, onceki=h["tam_metin"])  # ist=None: ağ isteği yapılsaydı hata verirdi
     assert out[0]["durum"] == "okundu" and out[0]["yol"].startswith("hafıza: eski-calisma/01-x")
     assert out[0]["cumleler"][0]["sinif"] == "bulgu"
+
+
+def test_basliginda_konu_olan_tarim_yayini_cozum_terimi_olmadan_dislanmaz():
+    # Aşırı filtreleme (sınav 100): görevin dar çözüm listesi derleme ve genel yayınları eliyordu.
+    d = gc.denetle({"baslik": "Dairy cow welfare on pasture-based farms", "ozet": "We surveyed 40 farms."}, SICAK, CFG)
+    assert d["karar"] == "ilgili" and d["eslesme"]["baslikta_konu"] is True
+    d = gc.denetle({"baslik": "Farm survey in Europe", "ozet": "Dairy herds were surveyed on 40 farms."}, SICAK, CFG)
+    assert d["karar"] == "dışlandı"  # konu yalnız özette: çözüm terimi yine gerekir
+
+
+def test_nicel_degisim_bulgudur_ikincil_etkisizlik_bulguyu_silmez():
+    a = {"baslik": "Sprinkler cooling and heat stress in dairy cows", "doi": "10.1/x", "ozet": "A field trial.",
+         "cozumler": [{"cumle": "Cooling increased milk yield of cows by around 12% in both years.", "tur": "olculmus_etki"},
+                      {"cumle": "Cooling reduced cow water use by up to 18% with no significant effect on milk yield.", "tur": "olculmus_etki"},
+                      {"cumle": "Cooling of cows did not affect milk fat (3.9%).", "tur": "olculmus_etki"}]}
+    assert [c["sinif"] for c in gc.denetle(a, SICAK, CFG)["cumleler"]] == ["bulgu", "bulgu", "etkisiz/başarısız"]
+
+
+def test_D10_cumle_ilgisi_yalniz_ders_etkinse_yayindan_devralinir(monkeypatch):
+    a = {"baslik": "Sprinkler cooling and heat stress in dairy cows", "ozet": "A field trial on 3 farms.",
+         "cozumler": [{"cumle": "Respiration rate decreased by 20% compared with the control group.", "tur": "olculmus_etki"}]}
+    assert gc.denetle(a, SICAK, CFG)["cumleler"][0]["sinif"] == "soruyla ilişkisiz"  # D10 aday: uygulanmaz
+    monkeypatch.setattr(gc.ad, "cumle_ilgisi_devralinir", lambda path=None: True)
+    assert gc.denetle(a, SICAK, CFG)["cumleler"][0]["sinif"] == "bulgu"
+    b = {**a, "baslik": "Dairy cow welfare on pasture farms"}  # karar ilgili ama yalnız başlıkta konu: devralır
+    assert gc.denetle(b, SICAK, CFG)["cumleler"][0]["sinif"] == "bulgu"

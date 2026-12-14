@@ -29,3 +29,18 @@ def test_bulgu_birim_ister():
     assert ad.cumle_sinifi("Yield increased by 12% compared with the control.") == "bulgu"
     assert ad.cumle_sinifi("Treatment 3 was better than treatment 1.") == "zayıf bulgu"
     assert ad.cumle_sinifi("No significant difference was found between treatments.") == "etkisiz/başarısız"
+
+
+def test_nicel_degisim_karsilastirmadir_ve_ikincil_etkisizligi_ezer():
+    for c in ("CA increasing yields by around 50% for chickpea", "enhanced shoot fresh weight under salt treatment by 11%",
+              "yield was 12% higher in T2",
+              "T2 se diferenció significativamente de T3", "verim %12 arttı"):
+        assert ad.karsilastirmali(c), c
+    assert not ad.karsilastirmali("The trial was conducted in 2021 on 12 farms.")
+    assert not ad.etkisiz("VR-N reduced N input by up to 49.6% with no significant impact on wheat yield.")
+    assert ad.etkisiz("No significant difference was found between treatments.")
+
+
+def test_gecmis_zamanli_pay_sonuc_simdiki_zamanli_pay_arka_plandir():
+    assert not ad.ARKA_PLAN.search("The cecal microbiota accounted for 28% of the RFI variance, higher than the fecal one.")
+    assert ad.ARKA_PLAN.search("Agriculture accounts for 70% of freshwater withdrawals.")
