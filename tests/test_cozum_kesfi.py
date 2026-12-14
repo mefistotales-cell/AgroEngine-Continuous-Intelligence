@@ -311,3 +311,14 @@ def test_motoru_olmayan_konuda_genel_cumle_yerine_konu_aranir():
     assert ck.gorev_sorunu({"konu": "don", "eksik": "x eksik"}) == "x eksik"
     qs = ck.sorgular(g["konu"], None, ck.terimler(), serbest=ck.gorev_sorunu(g))
     assert qs == [("tr", "robotların Türkiye fiyatı ve servis ağı")]
+
+
+def test_ders_kaydi_D01_konu_disi_yayini_kesifte_eler():
+    hasta = _work("10.1/hst", "Frost protection of citrus and hospital patient outcomes",
+                  "Microsprinkler irrigation reduced frost damage of citrus by 30% compared with control; patient survey.")
+    ag = _don_agi(**{"api.openalex.org/works?search=citrus": _openalex(hasta)})
+    s = ck.kesfet("Narenciyede don", "don", "citrus", istemci=ag.istemci(), saglayicilar=["openalex"], diller=["en"], metin_ust=0)
+    assert "10.1/hst" not in [a["doi"] for a in s["adaylar"]] and s["denemeler"][0]["ders_dislanan"] == 1
+    ham = ck.kesfet("Narenciyede don", "don", "citrus", istemci=ag.istemci(), saglayicilar=["openalex"], diller=["en"], metin_ust=0,
+                    ders_dislama=False)
+    assert "10.1/hst" in [a["doi"] for a in ham["adaylar"]]  # ölçüm betikleri ham adayları görür

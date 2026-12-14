@@ -87,7 +87,8 @@ def cek(onbellek, sec, paralel):
         t0 = time.monotonic()
         t, anahtar = gc.terim_sozlugu(g)
         try:
-            sonuc = gc.ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=gc.SAGLAYICI, diller=gc.DILLER, n=12, t=t, metin_ust=0)
+            sonuc = gc.ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=gc.SAGLAYICI, diller=gc.DILLER, n=12, t=t, metin_ust=0,
+                                 ders_dislama=False)  # K0/K1/K2 aynı ham adaylara uygulanır
             adaylar = sonuc["adaylar"]
             epmc = gc.epmc_ekle(ist, g, t, adaylar)
         except Exception as e:  # noqa: BLE001
