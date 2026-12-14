@@ -345,3 +345,13 @@ def test_verim_hafizasindaki_birlesim_istenmez_ama_kayda_gecer():
                   atla={("openalex", "en"): "verim hafızası: 40 denemede 0 özgün ilgili yayın"})
     assert s["adaylar"] == [] and s["denemeler"][0]["durum"] == "atlandi"
     assert s["denemeler"][0]["neden"].startswith("verim hafızası") and s["ozet"]["deneme"] == 0 and s["ozet"]["atlandi"] == 1
+
+
+def test_ozetteki_html_kalintisi_cumlelere_tasinmaz():
+    ozet = ("Mulch increased yield by 5% compared to&amp;nbsp;bare ridges.<p><p>A utilização de lodo é promissora para sistemas. "
+            "Grain yield was higher under CA (+806 kg ha&amp;#8722;1) than CV, p < 0.05 in both years.")
+    c = ck.cumleler(ozet)
+    assert c[0] == "Mulch increased yield by 5% compared to bare ridges."
+    assert c[1].startswith("A utilização de lodo")
+    assert "kg ha\u22121" in c[2] and "p < 0.05" in c[2]
+    assert not any("&" in x or "<p>" in x for x in c)

@@ -1,0 +1,1768 @@
+{
+ "no": 42,
+ "ad": "mikrobiyom-bitki-bagisikligi",
+ "baslik": "Toprak mikrobiyomu ve bitki bağışıklığı",
+ "soru": "Toprak ve kök mikrobiyomu bitki bağışıklığını (sistemik direnç, hastalık baskılama) ölçülmüş hangi büyüklüklerde değiştirdi?",
+ "sorgular": [
+  [
+   "en",
+   "soil microbiome plant immunity induced systemic resistance disease suppression"
+  ],
+  [
+   "tr",
+   "toprak mikrobiyomu bitki bağışıklığı hastalık baskılama"
+  ],
+  [
+   "de",
+   "Bodenmikrobiom Pflanzenimmunität induzierte Resistenz"
+  ],
+  [
+   "fr",
+   "microbiome du sol immunité des plantes résistance induite"
+  ],
+  [
+   "es",
+   "microbioma del suelo inmunidad vegetal resistencia inducida"
+  ],
+  [
+   "pt",
+   "microbioma do solo imunidade vegetal resistência induzida"
+  ],
+  [
+   "ja",
+   "土壌微生物叢 植物免疫 誘導抵抗性"
+  ],
+  [
+   "zh",
+   "土壤微生物组 植物免疫 诱导系统抗性"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "soil microbiome plant immunity induced systemic resistance disease suppression",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "soil microbiome plant immunity induced systemic resistance disease suppression",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "soil microbiome plant immunity induced systemic resistance disease suppression",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "soil microbiome plant immunity induced systemic resistance disease suppression",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "toprak mikrobiyomu bitki bağışıklığı hastalık baskılama",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "toprak mikrobiyomu bitki bağışıklığı hastalık baskılama",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "toprak mikrobiyomu bitki bağışıklığı hastalık baskılama",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Bodenmikrobiom Pflanzenimmunität induzierte Resistenz",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Bodenmikrobiom Pflanzenimmunität induzierte Resistenz",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Bodenmikrobiom Pflanzenimmunität induzierte Resistenz",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "microbiome du sol immunité des plantes résistance induite",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "microbiome du sol immunité des plantes résistance induite",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "microbiome du sol immunité des plantes résistance induite",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "microbioma del suelo inmunidad vegetal resistencia inducida",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "microbioma del suelo inmunidad vegetal resistencia inducida",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "microbioma del suelo inmunidad vegetal resistencia inducida",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "microbioma do solo imunidade vegetal resistência induzida",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "microbioma do solo imunidade vegetal resistência induzida",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "microbioma do solo imunidade vegetal resistência induzida",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "土壌微生物叢 植物免疫 誘導抵抗性",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "土壌微生物叢 植物免疫 誘導抵抗性",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "土壌微生物叢 植物免疫 誘導抵抗性",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "土壤微生物组 植物免疫 诱导系统抗性",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "土壤微生物组 植物免疫 诱导系统抗性",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "土壤微生物组 植物免疫 诱导系统抗性",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 175,
+ "tekil_aday": 52,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.1942488",
+   "doi": "10.3389/fmicb.2026.1942488",
+   "baslik": "Synthetic microbial communities for plant growth promotion and soil-borne disease suppression: design principles, mechanisms, and translational challenges.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2026.1942488",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Available available evidence suggests that no single SynCom construction strategy is universally superior; rather, robust design requires an integrated, context-specific approach combining host- or core-microbiome-guided candidate selection, trait validation, interaction-informed assembly, and mode…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1126/sciadv.aaw0759",
+   "doi": "10.1126/sciadv.aaw0759",
+   "baslik": "Initial soil microbiome composition and functioning predetermine future plant health",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Science Advances",
+   "url": "https://doi.org/10.1126/sciadv.aaw0759",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Together, our results suggest that small initial variation in soil microbiome composition and functioning can determine the outcomes of plant-pathogen interactions under natural field conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "GB",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1722279",
+   "doi": "10.3389/fpls.2026.1722279",
+   "baslik": "Microbiome and plant relationship: a symbiosis against phytopathogens",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2026.1722279",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "KZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/mlf2.70113",
+   "doi": "10.1002/mlf2.70113",
+   "baslik": "Integrated soil–microbe–plant regulation for maize disease control in the black soil of Northeast China",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "mLife",
+   "url": "https://doi.org/10.1002/mlf2.70113",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.20927790",
+   "doi": "10.5281/zenodo.20927790",
+   "baslik": "Un Enfoque Multifactorial para la Inducción de Supresividad Edáfica y Control Biológico de Nematodos Fitoparásitos (Meloidogyne spp.)",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.20927790",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1942866",
+   "doi": "10.3389/fpls.2026.1942866",
+   "baslik": "Rhizosphere triangular warfare: mechanistic insights for plant- beneficial microbe- pathogen interactions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1942866",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/mbo3.70398",
+   "doi": "10.1002/mbo3.70398",
+   "baslik": "From Rhizosphere to Resistance: Microbe-Plant Interactions in Eco-Smart Biocontrol.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "MicrobiologyOpen",
+   "url": "https://doi.org/10.1002/mbo3.70398",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Examples from cereal crops, legumes, and horticulture crops indicate that the application of beneficial microbial inoculants can significantly lower the burden of pests and diseases, enhance crop productivity, and fit perfectly within an integrated pest management system.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/pei3.70183",
+   "doi": "10.1002/pei3.70183",
+   "baslik": "Rhizospheric Microbes and Nanoparticles Synergize to Enhance Plant Immune Responses.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant-environment interactions (Hoboken, N.J.)",
+   "url": "https://doi.org/10.1002/pei3.70183",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.1974097",
+   "doi": "10.3389/fmicb.2026.1974097",
+   "baslik": "Plant physiological control of root microbiome assembly and feedback under environmental stress.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2026.1974097",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.1951767",
+   "doi": "10.3389/fmicb.2026.1951767",
+   "baslik": "Coffee phytobiome dynamics: integrating multitrophic interactions and plant physiology for climate-resilient production.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2026.1951767",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/microorganisms14092118",
+   "doi": "10.3390/microorganisms14092118",
+   "baslik": "Dynamic Assembly and Multifunctional Roles of Plant Endophytic Microbiomes.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Microorganisms",
+   "url": "https://doi.org/10.3390/microorganisms14092118",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms272310805",
+   "doi": "10.3390/ijms272310805",
+   "baslik": "Metagenomic Interface of Nematode Biotic Stress: Reading Nematodes and Rhizosphere Microbiome Together in Community Sequencing.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": "https://doi.org/10.3390/ijms272310805",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s44154-026-00343-z",
+   "doi": "10.1007/s44154-026-00343-z",
+   "baslik": "Plant resilience: harnessing bioactive compounds for sustainable disease protection.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Stress biology",
+   "url": "https://doi.org/10.1007/s44154-026-00343-z",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s00425-026-05140-6",
+   "doi": "10.1007/s00425-026-05140-6",
+   "baslik": "Microbial partnerships and molecular mechanisms in plant stress physiology for climate-resilient and sustainable farming.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Planta",
+   "url": "https://doi.org/10.1007/s00425-026-05140-6",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Main conclusion Plant-microbial partnerships and their underlying molecular mechanisms are indispensable, natural drivers of improved nutrient acquisition and stress tolerance in the face of climate-driven environmental challenges.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2024.1464710",
+   "doi": "10.3389/fpls.2024.1464710",
+   "baslik": "Triple interactions for induced systemic resistance in plants",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2024.1464710",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conversely, soil microbiome analysis in the rhizosphere of plants infected by above-ground pathogens has shown increased beneficial microbes in the soil, a phenomenon termed 'soil legacy effects'.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1146/annurev-phyto-021622-100127",
+   "doi": "10.1146/annurev-phyto-021622-100127",
+   "baslik": "Plant-Driven Assembly of Disease-Suppressive Soil Microbiomes",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Annual Review of Phytopathology",
+   "url": "https://doi.org/10.1146/annurev-phyto-021622-100127",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su151914643",
+   "doi": "10.3390/su151914643",
+   "baslik": "Soil Microbiome: Diversity, Benefits and Interactions with Plants",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su151914643",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2019.01741",
+   "doi": "10.3389/fpls.2019.01741",
+   "baslik": "Modulation of the Root Microbiome by Plant Molecules: The Basis for Targeted Disease Suppression and Plant Growth Promotion",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2019.01741",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CY",
+     "IT",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33804/pp.010.01.5855",
+   "doi": "10.33804/pp.010.01.5855",
+   "baslik": "Dual activation of induced systemic resistance and systemic acquired resistance by Bacillus spp. confers suppression of Fusarium wilt and enhances tomato productivity",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Plant Protection",
+   "url": "https://doi.org/10.33804/pp.010.01.5855",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "All Bacillus isolates significantly enhanced defense-related enzyme activities and phytohormone levels compared with non-treated controls (P 0.05).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This concurrent upregulation suggests that specific Bacillus endophytes can overcome the classical SA-JA antagonism, thereby activating a synergistic dual-defense system.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.64898/2026.12.09.772042",
+   "doi": "10.64898/2026.12.09.772042",
+   "baslik": "Rewiring the soil-plant axis to strengthen grapevine resistance against trunk diseases: From soil microbiomes to systemic immunity in grapevine",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.64898/2026.12.09.772042",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "infection assays, metagenomics and metabolomics, with cellular assays, we show restricted wood colonisation, decreased formation of 4-hydroxyphenylacetic acid, a fungal suppressor of plant immunity, and higher stilbene levels in wood and roots.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.stress.2026.101531",
+   "doi": "10.1016/j.stress.2026.101531",
+   "baslik": "Plant immunity-microbiome interactions: Assembly, stress adaptation, and translation",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant Stress",
+   "url": "https://doi.org/10.1016/j.stress.2026.101531",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AE",
+     "CN",
+     "PK",
+     "SA",
+     "UZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11104-025-08092-0",
+   "doi": "10.1007/s11104-025-08092-0",
+   "baslik": "Organic farming promotes general disease suppression and modulates functional potential of rhizosphere microbiome in mustard",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Plant and Soil",
+   "url": "https://doi.org/10.1007/s11104-025-08092-0",
+   "acik_erisim": true,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "IN",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture14010152",
+   "doi": "10.3390/agriculture14010152",
+   "baslik": "Beneficial Soil Microbiomes and Their Potential Role in Plant Growth and Soil Fertility",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture14010152",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "HU",
+     "RO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1271/kagakutoseibutsu.60.182",
+   "doi": "10.1271/kagakutoseibutsu.60.182",
+   "baslik": "Manipulation of Microbiota to Control Soil-borne Diseases: Buildup of Microbiota-mediated Soil Suppressiveness Toward Soil-borne Diseases",
+   "yil": 2022,
+   "dil": "ja",
+   "dergi": "KAGAKU TO SEIBUTSU",
+   "url": "http://dx.doi.org/10.1271/kagakutoseibutsu.60.182",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja",
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-021-01138-2",
+   "doi": "10.1186/s40168-021-01138-2",
+   "baslik": "Disease-induced changes in plant microbiome assembly and functional adaptation",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Microbiome",
+   "url": "https://doi.org/10.1186/s40168-021-01138-2",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Increasing evidence indicates that plant rhizosphere recruits beneficial microbes to the plant to suppress soil-borne pathogens.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "CONCLUSIONS: Together, we demonstrate that a diseased plant could recruit beneficial bacteria and mitigate the changes in reproductive organ microbiome to facilitate host or its offspring survival.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "CN",
+     "QA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1101/2021.01.13.426583",
+   "doi": "10.1101/2021.01.13.426583",
+   "baslik": "Induced systemic resistance impacts the phyllosphere microbiome through plant-microbe-microbe interactions",
+   "yil": 2021,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.1101/2021.01.13.426583",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Leaf82, suggest that the proliferation of these bacteria is influenced by both microbial and plant-derived factors.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-021-01169-9",
+   "doi": "10.1186/s40168-021-01169-9",
+   "baslik": "A simplified synthetic community rescues Astragalus mongholicus from root rot disease by activating plant-induced systemic resistance",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Microbiome",
+   "url": "https://doi.org/10.1186/s40168-021-01169-9",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our findings suggest that bacteria with low abundance play an important role in synthetic communities and that only a few bacterial taxa enriched in diseased roots are associated with disease resistance.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/nph.16953",
+   "doi": "10.1111/nph.16953",
+   "baslik": "Systemic propagation of immunity in plants",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "New Phytologist",
+   "url": "https://doi.org/10.1111/nph.16953",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:enhancing plant nutrition and health",
+   "doi": null,
+   "baslik": "Enhancing Plant nutRition and Health",
+   "yil": 2019,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-04572078",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.5423/ppj.si.07.2012.0111",
+   "doi": "10.5423/ppj.si.07.2012.0111",
+   "baslik": "Induced Systemic Resistance and the Rhizosphere Microbiome",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "The Plant Pathology Journal",
+   "url": "https://doi.org/10.5423/ppj.si.07.2012.0111",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32747/2005.7586476.bard",
+   "doi": "10.32747/2005.7586476.bard",
+   "baslik": "Microbial Communities Active in Soil-Induced Systemic Plant Disease Resistance",
+   "yil": 2005,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.32747/2005.7586476.bard",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Inoculation of compost-amended potting mixes with biocontrol agents such as T -382 and other microbes that induce systemic resistance in plants significantly increased the frequency of systemic disease control obtained with natural compost amendments.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "However, these strains were significantly less effective in reducing the severity of disease than Trichoderma hamatum382 (T382).",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/cuadv17n10-157",
+   "doi": "10.55905/cuadv17n10-157",
+   "baslik": "As implicações do microbioma intestinal na imunidade infantil",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Cuadernos de Educación y Desarrollo",
+   "url": "https://doi.org/10.55905/cuadv17n10-157",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33448/rsd-v13i1.41719",
+   "doi": "10.33448/rsd-v13i1.41719",
+   "baslik": "A microbiota intestinal, doenças associadas e os possíveis tratamentos: Uma revisão narrativa",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Research Society and Development",
+   "url": "http://dx.doi.org/10.33448/rsd-v13i1.41719",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 19,
+  "ornek": [
+   {
+    "baslik": "Defesa vegetal em sistemas agroecológicos: fundamentos fisiológicos, microbiológicos e interações ecológicas",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "El Rol de SOLÖAMINO® en la Transición de la Agricultura Convencional a la Regenerativa",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Biocontrole 2.0: mecanismos moleculares e abordagens mul-tiômicas na supressão de doenças fúngicas de plantas",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Engenharia do microbioma do solo: novas fronteiras para a agricultura sustentável",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sürdürülebilir Tarım Sistemlerinde Çinko Yönetimi: Toprak, Rizosfer ve Bitki Beslenmesi Perspektifi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Harnessing the plant microbiome in 21st-century China: Recent progress and future perspectives.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Ecological and Evolutionary Insights Into Fungal Pathogens and Their Management Across Plant and Animal Kingdoms.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Advances in Microbial Solutions for Sustainable Agriculture",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "RXLR-Mediated Delivery of Exogenous CRr Protein Reduces Clubroot in Tumorous Stem Mustard and Reshapes the Rhizosphere Microbiome.",
+    "neden": "dışlama terimi: tumor"
+   },
+   {
+    "baslik": "İnsan Mikrobiyomu: Sağlık ve Hastalık Üzerindeki Etkileri",
+    "neden": "dışlama terimi: kanser"
+   },
+   {
+    "baslik": "El Papel de los Microorganismos Endófitos en el Crecimiento Vegetal y la Tolerancia a Diferentes Tipos de Estrés",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Memorias del VII Simposio en Fisiología y Bioestimulación Vegetal",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3389/fmicb.2026.1942488",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13633069",
+   "durum": "okundu",
+   "sozcuk": 10178,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "For example, 16 core bacterial strains were screened from the rhizosphere of grafted watermelon to construct a SynCom, demonstrating that the SynCom markedly enhanced the resistance of non-grafted watermelon to F.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "1-Aminocyclopropane-1-carboxylate deaminase cleaves the ethylene precursor ACC, preventing excessive ethylene accumulation that would otherwise cause premature leaf abscission or root senescence under stress conditions, and thus represents a key mechanism underlying stress-resistant growth promotio…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "solani–but also, after 84 days of colonization, significantly increased rhizosphere bacterial richness, elevated the relative abundance of potentially beneficial genera, and suppressed the abundance of pathogenic fungi.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "84 days"
+     ]
+    },
+    {
+     "cumle": "Available available evidence suggests that no single SynCom construction strategy is universally superior; rather, robust design requires an integrated, context-specific approach combining host- or core-microbiome-guided candidate selection, trait validation, interaction-informed assembly, and mode…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Rather, comparative studies suggest that defined consortia may improve colonization, functional stability, or disease suppression when their members are ecologically compatible, functionally complementary, and adapted to the target host and soil environment.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Core taxa should be integrated with genome-resolved functional annotation, culture-based validation, and colonization assays before being prioritized for SynCom assembly.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Community size, inoculation dose, and strain ratios should be optimized experimentally rather than assuming that equal proportions or greater diversity are universally beneficial.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, quantitative effects reported across these studies should be interpreted cautiously because they were obtained under different host genotypes, soil conditions, inoculum regimes, stress treatments, and experimental systems.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Studies of continuous-cropping systems suggest that SynComs can reshape resident microbiomes and enhance disease-suppressive functions.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In parallel, innovative deployment strategies-such as carbon-based material encapsulation techniques for strain protection-should be explored to enhance the physicochemical tolerance and biological competitiveness of SynComs under field conditions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.1126/sciadv.aaw0759",
+   "lisans": "cc-by-nc",
+   "yol": "açık PDF https://advances.sciencemag.org/content/advances/5/9/eaaw0759.full.pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3389/fpls.2026.1722279",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://public-pages-files-2025.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1722279/pdf",
+   "durum": "okundu",
+   "sozcuk": 8661,
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "cumleler": [
+    {
+     "cumle": "development of rice pyricularia, reducing the incidence by 76%- stability, whereas in roots and the rhizosphere, no significant",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "76%"
+     ]
+    },
+    {
+     "cumle": "79% and increasing yield to 524.4 g/m2, while stimulating plant changes are observed.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "79%"
+     ]
+    },
+    {
+     "cumle": "is 0.43 and ranged from 0.26 to 0.30 for non-protective strains.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "spikelet microbiome and the phytopathogenic fungus Fusarium SMCD 2220–01 effectively reduced the production of the major",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The optimal dose of protective bacteria was 40 CFU per seed, However, in vitro traits often poorly predict behavior within",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "certain strains significantly reduced pathogen density (p < 0.05), Lyuetal.,2024).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "19, decrease blemish diseases.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In general, the plant microbiome should be viewed not as a pathways is critical because of their generally antagonistic nature.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "metagenomics,metabolomics,andnext-generationsequencingrequire genotype and environment, suggesting that plants may select",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "microbial communities (SynComs) demonstrated protective restructuring of bacterial communities and the suppression of",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "development of rice pyricularia, reducing the incidence by 76%- stability, whereas in roots and the rhizosphere, no significant",
+    "Increasing the bacterial dose did not reduce pathogen load but screening is required."
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 322
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 294
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 217
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 190
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 188
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 163
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 154
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 153
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 124
+   },
+   {
+    "ad": "Nanjing Agricultural University",
+    "sayi": 121
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 119
+   },
+   {
+    "ad": "Agricultural Research Service",
+    "sayi": 118
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 1981
+   },
+   {
+    "ad": "United States",
+    "sayi": 1256
+   },
+   {
+    "ad": "India",
+    "sayi": 1055
+   },
+   {
+    "ad": "Germany",
+    "sayi": 496
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 473
+   },
+   {
+    "ad": "Italy",
+    "sayi": 451
+   },
+   {
+    "ad": "France",
+    "sayi": 409
+   },
+   {
+    "ad": "Spain",
+    "sayi": 350
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 343
+   },
+   {
+    "ad": "Canada",
+    "sayi": 341
+   },
+   {
+    "ad": "Pakistan",
+    "sayi": 262
+   },
+   {
+    "ad": "Australia",
+    "sayi": 249
+   }
+  ],
+  "turkiye": 131
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 244.0,
+ "ram_mb_tepe": 236.2,
+ "ts": "2026-12-14T06:05:16Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 1,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.3390/plants15203180",
+    "baslik": "Beyond the Single Pathogen Paradigm in Citrus: A Pathobiome Perspective on Disease Complexes, Microbiome Dysbiosis, and Management.",
+    "kaynak": "pilot-global-solutions-20/02-narenciye-hastaliklari",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}
