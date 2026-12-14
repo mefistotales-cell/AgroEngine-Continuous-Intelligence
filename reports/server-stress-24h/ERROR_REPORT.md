@@ -16,3 +16,4 @@ agtech 6, bilim 1
 - 2026-12-14T13:42:36Z agtech 3 kez üst üste başarısız (diger); bu aşama boyunca askıda
 - 2026-12-14T14:27:23Z aşama: kaynak_taramasi
 - 2026-12-14T14:42:40Z agtech 3 kez üst üste başarısız (diger); bu aşama boyunca askıda
+- 2026-12-14T17:27:19Z aşama: bilim_patent_teknoloji
