@@ -105,7 +105,19 @@ SURE = re.compile(r"\b(\d+|two|three|four|five|six|ten)[- ](years?|seasons?|grow
 FIRMA = re.compile(r"®|™|\b(Ltd|Inc\.|GmbH|S\.A\.|company|manufacturer|commercial product|proprietary|firma|şirket)\b")
 
 
-def calisma_turu(metin):
+BASLIK_DERLEME = re.compile(r"\b(scoping|literature|critical|narrative|state[- ]of[- ]the[- ]art)\s+review|\breview\b|perspectives?\b|"
+                            r"derleme|overview|revisión|revisão|synthèse|übersicht", re.I)
+
+
+def calisma_turu(metin, baslik=None):
+    """Başlık kendini derleme/meta-analiz olarak tanımlıyorsa tür başlıktan gelir: özette geçen "field" ya da
+    "greenhouse" sözcüğü derlemeyi saha denemesi yapmaz (sınav 100: başlığı derleme olan 19 yayının 8'i yanlış türde)."""
+    if baslik:
+        for tur_adi, duzey, d in TUR[:2]:
+            if re.search(d, baslik, re.I):
+                return tur_adi, duzey
+        if BASLIK_DERLEME.search(baslik):
+            return "derleme", 4
     for tur_adi, duzey, d in TUR:
         if re.search(d, metin or "", re.I):
             return tur_adi, duzey
@@ -137,7 +149,7 @@ def denetle(a, g, ortak):
     if not (var["konu"] and var["cozum"]):
         return {"karar": "dışlandı", "neden": "konu ya da çözüm terimi yok", "eslesme": var}
     karar = "ilgili" if var["tarim"] else "belirsiz"
-    tur, duzey = calisma_turu(ham)
+    tur, duzey = calisma_turu(ham, a.get("baslik"))
     ilgi_desen = desen(g["konu"] + g["cozum"])
     cumleler = []
     for c in a.get("cozumler") or []:
