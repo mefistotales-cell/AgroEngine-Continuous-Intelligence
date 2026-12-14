@@ -279,7 +279,8 @@ def hiz_siniri(paralel):
 def tara(g, ortak, ist, n=12):
     t, anahtar = terim_sozlugu(g)
     t0 = time.monotonic()
-    sonuc = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=SAGLAYICI, diller=DILLER, n=n, t=t, metin_ust=0)
+    sonuc = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=SAGLAYICI, diller=DILLER, n=n, t=t, metin_ust=0,
+                      ders_dislama=False)  # dersler denetle() içinde uygulanır; dışlananlar raporda sayılır
     adaylar = sonuc["adaylar"]
     epmc = epmc_ekle(ist, g, t, adaylar)
     for a in adaylar:
@@ -319,7 +320,8 @@ def ek_tur(g, ortak, ist, hedef, n=15):
     for q in g.get("ek_sorgu") or []:
         t2 = copy.deepcopy(t)
         t2["sorunlar"][anahtar] = {"en": q}
-        sonuc = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=SAGLAYICI, diller=["en"], n=n, t=t2, metin_ust=0)
+        sonuc = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=SAGLAYICI, diller=["en"], n=n, t=t2, metin_ust=0,
+                          ders_dislama=False)
         adaylar = sonuc["adaylar"]
         epmc = epmc_ekle(ist, {**g, "terim": {"en": q}}, t2, adaylar)
         yeni_ham += sonuc["ozet"]["ham_sonuc"] + epmc.get("sayi", 0)

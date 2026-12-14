@@ -19,6 +19,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from app import arastirma_dersleri as ad
 from app.knowledge import revision
 
 MAX_GAPS = 15
@@ -286,7 +287,7 @@ def papers_for(gap, query, year_from, fetcher=None):
         doi = (w.get("doi") or "").removeprefix("https://doi.org/")
         title = w.get("title") or ""
         overlap = len(words(title) & target)
-        if not doi or w.get("is_retracted") or overlap < 2:
+        if not doi or w.get("is_retracted") or overlap < 2 or ad.dislama_eslesmesi(title):  # D01: konu dışı (tıp, turizm...)
             continue
         check = crossref_check(doi, title, fetcher)
         if not check["ok"]:

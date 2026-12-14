@@ -272,3 +272,11 @@ def test_lisans_kurali_acik_erisimin_tumu_yalniz_bilgi_kapali_islenmez():
     assert sc.fulltext_status(acik)["processable"]  # config: yalniz_bilgi
     assert not sc.fulltext_status(acik, kural={"diger_acik_erisim": "islenmez"})["processable"]
     assert sc.lisans_kurali()["oncelik"] == "cc_once"
+
+
+def test_ders_kaydi_D01_tip_yayini_kanit_olarak_eklenmez():
+    oa = {"results": [{"id": "W9", "doi": "https://doi.org/10.1/hasta", "title": "Drone spraying pesticide exposure in wheat farmers: hospital patient study",
+                       "publication_year": 2023, "is_retracted": False}]}
+    pages = {**PAGES, "https://api.openalex.org/works?": oa,
+             "https://api.crossref.org/works/10.1/hasta": {"message": {"title": ["Drone spraying pesticide exposure in wheat farmers: hospital patient study"]}}}
+    assert sc.papers_for(GAP, "drone spraying pesticide wheat", 2016, fetcher(pages)) == []
