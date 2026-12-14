@@ -183,6 +183,33 @@ def epmc_ekle(ist, g, t, adaylar, n=15):
     return {"durum": "sonuc_var" if kayitlar else "sonuc_yok", "sayi": len(kayitlar), "yeni": yeni, "neden": None}
 
 
+def hafiza(g, kok=None):
+    """Aramadan önce hafıza: önceki çalıştırmaların ham kayıtlarında (reports/*/ham/*.json) bu göreve uyan ilgili
+    yayınlar ve okunmuş tam metinler. Ağ isteği yok. Eşleşme başlıkta konu + çözüm terimiyle (özet depoda yok);
+    eski cümleler bugünkü kurallarla yeniden sınıflanır."""
+    kok = Path(kok or ROOT / "reports")
+    konu, coz = desen(g["konu"]), desen(g["cozum"])
+    ilgi_desen = desen(g["konu"] + g["cozum"])
+    yayin, tam = {}, {}
+    for f in sorted(kok.glob("*/ham/*.json")):
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        kaynak = f"{f.parent.parent.name}/{f.stem}"
+        for a in r.get("adaylar") or []:
+            b = kucuk(a.get("baslik"))
+            if a.get("karar") != "ilgili" or not (konu and coz and konu.search(b) and coz.search(b)):
+                continue
+            yayin.setdefault(a.get("doi") or a.get("anahtar"), {
+                "doi": a.get("doi"), "baslik": a.get("baslik"), "kaynak": kaynak,
+                "bulgu": [c["cumle"] for c in a.get("cumleler") or [] if cumle_sinifi(c["cumle"], ilgi_desen) == "bulgu"]})
+        for t in r.get("tam_metin") or []:
+            if t.get("durum") == "okundu" and t.get("doi"):
+                tam.setdefault(t["doi"].lower(), {**t, "kaynak": kaynak})
+    return {"yayin": list(yayin.values()), "tam_metin": tam}
+
+
 def cc_mi(lisans):
     lis = (lisans or "").lower()
     return lis.startswith("cc") or "creativecommons.org" in lis
@@ -194,14 +221,20 @@ def pdf_metni(raw, sayfa=25):
         return "\n".join((pg.extract_text() or "") for pg in pdf.pages[:sayfa])
 
 
-def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5):
-    """İlgili ve CC lisanslı adaylar: önce Europe PMC tam metin (PMC), yoksa OpenAlex'teki açık PDF."""
+def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5, onceki=None):
+    """İlgili ve CC lisanslı adaylar: önce Europe PMC tam metin (PMC), yoksa OpenAlex'teki açık PDF.
+    `onceki` (hafiza()["tam_metin"]): daha önce okunmuş belge yeniden indirilmez, kaydı bugünkü kurallarla kullanılır."""
     out = []
     ilgi_desen = desen(g["konu"] + g["cozum"])
     for a in adaylar:
         if sum(x["durum"] == "okundu" for x in out) >= okuma_ust or len(out) >= deneme_ust:
             break
         if a["denetim"]["karar"] != "ilgili" or not cc_mi(a.get("lisans")):
+            continue
+        eski = (onceki or {}).get((a.get("doi") or "").lower())
+        if eski:
+            out.append({**{k: v for k, v in eski.items() if k != "kaynak"}, "yol": f"hafıza: {eski['kaynak']} ({eski.get('yol')})",
+                        "cumleler": [{**c, "sinif": cumle_sinifi(c["cumle"], ilgi_desen)} for c in eski.get("cumleler") or []]})
             continue
         pmc = next((m.group(1).upper() for u in a.get("acik_kopyalar") or [] for m in [ck.PMC_URL.match(u or "")] if m), None)
         kayit = {"doi": a.get("doi"), "lisans": a.get("lisans"), "yol": None, "durum": None}
@@ -279,6 +312,7 @@ def hiz_siniri(paralel):
 def tara(g, ortak, ist, n=12):
     t, anahtar = terim_sozlugu(g)
     t0 = time.monotonic()
+    haf = hafiza(g)  # aramadan önce: önceki çalıştırmalar
     sonuc = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=SAGLAYICI, diller=DILLER, n=n, t=t, metin_ust=0)
     adaylar = sonuc["adaylar"]
     epmc = epmc_ekle(ist, g, t, adaylar)
@@ -287,7 +321,7 @@ def tara(g, ortak, ist, n=12):
     sira = sorted(adaylar, key=lambda a: ({"ilgili": 0, "belirsiz": 1}.get(a["denetim"]["karar"], 2),
                                           a["denetim"].get("kanit_duzeyi", 9),
                                           -sum(c["sinif"] == "bulgu" for c in a["denetim"].get("cumleler") or []), -(a.get("yil") or 0)))
-    tm = tam_metin(ist, sira, t, g)
+    tm = tam_metin(ist, sira, t, g, onceki=haf["tam_metin"])
     kur = kurumlar(ist, g["terim"]["en"])
     dis = [a for a in sira if a["denetim"]["karar"] == "dışlandı"]
     return {"no": g["no"], "ad": g["ad"], "baslik": g["baslik"], "soru": g["soru"], "sorgular": sonuc["sorgular"],
@@ -298,6 +332,10 @@ def tara(g, ortak, ist, n=12):
             "tam_metin": tm, "kurum_ulke": kur, "robots_reddi": sonuc["robots_reddi"],
             "sure_sn": round(time.monotonic() - t0, 1), "ram_mb_tepe": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
             "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "uygulanan_dersler": ortak.get("uygulanan_dersler", []),
+            "hafiza": {"onceki_ilgili_yayin": len(haf["yayin"]), "bugunku_kurallarla_bulgu": sum(len(y["bulgu"]) for y in haf["yayin"]),
+                       "yeniden_indirilmeyen_tam_metin": sum(str(x.get("yol", "")).startswith("hafıza:") for x in tm),
+                       "ornek": [{k: y[k] for k in ("doi", "baslik", "kaynak")} | {"bulgu": y["bulgu"][:2]}
+                                 for y in sorted(haf["yayin"], key=lambda y: -len(y["bulgu"]))[:10]]},
             "publish_enabled": False}
 
 
