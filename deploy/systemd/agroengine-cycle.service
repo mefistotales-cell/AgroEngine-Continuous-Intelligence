@@ -7,6 +7,8 @@ After=network-online.target
 Type=oneshot
 User=agroengine
 Group=agroengine
+# Yapay zekâ anahtarları (editör kararı 14 Aralık 2026: yapay zekâ dahil her şey sunucuda); dosya yoksa model adımları yedek yola düşer.
+EnvironmentFile=-/etc/agroengine/ai.env
 ExecStart=/opt/agroengine/app/scripts/server/cycle.sh
 TimeoutStartSec=45min
 Nice=10
