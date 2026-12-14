@@ -1,0 +1,1459 @@
+{
+ "not": "Ar-Ge adaylarının (reports/agroengine-benchmark-100/ARGE_PROJELERI.md) bilimsel literatürde önceki çalışma ön taraması. Patent taraması DEĞİLDİR: patent kanalları (config/patent_kanallari.json) editör onayı ve sunucu anahtarı bekliyor. Bir çalışma, başlık + özetinde her kavram grubundan en az bir terim geçiyorsa 'yakın önceki çalışma' sayılır. Terimler sözcük başında eşleşir.",
+ "projeler": [
+  {
+   "no": 1,
+   "ad": "Sulu buğdayda alternatif karık sulama ve bölünmüş azot",
+   "sorgu": "alternate furrow irrigation split nitrogen wheat",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 3,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.3389/fpls.2024.1372385",
+      "baslik": "Coupled one-off alternate furrow irrigation with nitrogen topdressing at jointing optimizes soil nitrate-N distribution and wheat nitrogen productivity in dryland",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "Frontiers in Plant Science",
+      "atif": 11,
+      "eslesen": [
+       "alternate furrow",
+       "nitrogen",
+       "wheat"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.5958/2455-7145.2022.00040.6",
+      "baslik": "Productivity and input efficiencies of FIRB planted wheat as influenced by nitrogen levels under deficit irrigation",
+      "yil": 2022,
+      "tur": "article",
+      "dergi": "Journal of Soil and Water Conservation",
+      "atif": 5,
+      "eslesen": [
+       "alternate furrow",
+       "nitrogen",
+       "wheat"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1626/pps.11.250",
+      "baslik": "Effects of Alternate Furrow Irrigation and Nitrogen Application Rates on Yield and Water-and Nitrogen-Use Efficiency of Winter Wheat (Triticum aestivum L.)",
+      "yil": 2008,
+      "tur": "article",
+      "dergi": "Plant Production Science",
+      "atif": 82,
+      "eslesen": [
+       "alternate furrow",
+       "nitrogen",
+       "wheat"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 20,
+    "yakin": 0,
+    "ornek": [],
+    "derleme": 0
+   },
+   "karar": "dünyada yakın çalışma var, Türkiye kurumlu bulunamadı: aktarım/doğrulama niteliğinde"
+  },
+  {
+   "no": 2,
+   "ad": "Yarı kurak tahılda doğrudan ekim için yağışa koşullu karar kuralı",
+   "sorgu": "no-till yield rainfall dependent semi-arid cereal",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 6,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.17097/agricultureatauni.1858322",
+      "baslik": "Conservation Tillage under Variable Rainfall: Effects on Wheat Yield and Quality",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Research in Agricultural Sciences",
+      "atif": 0,
+      "eslesen": [
+       "no-till",
+       "rainfall",
+       "wheat"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.63075/y30hvf71",
+      "baslik": "Changing Rainfall Patterns and Agricultural Resilience: Implications for Food Security in Semi-Arid Regions",
+      "yil": 2025,
+      "tur": "article",
+      "dergi": "Annual Methodological Archive Research Review",
+      "atif": 0,
+      "eslesen": [
+       "conservation agriculture",
+       "rainfall",
+       "wheat"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/agriculture11080711",
+      "baslik": "Durum Wheat Yield and Grain Quality in Early Transition from Conventional to Conservation Tillage in Semi-Arid Mediterranean Conditions",
+      "yil": 2021,
+      "tur": "article",
+      "dergi": "Agriculture",
+      "atif": 27,
+      "eslesen": [
+       "no-till",
+       "dry year",
+       "wheat"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1111/ajgw.12359",
+      "baslik": "Effect of soil management strategies on the characteristics of the grapevine root system in irrigated vineyards under semi-arid conditions",
+      "yil": 2018,
+      "tur": "article",
+      "dergi": "Australian Journal of Grape and Wine Research",
+      "atif": 53,
+      "eslesen": [
+       "no-till",
+       "dry year",
+       "cereal"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.20868/upm.thesis.30473",
+      "baslik": "Effect of conservation tillage on soil physical properties, in-situ rainwater harvesting, and erosion control in arid and semi-arid regions",
+      "yil": 2014,
+      "tur": "dissertation",
+      "dergi": null,
+      "atif": 4,
+      "eslesen": [
+       "zero tillage",
+       "rainfall",
+       "wheat"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.4141/cjps92-001",
+      "baslik": "Evaluation of winter wheat management practices under semi-arid conditions",
+      "yil": 1992,
+      "tur": "article",
+      "dergi": "Canadian Journal of Plant Science",
+      "atif": 10,
+      "eslesen": [
+       "no-till",
+       "precipitation",
+       "wheat"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 1,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.17097/agricultureatauni.1858322",
+      "baslik": "Conservation Tillage under Variable Rainfall: Effects on Wheat Yield and Quality",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Research in Agricultural Sciences",
+      "atif": 0,
+      "eslesen": [
+       "no-till",
+       "rainfall",
+       "wheat"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "karar": "Türkiye'de yakın çalışma var: yerel tekrar ya da uyarlama niteliğinde"
+  },
+  {
+   "no": 3,
+   "ad": "Malç ve damla ile su tasarrufunun bölgeler arası doğrulanması",
+   "sorgu": "plastic mulch drip irrigation water saving yield multi-site",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 26,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.1016/j.agwat.2026.110346",
+      "baslik": "Drip irrigation with mulching maintains high maize productivity with lower water consumption in arid and semi-arid regions of China",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Agricultural Water Management",
+      "atif": 4,
+      "eslesen": [
+       "mulch",
+       "drip",
+       "water use efficiency"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/agronomy16090866",
+      "baslik": "Effects of Reduced Irrigation on Growth, Yield and Water Use Efficiency of Potato Under Drip Irrigation with Plastic Mulch",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Agronomy",
+      "atif": 2,
+      "eslesen": [
+       "mulch",
+       "drip",
+       "water use efficiency"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.5281/zenodo.23614661",
+      "baslik": "Plastic Mulch and Drip Irrigation for Improving Water Productivity in Horticultural Crops under Semi-Arid Conditions",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+      "atif": 0,
+      "eslesen": [
+       "mulch",
+       "drip",
+       "water productivity"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1016/j.agwat.2026.110917",
+      "baslik": "Effects of mulched drip irrigation on phenological development of spring maize",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Agricultural Water Management",
+      "atif": 0,
+      "eslesen": [
+       "mulch",
+       "drip",
+       "water use efficiency"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/w18151802",
+      "baslik": "Leaching Requirement for Cotton Under Film-Mulched Drip Irrigation with Brackish Water",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Water",
+      "atif": 0,
+      "eslesen": [
+       "mulch",
+       "drip",
+       "water saving"
+      ]
+     },
+     {
+      "doi": null,
+      "baslik": "Drip irrigation amount and plastic mulching affect soil hydrothermal properties, productivity and water use efficiency of cucumber in two contrasting environments",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Agricultural Engineering International: CIGR Journal",
+      "atif": 0,
+      "eslesen": [
+       "mulch",
+       "drip",
+       "water use efficiency"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1371/journal.pone.0360413",
+      "baslik": "Plastic mulching consistently improves brinjal performance, but drip irrigation benefits are soil dependent: A two-location field study",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "PLoS ONE",
+      "atif": 0,
+      "eslesen": [
+       "mulch",
+       "drip",
+       "irrigation water"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/agronomy16212225",
+      "baslik": "Deep Percolation Risk and Optimal Irrigation Threshold for Sunflower Under Mulched Drip Irrigation: A HYDRUS-2D Modeling Study",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Agronomy",
+      "atif": 0,
+      "eslesen": [
+       "mulch",
+       "drip",
+       "water use efficiency"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 20,
+    "yakin": 0,
+    "ornek": [],
+    "derleme": 0
+   },
+   "karar": "dünyada yakın çalışma var, Türkiye kurumlu bulunamadı: aktarım/doğrulama niteliğinde"
+  },
+  {
+   "no": 4,
+   "ad": "Subklinik mastitis için termal meme eşiği",
+   "sorgu": "infrared thermography subclinical mastitis udder temperature threshold",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 34,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.3390/ruminants6020040",
+      "baslik": "Integrating Udder Morphology, Somatic Cell Count and Infrared Thermography to Assess Udder Health in Dairy Goats",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Ruminants",
+      "atif": 1,
+      "eslesen": [
+       "ınfrared",
+       "mastitis",
+       "udder"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/ani16142220",
+      "baslik": "A Posture-Constrained Infrared Thermography Framework for Dairy Cow Mastitis Detection with DAT-YOLO26",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Animals",
+      "atif": 1,
+      "eslesen": [
+       "ınfrared",
+       "mastitis",
+       "dairy"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/vetsci13070640",
+      "baslik": "Infrared Thermography and Machine Learning for Mastitis Detection in Dairy Cows: A Pilot Case Study in Egyptian Farms",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Veterinary Sciences",
+      "atif": 1,
+      "eslesen": [
+       "ınfrared",
+       "mastitis",
+       "dairy"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/ani16132060",
+      "baslik": "Infrared Thermography for Simultaneous Detection of Limb Pathology and Subclinical Mastitis in Dairy Cows",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Animals",
+      "atif": 0,
+      "eslesen": [
+       "ınfrared",
+       "subclinical mastitis",
+       "dairy"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/dairy7020027",
+      "baslik": "Use of Thermography on Dairy Goats Under Elevated Ambient Temperature and Udder Inflammation",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Dairy",
+      "atif": 0,
+      "eslesen": [
+       "thermograph",
+       "mastitis",
+       "dairy"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1051/bioconf/202625101001",
+      "baslik": "Infrared Thermography for Detecting Mastitis in Dairy Cattle at the Kawasan Usaha Peternakan Rakyat (KUNAK), Bogor Regency, Indonesia",
+      "yil": 2026,
+      "tur": "conference-paper",
+      "dergi": "BIO Web of Conferences",
+      "atif": 0,
+      "eslesen": [
+       "ınfrared",
+       "mastitis",
+       "dairy"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.33545/26174693.2026.v10.i2f.7635",
+      "baslik": "Correlation among milk SCC, milk cortisol, and udder surface temperature in cows, buffaloes, and goats",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "International Journal of Advanced Biochemistry Research",
+      "atif": 0,
+      "eslesen": [
+       "thermograph",
+       "subclinical mastitis",
+       "udder"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.9734/arrb/2026/v41i102480",
+      "baslik": "Endocrine–Metabolic Regulation during the Transition Period in Dairy Cows: Mechanisms, Biomarkers, and Emerging Diagnostics for Subclinical Mastitis",
+      "yil": 2026,
+      "tur": "review",
+      "dergi": "Annual Research & Review in Biology",
+      "atif": 0,
+      "eslesen": [
+       "infrared",
+       "subclinical mastitis",
+       "dairy"
+      ]
+     }
+    ],
+    "derleme": 4
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 7,
+    "yakin": 4,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.3390/ani16071048",
+      "baslik": "Thermal Image-Based Artificial Neural Network Approach to Determine Mastitis Detection in Holstein Dairy Cattle",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Animals",
+      "atif": 1,
+      "eslesen": [
+       "thermal imaging",
+       "mastitis",
+       "dairy"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.47748/tjvr.1749917",
+      "baslik": "Where single sensors fail: A critical review of multimodal fusion systems in dairy cow disease detection",
+      "yil": 2026,
+      "tur": "review",
+      "dergi": "Turkish Journal of Veterinary Research",
+      "atif": 1,
+      "eslesen": [
+       "thermal camera",
+       "mastitis",
+       "dairy"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.15316/sjafs.2021.237",
+      "baslik": "Early Detection of Mastitis by using Infrared Thermography in Holstein-Friesian Dairy Cows via Classification and Regression Tree (CART) Analysis",
+      "yil": 2021,
+      "tur": "article",
+      "dergi": "Selcuk Journal of Agricultural and Food Sciences",
+      "atif": 26,
+      "eslesen": [
+       "ınfrared",
+       "mastitis",
+       "dairy"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3168/jds.2009-2807",
+      "baslik": "Sensitivity and specificity of infrared thermography in detection of subclinical mastitis in dairy cows",
+      "yil": 2010,
+      "tur": "article",
+      "dergi": "Journal of Dairy Science",
+      "atif": 261,
+      "eslesen": [
+       "infrared",
+       "subclinical mastitis",
+       "dairy"
+      ]
+     }
+    ],
+    "derleme": 1
+   },
+   "karar": "Türkiye'de yakın çalışma var: yerel tekrar ya da uyarlama niteliğinde"
+  },
+  {
+   "no": 5,
+   "ad": "Baklagilde rizobiyum aşılama getirisinin toprak azotuna göre değişimi",
+   "sorgu": "rhizobium inoculation chickpea lentil soil nitrogen response",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 0,
+    "ornek": [],
+    "derleme": 0
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 0,
+    "ornek": [],
+    "derleme": 0
+   },
+   "karar": "taranan kayıtlarda yakın çalışma bulunamadı (özgünlük kanıtı değildir)"
+  },
+  {
+   "no": 6,
+   "ad": "Örtüaltı domateste oksijen nanokabarcıklı damla sulama",
+   "sorgu": "oxygen nanobubble drip irrigation greenhouse tomato yield",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 12,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.1016/j.scienta.2026.114808",
+      "baslik": "Micro- and nanobubble aeration improves root–shoot physiology of tomato via enhanced soil oxygenation",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Scientia Horticulturae",
+      "atif": 3,
+      "eslesen": [
+       "nanobubble",
+       "tomato"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1016/j.still.2026.107516",
+      "baslik": "Nanobubble-induced root zone aeration improves tomato productivity, fruit quality, and soil pore connectivity under subsurface drip irrigation",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Soil and Tillage Research",
+      "atif": 0,
+      "eslesen": [
+       "nanobubble",
+       "tomato"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.2139/ssrn.7287104",
+      "baslik": "Targeted Micro- and Nanobubble Injection Mitigates Rhizosphere Hypoxia and Optimizes Eco-Physiological Performance in Subsurface Drip-Irrigated Tomato",
+      "yil": 2026,
+      "tur": "preprint",
+      "dergi": "SSRN Electronic Journal",
+      "atif": 0,
+      "eslesen": [
+       "nanobubble",
+       "tomato"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1002/ird.70250",
+      "baslik": "X‐Ray CT Analysis of Soil Pore Structure, Connectivity and Hydraulic Responses to Micro‐Nanobubble Aerated Drip Irrigation",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Irrigation and Drainage",
+      "atif": 0,
+      "eslesen": [
+       "nanobubble",
+       "tomato"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.12911/22998993/205227",
+      "baslik": "Deep insights into drip-based nanobubble fertigation technology for enhancing nutrient availability and boosting cash crop vegetable productivity and quality",
+      "yil": 2025,
+      "tur": "article",
+      "dergi": "Journal of Ecological Engineering",
+      "atif": 8,
+      "eslesen": [
+       "nanobubble",
+       "tomato"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1016/j.rhisph.2025.101163",
+      "baslik": "Unveiling the potential impacts of oxygen and nitrogen nanobubbles in water on plant rhizosphere microbiome",
+      "yil": 2025,
+      "tur": "article",
+      "dergi": "Rhizosphere",
+      "atif": 7,
+      "eslesen": [
+       "nanobubble",
+       "tomato"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1093/hr/uhae111",
+      "baslik": "Enhancing tomato fruit antioxidant potential through hydrogen nanobubble irrigation",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "Horticulture Research",
+      "atif": 24,
+      "eslesen": [
+       "nanobubble",
+       "tomato"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1016/j.jia.2024.04.004",
+      "baslik": "Aerated irrigation increases tomato production by improving soil nitrogen availability",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "Journal of Integrative Agriculture",
+      "atif": 16,
+      "eslesen": [
+       "aerated irrigation",
+       "tomato"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 2,
+    "yakin": 0,
+    "ornek": [],
+    "derleme": 0
+   },
+   "karar": "dünyada yakın çalışma var, Türkiye kurumlu bulunamadı: aktarım/doğrulama niteliğinde"
+  },
+  {
+   "no": 7,
+   "ad": "Tuzlu topraklarda pamukta mikro-nanokabarcıklı sulama",
+   "sorgu": "micro-nanobubble aerated irrigation cotton saline soil",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 3,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.3389/fpls.2026.1727907",
+      "baslik": "Micro-nanobubble oxygenation irrigation ameliorates saline-alkali soil properties, cotton physiology, and yield under different salt stress levels",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Frontiers in Plant Science",
+      "atif": 6,
+      "eslesen": [
+       "micro-nanobubble",
+       "cotton",
+       "salin"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/antiox15101332",
+      "baslik": "Nanobubble-Driven Precision Aeration: Deciphering Abiotic Hypoxia Responses via Multi-Omics for Next-Generation Smart Agriculture",
+      "yil": 2026,
+      "tur": "review",
+      "dergi": "Antioxidants",
+      "atif": 0,
+      "eslesen": [
+       "nanobubble",
+       "cotton",
+       "salin"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3389/fpls.2025.1605834",
+      "baslik": "Effects of combined technology of micro-/nanobubble oxygenation irrigation and microbial agents on saline soil remediation and cotton yield",
+      "yil": 2025,
+      "tur": "article",
+      "dergi": "Frontiers in Plant Science",
+      "atif": 12,
+      "eslesen": [
+       "nanobubble",
+       "cotton",
+       "salin"
+      ]
+     }
+    ],
+    "derleme": 1
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 0,
+    "yakin": 0,
+    "ornek": [],
+    "derleme": 0
+   },
+   "karar": "dünyada yakın çalışma var, Türkiye kurumlu bulunamadı: aktarım/doğrulama niteliğinde"
+  },
+  {
+   "no": 8,
+   "ad": "Buğday çeşitlerinde doğal enfeksiyon altında verim kaybı taraması",
+   "sorgu": "wheat cultivars yield loss natural infection rust fungicide protected plots",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 12,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.3389/fagro.2025.1719435",
+      "baslik": "Effect of fungicides and cultivar on cereals to Trichoderma afroharzianum ear infection in the field related to fungicide treatment and crop cultivar",
+      "yil": 2025,
+      "tur": "article",
+      "dergi": "Frontiers in Agronomy",
+      "atif": 2,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "cultivar",
+       "fungicide"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1016/j.heliyon.2024.e32564",
+      "baslik": "Superior genotypic selection, epidemiological variables and fungicides application analysis associated with wheat leaf rust development and grain yield",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "Heliyon",
+      "atif": 14,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "genotype",
+       "fungicide"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/su142113893",
+      "baslik": "Stepwise Regression Models-Based Prediction for Leaf Rust Severity and Yield Loss in Wheat",
+      "yil": 2022,
+      "tur": "article",
+      "dergi": "Sustainability",
+      "atif": 18,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "cultivar",
+       "rust"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1007/s10658-022-02611-w",
+      "baslik": "Disease threshold-based fungicide applications: potential of multi-disease resistance in winter wheat cultivars in Germany",
+      "yil": 2022,
+      "tur": "article",
+      "dergi": "European Journal of Plant Pathology",
+      "atif": 10,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "cultivar",
+       "fungicide"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.21608/cat.2019.28611",
+      "baslik": "Environmental Impact of The Use of Some Eco-friendly Natural Fungicides to Resist Rust Disease in Wheat",
+      "yil": 2019,
+      "tur": "article",
+      "dergi": "Catrina The International Journal of Environmental Sciences",
+      "atif": 20,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "cultivar",
+       "fungicide"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1080/07060661.2019.1680443",
+      "baslik": "Yield responses in spring wheat and barley cultivars, varying in stripe rust resistance in central Alberta",
+      "yil": 2019,
+      "tur": "article",
+      "dergi": "Canadian Journal of Plant Pathology",
+      "atif": 5,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "cultivar",
+       "rust"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1094/pdis-02-18-0307-re",
+      "baslik": "Yield Loss Associated with Different Levels of Stem Rust Resistance in Bread Wheat",
+      "yil": 2018,
+      "tur": "article",
+      "dergi": "Plant Disease",
+      "atif": 71,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "variet",
+       "rust"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.9755/ejfa.2018.v30.i9.1793",
+      "baslik": "Foliar fungicide application as management strategie to minimize the growing threat of yellow rust on wheat in Portugal",
+      "yil": 2018,
+      "tur": "article",
+      "dergi": "Emirates Journal of Food and Agriculture",
+      "atif": 9,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "variet",
+       "fungicide"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 7,
+    "yakin": 1,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.3390/biology15030244",
+      "baslik": "Molecular Marker-Based Identification of Resistance to Bipolaris sorokiniana in Kazakh and Global Wheat Germplasm",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Biology",
+      "atif": 3,
+      "eslesen": [
+       "wheat",
+       "yield loss",
+       "genotype",
+       "natural infection"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "karar": "Türkiye'de yakın çalışma var: yerel tekrar ya da uyarlama niteliğinde"
+  },
+  {
+   "no": 9,
+   "ad": "Etlik piliçte düşük dozlu probiyotik ile yem dönüşüm oranı",
+   "sorgu": "probiotic broiler feed conversion ratio dose",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 37,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.5455/vrn.2026.f68",
+      "baslik": "Dose-dependent effects of a multi-strain lactic acid bacteria probiotic on growth efficiency, nutrient utilization, and intestinal morphology in broilers",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Veterinary Research Notes",
+      "atif": 2,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "dose"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.61308/qzdg7115",
+      "baslik": "Аpplication of wheat dried distiller’s grains with soluble (wDDGS) as a feed ingredient for broilers alone or in combination with a probiotic",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Zhivotnov\"dni Nauki",
+      "atif": 0,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "dose"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.47278/journal.ijvs/2026.074",
+      "baslik": "Growth Performance and Correlation Analysis of Broilers Fed Diets Supplemented with the Probiotic Bacillus licheniformis",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "International Journal of Veterinary Science",
+      "atif": 0,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "level"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.58803/jwps.v5i2.128",
+      "baslik": "Probiotic Supplementation in Broiler Diets: Effects on Growth Performance, Gut Microbiota and Feed Efficiency",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Journal of World’s Poultry Science",
+      "atif": 0,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed efficiency",
+       "inclusion"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.71081/cvj/2026.074",
+      "baslik": "Impacts of Dietary Supplementation of Probiotics and Synbiotics on Growth Performance, Carcass Characteristics and Meat Quality of Broiler Chickens",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Continental Veterinary Journal",
+      "atif": 0,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "level"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1016/j.vas.2026.100832",
+      "baslik": "Effects of probiotic and butyrate-based feed additives on growth performance, carcass yield and gut health of broiler chickens",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Veterinary and Animal Science",
+      "atif": 0,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "dose"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3389/fanim.2025.1679614",
+      "baslik": "Formulation strategies of probiotics in broilers: systematic review and meta-analysis of their effects on production performance",
+      "yil": 2025,
+      "tur": "review",
+      "dergi": "Frontiers in Animal Science",
+      "atif": 16,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "dose"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.23960/jipt.v13i1.p43-60",
+      "baslik": "Utilization of Milk Waste as a Probiotic in Drinking Water for Performance Improvement and Income Over Feed Cost of Broiler Chickens",
+      "yil": 2025,
+      "tur": "article",
+      "dergi": "JURNAL ILMIAH PETERNAKAN TERPADU",
+      "atif": 5,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "dose"
+      ]
+     }
+    ],
+    "derleme": 1
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 7,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.1007/s12602-026-10967-2",
+      "baslik": "Efficacy of Probiotic Supplementation in Broilers Challenged with Coccidiosis: A Meta-Analysis",
+      "yil": 2026,
+      "tur": "review",
+      "dergi": "Probiotics and Antimicrobial Proteins",
+      "atif": 2,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "inclusion"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1186/s12917-026-06057-8",
+      "baslik": "Effects of a functional mix feed additive on growth performance, meat quality and vaccine immunity in broiler chickens",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "BMC Veterinary Research",
+      "atif": 0,
+      "eslesen": [
+       "lactobacillus",
+       "broiler",
+       "feed conversion",
+       "level"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/ani15071010",
+      "baslik": "Effects of Supplementation with Encapsulated Different Postbiotics, Alone or with Inulin, on Growth Performance, Carcass and Organ Characteristics, Blood Parameters, Growth Hormone, and Insulin-like Growth Factor mRNA in Broilers",
+      "yil": 2025,
+      "tur": "article",
+      "dergi": "Animals",
+      "atif": 16,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "level"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.53424/balikesirsbd.1452840",
+      "baslik": "Effects of Different Doses of Probiotic Supplementation to Diet on Performance, Organ Weight and Some Blood Parameters in Broilers",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "Balıkesır Health Sciences Journal",
+      "atif": 1,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "dose"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.36380/jwpr.2019.3",
+      "baslik": "The Effect of Dietary Inclusion of Probiotics on Growth and Intestinal Morphology of Broiler Chickens",
+      "yil": 2019,
+      "tur": "article",
+      "dergi": "Journal of World s Poultry Research",
+      "atif": 6,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "ınclusion"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.29185/hayuretim.469862",
+      "baslik": "Effects of Dietary Probiotic, Prebiotic and Enzyme Mixture Supplementation on Performance, Carcase, Organs, Ileal pH and Viscosity of Broilers",
+      "yil": 2018,
+      "tur": "article",
+      "dergi": "Hayvansal Üretim",
+      "atif": 19,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "level"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.21597/jist.2017.224",
+      "baslik": "Testing Novel Eubiotic Additives: Its Health and Performance Effects in Commercially Raised Farm Animals",
+      "yil": 2017,
+      "tur": "article",
+      "dergi": "Journal of the Institute of Science and Technology",
+      "atif": 17,
+      "eslesen": [
+       "probiotic",
+       "broiler",
+       "feed conversion",
+       "dose"
+      ]
+     }
+    ],
+    "derleme": 1
+   },
+   "karar": "Türkiye'de yakın çalışma var: yerel tekrar ya da uyarlama niteliğinde"
+  },
+  {
+   "no": 10,
+   "ad": "Mera–tahıl entegrasyonu",
+   "sorgu": "integrated crop-livestock system grazing cereal productivity",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 10,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.3389/fsufs.2026.1824471",
+      "baslik": "Editorial: Increasing resilience through multi-species intercropping, agroforestry and mixed grazing crop-livestock systems",
+      "yil": 2026,
+      "tur": "editorial",
+      "dergi": "Frontiers in Sustainable Food Systems",
+      "atif": 0,
+      "eslesen": [
+       "integrated crop-livestock",
+       "grazing",
+       "cereal"
+      ]
+     },
+     {
+      "doi": null,
+      "baslik": "Crop, Soil Nutrient, and Soil Health Responses within Integrated Crop and Livestock Systems",
+      "yil": 2025,
+      "tur": "article",
+      "dergi": "Lincoln (University of Nebraska)",
+      "atif": 0,
+      "eslesen": [
+       "integrated crop livestock",
+       "livestock",
+       "wheat"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1371/journal.pone.0231840",
+      "baslik": "Commercial integrated crop-livestock systems achieve comparable crop yields to specialized production systems: A meta-analysis",
+      "yil": 2020,
+      "tur": "review",
+      "dergi": "PLoS ONE",
+      "atif": 142,
+      "eslesen": [
+       "integrated crop-livestock",
+       "livestock",
+       "grain"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1007/s13593-020-00643-2",
+      "baslik": "Integrated crop-livestock system with system fertilization approach improves food production and resource-use efficiency in agricultural lands",
+      "yil": 2020,
+      "tur": "article",
+      "dergi": "Agronomy for Sustainable Development",
+      "atif": 127,
+      "eslesen": [
+       "ıntegrated crop-livestock",
+       "livestock",
+       "grain"
+      ]
+     },
+     {
+      "doi": null,
+      "baslik": "Evaluating Opportunities for Integrated Crop Livestock Systems in Eastern Nebraska",
+      "yil": 2020,
+      "tur": "article",
+      "dergi": "Lincoln (University of Nebraska)",
+      "atif": 2,
+      "eslesen": [
+       "ıntegrated crop livestock",
+       "livestock",
+       "grain"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1371/journal.pone.0217069",
+      "baslik": "Impacts of crop rotational diversity and grazing under integrated crop-livestock system on soil surface greenhouse gas fluxes",
+      "yil": 2019,
+      "tur": "article",
+      "dergi": "PLoS ONE",
+      "atif": 43,
+      "eslesen": [
+       "integrated crop-livestock",
+       "grazing",
+       "wheat"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1007/s13593-019-0564-4",
+      "baslik": "Optimizing forage allowance for productivity and weed management in integrated crop-livestock systems",
+      "yil": 2019,
+      "tur": "article",
+      "dergi": "Agronomy for Sustainable Development",
+      "atif": 36,
+      "eslesen": [
+       "integrated crop-livestock",
+       "livestock",
+       "grain"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.5935/1806-6690.20180036",
+      "baslik": "Corn yield for silage and grains in different integrated crop-livestock systems",
+      "yil": 2018,
+      "tur": "article",
+      "dergi": "Ciência Agronômica/Revista ciência agronômica",
+      "atif": 22,
+      "eslesen": [
+       "integrated crop-livestock",
+       "livestock",
+       "grain"
+      ]
+     }
+    ],
+    "derleme": 2
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 1,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.1371/journal.pone.0217069",
+      "baslik": "Impacts of crop rotational diversity and grazing under integrated crop-livestock system on soil surface greenhouse gas fluxes",
+      "yil": 2019,
+      "tur": "article",
+      "dergi": "PLoS ONE",
+      "atif": 43,
+      "eslesen": [
+       "integrated crop-livestock",
+       "grazing",
+       "wheat"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "karar": "Türkiye'de yakın çalışma var: yerel tekrar ya da uyarlama niteliğinde"
+  },
+  {
+   "no": 11,
+   "ad": "Buğdayda kuraklık priming tohum uygulaması tarla denemesi",
+   "sorgu": "seed priming wheat drought field trial yield",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 13,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.1051/bioconf/202624403002",
+      "baslik": "Reducing wheat yield loss under drought: A review of physiological mechanisms and practical countermeasures",
+      "yil": 2026,
+      "tur": "conference-paper",
+      "dergi": "BIO Web of Conferences",
+      "atif": 1,
+      "eslesen": [
+       "seed priming",
+       "wheat",
+       "drought",
+       "yield"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1016/j.agwat.2026.110394",
+      "baslik": "Seed priming with melatonin improves yield and water productivity of winter wheat under limited irrigation at field scale",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Agricultural Water Management",
+      "atif": 1,
+      "eslesen": [
+       "seed priming",
+       "wheat",
+       "drought",
+       "yield"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.65150/ep-jnsrr/v2e1/2026-02",
+      "baslik": "Nanomaterial-Assisted Seed Priming for Salinity and Drought Tolerance: Mechanisms, Risks, and Pathways to Field Adoption",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Journal of Natural Science Research and Review",
+      "atif": 0,
+      "eslesen": [
+       "seed priming",
+       "wheat",
+       "drought",
+       "field"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1186/s12870-024-04905-z",
+      "baslik": "Mitigating drought stress in wheat plants (Triticum Aestivum L.) through grain priming in aqueous extract of spirulina platensis",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "BMC Plant Biology",
+      "atif": 49,
+      "eslesen": [
+       "priming",
+       "wheat",
+       "drought",
+       "yield"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1038/s41598-024-54767-6",
+      "baslik": "Organic seed priming with curtailed seed rate compensated wheat grains productivity by upgrading anti-oxidant status against terminal drought at flowering and milking",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "Scientific Reports",
+      "atif": 12,
+      "eslesen": [
+       "seed priming",
+       "wheat",
+       "drought",
+       "yield"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1016/j.stress.2024.100501",
+      "baslik": "Zinc-priming via moringa leaf extract (MLE30) achieved Zn biofortified wheat grains and drought tolerance by efficient anti-oxidant status",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "Plant Stress",
+      "atif": 8,
+      "eslesen": [
+       "priming",
+       "wheat",
+       "drought",
+       "field"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/su15075835",
+      "baslik": "Enhancing Drought Tolerance in Wheat Cultivars through Nano-ZnO Priming by Improving Leaf Pigments and Antioxidant Activity",
+      "yil": 2023,
+      "tur": "article",
+      "dergi": "Sustainability",
+      "atif": 38,
+      "eslesen": [
+       "priming",
+       "wheat",
+       "drought",
+       "field"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.7717/peerj.15126",
+      "baslik": "Seed priming with essential oils for sustainable wheat agriculture in semi-arid region",
+      "yil": 2023,
+      "tur": "article",
+      "dergi": "PeerJ",
+      "atif": 27,
+      "eslesen": [
+       "seed priming",
+       "wheat",
+       "drought",
+       "yield"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 3,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.29130/dubited.1213671",
+      "baslik": "Physiological and Biochemical Effects of Thermo-Priming on Wheat (Triticum aestivum L.) under Drought and Heat Stresses",
+      "yil": 2024,
+      "tur": "article",
+      "dergi": "Düzce Üniversitesi Bilim ve Teknoloji Dergisi",
+      "atif": 3,
+      "eslesen": [
+       "priming",
+       "wheat",
+       "drought",
+       "yield"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.7717/peerj.15126",
+      "baslik": "Seed priming with essential oils for sustainable wheat agriculture in semi-arid region",
+      "yil": 2023,
+      "tur": "article",
+      "dergi": "PeerJ",
+      "atif": 27,
+      "eslesen": [
+       "seed priming",
+       "wheat",
+       "drought",
+       "yield"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.1017/s0014479716000053",
+      "baslik": "THE IMPACT OF SEED PRIMING AND ROW SPACING ON THE PRODUCTIVITY OF DIFFERENT CULTIVARS OF IRRIGATED WHEAT UNDER EARLY SEASON DROUGHT",
+      "yil": 2016,
+      "tur": "article",
+      "dergi": "Experimental Agriculture",
+      "atif": 44,
+      "eslesen": [
+       "seed prımıng",
+       "wheat",
+       "drought",
+       "field"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "karar": "Türkiye'de yakın çalışma var: yerel tekrar ya da uyarlama niteliğinde"
+  },
+  {
+   "no": 12,
+   "ad": "Narenciyede uçucu bileşik tabanlı erken teşhis",
+   "sorgu": "volatile organic compounds electronic nose citrus disease early detection",
+   "dunya": {
+    "durum": "tamam",
+    "incelenen": 50,
+    "yakin": 5,
+    "ornek": [
+     {
+      "doi": "https://doi.org/10.3923/pjbs.2026.179.192",
+      "baslik": "Finding Hidden Huanglongbing using an Electronic Nose",
+      "yil": 2026,
+      "tur": "article",
+      "dergi": "Pakistan Journal of Biological Sciences",
+      "atif": 1,
+      "eslesen": [
+       "electronic nose",
+       "citrus",
+       "huanglongbing"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/pr11051531",
+      "baslik": "Nondestructive Technique for Identifying Adulteration and Additives in Lemon Juice Based on Analyzing Volatile Organic Compounds (VOCs)",
+      "yil": 2023,
+      "tur": "article",
+      "dergi": "Processes",
+      "atif": 22,
+      "eslesen": [
+       "volatile",
+       "lemon",
+       "detect"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/ijms242316810",
+      "baslik": "Effect of Natural Variation and Rootstock on Fruit Quality and Volatile Organic Compounds of ‘Kiyomi tangor’ (Citrus reticulata Blanco) Citrus",
+      "yil": 2023,
+      "tur": "article",
+      "dergi": "International Journal of Molecular Sciences",
+      "atif": 10,
+      "eslesen": [
+       "volatile",
+       "citrus",
+       "detect"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.69598/sehs.17.23040009",
+      "baslik": "Detection of mealybug infestation on the Khasi Mandarin orange plant using electronic nose",
+      "yil": 2023,
+      "tur": "article",
+      "dergi": "Science, Engineering and Health Studies",
+      "atif": 2,
+      "eslesen": [
+       "electronic nose",
+       "mandarin",
+       "detect"
+      ]
+     },
+     {
+      "doi": "https://doi.org/10.3390/s19040916",
+      "baslik": "Feature Extraction and Classification of Citrus Juice by Using an Enhanced L-KSVD on Data Obtained from Electronic Nose",
+      "yil": 2019,
+      "tur": "article",
+      "dergi": "Sensors",
+      "atif": 9,
+      "eslesen": [
+       "electronic nose",
+       "citrus",
+       "detect"
+      ]
+     }
+    ],
+    "derleme": 0
+   },
+   "turkiye": {
+    "durum": "tamam",
+    "incelenen": 28,
+    "yakin": 0,
+    "ornek": [],
+    "derleme": 0
+   },
+   "karar": "dünyada yakın çalışma var, Türkiye kurumlu bulunamadı: aktarım/doğrulama niteliğinde"
+  }
+ ]
+}
