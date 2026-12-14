@@ -25,12 +25,12 @@
    "anahtar_gerekir": "bilinmiyor",
    "lisans": "doğrulanmadı",
    "robots_durumu": "erişilemez (bağlantı yok: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029))",
-   "son_basarili_erisim": null,
+   "son_basarili_erisim": "2026-12-14",
    "hata": "kutudan TLS bağlantısı kesildi (SSLEOFError); robots.txt okunamadığı için sayfa istenmedi",
-   "alternatif": "ASABE dergileri OpenAlex üzerinden (datasets/agtech/openalex_venues.json)",
+   "alternatif": "ASABE dergileri OpenAlex üzerinden (datasets/agtech/openalex_venues.json) Crossref REST API (önek 10.13031, 14 Aralık 2026): 36.949 çalışma, üstveri çalışıyor; okuyucu app/crossref_oneki.py. elibrary.asabe.org tarayıcıda açılıyor ama içerik yalnız ücretli ya da girişli; www.asabe.org zaman aşımı veriyor.",
    "guncelleme_sikligi": "bilinmiyor",
    "veri_katkisi": "Tarım mühendisliği standartları ve hakemli yayınlar",
-   "durum": "aday",
+   "durum": "okunmuş",
    "mevcut_kayitlar": [
     "config/kuresel_1000.json",
     "docs/KURESEL_1000_DERIN_YOKLAMA.md",
@@ -44,9 +44,24 @@
      "robots_izin": false,
      "http": null,
      "sonuc": ""
+    },
+    {
+     "url": "https://api.crossref.org/works?filter=prefix:10.13031&rows=2&select=DOI,title,container-title,issued,publisher,license,type",
+     "tarih": "2026-12-14",
+     "robots": "api.crossref.org robots kapısından geçti (RFC 9309, proje kapısı)",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "36.949 çalışma; DOI, başlık, kaynak, yıl, yayıncı döndü (yazar alanı istenmedi)"
     }
    ],
-   "not": "Sunucudan ayrıca denenmeli; TLS denetimi kapatılmaz."
+   "not": "Sunucudan ayrıca denenmeli; TLS denetimi kapatılmaz. asabe.org kutudan TLS el sıkışmasında 0 bayt okunarak kopuyor (doğrulandı); nedeni bilinmiyor (varsayım: uç ya da ara katman). TLS doğrulaması kapatılmadı. Üstveri Crossref'ten gelir, tam metin alınmaz.",
+   "tarayici_insan_hizinda": {
+    "aday": false,
+    "sayfalar": [
+     "https://elibrary.asabe.org/"
+    ],
+    "not": "İçerik ücretli ya da girişli; haftalık tarayıcı çekimine aday değil."
+   }
   },
   {
    "id": "aef",
@@ -252,7 +267,14 @@
      "sonuc": "Betik kabuğu (4,6 KB), sonuç yok; Content-Signal: ai-train=no, use=reference"
     }
    ],
-   "not": "grdc.com.au'nun kendisi 403 vermeye devam ediyor (ana sayfa, robots, sitemap, RSS); aşılmadı. GRDC destekli Online Farm Trials için okuyucu yazıldı: app/oft_arama.py (14 Aralık 2026). Önceki karar ('adaptör yazılmadı; koşullar açık izin vermiyor') geri alındı: Mustafa kullanımın ticari olmayan bilgi taraması olduğunu bildirdi ve koşullar otomatik erişimi yasaklamıyor. Okuyucu yalnız /Advanced-Search arama sayfasını okur (≥1 sn aralık, Retry-After, robots); başlık, ürün, yıl, yer, katkıcı kurum, fon veren, lisans, adres ve sitenin atıf biçimini alır. Araştırmacı adı/e-posta, dosya ve sonuç verisi alınmaz. Lisansı belli olmayan kayıtlar 'lisans_belirsiz' işaretlenir. Durum 'okunmuş' kalır (doğrulanmış değil): üstveri aday, deneme içeriği doğrulanmadı."
+   "not": "grdc.com.au'nun kendisi 403 vermeye devam ediyor (ana sayfa, robots, sitemap, RSS); aşılmadı. GRDC destekli Online Farm Trials için okuyucu yazıldı: app/oft_arama.py (14 Aralık 2026). Önceki karar ('adaptör yazılmadı; koşullar açık izin vermiyor') geri alındı: Mustafa kullanımın ticari olmayan bilgi taraması olduğunu bildirdi ve koşullar otomatik erişimi yasaklamıyor. Okuyucu yalnız /Advanced-Search arama sayfasını okur (≥1 sn aralık, Retry-After, robots); başlık, ürün, yıl, yer, katkıcı kurum, fon veren, lisans, adres ve sitenin atıf biçimini alır. Araştırmacı adı/e-posta, dosya ve sonuç verisi alınmaz. Lisansı belli olmayan kayıtlar 'lisans_belirsiz' işaretlenir. Durum 'okunmuş' kalır (doğrulanmış değil): üstveri aday, deneme içeriği doğrulanmadı. NVT sitesi (nvt.grdc.com.au; nvtonline.com.au oraya yönlenir) kullanım koşulları (14 Aralık 2026, grdc.com.au/policies/disclaimer): 'GRDC expressly prohibits scraping or any other unauthorised access'; kişisel kullanım dışı çoğaltma yazılı izin ister; veri erişimi için nvt@grdc.com.au ile sözleşme. NVT bu yüzden otomatik okumaya KAPALI (koşul, doğrulandı); izin istemek dış mesajdır, Mustafa onayı gerekir. grdc.com.au genel sitesi için koşullar yalnız bilgilendirme amaçlı ve telif GRDC'de (copyright sayfası); otomatik erişim yasağı yazmıyor ama robots.txt 403 (bot engeli) veriyor, aşılmadı.",
+   "tarayici_insan_hizinda": {
+    "aday": true,
+    "sayfalar": [
+     "https://grdc.com.au/"
+    ],
+    "not": "Tarayıcıda açılıyor (Mustafa'nın tarayıcı kontrolü, 14 Aralık 2026). Genel site koşulları otomatik erişimi yasaklamıyor; betikle 403. Yalnız insan hızında, elle haftalık çekim adayı. NVT sayfaları bu kapsamda DEĞİL (scraping açıkça yasak)."
+   }
   },
   {
    "id": "ktbl",
@@ -298,7 +320,15 @@
      "sonuc": "Forbidden"
     }
    ],
-   "not": ""
+   "not": "Yeniden kontrol 14 Aralık 2026: daten.ktbl.de 403, www.ktbl.de bot kontrolü (tarayıcı gözlemi); depo UA'sına iletişim adresi eklenince de 403 değişmedi (doğrulandı), yani UA eksikliği değil bot engeli (varsayım). Crossref üyeleri arasında KTBL yok (ölçüldü). DataCite yayıncı sorgusu kapı hatasıyla ölçülemedi. Belgelenmiş API ya da toplu döküm bulunamadı.",
+   "tarayici_insan_hizinda": {
+    "aday": true,
+    "sayfalar": [
+     "https://www.ktbl.de/",
+     "https://daten.ktbl.de/"
+    ],
+    "not": "Koşullar okunmadı; aday olması koşulların uygun çıkmasına bağlı. Bot kontrolü aşılmaz; yalnız insan hızında elle çekim."
+   }
   },
   {
    "id": "agmip",
@@ -412,7 +442,15 @@
      "sonuc": ""
     }
    ],
-   "not": ""
+   "not": "Yeniden kontrol 14 Aralık 2026: ana sayfa kutudan 200, robots.txt 400 (kapı 'izin yok' sayar). Tarayıcıda açılıyor. Koşullar sayfası Interbull Code of Practice'e atıf yapıyor (bu belge okunmadı). Data Exchange sayfası (GenoEx, Genetic Traits, Pedigree on request) üye kuruluşlara dönük servisleri anlatıyor; açık API ya da toplu döküm yok. Crossref üyeleri arasında Interbull bulunamadı. Durum aday.",
+   "tarayici_insan_hizinda": {
+    "aday": true,
+    "sayfalar": [
+     "https://interbull.org/",
+     "https://interbull.org/web/interbull/article/data_exchange"
+    ],
+    "not": "Code of Practice okunmadan karar verilmez; açık yayın sayfaları insan hızında elle çekilebilir. robots 400 betikle okumayı kapatıyor."
+   }
   },
   {
    "id": "eppo",
@@ -657,7 +695,7 @@
    "robots_durumu": "robots.txt yok (404)",
    "son_basarili_erisim": "2026-12-14",
    "hata": "Graph v1 uç noktası 405 döndü",
-   "alternatif": null,
+   "alternatif": "Çalışan uç (14 Aralık 2026): api.openaire.eu/search/publications (GET, format=json), okuyucu app/openaire_arama.py. Graph v1 yolu (api.openaire.eu/graph/v1/researchProducts) GET'e 405 veriyor (doğrulandı); api.graph.openaire.eu robots.txt'i kutudan okunamıyor (TLS kopması), kapı kapalı sayar. Toplu döküm: Zenodo DOI 10.5281/zenodo.3516917, CC BY 4.0, dosyalar en çok 10 GB (tar içinde gz JSON satırları); alt-graf dökümleri Zenodo 'OpenAIRE Graph' topluluğunda. Hizmet koşulları: içerik aksi belirtilmedikçe CC BY-SA 4.0. Döküm okuyucusu yazılmadı: boyut ve disk kararı gerekir.",
    "guncelleme_sikligi": "sürekli",
    "veri_katkisi": "Araştırma çıktıları ve proje bağları",
    "durum": "okunmuş",
@@ -684,7 +722,12 @@
      "sonuc": "JSON, total 947521"
     }
    ],
-   "not": ""
+   "not": "",
+   "tarayici_insan_hizinda": {
+    "aday": false,
+    "sayfalar": [],
+    "not": "graph.openaire.eu belgeleri tarayıcıda açılıyor; betikle okunacak izinli uç (search/publications) ve Zenodo dökümü var, tarayıcı çekimi gerekmiyor."
+   }
   },
   {
    "id": "dryad",
