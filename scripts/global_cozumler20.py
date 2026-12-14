@@ -244,6 +244,46 @@ def hafiza(g, kok=None):
             "engelli_host": {h: n for h, n in engel.items() if n >= HOST_ESIK}}
 
 
+# Kaynak ve dil seçiminde deneyim hafızası (acil düzeltme 3, 14 Aralık 2026). Önceki çalıştırmaların denemeleri ve
+# ilgili adaylarının `bulan` listesinden her (sağlayıcı, dil) birleşiminin deneme başına yalnız kendisinin bulduğu
+# ilgili yayın sayısı çıkar. Son VERIM_GUN günde en az VERIM_EN_AZ kez denenmiş ve bu oran VERIM_ESIK altında kalan
+# birleşim atlanır. Atlanan birleşim yeni kayıt üretmediği için VERIM_GUN gün sonra kendiliğinden yeniden denenir.
+VERIM_GUN, VERIM_EN_AZ, VERIM_ESIK = 60, 20, 0.05
+
+
+def verim(kok=None, simdi=None):
+    """{(sağlayıcı, dil): {"deneme", "ilgili", "ozgun", "erisilemedi"}} — ağ isteği yok."""
+    kok = Path(kok or ROOT / "reports")
+    out = {}
+    for f in sorted(kok.glob("*/ham/*.json")):
+        try:
+            r = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not taze(r.get("ts"), VERIM_GUN, simdi):
+            continue
+        for d in r.get("denemeler") or []:
+            if d.get("durum") == "atlandi":
+                continue
+            x = out.setdefault((d.get("saglayici"), d.get("dil")), {"deneme": 0, "ilgili": 0, "ozgun": 0, "erisilemedi": 0})
+            x["deneme"] += 1
+            x["ilgili"] += d.get("ilgili") or 0
+            x["erisilemedi"] += d.get("durum") == "erisilemedi"
+        for a in r.get("adaylar") or []:
+            bulan = set(a.get("bulan") or [])
+            if a.get("karar") == "ilgili" and len(bulan) == 1:
+                k = tuple(next(iter(bulan)).split(":", 1))
+                if k in out:
+                    out[k]["ozgun"] += 1
+    return out
+
+
+def verimsiz(v, en_az=VERIM_EN_AZ, esik=VERIM_ESIK):
+    """Atlanacak birleşimler ve gerekçeleri. Erişim hatası (429) verimsizlik sayılmaz: o istemcinin işidir."""
+    return {k: f"verim hafızası: {x['deneme']} denemede {x['ozgun']} özgün ilgili yayın" for k, x in v.items()
+            if x["deneme"] - x["erisilemedi"] >= en_az and x["ozgun"] / (x["deneme"] - x["erisilemedi"]) < esik}
+
+
 def cc_mi(lisans):
     lis = (lisans or "").lower()
     return lis.startswith("cc") or "creativecommons.org" in lis
@@ -372,8 +412,9 @@ def tara(g, ortak, ist, n=12):
             return False
         return True
     haf = hafiza(g)  # aramadan önce: önceki çalıştırmalar
+    atla = verimsiz(verim())  # deneyim hafızası: verimsiz sağlayıcı/dil birleşimleri
     sonuc = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=SAGLAYICI, diller=DILLER, n=n, t=t, metin_ust=0,
-                      ders_dislama=False)  # dersler denetle() içinde uygulanır; dışlananlar raporda sayılır
+                      ders_dislama=False, atla=atla)  # dersler denetle() içinde uygulanır; dışlananlar raporda sayılır
     adaylar = sonuc["adaylar"]
     epmc = epmc_ekle(ist, g, t, adaylar) if sure_var("europepmc") else {"durum": "atlandi", "neden": "D06 süre sınırı", "sayi": 0, "yeni": 0}
     for a in adaylar:

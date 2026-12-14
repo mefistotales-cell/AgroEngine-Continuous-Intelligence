@@ -270,8 +270,12 @@ def acik_metinden(ist, adaylar, t, en_cok=10):
     return say
 
 
-def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8, t=None, il=None, metin_ust=10, ders_dislama=True):
+def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8, t=None, il=None, metin_ust=10, ders_dislama=True,
+           atla=None):
     """Sorun için çok dilli keşif. Ağa yalnız `istemci` (multilingual_pilot.Istemci) üzerinden çıkar.
+
+    `atla`: {(sağlayıcı, dil): neden} — deneyim hafızasına göre verimsiz birleşimler istenmez; denemede
+    `atlandi` durumuyla kayda geçer (sessizce düşmez).
 
     `ders_dislama`: ders kaydının etkin ortak dışlama dersleri (D01) başlık + özete uygulanır; elenen yayın sayısı
     denemede `ders_dislanan` olarak yazılır. Ham adayları kendi denetimiyle süzen ölçüm betikleri False geçer."""
@@ -289,6 +293,9 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
             fn = mp.SAGLAYICILAR[ad]
             # OpenAlex dil süzgeci gerçek dili seçer; diğerleri sorgu diliyle arar. Semantic Scholar yalnız İngilizce.
             if ad == "semanticscholar" and dil != "en":
+                continue
+            if (ad, dil) in (atla or {}):
+                denemeler.append({"saglayici": ad, "dil": dil, "sorgu": q, "durum": "atlandi", "sayi": 0, "neden": atla[(ad, dil)]})
                 continue
             try:
                 kayitlar = fn(ist, q, n=n, dil=(dil if ad == "openalex" and dil != "en" else None))
@@ -359,7 +366,8 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
     editor = {ad: {dil: u.format(q=urllib.parse.quote(q)) for dil, q in qs} for ad, u in EDITOR_ARAMA.items()}
     return {"sorun": sorun, "konu": konu, "urun": urun, "il": il, "sorun_anahtari": s, "sorgular": qs,
             "denemeler": denemeler, "adaylar": sirali,
-            "ozet": {"deneme": len(denemeler), "erisilemedi": sum(d["durum"] == "erisilemedi" for d in denemeler),
+            "ozet": {"deneme": sum(d["durum"] != "atlandi" for d in denemeler), "atlandi": sum(d["durum"] == "atlandi" for d in denemeler),
+                     "erisilemedi": sum(d["durum"] == "erisilemedi" for d in denemeler),
                      "ham_sonuc": sum(d["sayi"] for d in denemeler), "ilgili_yayin": len(sirali),
                      "cozum_cumlesi_olan": sum(1 for a in sirali if a["cozumler"]),
                      "olculmus_etki_olan": sum(1 for a in sirali if a["puan"]["olculmus"]),
