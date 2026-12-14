@@ -44,6 +44,15 @@ def test_cumle_siniflari_arka_plan_bulgu_degildir():
     assert d["basarisiz"] == ["Milk yield did not differ between groups."]
 
 
+def test_basligi_derleme_olan_yayin_saha_denemesi_sayilmaz():
+    ozet = "We reviewed field trials on 3 commercial farms and greenhouse experiments."
+    assert gc.calisma_turu("Thermography for disease detection in livestock: A scoping review " + ozet,
+                           "Thermography for disease detection in livestock: A scoping review") == ("derleme", 4)
+    assert gc.calisma_turu("Heat stress in dairy cows: a meta-analysis " + ozet, "Heat stress in dairy cows: a meta-analysis")[0] == "meta-analiz"
+    assert gc.calisma_turu("Sprinkler cooling of cows " + ozet, "Sprinkler cooling of cows") == ("saha denemesi", 2)
+    assert gc.calisma_turu(ozet) == ("saha denemesi", 2)  # başlık verilmezse eski davranış
+
+
 def test_doi_tek_basina_kanit_degil_ve_uretici_iddiasi():
     d = gc.denetle({"baslik": "Cooling fans for dairy cow heat stress", "ozet": "Our patented product® by Acme Ltd lowers heat load.",
                     "cozumler": []}, SICAK, CFG)
@@ -152,3 +161,93 @@ def test_hafiza_onceki_calismadan_okur_ve_tam_metni_yeniden_indirmez(tmp_path):
     out = gc.tam_metin(None, [a], {}, SICAK, onceki=h["tam_metin"])  # ist=None: ağ isteği yapılsaydı hata verirdi
     assert out[0]["durum"] == "okundu" and out[0]["yol"].startswith("hafıza: eski-calisma/01-x")
     assert out[0]["cumleler"][0]["sinif"] == "bulgu"
+
+
+def _ham_basarisiz(tmp_path, ts, kayitlar):
+    import json
+    ham = tmp_path / "onceki" / "ham"
+    ham.mkdir(parents=True, exist_ok=True)
+    (ham / f"0{len(list(ham.iterdir())) + 1}-x.json").write_text(json.dumps({"ts": ts, "adaylar": [], "tam_metin": kayitlar}), encoding="utf-8")
+
+
+def test_basarisiz_erisim_hafizasi_kalici_hatalari_ayirir(tmp_path):
+    import time
+    simdi = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    _ham_basarisiz(tmp_path, simdi, [
+        {"doi": "10.1/a", "yol": "açık PDF https://pub.example/a.pdf", "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"},
+        {"doi": "10.1/b", "yol": "açık PDF https://pub.example/b.pdf", "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"},
+        {"doi": "10.1/c", "yol": "açık PDF https://x.example/c.pdf", "durum": "erişilemedi: HTTP 429: 2 yeniden denemeden sonra sürdü"},
+        {"doi": "10.1/d", "yol": "açık PDF https://x.example/d.pdf", "durum": "erişilemedi: HTTP 503: 2 yeniden denemeden sonra sürdü"},
+        {"doi": "10.1/e", "yol": "açık PDF https://y.example/e.pdf", "durum": "erişilemedi: HTTP 404: kaynak isteği reddetti"}])
+    _ham_basarisiz(tmp_path, "2025-01-01T00:00:00Z", [  # 30 günden eski: yeniden denenir
+        {"doi": "10.1/f", "yol": "açık PDF https://z.example/f.pdf", "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"}])
+    h = gc.hafiza(SICAK, kok=tmp_path)
+    assert sorted(h["basarisiz"]) == ["10.1/a", "10.1/b", "10.1/e"]  # 429/503 geçici, eski kayıt bayat
+    assert h["engelli_host"] == {"pub.example": 2}  # 404 izin reddi değildir; tek 403 host engeli sayılmaz
+
+
+def test_tam_metin_kalici_hatayi_ve_engelli_hostu_yeniden_istemez(tmp_path):
+    class Ist:
+        istenen = []
+
+        def json(self, url):
+            self.istenen.append(url)
+            return {"best_oa_location": {"pdf_url": "https://pub.example/yeni.pdf"}}
+
+        def ham(self, url):
+            raise AssertionError("engelli hosttan PDF istendi: " + url)
+    ist = Ist()
+    aday = [{"denetim": {"karar": "ilgili"}, "lisans": "cc-by", "doi": f"10.1/{x}", "acik_kopyalar": []} for x in "abcdefg"]
+    basarisiz = {f"10.1/{x}": {"durum": "erişilemedi: HTTP 403: kaynak isteği reddetti", "kaynak": "onceki/01-x"} for x in "abcde"}
+    out = gc.tam_metin(ist, aday, {}, SICAK, deneme_ust=2, basarisiz=basarisiz, engelli_host={"pub.example": 2})
+    assert [x["durum"].split(" (")[0] for x in out] == ["atlandı: hafızada kalıcı erişim hatası"] * 5 + \
+        ["atlandı: hafızada izin reddeden host"] * 2  # hafıza atlaması deneme hakkı tüketmez; f ve g yine denenir
+    assert len(ist.istenen) == 2
+
+
+def test_verim_hafizasi_ozgun_ilgili_getirmeyen_birlesimi_atlar(tmp_path):
+    import json
+    import time
+    simdi = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    ham = tmp_path / "onceki" / "ham"
+    ham.mkdir(parents=True)
+    for i in range(25):
+        (ham / f"{i:02d}-x.json").write_text(json.dumps({"ts": simdi, "denemeler": [
+            {"saglayici": "doaj", "dil": "ja", "durum": "sonuc_yok", "ilgili": 0},
+            {"saglayici": "openalex", "dil": "zh", "durum": "sonuc_var", "ilgili": 1},  # az ama özgün: korunur
+            {"saglayici": "semanticscholar", "dil": "en", "durum": "erisilemedi", "ilgili": 0},  # 429 verimsizlik değildir
+            {"saglayici": "doaj", "dil": "atlanan", "durum": "atlandi"}],
+            "adaylar": [{"karar": "ilgili", "bulan": ["openalex:zh"]}, {"karar": "ilgili", "bulan": ["openalex:zh", "doaj:ja"]}]}),
+            encoding="utf-8")
+    (ham / "99-eski.json").write_text(json.dumps({"ts": "2025-01-01T00:00:00Z", "denemeler": [
+        {"saglayici": "openalex", "dil": "fr", "durum": "sonuc_yok", "ilgili": 0}] * 30}), encoding="utf-8")
+    v = gc.verim(tmp_path)
+    assert v[("doaj", "ja")] == {"deneme": 25, "ilgili": 0, "ozgun": 0, "erisilemedi": 0}
+    assert ("openalex", "fr") not in v and ("doaj", "atlanan") not in v  # bayat kayıt ve atlanan deneme sayılmaz
+    assert list(gc.verimsiz(v)) == [("doaj", "ja")]
+
+
+def test_basliginda_konu_olan_tarim_yayini_cozum_terimi_olmadan_dislanmaz():
+    # Aşırı filtreleme (sınav 100): görevin dar çözüm listesi derleme ve genel yayınları eliyordu.
+    d = gc.denetle({"baslik": "Dairy cow welfare on pasture-based farms", "ozet": "We surveyed 40 farms."}, SICAK, CFG)
+    assert d["karar"] == "ilgili" and d["eslesme"]["baslikta_konu"] is True
+    d = gc.denetle({"baslik": "Farm survey in Europe", "ozet": "Dairy herds were surveyed on 40 farms."}, SICAK, CFG)
+    assert d["karar"] == "dışlandı"  # konu yalnız özette: çözüm terimi yine gerekir
+
+
+def test_nicel_degisim_bulgudur_ikincil_etkisizlik_bulguyu_silmez():
+    a = {"baslik": "Sprinkler cooling and heat stress in dairy cows", "doi": "10.1/x", "ozet": "A field trial.",
+         "cozumler": [{"cumle": "Cooling increased milk yield of cows by around 12% in both years.", "tur": "olculmus_etki"},
+                      {"cumle": "Cooling reduced cow water use by up to 18% with no significant effect on milk yield.", "tur": "olculmus_etki"},
+                      {"cumle": "Cooling of cows did not affect milk fat (3.9%).", "tur": "olculmus_etki"}]}
+    assert [c["sinif"] for c in gc.denetle(a, SICAK, CFG)["cumleler"]] == ["bulgu", "bulgu", "etkisiz/başarısız"]
+
+
+def test_D10_cumle_ilgisi_yalniz_ders_etkinse_yayindan_devralinir(monkeypatch):
+    a = {"baslik": "Sprinkler cooling and heat stress in dairy cows", "ozet": "A field trial on 3 farms.",
+         "cozumler": [{"cumle": "Respiration rate decreased by 20% compared with the control group.", "tur": "olculmus_etki"}]}
+    assert gc.denetle(a, SICAK, CFG)["cumleler"][0]["sinif"] == "soruyla ilişkisiz"  # D10 aday: uygulanmaz
+    monkeypatch.setattr(gc.ad, "cumle_ilgisi_devralinir", lambda path=None: True)
+    assert gc.denetle(a, SICAK, CFG)["cumleler"][0]["sinif"] == "bulgu"
+    b = {**a, "baslik": "Dairy cow welfare on pasture farms"}  # karar ilgili ama yalnız başlıkta konu: devralır
+    assert gc.denetle(b, SICAK, CFG)["cumleler"][0]["sinif"] == "bulgu"
