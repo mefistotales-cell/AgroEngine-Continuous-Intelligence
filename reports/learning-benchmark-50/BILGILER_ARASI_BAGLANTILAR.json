@@ -1,0 +1,433 @@
+{
+ "not": "Görev 31–39: önceki 60 araştırmanın kayıtlarından (yeniden indirmeden) ve sınav görevlerinden (21–30) bağlantılar. Her bağlantı kaynaklı bulguya dayanır; neden-sonuç iddiası değildir. Bilgi hazinesine yazılmadı.",
+ "bulgu_yeniden_siniflama": {
+  "onceki_olculmus_etki_cumlesi": 333,
+  "bugunku_derslerle_bulgu": 81
+ },
+ "gorevler": {
+  "31": {
+   "baslik": "Toprak mikrobiyomu ↔ kuraklık dayanıklılığı",
+   "hafizadan_arastirmalar": [
+    "ps:01-toprak-mikrobiyomu",
+    "ps:03-kurakliga-dayanikli-bitkiler",
+    "ps:02-biyolojik-gubreler"
+   ],
+   "sinav_gorevleri": [
+    "23",
+    "24"
+   ],
+   "hafizadaki_olculmus_etki": 61,
+   "bugunku_derslerle_bulgu": 15,
+   "ornek_bulgular": [
+    {
+     "doi": "10.25308/aduziraat.1114264",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "Sonuç olarak; % 25 azaltılmış kimyasal gübreleme(1/4KG) ile birlikte PGPR ve (DY) 300 ml, 400 m l ve 500 ml / da dozlarının marul yetiştiriciliğinde kullanımı, KG (önerilen doz) uygulamasına göre % 19 oranında verim artışı sağlamıştır."
+    },
+    {
+     "doi": "10.21829/abm132.2025.2475",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "El área foliar aumentó 30% y el contenido de N, P y K fueron alrededor de 20, 50 y 60% mayores al control, respectivamente."
+    },
+    {
+     "doi": "10.5747/ca.2019.v15.n1.a293",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "Destaque para as sementes da cultivar BRS Catiana, que quando tratadas com os isolados BRM32110 e BRM32112 apresentaram aumento médio de 25,7% no comprimento radicular, em comparação com o tratamento controle."
+    },
+    {
+     "doi": "10.29312/remexca.v14i4.3118",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "Los resultados obtenidos mostraron que la cepa Pseudomonas tolaasii P61 fue la que tuvo el mayor efecto en el peso seco (23.04 ±0.057 g planta-1), así como en el contenido de P (0.1704 ±0.001 g planta-1) y S (0.1847 ±0.004 g planta-1) comparados con el control, con incrementos de 11.5%, 10.8% y 12.…"
+    },
+    {
+     "doi": "10.52755/sas.v2iedesp1.126",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "O PGPR aumentou o rendimento entre 26-44% em relação ao controle."
+    },
+    {
+     "doi": "10.3390/plants12193396",
+     "kaynak_arastirma": "ps:03-kurakliga-dayanikli-bitkiler",
+     "cumle": "Compared to the well-watered treatment, drought-stressed plants showed lower values of fresh biomass (−69%), number of leaves (−68%), and root length (−49%)."
+    }
+   ],
+   "hipotezler": [
+    "H01",
+    "H02"
+   ]
+  },
+  "32": {
+   "baslik": "Toprak organik maddesi ↔ su tutma ↔ kök gelişimi",
+   "hafizadan_arastirmalar": [
+    "ps:01-toprak-mikrobiyomu",
+    "ps:03-kurakliga-dayanikli-bitkiler",
+    "gs:11-mera-rehabilitasyonu",
+    "gs:14-yagmur-suyu-hasadi"
+   ],
+   "sinav_gorevleri": [
+    "23",
+    "25"
+   ],
+   "hafizadaki_olculmus_etki": 50,
+   "bugunku_derslerle_bulgu": 17,
+   "ornek_bulgular": [
+    {
+     "doi": "10.25308/aduziraat.1114264",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "Sonuç olarak; % 25 azaltılmış kimyasal gübreleme(1/4KG) ile birlikte PGPR ve (DY) 300 ml, 400 m l ve 500 ml / da dozlarının marul yetiştiriciliğinde kullanımı, KG (önerilen doz) uygulamasına göre % 19 oranında verim artışı sağlamıştır."
+    },
+    {
+     "doi": "10.21829/abm132.2025.2475",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "El área foliar aumentó 30% y el contenido de N, P y K fueron alrededor de 20, 50 y 60% mayores al control, respectivamente."
+    },
+    {
+     "doi": "10.5747/ca.2019.v15.n1.a293",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "Destaque para as sementes da cultivar BRS Catiana, que quando tratadas com os isolados BRM32110 e BRM32112 apresentaram aumento médio de 25,7% no comprimento radicular, em comparação com o tratamento controle."
+    },
+    {
+     "doi": "10.29312/remexca.v14i4.3118",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "Los resultados obtenidos mostraron que la cepa Pseudomonas tolaasii P61 fue la que tuvo el mayor efecto en el peso seco (23.04 ±0.057 g planta-1), así como en el contenido de P (0.1704 ±0.001 g planta-1) y S (0.1847 ±0.004 g planta-1) comparados con el control, con incrementos de 11.5%, 10.8% y 12.…"
+    },
+    {
+     "doi": "10.52755/sas.v2iedesp1.126",
+     "kaynak_arastirma": "ps:01-toprak-mikrobiyomu",
+     "cumle": "O PGPR aumentou o rendimento entre 26-44% em relação ao controle."
+    },
+    {
+     "doi": "10.3390/plants12193396",
+     "kaynak_arastirma": "ps:03-kurakliga-dayanikli-bitkiler",
+     "cumle": "Compared to the well-watered treatment, drought-stressed plants showed lower values of fresh biomass (−69%), number of leaves (−68%), and root length (−49%)."
+    }
+   ],
+   "hipotezler": [
+    "H01",
+    "H03",
+    "H10"
+   ]
+  },
+  "33": {
+   "baslik": "Uydu + toprak sensörü araştırma modeli",
+   "hafizadan_arastirmalar": [
+    "ps:16-otonom-sensor-aglari",
+    "gs:19-erken-uyari-platformlari",
+    "gs:01-su-kitligi-cozumleri"
+   ],
+   "sinav_gorevleri": [
+    "30"
+   ],
+   "hafizadaki_olculmus_etki": 36,
+   "bugunku_derslerle_bulgu": 17,
+   "ornek_bulgular": [
+    {
+     "doi": "10.3390/mi14071395",
+     "kaynak_arastirma": "ps:16-otonom-sensor-aglari",
+     "cumle": "The RMSE, MAE, and MAPE of the DQN Bi-OS-P were all reduced, and the R2 was improved by 0.1% when compared to other methods."
+    },
+    {
+     "doi": "10.1016/j.agwat.2026.110302",
+     "kaynak_arastirma": "gs:19-erken-uyari-platformlari",
+     "cumle": "Under climate change emission scenarios SSP245/SSP585, future potato yield reduction rates in northern China remain relatively stable compared to current climate condition except a 20% decrease in yield reduction rate in the northern agro-pastoral ecotone under the SSP585 scenario during 20712100."
+    },
+    {
+     "doi": "10.1038/s41598-026-49002-3",
+     "kaynak_arastirma": "gs:19-erken-uyari-platformlari",
+     "cumle": "Experiments show that the hybrid CBAM + ResNet50 + SMO model achieves 99.6% accuracy for crop disease classification on a three-class configuration of the PlantVillage dataset and maintains consistently higher accuracy than strong baseline in a 38-class setting, with statistically significant resul…"
+    },
+    {
+     "doi": "10.1007/s40710-023-00624-z",
+     "kaynak_arastirma": "gs:01-su-kitligi-cozumleri",
+     "cumle": "The drip irrigation system with -10 kPa soil moisture regime reduced total water input by 22.6% and 19.8% and gave 28% and 22% higher fruit yields in 2020 and 2021, respectively, compared with furrow irrigation system."
+    },
+    {
+     "doi": "10.1007/s40710-023-00624-z",
+     "kaynak_arastirma": "gs:01-su-kitligi-cozumleri",
+     "cumle": "Plant growth was higher and flowering occurred earlier (3 days) with drip irrigation system than with furrow irrigation."
+    },
+    {
+     "doi": "10.3389/fpls.2026.1878835",
+     "kaynak_arastirma": "gs:01-su-kitligi-cozumleri",
+     "cumle": "Compared with the CK, the W1N2 treatment significantly increased ( P < 0.05) yield, crop water productivity, and irrigation water productivity by 32.62%, 37.84%, and 38.33% in 2021, and by 35.06%, 42.48%, and 45.53% in 2022, respectively."
+    }
+   ],
+   "hipotezler": [
+    "H09",
+    "H10"
+   ],
+   "arastirma_modeli": {
+    "katmanlar": [
+     "Sentinel-2 (10 m, 5 gün) NDVI/NDRE",
+     "Sentinel-1 SAR yüzey nemi",
+     "toprak nem sensörleri (10/30/60 cm)",
+     "ERA5-Land saatlik"
+    ],
+    "yontem": "Sensör noktalarında uydu türevlerinin kalibrasyonu, mekânsal genelleme için uzamsal karma model; doğrulama için sensörlerin %30'u ayrılır.",
+    "olcut": "Kök bölgesi nem tahmininde RMSE, sulama zamanlaması kararlarında isabet; kanıt durumu: hafızada (ps:16, gs:19, gs:01) doğrudan uydu+sensör birleşik saha doğrulaması yok."
+   }
+  },
+  "34": {
+   "baslik": "Hayvan davranışı ↔ sıcaklık stresi ↔ bağışıklık",
+   "hafizadan_arastirmalar": [
+    "gs:07-sut-sigiri-sicak-stres",
+    "ps:13-hayvan-davranisi-yapay-zeka",
+    "ps:11-hayvan-hastalik-erken-teshis",
+    "gs:08-buzagi-sagligi"
+   ],
+   "sinav_gorevleri": [
+    "27",
+    "28",
+    "29"
+   ],
+   "hafizadaki_olculmus_etki": 19,
+   "bugunku_derslerle_bulgu": 4,
+   "ornek_bulgular": [
+    {
+     "doi": "10.1371/journal.pone.0350503",
+     "kaynak_arastirma": "gs:07-sut-sigiri-sicak-stres",
+     "cumle": "We find a marked reduction in heat stress effects following the intervention, with averted milk yield losses equivalent to approximately 0.31 (95% CI: 0.15-0.48) tonnes per lactation cycle, corresponding to a positive return on investment with greater than 97.5% posterior probability."
+    },
+    {
+     "doi": "10.19044/esj.2020.v16n27p313",
+     "kaynak_arastirma": "gs:08-buzagi-sagligi",
+     "cumle": "More than 60% of the herds visited recorded a mortality rate higher than 20%."
+    },
+    {
+     "doi": "10.1155/vmi/2388659",
+     "kaynak_arastirma": "gs:08-buzagi-sagligi",
+     "cumle": "Ninety percent of KIIs, 66.2% of the participants of community-based epidemiology, and 27.87% of questionnaire survey respondents suggested that calf morbidity and mortality occur in less than one-week-aged calves."
+    },
+    {
+     "doi": "10.3168/jds.2026-28833",
+     "kaynak_arastirma": "gs:08-buzagi-sagligi",
+     "cumle": "However, CR calves had lower odds of receiving an NSAID (OR = 0.10; 95% CI: 0.02-0.45) and milk supplementation (OR = 0.26; 95% CI: 0.09-0.80) than MR calves 14 d post-alert."
+    }
+   ],
+   "hipotezler": [
+    "H06",
+    "H07"
+   ]
+  },
+  "35": {
+   "baslik": "Rumen mikrobiyomu ↔ metan",
+   "hafizadan_arastirmalar": [
+    "ps:09-rumen-mikrobiyomu",
+    "ps:10-metan-azaltimi"
+   ],
+   "sinav_gorevleri": [],
+   "hafizadaki_olculmus_etki": 75,
+   "bugunku_derslerle_bulgu": 8,
+   "ornek_bulgular": [
+    {
+     "doi": "10.3390/microorganisms13020310",
+     "kaynak_arastirma": "ps:09-rumen-mikrobiyomu",
+     "cumle": "Grain-based diets reduced bacterial and fungal counts compared to forage diets (1.1 × 10<sup>11</sup> vs."
+    },
+    {
+     "doi": "10.1631/jzus.b2200504",
+     "kaynak_arastirma": "ps:09-rumen-mikrobiyomu",
+     "cumle": "The results showed that RMs significantly enhanced the degradation rate of straw in the soil, reaching 39.52%, which was 41.37% higher than that of the control on the 30th day after straw return."
+    },
+    {
+     "doi": "10.24925/turjaf.v10i7.1264-1269.5245",
+     "kaynak_arastirma": "ps:09-rumen-mikrobiyomu",
+     "cumle": "Treatment with 50% application of RW cosubstrate, 65.51% biogas and 70.64% methane production efficiency increases were achieved compared to monosubstrate CM bioreactor."
+    },
+    {
+     "doi": "10.1093/jas/skab235.338",
+     "kaynak_arastirma": "ps:10-metan-azaltimi",
+     "cumle": "Dry matter intake was lower (P = 0.001) for NOP (10.0 kg/d) as compared with control (10.2 kg/d)."
+    },
+    {
+     "doi": "10.1093/jas/skab235.338",
+     "kaynak_arastirma": "ps:10-metan-azaltimi",
+     "cumle": "Although total VFA concentration was not affected by treatment (P = 0.19), the reduction in acetate and increase in propionate proportion for NOP lowered (P &amp;lt; 0.001) the acetate to propionate ratio by 18% as compared with control."
+    },
+    {
+     "doi": "10.3389/fanim.2021.641590",
+     "kaynak_arastirma": "ps:10-metan-azaltimi",
+     "cumle": "In the large pen study, total weight gained, average daily gain, and animal health variables were not affected by 3-NOP, but DM intake (DMI) tended to decrease ( P = 0.06) by 2.6% relative to control (8.07 kg/d), while gain:feed ratio tended to be improved ( P = 0.06) by 2.5% relative to control (0…"
+    }
+   ],
+   "hipotezler": [
+    "H08"
+   ]
+  },
+  "36": {
+   "baslik": "Bitki stres hafızası ↔ iklime dayanıklı çeşit",
+   "hafizadan_arastirmalar": [
+    "ps:05-stres-hafizasi",
+    "ps:07-yeni-nesil-islah",
+    "ps:03-kurakliga-dayanikli-bitkiler"
+   ],
+   "sinav_gorevleri": [
+    "26"
+   ],
+   "hafizadaki_olculmus_etki": 24,
+   "bugunku_derslerle_bulgu": 2,
+   "ornek_bulgular": [
+    {
+     "doi": "10.56027/joasd.302023",
+     "kaynak_arastirma": "ps:05-stres-hafizasi",
+     "cumle": "Cet effet est accompagné d’une amélioration de la croissance (193%) et d’une meilleure hydratation (330%), relativement aux plantes témoins."
+    },
+    {
+     "doi": "10.3390/plants12193396",
+     "kaynak_arastirma": "ps:03-kurakliga-dayanikli-bitkiler",
+     "cumle": "Compared to the well-watered treatment, drought-stressed plants showed lower values of fresh biomass (−69%), number of leaves (−68%), and root length (−49%)."
+    }
+   ],
+   "hipotezler": [
+    "H11"
+   ]
+  },
+  "37": {
+   "baslik": "Biyolojik mücadele + tarım robotları",
+   "hafizadan_arastirmalar": [
+    "ps:06-biyolojik-mucadele",
+    "gs:05-robotik-yabanci-ot"
+   ],
+   "sinav_gorevleri": [
+    "21",
+    "22"
+   ],
+   "hafizadaki_olculmus_etki": 14,
+   "bugunku_derslerle_bulgu": 3,
+   "ornek_bulgular": [
+    {
+     "doi": "10.3390/agriculture16111237",
+     "kaynak_arastirma": "gs:05-robotik-yabanci-ot",
+     "cumle": "Compared with the original model, YOLO-GFD increased [mAP@… metriği: e-posta maskesi hatasıyla silindi] by 10.61 percentage points, reduced floating-point operations by 0.6 percentage points, and achieved an average precision of 95.77%."
+    },
+    {
+     "doi": "10.21203/rs.3.rs-11177082/v1",
+     "kaynak_arastirma": "gs:05-robotik-yabanci-ot",
+     "cumle": "On the validation set, HMTS-YOLO achieved a Precision of 72.736%, Recall of 68.988%, mAP50 of 73.129%, and mAP50-95 of 35.177%, representing improvements of 3.619, 2.665, 4.341, and 4.514 percentage points, respectively, over the baseline."
+    },
+    {
+     "doi": "10.1016/j.atech.2025.100883",
+     "kaynak_arastirma": "gs:05-robotik-yabanci-ot",
+     "cumle": "Furthermore, tracking performance was evaluated using the LettuceMOT dataset and the self-collected WeedsMOT dataset, demonstrating improvements in Higher-Order Tracking Accuracy (HOTA) accuracy of 12.01% and 8.75% when compared to the ByteTrack and DeepOCSORT algorithms."
+    }
+   ],
+   "hipotezler": [
+    "H05",
+    "H12"
+   ],
+   "proje_onerileri": [
+    {
+     "ad": "Görüntüyle tespit + noktasal biyolojik ajan bırakma",
+     "icerik": "Robotik yabancı ot tespiti modelleri (hafıza: YOLO türevleri, mAP iyileşmesi 4–10 puan) ile zararlı yoğun odaklara biyolojik ajan (Trichogramma, entomopatojen) bırakma; kontrol: alan geneline bırakma.",
+     "durum": "öneri; birleşik saha kanıtı bulunmadı"
+    },
+    {
+     "ad": "Uçucu tuzak + robot izleme",
+     "icerik": "H05'teki HIPV priming düzenini robotik feromon/uçucu dağıtıcılarla birleştirmek.",
+     "durum": "öneri"
+    }
+   ]
+  },
+  "38": {
+   "baslik": "Dijital ikiz + meteoroloji + bitki gelişim modeli",
+   "hafizadan_arastirmalar": [
+    "ps:15-dijital-ikiz",
+    "gs:06-zirai-don-teknolojileri",
+    "gs:04-misir-sicaklik-stresi"
+   ],
+   "sinav_gorevleri": [
+    "26"
+   ],
+   "hafizadaki_olculmus_etki": 18,
+   "bugunku_derslerle_bulgu": 10,
+   "ornek_bulgular": [
+    {
+     "doi": "10.3390/app16010019",
+     "kaynak_arastirma": "ps:15-dijital-ikiz",
+     "cumle": "Experimental results demonstrate that the proposed method achieves significant improvements: it demonstrated superior computational efficiency with 95.2% reduction in computation time, memory storage space reduced by 91.7% through weight matrix sparsification (density controlled at 8.3%), and weigh…"
+    },
+    {
+     "doi": "10.36899/japs.2026.1.0008",
+     "kaynak_arastirma": "gs:06-zirai-don-teknolojileri",
+     "cumle": "Controlled freezing tests using floral samples from M.9-grafted trees demonstrated that frost sensitivity increased as development progressed, with injury evident from –4 °C at the tight cluster stage and complete necrosis observed at –2 °C during full bloom."
+    },
+    {
+     "doi": "10.36899/japs.2026.1.0008",
+     "kaynak_arastirma": "gs:06-zirai-don-teknolojileri",
+     "cumle": "The wind machine increased orchard air temperature by up to 2.2 °C but had minimal effect on humidity, whereas the sprinkler system moderately raised temperature and markedly elevated relative humidity by more than 10%."
+    },
+    {
+     "doi": "10.3390/agronomy16161604",
+     "kaynak_arastirma": "gs:06-zirai-don-teknolojileri",
+     "cumle": "Mean injury was higher in Orchard A after both episodes, reaching 45.3% and 55.3%, compared with 25.0% and 41.9% in Orchard B."
+    },
+    {
+     "doi": "10.3390/su9091500",
+     "kaynak_arastirma": "gs:04-misir-sicaklik-stresi",
+     "cumle": "Compared with that in NM-D2, the soil temperature under mulching in MD2 for the sowing–emergence and seedling stage increased by 14.3% and 7.6%, respectively, promoting maize emergence 4 days earlier and presenting 5.6% and 9.7% increases in emergence rate and grain yield, respectively; (2) the AAT…"
+    },
+    {
+     "doi": "10.3390/su9091500",
+     "kaynak_arastirma": "gs:04-misir-sicaklik-stresi",
+     "cumle": "While the maize in both MD3 and MD4 treatments suffered from early autumn freezing damage at the anthesis–maturity stages, resulting in shortening in reproductive period by 4–8 days and decrease in grain yield by 11.4–17.3% compared with those in MD1 and MD2; and (4) taking the typical date (May 1)…"
+    }
+   ],
+   "hipotezler": [
+    "H04"
+   ],
+   "arastirma_tasarimi": {
+    "bilesenler": [
+     "ERA5-Land ve istasyon gözlemi (gece sıcaklığı dahil)",
+     "fenoloji modeli (büyüme derece gün)",
+     "süreç tabanlı ürün modeli (gece solunumu terimi)",
+     "sensör ve uydu güncellemesi (veri asimilasyonu)"
+    ],
+    "hipotez_baglantisi": "H04 (gece sıcaklığı) ve zirai don kayıtları (hafıza: gs:06) dijital ikizin doğrulama vakaları.",
+    "durum": "tasarım; hafızadaki dijital ikiz bulgusu hesaplama verimliliği (%95,2 süre azalması) üzerine, tarımsal doğrulama yok."
+   }
+  },
+  "39": {
+   "baslik": "Türkiye yerel gen kaynakları ↔ gelecek iklim",
+   "hafizadan_arastirmalar": [
+    "ps:19-yerel-gen-kaynaklari",
+    "ps:12-irk-genetik-dayaniklilik",
+    "gs:03-bugday-verim-siniri"
+   ],
+   "sinav_gorevleri": [
+    "26"
+   ],
+   "hafizadaki_olculmus_etki": 36,
+   "bugunku_derslerle_bulgu": 5,
+   "ornek_bulgular": [
+    {
+     "doi": "10.3389/fagro.2025.1732922",
+     "kaynak_arastirma": "gs:03-bugday-verim-siniri",
+     "cumle": "Intermittent inclusion of red clover (a perennial legume) and meadow bromegrass (a perennial vernalizing grass) in the cropping sequence increased CEY, gross revenue, gross margin, and agronomic NUE by 95-108%, 118-174%, 191-255%, and 21–77%, respectively, compared with alternating annual wheat-can…"
+    },
+    {
+     "doi": "10.3389/fpls.2026.1952966",
+     "kaynak_arastirma": "gs:03-bugday-verim-siniri",
+     "cumle": "Results Compared with the FP treatment, the IMP treatment significantly increased the grain yield, nitrogen use efficiency, and phosphorus use efficiency by 12.7%, 47.6%, and 47.7%, respectively, and decreased reactive nitrogen losses, greenhouse gas emissions, and nitrogen and carbon footprints by…"
+    },
+    {
+     "doi": "10.3390/plants10122612",
+     "kaynak_arastirma": "gs:03-bugday-verim-siniri",
+     "cumle": "Compared to landraces, modern cultivars exhibited significantly higher grain yield (GY) across environments (+102%) reflecting the effect of the Green Revolution."
+    },
+    {
+     "doi": "10.29133/yyutbd.236391",
+     "kaynak_arastirma": "gs:03-bugday-verim-siniri",
+     "cumle": "Wheat sown under conservation till systems [zero till (ZT) and reduced till (RT)] had significantly higher grain yield (4457 and 4449 kgha ‑1 , respectively) than the wheat planted in conventional till system (CT) (4192 kg ha ‑1 )."
+    },
+    {
+     "doi": "10.29133/yyutbd.236391",
+     "kaynak_arastirma": "gs:03-bugday-verim-siniri",
+     "cumle": "Although, the highest grain yield (4566 kg ha ‑1 ) was recorded for wheat plots sown after deep tillage, this treatment had lower net returns (US$ 508) than the ones gained in conservation till systems (ZT and RT)."
+    }
+   ],
+   "hipotezler": [
+    "H11"
+   ],
+   "durum": "kısmi: Türkiye yerel gen kaynaklarının iklim projeksiyonlarıyla nicel karşılaştırması yapılamadı (gen bankası erişim verisi ve çeşit bazlı iklim tepkisi verisi bu çalışmada yok)."
+  }
+ }
+}

@@ -452,3 +452,8 @@ def test_lisans_kurali_cc_once_yalniz_bilgi_sonra(tmp_path):
     todo, _ = f.candidates(archive(tmp_path, [yb, cc]), CFG, today="2026-12-10")
     assert [p["doi"] for _, p, _ in todo] == ["10.1/b", "10.1/a"]
     assert f.config()["lisans_kurali"]["oncelik"] == "cc_once"
+
+
+def test_alintida_yazar_epostasi_maskelenir():
+    q = f.quote("Corresponding author: ayse.yilmaz@ornek.edu.tr; yield rose by 12% (mAP@0.5 = 0.9).", 200)
+    assert "@ornek" not in q and "[e-posta silindi]" in q and "mAP@0.5" in q

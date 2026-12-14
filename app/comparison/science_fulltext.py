@@ -40,6 +40,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from app import arastirma_dersleri as ad
 from app import robots_gate
 from app.knowledge import revision
 
@@ -373,7 +374,7 @@ def sentences(text):
 
 
 def quote(text, n):
-    text = " ".join(text.split())
+    text = ad.kisisel_temizle(" ".join(text.split()))  # yazar e-postası alıntıya girmez
     return text if len(text) <= n else text[:n - 1].rstrip() + "…"
 
 

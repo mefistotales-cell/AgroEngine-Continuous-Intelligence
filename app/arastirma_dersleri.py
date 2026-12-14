@@ -3,8 +3,10 @@
 `config/arastirma_dersleri.json` hata defteridir: her ders bir çalışmada görülen hatadan çıkar. Yalnız `durum: etkin`
 dersler uygulanır; `aday` dersler editör onayı bekler, `emekli` dersler uygulanmaz. Bu modül ağ ya da dosya yazımı yapmaz.
 
-Kullanan motorlar: app.cozum_kesfi (yayın dışlama, cümle sınıfı, kişisel veri maskesi), app.comparison.science
-(yayın dışlama), app.comparison.science_fulltext (alıntıda kişisel veri maskesi), scripts/global_cozumler20.py.
+Kullanan motorlar: app.cozum_kesfi (ortak dışlama, D01), app.comparison.science (başlıkta ortak dışlama),
+app.comparison.science_fulltext (alıntıda e-posta maskesi), scripts/global_cozumler20.py (dışlama, arka plan, D08 cümle
+sınıfı, e-posta maskesi). D08 bulgu tanımı yalnız global_cozumler20'de: öğrenme sınavı 50'de yeni konularda doğru
+bulguları eledi, başka motora bağlanmadı.
 
 Kural türleri:
 - dislama            : yayın başlık+özetinde terim geçerse konu dışıdır (`gorev` verilirse yalnız o göreve).
@@ -112,6 +114,13 @@ def birim_sarti(path=YOL):
     return any((d.get("kural") or {}).get("tur") == "bulgu_tanimi" for d in _dersler(path))
 
 
+def gorev_ust_sn(path=YOL):
+    """Etkin zamanlama derslerinin görev başına üst süresi (D06); yoksa None."""
+    ust = [d["kural"]["gorev_basina_ust_sn"] for d in _dersler(path)
+           if (d.get("kural") or {}).get("tur") == "zamanlama" and d["kural"].get("gorev_basina_ust_sn")]
+    return min(ust) if ust else None
+
+
 def cumle_sinifi(c, ilgi_desen=None, path=YOL):
     """etkisiz/başarısız · arka plan · soruyla ilişkisiz (ilgi deseni verilirse) · bulgu · zayıf bulgu · nitel."""
     if SIFIR.search(c):
@@ -132,6 +141,10 @@ def dersleri_uygula(cfg, ders_listesi=None):
     uygulanan = []
     for d in etkin() if ders_listesi is None else ders_listesi:
         k = d.get("kural") or {}
+        if k.get("tur") == "zamanlama" and k.get("gorev_basina_ust_sn"):
+            cfg["gorev_ust_sn"] = min(k["gorev_basina_ust_sn"], cfg.get("gorev_ust_sn") or k["gorev_basina_ust_sn"])
+            uygulanan.append(d["id"])
+            continue
         if k.get("tur") != "dislama":
             if k.get("tur") in ("arka_plan_kalibi", "bulgu_tanimi"):
                 uygulanan.append(d["id"])

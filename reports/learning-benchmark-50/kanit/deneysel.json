@@ -1,0 +1,42 @@
+{
+ "K2 (B, bugünkü etkin dersler)": {
+  "bulgu_cumlesi": 23,
+  "kesinlik": 0.667,
+  "duyarlilik": 0.167,
+  "dp": 2,
+  "yp": 1,
+  "yn": 10
+ },
+ "K2 + D10 adayı (cümle bağlamı: yayın ilgiliyse cümlede konu terimi aranmaz)": {
+  "bulgu_cumlesi": 43,
+  "kesinlik": 0.556,
+  "duyarlilik": 0.417,
+  "dp": 5,
+  "yp": 4,
+  "yn": 7
+ },
+ "K2 + D12 adayı (kat/oran/P değeri birim sayılır)": {
+  "bulgu_cumlesi": 34,
+  "kesinlik": 0.8,
+  "duyarlilik": 0.333,
+  "dp": 4,
+  "yp": 1,
+  "yn": 8
+ },
+ "K2 + D10 + D12": {
+  "bulgu_cumlesi": 56,
+  "kesinlik": 0.636,
+  "duyarlilik": 0.583,
+  "dp": 7,
+  "yp": 4,
+  "yn": 5
+ },
+ "K2 + D10 + D12 + D13 adayı (karşılaştırmasız eşik 'higher than N' bulgu değil)": {
+  "bulgu_cumlesi": 53,
+  "kesinlik": 0.636,
+  "duyarlilik": 0.583,
+  "dp": 7,
+  "yp": 4,
+  "yn": 5
+ }
+}
