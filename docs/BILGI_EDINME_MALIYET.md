@@ -95,5 +95,6 @@ CİMER'de günde tek başvuru yapılabildiği için önerilen sıra:
 | 2 | Adana İl Müdürlüğü | `2-adana-il-mudurlugu.md` | Çukurova pilotu; en geniş ürün yelpazesi (MEDAS 2024: narenciye, mısır, karpuz, buğday, patates, biber) |
 | 3 | Mersin İl Müdürlüğü | `3-mersin-il-mudurlugu.md` | Çukurova pilotu |
 | 4 | Hatay İl Müdürlüğü | `4-hatay-il-mudurlugu.md` | Çukurova pilotu |
+| 5 | TÜBİTAK ULAKBİM | `5-tubitak-ulakbim.md` | Maliyet dışı (V7 Aşama 3): DergiPark OAI-PMH robots ile kapalı, TR Dizin robots.txt HTML; dergi listesi ve otomatik erişim koşulları |
 
 Gün 2–4 başvuruları Bakanlığın cevabını beklemeden yapılabilir; cevap süresi 15 iş günü. Bakanlık "çizelgeler il müdürlüklerinde" derse il başvuruları zaten yolda olur. İl müdürlüklerine kurumun kendi bilgi edinme birimi üzerinden başvurulursa CİMER'in günlük sınırı bu başvurulara uygulanmaz. Kanalı editör seçer.

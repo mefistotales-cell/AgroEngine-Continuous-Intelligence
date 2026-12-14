@@ -1,0 +1,294 @@
+{
+ "gorev": {
+  "gorev_id": "arg-6a15de0bc5a4e4dd",
+  "konu": "su",
+  "urun": null,
+  "kapsam": "Şanlıurfa",
+  "eksik": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı",
+  "oncelik": "P2",
+  "puan": 60
+ },
+ "sure_sn": 81.3,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 0,
+  "ham_sonuc": 88,
+  "ilgili_yayin": 71,
+  "cozum_cumlesi_olan": 39,
+  "olculmus_etki_olan": 29,
+  "acik_erisim": 49,
+  "turkiye_adresli": 5,
+  "dil_basina": {
+   "en": 22,
+   "bilinmiyor": 13,
+   "de": 9,
+   "pt": 8,
+   "es": 7,
+   "tr": 7,
+   "fr": 5
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=irrigation%20water%20saving%20scheduling",
+   "tr": "https://search.scielo.org/?q=sulama%20su%20tasarrufu%20programlama",
+   "es": "https://search.scielo.org/?q=riego%20ahorro%20de%20agua%20programaci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=irriga%C3%A7%C3%A3o%20economia%20de%20%C3%A1gua%20manejo",
+   "fr": "https://search.scielo.org/?q=irrigation%20%C3%A9conomie%20d%27eau%20pilotage",
+   "de": "https://search.scielo.org/?q=Bew%C3%A4sserung%20Wassereinsparung%20Steuerung"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=irrigation%20water%20saving%20scheduling",
+   "tr": "https://dergipark.org.tr/tr/search?q=sulama%20su%20tasarrufu%20programlama",
+   "es": "https://dergipark.org.tr/tr/search?q=riego%20ahorro%20de%20agua%20programaci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=irriga%C3%A7%C3%A3o%20economia%20de%20%C3%A1gua%20manejo",
+   "fr": "https://dergipark.org.tr/tr/search?q=irrigation%20%C3%A9conomie%20d%27eau%20pilotage",
+   "de": "https://dergipark.org.tr/tr/search?q=Bew%C3%A4sserung%20Wassereinsparung%20Steuerung"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=irrigation%20water%20saving%20scheduling",
+   "tr": "https://hal.science/search/index/?q=sulama%20su%20tasarrufu%20programlama",
+   "es": "https://hal.science/search/index/?q=riego%20ahorro%20de%20agua%20programaci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=irriga%C3%A7%C3%A3o%20economia%20de%20%C3%A1gua%20manejo",
+   "fr": "https://hal.science/search/index/?q=irrigation%20%C3%A9conomie%20d%27eau%20pilotage",
+   "de": "https://hal.science/search/index/?q=Bew%C3%A4sserung%20Wassereinsparung%20Steuerung"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=irrigation%20water%20saving%20scheduling",
+   "tr": "https://agris.fao.org/search/en?query=sulama%20su%20tasarrufu%20programlama",
+   "es": "https://agris.fao.org/search/en?query=riego%20ahorro%20de%20agua%20programaci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=irriga%C3%A7%C3%A3o%20economia%20de%20%C3%A1gua%20manejo",
+   "fr": "https://agris.fao.org/search/en?query=irrigation%20%C3%A9conomie%20d%27eau%20pilotage",
+   "de": "https://agris.fao.org/search/en?query=Bew%C3%A4sserung%20Wassereinsparung%20Steuerung"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Tarımsal Su Planlamasında CBS Tabanlı Optimum Bitki Deseni Modeli: Cihadiye Kaynarca Göleti Sulaması Örneği",
+   "yil": 2025,
+   "doi": "10.25308/aduziraat.1707671",
+   "url": "https://doi.org/10.25308/aduziraat.1707671",
+   "dergi": "Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "2023 yılı bitki deseniyle yapılan karşılaştırmada ise aynı alan kullanılarak 1 milyon TL ek kâr ve 163.000 m³ su tasarrufu sağlanmıştır.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "PROGRAMACIÓN DE RIEGO EN CÍTRICOS EN BASE A SENSORES DE MEDIDA DEL ESTADO HÍDRICO DEL SUELO Y DE LA PLANTA IRRIGATION SCHEDULING IN CITRUS BASED ON SOIL AND PLANT WATER STATUS MEASURING SENSORS",
+   "yil": 2011,
+   "doi": null,
+   "url": "http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0123-42262011000200007",
+   "dergi": "Revista U.D.C.A Actualidad & Divulgación Científica",
+   "dil": "en",
+   "ulkeler": [
+    "CO"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "La distribución por calibres y por calidad de fruta no difirió significativamente (p<0,05) del control en ninguno de los tratamientos, a pesar del ahorro de agua obtenido, que osciló entre el 12 y el 19%, en base anual.<br>An experiment on regulated deficit irrigation (RDI) strategies was performed ",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Yield and number of fruit per tree was significantly lower (p <0,05) respect to control the RDfixed and MCD 1,35, but not in the MCD 1,25 treatments.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Fruit size distribution and fruit quality in all treatment did not differ significantly (p <0,05) respect to control, despite the water saving achieved, which ranged from 12 to 19%, on an seasonal basis.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Long-term potato response to different irrigation scheduling methods using saline water in an arid environment",
+   "yil": 2024,
+   "doi": "10.3389/fagro.2024.1426034",
+   "url": "https://www.frontiersin.org/articles/10.3389/fagro.2024.1426034/full",
+   "dergi": "Frontiers in Agronomy",
+   "dil": "en",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The impact of decreasing amounts of irrigation waters on crop yield and soil salinity with waters having a salinity ranging between 3 and 7 dS m−1 was evaluated.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Results showed improvements in yield (30% to 37%) obtained with the SWB strategy under actual farming conditions, supporting the use of this strategy for irrigation.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Appropriate scheduling also seems to be a key element in saving water (15%–22%) and in reducing risks of soil salinization.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Mitigation of greenhouse gas emissions and reduced irrigation water use in rice production through water-saving irrigation scheduling, reduced tillage and fertiliser application strategies.",
+   "yil": 2020,
+   "doi": "10.1016/j.scitotenv.2020.140215",
+   "url": "https://www.semanticscholar.org/paper/99876c0061e452ea9e2c71aec173fde07f359a43",
+   "dergi": "Science of the Total Environment",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "However, seasonal nitrous oxide (N2O) emissions were significantly reduced by 64% and 66% in the Broadcast-SWP and Liquid fertiliser-SWP treatments, respectively, compared to corresponding treatments in AWD.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The SWP also significantly reduced seasonal methane (CH4) emissions by 34 and 30% in the broadcast and liquid fertilisation treatments, respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Area-scaled GWPs were reduced by 48% and 54% in Broadcast-SWP and Liquid fertiliser-SWP treatments respectively compared to the corresponding treatments in AWD.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Efeito de déficit hídrico transiente e doses crescentes de boro sobre a fertilidade de gemas de videira cv. Itália Effects of transient water stress and increasing doses of boron on the bud fertility in grapevines cv. Itália",
+   "yil": 2011,
+   "doi": null,
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0100-29452011000200019",
+   "dergi": "Revista Brasileira de Fruticultura",
+   "dil": "en",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Verificou-se que a fertilidade de gemas mostrou efeito linear negativo em função do aumento da tensão de água no solo, diminuindo de 31,88% (-30 kPa), para 23,66% (-70 kPa).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Contudo, a fertilidade de gemas nas videiras submetidas a uma restrição hídrica de -30 kPa foi superior à tensão de -10 kPa; o boro a 3% propiciou a maior taxa de fertilidade de gemas em comparação aos demais tratamentos com boro; a restrição hídrica no solo a -30 kPa ocasionou economia no volume de",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "It was observed that the bud fertility showed a negative linear effect in keeping with the increase of soil water tension, decreasing from 31.88% (-30 kPa) to 23.66% (-70 kPa).",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Balancing Water and Nitrogen Inputs to Improve Nitrogen Use Efficiency and Yield in Water-Saving Rice.",
+   "yil": 2026,
+   "doi": "10.3390/plants15223585",
+   "url": "https://doi.org/10.3390/plants15223585",
+   "dergi": "Plants (Basel, Switzerland)",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Results showed that sprinkler irrigation (I2) increased irrigation water use efficiency by 38.2-50.0% but did not result in a consistent yield advantage.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The application of nitrogen 180 kg ha -1  (N2) better coordinated root uptake, plant N accumulation, and yield attributes, whereas the application of nitrogen 225 kg ha -1  (N3) increased nitrification potential by 25.90-66.12% but also increased ammonia volatilization by 20.39-52.49% and exacerbate",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Compared with the application of N 180 kg ha -1  along with furrow irrigation (N2I1), the application of N 180 kg ha -1  along with furrow-sprinkler irrigation (N2I3) increased nitrification potential by 33.54-45.93%, reduced ammonia volatilization by 18.08-21.02%, and improved root activity and pan",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "AI optimized fertilization and irrigation improve wheat yield and quality in semi-arid calcareous soils.",
+   "yil": 2026,
+   "doi": "10.1016/j.isci.2026.118194",
+   "url": "https://doi.org/10.1016/j.isci.2026.118194",
+   "dergi": "iScience",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The AI system reduced water use by 12.5% and nitrogen fertilizer by 28% while increasing grain yield by 8.5%.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Water productivity improved by 24%, nitrogen use efficiency rose from 43% to 72%, grain protein increased by 13%, zinc by 43%, and iron by 33%.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Soil organic carbon increased from 0.42% to 0.48%, microbial biomass carbon increased by 68%, and net greenhouse gas emissions fell by 43%.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Evaluación de Cinco Técnicas de Conservación de Agua en Riego por Gravedad en el Cultivo de Maíz (Zea mays)",
+   "yil": 2025,
+   "doi": "10.37811/cl_rcm.v9i4.19225",
+   "url": "https://doi.org/10.37811/cl_rcm.v9i4.19225",
+   "dergi": "Ciencia Latina Revista Científica Multidisciplinar",
+   "dil": "es",
+   "ulkeler": [
+    "MX"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Con el fin de generar alternativas tecnológicas de aplicación inmediata que contribuyan a mejorar la eficiencia en el uso del agua del maíz, en el presente estudio se evaluaron tres técnicas parcelarias de riego por gravedad de alta eficiencia: 1) surcos alternos, 2) camas, 3) riego deficitario, com",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "El mejor tratamiento fue reducción de gasto con 89.1 y 92 % de eficiencia de aplicación y uniformidad, seguido del riego intermitente con eficiencia de aplicación de 85.7 % y 93.3 % de uniformidad.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Desde el punto de vista de ahorro y productividad del agua, el mejor tratamiento fue el riego deficitario.",
+     "tur": "nitel_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

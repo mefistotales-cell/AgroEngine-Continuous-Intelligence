@@ -102,7 +102,9 @@
       "discovery_method": {
         "enum": [
           "rss",
-          "news_sitemap"
+          "news_sitemap",
+          "api",
+          "liste"
         ]
       },
       "sitemap_url": {
@@ -118,9 +120,76 @@
       },
       "filter": {
         "enum": [
-          "agri_only"
+          "agri_only",
+          "eurostat_tarim"
         ],
-        "description": "Genel haber akışı: yalnızca başlığında tarım terimi geçen haberler alınır"
+        "description": "agri_only: genel haber akışında yalnız başlığında tarım terimi geçenler; eurostat_tarim: Eurostat veri seti güncelleme akışında yalnız tarım veri setleri (kod öneki: APRO, AACT, AEI, AGR, EF, ORG, TAG, FOOD, SDG_02)"
+      },
+      "access_note": {
+        "type": "string",
+        "minLength": 10,
+        "description": "Erişim denetiminin (app.erisim_denetimi) kayıt değişikliği gerekçesi: tarih ve ölçülen kanıt."
+      },
+      "api": {
+        "enum": [
+          "worldbank_wds",
+          "openalex",
+          "openalex_tr",
+          "openalex_turkce",
+          "openalex_dergi",
+          "openalex_kurum",
+          "wp_json",
+          "nsf_odul",
+          "resmi_gazete"
+        ],
+        "description": "Resmî JSON API kanalı (app.api_kanallari); RSS yerine okunur"
+      },
+      "liste_url": {
+        "type": "string",
+        "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+      },
+      "liste_deseni": {
+        "type": "string",
+        "minLength": 2
+      },
+      "kesif_adresleri": {
+        "description": "Sunucu kaynak keşfinin (app.kaynak_kesfi) ana sayfaya ek olarak denediği aday liste sayfaları; her biri robots ile denetlenir.",
+        "type": "array",
+        "maxItems": 8,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+        }
+      },
+      "issn": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{3}[\\dX]$",
+        "description": "ISSN-L (openalex_dergi kanalı için zorunlu)"
+      },
+      "tarih_sirasi": {
+        "enum": [
+          "ay_gun"
+        ],
+        "description": "Kaynağın kendi tarih biçimi ay/gün/yıl ise (ör. USPTO 'Sat, 12/12/2026 - 09:47'); yalnız beyan edilen kaynakta uygulanır"
+      },
+      "okuma_gunu": {
+        "enum": [
+          "pazartesi",
+          "sali",
+          "carsamba",
+          "persembe",
+          "cuma",
+          "cumartesi",
+          "pazar",
+          "gunluk"
+        ],
+        "description": "Haftalık kaynak: yalnız bu gün okunur; gunluk: her gün tek döngüde (source_intake.haftalik_atla)"
+      },
+      "openalex_kurum": {
+        "type": "string",
+        "pattern": "^I\\d{1,12}$",
+        "description": "OpenAlex kurum kimliği (openalex_kurum kanalı için zorunlu)"
       }
     },
     "allOf": [
@@ -159,10 +228,60 @@
               "required": [
                 "sitemap_urls"
               ]
+            },
+            {
+              "required": [
+                "api"
+              ]
+            },
+            {
+              "required": [
+                "liste_url",
+                "liste_deseni"
+              ]
             }
           ]
         }
+      },
+      {
+        "if": {
+          "properties": {
+            "api": {
+              "const": "openalex_dergi"
+            }
+          },
+          "required": [
+            "api"
+          ]
+        },
+        "then": {
+          "required": [
+            "issn"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "api": {
+              "const": "openalex_kurum"
+            }
+          },
+          "required": [
+            "api"
+          ]
+        },
+        "then": {
+          "required": [
+            "openalex_kurum"
+          ]
+        }
       }
-    ]
+    ],
+    "dependentRequired": {
+      "liste_url": [
+        "liste_deseni"
+      ]
+    }
   }
 }

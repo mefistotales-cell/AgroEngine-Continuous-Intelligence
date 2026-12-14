@@ -1,0 +1,95 @@
+# ===== HAYVAN SAĞLIĞI SPB 2021-2025 (editör yüklemesi 2026-12-12) =====
+HSV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hsag_veri.json"), encoding="utf-8"))
+M["hsag"] = dict(doi=None, url="doğrulanmadı (editör yüklemesi; TOB Hayvan Sağlığı Sektör Politika Belgesi 2021-2025)", baslik="Hayvan Sağlığı Sektör Politika Belgesi 2021-2025",
+    yazar="T.C. Tarım ve Orman Bakanlığı, TAGEM", yil=2022, web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı="Belirtilmemiş (kamu yayını; lisans ibaresi aranmadı)",
+    Doğrulama_durumu="PDF metninden okundu (satır başına sayı adedi denetlendi; toplamlar ve tablolar arası eşitlikler kontrol edildi); yayın adresi doğrulanmadı"))
+add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=2022, Başlık=M["hsag"]["baslik"], Yazar=M["hsag"]["yazar"], Yayın_yılı=2022, Dil="Türkçe", Tam_metin_URL=M["hsag"]["url"], Lisans=M["hsag"]["web"]["Kaynak_lisansı"],
+    Geri_çekilme_durumu="Uygulanmaz (kamu politika belgesi)", Güvenilirlik="Resmî kamu yayını (TOB TAGEM)",
+    Not="Girilenler: Tablo 6, 8, 9, 10, 12-17, 24-29, 31-33, 35, 39, 41 ve metindeki hastalık tazminatı ödemeleri. Tahmin/projeksiyon tabloları (T42-T43), tek yıllık idari denetim dökümleri (T36-T38) ve tutarı olmayan destek kalemleri (T40) girilmedi.", **mk("hsag", "Künye"))
+def _hk(t): return "Resmî kamu yayını (TOB SPB; birincil " + HSV[t][1].replace("Kaynak:", "").strip() + ")"
+def _hd(y_, yildiz=False): return f"DİKKAT: {y_} değeri, 2026 değil." + (" Belgede yıldızlı (kısmi yıl/geçici)." if yildiz else "")
+# Hayvan sağlık: OIE mihrak/vaka/ölüm
+_O = {}
+for h, t, vs in HSV["T8"][0]:
+    for y_, v in zip(range(2008, 2020), vs): _O.setdefault((h, y_), {})[t] = v
+for (h, y_), d in _O.items():
+    if all(d.get(t) is None for t in "MVÖ"): continue
+    add("Hayvan sağlık", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Tür="Hayvan (OIE bildirimi)", Hastalık=h, Vaka_sayısı=d.get("V"), Dönem=str(y_), Teşhis_yöntemi="OIE resmî bildirim",
+        Güvenilirlik=_hk("T8"), Not=_hd(y_) + f" Mihrak (outbreak): {d.get('M') if d.get('M') is not None else '•'}; ölüm: {d.get('Ö') if d.get('Ö') is not None else '•'}. '•' belgede veri yok.", **mk("hsag", "Tablo 8"))
+for y_, _, (v,) in HSV["T9"][0]:
+    add("Hayvan sağlık", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Tür="İnsan (zoonoz)", Hastalık="Zoonotik hastalıklar toplamı", Vaka_sayısı=v, Dönem=str(y_), Teşhis_yöntemi="Sağlık Bakanlığı bildirimi",
+        Güvenilirlik=_hk("T9"), Not=_hd(y_) + " Vaka sayısı kişi.", **mk("hsag", "Tablo 9"))
+for h, (v, p) in HSV["T10"][0]:
+    if h == "Toplam": continue
+    add("Hayvan sağlık", TG, İlçe_veya_alt_bölge=TGI, Yıl=2020, Tür="İnsan (zoonoz)", Hastalık=h, Vaka_sayısı=v, Dönem="2020", Teşhis_yöntemi="Sağlık Bakanlığı bildirimi",
+        Güvenilirlik=_hk("T10"), Not=_hd(2020) + f" Vaka sayısı kişi; toplam içindeki payı %{p:g}. Tablo başlığında yıl yok; toplam 14.863 Tablo 9'daki 2020 değerine eşit olduğundan 2020 alındı.", **mk("hsag", "Tablo 10"))
+_T17 = [r for r in HSV["T17"][0] if r[0] != "Hastalık Adı"]
+for h, tur, vs in _T17:
+    for y_, v in zip(range(2016, 2021), vs):
+        add("Hayvan sağlık", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Tür=tur, Hastalık=f"{h}: uygulanan aşı sayısı", Popülasyon=v, Dönem=str(y_), Teşhis_yöntemi="Uygulanmaz (aşılama)",
+            Güvenilirlik=_hk("T17"), Not=_hd(y_) + " Değer vaka değil, mücadele kapsamında uygulanan aşı sayısıdır (Popülasyon sütununa yazıldı).", **mk("hsag", "Tablo 17"))
+# Destek politika
+for y_, _, (b_, n, o) in HSV["T6"][0]:
+    destek("hsag", "Tablo 6", y_, "Hayvancılık (büyükbaş ve küçükbaş)", "Kamu yatırım programı: Hayvan hastalık ve zararlıları ile mücadele projesi bütçesi", b_, "TL", "TL (cari)", gv=_hk("T6"),
+           not_=_hd(y_) + (f" Belgedeki hayvan sayısı {n:,} baş, hayvan başı ödenek {o:g} TL/baş.".replace(",", ".") if n else " Hayvan sayısı ve hayvan başı ödenek belgede verilmemiş (•).") +
+                (" Belgedeki 0,84 TL/baş, bütçe/hayvan sayısıyla (0,97) tutmuyor." if y_ == 2017 else ""))
+for y_, _, (td, hd, p) in HSV["T39"][0]:
+    destek("hsag", "Tablo 39", y_, "Tüm ürünler", "Tarımsal destekleme gerçekleşmesi (toplam)", td, "TL", "milyon TL (cari)", gv=_hk("T39"), not_=_hd(y_))
+    destek("hsag", "Tablo 39", y_, "Hayvancılık", "Hayvancılık destekleme gerçekleşmesi", hd, "TL", "milyon TL (cari)", gv=_hk("T39"), not_=_hd(y_) + f" Toplam destek içindeki payı %{p:g}.")
+for y_, v in ((2015, 163243000), (2016, 66676000), (2017, 91041000), (2018, 115810000), (2019, 177665000), (2020, 279707302), (2021, 212496632)):
+    destek("hsag", "s.76 metin (TOB 2022)", y_, "Hayvancılık", "Hayvan hastalıkları tazminatı ödemesi", v, "TL", "TL (cari)", gv="Resmî kamu yayını (TOB SPB; birincil TOB 2022)", not_=_hd(y_))
+_SG = {"T12": "Büyükbaş hayvan hayat sigortası", "T13": "Küçükbaş hayvan hayat sigortası", "T14": "Arıcılık (arılı kovan) sigortası", "T15": "Kümes hayvanları hayat sigortası", "T16": "Su ürünleri hayat sigortası"}
+for t, ad in _SG.items():
+    kol = ["poliçe sayısı", "sigorta bedeli", "prim tutarı", "devlet destek prim tutarı"] + (["sigortalı hayvan sayısı"] if t in ("T12", "T13") else []) + ["ödenen tazminat"]
+    for y_, _, vs in HSV[t][0]:
+        for k_, v in zip(kol, vs):
+            if v is None: continue
+            pb, br = (None, "adet") if k_ == "poliçe sayısı" else ((None, "baş") if k_ == "sigortalı hayvan sayısı" else ("TL", "TL (cari)"))
+            destek("hsag", f"Tablo {t[1:]}", y_, "Hayvancılık" if t != "T16" else "Su ürünleri", f"TARSİM {ad}: {k_}", v, pb, br, gv=_hk(t),
+                   not_=_hd(y_) + (" Devlet prim desteği primin yaklaşık yarısı; küçük farklar belgedeki gibi." if k_ == "devlet destek prim tutarı" else ""))
+# Ticaret: veteriner aşı (GTİP 300230)
+for y_, _, (ih, it) in HSV["T27"][0]:
+    for ak, v in (("İhracat", ih), ("İthalat", it)):
+        add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün="Veterinerlikte kullanılan aşılar [TOB Hayvan Sağlığı SPB]", HS_kodu="300230", Partner_ülke="Dünya", Akış=ak, Değer=v, Para_birimi="USD",
+            Güvenilirlik=_hk("T27"), Not=_hd(y_), **mk("hsag", "Tablo 27"))
+for ul, (ih, it) in HSV["T28"][0]:
+    if ul == "Toplam": continue
+    for ak, v in (("İhracat", ih), ("İthalat", it)):
+        if not v: continue
+        add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=2020, Ürün="Veterinerlikte kullanılan aşılar [TOB Hayvan Sağlığı SPB]", HS_kodu="300230", Partner_ülke=ul, Akış=ak, Değer=v, Para_birimi="USD",
+            Güvenilirlik=_hk("T28"), Not=_hd(2020) + " Ülke toplamı Tablo 27'deki 2020 değerine eşit. Belgede 0 olan akışlar girilmedi.", **mk("hsag", "Tablo 28"))
+for y_, _, (v,) in HSV["T26"][0]:
+    add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün="Veteriner tıbbi ürün hammaddesi [TOB Hayvan Sağlığı SPB]", HS_kodu="belgede belirtilmemiş", Partner_ülke="Dünya", Akış="İthalat",
+        Miktar=v, Birim="kg", Güvenilirlik=_hk("T26"), Not=_hd(y_), **mk("hsag", "Tablo 26"))
+# Üretim: aşı üretimi
+for y_, yz, (v,) in HSV["T24"][0]:
+    add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün="Veteriner aşı üretimi (satış izni verilen) [TOB Hayvan Sağlığı SPB]", Üretim=v, Üretim_birimi="doz", Güvenilirlik=_hk("T24"),
+        Not=_hd(y_, yz) + (" 2018-2021 değerleri Tablo 25 firma toplamına eşit." if y_ >= 2018 else ""), **mk("hsag", "Tablo 24"))
+for f, vs in HSV["T25"][0]:
+    if f == "Toplam": continue
+    for y_, v in zip((2018, 2019, 2020, 2021), vs):
+        add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"Veteriner aşı üretimi: {f} [TOB Hayvan Sağlığı SPB]", Üretim=v, Üretim_birimi="doz" + (" (sığır dozu)" if "Şap" in f else ""),
+            Güvenilirlik=_hk("T25"), Not=_hd(y_, y_ == 2021), **mk("hsag", "Tablo 25"))
+# Hayvan varlığı (ek): kayıt ve hareketler
+for t, adlar, br in (("T29", ("Büyükbaş: yıl içinde kayıt altına alınan", "Küçükbaş: yıl içinde kayıt altına alınan"), "baş"),
+                     ("T31", ("Büyükbaş: hayvan hareketi", "Küçükbaş: hayvan hareketi"), "adet (hareket)"),
+                     ("T32", ("Kuluçkalık yumurta: hareket", "Kanatlı hayvan: hareket"), "adet (hareket)")):
+    for y_, yz, vs in HSV[t][0]:
+        for ad, v in zip(adlar, vs):
+            add("Hayvan varlığı (ek)", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Tür=f"{ad} [TOB Hayvan Sağlığı SPB]", Sayı=v, Birim=br, Güvenilirlik=_hk(t),
+                Not=_hd(y_, yz) + " Mevcut sayısı (stok) değil, yıl içindeki akış.", **mk("hsag", f"Tablo {t[1:]}"))
+# Bulgular
+for ad, (s, bi, bm) in HSV["T33"][0]:
+    bulgu("hsag", "Tablo 33", "İdari kayıt (TOB 2021a)", "Türkiye, ruhsatlı tesisler", f"{ad}: {s} adet; bulunduğu il sayısı {bi}, bulunmadığı il sayısı {bm}", "adet", yil=2021, ur="Hayvancılık",
+          not_="DİKKAT: 2021 değeri, 2026 değil. Yıl belgede yazılı değil, kaynak yılı (2021a) alındı." + (" Toplam satırında il sayıları toplanmaz (birden çok türü olan iller)." if ad == "Toplam" else ""))
+bulgu("hsag", "Tablo 34", "İdari kayıt (TOB 2021a)", "Türkiye, onaylı kesimhaneler", "Onaylı işletme: evcil tırnaklıların eti kesimhanesi 67; kanatlı ve tavşanımsı eti kesimhanesi 500", "adet", yil=2021, ur="Hayvancılık",
+      not_="DİKKAT: 2021 değeri, 2026 değil. Yıl belgede yazılı değil, kaynak yılı alındı.")
+for ad, (n_, a_, s_) in HSV["T35"][0]:
+    bulgu("hsag", "Tablo 35", "İdari kayıt (TOB 2021)", "Türkiye ihracat kontrolleri", f"{ad}: alınan numune {n_}, yapılan analiz {a_}, düzenlenen sağlık sertifikası {s_}", "adet", yil=2020, ur="Hayvancılık",
+          not_="DİKKAT: 2020 değeri, 2026 değil. Yıl belgede yazılı değil; aynı kaynaklı Tablo 36 2020 yılına ait olduğundan 2020 alındı (doğrulanmadı).")
+for ad, (b_, u) in HSV["T41"][0]:
+    ad2 = re.sub(r"^5996 S\.K\.\s+", "", ad)
+    bulgu("hsag", "Tablo 41", "İdari kayıt (TOB 2021b)", "Islah amaçlı yetiştirici birlikleri (5996 S.K.), 30.06.2021", f"{ad2}: {b_} birlik, {u} üye", "adet", yil=2021, ur="Hayvancılık",
+          not_="DİKKAT: 2021 değeri, 2026 değil.")
+bulgu("hsag", "Tablo 30", "İdari kayıt (TOB 2021a)", "E-reçete sistemi", "Toplam kullanıcı (veteriner hekim) 22.286 (özel 12.422, kamu 9.864); düzenlenen e-reçete 6.499.838; reçete düzenlenen hayvan 109.434.017; kullanılan ilaç 141.634.244",
+      "adet", yil=2021, ur="Hayvancılık", not_="DİKKAT: 2021 değeri, 2026 değil. Belgede dönem belirtilmemiş (kümülatif olabilir); kaynak yılı alındı.")

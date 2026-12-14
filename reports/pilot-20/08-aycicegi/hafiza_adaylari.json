@@ -1,0 +1,42 @@
+{
+ "adaylar": [
+  {
+   "tur": "resmi_istatistik",
+   "il": "Edirne",
+   "urun": "sunflower",
+   "yil": 2025,
+   "uretim_ton": 173258,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Tekirdağ",
+   "urun": "sunflower",
+   "yil": 2025,
+   "uretim_ton": 221806,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Kırklareli",
+   "urun": "sunflower",
+   "yil": 2025,
+   "uretim_ton": 111602,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "sunflower",
+   "yil": 2025,
+   "uretim_ton": 217045,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  }
+ ],
+ "yazildi": false,
+ "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+}

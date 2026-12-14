@@ -1,0 +1,226 @@
+{
+ "cekme": {
+  "gorev_sn": {
+   "21": 56,
+   "23": 57,
+   "22": 88,
+   "24": 59,
+   "26": 79,
+   "25": 78,
+   "27": 72,
+   "29": 65,
+   "28": 67,
+   "30": 73
+  },
+  "paralel_surec": 3,
+  "host_basina_hiz": "≤1 istek/sn (hiz_siniri)",
+  "aday": 709,
+  "ham_sonuc": 1852
+ },
+ "gorev_bazinda": {
+  "21": {
+   "aday": 54,
+   "ilgili": 34,
+   "calisma_turu": {
+    "belirsiz": 16,
+    "derleme": 14,
+    "sera/saksı": 2,
+    "saha denemesi": 1,
+    "laboratuvar": 1
+   },
+   "bulgu_B": 2
+  },
+  "23": {
+   "aday": 57,
+   "ilgili": 39,
+   "calisma_turu": {
+    "laboratuvar": 1,
+    "belirsiz": 20,
+    "saha denemesi": 9,
+    "sera/saksı": 2,
+    "model/benzetim": 1,
+    "sistematik derleme": 1,
+    "derleme": 5
+   },
+   "bulgu_B": 6
+  },
+  "22": {
+   "aday": 74,
+   "ilgili": 38,
+   "calisma_turu": {
+    "belirsiz": 23,
+    "laboratuvar": 3,
+    "model/benzetim": 3,
+    "derleme": 4,
+    "anket/gözlem": 1,
+    "saha denemesi": 3,
+    "sera/saksı": 1
+   },
+   "bulgu_B": 1
+  },
+  "24": {
+   "aday": 100,
+   "ilgili": 83,
+   "calisma_turu": {
+    "saha denemesi": 11,
+    "belirsiz": 43,
+    "laboratuvar": 9,
+    "sera/saksı": 8,
+    "sistematik derleme": 1,
+    "derleme": 10,
+    "model/benzetim": 1
+   },
+   "bulgu_B": 4
+  },
+  "26": {
+   "aday": 31,
+   "ilgili": 20,
+   "calisma_turu": {
+    "belirsiz": 9,
+    "meta-analiz": 1,
+    "saha denemesi": 4,
+    "model/benzetim": 2,
+    "sera/saksı": 3,
+    "derleme": 1
+   },
+   "bulgu_B": 1
+  },
+  "25": {
+   "aday": 81,
+   "ilgili": 27,
+   "calisma_turu": {
+    "saha denemesi": 19,
+    "belirsiz": 7,
+    "sistematik derleme": 1
+   },
+   "bulgu_B": 3
+  },
+  "27": {
+   "aday": 83,
+   "ilgili": 32,
+   "calisma_turu": {
+    "belirsiz": 20,
+    "derleme": 7,
+    "laboratuvar": 2,
+    "model/benzetim": 2,
+    "sistematik derleme": 1
+   },
+   "bulgu_B": 0
+  },
+  "29": {
+   "aday": 96,
+   "ilgili": 49,
+   "calisma_turu": {
+    "belirsiz": 30,
+    "saha denemesi": 11,
+    "derleme": 5,
+    "model/benzetim": 2,
+    "meta-analiz": 1
+   },
+   "bulgu_B": 5
+  },
+  "28": {
+   "aday": 76,
+   "ilgili": 14,
+   "calisma_turu": {
+    "belirsiz": 4,
+    "derleme": 6,
+    "sistematik derleme": 2,
+    "saha denemesi": 1,
+    "model/benzetim": 1
+   },
+   "bulgu_B": 0
+  },
+  "30": {
+   "aday": 57,
+   "ilgili": 25,
+   "calisma_turu": {
+    "belirsiz": 18,
+    "model/benzetim": 1,
+    "laboratuvar": 2,
+    "derleme": 2,
+    "sera/saksı": 1,
+    "sistematik derleme": 1
+   },
+   "bulgu_B": 1
+  }
+ },
+ "europepmc_ab": {
+  "arama_A_eski": {
+   "deneme": 10,
+   "basarili": 8,
+   "ortalama_sn": 17.1,
+   "hatalar": {
+    "erisilemedi: bağlantı: TimeoutError": 2
+   }
+  },
+  "arama_B_yeni": {
+   "deneme": 10,
+   "basarili": 10,
+   "ortalama_sn": 10.1,
+   "hatalar": {}
+  },
+  "tam_metin_A_eski": {
+   "deneme": 12,
+   "basarili": 0,
+   "ortalama_sn": 7.0,
+   "hatalar": {
+    "erisilemedi: HTTP 406: kaynak isteği reddetti": 11,
+    "erisilemedi: bağlantı: TimeoutError": 1
+   }
+  },
+  "tam_metin_B_yeni": {
+   "deneme": 12,
+   "basarili": 12,
+   "ortalama_sn": 24.5,
+   "hatalar": {}
+  }
+ },
+ "onceki_60_sure": {
+  "pilot-science-20_gorev_sn": {
+   "01-toprak-mikrobiyomu": 51.7,
+   "02-biyolojik-gubreler": 51.7,
+   "03-kurakliga-dayanikli-bitkiler": 54.3,
+   "04-tuzlu-topraklar": 59.3,
+   "05-stres-hafizasi": 60.4,
+   "06-biyolojik-mucadele": 55.0,
+   "07-yeni-nesil-islah": 52.3,
+   "08-kok-goruntuleme": 51.2,
+   "09-rumen-mikrobiyomu": 61.9,
+   "10-metan-azaltimi": 57.6,
+   "11-hayvan-hastalik-erken-teshis": 59.3,
+   "12-irk-genetik-dayaniklilik": 55.1,
+   "13-hayvan-davranisi-yapay-zeka": 53.0,
+   "14-sera-teknolojileri": 43.1,
+   "15-dijital-ikiz": 59.4,
+   "16-otonom-sensor-aglari": 54.1,
+   "17-atik-biyoteknoloji": 71.8,
+   "18-ari-sagligi-tozlasma": 56.4,
+   "19-yerel-gen-kaynaklari": 52.4,
+   "20-gelecegin-tarim-teknolojileri": 53.2
+  },
+  "pilot-global-solutions-20_gorev_sn": {
+   "01-su-kitligi-cozumleri": 133.7,
+   "02-narenciye-hastaliklari": 370.4,
+   "03-bugday-verim-siniri": 189.9,
+   "04-misir-sicaklik-stresi": 167.1,
+   "05-robotik-yabanci-ot": 229.2,
+   "06-zirai-don-teknolojileri": 150.6,
+   "07-sut-sigiri-sicak-stres": 208.3,
+   "08-buzagi-sagligi": 133.0,
+   "09-sut-kalitesi-sensor": 101.1,
+   "10-alternatif-yem-bitkileri": 99.2,
+   "11-mera-rehabilitasyonu": 180.6,
+   "12-aritilmis-su": 195.1,
+   "13-agrivoltaik": 198.2,
+   "14-yagmur-suyu-hasadi": 287.3,
+   "15-topraksiz-tarim": 239.1,
+   "16-raf-omru": 259.0,
+   "17-mikroplastik": 240.1,
+   "18-arastirma-sistemleri": 140.6,
+   "19-erken-uyari-platformlari": 208.8,
+   "20-bulus-firsatlari": 224.7
+  }
+ },
+ "not": "Ölçüm bu oturumun bulut kapsayıcısında; Hetzner sunucusunda değil. Ücretli servis kullanılmadı."
+}

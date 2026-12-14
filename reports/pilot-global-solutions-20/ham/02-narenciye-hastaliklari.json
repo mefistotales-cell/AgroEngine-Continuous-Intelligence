@@ -1,0 +1,5853 @@
+{
+ "no": 2,
+ "ad": "narenciye-hastaliklari",
+ "baslik": "Narenciye hastalıkları ve bahçe koruma",
+ "soru": "Narenciye hastalıklarında (HLB, tristeza, kanser, Phytophthora) erken teşhis ve mücadele yöntemleri sahada ne sonuç verdi?",
+ "sorgular": [
+  [
+   "en",
+   "citrus greening huanglongbing early detection management"
+  ],
+  [
+   "tr",
+   "turunçgil hastalıkları erken teşhis mücadele"
+  ],
+  [
+   "de",
+   "Zitrus Krankheiten Huanglongbing Früherkennung"
+  ],
+  [
+   "fr",
+   "agrumes maladies huanglongbing détection précoce"
+  ],
+  [
+   "es",
+   "cítricos huanglongbing detección temprana manejo"
+  ],
+  [
+   "pt",
+   "citros greening huanglongbing detecção precoce manejo"
+  ],
+  [
+   "ja",
+   "カンキツ グリーニング病 早期診断"
+  ],
+  [
+   "zh",
+   "柑橘黄龙病 早期检测 防控"
+  ],
+  [
+   "en (ikinci tur)",
+   "huanglongbing management psyllid control field"
+  ],
+  [
+   "en (ikinci tur)",
+   "citrus disease remote sensing detection"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "citrus greening huanglongbing early detection management",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "citrus greening huanglongbing early detection management",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "citrus greening huanglongbing early detection management",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "citrus greening huanglongbing early detection management",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "turunçgil hastalıkları erken teşhis mücadele",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "turunçgil hastalıkları erken teşhis mücadele",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "turunçgil hastalıkları erken teşhis mücadele",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Zitrus Krankheiten Huanglongbing Früherkennung",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Zitrus Krankheiten Huanglongbing Früherkennung",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Zitrus Krankheiten Huanglongbing Früherkennung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "agrumes maladies huanglongbing détection précoce",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "agrumes maladies huanglongbing détection précoce",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "agrumes maladies huanglongbing détection précoce",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "cítricos huanglongbing detección temprana manejo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "cítricos huanglongbing detección temprana manejo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "cítricos huanglongbing detección temprana manejo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "citros greening huanglongbing detecção precoce manejo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "citros greening huanglongbing detecção precoce manejo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "citros greening huanglongbing detecção precoce manejo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "カンキツ グリーニング病 早期診断",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "カンキツ グリーニング病 早期診断",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "カンキツ グリーニング病 早期診断",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "柑橘黄龙病 早期检测 防控",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "柑橘黄龙病 早期检测 防控",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "柑橘黄龙病 早期检测 防控",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "huanglongbing management psyllid control field",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "huanglongbing management psyllid control field",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 14
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "huanglongbing management psyllid control field",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "huanglongbing management psyllid control field",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "huanglongbing management psyllid control field",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "citrus disease remote sensing detection",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "citrus disease remote sensing detection",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "citrus disease remote sensing detection",
+   "durum": "sonuc_var",
+   "sayi": 9,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "citrus disease remote sensing detection",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "citrus disease remote sensing detection",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 13,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 293,
+ "tekil_aday": 150,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1094/pdis-03-12-0314-re",
+   "doi": "10.1094/pdis-03-12-0314-re",
+   "baslik": "Efficacy of Area-Wide Inoculum Reduction and Vector Control on Temporal Progress of Huanglongbing in Young Sweet Orange Plantings",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Plant Disease",
+   "url": "https://doi.org/10.1094/pdis-03-12-0314-re",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Local inoculum reduction (tree removal) intervals for E1 were every 4, 8, and 16 weeks and, for E2, every 2, 4, 12, and 26 weeks.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "After 60 (E1) and 53 (E2) months, the HLB incidence and progress rates were not affected by different frequencies of local inoculum reduction in either experiment, and were different only in plots with and without local vector control in E2.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In E1, the disease incidence was reduced by 90% and the disease progress rate by 50% in plots both with and without vector control.",
+     "sinif": "bulgu",
+     "birimler": [
+      "50%",
+      "90%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1853541",
+   "doi": "10.3389/fpls.2026.1853541",
+   "baslik": "Deep learning-based visual diagnosis of Huanglongbing and zinc deficiency in citrus leaves for sustainable and precision orchard management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1853541",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/phyto-05-26-0161-r",
+   "doi": "10.1094/phyto-05-26-0161-r",
+   "baslik": "Foliar Applications of Microbe-Associated Molecular Pattern Molecules Enhance Citrus Resistance Against Huanglongbing.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Phytopathology",
+   "url": "https://doi.org/10.1094/phyto-05-26-0161-r",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Moreover, chitosan and harpins, sprayed weekly at 1.0 and 0.25 mg/ml, respectively, significantly reduced CLas growth in sweet orange trees and suppressed plant growth.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In a 2-year field trial under natural CLas infection conditions, foliar spray of chitosan, harpins, or salicylic acid monthly delayed CLas infection and slowed down the increase of CLas titer without suppressing plant growth.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "HLB was suggested to be a pathogen-triggered immune disease in HLB-susceptible varieties.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "2-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ps.71292",
+   "doi": "10.1002/ps.71292",
+   "baslik": "Exogenous methyl jasmonate spray modulates Citrus × limon (L.) Osbeck volatiles and impairs Trioza erytreae (Del Guercio) development.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Pest management science",
+   "url": "https://doi.org/10.1002/ps.71292",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The combined effect of MeJA spray and continuous nymphal feeding had a higher impact on lemon plants 25 days after spray.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "25 days"
+     ]
+    },
+    {
+     "cumle": "These findings suggest that MeJA spray warrants further investigation as a complementary strategy for T.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Results Exogenous MeJA application reduced T.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1899310",
+   "doi": "10.3389/fpls.2026.1899310",
+   "baslik": "From detection accuracy to safety assurance in intelligent plant health early warning systems",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2026.1899310/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en",
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This Mini Review argues that intelligent plant health warning systems should be evaluated not only as prediction models, but also as safety-relevant decision-support systems embedded in biological, agronomic, and operational contexts.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Future systems should be evaluated through detection performance and response-oriented indicators such as lead time, calibration, false-alert burden, missed-warning rate, response completion, disease suppression, economic value, and learning after field action.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.dib.2026.112733",
+   "doi": "10.1016/j.dib.2026.112733",
+   "baslik": "Dataset for orange fruit detection from UAV in citrus orchards.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Data in brief",
+   "url": "https://doi.org/10.1016/j.dib.2026.112733",
+   "acik_erisim": true,
+   "lisans": "cc by-nc",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1515/opag-2025-0470",
+   "doi": "10.1515/opag-2025-0470",
+   "baslik": "Herbal extracts: For green control of citrus Huanglongbing",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Open Agriculture",
+   "url": "https://doi.org/10.1515/opag-2025-0470",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The potted studies demonstrated that all extracts reduced the CLas titers, with the SJ extract achieving the greatest significant reduction at a depletion rate of 79.05%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "79.05%"
+     ]
+    },
+    {
+     "cumle": "Field tests confirmed the remarkable efficacy of SJ extract, achieving a 99.1% reduction in CLas titers after 150 days.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "150 days",
+      "99.1%"
+     ]
+    },
+    {
+     "cumle": "Physiological studies revealed that all extracts increased photosynthetic pigment concentrations, reduced starch/soluble sugar accumulation, and mitigated reactive oxygen species oxidative damage in HLB-affected plants, with SJ extract showing statistical significance relative to other treatments.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "A comparative assessment of SJ extract and rutin, an established anti-HLB flavonoid, on HLB cure was performed, revealing no significant difference in efficacy."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/ejhs.2025.0016",
+   "doi": "10.1079/ejhs.2025.0016",
+   "baslik": "‘Candidatus Liberibacter asiaticus’ colonization in citrus trees grafted onto rootstocks of citrus relatives",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "European Journal of Horticultural Science",
+   "url": "http://www.cabidigitallibrary.org/doi/10.1079/ejhs.2025.0016",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In summary, our findings suggest that Clu and BGC682, when used as citrus rootstocks, exhibit putative resistance to CLas.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Upon Asian citrus psyllid (ACP) inoculation, CLas infection levels were reduced, and ACP mortality rates were elevated in Clu-grafted treatments compared to the control (VSO/RL), likely attributed to nutrient deficiencies and slower development rates.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In contrast, Clu and Swinglea glutinosa (Swg) treatments had lower HLB incidence, but only Swg-grafted trees resulted in satisfactory plant growth compared to Clu-grafted trees.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/insects14050422",
+   "doi": "10.3390/insects14050422",
+   "baslik": "Effect of Systemic Insecticides Applied via Drench on the Mortality of <i>Diaphorina citri</i> on Curry Leaf",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Insects",
+   "url": "https://www.mdpi.com/2075-4450/14/5/422",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We tested the persistence of three pesticides: thiamethoxam, thiamethoxam + chlorantraniliprole, and imidacloprid in protected cultivation and the field condition at 7, 14, 28, 42, 56, 70, 98, and 154 days after the application.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "154 days"
+     ]
+    },
+    {
+     "cumle": "However, in the field experiment, from 42 days after application there was a decrease in mortality caused by pesticides applied via drench, while in the protected cultivation, mortality did not decline until the last day of evaluation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "42 days"
+     ]
+    },
+    {
+     "cumle": "Our findings suggest that the attract-and-kill system using the curry leaf tree and systemic insecticides is effective for the control of <i>D.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s41938-020-00358-2",
+   "doi": "10.1186/s41938-020-00358-2",
+   "baslik": "Biological control of the Asian citrus psyllid, Diaphorina citri Kuwayama (Hemiptera: Liviidae) by Entomopathogenic fungi and their side effects on natural enemies",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Egyptian Journal of Biological Pest Control",
+   "url": "https://doi.org/10.1186/s41938-020-00358-2",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "anisopliae 2411 strain was significantly higher than that of B.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "citri was observed, suggesting that EPF and predators had compatible effects.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Non-significant effect of EPF on the natural enemies of D."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2020.567212",
+   "doi": "10.3389/fpls.2020.567212",
+   "baslik": "Effectiveness of the Brown Lacewing, Sympherobius barberi Banks as a Biological Control Agent of the Asian Citrus Psyllid Diaphorina citri Kuwayama",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/article/10.3389/fpls.2020.567212/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "citri on infested orange jasmine plants in the cages provided a reduction of 43–81% in the number of provided eggs or nymphs.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "81%"
+     ]
+    },
+    {
+     "cumle": "citri infested citrus trees, reduction averaged 35% in five cohorts in which developing colonies of 28–32 nymphs were provided to one S.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "35%"
+     ]
+    },
+    {
+     "cumle": "Findings suggest the significant potential of S.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781786394088.0250",
+   "doi": "10.1079/9781786394088.0250",
+   "baslik": "Management of Asian citrus psyllid in California.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "url": "https://doi.org/10.1079/9781786394088.0250",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The difficulties in achieving this goal are physical, sociological and economic and, as a result, grower participation varies around the state, but progress has been made in slowing the spread of the disease relative to other regions around the world.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ece3.6876",
+   "doi": "10.1002/ece3.6876",
+   "baslik": "Repellency of forty‐one aromatic plant species to the Asian citrus psyllid, vector of the bacterium associated with huanglongbing",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Ecology and Evolution",
+   "url": "https://doi.org/10.1002/ece3.6876",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781786394088.0222",
+   "doi": "10.1079/9781786394088.0222",
+   "baslik": "Integrated management of Asian citrus psyllid and huanglongbing in Florida: past, present and future.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "url": "https://doi.org/10.1079/9781786394088.0222",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "Roguing proved ineffective."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "5 years",
+     "7 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2018.01890",
+   "doi": "10.3389/fpls.2018.01890",
+   "baslik": "Field Evaluation of Integrated Management for Mitigating Citrus Huanglongbing in Florida",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2018.01890",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This comprehensive analysis showed that most of the tested chemicals were effective to some degree in killing or suppressing the Las bacterium, with higher therapeutic efficacies seen for Grove B, where citrus trees were severely affected by HLB, and it had a higher number of psyllids, relative to…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "CN",
+     "US"
+    ],
+    "sure": [
+     "2 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s41938-018-0071-y",
+   "doi": "10.1186/s41938-018-0071-y",
+   "baslik": "Use of the entomopathogenic fungi Beauveria bassiana (Hyphomycetes: Moniliales) and Isaria fumosorosea (Hypocreales: Cordycipitaceae) to control Diaphorina citri Kuwayama (Hemiptera: Liviidae) under laboratory and semi-…",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Egyptian Journal of Biological Pest Control",
+   "url": "http://link.springer.com/article/10.1186/s41938-018-0071-y",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0175333",
+   "doi": "10.1371/journal.pone.0175333",
+   "baslik": "Economic injury levels for Asian citrus psyllid control in process oranges from mature trees with high incidence of huanglongbing",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0175333",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "All operational costs as well as production benefits were taken into account for economic analysis.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "The relationship between management costs, ACP abundance and HLB-associated economic losses based on current prices for process oranges was used to determine the optimum frequency and timing for insecticide applications during the growing season.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "four-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0159610",
+   "doi": "10.1371/journal.pone.0159610",
+   "baslik": "Molecular Responses to Small Regulating Molecules against Huanglongbing Disease.",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "http://europepmc.org/articles/PMC4961454?pdf=render",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/insects7030035",
+   "doi": "10.3390/insects7030035",
+   "baslik": "Repellent Activity of Botanical Oils against Asian Citrus Psyllid, Diaphorina citri (Hemiptera: Liviidae)",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Insects",
+   "url": "http://www.mdpi.com/2075-4450/7/3/35",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our results suggest that treatment of citrus with fir oil may have limited activity as a stand-alone management tool for D.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "However, we found a two-week decrease in populations of D.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0112331",
+   "doi": "10.1371/journal.pone.0112331",
+   "baslik": "Insecticidal Suppression of Asian Citrus Psyllid Diaphorina citri (Hemiptera: Liviidae) Vector of Huanglongbing Pathogens",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0112331",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A combined effect of nymphal and adult suppression in response to sprays of 23 insecticides representing 9 modes of action (MoA) groups and 3 unknown MoA provided more than 90% reduction of adult D.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "90%"
+     ]
+    },
+    {
+     "cumle": "However, reduction of 76-100% nymphs or adults over 99-296 days was seen on young trees receiving drenches of the neonicotinoids imidacloprid, thiamethoxam or clothianidin (MoA 4A) and a novel anthranilic diamide, cyantraniliprole (MoA 28).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100%",
+      "296 days"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.cropro.2014.10.026",
+   "doi": "10.1016/j.cropro.2014.10.026",
+   "baslik": "A rapid field detection system for citrus huanglongbing associated ‘Candidatus Liberibacter asiaticus’ from the psyllid vector, Diaphorina citri Kuwayama and its implications in disease management",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Crop Protection",
+   "url": "https://doi.org/10.1016/j.cropro.2014.10.026",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5070/c411025123",
+   "doi": "10.5070/c411025123",
+   "baslik": "Vector Control and Foliar Nutrition for Management of Huanglongbing in Florida Citrus",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Journal of Citrus Pathology",
+   "url": "https://doi.org/10.5070/c411025123",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13031/2013.41241",
+   "doi": "10.13031/2013.41241",
+   "baslik": "Detection of Huanglongbing Disease in Citrus Using Fluorescence Spectroscopy",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Transactions of the ASABE",
+   "url": "https://doi.org/10.13031/2013.41241",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results revealed that the Nave-Bayes classifier yielded high classification accuracy under laboratory conditions (higher than 85%), while the bagged decision tree classifier yielded high overall classification accuracy under both laboratory and field conditions (higher than 94%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "85%",
+      "94%"
+     ]
+    },
+    {
+     "cumle": "The bagged decision tree classifier performed better than the Nave-Bayes classifier, resulting in higher classification accuracy, although the computation time was at least 10 times greater than that of the Nave-Bayes classifier.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56669/nwuv9214",
+   "doi": "10.56669/nwuv9214",
+   "baslik": "Research progress on huanglongbing management and other citrus dieases",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Management of citrus greening for the rehabilitation of the citrus industry in Asia",
+   "url": "https://doi.org/10.56669/nwuv9214",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Element analysis of HLB infected citrus leaves suggested that significantly low concentration of iron and zinc was found.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In the green house experiments the application of recommended full iron fertilization every 2 weeks resulted on better growth and less symptom appearance on the infected plants up to 6 months, however the symptoms were developed further after 7 months of application.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "5 year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs11111373",
+   "doi": "10.3390/rs11111373",
+   "baslik": "UAV-Based Remote Sensing Technique to Detect Citrus Canker Disease Utilizing Hyperspectral Imaging and Machine Learning",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs11111373",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The overall classification accuracy of the RBF was higher (94%, 96%, and 100%) than the KNN method (94%, 95%, and 96%) for detecting canker in leaves.",
+     "sinif": "bulgu",
+     "birimler": [
+      "100%",
+      "94%",
+      "95%",
+      "96%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15172664",
+   "doi": "10.3390/plants15172664",
+   "baslik": "Dual-gRNA CRISPR/Cas9 Deletion of CsDMR6 in Sweet Orange Supported by Improved In Vitro Regeneration.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15172664",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Juvenile explants of 'Valencia' and hybrid genotypes (CsH1-CsH3) were successfully established in vitro, and shoot elongation was markedly improved by supplementing Citrus Shoot Multiplication (CiSM) medium with 1 mg L -1 GA3.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Callus induction was most efficient in Citrus Callus Induction (CiCM) medium under dark conditions, while a 48 h NAA pulse (100 µM) significantly enhanced rooting, increasing efficiencies to 37.1% in 'Valencia' and 52.9% in CsH1.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "37.1%",
+      "48 h",
+      "52.9%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ps.71435",
+   "doi": "10.1002/ps.71435",
+   "baslik": "Sublethal and transgenerational effects of fenoxycarb and novaluron on Asian citrus psyllid, Diaphorina citri (Kuwayama) (Hemiptera: Psyllidae).",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Pest management science",
+   "url": "https://doi.org/10.1002/ps.71435",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "In the F₁ generation, fecundity and R₀ decreased under fenoxycarb (with a smaller, non-significant reduction under novaluron), whereas r and λ increased owing to shortened generation time."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1128/aem.00981-26",
+   "doi": "10.1128/aem.00981-26",
+   "baslik": "Chemical diversity analysis identifies inhibitory compounds in the secretomes of citrus-associated &lt;i&gt;Bacillus&lt;/i&gt; spp. to the Huanglongbing pathogen, \"&lt;i&gt;Candidatus&lt;/i&gt; Liberibacter asiaticus,\"…",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Applied and environmental microbiology",
+   "url": "https://doi.org/10.1128/aem.00981-26",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bacilysin and surfactin BGCs were conserved across all C Las-inhibitory isolates, suggesting a potential role in C Las suppression.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0323908",
+   "doi": "10.1371/journal.pone.0323908",
+   "baslik": "Spatial and temporal detection of 'Candidatus Liberibacter asiaticus' in Diaphorina citri through optimized scouting, sampling, DNA isolation, and qPCR amplification in California citrus groves.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0323908",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Due to these limitations, ACP sampling has been suggested as a more reliable early detection strategy.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "While CLas detection rates increased with adult ACP age, nymphs were preferred for field sampling as adult ACP might have dispersed from non-infected trees, potentially misrepresenting the grove's CLas status.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/insects16020126",
+   "doi": "10.3390/insects16020126",
+   "baslik": "Impact of Direct Contact and Ingestion of Selected Insecticides on the Predator <i>Harmonia axyridis</i> of Citrus Psyllids",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Insects",
+   "url": "https://www.mdpi.com/2075-4450/16/2/126",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "axyridis</i>, revealing a significant reduction in predation capacity across all life stages, particularly among second instar larvae, which experienced reductions of 85.30% and 88.58% following lambda-cyhalothrin and thiamethoxam treatments, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "85.30%",
+      "88.58%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy15061342",
+   "doi": "10.3390/agronomy15061342",
+   "baslik": "Fusion of Medium- and High-Resolution Remote Images for the Detection of Stress Levels Associated with Citrus Sooty Mould",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://www.mdpi.com/2073-4395/15/6/1342",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Combining the information from medium- and high-resolution images improved the overall accuracy from 0.75 to 0.80, with mean producer’s accuracies of above 0.65 and mean user’s accuracies of above 0.78.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "A filtering algorithm was created, based on high-resolution images, to select informative pixels in the lower resolution images.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5194/isprs-archives-xlii-2-w13-1881-2019",
+   "doi": "10.5194/isprs-archives-xlii-2-w13-1881-2019",
+   "baslik": "DETECTING CITRUS HUANGLONGBING IN BRAZILIAN ORCHARDS USING HYPERSPECTRAL AERIAL IMAGES",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences",
+   "url": "https://www.int-arch-photogramm-remote-sens-spatial-inf-sci.net/XLII-2-W13/1881/2019/isprs-archives-XLII-2-W13-1881-2019.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ps.2181",
+   "doi": "10.1002/ps.2181",
+   "baslik": "Insecticide resistance in field populations of Asian citrus psyllid in Florida",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Pest Management Science",
+   "url": "https://doi.org/10.1002/ps.2181",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "CONCLUSION: The present results suggest that varying levels of insecticide susceptibility exist in ACP populations across the citrus-growing areas of Florida.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In 2010, mortality of adults from all five sites sampled was lower than with the LS population at three diagnostic concentrations of each insecticide tested.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/phyto-99-12-1346",
+   "doi": "10.1094/phyto-99-12-1346",
+   "baslik": "Examination of the Responses of Different Genotypes of Citrus to Huanglongbing (Citrus Greening) Under Different Conditions",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Phytopathology",
+   "url": "https://doi.org/10.1094/phyto-99-12-1346",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Based on the symptoms developed and the ability of plants to continue growth, the different genotypes were grouped into four categories: sensitive, which exhibited severe chlorosis on leaves, greatly reduced growth, and eventual death; moderately tolerant, which exhibited some scattered distinct sy…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1987151",
+   "doi": "10.3389/fpls.2026.1987151",
+   "baslik": "Citrus leaf disease detection via multi-scale directional features and adaptive cross-scale modulation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1987151",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Experimental results on the public CLS dataset and the self-constructed JXCL citrus leaf disease dataset show that MSAF-DETR achieves mAP values of 88.74% and 99.23%, respectively, representing improvements of 6.94% and 3.52% over the baseline RT-DETR model.",
+     "sinif": "bulgu",
+     "birimler": [
+      "3.52%",
+      "6.94%",
+      "88.74%",
+      "99.23%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15203180",
+   "doi": "10.3390/plants15203180",
+   "baslik": "Beyond the Single Pathogen Paradigm in Citrus: A Pathobiome Perspective on Disease Complexes, Microbiome Dysbiosis, and Management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15203180",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Citrus diseases are commonly interpreted within a single pathogen framework, yet increasing evidence shows that disease outcomes can also be shaped by mixed infections, disease-associated microbiome restructuring, host responses, and interactions among multiple biotic agents.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/insects17090953",
+   "doi": "10.3390/insects17090953",
+   "baslik": "Research Progress on Target Gene Screening and the Precise Control Potential of &lt;i&gt;Diaphorina citri&lt;/i&gt; Using RNA Interference.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Insects",
+   "url": "https://doi.org/10.3390/insects17090953",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/jee/toag209",
+   "doi": "10.1093/jee/toag209",
+   "baslik": "Survey of psylloids (Hemiptera: Psylloidea) in citrus environments in the Afrotropical region of South Africa.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of economic entomology",
+   "url": "https://doi.org/10.1093/jee/toag209",
+   "acik_erisim": true,
+   "lisans": "cc by-nc",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The abundance of psylloids using yellow sticky traps was 3-fold higher (3,265) than that of psylloids collected using a sweep-net (1,635).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, yellow sticky traps proved to be a more effective monitoring tool than sweep-netting, capturing higher numbers of psylloids in the orchards, and are thus recommended for early detection and ongoing surveillance of invasive psyllids of potential economic concern in citrus agroecosystems.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "However, it should be noted that yellow sticky traps were not deployed in the natural indigenous vegetation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.talanta.2026.130509",
+   "doi": "10.1016/j.talanta.2026.130509",
+   "baslik": "Analytical advances in citrus disease detection: Conventional molecular assays and emerging analytical technologies",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Talanta",
+   "url": "https://doi.org/10.1016/j.talanta.2026.130509",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ppp3.10643",
+   "doi": "10.1002/ppp3.10643",
+   "baslik": "Developing epidemiological preparedness for a plant disease invasion: Modelling citrus huánglóngbìng in the European Union",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Plants, People, Planet",
+   "url": "https://doi.org/10.1002/ppp3.10643",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Detection of bacteriliferous vectors—sometimes possible long before plants show symptoms—could reduce lags before disease management commences.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "If detection of HLB‐positive vectors were followed by intensive insecticide sprays, this may greatly improve outcomes.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Societal Impact Statement Huánglóngbìng (HLB) is a bacterial disease of citrus that has significantly impacted Brazil and the United States, although citrus production in the Mediterranean Basin remains unaffected."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": [
+     "20 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.34098/2078-3949.41.1.5",
+   "doi": "10.34098/2078-3949.41.1.5",
+   "baslik": "El impacto de Huanglongbing, HLB, en la producción mundial de cítricos",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Revista Boliviana de Química",
+   "url": "https://doi.org/10.34098/2078-3949.41.1.5",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "En 2022, la producción mundial de naranjas aumentó a un total de 49 millones de toneladas métricas.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES",
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v15i4.3300",
+   "doi": "10.29312/remexca.v15i4.3300",
+   "baslik": "Métodos de detección de Huanglongbing en cítricos",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "http://dx.doi.org/10.29312/remexca.v15i4.3300",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1146/annurev-phyto-121423-041921",
+   "doi": "10.1146/annurev-phyto-121423-041921",
+   "baslik": "Management of Huanglongbing of Citrus: Lessons from São Paulo and Florida",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Annual Review of Phytopathology",
+   "url": "https://doi.org/10.1146/annurev-phyto-121423-041921",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In contrast, in Florida the citrus industry has been devastated with annual production reduced by approximately 80%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "80%"
+     ]
+    },
+    {
+     "cumle": "In both countries, a three-pronged management approach was recommended and begun: planting only disease-free nursery trees, effective psyllid control, and removal of all symptomatic trees.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In Brazil, these management procedures were continued and improved and resulted in relatively little overall loss of production.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ecoenv.2023.115632",
+   "doi": "10.1016/j.ecoenv.2023.115632",
+   "baslik": "Toxicity risk assessment of flupyradifurone for the predatory pirate bug, Orius strigicollis (Poppius) (Heteroptera: Anthocoridae), a biological control agent of Diaphorina citri Kuwayama (Hemiptera: Liviidae)",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Ecotoxicology and Environmental Safety",
+   "url": "http://www.sciencedirect.com/science/article/pii/S0147651323011363",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "ha−1), was found to be significantly lower than the maximum field recommended rate (MFRR, 170 g a.i.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "ha−1 and control treatments, survival was significantly lower in 0.127 and 0.254 g a.i.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "ha−1 and control treatments, we recorded a significant reduction in fecundity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Although we detected no significant difference in the survival of immature O.",
+    "Moreover, whereas there were no significant differences in adult longevity between the 0.127 g a.i."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13083/reveng.v30i1.15448",
+   "doi": "10.13083/reveng.v30i1.15448",
+   "baslik": "Disease detection in citrus crops using optical and thermal remote sensing: a literature review",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Revista Engenharia na Agricultura - REVENG",
+   "url": "https://doi.org/10.13083/reveng.v30i1.15448",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These results are affected by the stage of the infection, the presence or absence of symptoms, and the spectral and spatial resolutions of the sensors: the Red-Edge band and data with higher spatial detail result in more accurate classification models.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12785/ijcds/140187",
+   "doi": "10.12785/ijcds/140187",
+   "baslik": "Citrus Fruit Disease Detection Techniques: A Survey and Comparative Analysis of Relevant Approaches",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "International Journal of Computing and Digital Systems",
+   "url": "https://doi.org/10.12785/ijcds/140187",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fsufs.2022.948278",
+   "doi": "10.3389/fsufs.2022.948278",
+   "baslik": "Comparisons of economic thresholds for Asian citrus psyllid management suggest a revised approach to reduce management costs and improve yield",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Sustainable Food Systems",
+   "url": "https://www.frontiersin.org/articles/10.3389/fsufs.2022.948278/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The present study aims to compare the effects of three different economic thresholds (ET-0.2, 0.5, 1.0) and one calendar-based application schedule on the incidence of D.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Furthermore, spider numbers were higher in the ET-1.0 plots, while ant numbers were lower compared with calendar sprayed plots.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1.0 plots"
+     ]
+    },
+    {
+     "cumle": "Management input costs were lower under economic thresholds (ET-0.5–ET-1.0) than with monthly calendar-based sprays, while yield losses were only slightly greater in the lower threshold of 0.2 mean psyllids per tap than with calendar sprays.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21897/rta.v26i2.2889",
+   "doi": "10.21897/rta.v26i2.2889",
+   "baslik": "Caracterización del sistema productivo de cítricos, con énfasis en la enfermedad huanglongbing, en Ponedera, Atlántico",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Temas Agrarios",
+   "url": "https://doi.org/10.21897/rta.v26i2.2889",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21930/rcta.vol21_num2_art:1208",
+   "doi": "10.21930/rcta.vol21_num2_art:1208",
+   "baslik": "Identificación de tecnologías y métodos para la detección temprana del Huanglongbing (HLB) a través de cienciometría en artículos científicos y patentes: una revision",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Ciencia y Tecnología Agropecuaria",
+   "url": "https://doi.org/10.21930/rcta.vol21_num2_art:1208",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ps.5691",
+   "doi": "10.1002/ps.5691",
+   "baslik": "Economic value of conservation biological control for management of the Asian citrus psyllid, vector of citrus Huanglongbing disease",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Pest Management Science",
+   "url": "https://doi.org/10.1002/ps.5691",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "RESULTS We have estimated that an agroecosystem without an effective CBC management program for the suppression of ACP would result in predicted economical loss ranging from $1150 to $2000 per hectare.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The proposed model translates to a total economic loss of approximately $300 million to Florida's citrus industry per season (36.42% of total Florida processed oranges production value).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "36.42%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2019.104900",
+   "doi": "10.1016/j.compag.2019.104900",
+   "baslik": "Citrus rootstock evaluation utilizing UAV-based remote sensing and artificial intelligence",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2019.104900",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1139/cjm-2016-0022",
+   "doi": "10.1139/cjm-2016-0022",
+   "baslik": "A review of techniques for detecting Huanglongbing (greening) in citrus",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Canadian Journal of Microbiology",
+   "url": "https://doi.org/10.1139/cjm-2016-0022",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/jipb.12437",
+   "doi": "10.1111/jipb.12437",
+   "baslik": "Huanglongbing: An overview of a complex pathosystem ravaging the world's citrus",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Journal of Integrative Plant Biology",
+   "url": "https://doi.org/10.1111/jipb.12437",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The destruction to the affected citrus industries has resulted in a tremendous increase to support research that in return has resulted in significant information on both applied and basic knowledge concerning this important disease to the global citrus industry.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1073/pnas.1508253112",
+   "doi": "10.1073/pnas.1508253112",
+   "baslik": "Asymptomatic spread of huanglongbing and implications for disease control",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Proceedings of the National Academy of Sciences",
+   "url": "https://doi.org/10.1073/pnas.1508253112",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We also show that intervention strategies that reduce the psyllid population by 75% during the flushing periods can delay infection of a full grove, and thereby reduce the amount of insecticide used throughout a year.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "75%"
+     ]
+    },
+    {
+     "cumle": "This result implies that psyllid surveillance and control, using a variety of recently available technologies, should be used from the initial detection of invasion and throughout the asymptomatic period.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Mitigation of HLB has focused on spraying of insecticides to reduce the psyllid population and removal of trees when they first show symptoms of the disease.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/eea.12025",
+   "doi": "10.1111/eea.12025",
+   "baslik": "Asian citrus psyllid, D iaphorina citri, vector of citrus huanglongbing disease",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Entomologia Experimentalis et Applicata",
+   "url": "https://doi.org/10.1111/eea.12025",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "Intensive chemical control of ACP is the primary management strategy currently advocated for HLB, but this strategy is costly, unsustainable, and generally ineffective."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/a2010301",
+   "doi": "10.3390/a2010301",
+   "baslik": "Actual Pathogen Detection: Sensors and Algorithms - a Review",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Algorithms",
+   "url": "http://www.mdpi.com/1999-4893/2/1/301/",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": [
+     "30 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25070/rea.v9i3.190",
+   "doi": "10.25070/rea.v9i3.190",
+   "baslik": "IMPACTOS ECONÔMICOS DO SISTEMA DE DETECÇÃO E ELIMINAÇÃO PRECOCE DE CITROS COM HUANGLONGING",
+   "yil": 2015,
+   "dil": null,
+   "dergi": "Revista de Economia e Agronegócio",
+   "url": "https://doi.org/10.25070/rea.v9i3.190",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Assim, este estudo buscou mostrar o impacto econômico que pode seralcançado pela melhoria na detecção e consequente eliminação de plantas com HLB.Para isto, foi considerada a evolução da doença num cenário com o atual sistema dedetecção (27% de detecção das plantas doentes) em relação a um cenário…",
+     "sinif": "bulgu",
+     "birimler": [
+      "27%",
+      "80%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0103-20032014000300008",
+   "doi": "10.1590/s0103-20032014000300008",
+   "baslik": "Análise econômica da prevenção e controle do cancro cítrico no estado de São Paulo",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Revista de Economia e Sociologia Rural",
+   "url": "https://doi.org/10.1590/s0103-20032014000300008",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O índice de talhões contaminados com cancro cítrico aumentou 893% entre 2009 e 2012, logo após mudanças na legislação paulista de controle da doença, o que justifica a importância de analisar seus impactos econômicos, dado que o manejo da doença tem grande relevância econômica.",
+     "sinif": "bulgu",
+     "birimler": [
+      "893%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "20 anos"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.19075151",
+   "doi": "10.5281/zenodo.19075151",
+   "baslik": "Huanglongbing (HLB): Retos y Soluciones en la Citricultura Moderna",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.19075151",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s42360-026-00953-7",
+   "doi": "10.1007/s42360-026-00953-7",
+   "baslik": "Citrus Huanglongbing: innovative strategies for sustainable management",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Indian Phytopathology",
+   "url": "https://doi.org/10.1007/s42360-026-00953-7",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12677/hjas.2026.166109",
+   "doi": "10.12677/hjas.2026.166109",
+   "baslik": "Implementation Effect of “Technical Specification for Huanglongbing Prevention and Control of Citrus in Dongkou County”",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Hans Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.12677/hjas.2026.166109",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "pmid:PMC13664829",
+   "doi": null,
+   "baslik": "Development and Validation of a Real-Time One-Pot RPA-CRISPR/Cas-Based Assay for Detection of ‘Candidatus Liberibacter Asiaticus,’ the Agent Associated with Citrus Greening Disease or Huanglongbing (HLB)",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": null,
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.1854860",
+   "doi": "10.3389/fmicb.2026.1854860",
+   "baslik": "Analysis of variable number of tandem repeats of '&lt;i&gt;Candidatus&lt;/i&gt; Liberibacter asiaticus' using CLIBASIA_01645 locus.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2026.1854860",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "On the other hand, lower frequency rare variants (e.g., TRN17, TRN18, and TRN20 at 0.29%) represent some form of continued low frequency micro evolutional replication slippage and corresponding absence of some individual TRs indicates evidence of local purging forces.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.29%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1783499",
+   "doi": "10.3389/fpls.2026.1783499",
+   "baslik": "A multi-scale parallel weighted fusion dynamic attention method for citrus leaf disease recognitions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1783499",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Experimental results on a real or chard dataset demonstrate that, compared with the baseline model, DBG-DETR improves P, mAP mmAP, R and F1 by 3.31%, 3.40%, 4.11%, 3.89% and 3.59%, respectively, while reducing the number of parameters by 3.78 MB.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3.31%",
+      "3.40%",
+      "3.59%",
+      "3.89%",
+      "4.11%"
+     ]
+    },
+    {
+     "cumle": "These results indicate that the proposed method significantly enhances disease detection performance in complex background environments and provides reliable technical support for intelligent citrus orchard management.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0333726",
+   "doi": "10.1371/journal.pone.0333726",
+   "baslik": "PCR-based detection and phylogenetic analysis of Candidatus Liberibacter asiaticus in citrus orchards across Nepal.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0333726",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1021/acs.jafc.5c14345",
+   "doi": "10.1021/acs.jafc.5c14345",
+   "baslik": "Field-Deployable Cross-Priming Amplification Coupled with Molecular Beacon Fluorometry for On-Site Detection of Citrus Huanglongbing Pathogen.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of agricultural and food chemistry",
+   "url": "https://doi.org/10.1021/acs.jafc.5c14345",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1942627",
+   "doi": "10.3389/fpls.2026.1942627",
+   "baslik": "LCWG-DETR: a wavelet-enhanced detection transformer for citrus disease detection improving visual perception in harvesting.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1942627",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Experimental results on the self collected JXDF dataset and the public OFDD dataset show that LCWG-DETR improves mAP by 5.07% and 3.41%, respectively, compared with the baseline model, while reducing the number of parameters by 0.35 M.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3.41%",
+      "5.07%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s26175345",
+   "doi": "10.3390/s26175345",
+   "baslik": "HGSM-YOLO: A Small-Lesion-Oriented Lightweight YOLO11n Framework for Citrus Leaf Disease Detection.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s26175345",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The framework is built on YOLO11n because its 2.59 M-parameter and 6.4 GFLOP design provides a stringent compact baseline for edge-oriented improvement.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12870-026-09447-0",
+   "doi": "10.1186/s12870-026-09447-0",
+   "baslik": "Integrated physiological and transcriptomic analysis reveals molecular distinctions between Huanglongbing- and Zn/Mn deficiency-induced chlorosis in citrus.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC plant biology",
+   "url": "https://doi.org/10.1186/s12870-026-09447-0",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Starch accumulation was markedly higher and more consistent in HLB than in nutrient deficiency, serving as a predominant diagnostic marker.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Flavonoid biosynthesis was significantly enhanced under both stresses, but the transcriptional induction was more pronounced and conserved across leaf positions in HLB.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-52135-0",
+   "doi": "10.1038/s41598-026-52135-0",
+   "baslik": "A hybrid approach for citrus disease detection using convolutional neural networks and fuzzy inference systems for enhanced accuracy and interpretability.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-52135-0",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The hybrid method uses a Convolutional Neural Network (CNN) to obtain complex features of citrus images, and a Fuzzy Inference System (FIS) to improve the classification results.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Experimental results demonstrate consistent and statistically significant improvements over existing neuro-fuzzy and machine learning approaches.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/nano16191206",
+   "doi": "10.3390/nano16191206",
+   "baslik": "Dendritic Mesoporous Silica Nanoparticle-Based Co-Delivery of a Repellent and an Insecticide for Management of the Asian Citrus Psyllid",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Nanomaterials",
+   "url": "https://www.mdpi.com/2079-4991/16/19/1206",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en",
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0361772",
+   "doi": "10.1371/journal.pone.0361772",
+   "baslik": "Visual perception and color discrimination of the Asian citrus psyllid.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0361772",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ps.70929",
+   "doi": "10.1002/ps.70929",
+   "baslik": "Rootstock impacts on citrus flush dynamics, vegetative growth, and Diaphorina citri infestation and dispersion: Implications for huanglongbing management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Pest management science",
+   "url": "https://doi.org/10.1002/ps.70929",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In contrast, trees on dwarfing rootstocks had smaller canopies and fewer, shorter shoots (50% shorter than vigorous), resulting in reduced psyllid abundance for these trees as a host in our study.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50%"
+     ]
+    },
+    {
+     "cumle": "HLB progression was slower in dwarfed trees throughout the evaluation period; however, by 43 months after planting (MAP), disease incidence and severity increased, resulting in similar levels between treatments.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Our findings indicate that dwarfing rootstocks have the potential to integrate management strategies to reduce psyllid populations and, consequently, HLB progression under strict control of the insect vector, even in areas with high disease incidence.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/insects17101045",
+   "doi": "10.3390/insects17101045",
+   "baslik": "Insecticidal Activity and Mechanism of 7-Methylcoumarin Against &lt;i&gt;Diaphorina citri&lt;/i&gt; Reveal the Role of Chemosensory Genes in Defense Response.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Insects",
+   "url": "https://doi.org/10.3390/insects17101045",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Suppression of DcCSP2 via RNAi significantly increased susceptibility to 7-methylcoumarin in D.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1128/aem.00577-26",
+   "doi": "10.1128/aem.00577-26",
+   "baslik": "A peptide that binds the Asian citrus psyllid gut reduces transmission of the citrus greening pathogen &lt;i&gt;Candidatus&lt;/i&gt; Liberibacter asiaticus.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Applied and environmental microbiology",
+   "url": "https://doi.org/10.1128/aem.00577-26",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1828457",
+   "doi": "10.3389/fpls.2026.1828457",
+   "baslik": "Editorial: Unravelling molecular mechanisms of citrus resistance to huanglongbing: from effectors to engineered immunity, biomarkers, and deployment strategies.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1828457",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jafr.2026.102643",
+   "doi": "10.1016/j.jafr.2026.102643",
+   "baslik": "Time-series UAV multispectral imaging for HLB detection via improved U-Net under dynamic orchard environment",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Agriculture and Food Research",
+   "url": "http://www.sciencedirect.com/science/article/pii/S266615432600013X",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "To improve labeling efficiency of UAV-based HLB datasets, an auxiliary labeling strategy was proposed for 551 trees which only costed approximately 30 min by combining previous canopy segmentation outputs and plant polymerase chain reaction (PCR) results.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "551 trees"
+     ]
+    },
+    {
+     "cumle": "It introduced a 2D-3D parallel convolution block in head to enhance spectral feature extraction.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2D",
+      "3D"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs18213782",
+   "doi": "10.3390/rs18213782",
+   "baslik": "Machine Learning Reveals Physiologically Relevant Spectral Domains for Citrus Huanglongbing Detection",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs18213782",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In contrast, Class balancing produced no observed improvement, whereas hyperparameter optimization showed limited and configuration-dependent effects in classification performance.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.dib.2026.112899",
+   "doi": "10.1016/j.dib.2026.112899",
+   "baslik": "Field-based and close-range multispectral imaging dataset for Huanglongbing (HLB) detection in orange trees: A resource for machine learning and digital agriculture.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Data in brief",
+   "url": "https://doi.org/10.1016/j.dib.2026.112899",
+   "acik_erisim": false,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy15030635",
+   "doi": "10.3390/agronomy15030635",
+   "baslik": "Citrus Greening Disease Infection Reduces the Energy Flow Through Soil Nematode Food Webs",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://www.mdpi.com/2073-4395/15/3/635",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that increasing CGD severity significantly reduced the nematode abundance, community structure index, and total energy flux by 94.2%, 86.7%, and 93.5%, respectively, in the severely infected group.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "86.7%",
+      "93.5%",
+      "94.2%"
+     ]
+    },
+    {
+     "cumle": "Moreover, herbivorous energy flux was significantly reduced by 99.2% in the severe infection group, suggesting that herbivorous endophytic nematodes are particularly sensitive to CGD.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "99.2%"
+     ]
+    },
+    {
+     "cumle": "Both mild and severe infections resulted in a higher proportion of bacterivorous nematodes compared to the control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15741/revbio.12.e1801",
+   "doi": "10.15741/revbio.12.e1801",
+   "baslik": "Evaluación de nanopartículas de plata y peróxido de hidrógeno para contrarrestar la enfermedad Huanglongbing (HLB) en cítricos cultivados en Veracruz",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Revista Bio Ciencias",
+   "url": "https://doi.org/10.15741/revbio.12.e1801",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Los resultados indicaron que los tratamientos (T5 y T6) que incluyen nanopartículas, mostraron mejor efecto respecto al resto de tratamientos.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Las plantas tratadas con nanopartículas mostraron la aparición de nuevos brotes, disminución de coloración amarilla de las hojas, incluso la nervadura central de las hojas no mostró engrosamiento.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Sin embargo, será importante evaluar el mejor tratamiento en una mayor extensión de cultivo de cítricos y demostrar en futuros estudios mediante pruebas moleculares que lo aquí planteado sirve para controlar HLB, tal como se mostró con la prueba presuntiva utilizada.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21608/jpd.2025.468562",
+   "doi": "10.21608/jpd.2025.468562",
+   "baslik": "Surveillance of Citrus Greening Disease in Mandarin Orchard at Jorayal Rural Municipality",
+   "yil": 2025,
+   "dil": "ar",
+   "dergi": "Journal of Productivity and Development",
+   "url": "https://jpd.journals.ekb.eg/article_468562_32f4184197322ab191f89160cfca91fb.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The study advocates for the use of iodine-based starch testing as a quick, cost-effective, and dependable field diagnostic method for early detection by farmers.Conclusively, it is recommended that regular monitoring, the use of disease-free planting materials, and enhanced orchard management pract…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "EG"
+    ],
+    "sure": [
+     "10 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26848/rbgf.v18.6.p4663-4679",
+   "doi": "10.26848/rbgf.v18.6.p4663-4679",
+   "baslik": "Detecção de gomose no cultivo de laranja lima Tahiti (Citrus latifólia tanaka) com diferentes índices de vegetação.",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Geografia Física",
+   "url": "https://doi.org/10.26848/rbgf.v18.6.p4663-4679",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "As informações geradas pelo VANT através dos índices de vegetação mostram-se de grande valia, uma vez que auxilia na gestão da área produtiva, colaborando para a tomada de decisão preventiva, trazendo produtividade e lucratividade.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/1519-6984.290263",
+   "doi": "10.1590/1519-6984.290263",
+   "baslik": "Technological advances and the use of IoT in monitoring Diaphorina citri in citrus cultivation",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Brazilian Journal of Biology",
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S1519-69842025000100163&lng=en&tlng=en",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2025.1503645",
+   "doi": "10.3389/fpls.2025.1503645",
+   "baslik": "Early detection of Citrus Huanglongbing by UAV remote sensing based on MGA-UNet",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2025.1503645",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "Early detection is challenging due to the lack of distinctive early symptoms, making current diagnostic methods often ineffective."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs18010110",
+   "doi": "10.3390/rs18010110",
+   "baslik": "Pansharpened WorldView-3 Imagery and Machine Learning for Detecting Mal secco Disease in a Citrus Orchard",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs18010110",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2024.100600",
+   "doi": "10.1016/j.atech.2024.100600",
+   "baslik": "Classifying adaxial and abaxial sides of diseased citrus leaves with selected hyperspectral bands and YOLOv8",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2772375524002053",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "LDA-selected bands from the front of the leaves yielded an overall classification accuracy of 87.09 %, with higher recall of melanose and precision of control than any other model tested.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "87.09 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5377/calera.v23i40.15982",
+   "doi": "10.5377/calera.v23i40.15982",
+   "baslik": "Detección de Candidatus Liberibacter asiaticus y fluctuación poblacional de Diaphorina citri Kuwayama (Hemiptera: Liviidae) en viveros de cítricos de Masaya, Nicaragua",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "La Calera",
+   "url": "https://doi.org/10.5377/calera.v23i40.15982",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NI"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/electronics11030495",
+   "doi": "10.3390/electronics11030495",
+   "baslik": "A Novel Deep Learning Model for Detection of Severity Level of the Disease in Citrus Fruits",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Electronics",
+   "url": "https://doi.org/10.3390/electronics11030495",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FI",
+     "GB",
+     "IN",
+     "QA",
+     "SA",
+     "TN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2021.641457",
+   "doi": "10.3389/fpls.2021.641457",
+   "baslik": "Engineered Orange Ectopically Expressing the Arabidopsis β-Caryophyllene Synthase Is Not Attractive to Diaphorina citri, the Vector of the Bacterial Pathogen Associated to Huanglongbing",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2021.641457/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.11591/ijece.v11i2.pp1719-1727",
+   "doi": "10.11591/ijece.v11i2.pp1719-1727",
+   "baslik": "Detection of citrus leaf diseases using a deep learning technique",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "International Journal of Power Electronics and Drive Systems/International Journal of Electrical and Computer Engineering",
+   "url": "https://doi.org/10.11591/ijece.v11i2.pp1719-1727",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The trained models with data augmentation give the best results with 95.83% and 97.92% for Res Net and Alex Net respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "95.83%",
+      "97.92%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IQ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/access.2021.3096895",
+   "doi": "10.1109/access.2021.3096895",
+   "baslik": "Automatic Detection of Citrus Fruit and Leaves Diseases Using Deep Neural Network Model",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "IEEE Access",
+   "url": "https://doi.org/10.1109/access.2021.3096895",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In this paper, an integrated approach is used to suggest a convolutional neural networks (CNNs) model.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AE",
+     "PK",
+     "SA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2021.106298",
+   "doi": "10.1016/j.compag.2021.106298",
+   "baslik": "Detection and mapping of trees infected with citrus gummosis using UAV hyperspectral data",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2021.106298",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781786394088.0210",
+   "doi": "10.1079/9781786394088.0210",
+   "baslik": "Asian citrus psyllid management in Sao Paulo, Brazil.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "url": "https://doi.org/10.1079/9781786394088.0210",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "While these factors are not under direct control of the grower, implementation of a rigorous ACP control program inside and outside the farm can stabilize or reduce the annual (HLB) infection rate (percentage of new HLB-symptomatic trees found per year).",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781786394088.0234",
+   "doi": "10.1079/9781786394088.0234",
+   "baslik": "Area-wide management of Asian citrus psyllid in Texas.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "url": "https://doi.org/10.1079/9781786394088.0234",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Grower educational meetings coupled with field visits were instrumental in the rapid adoption of the new concept of AIMS that resulted in substantial reductions of ACP populations in commercial groves in Texas.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5070/c471049054",
+   "doi": "10.5070/c471049054",
+   "baslik": "Action Plan for Asian Citrus Psyllid and Huanglongbing (Citrus Greening) in California",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Citrus Pathology",
+   "url": "https://doi.org/10.5070/c471049054",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781786394088.0030",
+   "doi": "10.1079/9781786394088.0030",
+   "baslik": "Mating behavior of the Asian citrus psyllid.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "url": "https://doi.org/10.1079/9781786394088.0030",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781786394088.0156",
+   "doi": "10.1079/9781786394088.0156",
+   "baslik": "Sampling and economic thresholds for Asian citrus psyllid.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "url": "https://doi.org/10.1079/9781786394088.0156",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781786394088.0166",
+   "doi": "10.1079/9781786394088.0166",
+   "baslik": "Management objectives and integration of strategies for the Asian citrus psyllid.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "url": "https://doi.org/10.1079/9781786394088.0166",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781786394088.0179",
+   "doi": "10.1079/9781786394088.0179",
+   "baslik": "Management of the Asian citrus psyllid in Asia.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "url": "https://doi.org/10.1079/9781786394088.0179",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs12172678",
+   "doi": "10.3390/rs12172678",
+   "baslik": "Detection of Citrus Huanglongbing Based on Multi-Input Neural Network Model of UAV Hyperspectral Remote Sensing",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs12172678",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The feature bands extracted by the genetic algorithm (GA) of the improved selection operator were 468 nm, 504 nm, 512 nm, 516 nm, 528 nm, 536 nm, 632 nm, 680 nm, 688 nm, and 852 nm for the HLB detection.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs12244122",
+   "doi": "10.3390/rs12244122",
+   "baslik": "Comparison of Canopy Shape and Vegetation Indices of Citrus Trees Derived from UAV Multispectral Images for Characterization of Citrus Greening Disease",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs12244122",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Four vegetation indices—normalized difference vegetation index (NDVI), normalized difference RedEdge index (NDRE), modified soil adjusted vegetation index (MSAVI), and chlorophyll index (CI)—were significantly higher in healthy trees than diseased trees.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs12121965",
+   "doi": "10.3390/rs12121965",
+   "baslik": "Suitability of the MODIS-NDVI Time-Series for a Posteriori Evaluation of the <i>Citrus Tristeza Virus</i> Epidemic",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Remote Sensing",
+   "url": "https://www.mdpi.com/2072-4292/12/12/1965",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": [
+     "18-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2020.105234",
+   "doi": "10.1016/j.compag.2020.105234",
+   "baslik": "Comparison of machine learning methods for citrus greening detection on UAV multispectral images",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2020.105234",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.14358/pers.86.9.557",
+   "doi": "10.14358/pers.86.9.557",
+   "baslik": "Precise Extraction of Citrus Fruit Trees from a Digital Surface Model Using a Unified Strategy: Detection, Delineation, and Clustering",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Photogrammetric Engineering &amp; Remote Sensing",
+   "url": "https://doi.org/10.14358/pers.86.9.557",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs12101633",
+   "doi": "10.3390/rs12101633",
+   "baslik": "Individual Detection of Citrus and Avocado Trees Using Extended Maxima Transform Summation on Digital Surface Models",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs12101633",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/cabicompendium.16567",
+   "doi": "10.1079/cabicompendium.16567",
+   "baslik": "citrus huanglongbing (greening) disease (citrus greening)",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "CABI Compendium",
+   "url": "https://doi.org/10.1079/cabicompendium.16567",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:en",
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:identificación de síntomas de huanglongbing en hojas de cítricos mediante técnicas de deep learning",
+   "doi": null,
+   "baslik": "Identificación de síntomas de Huanglongbing en hojas de cítricos mediante técnicas de deep learning",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "SADIO Electronic Journal of Informatics and Operations Research",
+   "url": "https://revistas.unlp.edu.ar/ejs/article/view/17616",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1079/pwkb.20207800301",
+   "doi": "10.1079/pwkb.20207800301",
+   "baslik": "Citrus greening disease.",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "PlantwisePlus Knowledge Bank",
+   "url": "https://doi.org/10.1079/pwkb.20207800301",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "bulan": [
+    "crossref:en",
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/phyto-01-18-0012-r",
+   "doi": "10.1094/phyto-01-18-0012-r",
+   "baslik": "The Asian Citrus Psyllid Host Murraya koenigii Is Immune to Citrus Huanglongbing Pathogen ‘Candidatus Liberibacter asiaticus’",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Phytopathology",
+   "url": "https://doi.org/10.1094/phyto-01-18-0012-r",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "koenigii is attractive for ACP, these results indicate that curry leaf is an excellent candidate for use as a trap crop, to improve the management of the insect vector and consequently of HLB.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2017.02041",
+   "doi": "10.3389/fmicb.2017.02041",
+   "baslik": "A Pathogen Secreted Protein as a Detection Marker for Citrus Huanglongbing",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2017.02041",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This work demonstrates that antibody-based diagnosis using a CLas secreted protein as the detection marker for infected trees offers a high-throughput and economic approach that complements the approved quantitative polymerase chain reaction-based methods to enhance HLB management programs.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21162/pakjas/17.4455",
+   "doi": "10.21162/pakjas/17.4455",
+   "baslik": "MOLECULAR DETECTION OF CANDIDATUS LIBERIBACTER ASIATICUS, THE CAUSAL ORGANISM OF HUANGLONGBING (CITRUS GREENING) IN FAISALABAD, PAKISTAN FOR HUANGLONGBING MANAGEMENT",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Pakistan Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.21162/pakjas/17.4455",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.52945/rac.v30i1.37",
+   "doi": "10.52945/rac.v30i1.37",
+   "baslik": "Huanglongbing: possível ameaça à citricultura catarinense?",
+   "yil": 2017,
+   "dil": "pt",
+   "dergi": "Agropecuária Catarinense",
+   "url": "https://doi.org/10.52945/rac.v30i1.37",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/icra.2016.7487719",
+   "doi": "10.1109/icra.2016.7487719",
+   "baslik": "Towards autonomous phytopathology: Outcomes and challenges of citrus greening disease detection through close-range remote sensing",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "2016 IEEE International Conference on Robotics and Automation (ICRA)",
+   "url": "https://doi.org/10.1109/icra.2016.7487719",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/igarss.2016.7730667",
+   "doi": "10.1109/igarss.2016.7730667",
+   "baslik": "Citrus Gummosis disease severity classification using participatory sensing, remote sensing and weather data",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "2016 IEEE International Geoscience and Remote Sensing Symposium (IGARSS)",
+   "url": "https://doi.org/10.1109/igarss.2016.7730667",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/01431161.2015.1079663",
+   "doi": "10.1080/01431161.2015.1079663",
+   "baslik": "Automatic detection and delineation of citrus trees from VHR satellite imagery",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "International Journal of Remote Sensing",
+   "url": "https://doi.org/10.1080/01431161.2015.1079663",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results indicate that object-based evaluation improves the accuracy at certain detection and delineation rates.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1117/12.2194486",
+   "doi": "10.1117/12.2194486",
+   "baslik": "Disease stress detection on citrus using a leaf optical model and field spectroscopy",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "SPIE Proceedings",
+   "url": "https://doi.org/10.1117/12.2194486",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s130202117",
+   "doi": "10.3390/s130202117",
+   "baslik": "Huanglongbing (Citrus Greening) Detection Using Visible, Near Infrared and Thermal Imaging Techniques",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s130202117",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Data analysis revealed that the average reflectance values of the healthy trees in the visible region were lower than those in the near infrared region, while the opposite was the case for HLB-infected trees.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1146/annurev-ento-120811-153542",
+   "doi": "10.1146/annurev-ento-120811-153542",
+   "baslik": "Biology and Management of Asian Citrus Psyllid, Vector of the Huanglongbing Pathogens",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Annual Review of Entomology",
+   "url": "https://doi.org/10.1146/annurev-ento-120811-153542",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-29452013000300012",
+   "doi": "10.1590/s0100-29452013000300012",
+   "baslik": "Estimativa dos impactos econômicos decorrentes de eventual introdução do huanglongbing (HLB) no estado da Bahia",
+   "yil": 2013,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Fruticultura",
+   "url": "https://doi.org/10.1590/s0100-29452013000300012",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "20 anos"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4182/amt.2013.d8",
+   "doi": "10.4182/amt.2013.d8",
+   "baslik": "SOIL APPLIED INSECTICIDAL CONTROL FOR ASIAN CITRUS PSYLLID AND HUANGLONGBING",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Arthropod Management Tests",
+   "url": "https://doi.org/10.4182/amt.2013.d8",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/whispers.2013.8080738",
+   "doi": "10.1109/whispers.2013.8080738",
+   "baslik": "Spectral mixture analysis based citrus greening disease detection using satellite image of florida",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "2013 5th Workshop on Hyperspectral Image and Signal Processing: Evolution in Remote Sensing (WHISPERS)",
+   "url": "https://doi.org/10.1109/whispers.2013.8080738",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-29452010005000077",
+   "doi": "10.1590/s0100-29452010005000077",
+   "baslik": "Distribuição espacial de Huanglongbing (Greening) em citros utilizando a geoestatística",
+   "yil": 2010,
+   "dil": null,
+   "dergi": "Revista Brasileira de Fruticultura",
+   "url": "https://doi.org/10.1590/s0100-29452010005000077",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O intervalo de inspeção de três meses não foi adequado para a redução do greening na fazenda.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.talanta.2010.10.008",
+   "doi": "10.1016/j.talanta.2010.10.008",
+   "baslik": "Mid-infrared spectroscopy for detection of Huanglongbing (greening) in citrus leaves",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Talanta",
+   "url": "https://doi.org/10.1016/j.talanta.2010.10.008",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s1982-56762009000300001",
+   "doi": "10.1590/s1982-56762009000300001",
+   "baslik": "Base científica para a erradicação de plantas sintomáticas e assintomáticas de Huanglongbing (HLB, Greening) visando o controle efetivo da doença",
+   "yil": 2009,
+   "dil": "pt",
+   "dergi": "Tropical Plant Pathology",
+   "url": "https://doi.org/10.1590/s1982-56762009000300001",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Um terceiro levantamento amostral foi realizado em Abril de 2008, porém, além da estimativa de talhões infestados, estimou-se o número de plantas com sintomas de HLB.Constatou-se que em São Paulo a doença continuou a aumentar de forma acelerada e ocorria em todas as regiões citrícolas do Estado.A p…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0,58%",
+      "18,6%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56669/chwe4135",
+   "doi": "10.56669/chwe4135",
+   "baslik": "Huanglongbing (citrus greening) in Florida, 2008",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Management of citrus greening for the rehabilitation of the citrus industry in Asia",
+   "url": "https://doi.org/10.56669/chwe4135",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Citrus fruit and juice production has been reported to have generated US$9.29 billion total economic impact.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "The growers have responded appropriately to the recommended practices.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Scientists have observed good results with timely application of pesticide recommendations for psyllid control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/phyto-98-4-0387",
+   "doi": "10.1094/phyto-98-4-0387",
+   "baslik": "Detection of ‘Candidatus Liberibacter asiaticus’ in Diaphorina citri and Its Importance in the Management of Citrus Huanglongbing in Florida",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Phytopathology",
+   "url": "https://doi.org/10.1094/phyto-98-4-0387",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The study suggests that discount garden centers and retail nurseries may have played a significant role in the widespread distribution of psyllids and plants carrying HLB pathogens in Florida.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56669/ptec2182",
+   "doi": "10.56669/ptec2182",
+   "baslik": "Integrated management of citrus huanglongbing disease in southern Vietnam",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Management of citrus greening for the rehabilitation of the citrus industry in Asia",
+   "url": "https://doi.org/10.56669/ptec2182",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Many barriers of citrus HLB management remained revealing in the bigger market of infected seedlings as compared with certified free- disease seedlings, supply chains of free- diseased planting materials and its management is still poor, technology transferred in citrus enhancement was not so succe…",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "14 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56669/cqwu2043",
+   "doi": "10.56669/cqwu2043",
+   "baslik": "Status of citrus Huanglongbing disease management initiatives and practices in the Philippines",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Management of citrus greening for the rehabilitation of the citrus industry in Asia",
+   "url": "https://doi.org/10.56669/cqwu2043",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56669/ebti9222",
+   "doi": "10.56669/ebti9222",
+   "baslik": "Ecology and vectorship of the citrus psyllid in relation to the prevalence of citrus huanglongbing",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Management of citrus greening for the rehabilitation of the citrus industry in Asia",
+   "url": "https://doi.org/10.56669/ebti9222",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56669/spha7577",
+   "doi": "10.56669/spha7577",
+   "baslik": "Management of citrus huanglongbing in the State of São Paulo - Brazil",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Management of citrus greening for the rehabilitation of the citrus industry in Asia",
+   "url": "https://doi.org/10.56669/spha7577",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/pd-91-0051",
+   "doi": "10.1094/pd-91-0051",
+   "baslik": "Evaluation of DNA Amplification Methods for Improved Detection of “Candidatus Liberibacter Species” Associated with Citrus Huanglongbing",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "Plant Disease",
+   "url": "https://doi.org/10.1094/pd-91-0051",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "8 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3733/ucanr.8218",
+   "doi": "10.3733/ucanr.8218",
+   "baslik": "Citrus Bacterial Canker Disease and Huanglongbing (Citrus Greening)",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://doi.org/10.3733/ucanr.8218",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4060/cd2001fr",
+   "doi": "10.4060/cd2001fr",
+   "baslik": "Guide de bonnes pratiques de gestion des principaux ravageurs et maladies des agrumes au Maroc",
+   "yil": 2024,
+   "dil": "fr",
+   "dergi": "FAO eBooks",
+   "url": "https://doi.org/10.4060/cd2001fr",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 29,
+  "ornek": [
+   {
+    "baslik": "Türkiye Turunçgil Uçucu Yağları İhracatında Uluslararası Pazar Fırsatlarının Değerlendirilmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Manejo del suelo en plantaciones de cítricos y distribución del sistema radicular.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "El IVIA busca patrones de cítricos resistentes al HLB",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "La citricultura venezolana en tiempos del Huanglongbing. Visión actual y retos futuros.",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Grening en Los Cítricos",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Principales enfermedades de los cítricos",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Análise da toxicidade de dsGFP em ensaios de RNA interferente (RNAi) aplicados ao ácaro da leprose dos citros",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Métodos para la detección presuntiva de Huanglongbing (HLB) en cítricos",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Zitrus-Sammlung im Palmengarten",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Manejo de malezas en cítricos",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Boas práticas agrícolas e segurança do alimento.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Les agrumes (dossier)",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3389/fpls.2026.1853541",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13623935",
+   "durum": "okundu",
+   "sozcuk": 6985,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Multiple data augmentation strategies were applied during training: random horizontal and vertical flipping and color jittering in which brightness, contrast and saturation was randomly altered at a maximum intensity ratio of 0.2.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In contrast, accuracy declined substantially for lower-consensus categories, reaching 55.0% for 3–2 and falling below 50% for 3–1–1 and no-consensus (2–2–1) samples.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50%",
+      "55.0%"
+     ]
+    },
+    {
+     "cumle": "Under this condition, exact-match accuracy decreased to 0.8296, reflecting the increased difficulty of resolving overlapping or borderline visual patterns when multiple stress factors co-occur.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Group4; Suspected co-expression leaves, leaves presenting overlapping symptom signatures, including mottling characteristic of HLB coupled with vein-associated chlorosis indicative of Zn deficiency, suggesting potential simultaneous manifestation of physiological and pathological stressors.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This result suggests that the model reliably captures the visual homogeneity of symptom-free leaves.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This pattern suggests sensitivity to shared visual cues associated with disease progression and secondary nutritional stress.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Therefore, the reported performance should be interpreted within the scope of a controlled, scanner-based diagnostic workflow.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This design choice results in more flexible and interpretable predictions and better reflects biological reality, consistent with recommendations from the broader multi-label learning literature.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Importantly, confusion with the “Healthy” class remained minimal across analyses, suggesting that the model reliably discriminates between healthy and non-healthy samples even under strict evaluation criteria.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Nevertheless, the present study has some limitations that should be considered when interpreting the model performance.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "N = 2500"
+   ]
+  },
+  {
+   "doi": "10.3390/plants15172664",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13567490",
+   "durum": "okundu",
+   "sozcuk": 5017,
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "cumleler": [
+    {
+     "cumle": "Juvenile explants of ‘Valencia’ and hybrid genotypes (CsH1–CsH3) were successfully established in vitro, and shoot elongation was markedly improved by supplementing Citrus Shoot Multiplication (CiSM) medium with 1 mg L−1 GA3.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Callus induction was most efficient in Citrus Callus Induction (CiCM) medium under dark conditions, while a 48 h NAA pulse (100 µM) significantly enhanced rooting, increasing efficiencies to 37.1% in ‘Valencia’ and 52.9% in CsH1.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "37.1%",
+      "48 h",
+      "52.9%"
+     ]
+    },
+    {
+     "cumle": "Targeted mutagenesis of callose synthase 7 (CalS7) in Indonesian mandarin genotypes is being explored as a strategy to mitigate HLB [10], while evolutionary frameworks suggest that modifying conserved susceptibility pathways may confer durable resistance to Ca.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The application of a 48 h NAA pulse (100 µM) markedly improved rooting across genotypes (Figure 1C).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "48 h"
+     ]
+    },
+    {
+     "cumle": "Higher bacterial density and extended co-cultivation (T2) resulted in clear GFP fluorescence and multiple editing events, including the complete ~5.8 kb deletion.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In CiCM medium, callogenesis occurred more rapidly and at higher frequencies in complete darkness than under a photoperiod (Figure 1B). ‘Valencia’ reached 12.2% callogenesis in darkness, while CsH1 achieved 100% from leaf explants.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100%",
+      "12.2%"
+     ]
+    },
+    {
+     "cumle": "CsH2 and CsH3 also produced callus under darkness, although at lower frequencies (18–25%) and with slower tissue expansion, consistent with their reduced vigor during shoot morphogenesis.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "25%"
+     ]
+    },
+    {
+     "cumle": "DMR6 encodes a 2-oxoglutarate [Fe(II)]-dependent oxygenase that hydroxylates salicylic acid (SA), thereby reducing its cellular accumulation and suppressing NPR1-mediated immune activation [24].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The dual-gRNA design was intended to generate a large ~5.8 kb deletion spanning most of the CsDMR6 coding region, thereby simplifying molecular screening and increasing the likelihood of full gene knockout.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "To overcome the lack of internode elongation observed in CiSM1.0, the medium was supplemented with 1.0 mg L−1 GA3 (Sigma-Aldrich), a strategy previously shown to improve shoot elongation in woody perennials [34,35].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Callus formation typically began after 10–14 days in darkness, whereas explants under photoperiod required >20 days and frequently failed to initiate callus."
+   ],
+   "orneklem": [
+    "n = 17"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "University of Florida",
+    "sayi": 346
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 263
+   },
+   {
+    "ad": "Agricultural Research Service",
+    "sayi": 232
+   },
+   {
+    "ad": "Institute of Food and Agricultural Sciences",
+    "sayi": 150
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 125
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 121
+   },
+   {
+    "ad": "University of California, Riverside",
+    "sayi": 101
+   },
+   {
+    "ad": "Agricultural Research Service - Southeast Area",
+    "sayi": 95
+   },
+   {
+    "ad": "South China Agricultural University",
+    "sayi": 88
+   },
+   {
+    "ad": "U.S. Horticultural Research Laboratory",
+    "sayi": 87
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 82
+   },
+   {
+    "ad": "University of California, Davis",
+    "sayi": 72
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 919
+   },
+   {
+    "ad": "China",
+    "sayi": 568
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 241
+   },
+   {
+    "ad": "India",
+    "sayi": 228
+   },
+   {
+    "ad": "Italy",
+    "sayi": 135
+   },
+   {
+    "ad": "Spain",
+    "sayi": 131
+   },
+   {
+    "ad": "Pakistan",
+    "sayi": 117
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 102
+   },
+   {
+    "ad": "France",
+    "sayi": 99
+   },
+   {
+    "ad": "Australia",
+    "sayi": 88
+   },
+   {
+    "ad": "Mexico",
+    "sayi": 73
+   },
+   {
+    "ad": "Germany",
+    "sayi": 57
+   }
+  ],
+  "turkiye": 27
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 370.4,
+ "ram_mb_tepe": 28.8,
+ "ts": "2026-12-13T21:13:42Z",
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "huanglongbing management psyllid control field",
+   "citrus disease remote sensing detection"
+  ],
+  "ham": 114,
+  "eklenen": 74,
+  "sure_sn": 70.4
+ }
+}

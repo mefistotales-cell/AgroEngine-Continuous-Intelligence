@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "aciklama",
+    "adaylar"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "aciklama": {
+      "type": "string",
+      "minLength": 10
+    },
+    "adaylar": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kategori",
+          "homepage",
+          "region",
+          "language",
+          "bulut_hatasi",
+          "onarim_icin"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kategori": {
+            "enum": [
+              "uluslararasi_kurum",
+              "ulusal_tarim_kurumu",
+              "universite",
+              "arastirma_enstitusu",
+              "dergi",
+              "ekonomi_piyasa",
+              "iklim_toprak_su",
+              "hayvancilik_yem",
+              "tarim_teknolojisi",
+              "patent_arge",
+              "uretici_kurulusu",
+              "haber_sektorel"
+            ]
+          },
+          "homepage": {
+            "type": "string",
+            "pattern": "^https://[^\\s/@]+(/\\S*)?$"
+          },
+          "region": {
+            "enum": [
+              "ABD",
+              "Güney Amerika",
+              "Avrupa",
+              "Türkiye",
+              "Kanada",
+              "Asya",
+              "Afrika",
+              "Okyanusya",
+              "Dünya"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "bulut_hatasi": {
+            "type": "string",
+            "description": "Bulut makinesinden okumada görülen hata (13 Ara 2026)"
+          },
+          "kesif_adresleri": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          },
+          "onarim_icin": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Onarılan kayıt kaynağının adı (config/global_sources.json)"
+          },
+          "feed_url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    }
+  }
+}

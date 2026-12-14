@@ -1,0 +1,2327 @@
+{
+ "no": 57,
+ "ad": "almanya-otomasyon",
+ "baslik": "Almanya'nın tarımsal otomasyon araştırmaları",
+ "soru": "Almanya'da tarımsal otomasyon (otonom makine, yabancı ot robotu, ISOBUS, karar destek) hangi ölçülmüş sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "Germany agricultural automation autonomous machine weeding robot"
+  ],
+  [
+   "tr",
+   "Almanya tarım otomasyonu otonom makine"
+  ],
+  [
+   "de",
+   "Deutschland Agrarautomatisierung autonome Maschinen Unkrautroboter"
+  ],
+  [
+   "fr",
+   "Allemagne automatisation agricole machine autonome"
+  ],
+  [
+   "es",
+   "Alemania automatización agrícola máquina autónoma"
+  ],
+  [
+   "pt",
+   "Alemanha automação agrícola máquina autônoma"
+  ],
+  [
+   "ja",
+   "ドイツ 農業 自動化 自律機械"
+  ],
+  [
+   "zh",
+   "德国 农业 自动化 自主机械"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Germany agricultural automation autonomous machine weeding robot",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Germany agricultural automation autonomous machine weeding robot",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Germany agricultural automation autonomous machine weeding robot",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Germany agricultural automation autonomous machine weeding robot",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Almanya tarım otomasyonu otonom makine",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Almanya tarım otomasyonu otonom makine",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Almanya tarım otomasyonu otonom makine",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Deutschland Agrarautomatisierung autonome Maschinen Unkrautroboter",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Deutschland Agrarautomatisierung autonome Maschinen Unkrautroboter",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Deutschland Agrarautomatisierung autonome Maschinen Unkrautroboter",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Allemagne automatisation agricole machine autonome",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Allemagne automatisation agricole machine autonome",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Allemagne automatisation agricole machine autonome",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Alemania automatización agrícola máquina autónoma",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Alemania automatización agrícola máquina autónoma",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Alemania automatización agrícola máquina autónoma",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Alemanha automação agrícola máquina autônoma",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Alemanha automação agrícola máquina autônoma",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Alemanha automação agrícola máquina autônoma",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "ドイツ 農業 自動化 自律機械",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "ドイツ 農業 自動化 自律機械",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "ドイツ 農業 自動化 自律機械",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "德国 农业 自动化 自主机械",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "德国 农业 自动化 自主机械",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "德国 农业 自动化 自主机械",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 195,
+ "tekil_aday": 86,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1016/j.atech.2026.101873",
+   "doi": "10.1016/j.atech.2026.101873",
+   "baslik": "Design and evaluation of a multi-sensor fusion navigation system for autonomous orchard weeding robot",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://doi.org/10.1016/j.atech.2026.101873",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The experimental results verify that the proposed approach provides a practical and reliable solution for GNSS-denied orchard navigation, showing strong potential for improving the efficiency and sustainability of intelligent orchard management.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.63391/90839d",
+   "doi": "10.63391/90839d",
+   "baslik": "Orquestração autônoma: Uso de kubernetes com algoritmos de aprendizado de máquina para autoscaling inteligente",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "INTERNATIONAL INTEGRALIZ SCIENTIFIC",
+   "url": "https://doi.org/10.63391/90839d",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that intelligent models, supported by regression, neural networks and reinforcement learning, perform better than the Horizontal Pod Autoscaler by anticipating demand peaks, optimizing resource allocation and reducing operational costs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2025.1734507",
+   "doi": "10.3389/fpls.2025.1734507",
+   "baslik": "Technology-driven approaches to intelligent mechanical weed control: a systematic review for sustainable weed management.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2025.1734507",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/frobt.2025.1548143",
+   "doi": "10.3389/frobt.2025.1548143",
+   "baslik": "Unsupervised semantic label generation in agricultural fields.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in robotics and AI",
+   "url": "https://doi.org/10.3389/frobt.2025.1548143",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Finally, our method allows fine-tuning models trained in a fully supervised fashion to improve their performance in unseen field conditions up to +17.6% in mean IoU without additional manual labeling.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "17.6%"
+     ]
+    },
+    {
+     "cumle": "Experimental results suggest that our approach outperforms general-purpose labeling methods applied to crop fields by a large margin and domain-specific approaches on multiple fields and crop species.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53759/9852/jrs202301005",
+   "doi": "10.53759/9852/jrs202301005",
+   "baslik": "Present and Future Applications of Robotics and Automations in Agriculture",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of Robotics Spectrum",
+   "url": "https://doi.org/10.53759/9852/jrs202301005",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In the final section of the paper, an analysis of various challenges and suggestions is provided to underscore potential opportunities and enhancements in the advancement of an effective robotic and autonomous system for agricultural purposes.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "RU"
+    ],
+    "sure": [
+     "five years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2023.108270",
+   "doi": "10.1016/j.compag.2023.108270",
+   "baslik": "A mixed-autonomous robotic platform for intra-row and inter-row weed removal for precision agriculture",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2023.108270",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results show that the identification of the plants (both crop and weeds) is above 95%, increasing to 98% when additional information, such as the intra-row spacing, is provided.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "95%",
+      "98%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.23669309",
+   "doi": "10.5281/zenodo.23669309",
+   "baslik": "Trajectoire d'industrialisation distribuée et technologies de gravité métrique-affine pour une économie post-contrainte",
+   "yil": 2026,
+   "dil": "fr",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.23669309",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/frobt.2025.1696483",
+   "doi": "10.3389/frobt.2025.1696483",
+   "baslik": "Food's future: sustainability and agricultural robotics.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in robotics and AI",
+   "url": "https://doi.org/10.3389/frobt.2025.1696483",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Across these diverse contexts, agricultural robotics consistently demonstrate the capacity to boost productivity, reduce waste, and make more efficient use of resources.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/frobt.2024.1441312",
+   "doi": "10.3389/frobt.2024.1441312",
+   "baslik": "Leveraging imitation learning in agricultural robotics: a comprehensive survey and comparative analysis.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Frontiers in robotics and AI",
+   "url": "https://doi.org/10.3389/frobt.2024.1441312",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-024-66198-4",
+   "doi": "10.1038/s41598-024-66198-4",
+   "baslik": "Positive public attitudes towards agricultural robots.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-024-66198-4",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A framing experiment suggests that the type of information provided influences attitudes.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11119-023-10015-x",
+   "doi": "10.1007/s11119-023-10015-x",
+   "baslik": "How much can farmers pay for weeding robots? A Monte Carlo simulation study.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Precision agriculture",
+   "url": "https://doi.org/10.1007/s11119-023-10015-x",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results show that the MAVs of mechanical weeding robots for organic farming are substantially higher than that of spot spraying robots for conventional farming.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11119-023-10037-5",
+   "doi": "10.1007/s11119-023-10037-5",
+   "baslik": "European stakeholders' perspectives on implementation potential of precision weed control: the case of autonomous vehicles with laser treatment.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Precision agriculture",
+   "url": "https://doi.org/10.1007/s11119-023-10037-5",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "To promote the adoption of ALWS, this study recommends the following: (1) Concrete performance results, both technical and economic, should be communicated to farmers. (2) Farmers' knowledge of precision agriculture should be improved. (3) Advantage should be taken of policies that are favourable t…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This article also extensively discusses regulatory barriers, the risks posed to the safety of both humans and the machines involved, technological challenges and requirements, and policy recommendations related to ALWS adoption.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Labour reduction, precision treatment and environmental sustainability were found to be the most important advantages of ALWS.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s43154-022-00086-5",
+   "doi": "10.1007/s43154-022-00086-5",
+   "baslik": "Review of Current Robotic Approaches for Precision Weed Management.",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Current robotics reports",
+   "url": "https://doi.org/10.1007/s43154-022-00086-5",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1051/978-2-7598-1775-7.c006",
+   "doi": "10.1051/978-2-7598-1775-7.c006",
+   "baslik": "Chapitre 2 : Les grands enjeux : les secteurs industriels",
+   "yil": 2020,
+   "dil": "fr",
+   "dergi": "EDP Sciences eBooks",
+   "url": "https://doi.org/10.1051/978-2-7598-1775-7.c006",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Un foisonnement de solutions techniques pour réduire l'empreinte CO 2 des véhicules, intégrant leur fabrication, entraîne l'industrie automobile dans de multiples voies dont la convergence est incertaine.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Au-delà de la mondialisation qui conduira toujours plus à concevoir et fabriquer auprès de ses marchés, les objectifs techniques à l'horizon 2020 concernent :-le développement de systèmes de motorisation propre, avec l'étude d'un scénario « limité » (continuité des solutions actuelles) et d'un scén…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "80 ans"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32796/cice.2018.95.6640",
+   "doi": "10.32796/cice.2018.95.6640",
+   "baslik": "El capital humano en los procesos de automatización: una primera aproximación al caso español",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Cuadernos Económicos de ICE",
+   "url": "https://doi.org/10.32796/cice.2018.95.6640",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17148/ijarcce.2026.155170",
+   "doi": "10.17148/ijarcce.2026.155170",
+   "baslik": "AUTONOMOUS AGRICULTURAL ROBOT FOR SEEDING, SPRAYING, AND WEEDING",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "IJARCCE",
+   "url": "https://doi.org/10.17148/ijarcce.2026.155170",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56726/irjmets100105",
+   "doi": "10.56726/irjmets100105",
+   "baslik": "GESTURE CONTROLLED WIRELESS AGRICULTURAL WEEDING ROBOT",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Research Journal of Modernization in Engineering Technology &amp; Science",
+   "url": "https://doi.org/10.56726/irjmets100105",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37609/akya.4110.c6372",
+   "doi": "10.37609/akya.4110.c6372",
+   "baslik": "Makine Öğrenmesi Destekli Mikroalgal Biyoproseslerin Optimizasyonu ve Döngüsel Biyoekonomide Kullanımı",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Tarım Makineleri ve Teknolojileri Mühendisliği I",
+   "url": "https://doi.org/10.37609/akya.4110.c6372",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/machines13030219",
+   "doi": "10.3390/machines13030219",
+   "baslik": "Autonomous Agricultural Robot Using YOLOv8 and ByteTrack for Weed Detection and Destruction",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Machines",
+   "url": "https://doi.org/10.3390/machines13030219",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53518/mjavl.1599535",
+   "doi": "10.53518/mjavl.1599535",
+   "baslik": "Bitkisel Tarımda Kullanılan Ürün İzleme Teknolojilerinin İncelenmesi",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Manas Journal of Agriculture Veterinary and Life Sciences",
+   "url": "https://doi.org/10.53518/mjavl.1599535",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.70269/10.70269/7783554911",
+   "doi": "10.70269/10.70269/7783554911",
+   "baslik": "Uzaktan Algılama, Cbs ve Yapay Zekâ Destekli Dijital Tarım: Büyük Veri Ve Otonom Sistemlerle Tarımsal Dönüşüm",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "TARIMSAL UYGULAMALARDA UZAKTAN ALGILAMA VE COĞRAFİ BİLGİ SİSTEMLERİNİN ROLÜ",
+   "url": "https://doi.org/10.70269/10.70269/7783554911",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriengineering6030187",
+   "doi": "10.3390/agriengineering6030187",
+   "baslik": "Recent Advances in Agricultural Robots for Automated Weeding",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "AgriEngineering",
+   "url": "https://doi.org/10.3390/agriengineering6030187",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Finally, the paper examines the areas where the current technological solutions are still lacking, and recommendations on future directions are made.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fagro.2024.1388452",
+   "doi": "10.3389/fagro.2024.1388452",
+   "baslik": "Autonomous diode laser weeding mobile robot in cotton field using deep learning, visual servoing and finite state machine",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Frontiers in Agronomy",
+   "url": "https://doi.org/10.3389/fagro.2024.1388452",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s24206743",
+   "doi": "10.3390/s24206743",
+   "baslik": "Sensing and Perception in Robotic Weeding: Innovations and Limitations for Digital Agriculture.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s24206743",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.23919/iccas59377.2023.10317015",
+   "doi": "10.23919/iccas59377.2023.10317015",
+   "baslik": "Development of Mobile Robot with Autonomous Mobile Robot Weeding and Weed Recognition by Using Computer Vision",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "2023 23rd International Conference on Control, Automation and Systems (ICCAS)",
+   "url": "https://doi.org/10.23919/iccas59377.2023.10317015",
+   "acik_erisim": false,
+   "lisans": "https://doi.org/10.15223/policy-029",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.59287/ijanser.914",
+   "doi": "10.59287/ijanser.914",
+   "baslik": "Tarım 4.0 Akıllı Teknoloji Asistanı İle Veri Analitiği Modellemeli Otonom Bir Sulama Sistemi Geliştirilmesi",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "International Journal of Advanced Natural Sciences and Engineering Researches",
+   "url": "https://doi.org/10.59287/ijanser.914",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2023.1171737",
+   "doi": "10.3389/fpls.2023.1171737",
+   "baslik": "Design and operation of a Peucedani Radix weeding device based on YOLOV5 and a parallel manipulator.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2023.1171737",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2478/ata-2021-0008",
+   "doi": "10.2478/ata-2021-0008",
+   "baslik": "Artificial Intelligence-Driven Autonomous Robot for Precision Agriculture",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Acta Technologica Agriculturae",
+   "url": "https://doi.org/10.2478/ata-2021-0008",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The presented prototype is in its early development and evaluation stages and the paper concludes with discussions on the possible further improvements of the platform.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/icaeca52838.2021.9675563",
+   "doi": "10.1109/icaeca52838.2021.9675563",
+   "baslik": "Autonomous Weeding Robot for Organic Farming Fields",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "2021 International Conference on Advancements in Electrical, Electronics, Communication, Computing and Automation (ICAECA)",
+   "url": "https://doi.org/10.1109/icaeca52838.2021.9675563",
+   "acik_erisim": false,
+   "lisans": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/rob.21938",
+   "doi": "10.1002/rob.21938",
+   "baslik": "Robotic weed control using automated weed and crop classification",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Field Robotics",
+   "url": "https://doi.org/10.1002/rob.21938",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Autonomous robotic weeding systems in precision farming have demonstrated their full potential to alleviate the current dependency on agrochemicals such as herbicides and pesticides, thus reducing environmental pollution and improving sustainability.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "FR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26745/ahbvuibfd.706304",
+   "doi": "10.26745/ahbvuibfd.706304",
+   "baslik": "Otonom Kara ve Hava Araçları ile Akıllı Tarım: Hasat Optimizasyonu Üzerine Bir Uygulama",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Ankara Hacı Bayram Veli Üniversitesi İktisadi ve İdari Bilimler Fakültesi  Dergisi",
+   "url": "https://doi.org/10.26745/ahbvuibfd.706304",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/aps3.11373",
+   "doi": "10.1002/aps3.11373",
+   "baslik": "Instance segmentation for the fine detection of crop and weed plants by precision agricultural robots",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Applications in Plant Sciences",
+   "url": "https://doi.org/10.1002/aps3.11373",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CR",
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture9010018",
+   "doi": "10.3390/agriculture9010018",
+   "baslik": "Development of an Autonomous Electric Robot Implement for Intra-Row Weeding in Vineyards",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "http://dx.doi.org/10.3390/agriculture9010018",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The hydraulic motor of the conventional tool was replaced by an electric motor and some mechanical parts were refabricated to reduce the overall weight.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "EG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11119-019-09697-z",
+   "doi": "10.1007/s11119-019-09697-z",
+   "baslik": "Integrating machine vision-based row guidance with GPS and compass-based routing to achieve autonomous navigation for a rice field weeding robot",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Precision Agriculture",
+   "url": "https://doi.org/10.1007/s11119-019-09697-z",
+   "acik_erisim": false,
+   "lisans": "http://www.springer.com/tdm",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.compag.2018.08.043",
+   "doi": "10.1016/j.compag.2018.08.043",
+   "baslik": "Robotic in-row weed control in vegetables",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Computers and Electronics in Agriculture",
+   "url": "https://doi.org/10.1016/j.compag.2018.08.043",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmemovic.2011.12.394",
+   "doi": "10.1299/jsmemovic.2011.12.394",
+   "baslik": "D201 Application of Image Processing Technology for Unloading Automation of Robot Combine Harvester",
+   "yil": 2011,
+   "dil": "ja",
+   "dergi": "The Proceedings of the Symposium on the Motion and Vibration Control",
+   "url": "https://doi.org/10.1299/jsmemovic.2011.12.394",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/icmtma.2010.251",
+   "doi": "10.1109/icmtma.2010.251",
+   "baslik": "Autonomous Agricultural Robot and its Row Guidance",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "2010 International Conference on Measuring Technology and Mechatronics Automation",
+   "url": "https://doi.org/10.1109/icmtma.2010.251",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3724/sp.j.1218.2010.00204",
+   "doi": "10.3724/sp.j.1218.2010.00204",
+   "baslik": "Fuzzy Control Based Autonomous Navigation for a Weeding Robot",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "ROBOT",
+   "url": "https://doi.org/10.3724/sp.j.1218.2010.00204",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31202/ecjse.867733",
+   "doi": "10.31202/ecjse.867733",
+   "baslik": "Elektrikli ve Otonom Araçlarda Makine Öğrenmesi Kullanarak Trafik Levhaları Tanıma ve Simülasyon Uygulaması",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "El-Cezeri Fen ve Mühendislik Dergisi",
+   "url": "https://doi.org/10.31202/ecjse.867733",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.70269/10.70269/9759226211",
+   "doi": "10.70269/10.70269/9759226211",
+   "baslik": "OTONOM GEMİ MAKİNE DAİRELERİNDE AÇIKLANABİLİR YAPAY ZEKA (XAI): TRIZ VE TOPSIS TABANLI BİR SAVUNMA SANAYİİ ENTEGRASYON MODELİ",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Advances in Maritime AI: Applications of Generative and Explainable AI in Systems and Training",
+   "url": "https://doi.org/10.70269/10.70269/9759226211",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.35343/kosbed.1595912",
+   "doi": "10.35343/kosbed.1595912",
+   "baslik": "Toplum 5.0’ın Sosyo-Ekonomik Gelişmedeki Rolü’nün SWOT Analizi İle Değerlendirilmesi",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Kocaeli Üniversitesi Sosyal Bilimler Dergisi",
+   "url": "https://doi.org/10.35343/kosbed.1595912",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Toplum 5.0’ın sosyo-ekonomik gelişmedeki rolü SWOT analizi ile değerlendirildiğinde; işletmelerin daha verimli ve stratejik kararlar alabilmesi, rutin işlerin otomasyonu sayesinde zaman tasarrufu sağlanması, sürdürülebilir uygulamalara ve yenilikçi çözümlere katkıda bulunması ve inovasyon odaklı ür…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Yeni pazarlar keşfetmek, müşteri ilişkilerini geliştirmek, akıllı ve sürdürülebilir şehirler oluşturmak, eğitim ve sağlık sektörlerini iyileştirmek, yeniliği teşvik etmek, üretkenliği artırmak ve makineler ile insanlar arasında güvenli iş birlikleri oluşturmak Toplum 5.0’ın sunduğu fırsatlar arasın…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub678.c2832",
+   "doi": "10.58830/ozgur.pub678.c2832",
+   "baslik": "Yapay Zeka, Büyük Veri ve Yönetimde Yeni Paradigmalar",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub678.c2832",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15637/jlecon.9.2.03",
+   "doi": "10.15637/jlecon.9.2.03",
+   "baslik": "Endüstri 4.0 teknolojilerinin iş gücü ve işin geleceğine etkileri",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Journal of Life Economics",
+   "url": "https://doi.org/10.15637/jlecon.9.2.03",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Endüstri 4.0 ile birlikte üç boyutlu yazıcılar, nesnelerin interneti, akıllı fabrikalar, siber fiziksel sistemler, büyük veri, otonom robotlar, simülasyon, bulut bilişim sistemleri, artırılmış gerçeklik, yapay zeka gibi birçok yenilikçi teknolojik gelişme hayatımıza girmiştir.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Tüm bu gelişmelere bağlı olarak, Endüstri 4.0 ile yaşanan bu dijital dönüşümün karşında sosyal ve ekonomik alanlarda ilerlemek için uygulanması gereken politika önerileri ortaya konmaya çalışılmıştır.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37423/200701794",
+   "doi": "10.37423/200701794",
+   "baslik": "AUTOMAÇÃO E MONITORAMENTO DE UMA CHOCADEIRA",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "Engenharia: a máquina que constrói o futuro",
+   "url": "https://doi.org/10.37423/200701794",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "inside the incubator, as well as a protection system was installed that at birth a",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Improvement proved to be efficient, as there was an improvement in the percentage of hatched eggs.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:endüstri 4 0 ve muhasebe si stemi ne etki si üzeri ne kuramsal bi r i nceleme",
+   "doi": null,
+   "baslik": "ENDÜSTRİ 4.0 VE MUHASEBE SİSTEMİNE ETKİSİ ÜZERİNE KURAMSAL BİR İNCELEME",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Enderun",
+   "url": "https://dergipark.org.tr/tr/pub/enderun/issue/44778/548304",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.33206/mjss.550713",
+   "doi": "10.33206/mjss.550713",
+   "baslik": "Endüstri 4.0 ve Muhasebenin Dijital Dönüşümü",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "MANAS Sosyal Araştırmalar Dergisi",
+   "url": "https://doi.org/10.33206/mjss.550713",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3166/gfp.2017.00145",
+   "doi": "10.3166/gfp.2017.00145",
+   "baslik": "Une taxe sur les robots est-elle un concept d’avenir ?",
+   "yil": 2018,
+   "dil": "fr",
+   "dergi": "Gestion & Finances Publiques",
+   "url": "https://doi.org/10.3166/gfp.2017.00145",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Well-known figures, including Bill Gates, Benoit Hamon as well as Mady Delvaux, a Luxembourg European MP, have suggested taxing robots to pay for part of the costs of social welfare, particularly the universal income.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 39,
+  "ornek": [
+   {
+    "baslik": "Robots agrícolas inteligentes: visión artificial y optimización de recursos en el marco de la Agenda 2030",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Humanoide Roboter und autonome Fabriken",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Pratiques démocratiques ­­d’organisation autonome de jeunes réfugié·es en Allemagne : relation à la sphère publique hégémonique et à ­­l’Ét…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "AI for science: Progress, challenges, and perspectives.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Germany Agriculture Robots Market: Advancing Precision Farming Through Automation",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "El uso de las armas autónomas: ¿una zona de impunidad penal?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Machine Learning et véhicule autonome",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "„Autonome“ Maschinen – Buridans neuer Esel?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Industria 4.0: Impacto de la Digitalización y la Automatización en la Transformación Social e Industrial",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Impactos Proyectados de la Inteligencia Artificial y la Automatización en el Mercado Laboral Ecuatoriano",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Les conséquences de la robotique industrielle sur la santé et la sécurité des travailleurs et des milieux de travail",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Blockchain-Empowered H-CPS Architecture for Smart Agriculture.",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3389/fpls.2025.1734507",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC12756371",
+   "durum": "okundu",
+   "sozcuk": 9003,
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "This, combined with a 23.4% loss in Canada, culminates in a potential annual economic deficit of approximately $2.19 billion.",
+     "sinif": "arka plan",
+     "birimler": [
+      "23.4%"
+     ]
+    },
+    {
+     "cumle": "A 4-year study on newly planted pecans demonstrated the benefits of this integrated approach, achieving the highest tree diameter increase of 384% with comprehensive herbicide-based weed control, compared to 224% for mowing and 229% for untreated plots.",
+     "sinif": "bulgu",
+     "birimler": [
+      "224%",
+      "229%",
+      "384%"
+     ]
+    },
+    {
+     "cumle": "Field experiments in soybean and sugar beet showed inter row hoeing increased weed control efficacy by 89% in soybean and 87% in sugar beet compared to the conventional methods.",
+     "sinif": "bulgu",
+     "birimler": [
+      "87%",
+      "89%"
+     ]
+    },
+    {
+     "cumle": "The system achieved a weed-plant separation accuracy of 94%, with the ExG-ExR method further enhancing separation accuracy to 98%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "94%",
+      "98%"
+     ]
+    },
+    {
+     "cumle": "Their system achieved a lateral deviation of 4.8 cm from the desired path, showcasing the potential of GPS-augmented solutions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "To address these limitations, deep learning models should be trained on larger and more diverse datasets enhanced through augmentation techniques, such as brightness adjustments, noise addition, and rotation, to simulate real-world variations.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "A compact, efficient, and lightweight detection model should be chosen for the task of weed identification and localization.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The components—such as sensors and computing devices—that make up the robotic mechanical weeding system should be selected and integrated to balance high performance with economic feasibility.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "To improve the navigation accuracy of the robotic platform, sensor fusion should be utilized.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Robotic systems that meet these criteria and follow the guidelines should be prioritized for commercialization and large-scale implementation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3389/frobt.2025.1548143",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC11893429",
+   "durum": "okundu",
+   "sozcuk": 7959,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Finally, our method allows fine-tuning models trained in a fully supervised fashion to improve their performance in unseen field conditions up to +17.6% in mean IoU without additional manual labeling.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "17.6%"
+     ]
+    },
+    {
+     "cumle": "We use the map St−1 to estimate potential weeds and crops in image It to enforce spatial consistency and reduce labeling errors.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "We use a square kernel of size 3 for the erosion to remove noise from It,vm and reduce the mislabeling of weeds touching the crops in the crop row.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "We set T=25 in Equation 1 to linearly increase λepoch over the first 25 epochs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "9% mIoU over the second-best baseline, U2Seg, importantly showing highest improvements in both vegetation classes.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "9%"
+     ]
+    },
+    {
+     "cumle": "10× larger than Sugar Beets introducing data imbalance while automatically generated Sugar Beets labels are of lower quality than labels generated on PhenoBench.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Experimental results suggest that our approach outperforms general-purpose labeling methods applied to crop fields by a large margin and domain-specific approaches on multiple fields and crop species.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Then, we check which lines in Rt−1 intersect It and should be propagated into its semantic prediction.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The difference between IoU and boundary IoU per class suggests that we underestimate the size of weeds, i.e., high IoU but low boundary IoU for weeds, and overestimate crop size, i.e., low IoU but high boundary IoU for crops.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The weed IoU suggests that U2Seg overestimates weeds, thus obtaining a boost as the total number of pixels in the IoU computation is low.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "University of Bonn",
+    "sayi": 60
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 49
+   },
+   {
+    "ad": "Jiangsu University",
+    "sayi": 42
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 40
+   },
+   {
+    "ad": "Universidad Politécnica de Madrid",
+    "sayi": 38
+   },
+   {
+    "ad": "University of Hohenheim",
+    "sayi": 36
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 36
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 36
+   },
+   {
+    "ad": "China Agricultural University",
+    "sayi": 32
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 31
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 31
+   },
+   {
+    "ad": "Fraunhofer-Gesellschaft",
+    "sayi": 29
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 265
+   },
+   {
+    "ad": "Germany",
+    "sayi": 255
+   },
+   {
+    "ad": "United States",
+    "sayi": 248
+   },
+   {
+    "ad": "India",
+    "sayi": 176
+   },
+   {
+    "ad": "Italy",
+    "sayi": 149
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 122
+   },
+   {
+    "ad": "Spain",
+    "sayi": 116
+   },
+   {
+    "ad": "France",
+    "sayi": 100
+   },
+   {
+    "ad": "Greece",
+    "sayi": 75
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 74
+   },
+   {
+    "ad": "Australia",
+    "sayi": 69
+   },
+   {
+    "ad": "South Korea",
+    "sayi": 69
+   }
+  ],
+  "turkiye": 43
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 114.7,
+ "ram_mb_tepe": 277.7,
+ "ts": "2026-12-14T06:22:03Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 40,
+  "bugunku_kurallarla_bulgu": 1,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.1016/j.compag.2025.110365",
+    "baslik": "Precision robotic spot-spraying: Reducing herbicide use and enhancing environmental outcomes in sugarcane",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": [
+     "Water quality measurements of irrigation-induced runoff, three to six days after spraying, showed reductions in the mean concentration and mean load of herbicides of 39% and 54%, respectively, compared to broadcast spraying."
+    ]
+   },
+   {
+    "doi": "10.48550/arxiv.2610.24893",
+    "baslik": "Multi-Speed Field Evaluation of a Semi-Autonomous Precision Sprayer for Weed Control in Vegetable Crops",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/agriculture16070810",
+    "baslik": "Vision-Based Robotic System for Selective Weed Detection and Control in Precision Agriculture",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3389/frai.2026.1769703",
+    "baslik": "Research on base detection method for an intra-row weeding robot in goji berry plantations.",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/agriengineering8040133",
+    "baslik": "Field Validation of a Laser-Based Robotic System for Autonomous Weed Control in Organic Farming",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.5194/egusphere-egu26-18561",
+    "baslik": "Effects of mechanical weeding with lightweight autonomous field robots on soil biological indicators",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/make8020051",
+    "baslik": "Innovations in Robots for Weed and Pest Control: A Systematic Review of Cutting-Edge Research",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1016/j.atech.2024.100678",
+    "baslik": "Development of software interface for AI-driven weed control in robotic vehicles, with time-based evaluation in indoor and field settings",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.68099/asnj.2024.79",
+    "baslik": "Development of an Autonomous Weed-Weeding Robot Utilizing Edge-AI and Multispectral Computer Vision for Row-Crop Farming",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1002/rob.21727",
+    "baslik": "Robot for weed species plant‐specific management",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

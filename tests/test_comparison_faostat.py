@@ -37,7 +37,7 @@ def test_run_reports_unavailable_instead_of_silent_empty(tmp_path):
         raise OSError("network down")
     report = run(tmp_path, [2023], opener=broken)
     assert report["status"] == "unavailable" and report["method"] is None
-    assert [a["method"] for a in report["attempts"]] == ["api", "bulk"]
+    assert [a["method"] for a in report["attempts"]] == ["api", "release", "bulk"]
     assert all("network down" in a["error"] for a in report["attempts"])
     assert json.loads((tmp_path / "faostat-observations.json").read_text())["observations"] == []
 
@@ -80,10 +80,13 @@ def test_bulk_fallback_reads_zip_csv(tmp_path):
     def opener(req, timeout=0):
         if "fenixservices" in req.full_url:
             raise OSError("HTTP Error 521")
+        if req.full_url == faostat.RELEASE_BULK:
+            raise OSError("HTTP Error 404")  # Release eki yoksa FAO toplu sunucusu son çare
         return Resp(data)
 
     report = faostat.run(tmp_path, [2023], opener=opener)
     assert report["status"] == "ok" and report["method"] == "bulk"
+    assert [a["method"] for a in report["attempts"]] == ["api", "release", "bulk"]
     assert [(o["region"], o["value"]) for o in report["observations"]] == [("Türkiye", "4500"), ("İspanya", "3500")]
 
 
@@ -157,3 +160,32 @@ def test_turkey_production_separate_from_yield():
     assert {(p["subject"], p["value"], p["unit"]) for p in prod} == {("wheat", "22000000", "t"), ("hazelnut", "650000", "t")}
     assert all(p["metric"] == "crop_production" and p["region"] == "Türkiye" for p in prod)
     assert [o["metric"] for o in parse(rows, [2023])] == ["crop_yield"]  # verim gözlemleri değişmedi
+
+
+def test_release_copy_is_read_before_fao_bulk(tmp_path):
+    """K-014: API düşünce aynı ham ZIP önce Release ekinden okunur; FAO toplu sunucusuna gidilmez."""
+    import zipfile
+    from app.comparison import faostat
+    rows = ("Area Code,Area,Item Code,Item,Element Code,Element,Year Code,Year,Unit,Value,Flag\n"
+            "223,Türkiye,15,Wheat,5412,Yield,2023,2023,kg/ha,3000,A\n")
+    zpath = tmp_path / "r.zip"
+    with zipfile.ZipFile(zpath, "w") as z:
+        z.writestr("Production_Crops_Livestock_E_All_Data_(Normalized).csv", rows)
+    data, asked = zpath.read_bytes(), []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+
+    def opener(req, timeout=0):
+        asked.append(req.full_url)
+        if "fenixservices" in req.full_url:
+            raise OSError("HTTP Error 521")
+        return Resp(data)
+
+    report = faostat.run(tmp_path, [2023], opener=opener)
+    assert report["status"] == "ok" and report["method"] == "release"
+    assert faostat.RELEASE_BULK in asked and faostat.BULK not in asked
+    assert faostat.RELEASE_BULK.startswith("https://github.com/") and faostat.RELEASE_BULK.endswith("Production_Crops_Livestock_E_All_Data_.Normalized.zip")

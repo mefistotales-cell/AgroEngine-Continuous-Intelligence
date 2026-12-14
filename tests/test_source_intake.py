@@ -45,7 +45,7 @@ def test_saved_feed_skips_discovery(monkeypatch):
     calls=[]
     url="https://example.org/feed"
     raw=b'<rss><channel><item><title>Farm</title><link>https://example.org/a</link><pubDate>Sun, 06 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>'
-    def fetch(u,hosts):
+    def fetch(u,hosts,truncate=False):
         calls.append(u)
         return raw,u
     monkeypatch.setattr(s,"fetch",fetch)
@@ -67,6 +67,30 @@ def test_agri_only_filter_keeps_only_agricultural_headlines():
     assert len(unfiltered)==3
 
 
+def test_feed_body_gzip_bom_and_error_names_body_kind():
+    """K-001: gzip gönderen sunucu ve baştaki BOM/boşluk ayrıştırılır; ayrıştırılamayan gövdenin türü hataya yazılır."""
+    import gzip
+    import pytest
+    from app.source_intake import feed_root, body_kind
+    rss=b'<rss><channel><item><title>A</title></item></channel></rss>'
+    assert feed_root(gzip.compress(rss)).tag=="rss"
+    assert feed_root(b"\xef\xbb\xbf\n  "+rss).tag=="rss"
+    html=b"<!DOCTYPE html><html><head><title>x</title></head><body><p>a<br></body></html>"
+    with pytest.raises(Exception, match="akış yerine HTML sayfası"):
+        feed_root(html)
+    assert body_kind(b"") == "boş gövde" and body_kind(b'{"a":1}') == "akış yerine JSON"
+    bomb=gzip.compress(b"<rss>"+b" "*30_000_000+b"</rss>")
+    with pytest.raises(ValueError, match="Response too large"):
+        feed_root(bomb)
+
+
+def test_failure_kinds_for_parse_html_and_size():
+    from app.run_ledger import failure_kind
+    assert failure_kind({"status": "failed", "error": "mismatched tag: line 93, column 2"}) == "ayristirma"
+    assert failure_kind({"status": "failed", "error": "akış yerine HTML sayfası: mismatched tag: line 93"}) == "akis_html"
+    assert failure_kind({"status": "failed", "error": "Response too large"}) == "yanit_cok_buyuk"
+
+
 def test_robots_alias_host_is_approved_for_tuik(monkeypatch):
     """K-001: robots_gate data.tuik.gov.tr için veriportali.tuik.gov.tr/robots.txt ister; eş ad onaylı sayılmazsa
     istek gönderilmeden 'Unapproved publisher URL' ile reddediliyordu (50 çalışmanın 50'sinde)."""
@@ -74,13 +98,57 @@ def test_robots_alias_host_is_approved_for_tuik(monkeypatch):
     from app import source_intake as s
     robots_gate.clear()
     calls=[]
-    def fetch(u,hosts):
+    def fetch(u,hosts,**kw):
         calls.append(u)
         assert s.allowed(u,hosts)  # gerçek fetch'in ilk denetimi
-        if u.endswith("/robots.txt"):return b"User-agent: *\nDisallow: /gizli/\n",u
         return b"<html><head></head><body></body></html>",u
+    def fetch_robots(u):
+        calls.append(u)
+        return b"User-agent: *\nDisallow: /gizli/\n",u
     monkeypatch.setattr(s,"fetch",fetch)
+    monkeypatch.setattr(s,"fetch_robots",fetch_robots)
     r=s.read_source({"name":"TÜİK","homepage":"https://data.tuik.gov.tr/","topics":["production"],"language":"tr","region":"Türkiye"},"2026-12-11")
     assert calls[0]=="https://veriportali.tuik.gov.tr/robots.txt"
     assert r["status"]!="robots_unavailable_or_disallowed" and "Unapproved" not in str(r.get("error",""))
     robots_gate.clear()
+
+
+def test_turkce_tarih_tcmb_atom():
+    from app.source_intake import date_info, turkce_tarih
+    assert date_info("11 Ara 2026 10:00:00") == ("2026-12-11", "orta")      # saat dilimi yok: güven orta
+    assert date_info("3 Şub 2026") == ("2026-02-03", "orta")
+    assert date_info("5 AĞUSTOS 2026") == ("2026-08-05", "orta") and date_info("1 EKİM 2026")[0] == "2026-10-01"
+    assert date_info("Thu, 11 Dec 2026 10:00:00 +0300") == ("2026-12-11", "yüksek")  # RFC 822 yolu değişmedi
+    assert turkce_tarih("31 Şub 2026") is None and turkce_tarih("11 Kış 2026") is None
+
+
+def test_tcmb_atom_akisi_http_baglantisi_kendi_alaninda_yukseltilir():
+    raw = """<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title type="text"><![CDATA[Piyasa Katılımcıları Anketi (Aralık 2026)]]></title>
+<link rel="alternate" type="text/html" href="http://www.tcmb.gov.tr/wps/wcm/connect/tr/anket"></link>
+<published>11 Ara 2026 10:00:00</published></entry>
+<entry><title>Başka alan adındaki tarım haberi</title><link href="http://baska.example.org/haber"/>
+<published>11 Ara 2026 10:00:00</published></entry></feed>""".encode()
+    src = {"name": "TCMB", "region": "Türkiye", "language": "tr", "homepage": "https://tcmb.gov.tr/", "topics": ["finance", "economics"]}
+    items = parse_feed(raw, src, "2026-12-13")
+    assert [(i["url"], i["published"]) for i in items] == [("https://www.tcmb.gov.tr/wps/wcm/connect/tr/anket", "2026-12-11")]
+
+
+def test_agri_only_kisi_adi_ciftci_tarim_sayilmaz():
+    from app.category_map import is_agricultural
+    assert not is_agricultural("İçişleri Bakanı Çiftçi: Yeni göreve iadeler")
+    assert not is_agricultural("Bakan Çiftçi'den açıklama")
+    assert is_agricultural("Bakan Yumaklı: çiftçiye destek") and is_agricultural("Bakan Çiftçi çiftçilere müjde verdi")
+    assert is_agricultural("Çiftçi Kayıt Sistemi başvuruları")
+
+
+def test_tarim_suzgeci_kuresel_terimler():
+    """agri_only: İngilizce/Avrupa dillerinde tarıma özgü terimler; çok anlamlı sözcükler (plant, seed, Ağrı) tarım sayılmaz."""
+    from app.category_map import is_agricultural
+    for t in ("FAO Food Price Index declines in November, led by maize and sugar prices",
+              "Projected Cattle Finishing Breakeven Prices for 2027", "Irrigation scheduling in orchards",
+              "Elevage : la base nationale des opérateurs", "La cosecha de soja", "Rice export ban lifted"):
+        assert is_agricultural(t), t
+    for t in ("IMF raises global growth forecast", "Ağrı'da trafik kazası", "Power plant outage in Texas",
+              "Startup closes seed funding round", "Rice University study on batteries", "Price of gold rises"):
+        assert not is_agricultural(t), t

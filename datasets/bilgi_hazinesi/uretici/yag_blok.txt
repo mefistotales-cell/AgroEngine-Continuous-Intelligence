@@ -1,0 +1,108 @@
+# ===== BİTKİSEL YAĞLAR SPB 2020-2024 (editör yüklemesi 2026-12-12) =====
+YGV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "yag_veri.json"), encoding="utf-8"))
+M["yagspb"] = dict(doi=None, url="doğrulanmadı (editör yüklemesi; TOB Bitkisel Yağlar Sektör Politika Belgesi 2020-2024)", baslik="Bitkisel Yağlar Sektör Politika Belgesi 2020-2024",
+    yazar="T.C. Tarım ve Orman Bakanlığı, TAGEM", yil=2020, web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı="Belirtilmemiş (kamu yayını; lisans ibaresi aranmadı)",
+    Doğrulama_durumu="PDF metninden okundu; belgenin yazı tipi kodlaması bozuk, etiketler karakter kaydırmasıyla çözüldü (sayılar bozulmamış); ülke toplamları ve ürün toplamları denetlendi; yayın adresi doğrulanmadı"))
+add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=2020, Başlık=M["yagspb"]["baslik"], Yazar=M["yagspb"]["yazar"], Yayın_yılı=2020, Dil="Türkçe", Tam_metin_URL=M["yagspb"]["url"], Lisans=M["yagspb"]["web"]["Kaynak_lisansı"],
+    Geri_çekilme_durumu="Uygulanmaz (kamu politika belgesi)", Güvenilirlik="Resmî kamu yayını (TOB TAGEM)",
+    Not="Girilenler: T52-T54, T76-T92, T94, T95, T98, T100-T107, T121, T123. Dünya tabloları (T2-T51, T109-T114), projeksiyonlar (T124-T130), il tabloları (T55-T75; TÜİK il verisi hazinede ayrıca var), "
+        "yıl başlığı metinde okunamayan tablolar (T96, T97, T115, T116, T119, T120) ve değerleri metne çıkmamış maliyet tablosu (T93; yalnız verim ve kira satırı okunuyor) girilmedi.", **mk("yagspb", "Künye"))
+def _gy(t): return "Resmî kamu yayını (TOB SPB; birincil " + {"T52": "TÜİK 2020", "T76": "TÜİK 2020", "T94": "TÜİK 2020", "T95": "Ticaret Bakanlığı, Trakyabirlik, Karadenizbirlik", "T98": "Trakyabirlik",
+    "T121": "Trademap 2020", "T123": "TÜİK; hesaplama TAGEM", "T100": "TOB 2020", "T107": "TTSM Eylül 2020"}.get(t, "Trademap 2020") + ")"
+_UR = {"Yağlık Ayçiçeği": "Ayçiçeği (yağlık)", "Çiğit": "Pamuk çiğidi", "Kanola": "Kanola (kolza)", "Yerfıstığı": "Yer fıstığı", "Soya": "Soya", "Aspir": "Aspir", "Susam": "Susam", "Diğer": "Diğer yağlı tohumlar", "Toplam": "Yağlı tohumlar toplamı"}
+_K52 = ["Yağlık Ayçiçeği", "Çiğit", "Kanola", "Yerfıstığı", "Soya", "Aspir", "Susam", "Diğer", "Toplam"]
+_K53 = ["Yağlık Ayçiçeği", "Çiğit", "Kanola", "Yerfıstığı", "Soya", "Susam", "Aspir", "Diğer", "Toplam"]
+_K54 = ["Yağlık Ayçiçeği", "Çiğit", "Kanola", "Yerfıstığı", "Soya", "Aspir", "Susam"]
+_UV = {}
+for t, kol, alan in (("T52", _K52, "Üretim"), ("T53", _K53, "Alan"), ("T54", _K54, "Verim")):
+    for y_, vs, _ in YGV[t]:
+        for k_, v in zip(kol, vs): _UV.setdefault((int(y_), k_), {})[alan] = v
+for (y_, k_), d in sorted(_UV.items()):
+    if all(v is None for v in d.values()): continue
+    add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"{_UR[k_]} [TOB Bitkisel Yağlar SPB]", Alan=d.get("Alan"), Alan_birimi="bin da" if d.get("Alan") is not None else None,
+        Üretim=d.get("Üretim"), Üretim_birimi="bin ton" if d.get("Üretim") is not None else None, Verim=d.get("Verim"), Verim_birimi="kg/da" if d.get("Verim") is not None else None,
+        Güvenilirlik=_gy("T52"), Not=_hd(y_) + " Belgede yuvarlanmış (bin ton / bin da); kesin değerler için hazinedeki TÜİK satırlarını kullanın.", **mk("yagspb", "Tablo 52-54"))
+for y_, vs, _ in YGV["T76"]:
+    for k_, v in zip(("Pamuk çiğidi", "Ayçiçeği", "Kanola", "Soya"), vs):
+        if v is None: continue
+        bulgu("yagspb", "Tablo 76", "Yeterlilik derecesi (üretim / tüketim)", "Türkiye, TÜİK bitkisel ürün denge tabloları", f"{k_} yeterlilik derecesi %{v:g}", "%", yil=int(y_), ur=k_, not_=_hd(y_))
+_TU = {"Pamuk": "Pamuk çiğidi", "Yer fıstığı": "Yer fıstığı", "Kanola  Kolza": "Kanola (kolza)", "Susam": "Susam", "Soya": "Soya", "Ayçiçeği": "Ayçiçeği", "Aspir": "Aspir", "Toplam": "Yağlı tohumlar toplamı"}
+for t, ak in (("T77", "İthalat"), ("T78", "İhracat")):
+    for ad, vs, poz in YGV[t]["satirlar"]:
+        for y_, v in zip(YGV[t]["yillar"], vs):
+            if v is None: continue
+            add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"{_TU[ad]} (tohum) [TOB Bitkisel Yağlar SPB]", HS_kodu="belgedeki GTİP grubu (Tablo 1)", Partner_ülke="Dünya", Akış=ak, Miktar=v, Birim="ton",
+                Güvenilirlik=_gy(t), Not=_hd(y_) + (" Susam satırı Tablo 89/90'daki ülke dökümüyle çok farklı (bkz. Veri çelişki)." if ad == "Susam" else "") +
+                    (" Belgede '-' olan hücreler girilmedi." if None in vs else ""), **mk("yagspb", f"Tablo {t[1:]}"))
+_TT = {"T79": ("Ayçiçeği", "İthalat"), "T80": ("Ayçiçeği", "İhracat"), "T81": ("Aspir", "İthalat"), "T82": ("Aspir", "İhracat"), "T83": ("Soya", "İthalat"), "T84": ("Soya", "İhracat"),
+       "T85": ("Kanola (kolza)", "İthalat"), "T86": ("Kanola (kolza)", "İhracat"), "T87": ("Pamuk çiğidi", "İthalat"), "T88": ("Pamuk çiğidi", "İhracat"), "T89": ("Susam", "İthalat"),
+       "T90": ("Susam", "İhracat"), "T91": ("Yer fıstığı", "İthalat"), "T92": ("Yer fıstığı", "İhracat")}
+_TTN = {"T81": " Ülke toplamı 2016'da Toplam satırından 1 ton farklı.", "T84": " 2014 'Diğer' hücresi metinde yok; ülke toplamı Toplam satırını vermiyor.",
+        "T85": " Ülke satırlarının toplamı 2010-2018'de Toplam satırından farklı (belge içi tutarsızlık; değerler belgedeki gibi).", "T86": " Ülke toplamı 2019'da Toplam satırından 3 ton farklı.",
+        "T83": " Brezilya 2018-2019 ve Ukrayna 2019 hücreleri metinde yok (girilmedi); bu yıllarda ülke toplamı Toplam satırını vermiyor."}
+for t, (ur, ak) in _TT.items():
+    for ad, vs, poz in YGV[t]["satirlar"]:
+        if ad == "Toplam": continue
+        for y_, v in zip(YGV[t]["yillar"], vs):
+            if v is None: continue
+            add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"{ur} (tohum) [TOB Bitkisel Yağlar SPB]", HS_kodu="belgedeki GTİP grubu (Tablo 1)", Partner_ülke=ad, Akış=ak, Miktar=v, Birim="ton",
+                Güvenilirlik=_gy(t), Not=_hd(y_) + (" Ülke adı bozuk yazı tipi kodlamasından çözüldü." if ad != "ABD" else "") + (" Değer sütun konumuyla yerleştirildi." if poz else "") + _TTN.get(t, ""),
+                **mk("yagspb", f"Tablo {t[1:]}"))
+_K94 = ("Soya", "Yer fıstığı", "Pamuk çiğidi", "Kanola (kolza)", "Susam", "Ayçiçeği", "Aspir")
+for y_, vs, _ in YGV["T94"]:
+    for k_, v in zip(_K94, vs):
+        if v is None: continue
+        add("Ürün fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"{k_} [TOB Bitkisel Yağlar SPB]", Pazar="Üretici fiyatı (TÜİK)", Fiyat=v, Para_birimi="TL", Birim="TL/kg", Güvenilirlik=_gy("T94"),
+            Not=_hd(y_), **mk("yagspb", "Tablo 94"))
+for y_, (tb, kb), _ in YGV["T95"]:
+    for pz, v in (("Trakyabirlik alım fiyatı", tb), ("Karadenizbirlik alım fiyatı", kb)):
+        add("Ürün fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün="Ayçiçeği (yağlık) [TOB Bitkisel Yağlar SPB]", Pazar=pz, Fiyat=v, Para_birimi="TL", Birim="TL/kg", Güvenilirlik=_gy("T95"),
+            Not=_hd(y_) + " Birliğin ilan ettiği tohum alım fiyatı.", **mk("yagspb", "Tablo 95"))
+for ay, vs, _ in YGV["T98"]["satirlar"]:
+    for y_, v in zip(YGV["T98"]["yillar"], vs):
+        if v is None: continue
+        add("Ürün fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün="Ayçiçeği tohumu [TOB Bitkisel Yağlar SPB]", Pazar=f"Borsa aylık ortalaması (Trakyabirlik): {ay}", Fiyat=v, Para_birimi="TL", Birim="TL/kg",
+            Güvenilirlik=_gy("T98"), Not=_hd(y_) + (" 2019 belgede yıldızlı (kısmi/geçici)." if y_ == 2019 else "") + " '-' olan aylar girilmedi.", **mk("yagspb", "Tablo 98"))
+# Destekler (T100-T106): 2016'da mazot ve gübre tek kalem (iki satır arasında birleşik hücre)
+_ORG = {2015: 10, 2016: 30, 2017: 30, 2018: 30}
+_DS = {  # ürün: (tablo, mazot 2015,2017-2020, tohum kullanım TL/da, tohum üretim TL/kg, fark kr/kg, organik)
+    "Ayçiçeği (yağlık)": ("T100", (7.9, 17, 19, 26, 26), None, None, (30, 40, 40, 40, 40, 50), "yeni"),
+    "Aspir": ("T101", (7.9, 11, 12, 17, 17), (4, 4, 4, 4, 4, 5), (0.5,) * 6, (45, 55, 55, 55, 55, 55), "eski"),
+    "Kanola (kolza)": ("T102", (7.9, 9, 10, 17, 17), (4, 4, 4, 4, 4, 5), (1.2,) * 6, (40, 50, 50, 50, 50, 50), "eski"),
+    "Soya": ("T103", (7.9, 17, 19, 26, 26), (20, 20, 20, 20, 20, 22), (0.35,) * 6, (50, 60, 60, 60, 60, 60), "yeni"),
+    "Susam": ("T104", (7.9, 9, 10, 15, 15), (4,) * 6, (0.6,) * 6, None, "yeni"),
+    "Yer fıstığı": ("T105", (7.9, 9, 10, 15, 15), (8, 15, 15, 15, 15, 17), (0.8,) * 6, None, "yeni"),
+    "Pamuk (kütlü)": ("T106", (7.9, 36, 40, 62, 62), None, None, (65, 75, 80, 80, 80, 110), "yeni")}
+_YY = (2015, 2016, 2017, 2018, 2019, 2020)
+for ur, (t, maz, tk, tu, fk, org) in _DS.items():
+    sf = f"Tablo {t[1:]}"; g = "Resmî kamu yayını (TOB SPB; birincil TOB 2020)"
+    for y_, v in zip((2015, 2017, 2018, 2019, 2020), maz): destek("yagspb", sf, y_, ur, "Mazot desteği", v, "TL", "TL/da", gv=g, not_=_hd(y_))
+    destek("yagspb", sf, 2016, ur, "Mazot ve gübre desteği (2016'da tek kalem)", 11, "TL", "TL/da", gv=g, not_=_hd(2016) + " Belgede mazot ve gübre satırları arasında birleşik hücre olarak 11 yazılı.")
+    for y_, v in zip((2015, 2017, 2018, 2019, 2020), (8.25, 4, 4, 4, 4)): destek("yagspb", sf, y_, ur, "Gübre desteği", v, "TL", "TL/da", gv=g, not_=_hd(y_))
+    if tk:
+        for y_, v in zip(_YY, tk): destek("yagspb", sf, y_, ur, "Yurt içi sertifikalı tohum kullanım desteği", v, "TL", "TL/da", gv=g, not_=_hd(y_))
+    if tu:
+        for y_, v in zip(_YY, tu): destek("yagspb", sf, y_, ur, "Yurt içi sertifikalı tohum üretim desteği", v, "TL", "TL/kg", gv=g, not_=_hd(y_))
+    if fk:
+        for y_, v in zip(_YY, fk): destek("yagspb", sf, y_, ur, "Fark ödemesi desteği", v, "TL", "kuruş/kg", gv=g, not_=_hd(y_))
+    if org == "eski":
+        for y_, v in zip((2015, 2016, 2017, 2018), (10, 10, 10, 10)): destek("yagspb", sf, y_, ur, "Organik tarım desteği", v, "TL", "TL/da", gv=g, not_=_hd(y_) + " 2019-2020 belgede '-'.")
+    else:
+        for y_, v in _ORG.items(): destek("yagspb", sf, y_, ur, "Organik tarım desteği", v, "TL", "TL/da", gv=g, not_=_hd(y_) + " 2019'dan itibaren bireysel / üretici grubu ayrımı var.")
+        for y_ in (2019, 2020):
+            destek("yagspb", sf, y_, ur, "Organik tarım desteği (bireysel ürün sertifikası)", 40, "TL", "TL/da", gv=g, not_=_hd(y_))
+            destek("yagspb", sf, y_, ur, "Organik tarım desteği (üretici grubu ürün sertifikası)", 20, "TL", "TL/da", gv=g, not_=_hd(y_))
+for y_, a, b_, c, d in ((2010, 13668, 21325, 100906, 124198), (2011, 15301, 30514, 121235, 181230), (2012, 13170, 23080, 109166, 152586), (2013, 17124, 28366, 153447, 189125),
+                       (2014, 25924, 44170, 156502, 184788), (2015, 27465, 40792, 151862, 156966), (2016, 22153, 33691, 190952, 189416), (2017, 37944, 53234, 140783, 149248),
+                       (2018, 35692, 41643, 134489, 136788), (2019, 41493, 44404, 123806, 111608)):
+    for ak, mq, dg in (("İthalat", a, b_), ("İhracat", c, d)):
+        add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün="Margarin [TOB Bitkisel Yağlar SPB]", HS_kodu="1517 (belgede belirtilmemiş; margarin)", Partner_ülke="Dünya", Akış=ak, Miktar=mq, Birim="ton",
+            Değer=dg, Para_birimi="USD (bin)", Güvenilirlik=_gy("T121"), Not=_hd(y_), **mk("yagspb", "Tablo 121"))
+bulgu("yagspb", "Tablo 123", "Tohum dengesi (TÜİK verisi, TAGEM hesaplaması)", "Türkiye yağlık ayçiçeği, 2019",
+      "Yurt içi tohum üretimi 1.950.000 t; üretim kayıpları 156.000 t; kullanılabilir üretim 1.794.000 t; ithal tohum 1.047.985 t; ithal ham yağın tohum karşılığı 1.248.809 t; ithal küspenin tohum karşılığı 2.273.167 t; "
+      "toplam arz 2.841.985 t; toplam tohum ihtiyacı 5.115.152 t; tohum ihracatı 4.732 t; kırma 2.837.253 t; açık 2.273.167 t; yurt içi tohumun ihtiyacı karşılama oranı %35,07", "ton / %", yil=2019, ur="Ayçiçeği (yağlık)",
+      not_="DİKKAT: 2019 değeri, 2026 değil. Belgede 'Fark' 1.024.358 t ve 'açık' satırı ithal küspe tohum karşılığıyla aynı değer (2.273.167); belgedeki gibi aktarıldı.")
+bulgu("yagspb", "Tablo 107", "Tescil kayıtları (TTSM)", "Türkiye, tescilli yağlı tohum çeşitleri 1964-2020", "Toplam 395 çeşit: TAGEM 142 (%36), özel sektör 243 (%61), üniversite 10 (%3). Yıllık tescil: 2015 42, 2016 31, 2017 47, 2018 31, 2019 36, 2020 34. "
+      "Ürün bazında (T108): ayçiçeği 176, pamuk 110, soya 42, kanola 24, susam 18, aspir 15, yer fıstığı 10.", "çeşit sayısı", yil="1964-2020", ur="Yağlı tohumlar", not_="DİKKAT: 1964-2020 değeri, 2026 değil.")
+KARAR["yag_susam_ticaret"] = KK + "Tablo 77/78 susam satırı (ör. 2019 ithalat 13 t) ile Tablo 89/90 ülke dökümü (2019 ithalat 171.814 t, ihracat 14.879 t) aynı belgede uyuşmuyor. Metin de 14.879 t ihracatı kullanıyor; Tablo 77/78 susam satırı muhtemelen farklı GTİP (tohumluk) kapsıyor. Ülke dökümünü kullanın."
+celiski("yagspb", "Tablo 77-78 ve Tablo 89-90", "2009-2019", "yag_susam_ticaret", "Susam (tohum) ithalat ve ihracat miktarı", "Tablo 77/78 (2019 ithalat)", 13, "Tablo 89 (2019 ithalat toplamı)", 171814, "ton", "Belge içi kapsam/GTİP farkı şüphesi")

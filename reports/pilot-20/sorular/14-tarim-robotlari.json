@@ -1,0 +1,51 @@
+{
+ "id": "v7-kucuk-uretici-robot",
+ "soru": "Küçük ve orta ölçekli Türkiye işletmelerine uygun (ucuz, ortak kullanılabilir) tarım robotları hangileri, hangi işte işçilik tasarrufu sağlar ve kooperatif kullanımında maliyeti nedir?",
+ "urunler": [
+  "tomato",
+  "pepper"
+ ],
+ "iller": [
+  "Antalya",
+  "Mersin"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "small farm robot",
+  "low-cost agricultural robot",
+  "weeding robot",
+  "harvest robot"
+ ],
+ "alternatifler": [
+  {
+   "ad": "ot alma robotu",
+   "anahtar_kelimeler": [
+    "weeding robot"
+   ]
+  },
+  {
+   "ad": "kooperatif ortak kullanım",
+   "anahtar_kelimeler": [
+    "machinery sharing",
+    "cooperative"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "robotların Türkiye fiyatı ve servis ağı",
+  "küçük işletmede işçilik süresi kaydı"
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "gorev": {
+  "gorev_id": "arg-0cc2051173060a4d",
+  "konu": "ekonomi",
+  "urun": "sunflower",
+  "kapsam": "Konya",
+  "eksik": "İşçilik: kullanım miktarı kaynağı bulunamadı",
+  "oncelik": "P0",
+  "puan": 65
+ },
+ "sure_sn": 102.7,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 0,
+  "ham_sonuc": 84,
+  "ilgili_yayin": 24,
+  "cozum_cumlesi_olan": 22,
+  "olculmus_etki_olan": 18,
+  "acik_erisim": 23,
+  "turkiye_adresli": 3,
+  "dil_basina": {
+   "en": 13,
+   "bilinmiyor": 3,
+   "es": 3,
+   "tr": 3,
+   "pt": 2
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=sunflower%20reducing%20production%20cost",
+   "tr": "https://search.scielo.org/?q=ay%C3%A7i%C3%A7e%C4%9Fi%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://search.scielo.org/?q=girasol%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=girassol%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://search.scielo.org/?q=tournesol%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://search.scielo.org/?q=Sonnenblume%20Senkung%20Produktionskosten"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=sunflower%20reducing%20production%20cost",
+   "tr": "https://dergipark.org.tr/tr/search?q=ay%C3%A7i%C3%A7e%C4%9Fi%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=girasol%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=girassol%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://dergipark.org.tr/tr/search?q=tournesol%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://dergipark.org.tr/tr/search?q=Sonnenblume%20Senkung%20Produktionskosten"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=sunflower%20reducing%20production%20cost",
+   "tr": "https://hal.science/search/index/?q=ay%C3%A7i%C3%A7e%C4%9Fi%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://hal.science/search/index/?q=girasol%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=girassol%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://hal.science/search/index/?q=tournesol%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://hal.science/search/index/?q=Sonnenblume%20Senkung%20Produktionskosten"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=sunflower%20reducing%20production%20cost",
+   "tr": "https://agris.fao.org/search/en?query=ay%C3%A7i%C3%A7e%C4%9Fi%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=girasol%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=girassol%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://agris.fao.org/search/en?query=tournesol%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://agris.fao.org/search/en?query=Sonnenblume%20Senkung%20Produktionskosten"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Akıllı Tarım Uygulamaları için Yapay Zekâ Destekli Dijital İzleme ve Karar Destek Modeli",
+   "yil": 2026,
+   "doi": "10.24925/turjaf.v14i3.829-838.8769",
+   "url": "https://doi.org/10.24925/turjaf.v14i3.829-838.8769",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Saha uygulamaları, geliştirilen modelin farklı ürünler ve senaryolar altında %85-96 arasında doğruluk elde ettiğini, düşük yanlış negatif oranlarını koruduğunu ve manuel yöntemlerle saatler veya günler süren incelemeleri dakikalar içinde tamamladığını göstermektedir.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Ek olarak, operasyonel süreçlerde yaklaşık %40 oranında maliyet tasarrufu sağlanmıştır.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Economic Analysis of Oilseed Sunflower Production in Türkiye",
+   "yil": 2026,
+   "doi": "10.18016/ksutarimdoga.vi.1833689",
+   "url": "https://doi.org/10.18016/ksutarimdoga.vi.1833689",
+   "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Agricultural subsidies were determined to increase gross profit by 25.74%, net profit by 54.08%, and relative profit by 12.88% on farms engaged in oilseed sunflower production.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Targeted subsidy mechanisms should be developed to reduce major cost burdens on farmers, especially fuel expenses and land rents.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Gübre Miktarının Azaltılması Ve Arttırılmasının Ayçiçeği Verimi, Besin Madde İçerikleri Ve Gübre Maliyetleri Üzerine Etkisi",
+   "yil": 2023,
+   "doi": "10.46876/ja.1400564",
+   "url": "https://doi.org/10.46876/ja.1400564",
+   "dergi": "Journal of Agriculture",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Gübre uygulamaları; 1- Topraktan 400 kg da-1 ayçiçeği verimine göre gübre uygulaması, 2- Gübre uygulamasının (1) %20 azaltılması, 3- Gübre uygulamasının (1) %40 azaltılması, 4- Gübre uygulamasının (1) %20 arttırılması, 5- Gübre uygulamasının (1) %40 arttırılması ve 6- Üretici uygulaması olmak üzere ",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "The influence of sunflower meal in feed on slaughter and meat quality of pigs",
+   "yil": 2024,
+   "doi": "10.32718/nvlvet-f10108",
+   "url": "https://nvlvet.com.ua/index.php/food/article/view/5055",
+   "dergi": "Науковий вісник Львівського національного університету ветеринарної медицини та біотехнологій імені С.З. Ґжицького. Серія: Харчові технології",
+   "dil": "en",
+   "ulkeler": [
+    "UA"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en",
+    "semanticscholar:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "In the control group, which received barley-corn-wheat compound feed, the average daily gains during the scientific and economic experiment amounted to 683 g.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "At the same time, a slight increase in feed consumption per 1 kg of growth was observed in the experimental group, which was fed combined feed based on barley and sunflower meal.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A tendency to increase the slaughter yield of piglets of the research groups and a probable increase in the meat yield from the carcass in animals whose combined feed was injected with 15 % by mass of sunflower meal of increased fodder value was noted.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Enzyme-assisted valorization of agro-industrial byproducts for sustainable and efficient broiler production",
+   "yil": 2026,
+   "doi": "10.14202/vetworld.2026.782-804",
+   "url": "https://www.semanticscholar.org/paper/43238b7e693a9dec68ddb3d21f0d8b74837f7586",
+   "dergi": "Veterinary World",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "These improvements enable substantially higher inclusion levels of byproducts, up to 50% substitution of conventional ingredients in some cases, without negative effects on body weight gain, feed conversion ratio, or overall performance.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Reported performance gains include 1%–16% increases in weight gain, 2%–11% in feed intake, and 1%–26% reductions in feed conversion ratio, depending on byproduct type, enzyme combination, and inclusion level.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Economically, enzyme supplementation often offsets its initial cost through better feed efficiency, resulting in lower production cost per kilogram of broiler meat (reductions of 7%–12% in several studies).",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "The efficiency of short-term crop rotations with different sunflower saturation",
+   "yil": 2024,
+   "doi": "10.48077/scihor12.2024.47",
+   "url": "https://www.semanticscholar.org/paper/095125559819689d88628731a8ae7b49c09100b5",
+   "dergi": "Scientific Horizons",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Increasing the sunflower share to 60% led to a decline in the production cost, not only for other crops but also for the sunflower itself.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A 20% sunflower share in the crop rotation exhibited the highest energy intensity at 63,348 MJ/ha, while a 60% saturation slightly reduced this figure to 63,279 MJ/ha.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "However, the 60% sunflower saturation resulted in lower energy consumption compared to other crop rotation options, at 30,293 MJ.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Design and Integration for Biodiesel Production from Vegetable Oil via Transesterification Reaction",
+   "yil": 2018,
+   "doi": "10.22067/jam.v8i1.34257",
+   "url": "https://jame.um.ac.ir/article_32533_7c108c5b0af74db53bcf3d33f70e3ea6.pdf",
+   "dergi": "Journal of Agricultural Machinery",
+   "dil": "en",
+   "ulkeler": [
+    "IR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Applying the new system in the process, cold and hot energy reduced to 17018 kW and 16670 kW respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Finally cold energy and hot energy reduced by 19.6% and 38% reaching 15160 kW and 10990 kW respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Conclusions Using stream recycle and mass integration methanol, unreacted oil and feed oil consumption reduced up to 60.6%, 70% and 9% respectively.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Implementación de una línea de evaluación para subproductos agroindustriales como sustrato para la producción de bioetanol. Presacarificación-sacarificación/fermentación simultánea",
+   "yil": 2011,
+   "doi": null,
+   "url": "http://ojs.latu.org.uy/index.php/INNOTEC/article/view/21",
+   "dergi": "Innotec",
+   "dil": "es",
+   "ulkeler": [
+    "UY"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Los estudios comparativos realizados con diferentes sustratos demuestran que cuando el soporte es orujo de uva o torta de girasol, se utiliza un mayor porcentaje de los azúcares fermentables disponibles, aproximadamente un 50%. <br />Los productos de degradación, resultado de la presacarificación, p",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In this study, we contemplate three assays; a Presaccharification assay to reduce the saccharification time by predigesting the substrates; an enzymatic saccharification assay using the cellulases produced by the semi solid fermentation of the presaccharification process, and a fermentation assay wh",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Comparative studies using different substrates demonstrate that there is a great use of reducing sugars when the matrix is grape pomace or sunflower cake, roughly a 50%.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

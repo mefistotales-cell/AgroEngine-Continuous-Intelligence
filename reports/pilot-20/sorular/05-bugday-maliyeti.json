@@ -1,0 +1,49 @@
+{
+ "id": "v7-bugday-dunya-maliyet",
+ "soru": "Türkiye'de buğday üretim maliyeti ve kârlılığı, karşılaştırılabilir üretim koşullarındaki ülkelerle (ABD, Fransa, Almanya, Polonya, Avustralya, Kanada) nasıl kıyaslanır?",
+ "urunler": [
+  "wheat"
+ ],
+ "iller": [
+  "Konya",
+  "Adana"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "wheat production cost",
+  "cost of production wheat",
+  "farm budget"
+ ],
+ "alternatifler": [
+  {
+   "ad": "azaltılmış toprak işleme",
+   "anahtar_kelimeler": [
+    "no-till",
+    "reduced tillage"
+   ]
+  },
+  {
+   "ad": "değişken oranlı gübreleme",
+   "anahtar_kelimeler": [
+    "variable rate"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "dünya maliyet kaynaklarının (USDA, agri benchmark, FADN) aynı kalem tanımına eşlenmesi",
+  "kuru ve sulu koşul ayrımıyla ülke örnekleri"
+ ]
+}

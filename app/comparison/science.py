@@ -19,6 +19,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from app import arastirma_dersleri as ad
 from app.knowledge import revision
 
 MAX_GAPS = 15
@@ -172,21 +173,42 @@ REUSE = {
 }
 
 
-def fulltext_status(work, today=None):
-    """OpenAlex kaydından tam metin erişimi. Lisans yoksa ya da CC değilse metin okunabilir ama işlenmez, yeniden dağıtılmaz."""
+BILIM_TAM_METIN = Path(__file__).resolve().parents[2] / "config" / "bilim_tam_metin.json"
+BELIRTILMEMIS = "lisans: belirtilmemiş; kullanım: yalnız bilgi"
+
+
+def lisans_kurali(yol=BILIM_TAM_METIN):
+    """config/bilim_tam_metin.json → lisans_kurali (editör kararı, 13 Aralık 2026). Dosya okunamazsa yalnız CC."""
+    try:
+        return json.loads(Path(yol).read_text(encoding="utf-8"))["lisans_kurali"]
+    except (OSError, ValueError, KeyError):
+        return {"diger_acik_erisim": "islenmez"}
+
+
+def fulltext_status(work, today=None, kural=None):
+    """OpenAlex kaydından tam metin erişimi ve işlenebilirlik.
+    CC lisanslı açık erişim işlenir (öncelik). Lisansı belirtilmemiş ya da CC dışı lisanslı açık erişim,
+    `lisans_kurali.diger_acik_erisim` "yalniz_bilgi" ise yalnız bilgi çıkarımı için işlenir (bulgu, sayı, yöntem, künye;
+    yayın ve yeniden dağıtım yok; yayında kaynak bağlantısı). Kapalı (ücretli ya da giriş gerektiren) erişim işlenmez."""
+    kural = kural if kural is not None else lisans_kurali()
     oa = (work or {}).get("open_access") or {}
     best = (work or {}).get("best_oa_location") or {}
     lic = best.get("license")
+    kullanim = ""
     if not oa.get("is_oa"):
         reuse, processable = "tam metin erişimi yok (kapalı)", False
     elif lic in REUSE:
-        reuse, processable = REUSE[lic], True
+        reuse, processable, kullanim = REUSE[lic], True, "cc"
+    elif kural.get("diger_acik_erisim") == "yalniz_bilgi":
+        # Lisansı belirtilmemiş ya da CC dışı (yayıncıya özgü vb.) açık erişim: yalnız bilgi çıkarımı (editör kararı).
+        reuse = BELIRTILMEMIS if not lic else f"lisans: {lic}; kullanım: yalnız bilgi"
+        processable, kullanim = True, "yalniz_bilgi"
     else:
         reuse, processable = "okunabilir; lisans belirsiz ya da yayıncıya özgü: işlenmez, yeniden dağıtılmaz", False
     return {"is_oa": bool(oa.get("is_oa")), "oa_status": oa.get("oa_status") or "bilinmiyor", "license": lic or "",
             "version": best.get("version") or "", "pdf_url": best.get("pdf_url") or "",
             "landing_url": best.get("landing_page_url") or "", "language": (work or {}).get("language") or "",
-            "reuse": reuse, "processable": processable, "retracted": bool((work or {}).get("is_retracted")),
+            "reuse": reuse, "processable": processable, "usage": kullanim, "retracted": bool((work or {}).get("is_retracted")),
             "source": "OpenAlex", "checked": (today or time.strftime("%Y-%m-%d", time.gmtime()))}
 
 
@@ -265,7 +287,7 @@ def papers_for(gap, query, year_from, fetcher=None):
         doi = (w.get("doi") or "").removeprefix("https://doi.org/")
         title = w.get("title") or ""
         overlap = len(words(title) & target)
-        if not doi or w.get("is_retracted") or overlap < 2:
+        if not doi or w.get("is_retracted") or overlap < 2 or ad.dislama_eslesmesi(title):  # D01: konu dışı (tıp, turizm...)
             continue
         check = crossref_check(doi, title, fetcher)
         if not check["ok"]:

@@ -1,0 +1,181 @@
+{
+ "gorev": {
+  "gorev_id": "arg-a6ccdee23f0e126f",
+  "konu": "don",
+  "urun": "wheat",
+  "kapsam": "Konya",
+  "eksik": "don–ekim karşılaştırması bu ürün için yok",
+  "oncelik": "P2",
+  "puan": 50
+ },
+ "sure_sn": 75.6,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 63,
+  "ilgili_yayin": 9,
+  "cozum_cumlesi_olan": 4,
+  "olculmus_etki_olan": 3,
+  "acik_erisim": 7,
+  "turkiye_adresli": 0,
+  "dil_basina": {
+   "en": 8,
+   "ar": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=wheat%20frost%20protection%20damage",
+   "tr": "https://search.scielo.org/?q=bu%C4%9Fday%20don%20zarar%C4%B1%20korunma",
+   "es": "https://search.scielo.org/?q=trigo%20protecci%C3%B3n%20contra%20heladas%20da%C3%B1o",
+   "pt": "https://search.scielo.org/?q=trigo%20prote%C3%A7%C3%A3o%20contra%20geada%20danos",
+   "fr": "https://search.scielo.org/?q=bl%C3%A9%20protection%20contre%20le%20gel%20d%C3%A9g%C3%A2ts",
+   "de": "https://search.scielo.org/?q=Weizen%20Frostschutz%20Frostsch%C3%A4den"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=wheat%20frost%20protection%20damage",
+   "tr": "https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20don%20zarar%C4%B1%20korunma",
+   "es": "https://dergipark.org.tr/tr/search?q=trigo%20protecci%C3%B3n%20contra%20heladas%20da%C3%B1o",
+   "pt": "https://dergipark.org.tr/tr/search?q=trigo%20prote%C3%A7%C3%A3o%20contra%20geada%20danos",
+   "fr": "https://dergipark.org.tr/tr/search?q=bl%C3%A9%20protection%20contre%20le%20gel%20d%C3%A9g%C3%A2ts",
+   "de": "https://dergipark.org.tr/tr/search?q=Weizen%20Frostschutz%20Frostsch%C3%A4den"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=wheat%20frost%20protection%20damage",
+   "tr": "https://hal.science/search/index/?q=bu%C4%9Fday%20don%20zarar%C4%B1%20korunma",
+   "es": "https://hal.science/search/index/?q=trigo%20protecci%C3%B3n%20contra%20heladas%20da%C3%B1o",
+   "pt": "https://hal.science/search/index/?q=trigo%20prote%C3%A7%C3%A3o%20contra%20geada%20danos",
+   "fr": "https://hal.science/search/index/?q=bl%C3%A9%20protection%20contre%20le%20gel%20d%C3%A9g%C3%A2ts",
+   "de": "https://hal.science/search/index/?q=Weizen%20Frostschutz%20Frostsch%C3%A4den"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=wheat%20frost%20protection%20damage",
+   "tr": "https://agris.fao.org/search/en?query=bu%C4%9Fday%20don%20zarar%C4%B1%20korunma",
+   "es": "https://agris.fao.org/search/en?query=trigo%20protecci%C3%B3n%20contra%20heladas%20da%C3%B1o",
+   "pt": "https://agris.fao.org/search/en?query=trigo%20prote%C3%A7%C3%A3o%20contra%20geada%20danos",
+   "fr": "https://agris.fao.org/search/en?query=bl%C3%A9%20protection%20contre%20le%20gel%20d%C3%A9g%C3%A2ts",
+   "de": "https://agris.fao.org/search/en?query=Weizen%20Frostschutz%20Frostsch%C3%A4den"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "PROTECTION OF TOMATO PLANTS AGAINST COLD AND FROST CONDITIONS BY INTERCROPPING UNDER SOHAG GOVERNORATE",
+   "yil": 2013,
+   "doi": "10.21608/jpp.2013.73729",
+   "url": "https://jpp.journals.ekb.eg/article_73729_81be0882412887996db1e37b5543fa4c.pdf",
+   "dergi": "Journal of Plant Production",
+   "dil": "ar",
+   "ulkeler": [
+    "EG"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The reduction was estimated 15.5% for fruit set percentage, 25.3% for average fruit weight, 14.5% for number of tomato fruits/plant and 15.8% for yield/fed as compared with solid planting.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "However, the seed and bulb yield/fed were more decreased especially under low density (7.4% for wheat, 57.0% for faba bean and 70.1% for onion).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The obtained results indicated that the intercropping tomato plants with the mentioned crops resulted in protective producer against the low cold temperature and wind which led to decrease percentage of injured plants and flowers as compared with the solid planting.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Improvement of stress tolerance of wheat and barley by modulation of expression of DREB/CBF factors",
+   "yil": 2011,
+   "doi": "10.1111/j.1467-7652.2010.00547.x",
+   "url": "https://doi.org/10.1111/j.1467-7652.2010.00547.x",
+   "dergi": "Plant Biotechnology Journal",
+   "dil": "en",
+   "ulkeler": [
+    "AU"
+   ],
+   "acik_erisim": false,
+   "bulan": [
+    "openalex:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The increased expression of TaDREB2 and TaDREB3 lead to elevated expression in the transgenics of 10 other CBF/DREB genes and a large number of stress responsive LEA/COR/DHN genes known to be responsible for the protection of cell from damage and desiccation under stress.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Transgenic populations with constitutive over-expression showed slower growth, delayed flowering and lower grain yields relative to the nontransgenic controls.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "However, both the TaDREB2 and TaDREB3 transgenic plants showed improved survival under severe drought conditions relative to nontransgenic controls.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Frost Hardiness Expression and Characterisation in Wheat at Ear Emergence",
+   "yil": 2012,
+   "doi": "10.1111/j.1439-037x.2012.00524.x",
+   "url": "https://doi.org/10.1111/j.1439-037x.2012.00524.x",
+   "dergi": "Journal of Agronomy and Crop Science",
+   "dil": "en",
+   "ulkeler": [
+    "EG",
+    "GB"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Molecular analysis of the upregulation of Cbf14 showed that as ear emergence progressed the ability to induce Cbf14 decreased but at early stages of ear emergence Cbf14 was able to be induced by exposure to acclimating temperatures (4 °C).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "It was hypothesised that wherever spikelet freezing occurred the spikelet was sterile and grain production per ear was drastically reduced, and in contrary, spikelet survival was as a result of supercooling.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Estimating Effects of Radiation Frost on Wheat Using a Field-Based Frost Control Treatment to Stop Freezing Damage",
+   "yil": 2022,
+   "doi": "10.3390/genes13040578",
+   "url": "https://doi.org/10.3390/genes13040578",
+   "dergi": "Genes",
+   "dil": "en",
+   "ulkeler": [
+    "AU"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "An automated diesel heater was used to protect field plots of wheat (Triticum aestivum L.) from frost damage.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "These results demonstrate that a plot heater is a useful tool to study frost-induced freezing damage in cereal crops, by way of preventing freezing damage in heated field plots for direct comparison to naturally frosted plots.",
+     "tur": "nitel_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

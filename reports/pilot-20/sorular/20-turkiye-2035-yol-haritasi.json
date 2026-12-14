@@ -1,0 +1,57 @@
+{
+ "id": "v7-turkiye-teknoloji",
+ "soru": "Türkiye'de hangi tarımsal teknolojiler yerli olarak geliştirilebilir; araştırma açığı, sanayi altyapısı ve üretici talebi nerede örtüşüyor?",
+ "urunler": [
+  "wheat",
+  "maize",
+  "tomato"
+ ],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "agricultural technology",
+  "precision agriculture",
+  "digital agriculture"
+ ],
+ "alternatifler": [
+  {
+   "ad": "hassas tarım bileşenleri",
+   "anahtar_kelimeler": [
+    "GNSS",
+    "section control"
+   ]
+  },
+  {
+   "ad": "sera otomasyonu",
+   "anahtar_kelimeler": [
+    "greenhouse automation"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "yerli sanayi kapasitesi envanteri",
+  "Türkiye patent ve proje sayıları"
+ ],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
+}

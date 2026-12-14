@@ -65,6 +65,7 @@ def test_service_is_unprivileged_and_read_only():
     assert "User=agroengine" in unit and "ProtectSystem=strict" in unit and "ReadWritePaths=/var/lib/agroengine" in unit
     timer = (ROOT / "deploy/systemd/agroengine-cycle.timer").read_text(encoding="utf-8")
     assert "Persistent=true" in timer
+    assert "OnUnitInactiveSec=15min" in timer and "OnCalendar=" in timer  # sürekli döngü, 4 saatlik güvence
     cycle = (ROOT / "scripts/server/cycle.sh").read_text(encoding="utf-8")
     assert "API_KEY" not in cycle and "comparison.draft" not in cycle and "git push" not in cycle
     assert '"publish_enabled":false' in cycle

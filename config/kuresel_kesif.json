@@ -1,0 +1,573 @@
+{
+ "aciklama": "Küresel 1000 sunucu keşfi adayları (13 Aralık 2026). Bulut makinesinden okunamayan hedef kaynaklar: robots.txt'ye ulaşılamayan (vekil 502, SSL, bağlantı sıfırlama; gerçek robots yasağı değil), HTTP 403 ya da bağlantı hatası verenler. Sunucuda `app.kaynak_kesfi --adaylar config/kuresel_kesif.json` ile günde en çok bir kez ölçülür: üretim okuyucusu (akış, haber site haritası) ve haber listesi adayları. Yalnız ölçümdür; kayda ekleme insan incelemesiyle PR'dadır. Robots yasağı ve 403 sunucuda da sürerse kaynak okunmaz; engel aşılmaz. Gerçek robots yasağı olanlar (DWD, SEGES, BASE, BoM) listede yoktur.",
+ "adaylar": [
+  {
+   "name": "IMF",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://imf.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "UNDP",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://undp.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "UNIDO",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://unido.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "ILOSTAT",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://ilostat.ilo.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "International Organisation of Vine and Wine",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://oiv.int/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificationError: [SSL: CERTI"
+  },
+  {
+   "name": "CABI Digital Library",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://cabidigitallibrary.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "Cooperative Extension",
+   "kategori": "ulusal_tarim_kurumu",
+   "homepage": "https://extension.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "USDA NRCS",
+   "kategori": "ulusal_tarim_kurumu",
+   "homepage": "https://nrcs.usda.gov/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "INIA-CSIC",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://inia.es/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificationError: [SSL: CERTI"
+  },
+  {
+   "name": "AU-IBAR",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://au-ibar.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "University of São Paulo ESALQ",
+   "kategori": "universite",
+   "homepage": "https://esalq.usp.br/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "INIAP Ecuador",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://iniap.gob.ec/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "INIA Peru",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://gob.pe/inia",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "IPTA Paraguay",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://ipta.gov.py/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "INIA Venezuela",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://inia.gob.ve/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificationError: [SSL: CERTI"
+  },
+  {
+   "name": "SENASA Peru",
+   "kategori": "ulusal_tarim_kurumu",
+   "homepage": "https://gob.pe/senasa",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "RePEc",
+   "kategori": "dergi",
+   "homepage": "https://repec.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "UC Davis Cost Studies",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://coststudies.ucdavis.edu/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "Purdue Center for Commercial Agriculture",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://ag.purdue.edu/commercialag",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: RemoteDisconnected: Remote end closed"
+  },
+  {
+   "name": "OECD-FAO Agricultural Outlook",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://agri-outlook.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "IMF Primary Commodity Prices",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://imf.org/en/research/commodity-prices",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "ITC Trade Map",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://trademap.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "CME Group",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://cmegroup.com/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "Dalian Commodity Exchange",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://dce.com.cn/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "Zhengzhou Commodity Exchange",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://czce.com.cn/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "JSE Commodity Derivatives",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://jse.co.za/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "USGS Mineral Commodity Summaries",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://usgs.gov/centers/national-minerals-information-center",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "IPNI arşivi",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://ipni.net/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "ICL Growing Solutions",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://icl-growingsolutions.com/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "GlobalSoilMap",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://globalsoilmap.net/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "National Cooperative Soil Survey",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://nrcs.usda.gov/resources/guides-and-instructions/national-cooperative-soil-survey-ncss",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "ASRIS",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://asris.csiro.au/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "CMIP6",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://wcrp-cmip.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "ECA&D",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://ecad.eu/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "JMA",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://jma.go.jp/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "UNESCO WWAP",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://unesco.org/en/wwap",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "Remote end closed connection without response"
+  },
+  {
+   "name": "Landsat",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://usgs.gov/landsat-missions",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "USGS EarthExplorer",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://earthexplorer.usgs.gov/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (HTTP Error 500)"
+  },
+  {
+   "name": "MODIS",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://modis.gsfc.nasa.gov/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "Genesys PGR",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://genesys-pgr.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "OECD Seed Schemes",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://oecd.org/en/topics/seeds.html",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "MaizeGDB",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://maizegdb.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "GrainGenes",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://wheat.pw.usda.gov/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "TAIR",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://arabidopsis.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "Sol Genomics Network",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://solgenomics.net/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: TimeoutError: The read operation time"
+  },
+  {
+   "name": "CABI PlantwisePlus Knowledge Bank",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://plantwiseplusknowledgebank.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "USDA APHIS",
+   "kategori": "ulusal_tarim_kurumu",
+   "homepage": "https://aphis.usda.gov/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificationError: [SSL: CERTI"
+  },
+  {
+   "name": "GBIF",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://gbif.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "PlantDoc",
+   "kategori": "arastirma_enstitusu",
+   "homepage": "https://github.com/pratikkayal/PlantDoc-Dataset",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "FRAC",
+   "kategori": "uretici_kurulusu",
+   "homepage": "https://frac.info/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: SSLError: [SSL: TLSV1_ALERT_INTERNAL_"
+  },
+  {
+   "name": "International Poultry Council",
+   "kategori": "hayvancilik_yem",
+   "homepage": "https://internationalpoultrycouncil.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "NAHMS",
+   "kategori": "hayvancilik_yem",
+   "homepage": "https://aphis.usda.gov/livestock-poultry-disease/nahms",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificationError: [SSL: CERTI"
+  },
+  {
+   "name": "NAHLN",
+   "kategori": "hayvancilik_yem",
+   "homepage": "https://aphis.usda.gov/labs/nahln",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificationError: [SSL: CERTI"
+  },
+  {
+   "name": "NASEM hayvan besleme",
+   "kategori": "hayvancilik_yem",
+   "homepage": "https://nationalacademies.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "CVB Feed Tables",
+   "kategori": "hayvancilik_yem",
+   "homepage": "https://cvbdiervoeding.nl/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "COLOSS",
+   "kategori": "hayvancilik_yem",
+   "homepage": "https://coloss.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con"
+  },
+  {
+   "name": "ISO tarım makineleri standartları",
+   "kategori": "tarim_teknolojisi",
+   "homepage": "https://iso.org/committee/46448.html",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "AgOpenGPS",
+   "kategori": "tarim_teknolojisi",
+   "homepage": "https://agopengps.discourse.group/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "FIRA",
+   "kategori": "tarim_teknolojisi",
+   "homepage": "https://fira-usa.com/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "<urlopen error [Errno 104] Connection reset by peer>"
+  },
+  {
+   "name": "SIMA",
+   "kategori": "tarim_teknolojisi",
+   "homepage": "https://simaonline.com/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (HTTP Error 522)"
+  },
+  {
+   "name": "Eureka Network",
+   "kategori": "patent_arge",
+   "homepage": "https://eurekanetwork.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "USDA FSIS",
+   "kategori": "ulusal_tarim_kurumu",
+   "homepage": "https://fsis.usda.gov/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "IEA",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://iea.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "IRENA",
+   "kategori": "uluslararasi_kurum",
+   "homepage": "https://irena.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "NREL",
+   "kategori": "ulusal_tarim_kurumu",
+   "homepage": "https://nrel.gov/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "IPCC Emission Factor Database",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://ipcc-nggip.iges.or.jp/EFDB",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "Global Carbon Project",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://globalcarbonproject.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 50"
+  },
+  {
+   "name": "International Biochar Initiative",
+   "kategori": "iklim_toprak_su",
+   "homepage": "https://biochar-international.org/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "USDA Grain Transportation Report",
+   "kategori": "ekonomi_piyasa",
+   "homepage": "https://ams.usda.gov/services/transportation-analysis/gtr",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: SSLCertVerificationError: [SSL: CERTI"
+  },
+  {
+   "name": "FNSEA",
+   "kategori": "uretici_kurulusu",
+   "homepage": "https://fnsea.fr/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "Food Dive",
+   "kategori": "haber_sektorel",
+   "homepage": "https://fooddive.com/",
+   "region": "Dünya",
+   "language": "en",
+   "bulut_hatasi": "HTTP Error 403: Forbidden"
+  }
+ ]
+}

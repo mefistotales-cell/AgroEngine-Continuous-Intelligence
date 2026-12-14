@@ -1,0 +1,13 @@
+# ===== YEM SPB: TÜRKİYE YEM TİCARETİ ÜLKELERE GÖRE (2019) =====
+for t, ur, br, ver in (("Tablo 23", "Sap, saman ve kuru ot", "ton", [("İthalat", "Bulgaristan", 1127.8, 57.7, "Diğer hayvan yemleri (1.101,7 ton)"), ("İthalat", "Romanya", 540.6, 27.7, "Yonca unu ve pelletleri (540,6 ton)"),
+        ("İthalat", "Etiyopya", 216.0, 11.1, "Diğer hayvan yemleri (216,0 ton)"), ("İthalat", "Fransa", 25.0, 1.3, "Yonca unu ve pelletleri (25,0 ton)"), ("İthalat", "Yunanistan", 23.6, 1.2, "Diğer hayvan yemleri (23,6 ton)"),
+        ("İhracat", "BAE", 46207.2, 54.7, "Diğer hayvan yemleri (45.106,2 ton)"), ("İhracat", "Ürdün", 18253.6, 21.6, "Diğer hayvan yemleri (16.069,8 ton)"), ("İhracat", "Lübnan", 6969.2, 8.2, "Hububat sap ve kapçıkları (6.742,6 ton)"),
+        ("İhracat", "Katar", 4991.9, 5.9, "Diğer hayvan yemleri (4.537,0 ton)"), ("İhracat", "Kuveyt", 2753.2, 3.3, "Diğer hayvan yemleri (2.753,2 ton)")]),
+        ("Tablo 25", "Karma yem ve hammaddeleri", "bin ton", [("İthalat", "Ukrayna", 4426.4, 33.7, "Mısır (1.825,7)"), ("İthalat", "Rusya", 2431.8, 18.5, "Buğday kepeği (664,2)"),
+        ("İthalat", "Brezilya", 1364.7, 10.4, "Soya fasulyesi (1.285,6)"), ("İthalat", "Romanya", 1046.3, 8.0, "Mısır (867,6)"), ("İthalat", "ABD", 680.8, 5.2, "DDGS (537,8)"),
+        ("İhracat", "Hollanda", 251.4, 13.1, "Bentonit (234,3)"), ("İhracat", "Suriye", 228.6, 11.9, "Hayvan yemi (süt ürünleri içeren) (179,4)"), ("İhracat", "Irak", 155.1, 8.1, "Sıvı yağ karışımları (52,8)"),
+        ("İhracat", "İtalya", 81.7, 4.2, "Sodyum hidrojen karbonat (39,4)"), ("İhracat", "Belçika", 72.8, 3.8, "Sodyum hidrojen karbonat (59,1)")])):
+    for ak, ul, v, p, enb in ver:
+        add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=2019, Ürün=f"{ur} [TOB Yem SPB, ülke dağılımı]", HS_kodu="belgedeki GTİP grubu (Tablo 3)", Partner_ülke=ul, Akış=ak, Miktar=v, Birim=br,
+            Güvenilirlik="Resmî kamu yayını (TOB SPB; birincil TÜİK 2020)", Not=f"DİKKAT: 2019 değeri, 2026 değil. Toplam içindeki payı %{p:g}. En büyük ticaret miktarına sahip ürün: {enb}." +
+            (" Bin ton." if br == "bin ton" else ""), **mk("yemspb", t))

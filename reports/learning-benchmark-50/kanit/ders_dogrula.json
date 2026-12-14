@@ -1,0 +1,84 @@
+{
+ "dersler": [
+  {
+   "id": "D01",
+   "kayit_durumu": "etkin",
+   "uygulama": "uygulanıyor (yalnız global_cozumler20 yolu)",
+   "kanit": "gc.ayar() ortak_dislama=13 terim; dislama_eslesmesi('Tumor growth in patients')='tumor'"
+  },
+  {
+   "id": "D02",
+   "kayit_durumu": "etkin",
+   "uygulama": "uygulanıyor",
+   "kanit": "cumle_sinifi(Globally, agriculture accounts for 70% of freshwat...)='arka plan'"
+  },
+  {
+   "id": "D03",
+   "kayit_durumu": "etkin",
+   "uygulama": "kısmen: rapor metni 'DOI kanıt sayılmaz' der, kanıt düzeyi profili (calisma_turu) var; kod denetimi yok",
+   "kanit": "global_cozumler20 docstring + denetle() kaynak_turu='hakemli yayın varsayılmaz; DOI'li yayın'"
+  },
+  {
+   "id": "D04",
+   "kayit_durumu": "etkin",
+   "uygulama": "kısmen: global_cozumler20.get() Accept json+xml+pdf ve ebi 90 sn; ortak istemci app.multilingual_pilot._ham_get hâlâ 'Accept: application/json', 30 sn (düzeltme ai/claude/epmc-accept dalında, birleşmedi)",
+   "kanit": "gc.KABUL=application/json, application/xml;q=0.9,...; mp._ham_get Accept application/json=True"
+  },
+  {
+   "id": "D05",
+   "kayit_durumu": "etkin",
+   "uygulama": "kısmen: tam_metin() önce Europe PMC JATS XML, yoksa açık PDF; Docling yolu yok",
+   "kanit": "global_cozumler20.tam_metin kaynak sırası"
+  },
+  {
+   "id": "D06",
+   "kayit_durumu": "etkin",
+   "uygulama": "uygulanmıyor: görev başına 300 sn üst sınırı kodda yok; pilot-global-solutions-20'de görev 02 370 sn, görev 14 287 sn sürdü",
+   "kanit": "grep gorev_basina_ust_sn: eşleşme yok"
+  },
+  {
+   "id": "D07",
+   "kayit_durumu": "aday",
+   "uygulama": "uygulanmıyor (aday; doğru: editör onayı yok)",
+   "kanit": "durum=aday"
+  },
+  {
+   "id": "D08",
+   "kayit_durumu": "etkin",
+   "uygulama": "uygulanıyor",
+   "kanit": "birimsiz cümle sınıfı='zayıf bulgu'"
+  },
+  {
+   "id": "D09",
+   "kayit_durumu": "etkin",
+   "uygulama": "uygulanıyor (görev 20'ye özel; yeniden denetim ek_tur içinde)",
+   "kanit": "dersleri_uygula görev 20 dislama + ek_tur D09 yorumu"
+  },
+  {
+   "id": "D10",
+   "kayit_durumu": "aday",
+   "uygulama": "uygulanmıyor (aday; doğru)",
+   "kanit": "durum=aday"
+  },
+  {
+   "id": "D11",
+   "kayit_durumu": "etkin",
+   "uygulama": "uygulanıyor",
+   "kanit": "desen(['hasta ']): 'bitki hastalıkları' eşleşmesi=False, 'hasta yakını' eşleşmesi=True"
+  }
+ ],
+ "uygulanan_dersler_kaydi": [
+  "D01",
+  "D02",
+  "D08",
+  "D09"
+ ],
+ "modul_belgesinde_iddia": "cozum_kesfi, comparison.science, comparison.science_fulltext",
+ "motorlarda_ice_aktarma": {
+  "cozum_kesfi": false,
+  "multilingual_pilot": false,
+  "derin_arastirma": false,
+  "arastirma_yurutucu": false,
+  "comparison/science": false
+ }
+}

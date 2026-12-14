@@ -1,0 +1,1798 @@
+{
+ "aciklama": "Türkiye 250 kaynak bilgi ağı hedef listesi (editör talimatı, 13 Aralık 2026). Yalnız hedef ve eşleme tutar; durum kayıt (config/global_sources.json) ve kanallardan scripts/turkiye_250_sayim.py ile hesaplanır, elle yazılmaz.",
+ "kategoriler": [
+  {
+   "id": "merkezi_kamu",
+   "ad": "Merkezi kamu kurumları",
+   "hedef": 25
+  },
+  {
+   "id": "arastirma_enstitusu",
+   "ad": "Tarımsal araştırma enstitüleri",
+   "hedef": 30
+  },
+  {
+   "id": "universite",
+   "ad": "Üniversiteler",
+   "hedef": 35
+  },
+  {
+   "id": "dergi",
+   "ad": "Bilimsel dergiler",
+   "hedef": 30
+  },
+  {
+   "id": "borsa",
+   "ad": "Ticaret borsaları",
+   "hedef": 35
+  },
+  {
+   "id": "il_mudurlugu",
+   "ad": "İl tarım müdürlükleri",
+   "hedef": 25
+  },
+  {
+   "id": "kalkinma_ajansi",
+   "ad": "Kalkınma ajansları",
+   "hedef": 15
+  },
+  {
+   "id": "uretici_birligi",
+   "ad": "Üretici birlikleri ve kooperatifler",
+   "hedef": 15
+  },
+  {
+   "id": "teknoloji",
+   "ad": "Tarım teknolojisi kuruluşları",
+   "hedef": 10
+  },
+  {
+   "id": "meslek_kurulusu",
+   "ad": "Meslek kuruluşları",
+   "hedef": 10
+  },
+  {
+   "id": "haber_ekonomi",
+   "ad": "Tarımsal haber ve ekonomi kaynakları",
+   "hedef": 20
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "Tarım ve Orman Bakanlığı",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "Tarım ve Orman Bakanlığı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TÜİK",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TÜİK"
+   ],
+   "kanal": [
+    "tuik_sdmx"
+   ]
+  },
+  {
+   "ad": "TAGEM",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TAGEM"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TEPGE",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "DSİ",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "DSİ"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "MGM",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": [
+    "mgm",
+    "mgm_zirai"
+   ]
+  },
+  {
+   "ad": "TMO",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TMO"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TİGEM",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TİGEM"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TKDK",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TKDK"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TÜBİTAK",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TÜBİTAK"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "KOSGEB",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Et ve Süt Kurumu",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "TCMB",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TCMB"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TARSİM",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "TÜRİB",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TÜRİB"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ticaret Bakanlığı",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "Ticaret Bakanlığı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Sanayi ve Teknoloji Bakanlığı",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Enerji ve Tabii Kaynaklar Bakanlığı",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "EPDK",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "EPİAŞ",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "EPİAŞ"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Strateji ve Bütçe Başkanlığı",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "SBB"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Resmî Gazete",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "Resmî Gazete"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TÜRKPATENT",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "TÜRKPATENT"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Orman Genel Müdürlüğü",
+   "kategori": "merkezi_kamu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "YÖK",
+   "kategori": "merkezi_kamu",
+   "kayit": [
+    "YÖK"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Alata Bahçe Kültürleri",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Doğu Akdeniz Tarımsal Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Batı Akdeniz Tarımsal Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eğirdir Meyvecilik Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Atatürk Bahçe Kültürleri",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bahri Dağdaş Uluslararası Tarımsal Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tarla Bitkileri Merkez Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Trakya Tarımsal Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ege Tarımsal Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karadeniz Tarımsal Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "GAP Tarımsal Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Doğu Anadolu Tarımsal Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Toprak, Gübre ve Su Kaynakları",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Zeytincilik Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İncir Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayısı Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Fındık Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antepfıstığı Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Pamuk Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mısır Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bağcılık araştırma merkezleri",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Arıcılık Araştırma",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Zirai mücadele araştırma merkezleri",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Veteriner kontrol enstitüleri",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hayvancılık araştırma merkezleri",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Su ürünleri araştırma merkezleri",
+   "kategori": "arastirma_enstitusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çukurova Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Çukurova Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Ankara Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ege Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Ege Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Akdeniz Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Akdeniz Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Atatürk Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Atatürk Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Selçuk Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Selçuk Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Uludağ Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Bursa Uludağ Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ondokuz Mayıs Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Ondokuz Mayıs Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Harran Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Harran Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Namık Kemal Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Tekirdağ Namık Kemal Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Adnan Menderes Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Aydın Adnan Menderes Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Gaziosmanpaşa Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Tokat Gaziosmanpaşa Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Erciyes Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Erciyes Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Dicle Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Dicle Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Isparta Uygulamalı Bilimler Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Isparta Uygulamalı Bilimler Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Sütçü İmam Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Kahramanmaraş Sütçü İmam Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Mustafa Kemal Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Hatay Mustafa Kemal Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde Ömer Halisdemir Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Niğde Ömer Halisdemir Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Mersin Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Osmangazi Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Eskişehir Osmangazi Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Van Yüzüncü Yıl Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Van Yüzüncü Yıl Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Bingöl Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Bingöl Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Siirt Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Siirt Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Kırşehir Ahi Evran Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Kırşehir Ahi Evran Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Bolu Abant İzzet Baysal Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Bolu Abant İzzet Baysal Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Çanakkale Onsekiz Mart Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Çanakkale Onsekiz Mart Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Uşak Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Uşak Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Bozok Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Yozgat Bozok Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Kafkas Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Kafkas Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Burdur Mehmet Akif Ersoy Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Burdur Mehmet Akif Ersoy Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Aksaray Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Aksaray Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Kastamonu Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Kastamonu Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Recep Tayyip Erdoğan Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Recep Tayyip Erdoğan Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ordu Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Ordu Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Giresun Üniversitesi",
+   "kategori": "universite",
+   "kayit": [
+    "Giresun Üniversitesi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Turkish Journal of Agriculture and Forestry",
+   "kategori": "dergi",
+   "kayit": [
+    "Turkish Journal of Agriculture and Forestry"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Turkish Journal of Veterinary and Animal Sciences",
+   "kategori": "dergi",
+   "kayit": [
+    "Turkish Journal of Veterinary and Animal Sciences"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Anadolu Tarım Bilimleri Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Anadolu Tarım Bilimleri Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Tarım Bilimleri Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Tarım Bilimleri Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Çukurova Tarım ve Gıda Bilimleri Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Çukurova Tarım ve Gıda Bilimleri Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Ege Üniversitesi Ziraat Fakültesi Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Harran Tarım ve Gıda Bilimleri Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Harran Tarım ve Gıda Bilimleri Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Mediterranean Agricultural Sciences",
+   "kategori": "dergi",
+   "kayit": [
+    "Mediterranean Agricultural Sciences"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Türkiye Tarımsal Araştırmalar Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Türkiye Tarımsal Araştırmalar Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Bahçe",
+   "kategori": "dergi",
+   "kayit": [
+    "Bahçe"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Bitki Koruma Bülteni",
+   "kategori": "dergi",
+   "kayit": [
+    "Bitki Koruma Bülteni"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Toprak Su Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Toprak Su Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Tarım Ekonomisi Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Tarım Ekonomisi Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Hayvansal Üretim",
+   "kategori": "dergi",
+   "kayit": [
+    "Hayvansal Üretim"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Kafkas Üniversitesi Veteriner Fakültesi Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Kafkas Üniversitesi Veteriner Fakültesi Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ankara Üniversitesi Veteriner Fakültesi Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Ankara Üniversitesi Veteriner Fakültesi Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Gıda",
+   "kategori": "dergi",
+   "kayit": [
+    "Gıda"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Akademik Gıda",
+   "kategori": "dergi",
+   "kayit": [
+    "Akademik Gıda"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Türk Tarım ve Doğa Bilimleri Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Türk Tarım ve Doğa Bilimleri Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Journal of Agricultural Faculty of Gaziosmanpasa University",
+   "kategori": "dergi",
+   "kayit": [
+    "Journal of Agricultural Faculty of Gaziosmanpasa University"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Ziraat Fakültesi Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Tekirdağ Ziraat Fakültesi Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Selcuk Journal of Agricultural and Food Sciences",
+   "kategori": "dergi",
+   "kayit": [
+    "Selcuk Journal of Agricultural and Food Sciences"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Turkish Journal of Agriculture - Food Science and Technology",
+   "kategori": "dergi",
+   "kayit": [
+    "Turkish Journal of Agriculture - Food Science and Technology"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Turkish Journal of Fisheries and Aquatic Sciences",
+   "kategori": "dergi",
+   "kayit": [
+    "Turkish Journal of Fisheries and Aquatic Sciences"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ege Journal of Fisheries and Aquatic Sciences",
+   "kategori": "dergi",
+   "kayit": [
+    "Ege Journal of Fisheries and Aquatic Sciences"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Uludağ Arıcılık Dergisi",
+   "kategori": "dergi",
+   "kayit": [
+    "Uludağ Arıcılık Dergisi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Adana Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": [
+    "adanatb"
+   ]
+  },
+  {
+   "ad": "Gaziantep Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": [
+    "gtb"
+   ]
+  },
+  {
+   "ad": "Polatlı Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": [
+    "ptb"
+   ]
+  },
+  {
+   "ad": "Konya Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": [
+    "mtb"
+   ]
+  },
+  {
+   "ad": "Tarsus Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [
+    "Diyarbakır Ticaret Borsası"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Kızıltepe Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Osmaniye Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [
+    "İzmir Ticaret Borsası"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bandırma Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kırklareli Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Eskişehir Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Afyonkarahisar Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [
+    "Kayseri Ticaret Borsası"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Sivas Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [
+    "Sivas Ticaret Borsası"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Yozgat Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çorum Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [
+    "Samsun Ticaret Borsası"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Nusaybin Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Karaman Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aksaray Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya Ticaret Borsası",
+   "kategori": "borsa",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Adana İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Hatay İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Osmaniye İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Antalya İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Diyarbakır İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Gaziantep İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mardin İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aydın İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Manisa İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Balıkesir İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bursa İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tekirdağ İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Edirne İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Samsun İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tokat İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Amasya İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kayseri İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Niğde İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Aksaray İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Erzurum İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kahramanmaraş İl Tarım ve Orman Müdürlüğü",
+   "kategori": "il_mudurlugu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çukurova Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "Çukurova Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Doğu Akdeniz Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "Doğu Akdeniz Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Karacadağ Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "Karacadağ Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "İpekyolu Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "İpekyolu Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Mevlana Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ahiler Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "Ahiler Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Orta Anadolu Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Batı Akdeniz Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "Batı Akdeniz Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Güney Ege Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "Güney Ege Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Zafer Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "Zafer Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "İzmir Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "İzmir Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Trakya Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Güney Marmara Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [
+    "Güney Marmara Kalkınma Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Orta Karadeniz Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Kuzeydoğu Anadolu Kalkınma Ajansı",
+   "kategori": "kalkinma_ajansi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Türkiye Tarım Kredi Kooperatifleri",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ulusal Süt Konseyi",
+   "kategori": "uretici_birligi",
+   "kayit": [
+    "Ulusal Süt Konseyi"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TÜSEDAD",
+   "kategori": "uretici_birligi",
+   "kayit": [
+    "TÜSEDAD"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "SETBİR",
+   "kategori": "uretici_birligi",
+   "kayit": [
+    "SETBİR"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TÜRKİYEM-BİR",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "BESD-BİR",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "YUM-BİR",
+   "kategori": "uretici_birligi",
+   "kayit": [
+    "YUM-BİR"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği",
+   "kategori": "uretici_birligi",
+   "kayit": [
+    "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Türkiye Damızlık Koyun Keçi Yetiştiricileri Merkez Birliği",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Türkiye Arı Yetiştiricileri Merkez Birliği",
+   "kategori": "uretici_birligi",
+   "kayit": [
+    "Türkiye Arı Yetiştiricileri Merkez Birliği"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "ÇUKOBİRLİK",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "TARİŞ",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "TRAKYABİRLİK",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "MARMARABİRLİK",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "FİSKOBİRLİK",
+   "kategori": "uretici_birligi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "TARMAKBİR",
+   "kategori": "teknoloji",
+   "kayit": [
+    "TARMAKBİR"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TÜBİTAK MAM",
+   "kategori": "teknoloji",
+   "kayit": [
+    "TÜBİTAK MAM"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TÜBİTAK BİLGEM",
+   "kategori": "teknoloji",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "TÜBİTAK TEYDEB",
+   "kategori": "teknoloji",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Çukurova Teknokent",
+   "kategori": "teknoloji",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin Teknopark",
+   "kategori": "teknoloji",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "ODTÜ Teknokent",
+   "kategori": "teknoloji",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "İTÜ ARI Teknokent",
+   "kategori": "teknoloji",
+   "kayit": [
+    "İTÜ ARI Teknokent"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Konya Teknokent",
+   "kategori": "teknoloji",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Ege Teknopark",
+   "kategori": "teknoloji",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Türkiye Ziraat Odaları Birliği",
+   "kategori": "meslek_kurulusu",
+   "kayit": [
+    "Türkiye Ziraat Odaları Birliği"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ziraat Mühendisleri Odası",
+   "kategori": "meslek_kurulusu",
+   "kayit": [
+    "Ziraat Mühendisleri Odası"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Türk Veteriner Hekimleri Birliği",
+   "kategori": "meslek_kurulusu",
+   "kayit": [
+    "Türk Veteriner Hekimleri Birliği"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Gıda Mühendisleri Odası",
+   "kategori": "meslek_kurulusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Türkiye Odalar ve Borsalar Birliği",
+   "kategori": "meslek_kurulusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Türkiye İhracatçılar Meclisi",
+   "kategori": "meslek_kurulusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "TÜRKTOB",
+   "kategori": "meslek_kurulusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "TSÜAB",
+   "kategori": "meslek_kurulusu",
+   "kayit": [
+    "TSÜAB"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "BİSAB",
+   "kategori": "meslek_kurulusu",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Akdeniz İhracatçı Birlikleri",
+   "kategori": "meslek_kurulusu",
+   "kayit": [
+    "Akdeniz İhracatçı Birlikleri"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Tarım Dünyası",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "Tarım Dünyası"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Tarımdan Haber",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "Tarımdan Haber"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TarımTürk",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "TarımTürk – Genel",
+    "TarımTürk – Bitkisel üretim",
+    "TarımTürk – Ekonomi",
+    "TarımTürk – Hayvancılık"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Agro TV",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "Agro TV"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Gıda Tarım",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "Gıda Tarım"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Tarım Pusulası",
+   "kategori": "haber_ekonomi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Tarımziraat",
+   "kategori": "haber_ekonomi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Bloomberg HT",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "Bloomberg HT Tarım"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Ekonomim",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "Ekonomi Gazetesi – Tarım süzgeci"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Dünya Gazetesi",
+   "kategori": "haber_ekonomi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Anadolu Ajansı",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "Anadolu Ajansı Ekonomi – Tarım süzgeci"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "TRT Haber",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "TRT Haber"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "NTV",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "NTV"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "CNBC-e",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "CNBC-e"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "İhlas Haber Ajansı",
+   "kategori": "haber_ekonomi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Demirören Haber Ajansı",
+   "kategori": "haber_ekonomi",
+   "kayit": [
+    "Demirören Haber Ajansı"
+   ],
+   "kanal": []
+  },
+  {
+   "ad": "Yeni Adana",
+   "kategori": "haber_ekonomi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Mersin yerel basını (seçilecek)",
+   "kategori": "haber_ekonomi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Konya yerel basını (seçilecek)",
+   "kategori": "haber_ekonomi",
+   "kayit": [],
+   "kanal": []
+  },
+  {
+   "ad": "Şanlıurfa yerel basını (seçilecek)",
+   "kategori": "haber_ekonomi",
+   "kayit": [],
+   "kanal": []
+  }
+ ]
+}
