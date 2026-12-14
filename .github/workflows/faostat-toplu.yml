@@ -1,11 +1,11 @@
 name: FAOSTAT toplu
 
-# Her ayın 12'sinde 04.23 UTC (07.23 TSİ) ve elle. FAOSTAT QCL, PP, RL, RFN, RP toplu dosyalarını indirir; Türkiye ve
+# Her pazartesi 04.23 UTC (07.23 TSİ) ve elle (editör kararı 11 Aralık 2026: haftalık). FAOSTAT QCL, PP, RL, RFN, RP toplu dosyalarını indirir; Türkiye ve
 # 10 karşılaştırma ülkesinin satırlarını ayıklar; hepsini `veri-faostat` Release ekine koyar (aynı adlı ek yenilenir).
 # main ve data dallarına yazmaz; anahtar gerekmez.
 on:
   schedule:
-    - cron: "23 4 12 * *"
+    - cron: "23 4 * * 1"
   workflow_dispatch:
 
 permissions:
