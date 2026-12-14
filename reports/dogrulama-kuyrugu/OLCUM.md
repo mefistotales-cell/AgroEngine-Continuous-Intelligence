@@ -81,4 +81,29 @@ Hepsi düzeltildi ve test edildi.
 - Eski kayıtların ön taraması (5.813 satır) sunucudaki erişim hafızasıyla hesaplanır. Bu ortamda o dosya yok; ölçülmedi. Sunucuda bir sonraki `tob_belge` döngüsünde rapora `dogrulama_on_tarama` olarak girer.
 - Bellek: 5 belgeyi sırayla işleyen Docling sürecinin tepe kullanımı 2654 MB, bağımsız sette 2408 MB oldu. Bu, sunucudaki 2 GB servis sınırının üstündedir. Ölçüm geliştirme ortamındadır; sunucu ayarları (OCR kapalı, model yolu) farklı olabilir. Sunucu son döngüde TURJAF'ı işlemişti. Yeniden işleme açılmadan önce sunucuda tek belgelik partiyle bellek ölçülmelidir.
 
+## 5. Ortalama ± hata ve önemlilik harfi (ayrıştırıcı sürümü 3)
+
+Sürüm 3 iki yeni hücre biçimini okur:
+- **Ortalama ± hata:** "30.20 ± 0.48", "5.12±0.11 a", "39 ± 0.24 a,b". Değer ortalamadır; hata `sapma` alanına ayrı yazılır. Hatanın SD mi SE mi olduğu başlıkta yazar ve tahmin edilmez.
+- **Önemlilik harfi ya da yıldızı:** "612,5 bc", "7.1*". Harf `onem` alanına yazılır. Yalnız a–h harfleri tanınır; "5 kg" sayı değildir.
+
+Başlık ve ara başlık denetimi de aynı ayrıştırıcıyı kullanır. İlk denemede ± hücreli veri satırları başlık sanılmış ve sütun başlığına karışmıştı ("FO / 81.67 ± 2.20 / …"). Bu ölçümde yakalandı, düzeltildi ve test edildi.
+
+Aynı Docling tablolarıyla, sürüm 2'ye karşı ölçüldü:
+
+| Belge | Sayısal kayıt (s2 → s3) | Etiket+birimli | Kuyruk satırı |
+|---|---|---|---|
+| pensoft 205677 | 118 → 467 | 104 → 125 | 18 → 342 |
+| agrolife 641 | 4 → 92 | 0 → 68 | 6 → 24 |
+| DergiPark 410655 | 0 → 135 | 0 → 15 | 3 → 120 |
+| DergiPark 2926008 | 483 → 600 | 252 → 291 | 232 → 310 |
+| Diğer 6 belge | değişmedi | değişmedi | değişmedi |
+| **Toplam (10 belge)** | 2.456 → 3.145 | 442 → 585 | 2.028 → 2.565 |
+
+Elle denetim: yeni birim atanan 143 hücre, 27 grupta. Her grup Docling başlığı ve satır etiketiyle karşılaştırıldı.
+- Yanlış birim: 0.
+- Sürüm 2'de birim ya da etiket atanmış hiçbir hücrenin ataması değişmedi.
+
+Kuyruk yükseldi, çünkü daha önce hiç okunmayan hücreler artık okunuyor. Bunların çoğunun birimi belgede yalnız tablo başlığında yazıyor; örneğin pensoft Tablo 3–5'te "% of total fatty acids". Bu hücreler ancak D21 (aday, kapalı) açılırsa birim alabilir.
+
 Genel yeterlilik puanı (52/100) bu ölçümle değişmez.
