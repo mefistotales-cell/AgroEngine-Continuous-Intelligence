@@ -506,6 +506,8 @@ INVENTORY_FILE = Path(__file__).resolve().parents[1] / "config" / "bilgi_hazines
 CLOSURE_STATUS = ("devam_ediyor", "kismi", "kapandi")
 VERIFY_RESULTS = ("dogrulandi", "otomatik_kontrol_gecti", "dogrulanamadi")
 PRIORITY = ("P0", "P1", "P2", "P3")
+# Tanımlı eksiklerin (ör. pat-01, ces-01) ek alanları: kuyruk görevine tanım ve kapanış ölçütü olarak taşınır.
+TANIM_ALANLARI = ("tanim", "gundem_alani", "beklenen_veri", "kapanis_olcutu", "kuyruk_konusu", "program", "erisim", "erisim_notu")
 
 
 def _check_closure(p):
@@ -568,7 +570,8 @@ def queue(inv=None, closures=None):
         status = last.get(g["id"], {}).get("status", g["durum"])
         if status != "kapandi":
             out.append({k: g[k] for k in ("id", "hazine", "oncelik", "konu", "gereken_kanit_sinifi", "aday_kaynaklar",
-                                          "sonraki_adim")} | {"durum": status})
+                                          "sonraki_adim")} | {"durum": status}
+                       | {k: g[k] for k in TANIM_ALANLARI if k in g})
     return out
 
 

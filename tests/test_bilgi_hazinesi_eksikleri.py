@@ -73,3 +73,90 @@ def test_sonuc_gerceklesen_deneme_olmadan_girilemez():
         jsonschema.validate(x, schema)
     s["gerceklesen_deneme"] = {"yer": "Adana", "tarih": "2027-09", "kaynak": "https://example.org/rapor"}
     jsonschema.validate(x, schema)
+
+
+# --- Tanımlı yeni maddeler (14 Aralık 2026): havada tanımsız bilgi bırakılmaz -----------------------------------------
+YENI = {"pat-01", "pat-02", "pat-03", "ces-01", "ces-02", "tek-08"}
+TANIM_ALANLARI = ("tanim", "gundem_alani", "beklenen_veri", "kapanis_olcutu", "kuyruk_konusu", "erisim", "erisim_notu")
+
+
+def _hazine_of(eksik_id):
+    return next(h for h in DATA["hazineler"] if any(e["id"] == eksik_id for e in h["eksikler"]))
+
+
+def test_yeni_maddeler_var_ve_tam_tanimli():
+    by_id = {e["id"]: e for e in EKSIKLER}
+    assert YENI <= set(by_id)
+    for i in YENI:
+        for alan in TANIM_ALANLARI:
+            assert str(by_id[i].get(alan, "")).strip(), (i, alan)
+        assert by_id[i]["durum"] == "baslanmadi"  # kanıt yok: ilerleme yazılmaz
+
+
+def test_yeni_maddelerin_alani_ve_kuyruk_konusu_gundemle_tutarli():
+    from app import arastirma_gundemi as g
+    cfg = g.yukle()
+    programlar = {p["id"] for p in cfg["programlar"]}
+    by_id = {e["id"]: e for e in EKSIKLER}
+    for i in YENI:
+        e, h = by_id[i], _hazine_of(i)
+        assert e["kuyruk_konusu"] == h["id"] or i == "tek-08" and e["kuyruk_konusu"] == "teknoloji", i
+        s = g.siniflandir(h["id"], e["konu"], cfg)
+        assert (s["alan"] or "diger") == e["gundem_alani"], (i, s)
+        if "program" in e:
+            assert e["program"] in programlar and s["program"] == e["program"], i
+
+
+def test_patent_alani_kuyruk_konusu_aldi():
+    from app import arastirma_gundemi as g
+    a = g.alan_bul("patent")
+    assert a and a["id"] == "patent_arge" and a["agirlik_yuzde"] == 15
+
+
+def test_patent_maddeleri_kanit_ve_hukuki_iddia_sinirlari():
+    by_id = {e["id"]: e for e in EKSIKLER}
+    assert "çalışan teknoloji" in by_id["pat-01"]["tanim"] and "ticari başarı kanıtı sayılmaz" in by_id["pat-01"]["tanim"]
+    assert "hukuki iddia üretmez" in by_id["pat-02"]["tanim"]
+    assert "Motor tek başına" in by_id["pat-01"]["kapanis_olcutu"]
+    for alan in ("yayın numarası", "aile", "başvuru tarihi", "ülke", "başvuru sahibi", "IPC/CPC"):
+        assert alan in by_id["pat-01"]["beklenen_veri"], alan
+
+
+def test_cesit_maddeleri_erisim_kapali_ve_izne_bagli():
+    by_id = {e["id"]: e for e in EKSIKLER}
+    assert by_id["ces-01"]["erisim"] == "izin_bekleniyor" and "robots" in by_id["ces-01"]["erisim_notu"]
+    assert by_id["ces-02"]["erisim"] == "izin_bekleniyor"
+    assert "NVT" in by_id["ces-02"]["sonraki_adim"]
+
+
+def test_tanimli_madde_tanimsiz_alanla_gelirse_sema_reddeder():
+    import jsonschema
+    schema = json.loads((ROOT / "config" / "schemas" / "bilgi_hazinesi_eksikleri.schema.json").read_text(encoding="utf-8"))
+    bozuk = json.loads(json.dumps(DATA))
+    h = next(h for h in bozuk["hazineler"] if h["id"] == "patent")
+    del h["eksikler"][0]["kapanis_olcutu"]
+    try:
+        jsonschema.validate(bozuk, schema)
+    except jsonschema.ValidationError as e:
+        assert "kapanis_olcutu" in e.message
+    else:
+        raise AssertionError("kapanis_olcutu eksik olduğu hâlde şema geçti")
+
+
+def test_kuyruga_tanim_ve_kapanis_olcutu_tasinir():
+    from app import arastirma_kuyrugu as k
+    from app import knowledge
+    g = {x["id"]: x for x in knowledge.queue()}
+    assert g["pat-01"]["kapanis_olcutu"] and g["pat-01"]["gundem_alani"] == "patent_arge"
+    gorev = {x["gorev_id"]: x for x in k.envanter_gorevleri(list(g.values()))}
+    assert gorev["eks-pat-01"]["basari_olcutu"] == g["pat-01"]["kapanis_olcutu"]
+    assert "tanım:" in gorev["eks-pat-01"]["gerekce"]
+    assert gorev["eks-eko-01"]["basari_olcutu"].startswith("Kanıt sınıfı")  # eski maddeler değişmedi
+
+
+def test_yeni_maddeler_mevcut_kimlikleri_cogaltmaz():
+    konular = [e["konu"].casefold() for e in EKSIKLER if e["id"] not in YENI]
+    for i in YENI:
+        yeni = next(e["konu"].casefold() for e in EKSIKLER if e["id"] == i)
+        assert yeni not in konular
+    assert "pat-01" in next(e for e in EKSIKLER if e["id"] == "tek-03")["not"]

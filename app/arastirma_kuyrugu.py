@@ -195,9 +195,11 @@ def envanter_gorevleri(kuyruk):
     for g in kuyruk:
         out.append({"gorev_id": "eks-" + g["id"], "kaynak": "envanter", "kaynak_kimligi": g["id"], "konu": g["hazine"],
                     "urun": None, "kapsam": "Türkiye", "eksik": g["konu"],
-                    "gerekce": f"Bilgi hazinesi eksik envanteri ({g['hazine']}, {g['oncelik']}); sonraki adım: {g['sonraki_adim']}",
+                    "gerekce": f"Bilgi hazinesi eksik envanteri ({g['hazine']}, {g['oncelik']}); sonraki adım: {g['sonraki_adim']}"
+                               + (f"; tanım: {g['tanim']}; beklenen veri: {g['beklenen_veri']}" if g.get("tanim") else ""),
                     "oncelik": g["oncelik"], "eksiklik": g["durum"], "onerilen_kaynaklar": g.get("aday_kaynaklar") or [],
-                    "basari_olcutu": f"Kanıt sınıfı '{g['gereken_kanit_sinifi']}' olan kaynaklı kayıt ve eksik kapanışı "
+                    "basari_olcutu": g.get("kapanis_olcutu") or
+                                     f"Kanıt sınıfı '{g['gereken_kanit_sinifi']}' olan kaynaklı kayıt ve eksik kapanışı "
                                      "(knowledge gap_closure)", "talep_eden": "envanter"})
     return out
 
