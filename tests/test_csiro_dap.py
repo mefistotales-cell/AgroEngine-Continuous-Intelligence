@@ -146,3 +146,7 @@ def test_http_hatasi_kismi_sonuc_ve_metin_verir():
 def test_json_olmayan_yanit():
     ist, _, _ = istemci(["<html>kabuk</html>"])
     assert m.ara("a", ist)["hata"] == "yanıt JSON değil"
+
+
+def test_varsayilan_istemcide_robots_kapisi_acik():
+    assert m._istemci().robots_fetch is not None

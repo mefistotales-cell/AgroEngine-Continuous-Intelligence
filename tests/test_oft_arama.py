@@ -136,3 +136,8 @@ def test_hizli_ikinci_istek_beklenir():
     m.ara("a", ist)
     m.ara("b", ist)
     assert saat.uykular and min(saat.uykular) >= 0.99
+
+
+def test_varsayilan_istemcide_robots_kapisi_acik():
+    ist = m._istemci()
+    assert ist.robots_fetch is not None

@@ -12,7 +12,7 @@ Bu modül aday üretir; hazineye ya da siteye yazmaz.
 import json
 import urllib.parse
 
-from app.dis_kaynak_erisim import ErisimHatasi, KibarIstemci, ayar
+from app.dis_kaynak_erisim import ErisimHatasi, KibarIstemci, ayar, varsayilan_robots_fetch
 
 V2_KATMAN = "Kaynak keşfi"  # motor envanteri (V2 §12) katmanı
 HOST = "data.csiro.au"
@@ -26,7 +26,7 @@ ALANLAR = ("doi", "baslik", "aciklama", "lisans", "lisans_durumu", "lisans_adres
 def _istemci(istemci=None, aralik=None, robots_fetch=None):
     if istemci is not None:
         return istemci
-    return KibarIstemci(aralik={HOST: 1.0, **((ayar().get("aralik_sn") or {})), **(aralik or {})}, robots_fetch=robots_fetch)
+    return KibarIstemci(aralik={HOST: 1.0, **((ayar().get("aralik_sn") or {})), **(aralik or {})}, robots_fetch=robots_fetch or varsayilan_robots_fetch())
 
 
 def url_kur(sorgu, sayfa=1, boyut=25):
