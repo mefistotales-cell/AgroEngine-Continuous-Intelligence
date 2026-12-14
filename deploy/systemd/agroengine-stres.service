@@ -1,0 +1,34 @@
+[Unit]
+Description=AgroEngine 24 saatlik sunucu testi (V7; yayın yok, test verisi ayrı veritabanında)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=agroengine
+Group=agroengine
+WorkingDirectory=/opt/agroengine/app
+# Yapay zekâ anahtarları (Server bootstrap → deploy / ai-anahtar kurar; yoksa model adımları güvenli yedek yola düşer).
+EnvironmentFile=-/etc/agroengine/ai.env
+Environment=PYTHONUNBUFFERED=1
+# Test boyunca olağan döngü durur (iki yük birbirini ezmesin); test bitince ya da durdurulunca geri açılır.
+ExecStartPre=+/bin/systemctl stop agroengine-cycle.timer
+ExecStartPre=+/bin/sh -c 'while [ "$$(systemctl is-active agroengine-cycle.service)" = activating ] || systemctl is-active -q agroengine-cycle.service; do sleep 15; done'
+ExecStart=/opt/agroengine/venv/bin/python -m app.stres_yurutucu kos --config /opt/agroengine/app/config/stres_testi.json --state /var/lib/agroengine
+ExecStopPost=+/bin/systemctl start agroengine-cycle.timer
+TimeoutStartSec=50min
+TimeoutStopSec=180
+KillMode=mixed
+Restart=on-failure
+RestartSec=60
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/agroengine
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+# Olağan döngüyle aynı 3 GB sınırı (editör kararı, 14 Aralık 2026): tek Docling belgesi 2,1-2,4 GB; aynı anda tek ağır iş.
+MemoryMax=3G

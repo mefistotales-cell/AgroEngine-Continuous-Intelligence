@@ -1,0 +1,993 @@
+{
+ "aciklama": "24 saatlik sunucu testi (V7, editör talimatı 14 Aralık 2026). Görev komutları scripts/server/cycle.sh ile aynıdır; test verisi ayrı veritabanında. Yayın yok.",
+ "publish_enabled": false,
+ "sure_saat": 24,
+ "ornekleme_sn": 5,
+ "deneme_max": 3,
+ "esikler": {
+  "bellek_bos_min_pct": 15,
+  "bellek_kritik_pct": 6,
+  "swap_max_mb": 1024,
+  "disk_max_pct": 85,
+  "psi_avg10_max": 20,
+  "cgroup_bos_min_mb": 700,
+  "cgroup_kritik_mb": 200
+ },
+ "eszamanlilik": {
+  "hafif_bas": 4,
+  "hafif_min": 2,
+  "hafif_max": 12,
+  "agir_max": 1,
+  "cpu_bos_artir_pct": 15
+ },
+ "kopyalanacak_durum": [
+  "tob-erisim.sqlite3",
+  "arastirma-kuyrugu.sqlite3"
+ ],
+ "ortam": {
+  "PYTHONUNBUFFERED": "1"
+ },
+ "agir_ortam": {
+  "DOCLING_ARTIFACTS_PATH": "{STATE}/docling-modeller",
+  "HF_HUB_OFFLINE": "1"
+ },
+ "asamalar": [
+  {
+   "ad": "baslangic",
+   "bas_saat": 0,
+   "bit_saat": 1,
+   "oncelik": []
+  },
+  {
+   "ad": "kaynak_taramasi",
+   "bas_saat": 1,
+   "bit_saat": 4,
+   "oncelik": [
+    "turkiye_kaynak",
+    "dunya_kaynak",
+    "cok_dilli",
+    "tarim_istatistik"
+   ]
+  },
+  {
+   "ad": "bilim_patent_teknoloji",
+   "bas_saat": 4,
+   "bit_saat": 8,
+   "oncelik": [
+    "bilimsel",
+    "patent",
+    "tarim_teknoloji",
+    "pdf_belge",
+    "bilim_tablo",
+    "grafik_veri"
+   ]
+  },
+  {
+   "ad": "hayvancilik_yem_maliyet",
+   "bas_saat": 8,
+   "bit_saat": 12,
+   "oncelik": [
+    "hayvancilik",
+    "yem_besleme",
+    "uretim_maliyeti",
+    "ekonomik_hesap"
+   ]
+  },
+  {
+   "ad": "butunlesik",
+   "bas_saat": 12,
+   "bit_saat": 16,
+   "oncelik": []
+  },
+  {
+   "ad": "yogun_arastirma_ogrenme",
+   "bas_saat": 16,
+   "bit_saat": 20,
+   "oncelik": [
+    "bilimsel",
+    "ortak_ogrenme",
+    "arge_proje",
+    "cok_dilli"
+   ]
+  },
+  {
+   "ad": "dayaniklilik",
+   "bas_saat": 20,
+   "bit_saat": 22,
+   "oncelik": [
+    "arsivleme",
+    "bilgi_dogrulama"
+   ]
+  },
+  {
+   "ad": "sinav",
+   "bas_saat": 22,
+   "bit_saat": 24,
+   "oncelik": [
+    "bilimsel",
+    "cok_dilli"
+   ]
+  }
+ ],
+ "gorevler": [
+  {
+   "ad": "haber_zinciri",
+   "motorlar": [
+    "turkiye_kaynak",
+    "dunya_kaynak",
+    "kalici_hafiza",
+    "bilgi_dogrulama",
+    "turkiye_uyarlama",
+    "tarim_istatistik"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db",
+    "yz"
+   ],
+   "aralik_dk": 45,
+   "zaman_asimi_sn": 2400,
+   "ciktilar": [
+    "{OUT}/source-intake.json",
+    "{OUT}/gaps-registry.json"
+   ],
+   "komutlar": [
+    [
+     "{PY}",
+     "-m",
+     "app.source_intake",
+     "{OUT}"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.content_intake",
+     "{OUT}"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.corroboration",
+     "{OUT}"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.research_scoring",
+     "{OUT}"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.research_memory",
+     "{OUT}"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.comparison.match",
+     "{OUT}",
+     "--archive",
+     "{DB}"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.comparison.events",
+     "{OUT}",
+     "--queue",
+     "{DB}"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.comparison.faostat",
+     "{OUT}",
+     "--years",
+     "2022,2023"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.comparison.gaps",
+     "{OUT}",
+     "--observations",
+     "config/indicator_observations.json",
+     "{OUT}/faostat-observations.json",
+     "--registry",
+     "{OUT}/gaps-registry.json",
+     "--status",
+     "config/gap_status.json"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.comparison.indicators",
+     "{DB}",
+     "--observations",
+     "config/indicator_observations.json",
+     "{OUT}/faostat-observations.json",
+     "--output",
+     "{OUT}"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.comparison.recommend",
+     "{OUT}",
+     "--assumptions",
+     "config/scenario_assumptions.json"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.knowledge",
+     "{OUT}",
+     "--curated",
+     "config/knowledge_entries.json",
+     "--reviewed",
+     "reviewed-evidence"
+    ]
+   ]
+  },
+  {
+   "ad": "bilim",
+   "motorlar": [
+    "bilimsel",
+    "ortak_ogrenme"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db",
+    "yz"
+   ],
+   "aralik_dk": 10,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.comparison.science",
+    "{OUT}",
+    "--queue",
+    "{DB}"
+   ]
+  },
+  {
+   "ad": "tam_metin",
+   "motorlar": [
+    "bilimsel",
+    "pdf_belge",
+    "bilim_tablo"
+   ],
+   "tur": "agir",
+   "kilitler": [
+    "db",
+    "docling"
+   ],
+   "aralik_dk": 5,
+   "zaman_asimi_sn": 450,
+   "ciktilar": [
+    "{OUT}/science-fulltext.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.comparison.science_fulltext",
+    "{OUT}",
+    "--archive",
+    "{DB}",
+    "--limit",
+    "5"
+   ]
+  },
+  {
+   "ad": "turkiye_arama",
+   "motorlar": [
+    "cok_dilli",
+    "turkiye_uyarlama"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 30,
+   "zaman_asimi_sn": 1200,
+   "kosul_dosya": "/etc/agroengine/searxng/settings.yml",
+   "ciktilar": [
+    "{OUT}/turkey-search.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.turkey_search",
+    "{OUT}",
+    "--archive",
+    "{DB}"
+   ]
+  },
+  {
+   "ad": "agris",
+   "motorlar": [
+    "bilimsel"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 120,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.agris_pilot",
+    "kos",
+    "--state",
+    "{DUR}",
+    "--cikti",
+    "{OUT}",
+    "--arsiv",
+    "{DB}"
+   ]
+  },
+  {
+   "ad": "kaynak_kesfi",
+   "motorlar": [
+    "dunya_kaynak",
+    "turkiye_kaynak"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 60,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.kaynak_kesfi",
+    "{OUT}",
+    "--son",
+    "{DUR}/kaynak-kesfi-son.json"
+   ]
+  },
+  {
+   "ad": "kuresel_kesif",
+   "motorlar": [
+    "dunya_kaynak",
+    "cok_dilli"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 60,
+   "zaman_asimi_sn": 1200,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.kaynak_kesfi",
+    "{OUT}",
+    "--adaylar",
+    "config/kuresel_kesif.json",
+    "--dosya",
+    "kuresel-kesif.json",
+    "--okuma",
+    "--son",
+    "{DUR}/kuresel-kesif-son.json"
+   ]
+  },
+  {
+   "ad": "onarim_kesfi",
+   "motorlar": [
+    "dunya_kaynak"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 120,
+   "zaman_asimi_sn": 1200,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.kaynak_kesfi",
+    "{OUT}",
+    "--basarisiz",
+    "{DB}",
+    "--dosya",
+    "onarim-kesfi.json",
+    "--okuma",
+    "--son",
+    "{DUR}/onarim-kesfi-son.json"
+   ]
+  },
+  {
+   "ad": "onarim_adaylari",
+   "motorlar": [
+    "turkiye_kaynak"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 120,
+   "zaman_asimi_sn": 1200,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.kaynak_kesfi",
+    "{OUT}",
+    "--adaylar",
+    "config/kaynak_onarim_adaylari.json",
+    "--dosya",
+    "onarim-adaylari.json",
+    "--okuma",
+    "--son",
+    "{DUR}/onarim-adaylari-son.json"
+   ]
+  },
+  {
+   "ad": "borsa",
+   "motorlar": [
+    "tarim_istatistik",
+    "ekonomik_hesap"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 120,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.open_data",
+    "borsa",
+    "--archive",
+    "{DB}",
+    "--out",
+    "{OUT}/open-data",
+    "--son",
+    "{DUR}/borsa-son.json"
+   ]
+  },
+  {
+   "ad": "uyari",
+   "motorlar": [
+    "iklim"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 60,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.open_data",
+    "uyari",
+    "--archive",
+    "{DB}",
+    "--out",
+    "{OUT}/open-data"
+   ]
+  },
+  {
+   "ad": "piyasa",
+   "motorlar": [
+    "tarim_istatistik"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.open_data",
+    "piyasa",
+    "--archive",
+    "{DB}",
+    "--out",
+    "{OUT}/open-data",
+    "--son",
+    "{DUR}/piyasa-son.json"
+   ]
+  },
+  {
+   "ad": "acik_veri",
+   "motorlar": [
+    "tarim_istatistik"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 1800,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.open_data",
+    "kuresel",
+    "--archive",
+    "{DB}",
+    "--out",
+    "{OUT}/open-data",
+    "--son-dizin",
+    "{DUR}"
+   ]
+  },
+  {
+   "ad": "hedef_tazeleme",
+   "motorlar": [
+    "turkiye_kaynak"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 1440,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.hedef_tazeleme",
+    "{OUT}",
+    "--son",
+    "{DUR}/hedef-tazeleme-son.json"
+   ]
+  },
+  {
+   "ad": "derin_arastirma",
+   "motorlar": [
+    "bilimsel",
+    "arge_proje",
+    "ortak_ogrenme"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db",
+    "kuyruk",
+    "tob"
+   ],
+   "aralik_dk": 120,
+   "zaman_asimi_sn": 1800,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.derin_arastirma",
+    "{OUT}",
+    "--son",
+    "{DUR}/derin-arastirma-son.json",
+    "--arsiv",
+    "{DB}",
+    "--kuyruk",
+    "{DUR}/arastirma-kuyrugu.sqlite3",
+    "--tob-durum",
+    "{DUR}/tob-erisim.sqlite3"
+   ]
+  },
+  {
+   "ad": "kuyruk_uret",
+   "motorlar": [
+    "gorev_yonetimi"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "kuyruk"
+   ],
+   "aralik_dk": 30,
+   "zaman_asimi_sn": 600,
+   "komut": [
+    "bash",
+    "-c",
+    "shopt -s nullglob; exec \"$0\" -m app.arastirma_kuyrugu uret --db \"$1\" --kayit \"$2\"/derin-arastirma/*/kayit.json",
+    "{PY}",
+    "{DUR}/arastirma-kuyrugu.sqlite3",
+    "{OUT}"
+   ]
+  },
+  {
+   "ad": "kuyruk_kesfi",
+   "motorlar": [
+    "cok_dilli",
+    "arge_proje",
+    "ortak_ogrenme",
+    "gorev_yonetimi"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "kuyruk"
+   ],
+   "aralik_dk": 15,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.cozum_kesfi",
+    "--kuyruk",
+    "{DUR}/arastirma-kuyrugu.sqlite3",
+    "--sahip",
+    "sunucu",
+    "--en-cok",
+    "6",
+    "--butce-sn",
+    "600",
+    "-n",
+    "5",
+    "--metin-ust",
+    "3",
+    "--out",
+    "{OUT}/kuyruk-kesfi"
+   ]
+  },
+  {
+   "ad": "agtech",
+   "motorlar": [
+    "tarim_teknoloji"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 360,
+   "zaman_asimi_sn": 1800,
+   "ciktilar": [
+    "{OUT}/agtech/discovery.json"
+   ],
+   "komut": [
+    "bash",
+    "-c",
+    "mkdir -p \"$1/agtech\" && \"$0\" -m app.agtech_discovery \"$1/agtech/discovery.json\" --since \"$(date -u -d '29 days ago' +%F)\" && \"$0\" -m app.agtech_catalog \"$1/agtech/discovery.json\" \"$1/agtech\" && \"$0\" -m app.agtech \"$1/agtech\"",
+    "{PY}",
+    "{OUT}"
+   ]
+  },
+  {
+   "ad": "kaynak_arama",
+   "motorlar": [
+    "dunya_kaynak"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 100000,
+   "zaman_asimi_sn": 1800,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.source_discovery",
+    "{OUT}/kaynak-arama"
+   ]
+  },
+  {
+   "ad": "v7_dogrulama",
+   "motorlar": [
+    "bilgi_dogrulama"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 1440,
+   "zaman_asimi_sn": 1200,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.v7_dogrulama",
+    "{OUT}",
+    "--son",
+    "{DUR}/v7-dogrulama-son.json"
+   ]
+  },
+  {
+   "ad": "patent",
+   "motorlar": [
+    "patent"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 1440,
+   "zaman_asimi_sn": 1200,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.patent_kanallari",
+    "{OUT}",
+    "--son",
+    "{DUR}/patent-kanallari-son.json"
+   ]
+  },
+  {
+   "ad": "tob_erisim",
+   "motorlar": [
+    "pdf_belge",
+    "turkiye_kaynak"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "tob"
+   ],
+   "aralik_dk": 10,
+   "zaman_asimi_sn": 450,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.tob_envanter",
+    "{OUT}",
+    "--durum",
+    "{DUR}/tob-erisim.sqlite3",
+    "--parti",
+    "10",
+    "--butce-sn",
+    "300",
+    "--son",
+    "{DUR}/tob-erisim-son.json"
+   ]
+  },
+  {
+   "ad": "tob_belge",
+   "motorlar": [
+    "pdf_belge",
+    "bilim_tablo"
+   ],
+   "tur": "agir",
+   "kilitler": [
+    "tob",
+    "docling"
+   ],
+   "aralik_dk": 10,
+   "zaman_asimi_sn": 900,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.tob_belge",
+    "{OUT}",
+    "--durum",
+    "{DUR}/tob-erisim.sqlite3",
+    "--son",
+    "{DUR}/tob-belge-son.json"
+   ]
+  },
+  {
+   "ad": "tuik_sdmx",
+   "motorlar": [
+    "tarim_istatistik"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 1200,
+   "kosul_dosya": "/etc/agroengine/tuik-api-key",
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.tuik_sdmx",
+    "--state",
+    "{STATE}"
+   ]
+  },
+  {
+   "ad": "hayvancilik",
+   "motorlar": [
+    "hayvancilik"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 600,
+   "ciktilar": [
+    "{OUT}/motor/hayvancilik.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.stres_yurutucu",
+    "motor",
+    "hayvancilik",
+    "--out",
+    "{OUT}/motor",
+    "--db",
+    "{DB}"
+   ]
+  },
+  {
+   "ad": "yem",
+   "motorlar": [
+    "yem_besleme"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 600,
+   "ciktilar": [
+    "{OUT}/motor/yem.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.stres_yurutucu",
+    "motor",
+    "yem",
+    "--out",
+    "{OUT}/motor"
+   ]
+  },
+  {
+   "ad": "maliyet_kesif",
+   "motorlar": [
+    "uretim_maliyeti",
+    "pdf_belge"
+   ],
+   "tur": "agir",
+   "kilitler": [
+    "db",
+    "docling"
+   ],
+   "aralik_dk": 360,
+   "zaman_asimi_sn": 2400,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.cost_discovery",
+    "{OUT}/maliyet",
+    "--archive",
+    "{DB}"
+   ]
+  },
+  {
+   "ad": "maliyet_hesap",
+   "motorlar": [
+    "uretim_maliyeti",
+    "ekonomik_hesap"
+   ],
+   "tur": "cpu",
+   "kilitler": [],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 600,
+   "ciktilar": [
+    "{OUT}/motor/maliyet_hesap.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.agroengine_hesap",
+    "gaps"
+   ]
+  },
+  {
+   "ad": "iklim",
+   "motorlar": [
+    "iklim"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 900,
+   "ciktilar": [
+    "{OUT}/motor/iklim.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.stres_yurutucu",
+    "motor",
+    "iklim",
+    "--out",
+    "{OUT}/motor"
+   ]
+  },
+  {
+   "ad": "toprak_sulama",
+   "motorlar": [
+    "toprak_sulama"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 600,
+   "ciktilar": [
+    "{OUT}/motor/toprak_sulama.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.stres_yurutucu",
+    "motor",
+    "toprak_sulama",
+    "--out",
+    "{OUT}/motor"
+   ]
+  },
+  {
+   "ad": "grafik",
+   "motorlar": [
+    "grafik_veri",
+    "bilim_tablo"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 30,
+   "zaman_asimi_sn": 900,
+   "ciktilar": [
+    "{OUT}/motor/grafik.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.stres_yurutucu",
+    "motor",
+    "grafik",
+    "--out",
+    "{OUT}/motor",
+    "--state",
+    "{STATE}"
+   ]
+  },
+  {
+   "ad": "ekonomi",
+   "motorlar": [
+    "ekonomik_hesap"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 240,
+   "zaman_asimi_sn": 1800,
+   "ciktilar": [
+    "{OUT}/motor/ekonomi.json"
+   ],
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.stres_yurutucu",
+    "motor",
+    "ekonomi",
+    "--out",
+    "{OUT}/motor",
+    "--db",
+    "{DB}"
+   ]
+  },
+  {
+   "ad": "arsiv",
+   "motorlar": [
+    "arsivleme",
+    "kalici_hafiza"
+   ],
+   "tur": "ag",
+   "kilitler": [
+    "db"
+   ],
+   "aralik_dk": 60,
+   "zaman_asimi_sn": 600,
+   "komut": [
+    "bash",
+    "-c",
+    "h=$(date -u +%H); cp \"$0\" \"$1/arsiv/research-$h.duckdb.tmp\" && mv \"$1/arsiv/research-$h.duckdb.tmp\" \"$1/arsiv/research-$h.duckdb\" && sha256sum \"$1/arsiv/research-$h.duckdb\" > \"$1/arsiv/research-$h.duckdb.sha256\"",
+    "{DB}",
+    "{S}"
+   ]
+  },
+  {
+   "ad": "sinav",
+   "motorlar": [
+    "bilimsel",
+    "cok_dilli",
+    "ortak_ogrenme",
+    "bilgi_dogrulama"
+   ],
+   "tur": "ag",
+   "kilitler": [],
+   "aralik_dk": 100000,
+   "zaman_asimi_sn": 7000,
+   "bas_saat": 22,
+   "komut": [
+    "{PY}",
+    "-m",
+    "app.stres_yurutucu",
+    "sinav",
+    "--out",
+    "{S}/sinav",
+    "--rapor",
+    "{S}/reports/EXAM_100.md",
+    "--butce-sn",
+    "5400"
+   ]
+  }
+ ]
+}

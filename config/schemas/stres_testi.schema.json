@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "24 saatlik sunucu testi",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aciklama",
+    "publish_enabled",
+    "sure_saat",
+    "ornekleme_sn",
+    "deneme_max",
+    "esikler",
+    "eszamanlilik",
+    "asamalar",
+    "gorevler"
+  ],
+  "properties": {
+    "aciklama": {
+      "type": "string"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "sure_saat": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 24
+    },
+    "ornekleme_sn": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "deneme_max": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "esikler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bellek_bos_min_pct",
+        "bellek_kritik_pct",
+        "swap_max_mb",
+        "disk_max_pct",
+        "psi_avg10_max",
+        "cgroup_bos_min_mb",
+        "cgroup_kritik_mb"
+      ],
+      "properties": {
+        "bellek_bos_min_pct": {
+          "type": "number"
+        },
+        "bellek_kritik_pct": {
+          "type": "number"
+        },
+        "swap_max_mb": {
+          "type": "number"
+        },
+        "disk_max_pct": {
+          "type": "number",
+          "maximum": 85
+        },
+        "psi_avg10_max": {
+          "type": "number"
+        },
+        "cgroup_bos_min_mb": {
+          "type": "number"
+        },
+        "cgroup_kritik_mb": {
+          "type": "number"
+        }
+      }
+    },
+    "eszamanlilik": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hafif_bas",
+        "hafif_min",
+        "hafif_max",
+        "agir_max",
+        "cpu_bos_artir_pct"
+      ],
+      "properties": {
+        "hafif_bas": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hafif_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hafif_max": {
+          "type": "integer",
+          "maximum": 16
+        },
+        "agir_max": {
+          "const": 1
+        },
+        "cpu_bos_artir_pct": {
+          "type": "number"
+        }
+      }
+    },
+    "kopyalanacak_durum": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9._-]+$"
+      }
+    },
+    "ortam": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "agir_ortam": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "asamalar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ad",
+          "bas_saat",
+          "bit_saat",
+          "oncelik"
+        ],
+        "properties": {
+          "ad": {
+            "type": "string"
+          },
+          "bas_saat": {
+            "type": "number"
+          },
+          "bit_saat": {
+            "type": "number"
+          },
+          "oncelik": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "gorevler": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ad",
+          "motorlar",
+          "tur",
+          "kilitler",
+          "aralik_dk",
+          "zaman_asimi_sn"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "komut"
+            ]
+          },
+          {
+            "required": [
+              "komutlar"
+            ]
+          }
+        ],
+        "properties": {
+          "ad": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "motorlar": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "tur": {
+            "enum": [
+              "ag",
+              "cpu",
+              "agir"
+            ]
+          },
+          "kilitler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aralik_dk": {
+            "type": "number",
+            "minimum": 1
+          },
+          "zaman_asimi_sn": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 10800
+          },
+          "komut": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "komutlar": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "kosul_dosya": {
+            "type": "string"
+          },
+          "ciktilar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bas_saat": {
+            "type": "number"
+          },
+          "etkin": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

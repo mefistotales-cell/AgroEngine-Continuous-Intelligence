@@ -119,6 +119,49 @@ prune_ports() {
   ufw status verbose
 }
 
+# Yapay zekâ ortam dosyası: yalnız varlığı ve anahtar adları yazılır, değerler asla.
+ai_durum() {
+  if [ -s /etc/agroengine/ai.env ]; then
+    echo "yapay zekâ ortam dosyası: var; anahtar adları: $(cut -d= -f1 /etc/agroengine/ai.env | grep -E '_API_KEY$' | tr '\n' ' ')"
+  else
+    echo "yapay zekâ ortam dosyası: yok (model adımları güvenli yedek yola düşer)"
+  fi
+}
+
+# 24 saatlik sunucu testi (docs/STRES_TESTI_24S.md). Biten bir testin klasörü yenisinden önce kenara alınır.
+stres_durum() {
+  systemctl status agroengine-stres.service --no-pager -n 0 2>&1 | head -8 || true
+  F=/var/lib/agroengine/stres/reports/LIVE_STATUS.json
+  if [ -f "$F" ]; then head -c 3000 "$F"; echo; else echo "canlı durum dosyası yok"; fi
+  systemctl list-timers agroengine-cycle.timer --no-pager || true
+  free -m
+  uptime
+}
+
+stres_baslat() {
+  [ -f /etc/systemd/system/agroengine-stres.service ] || { echo "önce deploy"; exit 1; }
+  if systemctl is-active -q agroengine-stres.service; then echo "test zaten çalışıyor"; stres_durum; return 0; fi
+  O=/var/lib/agroengine/stres/durum/oturum.json
+  if [ -f "$O" ]; then
+    bitis=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["bitis"])' "$O")
+    if [[ "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$bitis" ]]; then
+      mv /var/lib/agroengine/stres "/var/lib/agroengine/stres-$(date -u +%Y%m%dT%H%M%SZ)"
+    fi
+  fi
+  ai_durum
+  # Olağan döngü durdurulur (yarıda kalan döngü yalnız kendi çalışma kopyasını kaybeder; hazine döngü sonunda değişir).
+  systemctl stop agroengine-cycle.timer agroengine-cycle.service || true
+  systemctl start --no-block agroengine-stres.service
+  sleep 20
+  stres_durum
+}
+
+stres_durdur() {
+  systemctl stop agroengine-stres.service || true
+  systemctl start agroengine-cycle.timer
+  stres_durum
+}
+
 REPO_URL="https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence.git"
 ARCHIVE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/research.duckdb"
 
@@ -176,6 +219,8 @@ deploy() {
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-cycle.service /opt/agroengine/app/deploy/systemd/agroengine-cycle.timer /etc/systemd/system/
   # GitHub zamanlayıcı bekçisi: saatte bir; anahtar (/etc/agroengine/github-dispatch.token) varsa gecikmiş işi başlatır
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-watch.service /opt/agroengine/app/deploy/systemd/agroengine-watch.timer /etc/systemd/system/
+  # 24 saatlik sunucu testi birimi kurulur ama başlatılmaz (Server bootstrap → stres-baslat; docs/STRES_TESTI_24S.md).
+  install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-stres.service /etc/systemd/system/
   systemctl daemon-reload
   systemctl enable agroengine-cycle.timer && systemctl restart agroengine-cycle.timer  # değişen zamanlayıcı ayarı hemen geçerli
   systemctl enable --now agroengine-watch.timer
@@ -184,6 +229,14 @@ deploy() {
     chown agroengine:agroengine /var/lib/agroengine/service-start
   fi
   systemctl start --no-block agroengine-cycle.service
+  # 24 saatlik test isteği (depodaki deploy/server/stres-istegi; docling-enabled deseni). Aynı istek kimliği bir kez başlatılır.
+  if [ -f /opt/agroengine/app/deploy/server/stres-istegi ]; then
+    istek=$(head -n 1 /opt/agroengine/app/deploy/server/stres-istegi | tr -dc 'A-Za-z0-9_.:-')
+    if [ -n "$istek" ] && [ "$(cat /var/lib/agroengine/stres-istek-son 2>/dev/null)" != "$istek" ]; then
+      echo "$istek" > /var/lib/agroengine/stres-istek-son
+      stres_baslat
+    fi
+  fi
   status
 }
 
@@ -255,6 +308,8 @@ status() {
   say "Zamanlayıcı"
   systemctl list-timers agroengine-cycle.timer agroengine-watch.timer --no-pager || true
   say "GitHub zamanlayıcı bekçisi (anahtarın kendisi yazdırılmaz; yalnızca var/yok)"
+  ai_durum
+  if [ -f /etc/systemd/system/agroengine-stres.service ]; then stres_durum; fi
   if [ -s /etc/agroengine/github-dispatch.token ]; then echo "tetikleme anahtarı: var"; else echo "tetikleme anahtarı: yok (yalnızca izleniyor)"; fi
   journalctl -u agroengine-watch.service --no-pager -n 40 -o cat 2>/dev/null | grep '^GITHUB_WATCH' | tail -n 3 || echo "bekçi kaydı yok"
   cat /var/lib/agroengine/github-kick.json 2>/dev/null && echo || echo "henüz tetikleme yapılmadı"
@@ -290,5 +345,9 @@ case "$STEP" in
   deploy) deploy ;;
   services) services ;;
   status) status ;;
+  ai-anahtar) ai_durum ;;
+  stres-baslat) stres_baslat ;;
+  stres-durdur) stres_durdur ;;
+  stres-durum) stres_durum ;;
   *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status)" >&2; exit 2 ;;
 esac

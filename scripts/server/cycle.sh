@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # AgroEngine sunucu döngüsü (systemd zamanlayıcısıyla). Kaynak okuma → hafıza → karşılaştırma → eksikler → bilim →
-# öneri → bilgi birikimi → çalışma kaydı. Yayın yok, GitHub'a ve siteye yazma yok, yapay zekâ anahtarı yok (model
-# gerektiren adımlar güvenli yedek yola düşer). Taslaklar GitHub'da üretilmeye devam eder.
+# öneri → bilgi birikimi → çalışma kaydı. Yayın yok, GitHub'a ve siteye yazma yok. Yapay zekâ anahtarları servis ortamından
+# gelir (/etc/agroengine/ai.env, 14 Aralık 2026); dosya yoksa model gerektiren adımlar güvenli yedek yola düşer.
 # Sunucu ilkesi (editör kararı, 13 Aralık 2026): kaynaklar ve toplayıcı motorlar sunucuda çalışır; GitHub yalnız
 # sunucu paketini hazineye işler ve yayın/inceleme için kullanılır (docs/SUNUCU_ILKESI.md).
 # Tek bilgi hazinesi `data` dalıdır: döngü başında hazine oradan tazelenir (erişilemezse yerel kopya); döngü sonunda
