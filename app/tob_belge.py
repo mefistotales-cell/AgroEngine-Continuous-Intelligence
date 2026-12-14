@@ -237,8 +237,9 @@ def alanlar(bloklar, tablolar, cfg, kayit, sozluk, iller, ilce_listesi, konular=
 # Ayrıştırıcı sürümü: tablo çıkarma kuralı değişince artar; eski sürümle işlenmiş belgeler isteğe bağlı yeniden işlenir
 # (`belge_isleme.yeniden_isleme_parti`, varsayılan 0 = kapalı; açmak editör onayı ister).
 #   1: ilk satır sütun başlığı, sayısal ilk sütun etiket sayılmaz.
+#   3: ortalama ± hata hücresi (değer ortalama, hata `sapma`) ve önemlilik harfi/yıldızı (`onem`) okunur.
 #   2: tanımlayıcı ilk sütun (GN 15), çok satırlı başlık ve birim mirası, Docling 0,1,2 sütun adları, istatistik satırı.
-AYRISTIRICI_SURUMU = 2
+AYRISTIRICI_SURUMU = 3
 # İlk sütun başlığı bu sözcüklerden biriyse o sütundaki sayısal/alfasayısal kodlar satır etiketidir ("GN 15").
 TANIMLAYICI = re.compile(r"^(?:gn|genotypes?|genotip(?:ler)?|lines?|hat(?:lar)?|cultivars?|çeşit(?:ler)?|cesit(?:ler)?|"
                          r"varieties|variety|no|nr|number|sıra no|code|kod|accessions?|isolates?|izolat(?:lar)?|id|"
@@ -308,7 +309,7 @@ def ara_baslik(r):
     İlk sütun boş ya da aynı metin olmalı; en az iki hücre."""
     from app.pdf_tables import number
     degerler = [h for h in r[1:] if not _bos(h)]
-    if len(degerler) < 2 or len(set(degerler)) != 1 or number(degerler[0]) is not None:
+    if len(degerler) < 2 or len(set(degerler)) != 1 or hucre_ayristir(degerler[0]) is not None:
         return None
     return degerler[0] if _bos(r[0]) or r[0] == degerler[0] else None
 
@@ -330,7 +331,7 @@ def tablo_baslik(rows):
     i = bas + 1
     while i < len(rows) - 1 and len(ust) < 4:
         r = rows[i]
-        if any(number(h) is not None for h in r[1:]) or all(_bos(h) for h in r):
+        if any(hucre_ayristir(h) is not None for h in r[1:]) or all(_bos(h) for h in r):
             break
         ust.append(r)
         i += 1
@@ -358,6 +359,31 @@ def tablo_baslik(rows):
 
 
 BINLIK = re.compile(r"\d{1,3}(?:[\s\u00a0]\d{3})+(?:[.,]\d+)?")
+
+
+_SAYI = r"\d[\d.,]*"
+# "30.20 ± 0.48", "5.12±0.11 a", "13.91 ± 0.01 de", "1.2 +/- 0.3": ortalama ± hata (SD/SE; hangisi olduğu başlıkta yazar).
+_HARF = r"(?:[a-h](?:,?[a-h]){0,3}|[A-H](?:,?[A-H]){0,3})"
+ORT_HATA = re.compile(rf"({_SAYI})\s*(?:±|\+/-|\+-)\s*({_SAYI})\s*({_HARF}\*{{0,3}}|\*{{1,3}})?")
+# "12.5a", "612,5 bc", "7.1*": önemlilik harfi ya da yıldızı (Duncan/LSD/Tukey grupları). Yalnız a-h; birim sözcüğü değildir.
+HARFLI = re.compile(rf"({_SAYI})\s*({_HARF})?(\*{{1,3}})?")
+
+
+def hucre_ayristir(hucre, supheli=False):
+    """Hücre → {"deger", "sapma", "onem"} ya da None. Ortalama ± hata hücresinde değer ortalamadır, hata `sapma` olarak
+    ayrı tutulur; önemlilik harfi/yıldızı `onem` olur. Harf yalnız a-h (tek tür harf) ve sayıdan sonra; "5 kg" sayı değildir."""
+    from app.pdf_tables import number
+    h = " ".join((hucre or "").split())
+    m = ORT_HATA.fullmatch(h)
+    if m:
+        ort, hata = number(m.group(1)), number(m.group(2))
+        return {"deger": ort, "sapma": hata, "onem": m.group(3)} if ort is not None and hata is not None else None
+    m = HARFLI.fullmatch(h)
+    if m and (m.group(2) or m.group(3)):
+        deger = number(m.group(1))
+        return {"deger": deger, "sapma": None, "onem": (m.group(2) or "") + (m.group(3) or "")} if deger is not None else None
+    deger = hucre_sayisi(h, supheli)
+    return {"deger": deger, "sapma": None, "onem": None} if deger is not None else None
 
 
 def hucre_sayisi(hucre, supheli=False):
@@ -401,7 +427,7 @@ def sayisal_kayitlar(tablolar, koken, sinir, baslik_birimi=False):
             tablo_birimi = bulunan.pop() if len(bulunan) == 1 else None
         adet = 0
         for i, r in enumerate(rows[ilk_veri:], start=ilk_veri):
-            yeni_ara = ara_baslik(r[e:]) if not any(number(h) is not None for h in r[e + 1:]) else None
+            yeni_ara = ara_baslik(r[e:]) if not any(hucre_ayristir(h) is not None for h in r[e + 1:]) else None
             if yeni_ara:  # ara başlık: birimi sonraki ara başlığa kadar geçerlidir (birimsizse önceki birim düşer)
                 ara, ara_birimi = yeni_ara, _birim(yeni_ara)
                 continue
@@ -415,9 +441,10 @@ def sayisal_kayitlar(tablolar, koken, sinir, baslik_birimi=False):
             kodlu = bool(etiket) and tanimlayici and etiket != ilk
             istatistik = bool(etiket and ISTATISTIK.match(_kucuk_tr(ilk)))
             for j, hucre in enumerate(r[e + 1:], start=e + 1):
-                deger = hucre_sayisi(hucre, supheli)
-                if deger is None:
+                ayr = hucre_ayristir(hucre, supheli)
+                if ayr is None:
                     continue
+                deger = ayr["deger"]
                 parcalar = sutunlar[j] if j < len(sutunlar) else []
                 sutun = " / ".join(parcalar)
                 birim, kaynak, celiski = None, None, False
@@ -444,7 +471,8 @@ def sayisal_kayitlar(tablolar, koken, sinir, baslik_birimi=False):
                 k = {"anahtar": hashlib.sha256(f"{koken}|{t['index']}|{i}|{j}".encode()).hexdigest()[:24], "koken": koken,
                      "tablo": t["index"], "sayfa": t["page"], "satir": i, "sutun": j, "etiket": (etiket or "")[:120] or None,
                      "sutun_basligi": sutun[:120], "ham": hucre[:60], "deger": deger, "birim": birim,
-                     "birim_kaynagi": kaynak, "tur": "istatistik" if istatistik else "bulgu"}
+                     "birim_kaynagi": kaynak, "tur": "istatistik" if istatistik else "bulgu",
+                     "sapma": ayr["sapma"], "onem": ayr["onem"]}
                 kayitlar.append(k)
                 adet += 1
                 if not etiket or not birim:

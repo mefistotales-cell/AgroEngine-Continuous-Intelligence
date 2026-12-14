@@ -599,3 +599,24 @@ def test_bosluklu_birlesik_hucre_sayi_sayilmaz_olcu_yuksekligi_birim_degil():
     assert tb.hucre_sayisi("612,5") == "612.5"
     assert tb._birim("Rüzgar hızı (2 m)") is None and tb._birim("Derinlik (0-20 cm)") is None
     assert tb._birim("Sıcaklık ( o C)") == "o C"
+
+
+def test_ortalama_hata_ve_onemlilik_harfi_okunur_birim_ve_kelime_okunmaz():
+    assert tb.hucre_ayristir("30.20 ± 0.48") == {"deger": "30.2", "sapma": "0.48", "onem": None}
+    assert tb.hucre_ayristir("39 ± 0.24 a,b") == {"deger": "39", "sapma": "0.24", "onem": "a,b"}
+    assert tb.hucre_ayristir("10.67 ± 0.57a")["onem"] == "a" and tb.hucre_ayristir("1.2 +/- 0.3")["sapma"] == "0.3"
+    assert tb.hucre_ayristir("612,5 bc") == {"deger": "612.5", "sapma": None, "onem": "bc"}
+    assert tb.hucre_ayristir("7.1**")["onem"] == "**"
+    for h in ("5 kg", "1 2 3", "p < 0.05", "NS", "+12.29"):
+        assert tb.hucre_ayristir(h) is None, h
+
+
+def test_ortalama_hatali_satir_baslik_sayilmaz():
+    rows = [["Parameter", "FO", "SO"], ["Initial weight [g]", "30.20 ± 0.48", "30.21 ± 0.44"],
+            ["Weight gain [%]", "166.95 ± 9.07 a", "164.70 ± 10.8 b"], ["SGR", "1.10 ± 0.04", "1.11 ± 0.03"]]
+    kay, dog = tb.sayisal_kayitlar([_t(rows)], "k", 100)
+    assert [k["sutun_basligi"] for k in kay[:2]] == ["FO", "SO"]  # veri satırı başlığa karışmaz
+    assert [(k["etiket"], k["deger"], k["sapma"], k["onem"], k["birim"]) for k in kay[:4]] == [
+        ("Initial weight [g]", "30.2", "0.48", None, "g"), ("Initial weight [g]", "30.21", "0.44", None, "g"),
+        ("Weight gain [%]", "166.95", "9.07", "a", "%"), ("Weight gain [%]", "164.7", "10.8", "b", "%")]
+    assert [d["neden"] for d in dog] == ["birim yok", "birim yok"]  # SGR: birim yazmıyor
