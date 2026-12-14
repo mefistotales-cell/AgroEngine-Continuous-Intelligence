@@ -216,6 +216,30 @@
           },
           "not": {
             "type": "string"
+          },
+          "tarayici_insan_hizinda": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "aday",
+              "not"
+            ],
+            "properties": {
+              "aday": {
+                "type": "boolean"
+              },
+              "sayfalar": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "not": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "description": "Betikle alınamayan, tarayıcıyla açılan sayfalar: insan hızında haftalık tarayıcı çekimine aday mı. aday=true koşulların otomatik/elle okumayı yasaklamadığı anlamına gelir; bot engeli aşılmaz."
           }
         }
       }
