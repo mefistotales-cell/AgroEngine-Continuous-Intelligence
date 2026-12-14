@@ -141,7 +141,7 @@
    "erisim_yolu": "html",
    "ucretsiz_api": "bilinmiyor",
    "anahtar_gerekir": "bilinmiyor",
-   "lisans": "doğrulanmadı",
+   "lisans": "Online Farm Trials kullanım koşulları okundu (farmtrials.com.au/terms-of-use, 14 Aralık 2026): içerik telif korumalıdır, katkıcının koşulları OFT koşullarından önce gelir, bazı kayıtlar ayrı lisans (ör. CC) taşır. Üstveri için açık bir yeniden kullanım lisansı ya da otomatik toplu okuma izni yazmıyor.",
    "robots_durumu": "robots.txt yok (403)",
    "son_basarili_erisim": "2026-12-14",
    "hata": "HTTP 403 (kutu, 14 Ara 2026; derin yoklamada da 403, 13 Ara 2026)",
@@ -252,7 +252,7 @@
      "sonuc": "Betik kabuğu (4,6 KB), sonuç yok; Content-Signal: ai-train=no, use=reference"
     }
    ],
-   "not": "grdc.com.au'nun kendisi 403 vermeye devam ediyor (ana sayfa, robots, sitemap, RSS); aşılmadı. Durum alternatif OFT yoluyla 'okunmuş'. OFT kullanım koşulları (Terms of use) okunmadı; dışa aktarma yolları (/*export.php) robots ile yasak, kullanılmaz."
+   "not": "grdc.com.au'nun kendisi 403 vermeye devam ediyor (ana sayfa, robots, sitemap, RSS); aşılmadı. Durum alternatif OFT yoluyla 'okunmuş'. OFT kullanım koşulları (Terms of use) okunmadı; dışa aktarma yolları (/*export.php) robots ile yasak, kullanılmaz. ADAPTÖR YAZILMADI: koşullar otomatik toplu okumaya açık izin vermiyor, lisans belirsiz, belgelenmiş API yok (arama sayfası ~1,4 MB HTML), dışa aktarma yolları (/*export.php) robots ile yasak. İzin için OFT ekibine (CeRDI, Federation University) yazılması gerekir; bu bir dış mesajdır ve Mustafa'nın onayı olmadan gönderilmez. O zamana kadar yalnız elle arama."
   },
   {
    "id": "ktbl",
@@ -736,9 +736,9 @@
     "bilim"
    ],
    "erisim_yolu": "api",
-   "ucretsiz_api": "robots yasak",
-   "anahtar_gerekir": "bilinmiyor",
-   "lisans": "doğrulanmadı",
+   "ucretsiz_api": "DataCite REST API; anahtarsız; kimliksiz 500 istek/5 dk",
+   "anahtar_gerekir": false,
+   "lisans": "DataCite üstverisi CC0 (support.datacite.org 'Harvesting DataCite DOI Metadata', 14 Aralık 2026). OSF kayıtlarının kendi içerik lisansı kayıt başına değişir (ör. 'No license', CC BY 4.0) ve okunmadan kullanılmaz.",
    "robots_durumu": "robots.txt okundu",
    "son_basarili_erisim": "2026-12-14",
    "hata": "api.osf.io robots ile tümü yasak",
@@ -749,7 +749,8 @@
    "mevcut_kayitlar": [
     "config/kuresel_1000.json",
     "docs/KURESEL_1000_DERIN_YOKLAMA.md",
-    "datasets/agtech/openalex_snapshot.json"
+    "datasets/agtech/openalex_snapshot.json",
+    "app/datacite_osf.py"
    ],
    "denemeler": [
     {
@@ -809,7 +810,7 @@
      "sonuc": "istek yok (robots okunamadı)"
     }
    ],
-   "not": "api.osf.io robots ile tümü yasak, kullanılmadı. DataCite yalnız üstveri (başlık, DOI, tür, tarih) verir; dosya ve tam içerik vermez. DataCite üstverisi için lisans ayrıca doğrulanmadı."
+   "not": "api.osf.io robots ile tümü yasak, kullanılmadı. DataCite yalnız üstveri (başlık, DOI, tür, tarih) verir; dosya ve tam içerik vermez. DataCite üstverisi için lisans ayrıca doğrulanmadı. Adaptör yazıldı: app/datacite_osf.py (yalnız üstveri, yazar adı alınmaz, ≥1 sn aralık, robots ve Retry-After). Gerçek deneme: 'agriculture' sorgusu toplam 1.664, 2 sayfada 50 kayıt, hata yok."
   },
   {
    "id": "soilgrids",
