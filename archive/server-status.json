@@ -1,19 +1,19 @@
 {
-  "exported_at": "20261213T215721Z",
+  "exported_at": "20261214T002343Z",
   "code_version": "6d6619df700dff0a23c2f77bce77d98ddccda0bf",
   "resources": {
     "mem_total_mb": 3915,
-    "mem_available_mb": 2927,
+    "mem_available_mb": 3036,
     "disk_free_gb": 64.1,
     "load1": 0.16
   },
   "latest_run": {
-    "ts": "20261213T211425Z",
+    "ts": "20261213T235024Z",
     "status": "degraded",
     "failed": [
       "kuyruk_kesfi"
     ],
-    "news_items": 1431
+    "news_items": 1443
   },
   "recent_statuses": [
     "degraded",
@@ -23,32 +23,47 @@
   "github_schedule": {
     "status": "gecikme",
     "stale": [
-      "Health check"
+      "Server sync"
     ],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-13T17:13:51Z",
-        "age_h": 4.5,
+        "last": "2026-12-13T22:49:10Z",
+        "age_h": 1.9,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-13T20:23:33Z",
-        "age_h": 1.3,
+        "last": "2026-12-13T22:23:30Z",
+        "age_h": 2.3,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-13T19:42:12Z",
-        "age_h": 2.0,
+        "last": "2026-12-13T22:50:17Z",
+        "age_h": 1.9,
         "limit_h": 2
       }
     },
-    "checked_at": "20261213T214252Z",
+    "checked_at": "20261214T004254Z",
     "kicked": [
-      "Health check"
+      "Server sync"
     ]
   },
-  "search_engines": null,
-  "synced_at": "20261213T222214Z",
+  "search_engines": {
+    "duckduckgo": {
+      "sorgu": 8,
+      "sorgu_yaniti": 8,
+      "sonuc": 77,
+      "cevapsiz": 0,
+      "nedenler": {}
+    },
+    "google cse": {
+      "sorgu": 8,
+      "sorgu_yaniti": 8,
+      "sonuc": 160,
+      "cevapsiz": 0,
+      "nedenler": {}
+    }
+  },
+  "synced_at": "20261214T004331Z",
   "server_sources": {
     "total": 906,
     "ok": 869,
@@ -93,7 +108,7 @@
     ]
   },
   "kaynak_yonlendirme": {
-    "uretildi": "20261213T222214Z",
+    "uretildi": "20261214T004331Z",
     "kaynaklar": {
       "USDA AMS": "sunucu",
       "Farm Progress": "sunucu",
@@ -1006,7 +1021,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261213T222214Z",
+    "uretildi": "20261214T004331Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-updates-directive-concerning-fgis-fda-memorandum-understanding",
@@ -1854,27 +1869,6 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.farmprogress.com/farm-policy/peace-on-earth-one-bag-of-kansas-wheat-at-a-time",
-        "publisher": "Farm Progress",
-        "title": "Peace on Earth, one bag of Kansas wheat at a time",
-        "published": "2026-12-11",
-        "region": "ABD",
-        "topic": "crops",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "wheat"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
         "url": "https://www.farmprogress.com/farm-life/don-t-let-winter-struggles-cloud-your-end-goal",
         "publisher": "Farm Progress",
         "title": "Don’t let winter struggles cloud your end goal",
@@ -1896,9 +1890,9 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.farmprogress.com/farm-life/how-i-got-to-fly-a-crop-duster-in-grand-theft-auto-vi",
+        "url": "https://www.farmprogress.com/farm-policy/peace-on-earth-one-bag-of-kansas-wheat-at-a-time",
         "publisher": "Farm Progress",
-        "title": "How I got to fly a crop duster in Grand Theft Auto VI",
+        "title": "Peace on Earth, one bag of Kansas wheat at a time",
         "published": "2026-12-11",
         "region": "ABD",
         "topic": "crops",
@@ -1908,7 +1902,7 @@
         "publishable": false,
         "date_confidence": "yüksek",
         "topic_reason": [
-          "publisher_fallback"
+          "wheat"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -1938,9 +1932,9 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.farmprogress.com/technology/check-out-new-software-built-for-ranchers-by-ranchers",
+        "url": "https://www.farmprogress.com/farm-life/how-i-got-to-fly-a-crop-duster-in-grand-theft-auto-vi",
         "publisher": "Farm Progress",
-        "title": "Check out new software built for ranchers, by ranchers",
+        "title": "How I got to fly a crop duster in Grand Theft Auto VI",
         "published": "2026-12-11",
         "region": "ABD",
         "topic": "crops",
@@ -1972,6 +1966,27 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "price"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.farmprogress.com/technology/check-out-new-software-built-for-ranchers-by-ranchers",
+        "publisher": "Farm Progress",
+        "title": "Check out new software built for ranchers, by ranchers",
+        "published": "2026-12-11",
+        "region": "ABD",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -5075,6 +5090,48 @@
         "category_review_required": true
       },
       {
+        "url": "https://www.canalrural.com.br/pecuaria/escalas-de-abate-e-de-trabalho-5x2-contribuem-para-queda-da-arroba-do-boi/",
+        "publisher": "Canal Rural",
+        "title": "Escalas de abate e de trabalho 5×2 contribuem para queda da arroba do boi",
+        "published": "2026-12-13",
+        "region": "Güney Amerika",
+        "topic": "production",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "produção"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/agricultura/santa-catarina-desenvolve-cultivar-de-mandioca-mais-produtiva-e-resistente-a-doencas/",
+        "publisher": "Canal Rural",
+        "title": "Santa Catarina desenvolve cultivar de mandioca mais produtiva e resistente a doenças",
+        "published": "2026-12-13",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://www.canalrural.com.br/economia/nutrien-confirma-encerramento-do-varejo-no-brasil/",
         "publisher": "Canal Rural",
         "title": "Nutrien confirma encerramento do varejo no Brasil",
@@ -5226,48 +5283,6 @@
         "url": "https://www.canalrural.com.br/previsao-do-tempo/chuva-de-ate-120-mm-coloca-tres-estados-em-alerta-e-calor-pode-chegar-a-40c-veja-a-previsao-da-semana/",
         "publisher": "Canal Rural",
         "title": "Chuva de até 120 mm coloca três estados em alerta e calor pode chegar a 40°C; veja a previsão da semana",
-        "published": "2026-12-13",
-        "region": "Güney Amerika",
-        "topic": "crops",
-        "language": "pt",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.canalrural.com.br/agricultura/soja/brasil-supera-eua-em-competitividade-nos-custos-de-producao-de-soja-e-milho-aponta-estudo-da-usda/",
-        "publisher": "Canal Rural",
-        "title": "Brasil supera EUA em competitividade nos custos de produção de soja e milho, aponta estudo da USDA",
-        "published": "2026-12-13",
-        "region": "Güney Amerika",
-        "topic": "economics",
-        "language": "pt",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "custos"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.canalrural.com.br/pecuaria/pecuaria-brasileira-movimentou-r-125-trilhao-em-2026-mostra-cepea/",
-        "publisher": "Canal Rural",
-        "title": "Pecuária brasileira movimentou R$ 1,25 trilhão em 2026, mostra Cepea",
         "published": "2026-12-13",
         "region": "Güney Amerika",
         "topic": "crops",
@@ -10090,10 +10105,10 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.agrodigital.com/2026/12/13/anticiparse-xabier-iraola/",
+        "url": "https://www.agrodigital.com/2026/12/11/castilla-la-mancha-pac-sucesion-empresas-familiares/",
         "publisher": "Agrodigital",
-        "title": "Anticiparse",
-        "published": "2026-12-13",
+        "title": "Castilla-La Mancha reclama una PAC sin recortes y facilita la sucesión de empresas familiares",
+        "published": "2026-12-11",
         "region": "Avrupa",
         "topic": "crops",
         "language": "es",
@@ -10112,10 +10127,54 @@
         "discovery_method": "liste"
       },
       {
-        "url": "https://www.agrodigital.com/2026/12/13/quien-trabaja-hoy-campo-espanol/",
+        "url": "https://www.agrodigital.com/2026/12/11/consumo-cordero-navidad-nuevos-formatos/",
         "publisher": "Agrodigital",
-        "title": "Quién trabaja hoy el campo español",
-        "published": "2026-12-13",
+        "title": "Ángel Tarancón explica cómo Oviaragón adapta el cordero a los nuevos consumidores",
+        "published": "2026-12-11",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true,
+        "discovery_method": "liste"
+      },
+      {
+        "url": "https://www.agrodigital.com/2026/12/11/cuanto-sabes-campo-llegan-agrojuegos-retos/",
+        "publisher": "Agrodigital",
+        "title": "¿Cuánto sabes del campo? Llegan Agrojuegos, los retos diarios de Agrodigital",
+        "published": "2026-12-11",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true,
+        "discovery_method": "liste"
+      },
+      {
+        "url": "https://www.agrodigital.com/2026/11/27/recorte-pac-agricultores-bruselas/",
+        "publisher": "Agrodigital",
+        "title": "Tras la marcha de ayer en Bruselas, el campo europeo prepara una movilización mayor para diciembre",
+        "published": "2026-11-27",
         "region": "Avrupa",
         "topic": "crops",
         "language": "es",
@@ -10204,6 +10263,28 @@
         "publisher": "Agrodigital",
         "title": "Jóvenes agricultores en Aragón, cuatro historias detrás de 3.783 incorporaciones",
         "published": "2026-12-09",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true,
+        "discovery_method": "liste"
+      },
+      {
+        "url": "https://www.agrodigital.com/2026/12/03/ayudas-regadios-aragon/",
+        "publisher": "Agrodigital",
+        "title": "Aragón impulsa 29 proyectos de regadío con 22,2 M€",
+        "published": "2026-12-03",
         "region": "Avrupa",
         "topic": "crops",
         "language": "es",
@@ -11862,6 +11943,27 @@
         "category_review_required": true
       },
       {
+        "url": "https://www.thehindubusinessline.com/business-tech/mushrooming-insulation/article71811773.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Mushrooming insulation",
+        "published": "2026-12-13",
+        "region": "Asya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://www.thehindubusinessline.com/money-and-banking/indias-banks-turn-to-slms-to-power-next-phase-of-ai-growth/article71810354.ece",
         "publisher": "The Hindu BusinessLine",
         "title": "India’s banks turn to SLMs to power next phase of AI growth",
@@ -12464,27 +12566,6 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.thehindubusinessline.com/economy/india-canada-cepa-may-lift-apparel-exports-by-25-open-up-13-billion-canadian-market/article71810334.ece",
-        "publisher": "The Hindu BusinessLine",
-        "title": "India-Canada CEPA may lift apparel exports by 25%, open up $13-billion Canadian market",
-        "published": "2026-12-13",
-        "region": "Asya",
-        "topic": "market",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "market"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -13763,6 +13844,27 @@
         "category_review_required": true
       },
       {
+        "url": "https://www.farmersweekly.co.nz/people/a-new-generation-takes-the-wheel-on-hawkes-bay-farm/",
+        "publisher": "Farmers Weekly NZ",
+        "title": "A new generation takes the wheel on Hawke’s Bay farm",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
         "url": "https://www.farmersweekly.co.nz/news/arable/spring-sown-wheat-a-viable-crop-in-eastern-waikato/",
         "publisher": "Farmers Weekly NZ",
         "title": "Spring-sown wheat a viable crop in eastern Waikato",
@@ -13934,27 +14036,6 @@
         "url": "https://www.farmersweekly.co.nz/news/meet-the-need-appoints-two-new-trustees-to-board/",
         "publisher": "Farmers Weekly NZ",
         "title": "Meet the Need appoints two new trustees to board",
-        "published": "2026-12-11",
-        "region": "Okyanusya",
-        "topic": "crops",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.farmersweekly.co.nz/news/manuka-honey-recall-highlights-need-for-agribusiness-crisis-planning/",
-        "publisher": "Farmers Weekly NZ",
-        "title": "When one company’s crisis becomes an industry problem",
         "published": "2026-12-11",
         "region": "Okyanusya",
         "topic": "crops",
@@ -29398,27 +29479,6 @@
         "category_review_required": true
       },
       {
-        "url": "https://mpob.gov.my/2026/11/kunjungan-hormat-oleh-mr-saleem-bursa-malaysia/",
-        "publisher": "MPOB",
-        "title": "Kunjungan Hormat oleh Mr Saleem, Bursa Malaysia",
-        "published": "2026-11-30",
-        "region": "Asya",
-        "topic": "science",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "publisher_fallback"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
         "url": "https://www.agroinvestor.ru/investments/article/46959-semennoy-fundament-mozhet-li-rossiyskoe-semenovodstvo-stat-kommercheski-uspeshnym/",
         "publisher": "Agroinvestor",
         "title": "Семенной фундамент. Может ли российское семеноводство стать коммерчески успешным",
@@ -29579,6 +29639,28 @@
         "date_confidence": "yüksek",
         "topic_reason": [
           "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.beefcentral.com/sponsored/quickflux-hits-the-crush-c-locks-australian-team-takes-efficiency-testing-on-the-road/",
+        "publisher": "Beef Central",
+        "title": "QuickFlux hits the crush: C-Lock’s Australian team takes efficiency testing on the road",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "livestock",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "dairy",
+          "cattle"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -29773,27 +29855,6 @@
         "suggested_category": "destekler-ve-mevzuat",
         "category_reason": [
           "prim"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.beefcentral.com/news/the-week-in-beef-podcast/podcast-tips-for-wind-farms-markets-look-to-2027-us-breaks-carcase-record/",
-        "publisher": "Beef Central",
-        "title": "Podcast: Tips for wind farms | Markets look to 2027 | US breaks carcase record",
-        "published": "2026-12-10",
-        "region": "Okyanusya",
-        "topic": "livestock",
-        "language": "en",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "cattle"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
         ],
         "category_review_required": true
       },
@@ -31102,27 +31163,6 @@
         "discovery_method": "news_sitemap"
       },
       {
-        "url": "https://www.trthaber.com/haber/ekonomi/tarimsal-destek-odemesi-bugun-yapilacak-966271.html",
-        "publisher": "TRT Haber",
-        "title": "Tarımsal destek ödemesi bugün yapılacak",
-        "published": "2026-12-11",
-        "region": "Türkiye",
-        "topic": "policy",
-        "language": "tr",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "topic_reason": [
-          "destek"
-        ],
-        "suggested_category": "destekler-ve-mevzuat",
-        "category_reason": [
-          "destek"
-        ],
-        "category_review_required": true,
-        "discovery_method": "news_sitemap"
-      },
-      {
         "url": "https://www.cnbce.com/haberler/saglikta-geri-odeme-listeleri-degisti-sgk-sutta-yeni-duzenlemeye-gitti-h43875",
         "publisher": "CNBC-e",
         "title": "Sağlıkta geri ödeme listeleri değişti: SGK, SUT'ta yeni düzenlemeye gitti",
@@ -31133,15 +31173,16 @@
         "topic_review_required": true,
         "status": "unverified",
         "publishable": false,
+        "date_confidence": "yüksek",
         "topic_reason": [
           "süt"
         ],
         "suggested_category": "destekler-ve-mevzuat",
         "category_reason": [
+          "tebliğ",
           "liste"
         ],
-        "category_review_required": true,
-        "discovery_method": "news_sitemap"
+        "category_review_required": true
       },
       {
         "url": "https://www.zmo.org.tr/icerik/susmuyoruz-korkmuyoruz-ozgur-yarinlari-kuruyoruz-202611251012",
@@ -31419,30 +31460,9 @@
         "discovery_method": "liste"
       },
       {
-        "url": "https://www.canalrural.com.br/pecuaria/escalas-de-abate-e-de-trabalho-5x2-contribuem-para-queda-da-arroba-do-boi/",
+        "url": "https://www.canalrural.com.br/agricultura/hortifruti/epagri-adapta-tecnologia-de-manejo-capaz-de-combater-fungo-da-banana/",
         "publisher": "Canal Rural",
-        "title": "Escalas de abate e de trabalho 5×2 contribuem para queda da arroba do boi",
-        "published": "2026-12-13",
-        "region": "Güney Amerika",
-        "topic": "production",
-        "language": "pt",
-        "topic_review_required": true,
-        "status": "unverified",
-        "publishable": false,
-        "date_confidence": "yüksek",
-        "topic_reason": [
-          "produção"
-        ],
-        "suggested_category": "dunyadan",
-        "category_reason": [
-          "region_fallback"
-        ],
-        "category_review_required": true
-      },
-      {
-        "url": "https://www.canalrural.com.br/agricultura/santa-catarina-desenvolve-cultivar-de-mandioca-mais-produtiva-e-resistente-a-doencas/",
-        "publisher": "Canal Rural",
-        "title": "Santa Catarina desenvolve cultivar de mandioca mais produtiva e resistente a doenças",
+        "title": "Epagri adapta tecnologia de manejo capaz de combater fungo da banana",
         "published": "2026-12-13",
         "region": "Güney Amerika",
         "topic": "crops",
@@ -31461,56 +31481,360 @@
         "category_review_required": true
       },
       {
-        "url": "https://www.beefcentral.com/sponsored/quickflux-hits-the-crush-c-locks-australian-team-takes-efficiency-testing-on-the-road/",
-        "publisher": "Beef Central",
-        "title": "QuickFlux hits the crush: C-Lock’s Australian team takes efficiency testing on the road",
+        "url": "https://www.canalrural.com.br/economia/copersucar-adota-biometano-no-transporte-de-etanol-ao-porto-de-santos/",
+        "publisher": "Canal Rural",
+        "title": "Copersucar adota biometano no transporte de etanol ao Porto de Santos",
         "published": "2026-12-13",
-        "region": "Okyanusya",
-        "topic": "livestock",
-        "language": "en",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
         "topic_review_required": true,
         "status": "unverified",
         "publishable": false,
         "date_confidence": "yüksek",
         "topic_reason": [
-          "dairy",
-          "cattle"
+          "publisher_fallback"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
           "region_fallback"
         ],
         "category_review_required": true
+      },
+      {
+        "url": "https://www.agrarheute.com/pflanze/46000-tonnen-lager-xxl-agrarbetrieb-erweitert-silokapazitaet-um-24000-tonnen-644463",
+        "publisher": "Agrarheute",
+        "title": "46.000 Tonnen Lager: XXL-Agrarbetrieb erweitert Silokapazität um 24.000 Tonnen #silo #ernte",
+        "published": "2026-12-13",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "de",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.farmonline.com.au/story/9408350/australian-weather-forecast-heatwave-warnings-and-storms/?src=rss",
+        "publisher": "Farmonline",
+        "title": "Heatwave blankets most of Australia as tropical heat sweeps south",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.farmersweekly.co.nz/politics/national-pursues-separate-deals-in-coalition-talks/",
+        "publisher": "Farmers Weekly NZ",
+        "title": "National pursues separate deals in coalition talks",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.farmersweekly.co.nz/news/sheep-and-beef/australian-guidelines-a-positive-step-for-red-meat/",
+        "publisher": "Farmers Weekly NZ",
+        "title": "Australian guidelines a positive step for red meat",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.farmersweekly.co.nz/technology/free-nz-mapping-tool-helps-farmers-with-drainage-and-infrastructure-planning/",
+        "publisher": "Farmers Weekly NZ",
+        "title": "New online tool gives farmers a fresh view of their land",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.clarin.com/economia/mercado-banco-argentina-punta-lanza-expansion-toda-america-latina_0_mw3MPsszs1.html",
+        "publisher": "Clarín Rural",
+        "title": "Mercado Banco: Argentina será la punta de lanza para la expansión en toda América latina",
+        "published": "2026-12-13",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://mpob.gov.my/2026/11/kunjungan-hormat-oleh-mr-saleem-bursa-malaysia/",
+        "publisher": "MPOB",
+        "title": "Kunjungan Hormat oleh Mr Saleem, Bursa Malaysia",
+        "published": "2026-11-30",
+        "region": "Asya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.cnbce.com/tarim/tarimsal-destek-odemeleri-hesaplara-yatiyor-bakan-yumakli-kalem-kalem-acikladi-h43855",
+        "publisher": "CNBC-e",
+        "title": "Tarımsal destek ödemeleri hesaplara yatıyor: Bakan Yumaklı kalem kalem açıkladı",
+        "published": "2026-12-11",
+        "region": "Türkiye",
+        "topic": "policy",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "destek"
+        ],
+        "suggested_category": "destekler-ve-mevzuat",
+        "category_reason": [
+          "destek"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.cnbce.com/sirket-haberleri/40-yillik-zeytin-devi-baktat-konkordato-surecinde-alacaklilara-15-gun-sure-h43854",
+        "publisher": "CNBC-e",
+        "title": "40 yıllık zeytin devi Baktat konkordato sürecinde: Alacaklılara 15 gün süre",
+        "published": "2026-12-11",
+        "region": "Türkiye",
+        "topic": "economics",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "sorunlar",
+        "category_reason": [
+          "konkordato"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.cnbce.com/tarim/tarim-sigortalarinda-yuzde-70e-varan-destek-hangi-urunler-listede-g43709",
+        "publisher": "CNBC-e",
+        "title": "Tarım sigortalarında yüzde 70'e varan destek: Hangi ürünler listede?",
+        "published": "2026-12-10",
+        "region": "Türkiye",
+        "topic": "policy",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "destek"
+        ],
+        "suggested_category": "destekler-ve-mevzuat",
+        "category_reason": [
+          "destek",
+          "Resmî Gazete",
+          "karar",
+          "liste"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.cnbce.com/haberler/tarim-ve-orman-bakanligindan-tavuk-eti-duyurusu-cin-turk-urunune-kapilari-acti-h43699",
+        "publisher": "CNBC-e",
+        "title": "Tarım ve Orman Bakanlığı'ndan tavuk eti duyurusu! Çin Türk ürününe kapıları açtı",
+        "published": "2026-12-10",
+        "region": "Türkiye",
+        "topic": "trade",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "ihracat",
+          "ithalat"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice",
+          "trade"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://www.farmersweekly.co.nz/farm-management/a-new-generation-takes-the-wheel-on-hawkes-bay-farm/",
+        "publisher": "Farmers Weekly NZ",
+        "title": "A new generation takes the wheel on Hawke’s Bay farm",
+        "published": "2026-12-13",
+        "region": "Okyanusya",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://beefpoint.com.br/china-habilita-mais-sete-estabelecimentos-brasileiros-para-exportacao-de-carnes/",
+        "publisher": "BeefPoint",
+        "title": "China habilita mais sete estabelecimentos brasileiros para exportação de carnes",
+        "published": "2026-12-13",
+        "region": "Güney Amerika",
+        "topic": "trade",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "export",
+          "exportação"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.clarin.com/politica/exclusivo-resort-trump-miami-alojara-milei-sede-g20_0_S73q3shuGt.html",
+        "publisher": "Clarín Rural",
+        "title": "Cómo es el exclusivo resort de Trump en Miami el que se alojará Milei y será sede del G20",
+        "published": "2026-12-13",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "hava-ve-iklim",
+        "category_reason": [
+          "don"
+        ],
+        "category_review_required": true
       }
     ]
   },
   "server_outbox": {
-    "bekleyen": 8,
+    "bekleyen": 12,
     "bozuk": 0,
-    "gonderilen": 8,
+    "gonderilen": 12,
     "ertelenen": 0
   },
   "server_package_summary": {
-    "received": 8,
-    "processed": 8,
+    "received": 12,
+    "processed": 12,
     "duplicate": 0,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 5,
+    "new_articles": 16,
     "new_by_publisher": {
-      "AgriBusiness Global": 1,
-      "Agropopular": 1,
-      "Beef Central": 1,
-      "Canal Rural": 2
+      "Agrodigital": 2,
+      "Farmers Weekly NZ": 5,
+      "The Hindu BusinessLine": 1,
+      "CNBC-e": 2,
+      "Canal Rural": 2,
+      "Clarín Rural": 2,
+      "Farmonline": 1,
+      "BeefPoint": 1
     },
     "tables": {
       "knowledge_entries": {
-        "gelen": 917,
-        "yeni": 915
+        "gelen": 945,
+        "yeni": 19
       },
       "source_files": {
-        "gelen": 4,
+        "gelen": 6,
         "yeni": 0
       }
     }
@@ -49403,19 +49727,19 @@
     "kayitlar": []
   },
   "tob_erisim": {
-    "ts": "20261213T211425Z",
+    "ts": "20261213T235024Z",
     "calisma": {
-      "ts": "2026-12-13T21:37:00+00:00",
+      "ts": "2026-12-14T00:12:15+00:00",
       "secilen": 10,
       "olculen": 10,
       "yarida_kalan": 0,
       "yeni_belge": 0,
-      "sure_sn": 34.6,
+      "sure_sn": 19.6,
       "kuyruk": 4413
     },
     "kurum": {
       "envanter": 113,
-      "denenen": 30,
+      "denenen": 50,
       "en_az_bir_kez_okunan": 3,
       "son_denemede_okunan": 3,
       "robots_yasagi": 8,
@@ -49439,7 +49763,7 @@
     },
     "il_kapsami": {
       "envanter": 81,
-      "denenen": 4,
+      "denenen": 24,
       "okunan": 0,
       "belgesi_bulunan_il": 0
     },
@@ -49455,7 +49779,7 @@
     "hatalar": [
       {
         "neden": "sharepoint",
-        "kaynak": 18,
+        "kaynak": 38,
         "ornekler": [
           {
             "id": "arastirma-portali",
@@ -49546,7 +49870,7 @@
         "alan": "İzinli ve erişilebilir kurumsal kaynakların okuma başarısı",
         "hedef": 95,
         "birim": "yüzde",
-        "olculen": 13.6,
+        "olculen": 7.1,
         "durum": "geliştirme hedefi"
       },
       {
@@ -50159,163 +50483,41 @@
     ],
     "kaynaklar": [
       {
-        "id": "vetkontrol-bornova",
-        "ad": "Bornova Veteriner Kontrol Enstitüsü",
-        "il": null,
+        "id": "il-15",
+        "ad": "Burdur İl Tarım ve Orman Müdürlüğü",
+        "il": "Burdur",
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 1.47,
+        "sn": 2.08,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://vetkontrol.tarim.gov.tr:80/sitemap.xml"
+          "http://burdur.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "vetkontrol-konya",
-        "ad": "Konya Veteriner Kontrol Enstitüsü",
-        "il": null,
+        "id": "il-16",
+        "ad": "Bursa İl Tarım ve Orman Müdürlüğü",
+        "il": "Bursa",
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 0.94,
+        "sn": 1.85,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://vetkontrol.tarim.gov.tr:80/sitemap.xml"
+          "http://bursa.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "vetkontrol-pendik",
-        "ad": "Pendik Veteriner Kontrol Enstitüsü",
-        "il": null,
-        "basarili": false,
-        "neden": "sharepoint",
-        "ayrinti": null,
-        "sn": 0.9,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://vetkontrol.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "tob-akademi",
-        "ad": "Tarım ve Orman Akademisi (akademi.tarimorman.gov.tr)",
-        "il": null,
-        "basarili": true,
-        "neden": null,
-        "ayrinti": null,
-        "sn": 0.72,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [],
-        "gruplar": [
-          {
-            "onek": "/course/",
-            "baglanti": 12
-          },
-          {
-            "onek": "/mod/page/",
-            "baglanti": 6
-          },
-          {
-            "onek": "/login/",
-            "baglanti": 2
-          },
-          {
-            "onek": "/theme/",
-            "baglanti": 1
-          },
-          {
-            "onek": "/theme/styles.php/",
-            "baglanti": 1
-          },
-          {
-            "onek": "/local/",
-            "baglanti": 1
-          },
-          {
-            "onek": "/admin/tool/",
-            "baglanti": 1
-          }
-        ]
-      },
-      {
-        "id": "tob-bulten",
-        "ad": "Tarım ve Orman Bülteni (bulten.tarimorman.gov.tr)",
-        "il": null,
-        "basarili": true,
-        "neden": null,
-        "ayrinti": null,
-        "sn": 0.78,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [],
-        "gruplar": [
-          {
-            "onek": "/eBulten/",
-            "baglanti": 233
-          }
-        ]
-      },
-      {
-        "id": "tob-istatistik",
-        "ad": "Bakanlık istatistik portalı",
-        "il": null,
-        "basarili": false,
-        "neden": "robots_yasagi",
-        "ayrinti": "robots.txt okundu",
-        "sn": 0.34,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [],
-        "gruplar": []
-      },
-      {
-        "id": "tob-kutuphane",
-        "ad": "Bakanlık Kütüphanesi (kutuphane.tarimorman.gov.tr)",
-        "il": null,
-        "basarili": false,
-        "neden": "robots_erisilemez",
-        "ayrinti": "erişilemez (bağlantı yok: TimeoutError: _ssl.c:984: The handshake operation timed out)",
-        "sn": 25.1,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [],
-        "gruplar": []
-      },
-      {
-        "id": "tob",
-        "ad": "Tarım ve Orman Bakanlığı (merkez)",
-        "il": null,
-        "basarili": false,
-        "neden": "robots_yasagi",
-        "ayrinti": "robots.txt okundu",
-        "sn": 0.29,
-        "belge": 0,
-        "ilce": 0,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "https://tarimorman.gov.tr/sitemap.xml"
-        ],
-        "gruplar": []
-      },
-      {
-        "id": "il-03",
-        "ad": "Afyonkarahisar İl Tarım ve Orman Müdürlüğü",
-        "il": "Afyonkarahisar",
+        "id": "il-17",
+        "ad": "Çanakkale İl Tarım ve Orman Müdürlüğü",
+        "il": "Çanakkale",
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
@@ -50324,23 +50526,119 @@
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://afyonkarahisar.tarim.gov.tr:80/sitemap.xml"
+          "http://canakkale.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       },
       {
-        "id": "il-04",
-        "ad": "Ağrı İl Tarım ve Orman Müdürlüğü",
-        "il": "Ağrı",
+        "id": "il-18",
+        "ad": "Çankırı İl Tarım ve Orman Müdürlüğü",
+        "il": "Çankırı",
         "basarili": false,
         "neden": "sharepoint",
         "ayrinti": null,
-        "sn": 1.95,
+        "sn": 1.93,
         "belge": 0,
         "ilce": 0,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://agri.tarim.gov.tr:80/sitemap.xml"
+          "http://cankiri.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "il-19",
+        "ad": "Çorum İl Tarım ve Orman Müdürlüğü",
+        "il": "Çorum",
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 1.98,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://corum.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "il-20",
+        "ad": "Denizli İl Tarım ve Orman Müdürlüğü",
+        "il": "Denizli",
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 1.97,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://denizli.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "il-21",
+        "ad": "Diyarbakır İl Tarım ve Orman Müdürlüğü",
+        "il": "Diyarbakır",
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 1.8,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://diyarbakir.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "il-22",
+        "ad": "Edirne İl Tarım ve Orman Müdürlüğü",
+        "il": "Edirne",
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 1.98,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://edirne.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "il-23",
+        "ad": "Elazığ İl Tarım ve Orman Müdürlüğü",
+        "il": "Elazığ",
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 1.93,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://elazig.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": []
+      },
+      {
+        "id": "il-24",
+        "ad": "Erzincan İl Tarım ve Orman Müdürlüğü",
+        "il": "Erzincan",
+        "basarili": false,
+        "neden": "sharepoint",
+        "ayrinti": null,
+        "sn": 2.01,
+        "belge": 0,
+        "ilce": 0,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://erzincan.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": []
       }
@@ -50537,6 +50835,326 @@
         "benzersiz_kayit": 0,
         "ort_sn": 1.95,
         "sonraki_deneme": "2026-12-14T21:37:00+00:00"
+      },
+      {
+        "id": "il-05",
+        "tur": "il_mudurlugu",
+        "il": "Amasya",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.89,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-06",
+        "tur": "il_mudurlugu",
+        "il": "Ankara",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.78,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-07",
+        "tur": "il_mudurlugu",
+        "il": "Antalya",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 2.1,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-08",
+        "tur": "il_mudurlugu",
+        "il": "Artvin",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 2.02,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-09",
+        "tur": "il_mudurlugu",
+        "il": "Aydın",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 2.02,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-10",
+        "tur": "il_mudurlugu",
+        "il": "Balıkesir",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 2.03,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-11",
+        "tur": "il_mudurlugu",
+        "il": "Bilecik",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 2.0,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-12",
+        "tur": "il_mudurlugu",
+        "il": "Bingöl",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.97,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-13",
+        "tur": "il_mudurlugu",
+        "il": "Bitlis",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.97,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-14",
+        "tur": "il_mudurlugu",
+        "il": "Bolu",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-13T23:09:56+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.8,
+        "sonraki_deneme": "2026-12-14T23:09:56+00:00"
+      },
+      {
+        "id": "il-15",
+        "tur": "il_mudurlugu",
+        "il": "Burdur",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 2.08,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-16",
+        "tur": "il_mudurlugu",
+        "il": "Bursa",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.85,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-17",
+        "tur": "il_mudurlugu",
+        "il": "Çanakkale",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.98,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-18",
+        "tur": "il_mudurlugu",
+        "il": "Çankırı",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.93,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-19",
+        "tur": "il_mudurlugu",
+        "il": "Çorum",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.98,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-20",
+        "tur": "il_mudurlugu",
+        "il": "Denizli",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.97,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-21",
+        "tur": "il_mudurlugu",
+        "il": "Diyarbakır",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.8,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-22",
+        "tur": "il_mudurlugu",
+        "il": "Edirne",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.98,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-23",
+        "tur": "il_mudurlugu",
+        "il": "Elazığ",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 1.93,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
+      },
+      {
+        "id": "il-24",
+        "tur": "il_mudurlugu",
+        "il": "Erzincan",
+        "deneme": 1,
+        "basari": 0,
+        "basari_orani": 0.0,
+        "yontem": null,
+        "son_basari": null,
+        "son_hata": "2026-12-14T00:12:15+00:00",
+        "hata_nedeni": "sharepoint",
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 2.01,
+        "sonraki_deneme": "2026-12-15T00:12:15+00:00"
       },
       {
         "id": "tagem-alata",
@@ -50828,9 +51446,9 @@
       }
     ],
     "kaynak_tuketimi": {
-      "cpu_sn": 1.2,
-      "tepe_bellek_mb": 31.6,
-      "durum_dosyasi_kb": 3564.0
+      "cpu_sn": 1.4,
+      "tepe_bellek_mb": 31.3,
+      "durum_dosyasi_kb": 4448.0
     },
     "il_envanteri": [
       {
@@ -50882,7 +51500,7 @@
         "il": "Amasya",
         "adres": "https://amasya.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50893,7 +51511,7 @@
         "il": "Ankara",
         "adres": "https://ankara.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50904,7 +51522,7 @@
         "il": "Antalya",
         "adres": "https://antalya.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50915,7 +51533,7 @@
         "il": "Artvin",
         "adres": "https://artvin.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50926,7 +51544,7 @@
         "il": "Aydın",
         "adres": "https://aydin.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50937,7 +51555,7 @@
         "il": "Balıkesir",
         "adres": "https://balikesir.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50948,7 +51566,7 @@
         "il": "Bilecik",
         "adres": "https://bilecik.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50959,7 +51577,7 @@
         "il": "Bingöl",
         "adres": "https://bingol.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50970,7 +51588,7 @@
         "il": "Bitlis",
         "adres": "https://bitlis.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50981,7 +51599,7 @@
         "il": "Bolu",
         "adres": "https://bolu.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -50992,7 +51610,7 @@
         "il": "Burdur",
         "adres": "https://burdur.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51003,7 +51621,7 @@
         "il": "Bursa",
         "adres": "https://bursa.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51014,7 +51632,7 @@
         "il": "Çanakkale",
         "adres": "https://canakkale.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51025,7 +51643,7 @@
         "il": "Çankırı",
         "adres": "https://cankiri.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51036,7 +51654,7 @@
         "il": "Çorum",
         "adres": "https://corum.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51047,7 +51665,7 @@
         "il": "Denizli",
         "adres": "https://denizli.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51058,7 +51676,7 @@
         "il": "Diyarbakır",
         "adres": "https://diyarbakir.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51069,7 +51687,7 @@
         "il": "Edirne",
         "adres": "https://edirne.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51080,7 +51698,7 @@
         "il": "Elazığ",
         "adres": "https://elazig.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51091,7 +51709,7 @@
         "il": "Erzincan",
         "adres": "https://erzincan.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
+        "durum": "sharepoint",
         "son_basari": null,
         "belge": 0,
         "ilce_baglantisi": 0,
@@ -51736,9 +52354,9 @@
     "publish_enabled": false
   },
   "tob_belge": {
-    "ts": "20261213T211425Z",
+    "ts": "20261213T224815Z",
     "calisma": {
-      "ts": "2026-12-13T21:37:36+00:00",
+      "ts": "2026-12-13T23:10:17+00:00",
       "kunye_kuyruga_eklenen": 0,
       "ozet_bilgisi": {
         "secilen": 200,
@@ -51753,110 +52371,107 @@
       },
       "cozumleyici": "docling",
       "secilen": 8,
-      "islenen": 8,
-      "yarida_kalan": 0,
-      "sure_sn": 511.6,
+      "islenen": 7,
+      "yarida_kalan": 1,
+      "sure_sn": 640.8,
       "sonuclar": [
         {
-          "url": "https://aab.copernicus.org/articles/65/407/2022/aab-65-407-2022.pdf",
+          "url": "https://aab.copernicus.org/articles/67/409/2024/aab-67-409-2024.pdf",
           "durum": "islendi",
-          "koken": "05a8ceb69be607622df227606f1cc6408fd6bec247463ea991701723c287850d",
-          "tablo": 4,
-          "sayisal": 108,
-          "dogrulama": 35,
-          "sn": 110.08
+          "koken": "c539aeeb6f3db70f21e0588dfe94c1e3d04f4b25809cff35e69b7c54b265aeee",
+          "tablo": 8,
+          "sayisal": 550,
+          "dogrulama": 450,
+          "sn": 260.81
         },
         {
-          "url": "https://academic.oup.com/femsyr/article-pdf/21/8/foab059/42226291/foab059.pdf",
+          "url": "https://academic.oup.com/ijfst/advance-article-pdf/doi/10.1093/ijfood/vvae098/61354023/vvae098.pdf",
           "durum": "hata",
           "neden": "http_403"
         },
         {
-          "url": "https://academicjournals.org/journal/AJB/article-full-text-pdf/2EBC1D226221",
+          "url": "https://academicjournals.org/journal/AJB/article-full-text-pdf/36C4B9662170.pdf",
           "durum": "islendi",
-          "koken": "464bebb4c0d82dae9ffc0dc1088d98b6ee75eea1c790f84fe0e2d424c63b9375",
+          "koken": "0909d63cdca5bbee6e6d055d3abb3e453b3dd5b50f81d8edbd5afff15e771ce3",
+          "tablo": 4,
+          "sayisal": 82,
+          "dogrulama": 14,
+          "sn": 101.17
+        },
+        {
+          "url": "https://actavet.org/index.php/pub/article/download/705/699",
+          "durum": "islendi",
+          "koken": "8764e8086d2843f9920d503b405f636f123e4e1c75d9e4ef22dc4fa32541e741",
+          "tablo": 4,
+          "sayisal": 48,
+          "dogrulama": 0,
+          "sn": 58.56
+        },
+        {
+          "url": "https://actavet.vfu.cz/media/pdf/actavet_2024093110047.pdf",
+          "durum": "islendi",
+          "koken": "96344c67300677573a9e20bc0e9c8a1f85865efcbc2651e9b7715431f96e829e",
           "tablo": 3,
+          "sayisal": 196,
+          "dogrulama": 196,
+          "sn": 59.39
+        },
+        {
+          "url": "https://agriacad.eu/ojs/index.php/bjas/article/download/2738/2529",
+          "durum": "islendi",
+          "koken": "f755d285297bc9a4af4ba6e0632241c3988ebf3187a932ff3419ed38e89f6fcd",
+          "tablo": 6,
           "sayisal": 0,
-          "dogrulama": 3,
-          "sn": 71.06
+          "dogrulama": 6,
+          "sn": 42.48
         },
         {
-          "url": "https://acikkaynak.bilecik.edu.tr/bitstreams/de3456e9-849c-4b82-9457-108bebf1964a/download",
+          "url": "https://agricecon.agriculturejournals.cz/doi/10.17221/401/2023-AGRICECON.pdf",
           "durum": "islendi",
-          "koken": "e7f13fe11941bf3e9035823b6e36138d6f8e07b044fbda47e9c6c7dc31b604f9",
-          "tablo": 5,
-          "sayisal": 228,
-          "dogrulama": 124,
-          "sn": 112.65
-        },
-        {
-          "url": "https://acta.urk.edu.pl/pdf-131004-69590?filename=Assessment of Water.pdf",
-          "durum": "hata",
-          "neden": "diger"
-        },
-        {
-          "url": "https://actavet.org/index.php/pub/article/download/647/644",
-          "durum": "islendi",
-          "koken": "2a3d077635de4dfa1e215cb69340617da75b3812b9385047212ef740f99323dd",
-          "tablo": 2,
-          "sayisal": 383,
-          "dogrulama": 115,
-          "sn": 115.98
-        },
-        {
-          "url": "https://actavet.vfu.cz/media/pdf/actavet_2015084020097.pdf",
-          "durum": "islendi",
-          "koken": "3be42ec76c4f1bfdaa832f720baedb7342ada93958ed1b48cec36de52096db3c",
-          "tablo": 2,
-          "sayisal": 40,
-          "dogrulama": 41,
-          "sn": 46.43
-        },
-        {
-          "url": "https://agriacad.eu/ojs/index.php/bjas/article/download/2149/1974",
-          "durum": "islendi",
-          "koken": "5268b426b0f52b0a1632a0c9f9fa49050ddacd29821e3d7883b8ea53fca49011",
-          "tablo": 2,
-          "sayisal": 65,
-          "dogrulama": 65,
-          "sn": 54.63
+          "koken": "ed8ba04e01d44c88d4afde988dfb2cc11f7a8c35185cc733def6c6175061ee41",
+          "tablo": 4,
+          "sayisal": 164,
+          "dogrulama": 105,
+          "sn": 118.11
         }
       ]
     },
     "yontem": "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)",
     "belge": {
       "kesfedilen_pdf": 4413,
-      "islenen_benzersiz": 12,
-      "islenen_adres": 12,
+      "islenen_benzersiz": 18,
+      "islenen_adres": 18,
       "mukerrer_adres": 0,
       "mukerrer_orani_yuzde": 0.0,
       "durum": {
-        "hata": 4,
-        "islendi": 12
+        "hata": 5,
+        "islendi": 18
       }
     },
     "kayit": {
-      "sayisal": 1230,
-      "etiket_ve_birimli": 469,
-      "dogrulama_kuyrugu": 770,
+      "sayisal": 2270,
+      "etiket_ve_birimli": 745,
+      "dogrulama_kuyrugu": 1541,
       "kaynak_baglantili_yuzde": 100.0,
       "il_kapsami": 0,
-      "urunlu": 1230,
-      "bilimsel_arastirma": 12,
+      "urunlu": 2106,
+      "bilimsel_arastirma": 18,
       "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"
     },
     "kapsam": {
-      "il": 21,
-      "ilce": 11,
+      "il": 24,
+      "ilce": 13,
       "konular": {
-        "yem_bitkileri": 1,
-        "hastalik_zararli": 1
+        "yem_bitkileri": 4,
+        "hastalik_zararli": 2,
+        "tarim_teknolojisi": 1
       }
     },
     "dogrulama_nedenleri": {
-      "birim yok": 582,
-      "satır etiketi yok": 179,
-      "tabloda sayısal hücre yok": 9
+      "birim yok": 1344,
+      "satır etiketi yok": 181,
+      "tabloda sayısal hücre yok": 10,
+      "tablo okunamadı (satır ya da hücre yok)": 6
     },
     "pilotlar": [
       {
@@ -51930,8 +52545,8 @@
         "cc": 2398,
         "yalniz_bilgi": 2009
       },
-      "islenen_pdf": 12,
-      "sayisal_veri_cikan_belge": 10,
+      "islenen_pdf": 18,
+      "sayisal_veri_cikan_belge": 15,
       "ozet_bilgisi": {
         "yayin": 200,
         "ozetli": 66,
@@ -51943,9 +52558,9 @@
       "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır."
     },
     "kaynak_tuketimi": {
-      "cpu_sn": 1427.0,
-      "tepe_bellek_mb": 2167.0,
-      "durum_dosyasi_kb": 3928.0
+      "cpu_sn": 1797.5,
+      "tepe_bellek_mb": 2180.7,
+      "durum_dosyasi_kb": 4440.0
     },
     "publish_enabled": false
   }
