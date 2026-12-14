@@ -1,0 +1,4556 @@
+{
+ "gorev_id": "pilot20-kucukbas-mera-20261213T181614Z-6d529cad",
+ "baslangic": "2026-12-13T18:16:14Z",
+ "soru": {
+  "id": "pilot20-kucukbas-mera",
+  "soru": "Türkiye'de koyun ve keçi yetiştiriciliğinde mera kullanımı, yem maliyeti ve sıcak stresi işletme ekonomisini nasıl etkiliyor; mera ıslahı ve rotasyonlu otlatma kârlılığı artırır mı?",
+  "urunler": [
+   "sheep",
+   "goat"
+  ],
+  "iller": [
+   "Konya",
+   "Adana",
+   "İzmir",
+   "Bursa",
+   "Samsun",
+   "Erzurum",
+   "Şanlıurfa"
+  ],
+  "motorlar": [
+   "iklim",
+   "don",
+   "toprak",
+   "su",
+   "uretim",
+   "ekonomi",
+   "pazar",
+   "bilim",
+   "teknoloji",
+   "hayvancilik",
+   "yem",
+   "thi"
+  ],
+  "anahtar_kelimeler": [
+   "pasture",
+   "rangeland",
+   "grazing",
+   "mera"
+  ],
+  "alternatifler": [
+   {
+    "ad": "rotasyonlu otlatma",
+    "anahtar_kelimeler": [
+     "rotational grazing"
+    ]
+   },
+   {
+    "ad": "mera ıslahı",
+    "anahtar_kelimeler": [
+     "pasture improvement",
+     "rangeland improvement"
+    ]
+   }
+  ],
+  "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
+ },
+ "sure_ms": 7434,
+ "adimlar": [
+  {
+   "no": 1,
+   "adim": "cerceve",
+   "ad": "Sorunun çerçevesi",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 2,
+   "adim": "eslestir",
+   "ad": "Ürün ve coğrafya eşleştirme",
+   "durum": "tamam",
+   "sure_ms": 3,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 3,
+   "adim": "hazine",
+   "ad": "Ortak hazine taraması",
+   "durum": "tamam",
+   "sure_ms": 4135,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 4,
+   "adim": "eksikler",
+   "ad": "Eksik bilgiler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 5,
+   "adim": "motorlar",
+   "ad": "Uzman motorlar",
+   "durum": "tamam",
+   "sure_ms": 3294,
+   "motorlar": [
+    "iklim",
+    "don",
+    "toprak",
+    "su",
+    "uretim",
+    "ekonomi",
+    "pazar",
+    "bilim",
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 6,
+   "adim": "kaynaklar",
+   "ad": "Kaynak doğrulama",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": [
+    "https://doi.org/10.24381/cds.6c68c9bb",
+    "https://doi.org/10.24381/cds.e2161bac",
+    "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+    "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+    "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+    "https://data.apps.fao.org/aquastat/",
+    "datasets/ekim/il_urun_rehber_medas.csv",
+    "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "config/tepge_raporlari.json",
+    "https://biruni.tuik.gov.tr/medas/",
+    "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
+   ]
+  },
+  {
+   "no": 7,
+   "adim": "bilim",
+   "ad": "Bilimsel kanıt",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "bilim"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 8,
+   "adim": "turkiye",
+   "ad": "Türkiye uyarlaması",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 9,
+   "adim": "ekonomi",
+   "ad": "Ekonomik hesap",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [
+    "ekonomi"
+   ],
+   "kaynaklar": []
+  },
+  {
+   "no": 10,
+   "adim": "alternatif",
+   "ad": "Alternatif çözümler",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 11,
+   "adim": "rapor",
+   "ad": "Rapor ve grafik",
+   "durum": "tamam",
+   "sure_ms": 1,
+   "motorlar": [],
+   "kaynaklar": [
+    "https://doi.org/10.24381/cds.6c68c9bb",
+    "https://doi.org/10.24381/cds.e2161bac",
+    "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+    "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+    "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+    "datasets/su_toprak/soilgrids_il.csv.gz",
+    "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+    "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+    "https://data.apps.fao.org/aquastat/",
+    "datasets/ekim/il_urun_rehber_medas.csv",
+    "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+    "config/tepge_raporlari.json",
+    "https://biruni.tuik.gov.tr/medas/",
+    "config/agroengine_girdi_fiyatlari.json",
+    "datasets/pazar/il_urun_pazar_matrisi.csv",
+    "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+    "datasets/bilim/eksik_arastirma.json",
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/",
+    "datasets/hayvancilik/kayitlar.jsonl",
+    "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+    "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+    "datasets/iklim/thi_il_aylik.csv.gz",
+    "datasets/iklim/nasa_power_nokta_aylik.csv.gz"
+   ]
+  },
+  {
+   "no": 12,
+   "adim": "belirsizlik",
+   "ad": "Belirsizlik ve saha ihtiyacı",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  },
+  {
+   "no": 13,
+   "adim": "hafiza",
+   "ad": "Kalıcı hafıza adayları",
+   "durum": "tamam",
+   "sure_ms": 0,
+   "motorlar": [],
+   "kaynaklar": []
+  }
+ ],
+ "motor_gunlugu": {
+  "iklim": {
+   "durum": "tamam",
+   "sure_ms": 952,
+   "hata": null,
+   "kaynak_sayisi": 4,
+   "eksik_sayisi": 0
+  },
+  "don": {
+   "durum": "tamam",
+   "sure_ms": 1,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 14
+  },
+  "toprak": {
+   "durum": "tamam",
+   "sure_ms": 14,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  },
+  "su": {
+   "durum": "tamam",
+   "sure_ms": 90,
+   "hata": null,
+   "kaynak_sayisi": 5,
+   "eksik_sayisi": 7
+  },
+  "uretim": {
+   "durum": "tamam",
+   "sure_ms": 1226,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "ekonomi": {
+   "durum": "tamam",
+   "sure_ms": 422,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 98
+  },
+  "pazar": {
+   "durum": "tamam",
+   "sure_ms": 8,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 14
+  },
+  "bilim": {
+   "durum": "tamam",
+   "sure_ms": 5,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 0
+  },
+  "teknoloji": {
+   "durum": "tamam",
+   "sure_ms": 9,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 0
+  },
+  "hayvancilik": {
+   "durum": "tamam",
+   "sure_ms": 305,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 7
+  },
+  "yem": {
+   "durum": "tamam",
+   "sure_ms": 0,
+   "hata": null,
+   "kaynak_sayisi": 1,
+   "eksik_sayisi": 7
+  },
+  "thi": {
+   "durum": "tamam",
+   "sure_ms": 263,
+   "hata": null,
+   "kaynak_sayisi": 2,
+   "eksik_sayisi": 1
+  }
+ },
+ "sonuc": {
+  "cerceve": {
+   "soru": "Türkiye'de koyun ve keçi yetiştiriciliğinde mera kullanımı, yem maliyeti ve sıcak stresi işletme ekonomisini nasıl etkiliyor; mera ıslahı ve rotasyonlu otlatma kârlılığı artırır mı?",
+   "urunler": [
+    "sheep",
+    "goat"
+   ],
+   "iller": [
+    "Konya",
+    "Adana",
+    "İzmir",
+    "Bursa",
+    "Samsun",
+    "Erzurum",
+    "Şanlıurfa"
+   ],
+   "motorlar": [
+    "iklim",
+    "don",
+    "toprak",
+    "su",
+    "uretim",
+    "ekonomi",
+    "pazar",
+    "bilim",
+    "teknoloji",
+    "hayvancilik",
+    "yem",
+    "thi"
+   ],
+   "alternatifler": [
+    {
+     "ad": "rotasyonlu otlatma",
+     "anahtar_kelimeler": [
+      "rotational grazing"
+     ]
+    },
+    {
+     "ad": "mera ıslahı",
+     "anahtar_kelimeler": [
+      "pasture improvement",
+      "rangeland improvement"
+     ]
+    }
+   ],
+   "motoru_olmayan_konular": []
+  },
+  "eslestir": {
+   "iller": [
+    "Konya",
+    "Adana",
+    "İzmir",
+    "Bursa",
+    "Samsun",
+    "Erzurum",
+    "Şanlıurfa"
+   ],
+   "plaka": {
+    "Konya": "42",
+    "Adana": "1",
+    "İzmir": "35",
+    "Bursa": "16",
+    "Samsun": "55",
+    "Erzurum": "25",
+    "Şanlıurfa": "63"
+   },
+   "urunler": [
+    "sheep",
+    "goat"
+   ],
+   "urun_anahtarlari": {
+    "sheep": {
+     "medas_pazar": [
+      "sheep"
+     ],
+     "turkce": null,
+     "don": null,
+     "hayvansal": true,
+     "hazine_terimleri": [
+      "koyun"
+     ],
+     "rehber": [
+      null
+     ]
+    },
+    "goat": {
+     "medas_pazar": [
+      "goat"
+     ],
+     "turkce": null,
+     "don": null,
+     "hayvansal": true,
+     "hazine_terimleri": [
+      "keçi"
+     ],
+     "rehber": [
+      null
+     ]
+    }
+   },
+   "anahtar_kelimeler": [
+    "pasture",
+    "rangeland",
+    "grazing",
+    "mera"
+   ]
+  },
+  "hazine": {
+   "urun_terimleri": [
+    "goat",
+    "keçi",
+    "koyun",
+    "sheep"
+   ],
+   "iller": [
+    "Adana",
+    "Bursa",
+    "Erzurum",
+    "Konya",
+    "Samsun",
+    "İzmir",
+    "Şanlıurfa"
+   ],
+   "sayimlar": {
+    "research.analysis_queue": {
+     "urun": 2,
+     "urun_ve_il": 0
+    },
+    "research.comparisons": {
+     "urun": 5,
+     "urun_ve_il": 0
+    },
+    "research.intake_sightings": {
+     "urun": 19,
+     "urun_ve_il": 0
+    },
+    "research.intake_versions": {
+     "urun": 12,
+     "urun_ve_il": 0
+    },
+    "research.knowledge_entries": {
+     "urun": 55,
+     "urun_ve_il": 4
+    },
+    "research.livestock_identity": {
+     "urun": 5379,
+     "urun_ve_il": 0
+    },
+    "research.livestock_records": {
+     "urun": 5379,
+     "urun_ve_il": 0
+    },
+    "research.livestock_versions": {
+     "urun": 5379,
+     "urun_ve_il": 0
+    },
+    "research.open_data_records": {
+     "urun": 15,
+     "urun_ve_il": 0
+    },
+    "research.review_queue_listings": {
+     "urun": 2,
+     "urun_ve_il": 0
+    },
+    "research.turkey_candidates": {
+     "urun": 17,
+     "urun_ve_il": 0
+    }
+   },
+   "not": "Tam sözcük metin eşleşmesidir (yalnız değerler); kaydın konuyla ilgili olduğunu kanıtlamaz (ör. 'maize' yem hammaddesi kaydında da geçer)."
+  },
+  "motorlar": {
+   "iklim": {
+    "bulgu": {
+     "Konya": {
+      "plaka": 42,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.0,
+       32.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.8,
+      "yillik_yagis_mm": 345.2,
+      "don_gunu": 84.1,
+      "tmax_35_ustu_gun": 4.7,
+      "gdd_taban10": 2046.5,
+      "en_uzun_kurak_dizi_gun": 54.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.9,
+       "yillik_yagis_mm": 371.5,
+       "don_gunu": 82.0,
+       "tmax_35_ustu_gun": 4.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.91,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 427.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 3
+      }
+     },
+     "Adana": {
+      "plaka": 1,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.4,
+       35.6
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 19.2,
+      "yillik_yagis_mm": 1119.9,
+      "don_gunu": 5.0,
+      "tmax_35_ustu_gun": 67.6,
+      "gdd_taban10": 3632.2,
+      "en_uzun_kurak_dizi_gun": 23.8,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.2,
+       "yillik_yagis_mm": 885.8,
+       "don_gunu": 8.5,
+       "tmax_35_ustu_gun": 19.7,
+       "kapsama": 0.9525,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.23,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 751.2,
+      "temsil_uyarisi": "tek hücre yağışı 1119.9 mm, tarım alanı normali 751.2 mm (%+49); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "İzmir": {
+      "plaka": 35,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       38.5,
+       27.3
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 15.5,
+      "yillik_yagis_mm": 736.6,
+      "don_gunu": 17.6,
+      "tmax_35_ustu_gun": 8.3,
+      "gdd_taban10": 2512.0,
+      "en_uzun_kurak_dizi_gun": 53.3,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 17.2,
+       "yillik_yagis_mm": 713.5,
+       "don_gunu": 16.1,
+       "tmax_35_ustu_gun": 31.0,
+       "kapsama": 0.9836,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.09,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 706.0,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     },
+     "Bursa": {
+      "plaka": 16,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.1,
+       29.0
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 12.3,
+      "yillik_yagis_mm": 872.0,
+      "don_gunu": 44.3,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1500.6,
+      "en_uzun_kurak_dizi_gun": 31.4,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 14.4,
+       "yillik_yagis_mm": 728.1,
+       "don_gunu": 28.5,
+       "tmax_35_ustu_gun": 2.5,
+       "kapsama": 0.998,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.1,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 692.4,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Samsun": {
+      "plaka": 55,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       41.2,
+       36.0
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 11.1,
+      "yillik_yagis_mm": 871.4,
+      "don_gunu": 62.2,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 1369.7,
+      "en_uzun_kurak_dizi_gun": 18.6,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 12.5,
+       "yillik_yagis_mm": 725.4,
+       "don_gunu": 46.0,
+       "tmax_35_ustu_gun": 0.1,
+       "kapsama": 0.9767,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 0.97,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 744.9,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 2
+      }
+     },
+     "Erzurum": {
+      "plaka": 25,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       40.1,
+       41.5
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 4.6,
+      "yillik_yagis_mm": 752.1,
+      "don_gunu": 181.5,
+      "tmax_35_ustu_gun": 0.0,
+      "gdd_taban10": 559.9,
+      "en_uzun_kurak_dizi_gun": 20.1,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 7.2,
+       "yillik_yagis_mm": 642.1,
+       "don_gunu": 162.1,
+       "tmax_35_ustu_gun": 0.0,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.21,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 524.4,
+      "temsil_uyarisi": "tek hücre yağışı 752.1 mm, tarım alanı normali 524.4 mm (%+43); tek hücre değerleri bu il için tarımı temsil etmiyor",
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 4
+      }
+     },
+     "Şanlıurfa": {
+      "plaka": 63,
+      "yontem": "tek_hucre_il_agirlik_merkezi",
+      "hucre": [
+       37.2,
+       39.1
+      ],
+      "donem": "2015-2025",
+      "yil_sayisi": 11,
+      "ort_sicaklik_c": 19.0,
+      "yillik_yagis_mm": 364.9,
+      "don_gunu": 12.9,
+      "tmax_35_ustu_gun": 95.6,
+      "gdd_taban10": 3581.5,
+      "en_uzun_kurak_dizi_gun": 117.2,
+      "era5land_tarim_agirlikli": {
+       "donem": "2015-2025",
+       "yil_sayisi": 11,
+       "ort_sicaklik_c": 18.7,
+       "yillik_yagis_mm": 444.2,
+       "don_gunu": 23.5,
+       "tmax_35_ustu_gun": 89.4,
+       "kapsama": 1.0,
+       "gun_tanimi": "UTC",
+       "chirps_yagis_orani": {
+        "oran": 1.07,
+        "yil_sayisi": 11
+       }
+      },
+      "chirps_tarim_yagis_normali_mm": 461.1,
+      "spei12_aralik_son10": {
+       "donem": "2016-2025",
+       "kurak_yil_spei_lt_-1": 5
+      }
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "2015-2025",
+      "lisans": "CC-BY",
+      "url": "https://doi.org/10.24381/cds.6c68c9bb",
+      "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
+      "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816"
+     },
+     {
+      "ad": "Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "2015-2025",
+      "lisans": "CC BY 4.0",
+      "url": "https://doi.org/10.24381/cds.e2161bac",
+      "dosya": "datasets/iklim/era5land_il_yillik.csv.gz",
+      "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c"
+     },
+     {
+      "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
+      "tur": "uydu_istasyon_birlesik",
+      "donem": "1991-2020",
+      "lisans": "",
+      "dosya": "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+      "sha256": "e58f18bc054c92474b5d0ef871580de480e5cbc1305601d0082de1152f717b2e"
+     },
+     {
+      "ad": "SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+      "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8"
+     }
+    ],
+    "uyari": [
+     "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
+     "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
+     "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil)."
+    ],
+    "durum": "tamam",
+    "sure_ms": 952
+   },
+   "don": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "don",
+      "sheep",
+      "Konya",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "sheep",
+      "Adana",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "sheep",
+      "İzmir",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "sheep",
+      "Bursa",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "sheep",
+      "Samsun",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "sheep",
+      "Erzurum",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "sheep",
+      "Şanlıurfa",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "goat",
+      "Konya",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "goat",
+      "Adana",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "goat",
+      "İzmir",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "goat",
+      "Bursa",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "goat",
+      "Samsun",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "goat",
+      "Erzurum",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ],
+     [
+      "don",
+      "goat",
+      "Şanlıurfa",
+      "don–ekim karşılaştırması bu ürün için yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi",
+      "tur": "yayin_tablosu",
+      "donem": "1978-2012",
+      "lisans": "",
+      "dosya": "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+      "sha256": "8a0646f9ab9d244bcaf6c0fc5cae4119b755f3774e4d4aa14ef2ab0126575c94"
+     }
+    ],
+    "uyari": [],
+    "durum": "tamam",
+    "sure_ms": 1
+   },
+   "toprak": {
+    "bulgu": {
+     "Adana": {
+      "clay_0-5cm_mean": "31.0687 %",
+      "phh2o_0-5cm_mean": "6.8930 pH",
+      "sand_0-5cm_mean": "31.2191 %",
+      "soc_0-5cm_mean": "45.1802 g/kg",
+      "ocd_0-5cm_250m": "39.6479 kg/m3",
+      "ocs_0-30cm_250m": "47.6709 t/ha",
+      "cfvo_0-5cm_250m": "16.6275 vol%",
+      "wv0033_0-5cm_250m": "30.7326 vol%",
+      "wv1500_0-5cm_250m": "20.547 vol%"
+     },
+     "Bursa": {
+      "clay_0-5cm_mean": "26.4728 %",
+      "phh2o_0-5cm_mean": "6.6052 pH",
+      "sand_0-5cm_mean": "37.0629 %",
+      "soc_0-5cm_mean": "58.7476 g/kg",
+      "ocd_0-5cm_250m": "43.18 kg/m3",
+      "ocs_0-30cm_250m": "50.2467 t/ha",
+      "cfvo_0-5cm_250m": "15.9228 vol%",
+      "wv0033_0-5cm_250m": "30.3721 vol%",
+      "wv1500_0-5cm_250m": "17.3162 vol%"
+     },
+     "Erzurum": {
+      "clay_0-5cm_mean": "27.9807 %",
+      "phh2o_0-5cm_mean": "6.8834 pH",
+      "sand_0-5cm_mean": "34.0050 %",
+      "soc_0-5cm_mean": "57.8647 g/kg",
+      "ocd_0-5cm_250m": "42.9051 kg/m3",
+      "ocs_0-30cm_250m": "61.0659 t/ha",
+      "cfvo_0-5cm_250m": "18.5129 vol%",
+      "wv0033_0-5cm_250m": "29.964 vol%",
+      "wv1500_0-5cm_250m": "17.1419 vol%"
+     },
+     "Konya": {
+      "clay_0-5cm_mean": "30.3750 %",
+      "phh2o_0-5cm_mean": "7.3679 pH",
+      "sand_0-5cm_mean": "28.9746 %",
+      "soc_0-5cm_mean": "31.5282 g/kg",
+      "ocd_0-5cm_250m": "33.0637 kg/m3",
+      "ocs_0-30cm_250m": "42.7469 t/ha",
+      "cfvo_0-5cm_250m": "13.5161 vol%",
+      "wv0033_0-5cm_250m": "30.4316 vol%",
+      "wv1500_0-5cm_250m": "19.3488 vol%"
+     },
+     "Samsun": {
+      "clay_0-5cm_mean": "32.5975 %",
+      "phh2o_0-5cm_mean": "6.7896 pH",
+      "sand_0-5cm_mean": "27.9404 %",
+      "soc_0-5cm_mean": "60.3251 g/kg",
+      "ocd_0-5cm_250m": "47.2748 kg/m3",
+      "ocs_0-30cm_250m": "56.3171 t/ha",
+      "cfvo_0-5cm_250m": "12.3541 vol%",
+      "wv0033_0-5cm_250m": "33.1571 vol%",
+      "wv1500_0-5cm_250m": "17.8946 vol%"
+     },
+     "İzmir": {
+      "clay_0-5cm_mean": "27.9408 %",
+      "phh2o_0-5cm_mean": "6.6411 pH",
+      "sand_0-5cm_mean": "33.8723 %",
+      "soc_0-5cm_mean": "45.0181 g/kg",
+      "ocd_0-5cm_250m": "41.542 kg/m3",
+      "ocs_0-30cm_250m": "48.599 t/ha",
+      "cfvo_0-5cm_250m": "15.9069 vol%",
+      "wv0033_0-5cm_250m": "30.7705 vol%",
+      "wv1500_0-5cm_250m": "18.8838 vol%"
+     },
+     "Şanlıurfa": {
+      "clay_0-5cm_mean": "44.4922 %",
+      "phh2o_0-5cm_mean": "7.2960 pH",
+      "sand_0-5cm_mean": "15.6886 %",
+      "soc_0-5cm_mean": "24.5869 g/kg",
+      "ocd_0-5cm_250m": "29.2254 kg/m3",
+      "ocs_0-30cm_250m": "38.4611 t/ha",
+      "cfvo_0-5cm_250m": "13.7412 vol%",
+      "wv0033_0-5cm_250m": "29.4867 vol%",
+      "wv1500_0-5cm_250m": "23.7835 vol%"
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+      "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4"
+     },
+     {
+      "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+      "tur": "model_tahmini",
+      "donem": "",
+      "lisans": "CC BY 4.0",
+      "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+      "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d"
+     }
+    ],
+    "uyari": [
+     "SoilGrids model tahminidir; tarla analizinin yerini tutmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 14
+   },
+   "su": {
+    "bulgu": {
+     "Adana": {
+      "et0_yillik_ort_mm": 1350.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 0.98,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Bursa": {
+      "et0_yillik_ort_mm": 1085.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 0.77,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Erzurum": {
+      "et0_yillik_ort_mm": 1000.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 0.53,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "İzmir": {
+      "et0_yillik_ort_mm": 1358.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 0.76,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Konya": {
+      "et0_yillik_ort_mm": 1291.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 0.56,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Samsun": {
+      "et0_yillik_ort_mm": 998.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 0.66,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     },
+     "Şanlıurfa": {
+      "et0_yillik_ort_mm": 1648.0,
+      "et0_donem": "2015-2025",
+      "dsi_sulama_orani": 1.0091,
+      "dsi_sulama_orani_yil": "2024",
+      "dsi_sulama_ucreti_turkiye_araligi": {
+       "yil": 2026,
+       "alan_tl_da": [
+        149,
+        3428
+       ],
+       "hacim_tl_1000m3": [
+        200,
+        1104
+       ],
+       "karar": "11673",
+       "resmi_gazete_tarihi": "2026-08-28",
+       "dogrulama": "ikincil; editör onayı (11 Aralık 2026); Resmî Gazete karar metniyle karşılaştırılmadı"
+      }
+     }
+    },
+    "eksik": [
+     [
+      "su",
+      null,
+      "Konya",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Adana",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "İzmir",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Bursa",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Samsun",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Erzurum",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ],
+     [
+      "su",
+      null,
+      "Şanlıurfa",
+      "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+     ]
+    ],
+    "ulusal": {
+     "aquastat": {
+      "% of the cultivated area equipped for irrigation [4331]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 8.168,
+        "birim": "%",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       }
+      },
+      "Agricultural water withdrawal [4250]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 56.127,
+        "birim": "10^9 m3/year",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 56.127,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Agricultural water withdrawal as % of total water withdrawal [4254]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 86.927,
+        "birim": "%",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Area equipped for full control irrigation: actually irrigated [4461]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 1945.0,
+        "birim": "1000 ha",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 1945.0,
+        "birim": "1000 ha",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Area equipped for irrigation: total [4313]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 3564.0,
+        "birim": "1000 ha",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 1958.0,
+        "birim": "1000 ha",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       },
+       "uyari": "seri kırılması: 2023 tahmin değeri 1958, son resmî (2022) 3564; resmî değer esas alınır, fark kaynakla doğrulanmadan yorumlanmaz"
+      },
+      "Ratio between rainfed and irrigated yields [4557]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 1.607,
+        "birim": "birimsiz",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "SDG 6.4.2. Water Stress [4550]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 47.887,
+        "birim": "%",
+        "sembol": "E",
+        "sembol_anlami": "tahmin"
+       }
+      },
+      "Total renewable water resources [4188]": {
+       "resmi": null,
+       "son": {
+        "yil": "2023",
+        "deger": 211.6,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      },
+      "Total water withdrawal [4253]": {
+       "resmi": {
+        "yil": "2022",
+        "deger": 64.568,
+        "birim": "10^9 m3/year",
+        "sembol": "A",
+        "sembol_anlami": "resmî"
+       },
+       "son": {
+        "yil": "2023",
+        "deger": 64.568,
+        "birim": "10^9 m3/year",
+        "sembol": "I",
+        "sembol_anlami": "imputasyon"
+       }
+      }
+     }
+    },
+    "kaynaklar": [
+     {
+      "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+      "sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f"
+     },
+     {
+      "ad": "FAO AQUASTAT Türkiye",
+      "tur": "kurumsal_derleme",
+      "donem": "",
+      "lisans": "CC BY-NC-SA 4.0",
+      "url": "https://data.apps.fao.org/aquastat/",
+      "dosya": "datasets/su_toprak/aquastat_turkiye.csv.gz",
+      "sha256": "032cf169db75199abd3654408b4bbbc0eda1329d6546fc606df8ebc960215b25"
+     },
+     {
+      "ad": "TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS",
+      "tur": "resmi_yayin",
+      "donem": "2017",
+      "lisans": "",
+      "dosya": "datasets/ekim/il_urun_rehber_medas.csv",
+      "sha256": "c0b86de2716e5c0650c04d41ad6e23f8816de64a47669851768490f445831dd8"
+     },
+     {
+      "ad": "DSİ 2024 istatistikleri, sulama oranı",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+      "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92"
+     },
+     {
+      "ad": "DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+      "tur": "ikincil_derleme",
+      "donem": "2026",
+      "lisans": "",
+      "dosya": "config/tepge_raporlari.json",
+      "sha256": "73ffd8292177dd9cac01a164ed42803540a53002213fefca9253117daa128d4c"
+     }
+    ],
+    "uyari": [
+     "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+     "AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.",
+     "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı."
+    ],
+    "durum": "tamam",
+    "sure_ms": 90
+   },
+   "uretim": {
+    "bulgu": {},
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "url": "https://biruni.tuik.gov.tr/medas/",
+      "dosya": "datasets/official/medas_il.csv.gz",
+      "sha256": "1c027e7d81aa302ae6ae278826f4b55aeed14dc7c50fa721013e9f5753531ad0"
+     }
+    ],
+    "uyari": [
+     "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 1226
+   },
+   "ekonomi": {
+    "bulgu": {
+     "Konya": {
+      "sheep": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      },
+      "goat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      }
+     },
+     "Adana": {
+      "sheep": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      },
+      "goat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      }
+     },
+     "İzmir": {
+      "sheep": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      },
+      "goat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      }
+     },
+     "Bursa": {
+      "sheep": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      },
+      "goat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      }
+     },
+     "Samsun": {
+      "sheep": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      },
+      "goat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      }
+     },
+     "Erzurum": {
+      "sheep": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      },
+      "goat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      }
+     },
+     "Şanlıurfa": {
+      "sheep": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      },
+      "goat": {
+       "tam": false,
+       "toplam_aralik": null,
+       "kismi_toplam_aralik": null,
+       "bilesenler": {},
+       "baslik": "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+       "fiyat_yillari": [],
+       "destek": {
+        "uygulanir": false,
+        "not": "bitkisel üretim desteği hayvansal ürüne uygulanmaz"
+       }
+      }
+     }
+    },
+    "eksik": [
+     [
+      "ekonomi",
+      "sheep",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Konya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Konya",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Konya",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Konya",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Konya",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Konya",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Konya",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Konya",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Adana",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Adana",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Adana",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Adana",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Adana",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Adana",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Adana",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Adana",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "İzmir",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "İzmir",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "İzmir",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "İzmir",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "İzmir",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "İzmir",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "İzmir",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "İzmir",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "İzmir",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "İzmir",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "İzmir",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "İzmir",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "İzmir",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "İzmir",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Bursa",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Bursa",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Bursa",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Bursa",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Bursa",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Bursa",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Bursa",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Bursa",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Bursa",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Bursa",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Bursa",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Bursa",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Bursa",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Bursa",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Samsun",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Samsun",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Samsun",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Samsun",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Samsun",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Samsun",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Samsun",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Samsun",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Samsun",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Samsun",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Samsun",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Samsun",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Samsun",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Samsun",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Erzurum",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Erzurum",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Erzurum",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Erzurum",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Erzurum",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Erzurum",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Erzurum",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Erzurum",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Erzurum",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Erzurum",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Erzurum",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Erzurum",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Erzurum",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Erzurum",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Şanlıurfa",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Şanlıurfa",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Şanlıurfa",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Şanlıurfa",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Şanlıurfa",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Şanlıurfa",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "sheep",
+      "Şanlıurfa",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Şanlıurfa",
+      "Gübre: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Şanlıurfa",
+      "Mazot: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Şanlıurfa",
+      "İlaç: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Şanlıurfa",
+      "Tohum: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Şanlıurfa",
+      "İşçilik: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Şanlıurfa",
+      "Sulama: kullanım miktarı kaynağı bulunamadı"
+     ],
+     [
+      "ekonomi",
+      "goat",
+      "Şanlıurfa",
+      "Kira: kaynaklı fiyat bulunamadı"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "AgroEngine girdi fiyatları",
+      "tur": "kaynakli_fiyat",
+      "donem": "",
+      "lisans": "",
+      "dosya": "config/agroengine_girdi_fiyatlari.json",
+      "sha256": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d"
+     }
+    ],
+    "uyari": [
+     "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+     "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz."
+    ],
+    "spb": {},
+    "durum": "tamam",
+    "sure_ms": 422
+   },
+   "pazar": {
+    "bulgu": {},
+    "eksik": [
+     [
+      "pazar",
+      "sheep",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "goat",
+      "Konya",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "sheep",
+      "Adana",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "goat",
+      "Adana",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "sheep",
+      "İzmir",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "goat",
+      "İzmir",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "sheep",
+      "Bursa",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "goat",
+      "Bursa",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "sheep",
+      "Samsun",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "goat",
+      "Samsun",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "sheep",
+      "Erzurum",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "goat",
+      "Erzurum",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "sheep",
+      "Şanlıurfa",
+      "işlem görmüş borsa fiyatı yok"
+     ],
+     [
+      "pazar",
+      "goat",
+      "Şanlıurfa",
+      "işlem görmüş borsa fiyatı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "İl × ürün pazar matrisi",
+      "tur": "turetilmis_kapsam",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+      "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8"
+     },
+     {
+      "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+      "tur": "resmi_istatistik",
+      "donem": "2024-01–2026-10",
+      "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+      "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+      "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+      "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a"
+     }
+    ],
+    "ulusal": {
+     "sheep": {
+      "raw_sheep_milk": {
+       "madde": "Raw milk from sheep",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 52.01,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 38.27,
+       "son12_max": 52.01,
+       "kayit": 34,
+       "bir_yil_once": 37.35
+      }
+     },
+     "goat": {
+      "raw_goat_milk": {
+       "madde": "Raw milk from goats",
+       "birim": "TL/kg",
+       "son_donem": "2026-10",
+       "son_deger": 42.69,
+       "son12_kayit_donem": [
+        "2025-11",
+        "2026-10"
+       ],
+       "son12_min": 31.84,
+       "son12_max": 42.69,
+       "kayit": 34,
+       "bir_yil_once": 31.74
+      }
+     }
+    },
+    "uyari": [
+     "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.",
+     "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 8
+   },
+   "bilim": {
+    "bulgu": {
+     "kayitlar": [
+      {
+       "baslik": "Long-term reproductive, growth, and carcass performance of Morkaraman, Awassi, and Tuj sheep in semi-arid extensive systems.",
+       "doi": "10.5194/aab-69-193-2026",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Meat production traits of Lalahan sheep: fattening, slaughter, and carcass characteristics of lambs.",
+       "doi": "10.5194/aab-69-431-2026",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      },
+      {
+       "baslik": "Genome-wide selection signatures in Turkish Awassi sheep: uncovering the genetic basis of production traits and adaptation.",
+       "doi": "10.5194/aab-69-605-2026",
+       "yil": 2026,
+       "duzey": "B2",
+       "dogrulama": "künye (Europe PMC)",
+       "bulgu": "künye: bulgu metni okunmadı; tam metin incelemesi bekliyor",
+       "konum": "belirtilmedi"
+      }
+     ]
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+      "tur": "bilimsel_kunye",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilim/eksik_arastirma.json",
+      "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256"
+     }
+    ],
+    "uyari": [
+     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
+    ],
+    "durum": "tamam",
+    "sure_ms": 5
+   },
+   "teknoloji": {
+    "bulgu": {
+     "projeler": [
+      {
+       "ad": "Traktöre takılan yabancı ot haritalama kamerası",
+       "bolge": "Adana, sıra bitkileri",
+       "basari_olcutu": "Ürün sırasını yanlış işaretleme kontrol değerini aşmamalı; değerlendirme süresi kısalmalı."
+      }
+     ],
+     "cordis": {
+      "baslikta_eslesen": 16,
+      "turkiye_ortakli": 3,
+      "turkiye_ortakli_projeler": [
+       {
+        "id": "679302",
+        "kisaltma": "iSAGE",
+        "baslik": "Innovation for Sustainable Sheep and Goat Production in Europe",
+        "program": "H2020",
+        "baslangic": "2016-03-01",
+        "bitis": "2020-02-29"
+       },
+       {
+        "id": "863056",
+        "kisaltma": "EuroSheep",
+        "baslik": "European Network for interactive and innovative knowledge exchange on animal health and nutrition between the sheep industry actors and stakeholders",
+        "program": "H2020",
+        "baslangic": "2020-01-01",
+        "bitis": "2023-06-30"
+       },
+       {
+        "id": "101290220",
+        "kisaltma": "SheepHeatIT",
+        "baslik": "Harnessing Information Technologies for Heat Resilient Sheep Breeding",
+        "program": "HORIZON",
+        "baslangic": "2026-06-01",
+        "bitis": "2030-05-31"
+       }
+      ]
+     }
+    },
+    "eksik": [],
+    "kaynaklar": [
+     {
+      "ad": "AgTech pilot tasarımları",
+      "tur": "tasarim_gerceklesmemis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/agtech/projects.json",
+      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     },
+     {
+      "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+      "tur": "proje_kaydi",
+      "donem": "2014-2027",
+      "lisans": "CC BY 4.0",
+      "url": "https://cordis.europa.eu/",
+      "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73"
+     }
+    ],
+    "uyari": [
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 9
+   },
+   "hayvancilik": {
+    "bulgu": {
+     "keci": {
+      "fao_stok": {
+       "donem": "2024",
+       "deger": "10822084.000000",
+       "birim": "An",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_verim": {
+       "donem": "2024",
+       "deger": "99.000000",
+       "birim": "kg/An",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_uretim": {
+       "donem": "2024",
+       "deger": "482247.210000",
+       "birim": "t",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_sagilan": {
+       "donem": "2024",
+       "deger": "4882463.000000",
+       "birim": "An",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_uretici_fiyat_lcu": {
+       "donem": "2024",
+       "deger": "23450.000000",
+       "birim": "LCU",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_uretici_fiyat_usd": {
+       "donem": "2024",
+       "deger": "714.800000",
+       "birim": "USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_uretici_fiyat_endeksi": {
+       "donem": "2025",
+       "deger": "1520.090000",
+       "birim": "Producer Price Index (2014-2016 = 100)",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_emisyon_yogunluk": {
+       "donem": "2024",
+       "deger": "2.349900",
+       "birim": "kg CO2eq/kg",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_emisyon_co2eq": {
+       "donem": "2024",
+       "deger": "1133.218600",
+       "birim": "kt",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_ithalat_miktar": {
+       "donem": "2024",
+       "deger": "0.000000",
+       "birim": "t",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ithalat_deger": {
+       "donem": "2024",
+       "deger": "0.000000",
+       "birim": "1000 USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ihracat_miktar": {
+       "donem": "2024",
+       "deger": "3297.000000",
+       "birim": "An",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ihracat_deger": {
+       "donem": "2024",
+       "deger": "463.000000",
+       "birim": "1000 USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      }
+     },
+     "koyun": {
+      "fao_verim": {
+       "donem": "2024",
+       "deger": "47.000000",
+       "birim": "kg/An",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_uretim": {
+       "donem": "2024",
+       "deger": "906944.870000",
+       "birim": "t",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_sagilan": {
+       "donem": "2024",
+       "deger": "19125682.000000",
+       "birim": "An",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_stok": {
+       "donem": "2024",
+       "deger": "44080584.000000",
+       "birim": "An",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/QCL"
+      },
+      "fao_uretici_fiyat_lcu": {
+       "donem": "2024",
+       "deger": "27118.300000",
+       "birim": "LCU",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_uretici_fiyat_usd": {
+       "donem": "2024",
+       "deger": "826.600000",
+       "birim": "USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_uretici_fiyat_endeksi": {
+       "donem": "2025",
+       "deger": "1797.340000",
+       "birim": "Producer Price Index (2014-2016 = 100)",
+       "kanit": "K2",
+       "kaynak": "https://www.fao.org/faostat/en/#data/PP"
+      },
+      "fao_emisyon_yogunluk": {
+       "donem": "2024",
+       "deger": "4.507700",
+       "birim": "kg CO2eq/kg",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_emisyon_co2eq": {
+       "donem": "2024",
+       "deger": "4088.235200",
+       "birim": "kt",
+       "kanit": "K4",
+       "kaynak": "https://www.fao.org/faostat/en/#data/EI"
+      },
+      "fao_ithalat_miktar": {
+       "donem": "2024",
+       "deger": "88925.000000",
+       "birim": "An",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ithalat_deger": {
+       "donem": "2024",
+       "deger": "5551.000000",
+       "birim": "1000 USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ihracat_miktar": {
+       "donem": "2024",
+       "deger": "49664.000000",
+       "birim": "An",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      },
+      "fao_ihracat_deger": {
+       "donem": "2024",
+       "deger": "3563.000000",
+       "birim": "1000 USD",
+       "kanit": "K3",
+       "kaynak": "https://www.fao.org/faostat/en/#data/TCL"
+      }
+     }
+    },
+    "eksik": [
+     [
+      "hayvancilik",
+      null,
+      "Konya",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Adana",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "İzmir",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Bursa",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Samsun",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Erzurum",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ],
+     [
+      "hayvancilik",
+      null,
+      "Şanlıurfa",
+      "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+     ]
+    ],
+    "spb": {
+     "Türkiye/goat": [
+      {
+       "sayfa": "Hayvan performans",
+       "alanlar": {
+        "Tür": "Keçi (sağılan)",
+        "Birim": "kg/baş",
+        "Dönem": "yıllık"
+       },
+       "yil": 2019,
+       "deger_alani": "Süt_miktarı",
+       "deger": 106.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Keçi / Kıl [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 11320.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Keçi / Tiftik [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 258.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam keçi [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 11578.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır, koyun, keçi, manda toplamı [TOB Süt SPB Ek T1]",
+        "Birim": "milyon baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 73.0,
+       "kaynak": "sut SPB, Docling tablo 70, PDF s.91",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Keçi [TOB Süt SPB Ek T11]",
+        "Birim": "baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 11577862.0,
+       "kaynak": "sut SPB, Docling tablo 80, PDF s.96",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Keçi / Sağılan hayvan sayısı (bin baş) [TOB Süt SPB Ek T12]",
+        "Birim": "bin baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 5471.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Keçi sütü [TOB Süt SPB Ek T12]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 540.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      }
+     ],
+     "Türkiye/sheep": [
+      {
+       "sayfa": "Hayvan performans",
+       "alanlar": {
+        "Tür": "Koyun (sağılan)",
+        "Birim": "kg/baş",
+        "Dönem": "yıllık"
+       },
+       "yil": 2019,
+       "deger_alani": "Süt_miktarı",
+       "deger": 77.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Koyun / Yerli [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 40729.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Koyun / Merinos [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 3959.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Toplam koyun [TOB Süt SPB T25; TÜİK]",
+        "Birim": "bin baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 44688.0,
+       "kaynak": "sut SPB, Tablo 25, PDF s.34",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Sığır, koyun, keçi, manda toplamı [TOB Süt SPB Ek T1]",
+        "Birim": "milyon baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 73.0,
+       "kaynak": "sut SPB, Docling tablo 70, PDF s.91",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Koyun [TOB Süt SPB Ek T11]",
+        "Birim": "baş"
+       },
+       "yil": 2022,
+       "deger_alani": "Sayı",
+       "deger": 44687888.0,
+       "kaynak": "sut SPB, Docling tablo 80, PDF s.96",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Hayvan varlığı (ek)",
+       "alanlar": {
+        "Tür": "Koyun / Sağılan hayvan sayısı (bin baş) [TOB Süt SPB Ek T12]",
+        "Birim": "bin baş"
+       },
+       "yil": 2019,
+       "deger_alani": "Sayı",
+       "deger": 19837.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      },
+      {
+       "sayfa": "Üretim verim",
+       "alanlar": {
+        "Ürün": "Koyun sütü [TOB Süt SPB Ek T12]",
+        "Üretim_birimi": "bin ton"
+       },
+       "yil": 2022,
+       "deger_alani": "Üretim",
+       "deger": 1067.0,
+       "kaynak": "sut SPB, Docling tablo 81, PDF s.97",
+       "dogrulama": "Docling tablo ızgarası ve pdftotext satırı birebir uyuştu (iki bağımsız okuma)"
+      }
+     ]
+    },
+    "kaynaklar": [
+     {
+      "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+      "tur": "resmi_istatistik",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+      "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7"
+     },
+     {
+      "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+      "tur": "resmi_yayin",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+      "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14"
+     }
+    ],
+    "uyari": [
+     "Türkiye düzeyindedir; il düzeyi değildir.",
+     "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz."
+    ],
+    "durum": "tamam",
+    "sure_ms": 305
+   },
+   "yem": {
+    "bulgu": {
+     "senaryolar": [
+      {
+       "senaryo": "Mısır silajı, KM ortalaması",
+       "tl_kg_km": "16.16",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Mısır silajı, KM en düşük örnek",
+       "tl_kg_km": "21.18",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Mısır silajı, KM en yüksek örnek",
+       "tl_kg_km": "11.78",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Yonca kuru otu, kaynak 1 KM",
+       "tl_kg_km": "14.37",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Yonca kuru otu, kaynak 2 (KM, HP %KM, ME TSE 1991)",
+       "tl_kg_km": "14.18",
+       "tl_mj_me": "1.51",
+       "tl_kg_hp": "75.62",
+       "neden_bos": ""
+      },
+      {
+       "senaryo": "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM",
+       "tl_kg_km": "22.91",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM",
+       "tl_kg_km": "22.84",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      },
+      {
+       "senaryo": "Buğday samanı, Özkan ve ark. 2020 KM",
+       "tl_kg_km": "4.71",
+       "tl_mj_me": "kanit_gerekli",
+       "tl_kg_hp": "kanit_gerekli",
+       "neden_bos": "enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+      }
+     ]
+    },
+    "eksik": [
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM ortalaması: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM en düşük örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Mısır silajı, KM en yüksek örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Yonca kuru otu, kaynak 1 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ],
+     [
+      "yem",
+      null,
+      "Türkiye",
+      "Buğday samanı, Özkan ve ark. 2020 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "Yem besin başına maliyet",
+      "tur": "turetilmis",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+      "sha256": "eaa0453071ebcf96d0b389fc074f8240055f7168cf9c740ee6d09d95f1830392"
+     }
+    ],
+    "uyari": [
+     "Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister."
+    ],
+    "durum": "tamam",
+    "sure_ms": 0
+   },
+   "thi": {
+    "bulgu": {
+     "yil": 2025,
+     "yontem": "aylık öğle THI yaklaşımı, il ağırlık merkezi tek hücre",
+     "il_sayisi": 7,
+     "tepe_min": 69.5,
+     "tepe_medyan": 77.5,
+     "tepe_max": 85.4,
+     "en_yuksek_5": [
+      {
+       "il": "Adana",
+       "thi": 85.4,
+       "ay": 8
+      },
+      {
+       "il": "Şanlıurfa",
+       "thi": 82.9,
+       "ay": 7
+      },
+      {
+       "il": "İzmir",
+       "thi": 79.7,
+       "ay": 7
+      },
+      {
+       "il": "Konya",
+       "thi": 77.5,
+       "ay": 7
+      },
+      {
+       "il": "Bursa",
+       "thi": 75.1,
+       "ay": 7
+      }
+     ],
+     "nasa_gunluk": {
+      "yontem": "günlük ortalama T2M ve RH2M ile NRC 1971 THI'nin yıllık en yüksek değeri (öğle THI'si değil, ondan düşük)",
+      "yil": 2025,
+      "nokta": 4,
+      "rakim_siniri_m": 300,
+      "elenen_yuksek_hucre": 10,
+      "sayim": "ayrı MERRA-2 hücresi (aynı hücreye düşen noktalar bir kez)",
+      "tepe_min": 77.96,
+      "tepe_medyan": 80.58,
+      "tepe_max": 83.39,
+      "en_yuksek_5": [
+       {
+        "nokta": "INCIRLIK",
+        "il": "Adana",
+        "hucre_rakim_m": "80.9",
+        "thi": 83.39,
+        "ay": 8
+       },
+       {
+        "nokta": "IZMIR/GUZELYALI",
+        "il": "İzmir",
+        "hucre_rakim_m": "127.14",
+        "thi": 80.58,
+        "ay": 7
+       },
+       {
+        "nokta": "İzmir",
+        "il": "İzmir",
+        "hucre_rakim_m": "249.06",
+        "thi": 80.34,
+        "ay": 7
+       },
+       {
+        "nokta": "SAMSUN",
+        "il": "Samsun",
+        "hucre_rakim_m": "157.87",
+        "thi": 77.96,
+        "ay": 8
+       }
+      ]
+     }
+    },
+    "eksik": [
+     [
+      "thi",
+      null,
+      "Türkiye",
+      "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+     ]
+    ],
+    "kaynaklar": [
+     {
+      "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+      "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614"
+     },
+     {
+      "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+      "tur": "model_yeniden_analiz_turevi",
+      "donem": "",
+      "lisans": "",
+      "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+      "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2"
+     }
+    ],
+    "uyari": [
+     "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+     "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."
+    ],
+    "durum": "tamam",
+    "sure_ms": 263
+   }
+  },
+  "eksikler": {
+   "eksikler": [
+    {
+     "konu": "don",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "don",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "don–ekim karşılaştırması bu ürün için yok"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Konya",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Adana",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "İzmir",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Bursa",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Samsun",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Erzurum",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "su",
+     "urun": null,
+     "il": "Şanlıurfa",
+     "neden": "ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "Gübre: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "Mazot: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "İlaç: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "Tohum: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "İşçilik: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "Sulama: kullanım miktarı kaynağı bulunamadı"
+    },
+    {
+     "konu": "ekonomi",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "Kira: kaynaklı fiyat bulunamadı"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sheep",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "goat",
+     "il": "Konya",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sheep",
+     "il": "Adana",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "goat",
+     "il": "Adana",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sheep",
+     "il": "İzmir",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "goat",
+     "il": "İzmir",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sheep",
+     "il": "Bursa",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "goat",
+     "il": "Bursa",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sheep",
+     "il": "Samsun",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "goat",
+     "il": "Samsun",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sheep",
+     "il": "Erzurum",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "goat",
+     "il": "Erzurum",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "sheep",
+     "il": "Şanlıurfa",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "pazar",
+     "urun": "goat",
+     "il": "Şanlıurfa",
+     "neden": "işlem görmüş borsa fiyatı yok"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Konya",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Adana",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "İzmir",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Bursa",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Samsun",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Erzurum",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "hayvancilik",
+     "urun": null,
+     "il": "Şanlıurfa",
+     "neden": "il düzeyinde hayvan sayısı/süt üretimi kaydı yok (TÜİK indirmesi bekleniyor)"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM ortalaması: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM en düşük örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Mısır silajı, KM en yüksek örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Yonca kuru otu, kaynak 1 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Süt yemi, Çelik ve ark. 2003, Marmara fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Süt yemi, Çelik ve ark. 2003, Trakya fabrikaları KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "yem",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "Buğday samanı, Özkan ve ark. 2020 KM: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok"
+    },
+    {
+     "konu": "thi",
+     "urun": null,
+     "il": "Türkiye",
+     "neden": "öğle THI'sinin günlük serisi ve stres günü sayısı yok (günlük AgERA5 nem depoda yok)"
+    }
+   ],
+   "konu_basina": {
+    "iklim": 0,
+    "don": 14,
+    "toprak": 0,
+    "su": 7,
+    "uretim": 0,
+    "ekonomi": 98,
+    "pazar": 14,
+    "bilim": 0,
+    "teknoloji": 0,
+    "hayvancilik": 7,
+    "yem": 7,
+    "thi": 1
+   }
+  },
+  "kaynaklar": {
+   "kaynaklar": [
+    {
+     "ad": "Copernicus AgERA5 il yıllık özeti (tek hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "2015-2025",
+     "lisans": "CC-BY",
+     "url": "https://doi.org/10.24381/cds.6c68c9bb",
+     "dosya": "datasets/iklim/agera5_il_yillik.csv.gz",
+     "sha256": "5fdab0397584993713965ffef3bd9c7586356663898f9bca72de2b4ec7c1a816",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "2015-2025",
+     "lisans": "CC BY 4.0",
+     "url": "https://doi.org/10.24381/cds.e2161bac",
+     "dosya": "datasets/iklim/era5land_il_yillik.csv.gz",
+     "sha256": "c878c60d49e3029d7e557d854c3d9860637fff59bbc3937fe62000a52c8cdd6c",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı)",
+     "tur": "uydu_istasyon_birlesik",
+     "donem": "1991-2020",
+     "lisans": "",
+     "dosya": "datasets/iklim/chirps_il_normal_1991_2020.csv.gz",
+     "sha256": "e58f18bc054c92474b5d0ef871580de480e5cbc1305601d0082de1152f717b2e",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz",
+     "sha256": "36d2f57e1180427b3c9ae33034698fed4d168061c825941d05a6cbda1bfab2b8",
+     "motor": "iklim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi",
+     "tur": "yayin_tablosu",
+     "donem": "1978-2012",
+     "lisans": "",
+     "dosya": "datasets/iklim/don_rehber_ekim_karsilastirma.csv",
+     "sha256": "8a0646f9ab9d244bcaf6c0fc5cae4119b755f3774e4d4aa14ef2ab0126575c94",
+     "motor": "don",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "ISRIC SoilGrids 2.0 il ortalaması",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/soilgrids_il.csv.gz",
+     "sha256": "cce16bc493533431750fa5c5882bb4ac3dd62e1c6316dc2f0912575718c185f4",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya)",
+     "tur": "model_tahmini",
+     "donem": "",
+     "lisans": "CC BY 4.0",
+     "dosya": "datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz",
+     "sha256": "bbb427090f5d314c30ccf4b0f907bfc48359574ac9052c87347ff5c70ba7873d",
+     "motor": "toprak",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgERA5 FAO-56 ET₀ (tarım ağırlıklı)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/agera5_et0_il_yillik.csv.gz",
+     "sha256": "3a7c2e7cbf81da3f98d9cad9998c7f898322956e6716c055a9a7db45e6a1497f",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "FAO AQUASTAT Türkiye",
+     "tur": "kurumsal_derleme",
+     "donem": "",
+     "lisans": "CC BY-NC-SA 4.0",
+     "url": "https://data.apps.fao.org/aquastat/",
+     "dosya": "datasets/su_toprak/aquastat_turkiye.csv.gz",
+     "sha256": "032cf169db75199abd3654408b4bbbc0eda1329d6546fc606df8ebc960215b25",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS",
+     "tur": "resmi_yayin",
+     "donem": "2017",
+     "lisans": "",
+     "dosya": "datasets/ekim/il_urun_rehber_medas.csv",
+     "sha256": "c0b86de2716e5c0650c04d41ad6e23f8816de64a47669851768490f445831dd8",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "DSİ 2024 istatistikleri, sulama oranı",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz",
+     "sha256": "8d6bfe09d74bf56b4e7dd44e39f0721e8823b595a86983f9c9c97134b9454d92",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme)",
+     "tur": "ikincil_derleme",
+     "donem": "2026",
+     "lisans": "",
+     "dosya": "config/tepge_raporlari.json",
+     "sha256": "73ffd8292177dd9cac01a164ed42803540a53002213fefca9253117daa128d4c",
+     "motor": "su",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK MEDAS bitkisel üretim il tablosu",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "url": "https://biruni.tuik.gov.tr/medas/",
+     "dosya": "datasets/official/medas_il.csv.gz",
+     "sha256": "1c027e7d81aa302ae6ae278826f4b55aeed14dc7c50fa721013e9f5753531ad0",
+     "motor": "uretim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgroEngine girdi fiyatları",
+     "tur": "kaynakli_fiyat",
+     "donem": "",
+     "lisans": "",
+     "dosya": "config/agroengine_girdi_fiyatlari.json",
+     "sha256": "71232246d3fd18957acb2dd6fd8fd81b3af6304706502e390266cf49ae12f73d",
+     "motor": "ekonomi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "İl × ürün pazar matrisi",
+     "tur": "turetilmis_kapsam",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/pazar/il_urun_pazar_matrisi.csv",
+     "sha256": "356b01b237ee77423ac54f976a2434864c3d87231da7fcb4ae28c865fd1963f8",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2)",
+     "tur": "resmi_istatistik",
+     "donem": "2024-01–2026-10",
+     "lisans": "kanit_gerekli: bu akışta gizlilik (GIZLILIK) alanı boş; TÜİK kullanım koşulu bu çalışmada ayrıca doğrulanmadı. Kullanımda kaynak gösterilir; siteye yayın kapalı",
+     "url": "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
+     "dosya": "datasets/pazar/tuik_uretici_fiyat_aylik.csv",
+     "sha256": "9a06048d579596956f350a3cebbaeb5e68d04c3c0fc7c2fc10b543a4a3d65a3a",
+     "motor": "pazar",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Eksik araştırma kayıtları (#289, Europe PMC künye)",
+     "tur": "bilimsel_kunye",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilim/eksik_arastirma.json",
+     "sha256": "cee25862ec31d0e3cd8f59eb272d6c4be8f77242ad5ff70f3efae343168cb256",
+     "motor": "bilim",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "AgTech pilot tasarımları",
+     "tur": "tasarim_gerceklesmemis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/agtech/projects.json",
+     "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+     "tur": "proje_kaydi",
+     "donem": "2014-2027",
+     "lisans": "CC BY 4.0",
+     "url": "https://cordis.europa.eu/",
+     "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+     "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Hayvancılık kayıtları (FAOSTAT, ulusal)",
+     "tur": "resmi_istatistik",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/kayitlar.jsonl",
+     "sha256": "cd28c471aa4041e3a0e8955cc6e1645e3695306b254ab2c250635d790b0acfd7",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "TAGEM/TOB sektör politika belgeleri (SPB), standart kayıtlar",
+     "tur": "resmi_yayin",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/bilgi_hazinesi/uretici/spb_std.csv.gz",
+     "sha256": "e5c17ed3a1817a219e80266ffe3b78c028b4aef03ebdcb0a0332fbed4f21cb14",
+     "motor": "hayvancilik",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "Yem besin başına maliyet",
+     "tur": "turetilmis",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/hayvancilik/yem_besin_basina_maliyet.csv",
+     "sha256": "eaa0453071ebcf96d0b389fc074f8240055f7168cf9c740ee6d09d95f1830392",
+     "motor": "yem",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "THI il aylık (AgERA5 türevi, NRC 1971 formülü)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/thi_il_aylik.csv.gz",
+     "sha256": "65fce599b17ff8910f619b7d9782d614c994ef9df229f57d9efe4cf15f001614",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    },
+    {
+     "ad": "NASA POWER nokta × ay özeti (MERRA-2 türevi, 0,5° hücre)",
+     "tur": "model_yeniden_analiz_turevi",
+     "donem": "",
+     "lisans": "",
+     "dosya": "datasets/iklim/nasa_power_nokta_aylik.csv.gz",
+     "sha256": "34a6eef9afe715aa84f582058f5bb002d22b9b3d725746f01ea24e987cfb5ca2",
+     "motor": "thi",
+     "durum": "izlenebilir"
+    }
+   ],
+   "durum_sayisi": {
+    "izlenebilir": 24,
+    "adres_var_ozet_yok": 0,
+    "izlenemez": 0
+   },
+   "not": "Ağdan yeniden indirilmedi; özet, depodaki dosyanın ya da bültenin kayıtlı SHA-256'sıdır."
+  },
+  "bilim": {
+   "kayit": 3,
+   "duzey": {
+    "B2": 3
+   },
+   "bulgu_metni_okunmamis": 3,
+   "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
+   "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış"
+  },
+  "turkiye": {
+   "factors": {
+    "climate": "supported",
+    "soil": "supported",
+    "water": "supported",
+    "farm_scale": "unknown",
+    "local_prices": "unknown",
+    "infrastructure": "unknown",
+    "regulation": "unknown",
+    "animal_welfare_or_crop_health": "unknown"
+   },
+   "constraints": [],
+   "missing": [
+    "farm_scale",
+    "local_prices",
+    "infrastructure",
+    "regulation",
+    "animal_welfare_or_crop_health"
+   ],
+   "recommendation": "local_pilot_and_expert_review_required",
+   "publishable": false,
+   "not": "'supported' yalnız verinin bulunduğunu gösterir; uygunluk puanı değildir."
+  },
+  "ekonomi": {
+   "sonuclar": {
+    "Konya/sheep": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Konya/goat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adana/sheep": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Adana/goat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "İzmir/sheep": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "İzmir/goat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bursa/sheep": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Bursa/goat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Samsun/sheep": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Samsun/goat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Erzurum/sheep": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Erzurum/goat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Şanlıurfa/sheep": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    },
+    "Şanlıurfa/goat": {
+     "hesaplandi": false,
+     "neden": [
+      "Maliyet hesaplanamadı: 7 kalemden 7'si eksik",
+      "kg/da verim yok",
+      "TL/kg birimi doğrulanmış işlem fiyatı yok"
+     ],
+     "kismi_maliyet_aralik": null
+    }
+   },
+   "ulusal_fiyat": {
+    "sheep": {
+     "raw_sheep_milk": {
+      "madde": "Raw milk from sheep",
+      "birim": "TL/kg",
+      "son_donem": "2026-10",
+      "son_deger": 52.01,
+      "son12_kayit_donem": [
+       "2025-11",
+       "2026-10"
+      ],
+      "son12_min": 38.27,
+      "son12_max": 52.01,
+      "kayit": 34,
+      "bir_yil_once": 37.35
+     }
+    },
+    "goat": {
+     "raw_goat_milk": {
+      "madde": "Raw milk from goats",
+      "birim": "TL/kg",
+      "son_donem": "2026-10",
+      "son_deger": 42.69,
+      "son12_kayit_donem": [
+       "2025-11",
+       "2026-10"
+      ],
+      "son12_min": 31.84,
+      "son12_max": 42.69,
+      "kayit": 34,
+      "bir_yil_once": 31.74
+     }
+    }
+   },
+   "kural": "Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj, başabaş ve duyarlılık üretilmez (yeterli veri olmadan tam hesap yok). Brüt gelir yalnız kg/da verim ve TÜİK ulusal TL/kg üretici fiyatıyla verilir; maliyet içermez, marj değildir."
+  },
+  "alternatif": {
+   "alternatifler": [
+    {
+     "alternatif": "rotasyonlu otlatma",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    },
+    {
+     "alternatif": "mera ıslahı",
+     "eslesen_kayit": 0,
+     "okunmus_bulgu": 0,
+     "karsilastirma": "yapılmadı: okunmuş bulgu yok"
+    }
+   ]
+  },
+  "belirsizlik": {
+   "uyarilar": [
+    "AQUASTAT Türkiye düzeyidir; E/I/X sembollü değerler resmî değildir, seri kırılmaları ayrıca işaretlidir.",
+    "AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).",
+    "AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.",
+    "Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister.",
+    "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
+    "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
+    "DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı.",
+    "Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.",
+    "ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).",
+    "MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.",
+    "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.",
+    "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+    "Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.",
+    "SPB kayıtları belgedeki yıl ve birimiyle verilir; tarihsel maliyet ve fiyatlar güncel değer olarak kullanılmaz.",
+    "SoilGrids model tahminidir; tarla analizinin yerini tutmaz.",
+    "THI eşiği ve stres sınıfı verilmedi: hayvan türü ve ırka göre değişir; aylık yaklaşım stres günü vermez.",
+    "TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir.",
+    "Türkiye düzeyindedir; il düzeyi değildir.",
+    "İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.",
+    "İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz."
+   ],
+   "saha_ihtiyaci": [
+    "Konya/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Konya/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Adana/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "İzmir/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "İzmir/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bursa/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bursa/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Samsun/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Samsun/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Erzurum/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Erzurum/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Şanlıurfa/sheep: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Şanlıurfa/goat: kaynaklı girdi kullanım miktarı ve yerel işlem fiyatı (üretici anketi / saha kaydı)",
+    "Bilimsel kayıtların tam metin incelemesi ve uzman etiketi",
+    "İşletme ölçeği ve altyapı bilgisi (saha görüşmesi)"
+   ],
+   "calismayan_motorlar": [],
+   "eksik_sayisi": 148
+  },
+  "hafiza": {
+   "adaylar": [],
+   "yazildi": false,
+   "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+  }
+ },
+ "yayin": false,
+ "site_gorunur": false,
+ "ic_analiz": true
+}

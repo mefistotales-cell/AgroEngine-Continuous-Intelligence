@@ -99,3 +99,23 @@ def test_store_methods_read_only(tmp_path):
     assert vs.cevap_hazine_ilgi({"doi": "10.1/x"}, h) == {"cekimser": False, "deger": ["bil-07"]}
     assert vs.cevap_hazine_kunye({"doi": "10.9/yok"}, h)["cekimser"]
     assert vs.cevap_hazine_teknoloji({"anahtar": "agtech-pilot-03"}, h)["cekimser"]
+
+
+def test_store_reader_uses_latest_version_and_skips_withdrawn(tmp_path):
+    """K-019: geri çekilen kaydın eski sürümü tabloda kalır; sınav onu sistemin okuyucusu gibi görmez."""
+    duckdb = pytest.importorskip("duckdb")
+    db = tmp_path / "research.duckdb"
+    con = duckdb.connect(str(db))
+    con.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, sources JSON, "
+                "origin VARCHAR, recorded DATE)")
+    ins = "INSERT INTO knowledge_entries VALUES ('research', ?, ?, ?, '[]', 't', ?)"
+    con.execute(ins, ["doi:10.1/dis|bil-07", "a", json.dumps({"title": "Root canal irrigation"}), "2026-12-10"])
+    con.execute(ins, ["doi:10.1/dis|bil-07", "b", json.dumps({"title": "Root canal irrigation", "geri_cekildi": True,
+                                                              "revision": 1}), "2026-12-11"])
+    con.execute(ins, ["doi:10.1/tarla|bil-03", "c", json.dumps({"title": "Drip irrigation maize", "year": 2025}), "2026-12-10"])
+    con.execute(ins, ["doi:10.1/tarla|bil-03", "d", json.dumps({"title": "Drip irrigation of maize", "year": 2025}), "2026-12-11"])
+    con.close()
+    h = [db]
+    assert vs.cevap_hazine_ilgi({"doi": "10.1/dis"}, h) == {"cekimser": True, "deger": None}
+    assert vs.cevap_hazine_kunye({"doi": "10.1/dis"}, h)["cekimser"]
+    assert vs.cevap_hazine_kunye({"doi": "10.1/tarla"}, h)["deger"]["baslik"] == "Drip irrigation of maize"

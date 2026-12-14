@@ -1,0 +1,3415 @@
+{
+ "no": 14,
+ "ad": "yagmur-suyu-hasadi",
+ "baslik": "Yağmur suyunun tarımsal değerlendirilmesi",
+ "soru": "Su hasadı, toprakta su tutma ve havza yönetimi uygulamaları verim ve su varlığını sahada nasıl değiştirdi?",
+ "sorgular": [
+  [
+   "en",
+   "rainwater harvesting in-situ water conservation micro-catchment yield"
+  ],
+  [
+   "tr",
+   "yağmur suyu hasadı su tutma havza"
+  ],
+  [
+   "de",
+   "Regenwassernutzung Wasserrückhalt Mikroeinzugsgebiet"
+  ],
+  [
+   "fr",
+   "collecte des eaux de pluie conservation de l'eau microbassin"
+  ],
+  [
+   "es",
+   "cosecha de agua de lluvia microcuencas conservación"
+  ],
+  [
+   "pt",
+   "captação de água de chuva barraginhas conservação"
+  ],
+  [
+   "ja",
+   "雨水貯留 集水 保水"
+  ],
+  [
+   "zh",
+   "雨水集蓄 集雨 保水"
+  ],
+  [
+   "en (ikinci tur)",
+   "water harvesting micro-catchment crop yield semi-arid"
+  ],
+  [
+   "en (ikinci tur)",
+   "in situ rainwater harvesting tied ridges soil moisture"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "rainwater harvesting in-situ water conservation micro-catchment yield",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "rainwater harvesting in-situ water conservation micro-catchment yield",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "rainwater harvesting in-situ water conservation micro-catchment yield",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "rainwater harvesting in-situ water conservation micro-catchment yield",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "yağmur suyu hasadı su tutma havza",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "yağmur suyu hasadı su tutma havza",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "yağmur suyu hasadı su tutma havza",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Regenwassernutzung Wasserrückhalt Mikroeinzugsgebiet",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Regenwassernutzung Wasserrückhalt Mikroeinzugsgebiet",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Regenwassernutzung Wasserrückhalt Mikroeinzugsgebiet",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "collecte des eaux de pluie conservation de l'eau microbassin",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "collecte des eaux de pluie conservation de l'eau microbassin",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "collecte des eaux de pluie conservation de l'eau microbassin",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "cosecha de agua de lluvia microcuencas conservación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "cosecha de agua de lluvia microcuencas conservación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "cosecha de agua de lluvia microcuencas conservación",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "captação de água de chuva barraginhas conservação",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "captação de água de chuva barraginhas conservação",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "captação de água de chuva barraginhas conservação",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "雨水貯留 集水 保水",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "雨水貯留 集水 保水",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "雨水貯留 集水 保水",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "雨水集蓄 集雨 保水",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "雨水集蓄 集雨 保水",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "雨水集蓄 集雨 保水",
+   "durum": "sonuc_var",
+   "sayi": 6,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 11,
+   "yeni": 11,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "water harvesting micro-catchment crop yield semi-arid",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "water harvesting micro-catchment crop yield semi-arid",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "water harvesting micro-catchment crop yield semi-arid",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "water harvesting micro-catchment crop yield semi-arid",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "water harvesting micro-catchment crop yield semi-arid",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "in situ rainwater harvesting tied ridges soil moisture",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 14
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "in situ rainwater harvesting tied ridges soil moisture",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "in situ rainwater harvesting tied ridges soil moisture",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "in situ rainwater harvesting tied ridges soil moisture",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "in situ rainwater harvesting tied ridges soil moisture",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "yeni": 7,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 270,
+ "tekil_aday": 122,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.7717/peerj.11904",
+   "doi": "10.7717/peerj.11904",
+   "baslik": "Influence of tied-ridge-furrow with inorganic fertilizer on grain yield across semiarid regions of Asia and Africa: A meta-analysis.",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "PeerJ",
+   "url": "https://doi.org/10.7717/peerj.11904",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results Sorghum grain yield increased by 17% greater in tied-ridge-furrow without mulching or fertilizer in comparison to flat planting.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "17%"
+     ]
+    },
+    {
+     "cumle": "This may be due to increase in soil organic carbon in the region (9 g kg -1 ).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Grain yield of millet significantly increased by 20-40% in Africa from 18 study observations in tied-ridge-furrow with fertilizer application as compared to tied-ridge-furrow without mulching or fertilizer treatments.",
+     "sinif": "bulgu",
+     "birimler": [
+      "40%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Millet and sorghum grain yields in tied-ridge-furrow with mulching, on the other hand, were not significantly different from those in flat planting."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/14735903.2018.1523828",
+   "doi": "10.1080/14735903.2018.1523828",
+   "baslik": "Effectiveness of agricultural water management technologies on rainfed cereals crop yield and runoff in semi-arid catchment: a meta-analysis",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "International Journal of Agricultural Sustainability",
+   "url": "https://doi.org/10.1080/14735903.2018.1523828",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Subgroup analyses showed greatest yield responses on silty-clay-loam, clay-loam and sandy soils compared to clay and loam-sandy soils, and higher yield increase under low rainfall regime (200–500 mm) than under high rainfall regime (500–800 mm).",
+     "sinif": "bulgu",
+     "birimler": [
+      "500 mm",
+      "800 mm"
+     ]
+    },
+    {
+     "cumle": "With the interrogation of literature from 1980 to 2013 using seven AWM groupings, enough evidence was found that AWM technologies can deliver substantial benefits of increased crop yield and water productivity with reduced environmental impacts.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "LK",
+     "SE",
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.heliyon.2022.e09164",
+   "doi": "10.1016/j.heliyon.2022.e09164",
+   "baslik": "Sorghum (<i>Sorghum bicolor L.</i>) yield response to rainwater harvesting practices in the semi-arid farming environments of Zimbabwe: A meta-analysis.",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Heliyon",
+   "url": "https://doi.org/10.1016/j.heliyon.2022.e09164",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Ripper planting reduced grain yield significantly (p < 0.05) (-1.06 t/ha) in soils with 20-35% clay.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1.06 t/ha",
+      "35%"
+     ]
+    },
+    {
+     "cumle": "The results suggest that basins, rippers, and tied ridges did not improve sorghum grain yield across all agronomic conditions.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The results suggest that basins, rippers, and tied ridges did not improve sorghum grain yield across all agronomic conditions."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v6i9.1129-1133.1839",
+   "doi": "10.24925/turjaf.v6i9.1129-1133.1839",
+   "baslik": "Evaluating the Effects of In-situ Rainwater Harvesting Techniques on Soil Moisture Conservation and Grain Yield of Maize (Zea mays L.) in Fedis District, Eastern Hararghe, Ethiopia",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v6i9.1129-1133.1839",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Averaged over the three stages, the TR, CR and RF treatments increased soil moisture storage by 134.59, 128.57, and 121.87%, respectively, compared to the control.",
+     "sinif": "bulgu",
+     "birimler": [
+      "121.87%"
+     ]
+    },
+    {
+     "cumle": "Averaged over the two years, the TR, CR, and FR increased the grain yield 143.14, 131.47 and 121.16%, respectively, over the control treatment.",
+     "sinif": "bulgu",
+     "birimler": [
+      "121.16%"
+     ]
+    },
+    {
+     "cumle": "Therefore, in drier environments, such as Fedis, in-situ rainwater harvesting techniques can be recommended for better moisture conservation and subsequent improvement in crop production.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": [
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25130/tjas.26.1.14",
+   "doi": "10.25130/tjas.26.1.14",
+   "baslik": "Manufacturing of a machine for intercropping cultivation on wide tied ridges to rainwater harvesting and resistance soil erosion in Northwest Coast – Egypt",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Tikrit Journal for Agricultural Sciences",
+   "url": "https://doi.org/10.25130/tjas.26.1.14",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that wheat and quinoa grain yields increased by 121% and 103%, respectively, on wide-tied ridges compared with flat soil, accompanied by a 151% higher net return.",
+     "sinif": "bulgu",
+     "birimler": [
+      "103%",
+      "121%",
+      "151%"
+     ]
+    },
+    {
+     "cumle": "Runoff, soil, nutrient, and organic matter losses decreased by 86%, 82%, 85%, and 83%, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "82%",
+      "83%",
+      "85%",
+      "86%"
+     ]
+    },
+    {
+     "cumle": "This treatment reduced runoff and soil loss about 13% and 15%, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "13%",
+      "15%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "EG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.iswcr.2021.09.005",
+   "doi": "10.1016/j.iswcr.2021.09.005",
+   "baslik": "Runoff and nutrient losses in alfalfa (Medicago sativa L) production with tied-ridge-furrow rainwater harvesting on sloping land",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "International Soil and Water Conservation Research",
+   "url": "https://doi.org/10.1016/j.iswcr.2021.09.005",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For slopes of 5° and 10°, the average decrease in runoff, sediment yield, total nitrogen, total phosphorus, and organic matter losses for open-ridging were 47.7–56.2%, 91.0–92.7%, 90.4–93.1%, 90.1–92.2%, and 88.9–90.2%, respectively, while these for tied-ridging were 62.4–68.4%, 94.5–96.4%, 93.6–95…",
+     "sinif": "bulgu",
+     "birimler": [
+      "56.2%",
+      "68.4%",
+      "90.2%",
+      "92.2%",
+      "92.7%",
+      "93.1%"
+     ]
+    },
+    {
+     "cumle": "The increase of fodder yield and WUE for open-ridging and tied-ridging was 40.1–45.6% and 16.0–17.5%, and 3.66–5.99 and 1.35–2.50 kg ha−1 mm−1, respectively, for slopes of 5° and 10°.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1 mm",
+      "17.5%",
+      "2.50 kg",
+      "45.6%"
+     ]
+    },
+    {
+     "cumle": "Tied-ridging was recommended for water and soil conservation, while open-ridging was recommended for increase of fodder yield and WUE of alfalfa.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "US"
+    ],
+    "sure": [
+     "4 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15832/ankutbd.643753",
+   "doi": "10.15832/ankutbd.643753",
+   "baslik": "Rainwater harvesting with polyethylene film covered ridges for pumpkin (Cucurbita pepo L.) seed production under semiarid conditions",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.15832/ankutbd.643753",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Significantly higher seed yields were obtained from R2 and R3 (202 and 208 kg ha-1) in first year and from R2 (660 kg ha-1) in second year.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "208 kg ha-1",
+      "660 kg ha-1"
+     ]
+    },
+    {
+     "cumle": "In second year, leaf area, mean fruit weight, fruit yield, seed yield and 1000-seed weight were found higher than ones in first year because of application of nitrogen a whole at sowing.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Although excessive drought conditions were experienced during pumpkin growing period in those years, especially R2 treatment resulted significantly higher yield.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.59122/1349b1c",
+   "doi": "10.59122/1349b1c",
+   "baslik": "Evaluating the Effects of In situ Rainwater Harvesting Techniques on Maize Production in Moisture Stress Areas, Humbo Woreda, Wolaita Zone, Southern Ethiopia",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "OMO International Journal of Sciences",
+   "url": "http://dx.doi.org/10.59122/1349b1c",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Targa treatments increased maize yield to (7.15 t/ha), Tie ridge also significantly increased maize production to (6.19t/ha).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "6.19t/ha",
+      "7.15 t/ha"
+     ]
+    },
+    {
+     "cumle": "Targa and Tie ridge treatments recorded higher net returns (29712, and 25164 ha-1) than the Control (20370ha-1) and Zai (14350 ha-1) treatments.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "14350 ha",
+      "20370ha",
+      "25164 ha"
+     ]
+    },
+    {
+     "cumle": "The findings suggest that Targa structure improved water availability during the growing season, thereby protecting crops from dry periods and it needs minimum cost, less labor power, and easily constructed by local farmers (not require complicated knowledge).",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Findings from this study revealed that maize grain yield and yield components, such as, grain yield, dry matter biomass, and cob length were significantly high (p<0.05) at Targa treatments, but plant height was not significantly different."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/00380768.2018.1525573",
+   "doi": "10.1080/00380768.2018.1525573",
+   "baslik": "Interactive effects of in situ rainwater harvesting techniques and fertilizer sources on mitigation of soil moisture stress for sorghum (Sorghum bicolo r (L.) Moench) in dryland areas of Tanzania",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Soil Science & Plant Nutrition",
+   "url": "https://doi.org/10.1080/00380768.2018.1525573",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Among the IRWHT, tie-ridges stored a significant water volume of 577 and 457 m3 ha–1, which mitigated the CPSMS by the maximum of 95% and 37% for the above-average rainfall and below-average rainfall season, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "37%",
+      "457 m3",
+      "95%"
+     ]
+    },
+    {
+     "cumle": "Although ripping– N+ FYM resulted in the highest overall yield, the study recommends practicing tie-ridges integrated with N+ FYM due to regular occurrences of low and unreliable rainfall in the dryland areas.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In addressing these challenges, field trials were conducted in central Tanzania to evaluate the interactive effects of ripping and tie-ridges with organic (FYM) and inorganic fertilizers (N) on the mitigation of the critical period of soil moisture stress (CPSMS) for sorghum yield performance.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP",
+     "TZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:on farm verification of the soil moisture and yield response of tied ridge on maize production in dry areas of snnpr",
+   "doi": null,
+   "baslik": "On-farm Verification of the Soil Moisture and Yield Response of Tied Ridge on Maize Production in Dry Areas of SNNPR,",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Journal of environment and earth science",
+   "url": "https://iiste.org/Journals/index.php/JEES/article/view/42359",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It is recommended that, the practice should be demonstrated and scaled up in the study area and at similar agro-ecology across in the region.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1002/ldr.2603",
+   "doi": "10.1002/ldr.2603",
+   "baslik": "Effect of In Situ Water Harvesting Techniques on Soil and Nutrient Losses in Semi‐Arid Northern Ethiopia",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Land Degradation and Development",
+   "url": "https://doi.org/10.1002/ldr.2603",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Combined tied ridges and straw mulch, with and without effective microorganisms, significantly reduced average soil loss over the two rainy seasons by 82 and 90% respectively compared with the control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "90%"
+     ]
+    },
+    {
+     "cumle": "Tied ridges alone reduced average soil loss by 60%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "60%"
+     ]
+    },
+    {
+     "cumle": "Straw mulch with and without effective microorganisms decreased average soil loss by 81 and 85% respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "85%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:in situ rainwater harvesting strategies on soil properties growth and yield of sunflower helianthus annuus l in rainfed sodic soils of northern karnataka",
+   "doi": null,
+   "baslik": "In-situ rainwater harvesting strategies on soil properties, growth and yield of sunflower (Helianthus Annuus L.) in rainfed sodic soils of Northern Karnataka",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Indian Journal of Soil Conservation",
+   "url": "https://www.indianjournals.com/ijor.aspx?target=ijor:ijsc&volume=44&issue=1&article=011&type=pdf",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The pooled data of four years revealed that significantly higher and lower moisture contents were recorded in the tied ridges with 75% GR and flat bed without gypsum at seed setting stage, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "75%"
+     ]
+    },
+    {
+     "cumle": "Significantly higher seed yield (1.04t ha−1) was observed in T3 followed by T4 (1.0t ha−1) and least (0.58t ha−1) was recorded in T9.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "However, significantly higher gross returns ( 31, 200 ha-1), net returns ( 21, 500 ha−1) and Benefit: Cost ratio (3.30) was obtained in T3 and least in control (T9).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "200 ha",
+      "500 ha"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "four years"
+    ]
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "baslik:physical indicators of sustainability in rainfed cowpea vigna unguiculata l walp as influenced by in situ rainwater harvesting",
+   "doi": null,
+   "baslik": "Physical indicators of sustainability in rainfed cowpea (Vigna unguiculata (L.) Walp) as influenced by in situ rainwater harvesting",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "Legume Research - An International Journal",
+   "url": "https://www.arccjournals.com/journal/legume-research-an-international-journal/ARCC3608",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Significantly higher total biomass and grain yield of cowpea were obtained under ridges and furrows with mulching (3008.8 and 715.9 kg ha−1), and tied ridges with mulching (1406.6 and 297.4 kg ha−1), during 2002 and 2003 respectively over farmer's practice.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "297.4 kg",
+      "715.9 kg"
+     ]
+    },
+    {
+     "cumle": "Total Factor Productivity and Production Efficiency of cowpea were higher under ridges and furrows with mulching (0.143 kg Rs−1 and 25.11%) during 2002 and tied ridges with mulching (0.089 kg Rs−1 and 75.25%) during 2003 respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.089 kg",
+      "0.143 kg",
+      "25.11%",
+      "75.25%"
+     ]
+    },
+    {
+     "cumle": "Results revealed that moisture conservation through mulching irrespective of ridges and furrows or tied ridges recorded higher soil moisture than farmer's practice.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.5377/calera.v24i43.18793",
+   "doi": "10.5377/calera.v24i43.18793",
+   "baslik": "Modelo predictivo del escurrimiento superficial como estrategia de monitoreo de obras de cosecha de agua: Microcuenca El Varillal, San Lucas, Madriz, Nicaragua",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "La Calera",
+   "url": "https://doi.org/10.5377/calera.v24i43.18793",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Under future climate scenarios, it is expected that with the Representative Path of Concentration 2.6 scenario, runoff will increase by 101.56%, and with the Representative Path of Concentration 8.5 scenario, by 109.48%, compared to historical data.",
+     "sinif": "bulgu",
+     "birimler": [
+      "101.56%",
+      "109.48%"
+     ]
+    },
+    {
+     "cumle": "This suggests that, during rainfall events, the integrity of water harvesting structures could be compromised if conservation strategies and coverage management are not implemented.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NI"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56726/irjmets81656",
+   "doi": "10.56726/irjmets81656",
+   "baslik": "Rainwater Harvesting and Water Utilization in Agriculture: A Review",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "International Research Journal of Modernization in Engineering Technology and Science",
+   "url": "https://doi.org/10.56726/irjmets81656",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-025-92206-2",
+   "doi": "10.1038/s41598-025-92206-2",
+   "baslik": "Reuse of bottom sediment from reservoirs to cropland is a promising agroecological practice that must be rationalized.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-025-92206-2",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "First, our results disprove our hypothesis as we found a wide diversity of (i) application rates ranging from light soil amendment to creation of anthropogenic soils, and costs, which were not explained by the distance between reservoirs and fields neither by the field size, suggesting that there i…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Secondly, our results highlight that (i) only farmers with access to irrigation implemented this practice and they sourced sediment from the nearest reservoir, (ii) a slight majority of farmers used less irrigation water and less fertilizer after sediment application, and (iii) differences in sedim…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51189/rema/1724",
+   "doi": "10.51189/rema/1724",
+   "baslik": "CAPTAÇÃO E ARMAZENAMENTO DE ÁGUA DE CHUVA COMO TECNOLOGIA DE CONVIVÊNCIA COM O SEMIÁRIDO",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Anais do I Congresso Nacional On-line de Conservação e Educação Ambiental",
+   "url": "https://doi.org/10.51189/rema/1724",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17352/2455-815x.000113",
+   "doi": "10.17352/2455-815x.000113",
+   "baslik": "Agricultural production system in arid and semi-arid regions",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "International Journal of Agricultural Science and Food Technology",
+   "url": "https://doi.org/10.17352/2455-815x.000113",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In order to cope with these challenges a number of essential scientific investigation and cultural practices have continuously released, modified and recommended to sustain agriculture production in these regions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4102/jamba.v13i1.985",
+   "doi": "10.4102/jamba.v13i1.985",
+   "baslik": "Household survival and resilience to food insecurity through the drip irrigation scheme in dry rural areas.",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Jamba (Potchefstroom, South Africa)",
+   "url": "https://doi.org/10.4102/jamba.v13i1.985",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Strategies, such as the World Vision, Enhancing Nutrition, Stepping Up Resilience and Enterprise, have been established to enhance food availability in the drought-prone Burirano Ward 4, Chipinge, Zimbabwe, through the drip irrigation intervention.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The findings show that the drip irrigation scheme significantly increased households' food production abilities, nutrition and income.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/23311932.2020.1724354",
+   "doi": "10.1080/23311932.2020.1724354",
+   "baslik": "Review: Rainwater harvesting technology practices and implication of climate change characteristics in Eastern Ethiopia",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Cogent Food & Agriculture",
+   "url": "https://doi.org/10.1080/23311932.2020.1724354",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In the eastern part of Ethiopia, water shortage and lack of improved technology were the main problems, therefore practicing water harvesting and supplying improved water harvesting technologies providing extended service regularly for farmers should be practiced in the future.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The in-situ and ex-situ RWH techniques have shown a significant impact on improved soil moisture, runoff and ground water recharge and increased agricultural production, which, in turn, reduce risks and deliver positive impacts on other ecosystems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2166/9781789060584_0141",
+   "doi": "10.2166/9781789060584_0141",
+   "baslik": "Rainwater harvesting for improved food security and environmental conservation; Experiences from Malawi",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Rainwater Catchment Systems Experiences",
+   "url": "https://doi.org/10.2166/9781789060584_0141",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MW"
+    ],
+    "sure": [
+     "15 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2166/9781789060584_0041",
+   "doi": "10.2166/9781789060584_0041",
+   "baslik": "Transforming tradition of rainwater harvesting in Sri Lanka",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Rainwater Catchment Systems Experiences",
+   "url": "https://doi.org/10.2166/9781789060584_0041",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "LK"
+    ],
+    "sure": [
+     "15 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2166/9781789060584_0179",
+   "doi": "10.2166/9781789060584_0179",
+   "baslik": "Developing a national rainwater harvesting standard",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Rainwater Catchment Systems Experiences",
+   "url": "https://doi.org/10.2166/9781789060584_0179",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "15 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ldr.2526",
+   "doi": "10.1002/ldr.2526",
+   "baslik": "Modeling Sediment Yield in Semi‐Arid Pasture Micro‐Catchments, NW Iran",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Land Degradation and Development",
+   "url": "https://doi.org/10.1002/ldr.2526",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "IR",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/2193-1801-2-100",
+   "doi": "10.1186/2193-1801-2-100",
+   "baslik": "Opportunities for optimization of in-field water harvesting to cope with changing climate in semi-arid smallholder farming areas of Zimbabwe.",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "SpringerPlus",
+   "url": "https://doi.org/10.1186/2193-1801-2-100",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "From this review it was observed that the blanket recommendations that were made on the early conservation method were not suitable for marginal areas as they resulted in increased losses of the much needed water.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Most of the water harvesting innovations which were promoted in the 1990s' and some farmer driven innovations improved crop yields in marginal areas but were poorly taken up by farmers because they are labour intensive as the structures should be made annually.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Climate change has resulted in increased vulnerability of smallholder farmers in marginal areas of Zimbabwe where there is limited capacity to adapt to changing climate.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7132/jrcsa.kj00004364680",
+   "doi": "10.7132/jrcsa.kj00004364680",
+   "baslik": "An Irrigation Tank for Harvesting Rainwater in Semi-arid Savannah Areas : Design and Construction Practices in Ghana/West Africa",
+   "yil": 2005,
+   "dil": "en",
+   "dergi": "Journal of Rainwater Catchment Systems",
+   "url": "https://doi.org/10.7132/jrcsa.kj00004364680",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GH",
+     "JP"
+    ],
+    "sure": [
+     "100-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20546/ijcmas.2017.605.335",
+   "doi": "10.20546/ijcmas.2017.605.335",
+   "baslik": "Micro-Catchment Techniques: An Effective Water Conservation Practice in Mango",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "International Journal of Current Microbiology and Applied Sciences",
+   "url": "https://doi.org/10.20546/ijcmas.2017.605.335",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The fruit yield was increased by 22.2% in compare with control and B:C ratio was found to be 2.9.",
+     "sinif": "bulgu",
+     "birimler": [
+      "22.2%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18016/ksutarimdoga.vi.1859825",
+   "doi": "10.18016/ksutarimdoga.vi.1859825",
+   "baslik": "Yağmur Suyu Hasadı; Önem, Kullanım İmkanı ve Sınıflandırması: Türkiye İçin Bir Değerlendirme Analizi",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "url": "https://doi.org/10.18016/ksutarimdoga.vi.1859825",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu potansiyelin değerlendirilmesi için yağmur suyu hasadı sistemlerinin teşvik edilmesi ve su yönetim planlarına entegre edilmesi çalışmanın önerilebilir bulguları arasında konumlanmıştır.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22438/jeb/47/2/editorial",
+   "doi": "10.22438/jeb/47/2/editorial",
+   "baslik": "Climate-smart water harvesting approaches for sustainable horticulture in arid regions",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Environmental Biology",
+   "url": "https://doi.org/10.22438/jeb/47/2/editorial",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For enhancing run off, proper field levelling at around 1 percent slope followed by mulching of row and inter rows with plastic mulch.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "There is also a provision of covering individual plant or rows of plants with non-woven polypropylene sheet (17gsm) to reduce transpiration loss from plant and also to create favorable micro-climate.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This system is able to irrigate pomegranate trees spread across one acre land with 30% higher water productivity without affecting crop productivity.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "30%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.heliyon.2025.e41692",
+   "doi": "10.1016/j.heliyon.2025.e41692",
+   "baslik": "Revisiting water resources management in the Mandara Mountains.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Heliyon",
+   "url": "https://doi.org/10.1016/j.heliyon.2025.e41692",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55581/ejeas.1443606",
+   "doi": "10.55581/ejeas.1443606",
+   "baslik": "İki Farklı Konum ve Özellikteki Otelde Yağmur Suyu Hasadı Üzerine Fizibilite Çalışması",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "European Journal of Engineering and Applied Sciences",
+   "url": "https://doi.org/10.55581/ejeas.1443606",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu çalışmada, Antalya ve İzmir illerimizdeki 2 farklı otel kompleksinin çatılarından toplanacak yağmur suyunun tesis içerisinde özellikle sifon suyu ve yeşil alan sulamaları ile elde edilecek tasarruf oranlarının yanı sıra, yatırım ve işletme maliyetleri detaylı olarak çalışılmış ve geri ödeme süre…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Bu durumda sifon suyundan %20, toplam su tüketiminde %3 tasarruf yapılabileceği ve geri ödeme süresinin 16 yıl olduğu bulunmuştur.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Bu oteldeki su tasarrufu ise %12 olmaktadır.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "16 yıl",
+     "18 yıl",
+     "9 yıl"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-024-58667-7",
+   "doi": "10.1038/s41598-024-58667-7",
+   "baslik": "Effects of a rainwater harvesting system on the soil water, heat and growth of apricot in rain-fed orchards on the Loess Plateau.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-024-58667-7",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that (1) RHM could effectively improve soil water storage at depths of 0-45 cm and at a horizontal distance of 40 cm from the trunk.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "For the 1.4 mm light rain event, the soil water content increased by 6.3-12%, and for the two moderate rains, the soil water content increased by 12-25%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1.4 mm",
+      "12%",
+      "25%"
+     ]
+    },
+    {
+     "cumle": "The change in the soil relative water content predicted by the LSTM model is consistent with the overall trend of the measured value and gradually decreases, and the prediction accuracy is high, with an error of 0.65. (2) The average soil temperatures at 5 cm, 20 cm and 40 cm under RHM were 17.0% (…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1.9 °C",
+      "13.6%",
+      "17.0%",
+      "1 °C",
+      "2.4 °C",
+      "7.5%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Rainwater is the main water source in arid and semiarid areas of the Loess Plateau, where rainfall is generally insufficient, ineffective and underutilized during the growing season."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-3-031-55185-7_19",
+   "doi": "10.1007/978-3-031-55185-7_19",
+   "baslik": "Rainwater Harvesting Technologies and Soil Moisture Conservation in Marginalised Semi-Arid Soils of Southern Africa",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "The Marginal Soils of Africa",
+   "url": "https://doi.org/10.1007/978-3-031-55185-7_19",
+   "acik_erisim": false,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZW"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.4925835",
+   "doi": "10.2139/ssrn.4925835",
+   "baslik": "Leveraging In-Situ Rainwater Harvesting and Crop Management: Sustainable Strategy for Soil Health Restoration, Reduced Water &amp; Carbon Footprint and Climate Resilience",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "SSRN Electronic Journal",
+   "url": "https://doi.org/10.2139/ssrn.4925835",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.heliyon.2024.e33032",
+   "doi": "10.1016/j.heliyon.2024.e33032",
+   "baslik": "Evaluating effects of selected water conservation techniques and manure on sorghum yields and rainwater use efficiency in dry region of Zimbabwe.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Heliyon",
+   "url": "https://doi.org/10.1016/j.heliyon.2024.e33032",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Sorghum grain yields were improved significantly (p -1 ).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Tied contour had higher grain yield (1.15 t ha -1 ) with the use of Macia variety.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Stover yield was highly influenced by rainwater harvesting method of tied contour (p -1 mm -1 ) rainwater use efficiency which show significant differences (p -1 cattle manure and Macia variety are potential strategy to achieve climate smart agriculture and improve food security in semi-arid areas.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1  mm"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21142/ss-0402-2023-e085",
+   "doi": "10.21142/ss-0402-2023-e085",
+   "baslik": "Siembra y cosecha de agua de lluvia: una medida de seguridad hídrica desde la adaptación basada en ecosistemas (Ayacucho)",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "South Sustainability",
+   "url": "http://dx.doi.org/10.21142/ss-0402-2023-e085",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This article recommends the conducting of a social evaluation for the improvement of the SCALL project through an Ecosystem-Based Adaptation (EbA) approach.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.59287/tosbyc.466",
+   "doi": "10.59287/tosbyc.466",
+   "baslik": "Üniversite Kampüsünde Yağmur Suyu Hasadı Potansiyelinin CBS Tabanlı Değerlendirilmesi: Kütahya Dumlupınar Üniversitesi Örneği",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "TARIM, ORMAN VE SU BİLİMLERİNDE YENİLİKÇİ ÇALIŞMALAR",
+   "url": "https://doi.org/10.59287/tosbyc.466",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15576/asp.fc/2023.22.2.03",
+   "doi": "10.15576/asp.fc/2023.22.2.03",
+   "baslik": "RAINWATER HARVESTING IN ARID AND SEMI-ARID LANDS OF AFRICA: CHALLENGES AND OPPORTUNITIES",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Acta Scientiarum Polonorum Formatio Circumiectus",
+   "url": "https://doi.org/10.15576/asp.fc/2023.22.2.03",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Based on the findings on benefits and challenges of water harvesting in arid and semi-arid lands of Africa, the present study recommends that policymakers should invest in mass education to adopt rainwater harvesting as complement to traditional water sources, engage experts to comprehensively desi…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "To make progress, further research is needed to identify potential zones for runoff harvesting, and rainwater harvesting should be integrated with the much-needed green revolution and climate change adaptations for land reclamation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GH",
+     "IT",
+     "KE",
+     "MW",
+     "SS",
+     "UG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/sae2.12071",
+   "doi": "10.1002/sae2.12071",
+   "baslik": "Microdosing of nitrogen fertiliser and cattle manure under in situ rainwater harvesting to improve maize production in smallholder farming system in a semiarid area of Zimbabwe",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of Sustainable Agriculture and Environment",
+   "url": "https://doi.org/10.1002/sae2.12071",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results Interaction of TR and N microdosing significantly (p < 0.05) improved maize grain yields.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "RWUE and NUE were significantly (p < 0.05) improved with the interaction of IRWH and N.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Conclusion The use of TR and 89.5 kg N ha−1 proved to be a potential strategy in increasing maize grain yields, produce higher return on investment and increase RWUE.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "89.5 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "ZW"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.11648/j.ijae.20230803.16",
+   "doi": "10.11648/j.ijae.20230803.16",
+   "baslik": "Evaluation of Mulching and Tied Ridges on Soil Moisture and Yield of Maize at Daro Lebu District, Western Hararghe Zone, Oromia, Ethiopia",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "International Journal of Agricultural Economics",
+   "url": "https://doi.org/10.11648/j.ijae.20230803.16",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Findings from this study revealed that tied ridge only, tied ridge with 10 cm and tied ridge thickness with 5cm saved limited soil moisture and improved maize grain yield in the drought prone areas.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Even though, tied ridge only, tied ridge with 10 cm and tied ridge with 5cm thickness retained surface runoff, reduce erosion and improve water holding of the soil, there was no significant difference (p&gt;0.05) among them on maize grain yield and growth parameters, but when compared to farmers pr…",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    },
+    {
+     "cumle": "Therefore, it can be concluded that the use of the soil moisture conservation practices (tied ridge only, tied ridge with 10 cm and tied ridge with 5cm) are advisable and could be appropriate for maize production as well as improving soil moisture of root zone of maize in study area and similar moi…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Even though, tied ridge only, tied ridge with 10 cm and tied ridge with 5cm thickness retained surface runoff, reduce erosion and improve water holding of the soil, there was no significant difference (p&gt;0.05) among them on maize grain yield and growth parameters, but when compared to farmers pr…"
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/sum.12880",
+   "doi": "10.1111/sum.12880",
+   "baslik": "Impact of maize straw biochar and tied‐ridge‐furrow rainwater harvesting on soil erosion and soil quality in a semiarid region",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Soil Use and Management",
+   "url": "https://doi.org/10.1111/sum.12880",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Overall, the integration of maize straw biochar with TR decreased soil bulk density at 0–40 cm depth.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Biochar application reduced run‐off by 37.8% and soil loss by 55.5% during alfalfa‐growing seasons compared to the control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "37.8%",
+      "55.5%"
+     ]
+    },
+    {
+     "cumle": "In general, biochar addition increased soil total potassium, but the same effect was not observed for soil pH, total nitrogen, total phosphorus, and available phosphorus.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11600-022-00910-8",
+   "doi": "10.1007/s11600-022-00910-8",
+   "baslik": "Remote sensing and multi-criterion analysis for identifying suitable rainwater harvesting areas",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Acta Geophysica",
+   "url": "https://doi.org/10.1007/s11600-022-00910-8",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Finally, depending on weight and scale of criteria and sub-criteria that matched to each identified suitable areas, different micro-catchment and macro-catchment techniques of water harvesting are recommended.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Physical, hydrological, climate and socio-economic aspects were taken into account during criteria selection.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v8isp1.46-53.3952",
+   "doi": "10.24925/turjaf.v8isp1.46-53.3952",
+   "baslik": "Su Hasadı Sistemlerinin Önemi ve Teknikleri",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v8isp1.46-53.3952",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24012/dumf.565949",
+   "doi": "10.24012/dumf.565949",
+   "baslik": "Bingöl Şehir Merkezine Yakın Devlet Yollarında Yağmur Suyu Hasadı Ve Hidroelektirik Potansiyelinin İncelenmesi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "DÜMF Mühendislik Dergisi",
+   "url": "https://doi.org/10.24012/dumf.565949",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3329/ijarit.v10i1.48096",
+   "doi": "10.3329/ijarit.v10i1.48096",
+   "baslik": "Evaluating the effect of in-situ rainwater harvesting techniques on maize production in moisture stress areas of humbo woreda, wolaita zone, southern Ethiopia",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Journal of Agricultural Research, Innovation and Technology",
+   "url": "https://doi.org/10.3329/ijarit.v10i1.48096",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Targa and Tie ridge treatments recorded higher net returns (29712 and 25164 kg ha-1) than Control (20370 kg ha-1) and Zai (14350 kg ha-1) treatments.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "14350 kg ha-1",
+      "20370 kg ha-1",
+      "25164 kg ha-1"
+     ]
+    },
+    {
+     "cumle": "The findings suggest that Targa structure improved water availability during the growing season, thereby protecting crops from dry periods and it needs minimum cost, less labor power ,and easily constructed by local farmers (not require complicated knowledge).",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Soil-moisture content over the crop growing season at dry spell periods was significantly higher in Targa and Tie ridges than the control.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.dib.2019.104456",
+   "doi": "10.1016/j.dib.2019.104456",
+   "baslik": "Data in brief on inter-row rainwater harvest and fertilizer application on yield of maize and pigeon-pea cropping systems in sub humid tropics.",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Data in brief",
+   "url": "https://doi.org/10.1016/j.dib.2019.104456",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.35341/afet.447687",
+   "doi": "10.35341/afet.447687",
+   "baslik": "Yağmur Sularının Hasadı ve Aktif Olarak Tarımsal Sulamada Kullanılması",
+   "yil": 2018,
+   "dil": "tr",
+   "dergi": "Afet ve Risk Dergisi",
+   "url": "https://doi.org/10.35341/afet.447687",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4172/2168-9768.1000212",
+   "doi": "10.4172/2168-9768.1000212",
+   "baslik": "Assessing the Potential of Rain-Water Harvesting (in situ) for Sustainable Olive (Olea europaea L.) Cultivation in Water-Scarce Rain-Fed Areas",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Irrigation & Drainage Systems Engineering",
+   "url": "https://doi.org/10.4172/2168-9768.1000212",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:effects of in situ rainwater harvesting techniques on run off soil loss soil moisture status and maize performance in semi arid of central tanzania",
+   "doi": null,
+   "baslik": "Effects of in-situ rainwater harvesting techniques on run-off, soil loss, soil moisture status and maize performance in semi-arid of central Tanzania",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+   "url": "https://hdl.handle.net/10568/99537",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BD",
+     "IN",
+     "KE",
+     "MX",
+     "NG",
+     "TZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.5897/ijwree2014.0539",
+   "doi": "10.5897/ijwree2014.0539",
+   "baslik": "Rainwater harvesting: An option for dry land agriculture in arid and semi-arid Ethiopia",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "International Journal of Water Resources and Environmental Engineering",
+   "url": "https://doi.org/10.5897/ijwree2014.0539",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The in-situ and ex-situ rainwater harvesting techniques have shown significant impact on improved soil moisture, runoff and ground water recharge; and increased agricultural production, which in turn reduces risks and deliver positive impacts on other ecosystems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:in situ rain water harvesting techniques increase maize growth and grain yield in a semi arid agro ecology of nyagatare rwanda",
+   "doi": null,
+   "baslik": "In situ rain water harvesting techniques increase maize growth and grain yield in a semi-arid agro-ecology of Nyagatare, Rwanda.",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "International Journal of Agriculture and Biology",
+   "url": "http://researchdatabase.ac.zw/3161/",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "increase (P<0.001) in soil moisture content and maize plant dry weight from planting on the flat (control), pot hole, tied ridges to mulching at 8, 11 and 14 WAE.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Yield components (ear mass, number of grains per ear and 100 grain weight) and grain yield significantly increased (P<0.001) from planting on the flat, pot holes, tied ridges and were highest in the mulched treatment.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Maize grain yield increased(P<0.001) by 49.6, 103 and 136% of the maize grain yield harvested from the flat planting(1593.36 kg ha-1) in the pot-holing, tied ridging and mulching treatments, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "136%",
+      "1593.36 kg ha-1"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "2012 seasons"
+    ]
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1504/ijarge.2014.064009",
+   "doi": "10.1504/ijarge.2014.064009",
+   "baslik": "In-situ soil moisture conservation: utilisation and management of rainwater for crop production",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "International Journal of Agricultural Resources, Governance and Ecology",
+   "url": "https://doi.org/10.1504/ijarge.2014.064009",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that Zai pits, tumbukiza and deep tillage when used together with soil fertility improvement can increase crop yields by 4–10 times in comparison to conventionally cultivated fields.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Use of tied-ridging with soil fertility improvement increases crop yields by 100–300%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "300%"
+     ]
+    },
+    {
+     "cumle": "Sub-soiling and ripping increases crop yields by 50– 100% when used with soil fertility improvement.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.pce.2013.09.008",
+   "doi": "10.1016/j.pce.2013.09.008",
+   "baslik": "Assessing crop yield benefits from in situ rainwater harvesting through contour ridges in semi-arid Zimbabwe",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Physics and Chemistry of the Earth, Parts A/B/C",
+   "url": "https://doi.org/10.1016/j.pce.2013.09.008",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA",
+     "ZW"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:su hasadı teknikleri yapıları ve etkileri",
+   "doi": null,
+   "baslik": "Su Hasadı Teknikleri, Yapıları ve Etkileri",
+   "yil": 2011,
+   "dil": "tr",
+   "dergi": "International Journal of Agricultural and Natural Sciences",
+   "url": "https://www.ijans.org/index.php/ijans/article/view/124",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3724/sp.j.1011.2011.00047",
+   "doi": "10.3724/sp.j.1011.2011.00047",
+   "baslik": "Effect of rainwater harvesting via plastic film-covered ridge on soil moisture in Medicago sativa grassland and water use efficiency",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Chinese Journal of Eco-Agriculture",
+   "url": "https://doi.org/10.3724/sp.j.1011.2011.00047",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed that rainwater harvesting by plastic film-covered ridge significantly improved soil moisture content in 0~20 cm soil at early stage of rainwater harvesting (from the middle ten-day of April to the first ten-day of June).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "It also greatly enhanced average soil moisture content in 0~120 cm soil at mid-late rainwater harvesting stage (from the middle ten-day of June to the last ten-day of September).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "During winter, rainwater harvesting via plastic film-covered ridge increased soil infiltration capacity and improved average soil moisture content in 20~120 cm soil.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1108/14725960910990062",
+   "doi": "10.1108/14725960910990062",
+   "baslik": "Cropping systems as water harvesting techniques for barley production in arid and semi‐arid areas in Jordan",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Journal of Facilities Management",
+   "url": "https://doi.org/10.1108/14725960910990062",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The plants' lengths were also higher in strip cropping ranging between 26 and 28 centimetres in the different strip cropping ratios compared to 23 centimetres in the conventional cropping system.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "JO",
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.pce.2006.08.006",
+   "doi": "10.1016/j.pce.2006.08.006",
+   "baslik": "Assessment of rainwater retention in agricultural land and crop yield increase due to conservation tillage in Ewaso Ng’iro river basin, Kenya",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Physics and Chemistry of the Earth Parts A/B/C",
+   "url": "https://doi.org/10.1016/j.pce.2006.08.006",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KE",
+     "NL",
+     "SE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.foreco.2006.06.013",
+   "doi": "10.1016/j.foreco.2006.06.013",
+   "baslik": "Influence of various in situ rainwater harvesting methods on soil moisture and growth of Tamarix ramosissima in the semiarid loess region of China",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Forest Ecology and Management",
+   "url": "https://doi.org/10.1016/j.foreco.2006.06.013",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agwat.2005.07.005",
+   "doi": "10.1016/j.agwat.2005.07.005",
+   "baslik": "Economics of rainwater harvesting for crop enterprises in semi-arid areas of East Africa",
+   "yil": 2005,
+   "dil": "en",
+   "dergi": "Agricultural Water Management",
+   "url": "https://doi.org/10.1016/j.agwat.2005.07.005",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KE",
+     "TZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/9781119478911.ch26",
+   "doi": "10.1002/9781119478911.ch26",
+   "baslik": "Rainwater Harvesting Storage‐Yield‐Reliability Relationships",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Handbook of Water Harvesting and Conservation",
+   "url": "https://doi.org/10.1002/9781119478911.ch26",
+   "acik_erisim": false,
+   "lisans": "http://doi.wiley.com/10.1002/tdm_license_1.1",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21324/dacd.1394549",
+   "doi": "10.21324/dacd.1394549",
+   "baslik": "Yağmur Suyu Hasadı Hesabı: Çorum İli Örneği",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "Doğal Afetler ve Çevre Dergisi",
+   "url": "https://doi.org/10.21324/dacd.1394549",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu kapsamda, Çorum İli Merkez ilçesinde yer alan AHL Park Alışveriş merkezinin yaklaşık 27000 m2 olan çatısında toplanabilecek yağmur suyu potansiyelinin hesaplanması, günümüz ekonomik koşullarında maliyetinin değerlendirilmesi ve öneriler yapılmıştır.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Ülkemizde yağmur suyu hasadı ile ilgili daha ayrıntılı bir yönetmeliğe ihtiyaç olup şimdilik bir hesap ve öngörü oluşması için Almanya ve İngiltere gibi ülkelerinin yönetmeliklerinin kullanılması tavsiye edilmektedir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "100 yıl"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7132/jrcsa.kj00008045239",
+   "doi": "10.7132/jrcsa.kj00008045239",
+   "baslik": "Wise Use of Rainwater : Rainwater Storage Tank and Rainwater Infiltration Facility",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Journal of Rainwater Catchment Systems",
+   "url": "https://doi.org/10.7132/jrcsa.kj00008045239",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1127/0372-8854/2012/s-00074",
+   "doi": "10.1127/0372-8854/2012/s-00074",
+   "baslik": "A reconstruction of historical changes in sediment sources, sediment transfer and sediment yield in a small, semi-arid Karoo catchment, semi-arid South Africa",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Zeitschrift für Geomorphologie, Supplementary Issues",
+   "url": "https://doi.org/10.1127/0372-8854/2012/s-00074",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 85,
+  "ornek": [
+   {
+    "baslik": "Sürdürülebilir su yönetimi yaklaşımı: Dicle Üniversitesi eğitim yapısı yağmur suyu hasadı potansiyeli",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Bingöl İli Koyunculuk İşletmelerinde Yağmur Suyu Hasadı ve Kullanım Olanaklarının Araştırılması",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Bannir les gargouilles, éliminer les tuyaux. Conflits autour de l’évacuation des eaux de pluie (France, 1764-1874)",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "PROTOCOL: Evidence and Gap Map of Climate Change Adaptation Interventions for Enhancing Food Security and Livelihood in Sub-Saharan Africa.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Su Yönetiminde Yeni Yaklaşım: Yağmur Suyu Hasadı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sürdürülebilir Su Yönetimi Yağmur Suyu Hasadı ve Gri Su",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Yağmur Suyu Hasadı Potansiyelinin Belirlenmesi: Tokat İl Merkezi Örneği",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Quand a-t-on le droit de réutiliser les eaux de pluie et les eaux grises en France ?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "El impacto de la cosecha de agua de lluvia en la calidad de vida de mujeres rurales mejicanas.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Yağmur Suyu Hasadı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Mecanismos de adaptación al cambio climático. Análisis de técnicas de cosecha de agua de lluvia",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Vivienda y su contexto. Desarrollo de dispositivos modulares para cosecha de agua de lluvia",
+    "neden": "dışlama terimi: hasta"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.7717/peerj.11904",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC8378338",
+   "durum": "okundu",
+   "sozcuk": 4321,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "Sorghum grain yield increased by 17% greater in tied-ridge-furrow without mulching or fertilizer in comparison to flat planting.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "17%"
+     ]
+    },
+    {
+     "cumle": "This may be due to increase in soil organic carbon in the region (9 g kg−1).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Grain yield of millet significantly increased by 20–40% in Africa from 18 study observations in tied-ridge-furrow with fertilizer application as compared to tied-ridge-furrow without mulching or fertilizer treatments.",
+     "sinif": "bulgu",
+     "birimler": [
+      "40%"
+     ]
+    },
+    {
+     "cumle": "This might be due to the significant increase in total nitrogen by 13–42% in the soil at <50 mg kg−1 quantity which had an effect size of 469.14 [65.60, 872.67].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "42%"
+     ]
+    },
+    {
+     "cumle": "In terms of soil texture, grain yield of millet and sorghum significantly increased in heavy textured soils (clay loam, silt clay, and clay soils) with an effect size of 469.14 [65.60, 872.67] compared to light and medium-textured soils of zero effect sizes.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In view of yields of sorghum and millet increased significantly by 32% and 17% in tied-ridge-furrow without mulching or fertilizer treatment compared to flat planting and tied-ridge-furrow with fertilizer treatment compared with tied-ridge-furrow without mulching or fertilizer treatment, respective…",
+     "sinif": "bulgu",
+     "birimler": [
+      "17%",
+      "32%"
+     ]
+    },
+    {
+     "cumle": "This may be because soil organic carbon (9 g kg−1) has increased significantly (p < 0.0001) in this region.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The yield of millet increased 20–40% in Africa (Ethiopia and Nigeria) from 18 study observations in tied-ridge-furrow with fertilizer application as compared to tied-ridge-furrow without mulching or fertilizer treatments (Fig.",
+     "sinif": "bulgu",
+     "birimler": [
+      "40%"
+     ]
+    },
+    {
+     "cumle": "This might be due to the significant increase in total nitrogen (13–42%) in the soil at < 50 mg kg−1 quantity which had an effect size of 469.14 [65.60, 872.67].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "42%"
+     ]
+    },
+    {
+     "cumle": "With an effect size of 469.14 [65.60, 872.67], yields in soils with heavy texture (clay loam, silt clay, and clay soils) also increased significantly.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Millet and sorghum grain yields in tied-ridge-furrow with mulching, on the other hand, were not significantly different from those in flat planting.",
+    "Concurrently, when the 95% CIs contain zero, the treatment was not significant.",
+    "Results from this studies revealed there was no significant difference between grain yields in tied-ridge-furrow with mulching compared to flat planting (p = 0.48)."
+   ],
+   "orneklem": []
+  },
+  {
+   "doi": "10.24925/turjaf.v6i9.1129-1133.1839",
+   "lisans": "cc-by-nc",
+   "yol": "açık PDF https://agrifoodscience.com/index.php/TURJAF/article/download/1839/915",
+   "durum": "okundu",
+   "sozcuk": 3552,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Tied ridge the TR, CR and RF treatments increased soil moisture storage by 134.59, 128.57, and",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "E-mail: [e-posta silindi] increased the grain yield 143.14, 131.47 and 121.16%, respectively, over the control",
+     "sinif": "bulgu",
+     "birimler": [
+      "121.16%"
+     ]
+    },
+    {
+     "cumle": "1998). (2002) observed maize yield increments of 15 to 50% due",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%"
+     ]
+    },
+    {
+     "cumle": "maize yield increases of 10, 18 and 23% on Entisols and The improved maize variety Melkasa-4 was used as a",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "23%"
+     ]
+    },
+    {
+     "cumle": "micro-basin tillage to improve soil moisture in different was applied 30-40 days after planting at 7-10 cm away",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "40 days"
+     ]
+    },
+    {
+     "cumle": "incremental depth down to 0.6 m was determined",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "alkaline pH (7.76) according to the rating of Tekalign and CR) recorded SMC values higher than FBP in all",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "(121.16%) higher grain yield compared to FBP.",
+     "sinif": "bulgu",
+     "birimler": [
+      "121.16%"
+     ]
+    },
+    {
+     "cumle": "CR 180.34a 149.74a 172.25ab substantial grain yield increase in some of the major",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "LSD 12.48 15.27 44.64 average grain yield increase (under tied ridges) ranged",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 63
+   },
+   {
+    "ad": "CGIAR",
+    "sayi": 54
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 33
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 27
+   },
+   {
+    "ad": "Gouvernement de la République française",
+    "sayi": 25
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 25
+   },
+   {
+    "ad": "Ministère de l'Europe et des Affaires étrangères",
+    "sayi": 22
+   },
+   {
+    "ad": "Ministère de l'Enseignement Supérieur, de la Recherche et de l'Espace",
+    "sayi": 22
+   },
+   {
+    "ad": "Institut de Recherche pour le Développement",
+    "sayi": 22
+   },
+   {
+    "ad": "International Water Management Institute (IWMI)",
+    "sayi": 22
+   },
+   {
+    "ad": "Central Research Institute for Dryland Agriculture",
+    "sayi": 20
+   },
+   {
+    "ad": "Ministère de l'Agriculture et de la Souveraineté alimentaire",
+    "sayi": 20
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "India",
+    "sayi": 156
+   },
+   {
+    "ad": "United States",
+    "sayi": 112
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 90
+   },
+   {
+    "ad": "Ethiopia",
+    "sayi": 84
+   },
+   {
+    "ad": "China",
+    "sayi": 71
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 66
+   },
+   {
+    "ad": "France",
+    "sayi": 62
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 56
+   },
+   {
+    "ad": "Germany",
+    "sayi": 55
+   },
+   {
+    "ad": "Italy",
+    "sayi": 54
+   },
+   {
+    "ad": "Kenya",
+    "sayi": 53
+   },
+   {
+    "ad": "Australia",
+    "sayi": 45
+   }
+  ],
+  "turkiye": 14
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 287.3,
+ "ram_mb_tepe": 143.4,
+ "ts": "2026-12-13T21:22:07Z",
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "water harvesting micro-catchment crop yield semi-arid",
+   "in situ rainwater harvesting tied ridges soil moisture"
+  ],
+  "ham": 83,
+  "eklenen": 38,
+  "sure_sn": 86.1
+ }
+}

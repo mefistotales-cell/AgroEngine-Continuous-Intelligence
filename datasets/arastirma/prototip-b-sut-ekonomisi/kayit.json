@@ -1,6 +1,6 @@
 {
- "gorev_id": "prototip-b-sut-ekonomisi-20261211T083808Z-0d1dd2e3",
- "baslangic": "2026-12-11T08:38:08Z",
+ "gorev_id": "prototip-b-sut-ekonomisi-20261211T192352Z-0d1dd2e3",
+ "baslangic": "2026-12-11T19:23:52Z",
  "soru": {
   "id": "prototip-b-sut-ekonomisi",
   "soru": "Türkiye koşullarında hayvan sağlığı ve süt verimi korunarak süt üretim maliyeti nasıl azaltılabilir?",
@@ -44,7 +44,7 @@
    "il düzeyi çiğ süt fiyatı (TÜİK serisi Türkiye geneli)"
   ]
  },
- "sure_ms": 1848,
+ "sure_ms": 1859,
  "adimlar": [
   {
    "no": 1,
@@ -60,7 +60,7 @@
    "adim": "eslestir",
    "ad": "Ürün ve coğrafya eşleştirme",
    "durum": "tamam",
-   "sure_ms": 4,
+   "sure_ms": 3,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -69,7 +69,7 @@
    "adim": "hazine",
    "ad": "Ortak hazine taraması",
    "durum": "tamam",
-   "sure_ms": 1362,
+   "sure_ms": 1404,
    "motorlar": [],
    "kaynaklar": []
   },
@@ -87,7 +87,7 @@
    "adim": "motorlar",
    "ad": "Uzman motorlar",
    "durum": "tamam",
-   "sure_ms": 480,
+   "sure_ms": 449,
    "motorlar": [
     "yem",
     "hayvancilik",
@@ -113,7 +113,8 @@
     "datasets/pazar/il_urun_pazar_matrisi.csv",
     "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
-    "datasets/agtech/projects.json"
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
    ]
   },
   {
@@ -169,7 +170,8 @@
     "datasets/pazar/il_urun_pazar_matrisi.csv",
     "https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019",
     "datasets/bilim/eksik_arastirma.json",
-    "datasets/agtech/projects.json"
+    "datasets/agtech/projects.json",
+    "https://cordis.europa.eu/"
    ]
   },
   {
@@ -201,14 +203,14 @@
   },
   "hayvancilik": {
    "durum": "tamam",
-   "sure_ms": 168,
+   "sure_ms": 157,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "thi": {
    "durum": "tamam",
-   "sure_ms": 296,
+   "sure_ms": 269,
    "hata": null,
    "kaynak_sayisi": 2,
    "eksik_sayisi": 1
@@ -222,16 +224,16 @@
   },
   "bilim": {
    "durum": "tamam",
-   "sure_ms": 7,
+   "sure_ms": 5,
    "hata": null,
    "kaynak_sayisi": 1,
    "eksik_sayisi": 0
   },
   "teknoloji": {
    "durum": "tamam",
-   "sure_ms": 1,
+   "sure_ms": 10,
    "hata": null,
-   "kaynak_sayisi": 1,
+   "kaynak_sayisi": 2,
    "eksik_sayisi": 1
   }
  },
@@ -303,51 +305,51 @@
    ],
    "iller": [],
    "sayimlar": {
-    "research.analysis_queue": {
+    "r2.analysis_queue": {
      "urun": 4,
      "urun_ve_il": 0
     },
-    "research.comparisons": {
+    "r2.comparisons": {
      "urun": 9,
      "urun_ve_il": 0
     },
-    "research.cost_observations": {
-     "urun": 350,
+    "r2.cost_observations": {
+     "urun": 374,
      "urun_ve_il": 0
     },
-    "research.indicator_observations": {
+    "r2.indicator_observations": {
      "urun": 169,
      "urun_ve_il": 0
     },
-    "research.intake_sightings": {
-     "urun": 70,
+    "r2.intake_sightings": {
+     "urun": 90,
      "urun_ve_il": 0
     },
-    "research.intake_versions": {
-     "urun": 64,
+    "r2.intake_versions": {
+     "urun": 102,
      "urun_ve_il": 0
     },
-    "research.knowledge_entries": {
-     "urun": 96,
+    "r2.knowledge_entries": {
+     "urun": 158,
      "urun_ve_il": 0
     },
-    "research.review_queue_listings": {
+    "r2.review_queue_listings": {
      "urun": 3,
      "urun_ve_il": 0
     },
-    "research.run_ledger": {
-     "urun": 43,
+    "r2.run_ledger": {
+     "urun": 50,
      "urun_ve_il": 0
     },
-    "research.target_progress": {
-     "urun": 3,
+    "r2.target_progress": {
+     "urun": 4,
      "urun_ve_il": 0
     },
-    "tuik.tuik_flows": {
+    "t2.tuik_flows": {
      "urun": 1,
      "urun_ve_il": 0
     },
-    "tuik.tuik_observations": {
+    "t2.tuik_observations": {
      "urun": 86,
      "urun_ve_il": 0
     }
@@ -650,7 +652,7 @@
      "Türkiye düzeyindedir; il düzeyi değildir."
     ],
     "durum": "tamam",
-    "sure_ms": 168
+    "sure_ms": 157
    },
    "thi": {
     "bulgu": {
@@ -767,7 +769,7 @@
      "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir."
     ],
     "durum": "tamam",
-    "sure_ms": 296
+    "sure_ms": 269
    },
    "pazar": {
     "bulgu": {},
@@ -989,11 +991,33 @@
      "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."
     ],
     "durum": "tamam",
-    "sure_ms": 7
+    "sure_ms": 5
    },
    "teknoloji": {
     "bulgu": {
-     "projeler": []
+     "projeler": [],
+     "cordis": {
+      "baslikta_eslesen": 79,
+      "turkiye_ortakli": 2,
+      "turkiye_ortakli_projeler": [
+       {
+        "id": "778098",
+        "kisaltma": "NanoFEED",
+        "baslik": "Nanostructured carriers for improved cattle feed",
+        "program": "H2020",
+        "baslangic": "2018-02-01",
+        "bitis": "2023-04-30"
+       },
+       {
+        "id": "101131564",
+        "kisaltma": "NMR-IMPROV",
+        "baslik": "NMR relaxation tools  for improving and protecting  quality of dairy products",
+        "program": "HORIZON",
+        "baslangic": "2024-01-01",
+        "bitis": "2027-12-31"
+       }
+      ]
+     }
     },
     "eksik": [
      [
@@ -1011,13 +1035,23 @@
       "lisans": "",
       "dosya": "datasets/agtech/projects.json",
       "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf"
+     },
+     {
+      "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+      "tur": "proje_kaydi",
+      "donem": "2014-2027",
+      "lisans": "CC BY 4.0",
+      "url": "https://cordis.europa.eu/",
+      "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+      "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73"
      }
     ],
     "uyari": [
-     "Pilot tasarımları gerçekleşmiş saha denemesi değildir."
+     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",
+     "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir."
     ],
     "durum": "tamam",
-    "sure_ms": 1
+    "sure_ms": 10
    }
   },
   "eksikler": {
@@ -1186,10 +1220,21 @@
      "sha256": "ecdc440cec0c1f2f85bb59ad13919d6cdd388bc243f6f0d8df16daa301a0f6cf",
      "motor": "teknoloji",
      "durum": "izlenebilir"
+    },
+    {
+     "ad": "CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından)",
+     "tur": "proje_kaydi",
+     "donem": "2014-2027",
+     "lisans": "CC BY 4.0",
+     "url": "https://cordis.europa.eu/",
+     "dosya": "datasets/agtech/cordis/cordis_tarim_projeleri.csv.gz",
+     "sha256": "b8ead6d65cd09528f3d8099d9377f1756462f8bb2e7c6c5d4a62a188e2e94e73",
+     "motor": "teknoloji",
+     "durum": "izlenebilir"
     }
    ],
    "durum_sayisi": {
-    "izlenebilir": 8,
+    "izlenebilir": 9,
     "adres_var_ozet_yok": 0,
     "izlenemez": 0
    },
@@ -1272,6 +1317,7 @@
   "belirsizlik": {
    "uyarilar": [
     "Besin değeri tek başına güvenli rasyon için yeterli değildir; hayvan sağlığı önerisi uzman doğrulaması ister.",
+    "CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.",
     "DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.",
     "NASA POWER günlük THI model türevidir ve yalnız rakımı ≤ 300 m hücrelerden okunur; ölçüm değildir.",
     "Pilot tasarımları gerçekleşmiş saha denemesi değildir.",

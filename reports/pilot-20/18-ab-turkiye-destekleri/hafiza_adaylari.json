@@ -1,0 +1,69 @@
+{
+ "adaylar": [
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 1071929,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1900999,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Konya",
+   "urun": "sunflower",
+   "yil": 2025,
+   "uretim_ton": 217045,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "wheat",
+   "yil": 2025,
+   "uretim_ton": 299468,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "maize",
+   "yil": 2025,
+   "uretim_ton": 1031473,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "cotton",
+   "yil": 2025,
+   "uretim_ton": 46550,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  },
+  {
+   "tur": "resmi_istatistik",
+   "il": "Adana",
+   "urun": "sunflower",
+   "yil": 2025,
+   "uretim_ton": 160541,
+   "kaynak": "TÜİK MEDAS",
+   "uyari": "son yıl geçici olabilir"
+  }
+ ],
+ "yazildi": false,
+ "neden": "Tek yazar kuralı: hazineye yalnız toplayıcı iş akışı yazar. Adaylar editör/toplayıcı için çıktı dosyasındadır; yapay zekâ açıklaması ve türetilmiş maliyet aday değildir."
+}

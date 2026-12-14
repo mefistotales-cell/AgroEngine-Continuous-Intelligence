@@ -40,6 +40,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from app import arastirma_dersleri as ad
 from app import robots_gate
 from app.knowledge import revision
 
@@ -91,7 +92,7 @@ def _days_since(day, today):
 # --- 1. Aday seçimi (künye ve lisans science.py'de doğrulanmıştır) -------------------------------------------------
 
 def candidates(archive, cfg, limit=None, today=None):
-    """Hazinede en son sürümü işlenebilir (CC lisanslı) tam metinli, geri çekilmemiş, DOI'li ve henüz incelenmemiş bilim
+    """Hazinede en son sürümü işlenebilir (CC lisanslı ya da lisansı belirtilmemiş açık erişim: yalnız bilgi) tam metinli, geri çekilmemiş, DOI'li ve henüz incelenmemiş bilim
     kayıtları → ([(anahtar, yük, kaynaklar)], PDF'i izinli alan adı dışında olanların sayısı). Kanal (Europe PMC ya da PDF)
     çalışma sırasında seçilir."""
     if not archive or not Path(archive).exists():
@@ -117,6 +118,8 @@ def candidates(archive, cfg, limit=None, today=None):
         if not pdf_allowed(ft.get("pdf_url"), cfg):
             other_host += 1
         out.append((key, p, json.loads(sources) if isinstance(sources, str) else sources))
+    # Lisans kuralı (bilim_tam_metin.json → lisans_kurali): CC lisanslılar önce, lisansı belirtilmemiş ("yalnız bilgi") sonra.
+    out.sort(key=lambda r: ((r[1].get("fulltext") or {}).get("usage") == "yalniz_bilgi"))
     return (out[:limit] if limit else out), other_host
 
 
@@ -315,9 +318,31 @@ def convert(pdf_bytes, cfg):
             return converter().convert(str(path)).document
 
 
+def _docling_child(pdf_bytes, cfg):
+    """Alt süreç: PDF → (bloklar, tablolar, alt sürecin tepe belleği MB)."""
+    import resource
+    blocks, tables = blocks_from_docling(convert(pdf_bytes, cfg))
+    return blocks, tables, round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)
+
+
+def docling_isolated(pdf_bytes, cfg, timeout_s):
+    """Docling'i ayrı süreçte çalıştırır: modeller ve sayfa görüntüleri her belgeden sonra bırakılır (sunucu 4 GB, servis
+    sınırı 2 GB). Süre dolarsa alt süreç sonlandırılır ve TimeoutError fırlar. → (bloklar, tablolar, tepe MB)."""
+    import multiprocessing
+    from app.comparison import science_fulltext as modul  # -m ile çalışınca da işlev adıyla taşınabilir olsun
+    pool = multiprocessing.get_context("spawn").Pool(1, maxtasksperchild=1)
+    try:
+        return pool.apply_async(modul._docling_child, (pdf_bytes, cfg)).get(timeout=max(1, timeout_s))
+    except multiprocessing.TimeoutError:
+        raise TimeoutError(f"Docling tek belge süre sınırı ({int(timeout_s)} sn)") from None
+    finally:
+        pool.terminate()
+        pool.join()
+
+
 def blocks_from_docling(doc):
     """Docling belgesi → (bloklar, tablolar). Blok: {"kind": "heading"|"text", "text", "page"}.
-    Tablo: {"index", "page", "rows"} (hücre metni; hazineye yazılmaz, yalnız eşleştirmede kullanılır)."""
+    Tablo: {"index", "page", "rows", "caption"} (hücre metni; hazineye yazılmaz, yalnız eşleştirmede kullanılır)."""
     blocks, tables = [], []
     for item, _level in doc.iterate_items():
         label = getattr(getattr(item, "label", None), "value", str(getattr(item, "label", "")))
@@ -329,7 +354,11 @@ def blocks_from_docling(doc):
             except TypeError:
                 df = item.export_to_dataframe()
             rows = [[str(c) for c in df.columns]] + [[str(c) for c in r] for r in df.astype(str).values.tolist()]
-            tables.append({"index": len(tables) + 1, "page": page, "rows": rows})
+            try:
+                caption = " ".join(str(item.caption_text(doc) or "").split())
+            except Exception:  # noqa: BLE001 — eski Docling sürümü ya da başlıksız tablo
+                caption = ""
+            tables.append({"index": len(tables) + 1, "page": page, "rows": rows, "caption": caption})
             continue
         if label in SKIP_LABELS:
             continue
@@ -371,7 +400,7 @@ def sentences(text):
 
 
 def quote(text, n):
-    text = " ".join(text.split())
+    text = ad.kisisel_temizle(" ".join(text.split()))  # yazar e-postası alıntıya girmez
     return text if len(text) <= n else text[:n - 1].rstrip() + "…"
 
 
@@ -546,7 +575,8 @@ def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None
         except Exception as e:  # kanal sorulamadı: PDF'i olmayan kayıt bu çalışmada sürümlenmez (yanlış "kanal yok" yazılmaz)
             records = None
             out["epmc_error"] = f"{type(e).__name__}: {str(e)[:160]}"
-    pdf_extract = extract or (lambda data, c: blocks_from_docling(convert(data, c)))
+    # PDF kanalı Docling'i ayrı süreçte çalıştırır (bellek her belgeden sonra bırakılır; tek belge en çok 300 sn).
+    pdf_extract = extract or (lambda data, c: docling_isolated(data, c, c.get("pdf_timeout_s", 300))[:2])
     pdf_seen = 0
     for key, p, sources in chosen:
         ft = p["fulltext"]
@@ -699,7 +729,7 @@ def seed(requests, cfg_path=CONFIG, get=None, robots=None, per_request=5, today=
                        "location": "belirtilmedi", "design": "hakemli makale (Europe PMC açık erişim alt kümesi)",
                        "doi": doi, "venue": journal, "year": int(x["pubYear"]) if str(x.get("pubYear", "")).isdigit() else None,
                        "gap_id": r["gap_id"], "authors": [a.strip() for a in str(x.get("authorString") or "").split(",") if a.strip()][:20],
-                       "agrovoc": [], "verification": "künye (Europe PMC)", "science_level": "B1",
+                       "agrovoc": [], "verification": "künye", "science_level": "B1",  # kaynak fulltext.source içinde (K-013)
                        "request": {"query": r["query"], "why": r.get("why", "")},
                        "fulltext": {"is_oa": True, "oa_status": "Europe PMC açık erişim", "license": str(x.get("license") or ""),
                                     "version": "", "pdf_url": "", "landing_url": f"https://europepmc.org/article/PMC/{x['pmcid']}",

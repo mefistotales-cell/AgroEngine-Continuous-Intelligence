@@ -1,0 +1,142 @@
+{
+ "yontem": "Aynı aday kümesi (20 yeni görev, 41–60; 1474 tekil aday) K0 (dersler kapalı), K1 (D02/D08/D09 yayın süzgeci), K2 (K1 + D11 bulgu cümlesi) ile süzüldü. Ders kuralları sınav-50 görevlerinden türetildi (eğitim); bu 20 görev sınav örneği. Kör örneklem tohum 100: 100 yayın (görev başına 5), 60 cümle (görev başına 3). Etiket: yapay zekâ, kural kararları görülmeden; kesin değil, uzman doğrulaması gerekir.",
+ "kural_setleri": {
+  "K0": {
+   "secilen_yayin": 1474,
+   "yayin": {
+    "P": 0.44,
+    "R": 1.0,
+    "F1": 0.611,
+    "DP": 44,
+    "YP": 56,
+    "YN": 0,
+    "DN": 0,
+    "konu_disi_orani": 0.56
+   },
+   "secilen_bulgu_cumlesi": 381,
+   "cumle": {
+    "P": 0.2,
+    "R": 1.0,
+    "F1": 0.333,
+    "DP": 12,
+    "YP": 48,
+    "YN": 0
+   },
+   "dersler": null
+  },
+  "K1": {
+   "secilen_yayin": 615,
+   "yayin": {
+    "P": 0.711,
+    "R": 0.727,
+    "F1": 0.719,
+    "DP": 32,
+    "YP": 13,
+    "YN": 12,
+    "DN": 43,
+    "konu_disi_orani": 0.289
+   },
+   "secilen_bulgu_cumlesi": 45,
+   "cumle": {
+    "P": 0.143,
+    "R": 0.083,
+    "F1": 0.105,
+    "DP": 1,
+    "YP": 6,
+    "YN": 11
+   },
+   "dersler": null
+  },
+  "K2": {
+   "secilen_yayin": 601,
+   "yayin": {
+    "P": 0.711,
+    "R": 0.727,
+    "F1": 0.719,
+    "DP": 32,
+    "YP": 13,
+    "YN": 12,
+    "DN": 43,
+    "konu_disi_orani": 0.289
+   },
+   "secilen_bulgu_cumlesi": 33,
+   "cumle": {
+    "P": 0.333,
+    "R": 0.083,
+    "F1": 0.133,
+    "DP": 1,
+    "YP": 2,
+    "YN": 11
+   },
+   "dersler": [
+    "D01",
+    "D02",
+    "D06",
+    "D08",
+    "D09"
+   ]
+  }
+ },
+ "hedefler": {
+  "konu_disi_goreli_azalma": {
+   "deger": 0.484,
+   "hedef": 0.3,
+   "karsilandi": true
+  },
+  "yayin_F1_goreli_artis": {
+   "deger": 0.177,
+   "hedef": 0.15,
+   "karsilandi": true
+  },
+  "duyarlilik_gerilemesi_yok": {
+   "deger": "1.0→0.727",
+   "karsilandi": false
+  },
+  "cumle_F1_K0_K2": {
+   "deger": "0.333→0.133",
+   "karsilandi": false
+  },
+  "tekrarli_indirme_azalmasi": {
+   "deger": 0.778,
+   "hedef": 0.5,
+   "karsilandi": true
+  },
+  "arastirma_suresi_iyilesmesi": {
+   "deger": 0.423,
+   "hedef": 0.2,
+   "karsilandi": "kosullu (karışık etkenli)"
+  }
+ },
+ "ag_ve_hafiza": {
+  "gorev": 20,
+  "toplam_sure_1": 4578.5,
+  "toplam_sure_2": 2642.4,
+  "sure_iyilesme_yuzde": 42.3,
+  "medyan_sure_1": 201.45,
+  "medyan_sure_2": 139.05,
+  "ilgili_1": 606,
+  "ilgili_2": 592,
+  "bulgu_1": 32,
+  "bulgu_2": 33,
+  "d06_atlama_1": 5,
+  "d06_atlama_2": 0,
+  "indirme_1": 29,
+  "indirme_2": 8,
+  "hafizadan_2": 28,
+  "basarisiz_1": 26,
+  "basarisiz_2": 28,
+  "ayni_basarisiz_tekrar": 23,
+  "s2_deneme_1": 20,
+  "s2_429_1": 18,
+  "s2_deneme_2": 20,
+  "s2_429_2": 19,
+  "s2_kesici_2": 12,
+  "tekrar_indirme_azalmasi_yuzde": 77.8
+ },
+ "uyarilar": [
+  "Etiketleyici yapay zekâdır; P/R/F1 kesin değil.",
+  "Yayın ilgisi konuya göre etiketlendi; F görevlerinde ülke koşulu aranmadı (katı ölçüt daha düşük kesinlik verir).",
+  "Süre iyileşmesi (−%42,3) ağ koşulları ve eşzamanlı Docling ölçümüyle karışıktır; akıl yürütme iyileşmesi sayılmamalı.",
+  "Örneklem küçük: 44 ilgili yayın, 12 bulgu cümlesi; güven aralıkları geniş."
+ ]
+}

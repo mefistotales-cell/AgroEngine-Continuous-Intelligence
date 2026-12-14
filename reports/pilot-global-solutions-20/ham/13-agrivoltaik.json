@@ -1,0 +1,2419 @@
+{
+ "no": 13,
+ "ad": "agrivoltaik",
+ "baslik": "Güneş paneli altında tarımsal üretim (agrivoltaik)",
+ "soru": "Agrivoltaik sistemlerde gölgeleme bitki gelişimini ve verimi sahada nasıl etkiliyor?",
+ "sorgular": [
+  [
+   "en",
+   "agrivoltaic shading crop yield field experiment"
+  ],
+  [
+   "tr",
+   "agrivoltaik güneş paneli gölgeleme verim"
+  ],
+  [
+   "de",
+   "Agri-Photovoltaik Verschattung Ertrag"
+  ],
+  [
+   "fr",
+   "agrivoltaïsme ombrage rendement"
+  ],
+  [
+   "es",
+   "agrovoltaica sombreado rendimiento"
+  ],
+  [
+   "pt",
+   "agrovoltaico sombreamento produtividade"
+  ],
+  [
+   "ja",
+   "営農型太陽光発電 遮光 収量"
+  ],
+  [
+   "zh",
+   "农光互补 遮阴 产量"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "agrivoltaic shading crop yield field experiment",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "agrivoltaic shading crop yield field experiment",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "agrivoltaic shading crop yield field experiment",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "agrivoltaic shading crop yield field experiment",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "agrivoltaik güneş paneli gölgeleme verim",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "agrivoltaik güneş paneli gölgeleme verim",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "agrivoltaik güneş paneli gölgeleme verim",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Agri-Photovoltaik Verschattung Ertrag",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Agri-Photovoltaik Verschattung Ertrag",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Agri-Photovoltaik Verschattung Ertrag",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "agrivoltaïsme ombrage rendement",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "agrivoltaïsme ombrage rendement",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "agrivoltaïsme ombrage rendement",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "agrovoltaica sombreado rendimiento",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "agrovoltaica sombreado rendimiento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "agrovoltaica sombreado rendimiento",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "agrovoltaico sombreamento produtividade",
+   "durum": "sonuc_var",
+   "sayi": 6,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "agrovoltaico sombreamento produtividade",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "agrovoltaico sombreamento produtividade",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "営農型太陽光発電 遮光 収量",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "営農型太陽光発電 遮光 収量",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "営農型太陽光発電 遮光 収量",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "农光互补 遮阴 产量",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "农光互补 遮阴 产量",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "农光互补 遮阴 产量",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 170,
+ "tekil_aday": 73,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.36227/techrxiv.176617893.31156537/v1",
+   "doi": "10.36227/techrxiv.176617893.31156537/v1",
+   "baslik": "Analysis of the Effect of Shade on Crop Yield in Agrivoltaic Systems Using Statistical and Machine Learning Approaches",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.36227/techrxiv.176617893.31156537/v1",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Additionally, while climatic factors such as plant hardiness zones were considered, they did not show clear trends in yield response, suggesting that other environmental variables may play a more significant role in explaining yield variability.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.rser.2024.114515",
+   "doi": "10.1016/j.rser.2024.114515",
+   "baslik": "A multidisciplinary view on agrivoltaics: Future of energy and agriculture",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Renewable and Sustainable Energy Reviews",
+   "url": "https://doi.org/10.1016/j.rser.2024.114515",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Findings from this review indicate that (1) AV systems mainly rely on crystalline silicon (c-Si) cell technology, however, wavelength selective, or spectral shifting PV technologies and diffusion coatings or H2 panels provide future opportunities. (2) AV systems can boost land use efficiency. (3) S…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Meeting these demands should be a priority and aligned with the Sustainable Development Goals (SDGs).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture16212392",
+   "doi": "10.3390/agriculture16212392",
+   "baslik": "Integrating Agrivoltaics with Water–Fertilizer Management Enhances Wheat Growth and Yield in a Semi-Arid Sandy Region",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://www.mdpi.com/2077-0472/16/21/2392",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The Gap treatment showed the greatest root development, with root length and surface area increasing by 27.0% and 17.9% on average, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "17.9%",
+      "27.0%"
+     ]
+    },
+    {
+     "cumle": "The microenvironment within photovoltaic panels and water–fertilizer supply promoted yield formation of wheat in the Gap treatment, contributing to increases in spike number, grains per spike, and 1000-grain weight by 17.6%, 53.1%, and 39.0%, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "17.6%",
+      "39.0%",
+      "53.1%"
+     ]
+    },
+    {
+     "cumle": "Despite additional water–fertilizer supply costs, the agrivoltaic system increased net revenue by 3017 CNY ha<sup>−1</sup> compared with the conventional system.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": [
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy16111111",
+   "doi": "10.3390/agronomy16111111",
+   "baslik": "Assessing the Effects of Large-Span Flexible Photovoltaic Arrays on Farmland Microclimate and Wheat Productivity: A Two-Year Field Experiment",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://www.mdpi.com/2073-4395/16/11/1111",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "During the wheat growing season, the monthly average solar radiation intensity under and between PV panels decreased by 62.0% and 56.9%, respectively, compared with that in the open field.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "56.9%",
+      "62.0%"
+     ]
+    },
+    {
+     "cumle": "Wheat yield within the flexible AV system was significantly lower than that in the open field, with reductions of 43.4% and 47.2% in 2024 and 41.8% and 44.6% in 2025 for the areas under and between PV panels, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "41.8%",
+      "43.4%",
+      "44.6%",
+      "47.2%"
+     ]
+    },
+    {
+     "cumle": "Shading reduced wheat net photosynthetic rate and stomatal conductance, but adaptive responses such as increased leaf area and chlorophyll content were observed.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jclepro.2026.148082",
+   "doi": "10.1016/j.jclepro.2026.148082",
+   "baslik": "Dynamic light environments, rather than shading ratios, determine rice yield and quality in agrivoltaic systems",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Cleaner Production",
+   "url": "https://doi.org/10.1016/j.jclepro.2026.148082",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Across sites, AV plots showed yield reductions relative to paired open-field controls (three-year means: 33.6% at Sakata, 20.6% at Higashine, and 31.6% at Yonezawa).",
+     "sinif": "bulgu",
+     "birimler": [
+      "20.6%",
+      "31.6%",
+      "33.6%"
+     ]
+    },
+    {
+     "cumle": "Grain quality changes suggested potential market-grade risks; however, electricity revenue improved total revenue and buffered income under plausible rice price penalties and electricity price uncertainty during the FIT period.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Yield losses were consistently associated with reduced panicle number, while greater short-term PPFD variability was linked to larger yield penalties even under comparable cumulative PPFD.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/life16071062",
+   "doi": "10.3390/life16071062",
+   "baslik": "Agrivoltaics Combined with Integrated Water-Fertilizer Management Promotes Soybean Yield in a Semi-Arid Sandy Region.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Life (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/life16071062",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Soybean grain yield was 60.7% and 38.2% higher in the Gap and Under treatments, respectively, than in the Open.",
+     "sinif": "bulgu",
+     "birimler": [
+      "38.2%",
+      "60.7%"
+     ]
+    },
+    {
+     "cumle": "The Under endured light stress but exhibited morphological plasticity (plant height and leaf area increased by 43.1%, 48.2%), and shading alleviated water stress since soil water content was increased by 81.6-119.0% during growing seasons, transpiration rate ( Tr ) decreased by 55.1%, and leaf wate…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "119.0%",
+      "43.1%",
+      "48.2%",
+      "48.8%",
+      "55.1%"
+     ]
+    },
+    {
+     "cumle": "Agrivoltaics increased net income by 1466 CNY·ha -1 and improved soil nutrients, demonstrating economic and ecological benefits.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "2-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2025.109877",
+   "doi": "10.1016/j.fcr.2025.109877",
+   "baslik": "Impacts of agrivoltaic systems on microclimate, grain yield, and quality of lowland rice under a temperate climate",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2025.109877",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results In the agrivoltaic system, the maximum air temperature was 0.8 °C lower than in the control, but the minimum air temperature did not differ.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "0.8 °C"
+     ]
+    },
+    {
+     "cumle": "Grain yield decreased by 23 % on average (6.5 vs.",
+     "sinif": "bulgu",
+     "birimler": [
+      "23 %"
+     ]
+    },
+    {
+     "cumle": "The rice quality traits were also affected, with a lower head rice yield, more chalky grains, and higher grain protein and amylose contents in the agrivoltaic system.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Results In the agrivoltaic system, the maximum air temperature was 0.8 °C lower than in the control, but the minimum air temperature did not differ."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": [
+     "6 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s44264-025-00121-w",
+   "doi": "10.1038/s44264-025-00121-w",
+   "baslik": "On-farm agrivoltaic impacts on main crop yield: the roles of shade avoidance, cultivation practices, and varieties",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "npj Sustainable Agriculture",
+   "url": "https://doi.org/10.1038/s44264-025-00121-w",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Rice grain yield remained stable under 27% shading, whereas soybean seed yield decreased by 30% under 33% shading.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "27%",
+      "30%",
+      "33%"
+     ]
+    },
+    {
+     "cumle": "Conventional sweet potato tuber yield decreased by 40% under 31% shading and further under 49% shading.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "31%",
+      "40%",
+      "49%"
+     ]
+    },
+    {
+     "cumle": "Organic sweet potato tuber yield in different cultivars decreased by 26–51% in 2023 and 18–65% in 2024 under 40% shading.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "40%",
+      "51%",
+      "65%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.dib.2026.112777",
+   "doi": "10.1016/j.dib.2026.112777",
+   "baslik": "Data on photosynthetic trend and yield performance of oat (Avena sativa L.) grown under vertical agrivoltaic system in SwedenZenodo",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Data in Brief",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2352340926003306",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en",
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.dib.2026.112984",
+   "doi": "10.1016/j.dib.2026.112984",
+   "baslik": "Data on the effect of vertical agrivoltaic systems on the crop performance of oat (&lt;i&gt;Avena Sativa&lt;/i&gt; L.) cultivated in Sweden.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Data in brief",
+   "url": "https://doi.org/10.1016/j.dib.2026.112984",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, the mean total biomass (kernel and straw) in the AV system was higher than in both the reference and CGMPV systems; while the difference was not statistically significant compared to the reference system, it was significantly higher than that observed in the CGMPV system.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0352589",
+   "doi": "10.1371/journal.pone.0352589",
+   "baslik": "Agrivoltaic panel shading influences soil nutrient dynamics and microbial community structure in a wheat-cultivated field.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0352589",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Amplicon sequencing of the 16S rRNA and ITS1 regions revealed reduced bacterial and fungal diversity under STV2.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "These findings suggest that extended shading from STV2 altered soil chemical properties while restructuring microbial communities, reducing diversity and favoring copiotrophic taxa, especially at T1.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Soil chemical analysis performed using a combustion analyzer showed that organic carbon, total nitrogen, Olsen phosphorus, and exchangeable calcium, potassium, and magnesium were all increased under STV2 compared to both STV1 and the control; this overall enrichment was further confirmed by ICP-OES…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fagro.2025.1699126",
+   "doi": "10.3389/fagro.2025.1699126",
+   "baslik": "Integrated modelling of shading effects on alfalfa growth across different agrivoltaic systems",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Agronomy",
+   "url": "https://doi.org/10.3389/fagro.2025.1699126",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s13593-021-00714-y",
+   "doi": "10.1007/s13593-021-00714-y",
+   "baslik": "Agrivoltaic system impacts on microclimate and yield of different crops within an organic crop rotation in a temperate climate",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Agronomy for Sustainable Development",
+   "url": "https://doi.org/10.1007/s13593-021-00714-y",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Photosynthetic active radiation was on average reduced by about 30% under AV.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30%"
+     ]
+    },
+    {
+     "cumle": "In the hot, dry summer 2018, crop yields of winter wheat and potato were increased by AV by 2.7% and 11%, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "11%",
+      "2.7%"
+     ]
+    },
+    {
+     "cumle": "It has been demonstrated that AV can increase land productivity and contribute to the expansion of renewable energy production.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/elma65795.2025.11083509",
+   "doi": "10.1109/elma65795.2025.11083509",
+   "baslik": "Dynamic Agrivoltaic Shading System for Optimal Plant Shading",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "2025 19th Conference on Electrical Machines, Drives and Power Systems (ELMA)",
+   "url": "https://doi.org/10.1109/elma65795.2025.11083509",
+   "acik_erisim": false,
+   "lisans": "https://doi.org/10.15223/policy-029",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-025-23083-y",
+   "doi": "10.1038/s41598-025-23083-y",
+   "baslik": "Light simulation and yield assessment of lettuce cultivated under agrivoltaic systems in Northern Thailand.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-025-23083-y",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Significant higher FW and DW were observed for the GH system (FW = 61.6 g plant -1 and DW = 2.9 g plant -1 ) as compared to those in the AVS (FW = 42.2 g plant -1 and DW = 2.2 g plant -1 ).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Plant height and canopy width under the AVS were not significantly different from those in the GH system."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1073/pnas.2514380123",
+   "doi": "10.1073/pnas.2514380123",
+   "baslik": "Climate-driven divergence in biophysical and economic impacts of agrivoltaics.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Proceedings of the National Academy of Sciences of the United States of America",
+   "url": "https://doi.org/10.1073/pnas.2514380123",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In the humid eastern Midwest, solar panel shading limits photosynthesis, leading to reduced yields (maize -24%; soybean -16%) and lower farmers' profitability (maize -16%; soybean -2%) compared to conventional agriculture.",
+     "sinif": "bulgu",
+     "birimler": [
+      "16%",
+      "2%",
+      "24%"
+     ]
+    },
+    {
+     "cumle": "Conversely, in the semiarid western region, shading alleviates heat and water stress, moderating yield reductions for maize (-12%) and even boosting soybean yields (+6%), resulting in improved economic returns (-6% for maize; +9% for soybean), for a scenario with 33% photovoltaic ground coverage ra…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "12%",
+      "33%",
+      "6%",
+      "9%"
+     ]
+    },
+    {
+     "cumle": "Agrivoltaics, colocating solar photovoltaics with agriculture, shows promise, but its widespread adoption faces complex biophysical and economic trade-offs in a changing climate.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24836/es.v36i68.1757",
+   "doi": "10.24836/es.v36i68.1757",
+   "baslik": "Diseño y simulación de un sistema agrovoltaico en la zona agrícola del Valle del Yaqui",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Estudios Sociales Revista de Alimentación Contemporánea y Desarrollo Regional",
+   "url": "https://doi.org/10.24836/es.v36i68.1757",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results: The agrivoltaic system generated 13,683 kWh annually, achieved water savings of 22.58%, and increased wheat yield by approximately 25% due to reduced heat stress and soil evaporation.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "13,683 kWh",
+      "22.58%",
+      "25%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.63330/armv2n11-027",
+   "doi": "10.63330/armv2n11-027",
+   "baslik": "DIMENSIONAMENTO PRELIMINAR E ANÁLISE DE VIABILIDADE DE SISTEMA AGRIVOLTAICO APLICADO À CAFEICULTURA",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Aurum Revista Multidisciplinar",
+   "url": "https://doi.org/10.63330/armv2n11-027",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/pei3.70154",
+   "doi": "10.1002/pei3.70154",
+   "baslik": "Exploring Agrivoltaics: A Pathway to Climate-Resilient and Productive Land Use in Northern Bangladesh.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant-environment interactions (Hoboken, N.J.)",
+   "url": "https://doi.org/10.1002/pei3.70154",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results indicate that seven Rabi crops, including tomato, onion, and garlic, experienced yield reductions of 10%-20% under shaded conditions, whereas shade-tolerant ginger and turmeric cultivated in Kharif-I recorded yield increases of 12.3% and 8.7%, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10%",
+      "12.3%",
+      "20%",
+      "8.7%"
+     ]
+    },
+    {
+     "cumle": "Scaling the pilot findings (0.01 ha) suggests potential seasonal production of nearly 594 t of ginger and turmeric nationwide (45 ha), corresponding to an estimated economic value of approximately US$0.56 million.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.01 ha",
+      "45 ha"
+     ]
+    },
+    {
+     "cumle": "This study presents one of the first agrivoltaic demonstrations in Bangladesh that evaluates the agronomic, economic, and socio-social feasibility of agrivoltaics through a field-based comparative experiment conducted at two solar irrigation pump (SIP) sites in Tetulia, Panchagarh district.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two growing seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17224/energagric.2025v40p163-168",
+   "doi": "10.17224/energagric.2025v40p163-168",
+   "baslik": "SIMULAÇÃO AGROVOLTAICA COM TOMATE NO SEMIÁRIDO CEARENSE INTEGRADO COM A PRODUÇÃO",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "ENERGIA NA AGRICULTURA",
+   "url": "https://doi.org/10.17224/energagric.2025v40p163-168",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados indicam que a integração entre produção energética e agrícola é viável, promovendo o uso eficiente da terra, redução do estresse térmico nas plantas e conservação hídrica.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The results indicate that the integration of energy and agricultural production is feasible, promoting efficient land use, reducing thermal stress on crops, and enhancing water conservation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5355177",
+   "doi": "10.2139/ssrn.5355177",
+   "baslik": "Optimizing Agrivoltaic Shading for Climate-Resilient Crop Production: Amaranth Performance Under Current and Future Climatic Scenarios",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.2139/ssrn.5355177",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1541/ieejpes.145.445",
+   "doi": "10.1541/ieejpes.145.445",
+   "baslik": "Current Status and Issues of Agrivoltaic Systems",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "IEEJ Transactions on Power and Energy",
+   "url": "https://doi.org/10.1541/ieejpes.145.445",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s44172-025-00523-1",
+   "doi": "10.1038/s44172-025-00523-1",
+   "baslik": "Fast ground irradiance computations for agrivoltaics via physics-informed deep learning models.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Communications engineering",
+   "url": "https://doi.org/10.1038/s44172-025-00523-1",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy14040722",
+   "doi": "10.3390/agronomy14040722",
+   "baslik": "Fruit Crop Species with Agrivoltaic Systems: A Critical Review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy14040722",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Such findings on the overall performance recommend a 30% shading threshold to prevent substantial declines in fruit characteristics, i.e., fruit yield and quality.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "30%"
+     ]
+    },
+    {
+     "cumle": "Starting from this point, this review underscores the need to extend studies on various fruit crops, particularly those cultivated in semi-arid horticultural regions (i.e., for saving water), and suggests the use of comprehensive and standardized indicators for comparability across studies.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Finally, the authors conclude that engineering improvements, along with new research programs on agrivoltaic systems, could lead to agricultural, environmental, and economic sustainability, as well as their practical implementation and attractiveness to farmers in the coming years.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy14081824",
+   "doi": "10.3390/agronomy14081824",
+   "baslik": "Integration of Crops, Livestock, and Solar Panels: A Review of Agrivoltaic Systems",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy14081824",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It is concluded that although they present significant challenges, AV management offers promising opportunities to improve land efficiency and contribute to several sustainable development goals.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:shading effect of transparent photovoltaic panels on crops underneath agrivoltaic systems",
+   "doi": null,
+   "baslik": "Shading Effect of Transparent Photovoltaic Panels on Crops Underneath Agrivoltaic Systems",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "OpenMETU (Middle East Technical University)",
+   "url": "https://www.tib-op.org/ojs/index.php/agripv/article/view/702/637",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae8121160",
+   "doi": "10.3390/horticulturae8121160",
+   "baslik": "Agrivoltaic System and Modelling Simulation: A Case Study of Soybean (Glycine max L.) in Italy",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Horticulturae",
+   "url": "https://doi.org/10.3390/horticulturae8121160",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "On average, under an AV system, the grain yield and the number of pods per plant were reduced by 8% and 13%, and in only one area (AV2) was a slight increase in grain yield (+4.4%) observed in comparison to the FL.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "13%",
+      "4.4%",
+      "8%"
+     ]
+    },
+    {
+     "cumle": "The concept of AV systems was introduced in 1982 by Goetzberger and Zastrow, but only more recently have the increased environmental concerns and the favorable economic and political frameworks stimulated a growing interest in this technology.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Although the model simulated the yield satisfactorily, the results of the RMSE revealed that the model tends to underestimate the yield with an increase in shade, particularly for the AV1 and AV2 conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants14152428",
+   "doi": "10.3390/plants14152428",
+   "baslik": "Microclimate Modification, Evapotranspiration, Growth and Essential Oil Yield of Six Medicinal Plants Cultivated Beneath a Dynamic Agrivoltaic System in Southern Italy.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants14152428",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed significantly lower microclimatic values in the UP plot compared to both BP and especially T, resulting in ET C reductions of 81.1% in UP and 13.1% in BP relative to T, an advantage in water-scarce environments.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "13.1%",
+      "81.1%"
+     ]
+    },
+    {
+     "cumle": "Except for mint, all species showed a significant reduction in fresh biomass (40.1% to 48.8%) under the high shading of UP compared to T.",
+     "sinif": "bulgu",
+     "birimler": [
+      "40.1%",
+      "48.8%"
+     ]
+    },
+    {
+     "cumle": "Notably, essential oil yields were higher in both UP and BP plots (0.60-2.63%) compared to the T plot (0.51-1.90%).",
+     "sinif": "bulgu",
+     "birimler": [
+      "1.90%",
+      "2.63%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jafr.2026.103241",
+   "doi": "10.1016/j.jafr.2026.103241",
+   "baslik": "Quantifying the radiation–yield relationship of potato beneath tracking agrivoltaic systems",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Agriculture and Food Research",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2666154326006125",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Accounting for experiment and cultivar increased R 2 to 0.677, and inclusion of experiment × PAR and cultivar × PAR interactions further increased R 2 to 0.779, demonstrating significant seasonal and genotypic modulation of the radiation response.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The relationship between PAR reduction and yield difference relative to an external agronomic reference of 0.9 kg plant −1 was consistently nonlinear but varied in strength among seasons.",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.9 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy16100985",
+   "doi": "10.3390/agronomy16100985",
+   "baslik": "Crop Yield Responses to Reduced Solar Radiation in Agrivoltaic Systems: Crop-Specific Patterns and Shading Thresholds",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy16100985",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Across models, yield responses were non-linear, with relatively stable yields at lower shading levels followed by accelerated declines beyond approximately 50–60% RSR.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "60%"
+     ]
+    },
+    {
+     "cumle": "Relative yield was analyzed in relation to reduction in solar radiation (RSR), crop type, and environmental variables using exploratory analysis, multiple linear regression, and tree-based ensemble models.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Fruits, berries, and fruity vegetables maintained or increased yield under lower shading levels, while forages, leafy vegetables, cereals, and tubers showed gradual declines, and maize and grain legumes exhibited the strongest sensitivity.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.energy.2026.142188",
+   "doi": "10.1016/j.energy.2026.142188",
+   "baslik": "Integrated optimization of agrivoltaic systems for the highest crop yield and energy production",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Energy",
+   "url": "https://doi.org/10.1016/j.energy.2026.142188",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-48997-z",
+   "doi": "10.1038/s41598-026-48997-z",
+   "baslik": "Geospatial assessment of agrivoltaic opportunities and land use requirements in Nigeria.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-48997-z",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-024-84216-3",
+   "doi": "10.1038/s41598-024-84216-3",
+   "baslik": "Agrivoltaics shading enhanced the microclimate, photosynthesis, growth and yields of vigna radiata genotypes in tropical Nigeria",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-024-84216-3",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results obtained showed significant reduction (p < 0.05) in photosynthetic active radiation (5-47%), leaf temperature (3-9%), and in the proportion of potentially harmful unregulated energy reaching the reaction centers (19-23%) under the PV (% reduction in WPV > EPV).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "23%",
+      "47%",
+      "9%"
+     ]
+    },
+    {
+     "cumle": "Relative humidity, photochemical energy conversion, plant height, number of leaves, pods, and seeds were increased significantly (p < 0.05) underneath the EPV compared to NPV.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Seed weight also increased non-significantly under EPV while flowering and podding behaviour, leaf area and stem diameter were comparable (p > 0.05) in NPV and EPV.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "NG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2025.1618027",
+   "doi": "10.3389/fpls.2025.1618027",
+   "baslik": "The influencing pathway of agrivoltaics on soybean protein concentration.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2025.1618027",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results indicate that: 1) soybeans grown under translucent photovoltaic panels exhibited no significant decrease in nitrogen accumulation or crude protein concentration compared to the control group; 2) logistic model analysis revealed that translucent photovoltaic panels outperformed tradition…",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The results indicate that: 1) soybeans grown under translucent photovoltaic panels exhibited no significant decrease in nitrogen accumulation or crude protein concentration compared to the control group; 2) logistic model analysis revealed that translucent photovoltaic panels outperformed tradition…"
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1063/10.0024818",
+   "doi": "10.1063/10.0024818",
+   "baslik": "Estimating solar irradiance to predict crop yield on northern agrivoltaic farms",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Scilight",
+   "url": "https://doi.org/10.1063/10.0024818",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24275/issn.3061-8851.23.05",
+   "doi": "10.24275/issn.3061-8851.23.05",
+   "baslik": "Energía agrovoltaica",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Estudios de arquitectura bioclimática",
+   "url": "https://doi.org/10.24275/issn.3061-8851.23.05",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmedsd.2023.33.1403",
+   "doi": "10.1299/jsmedsd.2023.33.1403",
+   "baslik": "Optimization of Solar Panel Installation Parameters Corresponding to Crop Cultivation Period in Farming-type Solar Power Generation",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "The Proceedings of Design &amp; Systems Conference",
+   "url": "https://doi.org/10.1299/jsmedsd.2023.33.1403",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.4045895",
+   "doi": "10.2139/ssrn.4045895",
+   "baslik": "Shading Apple Trees with an Agrivoltaic System: Impact on Water Relations, Leaf Morphophysiological Characteristics and Yield Determinants",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "SSRN Electronic Journal",
+   "url": "https://doi.org/10.2139/ssrn.4045895",
+   "acik_erisim": null,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jclepro.2021.129091",
+   "doi": "10.1016/j.jclepro.2021.129091",
+   "baslik": "Optimisation of vertically mounted agrivoltaic systems",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Cleaner Production",
+   "url": "https://doi.org/10.1016/j.jclepro.2021.129091",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The resulting crop yield of oats and potato is reduced by about 50% as row distance decreases from 20 m to 5 m.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT",
+     "SE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/environments8070065",
+   "doi": "10.3390/environments8070065",
+   "baslik": "Analysis of the Rice Yield under an Agrivoltaic System: A Case Study in Japan",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Environments",
+   "url": "https://doi.org/10.3390/environments8070065",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results suggest that the allowable upper limit of the shading rate for agrivoltaic installations ranges from 27 to 39%, which sustains at least 80% of the rice yield, a condition set by the Japanese Ministry of Agriculture, Forestry and Fisheries for these systems.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "39%",
+      "80%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7240/jeps.1383975",
+   "doi": "10.7240/jeps.1383975",
+   "baslik": "Güneş Paneli Kusurlarının Derin Öğrenme Tabanlı Sınıflandırılması",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "International Journal of Advances in Engineering and Pure Sciences",
+   "url": "https://doi.org/10.7240/jeps.1383975",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Fotovoltaik paneller üzerindeki kar, toz, gölge, kuş pisliği, mekaniksel ve fiziksel arıza gibi etkenler enerji üretimindeki verimi azaltmaktadır ve bu yüzden panel bakımı düzenli olarak yapılmalıdır.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "İkinci aşama olan eğitim aşamasında ise çoğaltılan veri seti önerilen derin öğrenme modeliyle eğitilmiştir.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Eğitim sonucunda önerilen modelin 7 farklı kusurun sınıflandırılmasında %96.56 başarı elde ettiği gözlenmiştir.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 32,
+  "ornek": [
+   {
+    "baslik": "Power Output Estimation Method for Agrivoltaic Arch-Type Greenhouses with UV-Selective Transparent Photovoltaics",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Impactos socioeconômicos e ambientais dos sistemas Agrovoltaicos para a sustentabilidade agrícola no Brasil",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Efficacité des solutions et bonnes pratiques mises en place pour limiter l'impact de la production au sol d'énergie photovoltaïque au sur l…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Spotlight on the trophic response of crop plants under shade temporal fluctuation.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Field-Zone-Associated Transcriptomic and Metabolic Divergence Despite Nearly Identical Observed Chlorophyll in an Agrivoltaic Tea Setting.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Response of Yield Parameters of Field Pea (&lt;i&gt;Pisum sativum&lt;/i&gt; L.) to Different Shading Levels Under Rainfed Conditions.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Apple Sunburn: Physiological Mechanisms, Influencing Factors, and Advances in Sustainable Management Strategies.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "La agrivoltaica: cómo cultivar alimentos y energía limpia",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Estudio de factibilidad para la implementación de la Agrovoltaica en Bolivia",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Agri-Photovoltaik: Landwirtschaft und Energie im Einklang",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Consideraciones para la implantación del modelo agrivoltaico",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "DESAFIOS NA IMPLEMENTAÇÃO DE SISTEMAS AGROVOLTAICOS NAS PEQUENAS PROPRIEDADES RURAIS NO BRASIL: REFLEXÕES PRELIMINARES",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.36227/techrxiv.176617893.31156537/v1",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.176617893.31156537",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1016/j.rser.2024.114515",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://lirias.kuleuven.be/retrieve/b51be6e4-04fa-4a91-ac93-775178e86f30",
+   "durum": "erişilemedi: bağlantı: URLError"
+  },
+  {
+   "doi": "10.3390/life16071062",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13413304",
+   "durum": "okundu",
+   "sozcuk": 4807,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Soybean grain yield was 60.7% and 38.2% higher in the Gap and Under treatments, respectively, than in the Open.",
+     "sinif": "bulgu",
+     "birimler": [
+      "38.2%",
+      "60.7%"
+     ]
+    },
+    {
+     "cumle": "The Under endured light stress but exhibited morphological plasticity (plant height and leaf area increased by 43.1%, 48.2%), and shading alleviated water stress since soil water content was increased by 81.6–119.0% during growing seasons, transpiration rate (Tr) decreased by 55.1%, and leaf water…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "119.0%",
+      "43.1%",
+      "48.2%",
+      "48.8%",
+      "55.1%"
+     ]
+    },
+    {
+     "cumle": "Agrivoltaics increased net income by 1466 CNY·ha−1 and improved soil nutrients, demonstrating economic and ecological benefits.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The specific objectives of this study were to: (1) evaluate whether agrivoltaic systems combined with water–fertilizer management can improve crop productivity and soil conditions in degraded semi-arid sandy cropland; and (2) determine how light–water–soil heterogeneity induced by photovoltaic arra…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Analysis of variance (ANOVA) showed that the pod number per plant, grain number per plant, 100-grain dry weight, straw yield and grain yield of soybean were significantly increased in agrivoltaics system compared with the Open treatment (Table 2).",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The results showed that pod number per plant, grain number per plant, and 100-grain dry weight in the Gap and Under were significantly higher than those in Open treatment in 2024–2025.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Specifically, compared with the Open treatment, the two-year average yields of straw and grain in the Gap were increased by 36.0% and 60.7%, respectively, while compared with those in the Under, straw and grain yields were increased by 13.0% and 16.3%, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "13.0%",
+      "16.3%",
+      "36.0%",
+      "60.7%"
+     ]
+    },
+    {
+     "cumle": "The straw and grain yields in the Under were 20.4% and 38.2% higher than those in the Open treatment.",
+     "sinif": "bulgu",
+     "birimler": [
+      "20.4%",
+      "38.2%"
+     ]
+    },
+    {
+     "cumle": "Plant height of the Under was increased by 5.44% and 59.8% on average over the two years compared with that of the Gap and Open treatments, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "5.44%",
+      "59.8%"
+     ]
+    },
+    {
+     "cumle": "The leaf area of the Under was increased by 23.3% and 58.0% on average when compared with that of the Gap and the Open across the two years, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "23.3%",
+      "58.0%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "The interaction between cultivation pattern and year indicated a significant influence on plant height, while no significant interaction effect was observed for leaf area."
+   ],
+   "orneklem": [
+    "210,000 plants"
+   ]
+  },
+  {
+   "doi": "10.1016/j.fcr.2025.109877",
+   "lisans": "cc-by-nc",
+   "yol": "açık PDF https://www.sciencedirect.com/science/article/pii/S037842902500142X/pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1038/s44264-025-00121-w",
+   "lisans": "cc-by-nc-nd",
+   "yol": "açık PDF https://www.nature.com/articles/s44264-025-00121-w.pdf",
+   "durum": "okundu",
+   "sozcuk": 2393,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "decreasedby26–51%in2023and18–65%in2024under40%shading.Allcropsexhibitedshade",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "40%",
+      "51%",
+      "65%"
+     ]
+    },
+    {
+     "cumle": "lighttheneedforcomprehensivefieldstudiestoassesstheperformanceof (Supplementary Table S4), with the daily mean being 0.25°C lower.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.25°C"
+     ]
+    },
+    {
+     "cumle": "(roots+tubers)decreasedsignificantlyinthelow-shadingAVScompared (GLMM, p<0.05; n=288 plants for each treatment).",
+     "sinif": "bulgu",
+     "birimler": [
+      "288 plants"
+     ]
+    },
+    {
+     "cumle": "yield decreased by 49% in the AVS treatment compared to the control",
+     "sinif": "bulgu",
+     "birimler": [
+      "49%"
+     ]
+    },
+    {
+     "cumle": "cultivar remained stable under 20% shading by nets, while it decreased werenotsignificantlyreduced(Fig.6a).Amongthese,Amahazuki,which",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20%"
+     ]
+    },
+    {
+     "cumle": "nosignificantreductioninricetoa49%decreaseinorganicsweetpotato, Truog-P kg-1, 41 cmol exchangeable K kg-1, and a cation-exchange",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "49%"
+     ]
+    },
+    {
+     "cumle": "Reducingshadeavoidanceresponsesinacerealcrop.AoBPlants9, 55.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Directly,SARdrivesresourceallocationtowardvegetativegrowthatthe suggest that SAR mayplay a critical role in cultivar-specific yield per-",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "increased risk of lodging and reduced weed suppression, both of which Overall, our findings suggest thatcropyield reductionunderAVS",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "inairtemperatureinAVSs(TablesS3andS4)suggeststhatfertilizerefficacy thecontrolandAVStreatmentassampleplots.Thesamplingarealocated",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "weather, and in low-precipitation years, no significant reduction was"
+   ],
+   "orneklem": [
+    "8 plots",
+    "n=10",
+    "n=180",
+    "n=288",
+    "n=54",
+    "n=6",
+    "n=72",
+    "n=9"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "National Research Council",
+    "sayi": 28
+   },
+   {
+    "ad": "United States Department of Energy",
+    "sayi": 24
+   },
+   {
+    "ad": "Helmholtz Association of German Research Centres",
+    "sayi": 23
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 23
+   },
+   {
+    "ad": "National Laboratory of the Rockies",
+    "sayi": 22
+   },
+   {
+    "ad": "Office of Critical Minerals and Energy Innovation",
+    "sayi": 22
+   },
+   {
+    "ad": "Western University",
+    "sayi": 19
+   },
+   {
+    "ad": "Università Cattolica del Sacro Cuore",
+    "sayi": 18
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 18
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 18
+   },
+   {
+    "ad": "Fraunhofer-Gesellschaft",
+    "sayi": 18
+   },
+   {
+    "ad": "Ivey Business School",
+    "sayi": 17
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 126
+   },
+   {
+    "ad": "Italy",
+    "sayi": 114
+   },
+   {
+    "ad": "China",
+    "sayi": 101
+   },
+   {
+    "ad": "Germany",
+    "sayi": 72
+   },
+   {
+    "ad": "Spain",
+    "sayi": 57
+   },
+   {
+    "ad": "India",
+    "sayi": 56
+   },
+   {
+    "ad": "France",
+    "sayi": 48
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 45
+   },
+   {
+    "ad": "South Korea",
+    "sayi": 36
+   },
+   {
+    "ad": "Canada",
+    "sayi": 32
+   },
+   {
+    "ad": "Japan",
+    "sayi": 28
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 26
+   }
+  ],
+  "turkiye": 26
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 198.2,
+ "ram_mb_tepe": 218.0,
+ "ts": "2026-12-13T21:21:29Z",
+ "publish_enabled": false
+}

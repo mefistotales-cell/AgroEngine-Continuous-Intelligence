@@ -1,0 +1,5940 @@
+{
+ "aciklama": "AgroEngine V7 küresel 1.000 kaynak hedefi (Türkiye 250 ve 754 ziraat odası hedeflerinden bağımsız). Liste editör talimatındaki adlardan kuruldu. adres: talimatta verilen ya da kurumun bilinen resmî alan adı; null ise alan adı henüz doğrulanmadı. Adres kayda eklenmeden önce erişim denetiminden geçer. tur: kurum, veri_seti, kanal, platform, dergi, haber, firma, savunuculuk (kurum, veri seti ve erişim kanalı ayrı sayılır; firma ve savunuculuk kaynakları bağımsız bilimsel kanıt sayılmaz).",
+ "haftalik_program": {
+  "aciklama": "Talimat §42 ve editör kararı (13 Aralık 2026: eklenen her kaynağa haftada bir okuma günü): kayda eklenen her küresel kaynak kategorisinin gününde haftada bir okunur (kayıtta okuma_gunu; source_intake.haftalik_atla o gün dışında hiç istek göndermez). Haber ve sektörel yayınlar günlük (editör kararı): her gün tek döngüde (04-08 UTC), günde bir kez. Bilgi kalitesi ve eksik denetimi: scripts/kuresel_1000_envanter.py. Değişmeyen belgeler source_files ETag/SHA denetimiyle yeniden indirilmez.",
+  "gunler": {
+   "dergi": "pazartesi",
+   "universite": "sali",
+   "arastirma_enstitusu": "carsamba",
+   "tarim_teknolojisi": "persembe",
+   "patent_arge": "persembe",
+   "ekonomi_piyasa": "cuma",
+   "uluslararasi_kurum": "cumartesi",
+   "ulusal_tarim_kurumu": "cumartesi",
+   "uretici_kurulusu": "cumartesi",
+   "iklim_toprak_su": "cumartesi",
+   "hayvancilik_yem": "cumartesi",
+   "haber_sektorel": "gunluk"
+  }
+ },
+ "kategoriler": [
+  {
+   "id": "uluslararasi_kurum",
+   "ad": "Uluslararası kurumlar",
+   "hedef": 40
+  },
+  {
+   "id": "ulusal_tarim_kurumu",
+   "ad": "Ulusal tarım kurumları",
+   "hedef": 100
+  },
+  {
+   "id": "universite",
+   "ad": "Üniversiteler",
+   "hedef": 150
+  },
+  {
+   "id": "arastirma_enstitusu",
+   "ad": "Araştırma enstitüleri",
+   "hedef": 100
+  },
+  {
+   "id": "dergi",
+   "ad": "Bilimsel dergiler ve yayın platformları",
+   "hedef": 150
+  },
+  {
+   "id": "ekonomi_piyasa",
+   "ad": "Ekonomi ve piyasa kaynakları",
+   "hedef": 60
+  },
+  {
+   "id": "iklim_toprak_su",
+   "ad": "İklim, toprak ve su",
+   "hedef": 60
+  },
+  {
+   "id": "hayvancilik_yem",
+   "ad": "Hayvancılık ve yem",
+   "hedef": 60
+  },
+  {
+   "id": "tarim_teknolojisi",
+   "ad": "Tarım teknolojileri",
+   "hedef": 80
+  },
+  {
+   "id": "patent_arge",
+   "ad": "Patent ve Ar-Ge",
+   "hedef": 40
+  },
+  {
+   "id": "uretici_kurulusu",
+   "ad": "Üretici kuruluşları",
+   "hedef": 60
+  },
+  {
+   "id": "haber_sektorel",
+   "ad": "Haber ve sektörel yayınlar",
+   "hedef": 100
+  }
+ ],
+ "kaynaklar": [
+  {
+   "ad": "IFAD",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ifad.org"
+  },
+  {
+   "ad": "WFP",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "wfp.org"
+  },
+  {
+   "ad": "WTO",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "wto.org"
+  },
+  {
+   "ad": "UNCTAD",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "unctad.org"
+  },
+  {
+   "ad": "OECD",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "oecd.org"
+  },
+  {
+   "ad": "IMF",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "imf.org"
+  },
+  {
+   "ad": "UNDP",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "undp.org"
+  },
+  {
+   "ad": "UNEP",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "unep.org"
+  },
+  {
+   "ad": "UNIDO",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "unido.org"
+  },
+  {
+   "ad": "International Trade Centre",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "intracen.org"
+  },
+  {
+   "ad": "UN Comtrade",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": "comtradeplus.un.org"
+  },
+  {
+   "ad": "ILOSTAT",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": "ilostat.ilo.org"
+  },
+  {
+   "ad": "UN Statistics",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": "unstats.un.org"
+  },
+  {
+   "ad": "Global Environment Facility",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "thegef.org"
+  },
+  {
+   "ad": "Green Climate Fund",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "greenclimate.fund"
+  },
+  {
+   "ad": "African Development Bank",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "afdb.org"
+  },
+  {
+   "ad": "Asian Development Bank",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "adb.org"
+  },
+  {
+   "ad": "Inter-American Development Bank",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "iadb.org"
+  },
+  {
+   "ad": "European Investment Bank",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "eib.org"
+  },
+  {
+   "ad": "EBRD",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ebrd.com"
+  },
+  {
+   "ad": "International Grains Council",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "igc.int"
+  },
+  {
+   "ad": "International Sugar Organization",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "isosugar.org"
+  },
+  {
+   "ad": "International Coffee Organization",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ico.org"
+  },
+  {
+   "ad": "International Cotton Advisory Committee",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "icac.org"
+  },
+  {
+   "ad": "International Olive Council",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "internationaloliveoil.org"
+  },
+  {
+   "ad": "International Organisation of Vine and Wine",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "oiv.int"
+  },
+  {
+   "ad": "IRRI",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "irri.org"
+  },
+  {
+   "ad": "ICRISAT",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "icrisat.org"
+  },
+  {
+   "ad": "IITA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "iita.org"
+  },
+  {
+   "ad": "AfricaRice",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "africarice.org"
+  },
+  {
+   "ad": "Alliance of Bioversity International and CIAT",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "alliancebioversityciat.org"
+  },
+  {
+   "ad": "World Vegetable Center",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "worldveg.org"
+  },
+  {
+   "ad": "CABI",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "cabi.org"
+  },
+  {
+   "ad": "CABI Digital Library",
+   "kategori": "arastirma_enstitusu",
+   "tur": "platform",
+   "adres": "cabidigitallibrary.org"
+  },
+  {
+   "ad": "icipe",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "icipe.org"
+  },
+  {
+   "ad": "CIRAD",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "cirad.fr"
+  },
+  {
+   "ad": "CATIE",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "catie.ac.cr"
+  },
+  {
+   "ad": "IICA",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "iica.int"
+  },
+  {
+   "ad": "SEARCA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "searca.org"
+  },
+  {
+   "ad": "ICIMOD",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "icimod.org"
+  },
+  {
+   "ad": "IIASA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "iiasa.ac.at"
+  },
+  {
+   "ad": "Joint Research Centre",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "joint-research-centre.ec.europa.eu"
+  },
+  {
+   "ad": "Cornell University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "cornell.edu"
+  },
+  {
+   "ad": "University of California, Davis",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ucdavis.edu"
+  },
+  {
+   "ad": "Purdue University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "purdue.edu"
+  },
+  {
+   "ad": "Texas A&M University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "tamu.edu"
+  },
+  {
+   "ad": "Kansas State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "k-state.edu"
+  },
+  {
+   "ad": "Michigan State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "msu.edu"
+  },
+  {
+   "ad": "Ohio State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "osu.edu"
+  },
+  {
+   "ad": "University of Minnesota",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "umn.edu"
+  },
+  {
+   "ad": "North Dakota State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ndsu.edu"
+  },
+  {
+   "ad": "South Dakota State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "sdstate.edu"
+  },
+  {
+   "ad": "Oklahoma State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "okstate.edu"
+  },
+  {
+   "ad": "Colorado State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "colostate.edu"
+  },
+  {
+   "ad": "Pennsylvania State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "psu.edu"
+  },
+  {
+   "ad": "University of Georgia",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uga.edu"
+  },
+  {
+   "ad": "University of Arkansas",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uark.edu"
+  },
+  {
+   "ad": "Mississippi State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "msstate.edu"
+  },
+  {
+   "ad": "Auburn University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "auburn.edu"
+  },
+  {
+   "ad": "Clemson University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "clemson.edu"
+  },
+  {
+   "ad": "Louisiana State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "lsu.edu"
+  },
+  {
+   "ad": "Washington State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "wsu.edu"
+  },
+  {
+   "ad": "Oregon State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "oregonstate.edu"
+  },
+  {
+   "ad": "University of Idaho",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uidaho.edu"
+  },
+  {
+   "ad": "Utah State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "usu.edu"
+  },
+  {
+   "ad": "University of Missouri",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "missouri.edu"
+  },
+  {
+   "ad": "University of Kentucky",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uky.edu"
+  },
+  {
+   "ad": "USDA National Agricultural Library",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "nal.usda.gov"
+  },
+  {
+   "ad": "USDA Ag Data Commons",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "veri_seti",
+   "adres": "agdatacommons.nal.usda.gov"
+  },
+  {
+   "ad": "USDA NIFA",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "nifa.usda.gov"
+  },
+  {
+   "ad": "SARE",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "sare.org"
+  },
+  {
+   "ad": "Cooperative Extension",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "platform",
+   "adres": "extension.org"
+  },
+  {
+   "ad": "Agricultural Marketing Resource Center",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "agmrc.org"
+  },
+  {
+   "ad": "USDA Risk Management Agency",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "rma.usda.gov"
+  },
+  {
+   "ad": "USDA NRCS",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "nrcs.usda.gov"
+  },
+  {
+   "ad": "University of Hohenheim",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uni-hohenheim.de"
+  },
+  {
+   "ad": "University of Bonn",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uni-bonn.de"
+  },
+  {
+   "ad": "University of Göttingen",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uni-goettingen.de"
+  },
+  {
+   "ad": "Technical University of Munich",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "tum.de"
+  },
+  {
+   "ad": "Swedish University of Agricultural Sciences",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "slu.se"
+  },
+  {
+   "ad": "University of Copenhagen",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ku.dk"
+  },
+  {
+   "ad": "Aarhus University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "au.dk"
+  },
+  {
+   "ad": "University of Helsinki",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "helsinki.fi"
+  },
+  {
+   "ad": "University of Reading",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "reading.ac.uk"
+  },
+  {
+   "ad": "Harper Adams University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "harper-adams.ac.uk"
+  },
+  {
+   "ad": "University of Nottingham",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "nottingham.ac.uk"
+  },
+  {
+   "ad": "University of Edinburgh",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ed.ac.uk"
+  },
+  {
+   "ad": "University of Bologna",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "unibo.it"
+  },
+  {
+   "ad": "University of Padua",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "unipd.it"
+  },
+  {
+   "ad": "University of Milan",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "unimi.it"
+  },
+  {
+   "ad": "University of Turin",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "unito.it"
+  },
+  {
+   "ad": "University of Córdoba",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uco.es"
+  },
+  {
+   "ad": "Universitat Politècnica de València",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "upv.es"
+  },
+  {
+   "ad": "University of Lleida",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "udl.cat"
+  },
+  {
+   "ad": "AgroParisTech",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "agroparistech.fr"
+  },
+  {
+   "ad": "Czech University of Life Sciences Prague",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "czu.cz"
+  },
+  {
+   "ad": "Warsaw University of Life Sciences",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "sggw.edu.pl"
+  },
+  {
+   "ad": "Hungarian University of Agriculture and Life Sciences",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uni-mate.hu"
+  },
+  {
+   "ad": "BOKU University Vienna",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "boku.ac.at"
+  },
+  {
+   "ad": "ETH Zürich",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ethz.ch"
+  },
+  {
+   "ad": "Agroscope",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "agroscope.admin.ch"
+  },
+  {
+   "ad": "FiBL",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "fibl.org"
+  },
+  {
+   "ad": "Julius Kühn Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "julius-kuehn.de"
+  },
+  {
+   "ad": "Thünen Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "thuenen.de"
+  },
+  {
+   "ad": "SEGES Innovation",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "segesinnovation.dk"
+  },
+  {
+   "ad": "SRUC",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "sruc.ac.uk"
+  },
+  {
+   "ad": "James Hutton Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "hutton.ac.uk"
+  },
+  {
+   "ad": "AgriFood Lithuania",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "agrifood.lt"
+  },
+  {
+   "ad": "CREA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "crea.gov.it"
+  },
+  {
+   "ad": "INIA-CSIC",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "inia.es"
+  },
+  {
+   "ad": "IRTA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "irta.cat"
+  },
+  {
+   "ad": "ACTA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "acta.asso.fr"
+  },
+  {
+   "ad": "ARVALIS",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "arvalis.fr"
+  },
+  {
+   "ad": "Terres Inovia",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "terresinovia.fr"
+  },
+  {
+   "ad": "Chinese Academy of Agricultural Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "caas.cn"
+  },
+  {
+   "ad": "Chinese Academy of Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "cas.cn"
+  },
+  {
+   "ad": "China Agricultural University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "cau.edu.cn"
+  },
+  {
+   "ad": "Nanjing Agricultural University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "njau.edu.cn"
+  },
+  {
+   "ad": "Zhejiang University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "zju.edu.cn"
+  },
+  {
+   "ad": "Huazhong Agricultural University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "hzau.edu.cn"
+  },
+  {
+   "ad": "NARO",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "naro.go.jp"
+  },
+  {
+   "ad": "University of Tokyo",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "u-tokyo.ac.jp"
+  },
+  {
+   "ad": "Kyoto University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "kyoto-u.ac.jp"
+  },
+  {
+   "ad": "Hokkaido University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "hokudai.ac.jp"
+  },
+  {
+   "ad": "Rural Development Administration Korea",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "rda.go.kr"
+  },
+  {
+   "ad": "Seoul National University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "snu.ac.kr"
+  },
+  {
+   "ad": "Indian Agricultural Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "iari.res.in"
+  },
+  {
+   "ad": "National Dairy Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "ndri.res.in"
+  },
+  {
+   "ad": "Punjab Agricultural University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "pau.edu"
+  },
+  {
+   "ad": "Tamil Nadu Agricultural University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "tnau.ac.in"
+  },
+  {
+   "ad": "Bangladesh Agricultural Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "bari.gov.bd"
+  },
+  {
+   "ad": "Bangladesh Rice Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "brri.gov.bd"
+  },
+  {
+   "ad": "Pakistan Agricultural Research Council",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "parc.gov.pk"
+  },
+  {
+   "ad": "University of Agriculture Faisalabad",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uaf.edu.pk"
+  },
+  {
+   "ad": "Kasetsart University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ku.ac.th"
+  },
+  {
+   "ad": "Universiti Putra Malaysia",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "upm.edu.my"
+  },
+  {
+   "ad": "MARDI",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "mardi.gov.my"
+  },
+  {
+   "ad": "Philippine Rice Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "philrice.gov.ph"
+  },
+  {
+   "ad": "Vietnam Academy of Agricultural Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "vaas.vn"
+  },
+  {
+   "ad": "BRIN",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "brin.go.id"
+  },
+  {
+   "ad": "GRDC",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "grdc.com.au"
+  },
+  {
+   "ad": "AgriFutures Australia",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "agrifutures.com.au"
+  },
+  {
+   "ad": "Cotton Research and Development Corporation",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "crdc.com.au"
+  },
+  {
+   "ad": "Hort Innovation",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "horticulture.com.au"
+  },
+  {
+   "ad": "Agriculture Victoria",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "agriculture.vic.gov.au"
+  },
+  {
+   "ad": "Queensland Department of Primary Industries",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "dpi.qld.gov.au"
+  },
+  {
+   "ad": "NSW Department of Primary Industries and Regional Development",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "dpi.nsw.gov.au"
+  },
+  {
+   "ad": "University of Queensland",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uq.edu.au"
+  },
+  {
+   "ad": "University of Adelaide",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "adelaide.edu.au"
+  },
+  {
+   "ad": "University of Melbourne",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "unimelb.edu.au"
+  },
+  {
+   "ad": "University of Western Australia",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uwa.edu.au"
+  },
+  {
+   "ad": "University of Sydney",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "sydney.edu.au"
+  },
+  {
+   "ad": "Lincoln University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "lincoln.ac.nz"
+  },
+  {
+   "ad": "Massey University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "massey.ac.nz"
+  },
+  {
+   "ad": "New Zealand Ministry for Primary Industries",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "mpi.govt.nz"
+  },
+  {
+   "ad": "Stats NZ",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "veri_seti",
+   "adres": "stats.govt.nz"
+  },
+  {
+   "ad": "KALRO",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "kalro.org"
+  },
+  {
+   "ad": "Agricultural Research Council South Africa",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "arc.agric.za"
+  },
+  {
+   "ad": "Ethiopian Institute of Agricultural Research",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "eiar.gov.et"
+  },
+  {
+   "ad": "Ghana CSIR",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "csir.org.gh"
+  },
+  {
+   "ad": "Senegal ISRA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "isra.sn"
+  },
+  {
+   "ad": "INRA Maroc",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "inra.org.ma"
+  },
+  {
+   "ad": "Egypt Agricultural Research Center",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "arc.sci.eg"
+  },
+  {
+   "ad": "Tunisia IRESA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "iresa.agrinet.tn"
+  },
+  {
+   "ad": "AU-IBAR",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "au-ibar.org"
+  },
+  {
+   "ad": "RCMRD",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "rcmrd.org"
+  },
+  {
+   "ad": "CILSS",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "cilss.int"
+  },
+  {
+   "ad": "AGRHYMET",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "agrhymet.cilss.int"
+  },
+  {
+   "ad": "ICPAC",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "icpac.net"
+  },
+  {
+   "ad": "National Agricultural Research Center Jordan",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "narc.gov.jo"
+  },
+  {
+   "ad": "AREEO Iran",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "areo.ir"
+  },
+  {
+   "ad": "Sultan Qaboos University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "squ.edu.om"
+  },
+  {
+   "ad": "King Abdullah University of Science and Technology",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "kaust.edu.sa"
+  },
+  {
+   "ad": "King Saud University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ksu.edu.sa"
+  },
+  {
+   "ad": "United Arab Emirates University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uaeu.ac.ae"
+  },
+  {
+   "ad": "University of Pretoria",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "up.ac.za"
+  },
+  {
+   "ad": "Stellenbosch University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "sun.ac.za"
+  },
+  {
+   "ad": "University of Nairobi",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uonbi.ac.ke"
+  },
+  {
+   "ad": "University of São Paulo ESALQ",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "esalq.usp.br"
+  },
+  {
+   "ad": "Federal University of Viçosa",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ufv.br"
+  },
+  {
+   "ad": "University of Campinas",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "unicamp.br"
+  },
+  {
+   "ad": "Federal University of Lavras",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ufla.br"
+  },
+  {
+   "ad": "Universidad de Buenos Aires",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uba.ar"
+  },
+  {
+   "ad": "Universidad Nacional de Córdoba",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "unc.edu.ar"
+  },
+  {
+   "ad": "Universidad de Chile",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "uchile.cl"
+  },
+  {
+   "ad": "Universidad Nacional Agraria La Molina",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "lamolina.edu.pe"
+  },
+  {
+   "ad": "Universidad Nacional de Colombia",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "unal.edu.co"
+  },
+  {
+   "ad": "Universidad Autónoma Chapingo",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "chapingo.mx"
+  },
+  {
+   "ad": "INIFAP",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "gob.mx/inifap"
+  },
+  {
+   "ad": "AGROSAVIA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "agrosavia.co"
+  },
+  {
+   "ad": "INIAP Ecuador",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "iniap.gob.ec"
+  },
+  {
+   "ad": "INIA Peru",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "gob.pe/inia"
+  },
+  {
+   "ad": "IPTA Paraguay",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "INIA Venezuela",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "SENASA Argentina",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "argentina.gob.ar/senasa"
+  },
+  {
+   "ad": "SENASA Peru",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "SAG Chile",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "sag.gob.cl"
+  },
+  {
+   "ad": "PubMed",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "pubmed.ncbi.nlm.nih.gov"
+  },
+  {
+   "ad": "Europe PMC",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "europepmc.org"
+  },
+  {
+   "ad": "DOAJ",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "doaj.org"
+  },
+  {
+   "ad": "CORE",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "core.ac.uk"
+  },
+  {
+   "ad": "BASE",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "base-search.net"
+  },
+  {
+   "ad": "Semantic Scholar",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "semanticscholar.org"
+  },
+  {
+   "ad": "OpenAIRE",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "explore.openaire.eu"
+  },
+  {
+   "ad": "Zenodo",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "zenodo.org"
+  },
+  {
+   "ad": "Figshare",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "figshare.com"
+  },
+  {
+   "ad": "Dryad",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "datadryad.org"
+  },
+  {
+   "ad": "DataCite",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "datacite.org"
+  },
+  {
+   "ad": "Unpaywall",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "unpaywall.org"
+  },
+  {
+   "ad": "Harvard Dataverse",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "dataverse.harvard.edu"
+  },
+  {
+   "ad": "OSF",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "osf.io"
+  },
+  {
+   "ad": "bioRxiv",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "biorxiv.org"
+  },
+  {
+   "ad": "arXiv",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "arxiv.org"
+  },
+  {
+   "ad": "Research Square",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "researchsquare.com"
+  },
+  {
+   "ad": "RePEc",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "repec.org"
+  },
+  {
+   "ad": "AgEcon Search",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": "ageconsearch.umn.edu"
+  },
+  {
+   "ad": "NAL AGRICOLA",
+   "kategori": "dergi",
+   "tur": "platform",
+   "adres": null
+  },
+  {
+   "ad": "NCBI BioProject",
+   "kategori": "dergi",
+   "tur": "veri_seti",
+   "adres": "ncbi.nlm.nih.gov/bioproject"
+  },
+  {
+   "ad": "NCBI Sequence Read Archive",
+   "kategori": "dergi",
+   "tur": "veri_seti",
+   "adres": "ncbi.nlm.nih.gov/sra"
+  },
+  {
+   "ad": "Field Crops Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "European Journal of Agronomy",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agronomy Journal",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Crop Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural Systems",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural and Forest Meteorology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural Water Management",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant and Soil",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Scientia Horticulturae",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Precision Agriculture",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Computers and Electronics in Agriculture",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Biosystems Engineering",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Physiology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "The Plant Journal",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Frontiers in Plant Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Disease",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Crop Protection",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Pest Management Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Dairy Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Animal",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Animal Feed Science and Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Livestock Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Animal Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Poultry Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "British Poultry Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Small Ruminant Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Veterinary Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Preventive Veterinary Medicine",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Animal Nutrition",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Animal Physiology and Animal Nutrition",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural Economics",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "American Journal of Agricultural Economics",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "European Review of Agricultural Economics",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Policy",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Global Food Security",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Security",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Rural Studies",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural Finance Review",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Resources, Conservation and Recycling",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Cleaner Production",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Sustainable Production and Consumption",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "agri benchmark",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "agribenchmark.org"
+  },
+  {
+   "ad": "IFCN Dairy Research Network",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "ifcndairy.org"
+  },
+  {
+   "ad": "EU FADN/FSDN",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/farm-structures-and-economics/fsdn_en"
+  },
+  {
+   "ad": "USDA Commodity Costs and Returns",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "ers.usda.gov/data-products/commodity-costs-and-returns"
+  },
+  {
+   "ad": "USDA ARMS",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "ers.usda.gov/data-products/arms-farm-financial-and-crop-production-practices"
+  },
+  {
+   "ad": "USDA Agricultural Baseline",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "FINBIN",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "finbin.umn.edu"
+  },
+  {
+   "ad": "Center for Farm Financial Management",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "cffm.umn.edu"
+  },
+  {
+   "ad": "UC Davis Cost Studies",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "coststudies.ucdavis.edu"
+  },
+  {
+   "ad": "Purdue Center for Commercial Agriculture",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Kansas State AgManager",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "agmanager.info"
+  },
+  {
+   "ad": "FAPRI Missouri",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "fapri.missouri.edu"
+  },
+  {
+   "ad": "OECD-FAO Agricultural Outlook",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agri-outlook.org"
+  },
+  {
+   "ad": "GTAP",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "gtap.agecon.purdue.edu"
+  },
+  {
+   "ad": "Farm Credit Canada",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "fcc-fac.ca"
+  },
+  {
+   "ad": "World Bank Commodity Markets",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "worldbank.org/en/research/commodity-markets"
+  },
+  {
+   "ad": "IMF Primary Commodity Prices",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "imf.org/en/research/commodity-prices"
+  },
+  {
+   "ad": "USDA PSD",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "apps.fas.usda.gov/psdonline"
+  },
+  {
+   "ad": "USDA GATS",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "apps.fas.usda.gov/gats"
+  },
+  {
+   "ad": "Eurostat COMEXT",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "ITC Trade Map",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "trademap.org"
+  },
+  {
+   "ad": "WTO Stats",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "stats.wto.org"
+  },
+  {
+   "ad": "CME Group",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "cmegroup.com"
+  },
+  {
+   "ad": "Euronext",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "euronext.com"
+  },
+  {
+   "ad": "B3 Brasil",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "b3.com.br"
+  },
+  {
+   "ad": "Dalian Commodity Exchange",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Zhengzhou Commodity Exchange",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "NCDEX",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "ncdex.com"
+  },
+  {
+   "ad": "JSE Commodity Derivatives",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "jse.co.za"
+  },
+  {
+   "ad": "Global Dairy Trade",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "globaldairytrade.info"
+  },
+  {
+   "ad": "EU Milk Market Observatory",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/milk_en"
+  },
+  {
+   "ad": "EU Meat Market Observatory",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/meat_en"
+  },
+  {
+   "ad": "EU Crops Market Observatory",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/crops_en"
+  },
+  {
+   "ad": "EU Sugar Market Observatory",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/sugar_en"
+  },
+  {
+   "ad": "EU Fertiliser Market Observatory",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agriculture.ec.europa.eu/data-and-analysis/markets/overviews/market-observatories/fertilisers_en"
+  },
+  {
+   "ad": "FEWS NET",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "fews.net"
+  },
+  {
+   "ad": "WFP VAM",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "dataviz.vam.wfp.org"
+  },
+  {
+   "ad": "FAO GIEWS",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "fao.org/giews"
+  },
+  {
+   "ad": "FAO FPMA",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "fao.org/giews/food-prices"
+  },
+  {
+   "ad": "IFDC",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "ifdc.org"
+  },
+  {
+   "ad": "Fertilizers Europe",
+   "kategori": "iklim_toprak_su",
+   "tur": "savunuculuk",
+   "adres": "fertilizerseurope.com"
+  },
+  {
+   "ad": "The Fertilizer Institute",
+   "kategori": "iklim_toprak_su",
+   "tur": "savunuculuk",
+   "adres": "tfi.org"
+  },
+  {
+   "ad": "IFA veri platformları",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "ifastat.org"
+  },
+  {
+   "ad": "USGS Mineral Commodity Summaries",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "British Geological Survey",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "bgs.ac.uk"
+  },
+  {
+   "ad": "IPNI arşivi",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Yara agronomi yayınları",
+   "kategori": "iklim_toprak_su",
+   "tur": "firma",
+   "adres": "yara.com"
+  },
+  {
+   "ad": "ICL Growing Solutions",
+   "kategori": "iklim_toprak_su",
+   "tur": "firma",
+   "adres": "icl-growingsolutions.com"
+  },
+  {
+   "ad": "Nutrien agronomi",
+   "kategori": "iklim_toprak_su",
+   "tur": "firma",
+   "adres": "nutrien.com"
+  },
+  {
+   "ad": "Mosaic agronomi",
+   "kategori": "iklim_toprak_su",
+   "tur": "firma",
+   "adres": "cropnutrition.com"
+  },
+  {
+   "ad": "ISRIC",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "isric.org"
+  },
+  {
+   "ad": "SoilGrids",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "soilgrids.org"
+  },
+  {
+   "ad": "WoSIS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "isric.org/explore/wosis"
+  },
+  {
+   "ad": "Global Soil Partnership",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "fao.org/global-soil-partnership"
+  },
+  {
+   "ad": "HWSD",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "gaez.fao.org"
+  },
+  {
+   "ad": "ESDAC",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "esdac.jrc.ec.europa.eu"
+  },
+  {
+   "ad": "LUCAS Soil",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "esdac.jrc.ec.europa.eu/projects/lucas"
+  },
+  {
+   "ad": "GlobalSoilMap",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "OpenLandMap",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "openlandmap.org"
+  },
+  {
+   "ad": "USDA Web Soil Survey",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "websoilsurvey.nrcs.usda.gov"
+  },
+  {
+   "ad": "National Cooperative Soil Survey",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "nrcs.usda.gov/resources/guides-and-instructions/national-cooperative-soil-survey-ncss"
+  },
+  {
+   "ad": "ASRIS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "WMO",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "wmo.int"
+  },
+  {
+   "ad": "ECMWF",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "ecmwf.int"
+  },
+  {
+   "ad": "Copernicus Climate Data Store",
+   "kategori": "iklim_toprak_su",
+   "tur": "kanal",
+   "adres": "cds.climate.copernicus.eu"
+  },
+  {
+   "ad": "ERA5",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"
+  },
+  {
+   "ad": "ERA5-Land",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "cds.climate.copernicus.eu/datasets/reanalysis-era5-land"
+  },
+  {
+   "ad": "AgERA5",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators"
+  },
+  {
+   "ad": "NASA POWER",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "power.larc.nasa.gov"
+  },
+  {
+   "ad": "NASA Earthdata",
+   "kategori": "iklim_toprak_su",
+   "tur": "kanal",
+   "adres": "earthdata.nasa.gov"
+  },
+  {
+   "ad": "NASA Giovanni",
+   "kategori": "iklim_toprak_su",
+   "tur": "kanal",
+   "adres": "giovanni.gsfc.nasa.gov"
+  },
+  {
+   "ad": "NOAA NCEI",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "ncei.noaa.gov"
+  },
+  {
+   "ad": "GHCN-Daily",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+  },
+  {
+   "ad": "CHIRPS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "chc.ucsb.edu"
+  },
+  {
+   "ad": "CHIRTS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "GPM IMERG",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "gpm.nasa.gov"
+  },
+  {
+   "ad": "GPCC",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "Berkeley Earth",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "berkeleyearth.org"
+  },
+  {
+   "ad": "CRU TS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "TerraClimate",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "climatologylab.org"
+  },
+  {
+   "ad": "WorldClim",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "worldclim.org"
+  },
+  {
+   "ad": "CHELSA",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "chelsa-climate.org"
+  },
+  {
+   "ad": "CMIP6",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "wcrp-cmip.org"
+  },
+  {
+   "ad": "CORDEX",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "cordex.org"
+  },
+  {
+   "ad": "ECA&D",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "E-OBS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "surfobs.climate.copernicus.eu"
+  },
+  {
+   "ad": "JMA",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Australian Bureau of Meteorology",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "DWD Climate Data Center",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "UK Met Office",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "metoffice.gov.uk"
+  },
+  {
+   "ad": "FAO AQUASTAT",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "fao.org/aquastat"
+  },
+  {
+   "ad": "FAO WaPOR",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "fao.org/in-action/remote-sensing-for-water-productivity"
+  },
+  {
+   "ad": "FAO CROPWAT",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "FAO AquaCrop",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "fao.org/aquacrop"
+  },
+  {
+   "ad": "WRI Aqueduct",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "wri.org/aqueduct"
+  },
+  {
+   "ad": "Global Water Partnership",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "gwp.org"
+  },
+  {
+   "ad": "ICID",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "icid.org"
+  },
+  {
+   "ad": "UNESCO WWAP",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Global Runoff Data Centre",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "HydroSHEDS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "hydrosheds.org"
+  },
+  {
+   "ad": "HydroBASINS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "GRACE ve GRACE-FO",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "gracefo.jpl.nasa.gov"
+  },
+  {
+   "ad": "IGRAC",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "un-igrac.org"
+  },
+  {
+   "ad": "Copernicus Data Space Ecosystem",
+   "kategori": "iklim_toprak_su",
+   "tur": "kanal",
+   "adres": "dataspace.copernicus.eu"
+  },
+  {
+   "ad": "Sentinel-1",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "Sentinel-2",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "Sentinel-3",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "Landsat",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "USGS EarthExplorer",
+   "kategori": "iklim_toprak_su",
+   "tur": "kanal",
+   "adres": null
+  },
+  {
+   "ad": "MODIS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "VIIRS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "ncc.nesdis.noaa.gov/VIIRS"
+  },
+  {
+   "ad": "SMAP",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "smap.jpl.nasa.gov"
+  },
+  {
+   "ad": "ESA WorldCover",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "esa-worldcover.org"
+  },
+  {
+   "ad": "Dynamic World",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "dynamicworld.app"
+  },
+  {
+   "ad": "GEOGLAM",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "GEOGLAM Crop Monitor",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "cropmonitor.org"
+  },
+  {
+   "ad": "JRC MARS",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "joint-research-centre.ec.europa.eu/monitoring-agricultural-resources-mars_en"
+  },
+  {
+   "ad": "Digital Earth Africa",
+   "kategori": "iklim_toprak_su",
+   "tur": "kanal",
+   "adres": "digitalearthafrica.org"
+  },
+  {
+   "ad": "Microsoft Planetary Computer",
+   "kategori": "iklim_toprak_su",
+   "tur": "kanal",
+   "adres": "planetarycomputer.microsoft.com"
+  },
+  {
+   "ad": "Source Cooperative",
+   "kategori": "iklim_toprak_su",
+   "tur": "kanal",
+   "adres": "source.coop"
+  },
+  {
+   "ad": "Genesys PGR",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "genesys-pgr.org"
+  },
+  {
+   "ad": "GRIN-Global",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "grin-global.org"
+  },
+  {
+   "ad": "USDA National Plant Germplasm System",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "npgsweb.ars-grin.gov"
+  },
+  {
+   "ad": "Crop Trust",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "croptrust.org"
+  },
+  {
+   "ad": "EURISCO",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "FAO WIEWS",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "fao.org/wiews"
+  },
+  {
+   "ad": "UPOV",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "upov.int"
+  },
+  {
+   "ad": "Community Plant Variety Office",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "cpvo.europa.eu"
+  },
+  {
+   "ad": "OECD Seed Schemes",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": "oecd.org/en/topics/seeds.html"
+  },
+  {
+   "ad": "International Seed Federation",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "worldseed.org"
+  },
+  {
+   "ad": "Ensembl Plants",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "Gramene",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "gramene.org"
+  },
+  {
+   "ad": "MaizeGDB",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "maizegdb.org"
+  },
+  {
+   "ad": "GrainGenes",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "SoyBase",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "soybase.org"
+  },
+  {
+   "ad": "Rice SNP-Seek",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "snp-seek.irri.org"
+  },
+  {
+   "ad": "TAIR",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "arabidopsis.org"
+  },
+  {
+   "ad": "Sol Genomics Network",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "solgenomics.net"
+  },
+  {
+   "ad": "EPPO Global Database",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": "gd.eppo.int"
+  },
+  {
+   "ad": "IPPC",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ippc.int"
+  },
+  {
+   "ad": "CABI PlantwisePlus Knowledge Bank",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "plantwiseplusknowledgebank.org"
+  },
+  {
+   "ad": "FAO Desert Locust Information Service",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "USDA APHIS",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "aphis.usda.gov"
+  },
+  {
+   "ad": "EFSA Plant Health",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "efsa.europa.eu/en/topics/topic/plant-health"
+  },
+  {
+   "ad": "GBIF",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "gbif.org"
+  },
+  {
+   "ad": "iNaturalist",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "inaturalist.org"
+  },
+  {
+   "ad": "PlantVillage",
+   "kategori": "arastirma_enstitusu",
+   "tur": "platform",
+   "adres": "plantvillage.psu.edu"
+  },
+  {
+   "ad": "PlantDoc",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "UC IPM",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": "ipm.ucanr.edu"
+  },
+  {
+   "ad": "IRAC",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "irac-online.org"
+  },
+  {
+   "ad": "FRAC",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "frac.info"
+  },
+  {
+   "ad": "HRAC",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "hracglobal.com"
+  },
+  {
+   "ad": "WOAH",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "woah.org"
+  },
+  {
+   "ad": "WAHIS",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "wahis.woah.org"
+  },
+  {
+   "ad": "FAO EMPRES-i+",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "empres-i.apps.fao.org"
+  },
+  {
+   "ad": "FAO DAD-IS",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "fao.org/dad-is"
+  },
+  {
+   "ad": "ICAR",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "icar.org"
+  },
+  {
+   "ad": "Interbull",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "interbull.org"
+  },
+  {
+   "ad": "International Dairy Federation",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "fil-idf.org"
+  },
+  {
+   "ad": "ADSA",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "adsa.org"
+  },
+  {
+   "ad": "ASAS",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "asas.org"
+  },
+  {
+   "ad": "EAAP",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "eaap.org"
+  },
+  {
+   "ad": "International Egg Commission",
+   "kategori": "hayvancilik_yem",
+   "tur": "savunuculuk",
+   "adres": null
+  },
+  {
+   "ad": "International Poultry Council",
+   "kategori": "hayvancilik_yem",
+   "tur": "savunuculuk",
+   "adres": null
+  },
+  {
+   "ad": "International Meat Secretariat",
+   "kategori": "hayvancilik_yem",
+   "tur": "savunuculuk",
+   "adres": "meat-ims.org"
+  },
+  {
+   "ad": "NAHMS",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "NAHLN",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "EFSA Animal Health and Welfare",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "efsa.europa.eu/en/topics/topic/animal-health"
+  },
+  {
+   "ad": "Dairy Cattle Reproduction Council",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "dcrcouncil.org"
+  },
+  {
+   "ad": "National Mastitis Council",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "nmconline.org"
+  },
+  {
+   "ad": "Feedtables (INRAE-CIRAD-AFZ)",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "feedtables.com"
+  },
+  {
+   "ad": "NASEM hayvan besleme",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "nationalacademies.org"
+  },
+  {
+   "ad": "FEDNA",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "fundacionfedna.org"
+  },
+  {
+   "ad": "CVB Feed Tables",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "NorFor",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "norfor.info"
+  },
+  {
+   "ad": "CNCPS",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "IFIF",
+   "kategori": "hayvancilik_yem",
+   "tur": "savunuculuk",
+   "adres": "ifif.org"
+  },
+  {
+   "ad": "FEFAC",
+   "kategori": "hayvancilik_yem",
+   "tur": "savunuculuk",
+   "adres": "fefac.eu"
+  },
+  {
+   "ad": "AFIA",
+   "kategori": "hayvancilik_yem",
+   "tur": "savunuculuk",
+   "adres": "afia.org"
+  },
+  {
+   "ad": "Feed Strategy",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "feedstrategy.com"
+  },
+  {
+   "ad": "FeedNavigator",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "feednavigator.com"
+  },
+  {
+   "ad": "Feed & Additive Magazine",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "feedandadditive.com"
+  },
+  {
+   "ad": "USDA FoodData Central",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "fdc.nal.usda.gov"
+  },
+  {
+   "ad": "MycoKey",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "mycokey.eu"
+  },
+  {
+   "ad": "FAO FishStat",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "fao.org/fishery/en/fishstat"
+  },
+  {
+   "ad": "FAO Fisheries and Aquaculture",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "fao.org/fishery"
+  },
+  {
+   "ad": "EUMOFA",
+   "kategori": "hayvancilik_yem",
+   "tur": "veri_seti",
+   "adres": "eumofa.eu"
+  },
+  {
+   "ad": "Global Seafood Alliance",
+   "kategori": "hayvancilik_yem",
+   "tur": "savunuculuk",
+   "adres": "globalseafood.org"
+  },
+  {
+   "ad": "Aquaculture Stewardship Council",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "asc-aqua.org"
+  },
+  {
+   "ad": "World Aquaculture Society",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "was.org"
+  },
+  {
+   "ad": "NOAA Fisheries",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "fisheries.noaa.gov"
+  },
+  {
+   "ad": "Apimondia",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "apimondia.org"
+  },
+  {
+   "ad": "COLOSS",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "coloss.org"
+  },
+  {
+   "ad": "Bee Informed Partnership",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "beeinformed.org"
+  },
+  {
+   "ad": "IPIFF",
+   "kategori": "hayvancilik_yem",
+   "tur": "savunuculuk",
+   "adres": "ipiff.org"
+  },
+  {
+   "ad": "International Society for Mushroom Science",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "isms.biz"
+  },
+  {
+   "ad": "IEEE RAS",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "ieee-ras.org"
+  },
+  {
+   "ad": "IEEE Xplore",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "ieeexplore.ieee.org"
+  },
+  {
+   "ad": "ASABE",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "asabe.org"
+  },
+  {
+   "ad": "EurAgEng",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "eurageng.eu"
+  },
+  {
+   "ad": "CEMA",
+   "kategori": "tarim_teknolojisi",
+   "tur": "savunuculuk",
+   "adres": "cema-agri.org"
+  },
+  {
+   "ad": "AEF",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "aef-online.org"
+  },
+  {
+   "ad": "ISO tarım makineleri standartları",
+   "kategori": "tarim_teknolojisi",
+   "tur": "veri_seti",
+   "adres": "iso.org/committee/46448.html"
+  },
+  {
+   "ad": "OGC",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "ogc.org"
+  },
+  {
+   "ad": "AgGateway",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "aggateway.org"
+  },
+  {
+   "ad": "AgStack",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "agstack.org"
+  },
+  {
+   "ad": "farmOS",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "farmos.org"
+  },
+  {
+   "ad": "OpenTEAM",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "openteam.community"
+  },
+  {
+   "ad": "OpenAg Data Alliance",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "openag.io"
+  },
+  {
+   "ad": "ROS",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "ros.org"
+  },
+  {
+   "ad": "ROS Agriculture",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "rosagriculture.org"
+  },
+  {
+   "ad": "AgOpenGPS",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "FIRA",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "World Agri-Tech Innovation Summit",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "worldagritechusa.com"
+  },
+  {
+   "ad": "Agritechnica",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "agritechnica.com"
+  },
+  {
+   "ad": "SIMA",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "WIPO PATENTSCOPE",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": "patentscope.wipo.int"
+  },
+  {
+   "ad": "Espacenet",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": "worldwide.espacenet.com"
+  },
+  {
+   "ad": "EPO Open Patent Services",
+   "kategori": "patent_arge",
+   "tur": "kanal",
+   "adres": "epo.org/en/searching-for-patents/data/web-services/ops"
+  },
+  {
+   "ad": "USPTO Open Data Portal",
+   "kategori": "patent_arge",
+   "tur": "kanal",
+   "adres": "data.uspto.gov"
+  },
+  {
+   "ad": "Google Patents",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": "patents.google.com"
+  },
+  {
+   "ad": "The Lens",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": "lens.org"
+  },
+  {
+   "ad": "CORDIS",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": "cordis.europa.eu"
+  },
+  {
+   "ad": "Horizon Europe proje sonuçları",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "EIP-AGRI",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "EU CAP Network",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "eu-cap-network.ec.europa.eu"
+  },
+  {
+   "ad": "USDA NIFA proje arşivleri",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": "portal.nifa.usda.gov"
+  },
+  {
+   "ad": "NSF Award Search",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": "nsf.gov/awardsearch"
+  },
+  {
+   "ad": "UKRI Gateway to Research",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": "gtr.ukri.org"
+  },
+  {
+   "ad": "CGIAR proje veri tabanları",
+   "kategori": "patent_arge",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "Eureka Network",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "eurekanetwork.org"
+  },
+  {
+   "ad": "Enterprise Europe Network",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "een.ec.europa.eu"
+  },
+  {
+   "ad": "Codex Alimentarius",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "EFSA",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "efsa.europa.eu"
+  },
+  {
+   "ad": "FDA Food",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "fda.gov/food"
+  },
+  {
+   "ad": "USDA FSIS",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "fsis.usda.gov"
+  },
+  {
+   "ad": "Global Food Safety Initiative",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "mygfsi.com"
+  },
+  {
+   "ad": "FAO INFOODS",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": "fao.org/infoods"
+  },
+  {
+   "ad": "EuroFIR",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "eurofir.org"
+  },
+  {
+   "ad": "Open Food Facts",
+   "kategori": "arastirma_enstitusu",
+   "tur": "veri_seti",
+   "adres": "openfoodfacts.org"
+  },
+  {
+   "ad": "Institute of Food Technologists",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "ift.org"
+  },
+  {
+   "ad": "FoodDrinkEurope",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "fooddrinkeurope.eu"
+  },
+  {
+   "ad": "RASFF",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": "webgate.ec.europa.eu/rasff-window"
+  },
+  {
+   "ad": "FAO Food Loss and Waste Database",
+   "kategori": "uluslararasi_kurum",
+   "tur": "veri_seti",
+   "adres": "fao.org/platform-food-loss-waste"
+  },
+  {
+   "ad": "IEA",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "iea.org"
+  },
+  {
+   "ad": "IRENA",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "irena.org"
+  },
+  {
+   "ad": "US EIA",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "eia.gov"
+  },
+  {
+   "ad": "NREL",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": "nrel.gov"
+  },
+  {
+   "ad": "Global Methane Initiative",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "globalmethane.org"
+  },
+  {
+   "ad": "Global Research Alliance on Agricultural Greenhouse Gases",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": "globalresearchalliance.org"
+  },
+  {
+   "ad": "IPCC Emission Factor Database",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "ipcc-nggip.iges.or.jp/EFDB"
+  },
+  {
+   "ad": "EDGAR",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": "edgar.jrc.ec.europa.eu"
+  },
+  {
+   "ad": "Global Carbon Project",
+   "kategori": "iklim_toprak_su",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "European Environment Agency",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "eea.europa.eu"
+  },
+  {
+   "ad": "International Biochar Initiative",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "biochar-international.org"
+  },
+  {
+   "ad": "European Biogas Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "europeanbiogas.eu"
+  },
+  {
+   "ad": "IEA Bioenergy",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ieabioenergy.com"
+  },
+  {
+   "ad": "UNCTADstat",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "unctadstat.unctad.org"
+  },
+  {
+   "ad": "World Bank Logistics Performance Index",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "lpi.worldbank.org"
+  },
+  {
+   "ad": "International Maritime Organization",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "imo.org"
+  },
+  {
+   "ad": "FAO tarımsal depolama yayınları",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "USDA Grain Transportation Report",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "IARW",
+   "kategori": "ekonomi_piyasa",
+   "tur": "savunuculuk",
+   "adres": null
+  },
+  {
+   "ad": "Global Cold Chain Alliance",
+   "kategori": "ekonomi_piyasa",
+   "tur": "savunuculuk",
+   "adres": "gcca.org"
+  },
+  {
+   "ad": "International Institute of Refrigeration",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "iifiir.org"
+  },
+  {
+   "ad": "IAOM",
+   "kategori": "ekonomi_piyasa",
+   "tur": "savunuculuk",
+   "adres": "iaom.org"
+  },
+  {
+   "ad": "GEAPS",
+   "kategori": "ekonomi_piyasa",
+   "tur": "savunuculuk",
+   "adres": "geaps.com"
+  },
+  {
+   "ad": "World Farmers' Organisation",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "wfo-oma.org"
+  },
+  {
+   "ad": "Copa-Cogeca",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "copa-cogeca.eu"
+  },
+  {
+   "ad": "American Farm Bureau Federation",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "fb.org"
+  },
+  {
+   "ad": "National Farmers Union UK",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "nfuonline.com"
+  },
+  {
+   "ad": "National Farmers' Federation Australia",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "nff.org.au"
+  },
+  {
+   "ad": "Canadian Federation of Agriculture",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "cfa-fca.ca"
+  },
+  {
+   "ad": "Irish Farmers' Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "ifa.ie"
+  },
+  {
+   "ad": "Deutscher Bauernverband",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "bauernverband.de"
+  },
+  {
+   "ad": "FNSEA",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "fnsea.fr"
+  },
+  {
+   "ad": "ASAJA",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "asaja.com"
+  },
+  {
+   "ad": "Coldiretti",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "coldiretti.it"
+  },
+  {
+   "ad": "Federated Farmers New Zealand",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "fedfarm.org.nz"
+  },
+  {
+   "ad": "National Corn Growers Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "ncga.com"
+  },
+  {
+   "ad": "American Soybean Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "soygrowers.com"
+  },
+  {
+   "ad": "US Wheat Associates",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "uswheat.org"
+  },
+  {
+   "ad": "US Grains Council",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "grains.org"
+  },
+  {
+   "ad": "National Cattlemen's Beef Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "ncba.org"
+  },
+  {
+   "ad": "Food Tank",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "foodtank.com"
+  },
+  {
+   "ad": "Civil Eats",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "civileats.com"
+  },
+  {
+   "ad": "FoodNavigator",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "foodnavigator.com"
+  },
+  {
+   "ad": "Food Dive",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "fooddive.com"
+  },
+  {
+   "ad": "The Dairy Site",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "thedairysite.com"
+  },
+  {
+   "ad": "The Poultry Site",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "thepoultrysite.com"
+  },
+  {
+   "ad": "The Pig Site",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "thepigsite.com"
+  },
+  {
+   "ad": "The Cattle Site",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "thecattlesite.com"
+  },
+  {
+   "ad": "Pig Progress",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "pigprogress.net"
+  },
+  {
+   "ad": "Poultry World",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "poultryworld.net"
+  },
+  {
+   "ad": "Dairy Reporter",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "dairyreporter.com"
+  },
+  {
+   "ad": "Dairy News",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "dairynews.today"
+  },
+  {
+   "ad": "Grain Central",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "graincentral.com"
+  },
+  {
+   "ad": "World Grain",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "world-grain.com"
+  },
+  {
+   "ad": "Milling and Grain",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "millingandgrain.com"
+  },
+  {
+   "ad": "Potato News Today",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "potatonewstoday.com"
+  },
+  {
+   "ad": "PotatoPro",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "potatopro.com"
+  },
+  {
+   "ad": "Fruit Growers News",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "fruitgrowersnews.com"
+  },
+  {
+   "ad": "Growing Produce",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "growingproduce.com"
+  },
+  {
+   "ad": "Vegetable Growers News",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "vegetablegrowersnews.com"
+  },
+  {
+   "ad": "Agri-TechE",
+   "kategori": "haber_sektorel",
+   "tur": "haber",
+   "adres": "agri-tech-e.co.uk"
+  },
+  {
+   "ad": "Food Chemistry",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plants",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Foods",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agronomy",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Animals",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agriculture",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "BMC Plant Biology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Research International",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Bioscience",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Agricultural and Food Chemistry",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "LWT",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Horticulturae",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Forests",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Ecology and Evolution",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Physiology and Biochemistry",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Industrial Crops and Products",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Chemistry X",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Hydrocolloids",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Insects",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Food Composition and Analysis",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Smart Agricultural Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Aquaculture",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Applied Food Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Agriculture and Food Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Science & Nutrition",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Frontiers in Sustainable Food Systems",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Food Measurement & Characterization",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "CATENA",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Applied Soil Ecology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "New Phytologist",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Veterinary Sciences",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Forest Ecology and Management",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Food Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of soil science and plant nutrition",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Postharvest Biology and Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of the Science of Food and Agriculture",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Cell & Environment",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Physiologia Plantarum",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Aquaculture Reports",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Diversity",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agriculture Ecosystems & Environment",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Biotechnology Journal",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Fungi",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Control",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Aquaculture International",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Fishes",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Tropical Animal Health and Production",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Soil and Tillage Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "South African Journal of Botany",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Pesticide Biochemistry and Physiology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Applied Fruit Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Fermentation",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Land Degradation and Development",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "International Journal of Food Science & Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Geoderma",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "EFSA Journal",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Stress",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Vegetos",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Physiological and Molecular Plant Pathology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Global Change Biology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "International Journal of Food Microbiology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Experimental Botany",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Innovative Food Science & Emerging Technologies",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "AgriEngineering",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Economic Entomology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Integrative Agriculture",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "ACS Food Science & Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Plant Growth Regulation",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food and Bioprocess Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Stored Products Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Genetic Resources and Crop Evolution",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Veterinary Medicine and Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Theriogenology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Horticulture Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Veterinary Microbiology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Biocatalysis and Agricultural Biotechnology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Plant Diseases and Protection",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Annals of Botany",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Theoretical and Applied Genetics",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agroforestry Systems",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Food Engineering",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Future Foods",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Food Science and Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Cell Reports",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Fisheries Research",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Soil Biology and Biochemistry",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Applied Animal Behaviour Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Plant Pathology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Health Progress",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Chemistry Advances",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "European Food Research and Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "The Plant Cell",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Current Research in Food Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Applied Phycology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Agrosystems Geosciences & Environment",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "International Dairy Journal",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Food Process Engineering",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Discover Agriculture",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Integrative Plant Biology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Planta",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Plant Nutrition",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Molecular Plant",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Plant Communications",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Plant Ecology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Food Microbiology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Cereal Science",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Journal of Phytopathology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "ACS Agricultural Science & Technology",
+   "kategori": "dergi",
+   "tur": "dergi",
+   "adres": null
+  },
+  {
+   "ad": "Consejo Superior de Investigaciones Científicas",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universitat Autònoma de Barcelona",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universitat de Barcelona",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidad Complutense de Madrid",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Research Council",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Naples Federico II",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Palermo",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Sapienza University of Rome",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Food and Agriculture Organization of the United Nations",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Centre National de la Recherche Scientifique",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Université de Montpellier",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Université Paris-Saclay",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Sorbonne Université",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural University of Athens",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Aristotle University of Thessaloniki",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Thessaly",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Hellenic Agricultural Organization - DIMITRA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Lisbon",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidade do Porto",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Coimbra",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Laboratório Associado TERRA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Hebrew University of Jerusalem",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Tel Aviv University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural Research Organization",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ben-Gurion University of the Negev",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Migal - Galilee Technology Center",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Cairo University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Research Centre",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Al-Azhar University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Alexandria University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Sidi Mohamed Ben Abdellah University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Université Mohammed VI Polytechnique",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Mohammed V University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Centre National pour la Recherche Scientifique et Technique (CNRST)",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Carthage",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Tunis El Manar University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Sfax",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Center of Biotechnogy of Borj Cédria",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Centre of Biotechnology of Sfax",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University Ferhat Abbas of Setif",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University Frères Mentouri Constantine 1",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Blida",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "CRSTRA",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "International Center for Agricultural Research in the Dry Areas",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Lebanese University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "American University of Beirut",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Beirut Arab University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Lebanese Agricultural Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Cyprus University of Technology",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Nicosia",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ministry of Agriculture, Natural Resources and Environment",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Zagreb",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Osijek",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Split",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Institute of Agriculture and Tourism",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Agricultural Research Service",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Florida",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "United States Department of Agriculture",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Harvard University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "North Carolina State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidade de São Paulo",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidade Estadual Paulista (Unesp)",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidade Federal do Paraná",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Embrapa (BR)",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Consejo Nacional de Investigaciones Científicas y Técnicas",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Agricultural Technology Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidad Nacional de La Plata",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National University of Mar del Plata",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidad Nacional del Litoral",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Guelph",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of British Columbia",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Alberta",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Agriculture and Agri-Food Canada (CA)",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Fisheries and Oceans Canada",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Commonwealth Scientific and Industrial Research Organisation",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "UNSW Sydney",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Australian National University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Tasmania",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Auckland",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Otago",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "AgResearch",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Plant & Food Research",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Canterbury",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Wageningen University & Research",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Utrecht University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Groningen",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ludwig-Maximilians-Universität München",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Freie Universität Berlin",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Justus-Liebig-Universität Gießen",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Leibniz Centre for Agricultural Landscape Research",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National University of Life and Environmental Sciences of Ukraine",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Academy of Sciences of Ukraine",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Vinnytsia National Agrarian University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Academy of Agrarian Sciences of Ukraine",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Poltava State Agrarian University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Russian Academy of Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Lomonosov Moscow State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Siberian Branch of the Russian Academy of Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Russian State Agrarian University - Moscow Timiryazev Agricultural Academy",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Peoples' Friendship University of Russia",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Indian Council of Agricultural Research",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Banaras Hindu University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Sam Higginbottom Institute of Agriculture",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ministry of Agriculture and Rural Affairs",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Chinese Academy of Sciences",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Northwest A&F University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "South China Agricultural University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Chinese Academy of Fishery Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Chiang Mai University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Chulalongkorn University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Mahidol University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Science and Technology Development Agency",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Center for Genetic Engineering and Biotechnology",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Vietnam Academy of Science and Technology",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Can Tho University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Vietnam National University Ho Chi Minh City",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Vietnam National University of Agriculture",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "IPB University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Mataram",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Brawijaya",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Al-Farabi Kazakh National University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Kazakh National Agrarian Research University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "S.Seifullin Kazakh Agro Technical University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Center for Biotechnology",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Kazakh Scientific Research Veterinary Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Academy of Sciences Republic of Uzbekistan",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ferghana State University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Tashkent State Agrarian University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National University of Uzbekistan",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Yunusov Institute of the Chemistry of Plant Substances",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Islamic Azad University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Tehran",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Tarbiat Modares University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Research Institute of Food Science and Technology",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Jordan",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Jordan University of Science and Technology",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Applied Science Private University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Islamia University of Bahawalpur",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Government College University, Faisalabad",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of the Punjab",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ayub Agriculture Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidad Nacional Autónoma de México",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Instituto Politécnico Nacional",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Colegio de Postgraduados",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Centro Internacional de Mejoramiento de Maíz Y Trigo",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidad de Concepción",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Pontificia Universidad Católica de Chile",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universidad Austral de Chile",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Instituto de Investigaciones Agropecuarias",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of KwaZulu-Natal",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of the Free State",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "North-West University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ghent University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "KU Leuven",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Liège",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Instituut voor Landbouw en Visserijonderzoek",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Poznań University of Life Sciences",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Silesia in Katowice",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Polish Academy of Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Agriculture in Krakow",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Instytut Ogrodnictwa – Państwowy Instytut Badawczy",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Univesity of Life Science \"King Mihai I\" from Timisoara",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Agronomic Sciences and Veterinary Medicine of Bucharest",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Institute of Research and Development for Biological Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Debrecen",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Eötvös Loránd University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "HUN-REN Centre for Agricultural Research",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Veterinary Medicine",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Vienna",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Veterinary Medicine Vienna",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Universität Innsbruck",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Austrian Academy of Sciences",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Oxford",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Cambridge",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Exeter",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Rothamsted Research (GB)",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Technical University of Denmark",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Southern Denmark",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Aalborg University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Lund University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Uppsala University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Gothenburg",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Swedish Veterinary Agency",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University College Dublin",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Teagasc - The Irish Agriculture and Food Development Authority",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University College Cork",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ollscoil na Gaillimhe – University of Galway",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Moorepark Food Research Centre",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "International Livestock Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Jomo Kenyatta University of Agriculture and Technology",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Egerton University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Kenyatta University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Addis Ababa University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Bahir Dar University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Oromia Agricultural Research Institute",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Ibadan",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Nigeria",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Ahmadu Bello University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Kyushu University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Tohoku University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Kagoshima University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Japan Fisheries Research and Education Agency",
+   "kategori": "ulusal_tarim_kurumu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Kyungpook National University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Gyeongsang National University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Chungnam National University",
+   "kategori": "universite",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "National Institute of Crop Science",
+   "kategori": "arastirma_enstitusu",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Avrupa Komisyonu Tarım-Gıda Veri Portalı",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agridata.ec.europa.eu"
+  },
+  {
+   "ad": "Copernicus İklim Değişikliği Servisi (C3S)",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "climate.copernicus.eu"
+  },
+  {
+   "ad": "Avrupa Patent Ofisi (EPO)",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "epo.org"
+  },
+  {
+   "ad": "European Research Council",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "erc.europa.eu"
+  },
+  {
+   "ad": "UKRI",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "ukri.org"
+  },
+  {
+   "ad": "Innovate UK Business Connect",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "iuk-business-connect.org.uk"
+  },
+  {
+   "ad": "Gates Foundation Agricultural Development",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "gatesfoundation.org"
+  },
+  {
+   "ad": "IDRC",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "idrc-crdi.ca"
+  },
+  {
+   "ad": "Wine Australia R&D",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "wineaustralia.com"
+  },
+  {
+   "ad": "Robohub",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "robohub.org"
+  },
+  {
+   "ad": "IEEE Spectrum",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "spectrum.ieee.org"
+  },
+  {
+   "ad": "GPS World",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "gpsworld.com"
+  },
+  {
+   "ad": "Geospatial World",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "geospatialworld.net"
+  },
+  {
+   "ad": "DroneLife",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "dronelife.com"
+  },
+  {
+   "ad": "Commercial UAV News",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "commercialuavnews.com"
+  },
+  {
+   "ad": "CropLife International",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "croplife.org"
+  },
+  {
+   "ad": "CropLife Europe",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "croplifeeurope.eu"
+  },
+  {
+   "ad": "National Pork Producers Council",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "nppc.org"
+  },
+  {
+   "ad": "National Milk Producers Federation",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "nmpf.org"
+  },
+  {
+   "ad": "Grain Farmers of Ontario",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "gfo.ca"
+  },
+  {
+   "ad": "Rainforest Alliance",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "rainforest-alliance.org"
+  },
+  {
+   "ad": "Irish Creamery Milk Suppliers Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "icmsa.ie"
+  },
+  {
+   "ad": "National Association of Wheat Growers",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "wheatworld.org"
+  },
+  {
+   "ad": "La Via Campesina",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "viacampesina.org"
+  },
+  {
+   "ad": "Coninagro",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "coninagro.org.ar"
+  },
+  {
+   "ad": "Carbon Brief",
+   "kategori": "iklim_toprak_su",
+   "tur": "haber",
+   "adres": "carbonbrief.org"
+  },
+  {
+   "ad": "Climate Home News",
+   "kategori": "iklim_toprak_su",
+   "tur": "haber",
+   "adres": "climatechangenews.com"
+  },
+  {
+   "ad": "SIWI",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "siwi.org"
+  },
+  {
+   "ad": "USDA Climate Hubs",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "climatehubs.usda.gov"
+  },
+  {
+   "ad": "Climate Policy Initiative",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "climatepolicyinitiative.org"
+  },
+  {
+   "ad": "EUMETSAT",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "eumetsat.int"
+  },
+  {
+   "ad": "Water Footprint Network",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "waterfootprint.org"
+  },
+  {
+   "ad": "4 per 1000 Initiative",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "4p1000.org"
+  },
+  {
+   "ad": "CIHEAM",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ciheam.org"
+  },
+  {
+   "ad": "UNCCD",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "unccd.int"
+  },
+  {
+   "ad": "APAARI",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "apaari.org"
+  },
+  {
+   "ad": "Union for the Mediterranean",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ufmsecretariat.org"
+  },
+  {
+   "ad": "GAFSP",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "gafspfund.org"
+  },
+  {
+   "ad": "ReliefWeb",
+   "kategori": "uluslararasi_kurum",
+   "tur": "platform",
+   "adres": "reliefweb.int"
+  },
+  {
+   "ad": "ECOWAS",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "ecowas.int"
+  },
+  {
+   "ad": "ASEAN",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "asean.org"
+  },
+  {
+   "ad": "Commonwealth Secretariat",
+   "kategori": "uluslararasi_kurum",
+   "tur": "kurum",
+   "adres": "thecommonwealth.org"
+  },
+  {
+   "ad": "Hortidaily",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "hortidaily.com"
+  },
+  {
+   "ad": "NOAA Climate.gov",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "climate.gov"
+  },
+  {
+   "ad": "International Water Management Institute",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "iwmi.org"
+  },
+  {
+   "ad": "AHDB",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "ahdb.org.uk"
+  },
+  {
+   "ad": "Drought.gov",
+   "kategori": "iklim_toprak_su",
+   "tur": "kurum",
+   "adres": "drought.gov"
+  },
+  {
+   "ad": "National Farmers Union (ABD)",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "nfu.org"
+  },
+  {
+   "ad": "European Dairy Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "eda.euromilk.org"
+  },
+  {
+   "ad": "USPTO",
+   "kategori": "patent_arge",
+   "tur": "kurum",
+   "adres": "uspto.gov"
+  },
+  {
+   "ad": "U.S. Cattlemen's Association",
+   "kategori": "uretici_kurulusu",
+   "tur": "savunuculuk",
+   "adres": "uscattlemen.org"
+  },
+  {
+   "ad": "Fraunhofer",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "fraunhofer.de"
+  },
+  {
+   "ad": "MIT Open Agriculture arşivi",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Lincoln Agri-Robotics",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "UC Davis Smart Farm",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Cornell Digital Agriculture",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "cida.cornell.edu"
+  },
+  {
+   "ad": "University of Sydney Australian Centre for Robotics",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Carnegie Mellon Robotics Institute",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "ri.cmu.edu"
+  },
+  {
+   "ad": "University of Illinois Center for Digital Agriculture",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "digitalag.illinois.edu"
+  },
+  {
+   "ad": "University of Nebraska Agricultural Technology",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Purdue Agricultural and Biological Engineering",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "engineering.purdue.edu/abe"
+  },
+  {
+   "ad": "OpenDroneMap",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "opendronemap.org"
+  },
+  {
+   "ad": "OpenET",
+   "kategori": "tarim_teknolojisi",
+   "tur": "veri_seti",
+   "adres": "openetdata.org"
+  },
+  {
+   "ad": "QGIS",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "qgis.org"
+  },
+  {
+   "ad": "FIWARE",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "fiware.org"
+  },
+  {
+   "ad": "FarmBot",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "farm.bot"
+  },
+  {
+   "ad": "Open Food Network",
+   "kategori": "tarim_teknolojisi",
+   "tur": "platform",
+   "adres": "openfoodnetwork.org"
+  },
+  {
+   "ad": "GitHub açık kaynak tarım projeleri",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kanal",
+   "adres": null
+  },
+  {
+   "ad": "Precision Farming Dealer",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "precisionfarmingdealer.com"
+  },
+  {
+   "ad": "AgriFoodTech araştırma ağları",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Farm Progress teknoloji yayınları",
+   "kategori": "tarim_teknolojisi",
+   "tur": "haber",
+   "adres": "farmprogress.com"
+  },
+  {
+   "ad": "DLG Innovation Awards",
+   "kategori": "tarim_teknolojisi",
+   "tur": "kurum",
+   "adres": "dlg.org"
+  },
+  {
+   "ad": "World Poultry Science Association",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "wpsa.com"
+  },
+  {
+   "ad": "University of Wisconsin Dairy Research",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Cornell PRO-DAIRY",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Penn State Dairy Extension",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "extension.psu.edu/animals-and-livestock/dairy"
+  },
+  {
+   "ad": "University of Minnesota Dairy Extension",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "University of Florida Animal Sciences",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "animal.ifas.ufl.edu"
+  },
+  {
+   "ad": "UC Davis Animal Science",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "animalscience.ucdavis.edu"
+  },
+  {
+   "ad": "Kansas State Animal Sciences",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "asi.k-state.edu"
+  },
+  {
+   "ad": "Texas A&M Animal Science",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "animalscience.tamu.edu"
+  },
+  {
+   "ad": "Wageningen Livestock Research",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "INRAE Animal Nutrition",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Friedrich-Loeffler-Institut",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": "fli.de"
+  },
+  {
+   "ad": "FAO yem araştırmaları",
+   "kategori": "hayvancilik_yem",
+   "tur": "kurum",
+   "adres": null
+  },
+  {
+   "ad": "Iowa State Ag Decision Maker",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "extension.iastate.edu/agdm"
+  },
+  {
+   "ad": "University of Nebraska Crop Budgets",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "North Dakota State Crop Budgets",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "University of Illinois Farmdoc",
+   "kategori": "ekonomi_piyasa",
+   "tur": "kurum",
+   "adres": "farmdoc.illinois.edu"
+  },
+  {
+   "ad": "Teagasc National Farm Survey",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "DairyNZ Economic Survey",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": null
+  },
+  {
+   "ad": "ABARES Farm Surveys",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "agriculture.gov.au/abares"
+  },
+  {
+   "ad": "CONAB üretim maliyetleri",
+   "kategori": "ekonomi_piyasa",
+   "tur": "veri_seti",
+   "adres": "conab.gov.br"
+  }
+ ]
+}

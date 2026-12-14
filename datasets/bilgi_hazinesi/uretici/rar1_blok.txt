@@ -1,0 +1,88 @@
+# ===== TÜİK MEDAS: HAYVANCILIK, ÖRTÜALTI, KURU/SULU EKİLİŞ, ÜRÜN DENGE, KÜMES, SÜT ÜRÜNLERİ (editör yüklemesi 2026-12-12, Downloads.rar, 61 dosya) =====
+MR1 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "medas_rar1.json"), encoding="utf-8"))
+_MR1_DIS = ("Mevsim Ve Takvim", "Takvim Etkisinden")
+M["tuik_medas2"] = dict(doi=None, url="https://biruni.tuik.gov.tr/medas/ (TÜİK MEDAS: Hayvancılık, Bitkisel Üretim, Kümes Hayvancılığı, Süt ve Süt Ürünleri, Bitkisel Ürün Denge Tabloları)",
+    baslik="TÜİK MEDAS — il düzeyi hayvan sayıları ve hayvansal üretim; örtüaltı sebze/meyve/süs; kuru-sulu ve 1./2. ekiliş; bitkisel ürün denge tabloları (Türkiye, 2000-2024); kümes hayvancılığı (aylık); süt ve süt ürünleri; kuluçkahaneler",
+    yazar="TÜİK", yil=2026, web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi, MEDAS pivot CSV, Downloads.rar)", Kaynak_lisansı="TÜİK; kaynak gösterilerek kullanılabilir",
+    Doğrulama_durumu="MEDAS çıktısı birebir okundu. Sığır, manda, koyun, keçi sayıları (2015, 2020, 2024), sığır sütü ve bal (2015), buğday üretimi (denge tablosu), tavuk eti yıllık toplamı (2015, 2024) FAOSTAT ile birebir aynı; büyükbaş = sığır + manda her yıl tutuyor."))
+_n = ("Mevsim ve takvim etkisinden arındırılmış seriler (süt ürünleri ve kümes; 4 dosya) model çıktısı olduğu için alınmadı; ham seriler alındı. "
+      "Tavuk eti 2020: aylık toplam 2.136.263 ton, FAOSTAT 2.138.451 ton (Veri çelişki: tuik_tavuk_eti_2020).")
+add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=2026, Başlık=M["tuik_medas2"]["baslik"], Yazar="TÜİK", Yayın_yılı=2026, Dil="Türkçe", Tam_metin_URL=M["tuik_medas2"]["url"],
+    Lisans=M["tuik_medas2"]["web"]["Kaynak_lisansı"], Geri_çekilme_durumu="Uygulanmaz (resmî istatistik)", Güvenilirlik="Resmî istatistik (TÜİK)", Not=_n, **mk("tuik_medas2", "Künye"))
+_RS = "Resmî istatistik (TÜİK)"
+def _dk(y_): return f"DİKKAT: {y_} değeri, 2026 değil." if y_ != 2026 else ""
+def _ilx(il_): return (TG, TGI) if il_ == "Türkiye" else (il_, "İl geneli")
+_SAYI_B = {"Canlı Hayvan Sayısı (Baş)": "baş", "Büyükbaş Hayvan Sayısı (Baş)": "baş", "Küçükbaş Hayvan Sayısı (Baş)": "baş", "Sığır Sayısı (Baş)": "baş", "Manda Sayısı (Baş)": "baş",
+           "Koyun Sayısı (Baş)": "baş", "Keçi Sayısı (Baş)": "baş", "Kırkılan Hayvan Sayısı (Baş)": "baş", "Sağılan Hayvan Sayısı (Baş)": "baş", "Et Tavuğu Sayısı": "adet",
+           "Yumurta Tavuğu Sayısı": "adet", "Diğer Kümes Hayvanları Sayısı": "adet", "Arıcılık Faaliyeti Yapan Işletme Sayısı": "işletme",
+           "İpek Böcekçiliği Faaliyeti Yapan Köy Sayısı": "köy", "İpek Böcekçiliği Faaliyeti Yapan  Işletme Sayısı": "işletme"}
+_DENGE_TIC = {"İthalat (Ton)": ("İthalat", "Dünya"), "İhracat (Ton)": ("İhracat", "Dünya"), "Ab 27-28 İthalat (Ton)": ("İthalat", "AB 27-28"), "Ab 27-28 İhracat (Ton)": ("İhracat", "AB 27-28")}
+_DENGE = {}; _ORT = collections.defaultdict(dict); _KS = collections.defaultdict(dict); _SAY = collections.Counter()
+for _f, konu, on, kod, ad, bir, y_, il_, ay, v in MR1:
+    if konu.startswith(_MR1_DIS): _SAY["arındırılmış (alınmadı)"] += 1; continue
+    il2, ilc = _ilx(il_); sf = f"MEDAS pivot: {konu}"
+    kd = f", kod {kod}" if kod else ""
+    if konu in _SAYI_B or (konu == "Hayvansal Üretim" and bir in ("Kovan Sayısı", "Kutu")):
+        ad2 = konu.replace(" (Baş)", "") if ad == "Ölçüm bazında" else f"{ad} — {konu.replace(' (Baş)', '')}"
+        b_ = _SAYI_B.get(konu) or ("kovan" if bir == "Kovan Sayısı" else "kutu (ipek böceği tohumu)")
+        add("Hayvan varlığı (ek)", il2, İlçe_veya_alt_bölge=ilc, Yıl=y_, Tür=f"{ad2} [TÜİK MEDAS{kd}]", Sayı=v, Birim=b_, Güvenilirlik=_RS, Not=_dk(y_) or None, **mk("tuik_medas2", sf))
+        _SAY["hayvan varlığı"] += 1
+    elif konu.startswith("Kapasitelerine Göre"):
+        add("Hayvan varlığı (ek)", il2, İlçe_veya_alt_bölge=ilc, Yıl=y_, Tür=f"{konu}: {ad} [TÜİK MEDAS]", Sayı=v, Birim="adet (MEDAS kalem adındaki birim)", Güvenilirlik=_RS, Not=_dk(y_) or None, **mk("tuik_medas2", sf))
+        _SAY["kuluçkahane"] += 1
+    elif konu == "Hayvansal Üretim":
+        add("Üretim verim", il2, İlçe_veya_alt_bölge=ilc, Yıl=y_, Ürün=f"{ad} [TÜİK MEDAS, CPA {kod}]", Üretim=v, Üretim_birimi="ton", Güvenilirlik=_RS, Not=_dk(y_) or None, **mk("tuik_medas2", sf))
+        _SAY["hayvansal üretim"] += 1
+    elif konu == "Kümes Hayvancılığı Üretimi":
+        _ay = ay.split("-", 1)[1] if ay else ""
+        _b = ad[ad.rfind("(") + 1:-1] if ad.endswith(")") else None
+        add("Üretim verim", il2, İlçe_veya_alt_bölge=ilc, Yıl=y_, Ürün=f"{ad} — {_ay} (aylık) [TÜİK MEDAS kümes hayvancılığı]", Üretim=v, Üretim_birimi=_b,
+            Güvenilirlik=_RS, Not=(_dk(y_) + " Ham seri (arındırılmamış).").strip() if y_ != 2026 else "2026 aylık resmî veri (Ocak-Eylül yayımlanmış). Ham seri (arındırılmamış).", **mk("tuik_medas2", sf))
+        _SAY["kümes aylık"] += 1
+    elif konu.startswith("Süt Ve Süt Ürünleri") or konu.startswith("Çiğ Süt"):
+        add("Üretim verim", il2, İlçe_veya_alt_bölge=ilc, Yıl=y_, Ürün=f"{ad if ad != 'Ölçüm bazında' else 'Çiğ süt üretimi'} [TÜİK MEDAS süt ve süt ürünleri{kd}]", Üretim=v, Üretim_birimi="ton",
+            Güvenilirlik=_RS, Not=_dk(y_) or None, **mk("tuik_medas2", sf)); _SAY["süt ürünleri"] += 1
+    elif konu == "Örtüaltı Tarım Alanı":
+        add("Üretim verim", il2, İlçe_veya_alt_bölge=ilc, Yıl=y_, Ürün="Örtüaltı tarım alanı (toplam) [TÜİK MEDAS]", Alan=v, Alan_birimi="da", Güvenilirlik=_RS, Not=_dk(y_) or None, **mk("tuik_medas2", sf))
+        _SAY["örtüaltı alan"] += 1
+    elif konu in _DENGE_TIC:
+        ak, pt = _DENGE_TIC[konu]
+        add("Ticaret", il2, İlçe_veya_alt_bölge=ilc, Yıl=y_, Ürün=f"{ad} [TÜİK bitkisel ürün denge tablosu, kod {kod}]", HS_kodu="CPA (GTİP değil)", Partner_ülke=pt, Akış=ak, Miktar=v, Birim="ton",
+            Güvenilirlik=_RS, Not=_dk(y_), **mk("tuik_medas2", sf)); _SAY["denge ticaret"] += 1
+    elif on is None and kod and il_ == "Türkiye" and ay is None and konu.endswith(("(Ton)", "(Kg)", "(%)", "(Hektar)")):
+        _DENGE.setdefault((y_, kod, ad), {})[konu] = v
+    elif konu in ("Örtüaltı Sebzeler", "Örtüaltı Meyveler", "Örtüaltı Süs Bitkileri", "Süs Bitkileri", "(Kuru / Sulu) - (1. Ekiliş / 2.  Ekiliş) Ürünleri"):
+        ol, _, alt = on.partition(" ve ")
+        _ORT[(konu, il2, ilc, y_, kod, ad, alt)][ol] = (v, bir)
+    else:
+        _SAY["eşlenmeyen: " + konu] += 1
+for (konu, il2, ilc, y_, kod, ad, alt), d in _ORT.items():
+    sf = f"MEDAS pivot: {konu}"
+    al = d.get("Ekilen Alan") or d.get("Alan"); ur = d.get("Üretim Miktarı"); vr = d.get("Verim"); hs = d.get("Hasat Edilen Alan")
+    abir = {"Dekar": "da", "Metrekare": "m²"}.get(al[1], al[1]) if al else None
+    ubir = {"Ton": "ton", "Adet Sayısı": "adet"}.get(ur[1], ur[1]) if ur else None
+    et = f" — {alt.replace(' ve ', ', ').lower()}" if alt else ""
+    abl = (abir + (" (ekilen)" if "Ekilen Alan" in d else "")) if abir else None
+    nt = _dk(y_)
+    if konu.startswith("Örtüaltı"): nt += f" Örtü tipi: {alt}."
+    if hs and al and hs[0] != al[0]: nt += f" Hasat edilen alan {hs[0]:,.0f} da.".replace(",", ".")
+    add("Üretim verim", il2, İlçe_veya_alt_bölge=ilc, Yıl=y_, Ürün=f"{ad}{et} [TÜİK MEDAS {konu.split(' - ')[0].lower()}, CPA {kod}]", Alan=al and al[0], Alan_birimi=abl, Üretim=ur and ur[0], Üretim_birimi=ubir,
+        Verim=vr and vr[0], Verim_birimi="kg/da (hasat edilen alana göre)" if vr else None, Güvenilirlik=_RS, Not=nt.strip() or None, **mk("tuik_medas2", sf))
+    _SAY["bitkisel ayrıntı"] += 1
+_DB = {"Üretim Kayıpları (Ton)": ("üretim kayıpları", "ton"), "Kullanılabilir Üretim (Ton)": ("kullanılabilir üretim", "ton"), "Arz=Kullanım (Ton)": ("arz = kullanım", "ton"),
+       "Tohumluk Kullanım (Ton)": ("tohumluk kullanım", "ton"), "Yemlik Kullanım (Ton)": ("yemlik kullanım", "ton"), "İşlenen Kısım (Ton)": ("işlenen kısım", "ton"),
+       "Endüstriyel Kullanım (Ton)": ("endüstriyel kullanım", "ton"), "Stok Değişimi (Ton)": ("stok değişimi", "ton"), "Kişi Başına Tüketim (Kg)": ("kişi başına tüketim", "kg/kişi/yıl"),
+       "Yeterlilik Derecesi (%)": ("yeterlilik derecesi", "%")}
+for (y_, kod, ad), d in _DENGE.items():
+    sf = "MEDAS pivot: Bitkisel ürün denge tabloları"
+    if "Üretim (Ton)" in d or "Ekilen Alan (Hektar)" in d:
+        add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"{ad} [TÜİK bitkisel ürün denge tablosu, kod {kod}]", Alan=d.get("Ekilen Alan (Hektar)"), Alan_birimi="ha (ekilen)" if "Ekilen Alan (Hektar)" in d else None,
+            Üretim=d.get("Üretim (Ton)"), Üretim_birimi="ton" if "Üretim (Ton)" in d else None, Güvenilirlik=_RS, Not=_dk(y_), **mk("tuik_medas2", sf))
+    for kk, (lab, b_) in _DB.items():
+        if kk in d:
+            add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"{ad} — {lab} [TÜİK bitkisel ürün denge tablosu, kod {kod}]", Üretim=d[kk], Üretim_birimi=b_, Güvenilirlik=_RS, Not=_dk(y_), **mk("tuik_medas2", sf))
+    _SAY["denge"] += 1
+print("TÜİK MEDAS rar1:", dict(_SAY))
+KARAR["tuik_tavuk_eti_2020"] = KT + "TÜİK aylık kümes hayvancılığı bültenlerinin toplamı (2.136.263 ton) ile FAOSTAT yıllık değeri (2.138.451 ton) arasında %0,1 fark var; 2015 ve 2024'te iki seri birebir aynı. Fark yıllık revizyondan kaynaklanıyor olabilir. Aylık analizde MEDAS, yıllık analizde FAOSTAT satırını kullanın."
+celiski("tuik_medas2", "MEDAS pivot: Kümes Hayvancılığı Üretimi (aylık toplam)", 2020, "tuik_tavuk_eti_2020", "Tavuk eti üretimi", "TÜİK MEDAS aylık toplam", 2136263, "FAOSTAT QCL", 2138450.72, "ton", "Kaynak farkı (aylık ile yıllık revize seri)")
+

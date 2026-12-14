@@ -23,6 +23,14 @@ Tablolar:
                      sayısı ve en sık 3 neden (SearXNG `unresponsive_engines`). Motor başına bağımsız başarı ölçümü.
   world_candidates   çok dilli dünya araması: (eksik, adres) başına tek satır; dil, sorgu, alan adı ülke uzantısı,
                      ilk/son görülme. Türkiye karşılığı ve bağımsız kanıt değildir; editör inceler.
+  server_source_status (çalışma, kaynak) başına tek satır: sunucudaki okuma durumu, hata, öğe sayısı. GitHub'ın
+                     okuyamadığı kaynakların (Türkiye kamu siteleri yabancı IP'ye kapalı) sunucuda okunup okunmadığı.
+
+Dağıtık toplama (13 Aralık 2026, `app/toplama_paketi`): sunucu topladığı bilgiyi türüne göre paket zarfına koyar
+(kaynak, tarih, lisans, sürüm, doğrulama=aday, SHA-256); paketler `paketler` alanında gelir, `server_packages`'a
+kimliğiyle bir kez yazılır, türün birleştiricisine verilir. `haber`: hazinede henüz OLMAYAN makaleler (kanonik adres)
+`research_memory.store` ile eklenir, var olana dokunulmaz. `kaynak_durumu`: `server_source_status` ve ortam başarı
+hafızası (`kaynak_ortam_basari`). Birleştiricisi olmayan tür onaylanmaz, sunucuda bekler.
 """
 import argparse
 import json
@@ -54,6 +62,8 @@ WORLD_DDL = ("CREATE TABLE IF NOT EXISTS world_candidates (gap_id VARCHAR, url V
              "title VARCHAR, query VARCHAR, country_tld VARCHAR, first_seen VARCHAR, last_seen VARCHAR, PRIMARY KEY (gap_id, url))")
 WORLD_LANGS = {"en", "es", "pt", "fr", "de", "it"}
 MAX_ATTACH = 3
+SRC_DDL = ("CREATE TABLE IF NOT EXISTS server_source_status (ts VARCHAR, name VARCHAR, status VARCHAR, error VARCHAR, "
+           "items INTEGER, PRIMARY KEY (ts, name))")
 
 
 # ---------------------------------------------------------------- sunucu tarafı: paket
@@ -101,6 +111,68 @@ def run_record(run_dir, heartbeat):
     return {"ts": heartbeat["ts"], "status": heartbeat.get("status"),
             "failed": [f for f in str(heartbeat.get("failed") or "").split() if f],
             "news_items": heartbeat.get("news_items"), "steps": steps, "turkey_search": turkey, "github_watch": github}
+
+
+def paketle_tablolar(state, beats, surum):
+    """Recover any saved table differences even when source intake failed in that run."""
+    from app import toplama_paketi as tp
+
+    for b in beats:
+        ts = str(b.get("ts", ""))
+        if not TS.fullmatch(ts):
+            continue
+        run = Path(b.get("run") or Path(state) / "runs" / ts)
+        taban, guncel = run / "baseline.duckdb", run / "pilot-output" / "research.duckdb"
+        if taban.exists() and guncel.exists():
+            gun = datetime.strptime(ts, "%Y%m%dT%H%M%SZ").date().isoformat()
+            tp.tablo_paketleri(state, taban, guncel, ts, gun, surum)
+            taban.unlink()
+
+
+KESIF_SINIRI = 400_000
+
+
+def son_kesif(state, beats, dosya="kaynak-kesfi.json"):
+    """Son çalışmanın kaynak keşfi (app.kaynak_kesfi) ya da aynı biçimdeki başka çıktı (app.hedef_tazeleme);
+    yoksa ya da çok büyükse None."""
+    for b in reversed(beats):
+        ts = str(b.get("ts", ""))
+        if not TS.fullmatch(ts):
+            continue
+        p = Path(b.get("run") or Path(state) / "runs" / ts) / "pilot-output" / dosya
+        if p.exists() and p.stat().st_size <= KESIF_SINIRI:
+            try:
+                return {"ts": ts, **json.loads(p.read_text())}
+            except ValueError:
+                return None
+    return None
+
+
+def paketle_son_calisma(state, beats, surum):
+    """Son çalışmanın kaynak okumasını giden kutusuna paketler: `haber` (adaylar) ve `kaynak_durumu` (kaynak başına
+    okuma sonucu). Aynı çalışma yeniden paketlenirse aynı kimlik çıkar, kutuda ikinci dosya oluşmaz."""
+    from app import toplama_paketi as tp
+    for b in reversed(beats):
+        if not TS.match(str(b.get("ts", ""))):
+            continue
+        f = Path(b.get("run") or Path(state) / "runs" / b["ts"]) / "pilot-output" / "source-intake.json"
+        try:
+            data = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        gun = str(data.get("date") or "")
+        durum = [{"name": str(r.get("name", ""))[:120], "status": str(r.get("status", ""))[:60],
+                  "error": str(r.get("error") or "")[:160],
+                  "items": len(r["items"]) if isinstance(r.get("items"), list) else r.get("item_count"), "ts": b["ts"]}
+                 for r in data.get("sources", []) if isinstance(r, dict) and r.get("name")]
+        adaylar = [{k: v for k, v in c.items() if k != "site_review"} for c in data.get("candidates", [])
+                   if isinstance(c, dict) and str(c.get("url", "")).startswith(("https://", "http://"))]
+        tp.kutuya_koy(state, tp.zarf("kaynak_durumu", f"source_intake@{b['ts']}", durum, gun, "iç ölçüm", surum))
+        if adaylar:
+            tp.kutuya_koy(state, tp.zarf("haber", f"source_intake@{b['ts']}", adaylar, gun,
+                                         "yayıncının koşulları (başlık, bağlantı, tarih; içerik kopyalanmaz)", surum))
+        return b["ts"]
+    return None
 
 
 def _public_error(text, limit=200):
@@ -153,6 +225,21 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
               "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch,
               "tuik": tuik_sdmx.bundle(state), "publish_enabled": False}
+    from app import toplama_paketi as tp
+    paketle_tablolar(state, beats, code_version or "")
+    paketle_son_calisma(state, beats, code_version or "")
+    paketler, kutu = tp.kutudakiler(state)
+    bundle["paketler"], bundle["kutu"] = paketler, kutu
+    bundle["kaynak_kesfi"] = son_kesif(state, beats)
+    bundle["hedef_tazeleme"] = son_kesif(state, beats, "hedef-tazeleme.json")
+    bundle["kuresel_kesif"] = son_kesif(state, beats, "kuresel-kesif.json")
+    bundle["onarim_kesfi"] = son_kesif(state, beats, "onarim-kesfi.json")
+    bundle["onarim_adaylari"] = son_kesif(state, beats, "onarim-adaylari.json")
+    bundle["derin_arastirma"] = son_kesif(state, beats, "derin-arastirma.json")
+    bundle["v7_dogrulama"] = son_kesif(state, beats, "v7-dogrulama.json")
+    bundle["patent_kanallari"] = son_kesif(state, beats, "patent-kanallari.json")
+    bundle["tob_erisim"] = son_kesif(state, beats, "tob-erisim.json")
+    bundle["tob_belge"] = son_kesif(state, beats, "tob-belge.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -222,6 +309,8 @@ def validate(bundle):
                 raise ValueError("Geçersiz arama motoru adı")
             if any(not isinstance(s.get(k), int) or s.get(k) < 0 for k in ("sorgu", "sorgu_yaniti", "sonuc", "cevapsiz")):
                 raise ValueError("Geçersiz arama motoru sayısı")
+    if not isinstance(bundle.get("paketler", []), list):
+        raise ValueError("Geçersiz paket listesi")
     for o in ((bundle.get("tuik") or {}).get("observations") or []):
         if not str(o.get("source", "")).startswith("https://nsiws.tuik.gov.tr/") or not o.get("flow") or not o.get("period"):
             raise ValueError("Geçersiz TÜİK gözlemi")
@@ -281,6 +370,7 @@ def ingest(bundle, archive, status_path=None):
         totals = {"server_runs": db.execute("SELECT count(*) FROM server_runs").fetchone()[0],
                   "turkey_candidates": db.execute("SELECT count(*) FROM turkey_candidates").fetchone()[0],
                   "world_candidates": db.execute("SELECT count(*) FROM world_candidates").fetchone()[0]}
+    news = ingest_packages(bundle.get("paketler") or [], archive)
     # TÜİK SDMX ayrı dosyada (archive/tuik.duckdb); eski tablolar hazineden taşınır ve hazine küçülür.
     from app import tuik_sdmx
     tuik = tuik_sdmx.merge_file(archive, bundle.get("tuik"), now.strftime("%Y%m%dT%H%M%SZ"))
@@ -294,11 +384,165 @@ def ingest(bundle, archive, status_path=None):
               "github_schedule": bundle.get("github_watch") or (latest or {}).get("github_watch"),
               "search_engines": ((latest or {}).get("turkey_search") or {}).get("engines") or None,
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
+    status["server_sources"] = news.get("sources")
+    from app import toplama_paketi as tp
+    with closing(duckdb.connect(str(archive))) as db:
+        yon = tp.yonlendirme(db)
+    # GitHub'daki kaynak okuması bu dosyayı (data dalı) okur; `sunucu` olan kaynağı yeniden sorgulamaz.
+    status["kaynak_yonlendirme"] = {"uretildi": status["synced_at"], "kaynaklar": yon, "ilke": tp.TOPLAMA_ILKESI,
+                                    "sunucuda": sum(1 for v in yon.values() if v == "sunucu")}
+    status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
+    status["server_outbox"] = bundle.get("kutu")
+    status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
+    status["kaynak_kesfi"] = bundle.get("kaynak_kesfi") or (onceki_durum(status_path).get("kaynak_kesfi"))
+    status["hedef_tazeleme"] = bundle.get("hedef_tazeleme") or (onceki_durum(status_path).get("hedef_tazeleme"))
+    status["kuresel_kesif"] = bundle.get("kuresel_kesif") or (onceki_durum(status_path).get("kuresel_kesif"))
+    status["onarim_kesfi"] = bundle.get("onarim_kesfi") or (onceki_durum(status_path).get("onarim_kesfi"))
+    status["onarim_adaylari"] = bundle.get("onarim_adaylari") or (onceki_durum(status_path).get("onarim_adaylari"))
+    status["derin_arastirma"] = bundle.get("derin_arastirma") or (onceki_durum(status_path).get("derin_arastirma"))
+    status["v7_dogrulama"] = bundle.get("v7_dogrulama") or (onceki_durum(status_path).get("v7_dogrulama"))
+    status["patent_kanallari"] = bundle.get("patent_kanallari") or (onceki_durum(status_path).get("patent_kanallari"))
+    status["tob_erisim"] = bundle.get("tob_erisim") or (onceki_durum(status_path).get("tob_erisim"))
+    status["tob_belge"] = bundle.get("tob_belge") or (onceki_durum(status_path).get("tob_belge"))
     if status_path:
-        Path(status_path).write_text(json.dumps(status, ensure_ascii=False, indent=2))
-    summary = {"new_runs": new_runs, "new_candidates": new_cands, "new_world_candidates": new_world, **totals, "tuik": tuik, "latest": status["latest_run"]}
+        path = Path(status_path)
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(status, ensure_ascii=False, indent=2))
+        temp.replace(path)
+    summary = {"new_runs": new_runs, "new_candidates": new_cands, "new_world_candidates": new_world, **totals, "tuik": tuik,
+               "server_news": news, "latest": status["latest_run"]}
     print("SERVER_SYNC " + json.dumps(summary, ensure_ascii=False))
     return summary
+
+
+def _birlestir_haber(z, archive):
+    """Hazinede olmayan makaleler `research_memory.store` ile; var olan makaleye dokunulmaz (ikinci sürüm yok)."""
+    import duckdb
+    from app import research_memory
+    from app.site_memory import canonical
+    with closing(duckdb.connect(str(archive))) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS intake_versions (identity VARCHAR, digest VARCHAR, payload JSON, "
+                   "first_seen DATE, PRIMARY KEY(identity,digest))")
+        known = {r[0] for r in db.execute("SELECT DISTINCT identity FROM intake_versions").fetchall()}
+    new, seen = [], set()
+    for c in z["kayitlar"]:
+        try:
+            ident = canonical(c["url"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        if ident not in known and ident not in seen and isinstance(c.get("publisher"), str) and isinstance(c.get("title"), str):
+            seen.add(ident)
+            new.append(c)
+    if new:
+        research_memory.store(archive, new, z["tarih"])
+    return {"new_articles": len(new), "new_by_publisher": dict(sorted(
+        {p: sum(1 for c in new if c["publisher"] == p) for p in {c["publisher"] for c in new}}.items()))}
+
+
+def _birlestir_kaynak_durumu(z, archive):
+    """Sunucudaki okuma sonucu: çalışma başına satır ve ortam başarı hafızası (`kaynak_ortam_basari`, ortam=sunucu)."""
+    import duckdb
+    from app import toplama_paketi as tp
+    rows = [r for r in z["kayitlar"] if isinstance(r, dict) and str(r.get("name", "")).strip()]
+    with closing(duckdb.connect(str(archive))) as db:
+        db.execute(SRC_DDL)
+        db.executemany("INSERT OR IGNORE INTO server_source_status VALUES (?,?,?,?,?)",
+                       [[r.get("ts"), r["name"], r.get("status"), r.get("error") or None,
+                         r["items"] if isinstance(r.get("items"), int) else None] for r in rows])
+        tp.ortam_kaydet(db, "sunucu", rows, z["tarih"], rows[0].get("ts") if rows else None)
+    return {"total": len(rows), "ok": sum(1 for r in rows if r.get("status") == "ok"),
+            "failed": sorted(r["name"] for r in rows if r.get("status") != "ok")}
+
+
+BIRLESTIRICILER = {"haber": _birlestir_haber, "kaynak_durumu": _birlestir_kaynak_durumu}
+
+
+ADAY_SINIRI = 4000
+ADAY_OMRU_SAAT = 48
+
+
+def onceki_durum(status_path):
+    try:
+        return json.loads(Path(status_path).read_text()) if status_path and Path(status_path).exists() else {}
+    except ValueError:
+        return {}
+
+
+def sunucu_adaylari(paketler, yon, status_path, now):
+    """GitHub'ın işleme zinciri (eşleştirme, eksik, bilim, inceleme kuyruğu) için sunucuya yönlendirilen kaynakların
+    son haber adayları. Bu pakette yeni haber yoksa önceki durum dosyasındakiler ömrü (48 saat) dolana dek korunur."""
+    sunucuda = {k for k, v in yon.items() if v == "sunucu"}
+    from app import toplama_paketi as tp
+    if tp.TOPLAMA_ILKESI == "sunucu":
+        # Sunucu ilkesi: sunucunun okuduğu her haber adayı GitHub'ın işleme ve yayın zincirine gelir.
+        sunucuda = None
+    yeni = []
+    for z in paketler:
+        if isinstance(z, dict) and z.get("tur") == "haber" and isinstance(z.get("kayitlar"), list):
+            yeni += [c for c in z["kayitlar"] if isinstance(c, dict) and (sunucuda is None or c.get("publisher") in sunucuda)]
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    if not yeni and status_path and Path(status_path).exists():
+        try:
+            onceki = json.loads(Path(status_path).read_text()).get("sunucu_adaylari") or {}
+            t = datetime.strptime(onceki["uretildi"], "%Y%m%dT%H%M%SZ")
+            if (now - t).total_seconds() <= ADAY_OMRU_SAAT * 3600:
+                return {"uretildi": onceki["uretildi"],
+                        "adaylar": [c for c in onceki.get("adaylar", []) if sunucuda is None or c.get("publisher") in sunucuda]}
+        except (ValueError, KeyError, TypeError):
+            pass
+    tekil = list({c["url"]: c for c in yeni if isinstance(c.get("url"), str)}.values())[:ADAY_SINIRI]
+    return {"uretildi": stamp, "adaylar": tekil}
+
+
+def ingest_packages(paketler, archive):
+    """Her paket: özet doğrulanır, kimliğiyle bir kez işlenir (tekrar gelen paket atlanır), türün birleştiricisine
+    verilir; başarılıysa `server_packages`'a yazılır (sunucunun silme onayı). Hata olursa onay yazılmaz: paket
+    sunucuda kalır ve yeniden gelir."""
+    import duckdb
+    from app import toplama_paketi as tp
+    out = {"received": len(paketler), "processed": 0, "duplicate": 0, "corrupt": 0, "no_merger": [], "errors": [],
+           "new_articles": 0, "new_by_publisher": {}, "sources": None}
+    with closing(duckdb.connect(str(archive))) as db:
+        db.execute(tp.PKG_DDL)
+        done = {r[0] for r in db.execute("SELECT paket_id FROM server_packages").fetchall()}
+    for z in paketler:
+        try:
+            tp.dogrula(z)
+        except ValueError as e:
+            out["corrupt"] += 1
+            out["errors"].append(str(e)[:160])
+            continue
+        if z["paket_id"] in done:
+            out["duplicate"] += 1
+            continue
+        merge = tp.tablo_birlestir if str(z.get("kaynak", "")).startswith("tablo:") else BIRLESTIRICILER.get(z["tur"])
+        if merge is None:
+            out["no_merger"].append(z["tur"])
+            continue
+        try:
+            sonuc = merge(z, archive)
+        except Exception as e:  # birleştirici hatası paketi düşürmez: onay yok, sunucu yeniden gönderir
+            out["errors"].append(f"{z['tur']}: {type(e).__name__}: {str(e)[:120]}")
+            continue
+        with closing(duckdb.connect(str(archive))) as db:
+            db.execute(tp.PKG_DDL)
+            db.execute("INSERT OR IGNORE INTO server_packages VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                       [z["paket_id"], z["tur"], z["kaynak"], z["tarih"], z["lisans"], z["surum"], z["sha256"],
+                        z["kayit_sayisi"], z["dogrulama"], datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0),
+                        json.dumps(sonuc, ensure_ascii=False, default=str)])
+        done.add(z["paket_id"])
+        out["processed"] += 1
+        if z["tur"] == "haber":
+            out["new_articles"] += sonuc["new_articles"]
+            for k, v in sonuc["new_by_publisher"].items():
+                out["new_by_publisher"][k] = out["new_by_publisher"].get(k, 0) + v
+        elif z["tur"] == "kaynak_durumu":
+            out["sources"] = sonuc
+        if "tablo" in sonuc:
+            t = out.setdefault("tables", {}).setdefault(sonuc["tablo"], {"gelen": 0, "yeni": 0})
+            t["gelen"] += sonuc["gelen"]
+            t["yeni"] += sonuc["yeni"]
+    return out
 
 
 def attach(output, archive):

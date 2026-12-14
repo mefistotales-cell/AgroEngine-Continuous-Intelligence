@@ -1,0 +1,2429 @@
+{
+ "no": 56,
+ "ad": "brezilya-tropikal-tarim",
+ "baslik": "Brezilya'nın tropikal tarım araştırmaları",
+ "soru": "Brezilya'da tropikal tarım araştırmaları (entegre ürün-hayvan-orman, biyolojik girdi, toprak düzeltme) verim ve toprakta hangi ölçülmüş sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "Brazil tropical agriculture integrated crop livestock forest system yield soil"
+  ],
+  [
+   "tr",
+   "Brezilya tropikal tarım entegre sistem"
+  ],
+  [
+   "de",
+   "Brasilien tropische Landwirtschaft integriertes System"
+  ],
+  [
+   "fr",
+   "Brésil agriculture tropicale système intégré"
+  ],
+  [
+   "es",
+   "Brasil agricultura tropical sistema integrado"
+  ],
+  [
+   "pt",
+   "Brasil agricultura tropical integração lavoura pecuária floresta"
+  ],
+  [
+   "ja",
+   "ブラジル 熱帯農業 統合システム"
+  ],
+  [
+   "zh",
+   "巴西 热带农业 农牧林复合"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Brazil tropical agriculture integrated crop livestock forest system yield soil",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Brazil tropical agriculture integrated crop livestock forest system yield soil",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Brazil tropical agriculture integrated crop livestock forest system yield soil",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Brazil tropical agriculture integrated crop livestock forest system yield soil",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Brezilya tropikal tarım entegre sistem",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Brezilya tropikal tarım entegre sistem",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Brezilya tropikal tarım entegre sistem",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Brasilien tropische Landwirtschaft integriertes System",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Brasilien tropische Landwirtschaft integriertes System",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Brasilien tropische Landwirtschaft integriertes System",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Brésil agriculture tropicale système intégré",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Brésil agriculture tropicale système intégré",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Brésil agriculture tropicale système intégré",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Brasil agricultura tropical sistema integrado",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Brasil agricultura tropical sistema integrado",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Brasil agricultura tropical sistema integrado",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Brasil agricultura tropical integração lavoura pecuária floresta",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Brasil agricultura tropical integração lavoura pecuária floresta",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Brasil agricultura tropical integração lavoura pecuária floresta",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "ブラジル 熱帯農業 統合システム",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "ブラジル 熱帯農業 統合システム",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "ブラジル 熱帯農業 統合システム",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "巴西 热带农业 农牧林复合",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "巴西 热带农业 农牧林复合",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "巴西 热带农业 农牧林复合",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 207,
+ "tekil_aday": 99,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1371/journal.pone.0231840",
+   "doi": "10.1371/journal.pone.0231840",
+   "baslik": "Commercial integrated crop-livestock systems achieve comparable crop yields to specialized production systems: A meta-analysis",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0231840",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "When dual-purpose cropping systems were excluded from the analysis, crops in ICLS yielded more than in unintegrated systems in loamy soils and achieved equal yields in most other settings, suggesting that areas of intermediate soil texture may represent a \"sweet-spot\" for ICLS implementation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-56812-y",
+   "doi": "10.1038/s41598-026-56812-y",
+   "baslik": "Selection, genetic parameters, and multi-year stability of cacao yield under agroforestry in Rondônia, Brazil.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-56812-y",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, there is a need to recommend local clones selected for high performance and stability.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "five years",
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55515/jcwc8581",
+   "doi": "10.55515/jcwc8581",
+   "baslik": "Improving an agroforestry system with livestock in southern Brazil",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Tropical Forest Issues",
+   "url": "https://doi.org/10.55515/jcwc8581",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Their technology has shown promising results, increasing animal production by up to 400% while still maintaining the tree stratum and active forest regeneration.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "400%"
+     ]
+    },
+    {
+     "cumle": "These strategies are primarily applicable to open and very open caívas, and it is recommended that other types of caívas be used for the preservation and provision of ecosystem services.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Research on caivas improvement has shown multiple benefits, emphasising the importance of continued investment in research and development, to further valorise agroforestry systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Caívas occupy significant land area and contribute to priceless forest conservation, maintaining rare and threatened trees, but challenges of legal insecurity, low economic yield and ineffective management are threatening the preservation of caívas."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture11030245",
+   "doi": "10.3390/agriculture11030245",
+   "baslik": "Seasonal Dynamics of Soil Moisture in an Integrated-Crop-Livestock-Forestry System in Central-West Brazil",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture11030245",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "During spring and summer, incident PAR was 72% and 86% lower close to the trees than at the center point.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "72%",
+      "86%"
+     ]
+    },
+    {
+     "cumle": "Our data suggest that, restrictions in AGBM accumulation shifted among seasons between water limitations in winter and light limitations during summer.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Results of this study could help to improve management and the design of ICLF systems in view of sustainability and resistance to (water) crises but should be further supported by in depth analysis of soil water dynamics as affected by climate gradients, soil types and different management practice…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1021/scimeetings.0c02090",
+   "doi": "10.1021/scimeetings.0c02090",
+   "baslik": "Structural evaluation of humic acids and soil organic matter from integrated crop-livestock-forest systems",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://doi.org/10.1021/scimeetings.0c02090",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed that the humification index, determined by LIFS in the whole soils, are directly related to 13C NMR aromaticity of HA with a Pearson correlation of R =0.65 and this aromaticity was higher in ICLF area than native vegetation area.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "So, in these integrated systems we observed an increase in organic matter stability, a promising result in line with agricultural sustainable intensification concepts; and that the LIFS technique provides an excellent alternative for structure determination of the SOM, without the need to perform c…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "five years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-204x2018001100006",
+   "doi": "10.1590/s0100-204x2018001100006",
+   "baslik": "Soil physical and biological properties in an integrated crop-livestock system in the Brazilian Cerrado",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Pesquisa Agropecuária Brasileira",
+   "url": "https://doi.org/10.1590/s0100-204x2018001100006",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Soil penetration resistance was higher in the ICLS, mainly at 0.00-0.05 m soil depth.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "four years",
+     "three years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4236/as.2017.89066",
+   "doi": "10.4236/as.2017.89066",
+   "baslik": "Changes in Soil Carbon Stocks under Integrated Crop-Livestock-Forest System in the Brazilian Amazon Region",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Agricultural Sciences",
+   "url": "https://doi.org/10.4236/as.2017.89066",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "ICLF system was the treatment that obtained the highest percentage of carbon gain (7.8%) after three years of establishment which represents to an increase of 5.5 Mg·ha-1.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "7.8%"
+     ]
+    },
+    {
+     "cumle": "Several studies indicate that the use of integrated production systems, such as integrated crop-livestock-forest systems (ICLF), improves the quality of the soil and consequently the sequestration of organic carbon in the soil.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Carbon stock data show the potential of ICLF systems to increase soil carbon stocks.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "three years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5897/ajar2015.9735",
+   "doi": "10.5897/ajar2015.9735",
+   "baslik": "Evaluation and comparison of soil under integrated crop‐livestock-forest system in the southeast of Gois, Brazil",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "African Journal of Agricultural Research",
+   "url": "https://doi.org/10.5897/ajar2015.9735",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The integrated crop-livestock-forest (ICLF) has been indicated as an important alternative of agricultural production, in economic and environmental terms.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "2 years",
+     "6 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s1806-66902014000500016",
+   "doi": "10.1590/s1806-66902014000500016",
+   "baslik": "Yield of soybean, pasture and wood in integrated crop-livestock-forest system in Northwestern Paraná state, Brazil",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Revista Ciência Agronômica",
+   "url": "https://doi.org/10.1590/s1806-66902014000500016",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In the 3rd and 4th growing season (2011/12 and 2012/13), the interference of eucalyptus reduced the soybean grain yield by 2.9 and 27.0%, respectively, and the effect was stronger close to the tree rows.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "27.0%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "The tree component did not significantly affect soybean yield in the first two growing seasons."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "four years",
+     "two growing seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1501/tarimbil_0000001233",
+   "doi": "10.1501/tarimbil_0000001233",
+   "baslik": "Türkiye’nin Doğu Akdeniz Bölgesi örtü altı domates yetiştiriciliğinde fusarium kök ve kök boğazı çürüklüğü hastalığının entegre mücadelesi",
+   "yil": 2013,
+   "dil": "tr",
+   "dergi": "Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.1501/tarimbil_0000001233",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "S+MS application reduced the viability of the pathogen inoculum at 5, 15, 25, and 35 cm soil depth while application of solarization, alone did not reach the lethal temperature for the pathogen at 35 cm soil depth.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17523/bia.v71n1p94",
+   "doi": "10.17523/bia.v71n1p94",
+   "baslik": "Sistema de integração lavoura-pecuária-floresta (ILPP) - Experiencia no Brasil",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Boletim de Indústria Animal",
+   "url": "https://doi.org/10.17523/bia.v71n1p94",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Productivity and profitability are three times higher for beef cattle and 10-30% for grain crops relative to traditional production systems.",
+     "sinif": "bulgu",
+     "birimler": [
+      "30%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/gcb.70528",
+   "doi": "10.1111/gcb.70528",
+   "baslik": "Emissions Footprints of Agriculture Around the World 1970-2020: Decreasing Land Conversion, Regional Exceptions and Increasing Management Intensity.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Global change biology",
+   "url": "https://doi.org/10.1111/gcb.70528",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Here, we define three clusters of crop-region pairings that help prioritize measures for future reduction in land use emissions from agricultural crops: (i) high-footprint, efficient land use (e.g., palm oil in Indonesia) where limiting conversion of high-carbon stock area has first priority, (ii)…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.61513/tead.1770856",
+   "doi": "10.61513/tead.1770856",
+   "baslik": "Çevrim İçi Taze Meyve ve Sebze Satın Alma Niyeti: Güven ve Algılanan Riskin Entegre Edildiği Teknoloji Kabul Modelinde Dokunsal Girdi İhtiyacının Düzenleyici Rolü",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+   "url": "https://doi.org/10.61513/tead.1770856",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bunlar arasında algılanan risk çevrim içi satın alma niyetini azaltırken, tutum ise en büyük etkiyi göstermektedir.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Bu sonuçlar bir araya getirildiğinde, meyve ve sebze e-perakendecileri, çevrimiçi alışverişin sunduğu zaman tasarrufu, çeşitlilik ve kolaylığı vurgulayan iletişim çabalarının yanı sıra, verimlilik ve etkinliği ön plana çıkaran programlar geliştirmeye odaklanırken, aynı zamanda tüketici güvenini art…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19053/01228420.v18.n3.2021.12933",
+   "doi": "10.19053/01228420.v18.n3.2021.12933",
+   "baslik": "Sistema Integrado de Diagnóstico y Recomendación, su aplicación y utilidad en la agricultura. Una Revisión",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Ciencia y agricultura",
+   "url": "https://doi.org/10.19053/01228420.v18.n3.2021.12933",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "El Sistema Integrado de Diagnóstico y Recomendación-DRIS propone un análisis holístico sobre la base de la interrelación entre nutrientes, compara las proporciones de los elementos minerales de los cultivos con valores óptimos conocidos como normas DRIS e identifica desequilibrios, deficiencias y/o…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": [
+     "10 años"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37885/978-65-89826-88-0",
+   "doi": "10.37885/978-65-89826-88-0",
+   "baslik": "ILPF - Integração Lavoura Pecuária Floresta: desafios, perspectivas, retrocessos e avanços",
+   "yil": 2021,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.37885/978-65-89826-88-0",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s1806-66902014000500018",
+   "doi": "10.1590/s1806-66902014000500018",
+   "baslik": "Research on Integrated Crop-Livestock Systems in Brazil",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Ciência Agronômica/Revista ciência agronômica",
+   "url": "https://doi.org/10.1590/s1806-66902014000500018",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5902/223613083553",
+   "doi": "10.5902/223613083553",
+   "baslik": "Integração lavoura-pecuária",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Revista Monografias Ambientais",
+   "url": "https://doi.org/10.5902/223613083553",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Pode-se concluir que este sistema, aliado ao sistema de plantio direto, atende aos quesitos de sustentabilidade e diminuição dos custos de produção das atividades, porém tem na aceitação por parte dos produtores mais tradicionais e também no elevado nível de conhecimento técnico que a prática exige.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/0034-737x202067030002",
+   "doi": "10.1590/0034-737x202067030002",
+   "baslik": "Maize yield in an integrated crop-livestock-forestry system in south Goiás, Brazil",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Revista CERES",
+   "url": "https://doi.org/10.1590/0034-737x202067030002",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Considering that only 66% of the area was used for agriculture, maize yield was higher than when it is planted in total area.",
+     "sinif": "bulgu",
+     "birimler": [
+      "66%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Based on the obtained data, it is possible to conclude that trees did not affect maize yield in a CLFS."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s10457-026-01720-3",
+   "doi": "10.1007/s10457-026-01720-3",
+   "baslik": "Agroforestry ambitions fifty years after launch of a governance-people-science boundary concept.",
+   "yil": 2027,
+   "dil": "en",
+   "dergi": "Agroforestry systems",
+   "url": "https://doi.org/10.1007/s10457-026-01720-3",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Simultaneously, climate-tree-soil-crop interactions, bio-economic, and social-ecological systems were further analysed.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4322/9786586819427",
+   "doi": "10.4322/9786586819427",
+   "baslik": "Integração Lavoura-Pecuária-Floresta:",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": null,
+   "url": "https://doi.org/10.4322/9786586819427",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Como resultado aponta tecnologias para o produtor rural para aumentar a produtividade com sustentabilidade, seja na pequena, média ou grande propriedade.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "20 anos"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4322/9786586819427-1",
+   "doi": "10.4322/9786586819427-1",
+   "baslik": "Integração LavouraPecuária-Floresta no Brasil",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Integração Lavoura-Pecuária-Floresta:",
+   "url": "https://doi.org/10.4322/9786586819427-1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1098/rsos.260775",
+   "doi": "10.1098/rsos.260775",
+   "baslik": "Overcoming barriers to sustainable agricultural intensification.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Royal Society open science",
+   "url": "https://doi.org/10.1098/rsos.260775",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0350986",
+   "doi": "10.1371/journal.pone.0350986",
+   "baslik": "Spatial assessment of soil erosion using GIS-integrated RUSLE in the Wolaita zone, Ethiopia.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0350986",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The annual soil erosion rate extends from 0.18 to 486 tons ha-1 year-1, with higher erosion intensity (46.09 to 486 tons ha-1 year-1) observed in the western portion of the study region.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "1 year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy15020378",
+   "doi": "10.3390/agronomy15020378",
+   "baslik": "Crop–Livestock Integrated Systems Improve Soil Health in Tropical Sandy Soils",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy15020378",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "At the surface layer (0–0.1 m), PA and NV exhibited the highest SHI values (0.65 and 0.63, respectively), while CLI-m showed a lower SHI (0.56).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In the subsurface layer (0.1–0.2 m), CLI-m and NV presented the highest SHI values (0.66 and 0.67, respectively), whereas PA and CLI-u had lower values (0.52 and 0.58).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "maximum, to enhance biological and chemical soil health indicators in tropical agroecosystems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29327/slactia.973225",
+   "doi": "10.29327/slactia.973225",
+   "baslik": "IMPLEMENTAÇÃO DE SISTEMAS INTEGRADOS DE PRODUÇÃO LAVOURA-PECUÁRIA-FLORESTA NA AGRICULTURA FAMILIAR CAPIXABA: ESTRATÉGIAS SUSTENTÁVEIS PARA A MITIGAÇÃO CLIMÁTICA",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Anais V SLACTIA",
+   "url": "https://doi.org/10.29327/slactia.973225",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A metodologia do ILPF inclui a rotação de culturas, integração de árvores e um manejo eficiente do solo, o que resulta em aumento da biodiversidade, melhoria da fertilidade do solo e maior resiliência contra eventos climáticos adversos.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58728/joinabt.1831254",
+   "doi": "10.58728/joinabt.1831254",
+   "baslik": "Entegre Zararlı Yönetimi Çalışmalarında Akıllı Tarım Sistemlerinin Kullanım Olanakları",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Journal of Agricultural Biotechnology",
+   "url": "https://doi.org/10.58728/joinabt.1831254",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4322/978-65-86819-38-0.1000050",
+   "doi": "10.4322/978-65-86819-38-0.1000050",
+   "baslik": "Variabilidade espacial do crescimento do eucalipto em um sistema de integração lavoura-pecuária-floresta parcialmente atingido por incêndio",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Agricultura de Precisão:",
+   "url": "https://doi.org/10.4322/978-65-86819-38-0.1000050",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A ciência brasileira foi competente ao promover a tropicalização de plantas e animais originários de biomas de climas frios e temperados do hemisfério Norte, principalmente alicerçada em ciências como biologia, química, física, economia, matemática e estatística, e tendo como pilares ciências aplic…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4322/mp.978-65-84548-10-7.c5",
+   "doi": "10.4322/mp.978-65-84548-10-7.c5",
+   "baslik": "Integração Lavoura-Pecuária-Floresta (ILPF) e a recuperação de pastagens degradadas",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Tópicos em recuperação de áreas degradadas Vol. 4",
+   "url": "https://doi.org/10.4322/mp.978-65-84548-10-7.c5",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37885/211106809",
+   "doi": "10.37885/211106809",
+   "baslik": "ATIVIDADE BIOQUÍMICA DO SOLO É AFETADA PELA IMPLANTAÇÃO DE SISTEMAS DE INTEGRAÇÃO LAVOURA, PECUÁRIA E FLORESTA",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "ILPF - Integração Lavoura Pecuária Floresta: desafios, perspectivas, retrocessos e avanços",
+   "url": "https://doi.org/10.37885/211106809",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.apsoil.2019.08.012",
+   "doi": "10.1016/j.apsoil.2019.08.012",
+   "baslik": "Soil microbial community and activity in a tropical integrated crop-livestock system",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Applied Soil Ecology",
+   "url": "https://doi.org/10.1016/j.apsoil.2019.08.012",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31510/infa.v16i2.666",
+   "doi": "10.31510/infa.v16i2.666",
+   "baslik": "SISTEMA INTEGRAÇÃO LAVOURA-PECUÁRIA-FLORESTA:",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Revista Interface Tecnológica",
+   "url": "https://doi.org/10.31510/infa.v16i2.666",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17584/rcch.2018v12i2.7387",
+   "doi": "10.17584/rcch.2018v12i2.7387",
+   "baslik": "Sistema Integrado de Diagnóstico y Recomendación (DRIS) para piña (Ananas comosus), variedad Oro Miel (MD-2)",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Revista Colombiana de Ciencias Hortícolas",
+   "url": "https://doi.org/10.17584/rcch.2018v12i2.7387",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La piña (Ananas comosus), es la tercera especie tropical más importante, se cultiva en países tropicales y subtropicales, en ese orden de ideas y dada la importancia del cultivo, se hace necesario contar con una herramienta para un adecuado diagnóstico nutricional, es así como la presente investiga…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/18069657rbcs20160209",
+   "doi": "10.1590/18069657rbcs20160209",
+   "baslik": "Biological Soil Properties in Integrated Crop-Livestock-Forest Systems",
+   "yil": 2017,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Ciência do Solo",
+   "url": "https://doi.org/10.1590/18069657rbcs20160209",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In Nova Canaã, the iCLF1 caused less disturbance in the microbial population than the degraded pasture, which was evidenced by the lower metabolic quotient and basal respiration.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:integração lavoura pecuária novas tendências",
+   "doi": null,
+   "baslik": "Integração lavoura-pecuária: novas tendências.",
+   "yil": 2017,
+   "dil": "pt",
+   "dergi": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+   "url": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1081184",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Portanto, as tomadas de decisões devem ser alicerçadas em conhecimento técnico-científico em cada fase dos processos envolvidos, principalmente aqueles que garantem à produção vegetal e animal do sistema planejado.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.18472/sustdeb.v7n1.2016.18061",
+   "doi": "10.18472/sustdeb.v7n1.2016.18061",
+   "baslik": "Integração Lavoura-Pecuaria-Floresta no Brasil: uma estratégia de agricultura sustentável baseada nos conceitos da Green Economy Initiative",
+   "yil": 2016,
+   "dil": "pt",
+   "dergi": "Sustainability in Debate",
+   "url": "https://doi.org/10.18472/sustdeb.v7n1.2016.18061",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Busca-se mostrar que a proposta ILPF, além de alinhada com os aspectos de agricultura sustentável proposta na GEI e no PNUMA, coloca-se como uma importante estratégia do Brasil - incentivada por programas de governo específicos, como o Plano de Agricultura de Baixo Carbono (Plano ABC) para atender…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s10705-016-9812-z",
+   "doi": "10.1007/s10705-016-9812-z",
+   "baslik": "Changes in soil organic carbon during 22 years of pastures, cropping or integrated crop/livestock systems in the Brazilian Cerrado",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Nutrient Cycling in Agroecosystems",
+   "url": "https://doi.org/10.1007/s10705-016-9812-z",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:o que aprendemos com o manejo integrado de pragas mip da agricultura para o controle do aedes aegypti",
+   "doi": null,
+   "baslik": "O que aprendemos com o Manejo Integrado de Pragas (MIP) da agricultura para o controle do Aedes aegypti",
+   "yil": 2015,
+   "dil": "es",
+   "dergi": "Revista de Política Agrícola",
+   "url": "https://rpa.sede.embrapa.br/RPA/article/view/1061",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A safra brasileira de grãos 2014?2015 alcançou 210 milhões de toneladas e mantém uma longa sucessão de recordes conquistados à custa de avanços tecnológicos, como tropicalização de cultivos, melhoria dos solos e do manejo das lavouras, práticas de defesa ambiental e muito empreendedorismo dos nosso…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.13083/1414-3984/reveng.v23n5p448-456",
+   "doi": "10.13083/1414-3984/reveng.v23n5p448-456",
+   "baslik": "Atributos Biológicos do Solo em Sistema de Integração Lavoura-Pecuária-Floresta, na Região Amazônica",
+   "yil": 2015,
+   "dil": null,
+   "dergi": "Revista Engenharia na Agricultura - REVENG",
+   "url": "https://doi.org/10.13083/1414-3984/reveng.v23n5p448-456",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-06832014000200025",
+   "doi": "10.1590/s0100-06832014000200025",
+   "baslik": "Physical quality of an Oxisol under an integrated crop-livestock-forest system in the Brazilian Cerrado",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Revista Brasileira de Ciência do Solo",
+   "url": "https://doi.org/10.1590/s0100-06832014000200025",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "All grazing treatments had a similar SOCpool at the 0-10 cm depth and were lower than that for NV (17.58 Mg ha-1).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.still.2013.05.004",
+   "doi": "10.1016/j.still.2013.05.004",
+   "baslik": "Impact of grazing on soil properties and cotton yield in an integrated crop–livestock system",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Soil and Tillage Research",
+   "url": "https://doi.org/10.1016/j.still.2013.05.004",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:intérêts et limites des systèmes pâturés pour caprins en zone tropicale",
+   "doi": null,
+   "baslik": "Intérêts et limites des systèmes pâturés pour caprins en zone tropicale",
+   "yil": 2012,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.inrae.fr/hal-02646201",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-204x2011001000002",
+   "doi": "10.1590/s0100-204x2011001000002",
+   "baslik": "Dimensão econômica de sistemas de integração lavoura-pecuária",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Pesquisa Agropecuária Brasileira",
+   "url": "https://doi.org/10.1590/s0100-204x2011001000002",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A tomada de decisão em prol de sistemas diversificados vis-à-vis sistemas especializados deve ser feita de acordo com os preços relativos.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-204x2011001000003",
+   "doi": "10.1590/s0100-204x2011001000003",
+   "baslik": "Sistemas de integração lavoura-pecuária na região do Cerrado",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Pesquisa Agropecuária Brasileira",
+   "url": "https://doi.org/10.1590/s0100-204x2011001000003",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A expectativa é de que a adoção de sistemas de integração lavoura-pecuária resulte em melhorias significativas na sustentabilidade socioeconômica e ambiental das propriedades e da sua região de influência.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-204x2009000800033",
+   "doi": "10.1590/s0100-204x2009000800033",
+   "baslik": "Soil macrofauna under integrated crop-livestock systems in a Brazilian Cerrado Ferralsol",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Pesquisa Agropecuária Brasileira",
+   "url": "https://doi.org/10.1590/s0100-204x2009000800033",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A total of 194 morphospecies were found, distributed among 30 groups, and the most representative in decreasing order of density were: Isoptera, Coleoptera larvae, Formicidae, Oligochaeta, Coleoptera adult, Diplopoda, Hemiptera, Diptera larvae, Arachnida, Chilopoda, Lepidoptera, Gasteropoda, Blatto…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s1516-35982009001300015",
+   "doi": "10.1590/s1516-35982009001300015",
+   "baslik": "Integração lavoura e pecuária: o estado da arte e inovações tecnológicas",
+   "yil": 2009,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Zootecnia",
+   "url": "https://doi.org/10.1590/s1516-35982009001300015",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2135/cropsci2007.07.0390",
+   "doi": "10.2135/cropsci2007.07.0390",
+   "baslik": "Soil Compaction, Corn Yield Response, and Soil Nutrient Pool Dynamics within an Integrated Crop‐Livestock System in Illinois",
+   "yil": 2008,
+   "dil": null,
+   "dergi": "Crop Science",
+   "url": "https://doi.org/10.2135/cropsci2007.07.0390",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Corn yield from 2004 to 2006 was higher (",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Microbial biomass C was also higher in the integrated system but only in 2005.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.70669/ijedt.1951174",
+   "doi": "10.70669/ijedt.1951174",
+   "baslik": "Çimento üretim hattına entegre edilen ORC tabanlı atık ısı geri kazanım sistem analizi",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Uluslararası Mühendislik Tasarım ve Teknoloji Dergisi",
+   "url": "https://doi.org/10.70669/ijedt.1951174",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Elde edilen sonuçlar, geri kazanılan enerjinin tesisin elektrik ihtiyacının önemli bir bölümünü karşılayabildiğini ve şebeke kaynaklı enerji tüketimini azaltarak kayda değer düzeyde CO2 emisyon azaltımı sağladığını göstermiştir.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51257/a-v1-s8005",
+   "doi": "10.51257/a-v1-s8005",
+   "baslik": "Présentation du MES - Pilotage et suivi des fabrications pensés comme un système intégré",
+   "yil": 2011,
+   "dil": "fr",
+   "dergi": "Automatique et ingénierie système",
+   "url": "https://doi.org/10.51257/a-v1-s8005",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 51,
+  "ornek": [
+   {
+    "baslik": "Tarımsal Gıda Tedarik Zincirlerinde Dayanıklılık: Tropikal Meyveler Üzerine Entegre Bir Risk Analizi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "SISTEMA INTEGRADO A INTELIGÊNCIA ARTIFICIAL PARA DIAGNÓSTICO FITOSSANITÁRIO: INOVAÇÃO E INCLUSÃO NA AGRICULTURA FAMILIAR",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "On the potential for crop yield increases to spare land: the role of rebound effects.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "The Sustainability of the Beef Supply Chain: An AI-Aided Systematic Literature Review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Soil carbon debt from land use change in Brazil.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Rethinking the sustainability assessment of grass-fed beef: a holistic systematic review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Prospects and complexities in sustainability impacts of global residue-based bioenergy deployment.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sensor-Based Pasture Quality Monitoring: Supporting Grazing Management and Preventing Nutritional and Metabolic Disorders in Ruminants.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Aligning private incentives with societal goals in smallholder agriculture.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Global soybean trade dynamics: Drivers, impacts, and sustainability.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Differential impact of fire, nitrogen fertilization, and unmanaged soils on the fungal mycobiome of rainfed maize.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A PARTICIPAÇÃO FAVORECE A IMPLANTAÇÃO DE UM SISTEMA INTEGRADO DE PRODUÇÃO DE ALIMENTOS, NA ETNIA XERENTE, AMAZÔNIA LEGAL, BRASIL.",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1371/journal.pone.0231840",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0231840&type=printable",
+   "durum": "okundu",
+   "sozcuk": 2086,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "Improvingsoilqualityorincreasingexperience?FCropRes.2004;86:255–66.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "PeerReviewHistory:PLOSrecognizesthe yieldsinmostothersettings,suggestingthatareasofintermediatesoiltexturemayrepre-",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "suggestthatthereisno“break-in”periodforsystemsintransitiontoICLSandthatwell-man-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "n=11",
+    "n=131",
+    "n=155",
+    "n=25",
+    "n=7"
+   ]
+  },
+  {
+   "doi": "10.1038/s41598-026-56812-y",
+   "lisans": "cc by-nc-nd",
+   "yol": "Europe PMC tam metin PMC13503921",
+   "durum": "okundu",
+   "sozcuk": 6955,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "As a consequence of these factors, the supply of cocoa has diminished, contributing to a significant increase in market prices in recent years, most notably in 2024, when prices surpassed the record threshold of US$12,000.00 per ton3.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "It is important to emphasize that Brazil possesses land suitable for expanding production, a climate favorable to cultivation, a fully integrated supply chain, and validated technologies to increase the average productivity of its plantations7–9.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The expansion of this commodity in the state of Rondônia adds another strategic advantage, represented by its geographic proximity to the Asian market via the Pacific Ocean, the so-called Bioceanic Route, which offers shorter transit times (up to 17 days less) and lower freight costs (30% less) com…",
+     "sinif": "arka plan",
+     "birimler": [
+      "17 days",
+      "30%"
+     ]
+    },
+    {
+     "cumle": "In northern Espírito Santo state, as well as in southern Bahia state, monoclonal plantings, mainly with the clones CCN 51 and PS 1319, have become prevalent, despite the inherent risks associated with genetic uniformity that may increase the incidence of pests and diseases, such as moniliasis14. ‘C…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In contrast, ‘EEOP 63’, ‘EEOP 65’, and ‘EEOP 80’ were selected from improved seed populations derived from Amazonian plantations during regional breeding initiatives conducted by CEPLAC in Rondônia. ‘EEOP 63’ and ‘EEOP 65’ show high productivity and lower incidence of witches’ broom, attributed to…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "However, there is a need to recommend local clones selected for high performance and stability.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Our hypothesis is that the existing genetic variability allows for the recommendation of superior clones and the acceleration of breeding progress in the region, thereby strengthening the sustainability of the production chain.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The maintenance of the trial has been carried out according to the technological recommendations for cacao cultivation in the Amazon, which include weed control, pruning and thinning of cacao trees, chemical fertilization, and integrated pest and disease management42.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The use of FA structures to model the G × A interaction covariance matrix is widely recommended in multi-environment trials, as it allows for the description of complex covariance patterns using a reduced number of parameters, providing parsimony in the estimation of variance components63,64.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Finally, the Ipiranga 1 clone, also self-compatible, shows yield potential above 1,100 kg ha⁻1 and is among those recommended for cultivation in southern Bahia41.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1,100 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "1,111 plants"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "CGIAR",
+    "sayi": 504
+   },
+   {
+    "ad": "Embrapa",
+    "sayi": 495
+   },
+   {
+    "ad": "Universidade de São Paulo",
+    "sayi": 448
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 442
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 385
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 299
+   },
+   {
+    "ad": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement",
+    "sayi": 267
+   },
+   {
+    "ad": "Ministère de l'Agriculture et de la Souveraineté alimentaire",
+    "sayi": 233
+   },
+   {
+    "ad": "Universidade Estadual Paulista (Unesp)",
+    "sayi": 226
+   },
+   {
+    "ad": "L'Institut Agro",
+    "sayi": 221
+   },
+   {
+    "ad": "Université Paris-Saclay",
+    "sayi": 211
+   },
+   {
+    "ad": "Leibniz Association",
+    "sayi": 207
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "Brazil",
+    "sayi": 2365
+   },
+   {
+    "ad": "United States",
+    "sayi": 2165
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 1189
+   },
+   {
+    "ad": "Germany",
+    "sayi": 1004
+   },
+   {
+    "ad": "France",
+    "sayi": 908
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 730
+   },
+   {
+    "ad": "China",
+    "sayi": 719
+   },
+   {
+    "ad": "India",
+    "sayi": 714
+   },
+   {
+    "ad": "Australia",
+    "sayi": 649
+   },
+   {
+    "ad": "Italy",
+    "sayi": 575
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 553
+   },
+   {
+    "ad": "Canada",
+    "sayi": 499
+   }
+  ],
+  "turkiye": 122
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 108.5,
+ "ram_mb_tepe": 243.7,
+ "ts": "2026-12-14T06:24:27Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 3,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.1016/j.fcr.2013.12.001",
+    "baslik": "Quantifying potential yield and lodging-related yield gaps for irrigated spring wheat in sub-tropical Australia",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1038/s41598-024-84216-3",
+    "baslik": "Agrivoltaics shading enhanced the microclimate, photosynthesis, growth and yields of vigna radiata genotypes in tropical Nigeria",
+    "kaynak": "pilot-global-solutions-20/13-agrivoltaik",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/agriculture10070252",
+    "baslik": "Evaluation of Tropical Tomato for Growth, Yield, Nutrient, and Water Use Efficiency in Recirculating Hydroponic System",
+    "kaynak": "pilot-global-solutions-20/15-topraksiz-tarim",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

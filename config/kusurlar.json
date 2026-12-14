@@ -342,7 +342,7 @@
       "beklenen": "Her çelişkinin nedeni sınıflanmış (tanım, dönem, birim, kapsam)",
       "gerceklesen": "268 çelişkili; örnek Türkiye mısır verimi 2022 FAO–TÜİK–USDA %27,3 fark",
       "tekrar_uretme": "SELECT status, count(*) FROM cross_verifications GROUP BY 1",
-      "kok_neden": "bilinmiyor (neden sınıflaması yok)",
+      "kok_neden": "268 çelişkinin 266'sı USDA FAS bağımsız tahmini ile TÜİK kökenli seriler arasında; kural tabanlı sınıf (#342, üretim hazinesi kopyası 11 Aralık): 125 yöntem farkı (sistematik yön ya da seri kırılması), 76 türetilmiş verim, 60 dönem kayması olası, 2 derleyici farkı (FAO–TÜİK), 5 açıklanamadı",
       "etkilenen_motorlar": [
         "indicators",
         "comparison",
@@ -353,11 +353,19 @@
         "ekonomik": "Verim farkı maliyet/gelir hesabına taşınabilir"
       },
       "oncelik": "P1",
-      "durum": "açık",
-      "duzeltme_pr": [],
-      "regresyon_testi": [],
+      "durum": "doğrulama bekliyor",
+      "duzeltme_pr": [
+        342
+      ],
+      "regresyon_testi": [
+        "tests/test_cross_verify.py::test_neden_sistematik_yontem_farki_ve_turetilmis_verim",
+        "tests/test_cross_verify.py::test_neden_donem_kaymasi_ve_aciklanamadi",
+        "tests/test_cross_verify.py::test_neden_ayni_koken_derleyici_farki_ve_degerler_degismez",
+        "tests/test_cross_verify.py::test_neden_seri_kirilmasi_kesintisiz_dizi_sistematik_disindaki_yil_aciklanamadi"
+      ],
       "yeniden_dogrulama": {
-        "sonuc": "bekliyor"
+        "sonuc": "bekliyor",
+        "kanit": "Kopya üzerinde 263/268 sınıflandı, 5 açıklanamadı; üretimde server-sync çalışması ve editör onayı bekleniyor"
       },
       "editor_onayi": null,
       "kapanis_tarihi": null,
@@ -402,7 +410,7 @@
       "beklenen": "Hazinedeki her kayıt ortak kanıt sözleşmesine uyar",
       "gerceklesen": "6.564 kayıttan 6.494'ü uyumlu (%98,9); örnek research:doi:10.1002/gch2.70120|eko-02",
       "tekrar_uretme": "engine_registry.contract(db)",
-      "kok_neden": "bilinmiyor (uyumsuz alanlar ayrı ayrı incelenmedi)",
+      "kok_neden": "app/comparison/science_fulltext.py Europe PMC künyelerinde doğrulama alanına kaynak adını da yazıyordu ('künye (Europe PMC)'); engine_registry.contract yalnız tam 'künye' kabul ediyordu (70 kayıt). Ayrıca K-019 geri çekme kayıtları ('geri_cekildi', 4 kayıt) ihlal sayılıyordu.",
       "etkilenen_motorlar": [
         "arastirma_yurutucu",
         "science"
@@ -412,11 +420,18 @@
         "ekonomik": "Yok"
       },
       "oncelik": "P2",
-      "durum": "açık",
-      "duzeltme_pr": [],
-      "regresyon_testi": [],
+      "durum": "doğrulama bekliyor",
+      "duzeltme_pr": [
+        355
+      ],
+      "regresyon_testi": [
+        "tests/test_engine_registry.py::test_contract_treats_annotated_kunye_and_withdrawal_as_kunye_but_not_findings",
+        "tests/test_engine_registry.py::test_europe_pmc_seed_writes_plain_kunye"
+      ],
       "yeniden_dogrulama": {
-        "sonuc": "bekliyor"
+        "sonuc": "geçti",
+        "tarih": "2026-12-11",
+        "kanit": "Üretim verisi (data c29ae13, r2.duckdb): knowledge_entries 7110/7110 uyumlu (önce 74 ihlal). Bir sonraki üretim çalışmasının run_ledger kaydıyla doğrulanmalı."
       },
       "editor_onayi": null,
       "kapanis_tarihi": null,
@@ -443,11 +458,17 @@
         "ekonomik": "Gereksiz ağ trafiği ve süre"
       },
       "oncelik": "P2",
-      "durum": "açık",
-      "duzeltme_pr": [],
-      "regresyon_testi": [],
+      "durum": "doğrulama bekliyor",
+      "duzeltme_pr": [
+        356
+      ],
+      "regresyon_testi": [
+        "tests/test_comparison_faostat.py::test_release_copy_is_read_before_fao_bulk"
+      ],
       "yeniden_dogrulama": {
-        "sonuc": "bekliyor"
+        "sonuc": "geçti",
+        "tarih": "2026-12-11",
+        "kanit": "Canlı: veri-faostat Release ekindeki Production_Crops_Livestock ZIP'i ~10 sn'de okundu; 2022-2023 için 141 gözlem, 7 ülkenin tamamı (ABD ve Fransa dahil). Üretim çalışmasında yöntem 'release' görünmeli."
       },
       "editor_onayi": null,
       "kapanis_tarihi": null,
@@ -608,13 +629,18 @@
         "ekonomik": "Yok"
       },
       "oncelik": "P1",
-      "durum": "düzeltiliyor",
+      "durum": "doğrulama bekliyor",
       "duzeltme_pr": [
-        327
+        327,
+        345
       ],
-      "regresyon_testi": [],
+      "regresyon_testi": [
+        "tests/test_knowledge.py::test_editor_withdrawal_hides_record_keeps_history_and_blocks_reentry"
+      ],
       "yeniden_dogrulama": {
-        "sonuc": "bekliyor"
+        "sonuc": "geçti",
+        "tarih": "2026-12-11",
+        "kanit": "data c29ae13: 4 geri çekme kaydının 4'ünde son sürüm geri_cekildi; knowledge.latest ile görünen research kayıtlarında diş/insan tıbbı başlığı yok (kalan 'oral' eşleşmeleri veteriner ve yem çalışmaları); V4 sınavı geliştirme 25/0/10/0, nihai 8/1/6/0 (S6, S7 doğru çekimser). Sınav okuyucusu son sürümü okuyacak biçimde düzeltildi (#345)."
       },
       "editor_onayi": null,
       "kapanis_tarihi": null,

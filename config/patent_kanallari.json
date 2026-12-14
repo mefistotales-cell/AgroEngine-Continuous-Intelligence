@@ -1,0 +1,54 @@
+{
+ "aciklama": "Patent veri tabanı kanalları (V7 §14, 13 Aralık 2026). Okuyucu yalnız sunucuda çalışır ve bir kanal ancak üç koşul birlikte sağlanınca sorgulanır: etkin=true, lisans_dogrulandi=true (editör kullanım koşullarını okuyup onayladı) ve anahtar_dosyasi sunucuda okunabilir. Anahtar depoya konmaz. Koşullar doğrulanana kadar tüm kanallar kapalıdır; sunucu yalnız koşul sayfasına erişimi (robots izinli) ölçer. Ayrıştırıcılar örnek yanıtla doğrulanmadı: ilk gerçek yanıt editör incelemesinden geçer. İhlal önerisi üretilmez, yayın yok.",
+ "kanallar": [
+  {
+   "ad": "EPO Open Patent Services",
+   "kuresel_ad": "EPO Open Patent Services",
+   "bicim": "epo_ops",
+   "api_adresi": "https://ops.epo.org/3.2/rest-services",
+   "kosullar_adresi": "https://www.epo.org/en/searching-for-patents/data/web-services/ops",
+   "anahtar_dosyasi": "/etc/agroengine/epo-ops-key",
+   "etkin": false,
+   "lisans_dogrulandi": false,
+   "not": "Kayıt ve OAuth istemci kimliği gerekir; adil kullanım kotası koşul sayfasından doğrulanacak."
+  },
+  {
+   "ad": "The Lens",
+   "kuresel_ad": "The Lens",
+   "bicim": "lens",
+   "api_adresi": "https://api.lens.org/patent/search",
+   "kosullar_adresi": "https://about.lens.org/policies/",
+   "anahtar_dosyasi": "/etc/agroengine/lens-token",
+   "etkin": false,
+   "lisans_dogrulandi": false,
+   "not": "Erişim belirteci gerekir; ticari olmayan kullanım koşulları doğrulanacak."
+  },
+  {
+   "ad": "USPTO Open Data Portal",
+   "kuresel_ad": "USPTO Open Data Portal",
+   "bicim": null,
+   "api_adresi": null,
+   "kosullar_adresi": "https://data.uspto.gov/",
+   "anahtar_dosyasi": "/etc/agroengine/uspto-odp-key",
+   "etkin": false,
+   "lisans_dogrulandi": false,
+   "not": "API adresi ve yanıt biçimi koşul sayfasından doğrulanınca ayrıştırıcı eklenir."
+  },
+  {
+   "ad": "WIPO PATENTSCOPE",
+   "kuresel_ad": "WIPO PATENTSCOPE",
+   "bicim": null,
+   "api_adresi": null,
+   "kosullar_adresi": "https://www.wipo.int/patentscope/en/data/",
+   "anahtar_dosyasi": null,
+   "etkin": false,
+   "lisans_dogrulandi": false,
+   "not": "Toplu veri ve web hizmeti koşulları (ücretli olabilir) doğrulanmadan bağlanmaz; ücretli hizmet açılmaz."
+  }
+ ],
+ "sorgu": {
+  "ipc_siniflari": ["A01B", "A01C", "A01D", "A01F", "A01G", "A01J", "A01K", "A23K", "C05"],
+  "son_gun": 30,
+  "kanal_basina_en_cok": 50
+ }
+}

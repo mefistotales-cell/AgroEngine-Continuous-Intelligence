@@ -85,3 +85,16 @@ def test_no_failures_gives_empty_reasons(tmp_path):
     write(tmp_path, "source-intake.json", {"sources": [{"name": "A", "status": "ok"}]})
     s, _ = rl.summarize(tmp_path)
     assert s["failure_kinds"] == {} and s["failed_detail"] == {}
+
+
+def test_summary_separates_failures_of_enabled_sources(tmp_path):
+    import json as _json
+    from app import run_ledger as rl
+    from app.research_network import registry
+    reg = registry()
+    on = next(r["name"] for r in reg if r.get("enabled"))
+    off = next(r["name"] for r in reg if not r.get("enabled"))
+    (tmp_path / "source-intake.json").write_text(_json.dumps({"registered_sources": 2, "sources": [
+        {"name": on, "status": "failed", "error": "timed out"}, {"name": off, "status": "failed", "error": "HTTP Error 403"}]}))
+    s, _ = rl.summarize(tmp_path)
+    assert s["sources_failed"] == 2 and s["sources_enabled"] == 1 and s["sources_failed_enabled"] == [on]

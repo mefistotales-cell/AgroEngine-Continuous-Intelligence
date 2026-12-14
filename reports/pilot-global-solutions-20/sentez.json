@@ -1,0 +1,760 @@
+{
+ "gorevler": {
+  "1": {
+   "sorun": "Kurak ve yarı kurak bölgelerde sulama suyu, tarımın en büyük su tüketimi kalemidir ve kuraklık dönemlerinde tahsis kısılıyor. Sorun yalnız miktar değil: karık/salma sulamada suyun önemli kısmı bitkiye ulaşmadan kayboluyor, yeraltı suyu düşüyor ve tuzlanma artıyor.",
+   "neden": "Bitki su tüketimi (ETc) iklimle belirlenir. Kayıplar ise yöntemden (yüzey akışı, derine sızma, buharlaşma) ve zamanlamadan (gereksiz sulama) kaynaklanır. Birçok ürün belirli gelişme dönemlerinde su açığına dayanıklıdır; kontrollü su açığı (RDI) bu fizyolojiye dayanır.",
+   "teknolojiler": "Damla ve toprakaltı damla sulama, kontrollü ve sürekli kısıntılı sulama (RDI, SDI), kısmi kök bölgesi kurutma, toprak nemi sensörüyle (tansiyometre, kPa eşiği) zamanlama, AquaCrop gibi modellerle planlama ve IoT izleme. Bu taramada ülke dağılımında Çin, ABD, Hindistan, İtalya ve İspanya öne çıkıyor; Türkiye 362 yayınla 7. sırada (OpenAlex, yayın sayısı).",
+   "basarisiz": "Kısıntılı sulama her zaman su verimliliğini artırmıyor. Tüketilen su (ET) bazında yaklaşık %20'den fazla kısıntıda su verimliliği düşüyor (10.13031/irrig.20152143372). Birçok denemede %80–90 ETc ile tam sulama arasında verim farkı anlamlı çıkmadı (10.1002/ird.2539, 10.4172/2168-9768.1000172). İspanya kirazında kontrollü ve sürekli kısıntı ilk yıl %41 ve %23 su tasarrufu sağladı (DOI yok; başlık: Respuesta del cerezo var Prime Giant al riego deficitario). Bu, suyun tasarruf edilebildiğini ama kazancın ürüne ve döneme bağlı olduğunu gösteriyor.",
+   "bolgeler": "Konya Kapalı Havzası (yeraltı suyu düşüşü; buğday, şeker pancarı, mısır), GAP Harran Ovası (pamuk, tuzlanma riski), Ege ve Akdeniz (zeytin, bağ, narenciye: RDI için uygun çok yıllık bitkiler), Trakya (ayçiçeği). Bu öneri iklim ve ürün desenine dayanır; bölgesel saha denemesi gerekir.",
+   "arastirmalar": [
+    "Türkiye'de zeytin, bağ ve narenciyede çok yıllı RDI denemeleri ve meyve kalitesine etkisi.",
+    "Konya Havzası'nda toprak nemi sensörü eşiğine dayalı zamanlamanın, çiftçi uygulamasıyla aynı parsellerde karşılaştırılması.",
+    "Kısıntının tuzlanma (kök bölgesinde tuz birikimi) üzerindeki uzun dönem etkisi."
+   ],
+   "yetenekler": [
+    "Ürün ve gelişme dönemine göre su açığı toleransı bilgisini yapılandırılmış tablo olarak tutmak.",
+    "Meteoroloji verisinden ETc hesaplayıp sulama zamanı önerisi üreten modül (karar destek; yayın değil)."
+   ]
+  },
+  "3": {
+   "sorun": "Çiftçi verimi ile iklimin ve çeşidin izin verdiği verim potansiyeli arasında büyük bir açık var. Örneğin Kansas'ta çiftçi verimi potansiyelin yaklaşık 35 bushel/akre altında bildiriliyor (10.4148/2378-5977.7449). Türkiye için de verim açığını hesaplayan bir çalışma var (10.24925/turjaf.v6i10.1339-1346.1825).",
+   "neden": "Verim açığı azot ve kükürt yetersizliği, geç veya seyrek ekim, hastalık (fungisit eksikliği), su stresi, toprak işleme ve ekim nöbeti gibi birçok yönetim kaleminin birleşiminden doğar. Modern çeşitler genetik potansiyeli yükseltti (yerel çeşitlere göre ortamlar ortalamasında +%102; 10.3390/plants10122612), ancak yönetim eksik kalırsa bu potansiyel kullanılamıyor.",
+   "teknolojiler": "Bütünleşik yönetim paketleri (azot+kükürt+sıklık+fungisit), azot-fosfor yönetiminin optimize edilmesi (bir denemede verimde %12,7, azot kullanım etkinliğinde %47,6 artış; 10.3389/fpls.2026.1952966), ekim nöbetine baklagil ve çok yıllık otlar eklenmesi (10.3389/fagro.2025.1732922), korumalı toprak işleme (sıfır ve azaltılmış işlemede 4457 ve 4449 kg/ha; 10.29133/yyutbd.236391).",
+   "basarisiz": "Kansas'ta yoğun yönetim, 'genişletilmiş' düzeyin ötesinde ek verim getirmedi (10.3389/fpls.2022.772232): girdiyi artırmak her zaman verimi artırmıyor. Derin sürüm en yüksek verimi verse de net getirisi korumalı işlemeden düşük kaldı (10.29133/yyutbd.236391).",
+   "bolgeler": "İç Anadolu (kuru tarım; su ve azot yönetimi belirleyici), Güneydoğu Anadolu (Mardin-Kızıltepe'de tescilli çeşit denemeleri var: 10.29133/yyutbd.236278), Trakya ve Çukurova (yüksek potansiyel; hastalık ve azot yönetimi), Van (yüksek rakım; 10.29133/yyutbd.495652). Öneri; saha doğrulaması gerekir.",
+   "arastirmalar": [
+    "Türkiye'de il bazında verim açığının çok lokasyonlu 'yoğun yönetim vs çiftçi uygulaması' denemeleriyle ölçülmesi (Kansas modeli).",
+    "Kuru koşulda azot dozu × ekim zamanı × çeşit etkileşimi.",
+    "Korumalı toprak işlemenin iç bölgelerde uzun dönem verim kararlılığı."
+   ],
+   "yetenekler": [
+    "İl ve ilçe ölçeğinde verim potansiyeli (iklim + toprak) ile TÜİK verimi arasındaki açığı hesaplayan analiz.",
+    "Deneme sonuçlarını 'yönetim kalemi → verim etkisi' biçiminde yapılandırılmış saklama."
+   ]
+  },
+  "2": {
+   "sorun": "Huanglongbing (HLB, greening), turunçgil kanseri, tristeza ve Phytophthora dünyada narenciye üretimini tehdit ediyor. HLB Florida ve Brezilya'da büyük kayıplara yol açtı; São Paulo'da kanserli parsel oranı mevzuat gevşetildikten sonra 2009–2012'de %893 arttı (10.1590/s0103-20032014000300008).",
+   "neden": "HLB, psillid (Diaphorina citri) ile taşınan ve floemde yaşayan bir bakteridir (Candidatus Liberibacter); belirtiler aylar sonra çıkar, bu yüzden erken teşhis zor. Kanser yağmur ve rüzgârla, tristeza yaprak bitleriyle yayılır.",
+   "teknolojiler": "Derin öğrenmeyle yaprak hastalığı tespiti (kamuya açık veri setinde mAP %88,74, kendi veri setinde %99,23; 10.3389/fpls.2026.1987151 — model/laboratuvar düzeyi), uzaktan algılama, vektör (psillid) yönetimi, hastalıklı ağaçların sökümü, sertifikalı fidan ve böcek geçirmez örtüler. Araştırmada Florida Üniversitesi ve USDA-ARS öne çıkıyor. İkinci turda 74 yeni ilgili yayın eklendi (toplam 133). Brezilya/ABD saha denemesinde bir uygulamada hastalık görülme oranı %90, ilerleme hızı %50 azaldı; bu etki vektör kontrolü olan ve olmayan parsellerde benzerdi (10.1094/pdis-03-12-0314-re). Uzaktan algılamada kanser yaprak tespitinde RBF sınıflandırıcı %94–100 doğruluk verdi (10.3390/rs11111373, laboratuvar).",
+   "basarisiz": "Psillidin yoğun kimyasal kontrolü HLB yönetiminin ana yolu olarak öneriliyor ama pahalı, sürdürülebilir değil ve genel olarak etkisiz bulunuyor (10.1111/eea.12025). Brezilya ve ABD'de HLB'ye rağmen üretim sürdürülse de hastalık kontrol altına alınamadı (10.1002/ppp3.10643). Ders: tek başına ilaçlama çözüm değil; bölgesel koordinasyon, sertifikalı fidan ve erken söküm birlikte gerekir. İkinci tur başarısızlıkları: hastalıklı ağaç sökümü (roguing) bir çalışmada etkisiz bulundu (10.1079/9781786394088.0222). Psillidin yoğun kimyasal kontrolü HLB'ye karşı ana strateji olarak öneriliyor ama pahalı, sürdürülemez ve genellikle etkisiz (10.1111/eea.12025). Bir bitki ekstraktı HLB tedavisinde bilinen bir flavonoidden farklı etki göstermedi (10.1515/opag-2025-0470). São Paulo'da kanserli parsel oranı 2009–2012 arasında, mevzuat gevşetildikten sonra %893 arttı (10.1590/s0103-20032014000300008). Bu, düzenleme gevşemesinin bedelini gösteriyor.",
+   "bolgeler": "Akdeniz kıyısı narenciye kuşağı (Adana, Mersin, Hatay, Antalya, Muğla). HLB Türkiye'de bildirilmedi; bu taramada Türkiye adresli HLB yayını yok (OpenAlex'te konu sorgusunda Türkiye 27 yayın). Öncelik hastalık girişi öncesi izleme olmalı; bu bir öneridir.",
+   "arastirmalar": [
+    "Türkiye'de psillid (D. citri ve Trioza erytreae) izleme ağı ve tuzak verisi.",
+    "Yerel narenciye hastalıkları (kanser, Alternaria, Phytophthora) için görüntü tabanlı teşhis modelinin Türkiye bahçe verisiyle doğrulanması.",
+    "Sertifikalı fidan sisteminin hastalık girişini önlemedeki etkisinin değerlendirilmesi."
+   ],
+   "yetenekler": [
+    "Karantina zararlıları için uluslararası bildirim (EPPO) izleme kanalı.",
+    "Görüntü teşhis modellerinin saha doğruluğunu laboratuvar doğruluğundan ayıran alan."
+   ]
+  },
+  "4": {
+   "sorun": "Mısır çiçeklenme döneminde (püskül ve koçan püskülü çıkışı) yüksek sıcaklığa en duyarlıdır; polen canlılığı ve tane bağlama düşer. Sıcak dalgalarının artması ana mısır kuşaklarında verim riskini büyütüyor.",
+   "neden": "35 °C üzerinde polen canlılığı ve döllenme azalır, çiçeklenme senkronu bozulur (ASI artışı); su stresi eşlik ederse etki büyür. Türkiye'de fide döneminde 35 °C'ye göre 40 ve 45 °C'de klorofil azaldı (10.23902/trkjnat.289527); Güneydoğu Anadolu'da su ve sıcaklık stresi çiçeklenmeyi geciktirdi (10.19159/tutad.302911).",
+   "teknolojiler": "Ekim zamanını sıcak dönemden kaçırmak, çiçeklenmede sulamayla kanopi sıcaklığını düşürmek, sıcağa toleranslı hibritler (CIMMYT, ICAR), malçlama, silisyum gibi yaprak ya da tohum uygulamaları. İkinci turda 38 yeni ilgili yayın eklendi. Çin'de koçan yaprakları iç koçan sıcaklığını dış koçana göre yaklaşık 5 °C düşürerek polen tüpü büyümesini ve döllenmeyi koruyor (10.1016/j.xplc.2023.100629). Malçlama ekim-çıkış döneminde toprak sıcaklığını %14,3 artırıp çıkışı öne aldı, ama geç ekim uygulamaları erken sonbahar donuyla 4–8 gün kısalan generatif dönem yaşadı (10.3390/su9091500, saha). Erken dönem sıcak stresi tanede proteini %42'ye, nişastayı %50'ye kadar azalttı (10.2135/cropsci2015.09.0537, Arjantin/İspanya).",
+   "basarisiz": "Bir çalışmada tane verimi ve tane sayısı, püskül çıkarma çevresindeki kritik dönemdeki sıcak stresle anlamlı ilişki göstermedi (10.1016/j.agrformet.2020.108274). Bu, sıcaklık eşiğinin tek başına iyi bir verim kaybı göstergesi olmadığını düşündürüyor. ZY 309 hibritinde yaprak fotosentezinin 28 ve 30 °C'de kontrolden %27,19 ve %39,00 yüksek kalması verim kaybını önlemedi (10.3389/fpls.2026.1826388): fotosentez toleransı tane bağlamayı korumuyor. Sıcak stresi taze koçan verimini iki hibritte %21,8 ve %19,8 azalttı; taze tane verimi yalnızca sıcağa duyarlı hibritte düştü (%6,9; 10.3390/agronomy12061363). Hibrit seçimi bu yüzden kritik.",
+   "bolgeler": "Çukurova ve Güneydoğu Anadolu ikinci ürün mısırı, çiçeklenmenin Temmuz sıcaklarına denk geldiği alanlar. Güneydoğu Anadolu'da su kısıntısı ve yüksek sıcaklıkta mısır genotiplerinin çiçeklenmesi çalışılmış (10.19159/tutad.302911); fidelerde 35–45 °C'de pigment değişimi incelenmiş (10.23902/trkjnat.289527). OpenAlex'te 117 Türkiye adresli yayın var. Ekim tarihi ve hibrit önerisi bölgesel deneme ister; öneridir.",
+   "arastirmalar": [
+    "Çukurova'da ikinci ürün mısırda ekim tarihi × hibrit denemesi; çiçeklenme günü sıcaklığı ile tane bağlama ilişkisi.",
+    "Çiçeklenmede sulamanın kanopi sıcaklığı ve polen canlılığına etkisi (termal kamera ile).",
+    "Türkiye'de tescilli hibritlerin sıcak toleransı taraması."
+   ],
+   "yetenekler": [
+    "Fenoloji takvimi (ekim tarihi + sıcaklık toplamı) ile çiçeklenme günü tahmini ve sıcak dalgası uyarısı.",
+    "Meteoroloji tahminiyle ürün evresi riskini birleştiren kural tabanlı uyarı."
+   ]
+  },
+  "5": {
+   "sorun": "Herbisit direnci, ilaç kalıntısı kısıtları ve işgücü azlığı yabancı ot kontrolünü zorlaştırıyor. Robotik ve görüntü tabanlı sistemler ilacı yalnız ota uygulamayı ya da mekanik/ısıl yolla ilaçsız kontrolü hedefliyor.",
+   "neden": "Yabancı otlar ürünle su, ışık ve besin için yarışır; tek etken maddeye dayalı kontrol direnç seçer. Ot-ürün ayrımını sahada doğru yapmak (ışık, gölge, örtüşen yapraklar) teknik darboğazdır.",
+   "teknolojiler": "Derin öğrenme ile ot tespiti, noktasal püskürtme, mekanik çapa robotları, lazer ve alevle yakma. Türkiye'de hassas ilaçlama robotu prototipi geleneksel uygulamaya göre %55,22 daha az ilaç kullandı (1,6 m² test alanı; 10.15832/tbd.33629 — prototip). İran'da alevle yakmada 3 gün sonraki ot kontrolü 1 gün sonrakinden yüksek bulundu (10.7726/ajast.2014.1003, saha). İkinci turda 52 yeni ilgili yayın eklendi (toplam 92). Yeni yayınların çoğu görüntü tanıma modeli (YOLO türevleri; doğrulama setinde mAP50 %73 gibi değerler, 10.21203/rs.3.rs-11177082/v1). Bunlar model başarısıdır, tarladaki ot kontrol başarısı değildir.",
+   "basarisiz": "Değişken oranlı püskürtme sisteminin sahada sabit orana göre anlamlı fark yaratmadığı (10.1016/j.compag.2019.03.023) ve ayçiçeğinde mekanik çapa ile herbisit arasında tohum veriminde fark çıkmadığı (10.33462/jotaf.1102589) bildirildi. Mekanik çapanın verimi düşürmeden herbisitin yerini alabileceğini, değişken oranlının ise her koşulda kazanç sağlamadığını gösteriyor. İkinci tur başarısızlıkları: ev bahçesi robotu Tertill, misinalı tırpan olmadan etkisiz kaldı (10.3390/agronomy12081754). Hiperspektral sınıflandırıcılı değişken oranlı uygulama sahada sabit oranlı uygulamadan anlamlı farklı çıkmadı (10.1016/j.compag.2019.03.023). Türkiye'de ayçiçeğinde herbisit ile mekanik çapa arasında tohum veriminde genellikle fark bulunmadı (10.33462/jotaf.1102589). Robotik ot kontrolünün saha düzeyinde ölçülmüş kanıtı hâlâ zayıf; görev bu yüzden kısmi kalabilir.",
+   "bolgeler": "Trakya ayçiçeği, Çukurova pamuk ve mısır, Konya şeker pancarı (sıra arası geniş ürünler robotik çapaya uygun). Öneridir.",
+   "arastirmalar": [
+    "Türkiye ürün ve yabancı ot türleri için açık etiketli görüntü veri seti.",
+    "Robotik çapanın sıra üzeri ot kontrolündeki etkinliğinin çok lokasyonlu ölçümü.",
+    "Noktasal püskürtmede ilaç tasarrufu ile kontrol başarısının birlikte ölçülmesi."
+   ],
+   "yetenekler": [
+    "Prototip, saha ve ticari aşamayı ayıran teknoloji olgunluk etiketi.",
+    "Teknoloji değerlendirmelerinde 'laboratuvar doğruluğu' ile 'tarla başarısı'nı ayrı alanlarda tutmak."
+   ]
+  },
+  "6": {
+   "sorun": "İlkbahar geç donları çiçek ve küçük meyveyi öldürerek kayısı, kiraz, elma ve badem bahçelerinde yıllık ürünü yok edebiliyor. 2025 Niğde don olayı Türkiye'de güncel bir örnek (10.65500/agriculture-2026-001).",
+   "neden": "Radyasyon donu açık ve rüzgârsız gecelerde soğuk havanın çukurlarda birikmesiyle olur; çiçeklenmenin iklim ısınmasıyla öne kayması riski artırır. Kritik sıcaklık fenolojik evreye göre değişir.",
+   "teknolojiler": "Rüzgâr makineleri, üstten yağmurlama, ısıtıcılar, örtüler, mikroiklim sensörleri ve don tahmin modelleri. İkinci turda Kore'den bir saha denemesi bulundu (10.36899/japs.2026.1.0008, M.9 anaçlı elma). Denemede rüzgâr makinesi bahçe hava sıcaklığını en fazla 2,2 °C artırdı, nemi pek etkilemedi. Yağmurlama sıcaklığı orta düzeyde artırdı, bağıl nemi %10'dan fazla yükseltti. Aynı çalışmada çiçek zararı koruma uygulamalarıyla %17,8 ve %19,5'e indi; korumasız kontrolde %28,2 idi. Bu cümleyi motor 'soruyla ilişkisiz' sınıfına koydu, çünkü 'These modifications' önceki cümleye gönderme yapıyor; özet bağlamından elle okundu (ders adayı D10). Kontrollü dondurma testlerinde zarar sıkı salkım evresinde –4 °C'de başladı; tam çiçekte –2 °C'de tam nekroz görüldü. Kritik sıcaklık fenolojik evreye bağlı.",
+   "basarisiz": "Türkiye'deki 2025 Niğde don olayı vaka çalışmasına göre (10.65500/agriculture-2026-001, nitel), üreticilerin yaygın uyguladığı yağmurlama ve yakmaya dayalı ısıtma uzun ve şiddetli donda sınırlı etkili oldu. Pasif önlemler (yer seçimi, çeşit, toprak yönetimi) uzun dönem riski azaltıyor ama aşırı olaylarda tek başına yetersiz kaldı. Kirazda iki don olayında BBCH evresi ile zarar ya da verim arasında anlamlı ilişki bulunmadı (10.3390/agronomy16161604). Zarar bahçe ortamı × çeşit etkileşimine bağlıydı; ortalama zarar bir bahçede %45,3 ve %55,3, diğerinde %25,0 ve %41,9 oldu. Dolayısıyla tek bir evre-eşik tablosuna dayalı uyarı yetersiz kalabilir.",
+   "bolgeler": "Malatya (kayısı), Niğde (elma; 2025 don olayı), Isparta ve Amasya (elma), Afyon ve Konya (kiraz). Niğde vaka çalışması bu bölgede aktif korumanın şiddetli donda sınırlarını gösteriyor. Öncelik, bahçe ölçeğinde mikroiklim ölçümü ve çeşit seçimi olabilir. OpenAlex'te bu sorgu için yalnızca 3 Türkiye adresli yayın var; boşluk büyük. Öneridir.",
+   "arastirmalar": [
+    "Türkiye meyve bahçelerinde don koruma yöntemlerinin aynı gece ölçümlü karşılaştırması.",
+    "Bahçe ölçeğinde mikroiklim sensör ağı ile meteoroloji tahmininin doğruluk karşılaştırması.",
+    "Niğde 2025 olayında uygulanan yöntemlerin sonuç analizi."
+   ],
+   "yetenekler": [
+    "Bahçe koordinatı + fenoloji + gece en düşük sıcaklık tahmini ile don riski uyarısı.",
+    "Saha ölçüm verisi (sensör) alımı için standart veri biçimi."
+   ]
+  },
+  "7": {
+   "sorun": "Sıcak stres süt verimini, döl verimini ve hayvan refahını düşürüyor. Türkiye'nin güney ve güneydoğusunda yaz aylarında sıcaklık-nem indeksi eşikleri aşılıyor (Hatay, Diyarbakır, Şanlıurfa, Siirt çalışmaları: 10.37908/mkutbd.1004986, 10.47027/duvetfd.903780, 10.31196/huvfd.828885, 10.19159/tutad.338044).",
+   "neden": "İnek metabolik ısı üretir; THI yükseldiğinde ısı atamaz, yem tüketimi düşer, solunum ve vücut sıcaklığı yükselir. Sıcak stres rektal sıcaklığı artırdı (10.3168/jds.2009-2343).",
+   "teknolojiler": "Islatma + fan (soaking), tünel havalandırma, otomatik serinletme sistemleri, rumen bolusu ve boyun tasmasıyla vücut sıcaklığı ve geviş izleme. Çin'de 1208 inekte otomatik serinletme mekanizması çalışıldı (10.3390/ani14172586); 8 serinletme seansında solunum sayısı ve yeme süresi 5 seansa göre düşük (10.3390/su151511665). Bir etki değerlendirmesinde laktasyon başına yaklaşık 0,31 ton süt kaybı önlendi (95% GA 0,15–0,48; 10.1371/journal.pone.0350503, model/gözlem). Sıcak iklimde tünel havalandırmanın rektal sıcaklığa etkisi Türkiye adresli çalışmada ölçüldü (10.1007/s11250-020-02309-3).",
+   "basarisiz": "Ek serinletme seansları vücut iç sıcaklığını anlamlı değiştirmedi (10.3390/su151511665): solunum ve davranış düzelse de iç sıcaklık her zaman düşmüyor. Sıcak stresin süt bileşimine ve somatik hücreye etkisi bir çalışmada bulunmadı (10.3168/jds.2024-25498).",
+   "bolgeler": "Şanlıurfa, Diyarbakır, Hatay, Adana, Aydın (yüksek THI). Islatma+fan ve tünel havalandırma ilk adaylar; öneridir, işletme ölçeğinde ölçüm gerekir.",
+   "arastirmalar": [
+    "Türkiye işletmelerinde ıslatma+fan ve tünel havalandırmanın süt verimi ve döl verimine etkisi (yaz boyu, kontrollü).",
+    "Yerli ırk melezleri ile Holstein'ın sıcak stres yanıtı.",
+    "Sensör verisiyle (geviş, aktivite, vücut sıcaklığı) sıcak stres uyarısı."
+   ],
+   "yetenekler": [
+    "İl bazında günlük THI hesaplayıp süt sığırı uyarısı üretme.",
+    "Hayvan sensör verisi için içe aktarma şeması (geviş, aktivite, sıcaklık)."
+   ]
+  },
+  "9": {
+   "sorun": "Klinik ve subklinik mastitis süt kalitesini düşürür, antibiyotik kullanımını artırır. Robotik sağım yaygınlaştıkça her sağımda süt kalitesini otomatik ölçen sensörler önem kazanıyor.",
+   "neden": "Meme enfeksiyonu somatik hücre sayısını (SCC) ve elektriksel iletkenliği artırır, laktoz düşer. Yüksek verimli inekler daha duyarlı: mastitisli ineklerin pik süt verimi sağlıklılardan yüksek (p<0,005; 10.3390/ani14030427).",
+   "teknolojiler": "Çevrimiçi elektriksel iletkenlik, renk, SCC ve spektroskopi sensörleri; otomatik sağım robotlarında sensör füzyonu. Bulanık mantıkla sensör birleştirme klinik mastitis tespitinde başarı oranını iki-üç kat artırdı (aralık %21,9–32,0; 10.3920/9789086866632_039). Tüm robot üreticilerinin sensör işaretleri, DHIA SCC sınıflamasıyla ilişkili bulundu (10.3390/ani12162131, Almanya).",
+   "basarisiz": "Sensör tek başına düşük başarı veriyor (füzyonla bile %21,9–32,0 başarı oranı). Kuru döneme girişte enfekte ve sağlıklı loblar arasında SCC farkı anlamlı çıkmadı (10.1501/vetfak_0000002626): SCC tek başına güvenilir ayırıcı değil. Üretici iddiaları bağımsız doğrulamadan ayrı tutulmalı.",
+   "bolgeler": "Robotik ve büyük ölçekli işletmelerin yoğun olduğu İzmir, Balıkesir, Konya, Bursa. Türkiye'de robotik sağımın SCC'ye etkisi çalışılmış (10.33188/vetheder.1225545); öneridir.",
+   "arastirmalar": [
+    "Türkiye işletmelerinde sensör uyarılarının klinik muayene ve bakteriyolojiyle doğrulanması (duyarlılık/özgüllük).",
+    "Küçük işletmeler için düşük maliyetli iletkenlik sensörü prototipi.",
+    "Mastitis uyarısının antibiyotik kullanımına etkisi."
+   ],
+   "yetenekler": [
+    "Sensör doğrulama çalışmalarında duyarlılık, özgüllük ve yanlış alarm oranını yapılandırılmış alan olarak çıkarma.",
+    "Üretici firma beyanı ile bağımsız çalışmayı ayıran kaynak etiketi."
+   ]
+  },
+  "10": {
+   "sorun": "Kaba yem açığı ve kuraklık, yonca ve silajlık mısıra bağımlılığı riskli hale getiriyor. Kurağa dayanıklı, az su isteyen yem bitkileri Türkiye'de yeterince yaygın değil.",
+   "neden": "Yonca ve mısır yüksek su ister; kuru ve sıcak bölgelerde verim düşer. Sorgum-sudanotu, tritikale, fiğ-tahıl karışımları ve kışlık ara ürünler suyu daha verimli kullanabilir.",
+   "teknolojiler": "Sorgum × sudanotu (BMR), tritikale ve fiğ karışımları, kışlık ara ürün yem bitkileri, brassica yemler. Bezelyede ekim normunun 80 kg/ha'ya çıkması ham proteini artırdı (10.3390/su14063637); BMR sorgum × sudanotu ile beslenme günlük metanı %66 azalttı (10.1093/jas/sky025, ABD); brassica yemler tahıllara göre ENL verimini %27,5–47,3 artırabildi (10.22319/rmcp.v14i1.6225, Meksika).",
+   "basarisiz": "Örtü bitkisi sonrası sorgum silajında ham protein %3–8 düştü (10.1002/agj2.21334): her ara ürün kaliteyi artırmıyor. Mera denemesinde kuru madde tüketimi meralar arasında farklı çıkmadı (10.7717/peerj.17840).",
+   "bolgeler": "İç Anadolu ve Güneydoğu (kuru koşul: sorgum-sudanotu, tritikale), Trakya ve Marmara (fiğ+tahıl karışımı, kışlık ara ürün), Doğu Anadolu (kısa sezon tahıl-baklagil karışımları). Türkiye'de tritikale silajı, çavdar ve fiğ çalışmaları var (10.33188/vetheder.499308, 10.20479/bursauludagziraat.1140890, 10.18016/ksutarimdoga.vi.1224673). Öneridir.",
+   "arastirmalar": [
+    "Sorgum-sudanotunun kuru İç Anadolu'da su verimliliği ve silaj kalitesinin mısırla karşılaştırması.",
+    "Fiğ+tritikale karışımlarının kışlık ara ürün olarak sonraki ürüne etkisi.",
+    "Ağaç yapraklarının yem değeri (10.37609/akya.4339.c20384) için hayvan denemesi."
+   ],
+   "yetenekler": [
+    "Yem bitkisi × bölge iklimi uygunluk matrisi (sıcaklık, yağış, sezon uzunluğu).",
+    "Yem besin değerlerini (HP, NDF, ENL) kaynaklı tablo olarak saklama."
+   ]
+  },
+  "12": {
+   "sorun": "Su kıtlığı nedeniyle arıtılmış atık su sulamada giderek daha çok kullanılıyor. Risk ağır metal birikimi, patojenler, antibiyotik direnç genleri (ARG) ve tuzluluktur.",
+   "neden": "Atık suda besin (N, P) yanında tuz, metal, mikroorganizma ve ilaç kalıntısı bulunur; arıtma düzeyi (ikincil, üçüncül) ve sulama yöntemi (damla, yağmurlama) bitkiye ve toprağa geçişi belirler.",
+   "teknolojiler": "Üçüncül arıtma, damla ile toprak altı uygulama, su kalitesi standartları (WHO, AB 2020/741). Marulda ARG düzeyi sulama suyundakinin yalnız %4–6'sı kadardı (10.3389/fmicb.2025.1729855); arıtılmış su ile sulama gübresiz koşulda N2O'yu kontrole göre %33,8, üre varken %4,1 artırdı (10.1002/jeq2.70301, tam metin).",
+   "basarisiz": "Biyolojik arıtmada alg patlamaları nedeniyle katı madde ve azot giderimi etkisiz kaldı (DOI'siz kayıt): arıtma tesisinin performansı sulama güvenliğini doğrudan etkiliyor. EC-SAR değerleri tuzluluk riski nedeniyle kullanımı kısıtladı (10.4067/s0718-34292016000100003).",
+   "bolgeler": "Büyükşehir arıtma tesislerine yakın tarım alanları (Konya, Ankara, İzmir, Bursa), su kıtlığı olan Van ve İç Anadolu. Türkiye'de silajlık mısırda farklı sulama yöntemleriyle arıtılmış su uygulaması (10.33462/jotaf.589446) ve Van örneği (10.54975/isubuzfd.1763163) var. Öneridir; sağlık mevzuatıyla birlikte değerlendirilmeli.",
+   "arastirmalar": [
+    "Türkiye'de arıtılmış su ile sulanan sebzelerde patojen ve ARG izleme.",
+    "Damla ve yağmurlamanın bitkiye metal ve patojen geçişine etkisinin karşılaştırması.",
+    "Uzun dönem toprak tuzlanması ve sodyumlaşması izlemesi."
+   ],
+   "yetenekler": [
+    "Su kalitesi parametrelerini (EC, SAR, metal, E. coli) mevzuat eşikleriyle karşılaştıran kontrol listesi.",
+    "Sağlık ve çevre riski bulgularını ayrı etiketle tutma."
+   ]
+  },
+  "11": {
+   "sorun": "Aşırı ve erken otlatma, çalılaşma ve erozyon meraların bitki örtüsünü ve verimini düşürüyor. Türkiye'de meraların büyük kısmı bozulmuş durumda; mera biyoçeşitliliği ve bozulma nedenleri üzerine derleme var (10.34248/bsengineering.1737439).",
+   "neden": "Otlatma baskısı lezzetli türleri azaltır, yerine istilacı ve odunsu türler gelir; toprak örtüsü azalınca erozyon artar, organik karbon düşer. Meraya ekilmiş alanların yeniden çayıra dönüşü toprak organik karbonunu 4,4 g/kg'a çıkardı (10.1371/journal.pone.0346688).",
+   "teknolojiler": "Koruma altına alma (exclosure), dönüşümlü ve mevsimlik otlatma, yeniden tohumlama, tohum kaplama, çalı kontrolü (yakma + tohumlama). Korunan merada otlatılan koyunların canlı ağırlık artışı 33–63 g/gün, korunmayanlarda 17–21 g/gün (10.1007/s11629-021-6761-z; ICARDA ortaklı, saha). Düşük otlatma yoğunluğunda doğal yeniden kardeşlenen çim sayısı orta yoğunluğa göre çok yüksek: 6.776'ya karşı 211 kardeş/m² (10.4025/actascianimsci.v30i4.3476). İkinci turda 50 yeni ilgili yayın eklendi (toplam 110). Arjantin Flooding Pampa'da sürekli otlatmanın yerine dönüşümlü otlatma, bölge ortalamasından yaklaşık %60 yüksek hayvan yüküyle verimlilik ve sürdürülebilirliği birlikte sağlayabildi (10.2458/azu_jrm_v59i3_jacobo, saha). Kazakistan/Rusya'da dönüşümlü otlatmada verim kontrole göre 0,41 t/ha fazlaydı (10.12911/22998993/152313).",
+   "basarisiz": "Tohum kaplama ve tohum peleti çıkışta birbirinden farklı sonuç vermedi (10.1111/rec.70563). Güney Afrika'da beş lezzetli tür, koruma altına almaya rağmen yeniden yerleşemedi (10.1111/j.1365-2664.2010.01833.x): yalnızca otlatmayı kesmek yeterli değil, tohum kaynağı da gerekiyor. Otlatma yöntemi kendi başına yeniden tohumlamayı etkilemedi; belirleyici olan yoğunluktu (10.4025/actascianimsci.v30i4.3476). İkinci tur: toprak yüzeyi kazıma bitki örtüsünü artırdı ama biyokütleye etkisi anlamsızdı (10.2989/10220119.2020.1838608). Yeniden tohumlanan parseller düşük yağış nedeniyle tutmadı (DOI yok). Beş yıllık yoğun dönüşümlü otlatma partikül organik karbonu değiştirmedi (10.1111/ejss.12952). Otlatma Arjantin çalışmasında tür çeşitliliğini değiştirmedi (10.2458/azu_jrm_v59i3_jacobo).",
+   "bolgeler": "İç Anadolu bozkır meraları (Kırşehir, Konya), Doğu Anadolu yayla meraları (Erzurum Palandöken: 10.33202/comuagri.886081), Karadeniz yaylaları (Rize Ovit: 10.35229/jaes.600149), Gökçeada çalılı meraları. Samsun'da mera ıslah ve amenajman çalışması var (10.19159/tutad.875860). Öneridir.",
+   "arastirmalar": [
+    "Türkiye'de koruma + yeniden tohumlama + dönüşümlü otlatma kombinasyonlarının çok yıllı karşılaştırması (hayvan performansı ve bitki örtüsü birlikte).",
+    "Yerel tohum kaynağı (yerli mera türleri) üretimi.",
+    "Uydu bitki örtüsü indeksleriyle mera durumu izlemenin yer ölçümleriyle doğrulanması."
+   ],
+   "yetenekler": [
+    "Mera durumu için uydu (NDVI) zaman serisi izleme.",
+    "Mera ıslah denemelerini 'uygulama → bitki örtüsü / hayvan performansı' biçiminde saklama."
+   ]
+  },
+  "8": {
+   "sorun": "Buzağı ölümleri ve hastalıkları (ishal, solunum yolu hastalığı) süt ve et sığırcılığında en büyük verim ve hayvan refahı kayıplarından biri. Gana ve Togo'daki saha çalışmasında ziyaret edilen sürülerin %60'ından fazlasında buzağı ölüm oranı %20'nin üstündeydi (10.19044/esj.2020.v16n27p313, saha, tam metinle doğrulandı).",
+   "neden": "Kolostrumun yetersiz ya da geç verilmesi (pasif bağışıklık aktarımının başarısız olması), hijyen eksikliği, kalabalık barınak ve doğum ortamı. Danimarka/Litvanya kaynaklı tam metin çalışmasında bireysel doğum bölmesinde ya da bağlı ahırda doğan buzağılarda ilk 90 günde solunum sesi artışı riski daha düşük çıktı (10.3390/vetsci13060547).",
+   "teknolojiler": "Kolostrum yönetimi (hacim ve IgG ölçümü, refraktometre), otomatik buzağı besleyiciler, ishal/solunum erken uyarı sensörleri ve uyarıya dayalı tedavi protokolleri, aşılama. Pakistan'da 4 litre kolostrum alan grup daha yüksek canlı ağırlık ve günlük artış gösterdi (10.17582/journal.vsrr/2023/9.1.74.81). Kanada/ABD/Danimarka çalışmasında uyarı sonrası tedavi protokolleri karşılaştırıldı; bir protokolde NSAID verilme olasılığı OR 0,10 (%95 GA 0,02–0,45) oldu (10.3168/jds.2026-28833). Bu tedavi seçimiyle ilgili bir bulgudur, sağlık sonucu değildir.",
+   "basarisiz": "Aynı çalışmada ishal süresi tedaviler arasında farklılaşmadı (IRR 1,11; %95 GA 0,86–1,43; 10.3168/jds.2026-28833). Taze ve dondurulmuş kolostrumun immünoglobulin içeriği arasında anlamlı fark bulunmadı (10.68959/ep.e2604); bu dondurmanın başarısızlığı değil, eşdeğerliğidir, kolostrum bankası için olumlu bir veridir.",
+   "bolgeler": "Türkiye bu konuda güçlü bir yayın tabanına sahip (OpenAlex'te 39 yayın, ülkeler arasında 6. sıra). Erzurum Aşkale'de işletme düzeyinde buzağı yetiştirme uygulamaları incelenmiş (10.29278/azd.1352051); Erciyes'te kuru dönem ve neonatal sağlık (10.32707/ercivet.1015846), E. coli aşısının kolostrum IgG'sine etkisi (10.35229/jaes.886678) çalışılmış. Doğu Anadolu ve Orta Karadeniz'in küçük aile işletmeleri öncelikli olabilir; öneridir.",
+   "arastirmalar": [
+    "Türkiye'de küçük işletmelerde kolostrum kalitesinin (Brix refraktometre) ve pasif bağışıklık başarısızlığı oranının ölçülmesi.",
+    "Köy/kooperatif ölçeğinde kolostrum bankası denemesi (dondurulmuş kolostrumun eşdeğerliği yukarıdaki bulguyla destekleniyor).",
+    "Buzağı ölümlerinin il bazında kayıt altına alınması ve nedenlerinin sınıflandırılması."
+   ],
+   "yetenekler": [
+    "Buzağı ölüm ve hastalık kayıtlarını il/işletme tipine göre izleme modülü.",
+    "Kolostrum yönetimi önerilerini kanıt düzeyiyle sunan bilgi kartları."
+   ]
+  },
+  "13": {
+   "sorun": "Arazi rekabeti: güneş enerjisi santralleri tarım arazisini kaplıyor. Agrivoltaik (panel altında üretim) aynı arazide hem enerji hem ürün almayı amaçlıyor, ancak gölgeleme çoğu tarla bitkisinde verimi düşürüyor.",
+   "neden": "Panel gölgesi fotosentetik aktif radyasyonu (PAR) azaltır; PAR azalması ile verim farkı arasındaki ilişki doğrusal değil ve mevsime göre değişiyor (Hollanda, 10.1016/j.jafr.2026.103241). Gölge aynı zamanda sıcaklığı düşürür: Japonya'da maksimum hava sıcaklığı 0,8 °C düşük, minimum değişmedi (10.1016/j.fcr.2025.109877).",
+   "teknolojiler": "Sabit yüksek montajlı, hareketli (tracker) ve yarı saydam paneller; panel aralığı (boşluk) tasarımı. Sonuçlar ürüne göre çok farklı: Çin'de esnek sistemde buğday verimi %41,8–47,2 düştü (10.3390/agronomy16111111, saha, 2 yıl); Japonya'da çeltik verimi 3 yıl ortalaması %20,6–33,6 düştü (10.1016/j.jclepro.2026.148082) ve başka bir çalışmada ortalama %23 düştü (10.1016/j.fcr.2025.109877); ABD Ortabatı modelinde mısır −%24, soya −%16 (10.1073/pnas.2514380123, model). Buna karşılık soyada boşluk ve panel altı uygulamalarında verim açık alana göre %60,7 ve %38,2 yüksek bulundu (10.3390/life16071062, tam metinle doğrulandı) ve Çin'deki bir sistem ek su-gübre maliyetine rağmen net geliri 3.017 CNY/ha artırdı (10.3390/agriculture16212392). Tıbbi bitkilerde biyokütle %40–49 düştü ama uçucu yağ oranı arttı (10.3390/plants14152428).",
+   "basarisiz": "Tahıllar (buğday, çeltik, mısır) yoğun gölgede tutarlı biçimde verim kaybetti; agrivoltaik 'her ürüne uygun' değil. Kök ve yumru bitkilerde düşük gölgelemede bile biyokütle anlamlı azaldı (10.1038/s44264-025-00121-w, tam metin). Seradaki agrivoltaik sistemde bitki boyu ve taç genişliği değişmedi (10.1038/s41598-025-23083-y), yani bazı sistemlerde gölge zararsız ama faydası da yok.",
+   "bolgeler": "Türkiye'nin yüksek ışınımlı ve su stresli bölgeleri (Konya, Karaman, Antalya, Şanlıurfa) gölgeye toleranslı ürünlerle (yapraklı sebze, bazı tıbbi bitkiler, otlatma) aday olabilir; tahıl tarlalarında yukarıdaki kayıplar nedeniyle dikkatli olunmalı. Türkiye'de yarı saydam panel gölgesi üzerine bir çalışma bulundu (DOI yok); OpenAlex'te 26 Türkiye adresli yayın. Uyarlama kesin değildir; yerel deneme gerekir.",
+   "arastirmalar": [
+    "Türkiye'de ürün bazında (marul, çilek, nane, bağ, mera) agrivoltaik verim ve su kullanımı denemeleri.",
+    "Gölgenin buharlaşmayı ve sulama ihtiyacını ne kadar azalttığının yarı kurak koşulda ölçülmesi.",
+    "Mevzuat: tarım arazisinde GES izni ve agrivoltaik tanımı üzerine politika analizi."
+   ],
+   "yetenekler": [
+    "Ürün × gölge oranı × verim değişimi tablosu (kanıt düzeyiyle).",
+    "Işınım ve sıcaklık verisiyle agrivoltaik uygunluk haritası (model; doğrulanmadan yayınlanmaz)."
+   ]
+  },
+  "14": {
+   "sorun": "Yağmurla beslenen kurak ve yarı kurak tarımda yağış düzensiz ve büyük kısmı yüzey akışı ya da buharlaşmayla kaybolur. Çin Loess platosunda yağmur suyu ana su kaynağı olmasına rağmen yetersiz ve verimsiz kullanılıyor (10.1038/s41598-024-58667-7).",
+   "neden": "Yoğun ve kısa süreli yağışlar toprağa sızmadan akar; toprak yapısı bozulmuş, örtüsüz arazide infiltrasyon düşük. İklim değişikliği senaryolarında akış artıyor: Nikaragua modelinde RCP 2.6 ile akış %101,56 artıyor (10.5377/calera.v24i43.18793, model).",
+   "teknolojiler": "Tarla içi su hasadı: bağlı sırt-karık (tied ridge), çukur ekim, malçlama; çatı ve yüzey akışı toplama havuzları. Afrika meta-analizinde gübreli bağlı sırt-karık darı verimini %20–40 artırdı (10.7717/peerj.11904, 18 gözlem, tam metinle doğrulandı). Etiyopya saha denemesinde bağlı sırt, sırt-karık ve benzeri yöntemler toprak nem depolamasını kontrole göre %121,9–134,6 ve iki yıllık tane verimini %121,2–143,1 artırdı (10.24925/turjaf.v6i9.1129-1133.1839, saha, tam metin). Hindistan (ICAR) ve CGIAR bu alanda en çok yayın yapan kurumlar. İkinci turda 37 yeni ilgili yayın eklendi (toplam 59). Mısır'da (Irak dergisi) geniş bağlı sırtlarda buğday ve kinoa tane verimi düz toprağa göre %121 ve %103 arttı, net getiri %151 yükseldi (10.25130/tjas.26.1.14, saha). Çin'de 5° ve 10° eğimde açık sırtlama yüzey akışını %47,7–56,2 azalttı (10.1016/j.iswcr.2021.09.005, saha). Bir meta-analizde verim tepkisi toprak dokusuna göre farklıydı: siltli-killi tın, killi tın ve kumlu topraklarda en yüksekti (10.1080/14735903.2018.1523828).",
+   "basarisiz": "Malçlı bağlı sırt-karıkta darı ve sorgum verimi düz ekimden farklı çıkmadı (10.7717/peerj.11904): malç ve gübre olmadan yöntem tek başına yeterli değil. Bu taramada Türkiye'den doğrudan tarla verimi ölçen bir çalışma bulunamadı; Türkçe yayınlar çoğunlukla derleme ve fizibilite düzeyinde. İkinci turda daha güçlü bir olumsuz kanıt bulundu: havuzcuk (basin), ripper ve bağlı sırt yöntemleri sorgum tane verimini tüm agronomik koşullarda iyileştirmedi (10.1016/j.heliyon.2022.e09164). Yani su hasadının etkisi toprak, yağış ve gübrelemeyle birlikte belirleniyor. Yüksek yüzdeli artışlar (%120 ve üstü) çok düşük verimli kontrol koşullarından geliyor; Türkiye'deki daha yüksek taban verimlerinde aynı oran beklenmemeli.",
+   "bolgeler": "İç Anadolu (Konya, Karaman, Aksaray) kuru tarım alanları, Güneydoğu (Şanlıurfa Harran dışı kuru alanlar), Ege'nin eğimli zeytinlikleri. Türkiye için sınıflandırma ve değerlendirme (10.18016/ksutarimdoga.vi.1859825), tarımsal sulamada yağmur suyu (10.35341/afet.447687) ve su hasadı teknikleri (10.24925/turjaf.v8isp1.46-53.3952) derlemeleri var; tarla denemesi eksik. Öneridir. İkinci turda Türkiye'den bir saha çalışması bulundu: polietilen kaplı sırtlarla yağmur suyu hasadı ve çerez kabak tohumu üretimi (10.15832/ankutbd.643753, Ankara Üniversitesi).",
+   "arastirmalar": [
+    "İç Anadolu'da buğday ve nohutta bağlı sırt/çukur ekim + malç tarla denemesi (verim ve toprak nemi birlikte).",
+    "Eğimli bahçelerde mikro havza (yarım ay) yapılarının etkisi.",
+    "Uydu ve yağış verisiyle su hasadı uygunluk haritası, saha doğrulamalı."
+   ],
+   "yetenekler": [
+    "Yağış yoğunluğu ve eğim verisiyle su hasadı uygunluk analizi.",
+    "Su hasadı yöntemlerini 'koşul → etki' biçiminde saklayan kanıt tablosu."
+   ]
+  },
+  "15": {
+   "sorun": "Su kıtlığı, toprak kaynaklı hastalıklar ve kentleşme topraksız tarıma (hidroponik, aeroponik, akuaponik, dikey tarım) ilgiyi artırıyor; ancak yüksek enerji ve yatırım maliyeti yaygınlaşmayı sınırlıyor.",
+   "neden": "Kapalı devre sistemler suyu yeniden kullanır, kök bölgesini denetler; buna karşılık enerji (aydınlatma, iklimlendirme, pompa) ve teknik bilgi ihtiyacı yüksektir. Drenaj oranı ve tuz birikimi verim ve kaliteyi doğrudan etkiler (Meksika: %40 drenajda en yüksek verim, %25 drenajda daha yüksek tuz ve şeker; 10.29312/remexca.v0i20.1003).",
+   "teknolojiler": "Kapalı devre NFT/DWC hidroponik, aeroponik, akuaponik, alt tabla sulama, LED dikey tarım. Derlemede kapalı devre yaprak sebzede su kullanımını tarla üretimine göre %90'dan fazla azalttığı bildiriliyor (10.21590/ijed.13.1.8, derleme; birincil veri değil). İran'da tere: hidroponik ve akuaponikte günlük su kullanımı toprağa göre %39 ve %34,4 az, bitki boyu %58,2 ve %54,3 fazla (10.1016/j.heliyon.2025.e42339). Hindistan (ICAR) ve Yunanistan (Atina Tarım, Tesalya) öne çıkan kurumlar. İkinci turda 72 yeni ilgili yayın eklendi (toplam 127). Aeroponik sistem su kullanım etkinliğini NFT'ye göre besin çözeltisinde %64,65, balık kültürüyle %64,34 artırdı; net kâr %34,38 ve %5,37 yüksekti (10.1038/s41598-026-41347-z). Kök bölgesi sıcaklığı 18–22 °C'de yaprak kütlesi NFT'de %127–232, aeroponikte %54–75 arttı (10.3390/plants15030422, sera). Aeroponik patateste azot azaltımı biyokütleyi değiştirmedi, mini yumru verimini %17 artırdı (10.1080/01904167.2021.2003393).",
+   "basarisiz": "Sera teknolojisi bir ülke örneğinde domates verimini Japonya ve Hollanda düzeyine taşımadı (10.3390/agriculture10070252): teknoloji tek başına bilgi, iklim yönetimi ve girdi kalitesi olmadan yeterli değil. Enerji maliyeti ve ekonomik sürdürülebilirlik konusunda yeterli saha verisi bu taramada bulunamadı; bu bir kanıt boşluğudur. İkinci tur: aeroponik patateste hasat aralığı toplam yumru verimini etkilemedi (p=0,918; 10.3390/agriculture16212446). Strüvitle değiştirilmiş besin çözeltisi standart çözeltinin performansına ulaşmadı (10.3390/plants15233674). Akuaponik marulda nitrat hidroponikten yüksek çıktı (10.31548/plant1.2024.41).",
+   "bolgeler": "Antalya ve Mersin seraları (topraklı seradan topraksıza geçiş), büyükşehir çevreleri (İstanbul, Ankara, İzmir) için kentsel dikey tarım, jeotermal kaynaklı bölgeler (Denizli, Afyon, Kızılcahamam) enerji avantajı nedeniyle. Türkiye'de topraksız çilek (10.1501/tarimbil_0000001179) ve topraksız arpa yeşil yemi (10.24180/ijaws.309052) çalışılmış. Uyarlama kesin değildir.",
+   "arastirmalar": [
+    "Türkiye'de topraksız sistemlerde kg ürün başına enerji ve su kullanımının ölçülmesi (topraklı serayla karşılaştırmalı).",
+    "Drenaj suyunun geri kazanımı ve tuz yönetimi.",
+    "Hidroponik yeşil yemin (arpa fodder) hayvan beslemede ekonomikliği."
+   ],
+   "yetenekler": [
+    "Topraksız sistemler için girdi (su, enerji, besin) maliyet karşılaştırma tablosu; maliyet motoru çalıştırılmadı, bu ayrı iş.",
+    "Sera besin çözeltisi ve drenaj izleme verisi için şema."
+   ]
+  },
+  "17": {
+   "sorun": "Plastik malç, sera örtüsü, kanalizasyon çamuru ve kaplı gübreler tarım topraklarına mikroplastik taşıyor. 5 mm'den küçük bu parçacıklar toprakta uzun süre kalıyor; tarım toprakları önemli bir birikim alanı (10.1080/15592324.2026.2678701, derleme).",
+   "neden": "Plastiğin parçalanma hızı boyuta ve toprak yapısına bağlı: Hollanda saha çalışmasında büyük parçacıklar (998,7 ± 74,6 μm) serbest toprakta hızlı bozulurken küçük parçacıklar (145,6 ± 3,1 μm) toprak agregatları içinde 70 günlük süre boyunca büyük ölçüde korundu (10.1016/j.ese.2026.100678). Biyobozunur malç bile pestisitleri bağlayıp bozunmalarını yavaşlatabiliyor: DT50 2–26 kat uzadı (10.1002/jeq2.70289).",
+   "teknolojiler": "Biyobozunur malç (PBAT, nişasta bazlı), malç toplama ve geri dönüşüm, toprakta mikroplastik ölçüm yöntemleri (yoğunluk ayırma, spektroskopi), çamur kullanımında sınır değerler. Çin (Çin Bilimler Akademisi, Tarım Bakanlığı) ve Wageningen en çok yayın yapan kurumlar; Çin 1.124 yayınla açık ara önde. İkinci turda 91 yeni ilgili yayın eklendi (toplam 151). Mısırda mikroplastik bağıl büyüme hızını 0,039'dan 0,034 ve 0,026 gün⁻¹'e düşürdü; küçük parçacık (27–32 µm) daha zararlıydı (10.3390/plants15193043, saha). PE ve oksitetrasiklin birlikte kök gelişimini %23, toprak üstü biyokütleyi %45 azalttı (10.3389/fpls.2026.1829340, sera). Ligninli PVA filmde toprakta bozunma %25,47 arttı, kompozitler 50 günde yaklaşık %55 bozundu (10.3390/app16115666).",
+   "basarisiz": "Biyobozunur mikroplastikler her zaman zararsız değil, ama etkiler tutarsız: PBAT bitki morfolojisini anlamlı etkilemedi (10.3390/agronomy15040990); %1 nişasta bazlı MP toprak hacim ağırlığı ve hidrolik iletkenliği değiştirmedi (10.1016/j.rineng.2025.104455); meta-analizde ACP enzim etkinliği %9,89 arttı ama ALP etkisi anlamsızdı ve koşula bağlıydı (10.1016/j.watres.2026.126840). Bu 'etkisiz' sonuçlar, laboratuvar dozlarının sahayı temsil edip etmediği sorusunu açık bırakıyor. İkinci tur: PE buğday büyümesini etkilemedi, buna karşılık 600 mg/kg'da çeltik tane ağırlığını %42,5 artırdı (10.1016/j.scitotenv.2024.176341). Bu beklenmeyen bir yön; etkiler ürün ve doza göre değişiyor. PE ve biyobozunur MP bir toprakta turp büyümesini artırdı, diğerinde etkilemedi (10.3390/agriculture15141512). Bir saha çalışmasında madene, yola ya da kente uzaklık mikroplastik sayısını artırmadı (10.1016/j.scitotenv.2020.141917).",
+   "bolgeler": "Plastik malçın yoğun kullanıldığı çilek (Aydın, Mersin, Konya Ereğli), sebze ve sera bölgeleri (Antalya, Mersin). Türkiye'de Konya tarım topraklarında mikroplastik yükü (10.28948/ngumuh.1540381), çilekte plastik malç kaynaklı birikim (10.33409/tbbbd.1185820) ve üretici algısı (10.33724/zm.1817088) çalışılmış; OpenAlex'te 88 Türkiye adresli yayın. Öneridir.",
+   "arastirmalar": [
+    "Türkiye'de malç kullanım süresi ile toprak mikroplastik yükü arasındaki ilişkinin çok bölgeli ölçümü (standart yöntemle).",
+    "Biyobozunur malçın Türkiye iklim koşullarında gerçek bozunma süresi.",
+    "Malç toplama ve geri dönüşüm için üretici teşvik modeli."
+   ],
+   "yetenekler": [
+    "Toprak mikroplastik ölçümlerini yöntem ve birimle (parçacık/kg, mg/kg) saklayan veri şeması; farklı birimler karıştırılmaz.",
+    "Plastik kullanım yoğunluğu yüksek bölgelerin haritalanması."
+   ]
+  },
+  "18": {
+   "sorun": "Tarımsal araştırma sonuçları çiftçiye ulaşmıyor: araştırma, yayım ve üretici arasındaki bağ zayıf. Başarılı sistemler (CGIAR, Wageningen, INRAE, CIRAD, ABD land-grant + yayım sistemi) bu bağı kurumsal olarak çözmüş.",
+   "neden": "Araştırma kurumu ile yayım servisinin ayrı yönetilmesi, çiftçi geri bildiriminin araştırma gündemine dönmemesi, sürekli fon yerine proje bazlı finansman. Bu konu nitel bir konudur; bu taramada sayısal 'bulgu' sınıfına giren cümle çıkmadı, bu yüzden bu rapor nitel kaynaklara dayanıyor.",
+   "teknolojiler": "Bu konuda 'teknoloji' kurumsal modeldir: ABD'de üniversite-araştırma-yayım birleşik modeli (Türkiye açısından değerlendirmesi: 10.61513/tead.1388584), Hollanda'nın 'altın üçgen' (devlet-üniversite-sektör) modeli ve Wageningen, CGIAR'ın çok merkezli ağ yapısı, çiftçi tarla okulları, açık veri platformları. OpenAlex'e göre CGIAR (1.294), Wageningen (774), INRAE (599) ve CIRAD en çok yayın yapan kurumlar.",
+   "basarisiz": "Türkiye'de KÖYMER yayım projesinden çıkarılan dersler (10.20289/zfdergi.179874), kamu yayım programlarının Hatay'daki değerlendirmesi (10.30910/turkjans.421369) ve bağcılıkta araştırma-yayım-çiftçi ilişkisinin zayıflığı (10.29048/makufebed.788909) başarısızlık ve sınırlılıkları belgeliyor. Bu taramada uluslararası başarısızlık örneğini sayısal olarak gösteren cümle bulunamadı. İkinci turda (30 yeni yayın) uluslararası başarısızlık örnekleri de bulundu: araştırma ile yayım arasındaki etkisiz bağ, küçük ve kaynakları kıt çiftçilere uygun teknolojinin geliştirilip aktarılmasını engelledi (10.9734/bpi/racas/v4/6855c). Nijerya'da yayım hizmetlerinin temel sorunları arasında yasal bir yayım politikasının olmaması sayıldı (DOI yok). Kuraklığa dayanıklı mısır benimsemesi kâr verimsizliğiyle anlamlı ilişki göstermedi (10.1002/pei3.70253).",
+   "bolgeler": "Türkiye için ilk adım TAGEM enstitüleri ile üniversite ve il müdürlükleri arasında ortak yayım birimi olabilir; Ege'de kamu araştırma kuruluşlarında inovasyon kültürü çalışılmış (10.20289/zfdergi.471047, 10.20289/zfdergi.620318). Tohumculuk sektöründeki sorunlar da ayrı bir derlemede (10.21597/jist.531701). Bunlar önerilerdir.",
+   "arastirmalar": [
+    "Türkiye'de araştırma sonuçlarının çiftçiye ulaşma süresi ve oranının ölçülmesi.",
+    "TAGEM-üniversite-yayım arasında ortak proje ve veri paylaşımı modelinin pilot uygulaması.",
+    "Başarılı ülke modellerinin (ABD, Hollanda, Brezilya Embrapa) karşılaştırmalı kurumsal analizi."
+   ],
+   "yetenekler": [
+    "Kurum ağı analizi: OpenAlex ortak yazarlık verisiyle Türkiye ve dünya kurumlarının bağlantı haritası.",
+    "Araştırma sonucunu çiftçi diline çeviren ve editör onayından geçiren yayım kartı akışı."
+   ]
+  },
+  "16": {
+   "sorun": "Hasat sonrası kayıplar: meyve ve sebzede su kaybı, yumuşama, çürüme ve kalite düşüşü üretilen gıdanın önemli bir kısmını tüketiciye ulaşmadan yok ediyor. Türkiye bu alanda çok aktif: OpenAlex'te 409 Türkiye adresli yayınla dünyada 4. sırada.",
+   "neden": "Solunum ve etilen üretimi olgunlaşmayı hızlandırır; yüzeyden su kaybı ağırlık ve sertlik kaybına yol açar; mantar enfeksiyonları çürümeye neden olur. Yenilebilir kaplamalar meyve yüzeyinde gaz ve su geçişini denetleyen yarı geçirgen bir bariyer oluşturur (10.1039/d6ra07736f, tam metin).",
+   "teknolojiler": "1-MCP (etilen engelleyici), modifiye atmosfer paketleme (MAP), yenilebilir kaplamalar (kitosan, aloe, nişasta, bitki ekstraktı), UV-C, melatonin ve askorbik asit uygulamaları, soğuk zincir. Mangoda MAP + sulu 1-MCP günlük ağırlık kaybını %0,11'e indirdi; fümigasyonla %0,19 (10.55730/1300-011x.3275). Muzda 25 °C ve %70 nemde 12. günde %0,3 kaplama ağırlık kaybını %8,0'de tuttu, kaplamasız kontrolde %18,6 (yaklaşık %57 daha az; 10.1371/journal.pone.0363664). İkinci turda 49 yeni ilgili yayın eklendi (toplam 107). İsviçre/İspanya kökenli çalışmada %0,2 GE içeren HPMC kaplama 1 °C'de 5 hafta sonra kahverengi çürüğün görülme ve şiddetini %37,5 ve %64,8 azalttı (10.3390/foods12152978). Bir kaplama ağırlık kaybını %18–20'den %10–12'ye, çürümeyi %64,5'ten %15,4'e indirdi (10.1016/j.ijbiomac.2026.154670). Kitosan kaplı incirde soğuk depoda çürüme %78'e kadar azaldı (10.1177/10820132261499147).",
+   "basarisiz": "Kabarcık üzümde 25 μmol/L melatonin etkisiz kaldı, yalnızca 250 μmol/L ağırlık kaybını önledi (10.18016/ksutarimdoga.vi.1481617): doz kritik. Kore'de bir uygulamada çözünür kuru madde, asitlik ve solunum hızı kontrolden farklı çıkmadı (10.7235/hort.20240026). Çoğu çalışma laboratuvar ya da depo denemesidir; gerçek tedarik zincirinde (sıcaklık dalgalanması) test sayısı azdır. Bu sonuçların çoğu laboratuvar ya da depo koşulunda alındı; ticari tedarik zincirinde doğrulama bu taramada bulunamadı.",
+   "bolgeler": "Türkiye'nin ihracat meyveleri: kiraz (Isparta, Afyon, Manisa: kitosan kaplama ve UV-C çalışmaları, 10.19159/tutad.300716), çilek (Aydın, Mersin: tropikal meyve kaplamaları 10.15237//gida.gd25081, Albion kompozit kaplama 10.55257/ethabd.1561278), Trabzon hurması (Adana, Mersin: 10.24180/ijaws.1087053, 10.18615/anadolu.1797532), ayva (Sakarya Eşme: 10.51532/meyve.1389298), erik (UV-C: 10.18016/ksutarimdoga.vi.1122965), karayemiş (MAP: 10.24180/ijaws.781564). Türkiye'de güçlü bir laboratuvar tabanı var; eksik olan, tedarik zinciri ölçeğinde denemedir. Öneridir.",
+   "arastirmalar": [
+    "Türk kirazı ve çileğinde ihracat soğuk zinciri boyunca kaplama + MAP'ın gerçek koşul denemesi.",
+    "Yerel tarım atıklarından (nar kabuğu, zeytin karasuyu) yenilebilir kaplama geliştirme.",
+    "Hasat sonrası kayıp oranlarının ürün ve bölge bazında ölçülmesi (Türkiye'de güncel ölçüm verisi bu taramada bulunamadı)."
+   ],
+   "yetenekler": [
+    "Ürün × yöntem × depolama koşulu (°C, %RH, gün) × etki tablosu; koşulsuz sayı kaydedilmez.",
+    "Hasat sonrası kayıp verisinin izlenmesi."
+   ]
+  },
+  "19": {
+   "sorun": "Kuraklık, don, sıcak dalgası, hastalık ve zararlı salgınları çiftçiye geç ulaşan uyarılar nedeniyle büyük kayıplara yol açıyor. Bir derlemeye göre kamu müdahalesi çoğu zaman geç ve etkisiz kalıyor (10.13140/rg.2.2.16628.30082).",
+   "neden": "Uyarı sistemleri çoğunlukla meteorolojik veriden yola çıkıyor ama ürün, evre ve yerel koşulla bağlantı zayıf. Model doğruluğu laboratuvar veri setinde yüksek, sahada düşük: 2026 tarihli iki çalışma 'algoritma doğruluğundan saha hazırlığına' geçişi ana sorun olarak tanımlıyor (10.3390/insects17101009, 10.3389/fpls.2026.1899310).",
+   "teknolojiler": "Tarımsal kuraklık erken uyarı sistemleri: FEWS NET (30 yılı aşkın; 10.1175/bams-d-17-0233.1), Güney Afrika ADEWS 2023/24 ani kuraklığını izledi (10.1016/j.envdev.2025.101253), Afganistan AF-DEWS (IWMI; 10.5337/2023.223), TAMSAT-ALERT (10.1002/met.2149). Hastalık tahmin ve karar destek: Brezilya Santa Catarina elma hastalıkları uyarı sistemi (10.22491/rac.2019.v32n1.12), yaban mersini antraknozu karar destek sisteminin iki sezonluk saha doğrulaması (10.1094/pdis-09-20-1961-re), buğday yanıklığı (wheat blast) için hava tahmini tabanlı uyarı (10.1016/j.cliser.2025.100589). Uzaktan algılamalı zararlı izleme: Çin'de pas ve çekirge enfeksiyon alanı tahmini R² > 0,87 (10.1109/jstars.2020.3013340, model). Bu bir uyum ölçüsüdür, sahadaki kayıp azalması değildir. Hıyarda havadaki patojen aerosolünün partikül sensörüyle tahmini (10.3390/plants15162510, sera).",
+   "basarisiz": "Yaban mersini çalışmasında modelin önerileri standart programa eşit etkili hastalık kontrolü sağladı, bazı durumlarda daha az ilaçlamayla. Bu bir başarı; ama üstünlük değil eşdeğerlik (10.1094/pdis-09-20-1961-re). Derin öğrenme modellerinin %99,6 gibi doğrulukları PlantVillage gibi laboratuvar veri setlerinde ölçülüyor (10.1038/s41598-026-49002-3). Saha performansı genellikle raporlanmıyor; bu yüzden üretici ve model iddiaları ayrı tutuldu. Kuzey Çin patates modelinde kuraklık indeksleri verim kaybını sınırlı açıkladı: RMI için R² 0,48, SPI için 0,09 (10.1016/j.agwat.2026.110302). Bu taramada, uyarı sisteminin çiftçi kararını ve kaybı ölçülü biçimde değiştirdiğini gösteren saha çalışması bulunamadı; bu en önemli boşluk.",
+   "bolgeler": "Türkiye'de meteorolojik ve hidrolojik kuraklık verisiyle tarımsal kuraklık erken uyarısı için kopula çerçevesi geliştirilmiş (10.1080/02626667.2024.2326187). OpenAlex'te 196 Türkiye adresli yayın var. İç Anadolu (kuraklık), Malatya-Niğde (don), Ege ve Akdeniz (hastalık: elma karalekesi, zeytin halkalı leke) ilk pilotlar olabilir. Uyarının üreticiye ulaşma ve uygulanma oranı ölçülmeli. Öneridir.",
+   "arastirmalar": [
+    "Türkiye'de bir uyarı sisteminin (ör. don ya da hastalık) çiftçi kararını ve kaybı ne kadar değiştirdiğinin saha ölçümü.",
+    "Laboratuvar doğruluğu yüksek hastalık modellerinin Türkiye sahasında bağımsız doğrulaması.",
+    "Kuraklık indekslerinin ürün verim kaybını açıklama gücünün Türkiye için karşılaştırılması."
+   ],
+   "yetenekler": [
+    "Uyarı kaynağı, model doğruluğu ve saha doğrulaması durumunu ayrı alanlarda tutan uyarı kaydı.",
+    "Don, sıcak stres, kuraklık ve hastalık uyarılarını tek katmanda birleştirme; her uyarıda kaynak ve belirsizlik."
+   ]
+  },
+  "20": {
+   "sorun": "Bu görev bir 'sorun' değil, fırsat taramasıdır: dünyada prototip ya da saha denemesi aşamasındaki tarım teknolojilerinden Türkiye'de yeterince çalışılmamış olanları bulmak. İlk turda 13, ikinci turla 28 ilgili yayın bulundu. Bir teknoloji tarihi makalesi yanlışlıkla ilgili sayıldı; D09 dersiyle dışlandı.",
+   "neden": "Tarım teknolojisi patentleri ve prototipleri ABD, İngiltere ve Çin'de yoğun. ABD tarım patentleri derlemesi (10.1007/s11119-025-10257-x) ve patent yayılımı analizi (10.1007/s13593-024-00949-5) teknolojinin sürdürülebilir yoğunlaştırmanın sürücüsü olduğunu ama yayılımın eşit olmadığını gösteriyor.",
+   "teknolojiler": "Bulunan prototip ve deneme aşamasındaki teknolojiler: tarım robotlarında navigasyon kontrolü (derleme, 10.1002/rob.70199), fide döneminde engel algılayan hafif görüntü bölütleme modeli (10.1371/journal.pone.0361992), dört tekerlekli otonom tarım aracı (10.3390/engproc2025085041), çok görevli araç-manipülatör robotu (10.3390/machines11080776), kablo tahrikli agribot (10.1016/j.atech.2024.100426), kürekli tekerlekli robot (10.1299/jsmedsd.2019.29.2503), hafif elektrikli yük robotunun enerji tüketimi (10.3390/en17051244), görüntüden toprak NPK tahmini (10.1371/journal.pone.0360517), mikrodalga toprak nemi sensörü (10.3390/s26175665), TMR çift yönlü akış sensörü (10.3390/s25185915), düşük güçlü yaprak sensörü (10.1109/jsen.2018.2861431), endofit bakterili sıvı biyogübre fermentörü (10.5455/pt.2024.08), aile işletmesi gübre makinesi (10.34188/bjaerv9n1-015). Bu teknolojilerin çoğu laboratuvar ya da prototip aşamasında.",
+   "basarisiz": "Bu taramada prototiplerin ticari başarısızlığını ölçen çalışma bulunmadı; prototip makaleleri genellikle olumlu sonucu raporluyor (yayın yanlılığı). Sayısal 'bulgu' sınıfına giren cümle çıkmadı: prototip makaleleri birimli karşılaştırma yerine tasarım ve işlev anlatıyor. Bu yüzden görev 'kısmi' kaldı. Fırsat listesi kanıta değil ihtiyaç ve yöntem eşlemesine dayanıyor.",
+   "bolgeler": "Türkiye'nin küçük ve parçalı arazi yapısı (özellikle Karadeniz, Ege) küçük, hafif ve ucuz robot ve sensörleri büyük makinelere göre daha uygun kılabilir. Sera yoğun Antalya-Mersin bölgesi sensör ve robot denemesi için uygun. OpenAlex'te bu sorgu için 95 Türkiye adresli yayın var. Fırsatların ayrıntısı PATENT_VE_PROJE_FIRSATLARI.md'de. Özgünlük için ayrı patent ve literatür incelemesi gerekir.",
+   "arastirmalar": [
+    "Türkiye tarım patentlerinin (TÜRKPATENT) konu dağılımının çıkarılması ve dünya ile karşılaştırılması.",
+    "Küçük arazi için düşük maliyetli robot ve sensörlerin saha denemesi.",
+    "Prototiplerin ticarileşme oranı ve başarısızlık nedenleri üzerine araştırma."
+   ],
+   "yetenekler": [
+    "Patent veri tabanı bağlantısı (EPO OPS / Lens anahtar ister; editör onayı).",
+    "Teknoloji olgunluk düzeyini (laboratuvar → ticari) kaynakla izleyen kayıt."
+   ]
+  }
+ },
+ "teknolojiler": [
+  {
+   "ad": "Gece/sabah sulama zamanlaması ve damla sulama",
+   "gorev": "01",
+   "asama": "saha",
+   "dayanak": [
+    "10.1002/ird.2539"
+   ]
+  },
+  {
+   "ad": "Kısıntılı sulama (regüle açık sulama)",
+   "gorev": "01",
+   "asama": "saha",
+   "dayanak": [
+    "10.13031/irrig.20152143372"
+   ]
+  },
+  {
+   "ad": "Derin öğrenmeyle narenciye yaprak hastalığı tespiti",
+   "gorev": "02",
+   "asama": "model / laboratuvar",
+   "dayanak": [
+    "10.3389/fpls.2026.1987151"
+   ]
+  },
+  {
+   "ad": "Buğdayda azot-fosfor yönetiminin optimizasyonu",
+   "gorev": "03",
+   "asama": "saha",
+   "dayanak": [
+    "10.3389/fpls.2026.1952966"
+   ]
+  },
+  {
+   "ad": "Ekim nöbetine baklagil ve çok yıllık ot eklenmesi",
+   "gorev": "03",
+   "asama": "saha / derleme",
+   "dayanak": [
+    "10.3389/fagro.2025.1732922"
+   ]
+  },
+  {
+   "ad": "Korumalı (sıfır/azaltılmış) toprak işleme",
+   "gorev": "03",
+   "asama": "saha",
+   "dayanak": [
+    "10.29133/yyutbd.236391"
+   ]
+  },
+  {
+   "ad": "Mısırda ekim tarihi kaydırma ve çiçeklenmede sulama",
+   "gorev": "04",
+   "asama": "saha (ikinci tur; kanıt görev raporunda)",
+   "dayanak": []
+  },
+  {
+   "ad": "Hassas ilaçlama robotu (noktasal püskürtme)",
+   "gorev": "05",
+   "asama": "prototip",
+   "dayanak": [
+    "10.15832/tbd.33629"
+   ]
+  },
+  {
+   "ad": "Alevle yabancı ot kontrolü",
+   "gorev": "05",
+   "asama": "saha",
+   "dayanak": [
+    "10.7726/ajast.2014.1003"
+   ]
+  },
+  {
+   "ad": "Rüzgâr makinesi ve üstten yağmurlama ile don koruma",
+   "gorev": "06",
+   "asama": "ticari (bu taramada saha ölçümü zayıf)",
+   "dayanak": []
+  },
+  {
+   "ad": "Otomatik serinletme (ıslatma + fan)",
+   "gorev": "07",
+   "asama": "saha",
+   "dayanak": [
+    "10.3390/ani14172586",
+    "10.3390/su151511665"
+   ]
+  },
+  {
+   "ad": "Tünel havalandırma",
+   "gorev": "07",
+   "asama": "saha",
+   "dayanak": [
+    "10.1007/s11250-020-02309-3"
+   ]
+  },
+  {
+   "ad": "Sıcak stres etkisinin önlenen süt kaybıyla değerlendirilmesi",
+   "gorev": "07",
+   "asama": "model / gözlem",
+   "dayanak": [
+    "10.1371/journal.pone.0350503"
+   ]
+  },
+  {
+   "ad": "Kolostrum hacim ve kalite yönetimi",
+   "gorev": "08",
+   "asama": "saha",
+   "dayanak": [
+    "10.17582/journal.vsrr/2023/9.1.74.81"
+   ]
+  },
+  {
+   "ad": "Buzağıda hastalık uyarı sistemi + protokollü tedavi",
+   "gorev": "08",
+   "asama": "saha",
+   "dayanak": [
+    "10.3168/jds.2026-28833"
+   ]
+  },
+  {
+   "ad": "Dondurulmuş kolostrum (kolostrum bankası)",
+   "gorev": "08",
+   "asama": "saha / laboratuvar",
+   "dayanak": [
+    "10.68959/ep.e2604"
+   ]
+  },
+  {
+   "ad": "Sağım robotunda sensör füzyonu (bulanık mantık) ile mastitis tespiti",
+   "gorev": "09",
+   "asama": "saha",
+   "dayanak": [
+    "10.3920/9789086866632_039"
+   ]
+  },
+  {
+   "ad": "Sağım robotu SCC sensör işaretleri",
+   "gorev": "09",
+   "asama": "ticari / saha",
+   "dayanak": [
+    "10.3390/ani12162131"
+   ]
+  },
+  {
+   "ad": "BMR sorgum × sudanotu",
+   "gorev": "10",
+   "asama": "saha",
+   "dayanak": [
+    "10.1093/jas/sky025"
+   ]
+  },
+  {
+   "ad": "Brassica yem bitkileri",
+   "gorev": "10",
+   "asama": "saha",
+   "dayanak": [
+    "10.22319/rmcp.v14i1.6225"
+   ]
+  },
+  {
+   "ad": "Mera koruma (exclosure) + yeniden tohumlama",
+   "gorev": "11",
+   "asama": "saha",
+   "dayanak": [
+    "10.1007/s11629-021-6761-z",
+    "10.4025/actascianimsci.v30i4.3476"
+   ]
+  },
+  {
+   "ad": "Tohum kaplama / pelet ile mera ekimi",
+   "gorev": "11",
+   "asama": "saha (etkisiz bulundu)",
+   "dayanak": [
+    "10.1111/rec.70563"
+   ]
+  },
+  {
+   "ad": "Arıtılmış suyla sulamada ARG ve N2O izleme",
+   "gorev": "12",
+   "asama": "saha",
+   "dayanak": [
+    "10.3389/fmicb.2025.1729855",
+    "10.1002/jeq2.70301"
+   ]
+  },
+  {
+   "ad": "Hareketli (tracker) agrivoltaik",
+   "gorev": "13",
+   "asama": "saha",
+   "dayanak": [
+    "10.3390/agronomy16111111"
+   ]
+  },
+  {
+   "ad": "Panel aralıklı agrivoltaik (soya)",
+   "gorev": "13",
+   "asama": "saha",
+   "dayanak": [
+    "10.3390/life16071062"
+   ]
+  },
+  {
+   "ad": "Bağlı sırt-karık (tied ridge) su hasadı",
+   "gorev": "14",
+   "asama": "saha / meta-analiz",
+   "dayanak": [
+    "10.7717/peerj.11904",
+    "10.24925/turjaf.v6i9.1129-1133.1839"
+   ]
+  },
+  {
+   "ad": "Kapalı devre hidroponik",
+   "gorev": "15",
+   "asama": "ticari (derleme verisi)",
+   "dayanak": [
+    "10.21590/ijed.13.1.8"
+   ]
+  },
+  {
+   "ad": "Akuaponik",
+   "gorev": "15",
+   "asama": "sera",
+   "dayanak": [
+    "10.1016/j.heliyon.2025.e42339"
+   ]
+  },
+  {
+   "ad": "1-MCP + modifiye atmosfer paketleme",
+   "gorev": "16",
+   "asama": "depo denemesi / ticari",
+   "dayanak": [
+    "10.55730/1300-011x.3275"
+   ]
+  },
+  {
+   "ad": "Yenilebilir kaplamalar",
+   "gorev": "16",
+   "asama": "laboratuvar / depo",
+   "dayanak": [
+    "10.1371/journal.pone.0363664",
+    "10.1039/d6ra07736f"
+   ]
+  },
+  {
+   "ad": "Hasat sonrası UV-C",
+   "gorev": "16",
+   "asama": "laboratuvar / depo",
+   "dayanak": [
+    "10.18016/ksutarimdoga.vi.1122965"
+   ]
+  },
+  {
+   "ad": "Biyobozunur (PBAT/nişasta) malç",
+   "gorev": "17",
+   "asama": "saha / laboratuvar",
+   "dayanak": [
+    "10.3390/agronomy15040990",
+    "10.1016/j.rineng.2025.104455"
+   ]
+  },
+  {
+   "ad": "Kablo tahrikli tarım robotu",
+   "gorev": "20",
+   "asama": "prototip",
+   "dayanak": [
+    "10.1016/j.atech.2024.100426"
+   ]
+  },
+  {
+   "ad": "Endofit bakterili sıvı biyogübre fermentörü",
+   "gorev": "20",
+   "asama": "prototip",
+   "dayanak": [
+    "10.5455/pt.2024.08"
+   ]
+  },
+  {
+   "ad": "Tarım için IoT prototipi",
+   "gorev": "20",
+   "asama": "prototip",
+   "dayanak": [
+    "10.18845/tm.v37i6.7270"
+   ]
+  },
+  {
+   "ad": "Robotlu sera (sayısal denetimli)",
+   "gorev": "20",
+   "asama": "prototip",
+   "dayanak": [
+    "10.26678/abcm.conem2022.con22-0280"
+   ]
+  }
+ ],
+ "projeler": [
+  {
+   "ad": "Türkiye bağ ve meyve bahçeleri için sulama zamanlaması kanıt paketi",
+   "metin": "Gece/sabah sulama ve kısıntılı sulamanın Ege ve Akdeniz'de su tasarrufu ve verim etkisinin 3 yıllık saha denemesi.",
+   "dayanak": [
+    "10.1002/ird.2539",
+    "10.13031/irrig.20152143372"
+   ]
+  },
+  {
+   "ad": "Mısırda sıcak stres erken uyarı ve ekim tarihi önerisi",
+   "metin": "Çiçeklenme dönemi sıcaklık tahmini ile ekim tarihi ve hibrit önerisini birleştiren model; Çukurova ve Güneydoğu'da doğrulama.",
+   "dayanak": []
+  },
+  {
+   "ad": "Küçük ölçekli yabancı ot robotu prototipi (Türk sebze tarımı)",
+   "metin": "Açık kaynak görüntü modeliyle bant püskürtme; üretici iddiaları yerine bağımsız saha ölçümü.",
+   "dayanak": []
+  },
+  {
+   "ad": "Don erken uyarı + bölgesel koruma kararı",
+   "metin": "Kayısı (Malatya) ve kiraz bölgelerinde mikroklima istasyonu + tahmin; koruma yöntemlerinin maliyet-etki karşılaştırması (maliyet motoru ayrı onayla).",
+   "dayanak": []
+  },
+  {
+   "ad": "Süt sığırında THI tabanlı sıcak stres uyarı servisi",
+   "metin": "İl bazında THI tahmini ve ahır serinletme önerisi; süt verimi kaybının ölçülmesi.",
+   "dayanak": []
+  },
+  {
+   "ad": "Köy ölçeğinde kolostrum bankası ve Brix ölçümü",
+   "metin": "Dondurulmuş kolostrumun IgG eşdeğerliğine dayanarak Doğu Anadolu'da pilot.",
+   "dayanak": [
+    "10.68959/ep.e2604"
+   ]
+  },
+  {
+   "ad": "Düşük maliyetli süt kalitesi sensörü",
+   "metin": "Toplama merkezlerinde NIR/elektriksel iletkenlik tabanlı hızlı test; laboratuvarla doğrulama.",
+   "dayanak": []
+  },
+  {
+   "ad": "Kuraklığa dayanıklı yem bitkisi rotasyonu",
+   "metin": "İç Anadolu'da sorgum, tritikale ve korunga ile yem açığının kapatılması denemesi.",
+   "dayanak": []
+  },
+  {
+   "ad": "Mera koruma + yeniden tohumlama + dönüşümlü otlatma kombinasyon denemesi",
+   "metin": "Hayvan performansı ve bitki örtüsünü birlikte ölçen çok yıllı deneme; yerli tohum kaynağı.",
+   "dayanak": [
+    "10.1007/s11629-021-6761-z",
+    "10.1111/j.1365-2664.2010.01833.x"
+   ]
+  },
+  {
+   "ad": "Arıtılmış su ile güvenli sulama izleme protokolü",
+   "metin": "Patojen, ağır metal ve tuzluluk izleme; ürün bazında risk sınıflaması.",
+   "dayanak": []
+  },
+  {
+   "ad": "Ürün bazında agrivoltaik deneme ağı",
+   "metin": "Konya ve Antalya'da yapraklı sebze, çilek, tıbbi bitki ve mera altında verim + su kullanımı.",
+   "dayanak": [
+    "10.3390/life16071062",
+    "10.3390/plants14152428"
+   ]
+  },
+  {
+   "ad": "Kuru tarımda tarla içi su hasadı",
+   "metin": "İç Anadolu'da bağlı sırt/çukur ekim + malç ile buğday ve nohut.",
+   "dayanak": [
+    "10.7717/peerj.11904"
+   ]
+  },
+  {
+   "ad": "Jeotermal destekli topraksız üretimde enerji ve su ölçümü",
+   "metin": "Kg ürün başına enerji ve su; topraklı serayla karşılaştırma.",
+   "dayanak": []
+  },
+  {
+   "ad": "Yerel atıklardan yenilebilir kaplama",
+   "metin": "Nar kabuğu ve zeytin karasuyu ekstraktlı kaplamanın kiraz ve çilekte ihracat zinciri denemesi.",
+   "dayanak": [
+    "10.1371/journal.pone.0363664"
+   ]
+  },
+  {
+   "ad": "Malç kaynaklı mikroplastik izleme ağı",
+   "metin": "Çilek ve sebze bölgelerinde standart yöntemle toprak mikroplastik ölçümü.",
+   "dayanak": [
+    "10.28948/ngumuh.1540381",
+    "10.33409/tbbbd.1185820"
+   ]
+  },
+  {
+   "ad": "Araştırma-yayım köprüsü pilotu",
+   "metin": "TAGEM enstitüsü + üniversite + il müdürlüğü ortak yayım birimi ve sonuç izleme.",
+   "dayanak": [
+    "10.20289/zfdergi.179874"
+   ]
+  },
+  {
+   "ad": "Ulusal tarımsal erken uyarı veri omurgası",
+   "metin": "Don, sıcak stres, kuraklık ve hastalık uyarılarını tek veri katmanında birleştiren, kaynak gösteren uyarı sistemi.",
+   "dayanak": []
+  }
+ ],
+ "kurum_kaynaklari": [
+  {
+   "ad": "Europe PMC (tam metin XML)",
+   "durum": "bu çalışmada kullanıldı, Accept düzeltmesiyle çalıştı"
+  },
+  {
+   "ad": "OpenAlex group_by (kurum/ülke)",
+   "durum": "kullanıldı"
+  },
+  {
+   "ad": "CGIAR açık arşivi (CGSpace)",
+   "durum": "sorgulanmadı; aday"
+  },
+  {
+   "ad": "CORDIS (AB projeleri)",
+   "durum": "sorgulanmadı; aday"
+  },
+  {
+   "ad": "FAO AGRIS",
+   "durum": "bot erişimi engelli; zorlanmadı"
+  },
+  {
+   "ad": "DergiPark",
+   "durum": "robots kısıtı; zorlanmadı"
+  },
+  {
+   "ad": "EPO OPS / Lens (patent)",
+   "durum": "anahtar gerekir; sorgulanmadı"
+  },
+  {
+   "ad": "USDA NAL / AgEcon",
+   "durum": "sorgulanmadı; aday"
+  }
+ ],
+ "patent": "# Patent ve proje fırsatları\n\n**Önemli uyarı:** Aşağıdakiler *fırsat adaylarıdır*. Hiçbiri için özgünlük doğrulanmadı. Patent veri tabanları (EPO OPS, Lens, WIPO\nPATENTSCOPE, TÜRKPATENT) bu çalışmada **sorgulanmadı**: EPO OPS ve Lens API anahtarı ister, ücretli ya da izinsiz servis\netkinleştirilmedi. Her fırsat için ayrı patent taraması ve literatür incelemesi yapılmadan \"buluş\" denemez. Dayanak gösterilen\nyayınlar, ihtiyacın ya da yöntemin var olduğunu gösterir; boşluğun gerçekten boş olduğunu göstermez.\n\nTaramada tarım patentlerinin eğilimini inceleyen iki çalışma bulundu: ABD tarım patentleri derlemesi (10.1007/s11119-025-10257-x)\nve sürdürülebilir yoğunlaştırmada patent yayılımı (10.1007/s13593-024-00949-5). Bunlar patent analizinin AgroEngine'e yöntem olarak\neklenebileceğini gösteriyor.\n\n| # | Fırsat | Türkiye ihtiyacı (dayanak) | Bilinen benzer çözüm | Not |\n|---|---|---|---|---|\n| 1 | Bahçe ve bağ için toprak nemi + gece sulama zamanlayıcısı | Su kıtlığı (görev 01; 10.1002/ird.2539) | Ticari sulama denetleyicileri var | Özgünlük düşük; yerel kalibrasyon değer katar |\n| 2 | Narenciye yaprak hastalığı için telefon tabanlı tanı | Görev 02 (10.3389/fpls.2026.1987151, laboratuvar) | Akademik modeller var | Saha doğrulaması eksik |\n| 3 | Mısırda çiçeklenme dönemi sıcak stres uyarısı | Görev 04 | Genel hava uyarıları var | Ürün-dönem bağlantısı eklenebilir |\n| 4 | Küçük tarla için düşük maliyetli noktasal püskürtme robotu | Görev 05 (10.15832/tbd.33629, prototip %55 az ilaç) | Ticari büyük robotlar | Türkiye prototipi var; ölçek ve saha testi eksik |\n| 5 | Kayısı/kiraz için bahçe içi don sensör ağı + uyarı | Görev 06 | Ticari istasyonlar | Uyarıyı koruma kararına bağlamak |\n| 6 | Ahır THI sensörü + otomatik serinletme denetleyicisi | Görev 07 (10.3390/ani14172586) | Ticari sistemler | Küçük işletme için sade sürüm |\n| 7 | Çiftlik içi kolostrum Brix + dondurma/çözme kiti | Görev 08 (10.68959/ep.e2604) | Refraktometre ve ısıtıcılar ayrı ayrı var | Bütünleşik kit |\n| 8 | Süt toplama merkezinde hızlı kalite sensörü | Görev 09 (10.3390/ani12162131) | Sağım robotu sensörleri | Robotsuz işletmeler için |\n| 9 | Hidroponik yeşil yem (arpa) ünitesi | Görev 10, 15 (10.24180/ijaws.309052) | Ticari fodder üniteleri | Enerji ve ekonomiklik verisi eksik |\n| 10 | Mera tohumlama için yerli tohum karışımı ve ekim aleti | Görev 11 (10.1111/j.1365-2664.2010.01833.x) | Genel ekim makineleri | Tohum kaplama etkisiz bulundu (10.1111/rec.70563) |\n| 11 | Arıtılmış su sulamasında ARG/patojen hızlı izleme | Görev 12 (10.3389/fmicb.2025.1729855) | Laboratuvar analizleri | Sahada hızlı test |\n| 12 | Ürüne göre ayarlanabilir agrivoltaik panel aralığı | Görev 13 (10.3390/life16071062) | Tracker sistemler | Ürün bazlı optimizasyon |\n| 13 | Kuru tarım için sırt-karık bağlayıcı ekim aleti | Görev 14 (10.7717/peerj.11904) | Afrika'da bağlı sırt aletleri | İç Anadolu toprak ve eğimine uyarlama |\n| 14 | Yerel atıklardan yenilebilir meyve kaplaması | Görev 16 (10.1371/journal.pone.0363664) | Ticari kaplamalar | Nar kabuğu/zeytin karasuyu bileşeni |\n| 15 | Malç kaynaklı mikroplastik için tarla tipi örnekleme kiti | Görev 17 (10.1016/j.ese.2026.100678) | Laboratuvar yöntemleri | Standart saha protokolü yok |\n| 16 | Endofit bakterili sıvı biyogübre fermentörü (küçük ölçek) | Görev 20 (10.5455/pt.2024.08, prototip) | Endüstriyel fermentörler | Kooperatif ölçeği |\n| 17 | Kablo tahrikli sera/tarla robotu | Görev 20 (10.1016/j.atech.2024.100426, prototip) | Akademik prototip | Türkiye seralarına uyarlama |\n\nBu tabloda 17 fırsat var. Hedef 15'ti, aşıldı. Ancak hiçbiri patent taramasıyla doğrulanmadığı için **\"doğrulanmış buluş fırsatı\" sayısı 0'dır**.\n",
+ "yetenek": "# AgroEngine yetenek eksikleri\n\nBu çalışmada motorların yapamadığı ya da zayıf yaptığı işler, gözlenen kanıtla birlikte:\n\n1. **Tam metin kapsamı düşük.** 20 görevde görev başına en fazla 2 tam metin okundu. Toplam 39 tam metin okundu; bunların bir kısmı\n   özetle aynı cümleleri verdi ve tekrar olarak bir kez sayıldı. Docling yerine pdfplumber kullanıldı; tablolar okunmuyor.\n   Gerekli: Docling ile tablo okuma (sunucuda, editör onayıyla).\n2. **Erişilemeyen kaynaklar.** DergiPark (robots kısıtı) ve FAO AGRIS (bot engeli) zorlanmadı. Türkçe yayınların tam metni bu yüzden\n   okunamıyor. Gerekli: izin başvurusu ya da resmî API.\n3. **Patent veri tabanı yok.** EPO OPS ve Lens anahtar ister; patent fırsatlarının özgünlüğü doğrulanamıyor.\n4. **Bulgu çıkarımı cümle düzeyinde.** Birim ve karşılaştırma içermeyen ama önemli bulgular (ör. R² değerleri, \"etkisiz bulundu\" türü\n   nitel sonuçlar) \"zayıf bulgu\" ya da \"etkisiz\" sınıfına iniyor. Ders D08 bilinçli olarak sıkı tutuldu; kalite için sayı feda edildi.\n5. **Nitel konularda ölçüt uyumsuz.** Görev 18 (araştırma sistemleri) ve 20 (buluş fırsatları) sayısal bulgu üreten konular değil;\n   \"tamamlandı\" ölçütü (≥3 saha/meta bulgusu) bu görevler için uygun değil. Gerekli: görev türüne göre ölçüt (nitel görevlerde\n   kurum ve politika kanıtı).\n6. **Filtre sızıntısı.** Görev 20'de teknoloji tarihi makalesi ilgili sayıldı. Ders D09 ile düzeltildi; geniş terimli görevlerde\n   dışlama listesi önceden yazılmalı.\n7. **Kurum verisi yalnızca OpenAlex.** CGIAR (CGSpace), CORDIS, USDA NAL gibi kurum arşivleri sorgulanmadı.\n8. **Türkiye uyarlaması bir yorumdur.** İklim ve toprak verisiyle uygunluk haritası üretilmiyor; bölge önerileri metin düzeyinde.\n   Gerekli: iklim verisiyle eşleştirme (model; doğrulanmadan yayınlanmaz).\n9. **Hetzner performansı ölçülmedi.** Tüm çalışma bu oturumun kapsayıcısında yapıldı; sunucuda ölçüm editör onayı ister.\n10. **Ders kaydı yarı otomatik.** Ders adayları otomatik üretiliyor ama etkinleştirme editör onayıyla oluyor. Bu bilinçli bir\n    tercihtir; otomatik öğrenmenin yanlış kural ekleme riski var.\n",
+ "nihai": "## Özet\n\n20 görevin hepsi tarandı ve hepsi için 11 soruluk, yorumlu rapor yazıldı. **10 görev \"tamamlandı\", 10 görev \"kısmi\".** Kısmi görevler\nbaşarılı gösterilmedi. Her birinin nedeni (saha ya da meta-analiz düzeyinde 3'ten az birimli bulgu) raporunda ve aşağıdaki tabloda yazılı.\n\n- Tamamlandı: 01 Su kıtlığı, 03 Buğday, 04 Mısır sıcak stresi (ikinci turla), 07 Süt sığırı sıcak stres, 08 Buzağı, 09 Süt kalitesi sensörleri, 10 Yem bitkileri, 12 Arıtılmış su, 13 Agrivoltaik, 14 Yağmur suyu hasadı.\n- Kısmi: 02 Narenciye, 05 Robotik yabancı ot, 06 Zirai don, 11 Mera, 15 Topraksız tarım, 16 Raf ömrü, 17 Mikroplastik, 18 Araştırma sistemleri, 19 Erken uyarı, 20 Buluş fırsatları.\n  - 18 ve 20 nitel konulardır. \"Tamamlandı\" ölçütü bu görevler için uygun değil; bu bir ölçüt eksiğidir.\n  - 15, 16 ve 17'de çok sayıda birimli bulgu var. Ancak bu bulgular laboratuvar, sera ya da depo denemelerinden geliyor; saha kanıtı az.\n\n## Gerçek sayılar ve dürüstlük notları\n\n- Ham aday 5.010, konuya uygun (ilgi denetiminden geçen) 1.459. Dışlanan yayınlar raporlarda sayıyla gösteriliyor.\n- Bulgu 128: özetten 98, tam metinden 30. Birim, karşılaştırma ve soruyla ilişki içermeyen cümleler bulgu sayılmadı:\n  zayıf bulgu 349, soruyla ilişkisiz 619, nitel 469 ve arka plan 33 cümle elendi. Bulgu sayısı otomatik sınıflamadır. Her bulgu\n  doğrulama adayıdır; bilgi hazinesine yazılmadı.\n- Saha ya da meta-analiz düzeyindeki bulgu sayısı 64.\n- Tam metin okunan 39 yayın. Görev başına en fazla 2 tam metin okundu; bunun nedeni hız ve süre sınırı.\n- Önceki 40 araştırmayla ortak DOI sayısı 4 (toplam 1.381 ilgili DOI içinde). Görevler arasında ortak DOI sayısı 3. Aynı yayın görev\n  içinde iki kez sayılmadı.\n- Üretici iddiası işaretli kayıt 0. Bu kapı geçti ama boş geçti: üretici sitesi taranmadı, yalnızca bilimsel yayın tarandı.\n- Görev başına süre 99–223 sn. Tepe RAM 223,8 MB. Ölçüm bu oturumun kapsayıcısında yapıldı, Hetzner sunucusunda yapılmadı.\n- Patent veri tabanları sorgulanmadı. 17 fırsat adayı var, ama doğrulanmış buluş fırsatı sayısı 0.\n\n## Hatalar ve düzeltmeler (sistemin bu çalışmada öğrendikleri)\n\n1. **D08 (etkin):** Birimi olmayan sayılı cümleler bulgu sayılıyordu. Bulgu sayısı 63'ten 49'a düştü; ikinci turla 128'e çıktı.\n2. **D09 (etkin):** Görev 20'de teknoloji tarihi makalesi (Heron'un buhar türbini) ilgili sayıldı. Göreve özel dışlama eklendi.\n   Dışlama listesi değiştiğinde eldeki adaylar da yeniden denetleniyor. Test eklendi.\n3. **D10 (aday, editör onayı bekliyor):** Kore don denemesinde ana sonuç cümlesi (\"These modifications reduced floral injury to\n   17,8%…\") konu terimi içermediği için \"soruyla ilişkisiz\" sayıldı. Rapora elle okunarak eklendi ve kaynağı gösterildi.\n4. **Kişisel veri:** İki tam metin cümlesinde yazar e-postası vardı. Bunlar maskelendi ve kod artık e-postaları otomatik maskeliyor.\n   İlk maske deseni \"mAP@0.5\" gibi metrikleri de sildi. Desen düzeltildi, test eklendi; görev 05'te üç cümlede metrik adı kayboldu\n   ve bu cümlelerde işaretli. Not: Önceki ara commit'te (WIP) bu iki e-posta git geçmişinde duruyor. Force push yasak olduğu için\n   geçmiş yeniden yazılmadı; birleştirmede squash önerilir.\n5. **Bu çalıştırmanın ders adayları** (`DERS_ADAYLARI.json`): kaynak erişim hatası 21, tam metin okunamadı 12, zayıf kapsam 5,\n   başlıkta tarım bağlamı yok 2.\n\n## Sınırlar\n\n- Türkiye uyarlaması kesin değildir. Bölge önerileri iklim ve üretim deseni yorumudur, saha denemesi gerektirir.\n- DergiPark (robots kısıtı) ve AGRIS (bot engeli) zorlanmadı. Türkçe yayınların tam metni okunamadı; yalnızca künye ve özet kullanıldı.\n- Maliyet motoru çalıştırılmadı (talimat gereği).\n- #432 koduna dokunulmadı. Bu çalışma ayrı betiklerle yapıldı; motor kodu değişmedi.\n"
+}

@@ -1,0 +1,234 @@
+{
+ "tanim": {
+  "A_grubu": "K1 — öğrenme kayıtları kapalı (kalite katmanı açık, config/arastirma_dersleri.json uygulanmaz)",
+  "B_grubu": "K2 — onaylı (etkin) öğrenme kayıtları açık: D01, D02, D08, D09",
+  "K0": "Ek referans: ders kaydı ve kalite katmanı öncesi kural (yayın düzeyinde ilgi denetimi yok) — pilot-science-20 dönemi davranışına yaklaşık",
+  "ayni_kosullar": "Aynı 10 soru (görev 21–30), aynı çekilmiş 709 aday (bir kez çekildi), aynı kör etiketli örneklem (79 yayın, 50 cümle)."
+ },
+ "etiketleme": {
+  "etiketleyen": "Claude (dil modeli); kural kararları görülmeden. Uzman değerlendirmesi YOK.",
+  "yayin": 79,
+  "cumle": 50
+ },
+ "sonuc": {
+  "K0": {
+   "ilgili_yayin": 709,
+   "bulgu_cumlesi": 311,
+   "yayin_kesinlik": 0.57,
+   "yayin_duyarlilik": 1.0,
+   "yayin_konu_disi_orani": 0.43,
+   "yayin_karisiklik": {
+    "dp": 45,
+    "yp": 34,
+    "yn": 0,
+    "dn": 0
+   },
+   "bulgu_kesinlik": 0.24,
+   "bulgu_duyarlilik": 1.0,
+   "bulgu_karisiklik": {
+    "dp": 12,
+    "yp": 38,
+    "yn": 0
+   },
+   "dersler": null
+  },
+  "A_K1": {
+   "ilgili_yayin": 362,
+   "bulgu_cumlesi": 47,
+   "yayin_kesinlik": 0.868,
+   "yayin_duyarlilik": 0.733,
+   "yayin_konu_disi_orani": 0.132,
+   "yayin_karisiklik": {
+    "dp": 33,
+    "yp": 5,
+    "yn": 12,
+    "dn": 29
+   },
+   "bulgu_kesinlik": 0.667,
+   "bulgu_duyarlilik": 0.333,
+   "bulgu_karisiklik": {
+    "dp": 4,
+    "yp": 2,
+    "yn": 8
+   },
+   "dersler": null
+  },
+  "B_K2": {
+   "ilgili_yayin": 361,
+   "bulgu_cumlesi": 23,
+   "yayin_kesinlik": 0.868,
+   "yayin_duyarlilik": 0.733,
+   "yayin_konu_disi_orani": 0.132,
+   "yayin_karisiklik": {
+    "dp": 33,
+    "yp": 5,
+    "yn": 12,
+    "dn": 29
+   },
+   "bulgu_kesinlik": 0.667,
+   "bulgu_duyarlilik": 0.167,
+   "bulgu_karisiklik": {
+    "dp": 2,
+    "yp": 1,
+    "yn": 10
+   },
+   "dersler": [
+    "D01",
+    "D02",
+    "D08",
+    "D09"
+   ]
+  }
+ },
+ "hedefler": {
+  "konu_disi_goreli_azalma_A_B": {
+   "hedef": ">= %50",
+   "A": 0.132,
+   "B": 0.132,
+   "goreli_azalma": 0.0,
+   "karsilandi": false,
+   "not": "Örneklemde fark yok. Tüm adaylarda dersler 4 yayını farklı karara bağladı (hepsi doğru eleme: tıp/iç ortam havası); örneklem bunları içermedi."
+  },
+  "konu_disi_goreli_azalma_K0_B": {
+   "A": 0.43,
+   "B": 0.132,
+   "goreli_azalma": 0.6930232558139535,
+   "not": "Kalite katmanı (pilot-science-20 hatalarından sonra eklendi) + dersler; ders kaydının tek başına katkısı değildir."
+  },
+  "bulgu_dogrulugu_puan_artisi_A_B": {
+   "hedef": ">= 10 yüzde puanı",
+   "A": 0.667,
+   "B": 0.667,
+   "artis_puan": 0.0,
+   "karsilandi": false,
+   "not": "Kesinlik değişmedi; duyarlılık 0,333→0,167 düştü (dersler 2 doğru bulguyu eledi). Örneklem küçük: 12 olumlu cümle."
+  },
+  "bulgu_dogrulugu_K0_B": {
+   "A": 0.24,
+   "B": 0.667,
+   "artis_puan": 42.7
+  },
+  "tam_metin_erisimi": {
+   "A_eski_istemci": {
+    "deneme": 12,
+    "basarili": 0,
+    "ortalama_sn": 7.0,
+    "hatalar": {
+     "erisilemedi: HTTP 406: kaynak isteği reddetti": 11,
+     "erisilemedi: bağlantı: TimeoutError": 1
+    }
+   },
+   "B_yeni_istemci": {
+    "deneme": 12,
+    "basarili": 12,
+    "ortalama_sn": 24.5,
+    "hatalar": {}
+   },
+   "onceki_60": {
+    "pilot-science-20": "54 denemede 19 okundu (%35)",
+    "pilot-global-solutions-20": "60 denemede 39 okundu (%65), 25'i Europe PMC"
+   }
+  },
+  "arastirma_suresi": {
+   "hedef": ">= %20 iyileşme",
+   "sonuc": "A ve B aynı çekilmiş adayları kullandı; kural uygulama süresi farkı ihmal edilebilir (milisaniye). Çekme süresi görev başına 56–88 sn (ortalama 69 sn). Europe PMC arama süresi aşağıda; sıra etkisi nedeniyle (önce A, sonra B) süre karşılaştırması güvenilir değil.",
+   "karsilandi": null
+  },
+  "tekrarli_islem_azalmasi": {
+   "hedef": ">= %30",
+   "sonuc": "Motor, aramadan önce hafızaya (önceki raporlara) bakmıyor. Görev 31–39'da bu sınavda elle yeniden kullanım yapıldı: 9 görevde 0 ağ isteğiyle 333 ölçülmüş etki cümlesi okundu; aynı 9 görev için yeni çekim ~9×69 sn sürerdi. Bu, sistemin kendiliğinden yaptığı bir azalma değildir.",
+   "karsilandi": false
+  },
+  "kaynaksiz_kesin_iddia": {
+   "hedef": 0,
+   "sonuc": 0,
+   "not": "Bütün bulgular DOI ya da başlıkla; hipotezler 'kanıtlanmamış' etiketli."
+  },
+  "yeni_hipotez": {
+   "hedef": ">= 10",
+   "sonuc": 12
+  },
+  "yeni_konulara_aktarim": {
+   "sonuc": "Kısmi: D01 yeni konularda (uçucu bileşikler, mikrobiyom) 4 tıp yayınını doğru eledi; D08 yeni konularda 2 doğru bulguyu yanlış eledi; D02 örneklemde etkisiz. Dersler yalnız tek betikte uygulanıyor (diğer motorlara aktarım yok)."
+  }
+ },
+ "europepmc_ab": {
+  "arama_A_eski": {
+   "deneme": 10,
+   "basarili": 8,
+   "ortalama_sn": 17.1,
+   "hatalar": {
+    "erisilemedi: bağlantı: TimeoutError": 2
+   }
+  },
+  "arama_B_yeni": {
+   "deneme": 10,
+   "basarili": 10,
+   "ortalama_sn": 10.1,
+   "hatalar": {}
+  },
+  "tam_metin_A_eski": {
+   "deneme": 12,
+   "basarili": 0,
+   "ortalama_sn": 7.0,
+   "hatalar": {
+    "erisilemedi: HTTP 406: kaynak isteği reddetti": 11,
+    "erisilemedi: bağlantı: TimeoutError": 1
+   }
+  },
+  "tam_metin_B_yeni": {
+   "deneme": 12,
+   "basarili": 12,
+   "ortalama_sn": 24.5,
+   "hatalar": {}
+  }
+ },
+ "deneysel_adaylar_izole": {
+  "K2 (B, bugünkü etkin dersler)": {
+   "bulgu_cumlesi": 23,
+   "kesinlik": 0.667,
+   "duyarlilik": 0.167,
+   "dp": 2,
+   "yp": 1,
+   "yn": 10
+  },
+  "K2 + D10 adayı (cümle bağlamı: yayın ilgiliyse cümlede konu terimi aranmaz)": {
+   "bulgu_cumlesi": 43,
+   "kesinlik": 0.556,
+   "duyarlilik": 0.417,
+   "dp": 5,
+   "yp": 4,
+   "yn": 7
+  },
+  "K2 + D12 adayı (kat/oran/P değeri birim sayılır)": {
+   "bulgu_cumlesi": 34,
+   "kesinlik": 0.8,
+   "duyarlilik": 0.333,
+   "dp": 4,
+   "yp": 1,
+   "yn": 8
+  },
+  "K2 + D10 + D12": {
+   "bulgu_cumlesi": 56,
+   "kesinlik": 0.636,
+   "duyarlilik": 0.583,
+   "dp": 7,
+   "yp": 4,
+   "yn": 5
+  },
+  "K2 + D10 + D12 + D13 adayı (karşılaştırmasız eşik 'higher than N' bulgu değil)": {
+   "bulgu_cumlesi": 53,
+   "kesinlik": 0.636,
+   "duyarlilik": 0.583,
+   "dp": 7,
+   "yp": 4,
+   "yn": 5
+  }
+ },
+ "sinav_ve_gelistirme_ayrimi": {
+  "sinav_doi": 680,
+  "onceki_60_doi": 2158,
+  "kesisim": 9,
+  "not": "Dersler pilot-science-20 ve pilot-global-solutions-20 yayınlarından türetildi; sınav görevleri yeni konular. Kesişen 9 DOI örneklemde ağırlık taşımaz."
+ }
+}

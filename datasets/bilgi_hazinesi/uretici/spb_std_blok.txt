@@ -1,0 +1,36 @@
+
+# --- 9) SPB standart aktarım (PR #365 eksik tamamlama): 5 SPB'nin tüm tabloları hücre düzeyinde; Docling + pdftotext (+ pdfplumber/görüntü) doğrulamalı ---
+# Girdiler: spb_hucre.csv.gz (ham hücreler, hiçbiri silinmez) ve spb_std.csv.gz (spb_esleme.py ile standart sayfalara eşlenen hücreler)
+H["SPB sektör göstergesi (ek)"] = GEN_EK_H
+SPBH_H = ["İl kodu", "İl", "İlçe veya alt bölge", "Yıl", "Belge", "Tablo", "Tablo başlığı", "Satır etiketi", "Sütun başlığı", "Belgedeki yazım", "Sayı",
+          "Belge içi kaynak satırı", "Birincil veri kaynağı (belgeye göre)", "Belge referansı", "Okuma doğrulaması", "Okuma uyarıları", "Standart sayfa",
+          "Kaynak URL", "Belge sayfası", "Erişim tarihi", "Kaynak lisansı", "Güvenilirlik", "Doğrulama durumu", "Not"]
+H["SPB tablo hücresi (ek)"] = SPBH_H
+_SPBDG = {"satır_doğrulandı": "Docling ızgarası ve pdftotext satırı birebir uyuştu", "küme_doğrulandı": "Yalnız sayı kümesi uyuştu (satır hizası doğrulanmadı)",
+          "pdftotext_yapı_doğrulandı": "pdftotext satırlarından onarıldı; sayı kümesi Docling ile aynı", "görsel_doğrulandı": "Sayfa görüntüsüyle kontrol edildi",
+          "iki_okuma_uyumlu": "pdfplumber ve Docling aynı", "pdftotext_belirteci_uyumlu": "pdfplumber; değer pdftotext metninde var", "doğrulanamadı": "İki okuma uyuşmadı (kullanılmaz)"}
+_SPBHN = collections.Counter()
+with gzip.open(os.path.join(_XD, "spb_hucre.csv.gz"), "rt", encoding="utf-8", newline="") as _f:
+    for _r in csv.DictReader(_f):
+        _k = _SPBK[_r["belge"]]
+        _ref = f"{M[_k]['baslik']} ({M[_k]['yil']}), {_r['tablo']}, PDF s.{_r['pdf_sayfa']}"
+        add("SPB tablo hücresi (ek)", TG, İlçe_veya_alt_bölge=TGI, Yıl=_r["yil"] or None, Belge=M[_k]["baslik"], Tablo=_r["tablo"], Tablo_başlığı=_r["tablo_basligi"],
+            Satır_etiketi=_r["satir_etiketi"], Sütun_başlığı=_r["sutun_basligi"], Belgedeki_yazım=_r["belgedeki_yazim"], Sayı=float(_r["sayi"]) if _r["sayi"] else None,
+            Belge_içi_kaynak_satırı=_r["belge_ici_kaynak"] or "Tabloda kaynak satırı yok", **{"Birincil veri kaynağı (belgeye göre)": _r["birincil_kaynak_belgeye_gore"]},
+            Belge_referansı=_ref, Okuma_doğrulaması=_SPBDG[_r["dogrulama"]], Okuma_uyarıları="; ".join(x for x in (_r["uyarilar"], _r["yapi_uyarilari"]) if x) or None,
+            Standart_sayfa=_r["standart_sayfa"] or ("Aktarılmadı: " + (_r["disarida_tablo_nedenleri"] or "tablo raporuna bakınız")),
+            Kaynak_URL=M[_k]["url"], Belge_sayfası=f"PDF s.{_r['pdf_sayfa']}", Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı=_TLIS, Güvenilirlik=_TGV,
+            Doğrulama_durumu=_TDOG, Not=" ".join(x for x in ((f"Projeksiyon/tahmin tablosu: değer gerçekleşme değildir." if _r["projeksiyon"] == "True" else None),
+                                                          (("Görsel okuma: " + _r["gorsel"]) if _r["gorsel"] else None), f"DİKKAT: belge {M[_k]['yil']} yayını; değerler 2026 değil.") if x))
+        _SPBHN[_r["belge"]] += 1
+_SPBSN = collections.Counter()
+with gzip.open(os.path.join(_XD, "spb_std.csv.gz"), "rt", encoding="utf-8", newline="") as _f:
+    for _r in csv.DictReader(_f):
+        _k = _SPBK[_r["belge"]]
+        _a = {k_: v_ for k_, v_ in json.loads(_r["alanlar_json"]).items() if v_ is not None}
+        _y = _a.get("Yıl")
+        _a.setdefault("İlçe_veya_alt_bölge", TGI if _r["il"] == "Türkiye" else "İl geneli")
+        _nt = " ".join(x for x in ((_tdk(_y) if isinstance(_y, int) else ("DİKKAT: yıl tabloda yazmıyor; değer 2026 değil." if not _y else None)), _r["not_"]) if x)
+        add(_r["sayfa"], _r["il"], **_a, Güvenilirlik=_TGV, Not=_nt,
+            **mk(_k, f"{_r['tablo']} (PDF s.{_r['pdf_sayfa']})", Doğrulama_durumu=_r["dogrulama"] + "; " + _TDOG))
+        _SPBSN[(_r["belge"], _r["sayfa"])] += 1

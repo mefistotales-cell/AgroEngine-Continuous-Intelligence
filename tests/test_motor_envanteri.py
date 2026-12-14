@@ -38,3 +38,15 @@ def test_inventory_doc_keeps_measured_and_unmeasured_apart():
     assert "ölçülmedi" in text.lower() or "ölçüm dışı" in text.lower()
     for layer in __import__("app.engine_registry", fromlist=["LAYERS"]).LAYERS:
         assert layer in text
+
+
+def test_modules_md_comparison_finds_unmentioned_and_codeless(tmp_path):
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "config").mkdir()
+    (tmp_path / "scripts" / "betik.py").write_text("", encoding="utf-8")
+    (tmp_path / "MODULES.md").write_text("| Modül | Katkı |\n|---|---|\n| alfa / betik | x |\n| hayalet | `beta` anılır |\n",
+                                         encoding="utf-8")
+    mods = {"alfa": {}, "comparison.beta": {}, "gama": {}}
+    anilmayan, kodsuz = _script().modules_md(mods, root=tmp_path)
+    assert anilmayan == ["gama"]
+    assert kodsuz == ["hayalet"]

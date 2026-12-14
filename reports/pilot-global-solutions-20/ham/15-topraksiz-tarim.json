@@ -1,0 +1,5933 @@
+{
+ "no": 15,
+ "ad": "topraksiz-tarim",
+ "baslik": "Topraksız tarımın yeni nesil uygulamaları",
+ "soru": "Hidroponik, aeroponik ve kapalı devre sistemler verim, su ve besin kullanımında ne sonuç verdi?",
+ "sorgular": [
+  [
+   "en",
+   "hydroponic aeroponic closed-loop nutrient solution recirculating yield"
+  ],
+  [
+   "tr",
+   "topraksız tarım hidroponik aeroponik kapalı sistem"
+  ],
+  [
+   "de",
+   "Hydroponik Aeroponik geschlossenes System Nährlösung"
+  ],
+  [
+   "fr",
+   "hydroponie aéroponie circuit fermé solution nutritive"
+  ],
+  [
+   "es",
+   "hidroponía aeroponía sistema cerrado solución nutritiva"
+  ],
+  [
+   "pt",
+   "hidroponia aeroponia sistema fechado solução nutritiva"
+  ],
+  [
+   "ja",
+   "養液栽培 水耕 循環式"
+  ],
+  [
+   "zh",
+   "无土栽培 水培 气雾培 循环"
+  ],
+  [
+   "en (ikinci tur)",
+   "hydroponic lettuce yield nutrient solution recirculation"
+  ],
+  [
+   "en (ikinci tur)",
+   "aeroponic potato minituber production"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "hydroponic aeroponic closed-loop nutrient solution recirculating yield",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "hydroponic aeroponic closed-loop nutrient solution recirculating yield",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "hydroponic aeroponic closed-loop nutrient solution recirculating yield",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "hydroponic aeroponic closed-loop nutrient solution recirculating yield",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "topraksız tarım hidroponik aeroponik kapalı sistem",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "topraksız tarım hidroponik aeroponik kapalı sistem",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "topraksız tarım hidroponik aeroponik kapalı sistem",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Hydroponik Aeroponik geschlossenes System Nährlösung",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Hydroponik Aeroponik geschlossenes System Nährlösung",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Hydroponik Aeroponik geschlossenes System Nährlösung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "hydroponie aéroponie circuit fermé solution nutritive",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "hydroponie aéroponie circuit fermé solution nutritive",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "hydroponie aéroponie circuit fermé solution nutritive",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "hidroponía aeroponía sistema cerrado solución nutritiva",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "hidroponía aeroponía sistema cerrado solución nutritiva",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "hidroponía aeroponía sistema cerrado solución nutritiva",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "hidroponia aeroponia sistema fechado solução nutritiva",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "hidroponia aeroponia sistema fechado solução nutritiva",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "hidroponia aeroponia sistema fechado solução nutritiva",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "養液栽培 水耕 循環式",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "養液栽培 水耕 循環式",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "養液栽培 水耕 循環式",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "无土栽培 水培 气雾培 循环",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "无土栽培 水培 气雾培 循环",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "无土栽培 水培 气雾培 循环",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 14,
+   "yeni": 12,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "hydroponic lettuce yield nutrient solution recirculation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "hydroponic lettuce yield nutrient solution recirculation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 14
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "hydroponic lettuce yield nutrient solution recirculation",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "hydroponic lettuce yield nutrient solution recirculation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 13
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "hydroponic lettuce yield nutrient solution recirculation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "aeroponic potato minituber production",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "aeroponic potato minituber production",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "aeroponic potato minituber production",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "aeroponic potato minituber production",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "aeroponic potato minituber production",
+   "durum": "sonuc_var",
+   "sayi": 9,
+   "yeni": 5,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 300,
+ "tekil_aday": 159,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.37229/fsa.fjh.2026.04.28",
+   "doi": "10.37229/fsa.fjh.2026.04.28",
+   "baslik": "Minituber Production of Some Potato Varieties in Aeroponics Comparing with Substrate Culture",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "The future of Horticulture",
+   "url": "https://doi.org/10.37229/fsa.fjh.2026.04.28",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results recommend the use of aeroponic culture system in Egyptian local seed potato production as a tool to maximize the number of pre-basic seed potato minitubers production per unit of area.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/1807-1929/agriambi.v27n9p682-689",
+   "doi": "10.1590/1807-1929/agriambi.v27n9p682-689",
+   "baslik": "Recirculation intervals of nutrient solution in hydroponic acclimatization of banana seedlings",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Revista Brasileira de Engenharia Agrícola e Ambiental",
+   "url": "https://doi.org/10.1590/1807-1929/agriambi.v27n9p682-689",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Considering the plant growth period between 15 and 20 days after transplanting, there was no effect of the recirculation frequency, showing the viability of using lower recirculation frequencies or only one recirculation per day in the first 15 days of plant growth.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "15 days",
+      "20 days"
+     ]
+    },
+    {
+     "cumle": "However, the use of shorter intervals after this period is needed because the use of intervals equal to or higher than 0.75 hour decreased plant growth in both seasons.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Thus, the use of a 23.75-hour interval in the first 15 days and a 0.25-hour interval after this period allows a decrease in energy consumption, compared to the use of a 0.25-hour interval during the whole plant cycle.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15 days"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Considering the plant growth period between 15 and 20 days after transplanting, there was no effect of the recirculation frequency, showing the viability of using lower recirculation frequencies or only one recirculation per day in the first 15 days of plant growth."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "two seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-022-15366-5",
+   "doi": "10.1038/s41598-022-15366-5",
+   "baslik": "Optimization of industrial (3000 L) production of Bacillus subtilis CW-S and its novel application for minituber and industrial-grade potato cultivation",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-022-15366-5",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en",
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "According to validated CCD results, optimized parameters fitted well in pilot (300 L; 2.05 × 109 CFU/mL) and industrial (3000 L; 2.01 × 109 CFU/mL) bioreactors, resulting in a two-fold increase in cell concentration over laboratory (9.84 × 108 CFU/mL) bioreactors.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2.01 × 10",
+      "2.05 × 10",
+      "3000 L",
+      "300 L",
+      "9.84 × 10"
+     ]
+    },
+    {
+     "cumle": "In a field test, the yield of industrial-grade (> 55 mm) potatoes was increased with a reduction in fertilizer dose.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "55 mm"
+     ]
+    },
+    {
+     "cumle": "Overall, the findings suggest that CW-S can be produced commercially utilizing the newly developed media and optimized conditions, making plant probiotics more cost-effective and accessible to farmers for crop cultivation, particularly in aeroponic minituber and industrial-grade potato production.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1501/tarimbil_0000001179",
+   "doi": "10.1501/tarimbil_0000001179",
+   "baslik": "Farklı fide tipleri ve yetiştirme ortamlarının topraksız kültür çilek yetiştiriciliği üzerine etkileri",
+   "yil": 2011,
+   "dil": "tr",
+   "dergi": "Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.1501/tarimbil_0000001179",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15030422",
+   "doi": "10.3390/plants15030422",
+   "baslik": "Root-Zone Heating Boosts the Production of Mini Romaine Lettuce Grown in Nutrient Film Technique and Aeroponics Systems.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15030422",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In both systems, the higher temperatures (i.e., 18 and 22 °C) led to considerably higher leaf mass per system area (127-232% in NFT; 54-75% in aeroponics) and leaf length (more than 21% in all cases).",
+     "sinif": "bulgu",
+     "birimler": [
+      "21%",
+      "22 °C",
+      "232%",
+      "75%"
+     ]
+    },
+    {
+     "cumle": "Total chlorophylls and carotenoids were enhanced by 18 and 22 °C in the NFT and aeroponics, respectively, while anthocyanins were also variably affected.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "22 °C"
+     ]
+    },
+    {
+     "cumle": "Finally, nitrate content was significantly reduced (-42%) in 18 °C in the NFT.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "18 °C",
+      "42%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture10070252",
+   "doi": "10.3390/agriculture10070252",
+   "baslik": "Evaluation of Tropical Tomato for Growth, Yield, Nutrient, and Water Use Efficiency in Recirculating Hydroponic System",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture10070252",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In comparison, this yield result is 1.2–1.25 times less and 14.4–15 times higher than current tomato yields recorded in Japan (greenhouse) and Ghana, respectively.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Through hydroponics, the low-node order pinching at a high-density planting system has been recommended in some studies.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This system was intended to be established in Ghana, and it would be expected to improve the yield and fruit quality of tomato.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The advent of greenhouse technology has not significantly improved the yield of tomato compared to Japan and the Netherlands.",
+    "All the physiological attributes recorded in both cultivars were not significantly different."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29327/5867943.1-21",
+   "doi": "10.29327/5867943.1-21",
+   "baslik": "CULTIVO PROTEGIDO E HIDROPONIA NA AGRICULTURA BRASILEIRA: ambientes controlados, automação e produção sustentável em pequenas áreas",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": null,
+   "url": "https://doi.org/10.29327/5867943.1-21",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados demonstram produções excepcionais, com reduções de 80-95% no consumo de água, aumento de produtividade de 300-500% em comparação a campo aberto, e eliminação completa de resíduos de agroquímicos.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "500%",
+      "95%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1892738",
+   "doi": "10.3389/fpls.2026.1892738",
+   "baslik": "Fine droplet misting and stage-specific nutrient formulation enhance bed-area biomass productivity and nutrient solution use efficiency in closed-loop aeroponic Centella asiatica",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2026.1892738",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Because root-surface wetness, oxygen availability, root respiration, and tissue ion accumulation were not measured directly, nozzle effects should be interpreted as integrated root-zone treatment effects rather than effects of droplet diameter alone.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s26206597",
+   "doi": "10.3390/s26206597",
+   "baslik": "Nutrient Sensing, Monitoring, and Control for Hydroponic Crop Production in Smart Greenhouses.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s26206597",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s13593-026-01118-6",
+   "doi": "10.1007/s13593-026-01118-6",
+   "baslik": "Sustainable resource optimization for tomato cultivation in a rooftop greenhouse: an 8-year case study.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agronomy for sustainable development",
+   "url": "https://doi.org/10.1007/s13593-026-01118-6",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our findings demonstrate that statistically higher yields and environmental sustainability can be achieved by adopting struvite-based fertilization and regularly replacing the greenhouse covering material to ensure maximum light transmissivity.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "8 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1919603",
+   "doi": "10.3389/fpls.2026.1919603",
+   "baslik": "Nutrient recovery from treated municipal wastewater for basil production in indoor farming.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1919603",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed that primarily treated wastewater significantly enhanced basil production compared to the tap water, although the large relative increase was partly attributable to the extremely low biomass under tap-water irrigation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30766/2072-9081.2026.27.4.807-819",
+   "doi": "10.30766/2072-9081.2026.27.4.807-819",
+   "baslik": "The effectiveness of using sulfur- and silicon-containing preparations for potato propagation under aerohydroponic conditions",
+   "yil": 2026,
+   "dil": "ru",
+   "dergi": "Аграрная наука Евро-Северо-Востока",
+   "url": "https://www.agronauka-sv.ru/jour/article/view/2598",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Two-fold foliar treatment with sulfur- and silicon-containing preparations had a positive anti-stress effect to the action of high daytime temperatures, which affected, first of all, the multiplication coefficient of tubers, which increased by 5.9–11.8 pieces/bush (38–53 %) on average for all culti…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15 mm",
+      "53 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "RU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture16212446",
+   "doi": "10.3390/agriculture16212446",
+   "baslik": "Potato Aeroponics: Harvest Interval, Productivity, and Plant Growth Traits During Autumn–Winter Cultivation in a Moderate Continental Climate",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://www.mdpi.com/2077-0472/16/21/2446",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The 10-day harvest interval increased the number of harvested minitubers by 17.7% compared with the 20-day interval (<i>p =</i> 0.023), primarily due to an increase in the number of tubers in the smaller diameter categories.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "17.7%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "However, harvest interval did not significantly affect total tuber yield <i>(p =</i> 0.918) or the number of tubers >25 mm <i>(p =</i> 0.824), whereas cultivar significantly affected both traits (<i>p</i> < 0.001 for both)."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17660/actahortic.2025.1425.8",
+   "doi": "10.17660/actahortic.2025.1425.8",
+   "baslik": "A predictive model of transpiration and ion concentration in recirculating nutrient solution for closed hydroponic vertical farming on greenhouse",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Acta Horticulturae",
+   "url": "https://doi.org/10.17660/actahortic.2025.1425.8",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Closed-loop hydroponic vertical farming on greenhouse can reduce the use up to 95% of water needs, arable land surface, 50% of fertilizers and produce food with higher yield and quality.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%",
+      "95%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/asi8040110",
+   "doi": "10.3390/asi8040110",
+   "baslik": "Smart Hydroponic Cultivation System for Lettuce (Lactuca sativa L.) Growth Under Different Nutrient Solution Concentrations in a Controlled Environment",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Applied System Innovation",
+   "url": "https://www.semanticscholar.org/paper/d6648fa52e55a0f9aac73ca7821fda4c78d69513",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/life15020241",
+   "doi": "10.3390/life15020241",
+   "baslik": "Influence of Nutrient Medium Components on In Vitro Tuberization of <i>Solanum tuberosum</i> L. and Subsequent Minituber Production in Aeroponic and Greenhouse Conditions",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Life",
+   "url": "https://www.mdpi.com/2075-1729/15/2/241",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en",
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Aeroponics resulted in significantly higher minituber yields compared to soil-based greenhouse systems, offering a scalable and efficient solution for seed production.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22490/ecapma.7480",
+   "doi": "10.22490/ecapma.7480",
+   "baslik": "Desarrollo de un cultivo de cilantro (Coriandrum sativum) en un sistema aeropónico automatizado",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://doi.org/10.22490/ecapma.7480",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Por lo tanto, se puede afirmar que a través de esta técnica innovadora se puede obtener un ahorro de agua por encima del 80% con respecto al total de agua que se usa en el tiempo de riego.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "80%"
+     ]
+    },
+    {
+     "cumle": "A medida que aumenta la presión sobre las tierras y los recursos hídricos ya escasos, el sector agroalimentario debe buscar la forma de reducir su huella ecológica, que abarca las emisiones de gases de efecto invernadero, la utilización de agua, el desperdicio de alimentos, y sus efectos sobre la s…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "FAO (Organización de las Naciones Unidas para la Alimentación y la Agricultura, 2017, p.37) Dicho lo anterior y actualmente, la Aeroponía se ha convertido en una fuente de estudio e investigación por parte de universidades, empresas privadas y entidades públicas, que ha permitido mostrar sus avance…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.48130/tihort-0024-0002",
+   "doi": "10.48130/tihort-0024-0002",
+   "baslik": "Comparing resource use efficiencies in hydroponic and aeroponic production systems",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Technology in Horticulture",
+   "url": "https://doi.org/10.48130/tihort-0024-0002",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Notably, water usage can be reduced by more than 90% and fertilizer by 60% depending upon the system and crop.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "60%",
+      "90%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21273/hortsci17507-23",
+   "doi": "10.21273/hortsci17507-23",
+   "baslik": "Nutrient Solution Application of a Calcium-mobilizing Biostimulant Mitigates Tipburn without Decreasing Biomass of Greenhouse Hydroponic Lettuce",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "HortScience",
+   "url": "https://doi.org/10.21273/hortsci17507-23",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "increased shoot dry mass by 31%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "31%"
+     ]
+    },
+    {
+     "cumle": "eliminated tipburn, and the biostimulant increased shoot fresh weight by 28%, irrespective of the concentration.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "28%"
+     ]
+    },
+    {
+     "cumle": "Compared with the control, the biostimulant at the higher concentration of 220 μL⋅L",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "In contrast, these parameters remained unaffected at the lower biostimulant concentration of 22 μL⋅L",
+    "At 28 DAT, shoot biomass was unaffected by the biostimulant."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31548/plant1.2024.41",
+   "doi": "10.31548/plant1.2024.41",
+   "baslik": "Assessment of the development of Lactuca sativa Batavia Aficion in hydroponic and aquaponic systems",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Рослинництво та ґрунтознавство",
+   "url": "https://agriculturalscience.com.ua/journals/tom-15-1-2024/otsinka-rozvitku-lactuca-sativa-batavia-aficion-v-gidroponniy-ta-akvaponniy-sistemakh",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The nitrate content of lettuce grown in the aquaponics system was higher than in hydroponics, but there were no significant differences in the content of total N (3.24% and 2.97%), Mg (1,973 mg/kg and 1,943 mg/kg), Fe (93.91 mg/kg and 93.83 mg/kg), K (73.7 mg/kg and 73.6 mg/kg), and Ca (19.5 mg/kg…",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "1,943 mg/kg",
+      "1,973 mg/kg",
+      "19.5 mg/kg",
+      "2.97%",
+      "20.1 mg/kg",
+      "3.24%"
+     ]
+    },
+    {
+     "cumle": "Despite the lower nutrient concentration in the aquaponic solution, the nutritional status of Lactuca sativa Batavia Aficion was within the optimal range.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The results obtained can contribute to the creation of more efficient and sustainable agricultural systems, reducing resource consumption and improving the resistance of cultivated crops to various stressful conditions",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The nitrate content of lettuce grown in the aquaponics system was higher than in hydroponics, but there were no significant differences in the content of total N (3.24% and 2.97%), Mg (1,973 mg/kg and 1,943 mg/kg), Fe (93.91 mg/kg and 93.83 mg/kg), K (73.7 mg/kg and 73.6 mg/kg), and Ca (19.5 mg/kg…"
+   ],
+   "kosul": {
+    "ulkeler": [
+     "UA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agwat.2024.108966",
+   "doi": "10.1016/j.agwat.2024.108966",
+   "baslik": "Wastewater as a nutrient source for hydroponic production of lettuce: Summer and winter growth",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Agricultural Water Management",
+   "url": "https://doi.org/10.1016/j.agwat.2024.108966",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Furthermore, the results point to an improvement in the wastewater quality, with minimum removal values of 75.2 % BOD5, 83.1 % COD, 43.4 % P, 44.9 % N, and 90.4 % K.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "43.4 %",
+      "44.9 %",
+      "75.2 %",
+      "83.1 %",
+      "90.4 %"
+     ]
+    },
+    {
+     "cumle": "The results demonstrated the viability of wastewater reuse for hydroponic production allowing a better understanding of its processes and contributing to mitigating water scarcity for food production, and the impacts of treated wastewater discharge in freshwater courses, particularly those associat…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.heliyon.2024.e32316",
+   "doi": "10.1016/j.heliyon.2024.e32316",
+   "baslik": "Dynamics of micro and macronutrients in a hydroponic nutrient film technique system under lettuce cultivation",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Heliyon",
+   "url": "https://doi.org/10.1016/j.heliyon.2024.e32316",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "While hydroponics is considered an efficient vegetable production system, there is a compelling need to investigate the efficiency of the current generic nutrient dosing recommendation primarily based on electrical conductivity (EC) measurements.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "These results suggest that elevated nutrient concentrations in recirculating nutrient solutions led to losses and underutilization.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/1807-1929/agriambi.v28n8e279686",
+   "doi": "10.1590/1807-1929/agriambi.v28n8e279686",
+   "baslik": "Lettuce growing in different hydroponic systems and nutrient concentrations of the nutrient solution",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Revista Brasileira de Engenharia Agrícola e Ambiental - Agriambi",
+   "url": "https://www.semanticscholar.org/paper/efdd306a3a7b50524c0ed4b72d0b43997ca8d6e0",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants13050737",
+   "doi": "10.3390/plants13050737",
+   "baslik": "Effect of Light Quality on Seed Potato (<i>Solanum tuberose</i> L.) Tuberization When Aeroponically Grown in a Controlled Greenhouse",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://www.mdpi.com/2223-7747/13/5/737",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en",
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "According to the findings, treatment L4 recorded a higher tuber number (31/plant), tuber size (>3 g); (9.26 ± 3.01), and GA<sub>3</sub> content, along with better plant growth characteristics.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Moreover, treatment L4 recorded a significantly increased trend in the stem diameter (11.08 ± 0.25), leaf number (25.32 ± 1.2), leaf width (19 ± 0.81), root length (49 ± 2.1), and stolon length (49.62 ± 2.05) compared to the control (L9).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2298/jas2404367o",
+   "doi": "10.2298/jas2404367o",
+   "baslik": "Potato minituber production by aeroponics: Effects of genotype and plant origin",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of Agricultural Sciences Belgrade",
+   "url": "https://doi.org/10.2298/jas2404367o",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "RS"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7251/zars2301009b",
+   "doi": "10.7251/zars2301009b",
+   "baslik": "Effects of cultivar and plant origin on the aeroponic production of potato minitubers",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "AgroReS",
+   "url": "https://doi.org/10.7251/zars2301009b",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In both investigated cultivars, the mass of formed minitubers was significantly higher in the plants originating from minitubers (18.80 g) compared to plants of in vitro origin (9.04 g).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The results of our study suggest that both plant origin and potato genotype significantly affect minituber production in aeroponics.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "RS"
+    ],
+    "sure": [
+     "2019 season"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants11212843",
+   "doi": "10.3390/plants11212843",
+   "baslik": "Indoor Vegetable Production: An Alternative Approach to Increasing Cultivation.",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants11212843",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "As the world's population is increasing exponentially, human diets have changed to less healthy foods resulting in detrimental health complications.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae8100915",
+   "doi": "10.3390/horticulturae8100915",
+   "baslik": "Potato Aeroponics: Effects of Cultivar and Plant Origin on Minituber Production",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Horticulturae",
+   "url": "https://doi.org/10.3390/horticulturae8100915",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "RS"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11540-020-09464-y",
+   "doi": "10.1007/s11540-020-09464-y",
+   "baslik": "Improved Production of High-Quality Potato Seeds in Aeroponics with Plant-Growth-Promoting Rhizobacteria",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Potato Res..",
+   "url": "https://doi.org/10.1007/s11540-020-09464-y",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Inoculation brought about statistically significant increases in shoot height (16%) and in leaf blade number (14%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "14%",
+      "16%"
+     ]
+    },
+    {
+     "cumle": "The number of minitubers increased by 40% in Kondor plants and by 60% in Nevsky plants, and their yield per square metre increased by an average of 17% in both cultivars.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "17%",
+      "40%",
+      "60%"
+     ]
+    },
+    {
+     "cumle": "Inoculation also increased the size of starch grains in the amyloplastids (by 12%) and the starch content of minitubers (by 1.5 times).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "12%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:evaluación de la funcionalidad de cámara de crecimiento aeropónico para cultivo de lechuga en invernadero evaluating the functionality of an aeroponic growing chamber for lettuce crops in a greenhouse",
+   "doi": null,
+   "baslik": "EVALUACIÓN DE LA FUNCIONALIDAD DE CÁMARA DE CRECIMIENTO AEROPÓNICO PARA CULTIVO DE LECHUGA EN INVERNADERO (EVALUATING THE FUNCTIONALITY OF AN AEROPONIC GROWING CHAMBER FOR LETTUCE CROPS IN A GREENHOUSE)",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Pistas educativas",
+   "url": "https://pistaseducativas.celaya.tecnm.mx/index.php/pistas/article/view/2302",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.17660/actahortic.2020.1273.51",
+   "doi": "10.17660/actahortic.2020.1273.51",
+   "baslik": "Pretransplant-N concentration of the nutrient solution influences growth and yield of hydroponic lettuce",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Acta Horticulturae",
+   "url": "https://doi.org/10.17660/actahortic.2020.1273.51",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Seeds of six lettuce cultivars (ÂAnnapolisÂ, ÂButtercrunchÂ, ÂDragoonÂ, ÂGreen ForestÂ, ÂHolonÂ, and ÂSparxÂ) were grown in six pre-transplant N concentrations, four at constant rates (0, 50, 100, and 150 mg L‑1) and two at increasing rates (0-50-100, and 100-150-200 mg L‑1) for three w…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "These results clearly suggest that a pre-transplant nutrient solution of 50 to 150 mg L‑1 N could be sufficient to ensure optimal transplant growth leading to a maximum crop productivity of lettuce plants in a recirculating hydroponic system during winter.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/09064710.2020.1730430",
+   "doi": "10.1080/09064710.2020.1730430",
+   "baslik": "Response of hydroponic lettuce to aeration, nitrate and potassium in the nutrient solution",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Acta Agriculturae Scandinavica Section B - Soil & Plant Science",
+   "url": "https://doi.org/10.1080/09064710.2020.1730430",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results: Aeration of the nutrient solution promoted plant growth, leaf K, P, and Mg, and water uptake, however, photosynthesis and transpiration rates were enhanced under non-aeration conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Despite the higher transpiration and stomatic conductance in non-aerated plants, water uptake was higher in aerated plants.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Conclusions: non-aeration or reduction of K concentration of the nutrient solution may be a strategy to reduce leaf K in lettuce; leaf N concentration was unaffected by aeration.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Decreasing N did not affect leaf N uptake and accumulation; however, decreasing K markedly decreased leaf P and K in aerated plants.",
+    "Conclusions: non-aeration or reduction of K concentration of the nutrient solution may be a strategy to reduce leaf K in lettuce; leaf N concentration was unaffected by aeration."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5897/ajar2018.13782",
+   "doi": "10.5897/ajar2018.13782",
+   "baslik": "Yield of the hydroponic lettuce under levels of salinity of the nutrient solution",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "African Journal of Agricultural Research",
+   "url": "https://www.semanticscholar.org/paper/17978098747731d0e88d373ffcd42a7f77aa56b6",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "The isolated cultivar factor did not significantly influence any of the analyzed variables of the hydroponic lettuce."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22587/aeb.2018.12.12.7",
+   "doi": "10.22587/aeb.2018.12.12.7",
+   "baslik": "Nutrients Formulation for Improving Production and Quality of Potato Minitubers Using Aeroponic System in Indonesia",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Advances in Environmental Biology",
+   "url": "https://doi.org/10.22587/aeb.2018.12.12.7",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v9i5.331",
+   "doi": "10.29312/remexca.v9i5.331",
+   "baslik": "Interacción nitrato/potasio en la solución nutritiva y el rendimiento de papa en hidroponía",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v9i5.331",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Estos resultados indican que la producción de papa en un sistema hidropónico cerrado y sustrato de fibra de coco las relaciones NO3-/aniones y K+/cationes no deben ser mayores a 60/100 y 15/100, respectivamente, ya que relaciones altas de NO3-/aniones (80/100) y K+/cationes (55/100) reducen el rend…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "12.8%",
+      "16.7%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17221/686/2015-pse",
+   "doi": "10.17221/686/2015-pse",
+   "baslik": "The potato minituber production from microtubers in aeroponic culture",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Plant Soil and Environment",
+   "url": "https://doi.org/10.17221/686/2015-pse",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:en",
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CZ",
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17660/actahortic.2014.1034.2",
+   "doi": "10.17660/actahortic.2014.1034.2",
+   "baslik": "DEGRADATION OF PESTICIDES IN NUTRIENT SOLUTION FROM CLOSED HYDROPONIC SYSTEMS",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Acta Horticulturae",
+   "url": "https://doi.org/10.17660/actahortic.2014.1034.2",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The experiment with FEX (added at 0.01 times the recommended spray concentration) was conducted as a full-scale experiment with six replicates and examined the dynamics of microbiota associated with the nutrient solu¬tion.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Monitoring of PYR and IMI (added at 0.01 and 1 times the recommended spray concentration, respectively) comprised chemical analysis of the compound in single samples on six sampling occasions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s12230-013-9354-8",
+   "doi": "10.1007/s12230-013-9354-8",
+   "baslik": "Differential Growth Response and Minituber Production of Three Potato Cultivars Under Aeroponics and Greenhouse Bed Culture",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "American Journal of Potato Research",
+   "url": "https://doi.org/10.1007/s12230-013-9354-8",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17660/actahortic.2012.927.53",
+   "doi": "10.17660/actahortic.2012.927.53",
+   "baslik": "POTATO MINITUBER PRODUCTION AT DIFFERENT PLANT DENSITIES USING AN AEROPONIC SYSTEM",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Acta Horticulturae",
+   "url": "https://doi.org/10.17660/actahortic.2012.927.53",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24514/00001716",
+   "doi": "10.24514/00001716",
+   "baslik": "循環式養液栽培装置への培養液供給動作を参照して給液制御するかけ流し式養液栽培装置の開発",
+   "yil": 2011,
+   "dil": "ja",
+   "dergi": "近畿中国四国農業研究センター研究報告",
+   "url": "https://repository.naro.go.jp/?action=repository_action_common_download&item_id=1764&item_no=1&attribute_id=22&file_no=1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21590/ijed.13.1.8",
+   "doi": "10.21590/ijed.13.1.8",
+   "baslik": "Sustainable Vegetable Production Through Hydroponics and Aeroponics: Advances in Nutrient Management, Resource Efficiency, and Crop Productivity",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Indian journal of Environment & Development",
+   "url": "https://doi.org/10.21590/ijed.13.1.8",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The synthesis shows that closed-loop recirculation reduces water use by more than 90% relative to field production for leafy vegetables, that aeroponics offers the highest root-zone oxygenation and frequently the highest water-use efficiency, and that transition from electrical conductivity based d…",
+     "sinif": "bulgu",
+     "birimler": [
+      "90%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32469/aj.v24.75",
+   "doi": "10.32469/aj.v24.75",
+   "baslik": "Urban Agriculture in Review: Hydroponics, Aeroponics, Aquaponics",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Artifacts Journal",
+   "url": "https://doi.org/10.32469/aj.v24.75",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1970412",
+   "doi": "10.3389/fpls.2026.1970412",
+   "baslik": "Advanced soilless cultivation of medicinal plants: integrating dynamic LED lighting, elicitation, and smart technologies for sustainable biomass and phytochemical production.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1970412",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1829367",
+   "doi": "10.3389/fpls.2026.1829367",
+   "baslik": "Dissolved oxygen limitation and &lt;i&gt;Pythium&lt;/i&gt; root rot in strawberry NFT systems: mechanisms, research gaps, and prospects for substrate-free production.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1829367",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s25020453",
+   "doi": "10.3390/s25020453",
+   "baslik": "Trends of Soil and Solution Nutrient Sensing for Open Field and Hydroponic Cultivation in Facilitated Smart Agriculture",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s25020453",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/cimb47121029",
+   "doi": "10.3390/cimb47121029",
+   "baslik": "Microbial Biofertilizers for Salinity Stress Mitigation in Hydroponic Systems.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Current issues in molecular biology",
+   "url": "https://doi.org/10.3390/cimb47121029",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.heliyon.2024.e34998",
+   "doi": "10.1016/j.heliyon.2024.e34998",
+   "baslik": "Empowering vertical farming through IoT and AI-Driven technologies: A comprehensive review.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Heliyon",
+   "url": "https://doi.org/10.1016/j.heliyon.2024.e34998",
+   "acik_erisim": true,
+   "lisans": "cc by-nc",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51753/flsrt.1357745",
+   "doi": "10.51753/flsrt.1357745",
+   "baslik": "Topraksız tarım teknolojileri gelecek için sürdürülebilir bir çözüm mü?",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Frontiers in Life Sciences and Related Technologies",
+   "url": "https://doi.org/10.51753/flsrt.1357745",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Öte yandan, dezavantaj olarak yüksek maliyetlerin düşürülmesi için de girişimlerde bulunulmaktadır.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1139/cjps-2023-0034",
+   "doi": "10.1139/cjps-2023-0034",
+   "baslik": "Current perspective on nutrient solution management strategies to improve the nutrient and water use efficiency in hydroponic systems",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Canadian Journal of Plant Science",
+   "url": "https://doi.org/10.1139/cjps-2023-0034",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18006/2022.10(6).1266.1289",
+   "doi": "10.18006/2022.10(6).1266.1289",
+   "baslik": "Comprehensive Review of Aquaponic, Hydroponic, and Recirculating Aquaculture Systems",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Experimental Biology and Agricultural Sciences",
+   "url": "https://doi.org/10.18006/2022.10(6).1266.1289",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The use of new technologies, such as hydroponics and aquaponics, has been demonstrated to increase the number of plants that can be grown.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25165/j.ijabe.20221506.6760",
+   "doi": "10.25165/j.ijabe.20221506.6760",
+   "baslik": "Modelling of phosphorus accumulation in an aeroponic coriander crop",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International journal of agricultural and biological engineering",
+   "url": "https://doi.org/10.25165/j.ijabe.20221506.6760",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:hydroponic nutrient solution a review",
+   "doi": null,
+   "baslik": "Hydroponic nutrient solution: A review",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Pharmacognosy and Phytochemistry",
+   "url": "https://www.phytojournal.com/archives/2020/vol9issue5/PartAC/9-5-347-731.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2019.00923",
+   "doi": "10.3389/fpls.2019.00923",
+   "baslik": "Hydroponic Solutions for Soilless Production Systems: Issues and Opportunities in a Smart Agriculture Perspective",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2019.00923",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In particular, this review provides information (1) on the processes and mechanisms occurring in the hydroponic solutions that ensure an adequate nutrient concentration and thus an optimal nutrient acquisition without leading to nutritional disorders influencing ultimately also crop quality (e.g.,…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-3-030-15943-6_4",
+   "doi": "10.1007/978-3-030-15943-6_4",
+   "baslik": "Hydroponic Technologies",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Springer eBooks",
+   "url": "https://doi.org/10.1007/978-3-030-15943-6_4",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "CH",
+     "IT",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17660/actahortic.2006.718.54",
+   "doi": "10.17660/actahortic.2006.718.54",
+   "baslik": "MODELING THE EFFECT OF NUTRIENT SOLUTION COMPOSITION AND IRRADIANCE ON ACCUMULATION OF NITRATE IN HYDROPONIC LETTUCE",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Acta Horticulturae",
+   "url": "https://doi.org/10.17660/actahortic.2006.718.54",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Feed-forward and feed-back responses were included in kinetic equations of simplified transport and metabolic reactions leading from photosynthesis and nitrate reduction to protein and structure.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-41347-z",
+   "doi": "10.1038/s41598-026-41347-z",
+   "baslik": "Aeroponic and NFT system optimization for lettuce: effects of flow rate and nutrient source on water use efficiency, growth, and profitability.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-41347-z",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The present research aimed to enhance water use efficiency using different hydroponic systems of NFT(nutrient film technique system)and aeroponics with the use of water sources (well water + nutrient solution and fish culture) and water flow rates of 0.8, 1.2, 1.6, and 2 l/h.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "2 l"
+     ]
+    },
+    {
+     "cumle": "The aeroponic system enhanced water use efficiency by 64.65 and 64.34% compared with the NFT system under nutrient solution and fish culture, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "64.34%"
+     ]
+    },
+    {
+     "cumle": "The net profit using aeroponic was 34.38% and 5.37% higher than the NFT system using nutrient solution and fish farming, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "34.38%",
+      "5.37%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.heliyon.2025.e42339",
+   "doi": "10.1016/j.heliyon.2025.e42339",
+   "baslik": "Comparing yield, nutrient uptake and water use efficiency of Nasturtium officinale cultivated in aquaponic, hydroponic, and soil systems",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Heliyon",
+   "url": "https://doi.org/10.1016/j.heliyon.2025.e42339",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "When grown using hydroponics and aquaponics, watercress exhibited a 58.2 and 54.3 % increase in height, a 104.7 and 59.2 % increase in root length, a 20.1 and 72.9 % increase in leaves, a 44.3 and 11.4 % increase in lateral branches, a 58.5 and 35.3 % increase in leaf area, and a 46.8 and 81 % incr…",
+     "sinif": "bulgu",
+     "birimler": [
+      "11.4 %",
+      "35.3 %",
+      "54.3 %",
+      "59.2 %",
+      "72.9 %",
+      "81 %"
+     ]
+    },
+    {
+     "cumle": "The soil-based system promoted higher levels of chlorophyll a and b, while the soilless systems exhibited higher amounts of carotenoids, protein, proline, and relative water content (P < 0.01).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Daily water decreased by 39 and 34.4 % in the hydroponic and aquaponic, respectively than soil-based system.",
+     "sinif": "bulgu",
+     "birimler": [
+      "34.4 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5401840",
+   "doi": "10.2139/ssrn.5401840",
+   "baslik": "Interactive Effects of Electrical Conductivity and Light Intensity on Growth, Yield, and Nutrient Dynamics of Hydroponic Lettuce",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.2139/ssrn.5401840",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The greatest leaf area (1338.31 cm2) and yield (57.97 g plant-1) were observed in EC1L3 treatment, corresponding to reductions of 75% and 77.2%, respectively, compared to EC2L3 (330.79 cm2 and 13.98 g plant-1), indicating the adverse effects of salinity stress.",
+     "sinif": "bulgu",
+     "birimler": [
+      "75%",
+      "77.2%"
+     ]
+    },
+    {
+     "cumle": "Furthermore, within the same EC1 level, LI positively impacted yield, which increased by 47% under EC1L3 compared to EC1L1.",
+     "sinif": "bulgu",
+     "birimler": [
+      "47%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Mineral composition analysis revealed that EC2 significantly reduced the uptake of essential macronutrients nitrogen (N), phosphorus (P), potassium (K), calcium (Ca), magnesium (Mg), and sulfur (S) and micronutrients boron (B), zinc (Zn), manganese (Mn), iron (Fe), and copper (Cu), whereas LI had n…",
+    "= -0.80) between solution and leaf nitrate levels was observed; however, leaf nitrate content was low and did not differ significantly across treatments."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1021/acsearthspacechem.4c00312",
+   "doi": "10.1021/acsearthspacechem.4c00312",
+   "baslik": "Aeroponic Technology for Accelerated Weathering of Extraterrestrial Regolith to Extract Plant Essential Nutrients and Generate Arable Soils.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "ACS earth & space chemistry",
+   "url": "https://doi.org/10.1021/acsearthspacechem.4c00312",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Generated plant biowaste was mixed into MMS-2 and sand treatments, which increased the extractable Fe, K, Mg, P, and S in MMS-2.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Augmentation of MMS-2 with aeroponic biowastes followed by amendment with plant residue greatly improved wheat growth compared with the unmodified MMS-2, which resulted in plant death.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae9070837",
+   "doi": "10.3390/horticulturae9070837",
+   "baslik": "Precise Management of Hydroponic Nutrient Solution pH: The Effects of Minor pH Changes and MES Buffer Molarity on Lettuce Physiological Properties",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Horticulturae",
+   "url": "https://www.semanticscholar.org/paper/cc6bf4ae2bab0a02e75e78ffa845633adceec6ff",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Initial nutrient solution buffer capacity was enhanced by adding MES (2-(N-morpholino) ethanesulfonic acid) at 0, 1, 3, and 5 mM concentrations.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "5 mM"
+     ]
+    },
+    {
+     "cumle": "Even though dry weight accumulation is not affected by the pH 5.0–5.5 treatment, it increases root antioxidant response according to ABTS (2,2-azino-bis(3-ethylbenzothiazoline-6-sulphonic acid) radical scavenging activity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "An initial nutrient solution buffer capacity increment with 3 mM of MES (2-(N-morpholino) ethanesulfonic acid) supplementary buffering agent resulted in a 17% yield increase compared to a nutrient solution without an additional buffering agent.",
+     "sinif": "bulgu",
+     "birimler": [
+      "17%",
+      "3 mM"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy11081484",
+   "doi": "10.3390/agronomy11081484",
+   "baslik": "Hydroponic Lettuce Cultivation Using Organic Nutrient Solution from Aerobic Digested Aquacultural Sludge",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy11081484",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In spite of a 16% lower average fresh weight obtained in ONS compared to the weight obtained in CNS, there was no statistical difference of the yield of lettuce among the two nutrient solutions.",
+     "sinif": "bulgu",
+     "birimler": [
+      "16%"
+     ]
+    },
+    {
+     "cumle": "This study shows that nutrients recovered from aquacultural sludge can be utilized as fertilizer, thereby reducing the dependency on mineral fertilizer in hydroponic and aquaponic systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v0i20.1003",
+   "doi": "10.29312/remexca.v0i20.1003",
+   "baslik": "Proporción de drenaje de la solución nutritiva en el rendimiento y calidad de tomate en hidroponía",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v0i20.1003",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Con % D de 40% se obtuvo mayor rendimiento, pero con 25% de drenaje se aumentó el contenido de sales y azucares en fruto y se obtiene la mayor productividad con respecto a los demás porcentajes.",
+     "sinif": "bulgu",
+     "birimler": [
+      "25%",
+      "40%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.24323026",
+   "doi": "10.5281/zenodo.24323026",
+   "baslik": "Manual Tecnificado de Hidroponía en Solución Nutritiva",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.24323026",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL",
+     "DO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ohx.2026.e00838",
+   "doi": "10.1016/j.ohx.2026.e00838",
+   "baslik": "TOTEM: A low-cost solar-powered aeroponic system for vertical agriculture.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "HardwareX",
+   "url": "https://doi.org/10.1016/j.ohx.2026.e00838",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-53396-5",
+   "doi": "10.1038/s41598-026-53396-5",
+   "baslik": "Geospatial multi-scale GNN for urban food security in climate-stressed environments.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-53396-5",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results highlight a scalable approach for improving the reliability of urban food systems, where traditional land-based agriculture is increasingly vulnerable to natural hazards.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12870-026-09420-x",
+   "doi": "10.1186/s12870-026-09420-x",
+   "baslik": "Tailoring LED spectra and cultivation systems enhances lettuce productivity and nutritional quality in vertical indoor farming.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC plant biology",
+   "url": "https://doi.org/10.1186/s12870-026-09420-x",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Estimated energy analysis further demonstrated that although LED2 treatments required greater electrical energy input, their higher biomass production resulted in energy-use efficiency values comparable to those obtained under LED3 treatments.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "These results indicate that coordinated optimization of LED lighting and cultivation system design can improve productivity and quality in multilayer vertical farming systems.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17485/ijst/v19i22.313",
+   "doi": "10.17485/ijst/v19i22.313",
+   "baslik": "Effect of Nutrient Solution Exposure Interval to Magnetic Field on the Growth and Yield of Hydroponically Grown Lettuce (Lactuca sativa)",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Indian Journal of Science and Technology",
+   "url": "https://doi.org/10.17485/ijst/v19i22.313",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In addition, annual electrical energy consumption increased by 180-200% when shifting from every-three-day to daily exposure, alongside the increase in frequency of exposure (shorter intervals).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "200%"
+     ]
+    },
+    {
+     "cumle": "However, this was accompanied by a 23.76% improvement in lettuce leaf fresh weight which could justify additional energy expenditure.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "23.76%"
+     ]
+    },
+    {
+     "cumle": "In conclusion, increasing the number of magnets and increasing frequency of exposure (shorter intervals) resulted in improved lettuce growth and yield performance.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.70124/at.v19i1.1827",
+   "doi": "10.70124/at.v19i1.1827",
+   "baslik": "Analisis Penyerapan Larutan Hara Tanaman Pakchoy dan Selada Romaine pada Sistem Hidroponik Nutrient Film Technique",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Jurnal Agritechno",
+   "url": "https://doi.org/10.70124/at.v19i1.1827",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results indicated that higher nutrient concentrations increased TDS values, while pH remained within the optimal range (6.2–7.6).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1128/aem.01647-25",
+   "doi": "10.1128/aem.01647-25",
+   "baslik": "Continuous recirculation of hydroponic-nutrient solutions shifts bacterial communities and induces plant-defense gene expression in lettuce",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Applied and Environmental Microbiology",
+   "url": "https://doi.org/10.1128/aem.01647-25",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bacterial communities or individual bacterial isolates in recirculating hydroponic solutions that activate plant defenses resulting in the suppression or prevention of Pythium root rot in lettuce should be investigated further to be utilized as viable strains or synthesized compounds for the develo…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15233674",
+   "doi": "10.3390/plants15233674",
+   "baslik": "Evaluating Struvite as a Partial Fertilization Component in Endive (&lt;i&gt;Cichorium endivia&lt;/i&gt; L.) Cultivation: A Multi-Approach Study Across Soil-Based and Soilless Cropping Systems.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15233674",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The findings revealed that basal struvite application effectively supplied P in soil, enhancing biomass production (58.26%) compared to conventional fertilization.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "58.26%"
+     ]
+    },
+    {
+     "cumle": "While water culture systems exhibited enhanced growth and nutrient content across NS applications, the struvite-modified NS failed to match the performance of the conventional NS, causing growth reductions by 14.27% to 28.56%.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "14.27%",
+      "28.56%"
+     ]
+    },
+    {
+     "cumle": "Under these conditions, elevated antioxidant activities coincided with reduced tissue N content, particularly in peat (-19.24%), perlite (-19.14%), and DWC (-35.88%) under the struvite-modified NS relative to the conventional NS.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "19.14%",
+      "19.24%",
+      "35.88%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "While water culture systems exhibited enhanced growth and nutrient content across NS applications, the struvite-modified NS failed to match the performance of the conventional NS, causing growth reductions by 14.27% to 28.56%."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1959277",
+   "doi": "10.3389/fpls.2026.1959277",
+   "baslik": "Nitrogen metabolism, plant growth, leaf gas exchange and stomata density under inoculation of &lt;i&gt;Pseudomonas fluorescens&lt;/i&gt; and &lt;i&gt;Azospirillum brasilense&lt;/i&gt; into hydroponic arugula.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1959277",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "brasilense experiment, the nominal initial concentration of 3.2 × 10 4 CFU mL -1 increased shoot N accumulation by 144% relative to the corresponding non-inoculated control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "144%",
+      "3.2 × 10"
+     ]
+    },
+    {
+     "cumle": "fluorescens experiment, the same nominal initial concentration increased shoot N accumulation by 202% relative to its respective non-inoculated control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "202%"
+     ]
+    },
+    {
+     "cumle": "Nitrate reductase activity increased by 1035% with A.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1035%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0340364",
+   "doi": "10.1371/journal.pone.0340364",
+   "baslik": "Nutrient film technique systems for coriander production: A comparison of aquaponics and hydroponics in UAE.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0340364",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Aquaponics-grown plants also exhibited higher chlorophyll content and antioxidant activity, suggesting improved photosynthesis and nutritional quality.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The findings demonstrate that aquaponics offers a more sustainable and efficient approach to coriander production, providing higher yield and superior nutritional quality compared to hydroponics.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-40756-4",
+   "doi": "10.1038/s41598-026-40756-4",
+   "baslik": "Hydroponic design influences morphophysiology and mineral uptake in kale (Brassica oleracea var. acephala).",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-40756-4",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results offer actionable insights for cultivar-system matching to improve yield, nutrient use, and sustainability.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5219/scifood.222",
+   "doi": "10.5219/scifood.222",
+   "baslik": "Evaluation of potato cultivars for aeroponic minituber production and its relevance to sustainable potato supply in Uzbekistan",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Scifood",
+   "url": "https://doi.org/10.5219/scifood.222",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Food-quality analysis showed that dry matter ranged from 19.25 to 22.50%, starch from 12.55 to 15.44%, reducing sugars from 0.101 to 0.161%, and vitamin C from 31.78 to 68.92 mg kg⁻¹ fresh weight.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.161%",
+      "15.44%",
+      "22.50%"
+     ]
+    },
+    {
+     "cumle": "Chubaek had the highest dry matter (22.50 ± 0.11%), starch (15.44 ± 0.12%), and vitamin C (68.92 ± 0.64 mg kg⁻¹ fresh weight), along with the lowest reducing-sugar content (0.101 ± 0.003%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.003%",
+      "0.11%",
+      "0.12%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae12080954",
+   "doi": "10.3390/horticulturae12080954",
+   "baslik": "Red–Blue Light Promotes Potato Minituber Yield by Regulating Hormone Networks and Senescence-Related Pathways",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Horticulturae",
+   "url": "https://www.mdpi.com/2311-7524/12/8/954",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Physiologically, it enhances chlorophyll and carotenoid contents, thereby increasing net photosynthetic rate and CO<sub>2</sub> utilization efficiency.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The results show that red–blue light supplementation significantly increases plant yield.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33365/jtst.v6i1.4846",
+   "doi": "10.33365/jtst.v6i1.4846",
+   "baslik": "SISTEM OTOMATISASI AEROPONIK INDOOR PADA TANAMAN SAWI BERBASIS INTERNET OF THINGS",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Jurnal Teknologi dan Sistem Tertanam",
+   "url": "https://doi.org/10.33365/jtst.v6i1.4846",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-sa/4.0",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The increased efficiency achieved by this system shows great potential in supporting efforts to fulfil global food needs through IoT technology.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5157605",
+   "doi": "10.2139/ssrn.5157605",
+   "baslik": "Nutrient Solution Concentration and Flow Rate Affect Sweet Basil Growth, Yield and Water Productivity in a Recirculating Gravel Film Hydroponic System",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "South African Journal of Botany",
+   "url": "https://doi.org/10.2139/ssrn.5157605",
+   "acik_erisim": null,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/oelv23n1-102",
+   "doi": "10.55905/oelv23n1-102",
+   "baslik": "Aquaponia: uma abordagem sustentável para a produção de alimentos",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "OBSERVATÓRIO DE LA ECONOMÍA LATINOAMERICANA",
+   "url": "https://doi.org/10.55905/oelv23n1-102",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17660/actahortic.2025.1441.20",
+   "doi": "10.17660/actahortic.2025.1441.20",
+   "baslik": "Hydroponic and aeroponic cultivation of lettuce in urban green roof systems using either nutrient solution or greywater",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Acta Horticulturae",
+   "url": "https://doi.org/10.17660/actahortic.2025.1441.20",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.61384/r.c.a..v5i3.1378",
+   "doi": "10.61384/r.c.a..v5i3.1378",
+   "baslik": "Gestión de Costo, Diseño y Automatización de un Dispositivo para Cultivos Hidropónicos en los Agronegocios",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Estudios y Perspectivas Revista Científica y Académica",
+   "url": "https://doi.org/10.61384/r.c.a..v5i3.1378",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17957/ijab/15.0879",
+   "doi": "10.17957/ijab/15.0879",
+   "baslik": "Effect of Nutrient Concentration, PGPR and AMF on Plant Growth, Yield, and Nutrient Uptake of Hydroponic Lettuce",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "International Journal of Agriculture and Biology",
+   "url": "https://doi.org/10.17957/ijab/15.0879",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Though with the consequence that reducing 50% nutrient concentration from EC value 1.8 to 0.9 dS m-1 take 14 days more to achieve minimum harvest fresh weight.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.9 dS m-1",
+      "14 days",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "In crux, the result of this study showed that nutrient concentration with EC 0.9‒1.8 dS m-1 combined with inoculation of AMF and/or consortium PGPR+AMF may be recommended for production or cultivation of romaine lettuce, particularly using hydroponic substrate culture systems.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1.8 dS m-1"
+     ]
+    },
+    {
+     "cumle": "The results showed that three level nutrient concentration with inoculation of AMF and/or consortium PGPR+AMF greatly changed the leaf anatomical traits, linked to increasing leaf thickness and leaf area that was positively correlated with increasing of plant fresh biomass.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms26167742",
+   "doi": "10.3390/ijms26167742",
+   "baslik": "Auxin Responds to Flowing Nutrient Solution to Accelerate the Root Growth of Lettuce in Hydroponic Culture",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "International Journal of Molecular Sciences",
+   "url": "https://www.semanticscholar.org/paper/2b65b7fa09c1803fec8835adef5d2b0c89e76e7c",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The shoot fresh weight increased by 29, 64, and 31%, respectively, at the three growth stages.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "31%"
+     ]
+    },
+    {
+     "cumle": "The shoot and root fresh weights, total root length, and root surface area were significantly higher under the flow treatment than under the non-flow condition.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2025.100933",
+   "doi": "10.1016/j.atech.2025.100933",
+   "baslik": "Application of Flow Field Visualization Technology in Analysing the Influence of Nutrient Solution Flow on Hydroponic Lettuce Growth",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://www.semanticscholar.org/paper/a5634cdb2ec1f073cd844868bbe7d7f3f8c172c7",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, moderate flow consistently outperformed other conditions as growth progressed, demonstrating significantly higher fresh and dry weights.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Nitrogen uptake analysis showed that moderate flow achieved the highest efficiency, while high flow increased nitrogen uptake flux in later stages.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In contrast, high flow resulted in chaotic flow vectors, high vorticity, and potential root damage, reducing uptake efficiency.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "JP",
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2025.1639002",
+   "doi": "10.3389/fpls.2025.1639002",
+   "baslik": "Enhancing the growth, yield and physiological response of two lettuce (&lt;i&gt;Lactuca sativa&lt;/i&gt; L.) cultivars through NFT system optimization.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2025.1639002",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Agronomic performance was evaluated through biometric parameters in roots, stems, leaves and heads, and the yield was calculated per unit area; while the physiological responses included measurements of relative and total chlorophyll content and nitrate reductase enzymatic activity.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Results and discussion Tropicana generally outperformed Starfighter, particularly in modules II and III, which also supported higher pigment accumulation and improved nitrogen metabolism across both cultivars.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15446/agron.colomb.v42n2.115607",
+   "doi": "10.15446/agron.colomb.v42n2.115607",
+   "baslik": "Evaluation of electrical conductivity and pH in a nutrient solution with recirculating system in rose crop",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Agronomía Colombiana",
+   "url": "https://doi.org/10.15446/agron.colomb.v42n2.115607",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The EC was significantly higher when recycling the nutrient solution in the following substrates: 35% BRH and 65% CF (35BRH) and 65% BRH and 35% CF (65BRH) at 1, 2, and 3 weeks after pruning (WAP).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "35%",
+      "65%"
+     ]
+    },
+    {
+     "cumle": "It was also higher for 100% BRH (100BRH) and 65BRH at 7 and 8 WAP.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.35642/rm.v8i1.1539",
+   "doi": "10.35642/rm.v8i1.1539",
+   "baslik": "Implantação de módulo hidropônico no Colégio Municipal Poeta Castro Alves em Cabaceiras do Paraguaçu, Bahia",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Revista Macambira",
+   "url": "https://doi.org/10.35642/rm.v8i1.1539",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53518/mjavl.1510776",
+   "doi": "10.53518/mjavl.1510776",
+   "baslik": "Kentsel Tarım",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "Manas Journal of Agriculture Veterinary and Life Sciences",
+   "url": "https://doi.org/10.53518/mjavl.1510776",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:人工光と水耕手法を用いたサツマイモ栽培 2023年度 sdgs活動",
+   "doi": null,
+   "baslik": "人工光と水耕手法を用いたサツマイモ栽培 (2023年度 SDGs活動)",
+   "yil": 2024,
+   "dil": "ja",
+   "dergi": "日本工業大学研究報告",
+   "url": "https://mlib3.nit.ac.jp/webopac/TC00572173",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.2116/bunsekikagaku.73.273",
+   "doi": "10.2116/bunsekikagaku.73.273",
+   "baslik": "Simultaneous Determination of Ionic Nutrients in Liquid Fertilizer for Hydroponic Culture Using Ion Chromatography with Alkaline Eluent",
+   "yil": 2024,
+   "dil": "ja",
+   "dergi": "BUNSEKI KAGAKU",
+   "url": "https://doi.org/10.2116/bunsekikagaku.73.273",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/01904167.2024.2411402",
+   "doi": "10.1080/01904167.2024.2411402",
+   "baslik": "Improved morphological and yield responses of green lettuce (Lactuca sativa L.) grown with seaweed extract as a hydroponic nutrient solution",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Journal of plant nutrition",
+   "url": "https://www.semanticscholar.org/paper/e19b1a2cc94e58beb808918ed5241a9167f6db7d",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The result shows a 10.53% increase in lettuce plant height grown under 25% and 50% SE compared to 100% CHNS.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "10.53%",
+      "100%",
+      "25%",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "Hence, a 50% replacement of CHNS with SE from its recommended rate can be suggested for more profitable production of green leaf lettuce under a hydroponic system.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.61310/mjst.v22i2.2180",
+   "doi": "10.61310/mjst.v22i2.2180",
+   "baslik": "Growth and Yield Response of Red Leaf Lettuce (Lactuca sativa L. cv. Merlot) Substituted with Seaweed Extract as Hydroponic Nutrient Solution",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Mindanao journal of science and technology",
+   "url": "https://www.semanticscholar.org/paper/2990747eea4b34abfe55c2b5c5f9389075b0c536",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Thus, the commercial hydroponic nutrient solution could only be replaced up to 25% with seaweed extract without any significant reduction in growth and yield in lettuce except for plant height and leaf length.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "25%"
+     ]
+    },
+    {
+     "cumle": "The increasing prices of chemical-based hydroponic nutrient solutions (CHNS) in the market have led to replace a percentage of its recommended rate with available local biostimulants to save hydroponic solution costs.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "There was no significant difference in the plant height observed weeks after one week from treatment application.",
+    "There was no significant difference among treatments on the number of leaves."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy14061160",
+   "doi": "10.3390/agronomy14061160",
+   "baslik": "Response Surface Methodology for Development of Nutrient Solution Formula for Hydroponic Lettuce Based on the Micro-Elements Fertilizer Requirements at Different Growth Stages",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://www.semanticscholar.org/paper/e74759b41b96e36c841e767ca25838014d6aeac1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Then, the formula was optimized and validated, aiming for the goal of improving lettuce yield and quality.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The nutrient solution formula (T1) was found to be the optimal nutrient solution formula for improving lettuce growth and quality.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The results showed that 200 healthy lettuce leaves contained similar amounts of macro-elements, and there was no significant difference in the unit content of micro-elements among the seedling, rosette, and harvest stages."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51193/ijaer.2024.10101",
+   "doi": "10.51193/ijaer.2024.10101",
+   "baslik": "NON-CIRCULATION HYDROPONIC LETTUCE (Lactuca sativa L. var. Rincon) PRODUCTION USING COMMERCIALLY AVAILABLE NUTRIENT SOLUTION",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "International journal of agricultural and environmental research",
+   "url": "https://www.semanticscholar.org/paper/1a7bc3644bc33f40db20c9ff1ee9dcdc1e6f650d",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, the potential use of these various simple nutrient addition programs should be further tested for verification at different growing seasons to elicit substantial conclusions.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Our results showed that the use of SNAP solution could be used effectively to increase the overall production performance of lettuce.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants13030447",
+   "doi": "10.3390/plants13030447",
+   "baslik": "Hormetic Effect of Wood Distillate on Hydroponically Grown Lettuce",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://doi.org/10.3390/plants13030447",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Based on these results, it can be suggested that the addition of 0.2% WD to the nutrient solution has a stimulating effect on the growth of lettuce plants, and could be a successful strategy to boost the yield of crops grown hydroponically.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.2%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT",
+     "PT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11540-022-09594-5",
+   "doi": "10.1007/s11540-022-09594-5",
+   "baslik": "The Biopotential of a Wood-decaying Strain of Trichoderma harzianum for Protecting and Promoting the Sensitive Early Roots of Micropropagated Potato Plantlets and Reducing Transplantation Stress in an Aeroponic System",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Potato research",
+   "url": "https://doi.org/10.1007/s11540-022-09594-5",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In the bioactivity results, strain TI21 isolated from decayed wood significantly improved root length by 42.7%, shoot length by 25.9% and biomass weight by 29.9% of tomato seedlings compared to control and demonstrated strong biocontrol activity (percentage) against four phytopathogens, including S…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "25.9%",
+      "29.9%",
+      "42.7%"
+     ]
+    },
+    {
+     "cumle": "In potato-plantlet-hardening experiments, TI21 increased plantlet survival by 22.46%, 25.75% and 24.12%, compared to TI26, TI27, and control, respectively, by reducing root-rot caused by Sclerotium sp.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "22.46%",
+      "24.12%",
+      "25.75%"
+     ]
+    },
+    {
+     "cumle": "After 7 days of transplantation in aeroponic, TI21-treated plantlets had a significantly higher survival (90.5%) than control (77.6%), but there were no significant differences after 12 days, revealing that plantlets were much more susceptible to transplantation stress within the first 7 days of tr…",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "12 days",
+      "77.6%",
+      "7 days",
+      "90.5%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Strains TI26 and TI27, isolated from rice rhizospheric soil, yielded no significant results.",
+    "After 7 days of transplantation in aeroponic, TI21-treated plantlets had a significantly higher survival (90.5%) than control (77.6%), but there were no significant differences after 12 days, revealing that plantlets were much more susceptible to transplantation stress within the first 7 days of tr…"
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:耐水性台木を用いたキウイフルーツの湛水式水耕栽培の試み",
+   "doi": null,
+   "baslik": "耐水性台木を用いたキウイフルーツの湛水式水耕栽培の試み",
+   "yil": 2022,
+   "dil": "ja",
+   "dergi": "香川大学農学部学術報告",
+   "url": "https://kagawa-u.repo.nii.ac.jp/records/9588",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These results suggest that in deep‐water hydroculture of young kiwifruit vines on A.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1007/s10098-022-02349-3",
+   "doi": "10.1007/s10098-022-02349-3",
+   "baslik": "Investigating the pilot-scale performance of a hydroponic nutrient solution as potential draw solution for fertilizer drawn forward osmosis and hydroponic agriculture of lettuce",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Clean Technologies and Environmental Policy",
+   "url": "https://doi.org/10.1007/s10098-022-02349-3",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The growth of the lettuce in both basins was compared based on wet and dry weights of the stem, percent reduction in weight by drying, total length, stem length, and the ratio between stem and total lengths.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "It was concluded that concentrated hydroponic nutrient solution is a valid draw solution for large-scale fertilizer drawn forward osmosis, and this application mitigates some of the drawbacks of fertilizer drawn forward osmosis and increases the feasibility of large-scale application of forward osm…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17660/actahortic.2021.1305.53",
+   "doi": "10.17660/actahortic.2021.1305.53",
+   "baslik": "Nutrient solution dynamics and yield of lettuce (<i>Lactuca sativa</i>) in an EC-controlled recirculating hydroponic system",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Acta Horticulturae",
+   "url": "https://doi.org/10.17660/actahortic.2021.1305.53",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "After ten weeks, lettuce weight at harvest was reduced by 56% in average compared to the control, and the concentrations of N, P and K in the NS were reduced by 54.5, 90.5 and 96.6%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "56%",
+      "96.6%"
+     ]
+    },
+    {
+     "cumle": "Contrarily, more slowly absorbed nutrients like Ca, S, Zn, Cu, and B experienced increases by factors of 2.2, 2.9, 6.6, 4.9 and 2.5, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The study showed that after six weeks, corresponding to a yield of 1 kg lettuce per 10 L tank volume of NS, the reduced growth implied that the recirculated NS should have been discharged and replaced, or a Âtailor-madeÂ refill solution should have been used to avoid depletion of some nutrients.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1 kg",
+      "10 L"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/conservation1030013",
+   "doi": "10.3390/conservation1030013",
+   "baslik": "Anaerobic Mineralization of Recirculating Aquaculture Drum Screen Effluent for Use as a Naturally-Derived Nutrient Solution in Hydroponic Cropping Systems",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Conservation",
+   "url": "https://doi.org/10.3390/conservation1030013",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Anaerobic treatment (AT), a method used by municipal and agricultural waste treatment facilities to reduce total solids, has been shown to successfully mineralize particulate-bound nutrients from RAS effluent.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18265/2318-23692021v0n1p03-10",
+   "doi": "10.18265/2318-23692021v0n1p03-10",
+   "baslik": "Utilizando a hidroponia para produção agrícola residencial",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "Revista Práxis saberes da extensão",
+   "url": "https://doi.org/10.18265/2318-23692021v0n1p03-10",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae7090292",
+   "doi": "10.3390/horticulturae7090292",
+   "baslik": "Evaluation of Lettuce (Lactuca sativa L.) Production under Hydroponic System: Nutrient Solution Derived from Fish Waste vs. Inorganic Nutrient Solution",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Horticulturae",
+   "url": "https://doi.org/10.3390/horticulturae7090292",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results revealed that the overall growth and fresh biomass of the organic NS grown lettuce were relatively lower than those of the inorganic NS.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Stomata density was significantly higher in inorganic grown lettuce compared to the organic one.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "However, the total chlorophyll, carotene, phenolic compounds, and flavonoid contents, as well as antioxidant activity were significantly higher in lettuce grown in organic NS compared to the inorganic one.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/01904167.2021.2003393",
+   "doi": "10.1080/01904167.2021.2003393",
+   "baslik": "Can nitrogen reduction be used to increase seed potato minituber production in an aeroponic system?",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Plant Nutrition",
+   "url": "https://doi.org/10.1080/01904167.2021.2003393",
+   "acik_erisim": false,
+   "lisans": "https://doi.org/10.1080/policies-text-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The objective of this study was thus to determine the effect of N reduction in the nutrient solution (141.2, 106.2, 71.2 and 36.2 mg L−1) at various times (47, 62, 77 and 92 days after transplantation) on two potato cultivars (Agata and Asterix) grown in an aeroponic system.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "92 days"
+     ]
+    },
+    {
+     "cumle": "N reduction did not affect biomass accumulation by “Agata” plants but increased minituber yield by 17% compared to a control treatment (141.2 mg L−1).",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "17%"
+     ]
+    },
+    {
+     "cumle": "These findings suggest cultivar specificity of N management (reduction) in plants cultivated aeroponically.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "N reduction did not affect biomass accumulation by “Agata” plants but increased minituber yield by 17% compared to a control treatment (141.2 mg L−1).",
+    "N reduction, though, affected the biomass accumulation by “Asterix” plants but did not affect minituber yield."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae6010009",
+   "doi": "10.3390/horticulturae6010009",
+   "baslik": "Effects of Hydraulic Loading Rate on Spatial and Temporal Water Quality Characteristics and Crop Growth and Yield in Aquaponic Systems",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Horticulturae",
+   "url": "https://www.mdpi.com/2311-7524/6/1/9",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This study was conducted to examine the effects of hydraulic loading rate (HLR) on water quality and crop growth and yield in recirculating aquaponic systems set at three different loading rates: high (3.3 m<sup>3</sup>/m<sup>2</sup>/day; HFR, which is 12 times lower than recommended loading rate),…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "HFR increased NO<sub>3</sub>&#8722;N concentration by 50 and 80%, respectively, compared to MFR and LFR, while reducing the exposure duration of roots to ammonia (NH<sub>3</sub>&#8722;N) and its peak concentration through rapid dissipation of the toxic compound.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "80%"
+     ]
+    },
+    {
+     "cumle": "HLR should be maintained at least at 2.2 m<sup>3</sup>/m<sup>2</sup>/day for the production of fast-growing crops but can be lowered for slow-growing crops.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.9755/ejfa.2020.v32.i4.2094",
+   "doi": "10.9755/ejfa.2020.v32.i4.2094",
+   "baslik": "Growth, production and water consumption of coriander grown under different recirculation intervals and nutrient solution depths in hydroponic channels *",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Emirates Journal of Food and Agriculture",
+   "url": "https://doi.org/10.9755/ejfa.2020.v32.i4.2094",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The coriander cv. ‘Verdão’ was more tolerant to climatic variations, especially when plants were grown in channels with nutrient solution depth of 0.02 m and recirculation interval of 0.25 h, presenting higher growth and production.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.25 h"
+     ]
+    },
+    {
+     "cumle": "The irregular precipitation makes hydroponics a recommended technique for these regions, since it demands less water compared to conventional cropping systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56093/ijas.v90i11.108566",
+   "doi": "10.56093/ijas.v90i11.108566",
+   "baslik": "Standardization of planting geometry for aeroponic mini-tuber production in potato (Solanum tuberosum)",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "The Indian Journal of Agricultural Sciences",
+   "url": "https://epubs.icar.org.in/index.php/IJAgS/article/view/108566",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results revealed that the total number of mini-tubers and yield per plant obtained during all the 14 harvests were in general higher at wider intra-row spacing of 15 cm than 10cm in both the inter-row spacing’s, viz.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Yield/m2 was not affected significantly with the varying plant density, however, the average weight per tuber was significantly higher (1.74g) at the lowest planting density (33 plants/m2) obtained with 20 × 15cm spacing and was statistically at par among rest of the treatments.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "33 plants"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21273/hortsci13971-19",
+   "doi": "10.21273/hortsci13971-19",
+   "baslik": "Yield of Potato Minitubers under Aeroponics, Optimized for Nozzle Type and Spray Direction",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "HortScience",
+   "url": "https://journals.ashs.org/hortsci/view/journals/hortsci/55/1/article-p14.xml",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29252/ejgcst.8.4.79",
+   "doi": "10.29252/ejgcst.8.4.79",
+   "baslik": "Effect of different nutrient solutions on yield and potato minituber production under aeroponic and hydroponic cultures",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Journal of Science and Technology of Greenhouse Culture",
+   "url": "https://doi.org/10.29252/ejgcst.8.4.79",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/1807-1929/agriambi.v22n8p525-529",
+   "doi": "10.1590/1807-1929/agriambi.v22n8p525-529",
+   "baslik": "Yield of lettuce grown in hydroponic and aquaponic systems using different substrates",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Revista Brasileira de Engenharia Agrícola e Ambiental",
+   "url": "https://doi.org/10.1590/1807-1929/agriambi.v22n8p525-529",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The substrate composed of coconut shell fiber was more suitable for lettuce production, since it led to higher yields for both aquaponic (2.88 kg m-2) and hydroponic (2.58 kg m-2) systems.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "2.58 kg",
+      "2.88 kg"
+     ]
+    },
+    {
+     "cumle": "The use of phenolic foam as growing substrate led to lower mean crop yields in both production systems analyzed, 1.94 and 2.15 kg m-2 for aquaponic and hydroponic systems, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "2.15 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/01904167.2018.1497652",
+   "doi": "10.1080/01904167.2018.1497652",
+   "baslik": "Seed potato minituber production in an aeroponic system under tropical conditions: electrical conductivity and plant density",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Journal of Plant Nutrition",
+   "url": "https://doi.org/10.1080/01904167.2018.1497652",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The highest plant density (100 plants m−2) for both cultivars produced the highest minituber yield and economic feasibility.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100 plants"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24180/ijaws.309052",
+   "doi": "10.24180/ijaws.309052",
+   "baslik": "Bazı Arpa Çeşitlerinin Topraksız Ortamda Yeşil Yem Performanslarının Belirlenmesi",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Uluslararası Tarım ve Yaban Hayatı Bilimleri Dergisi",
+   "url": "https://doi.org/10.24180/ijaws.309052",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "When the metabolic energy values are taken into consideration Zeynelağa variety can be recommended.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "It was seen that dry matter ratio values were decreased and dry matter losses were increased while the green fodder yield and green fodder seed ratio - values were increased.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:hydroponics aeroponic and aquaponic as compared with conventional farming",
+   "doi": null,
+   "baslik": "Hydroponics, Aeroponic and Aquaponic as Compared with Conventional Farming",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "American Scientific Research Journal for Engineering, Technology, and Sciences",
+   "url": "https://asrjetsjournal.org/American_Scientific_Journal/article/view/2543",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1590/1807-1929/agriambi.v20n5p447-454",
+   "doi": "10.1590/1807-1929/agriambi.v20n5p447-454",
+   "baslik": "Frequency of recirculation of nutrient solution in hydroponic cultivation of coriander with brackish water",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Revista Brasileira de Engenharia Agrícola e Ambiental",
+   "url": "https://doi.org/10.1590/1807-1929/agriambi.v20n5p447-454",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The use of brackish water (EC = 4.91 dS m-1) may be an alternative for the hydroponic cultivation of coriander, despite the reduction in production, but without any damage on the visual aspect of the product.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "4.91 dS m-1"
+     ]
+    },
+    {
+     "cumle": "Plants grown at the initial and intermediate positions along the hydroponic channels showed higher production.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7251/agreng1603018d",
+   "doi": "10.7251/agreng1603018d",
+   "baslik": "POTATO MINITUBER PRODUCTION UNDER HYDROPONIC SAND CULTURE",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "AGROFOR",
+   "url": "https://doi.org/10.7251/agreng1603018d",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed that higher phosphorus concentration for 10 daysincreased tuber number per plant, but tuberization was not influenced by nitrogeninterruption and intermittent reduction of pH.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17221/419/2016-pse",
+   "doi": "10.17221/419/2016-pse",
+   "baslik": "Field performance of potato minitubers produced in aeroponic culture",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Plant, Soil and Environment",
+   "url": "https://pse.agriculturejournals.cz/artkey/pse-201611-0007_field-performance-of-potato-minitubers-produced-in-aeroponic-culture.php",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Ametyst was characterized by higher yield and number of tubers than cv.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17660/actahortic.2015.1088.85",
+   "doi": "10.17660/actahortic.2015.1088.85",
+   "baslik": "YIELD AND QUALITY OF 'ICEBERG' LETTUCE APPLIED WITH NOVEL ORGANIC NUTRIENT SOLUTION UNDER AGGREGATE HYDROPONIC SYSTEM",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Acta Horticulturae",
+   "url": "https://doi.org/10.17660/actahortic.2015.1088.85",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The plants were grown under aggregate hydroponics system in a protected structure.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.35196/rfm.2014.3.261",
+   "doi": "10.35196/rfm.2014.3.261",
+   "baslik": "DINÁMICA NUTRIMENTAL Y RENDIMIENTO DE PEPINO CULTIVADO EN HIDROPONÍA CON Y SIN RECIRCULACIÓN DE LA SOLUCIÓN NUTRITIVA",
+   "yil": 2014,
+   "dil": null,
+   "dergi": "Revista Fitotecnia Mexicana",
+   "url": "https://doi.org/10.35196/rfm.2014.3.261",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Los sistemas cerrados permitieron un ahorro superior a 20 % en agua y de 25 % en nutrimentos, en comparación con los sistemas abiertos.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20 %",
+      "25 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24514/00001779",
+   "doi": "10.24514/00001779",
+   "baslik": "キュウリ量管理養液栽培において発生した白化症状の原因",
+   "yil": 2014,
+   "dil": "ja",
+   "dergi": "野菜茶業研究所研究報告",
+   "url": "https://repository.naro.go.jp/?action=repository_action_common_download&item_id=1830&item_no=1&attribute_id=22&file_no=1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2478/eces-2014-0039",
+   "doi": "10.2478/eces-2014-0039",
+   "baslik": "Effect of Manganese Nutrition on Content of Nutrient and Yield of Lettuce (Lactuca Sativa L.) in Hydroponic/Wpływ Żywienia Manganem Na Zawartość Składników I Plonowanie Sałaty (Lactuca Sativa L.) W Hydroponice",
+   "yil": 2014,
+   "dil": null,
+   "dergi": "",
+   "url": "https://www.semanticscholar.org/paper/d34aa8eefa7955837100c7c4337ff2acae3502eb",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Abstract The aim of conducted studies was estimation of increase manganese nutrition on content of nutrient and yielding of lettuce (Lactuca sativa L.) in hydroponic cultivation.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "It was found a significant influence of increasing manganese concentration applied in fertigation on the content of: N, K (for Mn-IV); P, Fe, Cu (for Mn-III and Mn-IV); Mg, Zn (for Mn-II to Mn-IV) in aboveground parts of lettuce.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2525/shita.25.83",
+   "doi": "10.2525/shita.25.83",
+   "baslik": "Effect of Concentration of Nutrient Solution on Plant Growth, and Saikosaponin and Mineral Contents of Bupleurum falcatum L. Grown in Rockwool",
+   "yil": 2013,
+   "dil": "ja",
+   "dergi": "Shokubutsu Kankyo Kogaku",
+   "url": "https://doi.org/10.2525/shita.25.83",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5772/37578",
+   "doi": "10.5772/37578",
+   "baslik": "Nutrient Solutions for Hydroponic Systems",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "InTech eBooks",
+   "url": "https://doi.org/10.5772/37578",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:comparison of aeroponics and conventional soil systems for potato minitubers production and evaluation of their quality characters",
+   "doi": null,
+   "baslik": "Comparison of Aeroponics and Conventional Soil Systems for Potato Minitubers Production and Evaluation of Their Quality Characters",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Journal of Plant Physiology and Breeding",
+   "url": "http://breeding.tabrizu.ac.ir/article_3333_4b8751f05e710d6cf352035af5b469be.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "baslik:as técnicas de hidroponia",
+   "doi": null,
+   "baslik": "AS TÉCNICAS DE HIDROPONIA",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Anais da Academia Pernambucana de Ciência Agronômica",
+   "url": "https://www.journals.ufrpe.br/index.php/apca/article/view/152",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1590/s0102-05362008000100012",
+   "doi": "10.1590/s0102-05362008000100012",
+   "baslik": "Solução nutritiva para produção de menta em hidroponia",
+   "yil": 2008,
+   "dil": null,
+   "dergi": "Horticultura Brasileira",
+   "url": "https://doi.org/10.1590/s0102-05362008000100012",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os melhores resultados de teor de óleo essencial (0,60 ml 100 g-1 de folhas frescas), mentol (82,4%) e fitomassa seca (45 g planta-1) foram obtidos com 100% da concentração da solução nutritiva no transplante e reposição de 50% quando a condutividade elétrica reduziu 50% do valor inicial e no espaç…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100%",
+      "50%",
+      "82,4%"
+     ]
+    },
+    {
+     "cumle": "A solução nutritiva com concentração de 100% no transplante e reposição de 50% dos nutrientes quando a condutividade elétrica reduzir 50% do valor inicial e o espaçamento 0,50 x 0,25 m pode ser recomendada para o cultivo hidropônico de Mentha arvensis.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100%",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "Para o cultivo hidropônico de hortaliças folhosas e de frutos existe um grande número de soluções nutritivas recomendadas pela pesquisa; no entanto, existem poucas informações sobre soluções nutritivas para menta.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0102-05362007000100016",
+   "doi": "10.1590/s0102-05362007000100016",
+   "baslik": "Produção de minitubérculos básicos de batata em três sistemas hidropônicos",
+   "yil": 2007,
+   "dil": "pt",
+   "dergi": "Horticultura Brasileira",
+   "url": "https://doi.org/10.1590/s0102-05362007000100016",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O experimento foi realizado em ambiente protegido, de maio a setembro de 2005, em Jaboticabal, SP.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "A produção de minitubérculos básicos de batata pode ser realizada de maneira eficiente utilizando-se os sistemas hidropônicos estudados, sendo o sistema aeropônico o que apresentou os melhores resultados.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2503/hrj.6.399",
+   "doi": "10.2503/hrj.6.399",
+   "baslik": "A Dynamic Control of Concentration of Nutrient Solution for a Long-Term Forcing Culture of Tomatoes in a Closed Hydroponic System",
+   "yil": 2007,
+   "dil": "ja",
+   "dergi": "Horticultural Research (Japan)",
+   "url": "https://doi.org/10.2503/hrj.6.399",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.14295/rbho.v11i2.49",
+   "doi": "10.14295/rbho.v11i2.49",
+   "baslik": "Tamponamento do pH da solução nutritiva na hidroponia de plantas ornamentais.",
+   "yil": 2005,
+   "dil": null,
+   "dergi": "Revista Brasileira de Horticultura Ornamental",
+   "url": "https://doi.org/10.14295/rbho.v11i2.49",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:effect of uniconazole on the minituber production of potato plant cultured by aeroponics",
+   "doi": null,
+   "baslik": "Effect of Uniconazole on the Minituber Production of Potato Plant Cultured by Aeroponics",
+   "yil": 2005,
+   "dil": "zh",
+   "dergi": "Zhongguo malingshu",
+   "url": "https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=MLSZ200503004",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Dosage of 5 mg·L-1 gave the most significant yield increase.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "There was a decrease in the plant height and the fresh weight of overall plant and aboveground, while there was an increase in the stem width and leaf area, and in the length of root and stolon.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The results indicated that uniconazole could inhibit the growth of the aboveground of potato plant cultured by aeroponics, and improve the underground, which means that carbohydrate in the leaf could be rapidly transferred to the tuber, then enhance the number of minituber.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  }
+ ],
+ "dislanan": {
+  "sayi": 49,
+  "ornek": [
+   {
+    "baslik": "ALIMENTAR EL FUTURO DE LA HUMANIDAD ¿ES LA HIDROPONÍA REALMENTE UNA SOLUCIÓN MÁS SOSTENIBLE?",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Sistem Kontrol Otomatis Pemberian Larutan Nutrisi untuk Tanaman Kale Pada Metode Pertanian Aeroponik Berbasis Mikrokontroler",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A incompatibilidade normativa entre fazendas verticais e a legislação de produção orgânica no Brasil",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Effect of organic fertilizer-based hydroponic culture using a circulating ceramic filter on tomato growth and root development",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Topraksız tarım çalışmasıyla inovasyon ödülünü aldı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "From Setpoints to System Dynamics: Integrating Light, CO&lt;sub&gt;2&lt;/sub&gt; and Fertigation in Controlled-Environment Agriculture.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Advancing climate adaptation in saffron through CRISPR-based modulation of stress tolerance and photoperiodic flowering control.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Macropropagación sostenible de tapiz vegetal en pasto bermuda (Cynodon dactylon) con microaspersores en un sistema hidroponico y tecnología…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sürdürülebilir Gıda Üretiminde Dikey Tarımın Rolü",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "PELATIHAN SISTEM TEKNOLOGI CERDAS KETERSEDIAAN NUTRISI HIDROPONIK DAN TEKNIK BRANDING PRODUK PADA PEMBUDIDAYA HIDROPONIK KABUPATEN MAJENE",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Perancangan dan Implementasi Sistem Pemantauan dan Pengendalian Tanaman Aeroponik Berbasis Internet of Things",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "2° Congreso de hidroponía : libro de resúmenes",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/agriculture10070252",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://www.mdpi.com/2077-0472/10/7/252/pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.29327/5867943.1-21",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://drive.google.com/uc?export=download&id=1CRoXdcWqZDU2DaBhFyvjLzqoS7MKR05F",
+   "durum": "erişilemedi: robots.txt izin vermiyor"
+  },
+  {
+   "doi": "10.3389/fpls.2026.1892738",
+   "lisans": "cc-by",
+   "yol": "Europe PMC tam metin PMC13442833",
+   "durum": "okundu",
+   "sozcuk": 3823,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumleler": [
+    {
+     "cumle": "We evaluated (i) whether droplet-delivery treatments were associated with shoot dry-mass production efficiency and bed-area biomass, (ii) whether operation under the 5 min × 288 events day−¹ schedule was accompanied by a stable, high-humidity root zone and efficient biomass production, (iii) whethe…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Treatment separation was greater at 53 DAT, when VF produced the highest bed-area fresh and dry biomass, followed by F, whereas C and M were lower.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Relative to fixed Hoagland, the stage-specific formulation increased shoot fresh weight by 25.6%, shoot dry weight by 26.1%, leaf number by 26.9%, runner number by 36.4%, root dry weight by 24.2%, SPAD by 8.7%, canopy cover by 18.9%, and solution-use efficiency by 31.3%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "18.9%",
+      "24.2%",
+      "25.6%",
+      "26.1%",
+      "26.9%",
+      "31.3%"
+     ]
+    },
+    {
+     "cumle": "During late maturation, relative corrections were higher for Ca (12%), Fe (18%), and B (18%) than during earlier stages.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "12%",
+      "18%"
+     ]
+    },
+    {
+     "cumle": "Because root-surface wetness, oxygen availability, root respiration, and tissue ion accumulation were not measured directly, nozzle effects should be interpreted as integrated root-zone treatment effects rather than effects of droplet diameter alone.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Natural-light PPFD and DLI were treated as environmental metadata and should be used as covariates or blocking factors in future multi-season trials.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The descriptive clogging observations and recommended operating responses are summarized in Table 7.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Descriptive field observations of nozzle clogging and recommended maintenance.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Bed-area and whole-greenhouse productivity should be distinguished.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Preliminary monitoring in the present system indicated comparatively large K correction requirements during vegetative growth, large nitrate corrections during canopy expansion, relatively stable Ca corrections, and increasing Fe and B corrections during new-leaf development.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Mean chamber RH did not increase under VF, but RH cannot resolve root-surface wetness, root respiration, or oxygen availability."
+   ],
+   "orneklem": [
+    "25 plants",
+    "n = 3",
+    "n = 4"
+   ]
+  },
+  {
+   "doi": "10.48130/tihort-0024-0002",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.maxapress.com/data/article/opr/preview/pdf/tihort-0024-0002.pdf",
+   "durum": "ayrıştırılamadı: ValueError"
+  },
+  {
+   "doi": "10.3390/plants11212843",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC9657353",
+   "durum": "okundu",
+   "sozcuk": 10708,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumleler": [
+    {
+     "cumle": "For example, though the world’s population increased six- to seven-fold between 1800 and 2000, from less than one billion to six billion, world food production increased ten-fold within that same period [6].",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Adoption of IF can reduce agricultural land use up to 20 times and hence can lead to a 1/20 ratio improvement in land use [15].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Adding one or two additional floors to a vertical indoor farm will result in 1/40 and 1/60 ratio improvements in land use, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "However, for the systems to work effectively, the root environment must be maintained at 100% relative humidity to prevent root dehydration [94].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100%"
+     ]
+    },
+    {
+     "cumle": "In this system, plant roots suspend in a trough or tube inclined at a slope of about 1–2% and nutrients are supplied to the plants through a continuous flow of the nutrient solution through the trough from the top to the lower end by gravity [33].",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "2%"
+     ]
+    },
+    {
+     "cumle": "The advantages include (i) limited space requirement and therefore permits widespread use in many places including in space, (ii) elimination of seasonality and increased frequency of production as crop cycles can be repeated as many times as possible, (iii) eliminates the need for cultural practic…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Shortcomings of hydroponic systems include (1) higher initial and operational costs compared to soil culture however it must be noted that usually the cost of hydroponic systems varies by design, operational characteristics and reliability [96], (2) proper operation of the systems involves skills a…",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In indoor production systems, carbon dioxide (CO2) concentration of 1000–1200 μmol mol−1 is usually maintained to increase yield and early maturation [115,134].",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1200 μmol"
+     ]
+    },
+    {
+     "cumle": "Studies on CO2 enrichment in greenhouse settings show that yield of fruits and vegetables such as lettuce increased up to 30%, with accompanying significant increase in chemical composition.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "30%"
+     ]
+    },
+    {
+     "cumle": "A higher yield and content of flavonoids and caffeic acid was realized in two red lettuce cultivars when CO2 enrichment was applied up to 1000 μmol mol−1, and this could be attributed to the increase in sugars which serve as precursor for flavonoids biosynthesis [135].",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1000 μmol"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "His argument is that it does not make sense to grow plants under artificial light, however, the author failed to address the potential nutritional benefits."
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 15
+   },
+   {
+    "ad": "Chandra Shekhar Azad University of Agriculture and Technology",
+    "sayi": 7
+   },
+   {
+    "ad": "Government of the Republic of Korea",
+    "sayi": 6
+   },
+   {
+    "ad": "Agricultural University of Athens",
+    "sayi": 5
+   },
+   {
+    "ad": "University of Thessaly",
+    "sayi": 5
+   },
+   {
+    "ad": "Indian Agricultural Research Institute",
+    "sayi": 5
+   },
+   {
+    "ad": "ZHAW Zurich University of Applied Sciences",
+    "sayi": 5
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 5
+   },
+   {
+    "ad": "University of Bologna",
+    "sayi": 5
+   },
+   {
+    "ad": "Politecnico di Milano",
+    "sayi": 5
+   },
+   {
+    "ad": "University of Minnesota",
+    "sayi": 4
+   },
+   {
+    "ad": "Universiti Putra Malaysia",
+    "sayi": 4
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "India",
+    "sayi": 79
+   },
+   {
+    "ad": "United States",
+    "sayi": 56
+   },
+   {
+    "ad": "Italy",
+    "sayi": 27
+   },
+   {
+    "ad": "Germany",
+    "sayi": 19
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 19
+   },
+   {
+    "ad": "Greece",
+    "sayi": 15
+   },
+   {
+    "ad": "Canada",
+    "sayi": 14
+   },
+   {
+    "ad": "Malaysia",
+    "sayi": 13
+   },
+   {
+    "ad": "Australia",
+    "sayi": 12
+   },
+   {
+    "ad": "Spain",
+    "sayi": 12
+   },
+   {
+    "ad": "China",
+    "sayi": 11
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 11
+   }
+  ],
+  "turkiye": 10
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 239.1,
+ "ram_mb_tepe": 223.8,
+ "ts": "2026-12-13T21:21:16Z",
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "hydroponic lettuce yield nutrient solution recirculation",
+   "aeroponic potato minituber production"
+  ],
+  "ham": 116,
+  "eklenen": 72,
+  "sure_sn": 61.3
+ }
+}

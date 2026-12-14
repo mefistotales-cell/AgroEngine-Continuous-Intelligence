@@ -1,0 +1,14345 @@
+{
+"aciklama": "TOB Tarım Makineleri SPB, Ek Tablo 1 'Türkiye'de Tarımsal Alet-Ekipman Varlığı' (1991-2006 PDF s.77-78; 2007-2022 s.79-80). pdfplumber çizgili ızgara okuması. Doğrulama: iki_okuma_uyumlu = Docling ile aynı; görsel_doğrulandı = Docling'den farklı ya da Docling'de yok, sayfa görüntüsüyle kontrol edildi (Docling satır kaydırması; hücre içinde iki satıra bölünmüş 7 haneli sayılar: Kulaklı Traktör Pulluğu 2009-2022, Römork 2010/2013/2016/2019); pdftotext_belirteci_uyumlu = Docling okuyamadı, değer aynı sayfanın pdftotext metninde var.",
+"tablolar": {
+"Docling tablo 31": [
+[
+"Ark Açma Pulluğu",
+"1991",
+"33.986",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"1992",
+"35.967",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"1993",
+"36.402",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"1994",
+"37.724",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"1995",
+"38.487",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"1996",
+"41.249",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"1997",
+"49.704",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"1998",
+"46.065",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"1999",
+"47.608",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"2000",
+"50.661",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"2001",
+"52.431",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"2002",
+"53.157",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"2003",
+"54.421",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"2004",
+"56.212",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"2005",
+"58.076",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Ark Açma Pulluğu",
+"2006",
+"58.626",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1991",
+"100.487",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1992",
+"102.899",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1993",
+"103.879",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1994",
+"106.149",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1995",
+"107.639",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1996",
+"105.656",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1997",
+"99.984",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1998",
+"98.623",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"1999",
+"101.157",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"2000",
+"98.924",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"2001",
+"100.879",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"2002",
+"101.586",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"2003",
+"103.812",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"2004",
+"100.823",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"2005",
+"100.758",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Atomizör",
+"2006",
+"103.125",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1991",
+"7.280",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1992",
+"7.708",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1993",
+"7.763",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1994",
+"7.859",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1995",
+"7.909",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1996",
+"8.505",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1997",
+"7.478",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1998",
+"7.884",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"1999",
+"7.985",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"2000",
+"8.423",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"2001",
+"8.562",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"2002",
+"8.756",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"2003",
+"8.999",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"2004",
+"9.072",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"2005",
+"9.431",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Balya Makinesi",
+"2006",
+"10.185",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1991",
+"3.883",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1992",
+"3.445",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1993",
+"3.451",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1994",
+"3.529",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1995",
+"3.588",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1996",
+"3.513",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1997",
+"4.792",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1998",
+"4.721",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"1999",
+"4.781",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"2000",
+"5.108",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"2001",
+"4.987",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"2002",
+"4.900",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"2003",
+"5.072",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"2004",
+"4.557",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"2005",
+"4.558",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Biçer Bağlar Makinesi",
+"2006",
+"4.950",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1991",
+"1.647",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1992",
+"1.679",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1993",
+"1.667",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1994",
+"1.760",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1995",
+"1.826",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1996",
+"1.736",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1997",
+"1.527",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1998",
+"1.554",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"1999",
+"1.561",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"2000",
+"1.612",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"2001",
+"1.572",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"2002",
+"1.519",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"2003",
+"1.511",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"2004",
+"1.487",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"2005",
+"1.592",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Civciv Ana Makinesi",
+"2006",
+"1.695",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1991",
+"390",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1992",
+"456",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1993",
+"458",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1994",
+"515",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1995",
+"750",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1996",
+"831",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1997",
+"1.687",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1998",
+"1.620",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"1999",
+"1.433",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2000",
+"1.373",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2001",
+"1.308",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2002",
+"1.707",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2003",
+"1.717",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2004",
+"1.671",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2005",
+"1.916",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2006",
+"1.950",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1991",
+"38.839",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1992",
+"40.641",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1993",
+"42.929",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1994",
+"43.814",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1995",
+"50.017",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1996",
+"55.909",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1997",
+"68.525",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1998",
+"76.062",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"1999",
+"80.398",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"2000",
+"83.852",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"2001",
+"87.093",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"2002",
+"93.488",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"2003",
+"95.604",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"2004",
+"99.623",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"2005",
+"103.540",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Derin Kuyu Pompa",
+"2006",
+"106.627",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1991",
+"24.228",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1992",
+"24.903",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1993",
+"26.286",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1994",
+"26.460",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1995",
+"27.981",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1996",
+"27.716",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1997",
+"34.586",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1998",
+"35.851",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"1999",
+"37.528",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2000",
+"38.291",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2001",
+"39.253",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2002",
+"36.442",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2003",
+"37.960",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2004",
+"38.223",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2005",
+"39.210",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2006",
+"41.745",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1991",
+"151.856",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1992",
+"156.919",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1993",
+"170.599",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1994",
+"175.528",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1995",
+"182.120",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1996",
+"185.011",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1997",
+"166.617",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1998",
+"174.152",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"1999",
+"180.614",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2000",
+"184.048",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2001",
+"188.942",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2002",
+"188.604",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2003",
+"190.739",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2004",
+"191.789",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2005",
+"192.700",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2006",
+"191.360",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1991",
+"66.185",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1992",
+"65.894",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1993",
+"66.188",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1994",
+"65.568",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1995",
+"59.475",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1996",
+"59.202",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1997",
+"59.165",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1998",
+"57.867",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"1999",
+"59.476",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"2000",
+"59.490",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"2001",
+"58.706",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"2002",
+"62.089",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"2003",
+"64.076",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"2004",
+"63.149",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"2005",
+"64.965",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Diskli Traktör Pulluğu",
+"2006",
+"66.801",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1991",
+"348.764",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1992",
+"350.026",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1993",
+"339.310",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1994",
+"344.630",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1995",
+"340.698",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1996",
+"352.629",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1997",
+"345.772",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1998",
+"348.581",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"1999",
+"352.817",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"2000",
+"349.158",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"2001",
+"348.767",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"2002",
+"348.544",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"2003",
+"348.911",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"2004",
+"350.640",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"2005",
+"351.327",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Dişli Tırmık",
+"2006",
+"353.205",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1991",
+"268.506",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1992",
+"241.766",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1993",
+"210.984",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1994",
+"186.874",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1995",
+"164.246",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1996",
+"152.375",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1997",
+"92.055",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1998",
+"78.487",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"1999",
+"73.152",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"2000",
+"60.665",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"2001",
+"56.964",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"2002",
+"53.517",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"2003",
+"46.417",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"2004",
+"39.440",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"2005",
+"36.452",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Döven",
+"2006",
+"30.477",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1991",
+"99.122",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1992",
+"104.026",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1993",
+"109.417",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1994",
+"112.094",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1995",
+"117.984",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1996",
+"125.039",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1997",
+"131.233",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1998",
+"136.990",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"1999",
+"143.560",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"2000",
+"147.767",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"2001",
+"151.100",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"2002",
+"145.023",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"2003",
+"147.909",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"2004",
+"155.474",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"2005",
+"157.873",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Elektropomp",
+"2006",
+"159.603",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1991",
+"4.929",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1992",
+"4.893",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1993",
+"4.019",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1994",
+"4.107",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1995",
+"4.333",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1996",
+"4.607",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1997",
+"5.157",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1998",
+"5.397",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"1999",
+"5.484",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"2000",
+"5.587",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"2001",
+"5.814",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"2002",
+"5.684",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"2003",
+"5.603",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"2004",
+"5.749",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"2005",
+"5.851",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Fındık Harman Makinesi",
+"2006",
+"6.035",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1991",
+"533.013",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1992",
+"517.056",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1993",
+"486.037",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1994",
+"462.480",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1995",
+"433.142",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1996",
+"421.834",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1997",
+"334.318",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1998",
+"320.425",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"1999",
+"308.824",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"2000",
+"282.997",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"2001",
+"266.874",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"2002",
+"242.346",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"2003",
+"233.708",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"2004",
+"215.322",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"2005",
+"207.033",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvan Pulluğu",
+"2006",
+"196.278",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1991",
+"1.633",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1992",
+"1.557",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1993",
+"1.570",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1994",
+"1.805",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1995",
+"1.898",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1996",
+"2.168",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1997",
+"1.781",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1998",
+"1.829",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"1999",
+"1.798",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2000",
+"2.046",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2001",
+"1.769",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2002",
+"2.252",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2003",
+"2.155",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2004",
+"2.128",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2005",
+"2.092",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2006",
+"2.071",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1991",
+"6.246",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1992",
+"4.907",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1993",
+"4.565",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1994",
+"4.210",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1995",
+"3.515",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1996",
+"2.949",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1997",
+"2.590",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1998",
+"2.382",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"1999",
+"2.143",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"2000",
+"1.955",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"2001",
+"1.739",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"2002",
+"1.839",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"2003",
+"1.619",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"2004",
+"1.515",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"2005",
+"1.234",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Hayvanla Çekilen Hububat Ekim Makinesi",
+"2006",
+"1.197",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1991",
+"442.330",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1992",
+"413.228",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1993",
+"372.559",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1994",
+"340.020",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1995",
+"316.717",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1996",
+"285.323",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1997",
+"214.471",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1998",
+"188.505",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"1999",
+"178.052",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"2000",
+"152.744",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"2001",
+"146.768",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"2002",
+"129.169",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"2003",
+"125.335",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"2004",
+"110.486",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"2005",
+"103.578",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Karasaban",
+"2006",
+"91.213",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1991",
+"184.989",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1992",
+"193.990",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1993",
+"201.945",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1994",
+"208.826",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1995",
+"218.535",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1996",
+"229.492",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1997",
+"260.378",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1998",
+"278.240",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"1999",
+"287.503",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2000",
+"295.921",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2001",
+"297.725",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2002",
+"305.587",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2003",
+"314.660",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2004",
+"320.609",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2005",
+"326.599",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2006",
+"334.461",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1991",
+"16.861",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1992",
+"16.363",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1993",
+"15.342",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1994",
+"17.127",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1995",
+"17.600",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1996",
+"18.722",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1997",
+"25.115",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1998",
+"25.588",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"1999",
+"26.782",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2000",
+"27.409",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2001",
+"28.601",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2002",
+"23.762",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2003",
+"20.604",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2004",
+"22.621",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2005",
+"22.169",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2006",
+"22.374",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1991",
+"96.098",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1992",
+"102.084",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1993",
+"111.161",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1994",
+"117.008",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1995",
+"121.423",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1996",
+"125.464",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1997",
+"130.606",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1998",
+"139.212",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"1999",
+"146.715",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2000",
+"151.869",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2001",
+"153.613",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2002",
+"156.361",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2003",
+"162.763",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2004",
+"166.897",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2005",
+"163.577",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2006",
+"164.524",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1991",
+"726",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1992",
+"958",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1993",
+"1.205",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1994",
+"1.357",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1995",
+"1.510",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1996",
+"1.712",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1997",
+"2.035",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1998",
+"2.297",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"1999",
+"2.549",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2000",
+"2.858",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2001",
+"3.043",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2002",
+"2.869",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2003",
+"3.056",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2004",
+"3.521",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2005",
+"3.928",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2006",
+"4.029",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1991",
+"25",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1992",
+"27",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1993",
+"30",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1994",
+"38",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1995",
+"45",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1996",
+"88",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1997",
+"116",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1998",
+"126",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"1999",
+"329",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2000",
+"312",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2001",
+"613",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2002",
+"477",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2003",
+"515",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2004",
+"520",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2005",
+"574",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2006",
+"591",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1991",
+"315.237",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1992",
+"324.659",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1993",
+"326.224",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1994",
+"319.819",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1995",
+"321.453",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1996",
+"318.958",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1997",
+"306.347",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1998",
+"300.148",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"1999",
+"288.949",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"2000",
+"293.170",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"2001",
+"279.117",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"2002",
+"255.170",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"2003",
+"253.086",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"2004",
+"246.482",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"2005",
+"239.836",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Krema Makinesi",
+"2006",
+"240.295",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1991",
+"13.512",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1992",
+"16.608",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1993",
+"18.175",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1994",
+"18.529",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1995",
+"18.653",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1996",
+"19.442",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1997",
+"20.518",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1998",
+"21.001",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"1999",
+"21.492",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"2000",
+"21.367",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"2001",
+"21.975",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"2002",
+"25.824",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"2003",
+"26.536",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"2004",
+"26.285",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"2005",
+"26.871",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Anız Pulluğu",
+"2006",
+"27.045",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1991",
+"657.690",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1992",
+"689.119",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1993",
+"708.455",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1994",
+"724.409",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1995",
+"744.986",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1996",
+"775.231",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1997",
+"819.362",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1998",
+"849.396",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"1999",
+"866.322",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2000",
+"882.120",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2001",
+"880.778",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2002",
+"904.197",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2003",
+"930.943",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2004",
+"947.416",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2005",
+"958.228",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2006",
+"983.275",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1991",
+"977",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1992",
+"977",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1993",
+"1.017",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1994",
+"1.039",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1995",
+"1.122",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1996",
+"1.082",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1997",
+"898",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1998",
+"999",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"1999",
+"918",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"2000",
+"955",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"2001",
+"924",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"2002",
+"951",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"2003",
+"978",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"2004",
+"1.008",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"2005",
+"962",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuluçka Makinesi",
+"2006",
+"1.062",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1991",
+"129.682",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1992",
+"137.630",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1993",
+"145.303",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1994",
+"154.159",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1995",
+"154.680",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1996",
+"165.940",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1997",
+"187.426",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1998",
+"202.101",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"1999",
+"210.300",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2000",
+"216.525",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2001",
+"219.238",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2002",
+"227.963",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2003",
+"229.497",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2004",
+"239.126",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2005",
+"241.753",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2006",
+"245.311",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1991",
+"283.996",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1992",
+"293.206",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1993",
+"307.511",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1994",
+"317.099",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1995",
+"329.422",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1996",
+"345.520",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1997",
+"369.040",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1998",
+"383.488",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"1999",
+"395.547",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"2000",
+"402.145",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"2001",
+"405.025",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"2002",
+"415.664",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"2003",
+"421.455",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"2004",
+"430.074",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"2005",
+"430.981",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Kültüvatör",
+"2006",
+"443.776",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1991",
+"45.826",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1992",
+"48.001",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1993",
+"45.034",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1994",
+"45.060",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1995",
+"46.747",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1996",
+"48.173",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1997",
+"56.472",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1998",
+"57.201",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"1999",
+"57.533",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"2000",
+"59.187",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"2001",
+"61.201",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"2002",
+"63.493",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"2003",
+"64.195",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"2004",
+"66.503",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"2005",
+"67.322",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Merdane",
+"2006",
+"72.371",
+"iki_okuma_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1991",
+"5.746",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1992",
+"5.774",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1993",
+"5.910",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1994",
+"5.766",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1995",
+"5.763",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1996",
+"5.844",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1997",
+"5.572",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1998",
+"5.693",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"1999",
+"5.767",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"2000",
+"5.867",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"2001",
+"5.819",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"2002",
+"5.888",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"2003",
+"5.766",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"2004",
+"5.715",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"2005",
+"6.262",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Daneleme Makinesi",
+"2006",
+"5.621",
+"pdftotext_belirteci_uyumlu",
+77
+],
+[
+"Mısır Hasat Makinesi",
+"1991",
+"127",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"1992",
+"134",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"1993",
+"141",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"1994",
+"174",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"1995",
+"280",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"1996",
+"306",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"1997",
+"425",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"1998",
+"450",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"1999",
+"464",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"2000",
+"472",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"2001",
+"468",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"2002",
+"564",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"2003",
+"542",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"2004",
+"506",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"2005",
+"534",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Hasat Makinesi",
+"2006",
+"588",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1991",
+"216",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1992",
+"292",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1993",
+"388",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1994",
+"479",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1995",
+"792",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1996",
+"1.466",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1997",
+"1.908",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1998",
+"2.317",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"1999",
+"2.599",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"2000",
+"3.408",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"2001",
+"4.068",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"2002",
+"5.545",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"2003",
+"6.327",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"2004",
+"7.416",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"2005",
+"8.717",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Mısır Silaj Makinesi",
+"2006",
+"9.734",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1991",
+"208.474",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1992",
+"216.040",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1993",
+"216.016",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1994",
+"213.722",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1995",
+"214.636",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1996",
+"207.274",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1997",
+"197.839",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1998",
+"197.514",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"1999",
+"196.714",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"2000",
+"196.135",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"2001",
+"196.682",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"2002",
+"197.429",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"2003",
+"197.888",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"2004",
+"198.407",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"2005",
+"196.687",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motopomp (Termik)",
+"2006",
+"197.395",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1991",
+"56.573",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1992",
+"53.866",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1993",
+"54.790",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1994",
+"55.121",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1995",
+"56.962",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1996",
+"56.580",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1997",
+"65.957",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1998",
+"65.760",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"1999",
+"67.048",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"2000",
+"68.665",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"2001",
+"69.122",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"2002",
+"72.831",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"2003",
+"72.618",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"2004",
+"72.868",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"2005",
+"72.838",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Motorlu Pulverizatör",
+"2006",
+"73.015",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1991",
+"39.821",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1992",
+"43.053",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1993",
+"45.177",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1994",
+"45.742",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1995",
+"47.127",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1996",
+"47.287",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1997",
+"64.346",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1998",
+"66.260",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"1999",
+"66.415",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"2000",
+"60.625",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"2001",
+"64.337",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"2002",
+"68.221",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"2003",
+"64.434",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"2004",
+"64.489",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"2005",
+"64.549",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Orak Makinesi",
+"2006",
+"64.972",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1991",
+"389",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1992",
+"457",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1993",
+"615",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1994",
+"629",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1995",
+"742",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1996",
+"973",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1997",
+"1.224",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1998",
+"1.348",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"1999",
+"1.609",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"2000",
+"1.744",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"2001",
+"1.830",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"2002",
+"1.847",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"2003",
+"1.984",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"2004",
+"2.017",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"2005",
+"2.225",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Silaj Makinesi",
+"2006",
+"2.585",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1991",
+"62.733",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1992",
+"58.419",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1993",
+"58.625",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1994",
+"54.526",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1995",
+"56.359",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1996",
+"56.914",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1997",
+"59.662",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1998",
+"67.696",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"1999",
+"68.601",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"2000",
+"63.674",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"2001",
+"64.324",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"2002",
+"60.476",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"2003",
+"63.944",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"2004",
+"64.824",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"2005",
+"68.132",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Ot Tırmığı",
+"2006",
+"68.566",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1991",
+"4",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1992",
+"4",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1993",
+"4",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1994",
+"4",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1995",
+"3",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1996",
+"5",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1997",
+"10",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1998",
+"15",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"1999",
+"20",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"2000",
+"17",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"2001",
+"19",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"2002",
+"25",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"2003",
+"31",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"2004",
+"56",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"2005",
+"128",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pamuk Toplama Makinesi",
+"2006",
+"349",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1991",
+"3.684",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1992",
+"4.098",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1993",
+"4.238",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1994",
+"4.355",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1995",
+"4.798",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1996",
+"5.426",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1997",
+"6.576",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1998",
+"7.296",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"1999",
+"7.956",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"2000",
+"8.529",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"2001",
+"8.721",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"2002",
+"9.237",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"2003",
+"9.606",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"2004",
+"10.087",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"2005",
+"10.757",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Pancar Sökme Makinesi",
+"2006",
+"10.400",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1991",
+"1.537",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1992",
+"1.904",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1993",
+"2.390",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1994",
+"2.469",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1995",
+"3.113",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1996",
+"3.809",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1997",
+"6.273",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1998",
+"8.170",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"1999",
+"9.249",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"2000",
+"10.553",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"2001",
+"10.534",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"2002",
+"10.813",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"2003",
+"11.830",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"2004",
+"11.875",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"2005",
+"12.217",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Dikim Makinesi",
+"2006",
+"12.761",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1991",
+"5.412",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1992",
+"5.519",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1993",
+"6.051",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1994",
+"6.813",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1995",
+"7.758",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1996",
+"9.153",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1997",
+"10.458",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1998",
+"12.521",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"1999",
+"13.859",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"2000",
+"14.920",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"2001",
+"15.435",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"2002",
+"15.631",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"2003",
+"15.794",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"2004",
+"15.637",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"2005",
+"15.974",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Patates Sökme Makinesi",
+"2006",
+"16.243",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1991",
+"661.618",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1992",
+"686.491",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1993",
+"707.024",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1994",
+"719.837",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1995",
+"742.959",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1996",
+"773.858",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1997",
+"854.171",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1998",
+"886.972",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"1999",
+"908.047",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"2000",
+"920.222",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"2001",
+"926.494",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"2002",
+"945.777",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"2003",
+"966.596",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"2004",
+"986.313",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"2005",
+"995.523",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Römork (Tarım Arabası)",
+"2006",
+"1.011.577",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1991",
+"79.411",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1992",
+"81.259",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1993",
+"82.523",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1994",
+"82.405",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1995",
+"82.169",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1996",
+"88.364",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1997",
+"85.270",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1998",
+"84.271",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"1999",
+"84.910",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"2000",
+"85.783",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"2001",
+"89.584",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"2002",
+"91.403",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"2003",
+"92.359",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"2004",
+"92.821",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"2005",
+"96.572",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Santrifüj Pompa",
+"2006",
+"97.622",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1991",
+"8.452",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1992",
+"8.412",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1993",
+"8.418",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1994",
+"8.553",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1995",
+"8.616",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1996",
+"8.275",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1997",
+"12.210",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1998",
+"11.712",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"1999",
+"12.069",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"2000",
+"11.232",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"2001",
+"11.468",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"2002",
+"12.113",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"2003",
+"12.170",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"2004",
+"12.876",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"2005",
+"13.571",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Parçalama Makinesi",
+"2006",
+"13.881",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1991",
+"13.816",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1992",
+"12.367",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1993",
+"12.857",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1994",
+"12.523",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1995",
+"11.900",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1996",
+"12.685",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1997",
+"15.549",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1998",
+"15.771",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"1999",
+"16.263",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2000",
+"16.917",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2001",
+"16.261",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2002",
+"16.942",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2003",
+"16.281",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2004",
+"16.212",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2005",
+"16.411",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2006",
+"15.828",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1991",
+"2.950",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1992",
+"3.014",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1993",
+"3.167",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1994",
+"3.141",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1995",
+"3.172",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1996",
+"3.347",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1997",
+"3.506",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1998",
+"3.543",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"1999",
+"3.665",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2000",
+"3.859",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2001",
+"3.678",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2002",
+"3.893",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2003",
+"4.092",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2004",
+"4.156",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2005",
+"4.310",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2006",
+"4.258",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1991",
+"428.333",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1992",
+"441.019",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1993",
+"460.645",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1994",
+"476.398",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1995",
+"491.641",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1996",
+"498.364",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1997",
+"540.308",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1998",
+"555.647",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"1999",
+"568.160",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"2000",
+"572.661",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"2001",
+"577.064",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"2002",
+"572.154",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"2003",
+"580.927",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"2004",
+"580.547",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"2005",
+"582.618",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sırt Pulverizatörü",
+"2006",
+"586.685",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1991",
+"78.845",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1992",
+"87.568",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1993",
+"95.487",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1994",
+"100.693",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1995",
+"104.898",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1996",
+"111.752",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1997",
+"145.458",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1998",
+"152.290",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"1999",
+"158.951",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2000",
+"158.477",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2001",
+"162.410",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2002",
+"168.142",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2003",
+"171.469",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2004",
+"176.576",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2005",
+"180.208",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2006",
+"184.195",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1991",
+"11.644",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1992",
+"15.196",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1993",
+"22.600",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1994",
+"27.920",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1995",
+"34.191",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1996",
+"42.414",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1997",
+"69.944",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1998",
+"74.217",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"1999",
+"77.911",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2000",
+"83.802",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2001",
+"89.060",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2002",
+"102.616",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2003",
+"109.728",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2004",
+"121.534",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2005",
+"130.087",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2006",
+"150.049",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1991",
+"923",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1992",
+"1.050",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1993",
+"1.225",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1994",
+"1.323",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1995",
+"1.402",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1996",
+"1.758",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1997",
+"5.151",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1998",
+"5.697",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"1999",
+"5.763",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"2000",
+"6.093",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"2001",
+"7.735",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"2002",
+"5.522",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"2003",
+"5.618",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"2004",
+"5.637",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"2005",
+"5.571",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Süt Sağım Tesisi",
+"2006",
+"5.763",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1991",
+"63",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1992",
+"64",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1993",
+"68",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1994",
+"61",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1995",
+"58",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1996",
+"54",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1997",
+"54",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1998",
+"54",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"1999",
+"49",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2000",
+"49",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2001",
+"50",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2002",
+"55",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2003",
+"57",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2004",
+"58",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2005",
+"62",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2006",
+"60",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1991",
+"53.401",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1992",
+"50.049",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1993",
+"49.686",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1994",
+"49.863",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1995",
+"48.202",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1996",
+"45.693",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1997",
+"24.499",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1998",
+"23.975",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"1999",
+"23.510",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"2000",
+"22.425",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"2001",
+"21.337",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"2002",
+"17.671",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"2003",
+"16.627",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"2004",
+"15.910",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"2005",
+"15.703",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tınaz Makinesi",
+"2006",
+"14.082",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1991",
+"13.477",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1992",
+"17.567",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1993",
+"19.062",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1994",
+"20.954",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1995",
+"19.904",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1996",
+"22.201",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1997",
+"28.300",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1998",
+"30.166",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"1999",
+"31.296",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2000",
+"32.497",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2001",
+"32.203",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2002",
+"32.413",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2003",
+"33.413",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2004",
+"33.771",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2005",
+"34.895",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2006",
+"36.601",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1991",
+"45.426",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1992",
+"44.189",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1993",
+"45.076",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1994",
+"43.269",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1995",
+"46.294",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1996",
+"45.282",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1997",
+"36.827",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1998",
+"36.549",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"1999",
+"37.604",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"2000",
+"36.806",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"2001",
+"35.766",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"2002",
+"35.085",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"2003",
+"34.671",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"2004",
+"30.924",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"2005",
+"27.729",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Tozlayıcı",
+"2006",
+"24.773",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1991",
+"19.391",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1992",
+"20.385",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1993",
+"22.469",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1994",
+"23.475",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1995",
+"24.853",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1996",
+"26.741",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1997",
+"28.805",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1998",
+"30.686",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"1999",
+"32.670",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2000",
+"33.504",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2001",
+"34.344",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2002",
+"38.222",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2003",
+"39.682",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2004",
+"40.684",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2005",
+"42.690",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2006",
+"46.213",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1991",
+"68.704",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1992",
+"66.772",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1993",
+"65.718",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1994",
+"65.129",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1995",
+"64.967",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1996",
+"66.757",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1997",
+"79.593",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1998",
+"81.222",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"1999",
+"82.909",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"2000",
+"84.910",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"2001",
+"87.861",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"2002",
+"86.457",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"2003",
+"89.441",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"2004",
+"90.171",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"2005",
+"94.588",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Traktörle Çekilen Hububat Ekim Makinesi",
+"2006",
+"101.776",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1991",
+"106.204",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1992",
+"112.965",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1993",
+"117.498",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1994",
+"122.485",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1995",
+"129.582",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1996",
+"135.407",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1997",
+"152.389",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1998",
+"165.697",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"1999",
+"175.694",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"2000",
+"178.870",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"2001",
+"182.307",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"2002",
+"185.570",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"2003",
+"188.258",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"2004",
+"194.055",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"2005",
+"197.908",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yağmurlama Tesisi",
+"2006",
+"200.780",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1991",
+"8.352",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1992",
+"8.714",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1993",
+"9.462",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1994",
+"10.262",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1995",
+"11.134",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1996",
+"12.302",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1997",
+"15.052",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1998",
+"16.158",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"1999",
+"18.175",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"2000",
+"19.728",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"2001",
+"20.057",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"2002",
+"18.070",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"2003",
+"18.508",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"2004",
+"18.604",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"2005",
+"18.753",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yem Hazırlama Makinesi",
+"2006",
+"19.957",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1991",
+"55",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1992",
+"63",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1993",
+"67",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1994",
+"68",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1995",
+"65",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1996",
+"60",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1997",
+"49",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1998",
+"50",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"1999",
+"48",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2000",
+"48",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2001",
+"45",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2002",
+"42",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2003",
+"174",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2004",
+"156",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2005",
+"159",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2006",
+"161",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1991",
+"32",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1992",
+"31",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1993",
+"31",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1994",
+"31",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1995",
+"31",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1996",
+"11",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1997",
+"98",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1998",
+"132",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"1999",
+"158",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2000",
+"135",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2001",
+"166",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2002",
+"271",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2003",
+"164",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2004",
+"179",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2005",
+"186",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2006",
+"193",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1991",
+"95.643",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1992",
+"97.541",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1993",
+"101.488",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1994",
+"104.271",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1995",
+"107.446",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1996",
+"114.655",
+"görsel_doğrulandı",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1997",
+"121.903",
+"görsel_doğrulandı",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1998",
+"127.406",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"1999",
+"131.040",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"2000",
+"137.753",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"2001",
+"138.618",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"2002",
+"138.625",
+"görsel_doğrulandı",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"2003",
+"141.315",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"2004",
+"141.443",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"2005",
+"141.961",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Hayvanla ve Traktörler Çekilen Çapa Makineleri",
+"2006",
+"144.308",
+"iki_okuma_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1991",
+"192.008",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1992",
+"194.535",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1993",
+"198.802",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1994",
+"201.757",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1995",
+"209.120",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1996",
+"207.017",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1997",
+"221.898",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1998",
+"223.550",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"1999",
+"226.773",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2000",
+"228.945",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2001",
+"225.339",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2002",
+"193.386",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2003",
+"193.963",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2004",
+"193.930",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2005",
+"197.017",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2006",
+"196.346",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1991",
+"67.986",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1992",
+"70.997",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1993",
+"74.917",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1994",
+"78.627",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1995",
+"81.247",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1996",
+"83.674",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1997",
+"69.535",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1998",
+"78.538",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"1999",
+"79.975",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2000",
+"80.914",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2001",
+"81.519",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2002",
+"65.994",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2003",
+"66.216",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2004",
+"63.073",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2005",
+"62.982",
+"pdftotext_belirteci_uyumlu",
+78
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2006",
+"63.392",
+"pdftotext_belirteci_uyumlu",
+78
+]
+],
+"Docling tablo 33": [
+[
+"Ark Açma Pulluğu",
+"2007",
+"60.475",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2008",
+"61.198",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2009",
+"61.456",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2010",
+"63.926",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2011",
+"64.402",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2012",
+"66.664",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2013",
+"66.791",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2014",
+"66.150",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2015",
+"66.879",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2016",
+"68.117",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2017",
+"68.654",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2018",
+"69.080",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2019",
+"69.814",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2020",
+"70.730",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2021",
+"72.688",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Ark Açma Pulluğu",
+"2022",
+"75.202",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2007",
+"103.324",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2008",
+"103.490",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2009",
+"105.036",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2010",
+"112.738",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2011",
+"113.641",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2012",
+"114.435",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2013",
+"116.789",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2014",
+"115.995",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2015",
+"116.883",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2016",
+"120.402",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2017",
+"121.448",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2018",
+"123.790",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2019",
+"124.950",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2020",
+"131.673",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2021",
+"134.670",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Atomizör",
+"2022",
+"136.911",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2007",
+"10.998",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2008",
+"11.839",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2009",
+"12.613",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2010",
+"13.303",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2011",
+"14.524",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2012",
+"15.887",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2013",
+"18.024",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2014",
+"19.459",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2015",
+"20.446",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2016",
+"21.520",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2017",
+"23.015",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2018",
+"24.682",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2019",
+"26.219",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2020",
+"28.388",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2021",
+"30.812",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Balya Makinesi",
+"2022",
+"34.099",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2007",
+"5.039",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2008",
+"6.107",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2009",
+"6.139",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2010",
+"6.451",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2011",
+"6.987",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2012",
+"7.409",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2013",
+"8.468",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2014",
+"8.882",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2015",
+"9.210",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2016",
+"9.305",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2017",
+"9.478",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2018",
+"9.492",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2019",
+"9.295",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2020",
+"7.449",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2021",
+"7.652",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Biçer Bağlar Makinesi",
+"2022",
+"8.241",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2007",
+"1.644",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2008",
+"1.582",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2009",
+"1.520",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2010",
+"1.390",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2011",
+"1.384",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2012",
+"852",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2013",
+"853",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2014",
+"978",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2015",
+"968",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2016",
+"1.005",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2017",
+"981",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2018",
+"971",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2019",
+"966",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2020",
+"1.038",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2021",
+"1.103",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Civciv Ana Makinesi",
+"2022",
+"1.542",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2007",
+"1.938",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2008",
+"1.967",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2009",
+"2.223",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2010",
+"2.282",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2011",
+"2.508",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2012",
+"2.519",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2013",
+"2.915",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2014",
+"3.628",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2015",
+"4.090",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2016",
+"4.382",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2017",
+"4.795",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2018",
+"5.246",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2019",
+"5.557",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2020",
+"6.360",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2021",
+"7.028",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Çiftlik Gübresi Dağıtma Makinesi",
+"2022",
+"8.112",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2007",
+"115.875",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2008",
+"122.622",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2009",
+"122.831",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2010",
+"131.009",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2011",
+"134.734",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2012",
+"142.540",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2013",
+"148.675",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2014",
+"163.275",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2015",
+"168.502",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2016",
+"172.923",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2017",
+"179.659",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2018",
+"185.708",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2019",
+"191.173",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2020",
+"201.892",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2021",
+"217.931",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Derin Kuyu Pompa",
+"2022",
+"230.225",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2007",
+"41.725",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2008",
+"41.964",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2009",
+"42.280",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2010",
+"43.642",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2011",
+"43.251",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2012",
+"44.220",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2013",
+"44.387",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2014",
+"45.405",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2015",
+"45.002",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2016",
+"45.365",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2017",
+"46.540",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2018",
+"47.036",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2019",
+"47.241",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2020",
+"46.991",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2021",
+"47.212",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Anız Pulluğu (Vanvey)",
+"2022",
+"47.961",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2007",
+"198.548",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2008",
+"204.665",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2009",
+"205.804",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2010",
+"213.909",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2011",
+"221.884",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2012",
+"229.761",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2013",
+"232.278",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2014",
+"235.594",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2015",
+"240.303",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2016",
+"243.310",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2017",
+"247.121",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2018",
+"251.439",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2019",
+"254.041",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2020",
+"257.135",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2021",
+"264.151",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Tırmık (Diskarolar)",
+"2022",
+"267.516",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2007",
+"66.491",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2008",
+"66.933",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2009",
+"67.838",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2010",
+"67.954",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2011",
+"67.452",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2012",
+"68.332",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2013",
+"68.773",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2014",
+"70.701",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2015",
+"71.829",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2016",
+"72.448",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2017",
+"73.139",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2018",
+"74.054",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2019",
+"76.430",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2020",
+"79.263",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2021",
+"80.075",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Diskli Traktör Pulluğu",
+"2022",
+"82.334",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2007",
+"355.991",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2008",
+"353.128",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2009",
+"348.587",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2010",
+"351.866",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2011",
+"350.406",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2012",
+"350.968",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2013",
+"343.906",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2014",
+"341.050",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2015",
+"343.954",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2016",
+"345.533",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2017",
+"350.126",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2018",
+"353.932",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2019",
+"358.482",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2020",
+"364.346",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2021",
+"373.034",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Dişli Tırmık",
+"2022",
+"372.178",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2007",
+"28.855",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2008",
+"27.582",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2009",
+"22.015",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2010",
+"18.875",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2011",
+"17.305",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2012",
+"15.612",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2013",
+"14.874",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2014",
+"13.543",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2015",
+"12.407",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2016",
+"12.168",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2017",
+"11.749",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2018",
+"10.337",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2019",
+"10.269",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2020",
+"8.304",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2021",
+"5.033",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Döven",
+"2022",
+"4.648",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2007",
+"167.050",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2008",
+"172.022",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2009",
+"170.459",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2010",
+"174.294",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2011",
+"180.399",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2012",
+"186.503",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2013",
+"192.378",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2014",
+"203.614",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2015",
+"210.045",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2016",
+"214.407",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2017",
+"221.016",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2018",
+"228.524",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2019",
+"231.928",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2020",
+"239.505",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2021",
+"245.890",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Elektropomp",
+"2022",
+"248.405",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2007",
+"5.315",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2008",
+"5.409",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2009",
+"5.276",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2010",
+"5.309",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2011",
+"5.362",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2012",
+"5.474",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2013",
+"5.621",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2014",
+"5.616",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2015",
+"5.687",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2016",
+"5.861",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2017",
+"5.878",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2018",
+"5.752",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2019",
+"5.978",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2020",
+"5.090",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2021",
+"4.887",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Fındık Harman Makinesi",
+"2022",
+"5.234",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2007",
+"181.974",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2008",
+"170.797",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2009",
+"155.196",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2010",
+"137.526",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2011",
+"129.153",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2012",
+"121.320",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2013",
+"110.903",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2014",
+"89.155",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2015",
+"82.732",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2016",
+"78.344",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2017",
+"70.471",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2018",
+"64.827",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2019",
+"57.714",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2020",
+"54.350",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2021",
+"44.001",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvan Pulluğu",
+"2022",
+"40.814",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2007",
+"2.048",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2008",
+"1.830",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2009",
+"1.701",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2010",
+"1.564",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2011",
+"1.561",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2012",
+"1.535",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2013",
+"1.521",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2014",
+"1.546",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2015",
+"1.588",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2016",
+"1.601",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2017",
+"1.639",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2018",
+"1.451",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2019",
+"1.589",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2020",
+"1.650",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2021",
+"1.975",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Çayır Biçme Makinesi",
+"2022",
+"1.118",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2007",
+"806",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2008",
+"750",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2009",
+"582",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2010",
+"506",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2011",
+"460",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2012",
+"346",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2013",
+"289",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2014",
+"194",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2015",
+"159",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2016",
+"159",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2017",
+"133",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2018",
+"69",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2019",
+"13",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2020",
+"8",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2021",
+"0",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Hayvanla Çekilen Hububat Ekim Mak.",
+"2022",
+"0",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2007",
+"84.304",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2008",
+"77.175",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2009",
+"68.463",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2010",
+"58.695",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2011",
+"51.889",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2012",
+"49.453",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2013",
+"45.965",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2014",
+"40.695",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2015",
+"37.455",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2016",
+"34.643",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2017",
+"31.330",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2018",
+"27.313",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2019",
+"24.591",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2020",
+"22.694",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2021",
+"20.577",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Karasaban",
+"2022",
+"18.610",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2007",
+"339.461",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2008",
+"346.471",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2009",
+"354.973",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2010",
+"366.781",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2011",
+"371.771",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2012",
+"385.149",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2013",
+"389.918",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2014",
+"392.908",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2015",
+"399.451",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2016",
+"408.737",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2017",
+"419.388",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2018",
+"428.545",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2019",
+"434.755",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2020",
+"442.277",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2021",
+"458.050",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kimyevi Gübre Dağıtma Makinesi",
+"2022",
+"470.318",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2007",
+"24.891",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2008",
+"24.984",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2009",
+"24.600",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2010",
+"25.971",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2011",
+"26.029",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2012",
+"24.840",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2013",
+"24.495",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2014",
+"23.555",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2015",
+"23.881",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2016",
+"24.352",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2017",
+"24.786",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2018",
+"26.096",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2019",
+"26.396",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2020",
+"27.429",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2021",
+"30.491",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombikürüm (Karma Tırmık)",
+"2022",
+"33.419",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2007",
+"169.695",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2008",
+"173.654",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2009",
+"179.048",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2010",
+"187.459",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2011",
+"196.147",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2012",
+"199.640",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2013",
+"202.915",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2014",
+"205.286",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2015",
+"208.403",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2016",
+"211.348",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2017",
+"217.642",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2018",
+"221.782",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2019",
+"225.817",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2020",
+"229.810",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2021",
+"245.337",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Hububat Ekim Makinesi",
+"2022",
+"251.284",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2007",
+"3.593",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2008",
+"3.716",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2009",
+"3.932",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2010",
+"4.271",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2011",
+"4.590",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2012",
+"4.921",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2013",
+"5.288",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2014",
+"5.448",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2015",
+"5.593",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2016",
+"5.807",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2017",
+"6.256",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2018",
+"6.733",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2019",
+"7.400",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2020",
+"9.688",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2021",
+"10.018",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Pancar Hasat Makinesi",
+"2022",
+"10.053",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2007",
+"608",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2008",
+"612",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2009",
+"630",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2010",
+"766",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2011",
+"811",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2012",
+"839",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2013",
+"902",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2014",
+"993",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2015",
+"924",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2016",
+"980",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2017",
+"574",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2018",
+"804",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2019",
+"834",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2020",
+"1.169",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2021",
+"1.163",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kombine Patates Hasat Makinesi",
+"2022",
+"1.168",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2007",
+"234.050",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2008",
+"230.138",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2009",
+"222.470",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2010",
+"214.482",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2011",
+"210.047",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2012",
+"200.922",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2013",
+"197.520",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2014",
+"182.920",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2015",
+"178.535",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2016",
+"177.268",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2017",
+"174.176",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2018",
+"173.871",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2019",
+"171.674",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2020",
+"156.163",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2021",
+"155.350",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Krema Makinesi",
+"2022",
+"150.540",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2007",
+"28.304",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2008",
+"29.411",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2009",
+"33.791",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2010",
+"36.797",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2011",
+"37.752",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2012",
+"39.834",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2013",
+"39.909",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2014",
+"42.483",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2015",
+"44.151",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2016",
+"44.579",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2017",
+"45.450",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2018",
+"44.592",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2019",
+"45.766",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2020",
+"51.872",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2021",
+"56.578",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Anız Pulluğu",
+"2022",
+"56.763",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2007",
+"986.291",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2008",
+"996.013",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2009",
+"1.002.734",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2010",
+"1.014.188",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2011",
+"1.025.892",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2012",
+"1.041.903",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2013",
+"1.045.122",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2014",
+"1.046.048",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2015",
+"1.050.237",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2016",
+"1.057.870",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2017",
+"1.071.553",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2018",
+"1.079.396",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2019",
+"1.087.743",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2020",
+"1.100.544",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2021",
+"1.143.332",
+"görsel_doğrulandı",
+79
+],
+[
+"Kulaklı Traktör Pulluğu",
+"2022",
+"1.166.353",
+"görsel_doğrulandı",
+79
+],
+[
+"Kuluçka Makinesi",
+"2007",
+"1.114",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2008",
+"1.025",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2009",
+"1.075",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2010",
+"1.000",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2011",
+"1.147",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2012",
+"1.140",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2013",
+"1.146",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2014",
+"1.206",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2015",
+"1.247",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2016",
+"1.285",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2017",
+"1.410",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2018",
+"1.507",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2019",
+"1.553",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2020",
+"1.721",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2021",
+"1.959",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuluçka Makinesi",
+"2022",
+"2.461",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2007",
+"255.582",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2008",
+"259.475",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2009",
+"264.421",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2010",
+"278.761",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2011",
+"291.505",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2012",
+"305.295",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2013",
+"312.651",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2014",
+"322.174",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2015",
+"329.768",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2016",
+"338.625",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2017",
+"350.272",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2018",
+"358.407",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2019",
+"365.171",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2020",
+"372.512",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2021",
+"382.820",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kuyruk Milinden Hareketli Pulverizatör",
+"2022",
+"398.381",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2007",
+"451.214",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2008",
+"457.711",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2009",
+"466.727",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2010",
+"479.972",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2011",
+"488.802",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2012",
+"500.126",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2013",
+"503.786",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2014",
+"508.218",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2015",
+"515.172",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2016",
+"520.970",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2017",
+"532.508",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2018",
+"540.795",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2019",
+"552.753",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2020",
+"562.150",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2021",
+"588.754",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Kültüvatör",
+"2022",
+"605.385",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2007",
+"75.682",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2008",
+"77.445",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2009",
+"77.294",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2010",
+"81.094",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2011",
+"82.100",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Merdane",
+"2012",
+"83.033",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Merdane",
+"2013",
+"83.487",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Merdane",
+"2014",
+"84.819",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Merdane",
+"2015",
+"86.138",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Merdane",
+"2016",
+"87.374",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Merdane",
+"2017",
+"91.011",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2018",
+"93.266",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2019",
+"95.630",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Merdane",
+"2020",
+"98.201",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2021",
+"102.411",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Merdane",
+"2022",
+"107.832",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2007",
+"5.447",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2008",
+"5.433",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2009",
+"5.343",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2010",
+"5.350",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2011",
+"4.388",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2012",
+"4.336",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2013",
+"4.352",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2014",
+"4.268",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2015",
+"4.195",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2016",
+"4.170",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2017",
+"4.175",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2018",
+"4.164",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2019",
+"4.114",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2020",
+"4.200",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2021",
+"4.205",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Daneleme Makinesi",
+"2022",
+"4.135",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2007",
+"677",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2008",
+"726",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2009",
+"749",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2010",
+"863",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2011",
+"915",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2012",
+"987",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2013",
+"1.019",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2014",
+"1.030",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2015",
+"1.043",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2016",
+"1.142",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2017",
+"1.211",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2018",
+"1.292",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2019",
+"1.383",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2020",
+"1.588",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2021",
+"1.763",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Hasat Makinesi",
+"2022",
+"2.011",
+"görsel_doğrulandı",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2007",
+"11.998",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2008",
+"14.000",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2009",
+"15.287",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2010",
+"16.627",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2011",
+"18.507",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2012",
+"19.988",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2013",
+"21.887",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2014",
+"24.486",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2015",
+"25.370",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2016",
+"26.347",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2017",
+"27.998",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2018",
+"29.247",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2019",
+"30.452",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2020",
+"31.338",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2021",
+"32.627",
+"pdftotext_belirteci_uyumlu",
+79
+],
+[
+"Mısır Silaj Makinesi",
+"2022",
+"34.017",
+"iki_okuma_uyumlu",
+79
+],
+[
+"Motopomp (Termik)",
+"2007",
+"198.735",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2008",
+"197.514",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2009",
+"193.698",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2010",
+"193.032",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2011",
+"193.898",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2012",
+"194.776",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2013",
+"194.154",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2014",
+"191.855",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2015",
+"192.827",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2016",
+"192.871",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2017",
+"192.841",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2018",
+"192.238",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2019",
+"192.579",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2020",
+"196.120",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2021",
+"198.340",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motopomp (Termik)",
+"2022",
+"200.629",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2007",
+"71.015",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2008",
+"72.171",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2009",
+"72.494",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2010",
+"73.745",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2011",
+"75.905",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2012",
+"78.151",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2013",
+"80.457",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2014",
+"84.093",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2015",
+"85.974",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2016",
+"87.486",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2017",
+"90.832",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2018",
+"95.143",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2019",
+"96.703",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2020",
+"99.642",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2021",
+"102.447",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Motorlu Pulverizatör",
+"2022",
+"105.703",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2007",
+"65.977",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2008",
+"69.430",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2009",
+"71.415",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2010",
+"69.411",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2011",
+"66.768",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2012",
+"63.092",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2013",
+"61.954",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2014",
+"60.645",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2015",
+"58.271",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2016",
+"57.234",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2017",
+"53.972",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2018",
+"52.172",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2019",
+"49.632",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2020",
+"37.661",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2021",
+"34.535",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Orak Makinesi",
+"2022",
+"33.118",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2007",
+"2.853",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2008",
+"3.087",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2009",
+"3.156",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2010",
+"3.471",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2011",
+"3.778",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2012",
+"3.917",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2013",
+"4.248",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2014",
+"4.674",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2015",
+"4.908",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2016",
+"5.227",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2017",
+"5.541",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2018",
+"5.783",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2019",
+"6.025",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2020",
+"6.853",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2021",
+"7.399",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Silaj Makinesi",
+"2022",
+"7.888",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2007",
+"70.335",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2008",
+"101.958",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2009",
+"98.383",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2010",
+"99.729",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2011",
+"101.452",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2012",
+"103.940",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2013",
+"106.668",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2014",
+"110.030",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2015",
+"113.405",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2016",
+"115.169",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2017",
+"115.809",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2018",
+"119.760",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2019",
+"122.494",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2020",
+"123.834",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2021",
+"131.322",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Ot Tırmığı",
+"2022",
+"130.908",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2007",
+"500",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2008",
+"520",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2009",
+"508",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2010",
+"595",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2011",
+"730",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2012",
+"910",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2013",
+"950",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2014",
+"1.050",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2015",
+"1.080",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2016",
+"1.155",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2017",
+"1.245",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2018",
+"1.285",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2019",
+"1.297",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2020",
+"1.329",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2021",
+"1.483",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pamuk Toplama Makinesi",
+"2022",
+"1.532",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2007",
+"10.845",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2008",
+"12.927",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2009",
+"13.332",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2010",
+"13.750",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2011",
+"14.306",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2012",
+"14.752",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2013",
+"15.125",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2014",
+"15.059",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2015",
+"15.172",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2016",
+"15.319",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2017",
+"15.134",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2018",
+"15.474",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2019",
+"15.931",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2020",
+"16.299",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2021",
+"16.288",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Pancar Sökme Makinesi",
+"2022",
+"16.500",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2007",
+"13.183",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2008",
+"13.632",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2009",
+"13.698",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2010",
+"14.006",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2011",
+"14.413",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2012",
+"14.970",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2013",
+"15.152",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2014",
+"15.421",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2015",
+"15.769",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2016",
+"16.087",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2017",
+"16.717",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2018",
+"16.993",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2019",
+"17.139",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2020",
+"18.194",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2021",
+"18.413",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Dikim Makinesi",
+"2022",
+"19.343",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2007",
+"16.802",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2008",
+"16.932",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2009",
+"16.938",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2010",
+"18.679",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2011",
+"19.274",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2012",
+"20.176",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2013",
+"19.756",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2014",
+"20.229",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2015",
+"20.462",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2016",
+"20.353",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2017",
+"21.250",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2018",
+"21.477",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2019",
+"21.706",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2020",
+"22.599",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2021",
+"23.078",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Patates Sökme Makinesi",
+"2022",
+"24.111",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2007",
+"1.026.389",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2008",
+"1.036.613",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2009",
+"1.041.239",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2010",
+"1.061.656",
+"görsel_doğrulandı",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2011",
+"1.074.764",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2012",
+"1.098.995",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2013",
+"1.109.917",
+"görsel_doğrulandı",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2014",
+"1.121.371",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2015",
+"1.126.166",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2016",
+"1.137.709",
+"görsel_doğrulandı",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2017",
+"1.165.873",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2018",
+"1.184.193",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2019",
+"1.200.815",
+"görsel_doğrulandı",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2020",
+"1.218.758",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2021",
+"1.255.756",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Römork (Tarım Arabası)",
+"2022",
+"1.298.032",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2007",
+"98.762",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2008",
+"104.141",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2009",
+"104.898",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2010",
+"109.155",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2011",
+"110.450",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2012",
+"108.665",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2013",
+"108.872",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2014",
+"111.593",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2015",
+"111.682",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2016",
+"113.075",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2017",
+"114.159",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2018",
+"115.046",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2019",
+"116.182",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2020",
+"118.723",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2021",
+"123.807",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Santrifüj Pompa",
+"2022",
+"124.602",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2007",
+"14.933",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2008",
+"15.075",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2009",
+"15.243",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2010",
+"16.685",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2011",
+"17.288",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2012",
+"17.968",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2013",
+"17.889",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2014",
+"17.864",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2015",
+"18.239",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2016",
+"18.533",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2017",
+"19.014",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2018",
+"19.241",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2019",
+"19.545",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2020",
+"20.041",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2021",
+"20.752",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Parçalama Makinesi",
+"2022",
+"21.951",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2007",
+"14.993",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2008",
+"15.084",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2009",
+"13.955",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2010",
+"14.188",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2011",
+"14.020",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2012",
+"14.303",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2013",
+"14.325",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2014",
+"13.811",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2015",
+"12.731",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2016",
+"12.802",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2017",
+"13.832",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2018",
+"13.997",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2019",
+"14.011",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2020",
+"14.247",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2021",
+"13.916",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sedyeli, Motorlu Pulverizatör Tozlayıcı Kombine Atomizör",
+"2022",
+"15.614",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2007",
+"4.387",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2008",
+"4.390",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2009",
+"4.378",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2010",
+"4.347",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2011",
+"4.388",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2012",
+"4.481",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2013",
+"4.455",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2014",
+"4.394",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2015",
+"4.321",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2016",
+"4.443",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2017",
+"4.400",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2018",
+"4.516",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2019",
+"4.519",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2020",
+"4.457",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2021",
+"4.509",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Selektör (Sabit Veya Seyyar)",
+"2022",
+"4.622",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2007",
+"587.821",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2008",
+"590.590",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2009",
+"588.556",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2010",
+"591.373",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2011",
+"597.460",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2012",
+"606.366",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2013",
+"612.626",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2014",
+"623.190",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2015",
+"628.059",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2016",
+"633.598",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2017",
+"641.819",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2018",
+"647.442",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2019",
+"656.669",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2020",
+"668.867",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2021",
+"686.194",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sırt Pulverizatörü",
+"2022",
+"695.791",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2007",
+"187.727",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2008",
+"191.309",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2009",
+"194.573",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2010",
+"198.031",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2011",
+"200.350",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2012",
+"206.078",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2013",
+"208.544",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2014",
+"208.538",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2015",
+"209.372",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2016",
+"210.697",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2017",
+"213.393",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2018",
+"216.276",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2019",
+"218.845",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2020",
+"224.298",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2021",
+"228.447",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Su Tankeri (Tarımda Kullanılan)",
+"2022",
+"234.991",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2007",
+"164.051",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2008",
+"177.630",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2009",
+"187.123",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2010",
+"208.457",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2011",
+"225.937",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2012",
+"254.348",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2013",
+"268.164",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2014",
+"282.433",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2015",
+"292.405",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2016",
+"301.795",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2017",
+"319.885",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2018",
+"332.595",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2019",
+"342.386",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2020",
+"354.428",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2021",
+"371.822",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Makinesi (Seyyar)",
+"2022",
+"384.675",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2007",
+"5.749",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2008",
+"6.216",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2009",
+"6.714",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2010",
+"7.280",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2011",
+"7.959",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2012",
+"7.336",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2013",
+"8.182",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2014",
+"9.279",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2015",
+"9.744",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2016",
+"10.057",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2017",
+"12.226",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2018",
+"12.856",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2019",
+"13.178",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2020",
+"13.942",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2021",
+"15.604",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Süt Sağım Tesisi",
+"2022",
+"15.858",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2007",
+"61",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2008",
+"49",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2009",
+"33",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2010",
+"20",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2011",
+"22",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2012",
+"10",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2013",
+"8",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2014",
+"8",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2015",
+"8",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2016",
+"5",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2017",
+"5",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2018",
+"5",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2019",
+"5",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2020",
+"5",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2021",
+"0",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tarımsal Mücadele Uçağı",
+"2022",
+"0",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2007",
+"13.634",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2008",
+"13.368",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2009",
+"12.167",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2010",
+"12.015",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2011",
+"11.523",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2012",
+"11.201",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2013",
+"10.710",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2014",
+"8.405",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2015",
+"8.111",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2016",
+"7.739",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2017",
+"7.440",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2018",
+"6.924",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2019",
+"6.744",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2020",
+"6.757",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2021",
+"5.537",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tınaz Makinesi",
+"2022",
+"5.322",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2007",
+"37.604",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2008",
+"38.937",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2009",
+"40.739",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2010",
+"41.685",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2011",
+"42.649",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2012",
+"43.972",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2013",
+"46.716",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2014",
+"50.100",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2015",
+"51.860",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2016",
+"53.301",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2017",
+"54.960",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2018",
+"56.306",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2019",
+"57.523",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2020",
+"59.957",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2021",
+"62.620",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Toprak Frezesi (Rotovatör)",
+"2022",
+"68.879",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2007",
+"24.522",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2008",
+"23.694",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2009",
+"22.996",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2010",
+"22.800",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2011",
+"21.543",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2012",
+"19.509",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2013",
+"19.307",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2014",
+"17.827",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2015",
+"17.855",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2016",
+"17.749",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2017",
+"16.762",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2018",
+"16.268",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2019",
+"16.019",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2020",
+"15.930",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2021",
+"14.224",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Tozlayıcı",
+"2022",
+"13.706",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2007",
+"50.669",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2008",
+"54.072",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2009",
+"55.762",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2010",
+"61.248",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2011",
+"66.193",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2012",
+"68.579",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2013",
+"73.314",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2014",
+"79.115",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2015",
+"81.480",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2016",
+"82.899",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2017",
+"87.233",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2018",
+"90.020",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2019",
+"93.143",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2020",
+"97.617",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2021",
+"101.841",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Çayır Biçme Makinesi",
+"2022",
+"105.702",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2007",
+"101.633",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2008",
+"106.533",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2009",
+"111.049",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2010",
+"117.276",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2011",
+"119.889",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2012",
+"128.675",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2013",
+"131.471",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2014",
+"134.786",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2015",
+"136.846",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2016",
+"140.329",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2017",
+"142.258",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2018",
+"144.927",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2019",
+"148.953",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2020",
+"155.326",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2021",
+"163.119",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Traktörle Çekilen Hububat Ekim Mak.",
+"2022",
+"169.516",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2007",
+"206.014",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2008",
+"216.130",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2009",
+"219.868",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2010",
+"229.691",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2011",
+"235.104",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2012",
+"236.078",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2013",
+"240.253",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2014",
+"247.520",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2015",
+"248.039",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2016",
+"252.215",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2017",
+"259.838",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2018",
+"267.022",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2019",
+"273.808",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2020",
+"282.130",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2021",
+"297.448",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yağmurlama Tesisi",
+"2022",
+"309.058",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2007",
+"21.435",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2008",
+"21.419",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2009",
+"21.497",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2010",
+"22.140",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2011",
+"23.397",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2012",
+"24.478",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2013",
+"25.891",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2014",
+"26.924",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2015",
+"27.747",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2016",
+"28.979",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2017",
+"31.962",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2018",
+"35.957",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2019",
+"37.851",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2020",
+"39.447",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2021",
+"42.954",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yem Hazırlama Makinesi",
+"2022",
+"46.009",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2007",
+"210",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2008",
+"214",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2009",
+"220",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2010",
+"249",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2011",
+"231",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2012",
+"238",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2013",
+"245",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2014",
+"265",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2015",
+"282",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2016",
+"300",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2017",
+"323",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2018",
+"365",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2019",
+"402",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2020",
+"399",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2021",
+"442",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Harman Makinesi",
+"2022",
+"460",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2007",
+"206",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2008",
+"217",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2009",
+"237",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2010",
+"282",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2011",
+"295",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2012",
+"330",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2013",
+"295",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2014",
+"320",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2015",
+"318",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2016",
+"373",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2017",
+"400",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2018",
+"462",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2019",
+"529",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2020",
+"512",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2021",
+"556",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Yerfıstığı Hasat Makinesi",
+"2022",
+"592",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2007",
+"146.408",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2008",
+"146.615",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2009",
+"141.939",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2010",
+"138.413",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2011",
+"137.838",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2012",
+"135.428",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2013",
+"133.608",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2014",
+"132.603",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2015",
+"135.684",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2016",
+"136.942",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2017",
+"139.385",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2018",
+"139.774",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2019",
+"141.105",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2020",
+"146.664",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2021",
+"148.352",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Hayvanla ve Traktörle Çekilen Çapa Mak.",
+"2022",
+"150.861",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2007",
+"194.847",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2008",
+"192.440",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2009",
+"190.856",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2010",
+"187.978",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2011",
+"188.153",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2012",
+"185.327",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2013",
+"181.320",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2014",
+"173.555",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2015",
+"170.836",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2016",
+"167.581",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2017",
+"160.121",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2018",
+"155.600",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2019",
+"149.687",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2020",
+"145.023",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2021",
+"139.257",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Sap Döver ve Harman Makinesi (Batöz)",
+"2022",
+"135.329",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2007",
+"62.979",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2008",
+"62.892",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2009",
+"61.634",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2010",
+"61.487",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2011",
+"62.015",
+"pdftotext_belirteci_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2012",
+"61.702",
+"pdftotext_belirteci_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2013",
+"61.922",
+"pdftotext_belirteci_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2014",
+"61.337",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2015",
+"61.353",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2016",
+"61.018",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2017",
+"61.660",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2018",
+"61.509",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2019",
+"62.026",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2020",
+"62.868",
+"pdftotext_belirteci_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2021",
+"62.752",
+"iki_okuma_uyumlu",
+80
+],
+[
+"Üniversal Mibzer (Pancar Mibzeri Dahil)",
+"2022",
+"58.422",
+"iki_okuma_uyumlu",
+80
+]
+]
+}
+}
