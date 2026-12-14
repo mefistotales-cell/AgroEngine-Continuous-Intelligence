@@ -115,6 +115,23 @@ jobs:
               'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/ai.env.new && \
                chgrp agroengine /etc/agroengine/ai.env.new && chmod 640 /etc/agroengine/ai.env.new && \
                mv /etc/agroengine/ai.env.new /etc/agroengine/ai.env && echo ai-ortam-kuruldu'
+      - name: TÜİK API anahtarını sunucuya kur (deploy)
+        # GitHub secret'ındaki TÜİK anahtarı /etc/agroengine/tuik-api-key dosyasına (640 root:agroengine) yazılır;
+        # döngü tuik_sdmx adımını bu dosya okunabiliyorsa çalıştırır. Anahtar ssh'nin standart girdisinden gider,
+        # komut satırına ve loga yazılmaz. Secret boşsa sunucudaki dosyaya dokunulmaz.
+        if: inputs.step == 'deploy'
+        env:
+          TUIK_API_KEY: ${{ secrets.TUIK_API_KEY || secrets.TUIK_SDMX_API_KEY }}
+        run: |
+          if [ -z "${TUIK_API_KEY//[[:space:]]/}" ]; then
+            echo "TÜİK anahtarı secret'ta yok; sunucudaki dosyaya dokunulmadı"
+            exit 0
+          fi
+          printf '%s' "$TUIK_API_KEY" | ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/tuik-api-key.new && \
+               chgrp agroengine /etc/agroengine/tuik-api-key.new && chmod 640 /etc/agroengine/tuik-api-key.new && \
+               mv /etc/agroengine/tuik-api-key.new /etc/agroengine/tuik-api-key && echo tuik-anahtari-kuruldu'
       - name: İş başlatma anahtarını sunucuya kur (yalnızca dispatch-token)
         if: inputs.step == 'dispatch-token'
         env:
