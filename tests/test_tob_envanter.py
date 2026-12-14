@@ -1,5 +1,6 @@
 import json
 import urllib.error
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 from app import tob_envanter as te
@@ -127,7 +128,8 @@ def test_neden_ve_icerik_sinifi():
     assert te.neden(urllib.error.URLError("[SSL: CERTIFICATE_VERIFY_FAILED]")) == "ssl"
     assert te.neden(TimeoutError("timed out")) == "zaman_asimi"
     assert te.icerik_sinifi("<script></script>" * 3, 0) == "javascript_icerik"
-    assert te.icerik_sinifi("/_layouts/15/start.aspx", 50) == "sharepoint"
+    assert te.icerik_sinifi("/_layouts/15/start.aspx", 2) == "sharepoint"
+    assert te.icerik_sinifi("/_layouts/15/start.aspx", 50) is None
     assert te.icerik_sinifi(SAYFA, 7) is None
     assert te.belge_mi("https://x.gov.tr/a/b.PDF", {"pdf"}) == "pdf"
     assert te.belge_mi("https://x.gov.tr/tepge/Belgeler/PDF%20Yay%C4%B1nlar/2024", {"pdf"}) == "belge"
@@ -234,3 +236,87 @@ def test_sira_enstitu_alt_alan_ve_ana_site_once_zamani_gelmeyen_beklenir(tmp_pat
            {"id": "tagem-sumae", "tur": "enstitu"}, {"id": "tagem-ktae", "tur": "enstitu"}]
     db.execute("INSERT INTO profil (id, sonraki_deneme) VALUES ('tagem-ktae', '2026-12-20T00:00:00+00:00')")
     assert [k["id"] for k in te.sira(db, env, simdi, 4)] == ["tagem-sumae", "tob-bulten", "tob", "gm-1"]
+
+
+SP_SAYFA = """<html><head><link href="/_layouts/15/1055/styles/corev15.css" rel="stylesheet"></head><body>
+<a href="/Menu/117/Yayinlar">YAYINLAR</a>
+<a href="/Link/17/Yayinlarimiz">Yayınlarımız</a>
+<a href="/Menu/95/Misafirhane-Ucret-Tarifesi">MİSAFİRHANE</a>
+<a href="/Duyuru/1/ihale-ilani-yayin">İhale ilanı yayın</a>
+<a href="/Menu/106/Koordinasyon-Ve-Tarimsal-Veriler">Tarımsal Veriler</a>
+<a href="/BelgelerArsiv/Yayinlarimiz/turuncgil.pdf">Turunçgil yetiştiriciliği</a>
+</body></html>"""
+YAYIN_SAYFA = """<html><body><a href="/BelgelerArsiv/Yayinlarimiz/nar.pdf">Nar</a>
+<a href="https://cdniys.tarimorman.gov.tr/api/File/GetFile/1/x.pdf">Brifing</a></body></html>"""
+
+
+def test_sharepoint_baglantili_sayfa_okunur_derin_katman_ve_haric_sozcuk():
+    c = te.yapilandirma()
+    pro = te.protokol(c)
+    istekler = []
+
+    def fetch(url, hosts, accept=None, truncate=False):
+        istekler.append(url)
+        return (YAYIN_SAYFA if "Yayin" in url or "Veriler" in url else SP_SAYFA).encode(), url
+
+    k = {"id": "il-01", "ad": "Adana", "tur": "il_mudurlugu", "il": "Adana", "adresler": ["https://adana.tarimorman.gov.tr/"],
+         "kesif_adresleri": []}
+    r = te.olc(k, fetch, lambda u: Kural(yasak=("/Link/",)), "a", "ua", {"pdf"}, SIMDI, None, pro)
+    assert r["basarili"] and r["neden"] is None
+    assert any(s.get("platform") == "sharepoint" for s in r["sayfalar"])
+    # ikinci katman: yayın ve tarımsal veri sayfaları okunur; ihale ve misafirhane okunmaz
+    assert "https://adana.tarimorman.gov.tr/Menu/117/Yayinlar" in istekler
+    assert "https://adana.tarimorman.gov.tr/Menu/106/Koordinasyon-Ve-Tarimsal-Veriler" in istekler
+    assert not any("ihale" in u.lower() or "Misafirhane" in u for u in istekler)
+    # robots yasaklı derin sayfaya istek gitmez, tarayıcı listesine yazılır
+    assert not any("/Link/" in u for u in istekler)
+    assert [x["neden"] for x in r["tarayici"]] == ["robots_yasagi"]
+    urls = {b["url"] for b in r["belgeler"]}
+    assert "https://adana.tarimorman.gov.tr/BelgelerArsiv/Yayinlarimiz/nar.pdf" in urls
+    assert "https://cdniys.tarimorman.gov.tr/api/File/GetFile/1/x.pdf" in urls
+    assert r["derin_sayfa"] == 2 and len([u for u in istekler if not u.endswith("sitemap.xml")]) == 3
+
+
+def test_bos_sharepoint_kabugu_basarisiz_ve_esik():
+    assert te.icerik_sinifi('<link href="/_layouts/15/a.css">', 2) == "sharepoint"
+    assert te.icerik_sinifi('<link href="/_layouts/15/a.css">', 50) is None
+    assert te.icerik_sinifi('<link href="/_layouts/15/a.css">', 50, sp_esik=60) == "sharepoint"
+
+
+def test_eski_tarim_alan_adi_yeni_adrese_cevrilir():
+    assert te.adres_duzelt("http://mersin.tarim.gov.tr:80/sitemap0.xml", {}) == "https://mersin.tarimorman.gov.tr/sitemap0.xml"
+    assert te.adres_duzelt("https://ornek.gov.tr/a", {}) == "https://ornek.gov.tr/a"
+
+
+def test_nazik_aralik_alan_adi_basina():
+    zaman, uykular = [0.0], []
+
+    def uyku(s):
+        uykular.append(round(s, 3))
+        zaman[0] += s
+
+    n = te.Nazik(1.0, saat=lambda: zaman[0], uyku=uyku)
+    n.bekle("https://a.gov.tr/1")
+    n.bekle("https://b.gov.tr/1")
+    zaman[0] += 0.3
+    n.bekle("https://a.gov.tr/2")
+    assert uykular == [0.7]
+
+
+def test_protokol_dogrudan_belgeler_ve_tarayici_listesi(tmp_path):
+    c = te.yapilandirma()
+    pro = te.protokol(c)
+    assert pro["istek_araligi_sn"] >= 1.0
+    assert all(urllib.parse.urlsplit(b["url"]).hostname == "cdniys.tarimorman.gov.tr" for b in pro["dogrudan_belgeler"])
+    db = te.baglan(tmp_path / "d.sqlite3")
+    assert te.dogrudan_belge_ekle(db, pro["dogrudan_belgeler"], SIMDI) == len(pro["dogrudan_belgeler"])
+    assert te.dogrudan_belge_ekle(db, pro["dogrudan_belgeler"], SIMDI) == 0
+    r = {"id": "dsi", "ad": "DSİ", "tarayici": [{"url": "https://www.dsi.gov.tr/", "neden": "robots_yasagi", "ayrinti": None}]}
+    yol = tmp_path / "t.json"
+    ozet = te.tarayici_listesi_yaz(db, [r], pro, yol, SIMDI)
+    veri = json.loads(yol.read_text())
+    assert veri["publish_enabled"] is False
+    assert ozet["kayit"] == len(pro["tarayici_belgeleri"]) + 1
+    assert {"url", "kurum", "ne", "neden_onemli", "engel"} <= set(veri["kayitlar"][0])
+    # ikinci yazım öncekini korur, tekrar eklemez
+    assert te.tarayici_listesi_yaz(db, [], pro, yol, SIMDI)["kayit"] == ozet["kayit"]

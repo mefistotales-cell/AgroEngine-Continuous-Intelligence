@@ -13,7 +13,8 @@
   "belge_isleme",
   "konu_sozlugu",
   "yerel_bilgi_sozlugu",
-  "alan_adi_karsiliklari"
+  "alan_adi_karsiliklari",
+  "okuma_protokolu"
  ],
  "properties": {
   "aciklama": {
@@ -357,6 +358,126 @@
    "additionalProperties": {
     "type": "string",
     "pattern": "^[a-z0-9.-]+\\.gov\\.tr$"
+   }
+  },
+  "okuma_protokolu": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "aciklama",
+    "istek_araligi_sn",
+    "sharepoint_en_az_baglanti",
+    "derin_sayfa_siniri",
+    "derin_anahtar_sozcukler",
+    "derin_haric_sozcukler",
+    "dogrudan_belgeler",
+    "tarayici_belgeleri"
+   ],
+   "properties": {
+    "aciklama": {
+     "type": "string",
+     "minLength": 40
+    },
+    "istek_araligi_sn": {
+     "type": "number",
+     "minimum": 1
+    },
+    "sharepoint_en_az_baglanti": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "derin_sayfa_siniri": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 20
+    },
+    "derin_anahtar_sozcukler": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 3
+     }
+    },
+    "derin_haric_sozcukler": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 3
+     }
+    },
+    "dogrudan_belgeler": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kurum",
+       "url",
+       "ne",
+       "kanit"
+      ],
+      "properties": {
+       "kurum": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^https://[a-z0-9.-]+\\.gov\\.tr/"
+       },
+       "ne": {
+        "type": "string",
+        "minLength": 5
+       },
+       "kanit": {
+        "type": "string",
+        "minLength": 10
+       }
+      }
+     }
+    },
+    "tarayici_belgeleri": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kurum",
+       "url",
+       "ne",
+       "neden_onemli",
+       "engel"
+      ],
+      "properties": {
+       "kurum": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+       },
+       "url": {
+        "type": "string",
+        "pattern": "^https://"
+       },
+       "ne": {
+        "type": "string",
+        "minLength": 5
+       },
+       "neden_onemli": {
+        "type": "string",
+        "minLength": 10
+       },
+       "engel": {
+        "enum": [
+         "robots_yasagi",
+         "robots_erisilemez",
+         "http_403",
+         "ssl",
+         "zaman_asimi",
+         "javascript_icerik"
+        ]
+       }
+      }
+     }
+    }
    }
   }
  }

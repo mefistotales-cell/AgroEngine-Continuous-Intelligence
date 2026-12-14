@@ -22,6 +22,14 @@ Sunucu sınırları (4 GB / 4 CPU, §9): küçük parti (varsayılan 15 kaynak),
 (RLIMIT_AS), sıralı istek. Profil her kaynaktan sonra yazılır: yarıda kesilen çalışma bir sonraki döngüde kalan
 kaynaklardan sürer (sonraki_deneme en eski olan önce). Belge bağlantısı tekildir (URL); aynı belge yeniden sayılmaz.
 
+Okuma protokolü (14 Aralık 2026, `okuma_protokolu`): aynı alan adına en çok saniyede bir istek (kibar aralık);
+SharePoint ile kurulmuş siteler (il müdürlükleri, araştırma portalı) bağlantı içeriyorsa okunmuş sayılır, yalnız
+bağlantısız SharePoint kabuğu `sharepoint` nedeniyle kaydedilir; okunan sayfadaki yayın, istatistik, brifing, rapor ve
+tarım takvimi gibi bağlantılar (anahtar sözcüklerle) ikinci katmanda, kaynak başına en çok `derin_sayfa_siniri` sayfa
+okunur; robots izinli sunucudaki doğrulanmış belgeler (`dogrudan_belgeler`) kuyruğa doğrudan eklenir; robots yasağı,
+403, TLS ve zaman aşımı nedeniyle okunamayan değerli sayfalar `tarayici-indirme-listesi.json` dosyasına yazılır
+(kutudaki tarayıcıyla tek tek indirilmek üzere; sunucu tarayıcısı bu adreslere istek göndermez).
+
 Engel aşılmaz: robots yasağı, kimlik doğrulama, CAPTCHA, 403 olduğu gibi kaydedilir; SSL doğrulaması kapatılmaz;
 tarayıcı taklidi yoktur. Başarısız kaynak başarı sayılmaz. Hedefler (§10) geliştirme hedefidir; rapor ölçülen değeri
 yanına yazar, ölçülmeyen alan "olculmedi" kalır.
@@ -51,6 +59,10 @@ BELLEK_SINIRI = 1_500_000_000  # bayt; 4 GB sunucuda döngünün geri kalanına 
 ARALIK_SAAT = 1  # sürekli döngü (#425): saatte bir küçük parti; kurum başına bekleme süreleri ayrıca geçerli
 BELGE_ORNEK = 20  # raporda kaynak başına en çok örnek belge
 KUYRUK_SINIRI = 5000  # raporda değil; kuyruk dosyasında
+ISTEK_ARALIGI_SN = 1.0  # aynı alan adına iki istek arası en az süre (kibar aralık)
+SHAREPOINT_EN_AZ_BAGLANTI = 5  # bundan az bağlantılı SharePoint sayfası 'sharepoint' (içerik yok) sayılır
+DERIN_SAYFA_SINIRI = 6  # kaynak başına ikinci katmanda okunan en çok sayfa
+TARAYICI_NEDENLERI = ("robots_yasagi", "robots_erisilemez", "http_403", "ssl", "zaman_asimi", "javascript_icerik")
 
 _TR = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u"})
 
@@ -64,6 +76,42 @@ def slug(ad):
 
 def yapilandirma(yol=YAPILANDIRMA):
     return json.loads(Path(yol).read_text(encoding="utf-8"))
+
+
+def protokol(c=None):
+    """Okuma protokolü ayarları; yapılandırmada yoksa modül varsayılanları."""
+    p = dict((c or {}).get("okuma_protokolu") or {})
+    p.setdefault("istek_araligi_sn", ISTEK_ARALIGI_SN)
+    p.setdefault("sharepoint_en_az_baglanti", SHAREPOINT_EN_AZ_BAGLANTI)
+    p.setdefault("derin_sayfa_siniri", DERIN_SAYFA_SINIRI)
+    p.setdefault("derin_anahtar_sozcukler", [])
+    p.setdefault("derin_haric_sozcukler", [])
+    p.setdefault("dogrudan_belgeler", [])
+    p.setdefault("tarayici_belgeleri", [])
+    return p
+
+
+class Nazik:
+    """Alan adı başına kibar aralık: aynı alan adına iki istek arasında en az `aralik` saniye beklenir.
+    Saat ve uyku dışarıdan verilebilir (test)."""
+
+    def __init__(self, aralik=ISTEK_ARALIGI_SN, saat=time.monotonic, uyku=time.sleep):
+        self.aralik, self.saat, self.uyku, self.son = float(aralik), saat, uyku, {}
+
+    def bekle(self, url):
+        host = (urllib.parse.urlsplit(url).hostname or "").lower()
+        simdi = self.saat()
+        kalan = self.son.get(host, -1e18) + self.aralik - simdi
+        if kalan > 0:
+            self.uyku(kalan)
+            simdi += kalan
+        self.son[host] = simdi
+
+    def sar(self, f):
+        def sarili(url, *a, **k):
+            self.bekle(url)
+            return f(url, *a, **k)
+        return sarili
 
 
 def envanter(c=None, iller=None):
@@ -158,6 +206,8 @@ def adres_duzelt(u, esler=None):
     p = urllib.parse.urlsplit(u)
     host = (p.hostname or "").lower()
     yeni = esler.get(host, host)
+    if yeni == host and host.endswith(".tarim.gov.tr"):  # eski alan adı (ör. site haritasındaki konya.tarim.gov.tr)
+        yeni = host[: -len(".tarim.gov.tr")] + ".tarimorman.gov.tr"
     if p.scheme in ("http", "https") and (yeni != host or (p.scheme == "http" and yeni.endswith(".gov.tr"))
                                          or p.port in (80, 443)):
         return urllib.parse.urlunsplit(("https", yeni, p.path, p.query, ""))
@@ -178,7 +228,7 @@ def belge_mi(url, uzantilar):
     son = yol.rsplit(".", 1)[-1].lower() if "." in yol.rsplit("/", 1)[-1] else ""
     if son in uzantilar:
         return son
-    if "/Belgeler/" in yol or "/api/File/" in yol:
+    if any(x in yol for x in ("/Belgeler/", "/BelgelerArsiv/", "/SiteAssets/", "/api/File/")):
         return son or "belge"
     return None
 
@@ -204,10 +254,17 @@ def neden(e):
     return "diger"
 
 
-def icerik_sinifi(govde, baglanti_sayisi):
-    """Sayfa okundu ama içerik yoksa nedeni: SharePoint ya da JavaScript ile yüklenen içerik."""
+def sharepoint_mi(govde):
     k = govde[:200_000].lower()
-    if "_layouts/" in k or "sharepoint" in k:
+    return "_layouts/" in k or "sharepoint" in k
+
+
+def icerik_sinifi(govde, baglanti_sayisi, sp_esik=SHAREPOINT_EN_AZ_BAGLANTI):
+    """Sayfa okundu ama içerik yoksa nedeni: bağlantısız SharePoint kabuğu ya da JavaScript ile yüklenen içerik.
+    SharePoint ile kurulmuş ama bağlantı içeren sayfa (il müdürlükleri, araştırma portalı) okunmuş sayılır: 13–14 Aralık
+    sunucu ölçümünde 96 kaynak yalnız _layouts stil bağlantısı yüzünden başarısız sayılmıştı."""
+    k = govde[:200_000].lower()
+    if sharepoint_mi(govde) and baglanti_sayisi < sp_esik:
         return "sharepoint"
     if baglanti_sayisi < 5 and k.count("<script") >= 3:
         return "javascript_icerik"
@@ -254,7 +311,31 @@ def site_haritasi(haritalar, fetch, rp, agent, hosts, uzantilar):
     return belgeler, ozet
 
 
-def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi, yerel_sozluk=None):
+def _kucuk(m):
+    return m.replace("İ", "i").replace("I", "ı").lower()
+
+
+def derin_adaylar(bag, hosts, uzantilar, anahtar, haric, gorulen, sinir):
+    """Okunan sayfanın aynı kurum alan adındaki bağlantılarından ikinci katman adayları: bağlantı metni ya da adres
+    yolu anahtar sözcük içerir, hariç sözcük içermez, belge değildir, daha önce görülmemiştir. Sıra sayfadaki sıradır."""
+    out = []
+    if not anahtar or sinir <= 0:
+        return out
+    for u, metin in bag:
+        if len(out) >= sinir:
+            break
+        p = urllib.parse.urlsplit(u)
+        if p.hostname not in hosts or u in gorulen or belge_mi(u, uzantilar) or "/_layouts/" in p.path:
+            continue
+        hedef = _kucuk(metin + " " + urllib.parse.unquote(p.path).replace("-", " "))
+        if any(_kucuk(h) in hedef for h in haric) or not any(_kucuk(a) in hedef for a in anahtar):
+            continue
+        out.append(u)
+        gorulen.add(u)
+    return out
+
+
+def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi, yerel_sozluk=None, pro=None):
     """Bir kaynağın erişim ölçümü. Döner: sonuç sözlüğü (istisna fırlatmaz)."""
     from app import kaynak_kesfi as kk
     t0 = time.monotonic()
@@ -270,8 +351,14 @@ def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi, yerel_sozluk
         return r
     r["site_haritalari"] = list(rp.site_maps() or [])[:10] if hasattr(rp, "site_maps") else []
     okunan, gruplar = 0, Counter()
-    for adres in [*kaynak["adresler"], *kaynak.get("kesif_adresleri", [])]:
-        s = {"adres": adres, "robots": rp.can_fetch(agent, adres)}
+    pro = pro or protokol()
+    kuyruk = [(a, 0) for a in [*kaynak["adresler"], *kaynak.get("kesif_adresleri", [])]]
+    gorulen = {a for a, _ in kuyruk}
+    derin_kalan = int(pro["derin_sayfa_siniri"])
+    r["derin_sayfa"] = 0
+    while kuyruk:
+        adres, katman = kuyruk.pop(0)
+        s = {"adres": adres, "robots": rp.can_fetch(agent, adres), "katman": katman}
         r["sayfalar"].append(s)
         if not s["robots"]:
             sebep = str(getattr(rp, "reason", ""))
@@ -293,11 +380,20 @@ def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi, yerel_sozluk
         s.update(bayt=len(raw), sha256=hashlib.sha256(raw).hexdigest(), son=son)
         bag = baglantilar(govde, son)
         s["baglanti"] = len(bag)
-        ic = icerik_sinifi(govde, len(bag))
+        if sharepoint_mi(govde):
+            s["platform"] = "sharepoint"
+        ic = icerik_sinifi(govde, len(bag), pro["sharepoint_en_az_baglanti"])
         if ic:
             s["neden"] = ic
             continue
         okunan += 1
+        if katman:
+            r["derin_sayfa"] += 1
+        if katman == 0 and derin_kalan > 0:
+            yeni = derin_adaylar(bag, hosts, uzantilar, pro["derin_anahtar_sozcukler"], pro["derin_haric_sozcukler"],
+                                 gorulen, derin_kalan)
+            derin_kalan -= len(yeni)
+            kuyruk += [(u, 1) for u in yeni]
         for u, metin in bag:
             uz = belge_mi(u, uzantilar)
             if uz:
@@ -324,6 +420,8 @@ def olc(kaynak, fetch, robots_for, accept, agent, uzantilar, simdi, yerel_sozluk
     r["ilce"] = list({i["url"]: i for i in r["ilce"]}.values())[:100]
     r["yerel"] = list({i["url"]: i for i in r["yerel"]}.values())[:300]
     r["gruplar"] = [{"onek": k, "baglanti": n} for k, n in gruplar.most_common(8)]
+    r["tarayici"] = [{"url": s["adres"], "neden": s["neden"], "ayrinti": s.get("ayrinti")} for s in r["sayfalar"]
+                     if s.get("neden") in TARAYICI_NEDENLERI]
     nedenler = [s["neden"] for s in r["sayfalar"] if s.get("neden")]
     r["basarili"] = okunan > 0
     r["yontem"] = "html_sayfa" if okunan else None
@@ -470,6 +568,10 @@ def rapor(db, env, c, calisma, kaynak_sonuclari, durum_yolu):
                             "durum_dosyasi_kb": round(Path(durum_yolu).stat().st_size / 1024, 1) if Path(durum_yolu).exists() else 0},
         "il_envanteri": il_envanteri(db, il_env, pro),
         "yerel_bilgi": dict(db.execute("SELECT kategori, count(*) FROM yerel GROUP BY 1 ORDER BY 2 DESC").fetchall()),
+        "okuma_protokolu": {"istek_araligi_sn": protokol(c)["istek_araligi_sn"],
+                            "derin_sayfa_siniri": protokol(c)["derin_sayfa_siniri"],
+                            "sharepoint_okunan": sum(1 for r in kaynak_sonuclari if r["basarili"]
+                                                     and any(s.get("platform") == "sharepoint" for s in r["sayfalar"]))},
         "publish_enabled": False,
     }
 
@@ -490,6 +592,45 @@ def il_envanteri(db, il_env, pro):
                     "durum": durum, "son_basari": p[6] if p else None, "belge": belge.get(k["id"], 0),
                     "ilce_baglantisi": (ozet.get(k["id"]) or {}).get("ilce", 0), "yerel_bilgi": yerel.get(k["id"], {})})
     return out
+
+
+def dogrudan_belge_ekle(db, belgeler, simdi):
+    """Yapılandırmadaki doğrulanmış belge adreslerini (robots izinli sunucuda, ör. cdniys.tarimorman.gov.tr) belge
+    tablosuna ekler. İndirme yapılmaz; app.tob_belge indirmeden önce robots.txt'ye yeniden bakar. Döner: yeni kayıt."""
+    ts, n = simdi.isoformat(timespec="seconds"), 0
+    for b in belgeler:
+        uz = b["url"].rsplit(".", 1)[-1].lower() if "." in b["url"].rsplit("/", 1)[-1] else "belge"
+        n += db.execute("INSERT OR IGNORE INTO belge VALUES (?,?,?,?,?,?,?)",
+                        (b["url"], b["kurum"], None, uz, b["ne"][:200], ts, None)).rowcount
+    db.commit()
+    return n
+
+
+def tarayici_listesi_yaz(db, sonuclar, pro, yol, simdi):
+    """Sunucu tarayıcısının okumadığı (robots yasağı, 403, TLS, zaman aşımı, JavaScript) sayfalar ve yapılandırmadaki
+    değerli belgeler: kutudaki tarayıcıyla tek tek indirilecek liste. Bu adreslere sunucudan istek gönderilmez.
+    Önceki listedeki kayıtlar korunur (adres tekil)."""
+    eski = {}
+    try:
+        eski = {x["url"]: x for x in json.loads(Path(yol).read_text(encoding="utf-8")).get("kayitlar", [])}
+    except (OSError, ValueError, AttributeError):
+        pass
+    ts = simdi.isoformat(timespec="seconds")
+    for b in pro["tarayici_belgeleri"]:
+        eski[b["url"]] = {"url": b["url"], "kurum": b["kurum"], "ne": b["ne"], "neden_onemli": b["neden_onemli"],
+                          "engel": b["engel"], "kaynak": "yapilandirma", "son_gorulme": ts}
+    for r in sonuclar:
+        for x in r.get("tarayici", []):
+            o = eski.get(x["url"], {})
+            eski[x["url"]] = {"url": x["url"], "kurum": r["id"], "ne": o.get("ne") or r["ad"],
+                              "neden_onemli": o.get("neden_onemli") or "kurum sayfası; belge ve tablo bağlantıları burada",
+                              "engel": x["neden"], "kaynak": o.get("kaynak") or "sunucu_olcumu", "son_gorulme": ts}
+    kayitlar = sorted(eski.values(), key=lambda x: (x["kaynak"] != "yapilandirma", x["kurum"], x["url"]))
+    Path(yol).write_text(json.dumps({"ts": ts, "not": "Kutudaki tarayıcıyla insan hızında tek tek indirilecek; "
+                                     "sunucu tarayıcısı bu adreslere istek göndermez. publish_enabled false.",
+                                     "kayitlar": kayitlar, "publish_enabled": False}, ensure_ascii=False, indent=1))
+    # rapora (server-status.json) ilk 100 kayıt; tam liste sunucudaki dosyada
+    return {"kayit": len(kayitlar), "engel": dict(Counter(x["engel"] for x in kayitlar)), "kayitlar": kayitlar[:100]}
 
 
 def kuyruk_yaz(db, yol):
@@ -517,22 +658,28 @@ def calistir(cikti, durum, parti=PARTI, butce_sn=BUTCE_SN, simdi=None, fetch=Non
     simdi = simdi or datetime.now(timezone.utc)
     c = c or yapilandirma()
     env = envanter(c, iller)
-    fetch = fetch or si.fetch
-    robots_for = robots_for or (lambda u: robots_gate.rules_for(u, si.fetch_robots))
+    pro = protokol(c)
+    if fetch is None or robots_for is None:  # gerçek ağ: alan adı başına kibar aralık (robots.txt istekleri dahil)
+        nazik = Nazik(pro["istek_araligi_sn"])
+        fetch = fetch or nazik.sar(si.fetch)
+        robots_for = robots_for or (lambda u: robots_gate.rules_for(u, nazik.sar(si.fetch_robots)))
     db = baglan(durum)
+    dogrudan = dogrudan_belge_ekle(db, pro["dogrudan_belgeler"], simdi)
     secilen = sira(db, env, simdi, parti)
     t0, sonuclar, yeni = time.monotonic(), [], 0
     for k in secilen:  # sıralı: kamu sunucularına aynı anda tek istek
         if time.monotonic() - t0 > butce_sn:
             break
-        r = olc(k, fetch, robots_for, si.ACCEPT_HTML, si.AGENT, set(c["belge_uzantilari"]), simdi, c.get("yerel_bilgi_sozlugu"))
+        r = olc(k, fetch, robots_for, si.ACCEPT_HTML, si.AGENT, set(c["belge_uzantilari"]), simdi, c.get("yerel_bilgi_sozlugu"), pro)
         yeni += kaydet(db, k, r, simdi)
         sonuclar.append(r)
     calisma = {"ts": simdi.isoformat(timespec="seconds"), "secilen": len(secilen), "olculen": len(sonuclar),
-               "yarida_kalan": len(secilen) - len(sonuclar), "yeni_belge": yeni, "sure_sn": round(time.monotonic() - t0, 1)}
+               "yarida_kalan": len(secilen) - len(sonuclar), "yeni_belge": yeni, "dogrudan_belge_eklenen": dogrudan,
+               "derin_sayfa": sum(r.get("derin_sayfa", 0) for r in sonuclar), "sure_sn": round(time.monotonic() - t0, 1)}
     out = rapor(db, env, c, calisma, sonuclar, durum)
     Path(cikti).mkdir(parents=True, exist_ok=True)
     out["calisma"]["kuyruk"] = kuyruk_yaz(db, Path(cikti) / "tob-belge-kuyrugu.json")
+    out["tarayici_listesi"] = tarayici_listesi_yaz(db, sonuclar, pro, Path(cikti) / "tarayici-indirme-listesi.json", simdi)
     (Path(cikti) / "tob-erisim.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     db.close()
     print(json.dumps({"calisma": out["calisma"], "kurum": out["kurum"], "il": out["il_kapsami"]}, ensure_ascii=False))
