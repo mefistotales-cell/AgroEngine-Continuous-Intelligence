@@ -452,14 +452,22 @@ def gorev_sorunu(g):
 
 def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, butce_sn=None, saat=time.monotonic, **kw):
     """Kuyruktan en çok `en_cok` görev alır, keşfeder, kaydeder ve durumunu ilerletir. `butce_sn` verilirse süre
-    dolunca yeni görev alınmaz (alınmış görev yarıda kesilmez; sunucu döngüsü bütçesi)."""
+    dolunca yeni görev alınmaz (alınmış görev yarıda kesilmez; sunucu döngüsü bütçesi). Bu çalıştırmadaki en uzun
+    görev süresi kalan bütçeye sığmıyorsa da yeni görev alınmaz: bütçenin sonunda başlayan görev adımın zaman aşımını
+    (cycle.sh `timeout`) geçip adımı öldürmesin, kirası açık kalmasın."""
     from app import arastirma_kuyrugu as aq
     t = terimler()
     sonuclar = []
-    bas = saat()
+    bas = onceki = saat()
+    en_uzun = 0.0
     for _ in range(en_cok):
-        if butce_sn is not None and saat() - bas >= butce_sn:
-            break
+        if butce_sn is not None:
+            simdi_sn = saat()
+            if sonuclar:
+                en_uzun = max(en_uzun, simdi_sn - onceki)
+            onceki = simdi_sn
+            if simdi_sn - bas >= butce_sn or simdi_sn - bas + en_uzun > butce_sn:
+                break
         g = aq.al(db, sahip, simdi)
         if not g:
             break
