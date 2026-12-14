@@ -66,8 +66,18 @@ class Erisilemedi(Exception):
         self.neden = neden
 
 
-def _ham_get(url, timeout=30, max_bytes=4_000_000):
-    req = _ureq.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
+# Kabul başlığı: arama API'leri JSON, Europe PMC tam metni XML (yalnız JSON kabulünde HTTP 406), açık kopyalar PDF/HTML
+# döndürür. 13 Aralık 2026 ölçümü: PMC6332916 fullTextXML, "application/json" ile 406, bu başlıkla 200 (~25–32 sn).
+KABUL = "application/json, application/xml;q=0.9, text/xml;q=0.9, application/pdf;q=0.8, text/html;q=0.7, */*;q=0.5"
+
+
+# Host başına okuma zaman aşımı (sn). Europe PMC REST ilk bayta 13 Aralık 2026'da 18–45 sn yanıt verdi.
+ZAMAN_ASIMI = {"www.ebi.ac.uk": 90}
+
+
+def _ham_get(url, timeout=None, max_bytes=4_000_000):
+    timeout = timeout or ZAMAN_ASIMI.get(_up.urlsplit(url).hostname, 45)
+    req = _ureq.Request(url, headers={"User-Agent": AGENT, "Accept": KABUL})
     with _ureq.urlopen(req, timeout=timeout) as r:
         raw = r.read(max_bytes + 1)
     if len(raw) > max_bytes:
