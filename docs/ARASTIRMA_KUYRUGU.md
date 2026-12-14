@@ -143,3 +143,14 @@ Girdi: pilotlardan 20 koşu (7 soru, yürütücünün 4 ayrı sürümü).
 - `veri_yok` gözlemi motor düzeyindedir: motorun baktığı her kaynak, motorun eksiği için "yok" sayılır. Kaynak içinde hangi tabloya bakıldığı ayrıştırılmıyor.
 - `next_review_at` aralıkları tür bazında varsayılandır. Kaynak bazında güncelleme sıklığı (örneğin TÜİK takvimi) henüz kullanılmıyor.
 - `ENVANTER_BAGI` eşleşmesi yürütücünün neden metinlerine dayanıyor. Metin değişirse bağ düşer; `test_envanter_bagi_eslemesi` bunu yakalar.
+
+## Gündem alanı etiketi (14 Aralık 2026)
+
+Her görev tam olarak bir etiket taşır: `tarim_teknolojisi`, `hayvancilik_yem`, `uretim_maliyetleri`, `patent_arge`, `iklim_su_toprak`, `diger` ya da `belirsiz`.
+
+- Alan, görevin konusundan (`kuyruk_konulari`) ya da eksik metnindeki anahtar kelimelerden bulunur.
+- `diger`: alan bulunamadı ama konu `diger_konulari` listesinde açıkça bildirilmiş (bilim, pazar, politika, çeşit). Ağırlığı yoktur.
+- `belirsiz`: ikisi de yok. Alan tahmin edilmez; sayımda ayrı satırdır.
+- Sayım: `python -m app.arastirma_kuyrugu durum --db KUYRUK.sqlite` çıktısında `gundem_alani`. Sunucu testi raporlarında saatlik "Gündem alanı dağılımı" bölümü ve `GUNDEM_ALANI.csv`.
+- Ağırlık (%25/%25/%25/%15/%10) yalnız eşit puanlı görevler arasında sıra belirler (#473); bu ölçüm, o etkinin gerçek dağılımda ne kadar göründüğünü gösterir. Ölçüm sunucuya dağıtımdan sonra anlamlıdır.
+

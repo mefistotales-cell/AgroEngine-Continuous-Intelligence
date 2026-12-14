@@ -166,7 +166,8 @@
           "tur",
           "kilitler",
           "aralik_dk",
-          "zaman_asimi_sn"
+          "zaman_asimi_sn",
+          "gundem_alani"
         ],
         "oneOf": [
           {
@@ -246,6 +247,17 @@
           },
           "etkin": {
             "type": "boolean"
+          },
+          "gundem_alani": {
+            "enum": [
+              "tarim_teknolojisi",
+              "hayvancilik_yem",
+              "uretim_maliyetleri",
+              "patent_arge",
+              "iklim_su_toprak",
+              "diger",
+              "belirsiz"
+            ]
           }
         }
       }

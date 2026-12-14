@@ -434,14 +434,14 @@ def uret(db, tanimlar, simdi=None):
 
 
 def _gundem(d):
-    """(alan, gündem puanı, program) — arastirma_gundemi eşlemesi; eşleşme yoksa ('', 0, None)."""
+    """(alan etiketi, gündem puanı, program). Etiket daima sabit listeden: alan kimliği, 'diger' ya da 'belirsiz' (asla boş)."""
     g = gundem.siniflandir(d["konu"], d["eksik"])
-    return (g["alan"] or "", g["gundem_puani"], g["program"])
+    return (gundem.alan_etiketi(d["konu"], d["eksik"]), g["gundem_puani"], g["program"])
 
 
 def gundem_doldur(c):
     """Gündem sütunu boş (NULL) eski görevleri bir kez sınıflandırır; puan ve puan_bilesenleri'ne dokunmaz."""
-    for r in c.execute("SELECT gorev_id, konu, eksik FROM gorevler WHERE gundem_alani IS NULL").fetchall():
+    for r in c.execute("SELECT gorev_id, konu, eksik FROM gorevler WHERE gundem_alani IS NULL OR gundem_alani = ''").fetchall():
         c.execute("UPDATE gorevler SET gundem_alani=?, gundem_puani=?, program=? WHERE gorev_id=?",
                   (*_gundem(r), r["gorev_id"]))
 
@@ -540,8 +540,31 @@ def durum(db):
             "SELECT konu, kaynak, count(DISTINCT olay) AS olay, count(DISTINCT gorev_id) AS gorev FROM deneyim "
             "WHERE sonuc IN ('veri_yok','basarisiz') AND kaynak NOT LIKE '(%' GROUP BY 1, 2 HAVING count(DISTINCT olay)>=? "
             "ORDER BY olay DESC, gorev DESC, konu, kaynak LIMIT 10", (KACIN_ESIK,))]
-    return {"durum": say, "acik_oncelik": onc, "kaynak": kay, "en_oncelikli": ust,
+    return {"durum": say, "acik_oncelik": onc, "kaynak": kay, "gundem_alani": alan_dagilimi(db), "en_oncelikli": ust,
             "deneyim": {"kosu": kosu[0], "soru": kosu[1], "sonuc": den, "tekrar_eden_basarisizlik": tekrar}}
+
+
+def alan_dagilimi(db, bas=None, bit=None):
+    """Gündem alanı sayımı (yalnız okuma). bas ve bit (UTC, '%Y-%m-%dT%H:%M:%SZ') verilirse o penceredeki alınan görevler
+    (gorev_gecmisi sonraki='researching'), verilmezse bütün görevler. Her etiket (beş alan, diger, belirsiz) daima yer
+    alır; 'belirsiz' ayrı sayılır. Alan sütunu olmayan eski veritabanında satırlar 'belirsiz' sayılır."""
+    say = dict.fromkeys(gundem.etiketler(), 0)
+    try:
+        c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        sutun = {r[1] for r in c.execute("PRAGMA table_info(gorevler)")}
+        et = "g.gundem_alani" if "gundem_alani" in sutun else "NULL"
+        if bas and bit:
+            sorgu = (f"SELECT {et}, count(DISTINCT h.gorev_id) FROM gorev_gecmisi h JOIN gorevler g ON g.gorev_id=h.gorev_id "
+                     "WHERE h.sonraki='researching' AND h.zaman>=? AND h.zaman<? GROUP BY 1")
+            satirlar = c.execute(sorgu, (bas, bit)).fetchall()
+        else:
+            satirlar = c.execute(f"SELECT {et}, count(*) FROM gorevler g GROUP BY 1").fetchall()
+        c.close()
+    except sqlite3.Error:
+        return None
+    for alan, n in satirlar:
+        say[alan if alan in say else gundem.ETIKET_BELIRSIZ] += n
+    return say
 
 
 def gecmis(db, gorev_id):

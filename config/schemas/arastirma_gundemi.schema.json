@@ -235,6 +235,27 @@
           }
         }
       }
+    },
+    "diger_konulari": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "konu",
+          "tanim"
+        ],
+        "properties": {
+          "konu": {
+            "type": "string",
+            "pattern": "^[a-z]+$"
+          },
+          "tanim": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
     }
   },
   "$defs": {
