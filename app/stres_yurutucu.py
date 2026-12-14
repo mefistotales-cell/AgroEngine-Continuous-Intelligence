@@ -290,7 +290,7 @@ class Yurutucu:
         satir = {"bitis": iso(simdi()), "gorev": g["ad"], "motorlar": "|".join(g["motorlar"]), "tur": g.get("tur", "ag"),
                  "sure_sn": sure, "cikis": cikis, "durum": "ok" if ok else ("durduruldu" if neden else "hata"),
                  "hata_sinifi": sinif, "tepe_rss_mb": round(ru.ru_maxrss / 1024, 1),
-                 "cpu_sn": round(ru.ru_utime + ru.ru_stime, 1)}
+                 "cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "gundem_alani": gundem_etiketi(g)}
         csv_ekle(self.s / "gorevler.csv", satir)
 
     def topla(self):
@@ -408,11 +408,67 @@ def kod_surumu():
 
 def csv_ekle(yol, satir):
     yeni = not Path(yol).exists()
+    if not yeni:
+        with open(yol, encoding="utf-8", newline="") as f:
+            baslik = next(csv.reader(f), [])
+        if baslik != list(satir):
+            # Sütun listesi değişti (ör. gundem_alani eklendi): eski satırlar boş sütunla yeniden yazılır, kayıt kaybolmaz.
+            eski = csv_oku(yol)
+            alanlar = baslik + [k for k in satir if k not in baslik]
+            with open(yol, "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=alanlar, restval="")
+                w.writeheader()
+                w.writerows(eski)
+            satir = {k: satir.get(k, "") for k in alanlar}
     with open(yol, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(satir))
         if yeni:
             w.writeheader()
         w.writerow(satir)
+
+
+def gundem_etiketi(g):
+    """Görevin yapılandırmadaki gündem alanı; yoksa ya da listede değilse 'belirsiz' (asla boş ya da serbest metin)."""
+    from app import arastirma_gundemi
+    e = g.get("gundem_alani")
+    return e if arastirma_gundemi.etiket_gecerli(e) else arastirma_gundemi.ETIKET_BELIRSIZ
+
+
+def gundem_dagilimi(gor, kuyruk_say=None):
+    """Gündem alanı dağılımı satırları. Ölçü 'gorev': görev çalışması (sayı ve süre); ölçü 'kuyruk': kuyruktan alınan
+    görev (varsa). Her etiket daima yer alır; 'belirsiz' ayrı satırdır. Pay %, aynı ölçünün toplamı içindedir."""
+    from app import arastirma_gundemi as ag
+    hedef = ag.hedef_yuzdeleri()
+    satirlar = []
+    say = dict.fromkeys(ag.etiketler(), 0)
+    sure = dict.fromkeys(ag.etiketler(), 0.0)
+    for r in gor:
+        e = r.get("gundem_alani") or ag.ETIKET_BELIRSIZ
+        e = e if e in say else ag.ETIKET_BELIRSIZ
+        say[e] += 1
+        sure[e] += _f(r.get("sure_sn")) or 0
+    olcular = [("gorev", say, sure)]
+    if kuyruk_say is not None:
+        olcular.append(("kuyruk", kuyruk_say, None))
+    for olcu, sy_, sr in olcular:
+        toplam = sum(sy_.values())
+        for e in ag.etiketler():
+            satirlar.append({"olcu": olcu, "alan": e, "sayi": sy_[e], "sure_sn": round(sr[e], 1) if sr else "",
+                             "pay_yuzde": round(100 * sy_[e] / toplam, 1) if toplam else "",
+                             "hedef_yuzde": hedef.get(e, "")})
+    return satirlar
+
+
+def gundem_metni(satirlar):
+    """Saatlik rapor için okunur bölüm (Markdown)."""
+    md = ["", "## Gündem alanı dağılımı", "",
+          "Ölçü 'gorev': sunucu görev çalışmaları (görev adına bağlı etiket); 'kuyruk': araştırma kuyruğundan o saat alınan görevler. "
+          "'belirsiz': alan belirlenemedi (ayrı sayılır); 'diger': konusu gündemde ağırlıksız olarak bildirilmiş.", "",
+          "| Ölçü | Alan | Sayı | Süre (sn) | Pay % | Hedef % |", "|---|---|---|---|---|---|"]
+    md += [f"| {r['olcu']} | {r['alan']} | {r['sayi']} | {r['sure_sn']} | {r['pay_yuzde']} | {r['hedef_yuzde']} |" for r in satirlar]
+    if not any(r["olcu"] == "kuyruk" for r in satirlar):
+        md += ["", "Kuyruk ölçüsü: kuyruk veritabanı okunamadı ya da bu saatte kayıt yok; ölçülemedi."]
+    return md
 
 
 def csv_oku(yol):
@@ -585,6 +641,14 @@ def saatlik_rapor(y, bas, h):
         yz_metin += "; DeepSeek bakiyesi: " + (f"{bakiye} USD" if bakiye is not None else "okunamadı")
         yz_metin += "; test biriminde DeepSeek günlük sınır ve 2 USD tabanı kaldırıldı (editör 16.03), otomatik yükleme yok"
     sonraki = asama(y.cfg, h)["ad"]
+    kuyruk_say = None
+    kdb = y.dur / "arastirma-kuyrugu.sqlite3"
+    if kdb.exists():
+        from app import arastirma_kuyrugu
+        kuyruk_say = arastirma_kuyrugu.alan_dagilimi(kdb, p_bas, p_bit)
+    gd = gundem_dagilimi(gor, kuyruk_say)
+    for r in gd:
+        csv_ekle(y.rap / "GUNDEM_ALANI.csv", {"saat": h, **r})
     md = [f"# Saat {h:02d} ({p_bas} – {p_bit} UTC)", "",
           f"1. **Kapasite:** CPU ort. %{cpu['ort']} (en çok %{cpu['max']}, p95 %{cpu['p95']}); RAM ort. %{ram['ort']} (en çok %{ram['max']}); ölçüm {cpu['n']} dakika.",
           f"2. **Çalışan motorlar ({len(motor_ok)}/23, en az bir görevi başarıyla bitiren):** {', '.join(motor_ok) or 'yok'}",
@@ -597,7 +661,7 @@ def saatlik_rapor(y, bas, h):
           f"9. **Öğrenme:** {ogrenme_ozet(gor)}",
           f"10. **Darboğaz:** {darbogaz}",
           f"11. **Sonraki saat:** aşama '{sonraki}'; askıdaki görevler: {', '.join(sorted(a for a, d in y.durum.items() if d['askida'])) or 'yok'}",
-          "", "## Olaylar", ""] + [f"- {o['zaman']} {o['olay']}" for o in ola] + ["", "## Görevler", "",
+          ] + gundem_metni(gd) + ["", "## Olaylar", ""] + [f"- {o['zaman']} {o['olay']}" for o in ola] + ["", "## Görevler", "",
           "| Görev | Durum | Süre (sn) | Tepe RSS (MB) | Hata |", "|---|---|---|---|---|"] + [
           f"| {r['gorev']} | {r['durum']} | {r['sure_sn']} | {r['tepe_rss_mb']} | {r['hata_sinifi']} |" for r in gor]
     (y.rap / "HOURLY_REPORTS" / f"saat-{h:02d}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
@@ -743,6 +807,12 @@ def nihai_rapor(y, o, erken=False):
           "", "## Motorlar", "", "| Motor | Görev | Başarılı | Durum |", "|---|---|---|---|"] + [
           f"| {m['motor']} | {m['gorev']} | {m['basarili']} | {m['durum']} |" for m in mp] + [
           "", "Bu rapor ölçümden otomatik üretilir. Başarısız ve ölçülemeyen hiçbir şey başarılı sayılmadı."]
+    kdb = y.dur / "arastirma-kuyrugu.sqlite3"
+    kuyruk_say = None
+    if kdb.exists():
+        from app import arastirma_kuyrugu
+        kuyruk_say = arastirma_kuyrugu.alan_dagilimi(kdb, o["baslangic"], o["bitis"])
+    md += gundem_metni(gundem_dagilimi(gor, kuyruk_say))
     (y.rap / "FINAL_REPORT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     plan = ["# Geliştirme planı (ölçümden)", ""]
     for m in mp:

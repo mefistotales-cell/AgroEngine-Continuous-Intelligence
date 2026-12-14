@@ -65,3 +65,36 @@ def siniflandir(konu, eksik="", cfg=None):
     a = alan_bul(konu, eksik, cfg)
     return {"alan": a["id"] if a else None, "gundem_puani": a["agirlik_yuzde"] if a else 0,
             "program": program_bul(metin, cfg), "hasat_sonrasi": hasat_sonrasi_mi(metin, cfg)}
+
+
+# --- Gündem alanı etiketi: sabit liste (boş ya da serbest metin yok) ---------------------------------------------
+ETIKET_DIGER = "diger"
+ETIKET_BELIRSIZ = "belirsiz"
+
+
+def etiketler(cfg=None):
+    """Geçerli gündem alanı etiketleri: beş alan kimliği + 'diger' + 'belirsiz'."""
+    cfg = cfg or yukle()
+    return [a["id"] for a in cfg["alanlar"]] + [ETIKET_DIGER, ETIKET_BELIRSIZ]
+
+
+def hedef_yuzdeleri(cfg=None):
+    cfg = cfg or yukle()
+    return {a["id"]: a["agirlik_yuzde"] for a in cfg["alanlar"]}
+
+
+def alan_etiketi(konu, metin="", cfg=None):
+    """Görev için daima sabit listeden bir etiket. Alan eşleşirse alan kimliği; eşleşmez ama konu 'diger_konulari'nda
+    bildirilmişse 'diger'; hiçbiri değilse 'belirsiz' (alan tahmin edilmez, sayımda ayrı görünür)."""
+    cfg = cfg or yukle()
+    a = alan_bul(konu, metin, cfg)
+    if a:
+        return a["id"]
+    k = _norm(konu).strip()
+    if k and k in [_norm(d["konu"]) for d in cfg.get("diger_konulari", [])]:
+        return ETIKET_DIGER
+    return ETIKET_BELIRSIZ
+
+
+def etiket_gecerli(etiket, cfg=None):
+    return etiket in etiketler(cfg)

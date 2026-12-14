@@ -1,5 +1,5 @@
 {
- "aciklama": "V7 Geliştirme talimatı 1 §5 ve §6 (14 Aralık 2026): araştırma gündemi ağırlıkları, araştırma kaydının ayrı alanları ve beş farklılaştırıcı programın tanımı. Görev kuyruğu seçicisine bağlıdır (app/arastirma_gundemi.py): alan ağırlığı yalnız eşit öncelik puanlı görevler arasında sıralama ölçütüdür, app.arastirma_kuyrugu.puanla değişmez. Ağırlıklar talimattan alınmıştır, ölçüm değildir. kuyruk_konulari: arastirma_kuyrugu görev konusunun hangi alana düştüğü; anahtar_kelimeler: konusu eşleşmeyen görevlerde eksik metni eşlemesi (isabet yoksa alan boş kalır).",
+ "aciklama": "V7 Geliştirme talimatı 1 §5 ve §6 (14 Aralık 2026): araştırma gündemi ağırlıkları, araştırma kaydının ayrı alanları ve beş farklılaştırıcı programın tanımı. Görev kuyruğu seçicisine bağlıdır (app/arastirma_gundemi.py): alan ağırlığı yalnız eşit öncelik puanlı görevler arasında sıralama ölçütüdür, app.arastirma_kuyrugu.puanla değişmez. Ağırlıklar talimattan alınmıştır, ölçüm değildir. kuyruk_konulari: arastirma_kuyrugu görev konusunun hangi alana düştüğü; anahtar_kelimeler: konusu eşleşmeyen görevlerde eksik metni eşlemesi (isabet yoksa alan boş kalır). Gündem alanı etiketi sabit listedendir: beş alan kimliği, 'diger' (konusu diger_konulari içinde bildirilmiş, ağırlıksız) ve 'belirsiz' (alan belirlenemedi). Boş ya da serbest metin etiket yazılmaz.",
  "publish_enabled": false,
  "kaynak": "AGROENGINE V7 Geliştirme talimatı 1, 14 Aralık 2026, §5-§6",
  "alanlar": [
@@ -317,6 +317,24 @@
     "karşıt bulgu",
     "tutarsız sonuç"
    ]
+  }
+ ],
+ "diger_konulari": [
+  {
+   "konu": "bilim",
+   "tanim": "Bilimsel kanıt altyapısı (tam metin, tablo, çelişki); beş alanın hiçbirine ait değil, ayrı ağırlığı yok."
+  },
+  {
+   "konu": "pazar",
+   "tanim": "Piyasa fiyatı, ticaret ve lojistik; beş alanın hiçbirine ait değil, ayrı ağırlığı yok."
+  },
+  {
+   "konu": "politika",
+   "tanim": "Tarımsal destek, sigorta ve politika; beş alanın hiçbirine ait değil, ayrı ağırlığı yok."
+  },
+  {
+   "konu": "cesit",
+   "tanim": "Bitki genetiği ve çeşit performansı; beş alanın hiçbirine ait değil, ayrı ağırlığı yok."
   }
  ]
 }
