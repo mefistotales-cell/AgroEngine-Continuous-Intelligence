@@ -34,9 +34,9 @@ def test_yedi_ayri_kayit_alani():
     assert [x["id"] for x in CFG["kayit_alanlari"]] == ["sorun", "yontem", "kanit", "karsit_bulgu", "ekonomik_etki", "turkiye_kosullari", "belirsizlikler"]
 
 
-def test_bes_program_tanim_ve_baglanmadi():
+def test_bes_program_kuyruga_bagli():
     assert {p["id"] for p in CFG["programlar"]} == {"basarisiz_teknoloji_arsivi", "turkiye_uyarlama_atlasi", "yatirim_fizibilitesi", "yan_urun_ekonomisi", "bilimsel_celiski_analizi"}
-    assert all(p["durum"] == "tanim" for p in CFG["programlar"])
+    assert all(p["durum"] == "bagli" and p["anahtar_kelimeler"] for p in CFG["programlar"])
 
 
 def _kayit(**degis):

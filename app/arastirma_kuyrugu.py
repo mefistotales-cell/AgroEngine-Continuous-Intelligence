@@ -33,6 +33,8 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from app import arastirma_gundemi as gundem
+
 V2_KATMAN = "Ortak orchestrator"  # motor envanteri (V2 §12) katmanı
 
 # V7 §16 görev durumları
@@ -141,6 +143,20 @@ def _zaman(s):
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
+GUNDEM_SUTUNLARI = (("gundem_alani", "TEXT"), ("gundem_puani", "INTEGER NOT NULL DEFAULT 0"), ("program", "TEXT"))
+
+
+def _goc(c):
+    """Gündem sütunları (arastirma_gundemi): eski veritabanına bir kez eklenir; mevcut satırlar ve puanlar değişmez."""
+    var = {r["name"] for r in c.execute("PRAGMA table_info(gorevler)")}
+    for ad, tur in GUNDEM_SUTUNLARI:
+        if ad not in var:
+            try:
+                c.execute(f"ALTER TABLE gorevler ADD COLUMN {ad} {tur}")
+            except sqlite3.OperationalError:  # başka süreç aynı anda ekledi
+                pass
+
+
 @contextmanager
 def baglan(path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -149,6 +165,7 @@ def baglan(path):
     try:
         c.execute("PRAGMA foreign_keys=ON")
         c.executescript(DDL)
+        _goc(c)
         c.execute("BEGIN IMMEDIATE")  # yazar kilidi: aynı görevi iki sahip alamaz
         yield c
         c.execute("COMMIT")
@@ -385,6 +402,7 @@ def uret(db, tanimlar, simdi=None):
         return True
 
     with baglan(db) as c:
+        gundem_doldur(c)
         # envanter görevleri önce: yürütücü eksikleri onlara bağlanır
         for d in sorted(tanimlar, key=lambda d: d["kaynak"] != "envanter"):
             bag = d.get("envanter_bagi")
@@ -401,18 +419,32 @@ def uret(db, tanimlar, simdi=None):
                 continue
             puan, b = puanla(d["oncelik"], d["eksiklik"], 1, d["konu"] + " " + d["eksik"])
             c.execute("INSERT INTO gorevler(gorev_id,kaynak,kaynak_kimligi,konu,urun,kapsam,eksik,gerekce,oncelik,puan,"
-                      "puan_bilesenleri,onerilen_kaynaklar,basari_olcutu,envanter_bagi,talep_edenler,olusturma,guncelleme) "
-                      "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                      "puan_bilesenleri,onerilen_kaynaklar,basari_olcutu,envanter_bagi,talep_edenler,olusturma,guncelleme,"
+                      "gundem_alani,gundem_puani,program) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                       (d["gorev_id"], d["kaynak"], d["kaynak_kimligi"], d["konu"], d["urun"], d["kapsam"], d["eksik"],
                        d["gerekce"], d["oncelik"], puan, json.dumps(b), json.dumps(d["onerilen_kaynaklar"], ensure_ascii=False),
-                       d["basari_olcutu"], d.get("envanter_bagi"), json.dumps([d["talep_eden"]], ensure_ascii=False), t, t))
+                       d["basari_olcutu"], d.get("envanter_bagi"), json.dumps([d["talep_eden"]], ensure_ascii=False), t, t,
+                       *_gundem(d)))
             c.execute("INSERT INTO gorev_gecmisi(gorev_id,onceki,sonraki,aktor,not_,zaman) VALUES(?,?,?,?,?,?)",
                       (d["gorev_id"], None, "pending", "uret", d["kaynak"], t))
             say["yeni"] += 1
     return say
 
 
-def al(db, sahip, simdi=None, kira_dk=KIRA_DK, konu=None):
+def _gundem(d):
+    """(alan, gündem puanı, program) — arastirma_gundemi eşlemesi; eşleşme yoksa ('', 0, None)."""
+    g = gundem.siniflandir(d["konu"], d["eksik"])
+    return (g["alan"] or "", g["gundem_puani"], g["program"])
+
+
+def gundem_doldur(c):
+    """Gündem sütunu boş (NULL) eski görevleri bir kez sınıflandırır; puan ve puan_bilesenleri'ne dokunmaz."""
+    for r in c.execute("SELECT gorev_id, konu, eksik FROM gorevler WHERE gundem_alani IS NULL").fetchall():
+        c.execute("UPDATE gorevler SET gundem_alani=?, gundem_puani=?, program=? WHERE gorev_id=?",
+                  (*_gundem(r), r["gorev_id"]))
+
+
+def al(db, sahip, simdi=None, kira_dk=KIRA_DK, konu=None, program=None):
     """En yüksek puanlı alınabilir görevi `sahip`e kiralar (researching). Kirası dolmuş çalışan görev de alınabilir
     (sahibi düşmüş sayılır). Alınacak görev yoksa None."""
     if not sahip.strip():
@@ -426,7 +458,11 @@ def al(db, sahip, simdi=None, kira_dk=KIRA_DK, konu=None):
         if konu:
             q += " AND konu=?"
             p.append(konu)
-        r = c.execute(q + " ORDER BY puan DESC, olusturma, gorev_id LIMIT 1", p).fetchone()
+        if program:
+            q += " AND program=?"
+            p.append(program)
+        # Sıra: önce öncelik puanı (değişmedi); eşit puanda gündem alan ağırlığı; sonra eski ölçütler.
+        r = c.execute(q + " ORDER BY puan DESC, COALESCE(gundem_puani,0) DESC, olusturma, gorev_id LIMIT 1", p).fetchone()
         if not r:
             return None
         devralma = r["durum"] in CALISIYOR
