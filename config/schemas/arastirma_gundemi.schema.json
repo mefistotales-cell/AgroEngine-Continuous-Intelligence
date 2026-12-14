@@ -36,7 +36,9 @@
           "ad",
           "agirlik_yuzde",
           "v7_alan",
-          "konular"
+          "konular",
+          "kuyruk_konulari",
+          "anahtar_kelimeler"
         ],
         "properties": {
           "id": {
@@ -66,6 +68,21 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "kuyruk_konulari": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "anahtar_kelimeler": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
           }
         }
       }
@@ -81,7 +98,8 @@
           "agirlik_yuzde",
           "bagli_alanlar",
           "konular",
-          "not"
+          "not",
+          "anahtar_kelimeler"
         ],
         "properties": {
           "id": {
@@ -114,6 +132,14 @@
           "not": {
             "type": "string",
             "minLength": 1
+          },
+          "anahtar_kelimeler": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
           }
         }
       }
@@ -160,7 +186,8 @@
           "amac",
           "kayit_boyutlari",
           "kurallar",
-          "durum"
+          "durum",
+          "anahtar_kelimeler"
         ],
         "properties": {
           "id": {
@@ -197,6 +224,14 @@
               "tanim",
               "bagli"
             ]
+          },
+          "anahtar_kelimeler": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
           }
         }
       }
