@@ -164,6 +164,17 @@
         "deger": "Sonunda boşluk olan terim tam sözcüktür (app.arastirma_dersleri.desen)."
       },
       "onlem": "Ortak modülde düzeltildi; test: 'narenciye hastalıkları' dışlanmaz, 'hasta yatağı' dışlanır."
+    },
+    {
+      "id": "D21",
+      "durum": "aday",
+      "ilk_gorulme": "tob_belge doğrulama kuyruğu teşhisi (14 Aralık 2026): TURJAF 1808 tablolarında birim sütun başlığında değil tablo başlığında ya da üst başlıkta",
+      "hata": "Birimi yalnız tablo başlığında (caption) yazan tablolarda bütün hücreler 'birim yok' ile doğrulama kuyruğuna düşüyor.",
+      "kural": {
+        "tur": "tablo_birimi",
+        "deger": "Tablo başlığında tek bir açık birim yazıyorsa ve sütun başlığı ile satır etiketinde birim yoksa birim tablo başlığından alınır; kayıt birim_kaynagi: tablo_basligi taşır (tob_kurumlari.json belge_isleme.tablo_basligi_birimi)."
+      },
+      "onlem": "Editör onayı bekliyor; varsayılan kapalı. Açılmadan önce yanlış birim atanan hücre sayısı ölçülmeli (hedef 0); başlıkta birden çok birim varsa uygulanmaz."
     }
   ]
 }

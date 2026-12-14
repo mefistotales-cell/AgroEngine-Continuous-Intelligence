@@ -294,6 +294,16 @@
      "type": "integer",
      "minimum": 0,
      "maximum": 500
+    },
+    "yeniden_isleme_parti": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Eski ayrıştırıcı sürümüyle işlenmiş belgeleri yeniden işleme partisi; 0 kapalı. Sunucuda açmak editör onayı ister."
+    },
+    "tablo_basligi_birimi": {
+     "type": "boolean",
+     "description": "Ders D21 (aday): birimi tablo başlığından (caption) al; varsayılan kapalı, açmak editör onayı ister."
     }
    }
   },
