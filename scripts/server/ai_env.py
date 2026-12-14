@@ -11,9 +11,13 @@ import re
 import sys
 
 ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "GEMINI_API_KEY"]
-AYARLAR = ["PAID_PROVIDERS", "MODEL_ORDER", "MODEL_PROVIDER", "MODEL_DAILY_LIMITS", "DEEPSEEK_MIN_BALANCE_USD",
+# Sıra ve DeepSeek sınırları GitHub değişkenlerinden alınmaz; sunucuda sabit yazılır (editör, 14 Aralık 2026 15.56 TSİ):
+# DeepSeek önce, Groq ikinci, sonra OpenRouter ücretsiz modelleri. DeepSeek günlük 60 çağrı ve 2 USD bakiye tabanı kodda
+# kalır (app/model_router.py); sınır ya da taban dolunca sıra Groq'a geçer. MODEL_PROVIDER yazılmaz (sırayı değiştirir).
+AYARLAR = ["PAID_PROVIDERS",
            "GROQ_MODEL", "OPENROUTER_MODEL", "DEEPSEEK_MODEL", "GEMINI_MODEL", "ZERO_SPEND"]
-SABIT = {"MODEL_USAGE_DB": "/var/lib/agroengine/model-usage.duckdb"}
+SABIT = {"MODEL_USAGE_DB": "/var/lib/agroengine/model-usage.duckdb", "MODEL_ORDER": "deepseek,groq,openrouter",
+         "PAID_PROVIDERS": "deepseek"}
 GECERLI = re.compile(r"^[A-Za-z0-9._:/@+=,-]+$")
 
 
@@ -31,7 +35,9 @@ def satirlar(env):
             raise SystemExit("ZERO_SPEND kapatılamaz (sıfır harcama kipi açık kalır)")
         out.append(f"{ad}={deger}")
         kurulan.append(ad)
+    out = [x for x in out if x.split("=", 1)[0] not in SABIT]
     out += [f"{k}={v}" for k, v in SABIT.items()]
+    kurulan = [k for k in kurulan if k not in SABIT] + list(SABIT)
     return out, kurulan, eksik
 
 

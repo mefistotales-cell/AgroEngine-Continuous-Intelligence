@@ -480,6 +480,19 @@ def tablo_sayimlari(db, kilit_bos=True):
         return None
 
 
+YZ_SIRASI = ("deepseek", "groq", "openrouter")  # sunucu sırası (editör, 14 Aralık 2026)
+
+
+def yz_saglayici_toplam(satirlar):
+    """Sağlayıcı başına çağrı ve başarılı çağrı; sıradaki sağlayıcılar çağrısızsa 0 ile yazılır."""
+    top = {ad: [0, 0] for ad in YZ_SIRASI}
+    for r in satirlar or []:
+        t = top.setdefault(r["saglayici"], [0, 0])
+        t[0] += int(r["cagri"] or 0)
+        t[1] += int(r["basarili"] or 0)
+    return top
+
+
 def yz_kullanim(bas, bit):
     yol = os.environ.get("MODEL_USAGE_DB")
     if not yol or not Path(yol).exists():
@@ -550,8 +563,11 @@ def saatlik_rapor(y, bas, h):
     for r in gor:
         csv_ekle(y.rap / "SOURCE_REPORT.csv", {"saat": h, "gorev": r["gorev"], "durum": r["durum"], "hata_sinifi": r["hata_sinifi"], "sure_sn": r["sure_sn"]})
     darbogaz = darbogaz_tespit(met, gor)
-    yz_metin = ", ".join("{} {} çağrı ({} başarılı)".format(r["saglayici"], r["cagri"], r["basarili"]) for r in yz) if yz else (
-        "kullanım kaydı okunamadı" if yz is None else "çağrı yok")
+    if yz is None:
+        yz_metin = "kullanım kaydı okunamadı (anahtar yoksa model adımları yedek yola düşer)"
+    else:
+        yz_metin = "sıra deepseek → groq → openrouter; " + ", ".join(
+            "{} {} çağrı ({} başarılı)".format(ad, t[0], t[1]) for ad, t in yz_saglayici_toplam(yz).items())
     sonraki = asama(y.cfg, h)["ad"]
     md = [f"# Saat {h:02d} ({p_bas} – {p_bit} UTC)", "",
           f"1. **Kapasite:** CPU ort. %{cpu['ort']} (en çok %{cpu['max']}, p95 %{cpu['p95']}); RAM ort. %{ram['ort']} (en çok %{ram['max']}); ölçüm {cpu['n']} dakika.",
