@@ -1,0 +1,4798 @@
+{
+ "uretildi": "2026-12-13T18:10:10Z",
+ "istek": 36,
+ "not": "Yayın değerleridir (kendi yılı ve yeri); AgroEngine hesabı değildir; editör doğrulaması bekler.",
+ "pilotlar": {
+  "1": [
+   {
+    "openalex": "W4280494380",
+    "doi": "10.29185/hayuretim.1060043",
+    "baslik": "Determination of Buffalo Milk Production Cost: The Case of Iğdır Province",
+    "yil": 2022,
+    "dergi": "Hayvansal Üretim",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "milk production cost dairy farms",
+    "degerler": [
+     {
+      "alinti": "It was calculated that the selling price of per kilogram of buffalo milk is 1.67 ,thecostis0.59,thecostis0.59and the net profit is 1.08 $.",
+      "birimli_deger": [
+       "1.08 $"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4282969775",
+    "doi": "10.46291/ispecjasvol6iss2id307",
+    "baslik": "Innovation Adoption and Its Effect on the Profitability of Dairy Farms in Sahiwal District, Punjab, Pakistan",
+    "yil": 2022,
+    "dergi": "ISPEC Journal of Agricultural Sciences",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "milk production cost dairy farms",
+    "degerler": [
+     {
+      "alinti": "The mean value of quarterly profit across dairy farms was 30772.71 TL with NPV and BCR values of 222.44 and 1.68 respectively.",
+      "birimli_deger": [
+       "30772.71 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7233601191",
+    "doi": "10.47115/bsagriculture.1928989",
+    "baslik": "Ration Optimization and Sensitivity Analysis via Linear Programming in Dairy Farms: A Case Study of Niğde Province",
+    "yil": 2026,
+    "dergi": "Black Sea Journal of Agriculture",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "milk production cost dairy farms",
+    "degerler": [
+     {
+      "alinti": "The results indicated that the optimized rations provided an average daily cost saving of 61.39 TL per animal (14.98%).",
+      "birimli_deger": [
+       "61.39 TL per animal"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4387540101",
+    "doi": "10.3390/en16207043",
+    "baslik": "The Technical and Economic Assessment of a Solar Rooftop Grid-Connected Photovoltaic System for a Dairy Farm",
+    "yil": 2023,
+    "dergi": "Energies",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "milk production cost dairy farms",
+    "degerler": [
+     {
+      "alinti": "The net present value (NPV) of the system was calculated as $36,463.39, and the levelized cost of electricity (LCOE) was calculated as 0.065 $/kWh.",
+      "birimli_deger": [
+       "0.065 $/"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3093914249",
+    "doi": "10.24925/turjaf.v8i10.2236-2242.3730",
+    "baslik": "İzmir İlinde Süt Sığırcılığı İşletmelerinin Ekonomik Analizi",
+    "yil": 2020,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Brüt üretim değeri 67.211$ olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "67.211$"
+      ]
+     },
+     {
+      "alinti": "İşletme başına ortalama brüt kar 22.612$, net kar 7.007$ ve oransal kar %12 olarak tahmin edilmiştir.",
+      "birimli_deger": [
+       "22.612$",
+       "7.007$"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W283557709",
+    "doi": "10.1501/vetfak_0000002501",
+    "baslik": "Süt sığırcılığı işletmelerinde fertilite bozukluklarından kaynaklanan finansal kayıpların hesaplanması",
+    "yil": 2012,
+    "dergi": "Ankara Üniversitesi Veteriner Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "In general, average financial losses due to 1 day delay of AFC and CI determined as 15.6 TL/cow (10.4 US$/cow) and 11.3 TL/day (7.5 US$/cow).",
+      "birimli_deger": [
+       "15.6 TL/",
+       "10.4 US$/",
+       "11.3 TL/da",
+       "7.5 US$/"
+      ]
+     },
+     {
+      "alinti": "Consequently, total financial losses due to deviations from target levels for AFC, CI and NIPC were calculated as 3.345.092 TL (2.230.061 US$)",
+      "birimli_deger": [
+       "3.345.092 TL",
+       "2.230.061 US$"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7167683791",
+    "doi": "10.36846/cjafs.2026.223",
+    "baslik": "Çukurova Koşullarında Süt Sığırcılığı İşletmesi İçin Çatı Tipi GES Uygulamasının Tekno-Ekonomik Değerlendirmesi",
+    "yil": 2026,
+    "dergi": "Çukurova Üniversitesi Ziraat Fakültesi dergisi/Çukurova tarım ve gıda bilimleri dergisi :/Çukurova tarım ve gıda bilimleri dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "GES için öngörülen toplam maliyet KDV dahil toplam 827864.91 $ değerindedir.",
+      "birimli_deger": [
+       "827864.91 $"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4290458347",
+    "doi": "10.24925/turjaf.v10i7.1214-1223.5093",
+    "baslik": "Süt Sığırcılığı İşletmelerinde Yem Tüketimi ve Yem Dönüşüm Oranının Belirlenmesi: Hatay İli Örneği",
+    "yil": 2022,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "The average cattle stock was 11.02 heads, the number of dairy cattle was 4.87 heads, the milk yield per dairy cattle was 5.619 lt/head, and the milk income was calculated as 2.811 US$/head.",
+      "birimli_deger": [
+       "2.811 US$/head"
+      ]
+     },
+     {
+      "alinti": "Considering the average of the enterprises; for 100 US$ of feed consumption, the gross production value of dairy cattle was calculated as 236.02 US$, and the milk income was calculated as 195.72 US$.",
+      "birimli_deger": [
+       "100 US$",
+       "236.02 US$",
+       "195.72 US$"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3037491493",
+    "doi": "10.29185/hayuretim.697322",
+    "baslik": "İnek Sütü Üretiminde Maliyet Analizi: İzmir’in Foça İlçesi Örneği",
+    "yil": 2020,
+    "dergi": "Hayvansal Üretim",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Üretici eline geçen ortalama süt fiyatı 1.24 TL/kg olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "1.24 TL/kg"
+      ]
+     },
+     {
+      "alinti": "Ortalama birim süt maliyeti 1.19 TL/kg olarak saptanmıştır.",
+      "birimli_deger": [
+       "1.19 TL/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4400359532",
+    "doi": "10.29278/azd.1433917",
+    "baslik": "Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz",
+    "yil": 2024,
+    "dergi": "Akademik Ziraat Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Mevcut işletmede (Toplam gelir)⁄(Toplam gider) oranı ortalama 1.259 TL olarak belirlenmiş ve işletmenin yıllık karı ortalama %84.72 oranında artmıştır.",
+      "birimli_deger": [
+       "1.259 TL"
+      ]
+     },
+     {
+      "alinti": "İşletmede ortalama 1 L sütün toplam maliyeti, yemleme maliyeti, satış fiyatı ve kar-zarar durumu sırasıyla 2.72 TL, 1.85 TL, 2.50 TL ve -0.22 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "2.72 TL",
+       "1.85 TL",
+       "2.50 TL",
+       "0.22 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4385198778",
+    "doi": "10.32707/ercivet.1332151",
+    "baslik": "Entansif Süt Sığırcılığında Buzağı Hastalıkları ve Ölümlerine Bağlı Ekonomik Kayıpların Belirlenmesi",
+    "yil": 2023,
+    "dergi": "Erciyes Üniversitesi Veteriner Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Çalışmada sütten kesime kadar sağlıklı, hastalanıp iyileşen ve ölen buzağıların ortalama büyütme maliyetleri sırasıyla 6295.3TL ($340.2), 6508.6TL ($351.8) ve 2547.3TL ($137.7) olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "6295.3TL",
+       "6508.6TL",
+       "2547.3TL"
+      ]
+     },
+     {
+      "alinti": "Buzağı hastalıklarının işletmeye toplam maliyeti 122650.8TL/yıl (6629.8 $/yıl) olurken, ölümlerin toplam ekonomik kaybı 1462618.8TL/yıl (79060.5 $/yıl) olmuştur.",
+      "birimli_deger": [
+       "122650.8TL/",
+       "6629.8 $/",
+       "1462618.8TL/",
+       "79060.5 $/"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2623682821",
+    "doi": "10.17097/ataunizfd.320335",
+    "baslik": "Sakarya İlinde Fındık Üretimi Yapan İşletmelerin Karlılık Analizi ve Pazarlama Yapısı",
+    "yil": 2017,
+    "dergi": "Atatürk University Journal of Agricultural Faculty",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "The average yield of shell hazelnuts is 141.61 kg/da, the total cost of production is 714.27 ₺/da, sum of varying costs is 596.30 ₺/da and the cost of shell hazelnut is 5.044 ₺/kg.",
+      "birimli_deger": [
+       "714.27 ₺/da",
+       "596.30 ₺/da",
+       "5.044 ₺/kg"
+      ]
+     },
+     {
+      "alinti": "Gross profit in per decar was 1 440.05 ₺ and net profit was 1 322.08.",
+      "birimli_deger": [
+       "1 440.05 ₺"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2792118368",
+    "doi": "10.20289/zfdergi.390743",
+    "baslik": "İzmir, Çanakkale ve Balıkesir İllerinde Keçi Sütü Maliyetinin Saptanması Üzerine Bir Araştırma",
+    "yil": 2018,
+    "dergi": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Üretici eline geçen ortalama süt fiyatı 1.31 TL/kg’dır.",
+      "birimli_deger": [
+       "1.31 TL/kg"
+      ]
+     },
+     {
+      "alinti": "İşletmelerde ortalama süt maliyeti 0.75 TL/kg olarak saptanmıştır.",
+      "birimli_deger": [
+       "0.75 TL/kg"
+      ]
+     },
+     {
+      "alinti": "Desteklerden yararlanılmaması durumunda maliyet 0.98 TL/kg olmaktadır.",
+      "birimli_deger": [
+       "0.98 TL/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7171535745",
+    "doi": "10.36483/vanvetj.1935989",
+    "baslik": "Konya İli Kadınhanı ve Sarayönü İlçelerinde Seçilmiş Bazı Hayvan Hastalıklarının Ekonomik Önemi Üzerine Araştırma",
+    "yil": 2026,
+    "dergi": "Van veterinary journal",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Endemik hastalıklarda vaka başına en yüksek kayıp metritis (3.920 TL), en düşük kayıp ise ayak hastalıklarından (2.010 TL) kaynaklanmıştır.",
+      "birimli_deger": [
+       "3.920 TL",
+       "2.010 TL"
+      ]
+     },
+     {
+      "alinti": "İncelenen 55 işletmede saptanan toplam 601 endemik vakada, erken elden çıkarma kaynaklı mali kayıp 10.509.000 TL olarak hesaplanırken; şap, brucella ve tüberküloz gibi epidemik hastalıkların neden olduğu toplam zarar 2.014.714 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "10.509.000 TL",
+       "2.014.714 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3100592521",
+    "doi": "10.18016/ksutarimdoga.vi.764181",
+    "baslik": "Başlıca Sebze Ürünlerinde Üretim Maliyetlerini Etkileyen Faktörlerin Belirlenmesi",
+    "yil": 2021,
+    "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Anket sonucunda biber, domates, kabak, patlıcan ve hıyar ürünlerinin 1 kg maliyetleri sırasıyla 2.41 TL, 2.37 TL, 2.69 TL, 3.07 TL ve 2.46 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "2.41 TL",
+       "2.37 TL",
+       "2.69 TL",
+       "3.07 TL"
+      ]
+     },
+     {
+      "alinti": "Biber üretiminin 1 kg brüt kârı 0.39 TL, 1 kg net kârı -0.24 TL, domates üretiminin 1 kg brüt kârı 0.35 TL, 1 kg net kârı -0.26 TL, kabak üretiminin 1 kg brüt kârı 0.23 TL, 1 kg net kârı -0,56 TL, patlıcan üretiminin 1 kg brüt kârı 0.44 TL, 1 kg net kârı -0.41 TL ve hıyar üretiminin 1 kg brüt kârı 0",
+      "birimli_deger": [
+       "0.39 TL",
+       "0.24 TL",
+       "0.35 TL",
+       "0.26 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3090600165",
+    "doi": "10.24925/turjaf.v8i9.1952-1964.3587",
+    "baslik": "Türkiye‘de Alabalık Yetiştiriciliği Yapan İşletmelerin Ekonomik Performanslarının Analizi",
+    "yil": 2020,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "süt sığırcılığı işletme maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "İşletmelerin bir ton üretim kapasitesine düşen net kârları; küçük ölçekli işletmelerde 2.374 TL, orta ölçekli işletmelerde 1.322 TL, büyük ölçekli işletmelerde ise 1.896 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "2.374 TL",
+       "1.322 TL",
+       "1.896 TL"
+      ]
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "openalex": "W3098373326",
+    "doi": null,
+    "baslik": "Economic Analysis of Beef Cattle Operations of Amasya Province in Turkey",
+    "yil": 2019,
+    "dergi": "journal of new results in science",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "beef cattle fattening cost profitability",
+    "degerler": [
+     {
+      "alinti": "Again, as the average of operations, total production cost was calculated as 1 655.34 TL for local races, 1 747.71 TL for hybrid races and 1 630.92 TL for culture races.",
+      "birimli_deger": [
+       "1 655.34 TL",
+       "1 747.71 TL",
+       "1 630.92 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3093210216",
+    "doi": "10.3389/fvets.2020.557190",
+    "baslik": "Economic Analysis of Increasing Foot-and-Mouth Disease Vaccination Frequency: The Case of the Biannual Mass Vaccination Strategy",
+    "yil": 2020,
+    "dergi": "Frontiers in Veterinary Science",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "beef cattle fattening cost profitability",
+    "degerler": [
+     {
+      "alinti": "Results revealed that the net economic impact, which is the benefit that exceeds the losses and costs of increasing the frequency of vaccination, is 76.4 TL ($15.9) per cattle.",
+      "birimli_deger": [
+       "76.4 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4323362529",
+    "doi": "10.15312/eurasianjvetsci.2023.396",
+    "baslik": "Economic evaluation of livestock enterprises supported by the expert hands project in rural areas",
+    "yil": 2023,
+    "dergi": "Eurasian journal of veterinary sciences",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "beef cattle fattening cost profitability",
+    "degerler": [
+     {
+      "alinti": "Büyükbaş işletmelerin ortalama 1.781 TL, küçükbaş işletmelerin ise ortalama 17.281 TL kar elde ettiği tespit edilmiştir.",
+      "birimli_deger": [
+       "1.781 TL",
+       "17.281 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2801998938",
+    "doi": "10.1093/jas/sky150",
+    "baslik": "Effect of yearling steer sequence grazing of perennial and annual forages in an integrated crop and livestock system on grazing performance, delayed feedlot entry, finishing performance, carcass measu",
+    "yil": 2018,
+    "dergi": "Journal of Animal Science",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "beef cattle fattening cost profitability",
+    "degerler": [
+     {
+      "alinti": "Ten-year (2003 to 2012) hedging and net return sensitivity analysis revealed that the FLT treatment underperformed 7 of 10 yr and futures hedging protection against catastrophic losses were profitable 40, 30, and 20% of the time period for ANN, PST, and FLT, respectively.",
+      "birimli_deger": [
+       "20%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3093914249",
+    "doi": "10.24925/turjaf.v8i10.2236-2242.3730",
+    "baslik": "İzmir İlinde Süt Sığırcılığı İşletmelerinin Ekonomik Analizi",
+    "yil": 2020,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "besi sığırcılığı maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Brüt üretim değeri 67.211$ olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "67.211$"
+      ]
+     },
+     {
+      "alinti": "İşletme başına ortalama brüt kar 22.612$, net kar 7.007$ ve oransal kar %12 olarak tahmin edilmiştir.",
+      "birimli_deger": [
+       "22.612$",
+       "7.007$"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3109219678",
+    "doi": "10.15312/eurasianjvetsci.2018.204",
+    "baslik": "Limuzin ırkı sığırlarda besi başlangıcındaki canlı ağırlığın ekonomik açıdan besi performansına etkisi",
+    "yil": 2018,
+    "dergi": "Eurasian journal of veterinary sciences",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "besi sığırcılığı maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Grup'ta bulunmakla birlikte gruplar genelinde hayvan başına ortalama canlı ağırlık maliyeti 12,27 TL/ kg (3,40 US$/kg) ve canlı ağırlık artış maliyeti 8,58 TL/kg (2,38 US$/kg) olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "12,27 TL/ kg",
+       "3,40 US$/kg",
+       "8,58 TL/kg",
+       "2,38 US$/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2898494767",
+    "doi": "10.31196/huvfd.325720",
+    "baslik": "Kırşehir İli Merkez İlçede Sığır Besiciliği Yapan İşletmelerin Ekonomik Analizi",
+    "yil": 2017,
+    "dergi": "Harran Üniversitesi Veteriner Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "besi sığırcılığı maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Canlı ağırlık artış maliyeti küçük, orta ve büyük ölçekli işletmelerde sırasıyla 9.7 TL, 8.8 TL ve 7.8 TL olarak hesaplanmış ve aradaki fark önemli bulunmuştur (P<0.001).",
+      "birimli_deger": [
+       "9.7 TL",
+       "8.8 TL",
+       "7.8 TL"
+      ]
+     },
+     {
+      "alinti": "Sonuç olarak, büyük ve orta ölçekli işletmeler sırasıyla 606 TL/baş ve 132 TL/baş kâr elde ederken, küçük ölçekli işletmeler 492 TL/baş zarar etmişlerdir.",
+      "birimli_deger": [
+       "606 TL/baş",
+       "132 TL/baş",
+       "492 TL/baş"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4223625140",
+    "doi": "10.24998/maeusabed.1009489",
+    "baslik": "Evaluation of Holstein and Simental farms in Burdur under the IPARD program in terms of profitability",
+    "yil": 2022,
+    "dergi": "Mehmet Akif Ersoy Üniversitesi Sağlık Bilimleri Enstitüsü Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "besi sığırcılığı maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Within the scope of the research, financial profitability is %14.58; economic profitability %0.10; rantability factor %24.42; expense/revenue ratio %1.11; the cost of 1 kg milk was determined as 1.63 TL (0.29 $).",
+      "birimli_deger": [
+       "1.63 TL",
+       "0.29 $"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3090600165",
+    "doi": "10.24925/turjaf.v8i9.1952-1964.3587",
+    "baslik": "Türkiye‘de Alabalık Yetiştiriciliği Yapan İşletmelerin Ekonomik Performanslarının Analizi",
+    "yil": 2020,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "besi sığırcılığı maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "İşletmelerin bir ton üretim kapasitesine düşen net kârları; küçük ölçekli işletmelerde 2.374 TL, orta ölçekli işletmelerde 1.322 TL, büyük ölçekli işletmelerde ise 1.896 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "2.374 TL",
+       "1.322 TL",
+       "1.896 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4226426241",
+    "doi": null,
+    "baslik": "ECONOMIC AND FUNCTIONAL ANALYSIS OF THE ORGANIC CATTLE BREEDING ENTERPRISES IN AYVACIK DISTRICT OF ÇANAKKALE PROVINCE",
+    "yil": 2021,
+    "dergi": "Sosyal Bilimler Metinleri",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "besi sığırcılığı maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Net profits were found as 53.995,07 TL and 89.773,21 TL in native and cross breed animals, respectively.",
+      "birimli_deger": [
+       "53.995,07 TL",
+       "89.773,21 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4390114848",
+    "doi": "10.61513/tead.1395570",
+    "baslik": "Tarımsal Girdi Temininde Tarım Kredi Kooperatiflerinin Rolü: Gaziantep İli Yavuzeli İlçesi Örneği",
+    "yil": 2023,
+    "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "besi sığırcılığı maliyet karlılık",
+    "degerler": [
+     {
+      "alinti": "Ortakların tarımsal üretimden elde ettikleri yıllık ortalama gelirleri 58.602 TL olup, tarımsal üretim için yıllık ortalama 34.641 TL bütçe ayırdıkları tespit edilmiştir.",
+      "birimli_deger": [
+       "58.602 TL",
+       "34.641 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2070816920",
+    "doi": "10.1501/tarimbil_0000001331",
+    "baslik": "Tokat İli Turhal İlçesinde Sığır Besiciliğinde Üretim Maliyeti ve Canlı Ağırlık Artışına Etki Eden Faktörler",
+    "yil": 2015,
+    "dergi": "Tarım Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "canlı ağırlık artış maliyeti besi",
+    "degerler": [
+     {
+      "alinti": "1 baş hayvanın besi sonu maliyeti; yerli ırklarda 1779.72 TL, melez ırklarda 1877.06 TL ve kültür ırklarında 2384.59 TL’dir.",
+      "birimli_deger": [
+       "1779.72 TL",
+       "1877.06 TL",
+       "2384.59 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4382342855",
+    "doi": null,
+    "baslik": "Kırmızı Et Arzını Etkileyen Faktörlerin Belirlenmesinde Üretici Kararlarının Değerlendirilmesi: TR83 Bölgesi Örneği",
+    "yil": 2023,
+    "dergi": "Gaziosmanpaşa Bilimsel Araştırma Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "canlı ağırlık artış maliyeti besi",
+    "degerler": [
+     {
+      "alinti": "İncelenen besi sığırcılığı işletmelerinde besi sığırı başına brüt marj 9 819.78 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "9 819.78 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W189755681",
+    "doi": "10.1501/vetfak_0000002589",
+    "baslik": "Zavot ırkı sığırlarda karkas özellikleri ve karkas parçalamanın ekonomik yönü",
+    "yil": 2013,
+    "dergi": "Ankara Üniversitesi Veteriner Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "canlı ağırlık artış maliyeti besi",
+    "degerler": [
+     {
+      "alinti": "The cost of cutting per carcass was calculated as 78.84 TL.",
+      "birimli_deger": [
+       "78.84 TL"
+      ]
+     },
+     {
+      "alinti": "Marketing the carcasses in parts instead of as a whole increased the net income by 242.9 TL per carcass.",
+      "birimli_deger": [
+       "242.9 TL per"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2726873264",
+    "doi": "10.25308/aduziraat.296928",
+    "baslik": "Siyah–Alaca, Esmer ve Simmental Tosunların Besi Performansı, Karkas ve Et Kalite Özellikleri",
+    "yil": 2017,
+    "dergi": "Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "feedlot cattle live weight gain cost",
+    "degerler": [
+     {
+      "alinti": "The values of HF and BS bulls in the first group were determined 549.20±16.87 and 512.62±16.86 kg for final weight (FW), 1.34±0.05 and 1.35±0.06 kg for average daily gain (ADG), 52.51±0.59 and 54.40±0.66% for dressing percentage (DP), 279.44±3.28 and 289.40±3.69 kg for hot carcass weight (HCW), 66.8",
+      "birimli_deger": [
+       "0.66%",
+       "1.98%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2144395145",
+    "doi": "10.24925/turjaf.v3i8.680-686.480",
+    "baslik": "Hatay İlinde Meyve Fidanı Üreten İşletmelerin Ekonomik Analizi",
+    "yil": 2015,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "sığır besiciliği ekonomik analiz",
+    "degerler": [
+     {
+      "alinti": "Gross output, net profit and agricultural income are calculated as 593.108 TL, 365.200 TL and 411.980 TL.",
+      "birimli_deger": [
+       "593.108 TL",
+       "365.200 TL",
+       "411.980 TL"
+      ]
+     },
+     {
+      "alinti": "In addition to the average fixed costs and variable costs are found as 80.828 TL and 109.842 TL in enterprises respectively.",
+      "birimli_deger": [
+       "80.828 TL",
+       "109.842 TL"
+      ]
+     },
+     {
+      "alinti": "Also, the cost of per sapling and selling price of saplings were calculated as 1.87 TL and 3.36 TL.",
+      "birimli_deger": [
+       "1.87 TL",
+       "3.36 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7216713196",
+    "doi": null,
+    "baslik": "Demographic Structure and Economic Analysis of Cattle Breeding Enterprises in the Central District of Gümüşhane Province",
+    "yil": 2026,
+    "dergi": "DergiPark",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "sığır besiciliği ekonomik analiz",
+    "degerler": [
+     {
+      "alinti": "Büyükbaş hayvancılık geliri küçük işletmelerde ortalama 276 215 TL, orta ölçekli işletmelerde 591 280 TL, büyük işletmelerde ise 1 672 045 TL olarak tespit edilmiştir.",
+      "birimli_deger": [
+       "276 215 TL",
+       "591 280 TL",
+       "672 045 TL"
+      ]
+     }
+    ]
+   }
+  ],
+  "3": [
+   {
+    "openalex": "W4408831435",
+    "doi": "10.37496/rbz5420240002",
+    "baslik": "Determination of in vitro methane production of pomegranate peel and oregano pulp supplementation in ruminant diet",
+    "yil": 2025,
+    "dergi": "Revista Brasileira de Zootecnia",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "soybean meal alternative feed cost ruminant",
+    "degerler": [
+     {
+      "alinti": "Besides, it is thought that the additives used in the study can be used up to 2% in the rations of ruminant animals in regions where they may create waste to reduce feed costs.",
+      "birimli_deger": [
+       "2%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4410068155",
+    "doi": "10.17576/jsm-2025-5404-11",
+    "baslik": "Effects of Dietary Black Cumin Seed Meal on Growth Performance, Meat Quality, Rumen and Blood Parameters in Lambs",
+    "yil": 2025,
+    "dergi": "Sains Malaysiana",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "soybean meal alternative feed cost ruminant",
+    "degerler": [
+     {
+      "alinti": "Although dietary BCSM did not affect growth performance, blood parameters, carcass, and meat traits, BCSM increased meat cooking loss (at 5% level) and meat thawing loss (at 10 % level) compared to control and other treatments (P<0.05).",
+      "birimli_deger": [
+       "5%",
+       "10 %"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4392241126",
+    "doi": "10.3390/ani14050754",
+    "baslik": "Pollutant Gases to Algal Animal Feed: Impacts of Poultry House Exhaust Air on Amino Acid Profile of Algae",
+    "yil": 2024,
+    "dergi": "Animals",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "soybean meal alternative feed cost ruminant",
+    "degerler": [
+     {
+      "alinti": "The overall operating costs for producing 1.0 g L-1 d-1 of dry algal biomass with the existing PBR system were $0.12-0.35 L-1 d-1, $0.10-0.26 L-1 d-1, and $0.11-0.24 L-1 d-1 for Scenedesmus sp., Ankistrodesmus sp., and Synechococcaceae, respectively.",
+      "birimli_deger": [
+       "1, $"
+      ]
+     }
+    ]
+   }
+  ],
+  "4": [
+   {
+    "openalex": "W3174777811",
+    "doi": "10.33988/auvfd.799114",
+    "baslik": "Determination of goat milk cost and assessment of factors affecting the profitability of Saanen goat enterprises in Çanakkale province, Turkey",
+    "yil": 2022,
+    "dergi": "Ankara Üniversitesi Veteriner Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "sheep goat farm profitability production cost",
+    "degerler": [
+     {
+      "alinti": "The cost of 1 L milk and absolute profit in enterprises was determined as 0.42/0.01 $/kg in small-scale, 0.41/0.02 $/kg in medium-scale and 0.38/0.05 $/kg in large-scale enterprises, respectively.",
+      "birimli_deger": [
+       "0.01 $/kg",
+       "0.02 $/kg",
+       "0.05 $/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4413930863",
+    "doi": "10.31797/vetbio.1651857",
+    "baslik": "Estimating the total cost of fasciolosis in sheep and goats in Türkiye with a stochastic simulation model",
+    "yil": 2025,
+    "dergi": "Journal of Advances in VetBio Science and Techniques",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "sheep goat farm profitability production cost",
+    "degerler": [
+     {
+      "alinti": "As a result, annual total cost of fasciolosis for sheep was estimated to be $95.2 million (95% CI, $86.7-$104.2) and for goats $5.7 million (95% CI, $3.6-$7.9).",
+      "birimli_deger": [
+       "86.7-$",
+       "3.6-$"
+      ]
+     },
+     {
+      "alinti": "The annual total cost of the disease in small ruminants was estimated to be $100.9 million (95% CI, $91.8-$110.2) and this amount is equally to 0.8% of total livestock production value in Türkiye.",
+      "birimli_deger": [
+       "91.8-$"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4389149404",
+    "doi": "10.3389/fenvs.2023.1289635",
+    "baslik": "Reducing carbon emission in the goat farms by switching from conventional goat farming to green goat farm typology",
+    "yil": 2023,
+    "dergi": "Frontiers in Environmental Science",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "sheep goat farm profitability production cost",
+    "degerler": [
+     {
+      "alinti": "Typical Turkish goat farms gained agricultural income by 2.47 USD per kg of GHG emission.",
+      "birimli_deger": [
+       "2.47 USD per kg"
+      ]
+     },
+     {
+      "alinti": "Based on the research results, typical Turkish goat farms faced with an income sacrifice of 2.85 USD per kg GHG emission reduction to reach the level of environmentally friendly goat farms having minimum GHG emission in a year.",
+      "birimli_deger": [
+       "2.85 USD per kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4282969775",
+    "doi": "10.46291/ispecjasvol6iss2id307",
+    "baslik": "Innovation Adoption and Its Effect on the Profitability of Dairy Farms in Sahiwal District, Punjab, Pakistan",
+    "yil": 2022,
+    "dergi": "ISPEC Journal of Agricultural Sciences",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "sheep goat farm profitability production cost",
+    "degerler": [
+     {
+      "alinti": "The mean value of quarterly profit across dairy farms was 30772.71 TL with NPV and BCR values of 222.44 and 1.68 respectively.",
+      "birimli_deger": [
+       "30772.71 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7117542770",
+    "doi": "10.46897/livestockstudies.1845164",
+    "baslik": "Economic Sustainability and Future Prospects of Mohair (Angora) Goat Breeding: The Case of Nallıhan District of Ankara Province",
+    "yil": 2025,
+    "dergi": "Livestock Studies",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "sheep goat farm profitability production cost",
+    "degerler": [
+     {
+      "alinti": "The production cost was calculated as 29,229.48 TRY per AU, with 77.60% attributed to variable costs and 22.40% to fixed costs.",
+      "birimli_deger": [
+       "29,229.48 TRY per"
+      ]
+     },
+     {
+      "alinti": "Profitability indicators showed an average gross profit of 11,066.36 TRY per AU, absolute profit of 4,519.88 TRY per AU, and a relative profit ratio of 1.15.",
+      "birimli_deger": [
+       "11,066.36 TRY per",
+       "4,519.88 TRY per"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4416942501",
+    "doi": "10.37908/mkutbd.1747319",
+    "baslik": "Koyun yetiştiriciliğinde maliyet ve kârlılık analizi: Yozgat ili örneği",
+    "yil": 2025,
+    "dergi": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "koyun keçi işletme karlılık maliyet",
+    "degerler": [
+     {
+      "alinti": "Bölgede işletmelerin koyun yetiştiriciliğinden elde ettikleri gayri safi üretim değeri 31 989.74 TL/BBHB, mutlak kar 15 086.52 TL/BBHB, brüt kar ise 19 363.24 TL/BBHB olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "31 989.74 TL/",
+       "15 086.52 TL/",
+       "19 363.24 TL/"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2792118368",
+    "doi": "10.20289/zfdergi.390743",
+    "baslik": "İzmir, Çanakkale ve Balıkesir İllerinde Keçi Sütü Maliyetinin Saptanması Üzerine Bir Araştırma",
+    "yil": 2018,
+    "dergi": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "koyun keçi işletme karlılık maliyet",
+    "degerler": [
+     {
+      "alinti": "Üretici eline geçen ortalama süt fiyatı 1.31 TL/kg’dır.",
+      "birimli_deger": [
+       "1.31 TL/kg"
+      ]
+     },
+     {
+      "alinti": "İşletmelerde ortalama süt maliyeti 0.75 TL/kg olarak saptanmıştır.",
+      "birimli_deger": [
+       "0.75 TL/kg"
+      ]
+     },
+     {
+      "alinti": "Desteklerden yararlanılmaması durumunda maliyet 0.98 TL/kg olmaktadır.",
+      "birimli_deger": [
+       "0.98 TL/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3109441101",
+    "doi": "10.24925/turjaf.v8i11.2491-2497.3981",
+    "baslik": "Süt Keçisi Yetiştiren İşletmelerin Ekonomik Sürdürülebilirliği ve Aile Geçimi İçin Sürü Büyüklüğünün Tespiti",
+    "yil": 2020,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "koyun keçi işletme karlılık maliyet",
+    "degerler": [
+     {
+      "alinti": "İşletmelerde 1 lt süt maliyeti 1,73 TL (0,36 Dolar), (2018 yılı 1 Dolar kuru ortalaması 4,81 TL) olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "1,73 TL",
+       "4,81 TL"
+      ]
+     },
+     {
+      "alinti": "1 kg keçi sütü fiyatı olan 3 TL (0,62 Dolar), (Çanakkale, Türkiye, satış fiyatı, 2018) dikkate alındığında;",
+      "birimli_deger": [
+       "3 TL"
+      ]
+     },
+     {
+      "alinti": "İşletmelerin ortalama olarak litre başına 1,27 TL/lt, (%42) kar elde ettikleri belirlenmiştir.",
+      "birimli_deger": [
+       "1,27 TL/l"
+      ]
+     },
+     {
+      "alinti": "Hesaplanan parametreler ile bir sağmal keçiden bir üretim döneminde sadece süt satışından 602,27 TL (125,21 Dolar) kar elde edilmiştir.",
+      "birimli_deger": [
+       "602,27 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4405851532",
+    "doi": "10.47027/duvetfd.1437107",
+    "baslik": "“Köyümde Yaşamak İçin Bir Sürü Nedenim Var” Projesine Katılan Hayvancılık İşletmelerinin Genel Yapısı ve Proje Başarı Beklentisine Etkili Faktörler: Tokat Örneği",
+    "yil": 2024,
+    "dergi": "Dicle Üniversitesi Veteriner Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "koyun keçi işletme karlılık maliyet",
+    "degerler": [
+     {
+      "alinti": "Araştırmada ortalama koyun sayısı 180 baş, tarımsal arazi büyüklüğü 38 da, borç miktar ve vadesi 136835TL ve 57 ay, ilk sıradaki maliyet ve gelir kalemleri sırasıyla yem ve kasaplık satışlar olarak bulunmuştur.",
+      "birimli_deger": [
+       "136835TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2951042590",
+    "doi": "10.7161/omuanajas.458988",
+    "baslik": "Tarımsal sulamaların ekonomik ve sosyal etkilerinin değerlendirilmesi: Asartepe Barajı üzerine bir uygulama",
+    "yil": 2019,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "koyun keçi işletme karlılık maliyet",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde 1. gruptaki üreticilerin 1 kg domates maliyeti 0.54 TL iken 2. grupta olanların 0.50 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.54 TL",
+       "0.50 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4401284368",
+    "doi": "10.37908/mkutbd.1413840",
+    "baslik": "Tarımsal desteklerin hayvancılık işletmelerinin ekonomik sürdürülebilirliğine etkisi",
+    "yil": 2024,
+    "dergi": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "koyun keçi işletme karlılık maliyet",
+    "degerler": [
+     {
+      "alinti": "Çalışmaya katılan işletmelerin üretim döneminde 79 004 TL tarımsal gelir elde ettikleri tespit edilmiştir.",
+      "birimli_deger": [
+       "79 004 TL t"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4323362529",
+    "doi": "10.15312/eurasianjvetsci.2023.396",
+    "baslik": "Economic evaluation of livestock enterprises supported by the expert hands project in rural areas",
+    "yil": 2023,
+    "dergi": "Eurasian journal of veterinary sciences",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "koyun keçi işletme karlılık maliyet",
+    "degerler": [
+     {
+      "alinti": "Büyükbaş işletmelerin ortalama 1.781 TL, küçükbaş işletmelerin ise ortalama 17.281 TL kar elde ettiği tespit edilmiştir.",
+      "birimli_deger": [
+       "1.781 TL",
+       "17.281 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4290458347",
+    "doi": "10.24925/turjaf.v10i7.1214-1223.5093",
+    "baslik": "Süt Sığırcılığı İşletmelerinde Yem Tüketimi ve Yem Dönüşüm Oranının Belirlenmesi: Hatay İli Örneği",
+    "yil": 2022,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "koyun keçi işletme karlılık maliyet",
+    "degerler": [
+     {
+      "alinti": "The average cattle stock was 11.02 heads, the number of dairy cattle was 4.87 heads, the milk yield per dairy cattle was 5.619 lt/head, and the milk income was calculated as 2.811 US$/head.",
+      "birimli_deger": [
+       "2.811 US$/head"
+      ]
+     },
+     {
+      "alinti": "Considering the average of the enterprises; for 100 US$ of feed consumption, the gross production value of dairy cattle was calculated as 236.02 US$, and the milk income was calculated as 195.72 US$.",
+      "birimli_deger": [
+       "100 US$",
+       "236.02 US$",
+       "195.72 US$"
+      ]
+     }
+    ]
+   }
+  ],
+  "5": [
+   {
+    "openalex": "W2187500977",
+    "doi": null,
+    "baslik": "The ProducTion FuncTions oF WheaT ProducTion in Turkey",
+    "yil": 2012,
+    "dergi": "Bulgarian Portal for Open Science",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-sa",
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "For the average research provinces, it has been proved that gross production value of the wheat varies between 533.83€ - 1192.45€ ha-1 and gross profit varies between 205.43€-826.95€ ha-1.",
+      "birimli_deger": [
+       "533.83€",
+       "1192.45€ ha-1",
+       "205.43€",
+       "826.95€ ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4389965681",
+    "doi": "10.18686/fsa.v5i1.1807",
+    "baslik": "Calculation of wheat production costs in Lalapaşa district, Edirne province",
+    "yil": 2023,
+    "dergi": "Probe - Fishery Science & Aquaculture",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "According to the results obtained from the research, the average production costs of wheat yield groups were calculated as 1018.92 TL, 1441.42 TL, and 2276.42 TL, respectively.",
+      "birimli_deger": [
+       "1018.92 TL",
+       "1441.42 TL",
+       "2276.42 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4410952494",
+    "doi": "10.3390/su17115112",
+    "baslik": "Evaluation of the Profitability and Competitiveness of Strategic Products with the Policy Analysis Matrix: The Case of Tekirdağ, Türkiye",
+    "yil": 2025,
+    "dergi": "Sustainability",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The findings reveal positive private profitability for wheat (354.86 USD/ha) and sunflower (240.82 USD/ha), with higher social profitability (431.78 USD/ha for wheat, 641.39 USD/ha for sunflower) indicating inherent efficiency.",
+      "birimli_deger": [
+       "354.86 USD/ha",
+       "240.82 USD/ha",
+       "431.78 USD/ha",
+       "641.39 USD/ha"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4416564789",
+    "doi": "10.2478/mittklbg-2025-0006",
+    "baslik": "Mulberry Production Cost and Marketing in Uzundere District",
+    "yil": 2025,
+    "dergi": "Mitteilungen Klosterneuburg Journal of Viticulture Oenology Pomology and Fruit Processing",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "In mulberry production, the total variable costs were found to be 1016.66 €/ha, the total fixed costs were found to be 1431.74 €/ha and the total production costs were found to be 2448.40 €/ha.",
+      "birimli_deger": [
+       "1016.66 €/ha",
+       "1431.74 €/ha",
+       "2448.40 €/ha"
+      ]
+     },
+     {
+      "alinti": "The cost of 1 kg of fresh mulberries is calculated as 0.29 €.",
+      "birimli_deger": [
+       "0.29 €"
+      ]
+     },
+     {
+      "alinti": "In fresh mulberry production, gross profit per hectare was found to be 4303.06 € and net profit was found to be 2871.32 €.",
+      "birimli_deger": [
+       "4303.06 €",
+       "2871.32 €"
+      ]
+     },
+     {
+      "alinti": "Farms make a profit of 0.33 €/kg from fresh mulberry, 1.78 €/kg from dried mulberry and 5.57 €/kg from molasses.",
+      "birimli_deger": [
+       "0.33 €/kg",
+       "1.78 €/kg",
+       "5.57 €/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2606092161",
+    "doi": "10.7161/omuanajas.289048",
+    "baslik": "The effect of changes in opportunity costs and prices of some agricultural products such as sugar beet, corn,wheat etc. used for bioethanol production on the cost of bioethanol production is not adequ",
+    "yil": 2017,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "Research findings showed that production cost per litre bioethanol produced from sugar beet molasses, corn, wheat and corn-wheat mixture were 2.50 TL, 2.84 TL, 2.95 and 2.84 TL, respectively.",
+      "birimli_deger": [
+       "2.50 TL",
+       "2.84 TL",
+       "2.84 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4414340793",
+    "doi": "10.33462/jotaf.1668407",
+    "baslik": "Energy and Economic Balance of Lavender Honey Production in Isparta Province",
+    "yil": 2025,
+    "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The total cost incurred in the production of lavender honey was 30.628.77 TL, the amount of honey produced was 525.50 kg and the production cost of 1 kg of lavender honey was 58.28 TL.",
+      "birimli_deger": [
+       "30.628.77 TL",
+       "58.28 TL"
+      ]
+     },
+     {
+      "alinti": "According to these indicators, gross production value was computed as 131.825 TL, variable costs as 10.839.25 TL, fixed costs as 19.789.52 TL, production costs as 30.628.77 TL, gross profit as 120.985.75 TL, net profit as 101.196.23 TL and relative profit as 4.30.",
+      "birimli_deger": [
+       "131.825 TL",
+       "10.839.25 TL",
+       "19.789.52 TL",
+       "30.628.77 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4210286647",
+    "doi": "10.17582/journal.sja/2022/38.2.409.416",
+    "baslik": "Economic Analysis of Plum Production in Izmir Province, Turkey",
+    "yil": 2022,
+    "dergi": "Sarhad Journal of Agriculture",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "Total production costs are determined as 4215.74US$ ha -1 and variable costs as 1496.88US$ ha -1 .Net profit per decare in plum cultivation was calculated as 816.82US$ ha -1 , relative profit 1.19 and unit plum cost was calculated as 0.44 US$ ha -1 .",
+      "birimli_deger": [
+       "4215.74US$ ha",
+       "1496.88US$ ha",
+       "816.82US$ ha",
+       "0.44 US$ ha"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2125357005",
+    "doi": "10.3382/japr.2012-00612",
+    "baslik": "Comparison of different molting methods and evaluation of the effects of postmolt diets supplemented with humate and carnitine on performance, egg quality, and profitability of laying hens",
+    "yil": 2013,
+    "dergi": "The Journal of Applied Poultry Research",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The lowest BW loss (21.08%) for the first 10 d was found in the barley + feed (B+F) method.",
+      "birimli_deger": [
+       "21.08%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3005315242",
+    "doi": "10.7161/omuanajas.602585",
+    "baslik": "Türkiye’de kenevir yetiştiriciliğinin ekonomik olarak yapılabilirliği: Samsun ili Vezirköprü ilçesi örneği",
+    "yil": 2020,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "It is calculated that the average cost of 1 kg stalk is 1.8 TRY, 1 kg seed cost is 30.0 TRY and 1 kg fibre cost is 22.8 TRY.",
+      "birimli_deger": [
+       "1.8 TRY",
+       "30.0 TRY",
+       "22.8 TRY"
+      ]
+     },
+     {
+      "alinti": "When post-harvest fibre extraction is carried out with machines developed for this purpose, the cost of 1 kg of fibre can be reduced to 14.9 TRY with the cost of 34.6% less.",
+      "birimli_deger": [
+       "14.9 TRY"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3043101629",
+    "doi": "10.5937/ekopolj2002483y",
+    "baslik": "Analysis of canola (rapeseed) production cost and income in context of oilseeds production support policies: A case study from Trakya region of Turkey",
+    "yil": 2020,
+    "dergi": "Ekonomika poljoprivrede",
+    "acik_erisim": true,
+    "lisans": "cc-by-sa",
+    "arama": "wheat production cost profitability",
+    "degerler": [
+     {
+      "alinti": "In this study, the average production costs of canola were calculated as 600.13 US$ ha-1.",
+      "birimli_deger": [
+       "600.13 US$ ha-1"
+      ]
+     },
+     {
+      "alinti": "Gross profit and net profit excluding support payments were found as 515.98 and 310.32 US$ ha-1, respectively.",
+      "birimli_deger": [
+       "310.32 US$ ha-1"
+      ]
+     },
+     {
+      "alinti": "It was determined that the gross profit and net profit including support payments were found to be 921.37 and 715.72 US$ ha-1.",
+      "birimli_deger": [
+       "715.72 US$ ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3198113551",
+    "doi": "10.33462/jotaf.938556",
+    "baslik": "Orta Karadeniz Bölgesinde Kırsal Alanlar İçin Keten Bir Şans Mı? Kârlılık Analizi ve Yapılabilirliği",
+    "yil": 2021,
+    "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İşletmeler tüm masraflarını karşıladıktan sonra Sinop ili Merkez ilçe Taşmanlı köyünde 715.3 TL da-1, Samsun ili Bafra ilçesi Elifli köyünde 533.2 TL da-1 net kâr elde etmişlerdir.",
+      "birimli_deger": [
+       "715.3 TL da-1",
+       "533.2 TL da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4400359532",
+    "doi": "10.29278/azd.1433917",
+    "baslik": "Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz",
+    "yil": 2024,
+    "dergi": "Akademik Ziraat Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Mevcut işletmede (Toplam gelir)⁄(Toplam gider) oranı ortalama 1.259 TL olarak belirlenmiş ve işletmenin yıllık karı ortalama %84.72 oranında artmıştır.",
+      "birimli_deger": [
+       "1.259 TL"
+      ]
+     },
+     {
+      "alinti": "İşletmede ortalama 1 L sütün toplam maliyeti, yemleme maliyeti, satış fiyatı ve kar-zarar durumu sırasıyla 2.72 TL, 1.85 TL, 2.50 TL ve -0.22 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "2.72 TL",
+       "1.85 TL",
+       "2.50 TL",
+       "0.22 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4206087158",
+    "doi": "10.7161/omuanajas.913874",
+    "baslik": "Gümüşhane İli Kelkit İlçesinde Konvansiyonel ve Organik Silajlık Mısır Üretim Maliyeti",
+    "yil": 2021,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Silajlık mısırın maliyeti konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 0.086 ₺ kg-1 ve 0.072 ₺ kg-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.086 ₺ kg-1",
+       "0.072 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Devlet desteği çıkarıldıktan sonra silajlık mısırın maliyeti konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 0.061 ₺ kg-1 ve 0.035 ₺ kg-1 olarak bulunmuştur.",
+      "birimli_deger": [
+       "0.061 ₺ kg-1",
+       "0.035 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Konvansiyonel ve organik silajlık mısır ortalama satış fiyatı sırasıyla 0.150 ₺ kg-1 ve 0.165 ₺ kg-1 olarak tespit edilmiştir.",
+      "birimli_deger": [
+       "0.150 ₺ kg-1",
+       "0.165 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Ortalama net kar konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 307.23 ₺ da-1 ve 362.84 ₺ da-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "307.23 ₺ da-1",
+       "362.84 ₺ da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7166432319",
+    "doi": "10.61513/tead.1930940",
+    "baslik": "Mısır Tüccarlarının Sosyo-Ekonomik, Ticari ve Karlılık Yapısı: Adana Örneği",
+    "yil": 2026,
+    "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Karlılık analizi sonuçlarına göre mısır ticaretinde ton başına ortalama gelir 3,588.27 TL, toplam masraf 2,927.15 TL, değişken masraf 2,644.63 TL, brüt kar 943.64 TL ve net kar 661.12 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "3,588.27 TL",
+       "2,927.15 TL",
+       "2,644.63 TL",
+       "943.64 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7166459859",
+    "doi": "10.61513/tead.1797137",
+    "baslik": "İklim Değişikliği Boyutunda Tarımsal Üreticilerin Net Karı Yüksek Ürünlere Yönlendirilmesi; Şakayık (Paeonia) Bitkisi Örneği",
+    "yil": 2026,
+    "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde arpanın dekara net getirisi 828 TL, çerezlik ayçiçeğinin dekara net getirisi 2.364 TL, dane mısırın dekara net getirisi 5.498 TL, ekmeklik buğdayın dekara net getirisi 1.583 TL, fasulyenin (kuru) dekara net getirisi 8.203TL, şeker pancarının dekara net getirisi 9.465 TL olduğu",
+      "birimli_deger": [
+       "828 TL",
+       "2.364 TL",
+       "5.498 TL",
+       "1.583 TL"
+      ]
+     },
+     {
+      "alinti": "2 yaşında bir şakayık bahçesinin dekara net getirisinin 466.104 TL, 5 yıllık bir şakayık bahçesinin dekara net getirisinin 1.641.080 TL, 7 yıllık bir şakayık bahçesinin dekara net getirisinin 1.976.474 TL, 10 yıllık şakayık bahçesinin dekara net getirisinin 2.323.078 TL olduğu tespit edilmiştir.",
+      "birimli_deger": [
+       "466.104 TL",
+       "1.641.080 TL",
+       "1.976.474 TL",
+       "2.323.078 TL"
+      ]
+     },
+     {
+      "alinti": "2 yaşında bir şakayık bahçesinin dekara net getirisinin 466.104 TL olduğu ve geleneksel tarla ürünleriyle kıyaslandığında bu getiriyi elde edebilmek için 562 dekar arpa, 294 dekar ekmeklik buğday, 364 dekar makarnalık buğday, 197 dekar çerezlik ayçiçeği, 85 dekar dane mısır, 57 dekar fasulye veya 49",
+      "birimli_deger": [
+       "466.104 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4225718251",
+    "doi": null,
+    "baslik": "Amasya İli Merkez İlçeye Bağlı Köylerde Mısır Üretim Maliyetinin Saptanması",
+    "yil": 2020,
+    "dergi": "Gaziosmanpaşa Bilimsel Araştırma Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "1 kg dane mısır maliyeti 0.56 TL’dir.",
+      "birimli_deger": [
+       "0.56 TL"
+      ]
+     },
+     {
+      "alinti": "1 kg silajlık mısırın maliyeti 0.13 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.13 TL"
+      ]
+     },
+     {
+      "alinti": "Dane mısırın brüt karı 603.69 TL/da, net karı 309.13 TL/da; silajlık mısırın brüt karı 419.60 TL/da net karı 128.59 TL/da olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "603.69 TL/da",
+       "309.13 TL/da",
+       "419.60 TL/da",
+       "128.59 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4403352525",
+    "doi": "10.30910/turkjans.1459086",
+    "baslik": "Mısır Üretiminde Organomineral ve Yaprak Gübre Uygulaması Etkinliğinin Verim ve Karlılık Açısından Değerlendirilmesi",
+    "yil": 2024,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Buna göre DAP-ÜRE uygulaması net kar 7828.85 ₺ da-1,bürüt kar 8267.96 ₺ da-1 ve nispi kar 3.296 ₺ da-1 olarak kaydedilmiştir.",
+      "birimli_deger": [
+       "7828.85 ₺ da-1",
+       "8267.96 ₺ da-1",
+       "3.296 ₺ da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4408606161",
+    "doi": "10.21923/jesd.1590072",
+    "baslik": "METANOLDEN DİMETİL ETER ÜRETİM PROSESİNİN TEKNO-EKONOMİK ANALİZİ",
+    "yil": 2025,
+    "dergi": "Mühendislik Bilimleri ve Tasarım Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Yıllık 55.000 ton DME üretimi için toplam sermaye yatırımı, yıllık işletme maliyeti ve birim DME üretim maliyetinin, sırasıyla, 11,406 M$, 28,375 M$ ve 515,93 $/ton olduğu tahmin edilmektedir.",
+      "birimli_deger": [
+       "515,93 $/ton"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3042678852",
+    "doi": "10.30910/turkjans.708919",
+    "baslik": "Konya İli Çumra İlçesinde Yağlık Ayçiçeği Üretim Maliyetinin Tespiti Üzerine Bir Araştırma",
+    "yil": 2020,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Dekara verim 450,21 kg, 1 kg yağlık ayçiçeği satış fiyatı ise 2,39 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "2,39 TL"
+      ]
+     },
+     {
+      "alinti": "İncelenen işletmelerde gayri safi üretim değeri (GSÜD) 1074,50 TL/da, brüt kar 664,27 TL/da, net kar 308,96 TL/da olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "1074,50 TL/da",
+       "664,27 TL/da",
+       "308,96 TL/da"
+      ]
+     },
+     {
+      "alinti": "İşletmeler ortalamasında 1 kg yağlık ayçiçeğinin maliyeti 1,70 TL iken, net karı 0,69 TL’dir.",
+      "birimli_deger": [
+       "1,70 TL",
+       "0,69 TL"
+      ]
+     },
+     {
+      "alinti": "Nispi kar ise 1.40 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "1.40 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2990607624",
+    "doi": "10.24925/turjaf.v7i11.1990-2000.2985",
+    "baslik": "Çanakkale‘de Tarımsal Faaliyet Gösteren İşletmelerin Üretim Tercihlerinin Ürün Maliyetleriyle Değerlendirilmesi",
+    "yil": 2019,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Ürün maliyetlerine bakıldığında ise domates 0,52 TL/ kg, çeltik 1,56 TL/kg, tane mısır 1,16 TL/kg, silajlık mısır 0,14 TL/kg, buğday 0,69 TL/kg ve ayçiçeği 1,44 TL/kg bulunmuştur.",
+      "birimli_deger": [
+       "0,52 TL/ kg",
+       "1,56 TL/kg",
+       "1,16 TL/kg",
+       "0,14 TL/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3100592521",
+    "doi": "10.18016/ksutarimdoga.vi.764181",
+    "baslik": "Başlıca Sebze Ürünlerinde Üretim Maliyetlerini Etkileyen Faktörlerin Belirlenmesi",
+    "yil": 2021,
+    "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Anket sonucunda biber, domates, kabak, patlıcan ve hıyar ürünlerinin 1 kg maliyetleri sırasıyla 2.41 TL, 2.37 TL, 2.69 TL, 3.07 TL ve 2.46 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "2.41 TL",
+       "2.37 TL",
+       "2.69 TL",
+       "3.07 TL"
+      ]
+     },
+     {
+      "alinti": "Biber üretiminin 1 kg brüt kârı 0.39 TL, 1 kg net kârı -0.24 TL, domates üretiminin 1 kg brüt kârı 0.35 TL, 1 kg net kârı -0.26 TL, kabak üretiminin 1 kg brüt kârı 0.23 TL, 1 kg net kârı -0,56 TL, patlıcan üretiminin 1 kg brüt kârı 0.44 TL, 1 kg net kârı -0.41 TL ve hıyar üretiminin 1 kg brüt kârı 0",
+      "birimli_deger": [
+       "0.39 TL",
+       "0.24 TL",
+       "0.35 TL",
+       "0.26 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3195036263",
+    "doi": "10.21597/jist.843569",
+    "baslik": "Iğdır İlinde Domates Üretim Maliyetinin Belirlenmesi",
+    "yil": 2021,
+    "dergi": "Iğdır Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Ürün satış fiyatı 0.29 $ kg-1, birim maliyet 0.15 $ da-1 olup bölge domates üreticisi kg başına 0.14 $ net kâr elde etmiştir.",
+      "birimli_deger": [
+       "0.29 $ kg-1",
+       "0.15 $ da-1",
+       "0.14 $"
+      ]
+     },
+     {
+      "alinti": "Dekara üretim masrafı toplamı 830.90 $, Gayri Safi Üretim Değeri (GSÜD) 1 608.36 $, Brüt Kâr 844.70 $ ve Net Kâr ise 777.71 $ olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "830.90 $",
+       "1 608.36 $",
+       "844.70 $",
+       "777.71 $"
+      ]
+     },
+     {
+      "alinti": "Dekara 3.64 $ mazot ve gübre desteği alan domates üreticisi çalışmanın yapıldığı 2016 yılında domatesin değer fiyattan satılması sonucu üretim faaliyetini kârlı bir şekilde tamamlamıştır.",
+      "birimli_deger": [
+       "3.64 $"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7219267730",
+    "doi": null,
+    "baslik": "Pamuk Yetiştiriciliğinde Girdi Maliyeti İçerisindeki Tarım Makinaları Giderlerinin Belirlenmesi: Adana İli Örneği",
+    "yil": 2023,
+    "dergi": "Kadirli Uygulamalı Bilimler Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-sa",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Input cost in cotton production in 2020 was 1998.7 TL/da, it was 2700.2 TL/da for 2021.",
+      "birimli_deger": [
+       "1998.7 TL/da",
+       "2700.2 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2891402837",
+    "doi": "10.24925/turjaf.v6i9.1285-1289.2069",
+    "baslik": "Adıyaman İlinde Üretimi Yapılan Bazı Sebzelerin Üretim Maliyetleri ve Kârlılıkları Üzerine Bir Araştırma",
+    "yil": 2018,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Yapılan analizler sonucunda 2016 yılında patlıcan, biber, domates ve hıyarın maliyetleri sırasıyla 0,68 TL/kg;",
+      "birimli_deger": [
+       "0,68 TL/kg"
+      ]
+     },
+     {
+      "alinti": "Brüt kârı en yüksek ürün biber (2415,00 TL/da), en düşük ürün ise hıyar (582,50 TL/da) olarak saptanmıştır.",
+      "birimli_deger": [
+       "2415,00 TL/da",
+       "582,50 TL/da"
+      ]
+     },
+     {
+      "alinti": "İlçede ayrıca yoğun yetiştirilen ürünlerden olan patlıcanın brüt karı (2249,50 TL/da) ve domatesin brüt kârı ise 975,75 TL/da olarak bulunmuştur.",
+      "birimli_deger": [
+       "2249,50 TL/da",
+       "975,75 TL/da"
+      ]
+     },
+     {
+      "alinti": "Net kar; biberde 2245,17 TL/da patlıcanda 2079,74 TL/da domateste 801,60 TL/da ve hıyarda 405,53 TL/da olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "2245,17 TL/da",
+       "2079,74 TL/da",
+       "801,60 TL/da",
+       "405,53 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3193863776",
+    "doi": "10.18016/ksutarimdoga.vi.947387",
+    "baslik": "Afyonkarahisar İlinde Patates Üretiminin Ekonomik Analizi",
+    "yil": 2022,
+    "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Patates üretiminde üretim masrafları 3521.53 TL/da, GSÜD 3556.06 TL/da, brüt kâr 660.42 TL/da, net kâr 34.53 TL/da, nispi kâr ise 1.01 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "3521.53 TL/da",
+       "3556.06 TL/da",
+       "660.42 TL/da",
+       "34.53 TL/da"
+      ]
+     },
+     {
+      "alinti": "İşletmelerde ortalama patates verimi 3658 kg/da, 1 kg patatesin üretim maliyeti ise 0.96 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "0.96 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4400770395",
+    "doi": "10.51532/meyve.1387926",
+    "baslik": "Üzüm Üretimi Yapan İşletmelerin Ekonomik Analizi: Denizli İli Baklan İlçesi Örneği",
+    "yil": 2024,
+    "dergi": "Meyve Bilimi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Ortalama net kâr 1 541.48 TL/da hesaplanmıştır.",
+      "birimli_deger": [
+       "1 541.48 TL/da"
+      ]
+     },
+     {
+      "alinti": "Görüşülen üreticilerin bir kilogram üzüm üretim maliyeti 2.54 TL ve bir kg üzüm satış fiyatı ise 3.73 TL’dir.",
+      "birimli_deger": [
+       "2.54 TL",
+       "3.73 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4200437517",
+    "doi": "10.21597/jist.1028787",
+    "baslik": "Endüstriyel Kenevir Tohum Üretiminin Ekonomik Analizi: Vezirköprü Örneği",
+    "yil": 2021,
+    "dergi": "Iğdır Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Sadece tohum amaçlı üretimde gayri safi üretim değerinin 4.000 tl da-1 ve bir kilogram kenevir tohumu üretim maliyetinin de 25.73 tl kg-1 olduğu, tohum ve lif elde etmek için yapılan üretimde gayri safi üretim değerinin 10 200 tl da-1, bir kilogram tohum üretim maliyetinin 10.6 tl kg-1 ve lif üretim",
+      "birimli_deger": [
+       "4.000 tl da-1",
+       "25.73 tl kg-1",
+       "10 200 tl da-1",
+       "10.6 tl kg-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4313282341",
+    "doi": null,
+    "baslik": "Aspir Üretiminin Ekonomik Analizi",
+    "yil": 2022,
+    "dergi": "DergiPark",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İşletmeler ortalamasına göre bir kilogram aspirin üretim maliyeti 4.49 TL, dekara brüt ve net karlar sırasıyla -91.03 TL ve -183.40 TL’dır.",
+      "birimli_deger": [
+       "4.49 TL",
+       "91.03 TL",
+       "183.40 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4392412081",
+    "doi": "10.33462/jotaf.1264440",
+    "baslik": "Kekik Üretiminde Girdi Kullanımı ve Maliyet Analizi-Denizli İli Türkiye Örneği",
+    "yil": 2024,
+    "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Yürütülen araştırmada birim alanda ortalama kekik üretim maliyeti 1.101,36 TL da-1 olarak tespit edilmiş, en yüksek ürün maliyeti 1.175,83 TL da-1 ile birinci grupta yer alan işletmelerde gerçekleşmiştir.",
+      "birimli_deger": [
+       "1.101,36 TL da-1",
+       "1.175,83 TL da-1"
+      ]
+     },
+     {
+      "alinti": "İşletmeler ortalaması dikkate alındığında, birim alanda kekik üretiminin brüt kârı 882.74 TL da-1, net kârı 392.66 TL da-1 ve nispi kâr oranı ise 1.36 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "882.74 TL da-1",
+       "392.66 TL da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3110943981",
+    "doi": "10.24180/ijaws.754046",
+    "baslik": "Damla Sulama Desteklemelerinin Silajlık Mısır Üretimi Üzerine Etkisi: Edirne İli Örneği",
+    "yil": 2020,
+    "dergi": "Uluslararası Tarım ve Yaban Hayatı Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Üretim masrafları toplamı destek alan işletmelerde 1538.20 TL da-1, destek almayan işletmelerde 1597.09 TL da-1 olarak belirlenmiştir.",
+      "birimli_deger": [
+       "1538.20 TL da-1",
+       "1597.09 TL da-1"
+      ]
+     },
+     {
+      "alinti": "Brüt kâr destek alan ve almayan işletmelerde sırasıyla 865.03 TL da-1 ve 483.18 TL da-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "865.03 TL da-1",
+       "483.18 TL da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2951042590",
+    "doi": "10.7161/omuanajas.458988",
+    "baslik": "Tarımsal sulamaların ekonomik ve sosyal etkilerinin değerlendirilmesi: Asartepe Barajı üzerine bir uygulama",
+    "yil": 2019,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde 1. gruptaki üreticilerin 1 kg domates maliyeti 0.54 TL iken 2. grupta olanların 0.50 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.54 TL",
+       "0.50 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4223435852",
+    "doi": "10.30910/turkjans.903082",
+    "baslik": "Yağlık Ayçiçeği (Helianthus annuus, L.) Üretiminde İşletme Büyüklük Gruplarına Göre Girdi Kullanım Etkinliğinin Analizi",
+    "yil": 2022,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İşletmelerin geneline göre yağlık ayçiçeği üretim maliyeti 873.29 USD ha-1 olup, en düşük maliyet 866.20 USD ha-1 ile büyük işletmelere, kg başına en düşük maliyet ise 0.48 USD ha-1 ile orta büyüklükteki işletmelere aittir.",
+      "birimli_deger": [
+       "873.29 USD ha-1",
+       "866.20 USD ha-1",
+       "0.48 USD ha-1"
+      ]
+     },
+     {
+      "alinti": "İşletmelerin geneli bağlamında yağlık ayçiçeğinin üretim değeri 1134.64 USD ha-1 olup, Brüt kar 559.74 USD ha-1, Net Kar 261.35 USD/ha olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "1134.64 USD ha-1",
+       "559.74 USD ha-1",
+       "261.35 USD/ha"
+      ]
+     },
+     {
+      "alinti": "Üretim değeri ortalaması (1163.08 USD/ha), Brüt Kar değeri ortalaması (580.89 USD ha-1) ve Net Kar değeri ortalaması (289.42 USD ha-1) en yüksek işletmeler orta büyüklükteki işletmelerdir.",
+      "birimli_deger": [
+       "1163.08 USD/ha",
+       "580.89 USD ha-1",
+       "289.42 USD ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4223552189",
+    "doi": "10.30910/turkjans.903091",
+    "baslik": "Tarımsal Üretimde Kaynak Kullanım Etkinliğinin Belirlenmesi: Yağlık Ayçiçeği (Helianthus annuus, L.) Üretimi Örneği",
+    "yil": 2022,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde yağlık ayçiçeği üretim maliyeti 929 USD ha-1 olup, kg başına maliyetin en düşük olduğu il Edirne (0.47 USD), en yüksek olduğu il ise İstanbul (0,68 USD) olarak belirlenmiştir.",
+      "birimli_deger": [
+       "929 USD ha-1",
+       "0.47 USD",
+       "0,68 USD"
+      ]
+     },
+     {
+      "alinti": "İncelenen işletmelerde birim alandan elde edilen brüt kar değeri 580 USD ha-1, bu değerin en yüksek olduğu il yine Çanakkale ilidir (716 USD ha-1).",
+      "birimli_deger": [
+       "580 USD ha-1",
+       "716 USD ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2898494767",
+    "doi": "10.31196/huvfd.325720",
+    "baslik": "Kırşehir İli Merkez İlçede Sığır Besiciliği Yapan İşletmelerin Ekonomik Analizi",
+    "yil": 2017,
+    "dergi": "Harran Üniversitesi Veteriner Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "buğday üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Canlı ağırlık artış maliyeti küçük, orta ve büyük ölçekli işletmelerde sırasıyla 9.7 TL, 8.8 TL ve 7.8 TL olarak hesaplanmış ve aradaki fark önemli bulunmuştur (P<0.001).",
+      "birimli_deger": [
+       "9.7 TL",
+       "8.8 TL",
+       "7.8 TL"
+      ]
+     },
+     {
+      "alinti": "Sonuç olarak, büyük ve orta ölçekli işletmeler sırasıyla 606 TL/baş ve 132 TL/baş kâr elde ederken, küçük ölçekli işletmeler 492 TL/baş zarar etmişlerdir.",
+      "birimli_deger": [
+       "606 TL/baş",
+       "132 TL/baş",
+       "492 TL/baş"
+      ]
+     }
+    ]
+   }
+  ],
+  "6": [
+   {
+    "openalex": "W4206831742",
+    "doi": "10.7161/omuanajas.932426",
+    "baslik": "Total costs, labor requirements and work efficiencies in second fodder corn silage production: A case study from Samsun Province in Turkey*",
+    "yil": 2021,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "maize corn production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The total variable and fixed costs are calculated as 3047.70 TL ha-1 and 7986.60 TL ha-1, respectively The share of variable and fixed costs in total production costs was determined as 27.59 and 72.41%, respectively.",
+      "birimli_deger": [
+       "3047.70 TL ha-1",
+       "7986.60 TL ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3043101629",
+    "doi": "10.5937/ekopolj2002483y",
+    "baslik": "Analysis of canola (rapeseed) production cost and income in context of oilseeds production support policies: A case study from Trakya region of Turkey",
+    "yil": 2020,
+    "dergi": "Ekonomika poljoprivrede",
+    "acik_erisim": true,
+    "lisans": "cc-by-sa",
+    "arama": "maize corn production cost profitability",
+    "degerler": [
+     {
+      "alinti": "In this study, the average production costs of canola were calculated as 600.13 US$ ha-1.",
+      "birimli_deger": [
+       "600.13 US$ ha-1"
+      ]
+     },
+     {
+      "alinti": "Gross profit and net profit excluding support payments were found as 515.98 and 310.32 US$ ha-1, respectively.",
+      "birimli_deger": [
+       "310.32 US$ ha-1"
+      ]
+     },
+     {
+      "alinti": "It was determined that the gross profit and net profit including support payments were found to be 921.37 and 715.72 US$ ha-1.",
+      "birimli_deger": [
+       "715.72 US$ ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2337253047",
+    "doi": "10.13080/z-a.2015.102.040",
+    "baslik": "Yield and economic return response of silage maize to different levels of irrigation water in a sub-humid zone",
+    "yil": 2015,
+    "dergi": "Zemdirbyste-Agriculture",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "maize corn production cost profitability",
+    "degerler": [
+     {
+      "alinti": "As an alternative to full irrigation during the entire growing season, the irrigation at a rate of DI-75% Epan can be recommended as optimal level because it achieved irrigation water savings of 25%, an increase of 16% in forage yield irrigation water use efficiency, satisfactory crop morphological ",
+      "birimli_deger": [
+       "75%",
+       "25%",
+       "16%",
+       "7%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4225718251",
+    "doi": null,
+    "baslik": "Amasya İli Merkez İlçeye Bağlı Köylerde Mısır Üretim Maliyetinin Saptanması",
+    "yil": 2020,
+    "dergi": "Gaziosmanpaşa Bilimsel Araştırma Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "1 kg dane mısır maliyeti 0.56 TL’dir.",
+      "birimli_deger": [
+       "0.56 TL"
+      ]
+     },
+     {
+      "alinti": "1 kg silajlık mısırın maliyeti 0.13 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.13 TL"
+      ]
+     },
+     {
+      "alinti": "Dane mısırın brüt karı 603.69 TL/da, net karı 309.13 TL/da; silajlık mısırın brüt karı 419.60 TL/da net karı 128.59 TL/da olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "603.69 TL/da",
+       "309.13 TL/da",
+       "419.60 TL/da",
+       "128.59 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7166432319",
+    "doi": "10.61513/tead.1930940",
+    "baslik": "Mısır Tüccarlarının Sosyo-Ekonomik, Ticari ve Karlılık Yapısı: Adana Örneği",
+    "yil": 2026,
+    "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Karlılık analizi sonuçlarına göre mısır ticaretinde ton başına ortalama gelir 3,588.27 TL, toplam masraf 2,927.15 TL, değişken masraf 2,644.63 TL, brüt kar 943.64 TL ve net kar 661.12 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "3,588.27 TL",
+       "2,927.15 TL",
+       "2,644.63 TL",
+       "943.64 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4206087158",
+    "doi": "10.7161/omuanajas.913874",
+    "baslik": "Gümüşhane İli Kelkit İlçesinde Konvansiyonel ve Organik Silajlık Mısır Üretim Maliyeti",
+    "yil": 2021,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Silajlık mısırın maliyeti konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 0.086 ₺ kg-1 ve 0.072 ₺ kg-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.086 ₺ kg-1",
+       "0.072 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Devlet desteği çıkarıldıktan sonra silajlık mısırın maliyeti konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 0.061 ₺ kg-1 ve 0.035 ₺ kg-1 olarak bulunmuştur.",
+      "birimli_deger": [
+       "0.061 ₺ kg-1",
+       "0.035 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Konvansiyonel ve organik silajlık mısır ortalama satış fiyatı sırasıyla 0.150 ₺ kg-1 ve 0.165 ₺ kg-1 olarak tespit edilmiştir.",
+      "birimli_deger": [
+       "0.150 ₺ kg-1",
+       "0.165 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Ortalama net kar konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 307.23 ₺ da-1 ve 362.84 ₺ da-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "307.23 ₺ da-1",
+       "362.84 ₺ da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4400359532",
+    "doi": "10.29278/azd.1433917",
+    "baslik": "Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz",
+    "yil": 2024,
+    "dergi": "Akademik Ziraat Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Mevcut işletmede (Toplam gelir)⁄(Toplam gider) oranı ortalama 1.259 TL olarak belirlenmiş ve işletmenin yıllık karı ortalama %84.72 oranında artmıştır.",
+      "birimli_deger": [
+       "1.259 TL"
+      ]
+     },
+     {
+      "alinti": "İşletmede ortalama 1 L sütün toplam maliyeti, yemleme maliyeti, satış fiyatı ve kar-zarar durumu sırasıyla 2.72 TL, 1.85 TL, 2.50 TL ve -0.22 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "2.72 TL",
+       "1.85 TL",
+       "2.50 TL",
+       "0.22 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4403352525",
+    "doi": "10.30910/turkjans.1459086",
+    "baslik": "Mısır Üretiminde Organomineral ve Yaprak Gübre Uygulaması Etkinliğinin Verim ve Karlılık Açısından Değerlendirilmesi",
+    "yil": 2024,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Buna göre DAP-ÜRE uygulaması net kar 7828.85 ₺ da-1,bürüt kar 8267.96 ₺ da-1 ve nispi kar 3.296 ₺ da-1 olarak kaydedilmiştir.",
+      "birimli_deger": [
+       "7828.85 ₺ da-1",
+       "8267.96 ₺ da-1",
+       "3.296 ₺ da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4313203730",
+    "doi": "10.33202/comuagri.1177119",
+    "baslik": "Bingöl İli Silajlık Mısır Üretim Faaliyetinin Mevcut Durumu ve Ekonomik Analizi",
+    "yil": 2022,
+    "dergi": "ÇOMÜ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "1 kg kuru fasulye üretim maliyeti 0.18₺ olarak belirlenmiştir.",
+      "birimli_deger": [
+       "0.18₺"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3198113551",
+    "doi": "10.33462/jotaf.938556",
+    "baslik": "Orta Karadeniz Bölgesinde Kırsal Alanlar İçin Keten Bir Şans Mı? Kârlılık Analizi ve Yapılabilirliği",
+    "yil": 2021,
+    "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İşletmeler tüm masraflarını karşıladıktan sonra Sinop ili Merkez ilçe Taşmanlı köyünde 715.3 TL da-1, Samsun ili Bafra ilçesi Elifli köyünde 533.2 TL da-1 net kâr elde etmişlerdir.",
+      "birimli_deger": [
+       "715.3 TL da-1",
+       "533.2 TL da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3110943981",
+    "doi": "10.24180/ijaws.754046",
+    "baslik": "Damla Sulama Desteklemelerinin Silajlık Mısır Üretimi Üzerine Etkisi: Edirne İli Örneği",
+    "yil": 2020,
+    "dergi": "Uluslararası Tarım ve Yaban Hayatı Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Üretim masrafları toplamı destek alan işletmelerde 1538.20 TL da-1, destek almayan işletmelerde 1597.09 TL da-1 olarak belirlenmiştir.",
+      "birimli_deger": [
+       "1538.20 TL da-1",
+       "1597.09 TL da-1"
+      ]
+     },
+     {
+      "alinti": "Brüt kâr destek alan ve almayan işletmelerde sırasıyla 865.03 TL da-1 ve 483.18 TL da-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "865.03 TL da-1",
+       "483.18 TL da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2990607624",
+    "doi": "10.24925/turjaf.v7i11.1990-2000.2985",
+    "baslik": "Çanakkale‘de Tarımsal Faaliyet Gösteren İşletmelerin Üretim Tercihlerinin Ürün Maliyetleriyle Değerlendirilmesi",
+    "yil": 2019,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Ürün maliyetlerine bakıldığında ise domates 0,52 TL/ kg, çeltik 1,56 TL/kg, tane mısır 1,16 TL/kg, silajlık mısır 0,14 TL/kg, buğday 0,69 TL/kg ve ayçiçeği 1,44 TL/kg bulunmuştur.",
+      "birimli_deger": [
+       "0,52 TL/ kg",
+       "1,56 TL/kg",
+       "1,16 TL/kg",
+       "0,14 TL/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7166459859",
+    "doi": "10.61513/tead.1797137",
+    "baslik": "İklim Değişikliği Boyutunda Tarımsal Üreticilerin Net Karı Yüksek Ürünlere Yönlendirilmesi; Şakayık (Paeonia) Bitkisi Örneği",
+    "yil": 2026,
+    "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde arpanın dekara net getirisi 828 TL, çerezlik ayçiçeğinin dekara net getirisi 2.364 TL, dane mısırın dekara net getirisi 5.498 TL, ekmeklik buğdayın dekara net getirisi 1.583 TL, fasulyenin (kuru) dekara net getirisi 8.203TL, şeker pancarının dekara net getirisi 9.465 TL olduğu",
+      "birimli_deger": [
+       "828 TL",
+       "2.364 TL",
+       "5.498 TL",
+       "1.583 TL"
+      ]
+     },
+     {
+      "alinti": "2 yaşında bir şakayık bahçesinin dekara net getirisinin 466.104 TL, 5 yıllık bir şakayık bahçesinin dekara net getirisinin 1.641.080 TL, 7 yıllık bir şakayık bahçesinin dekara net getirisinin 1.976.474 TL, 10 yıllık şakayık bahçesinin dekara net getirisinin 2.323.078 TL olduğu tespit edilmiştir.",
+      "birimli_deger": [
+       "466.104 TL",
+       "1.641.080 TL",
+       "1.976.474 TL",
+       "2.323.078 TL"
+      ]
+     },
+     {
+      "alinti": "2 yaşında bir şakayık bahçesinin dekara net getirisinin 466.104 TL olduğu ve geleneksel tarla ürünleriyle kıyaslandığında bu getiriyi elde edebilmek için 562 dekar arpa, 294 dekar ekmeklik buğday, 364 dekar makarnalık buğday, 197 dekar çerezlik ayçiçeği, 85 dekar dane mısır, 57 dekar fasulye veya 49",
+      "birimli_deger": [
+       "466.104 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3100592521",
+    "doi": "10.18016/ksutarimdoga.vi.764181",
+    "baslik": "Başlıca Sebze Ürünlerinde Üretim Maliyetlerini Etkileyen Faktörlerin Belirlenmesi",
+    "yil": 2021,
+    "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Anket sonucunda biber, domates, kabak, patlıcan ve hıyar ürünlerinin 1 kg maliyetleri sırasıyla 2.41 TL, 2.37 TL, 2.69 TL, 3.07 TL ve 2.46 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "2.41 TL",
+       "2.37 TL",
+       "2.69 TL",
+       "3.07 TL"
+      ]
+     },
+     {
+      "alinti": "Biber üretiminin 1 kg brüt kârı 0.39 TL, 1 kg net kârı -0.24 TL, domates üretiminin 1 kg brüt kârı 0.35 TL, 1 kg net kârı -0.26 TL, kabak üretiminin 1 kg brüt kârı 0.23 TL, 1 kg net kârı -0,56 TL, patlıcan üretiminin 1 kg brüt kârı 0.44 TL, 1 kg net kârı -0.41 TL ve hıyar üretiminin 1 kg brüt kârı 0",
+      "birimli_deger": [
+       "0.39 TL",
+       "0.24 TL",
+       "0.35 TL",
+       "0.26 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7219267730",
+    "doi": null,
+    "baslik": "Pamuk Yetiştiriciliğinde Girdi Maliyeti İçerisindeki Tarım Makinaları Giderlerinin Belirlenmesi: Adana İli Örneği",
+    "yil": 2023,
+    "dergi": "Kadirli Uygulamalı Bilimler Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-sa",
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Input cost in cotton production in 2020 was 1998.7 TL/da, it was 2700.2 TL/da for 2021.",
+      "birimli_deger": [
+       "1998.7 TL/da",
+       "2700.2 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3156597603",
+    "doi": "10.21597/jist.821104",
+    "baslik": "Yem Fabrikalarında Kapasite Kullanımının Üretim ve Ekonomik Performans Açısından Değerlendirilmesi: Samsun İli Örneği, Türkiye",
+    "yil": 2021,
+    "dergi": "Iğdır Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Fabrikalarda ortalama 1 kg yem üretim maliyeti 1.009 TL olup, birim maliyet tam kapasiteyle çalışan fabrikada 0.992 TL, orta kapasiteyle çalışan fabrikada 1.014 TL, düşük kapasiteyle çalışan fabrikada ise 1.018 TL’dir.",
+      "birimli_deger": [
+       "1.009 TL",
+       "0.992 TL",
+       "1.014 TL",
+       "1.018 TL"
+      ]
+     },
+     {
+      "alinti": "Yem fabrikalarında eksik kapasiteyle çalışılmasından dolayı üretimde %44.78’lik (597.52 bin ton), GSÜD’de %55 (672.45 milyon TL), brüt karda %54.13 (136.11 milyon TL), net karda ise %53.12’lik (69.38 milyon TL) bir kayıp yaşanmıştır.",
+      "birimli_deger": [
+       "%44.78",
+       "%55",
+       "%54.13",
+       "%53.12"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2891402837",
+    "doi": "10.24925/turjaf.v6i9.1285-1289.2069",
+    "baslik": "Adıyaman İlinde Üretimi Yapılan Bazı Sebzelerin Üretim Maliyetleri ve Kârlılıkları Üzerine Bir Araştırma",
+    "yil": 2018,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Yapılan analizler sonucunda 2016 yılında patlıcan, biber, domates ve hıyarın maliyetleri sırasıyla 0,68 TL/kg;",
+      "birimli_deger": [
+       "0,68 TL/kg"
+      ]
+     },
+     {
+      "alinti": "Brüt kârı en yüksek ürün biber (2415,00 TL/da), en düşük ürün ise hıyar (582,50 TL/da) olarak saptanmıştır.",
+      "birimli_deger": [
+       "2415,00 TL/da",
+       "582,50 TL/da"
+      ]
+     },
+     {
+      "alinti": "İlçede ayrıca yoğun yetiştirilen ürünlerden olan patlıcanın brüt karı (2249,50 TL/da) ve domatesin brüt kârı ise 975,75 TL/da olarak bulunmuştur.",
+      "birimli_deger": [
+       "2249,50 TL/da",
+       "975,75 TL/da"
+      ]
+     },
+     {
+      "alinti": "Net kar; biberde 2245,17 TL/da patlıcanda 2079,74 TL/da domateste 801,60 TL/da ve hıyarda 405,53 TL/da olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "2245,17 TL/da",
+       "2079,74 TL/da",
+       "801,60 TL/da",
+       "405,53 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2564717328",
+    "doi": "10.24925/turjaf.v4i12.1149-1156.967",
+    "baslik": "Samsun İli Bafra İlçesinde İkinci Ürün Silajlık Mısır Üretiminde Toplam Masraf, İş Gücü Gereksinimi ve İş Başarılarının Belirlenmesi",
+    "yil": 2016,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "According to the results, total variable and fixed costs were calculated 2827.80 TL ha-1 and 4224.60 TL ha-1.",
+      "birimli_deger": [
+       "2827.80 TL ha-1",
+       "4224.60 TL ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4200437517",
+    "doi": "10.21597/jist.1028787",
+    "baslik": "Endüstriyel Kenevir Tohum Üretiminin Ekonomik Analizi: Vezirköprü Örneği",
+    "yil": 2021,
+    "dergi": "Iğdır Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Sadece tohum amaçlı üretimde gayri safi üretim değerinin 4.000 tl da-1 ve bir kilogram kenevir tohumu üretim maliyetinin de 25.73 tl kg-1 olduğu, tohum ve lif elde etmek için yapılan üretimde gayri safi üretim değerinin 10 200 tl da-1, bir kilogram tohum üretim maliyetinin 10.6 tl kg-1 ve lif üretim",
+      "birimli_deger": [
+       "4.000 tl da-1",
+       "25.73 tl kg-1",
+       "10 200 tl da-1",
+       "10.6 tl kg-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4400770395",
+    "doi": "10.51532/meyve.1387926",
+    "baslik": "Üzüm Üretimi Yapan İşletmelerin Ekonomik Analizi: Denizli İli Baklan İlçesi Örneği",
+    "yil": 2024,
+    "dergi": "Meyve Bilimi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "mısır üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Ortalama net kâr 1 541.48 TL/da hesaplanmıştır.",
+      "birimli_deger": [
+       "1 541.48 TL/da"
+      ]
+     },
+     {
+      "alinti": "Görüşülen üreticilerin bir kilogram üzüm üretim maliyeti 2.54 TL ve bir kg üzüm satış fiyatı ise 3.73 TL’dir.",
+      "birimli_deger": [
+       "2.54 TL",
+       "3.73 TL"
+      ]
+     }
+    ]
+   }
+  ],
+  "7": [
+   {
+    "openalex": "W7165052239",
+    "doi": "10.1007/s10341-026-01923-z",
+    "baslik": "Cost and Profitability in Grapefruit Farms in Türkiye",
+    "yil": 2026,
+    "dergi": "Applied Fruit Science",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "citrus orange mandarin lemon production cost profitability",
+    "degerler": [
+     {
+      "alinti": "Total cost per farm ranged from TRY 800,086 to TRY 3,692,113; cost per kilogram ranged from TRY 6.45 to TRY 8.04; and profit margin varied between −TRY 0.09 and TRY 1.82.",
+      "birimli_deger": [
+       "800,086 to TRY",
+       "6.45 to TRY"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2794953326",
+    "doi": "10.21657/topraksu.410087",
+    "baslik": "İyi Tarım Uygulamalarının Mandarin Üretiminde Enerji Kullanım Etkinliği ve Ekonomik Analiz Üzerine Etkisi: İzmir İli Örneği",
+    "yil": 2018,
+    "dergi": "Soil Studies",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "turunçgil narenciye üretim maliyeti",
+    "degerler": [
+     {
+      "alinti": "İzmir ilinde İyi Tarım Uygulamaları yapan işletmelerde 1 kg mandarin yetiştirmenin maliyeti 0.52 TL, İyi Tarım Uygulamaları yapmayan işletmelerde 0.47 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "0.52 TL",
+       "0.47 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4200633080",
+    "doi": null,
+    "baslik": "Önemli Bir Tarım, Gıda Güvenliği ve Çevre Riski Olarak “Agroterörizm” Üzerine Bir Değerlendirme",
+    "yil": 2021,
+    "dergi": "DergiPark",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "turunçgil narenciye üretim maliyeti",
+    "degerler": [
+     {
+      "alinti": "Dünya ekonomisinin %60 veya daha fazlasını üreterek biyo-ekonominin temelini oluşturan bu sistemlerin zaafa uğraması; bireylerin, toplulukların, ülkeler ve dünya ekonomisinin yanı sıra sosyal yaşamın sıkıntıya düşmesine ve büyük kayıpların yaşanmasına sebep olabilir.",
+      "birimli_deger": [
+       "%60"
+      ]
+     }
+    ]
+   }
+  ],
+  "8": [
+   {
+    "openalex": "W4410952494",
+    "doi": "10.3390/su17115112",
+    "baslik": "Evaluation of the Profitability and Competitiveness of Strategic Products with the Policy Analysis Matrix: The Case of Tekirdağ, Türkiye",
+    "yil": 2025,
+    "dergi": "Sustainability",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The findings reveal positive private profitability for wheat (354.86 USD/ha) and sunflower (240.82 USD/ha), with higher social profitability (431.78 USD/ha for wheat, 641.39 USD/ha for sunflower) indicating inherent efficiency.",
+      "birimli_deger": [
+       "354.86 USD/ha",
+       "240.82 USD/ha",
+       "431.78 USD/ha",
+       "641.39 USD/ha"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2989920315",
+    "doi": "10.24925/turjaf.v7i11.2012-2017.2998",
+    "baslik": "Input Use Efficiency in Sunflower Production; A Case Study of Konya Province (Karatay District)",
+    "yil": 2019,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The total Gross Production Values (GPV) obtained from the enterprises is 50,221.43 $, the GPV acquired from the sunflower production is 23,844.70 $, the total gross profit is 36,927.29 $ and the sunflower gross profit is 18,285.16 $.",
+      "birimli_deger": [
+       "50,221.43 $",
+       "23,844.70 $",
+       "36,927.29 $",
+       "18,285.16 $"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4380322736",
+    "doi": "10.53663/turjfas.1282890",
+    "baslik": "Profitability analysis of potato growing in Ödemiş district of Izmir province",
+    "yil": 2023,
+    "dergi": "Turkish Journal of Food and Agriculture Sciences",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "According to the results of the study, the average potato production area is 41.88 decares, the average potato yield is 3875.79 kg/da and the potato price received by the farmers is 1.43 TL/kg.",
+      "birimli_deger": [
+       "1.43 TL/kg"
+      ]
+     },
+     {
+      "alinti": "The production cost per decare for potatoes is 3274.44 TL and 85.69% of it is variable costs.",
+      "birimli_deger": [
+       "3274.44 TL"
+      ]
+     },
+     {
+      "alinti": "The gross and net profit from potato production was calculated as 2736.55 TL/da and 2267.94 TL/da, respectively.",
+      "birimli_deger": [
+       "2736.55 TL/da",
+       "2267.94 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4390697279",
+    "doi": "10.7717/peerj.16729",
+    "baslik": "Response of conventional sunflower cultivars to drift rates of synthetic auxin herbicides",
+    "yil": 2024,
+    "dergi": "PeerJ",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "Quinclorac and FBP drift rates resulted in up to 52-61% and 85-100% injury and 82-88% and 100% yield loss, respectively.",
+      "birimli_deger": [
+       "61%",
+       "100%",
+       "88%",
+       "100%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3005315242",
+    "doi": "10.7161/omuanajas.602585",
+    "baslik": "Türkiye’de kenevir yetiştiriciliğinin ekonomik olarak yapılabilirliği: Samsun ili Vezirköprü ilçesi örneği",
+    "yil": 2020,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "It is calculated that the average cost of 1 kg stalk is 1.8 TRY, 1 kg seed cost is 30.0 TRY and 1 kg fibre cost is 22.8 TRY.",
+      "birimli_deger": [
+       "1.8 TRY",
+       "30.0 TRY",
+       "22.8 TRY"
+      ]
+     },
+     {
+      "alinti": "When post-harvest fibre extraction is carried out with machines developed for this purpose, the cost of 1 kg of fibre can be reduced to 14.9 TRY with the cost of 34.6% less.",
+      "birimli_deger": [
+       "14.9 TRY"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4210286647",
+    "doi": "10.17582/journal.sja/2022/38.2.409.416",
+    "baslik": "Economic Analysis of Plum Production in Izmir Province, Turkey",
+    "yil": 2022,
+    "dergi": "Sarhad Journal of Agriculture",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "Total production costs are determined as 4215.74US$ ha -1 and variable costs as 1496.88US$ ha -1 .Net profit per decare in plum cultivation was calculated as 816.82US$ ha -1 , relative profit 1.19 and unit plum cost was calculated as 0.44 US$ ha -1 .",
+      "birimli_deger": [
+       "4215.74US$ ha",
+       "1496.88US$ ha",
+       "816.82US$ ha",
+       "0.44 US$ ha"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4414340793",
+    "doi": "10.33462/jotaf.1668407",
+    "baslik": "Energy and Economic Balance of Lavender Honey Production in Isparta Province",
+    "yil": 2025,
+    "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The total cost incurred in the production of lavender honey was 30.628.77 TL, the amount of honey produced was 525.50 kg and the production cost of 1 kg of lavender honey was 58.28 TL.",
+      "birimli_deger": [
+       "30.628.77 TL",
+       "58.28 TL"
+      ]
+     },
+     {
+      "alinti": "According to these indicators, gross production value was computed as 131.825 TL, variable costs as 10.839.25 TL, fixed costs as 19.789.52 TL, production costs as 30.628.77 TL, gross profit as 120.985.75 TL, net profit as 101.196.23 TL and relative profit as 4.30.",
+      "birimli_deger": [
+       "131.825 TL",
+       "10.839.25 TL",
+       "19.789.52 TL",
+       "30.628.77 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2125357005",
+    "doi": "10.3382/japr.2012-00612",
+    "baslik": "Comparison of different molting methods and evaluation of the effects of postmolt diets supplemented with humate and carnitine on performance, egg quality, and profitability of laying hens",
+    "yil": 2013,
+    "dergi": "The Journal of Applied Poultry Research",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The lowest BW loss (21.08%) for the first 10 d was found in the barley + feed (B+F) method.",
+      "birimli_deger": [
+       "21.08%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3043101629",
+    "doi": "10.5937/ekopolj2002483y",
+    "baslik": "Analysis of canola (rapeseed) production cost and income in context of oilseeds production support policies: A case study from Trakya region of Turkey",
+    "yil": 2020,
+    "dergi": "Ekonomika poljoprivrede",
+    "acik_erisim": true,
+    "lisans": "cc-by-sa",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "In this study, the average production costs of canola were calculated as 600.13 US$ ha-1.",
+      "birimli_deger": [
+       "600.13 US$ ha-1"
+      ]
+     },
+     {
+      "alinti": "Gross profit and net profit excluding support payments were found as 515.98 and 310.32 US$ ha-1, respectively.",
+      "birimli_deger": [
+       "310.32 US$ ha-1"
+      ]
+     },
+     {
+      "alinti": "It was determined that the gross profit and net profit including support payments were found to be 921.37 and 715.72 US$ ha-1.",
+      "birimli_deger": [
+       "715.72 US$ ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4407309211",
+    "doi": "10.1016/j.heliyon.2025.e42555",
+    "baslik": "An analysis of material flow cost accounting in companies using different cost accounting systems",
+    "yil": 2025,
+    "dergi": "Heliyon",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "The results of Case Study 1 showed that the costs of products and material losses are 92.90 % and 7.10 %, respectively.",
+      "birimli_deger": [
+       "92.90 %",
+       "7.10 %"
+      ]
+     },
+     {
+      "alinti": "In QC2, products account for 90.77 % of total outputs, while 9.23 % of them are material losses.",
+      "birimli_deger": [
+       "90.77 %",
+       "9.23 %"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W1466469615",
+    "doi": "10.54865/mjas1221029d",
+    "baslik": "COMPARISON OF WHITE AND BROWN LAYING HEN FARMS IN TERMS OF PERFORMANCE AND PROFITABILITY",
+    "yil": 2012,
+    "dergi": "Macedonian Journal of Animal Science",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "Production cost and net profit per hen for white and brown laying hen farms were 28.62, 29.09 TL and 0.80, 3.78 TL, respectively (1 USD = 1.43 TL).",
+      "birimli_deger": [
+       "28.62, 29.09 TL",
+       "0.80, 3.78 TL",
+       "1 USD",
+       "1.43 TL"
+      ]
+     },
+     {
+      "alinti": "The profit margin per egg for white and brown laying hen farms were 0.001, 0.010 TL/egg, respectively.",
+      "birimli_deger": [
+       "0.001, 0.010 TL/"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2187500977",
+    "doi": null,
+    "baslik": "The ProducTion FuncTions oF WheaT ProducTion in Turkey",
+    "yil": 2012,
+    "dergi": "Bulgarian Portal for Open Science",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-sa",
+    "arama": "sunflower production cost profitability",
+    "degerler": [
+     {
+      "alinti": "For the average research provinces, it has been proved that gross production value of the wheat varies between 533.83€ - 1192.45€ ha-1 and gross profit varies between 205.43€-826.95€ ha-1.",
+      "birimli_deger": [
+       "533.83€",
+       "1192.45€ ha-1",
+       "205.43€",
+       "826.95€ ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3042678852",
+    "doi": "10.30910/turkjans.708919",
+    "baslik": "Konya İli Çumra İlçesinde Yağlık Ayçiçeği Üretim Maliyetinin Tespiti Üzerine Bir Araştırma",
+    "yil": 2020,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Dekara verim 450,21 kg, 1 kg yağlık ayçiçeği satış fiyatı ise 2,39 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "2,39 TL"
+      ]
+     },
+     {
+      "alinti": "İncelenen işletmelerde gayri safi üretim değeri (GSÜD) 1074,50 TL/da, brüt kar 664,27 TL/da, net kar 308,96 TL/da olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "1074,50 TL/da",
+       "664,27 TL/da",
+       "308,96 TL/da"
+      ]
+     },
+     {
+      "alinti": "İşletmeler ortalamasında 1 kg yağlık ayçiçeğinin maliyeti 1,70 TL iken, net karı 0,69 TL’dir.",
+      "birimli_deger": [
+       "1,70 TL",
+       "0,69 TL"
+      ]
+     },
+     {
+      "alinti": "Nispi kar ise 1.40 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "1.40 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4313282341",
+    "doi": null,
+    "baslik": "Aspir Üretiminin Ekonomik Analizi",
+    "yil": 2022,
+    "dergi": "DergiPark",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İşletmeler ortalamasına göre bir kilogram aspirin üretim maliyeti 4.49 TL, dekara brüt ve net karlar sırasıyla -91.03 TL ve -183.40 TL’dır.",
+      "birimli_deger": [
+       "4.49 TL",
+       "91.03 TL",
+       "183.40 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4206087158",
+    "doi": "10.7161/omuanajas.913874",
+    "baslik": "Gümüşhane İli Kelkit İlçesinde Konvansiyonel ve Organik Silajlık Mısır Üretim Maliyeti",
+    "yil": 2021,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Silajlık mısırın maliyeti konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 0.086 ₺ kg-1 ve 0.072 ₺ kg-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.086 ₺ kg-1",
+       "0.072 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Devlet desteği çıkarıldıktan sonra silajlık mısırın maliyeti konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 0.061 ₺ kg-1 ve 0.035 ₺ kg-1 olarak bulunmuştur.",
+      "birimli_deger": [
+       "0.061 ₺ kg-1",
+       "0.035 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Konvansiyonel ve organik silajlık mısır ortalama satış fiyatı sırasıyla 0.150 ₺ kg-1 ve 0.165 ₺ kg-1 olarak tespit edilmiştir.",
+      "birimli_deger": [
+       "0.150 ₺ kg-1",
+       "0.165 ₺ kg-1"
+      ]
+     },
+     {
+      "alinti": "Ortalama net kar konvansiyonel ve organik üretim yapan işletmelerde sırasıyla 307.23 ₺ da-1 ve 362.84 ₺ da-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "307.23 ₺ da-1",
+       "362.84 ₺ da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4223552189",
+    "doi": "10.30910/turkjans.903091",
+    "baslik": "Tarımsal Üretimde Kaynak Kullanım Etkinliğinin Belirlenmesi: Yağlık Ayçiçeği (Helianthus annuus, L.) Üretimi Örneği",
+    "yil": 2022,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde yağlık ayçiçeği üretim maliyeti 929 USD ha-1 olup, kg başına maliyetin en düşük olduğu il Edirne (0.47 USD), en yüksek olduğu il ise İstanbul (0,68 USD) olarak belirlenmiştir.",
+      "birimli_deger": [
+       "929 USD ha-1",
+       "0.47 USD",
+       "0,68 USD"
+      ]
+     },
+     {
+      "alinti": "İncelenen işletmelerde birim alandan elde edilen brüt kar değeri 580 USD ha-1, bu değerin en yüksek olduğu il yine Çanakkale ilidir (716 USD ha-1).",
+      "birimli_deger": [
+       "580 USD ha-1",
+       "716 USD ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4223435852",
+    "doi": "10.30910/turkjans.903082",
+    "baslik": "Yağlık Ayçiçeği (Helianthus annuus, L.) Üretiminde İşletme Büyüklük Gruplarına Göre Girdi Kullanım Etkinliğinin Analizi",
+    "yil": 2022,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İşletmelerin geneline göre yağlık ayçiçeği üretim maliyeti 873.29 USD ha-1 olup, en düşük maliyet 866.20 USD ha-1 ile büyük işletmelere, kg başına en düşük maliyet ise 0.48 USD ha-1 ile orta büyüklükteki işletmelere aittir.",
+      "birimli_deger": [
+       "873.29 USD ha-1",
+       "866.20 USD ha-1",
+       "0.48 USD ha-1"
+      ]
+     },
+     {
+      "alinti": "İşletmelerin geneli bağlamında yağlık ayçiçeğinin üretim değeri 1134.64 USD ha-1 olup, Brüt kar 559.74 USD ha-1, Net Kar 261.35 USD/ha olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "1134.64 USD ha-1",
+       "559.74 USD ha-1",
+       "261.35 USD/ha"
+      ]
+     },
+     {
+      "alinti": "Üretim değeri ortalaması (1163.08 USD/ha), Brüt Kar değeri ortalaması (580.89 USD ha-1) ve Net Kar değeri ortalaması (289.42 USD ha-1) en yüksek işletmeler orta büyüklükteki işletmelerdir.",
+      "birimli_deger": [
+       "1163.08 USD/ha",
+       "580.89 USD ha-1",
+       "289.42 USD ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7166432319",
+    "doi": "10.61513/tead.1930940",
+    "baslik": "Mısır Tüccarlarının Sosyo-Ekonomik, Ticari ve Karlılık Yapısı: Adana Örneği",
+    "yil": 2026,
+    "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Karlılık analizi sonuçlarına göre mısır ticaretinde ton başına ortalama gelir 3,588.27 TL, toplam masraf 2,927.15 TL, değişken masraf 2,644.63 TL, brüt kar 943.64 TL ve net kar 661.12 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "3,588.27 TL",
+       "2,927.15 TL",
+       "2,644.63 TL",
+       "943.64 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2990607624",
+    "doi": "10.24925/turjaf.v7i11.1990-2000.2985",
+    "baslik": "Çanakkale‘de Tarımsal Faaliyet Gösteren İşletmelerin Üretim Tercihlerinin Ürün Maliyetleriyle Değerlendirilmesi",
+    "yil": 2019,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Ürün maliyetlerine bakıldığında ise domates 0,52 TL/ kg, çeltik 1,56 TL/kg, tane mısır 1,16 TL/kg, silajlık mısır 0,14 TL/kg, buğday 0,69 TL/kg ve ayçiçeği 1,44 TL/kg bulunmuştur.",
+      "birimli_deger": [
+       "0,52 TL/ kg",
+       "1,56 TL/kg",
+       "1,16 TL/kg",
+       "0,14 TL/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7166459859",
+    "doi": "10.61513/tead.1797137",
+    "baslik": "İklim Değişikliği Boyutunda Tarımsal Üreticilerin Net Karı Yüksek Ürünlere Yönlendirilmesi; Şakayık (Paeonia) Bitkisi Örneği",
+    "yil": 2026,
+    "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde arpanın dekara net getirisi 828 TL, çerezlik ayçiçeğinin dekara net getirisi 2.364 TL, dane mısırın dekara net getirisi 5.498 TL, ekmeklik buğdayın dekara net getirisi 1.583 TL, fasulyenin (kuru) dekara net getirisi 8.203TL, şeker pancarının dekara net getirisi 9.465 TL olduğu",
+      "birimli_deger": [
+       "828 TL",
+       "2.364 TL",
+       "5.498 TL",
+       "1.583 TL"
+      ]
+     },
+     {
+      "alinti": "2 yaşında bir şakayık bahçesinin dekara net getirisinin 466.104 TL, 5 yıllık bir şakayık bahçesinin dekara net getirisinin 1.641.080 TL, 7 yıllık bir şakayık bahçesinin dekara net getirisinin 1.976.474 TL, 10 yıllık şakayık bahçesinin dekara net getirisinin 2.323.078 TL olduğu tespit edilmiştir.",
+      "birimli_deger": [
+       "466.104 TL",
+       "1.641.080 TL",
+       "1.976.474 TL",
+       "2.323.078 TL"
+      ]
+     },
+     {
+      "alinti": "2 yaşında bir şakayık bahçesinin dekara net getirisinin 466.104 TL olduğu ve geleneksel tarla ürünleriyle kıyaslandığında bu getiriyi elde edebilmek için 562 dekar arpa, 294 dekar ekmeklik buğday, 364 dekar makarnalık buğday, 197 dekar çerezlik ayçiçeği, 85 dekar dane mısır, 57 dekar fasulye veya 49",
+      "birimli_deger": [
+       "466.104 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3100592521",
+    "doi": "10.18016/ksutarimdoga.vi.764181",
+    "baslik": "Başlıca Sebze Ürünlerinde Üretim Maliyetlerini Etkileyen Faktörlerin Belirlenmesi",
+    "yil": 2021,
+    "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Anket sonucunda biber, domates, kabak, patlıcan ve hıyar ürünlerinin 1 kg maliyetleri sırasıyla 2.41 TL, 2.37 TL, 2.69 TL, 3.07 TL ve 2.46 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "2.41 TL",
+       "2.37 TL",
+       "2.69 TL",
+       "3.07 TL"
+      ]
+     },
+     {
+      "alinti": "Biber üretiminin 1 kg brüt kârı 0.39 TL, 1 kg net kârı -0.24 TL, domates üretiminin 1 kg brüt kârı 0.35 TL, 1 kg net kârı -0.26 TL, kabak üretiminin 1 kg brüt kârı 0.23 TL, 1 kg net kârı -0,56 TL, patlıcan üretiminin 1 kg brüt kârı 0.44 TL, 1 kg net kârı -0.41 TL ve hıyar üretiminin 1 kg brüt kârı 0",
+      "birimli_deger": [
+       "0.39 TL",
+       "0.24 TL",
+       "0.35 TL",
+       "0.26 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3193863776",
+    "doi": "10.18016/ksutarimdoga.vi.947387",
+    "baslik": "Afyonkarahisar İlinde Patates Üretiminin Ekonomik Analizi",
+    "yil": 2022,
+    "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Patates üretiminde üretim masrafları 3521.53 TL/da, GSÜD 3556.06 TL/da, brüt kâr 660.42 TL/da, net kâr 34.53 TL/da, nispi kâr ise 1.01 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "3521.53 TL/da",
+       "3556.06 TL/da",
+       "660.42 TL/da",
+       "34.53 TL/da"
+      ]
+     },
+     {
+      "alinti": "İşletmelerde ortalama patates verimi 3658 kg/da, 1 kg patatesin üretim maliyeti ise 0.96 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "0.96 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3110943981",
+    "doi": "10.24180/ijaws.754046",
+    "baslik": "Damla Sulama Desteklemelerinin Silajlık Mısır Üretimi Üzerine Etkisi: Edirne İli Örneği",
+    "yil": 2020,
+    "dergi": "Uluslararası Tarım ve Yaban Hayatı Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Üretim masrafları toplamı destek alan işletmelerde 1538.20 TL da-1, destek almayan işletmelerde 1597.09 TL da-1 olarak belirlenmiştir.",
+      "birimli_deger": [
+       "1538.20 TL da-1",
+       "1597.09 TL da-1"
+      ]
+     },
+     {
+      "alinti": "Brüt kâr destek alan ve almayan işletmelerde sırasıyla 865.03 TL da-1 ve 483.18 TL da-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "865.03 TL da-1",
+       "483.18 TL da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2951042590",
+    "doi": "10.7161/omuanajas.458988",
+    "baslik": "Tarımsal sulamaların ekonomik ve sosyal etkilerinin değerlendirilmesi: Asartepe Barajı üzerine bir uygulama",
+    "yil": 2019,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde 1. gruptaki üreticilerin 1 kg domates maliyeti 0.54 TL iken 2. grupta olanların 0.50 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.54 TL",
+       "0.50 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2915295295",
+    "doi": "10.24925/turjaf.v7i2.246-252.2227",
+    "baslik": "Türkiye‘de Pamuk Üretiminin Ekonomik Analizi: Hatay İli Örneği",
+    "yil": 2019,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Araştırmada; pamuk üretimine verilen destekler dikkate alınmadığında birim alana gelir 2447,24 $/ha olup, destekler dâhil edildiğinde bu değer 3529,39 $/ha düzeyine ulaşmaktadır.",
+      "birimli_deger": [
+       "2447,24 $/ha",
+       "3529,39 $/ha"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4290653354",
+    "doi": "10.19159/tutad.1093912",
+    "baslik": "Aspir (Carthamus tinctorius L.) Üretiminin Ekonomik Yönü Üzerine Bir Analiz: Konya-Beyşehir İlçesi Örneği, Türkiye",
+    "yil": 2022,
+    "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Ortalama aspir arazisi 22.21 dekar ve dekara verim 91.36 kg olup, ortalama kg satış fiyatının 1.2 TL olduğu belirlenmiştir.",
+      "birimli_deger": [
+       "1.2 TL"
+      ]
+     },
+     {
+      "alinti": "Yapılan brüt kar hesaplamasında üretici aspirden dekara yaklaşık 9 TL zarar etmektedir.",
+      "birimli_deger": [
+       "9 TL"
+      ]
+     },
+     {
+      "alinti": "Ancak aspirden yağ elde ettiğinde dekara brüt kar 134.85 TL’ye yükselmektedir.",
+      "birimli_deger": [
+       "134.85 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2792118368",
+    "doi": "10.20289/zfdergi.390743",
+    "baslik": "İzmir, Çanakkale ve Balıkesir İllerinde Keçi Sütü Maliyetinin Saptanması Üzerine Bir Araştırma",
+    "yil": 2018,
+    "dergi": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Üretici eline geçen ortalama süt fiyatı 1.31 TL/kg’dır.",
+      "birimli_deger": [
+       "1.31 TL/kg"
+      ]
+     },
+     {
+      "alinti": "İşletmelerde ortalama süt maliyeti 0.75 TL/kg olarak saptanmıştır.",
+      "birimli_deger": [
+       "0.75 TL/kg"
+      ]
+     },
+     {
+      "alinti": "Desteklerden yararlanılmaması durumunda maliyet 0.98 TL/kg olmaktadır.",
+      "birimli_deger": [
+       "0.98 TL/kg"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4363678777",
+    "doi": "10.30910/turkjans.1188662",
+    "baslik": "Çanakkale İli Arıcılık İşletmelerinin Sosyo-Ekonomik Analizi",
+    "yil": 2023,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "Yapılan araştırma işletme başına ortalama brüt karın 67400.61 TL, net karın 54442.77 TL, kovan başına brüt kar değerinin 453.27 TL ve net kar değerinin de 366.12 TL olduğunu ortaya koymuştur.",
+      "birimli_deger": [
+       "67400.61 TL",
+       "54442.77 TL",
+       "453.27 TL",
+       "366.12 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2564717328",
+    "doi": "10.24925/turjaf.v4i12.1149-1156.967",
+    "baslik": "Samsun İli Bafra İlçesinde İkinci Ürün Silajlık Mısır Üretiminde Toplam Masraf, İş Gücü Gereksinimi ve İş Başarılarının Belirlenmesi",
+    "yil": 2016,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "ayçiçeği üretim maliyeti karlılık",
+    "degerler": [
+     {
+      "alinti": "According to the results, total variable and fixed costs were calculated 2827.80 TL ha-1 and 4224.60 TL ha-1.",
+      "birimli_deger": [
+       "2827.80 TL ha-1",
+       "4224.60 TL ha-1"
+      ]
+     }
+    ]
+   }
+  ],
+  "9": [
+   {
+    "openalex": "W4293017774",
+    "doi": "10.47068/ctns.2022.v11i21.050",
+    "baslik": "ECONOMIC ANALYSIS OF PADDY PRODUCTION WITH DRIP IRRIGATION: CASE STUDY OF DARDANELLES-TURKEY",
+    "yil": 2022,
+    "dergi": "CURRENT TRENDS IN NATURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "Economical water productivity (EWP) was calculated between 0.79-1.24 $ m-3 and the cost-benefit (B/C) ratio was calculated between 1.11-2.33.",
+      "birimli_deger": [
+       "0.79-1.24 $"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4360924202",
+    "doi": "10.15832/ankutbd.1124344",
+    "baslik": "Evaluation of irrigation experiments with GGE biplot method and economic analysis of drip irrigation system: a case study of peanut production",
+    "yil": 2022,
+    "dergi": "Tarım Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "Evapotranspiration values varied between 402-832 mm, applied irrigation water quantities between 313-783 mm, yields between 5269-8269 kg ha-1, water use efficiency (WUE) values between 0.63-1.55 kg ha-1 m-3, economic water productivity (EWP) over gross revenues between 1.29-3.81 $ m-3 and benefit an",
+      "birimli_deger": [
+       "1.29-3.81 $"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3016003246",
+    "doi": "10.15316/sjafs.2020.188",
+    "baslik": "Economic Analysis for Groundwater-Irrigated Oil Sunflower Farming in Konya Region",
+    "yil": 2020,
+    "dergi": "Selcuk Journal of Agricultural and Food Sciences",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "Average total production cost of groundwater-irrigated oil sunflower farming was calculated as 4683.4 TL ha -1 (821.6 $ ha -1 ).",
+      "birimli_deger": [
+       "4683.4 TL ha",
+       "821.6 $ ha"
+      ]
+     },
+     {
+      "alinti": "Together with state supports, average net income was calculated as 5057.3 TL ha -1 (887.2 $ ha -1 ).",
+      "birimli_deger": [
+       "5057.3 TL ha",
+       "887.2 $ ha"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4323921730",
+    "doi": "10.31015/jaefs.2023.1.19",
+    "baslik": "Techno-economic analysis of a solar-powered agricultural irrigation system using PV*Sol software: A case study in Konya",
+    "yil": 2023,
+    "dergi": "International Journal of Agriculture Environment and Food Sciences",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "The annual gain loss of the energy system due to shading is 1.5% and the annual CO2 emission prevented by the system is 9.201 kg.",
+      "birimli_deger": [
+       "1.5%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7129088708",
+    "doi": "10.3390/w18040497",
+    "baslik": "Assessing the Economic Impact of Irrigation Modernization Projects: A Case Study from Türkiye",
+    "yil": 2026,
+    "dergi": "Water",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "At the national level, the analysis indicates that the conserved water could be used to expand Türkiye’s irrigated area by 1.77–2.98 million hectares, generating an additional $3.47–$5.84 billion in annual agricultural income.",
+      "birimli_deger": [
+       "3.47–$"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4378780314",
+    "doi": "10.35193/bseufbd.1188145",
+    "baslik": "Effects of Different Irrigation Intervals and Irrigation Levels on Yield and Quality Components of Processing Tomatoes and Economical Analysis",
+    "yil": 2023,
+    "dergi": "Bilecik Şeyh Edebali Üniversitesi Fen Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "The net income values of different treatments ranged from 213.49 to 5557.54 $ ha-1 and the net income increased with the augmentation inthe irrigation water applied.",
+      "birimli_deger": [
+       "213.49 to 5557.54 $ ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7160832423",
+    "doi": "10.24925/turjaf.v14i5.1366-1376.8805",
+    "baslik": "Performance Evaluation of Irrigation Efficiency, Managerial Effectiveness, and Water Economic Productivity in Consolidated Agricultural Lands: A Case Study of the Gündüzler Irrigation Scheme",
+    "yil": 2026,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "Although income per irrigated area declined slightly, income per unit volume of supplied irrigation water improved from 0.41 to 0.53 US$ m⁻³.",
+      "birimli_deger": [
+       "0.41 to 0.53 US$"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2607447295",
+    "doi": "10.21657/topraksu.305697",
+    "baslik": "Economic Return versus Crop Water Productivity of Watermelon under Full and Deficit Irrigation Conditions",
+    "yil": 2017,
+    "dergi": "Soil Studies",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "With consideration to net income and water use efficiency, deficit irrigation management strategy of 75% FI under water-limiting conditions can be preferable, because it achieved irrigation water savings of 25%, an increase of 9% in crop water use efficiency and an acceptable net income with a yield",
+      "birimli_deger": [
+       "75%",
+       "25%",
+       "9%",
+       "8%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2337253047",
+    "doi": "10.13080/z-a.2015.102.040",
+    "baslik": "Yield and economic return response of silage maize to different levels of irrigation water in a sub-humid zone",
+    "yil": 2015,
+    "dergi": "Zemdirbyste-Agriculture",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "As an alternative to full irrigation during the entire growing season, the irrigation at a rate of DI-75% Epan can be recommended as optimal level because it achieved irrigation water savings of 25%, an increase of 16% in forage yield irrigation water use efficiency, satisfactory crop morphological ",
+      "birimli_deger": [
+       "75%",
+       "25%",
+       "16%",
+       "7%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4378982859",
+    "doi": "10.1017/s0021859623000308",
+    "baslik": "Yield and water productivity of rice grown under different irrigation methods",
+    "yil": 2023,
+    "dergi": "The Journal of Agricultural Science",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "drip irrigation economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "20–25% yield loss.",
+      "birimli_deger": [
+       "25%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3110943981",
+    "doi": "10.24180/ijaws.754046",
+    "baslik": "Damla Sulama Desteklemelerinin Silajlık Mısır Üretimi Üzerine Etkisi: Edirne İli Örneği",
+    "yil": 2020,
+    "dergi": "Uluslararası Tarım ve Yaban Hayatı Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Üretim masrafları toplamı destek alan işletmelerde 1538.20 TL da-1, destek almayan işletmelerde 1597.09 TL da-1 olarak belirlenmiştir.",
+      "birimli_deger": [
+       "1538.20 TL da-1",
+       "1597.09 TL da-1"
+      ]
+     },
+     {
+      "alinti": "Brüt kâr destek alan ve almayan işletmelerde sırasıyla 865.03 TL da-1 ve 483.18 TL da-1 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "865.03 TL da-1",
+       "483.18 TL da-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4313327146",
+    "doi": "10.35193/bseufbd.1084995",
+    "baslik": "İkinci Ürün Silajlık Mısır Çeşitlerinde Ekonomik Analiz ve Sulama Suyu Kullanım Etkinliğinin Belirlenmesi",
+    "yil": 2022,
+    "dergi": "Bilecik Şeyh Edebali Üniversitesi Fen Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "En yüksek silaj verimi ve net gelir FAO olum grubu göre geççi olan DKC6308’den sırasıyla 73.60 t ha-1 ve 24597.6 TL ha-1 olarak elde edilmesine rağmen, en yüksek sulama suyu kullanım etkinliği ve birim su hacmine göre net gelir ise FAO olum grubu erkenci çeşit olan P9027’den sırasıyla 24.15 kg m-3 v",
+      "birimli_deger": [
+       "24597.6 TL ha-1",
+       "7.88 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3045391450",
+    "doi": null,
+    "baslik": "Mısır Bitkisinde (Zea Mays L.) Farklı Fenolojik Dönemlerdeki Su Stresi Uygulamalarının Tane Verimi, Sulama Suyu Kullanım Etkinliği ve Maliyet Üzerine Etkileri",
+    "yil": 2020,
+    "dergi": "Wheat Studies",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Ekonomik olarak ise vejetatif dönemde yapılan su kısıntı uygulamalarında net gelir (236 TL/da) kontrol konusundaki net gelire (242 TL/da) yakın bir durumda çıkarken, özellikle tozlaşma döneminde yapılan kısıntılarda net gelirin (72 TL/da) önemli oranda düştüğü görülmüştür.",
+      "birimli_deger": [
+       "236 TL/da",
+       "242 TL/da",
+       "72 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4389675225",
+    "doi": "10.54975/isubuzfd.1336115",
+    "baslik": "Sulama Performans Değerlendirmesi: Şanlıurfa/Bozova Yaylak Ovası Pompaj Sulaması Örneği",
+    "yil": 2023,
+    "dergi": "Ziraat fakültesi dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Ortalama spesifik enerji değeri 0.18 kWh m-3, sulanan alanda birim alan için tüketilen enerji 2270 kWh ha-1, sulanan alanda birim alan için harcanan enerji maliyeti 2602 TL ha-1, şebekeye alınan suyun birim enerji maliyeti 0.19 TL m-3, tüketilen enerji maliyetinin gerçekleşen gidere oranı %0.79 olar",
+      "birimli_deger": [
+       "2602 TL ha-1",
+       "0.19 TL"
+      ]
+     },
+     {
+      "alinti": "Finansal yeterlilik göstergeleri ortalama sonuçlarına göre; gerçekleşen bakım-onarım giderinin gerçekleşen gelire oranı %33, masrafları karşılama oranı %80, sulanan alanda birim sulama alanına harcanan bakım-onarım masrafı 707 TL ha-1, ve gelir toplama performansı ise %63 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "707 TL ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2951042590",
+    "doi": "10.7161/omuanajas.458988",
+    "baslik": "Tarımsal sulamaların ekonomik ve sosyal etkilerinin değerlendirilmesi: Asartepe Barajı üzerine bir uygulama",
+    "yil": 2019,
+    "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "İncelenen işletmelerde 1. gruptaki üreticilerin 1 kg domates maliyeti 0.54 TL iken 2. grupta olanların 0.50 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "0.54 TL",
+       "0.50 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2915295295",
+    "doi": "10.24925/turjaf.v7i2.246-252.2227",
+    "baslik": "Türkiye‘de Pamuk Üretiminin Ekonomik Analizi: Hatay İli Örneği",
+    "yil": 2019,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Araştırmada; pamuk üretimine verilen destekler dikkate alınmadığında birim alana gelir 2447,24 $/ha olup, destekler dâhil edildiğinde bu değer 3529,39 $/ha düzeyine ulaşmaktadır.",
+      "birimli_deger": [
+       "2447,24 $/ha",
+       "3529,39 $/ha"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4405918977",
+    "doi": null,
+    "baslik": "Malatya İli Kale ve Doğanşehir İlçelerinde Deprem Sonrası Çilek Üretiminin Sosyo-Ekonomik Analizi",
+    "yil": 2024,
+    "dergi": "DergiPark",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Araştırma bulgularına göre, işletmelerde toplam üretim maliyetinin 10,864.43 TL/da, değişken maliyetlerin 6,704.26 TL/da, sabit maliyetlerin ise 4,160.17 TL/da olduğu saptanmıştır.",
+      "birimli_deger": [
+       "10,864.43 TL/da",
+       "6,704.26 TL/da",
+       "4,160.17 TL/da"
+      ]
+     },
+     {
+      "alinti": "Çilek üretim değeri 23,646.81 TL/da, brüt kar 19,486.44 TL/da, mutlak kar 12,782.18 TL/da ve nispi kar ise 2.18 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "23,646.81 TL/da",
+       "19,486.44 TL/da",
+       "12,782.18 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2897748952",
+    "doi": "10.30910/turkjans.471259",
+    "baslik": "Baharatlık Kırmızı Biber (Maraş Biberi) Üretiminin Ekonomik Analizi",
+    "yil": 2018,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Üretimden elde edilen ortalama verim 1558.01 kg/da, 1 kg Maraş Biberinin maliyeti ise ortalama 1.24 TL’dir.",
+      "birimli_deger": [
+       "1.24 TL"
+      ]
+     },
+     {
+      "alinti": "Maraş Biberi’nin ortalama satış fiyatı 1.56 TL/kg, kilogram başına sağlanan kar marjı 0.32, dekara düşen gayrisafi üretim değeri 2430.50 TL, brüt kar ise 758.56 TL’dir.",
+      "birimli_deger": [
+       "1.56 TL/kg",
+       "2430.50 TL",
+       "758.56 TL"
+      ]
+     },
+     {
+      "alinti": "Maraş Biberi üretiminde yapılan 1 TL’lik masrafa karşılık 1.26 TL kar elde edilmiştir.",
+      "birimli_deger": [
+       "1 TL",
+       "1.26 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4313203730",
+    "doi": "10.33202/comuagri.1177119",
+    "baslik": "Bingöl İli Silajlık Mısır Üretim Faaliyetinin Mevcut Durumu ve Ekonomik Analizi",
+    "yil": 2022,
+    "dergi": "ÇOMÜ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "1 kg kuru fasulye üretim maliyeti 0.18₺ olarak belirlenmiştir.",
+      "birimli_deger": [
+       "0.18₺"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4310389138",
+    "doi": "10.54975/isubuzfd.1172761",
+    "baslik": "Bingöl İli Kuru Fasulye Üreten İşletmelerin Mevcut Durumu ve Ekonomik Analizi",
+    "yil": 2022,
+    "dergi": "Ziraat fakültesi dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Ayrıca, 1 kg kuru fasulye üretim maliyeti 11.01 ₺ olarak belirlenmiştir.",
+      "birimli_deger": [
+       "11.01 ₺"
+      ]
+     },
+     {
+      "alinti": "İncelenen işletmelerde ortalama brüt kar 1218.80 ₺, net kar 1055,36 ₺ ve 1 kg ürün net kârı 7.96 ₺ olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "1218.80 ₺",
+       "1055,36 ₺",
+       "7.96 ₺"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3000610116",
+    "doi": null,
+    "baslik": "MALATYA İLİNDE ORGANİK VE KONVANSİYONEL KAYISI YETİŞTİRİCİLİĞİ YAPAN İŞLETMELERİN EKONOMİK AÇIDAN KARŞILAŞTIRILMASI",
+    "yil": 2019,
+    "dergi": "Avrasya Sosyal ve Ekonomi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "damla sulama ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Kuru kayısı satış fiyatı ortalama 10.47 TL’ye satarak dekara 2826.06 TL brüt üretim değeri aldıkları saptanmıştır.",
+      "birimli_deger": [
+       "10.47 TL",
+       "2826.06 TL"
+      ]
+     },
+     {
+      "alinti": "Değişken masraflar düşüldükten sonra kayısı üretimin dekara brüt karı 1625.68 TL olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "1625.68 TL"
+      ]
+     }
+    ]
+   }
+  ],
+  "14": [
+   {
+    "openalex": "W4392460689",
+    "doi": "10.1111/twec.13555",
+    "baslik": "Economic costs of friendshoring",
+    "yil": 2024,
+    "dergi": "World Economy",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "agricultural robot economic analysis cost",
+    "degerler": [
+     {
+      "alinti": "The results suggest that friendshoring may lead to real GDP losses of up to 4.7% of GDP in some economies.",
+      "birimli_deger": [
+       "4.7%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4223625140",
+    "doi": "10.24998/maeusabed.1009489",
+    "baslik": "Evaluation of Holstein and Simental farms in Burdur under the IPARD program in terms of profitability",
+    "yil": 2022,
+    "dergi": "Mehmet Akif Ersoy Üniversitesi Sağlık Bilimleri Enstitüsü Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "Within the scope of the research, financial profitability is %14.58; economic profitability %0.10; rantability factor %24.42; expense/revenue ratio %1.11; the cost of 1 kg milk was determined as 1.63 TL (0.29 $).",
+      "birimli_deger": [
+       "1.63 TL",
+       "0.29 $"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4282969775",
+    "doi": "10.46291/ispecjasvol6iss2id307",
+    "baslik": "Innovation Adoption and Its Effect on the Profitability of Dairy Farms in Sahiwal District, Punjab, Pakistan",
+    "yil": 2022,
+    "dergi": "ISPEC Journal of Agricultural Sciences",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "The mean value of quarterly profit across dairy farms was 30772.71 TL with NPV and BCR values of 222.44 and 1.68 respectively.",
+      "birimli_deger": [
+       "30772.71 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4308726309",
+    "doi": "10.24925/turjaf.v10i10.1987-1996.5016",
+    "baslik": "Economic Analysis and Competitiveness of Cotton Farms in Mali, the Case of Founia District of Kita Province",
+    "yil": 2022,
+    "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "According to the result obtained from PAM, private profit of cotton production in Founia district was 58.97 $/ton social profit was 1017.38 $/ton.",
+      "birimli_deger": [
+       "58.97 $/ton",
+       "1017.38 $/ton"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7203822356",
+    "doi": "10.55507/gopzfd.1833927",
+    "baslik": "Waste management strategies for dairy farms of varying capacities",
+    "yil": 2026,
+    "dergi": "Journal of Agricultural Faculty of Gaziosmanpasa University",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "On small-capacity dairy farms, the annual profit is 104,758 TL, and the payback period is 8.49 years.",
+      "birimli_deger": [
+       "104,758 TL"
+      ]
+     },
+     {
+      "alinti": "Large-capacity dairy cattle farms, on the other hand, have the shortest payback period with an annual profit of 2,271,812 TL and a payback period of 5.24 years.",
+      "birimli_deger": [
+       "2,271,812 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7165052239",
+    "doi": "10.1007/s10341-026-01923-z",
+    "baslik": "Cost and Profitability in Grapefruit Farms in Türkiye",
+    "yil": 2026,
+    "dergi": "Applied Fruit Science",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "Total cost per farm ranged from TRY 800,086 to TRY 3,692,113; cost per kilogram ranged from TRY 6.45 to TRY 8.04; and profit margin varied between −TRY 0.09 and TRY 1.82.",
+      "birimli_deger": [
+       "800,086 to TRY",
+       "6.45 to TRY"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4287306379",
+    "doi": "10.37908/mkutbd.1056912",
+    "baslik": "Cost analysis in peanut bagging (human labor & prototype bagging machine)",
+    "yil": 2022,
+    "dergi": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "As a result of the cost analysis made within the scope of the study, the cost of bagging using human labor costs 7.2 $ t-1, and the prototype bagging machine costs 9.6 $ t-1.",
+      "birimli_deger": [
+       "7.2 $ t",
+       "9.6 $ t"
+      ]
+     },
+     {
+      "alinti": "It was determined that an average of 2.5% loss occurs due to crushing while the bags were filled with human labor.",
+      "birimli_deger": [
+       "2.5%"
+      ]
+     },
+     {
+      "alinti": "The shelled peanut price was approximately 1.6 $ kg-1 in 2019.",
+      "birimli_deger": [
+       "1.6 $ kg-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2998416652",
+    "doi": "10.18016/ksutarimdoga.vi.582399",
+    "baslik": "Comparison of Carrot (Daucus carota L.) Producing Farms with regards to Marketing Structures, Costs and Applications in Hatay Province",
+    "yil": 2020,
+    "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "The average carrot cultivation area, carrot yield, production costs, sales revenues, record-keeping rate, members of farmers’ organization rate were 8.253 ha, 31366 kg/ha, 14911 US$, 28859 US$, %46.23, %14 in the all farms, respectively.",
+      "birimli_deger": [
+       "14911 US$",
+       "28859 US$"
+      ]
+     },
+     {
+      "alinti": "Labor, transportation, storage and packaging costs in all farms were calculated as 0.0031625, 0.005085, 0.00138 and 0.0022625 US$, respectively.",
+      "birimli_deger": [
+       "0.0022625 US$"
+      ]
+     },
+     {
+      "alinti": "The average total marketing cost in all farms was determined as 0.001189 US$.",
+      "birimli_deger": [
+       "0.001189 US$"
+      ]
+     },
+     {
+      "alinti": "The marketing costs for the first, second and third group farms were calculated as 0.0121, 0.0107 and 0.0135 US$, respectively.",
+      "birimli_deger": [
+       "0.0135 US$"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3082052085",
+    "doi": null,
+    "baslik": "Determination of Cost Components Concerning Combine Harvester Use: A Case of Yozgat Province",
+    "yil": 2020,
+    "dergi": "Tarım Makinaları Bilimi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "According to the research findings, the annual total income regarding combine harvester use was calculated as 18 416 USD and the annual total cost as 14 703 USD.",
+      "birimli_deger": [
+       "18 416 USD",
+       "14 703 USD"
+      ]
+     },
+     {
+      "alinti": "The annual net profit was 3 713 USD and the annual profitability was 7.45%.",
+      "birimli_deger": [
+       "3 713 USD"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3041358327",
+    "doi": "10.33202/comuagri.664249",
+    "baslik": "Energy Use and Cost Analysis of Olive Under Flat and Sloping Growing Conditions",
+    "yil": 2020,
+    "dergi": "ÇOMÜ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "Highest net return (5256.5 € ha-1), a benefit to cost ratio (1.99) and productivity (1.66 kg €-1) was calculated for the same system.",
+      "birimli_deger": [
+       "5256.5 € ha-1"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4415338930",
+    "doi": "10.30910/turkjans.1759246",
+    "baslik": "Economic Structure of Tomato Production in Geothermal Energy-Heated Greenhouses: Simav District Case of Kütahya Province",
+    "yil": 2025,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "The average tomato production cost per hectare for the farm was calculated at 3,671,549.16 TRY.",
+      "birimli_deger": [
+       "3,671,549.16 TRY"
+      ]
+     },
+     {
+      "alinti": "The geothermal water fee per hectare was 136,740.69 TRY, which corresponds to 3.72% of production costs.",
+      "birimli_deger": [
+       "136,740.69 TRY"
+      ]
+     },
+     {
+      "alinti": "The tomato yield per hectare in the region was calculated as 2,311,952.97 kg, and the cost per kilogram of tomatoes was determined as 15.88 TRY.",
+      "birimli_deger": [
+       "15.88 TRY"
+      ]
+     },
+     {
+      "alinti": "The absolute profit, gross profit, and relative profit per hectare were determined as 817,059.59 TRY, 2,279,038.41 TRY, and 1.22, respectively.",
+      "birimli_deger": [
+       "817,059.59 TRY",
+       "2,279,038.41 TRY"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4414340793",
+    "doi": "10.33462/jotaf.1668407",
+    "baslik": "Energy and Economic Balance of Lavender Honey Production in Isparta Province",
+    "yil": 2025,
+    "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "farm mechanization cost profitability",
+    "degerler": [
+     {
+      "alinti": "The total cost incurred in the production of lavender honey was 30.628.77 TL, the amount of honey produced was 525.50 kg and the production cost of 1 kg of lavender honey was 58.28 TL.",
+      "birimli_deger": [
+       "30.628.77 TL",
+       "58.28 TL"
+      ]
+     },
+     {
+      "alinti": "According to these indicators, gross production value was computed as 131.825 TL, variable costs as 10.839.25 TL, fixed costs as 19.789.52 TL, production costs as 30.628.77 TL, gross profit as 120.985.75 TL, net profit as 101.196.23 TL and relative profit as 4.30.",
+      "birimli_deger": [
+       "131.825 TL",
+       "10.839.25 TL",
+       "19.789.52 TL",
+       "30.628.77 TL"
+      ]
+     }
+    ]
+   }
+  ],
+  "15": [
+   {
+    "openalex": "W2794953326",
+    "doi": "10.21657/topraksu.410087",
+    "baslik": "İyi Tarım Uygulamalarının Mandarin Üretiminde Enerji Kullanım Etkinliği ve Ekonomik Analiz Üzerine Etkisi: İzmir İli Örneği",
+    "yil": 2018,
+    "dergi": "Soil Studies",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hassas tarım ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "İzmir ilinde İyi Tarım Uygulamaları yapan işletmelerde 1 kg mandarin yetiştirmenin maliyeti 0.52 TL, İyi Tarım Uygulamaları yapmayan işletmelerde 0.47 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "0.52 TL",
+       "0.47 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4286283867",
+    "doi": "10.24181/tarekoder.1009535",
+    "baslik": "Tarım İşletmelerinin Sermaye Yapılarının Akıllı Tarıma Uygunluğunun Değerlendirilmesi",
+    "yil": 2022,
+    "dergi": "Tarım Ekonomisi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hassas tarım ekonomik analiz maliyet",
+    "degerler": [
+     {
+      "alinti": "Konvansiyonel tarım işletmelerinin yıllık faaliyet sonuçları ise sırasıyla Gayrisafi Üretim Değeri 4 200.90 TL/da, Gayrisafi Hasıla 4 273.38 TL/da, Saf Hasıla 1 448.17 TL/da ve Tarımsal Gelir 1 692.72 TL/da olarak belirlenmiştir.",
+      "birimli_deger": [
+       "4 200.90 TL/da",
+       "4 273.38 TL/da",
+       "1 448.17 TL/da",
+       "1 692.72 TL/da"
+      ]
+     },
+     {
+      "alinti": "Buna karşılık akıllı tarım işletmesinde kullanılan akıllı sistemlerin maliyetleri ise sırasıyla akıllı sulama sistemleri 10 204.08 TL/da, meteoroloji istasyonu 204.08 TL/da, erken uyarı sistemi 204.08 TL/da, zararlı tespiti 30.61 TL/da, drone ile arazi takibi 102.04 TL/da, drone ile ilaçlama 20.00 T",
+      "birimli_deger": [
+       "10 204.08 TL/da",
+       "204.08 TL/da",
+       "204.08 TL/da",
+       "30.61 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7130974615",
+    "doi": "10.1007/s11119-026-10331-y",
+    "baslik": "A real-time variable rate air and liquid sprayer for orchard applications",
+    "yil": 2026,
+    "dergi": "Precision Agriculture",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "variable rate application economic",
+    "degerler": [
+     {
+      "alinti": "VRA also achieved drift reductions in ground losses (86.95%) and airborne drift (89.98%).",
+      "birimli_deger": [
+       "86.95%",
+       "89.98%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4415754299",
+    "doi": "10.1016/j.atech.2025.101589",
+    "baslik": "Spray deposition and coverage on nursery trees from precision applications of a laser-guided variable-rate spray system",
+    "yil": 2025,
+    "dergi": "Smart Agricultural Technology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "variable rate application economic",
+    "degerler": [
+     {
+      "alinti": "Ground deposition was notably lower with VRM (0.17 ± 0.10 µL cm⁻², 4 ± 3 % coverage) than CRM (0.38 ± 0.18 µL cm⁻², 9 ± 6 % coverage), indicating reduced spray loss.",
+      "birimli_deger": [
+       "3 %",
+       "6 %"
+      ]
+     },
+     {
+      "alinti": "Thus, the conventional sprayer retrofitted with the laser-guided VRM system could potentially reduce chemical usage by 50 %, reduce ground spray loss by 55 %, while maintaining comparable level of spray deposition and coverage inside canopies.",
+      "birimli_deger": [
+       "50 %",
+       "55 %"
+      ]
+     }
+    ]
+   }
+  ],
+  "18": [
+   {
+    "openalex": "W3043101629",
+    "doi": "10.5937/ekopolj2002483y",
+    "baslik": "Analysis of canola (rapeseed) production cost and income in context of oilseeds production support policies: A case study from Trakya region of Turkey",
+    "yil": 2020,
+    "dergi": "Ekonomika poljoprivrede",
+    "acik_erisim": true,
+    "lisans": "cc-by-sa",
+    "arama": "agricultural support payments farm income",
+    "degerler": [
+     {
+      "alinti": "In this study, the average production costs of canola were calculated as 600.13 US$ ha-1.",
+      "birimli_deger": [
+       "600.13 US$ ha-1"
+      ]
+     },
+     {
+      "alinti": "Gross profit and net profit excluding support payments were found as 515.98 and 310.32 US$ ha-1, respectively.",
+      "birimli_deger": [
+       "310.32 US$ ha-1"
+      ]
+     },
+     {
+      "alinti": "It was determined that the gross profit and net profit including support payments were found to be 921.37 and 715.72 US$ ha-1.",
+      "birimli_deger": [
+       "715.72 US$ ha-1"
+      ]
+     }
+    ]
+   }
+  ],
+  "19": [
+   {
+    "openalex": "W3180863256",
+    "doi": "10.2478/fhort-2021-0016",
+    "baslik": "Application of plant natural products for the management of postharvest diseases in fruits",
+    "yil": 2021,
+    "dergi": "Folia Horticulturae",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "Among these, diseases cover the most important part; the losses due to diseases range from 5% to 20%, and this figure may extend up to >50% in the cases of certain susceptible cultivars.",
+      "birimli_deger": [
+       "5%",
+       "20%",
+       "50%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2941977391",
+    "doi": "10.7176/jstr/5-3-04",
+    "baslik": "Strategies to Reduce Post-Harvest Losses for Fruits and Vegetables",
+    "yil": 2019,
+    "dergi": "International Journal of Scientific and Technological Research",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "The extent of fruit and vegetable loss reaches up to 50 % thus, reducing fruit and vegetable loss and waste is the one of the leading issue for providing sustainably feeding the world’s population in the future.",
+      "birimli_deger": [
+       "50 %"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4324149290",
+    "doi": "10.3390/plants12061291",
+    "baslik": "Impact of Postharvest Putrescine Treatments on Phenolic Compounds, Antioxidant Capacity, Organic Acid Contents and Some Quality Characteristics of Fresh Fig Fruits during Cold Storage",
+    "yil": 2023,
+    "dergi": "Plants",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "At the end of the cold storage, the decay rate and weight loss in the fruit were in the ranges of 1.0-1.6% and 1.0-5.0 %, respectively.",
+      "birimli_deger": [
+       "1.6%",
+       "5.0 %"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4409918851",
+    "doi": "10.1186/s12870-025-06613-8",
+    "baslik": "Influence of postharvest putrescine application on respiration rate and physicochemical properties of tomato",
+    "yil": 2025,
+    "dergi": "BMC Plant Biology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "The weight loss rate increased up to 9.31%, putrescine applications reduced this loss to 4.24% especially with the highest dose of 1.5 mM.",
+      "birimli_deger": [
+       "9.31%",
+       "4.24%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4365397554",
+    "doi": "10.55730/1300-011x.3077",
+    "baslik": "Effect of postharvest spermidine treatments on quality and biochemical properties of nectarine fruits",
+    "yil": 2023,
+    "dergi": "TURKISH JOURNAL OF AGRICULTURE AND FORESTRY",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "At the end of the storage period (30th day), weight loss was determined as 3.27% in the control group and 1.84% in the 1.5 mM SP treatment.",
+      "birimli_deger": [
+       "3.27%",
+       "1.84%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4391149611",
+    "doi": "10.33462/jotaf.1251261",
+    "baslik": "Vegetable Losses and Waste Along the Supply Chain and Farmers’ Willingness to Pay for Recycling: Towards to Green Supply Chain",
+    "yil": 2024,
+    "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "According to the research findings, the loss rates of vegetables produced per hectare in the greenhouse at the farm, wholesaler and retailer levels were respectively 2.2%;",
+      "birimli_deger": [
+       "2.2%"
+      ]
+     },
+     {
+      "alinti": "The loss rates of vegetables produced per hectare in the conventional farm at the farm, wholesaler and retailer levels were 3%, respectively;",
+      "birimli_deger": [
+       "3%"
+      ]
+     },
+     {
+      "alinti": "The rates of individual loss of farms to annual agricultural income were 1.7% and 2.4% in greenhouse and conventional farms, respectively.",
+      "birimli_deger": [
+       "1.7%",
+       "2.4%"
+      ]
+     },
+     {
+      "alinti": "When an assessment was made at the national level, the social loss was about 4% of the annual agricultural income.",
+      "birimli_deger": [
+       "4%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4283320479",
+    "doi": "10.3390/horticulturae8070567",
+    "baslik": "The Effect of Different Doses of 1-Methylcyclopropene on Postharvest Physiology and Predicting Ethylene Production through Multivariate Adaptive Regression Splines in Cocktail Tomato",
+    "yil": 2022,
+    "dergi": "Horticulturae",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "Furthermore, weight loss and respiratory rate were effective on ethylene production at 100 and 43.9%, respectively.",
+      "birimli_deger": [
+       "43.9%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7166456950",
+    "doi": "10.53518/mjavl.1910992",
+    "baslik": "Effects of Different Postharvest Treatments on Storability and Fruit Quality of ‘Angeleno’ Plum",
+    "yil": 2026,
+    "dergi": "Manas Journal of Agriculture Veterinary and Life Sciences",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "Weight loss gradually increased during storage, reaching 5.94% at 120 days and 7.18% after a three-day shelf-life period.",
+      "birimli_deger": [
+       "5.94%",
+       "7.18%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4413304911",
+    "doi": "10.1186/s12870-025-07013-8",
+    "baslik": "Effect of postharvest melatonin and salicylic acid applications on quality characteristics and primary and secondary metabolite physiology of tomato fruits",
+    "yil": 2025,
+    "dergi": "BMC Plant Biology",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "RESULTS: With the extension of storage period, the increase in spoilage and ripening symptoms such as weight loss (8.53%), pH increase (5.01) and soluble solids content (SSC) accumulation (4.95%) was observed in tomatoes.",
+      "birimli_deger": [
+       "8.53%",
+       "4.95%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4214813349",
+    "doi": "10.1080/15538362.2022.2038341",
+    "baslik": "Changes in Quality Traits and Phytochemical Components of Blueberry (Vaccinium Corymbosum Cv. Bluecrop) Fruit in Response to Postharvest Aloe Vera Treatment",
+    "yil": 2022,
+    "dergi": "International Journal of Fruit Science",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "postharvest loss economic",
+    "degerler": [
+     {
+      "alinti": "The effect of Aloe vera application (33% and 66% as dipping, AV) on ‘Bluecrop’ blueberry’s (Vaccinium corymbosum) quality properties such as weight loss, respiration rate, fruit color, soluble solids content (SSC), acidity, phytochemical components (vitamin C, total phenolics, and total flavonoids) ",
+      "birimli_deger": [
+       "33%",
+       "66%",
+       "5%"
+      ]
+     },
+     {
+      "alinti": "At the end of the cold storage, the weight loss was 20% lower in AV treated fruits and AV concentration was not effective in weight loss.",
+      "birimli_deger": [
+       "20%"
+      ]
+     },
+     {
+      "alinti": "Moreover, 66% AV application was more effective in delaying the loss of vitamin C at the end of storage.",
+      "birimli_deger": [
+       "66%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2909340703",
+    "doi": "10.15237/gida.gd18082",
+    "baslik": "MEYVE VE SEBZELERDE HASAT SONRASI FUNGAL HASTALIKLARIN ANTAGONİSTİK MAYALAR İLE BİYOKONTROLÜ",
+    "yil": 2019,
+    "dergi": "GIDA / THE JOURNAL OF FOOD",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "hasat sonrası kayıp ekonomik",
+    "degerler": [
+     {
+      "alinti": "Dünya genelinde taze meyve ve sebzelerde meydana gelen ve %50 oranına kadar ulaşabilen önemli kayıplar çoğunlukla hasat sonrası hastalıklardan kaynaklanmaktadır.",
+      "birimli_deger": [
+       "%50"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7117563473",
+    "doi": "10.61513/tead.1728249",
+    "baslik": "Malatya İli Akçadağ İlçesinde Deprem Sonrası Kayısı Üretiminin Sosyo-Ekonomik Analizi",
+    "yil": 2025,
+    "dergi": "Tarım Ekonomisi Araştırmaları Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hasat sonrası kayıp ekonomik",
+    "degerler": [
+     {
+      "alinti": "İşletmelerin ortalama dekara brüt karı 13236.71 TL/da, net karı 9478.84 TL/da ve nispi karı 2.07 olarak hesaplanmıştır.",
+      "birimli_deger": [
+       "13236.71 TL/da",
+       "9478.84 TL/da"
+      ]
+     },
+     {
+      "alinti": "Üreticilerin %87.78’inin deprem nedeni ile kuru kayısı üretiminde kayıp yaşadığı ve kaybın normal yıllardaki üretime oranla ortalama %18.52 oranında gerçekleştiği görülmüştür.",
+      "birimli_deger": [
+       "%87.78",
+       "%18.52"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7225846815",
+    "doi": null,
+    "baslik": "Melatonin ve Bazı Bakteri Uygulamalarının Hasat Sonrası ‘Granny Smith’ Elma Çeşidinin Muhafazası Üzerine Etkileri",
+    "yil": 2026,
+    "dergi": "DergiPark",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "hasat sonrası kayıp ekonomik",
+    "degerler": [
+     {
+      "alinti": "The lowest weight loss was observed in the RC521 treatment (2.31%), while the highest was recorded in the control group (3.01%).",
+      "birimli_deger": [
+       "2.31%",
+       "3.01%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4412114439",
+    "doi": "10.51532/meyve.1596184",
+    "baslik": "Malatya İli Yeşilyurt İlçesinde Deprem Sonrası Kiraz Üretiminin Sosyo-Ekonomik Analizi ve Depremin Üreticiler Üzerine Etkileri",
+    "yil": 2025,
+    "dergi": "Meyve Bilimi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hasat sonrası kayıp ekonomik",
+    "degerler": [
+     {
+      "alinti": "Bölgede kirazların ortalama satış fiyatı 32.06 TL/kg olarak belirlenmiştir.",
+      "birimli_deger": [
+       "32.06 TL/kg"
+      ]
+     },
+     {
+      "alinti": "İşletmelerin kiraz üretimi neticesinde dekara brüt kar 8 605.37 TL/da, mutlak kar 5 817.54 TL/da ve nispi kar 1.75 olarak belirlenmiştir.",
+      "birimli_deger": [
+       "8 605.37 TL/da",
+       "5 817.54 TL/da"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4361028477",
+    "doi": "10.37908/mkutbd.1131086",
+    "baslik": "Dondurarak depolamaya karşılık geleneksel depolama yönteminde nar ve portakal sularının toplam antioksidan kapasitelerindeki değişimler",
+    "yil": 2023,
+    "dergi": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hasat sonrası kayıp ekonomik",
+    "degerler": [
+     {
+      "alinti": "Altı ay sonunda ise geleneksel depolama ile depolanan nar ve portakalların antioksidan aktivitelerinde %20 ve %33 oranında kayıp gerçekleşirken dondurucuda depolanan meyve sularının antioksidan aktivitelerinde istatistiksel olarak anlamlı bir değişim gözlenmemiştir.",
+      "birimli_deger": [
+       "%20",
+       "%33"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W7207529504",
+    "doi": null,
+    "baslik": "Effects of Melatonin and Modified Atmosphere Packaging on Postharvest Quality and Organic Acid Composition of Strawberry Fruits",
+    "yil": 2025,
+    "dergi": "Iğdır Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hasat sonrası kayıp ekonomik",
+    "degerler": [
+     {
+      "alinti": "Depolama süresi sonunda ağırlık kaybının en düşük olduğu uygulama %0.70 ile MAP+Melatonin uygulaması olurken en yüksek kayıp ise %6.55 ile kontrol uygulaması meyvelerinden elde edilmiştir.",
+      "birimli_deger": [
+       "%0.70",
+       "%6.55"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W3134155063",
+    "doi": "10.47769/izufbed.884219",
+    "baslik": "Dünya ve Türkiye’de gıda israfı ve kaybına genel bir bakış",
+    "yil": 2021,
+    "dergi": "İstanbul Sabahattin Zaim Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hasat sonrası kayıp ekonomik",
+    "degerler": [
+     {
+      "alinti": "Türkiye İsraf Raporu 2018 yılı verilerine göre, ülkemizde her yıl 26 milyon ton gıda israf olmakta, maddi karşılığı 555 milyar TL’nı geçmekte ve milli gelirinin %15’ine karşılık gelmektedir.",
+      "birimli_deger": [
+       "%15"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2911935967",
+    "doi": "10.20546/ijcmas.2019.801.334",
+    "baslik": "Putrescine and Spermine Affects the Postharvest Storage Potential of Banana Cv. Grand Naine",
+    "yil": 2019,
+    "dergi": "International Journal of Current Microbiology and Applied Sciences",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-sa",
+    "arama": "postharvest losses tomato citrus percentage",
+    "degerler": [
+     {
+      "alinti": "Results revealed that among treatments 5 µM spermine was more effective in reducing the physiological loss in weight (4.06%), fruit softening (991.18g), colour change, delayed the biochemical changes by decreasing the conversion of starch (3.61%) into sugars (16.53%), and reduced the consumption of ",
+      "birimli_deger": [
+       "4.06%",
+       "3.61%",
+       "16.53%",
+       "0.396%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4410098712",
+    "doi": "10.55507/gopzfd.1646576",
+    "baslik": "Effects of modified atmosphere packaging and putrescine application on postharvest storage and shelf life of ‘Rosy Glow’ apple cultivar",
+    "yil": 2025,
+    "dergi": "Journal of Agricultural Faculty of Gaziosmanpasa University",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "postharvest losses tomato citrus percentage",
+    "degerler": [
+     {
+      "alinti": "Low levels of weight loss were observed in all applications during the 30th day while losses increased in control treatment after the 60th day (3.58%) and the lowest loss rate (1.27%) was recorded in the MAP + Putrescine application.",
+      "birimli_deger": [
+       "3.58%",
+       "1.27%"
+      ]
+     },
+     {
+      "alinti": "The MAP + Putrescine group showed the lowest loss rate (2.28%) on the 120th day making it the most effective preservation technique.",
+      "birimli_deger": [
+       "2.28%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4376276786",
+    "doi": "10.53471/bahce.1271594",
+    "baslik": "Bursa ve Yalova İllerinde Soğuk Depolarda Karşılaşılan Sorunlar ve Ürün Kayıpları",
+    "yil": 2023,
+    "dergi": "Bahçe",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hasat sonrası kayıp oranı meyve sebze",
+    "degerler": [
+     {
+      "alinti": "Normal atmosfer koşullarda depolanan meyve türlerinde ortalama % 7,31 kayıp ortaya çıkarken; donmuş muhafaza altında tüm meyve sebze türlerinde toplam % 9,32 tüketime sunulamayan ve kayıp ürün olduğu tespit edilmiştir.",
+      "birimli_deger": [
+       "% 7,31",
+       "% 9,32"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4284689545",
+    "doi": "10.29329/ijiasr.2022.454.5",
+    "baslik": "Anet 55 Şeftali Çeşidinin Depolanmasında Uçucu Yağ Emdirilmiş Modifiye Atmosfer Paketlemenin Kalite Özelliklerine Etkileri",
+    "yil": 2022,
+    "dergi": "International Journal of Innovative Approaches in Science Research",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "hasat sonrası kayıp oranı meyve sebze",
+    "degerler": [
+     {
+      "alinti": "Bu araştırma sonucunda ANET 55 şeftali meyvesinin MAP ve uçucu yağ emdirilmiş MAP uygulamalarıyla %0.53 - %1.18 gibi çok düşük ağırlık kayıplarıyla 60 güne kadar başarılı bir şekilde depolanabileceği tespit edilmiştir.",
+      "birimli_deger": [
+       "%0.53",
+       "%1.18"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4361271789",
+    "doi": "10.19159/tutad.1197136",
+    "baslik": "Türkiye’nin Hatay İlinde Açıkta Domates Üretiminin Pazarlama Yapısının Analizi",
+    "yil": 2023,
+    "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc-nd",
+    "arama": "hasat sonrası kayıp oranı meyve sebze",
+    "degerler": [
+     {
+      "alinti": "Domatesin komisyonculara satış fiyatı ortalama 1.43 TL, perakendeci fiyatı ise ortalama 4.20 TL, nispi marj % 34.04 olarak belirlenmiştir.",
+      "birimli_deger": [
+       "1.43 TL",
+       "4.20 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2791745855",
+    "doi": "10.15237/gida.gd17110",
+    "baslik": "KIRMIZI ÜZÜM SUYU ÜRETİM SÜRECİNDE RESVERATROL MİKTARI VE BİYOAKTİF ÖZELLİKLERDE MEYDANA GELEN DEĞİŞİMLER",
+    "yil": 2018,
+    "dergi": "GIDA / THE JOURNAL OF FOOD",
+    "acik_erisim": true,
+    "lisans": "cc-by-nc",
+    "arama": "hasat sonrası kayıp oranı meyve sebze",
+    "degerler": [
+     {
+      "alinti": "İşleme sürecinde en fazla kayıp toplam antosiyanin miktarlarında meydana gelmiş, başlangıç değerlerine göre kayıp oranı %50’nin üzerinde olmuştur.",
+      "birimli_deger": [
+       "%50"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4285401838",
+    "doi": "10.1016/j.jclepro.2022.133126",
+    "baslik": "The role of collaboration in tackling food loss and waste: Salient stakeholder perspective",
+    "yil": 2022,
+    "dergi": "Journal of Cleaner Production",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "food loss fruit vegetable supply chain Turkey",
+    "degerler": [
+     {
+      "alinti": "The study was conducted in Turkish FVSC because fruit and vegetable loss accounted for 53% of the total food loss.",
+      "birimli_deger": [
+       "53%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4292504178",
+    "doi": "10.56768/jytp.1.1.04",
+    "baslik": "Review of phase change materials as an environmental approach for postharvest fruit and vegetable cold storage",
+    "yil": 2022,
+    "dergi": "JOURNAL OF GLOBAL CLIMATE CHANGE",
+    "acik_erisim": true,
+    "lisans": "other-oa",
+    "arama": "food loss fruit vegetable supply chain Turkey",
+    "degerler": [
+     {
+      "alinti": "It is known that 50% of these losses are caused by technical errors related to control and temperature management.",
+      "birimli_deger": [
+       "50%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2020825779",
+    "doi": "10.15835/nbha4229596",
+    "baslik": "Quality Changes of Different Sweet Cherry Cultivars at Various Stages of the Supply Chain",
+    "yil": 2014,
+    "dergi": "Notulae Botanicae Horti Agrobotanici Cluj-Napoca",
+    "acik_erisim": true,
+    "lisans": "cc-by",
+    "arama": "food loss fruit vegetable supply chain Turkey",
+    "degerler": [
+     {
+      "alinti": "Weight losses at the end of the SL stage were 3.11, 3.18, and 2.74%, respectively in ‘Early Burlat’, ‘Napoleon’ and ‘0900 Ziraat’.",
+      "birimli_deger": [
+       "2.74%"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W2794953326",
+    "doi": "10.21657/topraksu.410087",
+    "baslik": "İyi Tarım Uygulamalarının Mandarin Üretiminde Enerji Kullanım Etkinliği ve Ekonomik Analiz Üzerine Etkisi: İzmir İli Örneği",
+    "yil": 2018,
+    "dergi": "Soil Studies",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "soğuk hava deposu ekonomik analiz",
+    "degerler": [
+     {
+      "alinti": "İzmir ilinde İyi Tarım Uygulamaları yapan işletmelerde 1 kg mandarin yetiştirmenin maliyeti 0.52 TL, İyi Tarım Uygulamaları yapmayan işletmelerde 0.47 TL olarak belirlenmiştir.",
+      "birimli_deger": [
+       "0.52 TL",
+       "0.47 TL"
+      ]
+     }
+    ]
+   },
+   {
+    "openalex": "W4205316755",
+    "doi": "10.30910/turkjans.1013347",
+    "baslik": "Bir Besi Çiftliğinde Güneş Enerji Sisteminin Uygulanması ve Ekonomik Analizi",
+    "yil": 2022,
+    "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+    "acik_erisim": true,
+    "lisans": null,
+    "arama": "soğuk hava deposu ekonomik analiz",
+    "degerler": [
+     {
+      "alinti": "İşletmenin çatısına kurulan güneş enerji sisteminin toplam maliyet 1.884.600 TL hesaplanmıştır.",
+      "birimli_deger": [
+       "1.884.600 TL"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

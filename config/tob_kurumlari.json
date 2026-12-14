@@ -1,0 +1,1064 @@
+{
+ "aciklama": "Tarım ve Orman Bakanlığı, TAGEM ve bağlı kuruluşların kurumsal kaynak ağı (AgroEngine V7 TOB/TAGEM derin erişim talimatı, 13 Aralık 2026). Adres yalnız resmî kurum alan adıdır; doğrulanmamış adres 'olculmedi' olarak durur ve sunucuda app.tob_envanter ile ölçülür (robots, durum kodu, belge bağlantıları, alt birimler). Robots yasağı, kimlik doğrulama, CAPTCHA ve erişim engeli aşılmaz; SSL doğrulaması kapatılmaz. İl müdürlükleri il_merkezleri.json'daki 81 ilden <il>.tarimorman.gov.tr kuralıyla üretilir; kural sunucu ölçümüyle 25 ilde doğrulandı (sunucu_olcumu_ok).",
+ "kurumlar": [
+  {
+   "id": "tob",
+   "ad": "Tarım ve Orman Bakanlığı (merkez)",
+   "tur": "bakanlik",
+   "ust": "",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi",
+   "kanit": "Sunucu okuması 13 Ara 2026: 'robots disallows homepage: robots.txt okundu'",
+   "not": "Ana alan adı robots.txt ile kapalı; genel müdürlüklerin tarimorman.gov.tr/<kod> sayfaları da bu kapsamda ölçülür. Alt alan adları (arastirma., istatistik., il.) kendi robots.txt'sine tabidir."
+  },
+  {
+   "id": "tob-istatistik",
+   "ad": "Bakanlık istatistik portalı",
+   "tur": "istatistik",
+   "ust": "tob",
+   "adresler": [
+    "https://istatistik.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Hazinede kullanılan adres: config/cause_sources.json (Sayfa/Detay/2197)",
+   "not": ""
+  },
+  {
+   "id": "tob-belge-cdn",
+   "ad": "Bakanlık belge dağıtım sunucusu",
+   "tur": "belge_sunucusu",
+   "ust": "tob",
+   "adresler": [],
+   "belge_kokleri": [
+    "https://cdniys.tarimorman.gov.tr/api/File/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Hazinede kullanılan belge: config/cause_sources.json (cdniys.tarimorman.gov.tr/api/File/...)",
+   "not": "Tarama kökü değildir; birim sayfalarındaki belge bağlantılarının hedefidir."
+  },
+  {
+   "id": "arastirma-portali",
+   "ad": "Tarımsal araştırma portalı",
+   "tur": "arastirma_portali",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "TEPGE ve TAGEM bu portalın alt yollarıdır; enstitüler portaldaki ilk yol bölümlerinden keşfedilir.",
+   "not": ""
+  },
+  {
+   "id": "tagem",
+   "ad": "TAGEM (Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü)",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/tagem"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/tagem/Belgeler/"
+   ],
+   "bilinen_erisim": "http_404",
+   "kanit": "Sunucu okuması 13 Ara 2026: 'HTTP Error 404: NOT FOUND' (kayıtlı ana sayfa)",
+   "not": "Adres değişmiş olabilir; portal kökünden yeniden keşfedilir (onarım adayı: config/kaynak_onarim_adaylari.json)."
+  },
+  {
+   "id": "tepge",
+   "ad": "TEPGE (Tarımsal Ekonomi ve Politika Geliştirme Enstitüsü)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/tepge"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/"
+   ],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Sunucu keşfi 13 Ara 2026: /tepge/Haber/ grubu 5 tarihli örnek; hazinede /tepge/Belgeler/ PDF raporları (config/cost_open_sources.json)",
+   "not": ""
+  },
+  {
+   "id": "tagem-zmmae",
+   "ad": "Zirai Mücadele Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/zmmae"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-sumae",
+   "ad": "Su Ürünleri Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/sumae"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-ktae",
+   "ad": "Karadeniz Tarımsal Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/ktae"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-yalovabahce",
+   "ad": "Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/yalovabahce"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-etae",
+   "ad": "Ege Tarımsal Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/etae"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-alata",
+   "ad": "Alata Bahçe Kültürleri Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/alata"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-dagtem",
+   "ad": "Doğu Akdeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/dagtem"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-koyunculuk",
+   "ad": "Koyunculuk Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/koyunculuk"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "tagem-bursagida",
+   "ad": "Gıda ve Yem Kontrol Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/bursagida"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
+  },
+  {
+   "id": "vetkontrol-pendik",
+   "ad": "Pendik Veteriner Kontrol Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tob",
+   "adresler": [
+    "https://vetkontrol.tarimorman.gov.tr/pendik"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi; Pendik kaydı eski vetkontrol.tarim.gov.tr alan adıyla",
+   "not": "Veteriner kontrol enstitüsü; yayınları OpenAlex künye listesinde."
+  },
+  {
+   "id": "vetkontrol-bornova",
+   "ad": "Bornova Veteriner Kontrol Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tob",
+   "adresler": [
+    "https://vetkontrol.tarimorman.gov.tr/bornova"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi; Pendik kaydı eski vetkontrol.tarim.gov.tr alan adıyla",
+   "not": "Veteriner kontrol enstitüsü; yayınları OpenAlex künye listesinde."
+  },
+  {
+   "id": "vetkontrol-konya",
+   "ad": "Konya Veteriner Kontrol Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tob",
+   "adresler": [
+    "https://vetkontrol.tarimorman.gov.tr/konya"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "OpenAlex/ROR kurum kaydındaki ana sayfa (config/tob_openalex.json, 13 Ara 2026); adres sunucuda ölçülmedi; Pendik kaydı eski vetkontrol.tarim.gov.tr alan adıyla",
+   "not": "Veteriner kontrol enstitüsü; yayınları OpenAlex künye listesinde."
+  },
+  {
+   "id": "tob-kutuphane",
+   "ad": "Bakanlık Kütüphanesi (kutuphane.tarimorman.gov.tr)",
+   "tur": "alt_alan_adi",
+   "ust": "tob",
+   "adresler": [
+    "https://kutuphane.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Sunucu kaynak keşfinin dış bağlantıları (TAGEM ve il müdürlüğü sayfaları, server-status.json kaynak_kesfi, 13 Ara 2026)",
+   "not": "Ana alan adından (www, robots Disallow: /) ayrı alt alan adı; kendi robots.txt'si sunucuda ölçülür."
+  },
+  {
+   "id": "tob-bulten",
+   "ad": "Tarım ve Orman Bülteni (bulten.tarimorman.gov.tr)",
+   "tur": "alt_alan_adi",
+   "ust": "tob",
+   "adresler": [
+    "https://bulten.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Sunucu kaynak keşfinin dış bağlantıları (TAGEM ve il müdürlüğü sayfaları, server-status.json kaynak_kesfi, 13 Ara 2026)",
+   "not": "Ana alan adından (www, robots Disallow: /) ayrı alt alan adı; kendi robots.txt'si sunucuda ölçülür."
+  },
+  {
+   "id": "tob-akademi",
+   "ad": "Tarım ve Orman Akademisi (akademi.tarimorman.gov.tr)",
+   "tur": "alt_alan_adi",
+   "ust": "tob",
+   "adresler": [
+    "https://akademi.tarimorman.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Sunucu kaynak keşfinin dış bağlantıları (TAGEM ve il müdürlüğü sayfaları, server-status.json kaynak_kesfi, 13 Ara 2026)",
+   "not": "Ana alan adından (www, robots Disallow: /) ayrı alt alan adı; kendi robots.txt'si sunucuda ölçülür."
+  },
+  {
+   "id": "bugem",
+   "ad": "Bitkisel Üretim Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/BUGEM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "haygem",
+   "ad": "Hayvancılık Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/HAYGEM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "gkgm",
+   "ad": "Gıda ve Kontrol Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/GKGM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "trgm",
+   "ad": "Tarım Reformu Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/TRGM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "sygm",
+   "ad": "Su Yönetimi Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/SYGM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "bsgm",
+   "ad": "Balıkçılık ve Su Ürünleri Genel Müdürlüğü",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/BSGM"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "eydb",
+   "ad": "Eğitim ve Yayın Dairesi Başkanlığı",
+   "tur": "genel_mudurluk",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tarimorman.gov.tr/EYDB"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Bakanlık ana alan adının robots.txt'si; birim yolu sunucuda ayrıca ölçülür",
+   "not": "Adres yolu Bakanlık sitesindeki birim kısaltmasıdır; doğrulanmadı, ölçülür."
+  },
+  {
+   "id": "ogm",
+   "ad": "Orman Genel Müdürlüğü",
+   "tur": "bagli_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://www.ogm.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "",
+   "not": ""
+  },
+  {
+   "id": "dsi",
+   "ad": "DSİ (Devlet Su İşleri Genel Müdürlüğü)",
+   "tur": "bagli_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://www.dsi.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "robots_yasagi",
+   "kanit": "Sunucu okuması 13 Ara 2026: 'robots disallows homepage: robots.txt okundu'",
+   "not": "Yasak aşılmaz; izin değişirse profil 30 günde bir yeniden değerlendirir."
+  },
+  {
+   "id": "tigem",
+   "ad": "TİGEM (Tarım İşletmeleri Genel Müdürlüğü)",
+   "tur": "bagli_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://www.tigem.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "",
+   "not": ""
+  },
+  {
+   "id": "tmo",
+   "ad": "TMO (Toprak Mahsulleri Ofisi)",
+   "tur": "ilgili_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://tmo.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Sunucu keşfi 13 Ara 2026: /kurum-haber/ liste okuyucu 2 öğe; kayıtta liste okuyucusuyla açık",
+   "not": ""
+  },
+  {
+   "id": "esk",
+   "ad": "Et ve Süt Kurumu",
+   "tur": "ilgili_kurulus",
+   "ust": "tob",
+   "adresler": [
+    "https://www.esk.gov.tr/"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "",
+   "not": ""
+  },
+  {
+   "id": "ilce-mudurlukleri",
+   "ad": "İlçe Tarım ve Orman Müdürlükleri",
+   "tur": "ilce_mudurlugu",
+   "ust": "il",
+   "adresler": [],
+   "belge_kokleri": [],
+   "bilinen_erisim": "ayri_site_yok",
+   "kanit": "İlçe müdürlükleri il müdürlüğü sitelerinin alt sayfalarıdır; il sitelerindeki ilçe bağlantılarından keşfedilir.",
+   "not": ""
+  }
+ ],
+ "alan_adi_karsiliklari": {
+  "arastirma.tarim.gov.tr": "arastirma.tarimorman.gov.tr",
+  "vetkontrol.tarim.gov.tr": "vetkontrol.tarimorman.gov.tr",
+  "www.tarim.gov.tr": "www.tarimorman.gov.tr"
+ },
+ "il_mudurlugu": {
+  "adres_kurali": "https://{slug}.tarimorman.gov.tr/",
+  "kesif_yollari": [
+   "Haber",
+   "Duyuru"
+  ],
+  "sunucu_olcumu_ok": [
+   "Adana",
+   "Aksaray",
+   "Amasya",
+   "Antalya",
+   "Aydın",
+   "Balıkesir",
+   "Bursa",
+   "Diyarbakır",
+   "Edirne",
+   "Erzurum",
+   "Gaziantep",
+   "Hatay",
+   "Kahramanmaraş",
+   "Kayseri",
+   "Konya",
+   "Manisa",
+   "Mardin",
+   "Mersin",
+   "Niğde",
+   "Osmaniye",
+   "Samsun",
+   "Tekirdağ",
+   "Tokat",
+   "İzmir",
+   "Şanlıurfa"
+  ],
+  "slug_istisnalari": {}
+ },
+ "belge_uzantilari": [
+  "pdf",
+  "doc",
+  "docx",
+  "xls",
+  "xlsx",
+  "ppt",
+  "pptx",
+  "zip"
+ ],
+ "hedefler_30_gun": [
+  {
+   "alan": "İl müdürlüğü envanteri",
+   "hedef": 81,
+   "birim": "il"
+  },
+  {
+   "alan": "TAGEM bağlı birimlerinin keşfi",
+   "hedef": 100,
+   "birim": "yüzde"
+  },
+  {
+   "alan": "İzinli ve erişilebilir kurumsal kaynakların okuma başarısı",
+   "hedef": 95,
+   "birim": "yüzde"
+  },
+  {
+   "alan": "Bilimsel belge keşfi",
+   "hedef": 5000,
+   "birim": "belge"
+  },
+  {
+   "alan": "Benzersiz bilimsel belge işleme",
+   "hedef": 2000,
+   "birim": "belge"
+  },
+  {
+   "alan": "Teknik ve sayısal veri çıkarımı",
+   "hedef": 50000,
+   "birim": "kayıt"
+  },
+  {
+   "alan": "Kaynak bağlantısı bulunan kayıtlar",
+   "hedef": 100,
+   "birim": "yüzde"
+  },
+  {
+   "alan": "Mükerrer kayıt oranı",
+   "hedef": 1,
+   "birim": "yüzde (üst sınır)"
+  }
+ ],
+ "pilotlar": [
+  {
+   "id": "bugday-maliyet",
+   "ad": "TAGEM buğday maliyet azaltma araştırmaları",
+   "arastirma_sorusu": "v7-bugday-dunya-maliyet",
+   "anahtar_sozcukler": [
+    "buğday",
+    "bugday",
+    "hububat"
+   ]
+  },
+  {
+   "id": "cukurova-misir",
+   "ad": "Çukurova mısır sulama ve gübreleme",
+   "arastirma_sorusu": "prototip-a-cukurova-misir",
+   "anahtar_sozcukler": [
+    "mısır",
+    "misir"
+   ]
+  },
+  {
+   "id": "sut-yem-maliyeti",
+   "ad": "Süt sığırcılığında yem maliyeti",
+   "arastirma_sorusu": "prototip-b-sut-ekonomisi",
+   "anahtar_sozcukler": [
+    "süt sığır",
+    "sut sigir",
+    "rasyon",
+    "yem maliyet",
+    "süt maliyet"
+   ]
+  },
+  {
+   "id": "narenciye-hastalik",
+   "ad": "Narenciyede hastalık ve zararlı yönetimi",
+   "arastirma_sorusu": "prototip-c-cukurova-narenciye",
+   "anahtar_sozcukler": [
+    "narenciye",
+    "turunçgil",
+    "turuncgil",
+    "limon",
+    "portakal",
+    "mandalina"
+   ]
+  },
+  {
+   "id": "kuraklik-cesit",
+   "ad": "Kuraklığa dayanıklı yerli çeşitlerin ekonomik etkisi",
+   "arastirma_sorusu": null,
+   "anahtar_sozcukler": [
+    "kuraklı",
+    "kurakli",
+    "tescil",
+    "çeşit",
+    "cesit"
+   ]
+  },
+  {
+   "id": "su-tasarrufu",
+   "ad": "Su tasarrufu sağlayan uygulamalar",
+   "arastirma_sorusu": null,
+   "anahtar_sozcukler": [
+    "sulama",
+    "damla",
+    "su tasarruf",
+    "su kullanım"
+   ]
+  },
+  {
+   "id": "yerli-yabanci-teknoloji",
+   "ad": "Yerli ve yabancı tarım teknolojilerinin karşılaştırılması",
+   "arastirma_sorusu": "v7-turkiye-teknoloji",
+   "anahtar_sozcukler": [
+    "teknoloji",
+    "dijital",
+    "hassas tarım",
+    "makine"
+   ]
+  },
+  {
+   "id": "alternatif-yem",
+   "ad": "Alternatif yem kaynakları",
+   "arastirma_sorusu": "v7-yerli-yem",
+   "anahtar_sozcukler": [
+    "yem bitki",
+    "silaj",
+    "yonca",
+    "fiğ",
+    "küspe",
+    "kuspe",
+    "alternatif yem"
+   ]
+  }
+ ],
+ "urun_sozlugu": {
+  "wheat": [
+   "buğday",
+   "durum buğdayı",
+   "ekmeklik buğday",
+   "wheat",
+   "durum wheat",
+   "bread wheat"
+  ],
+  "barley": [
+   "arpa",
+   "barley"
+  ],
+  "maize": [
+   "mısır",
+   "dane mısır",
+   "maize",
+   "corn",
+   "grain maize"
+  ],
+  "silage_maize": [
+   "silajlık mısır",
+   "silaj mısır",
+   "silage maize",
+   "maize silage",
+   "corn silage"
+  ],
+  "cotton": [
+   "pamuk",
+   "cotton"
+  ],
+  "sunflower": [
+   "ayçiçeği",
+   "sunflower"
+  ],
+  "citrus": [
+   "narenciye",
+   "turunçgil",
+   "limon",
+   "portakal",
+   "mandalina",
+   "greyfurt",
+   "citrus",
+   "orange",
+   "oranges",
+   "lemon",
+   "lemons",
+   "mandarin",
+   "mandarins",
+   "grapefruit"
+  ],
+  "tomato": [
+   "domates",
+   "tomato",
+   "tomatoes"
+  ],
+  "pepper": [
+   "biber",
+   "pepper",
+   "peppers"
+  ],
+  "cucumber": [
+   "hıyar",
+   "salatalık",
+   "cucumber",
+   "cucumbers"
+  ],
+  "potato": [
+   "patates",
+   "potato",
+   "potatoes"
+  ],
+  "onion": [
+   "soğan",
+   "onion",
+   "onions"
+  ],
+  "sugar_beet": [
+   "şeker pancarı",
+   "sugar beet",
+   "sugar beets"
+  ],
+  "chickpea": [
+   "nohut",
+   "chickpea",
+   "chickpeas"
+  ],
+  "lentil": [
+   "mercimek",
+   "lentil",
+   "lentils"
+  ],
+  "hazelnut": [
+   "fındık",
+   "hazelnut",
+   "hazelnuts"
+  ],
+  "olive": [
+   "zeytin",
+   "olive",
+   "olives",
+   "olive oil"
+  ],
+  "grape": [
+   "üzüm",
+   "bağcılık",
+   "grape",
+   "grapes",
+   "grapevine",
+   "vineyard",
+   "vineyards"
+  ],
+  "apple": [
+   "elma",
+   "apple",
+   "apples"
+  ],
+  "cherry": [
+   "kiraz",
+   "cherry",
+   "cherries",
+   "sweet cherry"
+  ],
+  "alfalfa": [
+   "yonca",
+   "alfalfa",
+   "lucerne"
+  ],
+  "dairy": [
+   "süt sığırı",
+   "süt ineği",
+   "süt sığırcılığı",
+   "dairy",
+   "dairy cows",
+   "milk yield"
+  ],
+  "cattle": [
+   "besi sığırı",
+   "besicilik",
+   "sığır",
+   "cattle",
+   "cow",
+   "cows",
+   "calf",
+   "calves",
+   "beef",
+   "heifer",
+   "heifers"
+  ],
+  "sheep": [
+   "koyun",
+   "sheep",
+   "ewe",
+   "ewes",
+   "lamb",
+   "lambs"
+  ],
+  "goat": [
+   "keçi",
+   "goat",
+   "goats"
+  ],
+  "poultry": [
+   "tavuk",
+   "broyler",
+   "yumurta tavuğu",
+   "poultry",
+   "broiler",
+   "broilers",
+   "laying hen",
+   "laying hens",
+   "chicken",
+   "chickens"
+  ],
+  "aquaculture": [
+   "su ürünleri",
+   "alabalık",
+   "levrek",
+   "çipura",
+   "aquaculture",
+   "fish farming",
+   "rainbow trout",
+   "sea bass",
+   "sea bream"
+  ]
+ },
+ "belge_isleme": {
+  "parti": 8,
+  "butce_sn": 600,
+  "en_buyuk_bayt": 30000000,
+  "en_cok_sayfa": 60,
+  "alinti_karakter": 300,
+  "kategori_basina": 5,
+  "izinli_alan_soneki": ".gov.tr",
+  "sayisal_kayit_siniri": 2000,
+  "alan_araligi_sn": 10,
+  "ozet_parti": 200,
+  "yeniden_isleme_parti": 0,
+  "tablo_basligi_birimi": false,
+  "tek_belge_sn": 420,
+  "en_az_kalan_sn": 90
+ },
+ "konu_sozlugu": {
+  "arastirma_projesi": [
+   "proje sonuç raporu",
+   "sonuç raporu",
+   "proje raporu",
+   "araştırma projesi",
+   "tagem projesi"
+  ],
+  "bitki_islahi": [
+   "ıslah",
+   "melezleme",
+   "hat geliştirme",
+   "genotip"
+  ],
+  "tescilli_cesit": [
+   "tescil",
+   "tescilli çeşit",
+   "çeşit tescil",
+   "yeni çeşit"
+  ],
+  "bolgesel_verim_denemesi": [
+   "bölge verim denemesi",
+   "verim denemesi",
+   "adaptasyon denemesi",
+   "çeşit denemesi"
+  ],
+  "gubreleme": [
+   "gübreleme",
+   "gübre",
+   "azotlu",
+   "fosforlu",
+   "potasyumlu",
+   "yaprak gübresi"
+  ],
+  "sulama_su_tuketimi": [
+   "sulama",
+   "su tüketimi",
+   "evapotranspirasyon",
+   "damla sulama",
+   "kısıntılı sulama",
+   "su kullanım randımanı"
+  ],
+  "hastalik_zararli": [
+   "hastalık",
+   "zararlı",
+   "patojen",
+   "virüs",
+   "fungal",
+   "böcek",
+   "nematod",
+   "yabancı ot"
+  ],
+  "biyolojik_mucadele": [
+   "biyolojik mücadele",
+   "doğal düşman",
+   "parazitoit",
+   "predatör",
+   "biyopestisit",
+   "entegre mücadele"
+  ],
+  "hayvan_besleme": [
+   "hayvan besleme",
+   "rasyon",
+   "yem katkı",
+   "besleme denemesi",
+   "yemden yararlanma"
+  ],
+  "yem_bitkileri": [
+   "yem bitki",
+   "yonca",
+   "fiğ",
+   "korunga",
+   "silaj",
+   "mera"
+  ],
+  "hayvan_islahi": [
+   "hayvan ıslahı",
+   "suni tohumlama",
+   "soy kütüğü",
+   "genetik ıslah",
+   "damızlık"
+  ],
+  "mekanizasyon": [
+   "mekanizasyon",
+   "makine",
+   "traktör",
+   "hasat makinesi",
+   "ekim makinesi",
+   "pülverizatör"
+  ],
+  "tarim_teknolojisi": [
+   "dijital tarım",
+   "hassas tarım",
+   "sensör",
+   "insansız hava",
+   "drone",
+   "uzaktan algılama",
+   "yapay zeka",
+   "otomasyon"
+  ],
+  "uretim_maliyeti": [
+   "üretim maliyeti",
+   "maliyet",
+   "girdi fiyat",
+   "TL/da"
+  ],
+  "iklim_kuraklik": [
+   "iklim değişikliği",
+   "kuraklık",
+   "sıcaklık stresi",
+   "kurağa dayanıklı",
+   "zirai don"
+  ],
+  "toprak_verimliligi": [
+   "toprak verimliliği",
+   "organik madde",
+   "toprak analizi",
+   "toprak işleme",
+   "erozyon"
+  ],
+  "hasat_depolama": [
+   "hasat sonrası",
+   "depolama",
+   "muhafaza",
+   "soğuk hava",
+   "raf ömrü"
+  ],
+  "tarim_ekonomisi": [
+   "tarım ekonomisi",
+   "pazarlama",
+   "kârlılık",
+   "karlılık",
+   "gelir",
+   "politika",
+   "destekleme"
+  ],
+  "teknik_yayin": [
+   "çiftçi broşürü",
+   "üretici broşürü",
+   "yetiştiriciliği",
+   "el kitabı",
+   "teknik bülten",
+   "kitapçık",
+   "rehber"
+  ]
+ },
+ "yerel_bilgi_sozlugu": {
+  "ekim_hasat_takvimi": [
+   "ekim zamanı",
+   "ekim takvimi",
+   "hasat zamanı",
+   "hasat takvimi",
+   "dikim zamanı"
+  ],
+  "urun_deseni": [
+   "ürün deseni",
+   "ekiliş",
+   "ekim alanı"
+  ],
+  "uretim_miktari": [
+   "üretim miktarı",
+   "rekolte",
+   "üretim istatistik",
+   "tarımsal yapı"
+  ],
+  "hastalik_zararli_uyarisi": [
+   "tahmin ve erken uyarı",
+   "erken uyarı",
+   "zararlı uyarı",
+   "ilaçlama zamanı",
+   "mücadele zamanı",
+   "ilaçlama uyarı"
+  ],
+  "zirai_don_kuraklik": [
+   "zirai don",
+   "don uyarısı",
+   "kuraklık",
+   "meteorolojik uyarı"
+  ],
+  "tarimsal_destek": [
+   "destek",
+   "hibe",
+   "kırsal kalkınma",
+   "ödeme",
+   "başvuru"
+  ],
+  "demonstrasyon": [
+   "demonstrasyon",
+   "tarla günü",
+   "örnek uygulama"
+  ],
+  "cesit_denemesi": [
+   "çeşit denemesi",
+   "adaptasyon",
+   "verim denemesi"
+  ],
+  "uretici_egitimi": [
+   "eğitim",
+   "kurs",
+   "seminer",
+   "bilgilendirme toplantısı",
+   "çiftçi eğitimi"
+  ],
+  "sulama": [
+   "sulama",
+   "basınçlı sulama",
+   "damla sulama",
+   "yağmurlama"
+  ],
+  "yerel_proje": [
+   "proje",
+   "projesi"
+  ],
+  "hayvancilik_istatistik": [
+   "hayvan varlığı",
+   "hayvancılık istatistik",
+   "büyükbaş",
+   "küçükbaş",
+   "süt üretimi"
+  ],
+  "yatirim_firsati": [
+   "yatırım",
+   "yatırım fırsat",
+   "yatırım rehberi",
+   "yatırımcı"
+  ]
+ }
+}

@@ -17,13 +17,16 @@ Yapay zekâ kullanılmaz, çeviri ya da yorum eklenmez, yayın yapılmaz, ortak 
     python -m app.cozum_kesfi --kuyruk KUYRUK.sqlite --en-cok 2 --sahip kesif-1 --out CIKTI
 """
 import argparse
+import html
 import json
 import re
 import sys
+import time
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app import arastirma_dersleri as dersler
 from app import multilingual_pilot as mp
 
 V2_KATMAN = "Uzman araştırma motorları"  # motor envanteri (V2 §12) katmanı
@@ -96,9 +99,21 @@ def ilgi(kayit, urun_kok, sorun_kok, cekirdek=None):
     return {"urun": u, "cekirdek": c, "sorun_terimi": s, "ilgili": u and c and s >= 1}
 
 
+ETIKET = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s[^<>]*)?/?>")
+
+
+def duz_metin(metin):
+    """Özet metnindeki HTML/JATS kalıntısı: varlıklar (iki kez kodlanmış `&amp;nbsp;`, `&#8722;` dahil) çözülür,
+    etiketler satır sonu olur. `p < 0.05` gibi karşılaştırmalar etiket sayılmaz (sınav 100: 32 bulgunun 4'ünde kalıntı)."""
+    m = metin or ""
+    for _ in range(2):
+        m = html.unescape(m)
+    return ETIKET.sub("\n", m).replace("\xa0", " ")
+
+
 def cumleler(metin):
     """Cümleler; paragraf/başlık satır sonları da sınırdır (\"Figure 1\" gibi başlık bir sonraki cümleye yapışmaz)."""
-    parcalar = re.split(r"(?<=[.!?])\s+(?=[^\W\d_]|\d)|\s*\n\s*", metin or "")
+    parcalar = re.split(r"(?<=[.!?])\s+(?=[^\W\d_]|\d)|\s*\n\s*", duz_metin(metin))
     return [c.strip() for c in parcalar if c and len(c.strip()) > 25]
 
 
@@ -268,8 +283,15 @@ def acik_metinden(ist, adaylar, t, en_cok=10):
     return say
 
 
-def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8, t=None, il=None, metin_ust=10):
-    """Sorun için çok dilli keşif. Ağa yalnız `istemci` (multilingual_pilot.Istemci) üzerinden çıkar."""
+def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8, t=None, il=None, metin_ust=10, ders_dislama=True,
+           atla=None):
+    """Sorun için çok dilli keşif. Ağa yalnız `istemci` (multilingual_pilot.Istemci) üzerinden çıkar.
+
+    `atla`: {(sağlayıcı, dil): neden} — deneyim hafızasına göre verimsiz birleşimler istenmez; denemede
+    `atlandi` durumuyla kayda geçer (sessizce düşmez).
+
+    `ders_dislama`: ders kaydının etkin ortak dışlama dersleri (D01) başlık + özete uygulanır; elenen yayın sayısı
+    denemede `ders_dislanan` olarak yazılır. Ham adayları kendi denetimiyle süzen ölçüm betikleri False geçer."""
     t = t or terimler()
     ist = istemci or mp.Istemci()
     saglayicilar = saglayicilar or list(mp.SAGLAYICILAR)
@@ -284,6 +306,9 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
             fn = mp.SAGLAYICILAR[ad]
             # OpenAlex dil süzgeci gerçek dili seçer; diğerleri sorgu diliyle arar. Semantic Scholar yalnız İngilizce.
             if ad == "semanticscholar" and dil != "en":
+                continue
+            if (ad, dil) in (atla or {}):
+                denemeler.append({"saglayici": ad, "dil": dil, "sorgu": q, "durum": "atlandi", "sayi": 0, "neden": atla[(ad, dil)]})
                 continue
             try:
                 kayitlar = fn(ist, q, n=n, dil=(dil if ad == "openalex" and dil != "en" else None))
@@ -304,6 +329,9 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
                 basliklar.setdefault(bkey, anahtar)
                 g = ilgi(k, urun_kok, sorun_kok, cekirdek)
                 if not g["ilgili"]:
+                    continue
+                if ders_dislama and dersler.dislama_eslesmesi(k["baslik"] + " " + (k.get("ozet") or "")):
+                    d["ders_dislanan"] = d.get("ders_dislanan", 0) + 1
                     continue
                 ilgili += 1
                 var = adaylar.get(anahtar)
@@ -351,7 +379,8 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
     editor = {ad: {dil: u.format(q=urllib.parse.quote(q)) for dil, q in qs} for ad, u in EDITOR_ARAMA.items()}
     return {"sorun": sorun, "konu": konu, "urun": urun, "il": il, "sorun_anahtari": s, "sorgular": qs,
             "denemeler": denemeler, "adaylar": sirali,
-            "ozet": {"deneme": len(denemeler), "erisilemedi": sum(d["durum"] == "erisilemedi" for d in denemeler),
+            "ozet": {"deneme": sum(d["durum"] != "atlandi" for d in denemeler), "atlandi": sum(d["durum"] == "atlandi" for d in denemeler),
+                     "erisilemedi": sum(d["durum"] == "erisilemedi" for d in denemeler),
                      "ham_sonuc": sum(d["sayi"] for d in denemeler), "ilgili_yayin": len(sirali),
                      "cozum_cumlesi_olan": sum(1 for a in sirali if a["cozumler"]),
                      "olculmus_etki_olan": sum(1 for a in sirali if a["puan"]["olculmus"]),
@@ -432,16 +461,38 @@ def rapor(sonuc, en_cok=15):
     return "\n".join(sat) + "\n"
 
 
-def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, **kw):
-    """Kuyruktan en çok `en_cok` görev alır, keşfeder, kaydeder ve durumunu ilerletir."""
+GENEL_EKSIK = ("uzman motor ya da veri yok",)  # arastirma_yurutucu.adim_eksikler: motoru olmayan konu
+
+
+def gorev_sorunu(g):
+    """Aranacak sorun metni: eksik genel bir cümleyse ("bu konu için uzman motor ya da veri yok") asıl konu metni,
+    yoksa eksik metni. Genel cümleyle yapılan arama her görevde aynı ve anlamsız sonuç verir."""
+    eksik = g.get("eksik") or ""
+    return g["konu"] if any(x in eksik for x in GENEL_EKSIK) else eksik
+
+
+def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, butce_sn=None, saat=time.monotonic, **kw):
+    """Kuyruktan en çok `en_cok` görev alır, keşfeder, kaydeder ve durumunu ilerletir. `butce_sn` verilirse süre
+    dolunca yeni görev alınmaz (alınmış görev yarıda kesilmez; sunucu döngüsü bütçesi). Bu çalıştırmadaki en uzun
+    görev süresi kalan bütçeye sığmıyorsa da yeni görev alınmaz: bütçenin sonunda başlayan görev adımın zaman aşımını
+    (cycle.sh `timeout`) geçip adımı öldürmesin, kirası açık kalmasın."""
     from app import arastirma_kuyrugu as aq
     t = terimler()
     sonuclar = []
+    bas = onceki = saat()
+    en_uzun = 0.0
     for _ in range(en_cok):
+        if butce_sn is not None:
+            simdi_sn = saat()
+            if sonuclar:
+                en_uzun = max(en_uzun, simdi_sn - onceki)
+            onceki = simdi_sn
+            if simdi_sn - bas >= butce_sn or simdi_sn - bas + en_uzun > butce_sn:
+                break
         g = aq.al(db, sahip, simdi)
         if not g:
             break
-        sonuc = kesfet(g["eksik"], g["konu"], g["urun"], istemci=istemci, t=t, il=g["kapsam"], **kw)
+        sonuc = kesfet(gorev_sorunu(g), g["konu"], g["urun"], istemci=istemci, t=t, il=g["kapsam"], **kw)
         kayit = aq.kesif_kaydet(db, g["gorev_id"], sahip, sonuc, simdi=simdi)
         d = Path(out) / g["gorev_id"]
         d.mkdir(parents=True, exist_ok=True)
@@ -462,6 +513,7 @@ def main(argv=None):
     p.add_argument("--kuyruk", help="arastirma_kuyrugu SQLite: görevleri kuyruktan al")
     p.add_argument("--sahip", default="cozum-kesfi")
     p.add_argument("--en-cok", type=int, default=1)
+    p.add_argument("--butce-sn", type=float, help="kuyruk kipinde süre bütçesi: dolunca yeni görev alınmaz")
     p.add_argument("--diller", help="virgülle (ör. en,es,pt)")
     p.add_argument("--saglayicilar", help="virgülle (ör. openalex,europepmc)")
     p.add_argument("-n", type=int, default=8, help="kaynak × dil başına en çok sonuç")
@@ -471,7 +523,7 @@ def main(argv=None):
           "saglayicilar": a.saglayicilar.split(",") if a.saglayicilar else None, "n": a.n,
           "metin_ust": a.metin_ust}
     if a.kuyruk:
-        print(json.dumps(kuyruktan(a.kuyruk, a.sahip, a.en_cok, a.out, **kw), ensure_ascii=False, indent=1))
+        print(json.dumps(kuyruktan(a.kuyruk, a.sahip, a.en_cok, a.out, butce_sn=a.butce_sn, **kw), ensure_ascii=False, indent=1))
         return 0
     if not (a.sorun and a.konu):
         p.error("--sorun ve --konu gerekli (ya da --kuyruk)")

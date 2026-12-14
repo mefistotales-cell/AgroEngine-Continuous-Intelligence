@@ -614,6 +614,10 @@ def _anahtar_kelimeler(es):
     return {x for x in k if x}
 
 
+# TOB/TAGEM işlenmiş belgeleri (app.tob_belge; sunucuda DURUM/tob-erisim.sqlite3). Verilmezse okunmaz.
+TOB_DURUM = None
+
+
 def motor_bilim(es, data=DATA):
     yol = data / "bilim" / "eksik_arastirma.json"
     kel = _anahtar_kelimeler(es)
@@ -625,10 +629,20 @@ def motor_bilim(es, data=DATA):
             kayit.append({"baslik": p.get("title"), "doi": p.get("doi"), "yil": p.get("year"),
                           "duzey": p.get("science_level"), "dogrulama": p.get("verification"),
                           "bulgu": p.get("finding"), "konum": p.get("location")})
-    eksik = [] if kayit else [("bilim", None, "Türkiye", "eşleşen bilimsel kayıt yok")]
-    return {"bulgu": {"kayitlar": kayit}, "eksik": eksik,
-            "kaynaklar": [_kaynak("Eksik araştırma kayıtları (#289, Europe PMC künye)", yol, tur="bilimsel_kunye")],
-            "uyari": ["DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."]}
+    bulgu = {"kayitlar": kayit}
+    kaynaklar = [_kaynak("Eksik araştırma kayıtları (#289, Europe PMC künye)", yol, tur="bilimsel_kunye")]
+    uyari = ["DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."]
+    if TOB_DURUM:
+        from app import tob_belge
+        tob = tob_belge.kanitlar(TOB_DURUM, es["urunler"])
+        if tob["belgeler"]:
+            bulgu["tob_tagem"] = tob
+            kaynaklar.append(_kaynak("TOB/TAGEM kurumsal belgeleri (Docling, kural tabanlı alıntı)", TOB_DURUM,
+                                     tur="kurumsal_rapor", lisans="belgede belirtilmemiş; yeniden yayın editör kararı"))
+            uyari.append("TOB/TAGEM alıntıları otomatik çıkarımdır, editör doğrulaması değildir; aynı başlıklı yayınlar tek "
+                         "köken sayılır (bagimsiz_koken).")
+    eksik = [] if kayit or bulgu.get("tob_tagem") else [("bilim", None, "Türkiye", "eşleşen bilimsel kayıt yok")]
+    return {"bulgu": bulgu, "eksik": eksik, "kaynaklar": kaynaklar, "uyari": uyari}
 
 
 def motor_teknoloji(es, data=DATA):
@@ -1280,8 +1294,10 @@ def gorev_kimligi(soru, simdi):
     return f"{soru.get('id', 'soru')}-{simdi.strftime('%Y%m%dT%H%M%SZ')}-{h}"
 
 
-def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None):
-    """13 adımı çalıştırır. Bir adım düşerse ona bağlı adımlar 'atlandi' olur, diğerleri sürer. Dönüş: kayıt sözlüğü."""
+def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None, kuyruk=None):
+    """13 adımı çalıştırır. Bir adım düşerse ona bağlı adımlar 'atlandi' olur, diğerleri sürer. Dönüş: kayıt sözlüğü.
+    `kuyruk` (arastirma_kuyrugu SQLite) verilirse kalıcı öğrenme: önce önceki koşuların deneyimi okunur
+    (`deneyim`: eksik başına kaçınılacak kaynaklar), sonra bu koşu deneyime yazılır (`deneyim_kaydi`)."""
     simdi = simdi or datetime.now(timezone.utc)
     ctx = {"soru": soru, "data": Path(data), "hazine": [Path(h) for h in hazine], "motor": motor or MOTOR,
            "sonuc": {}, "gunluk": {}, "gorev_id": gorev_kimligi(soru, simdi),
@@ -1314,13 +1330,29 @@ def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None):
         kaynak = [k.get("url") or k.get("dosya") for k in (ctx["sonuc"].get("kaynaklar") or {}).get("kaynaklar", [])
                   if a in ("kaynaklar", "rapor")]
         adimlar.append({"no": i, "adim": a, "ad": ADIM_ADI[a], **g, "motorlar": motorlar, "kaynaklar": kaynak})
-    return {"gorev_id": ctx["gorev_id"], "baslangic": ctx["baslangic"], "soru": soru,
+    kayit = {"gorev_id": ctx["gorev_id"], "baslangic": ctx["baslangic"], "soru": soru,
             "sure_ms": round((time.monotonic() - t_bas) * 1000), "adimlar": adimlar,
             "motor_gunlugu": {m: {"durum": x["durum"], "sure_ms": x["sure_ms"], "hata": x.get("hata"),
                                   "kaynak_sayisi": len(x.get("kaynaklar", [])), "eksik_sayisi": len(x.get("eksik", []))}
                               for m, x in mo.items()},
             "sonuc": {k: v for k, v in ctx["sonuc"].items() if k != "rapor"},
             "rapor": ctx["sonuc"].get("rapor"), "yayin": False, "site_gorunur": False, "ic_analiz": True}
+    if kuyruk:
+        ogren(kayit, kuyruk, simdi)
+    return kayit
+
+
+def ogren(kayit, kuyruk, simdi=None):
+    """Kalıcı öğrenme hafızası: önceki deneyimi okur (yazmadan önce), sonra bu koşuyu deneyime yazar. Hata koşuyu
+    düşürmez; `deneyim_hatasi` alanına yazılır."""
+    from app import arastirma_kuyrugu as kq
+    eks = ((kayit.get("sonuc") or {}).get("eksikler") or {}).get("eksikler") or []
+    try:
+        kayit["deneyim"] = kq.eksik_deneyimi(kuyruk, eks)
+        kayit["deneyim_kaydi"] = kq.kosu_kaydet(kuyruk, kayit, simdi)
+    except Exception as e:  # noqa: BLE001
+        kayit["deneyim_hatasi"] = f"{type(e).__name__}: {e}"[:300]
+    return kayit
 
 
 def yaz(kayit, out):
@@ -1368,9 +1400,10 @@ def main(argv=None):
     ap.add_argument("soru")
     ap.add_argument("--out", required=True)
     ap.add_argument("--hazine", nargs="*", default=[])
+    ap.add_argument("--kuyruk", help="kalıcı deneyim belleği (arastirma_kuyrugu SQLite); verilirse okunur ve yazılır")
     a = ap.parse_args(argv)
     soru = json.loads(Path(a.soru).read_text(encoding="utf-8"))
-    kayit = arastir(soru, hazine=a.hazine)
+    kayit = arastir(soru, hazine=a.hazine, kuyruk=a.kuyruk)
     yaz(kayit, a.out)
     ozet = {x["adim"]: x["durum"] for x in kayit["adimlar"]}
     print("ARASTIRMA", json.dumps({"gorev_id": kayit["gorev_id"], "sure_ms": kayit["sure_ms"], "adimlar": ozet},

@@ -1,0 +1,265 @@
+{
+ "gorev": {
+  "gorev_id": "arg-1346f9db3075194e",
+  "konu": "pazar",
+  "urun": "wheat",
+  "kapsam": "Antalya",
+  "eksik": "işlem görmüş borsa fiyatı yok",
+  "oncelik": "P3",
+  "puan": 50
+ },
+ "sure_sn": 158.9,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 2,
+  "ham_sonuc": 66,
+  "ilgili_yayin": 21,
+  "cozum_cumlesi_olan": 11,
+  "olculmus_etki_olan": 3,
+  "acik_erisim": 15,
+  "turkiye_adresli": 2,
+  "dil_basina": {
+   "en": 5,
+   "pt": 4,
+   "tr": 4,
+   "es": 4,
+   "bilinmiyor": 3,
+   "de": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=wheat%20market%20access%20farm%20gate%20price",
+   "tr": "https://search.scielo.org/?q=bu%C4%9Fday%20pazarlama%20%C3%BCretici%20fiyat%C4%B1",
+   "es": "https://search.scielo.org/?q=trigo%20comercializaci%C3%B3n%20precio%20al%20productor",
+   "pt": "https://search.scielo.org/?q=trigo%20comercializa%C3%A7%C3%A3o%20pre%C3%A7o%20ao%20produtor",
+   "fr": "https://search.scielo.org/?q=bl%C3%A9%20commercialisation%20prix%20producteur",
+   "de": "https://search.scielo.org/?q=Weizen%20Vermarktung%20Erzeugerpreis"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=wheat%20market%20access%20farm%20gate%20price",
+   "tr": "https://dergipark.org.tr/tr/search?q=bu%C4%9Fday%20pazarlama%20%C3%BCretici%20fiyat%C4%B1",
+   "es": "https://dergipark.org.tr/tr/search?q=trigo%20comercializaci%C3%B3n%20precio%20al%20productor",
+   "pt": "https://dergipark.org.tr/tr/search?q=trigo%20comercializa%C3%A7%C3%A3o%20pre%C3%A7o%20ao%20produtor",
+   "fr": "https://dergipark.org.tr/tr/search?q=bl%C3%A9%20commercialisation%20prix%20producteur",
+   "de": "https://dergipark.org.tr/tr/search?q=Weizen%20Vermarktung%20Erzeugerpreis"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=wheat%20market%20access%20farm%20gate%20price",
+   "tr": "https://hal.science/search/index/?q=bu%C4%9Fday%20pazarlama%20%C3%BCretici%20fiyat%C4%B1",
+   "es": "https://hal.science/search/index/?q=trigo%20comercializaci%C3%B3n%20precio%20al%20productor",
+   "pt": "https://hal.science/search/index/?q=trigo%20comercializa%C3%A7%C3%A3o%20pre%C3%A7o%20ao%20produtor",
+   "fr": "https://hal.science/search/index/?q=bl%C3%A9%20commercialisation%20prix%20producteur",
+   "de": "https://hal.science/search/index/?q=Weizen%20Vermarktung%20Erzeugerpreis"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=wheat%20market%20access%20farm%20gate%20price",
+   "tr": "https://agris.fao.org/search/en?query=bu%C4%9Fday%20pazarlama%20%C3%BCretici%20fiyat%C4%B1",
+   "es": "https://agris.fao.org/search/en?query=trigo%20comercializaci%C3%B3n%20precio%20al%20productor",
+   "pt": "https://agris.fao.org/search/en?query=trigo%20comercializa%C3%A7%C3%A3o%20pre%C3%A7o%20ao%20produtor",
+   "fr": "https://agris.fao.org/search/en?query=bl%C3%A9%20commercialisation%20prix%20producteur",
+   "de": "https://agris.fao.org/search/en?query=Weizen%20Vermarktung%20Erzeugerpreis"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Yozgat İlinde Makarnalık Buğday Üretim ve Pazarlama Yapısının İncelenmesi",
+   "yil": 2020,
+   "doi": "10.18615/anadolu.834935",
+   "url": "https://doi.org/10.18615/anadolu.834935",
+   "dergi": "Anadolu Ege Tarımsal Araştırma Enstitüsü Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Ayrıca gelecek yıllardaki makarnalık buğday ekim alanlarında ve üretim miktarında azalmanın olabileceği de göz önünde bulundurularak, özellikle Güneydoğu Anadolu ve Orta Anadolu Bölgeleri’nde makarnalık buğday üretim alanları belirlenerek, bu alanlarda makarnalık buğdaya ayrı bir tarımsal destekleme",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Exploring the effects, mechanisms, and heterogeneity of cluster agriculture on wheat production technical efficiency: evidence from Ethiopia",
+   "yil": 2026,
+   "doi": null,
+   "url": null,
+   "dergi": "Journal of the science of food and agriculture.",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": false,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Cluster‐farming participants achieved higher mean TE (0.842) than non‐participants (0.738).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The aims of policy should be to expand cluster farming participation, strengthen the identified mechanisms of input supply chains, enhance knowledge transfer for yield improvement, and promote collective marketing.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Mediation analysis showed that cluster farming enhanced TE primarily through improved yield per hectare, better access to inputs, and higher farm‐gate selling prices.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Preços do trigo em alta garantem o retorno do produtor",
+   "yil": 2022,
+   "doi": null,
+   "url": "https://periodicos.fgv.br/agroanalysis/article/view/86637",
+   "dergi": "AgroANALYSIS",
+   "dil": "pt",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Mesmo com um aumento de 10,0% nos custos de produção, o produtor de trigo deve registar um lucro médio de R$ 795,05 por hectare na safra 2020/21.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Volatilidade e Transmissão dos Preços Internacionais do Trigo para os Preços Domésticos do Trigo e Derivados no Brasil",
+   "yil": 2018,
+   "doi": "10.24023/futurejournal/2175-5825/2018.v10i1.334",
+   "url": "https://doi.org/10.24023/futurejournal/2175-5825/2018.v10i1.334",
+   "dergi": "Future Studies Research Journal Trends and Strategies",
+   "dil": "pt",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "No curto prazo, o modelo VEC indicou que uma hipotética variação de 1% no preço do trigo argentino levaria a um aumento de 1,34%, no preço do trigo brasileiro, e a variação de 1% no preço do trigo norte-americano, ampliaria em 1,29% a variação do preço da farinha de trigo no Brasil.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "FROM GOVERNMENT OUTLAYS TO FARM GATE: REVISITING THE IMPACT OF U.S. FARM PROGRAMS ON WHEAT SPOT PRICE VOLATILITY",
+   "yil": 2025,
+   "doi": "10.26668/businessreview/2025.v10i7.5566",
+   "url": "https://doi.org/10.26668/businessreview/2025.v10i7.5566",
+   "dergi": "International Journal of Professional Business Review",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Results and Discussion: Our empirical findings suggest that the government does, in fact, respond to volatility in wheat prices.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Conversely, when wheat prices are high, government outlays remain largely unaffected, suggesting a more market-oriented approach with limited government involvement.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "When wheat prices are relatively low, government outlays increase in response to price volatility, indicating more active intervention.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Abschätzung der Chancen aus der Förderung von Biokraftstoffen für die ländlichen Regionen in Nordrhein-Westfalen",
+   "yil": 2006,
+   "doi": null,
+   "url": "http://hdl.handle.net/20.500.11811/1231",
+   "dergi": "bonndoc (University of Bonn)",
+   "dil": "de",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:de"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Damit eine Steigerung der Wertschöpfung im Ländlichen Raum in NRW durch die Biokraftstoffe/ Bioenergie realisiert werden kann, sollten die Landwirte zu Energiewirten werden.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Hier wäre der Aufbau eines Kompetenzzentrums mit regionalen Agenturen in den verschiedenen Agrarlandschaften (Regionalmanagement Nachwachsende Rohstoffe) als optimaler Förderansatz zu empfehlen.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Es zeigt sich, dass die nachhaltige Nutzung der Nachwachsenden Rohstoffe ein Querschnittsthema darstellt, und entsprechend sollte die weitere Forschung integrativ und entlang der Produktionskette ausgerichtet sein.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Minimum Support Price and Farm-Level Losses: Evidence from Wheat Farmers in Punjab, Pakistan",
+   "yil": 2026,
+   "doi": "10.66843/zdtp7300",
+   "url": "https://doi.org/10.66843/zdtp7300",
+   "dergi": null,
+   "dil": "en",
+   "ulkeler": [
+    "PK"
+   ],
+   "acik_erisim": false,
+   "bulan": [
+    "openalex:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Collectively, these findings suggest that the incomestabilization potential of MSP schemes is dependent not on the announced price level alone, but also on the institutional infrastructure which govern procurement access, intermediation, and the temporal distribution of sales.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Decomposing the price gap, we find that sales intermediated through commission agents were associated with significantly lower realized prices relative to direct local market sales, consistent with incomplete competition at the farm-gate.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "BUĞDAY ÜRETİCİLERİNİN YÖNETSEL, ÜRETİMSEL, İKTİSADİ VE PAZARLAMA PROBLEMLERİ ÜZERİNE KARS İLİNDE BİR ARAŞTIRMA",
+   "yil": 2013,
+   "doi": null,
+   "url": "https://dergipark.org.tr/tr/pub/sbedergi/issue/11261/134567",
+   "dergi": "Kafkas Üniversitesi Sosyal Bilimler Enstitüsü Dergisi",
+   "dil": "tr",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Araştırmanın önemi, tarım ve hayvancılığın ekonominin temelini oluşturduğu Kars ilindeki buğday verimini arttırıcı öneriler getiren ilk çalışma olmasıdır.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Netice itibariyle, bölgede oldukça düşük olan verimi arttırıcı öneriler getirilmiştir.",
+     "tur": "oneri"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

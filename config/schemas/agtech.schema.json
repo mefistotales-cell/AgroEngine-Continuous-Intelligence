@@ -51,8 +51,8 @@
     },
     "areas": {
       "type": "array",
-      "minItems": 35,
-      "maxItems": 35,
+      "minItems": 39,
+      "maxItems": 39,
       "uniqueItems": true,
       "items": {"type": "string", "minLength": 3}
     },

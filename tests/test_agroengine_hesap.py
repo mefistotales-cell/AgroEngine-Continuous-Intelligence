@@ -282,7 +282,8 @@ def test_other_province_price_is_not_used():
 
 def test_generic_for_all_23_crops_and_any_province_from_config():
     keys = ah.crop_keys()
-    assert len(keys) == 23 and "cotton" in keys and "honey" in keys
+    # 23 ürünle başladı; V7 ürünleri AGROVOC kavram dosyası yeniden üretilince eklenir (motor geneldir, sabit liste yok)
+    assert len(keys) >= 23 and "cotton" in keys and "honey" in keys
     rep = ah.gap_report(DATA)
     assert set(rep) == set(keys)
     provs = {s["province"] for s in DATA["sources"] if s.get("province")}

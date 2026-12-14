@@ -1,0 +1,1346 @@
+{
+ "no": 43,
+ "ad": "nanokabarcik",
+ "baslik": "Tarımda nanokabarcık teknolojisi",
+ "soru": "Nanokabarcıklı (oksijen/hava) sulama suyu bitki verimini, kök gelişimini ve su kullanımını ölçülmüş hangi büyüklüklerde değiştirdi?",
+ "sorgular": [
+  [
+   "en",
+   "nanobubble water irrigation crop yield oxygen nanobubbles"
+  ],
+  [
+   "tr",
+   "nanokabarcık su sulama verim"
+  ],
+  [
+   "de",
+   "Nanoblasen Wasser Bewässerung Ertrag"
+  ],
+  [
+   "fr",
+   "nanobulles eau irrigation rendement"
+  ],
+  [
+   "es",
+   "nanoburbujas agua riego rendimiento"
+  ],
+  [
+   "pt",
+   "nanobolhas água irrigação produtividade"
+  ],
+  [
+   "ja",
+   "ナノバブル 灌漑 収量"
+  ],
+  [
+   "zh",
+   "微纳米气泡 灌溉 产量"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "nanobubble water irrigation crop yield oxygen nanobubbles",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "nanobubble water irrigation crop yield oxygen nanobubbles",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "nanobubble water irrigation crop yield oxygen nanobubbles",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "nanobubble water irrigation crop yield oxygen nanobubbles",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "nanokabarcık su sulama verim",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "nanokabarcık su sulama verim",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "nanokabarcık su sulama verim",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Nanoblasen Wasser Bewässerung Ertrag",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Nanoblasen Wasser Bewässerung Ertrag",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Nanoblasen Wasser Bewässerung Ertrag",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "nanobulles eau irrigation rendement",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "nanobulles eau irrigation rendement",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "nanobulles eau irrigation rendement",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "nanoburbujas agua riego rendimiento",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "nanoburbujas agua riego rendimiento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "nanoburbujas agua riego rendimiento",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "nanobolhas água irrigação produtividade",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "nanobolhas água irrigação produtividade",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "nanobolhas água irrigação produtividade",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "ナノバブル 灌漑 収量",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "ナノバブル 灌漑 収量",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "ナノバブル 灌漑 収量",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "微纳米气泡 灌溉 产量",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "微纳米气泡 灌溉 产量",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "微纳米气泡 灌溉 产量",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 13,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 144,
+ "tekil_aday": 28,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.22271/tpi.2026.v15.i11a.26697",
+   "doi": "10.22271/tpi.2026.v15.i11a.26697",
+   "baslik": "Effect of oxygen nanobubble water irrigation on growth, essential oil yield and eugenol content of holy basil (Ocimum tenuiflorum)",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "The Pharma Innovation",
+   "url": "https://doi.org/10.22271/tpi.2026.v15.i11a.26697",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "ONB 100% irrigation increased plant height by 34.6% (52.1 vs 38.7 cm; p < 0.001), fresh herb weight by 41.3% (287.4 vs 203.5 g/plant; p < 0.001) and essential oil yield by 69.0% (0.71 vs 0.42% v/w; p < 0.001) relative to the control.",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.42%",
+      "100%",
+      "34.6%",
+      "41.3%",
+      "69.0%"
+     ]
+    },
+    {
+     "cumle": "These results indicate that oxygen nanobubble irrigation can substantially enhance both the quantity and pharmacological quality of holy basil essential oil, offering a chemical-free strategy for intensifying production on smallholder aromatic-crop farms in tropical East Africa.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-019-41617-z",
+   "doi": "10.1038/s41598-019-41617-z",
+   "baslik": "Synergistic improvement in spring maize yield and quality with micro/nanobubbles water oxygation",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-019-41617-z",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our results revealed that the MNBO treatments increased maize root dry weight, root length density and root surface area in 0-20 cm soil.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The highest yield was obtained in O20A (MNBO at 20 mg/L DO during the growth period), with an increase of 11.66% relative to CK.",
+     "sinif": "bulgu",
+     "birimler": [
+      "11.66%",
+      "20 mg/L"
+     ]
+    },
+    {
+     "cumle": "Crude ash, starch and vitamin C were improved by application of MNBO at 20 mg/L DO.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20 mg/L"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agwat.2026.110727",
+   "doi": "10.1016/j.agwat.2026.110727",
+   "baslik": "Oxygen nanobubble drip irrigation differentially regulates yield, ascorbate accumulation, and flavor quality in watermelon",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agricultural Water Management",
+   "url": "https://doi.org/10.1016/j.agwat.2026.110727",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Oxygen nanobubble irrigation increased yield by 8.36%-23.65% and improved single-fruit weight and fruit quality relative to CK, but the optimum treatment differed among target traits.",
+     "sinif": "bulgu",
+     "birimler": [
+      "23.65%",
+      "8.36%"
+     ]
+    },
+    {
+     "cumle": "OB 1 produced the highest yield and single-fruit weight; in the autumn crop cycle, it also produced the highest ascorbic acid content, 188.71% higher than CK and 14.15%-83.99% higher than the other oxygen treatments.",
+     "sinif": "bulgu",
+     "birimler": [
+      "14.15%",
+      "188.71%",
+      "83.99%"
+     ]
+    },
+    {
+     "cumle": "In contrast, OB 2 gave the best flavor-quality response, producing the highest soluble sugar content and sugar-acid ratio; soluble sugar increased by 6.32%-28.44% relative to CK, and OB 2 exceeded OB 1 and OB 3 by 5.38%-20.64%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20.64%",
+      "28.44%",
+      "5.38%",
+      "6.32%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21273/horttech05927-26",
+   "doi": "10.21273/horttech05927-26",
+   "baslik": "Oxygen Nanobubble Irrigation in Protected Horticulture: Mechanisms, Evidence, and Grower Considerations",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "HortTechnology",
+   "url": "https://doi.org/10.21273/horttech05927-26",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FI",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31545/intagr/150413",
+   "doi": "10.31545/intagr/150413",
+   "baslik": "Effects of nanobubble in subsurface drip irrigation on the yield, quality, irrigation water use efficiency and nitrogen partial productivity of watermelon and muskmelon",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International Agrophysics",
+   "url": "https://doi.org/10.31545/intagr/150413",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that in nanobubble water conditions, reducing the amount of irrigation or fertilization by 20% had no negative impacts on the tested crops, instead there were increases in the yield, quality, irrigation water use efficiency and nitrogen partial productivity of the two crops.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20%"
+     ]
+    },
+    {
+     "cumle": "When irrigation and fertilization were both decreased by 20%, the irrigation water use efficiency was improved by 82.6 and 70.2%, the nitrogen partial productivity increased by 68.9 and 30.4%, vitamin C increased by 50.1 and 66.7% which was significant.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20%",
+      "30.4%",
+      "66.7%",
+      "70.2%"
+     ]
+    },
+    {
+     "cumle": "Therefore, we suggest that 80% irrigation and 80% fertilization with nanobubble water could be adopted for Cucurbitaceae in greenhouse conditions.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "80%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1088/1748-9326/10/8/084012",
+   "doi": "10.1088/1748-9326/10/8/084012",
+   "baslik": "Irrigation with oxygen-nanobubble water can reduce methane emission and arsenic dissolution in a flooded rice paddy",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Environmental Research Letters",
+   "url": "https://doi.org/10.1088/1748-9326/10/8/084012",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Supplying oxygen-nanobubbles (NBs) to continuously flooded paddy soil may retard the development of reductive conditions, thereby reducing the emission of methane (CH 4 ), a potent greenhouse gas, and dissolution of arsenic, an environmental load.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Rice ( Oryza sativa L.) growth did not differ between plants irrigated with NB water and those irrigated with control water, but NB water significantly ( p < 0.05) reduced cumulative CH 4 emission during the rice-growing season by 21%.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "21%"
+     ]
+    },
+    {
+     "cumle": "At the end of the experiment, the NB water significantly lowered the soil pH in the 0–5 cm layer, probably because of the raised redox potential.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Rice ( Oryza sativa L.) growth did not differ between plants irrigated with NB water and those irrigated with control water, but NB water significantly ( p < 0.05) reduced cumulative CH 4 emission during the rice-growing season by 21%."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2024.1497952",
+   "doi": "10.3389/fpls.2024.1497952",
+   "baslik": "Micro-/nanobubble oxygenation irrigation enhances soil phosphorus availability and yield by altering soil bacterial community abundance and core microbial populations.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2024.1497952",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Therefore, we established two irrigation methods, conventional irrigation (CF) and micro-/nanobubble oxygenation irrigation (MB), to investigate the combined effects on enzyme activity, microbial communities, and soil phosphorus availability in the rhizosphere soil of maize.The results showed that…",
+     "sinif": "bulgu",
+     "birimler": [
+      "15.4%",
+      "21.3%"
+     ]
+    },
+    {
+     "cumle": "Structural equation modeling indicated that MB primarily promoted soil alkaline phosphatase activity by regulating bacterial community diversity, thereby enhancing soil phosphorus availability.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In conclusion, the application of micro-/nanobubble oxygenation irrigation enhances the activity of alkaline phosphatasein the soil by modulating the microbial community within the rhizosphere, thereby facilitating increased phosphorus availability in the rhizosphere of maize.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/antiox15101332",
+   "doi": "10.3390/antiox15101332",
+   "baslik": "Nanobubble-Driven Precision Aeration: Deciphering Abiotic Hypoxia Responses via Multi-Omics for Next-Generation Smart Agriculture.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Antioxidants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/antiox15101332",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1951701",
+   "doi": "10.3389/fpls.2026.1951701",
+   "baslik": "Root system architecture remodeling under oxygen-mediated subsurface drip irrigation: a mechanistic hypothesis framework linking multiphase mass transfer to root foraging decisions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1951701",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Aerated SDI, particularly systems that use micro- and nanobubbles (MNBs), has shown potential to improve crop yield and water-saving performance, although the effects vary with soil, crop, and management conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/nano16150906",
+   "doi": "10.3390/nano16150906",
+   "baslik": "Nanobubble-Saturated Water in Soil-Plant Systems: Root-Zone Oxygenation, Chemical Responses, and Structural Stability.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Nanomaterials (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/nano16150906",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Furthermore, increased oxygen availability under NBSW further changed microbial community activity, which could impact soil CO 2 emissions and nitrogen and phosphorus cycling.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Research showed that NBSW may influence water partitioning by increasing evaporation and lowering percolation, leading to different vertical moisture gradients.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "While repeated NBSW application may gradually increase soil compaction, particularly in finer-textured soils, overall, NBSW demonstrated versatile watering modifications that might influence soil physical, chemical, and biological processes.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2025.1605834",
+   "doi": "10.3389/fpls.2025.1605834",
+   "baslik": "Effects of combined technology of micro-/nanobubble oxygenation irrigation and microbial agents on saline soil remediation and cotton yield.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2025.1605834",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed: MA-MNBs significantly reduced soil salt by 26.08% vs CK (P MA > MNBs); increased bacterial Chao1 index, enriched Proteobacteria/Actinobacteriota, and boosted Alternaria/Fusarium abundance; promoted cotton root growth, leaf area index, and dry matter accumulation (P - ² (44.53% highe…",
+     "sinif": "bulgu",
+     "birimler": [
+      "26.08%",
+      "44.53%"
+     ]
+    },
+    {
+     "cumle": "Conclusion: MA-MNBs synergistically improves saline-alkali soil productivity by optimizing soil physicochemical and biological functions, providing an innovative solution for arid-region saline soil remediation and agricultural efficiency, as well as a theoretical basis for its mechanism and future…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/hr/uhae111",
+   "doi": "10.1093/hr/uhae111",
+   "baslik": "Enhancing tomato fruit antioxidant potential through hydrogen nanobubble irrigation",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Horticulture Research",
+   "url": "https://doi.org/10.1093/hr/uhae111",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Antioxidant concentrations of lycopene, ascorbic acid, flavonoids, and resveratrol in hydrogen nanobubble water drip-irrigated tomato fruits increased by 16.3-264.8% and 2.2-19.8%, respectively, compared to underground water and oxygen nanobubble water.",
+     "sinif": "bulgu",
+     "birimler": [
+      "19.8%",
+      "264.8%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "DE",
+     "IL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1128/aem.02173-25",
+   "doi": "10.1128/aem.02173-25",
+   "baslik": "Soil chemistry and microbiome modulation through water irrigation containing oxygen, hydrogen, and carbon dioxide nanobubbles",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Applied and Environmental Microbiology",
+   "url": "https://doi.org/10.1128/aem.02173-25",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Nanobubble technology has shown considerable promise in sustainable agriculture due to its ability to enhance seed germination, plant growth, and soil quality without leaving harmful residues.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Together, these findings demonstrate that gas-specific nanobubble irrigation can steer soil microbiome dynamics in ways that may enhance soil fertility, resilience, and crop productivity.IMPORTANCEThis study provides new insights into how nanobubble irrigation can be used to improve soil health and…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "By demonstrating that oxygen and hydrogen nanobubbles selectively enrich beneficial microbial taxa linked to soil nutrient turnover, pollution degradation, and pathogen suppression, this study identifies a promising approach to enhance plant growth and soil health through new nanobubble-driven proc…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1727907",
+   "doi": "10.3389/fpls.2026.1727907",
+   "baslik": "Micro-nanobubble oxygenation irrigation ameliorates saline-alkali soil properties, cotton physiology, and yield under different salt stress levels.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1727907",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results The results demonstrated that MNBs effectively reduced topsoil (0~20 cm) salinity and mitigated its associated alkalinity stress by facilitating salt leaching into deeper soil layers (20~60 cm).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In terms of cotton physiology, Micro-nanobubble oxygenation irrigation significantly enhanced the activities of superoxide dismutase (SOD) and peroxidase (POD) in cotton leaves by 15.84% to 40.69% and 10.11% to 33.63%, respectively, while reducing malondialdehyde (MDA) content by 28.22% to 42.11%,…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10.11%",
+      "15.84%",
+      "28.22%",
+      "33.63%",
+      "40.69%",
+      "42.11%"
+     ]
+    },
+    {
+     "cumle": "Additionally, MNBs promoted root growth by 0.96% to 29.90%, increased the leaf area index by 18.68% to 25.50%, and enhanced dry matter accumulation by 6.82% to 33.29%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.96%",
+      "18.68%",
+      "25.50%",
+      "29.90%",
+      "33.29%",
+      "6.82%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/grasses4010006",
+   "doi": "10.3390/grasses4010006",
+   "baslik": "Irrigation Water Treated with Oxygen Nanobubbles Decreases Irrigation Volume While Maintaining Turfgrass Quality in Central Chile",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Grasses",
+   "url": "https://doi.org/10.3390/grasses4010006",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that the use of NB allowed for a reduction in irrigation by 50% without compromising turf quality, reaching values similar to treatments without water restriction.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50%"
+     ]
+    },
+    {
+     "cumle": "In crop irrigation, they have been shown to increase dissolved oxygen in the root zone and thereby boost yields.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This study shows NB as an innovative tool to optimize water use, with great potential for applications in landscape green areas, promote water use efficiency, and reduce the costs associated with irrigation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants14030491",
+   "doi": "10.3390/plants14030491",
+   "baslik": "Assessment of <i>Tamarix smyrnensis</i> for Phytoremediation Capacity of Laterite Mine Spoils.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants14030491",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The efficiency of biochar addition in two rates (5 t/ha and 20 t/ha) to improve microbial properties and stabilize soil aggregates was also examined.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20 t/ha",
+      "5 t/ha"
+     ]
+    },
+    {
+     "cumle": "The highest biochar application rate led to significant increases in total chlorophyll content, showing a 97.6% increase when biochar is used alone and a 136% increase when combined with nanobubble irrigation.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "136%",
+      "97.6%"
+     ]
+    },
+    {
+     "cumle": "Finally, the application of nanobubbles increased slightly but not substantially the total uptake of metals, which showed a significant decrease compared to the control groups when the lower dosage of biochar was utilized.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2024.1393905",
+   "doi": "10.3389/fpls.2024.1393905",
+   "baslik": "Effects of micro/nano-ozone bubble nutrient solutions on growth promotion and rhizosphere microbial community diversity in soilless cultivated lettuces.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2024.1393905",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The application of micro/nano (O 2 and O 3 ) bubble nutrient solutions to substrate-cultured lettuce plants increased the amount of dissolved oxygen in the nutrient solution, increased the lettuce yield, and elevated the net photosynthetic rate, conductance of H 2 O and intercellular carbon dioxide…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, the implementation of micro/nanobubble generation technology in soilless substrates can effectively increase the lettuce growth and yield, and O 3 had a more pronounced effect on lettuce yield and quality and the microbial community structure in the substrate than O 2 .",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jclepro.2021.130050",
+   "doi": "10.1016/j.jclepro.2021.130050",
+   "baslik": "Impacts and mechanisms of nanobubbles level in drip irrigation system on soil fertility, water use efficiency and crop production: The perspective of soil microbial community",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Cleaner Production",
+   "url": "https://doi.org/10.1016/j.jclepro.2021.130050",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1039/d0ra07782h",
+   "doi": "10.1039/d0ra07782h",
+   "baslik": "Influence of micro/nanobubbles on clogging in drip irrigation systems",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "RSC Advances",
+   "url": "https://doi.org/10.1039/d0ra07782h",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Micro/nanoaeration had a significant effect on emitter clogging and increased the normal working times of the E1, E2, E3, E4 and E5 emitters by 38%, 20%, 30%, 28% and 130%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "130%",
+      "20%",
+      "28%",
+      "30%",
+      "38%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 9,
+  "ornek": [
+   {
+    "baslik": "Au-delà du bassin de Washington : sauver les lacs et les littoraux en déclin grâce aux nanobulles d’oxygène",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Drought Stress Mediated Changes in Food Crops: Mechanisms and Remediation Strategies.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Transforming soil decontamination: the role and prospects of nanotechnological remediation.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Uso del ozono en sistemas hidropónicos de hortalizas de hoja: evidencia reciente y perspectivas futuras",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Properties of CO&lt;sub&gt;2&lt;/sub&gt; Micro-Nanobubbles and Their Significant Applications in Sustainable Development.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Micro and nanobubbles enhanced ozonation technology: A synergistic approach for pesticides removal.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Safe Farming: Ultrafine Bubble Water Reduces Insect Infestation and Improves Melon Yield and Quality.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Mitigation of biofouling in agricultural water distribution systems with nanobubbles",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Le paradoxe des nanobulles",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1038/s41598-019-41617-z",
+   "lisans": "cc-by",
+   "yol": "Europe PMC tam metin PMC6435734",
+   "durum": "okundu",
+   "sozcuk": 5343,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Our results revealed that the MNBO treatments increased maize root dry weight, root length density and root surface area in 0–20 cm soil.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The highest yield was obtained in O20A (MNBO at 20 mg/L DO during the growth period), with an increase of 11.66% relative to CK.",
+     "sinif": "bulgu",
+     "birimler": [
+      "11.66%",
+      "20 mg/L"
+     ]
+    },
+    {
+     "cumle": "Crude ash, starch and vitamin C were improved by application of MNBO at 20 mg/L DO.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20 mg/L"
+     ]
+    },
+    {
+     "cumle": "SDI can maintain the surface soil dry, effectively prevent and control the overgrowth of weeds; reduce surface evaporation, surface runoff and deep percolation; improve irrigation water use efficiency (IWUE); promote crop growth; increase crop yield, quality and fertilizer utilization; reduce the a…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "When plants are exposed to hypoxia stress, growth is weakened, new leaf formation is blocked, the number of leaves and leaf area decrease, leaves quickly turn yellow, wilting occurs, the dry matter content decreases, and fruit quality is poor12–14.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The maize stem diameter significantly differed between different MNBO treatments from 30 days to 105 days (p < 0.05), increasing by 7.01–24.77%, 6.82–26.89%, 8.41–27.83% and 8.44–29.55% compared to CK for 30, 45, 60 and 75 days, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "105 days",
+      "24.77%",
+      "26.89%",
+      "27.83%",
+      "29.55%",
+      "30 days"
+     ]
+    },
+    {
+     "cumle": "ANOVA results indicated that maize height and stem diameter significantly increased at 60 days by 5.86–7.04% and 12.99–18.83%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "18.83%",
+      "60 days",
+      "7.04%"
+     ]
+    },
+    {
+     "cumle": "The RDW in the soil below 10 cm decreased with increasing soil depth (Fig.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "MNBO significantly improved maize RDW (p < 0.05) in the 0–40 cm soil layer.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "1b), in which RDW increased by 0.55–2.36 times compared with CK.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Analysis of variance (ANOVA) results indicated that MNBO stage had no significant effect on maize height except for at 30 days and 105 days.",
+    "There were no significant differences in maize height and stem diameter after 60 days in the DO treatments.Table 1Maize height and stem diameter of spring maize in 2013.Treatment15d30d45d60d75d90d105dMaizeheightStem diameterMaizeheightStem diameterMaizeheightStem diameterMaizeheightStem diameterMai…",
+    "There was no significant difference in RDW between O20V, O20F, and O20R in the 0–10 cm soil layer.Figure 1Maize root dry matter (RDW) in the soil layer of (a) 10 cm, (b) 20 cm, (c) 30 cm and (d) 40 cm in 2013."
+   ],
+   "orneklem": [
+    "n = 15",
+    "n = 5"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "atlandi": "D06 süre sınırı"
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 409.6,
+ "ram_mb_tepe": 27.8,
+ "ts": "2026-12-14T06:08:01Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": [
+   "tam_metin",
+   "kurum_ulke"
+  ]
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 0,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": []
+ },
+ "publish_enabled": false
+}

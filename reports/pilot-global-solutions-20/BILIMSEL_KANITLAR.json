@@ -1,0 +1,2498 @@
+{
+ "not": "Bulgu sınıfı cümleler; doğrulanacak aday; hazineye yazılmadı.",
+ "kanitlar": [
+  {
+   "gorev": 1,
+   "alinti": "The drip irrigation system with -10 kPa soil moisture regime reduced total water input by 22.6% and 19.8% and gave 28% and 22% higher fruit yields in 2020 and 2021, respectively, compared with furrow irrigation system.",
+   "sinif": "bulgu",
+   "birimler": [
+    "19.8%",
+    "22%",
+    "22.6%",
+    "28%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "BD",
+    "QA"
+   ],
+   "sure": [
+    "two-year"
+   ],
+   "kaynak": "https://doi.org/10.1007/s40710-023-00624-z",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "Plant growth was higher and flowering occurred earlier (3 days) with drip irrigation system than with furrow irrigation.",
+   "sinif": "bulgu",
+   "birimler": [
+    "3 days"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "BD",
+    "QA"
+   ],
+   "sure": [
+    "two-year"
+   ],
+   "kaynak": "https://doi.org/10.1007/s40710-023-00624-z",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "Compared with the CK, the W1N2 treatment significantly increased ( P < 0.05) yield, crop water productivity, and irrigation water productivity by 32.62%, 37.84%, and 38.33% in 2021, and by 35.06%, 42.48%, and 45.53% in 2022, respectively.",
+   "sinif": "bulgu",
+   "birimler": [
+    "32.62%",
+    "35.06%",
+    "37.84%",
+    "38.33%",
+    "42.48%",
+    "45.53%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [
+    "two-year"
+   ],
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1878835",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "The W1N2 treatment showed the highest water productivity, with a significant increase of 11.27%–37.84% (2021) and 14.71%–42.48% (2022) compared with that under the other treatments.",
+   "sinif": "bulgu",
+   "birimler": [
+    "11.27%",
+    "14.71%",
+    "37.84%",
+    "42.48%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [
+    "2-year"
+   ],
+   "kaynak": "https://doi.org/10.3389/fpls.2023.1211122",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "At an operating pressure head of 1.5 m, the average emitter flow rate was 0.43 liter/hr.Drip irrigation with 100% ETc gave the highest yield 34.31 t/ha as compared to 75% ETc and 50% ETc.Water productivity 10.13 kg/m3 were found highest at 75% ETc.The amount of water saved at 75% ETc and 50% ETc we…",
+   "sinif": "bulgu",
+   "birimler": [
+    "10.13 kg",
+    "100%",
+    "34.31 t/ha",
+    "50 %",
+    "50%",
+    "75%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "ET"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.46382/mjbas.2023.7302",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "In order to determine environmentally and economically more sustainable irrigation strategies, three maximum irrigation depths were evaluated in field experiment, (T2) 3 mm d-1, (T3) 6 mm d-1, (T4) 9 mm d-1 and (T1) control without irrigation, on corn and soybean production.",
+   "sinif": "bulgu",
+   "birimler": [
+    "3 mm",
+    "6 mm",
+    "9 mm"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [
+    "three years"
+   ],
+   "kaynak": "https://doi.org/10.31285/agro.26.1508",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "However, in terms of water consumed (ET) water productivity decreases with deficit irrigation greater than about 20%.",
+   "sinif": "bulgu",
+   "birimler": [
+    "20%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.13031/irrig.20152143372",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "Estratégias de irrigação deficitária controlada, especialmente entre 50% e 75% da evapotranspiração da cultura (ETc), mostraram-se eficazes para indução floral e aumento da eficiência do uso da água, sem perdas significativas de rendimento.",
+   "sinif": "bulgu",
+   "birimler": [
+    "50%",
+    "75%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.55905/revconv.18n.7-101",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "Durante el primer año de ensayo, los tratamientos de riego deficitario controlado (RDC100-55) y sostenido (RDS85) supusieron un ahorro de agua respecto al tratamiento control (CTL), regado al 110% de la ETcg, del 41% (2812 m3·ha-1) y 23% (1612 m3·ha-1) respectivamente.",
+   "sinif": "bulgu",
+   "birimler": [
+    "110%",
+    "1612 m3",
+    "23%",
+    "2812 m3",
+    "41%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "http://hdl.handle.net/10317/5836",
+   "kaynak_turu": "DOI'siz kayıt",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "Two deficit treatments were imposed, regulated deficit irrigation RDC100-55 and sustained deficit irrigation RDS85, they saved 41% (2812 m3·ha-1) and 23% (1612 m3·ha-1) of the water amount applied during the first year of work compared to control treatment, CTL, watered to 110% of the ETcg.",
+   "sinif": "bulgu",
+   "birimler": [
+    "110%",
+    "1612 m3",
+    "23%",
+    "2812 m3",
+    "41%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "http://hdl.handle.net/10317/5836",
+   "kaynak_turu": "DOI'siz kayıt",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "AI significantly reduced the alfalfa ETa by 10 and 17% under 20 and 30 mm irrigation volumes, respectively, in 2017 compared with CI.",
+   "sinif": "bulgu",
+   "birimler": [
+    "17%",
+    "30 mm"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1909849",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "2) Transforming from conventional irrigation methods to drip irrigation for water-saving, the water quota has the potential to save more than 22%.",
+   "sinif": "bulgu",
+   "birimler": [
+    "22%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.12677/hjas.2024.141004",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "Compared with RI, W1 exhibited an increase in yield and irrigation water productivity of 12.13% and 22.39%, respectively; however, other treatments exhibited a decrease.",
+   "sinif": "bulgu",
+   "birimler": [
+    "12.13%",
+    "22.39%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/agronomy13122862",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "El T3 no siempre cubrió la etc, pero la reserva del suelo y las precipitaciones contribuyeron para cubrirlo, ahorrando casi 20 % de agua de riego respecto a T4.",
+   "sinif": "bulgu",
+   "birimler": [
+    "20 %"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.31285/agro.25.390",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "12% total water input and improved water productivity when compared to full irrigation",
+   "sinif": "bulgu",
+   "birimler": [
+    "12%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.1007/s40710-023-00624-z",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 1,
+   "alinti": "furrow irrigation system and caused 14% higher LAI than furrow irrigation (Table 3).",
+   "sinif": "bulgu",
+   "birimler": [
+    "14%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.1007/s40710-023-00624-z",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 2,
+   "alinti": "In E1, the disease incidence was reduced by 90% and the disease progress rate by 50% in plots both with and without vector control.",
+   "sinif": "bulgu",
+   "birimler": [
+    "50%",
+    "90%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "BR",
+    "US"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1094/pdis-03-12-0314-re",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 2,
+   "alinti": "The overall classification accuracy of the RBF was higher (94%, 96%, and 100%) than the KNN method (94%, 95%, and 96%) for detecting canker in leaves.",
+   "sinif": "bulgu",
+   "birimler": [
+    "100%",
+    "94%",
+    "95%",
+    "96%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ulkeler": [
+    "CH",
+    "US"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/rs11111373",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 2,
+   "alinti": "Experimental results on the public CLS dataset and the self-constructed JXCL citrus leaf disease dataset show that MSAF-DETR achieves mAP values of 88.74% and 99.23%, respectively, representing improvements of 6.94% and 3.52% over the baseline RT-DETR model.",
+   "sinif": "bulgu",
+   "birimler": [
+    "3.52%",
+    "6.94%",
+    "88.74%",
+    "99.23%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1987151",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 2,
+   "alinti": "Assim, este estudo buscou mostrar o impacto econômico que pode seralcançado pela melhoria na detecção e consequente eliminação de plantas com HLB.Para isto, foi considerada a evolução da doença num cenário com o atual sistema dedetecção (27% de detecção das plantas doentes) em relação a um cenário…",
+   "sinif": "bulgu",
+   "birimler": [
+    "27%",
+    "80%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.25070/rea.v9i3.190",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 2,
+   "alinti": "O índice de talhões contaminados com cancro cítrico aumentou 893% entre 2009 e 2012, logo após mudanças na legislação paulista de controle da doença, o que justifica a importância de analisar seus impactos econômicos, dado que o manejo da doença tem grande relevância econômica.",
+   "sinif": "bulgu",
+   "birimler": [
+    "893%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "BR"
+   ],
+   "sure": [
+    "20 anos"
+   ],
+   "kaynak": "https://doi.org/10.1590/s0103-20032014000300008",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "Intermittent inclusion of red clover (a perennial legume) and meadow bromegrass (a perennial vernalizing grass) in the cropping sequence increased CEY, gross revenue, gross margin, and agronomic NUE by 95-108%, 118-174%, 191-255%, and 21–77%, respectively, compared with alternating annual wheat-can…",
+   "sinif": "bulgu",
+   "birimler": [
+    "108%",
+    "174%",
+    "255%",
+    "77%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3389/fagro.2025.1732922",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "Results Compared with the FP treatment, the IMP treatment significantly increased the grain yield, nitrogen use efficiency, and phosphorus use efficiency by 12.7%, 47.6%, and 47.7%, respectively, and decreased reactive nitrogen losses, greenhouse gas emissions, and nitrogen and carbon footprints by…",
+   "sinif": "bulgu",
+   "birimler": [
+    "11.0%",
+    "12.7%",
+    "20.5%",
+    "29.1%",
+    "38.1%",
+    "47.6%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [
+    "3-year",
+    "two growing seasons"
+   ],
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1952966",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "Compared to landraces, modern cultivars exhibited significantly higher grain yield (GY) across environments (+102%) reflecting the effect of the Green Revolution.",
+   "sinif": "bulgu",
+   "birimler": [
+    "102%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/plants10122612",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "Wheat sown under conservation till systems [zero till (ZT) and reduced till (RT)] had significantly higher grain yield (4457 and 4449 kgha ‑1 , respectively) than the wheat planted in conventional till system (CT) (4192 kg ha ‑1 ).",
+   "sinif": "bulgu",
+   "birimler": [
+    "4192 kg"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "PK",
+    "TR"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.29133/yyutbd.236391",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "Although, the highest grain yield (4566 kg ha ‑1 ) was recorded for wheat plots sown after deep tillage, this treatment had lower net returns (US$ 508) than the ones gained in conservation till systems (ZT and RT).",
+   "sinif": "bulgu",
+   "birimler": [
+    "4566 kg"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "PK",
+    "TR"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.29133/yyutbd.236391",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "Compared with the FP treatment, the IMP treatment significantly increased the grain yield, nitrogen use efficiency, and phosphorus use efficiency by 12.7%, 47.6%, and 47.7%, respectively, and decreased reactive nitrogen losses, greenhouse gas emissions, and nitrogen and carbon footprints by 29.1%,…",
+   "sinif": "bulgu",
+   "birimler": [
+    "11.0%",
+    "12.7%",
+    "20.5%",
+    "29.1%",
+    "38.1%",
+    "47.6%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1952966",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "Compared with that in the FP treatment, the annual yield (wheat and maize) significantly increased by 12.7% on average in the IMP treatment (Figure 1a).",
+   "sinif": "bulgu",
+   "birimler": [
+    "12.7%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1952966",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "During the two growing seasons, compared with those in the FP treatment, the winter wheat yields in the IMP treatment increased by 13.1% and 12.4% (Figure 1a).",
+   "sinif": "bulgu",
+   "birimler": [
+    "12.4%",
+    "13.1%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1952966",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "Additionally, the 1000-grain weight of winter wheat in the IMP treatment was significantly greater than that in the FP treatment from 2021–2022, with an increase of 7.4% (Figure 1d).",
+   "sinif": "bulgu",
+   "birimler": [
+    "1d",
+    "7.4%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1952966",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "In the wheat/maize rotation system, compared with that in the FP treatment, the two-year average GLAI in the IMP treatment increased by 4.3%.",
+   "sinif": "bulgu",
+   "birimler": [
+    "4.3%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1952966",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 3,
+   "alinti": "By the time of wheat filling (June 22nd), the CO2 emission fluxes rose again, and the green manure treatments increased by 19.65%−88.28% compared to the fallow treatment.",
+   "sinif": "bulgu",
+   "birimler": [
+    "19.65%",
+    "88.28%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.1371/journal.pone.0360932",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 4,
+   "alinti": "Compared with that in NM-D2, the soil temperature under mulching in MD2 for the sowing–emergence and seedling stage increased by 14.3% and 7.6%, respectively, promoting maize emergence 4 days earlier and presenting 5.6% and 9.7% increases in emergence rate and grain yield, respectively; (2) the AAT…",
+   "sinif": "bulgu",
+   "birimler": [
+    "10 days",
+    "14.3%",
+    "4 days",
+    "5.6%",
+    "7.6%",
+    "9.7%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/su9091500",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 4,
+   "alinti": "While the maize in both MD3 and MD4 treatments suffered from early autumn freezing damage at the anthesis–maturity stages, resulting in shortening in reproductive period by 4–8 days and decrease in grain yield by 11.4–17.3% compared with those in MD1 and MD2; and (4) taking the typical date (May 1)…",
+   "sinif": "bulgu",
+   "birimler": [
+    "10 days",
+    "100 °C",
+    "17.3%",
+    "6.1%",
+    "8 days",
+    "8.5%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/su9091500",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 4,
+   "alinti": "Secondly, a field experiment was conducted to evaluate the effect of Si seed inoculation [Si 0 = 0.0 mM (control); Si 1 = 3.0 mM (recommended); Si 2 = 6.0 mM] on physiology, growth, antioxidants activity and yield traits of two selected maize hybrids; H 1 = AA-9633 (heat sensitive); H 2 = YH-5427 (…",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.0 mM",
+    "3.0 mM",
+    "6.0 mM",
+    "65 days"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1186/s12870-025-06399-9",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 4,
+   "alinti": "In maize, husk leaves reduce inner ear temperature by about 5°C compared with outer ear temperature, thereby protecting the later phases of pollen tube growth and fertilization processes.",
+   "sinif": "bulgu",
+   "birimler": [
+    "5°C"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [
+    "CN"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1016/j.xplc.2023.100629",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 4,
+   "alinti": "Klorofil içeriğinin 35°C'de en yüksek olduğu gözlenmiştir ancak35°C sıcaklık ile karşılaştırıldığında 40 ve 45°C uygulanan sıcaklıklardaklorofil içeriğinde azalma belirlenmiştir.",
+   "sinif": "bulgu",
+   "birimler": [
+    "35°C",
+    "45°C"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "TR"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.23902/trkjnat.289527",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 4,
+   "alinti": "Heat stress during early stages decreased both protein and starch contents of kernels, but the impact on the former was lower (up to −42%) than on the latter (up to −50%), resulting in increases of kernel protein concentration (up to +14%).",
+   "sinif": "bulgu",
+   "birimler": [
+    "14%",
+    "42%",
+    "50%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "AR",
+    "ES"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.2135/cropsci2015.09.0537",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 5,
+   "alinti": "Compared with the original model, YOLO-GFD increased [mAP@… metriği: e-posta maskesi hatasıyla silindi] by 10.61 percentage points, reduced floating-point operations by 0.6 percentage points, and achieved an average precision of 95.77%.",
+   "sinif": "bulgu",
+   "birimler": [
+    "95.77%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "CN"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/agriculture16111237",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 5,
+   "alinti": "On the validation set, HMTS-YOLO achieved a Precision of 72.736%, Recall of 68.988%, mAP50 of 73.129%, and mAP50-95 of 35.177%, representing improvements of 3.619, 2.665, 4.341, and 4.514 percentage points, respectively, over the baseline.",
+   "sinif": "bulgu",
+   "birimler": [
+    "35.177%",
+    "68.988%",
+    "72.736%",
+    "73.129%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.21203/rs.3.rs-11177082/v1",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 5,
+   "alinti": "Furthermore, tracking performance was evaluated using the LettuceMOT dataset and the self-collected WeedsMOT dataset, demonstrating improvements in Higher-Order Tracking Accuracy (HOTA) accuracy of 12.01% and 8.75% when compared to the ByteTrack and DeepOCSORT algorithms.",
+   "sinif": "bulgu",
+   "birimler": [
+    "12.01%",
+    "8.75%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [
+    "CN"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1016/j.atech.2025.100883",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 6,
+   "alinti": "Controlled freezing tests using floral samples from M.9-grafted trees demonstrated that frost sensitivity increased as development progressed, with injury evident from –4 °C at the tight cluster stage and complete necrosis observed at –2 °C during full bloom.",
+   "sinif": "bulgu",
+   "birimler": [
+    "2 °C",
+    "4 °C"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "KR"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.36899/japs.2026.1.0008",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 6,
+   "alinti": "The wind machine increased orchard air temperature by up to 2.2 °C but had minimal effect on humidity, whereas the sprinkler system moderately raised temperature and markedly elevated relative humidity by more than 10%.",
+   "sinif": "bulgu",
+   "birimler": [
+    "10%",
+    "2.2 °C"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "KR"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.36899/japs.2026.1.0008",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 6,
+   "alinti": "Mean injury was higher in Orchard A after both episodes, reaching 45.3% and 55.3%, compared with 25.0% and 41.9% in Orchard B.",
+   "sinif": "bulgu",
+   "birimler": [
+    "25.0%",
+    "41.9%",
+    "45.3%",
+    "55.3%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/agronomy16161604",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 7,
+   "alinti": "We find a marked reduction in heat stress effects following the intervention, with averted milk yield losses equivalent to approximately 0.31 (95% CI: 0.15-0.48) tonnes per lactation cycle, corresponding to a positive return on investment with greater than 97.5% posterior probability.",
+   "sinif": "bulgu",
+   "birimler": [
+    "95%",
+    "97.5%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1371/journal.pone.0350503",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 7,
+   "alinti": "Specifically, days were excluded if (1) the AMS malfunctioned (the day of failure and one subsequent day until repair), (2) milking abnormalities persisted for more than 6 h, (3) the AMS cow population increased by >10% compared with routine levels, or (4) the day corresponded to the supplement rep…",
+   "sinif": "bulgu",
+   "birimler": [
+    "10%",
+    "6 h"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3390/ani16193106",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 7,
+   "alinti": "Automated rotary systems are suitable for large herds (>500 cows), allowing milking with much higher throughput levels than conventional systems.",
+   "sinif": "bulgu",
+   "birimler": [
+    "500 cows"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3390/ani14213071",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 8,
+   "alinti": "More than 60% of the herds visited recorded a mortality rate higher than 20%.",
+   "sinif": "bulgu",
+   "birimler": [
+    "20%",
+    "60%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "GH",
+    "TG"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.19044/esj.2020.v16n27p313",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 8,
+   "alinti": "Ninety percent of KIIs, 66.2% of the participants of community-based epidemiology, and 27.87% of questionnaire survey respondents suggested that calf morbidity and mortality occur in less than one-week-aged calves.",
+   "sinif": "bulgu",
+   "birimler": [
+    "27.87%",
+    "66.2%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1155/vmi/2388659",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 8,
+   "alinti": "However, CR calves had lower odds of receiving an NSAID (OR = 0.10; 95% CI: 0.02-0.45) and milk supplementation (OR = 0.26; 95% CI: 0.09-0.80) than MR calves 14 d post-alert.",
+   "sinif": "bulgu",
+   "birimler": [
+    "14 d",
+    "95%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "CA",
+    "DK",
+    "US"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3168/jds.2026-28833",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 8,
+   "alinti": "a mortality rate higher than 20%.",
+   "sinif": "bulgu",
+   "birimler": [
+    "20%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.19044/esj.2020.v16n27p313",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 8,
+   "alinti": "Calving in an individual calving pen or under tie-stall conditions reduced the risk of increased respiratory sounds during the first 90 days of life compared with births occurring in group calving pens or in cubicles [52].",
+   "sinif": "bulgu",
+   "birimler": [
+    "90 days"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3390/vetsci13060547",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 8,
+   "alinti": "Severe dystocia increased calf mortality until weaning [66] and up to 120 days of age [58] compared to eutocia.",
+   "sinif": "bulgu",
+   "birimler": [
+    "120 days"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3390/vetsci13060547",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 9,
+   "alinti": "An additional aim was to analyse milking-parameter levels in milkings with a SCC lower and higher than 400 000 cells/mL.",
+   "sinif": "bulgu",
+   "birimler": [
+    "000 cells/mL"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1071/an18644",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 9,
+   "alinti": "Combining sensor information to detect CM, by using a fuzzy logic algorithm, produced a two to threefold increase in the Success Rate (range 21.9-32.0%) and a two to threefold decrease in the False Alert Rate (range 1.2-2.1) when compared to both univariate models.",
+   "sinif": "bulgu",
+   "birimler": [
+    "32.0%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3920/9789086866632_039",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 9,
+   "alinti": "For mastitic cows in the 0–28 DIM group, average daily milk showed higher variation (decreased from 38.82 ± 11.87 to 22.91 ± 12.32 kg/day) than in the other three stages.",
+   "sinif": "bulgu",
+   "birimler": [
+    "12.32 kg/da"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3390/ani14030427",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 10,
+   "alinti": "The crude protein (CP) content was higher when pea were sown at 80 kg ha−1 compared to 40 kg ha−1 (124.9 vs.",
+   "sinif": "bulgu",
+   "birimler": [
+    "40 kg",
+    "80 kg"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [
+    "three years"
+   ],
+   "kaynak": "https://doi.org/10.3390/su14063637",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 10,
+   "alinti": "The neutral detergent fiber content in sorghum silage was 4.8%–5.1% greater with all cover crops, and crude protein was 3%–8% lower with GL and GBL compared to NCC.",
+   "sinif": "bulgu",
+   "birimler": [
+    "3%",
+    "4.8%",
+    "5.1%",
+    "8%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "US"
+   ],
+   "sure": [
+    "3 years"
+   ],
+   "kaynak": "https://doi.org/10.1002/agj2.21334",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 10,
+   "alinti": "Feeding of brown mid-rib sorghum × sudangrass reduced daily production of CH4 and CH4 per gram of NDF fed by 66% and 50%, respectively, compared with a perennial cool-season forage in continuous culture.",
+   "sinif": "bulgu",
+   "birimler": [
+    "50%",
+    "66%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1093/jas/sky025",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 10,
+   "alinti": "En general, las brásicas forrajeras pueden incrementar el rendimiento de nutrientes respecto a los cereales y al trébol Alejandrino, especialmente en la producción de ENL (27.5 a 47.3 %).",
+   "sinif": "bulgu",
+   "birimler": [
+    "47.3 %"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "MX"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.22319/rmcp.v14i1.6225",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 10,
+   "alinti": "ments were observed in all growing seasons of the higher ANE than sorghum, 62.1 kg kg−1 compared to",
+   "sinif": "bulgu",
+   "birimler": [
+    "62.1 kg"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.1007/s10705-022-10240-2",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 11,
+   "alinti": "In the seasonal grazing trial, the experimental ewes that grazed on protected rangelands showed higher live-weight gain (33–63 g day -1) compared to live weight of ewes (17–21 g day -1) that grazed on unprotected rangelands during the experimental period of 127 days at both sites.",
+   "sinif": "bulgu",
+   "birimler": [
+    "127 days"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "CA",
+    "KE",
+    "LB",
+    "PK"
+   ],
+   "sure": [
+    "two years"
+   ],
+   "kaynak": "https://doi.org/10.1007/s11629-021-6761-z",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 11,
+   "alinti": "As the stocking rate was approximately 60% higher than the average stocking rate of the Flooding Pampa region, we believe that productivity and sustainability may be compatible by replacing continuous with rotational grazing.",
+   "sinif": "bulgu",
+   "birimler": [
+    "60%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [
+    "4 years"
+   ],
+   "kaynak": "https://doi.org/10.2458/azu_jrm_v59i3_jacobo",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 11,
+   "alinti": "Compared with cropland, grassland restoration markedly increased SOC to 4.4 g kg-1 but reduced SIC to 2.7%, primarily due to enhanced organic matter inputs and the suppression of wind erosion.",
+   "sinif": "bulgu",
+   "birimler": [
+    "2.7%",
+    "4.4 g kg-1"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1371/journal.pone.0346688",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 11,
+   "alinti": "In the rotational grazing variant, the yield difference compared to the control variant amounted to 0.41 t/ha, and the yield of feed units (0.07 t/ha), digestible protein (0.011 t/ha), and exchange energy (1.08 GJ/ha) had increased.",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.011 t/ha",
+    "0.07 t/ha",
+    "0.41 t/ha"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "KZ",
+    "RU"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.12911/22998993/152313",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 12,
+   "alinti": "In lettuce, ARG levels on lettuce were substantially lower than in the corresponding irrigation waters, representing only 4 and 6% of the concentrations detected in tertiary- and secondary-treated wastewater, respectively.",
+   "sinif": "bulgu",
+   "birimler": [
+    "6%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3389/fmicb.2025.1729855",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 12,
+   "alinti": "In line with this, TWW irrigation significantly increased N2O by 33.8% relative to control when no fertilizer N was present, but only by 4.1% once urea fertilizer was already applied (source × N‐fertilizer interaction significant).",
+   "sinif": "bulgu",
+   "birimler": [
+    "33.8%",
+    "4.1%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.1002/jeq2.70301",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 12,
+   "alinti": "On the other hand, the study reported greater rates of potential nitrification in pots treated with wastewater than in control pots, from 155% to 250%, depending on planted species, suggesting adaptation of nitrifier communities due to changing soil conditions.",
+   "sinif": "bulgu",
+   "birimler": [
+    "155%",
+    "250%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.1002/jeq2.70301",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 12,
+   "alinti": "When utilizing the treated wastewater, the PW treatment evidently increased the fresh shoot biomass from 0.5754 to 8.2033g, corresponding to a 1326% increase compared with the TAP treatment (P < 0.05; Figure 2C).",
+   "sinif": "bulgu",
+   "birimler": [
+    "1326%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1919603",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 12,
+   "alinti": "With the PW wastewater irrigation, K concentrations in basil shoot were significantly increased by 1166% and 1036%, respectively, compared to that with TAP and RW.",
+   "sinif": "bulgu",
+   "birimler": [
+    "1036%",
+    "1166%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1919603",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 12,
+   "alinti": "For instance, Mn levels in basil irrigated with PW wastewater evidently increased by 308% and 474%, respectively, compared to that with TAP and RW.",
+   "sinif": "bulgu",
+   "birimler": [
+    "308%",
+    "474%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1919603",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 12,
+   "alinti": "However, basil grown with NUT exhibited similar Mn concentrations in the roots as TAP, while basil irrigated with PW showed 229% and 170% higher Mn concentrations in roots than TAP and NUT, respectively.",
+   "sinif": "bulgu",
+   "birimler": [
+    "170%",
+    "229%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1919603",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "Wheat yield within the flexible AV system was significantly lower than that in the open field, with reductions of 43.4% and 47.2% in 2024 and 41.8% and 44.6% in 2025 for the areas under and between PV panels, respectively.",
+   "sinif": "bulgu",
+   "birimler": [
+    "41.8%",
+    "43.4%",
+    "44.6%",
+    "47.2%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/agronomy16111111",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "Across sites, AV plots showed yield reductions relative to paired open-field controls (three-year means: 33.6% at Sakata, 20.6% at Higashine, and 31.6% at Yonezawa).",
+   "sinif": "bulgu",
+   "birimler": [
+    "20.6%",
+    "31.6%",
+    "33.6%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "JP"
+   ],
+   "sure": [
+    "three-year"
+   ],
+   "kaynak": "https://doi.org/10.1016/j.jclepro.2026.148082",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "Soybean grain yield was 60.7% and 38.2% higher in the Gap and Under treatments, respectively, than in the Open.",
+   "sinif": "bulgu",
+   "birimler": [
+    "38.2%",
+    "60.7%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [
+    "2-year"
+   ],
+   "kaynak": "https://doi.org/10.3390/life16071062",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "Grain yield decreased by 23 % on average (6.5 vs.",
+   "sinif": "bulgu",
+   "birimler": [
+    "23 %"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "JP"
+   ],
+   "sure": [
+    "6 years"
+   ],
+   "kaynak": "https://doi.org/10.1016/j.fcr.2025.109877",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "In the humid eastern Midwest, solar panel shading limits photosynthesis, leading to reduced yields (maize -24%; soybean -16%) and lower farmers' profitability (maize -16%; soybean -2%) compared to conventional agriculture.",
+   "sinif": "bulgu",
+   "birimler": [
+    "16%",
+    "2%",
+    "24%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1073/pnas.2514380123",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "Except for mint, all species showed a significant reduction in fresh biomass (40.1% to 48.8%) under the high shading of UP compared to T.",
+   "sinif": "bulgu",
+   "birimler": [
+    "40.1%",
+    "48.8%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/plants14152428",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "Notably, essential oil yields were higher in both UP and BP plots (0.60-2.63%) compared to the T plot (0.51-1.90%).",
+   "sinif": "bulgu",
+   "birimler": [
+    "1.90%",
+    "2.63%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/plants14152428",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "The relationship between PAR reduction and yield difference relative to an external agronomic reference of 0.9 kg plant −1 was consistently nonlinear but varied in strength among seasons.",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.9 kg"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "NL"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1016/j.jafr.2026.103241",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "Specifically, compared with the Open treatment, the two-year average yields of straw and grain in the Gap were increased by 36.0% and 60.7%, respectively, while compared with those in the Under, straw and grain yields were increased by 13.0% and 16.3%, respectively.",
+   "sinif": "bulgu",
+   "birimler": [
+    "13.0%",
+    "16.3%",
+    "36.0%",
+    "60.7%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3390/life16071062",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "The straw and grain yields in the Under were 20.4% and 38.2% higher than those in the Open treatment.",
+   "sinif": "bulgu",
+   "birimler": [
+    "20.4%",
+    "38.2%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.3390/life16071062",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "(roots+tubers)decreasedsignificantlyinthelow-shadingAVScompared (GLMM, p<0.05; n=288 plants for each treatment).",
+   "sinif": "bulgu",
+   "birimler": [
+    "288 plants"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.1038/s44264-025-00121-w",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 13,
+   "alinti": "yield decreased by 49% in the AVS treatment compared to the control",
+   "sinif": "bulgu",
+   "birimler": [
+    "49%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.1038/s44264-025-00121-w",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "Grain yield of millet significantly increased by 20-40% in Africa from 18 study observations in tied-ridge-furrow with fertilizer application as compared to tied-ridge-furrow without mulching or fertilizer treatments.",
+   "sinif": "bulgu",
+   "birimler": [
+    "40%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.7717/peerj.11904",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "Subgroup analyses showed greatest yield responses on silty-clay-loam, clay-loam and sandy soils compared to clay and loam-sandy soils, and higher yield increase under low rainfall regime (200–500 mm) than under high rainfall regime (500–800 mm).",
+   "sinif": "bulgu",
+   "birimler": [
+    "500 mm",
+    "800 mm"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ulkeler": [
+    "LK",
+    "SE",
+    "ZA"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1080/14735903.2018.1523828",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "Averaged over the three stages, the TR, CR and RF treatments increased soil moisture storage by 134.59, 128.57, and 121.87%, respectively, compared to the control.",
+   "sinif": "bulgu",
+   "birimler": [
+    "121.87%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "ET"
+   ],
+   "sure": [
+    "two years"
+   ],
+   "kaynak": "https://doi.org/10.24925/turjaf.v6i9.1129-1133.1839",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "Averaged over the two years, the TR, CR, and FR increased the grain yield 143.14, 131.47 and 121.16%, respectively, over the control treatment.",
+   "sinif": "bulgu",
+   "birimler": [
+    "121.16%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "ET"
+   ],
+   "sure": [
+    "two years"
+   ],
+   "kaynak": "https://doi.org/10.24925/turjaf.v6i9.1129-1133.1839",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "The results showed that wheat and quinoa grain yields increased by 121% and 103%, respectively, on wide-tied ridges compared with flat soil, accompanied by a 151% higher net return.",
+   "sinif": "bulgu",
+   "birimler": [
+    "103%",
+    "121%",
+    "151%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [
+    "EG"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.25130/tjas.26.1.14",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "Under future climate scenarios, it is expected that with the Representative Path of Concentration 2.6 scenario, runoff will increase by 101.56%, and with the Representative Path of Concentration 8.5 scenario, by 109.48%, compared to historical data.",
+   "sinif": "bulgu",
+   "birimler": [
+    "101.56%",
+    "109.48%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [
+    "NI"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.5377/calera.v24i43.18793",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "The fruit yield was increased by 22.2% in compare with control and B:C ratio was found to be 2.9.",
+   "sinif": "bulgu",
+   "birimler": [
+    "22.2%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "IN"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.20546/ijcmas.2017.605.335",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "Grain yield of millet significantly increased by 20–40% in Africa from 18 study observations in tied-ridge-furrow with fertilizer application as compared to tied-ridge-furrow without mulching or fertilizer treatments.",
+   "sinif": "bulgu",
+   "birimler": [
+    "40%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.7717/peerj.11904",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "In view of yields of sorghum and millet increased significantly by 32% and 17% in tied-ridge-furrow without mulching or fertilizer treatment compared to flat planting and tied-ridge-furrow with fertilizer treatment compared with tied-ridge-furrow without mulching or fertilizer treatment, respective…",
+   "sinif": "bulgu",
+   "birimler": [
+    "17%",
+    "32%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.7717/peerj.11904",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "The yield of millet increased 20–40% in Africa (Ethiopia and Nigeria) from 18 study observations in tied-ridge-furrow with fertilizer application as compared to tied-ridge-furrow without mulching or fertilizer treatments (Fig.",
+   "sinif": "bulgu",
+   "birimler": [
+    "40%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.7717/peerj.11904",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "E-mail: [e-posta silindi] increased the grain yield 143.14, 131.47 and 121.16%, respectively, over the control",
+   "sinif": "bulgu",
+   "birimler": [
+    "121.16%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.24925/turjaf.v6i9.1129-1133.1839",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 14,
+   "alinti": "(121.16%) higher grain yield compared to FBP.",
+   "sinif": "bulgu",
+   "birimler": [
+    "121.16%"
+   ],
+   "okuma": "tam metin",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": null,
+   "sure": null,
+   "kaynak": "https://doi.org/10.24925/turjaf.v6i9.1129-1133.1839",
+   "kaynak_turu": "tam metin",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "In both systems, the higher temperatures (i.e., 18 and 22 °C) led to considerably higher leaf mass per system area (127-232% in NFT; 54-75% in aeroponics) and leaf length (more than 21% in all cases).",
+   "sinif": "bulgu",
+   "birimler": [
+    "21%",
+    "22 °C",
+    "232%",
+    "75%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/plants15030422",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "The synthesis shows that closed-loop recirculation reduces water use by more than 90% relative to field production for leafy vegetables, that aeroponics offers the highest root-zone oxygenation and frequently the highest water-use efficiency, and that transition from electrical conductivity based d…",
+   "sinif": "bulgu",
+   "birimler": [
+    "90%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ulkeler": [
+    "US"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.21590/ijed.13.1.8",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "The aeroponic system enhanced water use efficiency by 64.65 and 64.34% compared with the NFT system under nutrient solution and fish culture, respectively.",
+   "sinif": "bulgu",
+   "birimler": [
+    "64.34%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1038/s41598-026-41347-z",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "The net profit using aeroponic was 34.38% and 5.37% higher than the NFT system using nutrient solution and fish farming, respectively.",
+   "sinif": "bulgu",
+   "birimler": [
+    "34.38%",
+    "5.37%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1038/s41598-026-41347-z",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "Daily water decreased by 39 and 34.4 % in the hydroponic and aquaponic, respectively than soil-based system.",
+   "sinif": "bulgu",
+   "birimler": [
+    "34.4 %"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "IR"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1016/j.heliyon.2025.e42339",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "The greatest leaf area (1338.31 cm2) and yield (57.97 g plant-1) were observed in EC1L3 treatment, corresponding to reductions of 75% and 77.2%, respectively, compared to EC2L3 (330.79 cm2 and 13.98 g plant-1), indicating the adverse effects of salinity stress.",
+   "sinif": "bulgu",
+   "birimler": [
+    "75%",
+    "77.2%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.2139/ssrn.5401840",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "Furthermore, within the same EC1 level, LI positively impacted yield, which increased by 47% under EC1L3 compared to EC1L1.",
+   "sinif": "bulgu",
+   "birimler": [
+    "47%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.2139/ssrn.5401840",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "An initial nutrient solution buffer capacity increment with 3 mM of MES (2-(N-morpholino) ethanesulfonic acid) supplementary buffering agent resulted in a 17% yield increase compared to a nutrient solution without an additional buffering agent.",
+   "sinif": "bulgu",
+   "birimler": [
+    "17%",
+    "3 mM"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/horticulturae9070837",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "In spite of a 16% lower average fresh weight obtained in ONS compared to the weight obtained in CNS, there was no statistical difference of the yield of lettuce among the two nutrient solutions.",
+   "sinif": "bulgu",
+   "birimler": [
+    "16%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "NO"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/agronomy11081484",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 15,
+   "alinti": "Con % D de 40% se obtuvo mayor rendimiento, pero con 25% de drenaje se aumentó el contenido de sales y azucares en fruto y se obtiene la mayor productividad con respecto a los demás porcentajes.",
+   "sinif": "bulgu",
+   "birimler": [
+    "25%",
+    "40%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.29312/remexca.v0i20.1003",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "HPMC coatings containing 0.2% GE reduced the incidence and severity of brown rot by 37.5 and 64.8%, respectively, compared to uncoated fruit after 5 weeks of storage at 1 °C.",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.2%",
+    "1 °C",
+    "64.8%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/foods12152978",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "Aqueous treatment of MAP-packed mango fruits with 1-MCP also effectively reduced fruit weight loss (0.11% loss per day) compared to fumigation treatment (0.19% loss per day) and control (0.51% loss per day).",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.11%",
+    "0.19%",
+    "0.51%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "CN",
+    "PK"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.55730/1300-011x.3275",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "The minimum weight loss after 12 days of storage (3.76%) was recorded for the T4 treatment, followed by T3 (4.34%), which was significantly higher than that of uncoated fruit (~11%).",
+   "sinif": "bulgu",
+   "birimler": [
+    "11%",
+    "12 days",
+    "3.76%",
+    "4.34%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/gels8100645",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "Similarly, the total soluble solids in the T4-coated fruits increased marginally (0.43 °Brix) compared to the uncoated control fruits (>2 °Brix) after 12 days of storage at 4 °C.",
+   "sinif": "bulgu",
+   "birimler": [
+    "12 days",
+    "4 °C"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/gels8100645",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "On bananas stored for 15 days at 25 ± 1 °C and 70 ± 5% RH, the 0.3% coating (M-0.3) held weight loss to 8.0 ± 0.6% at day 12 against 18.6 ± 1.2% in the uncoated control (about 57% lower), kept pulp firmness at 21.0 ± 4.5 N at day 15, and stretched commercial acceptability from roughly 6 days to at…",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.3%",
+    "0.6%",
+    "1 °C",
+    "1.2%",
+    "15 days",
+    "5%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1371/journal.pone.0363664",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "The percentage of weight loss lowered to about 10-12% vs 18-20% in the control, firmness improved (2.0 kg cm -2 vs 0.2 kg cm -2 ), and the percentage of decay was 15.4% vs 64.5% in uncoated fruit.",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.2 kg",
+    "12%",
+    "15.4%",
+    "2.0 kg",
+    "20%",
+    "64.5%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1016/j.ijbiomac.2026.154670",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "During refrigerated storage, chitosan-coated figs showed reduced deterioration, with up to 78% reduction in fruit decay compared with the control.",
+   "sinif": "bulgu",
+   "birimler": [
+    "78%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1177/10820132261499147",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "Chitosan coating (2%, <i>w</i>/<i>v</i>, 310–375 kDa) containing 0.2% (<i>v</i>/<i>v</i>) carvacrol maintained postharvest quality compared to chitosan alone, with higher firmness, soluble solid content, total acid, and total phenol content, and lower weight loss and pericarp browning.",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.2%",
+    "2%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/horticulturae10010080",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "The \"CMC + PLE\" treatment enhanced the fruit gloss score by 70.1%, phenolics by 6.1%, ascorbic acid by 22.3%, total carotenoid content by 7.4%, and fruit predilection score by 22.0% over the control fruit.",
+   "sinif": "bulgu",
+   "birimler": [
+    "22.0%",
+    "22.3%",
+    "6.1%",
+    "7.4%",
+    "70.1%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "IN"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1111/1750-3841.16885",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "The results reflected that SNP @ 1 mmol + Beeswax @ 5% treatment showed a significant reduction in weight loss and spoilage loss while maintained highest firmness, TSS and titratable acidity as compared to other treatments as well as uncoated fruit.",
+   "sinif": "bulgu",
+   "birimler": [
+    "5%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.21203/rs.3.rs-3663933/v1",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 16,
+   "alinti": "The shelf life of shellac-coated capsicum is increased to 30-35 days at refrigerated storage temperature of 10°C as against 5-6 days of fully control capsicum during refrigerated storage.",
+   "sinif": "bulgu",
+   "birimler": [
+    "10°C",
+    "35 days",
+    "6 days"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1201/9781315161020-7",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "In maize, the control plants recorded the highest RGR (0.039 day -1 ), while both MP treatments decreased RGR (0.034 day -1 for 75-90 µm and 0.026 day -1 for 27-32 µm).",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.026 day",
+    "0.034 day",
+    "0.039 day"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/plants15193043",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "Co-exposure to PE and OTC significantly reduced soil nutrient availability, suppressed root development by 23%, and decreased aboveground biomass by 45% relative to the control, while pollutant treatments enhanced antioxidant enzyme activities, indicating induced oxidative stress rather than improv…",
+   "sinif": "bulgu",
+   "birimler": [
+    "23%",
+    "45%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3389/fpls.2026.1829340",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "Notably, degradable microplastic polymers (PLA and PBAT) mitigate oxidative stress by reducing the hydrogen peroxide concentration (28.91% and 10.98%), superoxide anion contents (61.90% and 37.14%), and proline accumulation (48.05% and 16.92%), respectively, at 0.75% concentration as compared to co…",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.75%",
+    "10.98%",
+    "16.92%",
+    "28.91%",
+    "37.14%",
+    "48.05%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1002/tox.70219",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "Compared with the control, BMF, BC, and CMB significantly reduced the concentrations of diethylenetriamine pentaacetic acid (DTPA) extractable Cr in soils by 29.07–29.75%, 45.35–48.54%, and 34.21–37.92%, respectively.",
+   "sinif": "bulgu",
+   "birimler": [
+    "29.75%",
+    "37.92%",
+    "48.54%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ulkeler": [
+    "GB"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1038/s41598-024-56973-8",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "Microplastics (MPs), plastic particles smaller than 5 mm, are increasingly recognized as pervasive pollutants in terrestrial ecosystems, especially agricultural soils, which serve as long-term sinks.",
+   "sinif": "bulgu",
+   "birimler": [
+    "5 mm"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1080/15592324.2026.2678701",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "Incorporation of lignin may enhance biodegradability, increasing soil-burial degradation by 25.47% relative to pure PVA, with composite systems achieving ~55% degradation within 50 days.",
+   "sinif": "bulgu",
+   "birimler": [
+    "25.47%",
+    "50 days",
+    "55%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ulkeler": [
+    "CH"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.3390/app16115666",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "Compared to the Cd treatment, the mobility factor of Cd in the soil decreased by 12.97 %, 34.73 %, and 40.12 % with increasing particle sizes of PS-MPs, while the relative binding intensity increased significantly.",
+   "sinif": "bulgu",
+   "birimler": [
+    "12.97 %",
+    "34.73 %",
+    "40.12 %"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1016/j.jhazmat.2025.137505",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "Under Cd and 5% PE-MPs co‑contamination, mycorrhizal plants showed 87.5% higher shoot biomass, 39.6% greater phosphorus uptake, and 38.5% enhanced net photosynthesis compared to non‑inoculated plants.",
+   "sinif": "bulgu",
+   "birimler": [
+    "38.5%",
+    "39.6%",
+    "5%",
+    "87.5%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "GB"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1186/s40538-026-00955-7",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 17,
+   "alinti": "Soil temperature and humidity increased by 0.4 to 2.1 °C and 0.5% to 2.8%, respectively, in the soil covered with PVA@CMC/QL compared to those in other controls, thereby confirming its exceptional moisture retention and insulation capabilities.",
+   "sinif": "bulgu",
+   "birimler": [
+    "0.5%",
+    "2.1 °C",
+    "2.8%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "US"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.34133/research.0685",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 19,
+   "alinti": "Under climate change emission scenarios SSP245/SSP585, future potato yield reduction rates in northern China remain relatively stable compared to current climate condition except a 20% decrease in yield reduction rate in the northern agro-pastoral ecotone under the SSP585 scenario during 20712100.",
+   "sinif": "bulgu",
+   "birimler": [
+    "20%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ulkeler": [
+    "NL"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1016/j.agwat.2026.110302",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  },
+  {
+   "gorev": 19,
+   "alinti": "Experiments show that the hybrid CBAM + ResNet50 + SMO model achieves 99.6% accuracy for crop disease classification on a three-class configuration of the PlantVillage dataset and maintains consistently higher accuracy than strong baseline in a 38-class setting, with statistically significant resul…",
+   "sinif": "bulgu",
+   "birimler": [
+    "98.88%",
+    "99.6%"
+   ],
+   "okuma": "özet",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ulkeler": [
+    "GB"
+   ],
+   "sure": [],
+   "kaynak": "https://doi.org/10.1038/s41598-026-49002-3",
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "durum": "doğrulanacak aday",
+   "hazineye_yazildi": false
+  }
+ ]
+}

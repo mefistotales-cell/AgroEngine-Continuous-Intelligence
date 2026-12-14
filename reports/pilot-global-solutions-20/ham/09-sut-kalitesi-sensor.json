@@ -1,0 +1,2475 @@
+{
+ "no": 9,
+ "ad": "sut-kalitesi-sensor",
+ "baslik": "Süt kalitesinin sensörlerle ölçülmesi",
+ "soru": "Çevrimiçi süt analiz sistemleri ve mastitis erken uyarısı ne doğrulukta çalışıyor?",
+ "sorgular": [
+  [
+   "en",
+   "mastitis detection sensor automatic milking somatic cell inline"
+  ],
+  [
+   "tr",
+   "mastitis tespiti sensör otomatik sağım somatik hücre"
+  ],
+  [
+   "de",
+   "Mastitis Erkennung Sensor Melkroboter Zellzahl"
+  ],
+  [
+   "fr",
+   "détection mammite capteur traite robotisée cellules somatiques"
+  ],
+  [
+   "es",
+   "detección de mastitis sensor ordeño automático células somáticas"
+  ],
+  [
+   "pt",
+   "detecção de mastite sensor ordenha automática células somáticas"
+  ],
+  [
+   "ja",
+   "乳房炎 センサー 自動搾乳"
+  ],
+  [
+   "zh",
+   "乳房炎 检测 传感器 自动挤奶"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "mastitis detection sensor automatic milking somatic cell inline",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "mastitis detection sensor automatic milking somatic cell inline",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "mastitis detection sensor automatic milking somatic cell inline",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "mastitis detection sensor automatic milking somatic cell inline",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "mastitis tespiti sensör otomatik sağım somatik hücre",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "mastitis tespiti sensör otomatik sağım somatik hücre",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "mastitis tespiti sensör otomatik sağım somatik hücre",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Mastitis Erkennung Sensor Melkroboter Zellzahl",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Mastitis Erkennung Sensor Melkroboter Zellzahl",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Mastitis Erkennung Sensor Melkroboter Zellzahl",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "détection mammite capteur traite robotisée cellules somatiques",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "détection mammite capteur traite robotisée cellules somatiques",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "détection mammite capteur traite robotisée cellules somatiques",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "detección de mastitis sensor ordeño automático células somáticas",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "detección de mastitis sensor ordeño automático células somáticas",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "detección de mastitis sensor ordeño automático células somáticas",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "detecção de mastite sensor ordenha automática células somáticas",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "detecção de mastite sensor ordenha automática células somáticas",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "detecção de mastite sensor ordenha automática células somáticas",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "乳房炎 センサー 自動搾乳",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "乳房炎 センサー 自動搾乳",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "乳房炎 センサー 自動搾乳",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "乳房炎 检测 传感器 自动挤奶",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "乳房炎 检测 传感器 自动挤奶",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "乳房炎 检测 传感器 自动挤奶",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 11,
+   "yeni": 10,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 167,
+ "tekil_aday": 80,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/ani14030427",
+   "doi": "10.3390/ani14030427",
+   "baslik": "The Prediction of Clinical Mastitis in Dairy Cows Based on Milk Yield, Rumination Time, and Milk Electrical Conductivity Using Machine Learning Algorithms.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani14030427",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Moreover, the peak milk yield (PMY) of mastitic cows was significantly higher than that of healthy cows ( p < 0.005), indicating that high-yielding cattle are more prone to mastitis.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani12162131",
+   "doi": "10.3390/ani12162131",
+   "baslik": "Sensitivity and Specificity for the Detection of Clinical Mastitis by Automatic Milking Systems in Bavarian Dairy Herds",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani12162131",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Therefore, the objectives of this cross-sectional study were (1) to determine the sensitivity (SN) and specificity (SP) of CM detection of AMS by the four most common manufacturers in Bavarian dairy farms, and (2) to identify routinely collected cow data (AMS and monthly test day data of the region…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "All AMS manufacturers’ robots showed an association of SP with cow classification based on somatic cell count (SCC) measurement from the last two DHIA test results: cows that were above the threshold of 100,000 cells/mL for subclinical mastitis on both test days had lower chances of being classifie…",
+     "sinif": "bulgu",
+     "birimler": [
+      "100,000 cells/mL"
+     ]
+    },
+    {
+     "cumle": "In automatic milking systems (AMSs), the detection of clinical mastitis (CM) and the subsequent separation of abnormal milk should be reliably performed by commercial AMSs.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1071/an18644",
+   "doi": "10.1071/an18644",
+   "baslik": "The relationships between udder-quarter somatic-cell counts and milk and milking parameters in cows managed with an automatic milking system",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Animal Production Science",
+   "url": "https://doi.org/10.1071/an18644",
+   "acik_erisim": null,
+   "lisans": "https://doi.org/10.1071/journalslicense",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "An additional aim was to analyse milking-parameter levels in milkings with a SCC lower and higher than 400 000 cells/mL.",
+     "sinif": "bulgu",
+     "birimler": [
+      "000 cells/mL"
+     ]
+    },
+    {
+     "cumle": "For primiparous cows, MF increased with time, being the highest at the end of lactation (&amp;gt;200 days in milk).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "200 days"
+     ]
+    },
+    {
+     "cumle": "It was also shown that the mean values obtained for MY, MD and TB were higher for cows with a lower SCC (&amp;lt;400 000).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3920/9789086866632_039",
+   "doi": "10.3920/9789086866632_039",
+   "baslik": "Inline SCC monitoring improves clinical mastitis detection in an automatic milking system",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Precision livestock farming '09",
+   "url": "https://doi.org/10.3920/9789086866632_039",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Combining sensor information to detect CM, by using a fuzzy logic algorithm, produced a two to threefold increase in the Success Rate (range 21.9-32.0%) and a two to threefold decrease in the False Alert Rate (range 1.2-2.1) when compared to both univariate models.",
+     "sinif": "bulgu",
+     "birimler": [
+      "32.0%"
+     ]
+    },
+    {
+     "cumle": "Results suggest that the performance of a CM detection system improved when ISCC information was added to a detection model based on EC sensing.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/9781003758976-11",
+   "doi": "10.1201/9781003758976-11",
+   "baslik": "Developments in sensor-based milk monitoring: assessing mastitis",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Advances in precision dairy and beef farming technologies",
+   "url": "https://doi.org/10.1201/9781003758976-11",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16172671",
+   "doi": "10.3390/ani16172671",
+   "baslik": "Combining Dense Longitudinal Records from Robotic Milking with Dense On-Farm Meteorological Data to Assess Heat Stress Effects in Dairy Cows.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16172671",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For contemporaneous THI, an increase from THI 50 to THI 70 corresponded to model-estimated declines of -0.86 kg in daily milk yield, -0.20% in milk fat content and -0.06% in milk protein content, -0.12 daily AMS visits, and +1.14 °C in milk temperature.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.06%",
+      "0.20%",
+      "0.86 kg",
+      "1.14 °C"
+     ]
+    },
+    {
+     "cumle": "Increasing THI was associated with reduced daily milk yield, altered milk fat and protein percentages, decreased AMS visit frequency, prolonged milking intervals, and increased milk temperature.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5713/ab.250895",
+   "doi": "10.5713/ab.250895",
+   "baslik": "- Invited Review - Application of precision livestock farming: challenges and opportunities.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animal bioscience",
+   "url": "https://doi.org/10.5713/ab.250895",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "10 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-6590196/v1",
+   "doi": "10.21203/rs.3.rs-6590196/v1",
+   "baslik": "Ion-Gated 3D-Printed Sensor for In Situ, Teat-Level Detection of Subclinical Mastitis",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-6590196/v1",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fvets.2025.1726719",
+   "doi": "10.3389/fvets.2025.1726719",
+   "baslik": "Supervised machine learning approaches for early detection of metabolic and udder health disorders in dairy cows using sensor-derived data.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in veterinary science",
+   "url": "https://doi.org/10.3389/fvets.2025.1726719",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In comparison to clinically healthy cows (64.0 × 10 3 cells/mL; 4.63 ± 0.16%), cows with clinical mastitis showed significantly greater SCC (416.8 × 10 3 cells/mL) and lower lactose levels (4.56 ± 0.24%).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.16%",
+      "0.24%",
+      "3  cells/mL",
+      "416.8 × 10",
+      "64.0 × 10"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2020-19097",
+   "doi": "10.3168/jds.2020-19097",
+   "baslik": "Novel ways to use sensor data to improve mastitis management",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2020-19097",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "By combining sensor readings from all cows in the herd, novel herd-level key performance indicators can be developed to monitor udder health status and development over time and raise alerts at significant deviances from predefined thresholds; sensitivity should be reasonably high, >80%, and becaus…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "80%",
+      "99%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "CA",
+     "IL",
+     "IT",
+     "NL",
+     "NO",
+     "SE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.prevetmed.2019.104786",
+   "doi": "10.1016/j.prevetmed.2019.104786",
+   "baslik": "Factors associated with milking-to-milking variability in somatic cell counts from healthy cows in an automatic milking system",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Preventive Veterinary Medicine",
+   "url": "https://doi.org/10.1016/j.prevetmed.2019.104786",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our aim was to increase our knowledge on OCC as an indicator for disturbances in udder health by assessing the variability in OCC in cows free from clinical mastitis.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The second objective was to evaluate the repeatability of the OCC sensor used in our study and the agreement between OCC values and SCC measured in a dairy herd improvement (DHI) laboratory.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2014-8823",
+   "doi": "10.3168/jds.2014-8823",
+   "baslik": "Monitoring individual cow udder health in automated milking systems using online somatic cell counts",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2014-8823",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This was higher for IMI alerts, between 54.6 and 89.0%, and highest when all available measurements were used.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "89.0%"
+     ]
+    },
+    {
+     "cumle": "The results showed that a dynamic sampling scheme with a default value of 24h between measurements gave only a small reduction in proportion of detected mastitis treatments and remained at 88.5%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "24h",
+      "88.5%"
+     ]
+    },
+    {
+     "cumle": "Significantly higher EMR values were detected in treated than in contemporary untreated cows.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13031/2013.29771",
+   "doi": "10.13031/2013.29771",
+   "baslik": "Time Series Analysis of Inline Sensor Milk Data in Mastitis Detection",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "2010 Pittsburgh, Pennsylvania, June 20 - June 23, 2010",
+   "url": "https://doi.org/10.13031/2013.29771",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4025/actascianimsci.v23i0.2668",
+   "doi": "10.4025/actascianimsci.v23i0.2668",
+   "baslik": "Qualidade do leite e detecção de mastite subclínica através da contagem de células somáticas",
+   "yil": 2008,
+   "dil": "pt",
+   "dergi": "Acta Scientiarum. Animal Sciences",
+   "url": "https://doi.org/10.4025/actascianimsci.v23i0.2668",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The high value of SCC suggests that the quality of the milk produced could be affected and that some cows of the herd can be with sub clinical mastitis, and thus, Some tests should be accomplished to confirm the infection: the mastitis tests, Wisconsin Mastitis Test (WMT) or the California Mastitis…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "PT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3920/9789086866632_038",
+   "doi": "10.3920/9789086866632_038",
+   "baslik": "Mastitis detection: visual observation compared to inline, quarter and milking somatic cell count",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Precision livestock farming '09",
+   "url": "https://doi.org/10.3920/9789086866632_038",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Furthermore, some suggestions for improvement and potential ways of cost reduction are given.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Results from this study show that quarter level SCC assessment seems to be superior to cow level assessment with respect to the number of false positive alerts, resulting in a higher success rate when detecting clear cases of clinical mastitis.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani13050780",
+   "doi": "10.3390/ani13050780",
+   "baslik": "Innovations in Cattle Farming: Application of Innovative Technologies and Sensors in the Diagnosis of Diseases.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani13050780",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Farmers can improve productivity, sustainability, and animal care by gaining a deeper understanding of their farm systems as a result of the increased use of data generated by smart farming equipment.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5713/ab.24.0460",
+   "doi": "10.5713/ab.24.0460",
+   "baslik": "Effects of subclinical mastitis on automatic milking system data, hematological and biochemical parameters, and milk composition in Holstein cows",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animal Bioscience",
+   "url": "https://doi.org/10.5713/ab.24.0460",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Milk EC decreased in mNQ although increased in mIQ (p<0.05).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The SCM group had higher globulin levels and lower basophil counts; albumin-to-globulin ratio; and total cholesterol, albumin, and blood urea nitrogen levels than the CON group (p<0.05).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The mIQ group had higher SCC but lower levels of lactose and milk solids-notfat than those in the mCON and mNQ groups (p<0.05).",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32707/ercivet.1809972",
+   "doi": "10.32707/ercivet.1809972",
+   "baslik": "Dijital (Hassas) Teknolojiler ve Süt Sığırcılığında Kullanımı",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Erciyes Üniversitesi Veteriner Fakültesi Dergisi",
+   "url": "https://doi.org/10.32707/ercivet.1809972",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5713/ab.260447",
+   "doi": "10.5713/ab.260447",
+   "baslik": "Development and evaluation of a milk yield-based indexing framework for mastitis monitoring in dairy cows.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animal bioscience",
+   "url": "https://doi.org/10.5713/ab.260447",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The index combined milk yield reduction, a day-specific 90% lower prediction threshold, and consecutive negative deviations.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "90%"
+     ]
+    },
+    {
+     "cumle": "Results In mastitis datasets, mean index scores gradually decreased from the pre-diagnosis to post-diagnosis intervals across all window sizes, with significant differences among all three intervals (p Conclusion Persistent deviations from expected daily milk production patterns can be converted in…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/1413-7054202549010925",
+   "doi": "10.1590/1413-7054202549010925",
+   "baslik": "Molecular detection of bovine mastitis pathogens in refrigerated raw milk samples: Linking pathogen profiles with somatic cell count pattern",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Ciência e Agrotecnologia",
+   "url": "https://doi.org/10.1590/1413-7054202549010925",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Elevated SCC levels were observed in 82.1% of samples, yet only 52.3% showed high-risk pathogen presence-suggesting a partial decoupling between SCC elevation and active infection.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "52.3%",
+      "82.1%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:prevalencia de mastitis subclínica en búfalas y vacas usando prueba de conductividad eléctrica arauca colombia",
+   "doi": null,
+   "baslik": "Prevalencia de mastitis subclínica en búfalas y vacas usando prueba de conductividad eléctrica, Arauca, Colombia",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Repositorio Institucional Universidad Cooperativa de Colombia",
+   "url": "https://hdl.handle.net/20.500.12494/59255",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.33188/vetheder.1225545",
+   "doi": "10.33188/vetheder.1225545",
+   "baslik": "Otomatik/robotik ve geleneksel makineli sağımın somatik hücre ve aerobik kültür sayısı üzerine etkisinin değerlendirilmesi",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Veteriner Hekimler Derneği Dergisi",
+   "url": "https://doi.org/10.33188/vetheder.1225545",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani13243783",
+   "doi": "10.3390/ani13243783",
+   "baslik": "In-Line Detection of Clinical Mastitis by Identifying Clots in Milk Using Images and a Neural Network Approach",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani13243783",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19159/tutad.1339586",
+   "doi": "10.19159/tutad.1339586",
+   "baslik": "Robotik Sağımda Sürü Yönetimi",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+   "url": "https://doi.org/10.19159/tutad.1339586",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2021-20475",
+   "doi": "10.3168/jds.2021-20475",
+   "baslik": "Suitability of milk lactate dehydrogenase and serum albumin for pathogen-specific mastitis detection in automatic milking systems",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2021-20475",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Comparing the areas under the curve (AUC) of the receiver operator characteristic curves, the SCC-LDH versus SCC-SA had lower gram-positive (AUC = 0.984 vs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "BD",
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.34188/bjaerv5n4-014",
+   "doi": "10.34188/bjaerv5n4-014",
+   "baslik": "Desenvolvimento de uma aplicação mobile dedicada ao monitoramento da temperatura dos quartos mamários de vacas leiteiras",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Brazilian Journal of Animal and Environmental Research",
+   "url": "https://doi.org/10.34188/bjaerv5n4-014",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture11010038",
+   "doi": "10.3390/agriculture11010038",
+   "baslik": "Inline Milk Lactose Concentration as Biomarker of the Health Status and Reproductive Success in Dairy Cows",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture11010038",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Cows with an increased lactose concentration (≥4.70%) showed more activity (54.47%) and had less risk of mastitis (determined by lower milk electrical conductivity (EC) and somatic cell counts (SCC)) and metabolic disorders, determined by milk F/P.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "4.70%",
+      "54.47%"
+     ]
+    },
+    {
+     "cumle": "Registered lower levels of milk lactose can be used for early identification of metabolic disorders and mastitis (set at milk SCC ≥ 100 thousand/mL).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "A higher glucose concentration was also apparent in the cows with higher lactose concentration.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT",
+     "LT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7310/arfe.57.115",
+   "doi": "10.7310/arfe.57.115",
+   "baslik": "The Possibility of Dairy Farming Using ICT and Dairy Clusters Overseas",
+   "yil": 2021,
+   "dil": "ja",
+   "dergi": "Journal of Rural Problems",
+   "url": "https://doi.org/10.7310/arfe.57.115",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:siyah alaca sığırlarda mastitis teşhisinde etkili olan faktörlerin lojistik regresyon analizi ile tespiti",
+   "doi": null,
+   "baslik": "Siyah Alaca Sığırlarda Mastitis Teşhisinde Etkili Olan Faktörlerin Lojistik Regresyon Analizi ile Tespiti",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "DergiPark",
+   "url": "https://dergipark.org.tr/tr/pub/bdhad/issue/51995/677939",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/s20041022",
+   "doi": "10.3390/s20041022",
+   "baslik": "Inline Reticulorumen pH as an Indicator of Cows Reproduction and Health Status.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s20041022",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The study findings indicated that pregnant cows have a higher pH during insemination than that of non-pregnant ones.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "It was also noted that, with the increase of reticulorumen pH, there was an increased level of blood potassium, a high hematocrit, and low sodium and carbon dioxide saturation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18677/encibio_2019a104",
+   "doi": "10.18677/encibio_2019a104",
+   "baslik": "PRINCIPAIS MÉTODOS DE DETECÇÃO DE MASTITES CLÍNICAS E SUBCLÍNICAS DE BOVINOS",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Enciclopédia Biosfera",
+   "url": "https://doi.org/10.18677/encibio_2019a104",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2017-14134",
+   "doi": "10.3168/jds.2017-14134",
+   "baslik": "Dynamic forecasting of individual cow milk yield in automatic milking systems",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2017-14134",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17236/sat00054",
+   "doi": "10.17236/sat00054",
+   "baslik": "Effects of milking frequency in automatic milking systems on salivary cortisol, immunoglobulin A, somatic cell count and melatonin",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Schweiz Arch Tierheilkd",
+   "url": "https://doi.org/10.17236/sat00054",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These effects could result in increased stress, suppressed immune response, and poor udder health.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In conclusion, no indication of increased stress or reduced immune defense was found in relation to milking frequency on farms with an AMS.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Milking frequency had no significant relationship with mean cortisol and IgA levels, but a higher milking frequency tended to be associated with lower SCC levels."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1501/vetfak_0000002626",
+   "doi": "10.1501/vetfak_0000002626",
+   "baslik": "Kuru döneme çıkarken enfekte ve sağlıklı meme loblarında California Mastitis Test ve somatik hücre sayısı ile bakteriyolojik muayene sonuçlarının karşılaştırılması",
+   "yil": 2014,
+   "dil": "tr",
+   "dergi": "Ankara Üniversitesi Veteriner Fakültesi Dergisi",
+   "url": "https://doi.org/10.1501/vetfak_0000002626",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "Difference in SCC levels between infected and non-infected groups was not significant statistically (p>0.05)."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2011-4993",
+   "doi": "10.3168/jds.2011-4993",
+   "baslik": "Mastitis alert preferences of farmers milking with automatic milking systems",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2011-4993",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3920/9789086867424_077",
+   "doi": "10.3920/9789086867424_077",
+   "baslik": "The role of sensor measurements in treating mastitis on farms with an automatic milking system",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Udder health and communication",
+   "url": "https://doi.org/10.3920/9789086867424_077",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These values don’t meet the suggested requirements on CM detection performance (sensitivity >70%, specificity >99%).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "70%",
+      "99%"
+     ]
+    },
+    {
+     "cumle": "Recent research was able to improve detection performance by using better detection algorithms, adding non-sensor information, and using new or improved sensors.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL",
+     "NZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2184/lsj.39.250",
+   "doi": "10.2184/lsj.39.250",
+   "baslik": "Near Infrared Spectroscopy for Mastitis Diagnosis",
+   "yil": 2011,
+   "dil": "ja",
+   "dergi": "The Review of Laser Engineering",
+   "url": "https://doi.org/10.2184/lsj.39.250",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.s0022-0302(06)72571-1",
+   "doi": "10.3168/jds.s0022-0302(06)72571-1",
+   "baslik": "A Model for Detection of Individual Cow Mastitis Based on an Indicator Measured in Milk",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.s0022-0302(06)72571-1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3920/9789086865505_093",
+   "doi": "10.3920/9789086865505_093",
+   "baslik": "Monitoring daily measurements of somatic cell count: Automatic and on-line detection of mastitis",
+   "yil": 2005,
+   "dil": "en",
+   "dergi": "Mastitis in dairy production",
+   "url": "https://doi.org/10.3920/9789086865505_093",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4190/jjvc2001.28.14",
+   "doi": "10.4190/jjvc2001.28.14",
+   "baslik": "Outbreak of Infective Mastitis in a Farm Using an Automatic Milking System",
+   "yil": 2005,
+   "dil": "ja",
+   "dergi": "Japanese Journal of Veterinary Clinics",
+   "url": "https://doi.org/10.4190/jjvc2001.28.14",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12935/jvma1951.58.101",
+   "doi": "10.12935/jvma1951.58.101",
+   "baslik": "Panarteritis in Cows with Klebsiella Mastitis",
+   "yil": 2005,
+   "dil": "ja",
+   "dergi": "Journal of the Japan Veterinary Medical Association",
+   "url": "https://doi.org/10.12935/jvma1951.58.101",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25110/arqvet.v17i3.2014.4945",
+   "doi": "10.25110/arqvet.v17i3.2014.4945",
+   "baslik": "MÉTODOS AUTOMATIZADOS DE DIAGNÓSTICO DE MASTITE EM VACAS LEITEIRAS: UMA REVISÃO",
+   "yil": 2015,
+   "dil": "pt",
+   "dergi": "Arquivos de Ciências Veterinárias e Zoologia da UNIPAR",
+   "url": "https://doi.org/10.25110/arqvet.v17i3.2014.4945",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5753/bresci.2021.15800",
+   "doi": "10.5753/bresci.2021.15800",
+   "baslik": "MastitAlert: em direção à detecção da mastite durante o ato da ordenha",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Anais do XV Brazilian e-Science Workshop (BRESCI 2021)",
+   "url": "https://doi.org/10.5753/bresci.2021.15800",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2018-15752",
+   "doi": "10.3168/jds.2018-15752",
+   "baslik": "Suitability of somatic cell count, electrical conductivity, and lactate dehydrogenase activity in foremilk before versus after alveolar milk ejection for mastitis detection",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2018-15752",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "BD",
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2017-14310",
+   "doi": "10.3168/jds.2017-14310",
+   "baslik": "Development of a new clinical mastitis detection method for automatic milking systems",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2017-14310",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "BD"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24355/dbbs.084-201210110913-6",
+   "doi": "10.24355/dbbs.084-201210110913-6",
+   "baslik": "Technik in der Rinderhaltung",
+   "yil": 2012,
+   "dil": "de",
+   "dergi": "Digitale Bibliothek Braunschweig (Verbundzentrale Göttingen (VZG))",
+   "url": "https://doi.org/10.24355/dbbs.084-201210110913-6",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2011-4244",
+   "doi": "10.3168/jds.2011-4244",
+   "baslik": "The relationship between milking interval and somatic cell count in automatic milking systems",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2011-4244",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ID",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2010-3228",
+   "doi": "10.3168/jds.2010-3228",
+   "baslik": "Detection of clinical mastitis with sensor data from automatic milking systems is improved by using decision-tree induction",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2010-3228",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2008-1160",
+   "doi": "10.3168/jds.2008-1160",
+   "baslik": "Automatic Detection of Clinical Mastitis Is Improved by In-Line Monitoring of Somatic Cell Count",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2008-1160",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL",
+     "NZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 31,
+  "ornek": [
+   {
+    "baslik": "Milk Yield and Milk Composition Changes Associated with Subclinical Mastitis and Somatic Cell Count in Dairy Cows: Cohort Study",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sütte Somatik Hücre Sayısının Değerlendirilmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Farklı Irk Keçilerden Laktasyonun Farklı Dönemlerinde Alınan Sütlerin Bazı Biyokimyasal Parametreler ve Somatik Hücre Sayısı Bakımından Kar…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Pour une géographie laitière de l’amont",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Pour une géographie laitière de l’amont : une contribution par la traite robotisée",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Siyah Alaca İneklerde Süt Elektriksel İletkenlik ile Süt Verimi, Sağım ve Meme Özellikleri Arasındaki İlişkiler",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Animal Wellness: The Power of Multiomics and Integrative Strategies: Multiomics in Improving Animal Health.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A termografia de infravermelho como ferramenta de diagnóstico de mastite em cabras leiteiras",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Çukurova Bölgesi Entansif Süt Sığırı İşletmelerindeki İlkine Doğuran Siyah Alacalarda Somatik Hücre Sayısına Etki Eden Bazı Tip, Sağım ve A…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "KANATLILARDA GEN KAYNAKLARI VE KORUMA",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Abstracts from the 2023 Annual Meeting of the Society of General Internal Medicine",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Investigation of the relationship between bacterial groups isolated from buffalo milk with subclinical mastitis and somatic cell counts",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/ani14030427",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC10854744",
+   "durum": "okundu",
+   "sozcuk": 5495,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Moreover, the peak milk yield (PMY) of mastitic cows was significantly higher than that of healthy cows (p < 0.005), indicating that high-yielding cattle are more prone to mastitis.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The values of each variable in the interval (QL − 1.5 IQR, QU + 1.5 IQR) were used to conduct statistical analyses and to establish prediction models or were otherwise removed, where QL was represented as the lower quartile of each variable, QU was represented as the upper quartile, and IQR was rep…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "From d-3 to d-0, milk production was reduced in cows with mastitis, which is evident from the observed decreasing trend in the four stages (Figure 3A).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "For mastitic cows in the 0–28 DIM group, average daily milk showed higher variation (decreased from 38.82 ± 11.87 to 22.91 ± 12.32 kg/day) than in the other three stages.",
+     "sinif": "bulgu",
+     "birimler": [
+      "12.32 kg/da"
+     ]
+    },
+    {
+     "cumle": "Differences in rumination time every 2 h in mastitic cows in subgroups 0–28 and 201–305 DIM increased significantly from d-3 to d-0, whereas on d-2, cows in the subgroups 29–100 and 101–200 DIM showed a small decline (Figure 3C).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2 h"
+     ]
+    },
+    {
+     "cumle": "A noticeable increasing trend was observed in the absolute value of weighted rumination variation per 2 h from d-3 to d-0 (Figure 3D), with the largest variation on d-0, as expected.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2 h",
+      "3D"
+     ]
+    },
+    {
+     "cumle": "The values on d-3 were significantly lower than that on d-0 (p = 0.021), d-2 (p = 0.014), and d-1 (p = 0.047).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The PMY for all 447 mastitic cows was 5.60 ± 11.10 kg/day higher than that of the 2146 healthy cows (p < 0.005).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "11.10 kg/da"
+     ]
+    },
+    {
+     "cumle": "The PMYs of mastitic cows in the 0–28 and 29–100 DIM subgroups were 9.06 ± 7.11 and 6.62 ± 10.44 kg/day higher than those of healthy cows (p < 0.005), while the difference in DIM of PMY between mastitic cows and healthy cows was not statistically significant.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "10.44 kg/da"
+     ]
+    },
+    {
+     "cumle": "The sensitivity of the XGboost algorithm increased from 1.52 to 13.26% when compared to that of non-standardized data.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "13.26%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "They analyzed both non-transformed and Z-standardized datasets and found no significant differences between the two datasets."
+   ],
+   "orneklem": [
+    "1000 cows",
+    "117 cows",
+    "1200 cows",
+    "128 cows",
+    "1700 cows",
+    "2, cows",
+    "242 cows",
+    "25 cows"
+   ]
+  },
+  {
+   "doi": "10.3390/ani12162131",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2076-2615/12/16/2131/pdf?version=1661159435",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/ani16172671",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13564302",
+   "durum": "okundu",
+   "sozcuk": 6425,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "The strongest differentiation in DMY was observed across the THI levels of the contemporaneous and short-term lagged THI windows (THI0, THI1–3, and THI1–7), which showed pronounced declines in milk yield with increasing THI.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "For the prompt THI time window (THI0), F% increased from approximately 3.7–3.9% at low THI to maximum levels of 4.2% at intermediate THI ranges around 50–55, followed by a decline towards higher THI.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3.9%",
+      "4.2%"
+     ]
+    },
+    {
+     "cumle": "In contrast, the THI15–21 modelling approach implied a flatter response pattern characterized by a more gradual F% increase across the THI range, and a less pronounced F% decline at higher THI.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "For the prompt THI window (THI0), P% initially increased slightly from approximately 3.29% at lower THI to maximum levels around 3.37% at intermediate THI ranges between 50 and 55.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3.29%",
+      "3.37%"
+     ]
+    },
+    {
+     "cumle": "The decline was more pronounced for the lagged THI windows THI1–3 and THI1–7, where P% decreased markedly at a THI above 55 and reached minimum values at a THI exceeding 70.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The strongest P% decline was observed for THI8–14, where LSMeans for P% decreased to approximately 3.25% at the highest THI.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3.25%"
+     ]
+    },
+    {
+     "cumle": "In contrast, the THI15–21 modelling approach implied a comparatively flat curve pattern with a less pronounced reduction across the THI range.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The modelling approach for prompt THI effects (THI0) and the short-term lagged time windows (THI1–3 and THI1–7) generally indicated higher SCS values at elevated THI levels, suggesting a tendency towards impaired udder health under increasing heat load.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "With regard to the lower THI range from THI 40 to THI 50, LSMeans for MINT increased markedly from around 7.0 h to values exceeding 8.0 h.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "7.0 h",
+      "8.0 h"
+     ]
+    },
+    {
+     "cumle": "At high THI >65, LSMeans for MINT tended to decrease slightly again, particularly for the prompt and short-term lagged THI windows THI0, THI1–3 and THI1–7.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Analyses of variance indicated mostly non-significant effects (p > 0.05) for the time-lagged period THI22–28 on all AMS response traits."
+   ],
+   "orneklem": [
+    "40 cows",
+    "50, cows",
+    "55 cows",
+    "790 cows"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Lithuanian University of Health Sciences",
+    "sayi": 19
+   },
+   {
+    "ad": "University of Veterinary Medicine Vienna",
+    "sayi": 11
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 7
+   },
+   {
+    "ad": "Aarhus University",
+    "sayi": 6
+   },
+   {
+    "ad": "Swedish University of Agricultural Sciences",
+    "sayi": 4
+   },
+   {
+    "ad": "Ghent University",
+    "sayi": 4
+   },
+   {
+    "ad": "DeLaval (Sweden)",
+    "sayi": 4
+   },
+   {
+    "ad": "University of Guelph",
+    "sayi": 4
+   },
+   {
+    "ad": "University of Bern",
+    "sayi": 3
+   },
+   {
+    "ad": "The University of Sydney",
+    "sayi": 3
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 3
+   },
+   {
+    "ad": "National Dairy Research Institute",
+    "sayi": 3
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "Lithuania",
+    "sayi": 19
+   },
+   {
+    "ad": "United States",
+    "sayi": 13
+   },
+   {
+    "ad": "Austria",
+    "sayi": 11
+   },
+   {
+    "ad": "Germany",
+    "sayi": 9
+   },
+   {
+    "ad": "Italy",
+    "sayi": 9
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 9
+   },
+   {
+    "ad": "Belgium",
+    "sayi": 8
+   },
+   {
+    "ad": "Denmark",
+    "sayi": 8
+   },
+   {
+    "ad": "Canada",
+    "sayi": 7
+   },
+   {
+    "ad": "India",
+    "sayi": 7
+   },
+   {
+    "ad": "Australia",
+    "sayi": 6
+   },
+   {
+    "ad": "Switzerland",
+    "sayi": 6
+   }
+  ],
+  "turkiye": 2
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 101.1,
+ "ram_mb_tepe": 223.8,
+ "ts": "2026-12-13T21:15:03Z",
+ "publish_enabled": false
+}

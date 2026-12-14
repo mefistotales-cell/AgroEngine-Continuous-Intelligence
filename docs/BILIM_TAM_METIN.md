@@ -12,7 +12,7 @@ Modül: `app/comparison/science_fulltext.py` · Yapılandırma: `config/bilim_ta
 | Adım | Ne yapılır | Nerede |
 |---|---|---|
 | 1. OpenAlex ve Crossref | DOI, yazar, geri çekme ve lisans doğrulaması | `science.py` (`complete_citations`, `fulltext_access`) |
-| 2. Tam metin erişimi | Yalnız CC lisanslı (`fulltext.processable`) ve geri çekilmemiş yayın. **Önce resmî kanal:** Europe PMC açık erişim alt kümesi, JATS XML (REST API; robots.txt ve 10 sn Crawl-Delay). **Yedek:** izinli alan adındaki yayıncı PDF'i (HTTPS, robots.txt, boyut, `%PDF`, SHA-256) | `epmc_lookup`, `jats_fetch`, `Polite`; `download` (`robots_gate`, `source_files.fetch`) |
+| 2. Tam metin erişimi | İşlenebilir (`fulltext.processable`) ve geri çekilmemiş yayın: önce CC lisanslı, sonra lisansı belirtilmemiş ya da CC dışı açık erişim (yalnız bilgi; `lisans_kurali`). **Önce resmî kanal:** Europe PMC açık erişim alt kümesi, JATS XML (REST API; robots.txt ve 10 sn Crawl-Delay). **Yedek:** izinli alan adındaki yayıncı PDF'i (HTTPS, robots.txt, boyut, `%PDF`, SHA-256) | `epmc_lookup`, `jats_fetch`, `Polite`; `download` (`robots_gate`, `source_files.fetch`) |
 | 3. Yapı | JATS: `sec`/`sec-type`, `abstract`, `table-wrap` etiketleri (defusedxml); konum bölüm/tablo kimliği. PDF: Docling ile metin, başlık, tablo, sayfa (OCR kapalı) | `blocks_from_jats`; `convert`, `blocks_from_docling` |
 | 4. Bilimsel ayrıştırma | Bölümler; tasarım, örneklem, kontrol grubu, deney koşulları, istatistik yöntemi; sayısal sonuç cümleleri; sınırlılıklar | `analyse` (kural tabanlı) |
 | 5. Kanıt doğrulama | Sonuç cümlesindeki sayılar belgenin tablolarında aranır: tablo, sayfa, satır, sütun | `table_matches` |
@@ -44,6 +44,7 @@ yalnız eşleşen değerin tablo, sayfa, satır ve sütun yeri yazılır.
 
 ## Lisans, erişim ve depolama
 
+- **Lisans kuralı, editör kararı (13 Aralık 2026; `config/bilim_tam_metin.json` → `lisans_kurali`):** açık erişimli ve robots.txt'nin izin verdiği yayınlar işlenir, CC lisanslılar önce. Lisansı belirtilmemiş ya da CC dışı lisanslı açık erişim yalnız bilgi çıkarımı için işlenir; kayıtta `usage: yalniz_bilgi` ve "lisans: belirtilmemiş; kullanım: yalnız bilgi" yazar. Kapalı erişim, robots yasağı ve PDF yerine giriş sayfası işlenmez. Kullanım yalnız bilgidir (bulgu, sayı, yöntem, künye): yayın, yeniden dağıtım ve ticari kullanım yok; siteye giden taslakta yalnız bulgu, sayı ve kaynak bağlantısı, editör onayıyla. Aşağıdaki "yalnız CC" maddesi bu karardan önceki kuraldır.
 - Yalnız OpenAlex'in CC lisansı bildirdiği açık erişimli yayınlar işlenir. ND lisanslılar analiz edilir; kısa alıntı özgün
   hâliyle kalır, çeviri ve türev yayımlanmaz. Lisanssız ya da yayıncıya özgü açık metinler işlenmez.
 - Europe PMC, açık erişim tam metinlerin metin madenciliği için sunulduğu resmî kanaldır; JATS XML'de bölümler, özet ve

@@ -1,0 +1,2972 @@
+{
+ "no": 7,
+ "ad": "sut-sigiri-sicak-stres",
+ "baslik": "Süt sığırlarında sıcaklık stresinin azaltılması",
+ "soru": "Serinletme, otomatik iklim kontrolü ve fizyolojik/davranışsal izleme süt sığırında sıcak stresini ne ölçüde azaltıyor?",
+ "sorgular": [
+  [
+   "en",
+   "dairy cows heat stress cooling sprinkler fan milk yield"
+  ],
+  [
+   "tr",
+   "süt sığırı sıcaklık stresi serinletme"
+  ],
+  [
+   "de",
+   "Milchkühe Hitzestress Kühlung"
+  ],
+  [
+   "fr",
+   "vaches laitières stress thermique refroidissement"
+  ],
+  [
+   "es",
+   "vacas lecheras estrés calórico enfriamiento"
+  ],
+  [
+   "pt",
+   "vacas leiteiras estresse térmico resfriamento"
+  ],
+  [
+   "ja",
+   "乳牛 暑熱ストレス 送風 散水"
+  ],
+  [
+   "zh",
+   "奶牛 热应激 降温"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "dairy cows heat stress cooling sprinkler fan milk yield",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "dairy cows heat stress cooling sprinkler fan milk yield",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "dairy cows heat stress cooling sprinkler fan milk yield",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "dairy cows heat stress cooling sprinkler fan milk yield",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "süt sığırı sıcaklık stresi serinletme",
+   "durum": "sonuc_var",
+   "sayi": 6,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "süt sığırı sıcaklık stresi serinletme",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "süt sığırı sıcaklık stresi serinletme",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Milchkühe Hitzestress Kühlung",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Milchkühe Hitzestress Kühlung",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Milchkühe Hitzestress Kühlung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "vaches laitières stress thermique refroidissement",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "vaches laitières stress thermique refroidissement",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "vaches laitières stress thermique refroidissement",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "vacas lecheras estrés calórico enfriamiento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "vacas lecheras estrés calórico enfriamiento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "vacas lecheras estrés calórico enfriamiento",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "vacas leiteiras estresse térmico resfriamento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "vacas leiteiras estresse térmico resfriamento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "vacas leiteiras estresse térmico resfriamento",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "乳牛 暑熱ストレス 送風 散水",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "乳牛 暑熱ストレス 送風 散水",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "乳牛 暑熱ストレス 送風 散水",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "奶牛 热应激 降温",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "奶牛 热应激 降温",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "奶牛 热应激 降温",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 198,
+ "tekil_aday": 110,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3168/jds.2023-24059",
+   "doi": "10.3168/jds.2023-24059",
+   "baslik": "Effects of heat stress on feed intake, milk yield, milk composition, and feed efficiency in dairy cows: A meta-analysis",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2023-24059",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Over the period of heat stress, for each unit increase in THI, DMI and ECM decreased by 4.13% and 3.25%, respectively, in mid-lactation cows.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "3.25%",
+      "4.13%"
+     ]
+    },
+    {
+     "cumle": "Results showed that heat stress decreased DMI, ECM, and milk protein concentration, but did not alter milk fat concentration or feed efficiency.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Meta-regression confirmed that such reductions in DMI and ECM were significantly associated with increasing temperature-humidity index (THI).",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2024-107-12-11803",
+   "doi": "10.3168/jds.2024-107-12-11803",
+   "baslik": "Corrigendum to “Effects of heat stress on feed intake, milk yield, milk composition, and feed efficiency in dairy cows: A meta-analysis” (J. Dairy Sci. 107:3207–3218)",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2024-107-12-11803",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16193106",
+   "doi": "10.3390/ani16193106",
+   "baslik": "Impacts of Climatic Factors on Milking Frequency and Milk Yield in Automatic Milking Systems Under Hot-Humid Conditions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16193106",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Beyond these thresholds, each unit increase in the THI resulted in reductions of 0.522 kg/day in MY and 0.035 times/day in MF.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.522 kg/da"
+     ]
+    },
+    {
+     "cumle": "A management-driven change in supplementary feed from soybean hulls to concentrate feed was associated with higher adjusted MF and MY.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The CF period also showed higher observed THI thresholds for MF and MY than the SH period.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "2-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani14213071",
+   "doi": "10.3390/ani14213071",
+   "baslik": "Internet of Things (IoT): Sensors Application in Dairy Cattle Farming.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani14213071",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani11051305",
+   "doi": "10.3390/ani11051305",
+   "baslik": "Random Forest Modelling of Milk Yield of Dairy Cows under Heat Stress Conditions",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani11051305",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:heat stress in dairy cows a review",
+   "doi": null,
+   "baslik": "Heat stress in dairy cows (a review).",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Research in Zoology",
+   "url": "http://article.sapub.org/pdf/10.5923.j.zoology.20120204.03.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.24514/00001336",
+   "doi": "10.24514/00001336",
+   "baslik": "育成牛のためのチモシー草地における集約放牧技術の開発に関する研究",
+   "yil": 2006,
+   "dil": "ja",
+   "dergi": "北海道農業研究センター研究報告",
+   "url": "https://repository.naro.go.jp/?action=repository_action_common_download&item_id=1371&item_no=1&attribute_id=22&file_no=1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The total yield in the intensive grazing system was higher than that by cutting meadow management, which was 7,370kg/ha.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "7,370kg/ha"
+     ]
+    },
+    {
+     "cumle": "The average daily gains of steers (0.78kg/day) and cumulative body weight gains per unit land area over grazing season (668kg/ha) were higher than those of previous reports.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.78kg/da",
+      "668kg/ha"
+     ]
+    },
+    {
+     "cumle": "3) Silage processed with forage harvested from the sward at early June was supplied to grazing animals to improve animal performance at summer in this intensive grazing system.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "3 years",
+     "four years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51189/coninters2024/39436",
+   "doi": "10.51189/coninters2024/39436",
+   "baslik": "EFICIÊNCIA DO RESFRIAMENTO ADIABÁTICO COM BIOGÁS NA REDUÇÃO DO ESTRESSE TÉRMICO E PROMOÇÃO DA SUSTENTABILIDADE EM BOVINOS LEITEIROS",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Anais do V Congresso Internacional de Sustentabilidade",
+   "url": "https://doi.org/10.51189/coninters2024/39436",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Nessas áreas, o estresse térmico resulta de fatores combinados, como alta temperatura, radiação solar intensa, alta umidade relativa e baixa velocidade do vento, que reduzem a eficiência na dissipação de calor.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0350503",
+   "doi": "10.1371/journal.pone.0350503",
+   "baslik": "Estimating the economic impact of cooling systems on milk yield via bayesian hierarchical modeling of observational farm data.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0350503",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We find a marked reduction in heat stress effects following the intervention, with averted milk yield losses equivalent to approximately 0.31 (95% CI: 0.15-0.48) tonnes per lactation cycle, corresponding to a positive return on investment with greater than 97.5% posterior probability.",
+     "sinif": "bulgu",
+     "birimler": [
+      "95%",
+      "97.5%"
+     ]
+    },
+    {
+     "cumle": "These results are conditional on the specific climatic and management conditions of the observations but they demonstrate that Bayesian hierarchical models can recover meaningful intervention effects from real-world observational data, offering a coherent and reproducible framework for economic eva…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22533/at.ed.926122624091",
+   "doi": "10.22533/at.ed.926122624091",
+   "baslik": "Efeito do Estresse Térmico sobre a Composição e a Qualidade do Leite em Vacas Leiteiras, baseado no Índice de Temperatura e Umidade (THI)",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Zootecnia, produção animal e sustentabilidade nos sistemas agropecuários 2",
+   "url": "https://doi.org/10.22533/at.ed.926122624091",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt",
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Overall, the reviewed works indicate that higher THI correlates with reduced dry matter intake, physiological and metabolic disturbances, and consequently diminished milk yield.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Alterations in milk constituents were also reported, including declines in fat, protein, and lactose concentrations, as well as deterioration in microbiological quality, evidenced by increased somatic cell counts.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s44338-026-00265-0",
+   "doi": "10.1007/s44338-026-00265-0",
+   "baslik": "Effect of heat stress on milk yield and somatic cell counts in dairy cows",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Discover Animals",
+   "url": "https://doi.org/10.1007/s44338-026-00265-0",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The narrative review indicates that HS reduce DMI and milk yield, milk composition, while SCC may increase under HS depending on breed, climate, and management.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "BD",
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.59370/revet.v11i1.424",
+   "doi": "10.59370/revet.v11i1.424",
+   "baslik": "A influência do estresse térmico na reprodução de vacas holandesas no Brasil: revisão de literatura",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Revista Científica do Curso de Medicina Veterinária - Faciplac",
+   "url": "https://doi.org/10.59370/revet.v11i1.424",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Dessa forma, podem culminar em alterações fisiológicas, endócrinas e comportamentais na tentativa de manter o equilíbrio homeostático do organismo animal, muitas das vezes resultando no decréscimo na produção e na função reprodutiva, especialmente pelo aumento da atividade do eixo hipotálamo-hipófi…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16162516",
+   "doi": "10.3390/ani16162516",
+   "baslik": "Heat Stress Detection in Dairy Cattle Using Intraruminal Bolus Sensors.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16162516",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/vetsci13070623",
+   "doi": "10.3390/vetsci13070623",
+   "baslik": "The Impact of Climate-Driven Heat Stress on Bovine Mastitis: A Review of the Po Valley Dairy System.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Veterinary sciences",
+   "url": "https://doi.org/10.3390/vetsci13070623",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Evidence indicates that prolonged exposure to elevated THI impairs thermoregulation, disrupts endocrine and metabolic balance, and weakens immune function, thereby increasing susceptibility to intramammary infections.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fvets.2025.1686241",
+   "doi": "10.3389/fvets.2025.1686241",
+   "baslik": "Heat stress affects dairy cow performance via oxidative stress, hypothalamic-pituitary-adrenal axis, gut microbiota, and multi-dimensional mitigation.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in veterinary science",
+   "url": "https://doi.org/10.3389/fvets.2025.1686241",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v12i7.1120-1128.6398",
+   "doi": "10.24925/turjaf.v12i7.1120-1128.6398",
+   "baslik": "Doğu Anadolu Bölgesindeki Sığırcılık İşletmelerinde Hayvan Sağlığı ve Refahı Uygulamaları: Erzurum İli Aşkale İlçesi Örneği",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "http://dx.doi.org/10.24925/turjaf.v12i7.1120-1128.6398",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bunun yanı sıra, hayvanlar üzerindeki sıcak ve soğuk stresi gidermek amacıyla genellikle sıcak havalarda su ile serinletme (%92,2) yapıldığı, soğuk havalardan korunmak için ise ahır izolasyonuna (%84,2) önem verdikleri saptanmıştır.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31533/pubvet.v16n03a1065.1-4",
+   "doi": "10.31533/pubvet.v16n03a1065.1-4",
+   "baslik": "Estresse térmico em vacas leiteiras: Revisão",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Pubvet",
+   "url": "https://doi.org/10.31533/pubvet.v16n03a1065.1-4",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2020-18183",
+   "doi": "10.3168/jds.2020-18183",
+   "baslik": "Short communication: The lag response of daily milk yield to heat stress in dairy cows",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2020-18183",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In addition, the strength of cross correlations between MY and TA_max decreased from 1 to 3 d in sequence, implying a declining lag response of MY that would last for 3 d.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3 d"
+     ]
+    },
+    {
+     "cumle": "Previous studies suggest that there exists a lag relationship between daily milk yield and heat stress.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This result suggested that MY would respond to TA_max 1 d after the test day.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1 d"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36812/pag.2020261288-311",
+   "doi": "10.36812/pag.2020261288-311",
+   "baslik": "Efeito do estresse térmico por calor na produção de vacas leiteiras",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "Pesquisa Agropecuária Gaúcha",
+   "url": "https://doi.org/10.36812/pag.2020261288-311",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "crossref:pt",
+    "doaj:pt",
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O uso de alguns métodos como o sombreamento natural e artificial, dieta com menor incremento calórico, e uso de sistemas como ventilador, aspersor e painel evaporativo podem se mostrar eficientes para animais que estão submetidos ao calor.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:efeito do estresse térmico na produção de vacas leiteiras",
+   "doi": null,
+   "baslik": "Efeito do estresse térmico na produção de vacas leiteiras",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": null,
+   "url": "https://repositorio.unipampa.edu.br/jspui/bitstream/riu/4297/1/ANDRESSA%20MACHADO%20DALTRO.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O uso de alguns métodos como o sombreamento natural e artificial, dieta com menor incremento calórico, e uso de sistemas como ventilador, aspersor e painel evaporativo podem se mostrar eficientes para animais que estão submetidos ao calor.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3923/ijds.2017.1.11",
+   "doi": "10.3923/ijds.2017.1.11",
+   "baslik": "Heat Stress and Dairy Cow: Impact on Both Milk Yield and Composition",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "International Journal of Dairy Science",
+   "url": "https://doi.org/10.3923/ijds.2017.1.11",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Internal metabolic heat production during lactation can further reduce the resistance of cattle to high ambient temperature, resulting in altered milk composition and reduction in milk yield.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Heat stress can increase the somatic cell count indicating the reduction in quality of milk produced.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22256/pubvet.v10n10.721-730",
+   "doi": "10.22256/pubvet.v10n10.721-730",
+   "baslik": "Efeitos do estresse térmico na produção de vacas leiteiras: Revisão",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Pubvet",
+   "url": "https://doi.org/10.22256/pubvet.v10n10.721-730",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Seasonal variations influence the quality and quantity of milk produced, and animals of Indian origin (Bos indicus) are more tolerant to the tropical climate, when compared with European origin of animals (Bos Taurus), because of their greater ability to sweat and lower metabolic rate.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4081/ijas.2005.3s.132",
+   "doi": "10.4081/ijas.2005.3s.132",
+   "baslik": "Effectiveness of different strategies to prevent from heat stress in a group of dairy farms located in the Province of Padova",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Italian Journal of Animal Science",
+   "url": "http://www.aspajournal.it/index.php/ijas/article/view/936",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "All farms used a fan cooling system but in those were a sprinkler device was also operating an increased milk yield was observed (+5.0%).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "5.0%"
+     ]
+    },
+    {
+     "cumle": "Cows receiving the diet in two daily distributions (morning and evening) increased DM intake (+9.0%) and milk yield (+15.0%) in comparison to animals fed once a day.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "15.0%",
+      "9.0%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "No difference, instead, were observed in farms where cows were fed once a day in the morning or in the evening."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani14172586",
+   "doi": "10.3390/ani14172586",
+   "baslik": "An Automated Sprinkler Cooling System Effectively Alleviates Heat Stress in Dairy Cows",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani14172586",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "(1) Background: Heat stress detrimentally restricted economic growth in dairy production.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "This study was designed to investigate the underlying modulatory mechanism of an automatic cooling system in alleviating heat-stressed dairy cows. (2) Methods: A total of 1208 multiparous dairy cows was randomly allocated into six barns, three of which were equipped with automatic sprinklers (SPs),…",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Each barn was considered a replicate. (3) Results: Body temperatures and milk somatic cell counts significantly decreased, while DMI, milk yield, and milk fat content significantly increased under SP treatment.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su151511665",
+   "doi": "10.3390/su151511665",
+   "baslik": "Sustainable Management of Dairy Cows in Semi-Arid Summers: Additional Early Nighttime Sprinkler Cooling for Heat Stress Mitigation",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su151511665",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Additionally, the respiration rate and total feeding time of cows in the 8CS group was significantly lower than that of the 5CS group.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In conclusion, the results suggest that the addition of cooling sessions in the early nighttime had a positive effect on milk yield and welfare in Holstein cows during the semi-arid summer season.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Moreover, the core body temperature of cows was not significantly influenced by addition of extra cooling sessions."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2009-2343",
+   "doi": "10.3168/jds.2009-2343",
+   "baslik": "Heat-stress abatement during the dry period: Does cooling improve transition into lactation?",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2009-2343",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Heat stress increased rectal temperatures (39.2 vs.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "115 ng/mL) relative to calving, and decreased dry matter intake at 0 and +14 d relative to calving and 3.5% fat-corrected milk postpartum (26.1 vs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "14 d",
+      "3.5%"
+     ]
+    },
+    {
+     "cumle": "These results suggest that heat-stress abatement in the dry period improves subsequent lactation, possibly via suppression of plasma prolactin surge around calving, SOCS-2 expression, and regulation of hepatic lipid metabolism.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16071111",
+   "doi": "10.3390/ani16071111",
+   "baslik": "Perturbations in Dairy Cows: Impact of Heat Stress, Lameness, and Mastitis on Milk Yield and Feeding Behavior",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani16071111",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16121758",
+   "doi": "10.3390/ani16121758",
+   "baslik": "Systemic Oxidative and Inflammatory Responses to Seasonal Heat Stress in Dairy Cattle: Comparison of Serum and Saliva Biomarkers.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16121758",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In saliva, TOS, TAC and ADA were significantly lower in summer than in autumn and winter, while salivary OSI remained stable across seasons.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In serum, summer was characterized by increased TOS and OSI together with reduced ADA activity, indicating systemic oxidative stress accompanied by diminished ADA-linked immune activation under heat stress.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s42523-026-00570-9",
+   "doi": "10.1186/s42523-026-00570-9",
+   "baslik": "Temporal dynamics shifts in multi-kingdom rumen microbiota and fermentation profiles of water buffalo under heat stress.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animal microbiome",
+   "url": "https://doi.org/10.1186/s42523-026-00570-9",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "RESULTS: Heat stress significantly reduced the concentrations of propionate, butyrate, and ammonia nitrogen (NH3-N), and altered the profile of volatile fatty acids.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.14409/favet.2025.1.e0054",
+   "doi": "10.14409/favet.2025.1.e0054",
+   "baslik": "Olas de calor: respuestas comportamentales y fisiológicas en vacas lecheras con provisión de sombras y refrescado",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Wageningen University & Research Publications",
+   "url": "https://research.wur.nl/en/publications/olas-de-calor-respuestas-comportamentales-y-fisiológicas-en-vacas",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "During the first heat wave, feeding time decreased by 36,6 min/day (p< 0,001), rumination time by 16 min/day (p= 0,187), and respiratory rate increased by 81,9 min/day (p< 0,001).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In the second event, feeding time decreased by 41,3 min/day (p< 0,001), with increases in rumination (11,6 min/day; p= 0,083) and respiratory rate (55,1 min/day; p< 0,001).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "These findings demonstrate that, even with mitigation strategies in place, heat waves significantly affected cow behavior and physiology, highlighting the need to reassess thermal stress management thresholds.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2024-25498",
+   "doi": "10.3168/jds.2024-25498",
+   "baslik": "Heat stress affects milk yield, milk quality, and gene expression profiles in mammary cells of Girolando cows",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2024-25498",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Although, HS cows showed higher percentage of lymphocytes in milk when compared with that from CT cows.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Finally, this study demonstrated that Girolando cows are susceptible to heat stress, which decreases milk yield and affects the expression of genes linked to milk synthesis in the mammary cells.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "We found no effect of heat stress on other leukocyte counts, somatic cell counts, bacterial counts in milk, or milk composition."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "pmid:PMC12496739",
+   "doi": null,
+   "baslik": "PSVI-5 Efficacy of fan and sprinkler cooling strategies in alleviating heat stress in lactating dairy cattle.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of animal science",
+   "url": null,
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/ani15111673",
+   "doi": "10.3390/ani15111673",
+   "baslik": "Tree Shade Improves Milking Performance, Apparent Digestibility, Antioxidant Capacity, and Immunity of Dairy Cows in Open Sheds.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani15111673",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed the following: (1) During the hot season, shaded cows exhibited lower respiration rate ( p p p p p p p < 0.05) during the hot season.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The objective of this study was to investigate the effects of the shade of poplar trees on alleviating HS via measuring milk production, nutrient digestibility, immunity, and antioxidant capability in the serum of dairy cows in open cowsheds.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In conclusion, shade from poplar trees can mitigate the adverse impact of high-temperature environments on cows in open cowsheds.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani15101475",
+   "doi": "10.3390/ani15101475",
+   "baslik": "Statistical Optimization and Analysis of Factors Maximizing Milk Productivity.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani15101475",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "As a result of regression analyses, it was determined that each 1% increase in the TMR dry matter ratio decreased the milk yield by 0.9148 L, and each increase in the number of lactations increased the daily milk yield by 3.753 L.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.9148 L",
+      "1%",
+      "3.753 L"
+     ]
+    },
+    {
+     "cumle": "However, it was observed that the increase in the number of lactation days caused a decrease in milk production, and milk yield decreased as the gestation period extended.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21929/abavet2024.14",
+   "doi": "10.21929/abavet2024.14",
+   "baslik": "Bentonita en vacas lecheras de sistemas semiintensivos en zona de montaña",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Abanico Veterinario",
+   "url": "https://doi.org/10.21929/abavet2024.14",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Milk production showed (p≤0.05) where T2 exhibited an increase of 36.87 % compared to T1.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "36.87 %"
+     ]
+    },
+    {
+     "cumle": "In conclusion, sodium bentonite can be used at 2 % in cattle feed to increase production and improve the physicochemical quality of milk and optimize reproductive parameters in semi-intensive production systems in mountain areas.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "2 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani14182724",
+   "doi": "10.3390/ani14182724",
+   "baslik": "Optimized Machine Learning Models for Predicting Core Body Temperature in Dairy Cows: Enhancing Accuracy and Interpretability for Practical Livestock Management.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani14182724",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25308/aduziraat.1356893",
+   "doi": "10.25308/aduziraat.1356893",
+   "baslik": "Süt Sığırı Yetiştiriciliğinde Sıcaklık Stresinin Önemi: Aydın İli Bozdoğan İlçesi Örneği",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Adnan Menderes Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "http://dx.doi.org/10.25308/aduziraat.1356893",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu aylar için bakım besleme ve diğer koşullar için öneriler ortaya konulmaya çalışılmıştır.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jclepro.2022.133062",
+   "doi": "10.1016/j.jclepro.2022.133062",
+   "baslik": "Impact of summer cooling management on milk water footprint in dairy cows",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Cleaner Production",
+   "url": "https://doi.org/10.1016/j.jclepro.2022.133062",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/9781003211471-24",
+   "doi": "10.1201/9781003211471-24",
+   "baslik": "Definition de quelques indices de rendement des principaux systèmes programmée par ordinateur de concentrés aux vaches laitières",
+   "yil": 2022,
+   "dil": "fr",
+   "dergi": "Agricultural Engineering",
+   "url": "https://doi.org/10.1201/9781003211471-24",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37908/mkutbd.1004986",
+   "doi": "10.37908/mkutbd.1004986",
+   "baslik": "Hatay iklim koşullarında süt sığırı yetiştiriciliğinde ısı stresinin alansal dağılımı ve uygulanacak tedbirler",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.37908/mkutbd.1004986",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Amaç: Bu çalışmada Hatay il merkezi ve ilçelerinde ısı stresi göstergesi olan Sıcaklık-Nem İndeksi (THI) değerlerinin dağılımının belirlenmesi ve haritalanması yanında, ısı stresi oluşan bölgeler için, bu durumun etkilerini azaltacak uygulamalar hakkında bilgilendirme yapılması amaçlanmıştır.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Çalışmanın Önemi ve Etkisi: Isı stresi, süt sığırlarında süt üretimini azaltan birincil faktör olarak kabul edilir ve sonuçta dünya çapında hayvancılık çiftçileri için ciddi ekonomik kayıplara neden olur.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:heat stress its influence in the rumiation period and panting in holstein cows in the central dairy región",
+   "doi": null,
+   "baslik": "Heat stress its influence in the rumiation period and panting in Holstein cows, in the central dairy región.",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://hdl.handle.net/11185/6122",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2021-20451",
+   "doi": "10.3168/jds.2021-20451",
+   "baslik": "Cooling ameliorates decreased milk protein metrics in heat-stressed lactating Holstein cows",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2021-20451",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1051/npvelsa/50022",
+   "doi": "10.1051/npvelsa/50022",
+   "baslik": "Effets du stress de chaleur sur la reproduction des vaches laitières",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Le Nouveau Praticien Vétérinaire élevages &amp; santé",
+   "url": "https://doi.org/10.1051/npvelsa/50022",
+   "acik_erisim": null,
+   "lisans": "https://www.edpsciences.org/en/authors/copyright-and-licensing",
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.47027/duvetfd.903780",
+   "doi": "10.47027/duvetfd.903780",
+   "baslik": "Diyarbakır İli Süt Sığırı Yetiştiriciliğinin Sıcaklık- Nem İndeksi Yönünden Değerlendirilmesi",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Dicle Üniversitesi Veteriner Fakültesi Dergisi",
+   "url": "https://doi.org/10.47027/duvetfd.903780",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.54167/tch.v6i2.679",
+   "doi": "10.54167/tch.v6i2.679",
+   "baslik": "Incidencia de estrés calórico y su impacto en la fertilidad en un establo lechero",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "TECNOCIENCIA CHIHUAHUA",
+   "url": "https://doi.org/10.54167/tch.v6i2.679",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "El efecto del EC se reflejó durante el periodo comprendido de julio a noviembre con PP de 19 a 22%, donde se presentó una reducción en el PP de 10 a 14% respecto al periodo comprendido de enero a mayo, cuando el PP fue de 29 a 33%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "14%",
+      "22%",
+      "33%"
+     ]
+    },
+    {
+     "cumle": "El ITH que mejor predijo la tasa de preñez fue el ITH-2, con una R2 de 0.91 y un coeficiente de regresión de -0.59 ± 0.057.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The effect of HS was reflected during the period from July to November with PR of 19 to 22%, which showed a reduction of 10 to 14% compared to PR over the period from January to May, when the PR was 29 to 33%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "14%",
+      "22%",
+      "33%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22319/rmcp.v11i3.4828",
+   "doi": "10.22319/rmcp.v11i3.4828",
+   "baslik": "Efecto del reemplazo folicular (GnRH) y de somatotropina bovina (bST) sobre la fertilidad de vacas lecheras expuestas a estrés calórico",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Revista Mexicana de Ciencias Pecuarias",
+   "url": "https://doi.org/10.22319/rmcp.v11i3.4828",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "OVS y ROV incrementaron la fertilidad del primer servicio posparto y la tasa de preñez a 99 días posparto.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "En conclusión, GnRH previo al Ovsynch (ROV) y la bST al momento de la IA no incrementaron la fertilidad del primer servicio en vacas Holstein en estrés calórico.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.livsci.2020.104111",
+   "doi": "10.1016/j.livsci.2020.104111",
+   "baslik": "Cooling and dietary crude protein affected milk production on heat-stressed dairy cows",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Livestock Science",
+   "url": "https://doi.org/10.1016/j.livsci.2020.104111",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2020-19115",
+   "doi": "10.3168/jds.2020-19115",
+   "baslik": "Effects of late-gestation heat stress independent of reduced feed intake on colostrum, metabolism at calving, and milk yield in early lactation of dairy cows",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2020-19115",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "DE",
+     "IR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11250-020-02309-3",
+   "doi": "10.1007/s11250-020-02309-3",
+   "baslik": "Effectiveness of tunnel ventilation as dairy cow housing in hot climates: rectal temperatures during heat stress and seasonal variation in milk yield",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Tropical Animal Health and Production",
+   "url": "https://doi.org/10.1007/s11250-020-02309-3",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31196/huvfd.828885",
+   "doi": "10.31196/huvfd.828885",
+   "baslik": "Şanlıurfa İli Süt Sığırı İşletmelerindeki Süt Verim Kaybına Isı Stresinin Etkisi",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Harran Üniversitesi Veteriner Fakültesi Dergisi",
+   "url": "https://doi.org/10.31196/huvfd.828885",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32473/edis-an358-2019",
+   "doi": "10.32473/edis-an358-2019",
+   "baslik": "Identificación del Estrés Térmico en Vacas Lecheras",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "EDIS",
+   "url": "https://doi.org/10.32473/edis-an358-2019",
+   "acik_erisim": null,
+   "lisans": "http://edis.ifas.ufl.edu/copyright.html",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15381/rivep.v30i1.15694",
+   "doi": "10.15381/rivep.v30i1.15694",
+   "baslik": "Evaluación de los indicadores de estrés calórico en las principales localidades de lechería intensiva del departamento de Lima, Perú",
+   "yil": 2019,
+   "dil": "es",
+   "dergi": "Revista de Investigaciones Veterinarias del Perú",
+   "url": "https://doi.org/10.15381/rivep.v30i1.15694",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19159/tutad.338044",
+   "doi": "10.19159/tutad.338044",
+   "baslik": "Sıcaklık Nem İndeks Değerlerinin Süt Sığırcılığı Açısından Değerlendirilmesi: Siirt İli Örneği",
+   "yil": 2018,
+   "dil": "tr",
+   "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+   "url": "https://doi.org/10.19159/tutad.338044",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15381/rivep.v28i1.12928",
+   "doi": "10.15381/rivep.v28i1.12928",
+   "baslik": "Influencia del Sistema de Enfriamiento sobre la Productividad del Ganado Bovino Lechero en el Valle de Huaura, Perú",
+   "yil": 2017,
+   "dil": "es",
+   "dergi": "Revista de Investigaciones Veterinarias del Perú",
+   "url": "https://doi.org/10.15381/rivep.v28i1.12928",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "El establo 2 logró un incremento sustancial de producción de leche (p<0.05) por efecto del sistema de enfriamiento, en tanto que en el establo 1 se observó un incremento en el porcentaje de sólidos totales pero una merma en la tasa de concepción (p<0.05).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2017-13026",
+   "doi": "10.3168/jds.2017-13026",
+   "baslik": "Lowering rumen-degradable protein maintained energy-corrected milk yield and improved nitrogen-use efficiency in multiparous lactating dairy cows exposed to heat stress",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2017-13026",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22319/rmcp.v7i4.4274",
+   "doi": "10.22319/rmcp.v7i4.4274",
+   "baslik": "Enfriamiento al inicio de verano para mitigar el estrés por calor en vacas Holstein del noroeste de México",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Pecuarias",
+   "url": "https://doi.org/10.22319/rmcp.v7i4.4274",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La PL se incrementó (P<0.05) en EA durante las semanas 6 (+3.1kg/día) y 7 (+3.1 kg/día).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3.1 kg",
+      "3.1kg"
+     ]
+    },
+    {
+     "cumle": "Se concluye que la mayor frecuencia de baños mitigó la condición de estrés calórico al inicio de verano, permitiéndole a la vaca expresar un mejor desempeño productivo al final del estudio, ya que dicho efecto dependió de la variable tiempo/semana.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.14409/fa.v15i1.5872",
+   "doi": "10.14409/fa.v15i1.5872",
+   "baslik": "MITIGACIÓN DEL ESTRÉS CALÓRICO EN VACAS LECHERAS EN UN CLIMA SUBHÚMEDO.",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "FAVE Sección Ciencias Agrarias",
+   "url": "https://doi.org/10.14409/fa.v15i1.5872",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4267/2042/61896",
+   "doi": "10.4267/2042/61896",
+   "baslik": "Alimentation des vaches laitières et composition en acides gras du lait",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Bulletin de l'Académie Vétérinaire de France",
+   "url": "https://doi.org/10.4267/2042/61896",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13031/aim.20152188590",
+   "doi": "10.13031/aim.20152188590",
+   "baslik": "Reducing Heat Stress through Cooling Fan and Fabric Air Ducting System for Dairy Cows Housed in an Open-Sided Barn",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "2015 ASABE International Meeting",
+   "url": "https://doi.org/10.13031/aim.20152188590",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Designed for alleviating heat stress and improving animal comfort, a system consisting of an air cooler and a 30 m fabric air duct (FAD) was integrated to evenly distribute cooling air.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "For the stalls equipped with FAD system, air velocity reached 1.1 m/s and higher at 0.7 m height plane of the stall space, and was more uniformly distributed.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Compared to the stalls equipped with circulation fans, the FAD system lowered air temperature by 1.5 oC, and increased relative humidity by 8.1%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "8.1%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1631/jzus.b1400341",
+   "doi": "10.1631/jzus.b1400341",
+   "baslik": "Effects of heat stress on serum insulin, adipokines, AMP-activated protein kinase, and heat shock signal molecules in dairy cows",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Journal of Zhejiang University-SCIENCE B",
+   "url": "https://doi.org/10.1631/jzus.b1400341",
+   "acik_erisim": true,
+   "lisans": "http://www.springer.com/tdm",
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed that heat stress significantly increased the serum adiponectin, AMPK, HSF, HSP27, HSP70, and HSP90 (P<0.05).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "When heat stress treatment lasted 8 weeks, a higher expression of HSF and HSP70 was observed under moderate heat stress.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "We recommend serum HSF and HSP70 as meaningful biomarkers to supplement the THI and evaluate moderate heat stress in dairy cows in the future.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 26,
+  "ornek": [
+   {
+    "baslik": "Süt Sığırı Beslemenin Temel İlkeleri",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Integrated analysis of DNA methylation and gene expression in dairy cows during early pregnancy.",
+    "neden": "dışlama terimi: cancer"
+   },
+   {
+    "baslik": "Dağ Köyleri Süt Sığırı İşletmelerinde Süt Kompozisyonu ve Kalite Özelliklerinin İncelemesi: Adana İli Pozantı İlçesi Örneği",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Konya ve Aydın İllerinde Süt Sığırı Ahırlarının Yapısal Durumlarının Değerlendirilmesi",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "One health agriculture: Heat stress mitigation dilemma in agriculture.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sığır çiftliklerinde yetiştirici uygulamaları ve hayvan refahı üzerine bir araştırma",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Pathophysiology and oxidative stress in perinatal dairy cows with hemolactia",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Ankara Etimesgut’daki Bazı Süt Sığırı İşletmelerindeki İneklerin Süt Bileşenlerinin ve Bunlara Etkili Faktörlerin Belirlenmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Gebelik Başına Tohumlama Sayısının Süt Sığırlarının Islahında Önemi ve Ekonomik Kayıplar: Siyah Alaca Süt Sığırı Örneği",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "MASTITIS Y CALIDAD DE LA LECHE EN VACAS LECHERAS",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "ENRIQUECIMENTO AMBIENTAL PARA VACAS LEITEIRAS",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/ani16193106",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13663367",
+   "durum": "okundu",
+   "sozcuk": 7271,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "To mitigate heat stress, twelve 40-inch industrial fans were placed 2.8 m above the feed bunk and lying areas.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In order to prevent mastitis caused by prolonged milking intervals, the farm staff checked the herd three times daily (at 05:00, 08:00–10:00, and 13:00–15:00 h) and manually guided cows to the AMS if their milking interval exceeded 10 h.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "00 h",
+      "10 h"
+     ]
+    },
+    {
+     "cumle": "Specifically, days were excluded if (1) the AMS malfunctioned (the day of failure and one subsequent day until repair), (2) milking abnormalities persisted for more than 6 h, (3) the AMS cow population increased by >10% compared with routine levels, or (4) the day corresponded to the supplement rep…",
+     "sinif": "arka plan",
+     "birimler": [
+      "10%",
+      "6 h"
+     ]
+    },
+    {
+     "cumle": "In addition, we excluded data corresponding to days when milking abnormalities lasted >6 h and those corresponding to periods when the AMS cow population increased by >10%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10%",
+      "6 h"
+     ]
+    },
+    {
+     "cumle": "Both MY (p < 0.001) and MF (p = 0.024) slightly decreased with increasing herd size (MY rs = −0.167; MF rs = −0.086; Figure 3a,b; Table 3).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The results indicated that for every 100-day increase in DIM, MY decreased by 6.8 L and MF decreased by 0.3 times/day.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "6.8 L"
+     ]
+    },
+    {
+     "cumle": "A significant positive correlation was observed between MF and MY (p < 0.001; rs = 0.644; Figure 3e), with a slope of 8.547, indicating that each additional milking session was associated with an increase of 8.547 L in MY.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "8.547 L"
+     ]
+    },
+    {
+     "cumle": "For each unit increase in THI, MY decreased by 0.179 kg/day (rs = −0.408), and MF decreased by 0.021 times/day (rs = −0.615).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.179 kg/da"
+     ]
+    },
+    {
+     "cumle": "For every 1 °C increase in Tdb, MY decreased by 0.290 kg/day and MF decreased by 0.034 times/day.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.290 kg/da",
+      "1 °C"
+     ]
+    },
+    {
+     "cumle": "For every 10% increase in RH, MY decreased by 0.752 kg/day and MF decreased by 0.1 times/day.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.752 kg/da",
+      "10%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "With respect to thresholds, no significant breakpoint could be determined for the effect of MF on MY, or for the effect of DIM on MY and MF.",
+    "Changes in ∆THI, ∆Tdb, and ∆RH over a two-day period had no significant effects on ∆MF or ∆MY.",
+    "Below these thresholds, MY was not significantly correlated with either THI or Tdb (p > 0.05); however, beyond the thresholds, MY declined significantly (p < 0.001; Table 3)."
+   ],
+   "orneklem": [
+    "2 cows",
+    "20 cows",
+    "30 cows"
+   ]
+  },
+  {
+   "doi": "10.3390/ani14213071",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC11545371",
+   "durum": "okundu",
+   "sozcuk": 8125,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "These elements, combined with improved animal welfare and increased milk yields, have led to more than 50,000 AMSs being in operation worldwide in 2020 and more than 50% of dairy farms in north-western Europe being equipped with automated milking systems by 2025 [106].",
+     "sinif": "arka plan",
+     "birimler": [
+      "50%"
+     ]
+    },
+    {
+     "cumle": "Automated rotary systems are suitable for large herds (>500 cows), allowing milking with much higher throughput levels than conventional systems.",
+     "sinif": "bulgu",
+     "birimler": [
+      "500 cows"
+     ]
+    },
+    {
+     "cumle": "The complexity of the adoption process suggests that strategies to improve adoption should address both rational and emotional factors, as well as technical and infrastructural barriers, to promote greater integration of IoT-based sensors in dairy farming.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Instead, conductivity values should be compared with historical data from the same animal and differences analysed between quarters or over several days to identify pathological changes in the udder.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, when evaluating the integration of an automatic milking system (AMS), the specific technical and operational characteristics of the farm should be taken into account.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Farms should be designed with appropriate orientation to promote natural ventilation and improve structural aeration [131,132].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "These can be enhanced by historical records and non-sensor data [144]; (iii) information integration, where the data processed in stage (ii) is combined with other relevant information (technical, economic, etc.) to support management decisions; (iv) decision execution, where, based on the informat…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The advantages of automatic detection of oestrous compared to visual observation have been demonstrated, allowing a higher heat detection rate and improving fertility index in dairy cattle herds [63].",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This condition results in significant economic losses due to veterinary interventions, medical treatments and, in severe cases, culling [80].",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Recent studies have shown that this technology can reduce reliance on manual labour, increase flexibility of work schedules [110], encourage cow feeding activity, increase dry matter intake and promote natural feeding behaviour by providing meals more regularly [111,112,113,114,115].",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "500 cows"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "University of Florida",
+    "sayi": 40
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 37
+   },
+   {
+    "ad": "University of Guelph",
+    "sayi": 23
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 22
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 22
+   },
+   {
+    "ad": "China Agricultural University",
+    "sayi": 22
+   },
+   {
+    "ad": "National Dairy Research Institute",
+    "sayi": 21
+   },
+   {
+    "ad": "University of California, Davis",
+    "sayi": 20
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 17
+   },
+   {
+    "ad": "Institute of Animal Sciences",
+    "sayi": 16
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 15
+   },
+   {
+    "ad": "University of Wisconsin–Madison",
+    "sayi": 15
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 176
+   },
+   {
+    "ad": "Italy",
+    "sayi": 80
+   },
+   {
+    "ad": "India",
+    "sayi": 75
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 61
+   },
+   {
+    "ad": "China",
+    "sayi": 57
+   },
+   {
+    "ad": "Australia",
+    "sayi": 39
+   },
+   {
+    "ad": "Canada",
+    "sayi": 38
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 31
+   },
+   {
+    "ad": "Germany",
+    "sayi": 29
+   },
+   {
+    "ad": "Spain",
+    "sayi": 25
+   },
+   {
+    "ad": "Egypt",
+    "sayi": 23
+   },
+   {
+    "ad": "New Zealand",
+    "sayi": 23
+   }
+  ],
+  "turkiye": 31
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 208.3,
+ "ram_mb_tepe": 218.0,
+ "ts": "2026-12-13T21:16:32Z",
+ "publish_enabled": false
+}

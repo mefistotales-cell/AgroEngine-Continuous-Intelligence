@@ -2,6 +2,8 @@
 # AgroEngine sunucu döngüsü (systemd zamanlayıcısıyla). Kaynak okuma → hafıza → karşılaştırma → eksikler → bilim →
 # öneri → bilgi birikimi → çalışma kaydı. Yayın yok, GitHub'a ve siteye yazma yok, yapay zekâ anahtarı yok (model
 # gerektiren adımlar güvenli yedek yola düşer). Taslaklar GitHub'da üretilmeye devam eder.
+# Sunucu ilkesi (editör kararı, 13 Aralık 2026): kaynaklar ve toplayıcı motorlar sunucuda çalışır; GitHub yalnız
+# sunucu paketini hazineye işler ve yayın/inceleme için kullanılır (docs/SUNUCU_ILKESI.md).
 # Tek bilgi hazinesi `data` dalıdır: döngü başında hazine oradan tazelenir (erişilemezse yerel kopya); döngü sonunda
 # sunucuya özgü sonuçlar bir pakete yazılır, GitHub (server-sync.yml) paketi okuyup hazineye birleştirir.
 set -uo pipefail
@@ -24,6 +26,19 @@ step() {  # step <ad> <komut...>: hata zinciri durdurmaz, kaydedilir
   local name=$1; shift
   if "$@" >>"$RUN/log.txt" 2>&1; then echo "ok $name" >>"$RUN/steps.txt"
   else echo "FAIL $name" >>"$RUN/steps.txt"; failed+=("$name"); fi
+}
+# periyot <ad> <saat> <komut...>: adım en çok <saat> saatte bir çalışır; damga yalnız başarıda yazılır (hata olursa
+# sonraki döngü yeniden dener). Sunucu ilkesi (13 Aralık 2026): GitHub'daki toplayıcılar sunucuya taşınır.
+periyot() {
+  local name=$1 saat=$2; shift 2
+  local damga="$STATE/stamps/$name" once=${#failed[@]}
+  mkdir -p "$STATE/stamps"
+  if [ -f "$damga" ] && [ $(( $(date -u +%s) - $(stat -c %Y "$damga") )) -lt $(( saat * 3600 - 1800 )) ]; then
+    echo "skip $name (son başarılı çalışma $saat saatten yeni)" >>"$RUN/steps.txt"; return 0
+  fi
+  step "$name" "$@"
+  [ ${#failed[@]} -eq "$once" ] && touch "$damga"
+  return 0
 }
 
 # Hazine `data` dalından tazelenir; indirilemez ya da geçersizse yerel kopya kullanılır (adım "FAIL" olarak kaydedilir).
@@ -51,7 +66,22 @@ else
   rm -f "$OUT/research.duckdb"
   [ -f "$ARCHIVE" ] && cp "$ARCHIVE" "$OUT/research.duckdb"
 fi
-step inventory curl --fail --max-time 25 --max-filesize 8000000 -s https://www.cukurovadefteri.com/haber/icerik.json -o "$OUT/inventory.json"
+# Yerel hazineye düşüldüğünde de toplayıcıların yeni satırları için aynı tabanı sakla.
+if [ -f "$OUT/research.duckdb" ]; then
+  step baseline cp "$OUT/research.duckdb" "$RUN/baseline.duckdb"
+else
+  step baseline "$PY" -c 'import duckdb, sys; duckdb.connect(sys.argv[1]).close()' "$RUN/baseline.duckdb"
+fi
+# Dağıtık toplama: GitHub'ın hazineye işlediği (data dalındaki server_packages) paketler giden kutusundan silinir.
+# Onaylanmayan paket kalır ve sonraki dışa aktarımda yeniden gönderilir (app/toplama_paketi).
+if printf '%s\n' "${failed[@]:-}" | grep -qx archive_refresh; then
+  echo "skip outbox_ack (hazine bu döngüde tazelenmedi; onay okunmadı)" >>"$RUN/steps.txt"
+else
+  step outbox_ack "$PY" -m app.toplama_paketi onay --state "$STATE" --arsiv "$OUT/research.duckdb"
+fi
+# Dağıtık toplama (talimat madde 16): sunucu toplama merkezidir, siteden okumaz. Site içerik listesi yalnız mükerrer
+# kontrolü ve eşleştirme içindir; bunlar GitHub'daki işleme zincirinde yapılır.
+echo "skip inventory (site, toplama yükünden ayrıldı)" >>"$RUN/steps.txt"
 step source_intake "$PY" -m app.source_intake "$OUT"
 step content_intake "$PY" -m app.content_intake "$OUT"
 step corroboration "$PY" -m app.corroboration "$OUT"
@@ -69,8 +99,79 @@ else
   echo "skip turkey_search (SearXNG kurulu değil)" >>"$RUN/steps.txt"
 fi
 step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckdb"
+# Tam metin incelemesi (14 Aralık 2026): bekleyen bilim künyelerinden en çok 5'i Europe PMC JATS'ten, yoksa izinli yayıncı
+# PDF'inden okunur (PDF'te Docling ayrı süreçte; tek belge en çok 300 sn). Çıktı science-fulltext.json → knowledge adımı
+# aynı anahtarın yeni sürümü olarak hazineye yazar (tek yazar). Bu adım eksikti: künyeler hiç okunmuyordu (94 bekliyordu).
+if [ -d "$STATE/docling-modeller" ]; then
+  step science_fulltext timeout 420 env DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1 \
+    "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 5
+else
+  step science_fulltext timeout 420 "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 5
+fi
+# AGRIS pilotu (config/agris_pilot.json): seçilmiş sağlayıcıların yeni/güncellenen künyeleri → agris-seed.json →
+# knowledge adımı bilim kuyruğuna (origin=science) yazar. Haftalık zamanlama kapalıyken yalnız ilk koşu yapılır.
+step agris "$PY" -m app.agris_pilot kos --state "$STATE" --cikti "$OUT" --arsiv "$OUT/research.duckdb"
 step recommend "$PY" -m app.comparison.recommend "$OUT" --assumptions config/scenario_assumptions.json
 step knowledge "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed reviewed-evidence
+# Kaynak keşfi (salt okur, en çok 24 saatte bir): akışı bulunamayan Türkiye kaynaklarının liste adayları; sonuç sunucu paketiyle gelir.
+# Damga adı 13 Ara 2026: aday listesi eklenince (config/kaynak_adaylari.json) keşif bir kez beklemeden çalışsın diye yenilendi.
+step kaynak_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --son "$STATE/kaynak-kesfi-son-4.json"
+# Küresel 1000 sunucu keşfi (salt okur, en çok 24 saatte bir): bulut makinesinden açılmayan küresel hedef kaynaklar
+# (config/kuresel_kesif.json) sunucudan okunabiliyor mu; okuma özeti ve liste adayları sunucu paketiyle gelir.
+step kuresel_kesif "$PY" -m app.kaynak_kesfi "$OUT" --adaylar config/kuresel_kesif.json --dosya kuresel-kesif.json --okuma --son "$STATE/kuresel-kesif-son.json"
+# Onarım keşfi (günde bir, salt okur): sunucuda son 3 gün hiç okunamamış kayıt kaynakları (gerçek robots yasağı hariç,
+# en çok 40) için liste adayları ve üretim okuyucusu yeniden ölçülür; düzeltme kayda insan incelemesiyle PR'da girer.
+step onarim_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --basarisiz "$OUT/research.duckdb" --dosya onarim-kesfi.json --okuma --son "$STATE/onarim-kesfi-son.json"
+# Resmî alternatif kanallar (günde bir, salt okur): taşınan alan adı, haber ajansı alt alanı, www ya da dil sürümü
+# (config/kaynak_onarim_adaylari.json). 403/402 ve robots yasağı için başka uç denenmez.
+step onarim_adaylari "$PY" -m app.kaynak_kesfi "$OUT" --adaylar config/kaynak_onarim_adaylari.json --dosya onarim-adaylari.json --okuma --son "$STATE/onarim-adaylari-son.json"
+# Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
+# open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
+step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"
+# MGM günlük tahmin ve uyarı bülteni + aylık Zirai Meteoroloji Bülteni (salt okur, her döngü; ETag değişmediyse
+# ayrıştırılmaz): uyarı metinleri ve aylık yağış/sıcaklık
+# open_data_records'a yazılır, yeni satırlar sunucu paketiyle GitHub'a gelir.
+step uyari "$PY" -m app.open_data uyari --archive "$OUT/research.duckdb" --out "$OUT/open-data"
+# AB Tarım-Gıda Veri Portalı fiziksel piyasa fiyatları (salt okur; Küresel 1000 haftalık programı: yalnız cuma, haftada
+# bir): fiyat, birim, ürün, pazar ve teslim aşaması yazıldığı gibi open_data_records'a; sunucu paketiyle GitHub'a gelir.
+step piyasa "$PY" -m app.open_data piyasa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/piyasa-son.json"
+# Haftalık hedef tazeleme (salt okur, en çok 7 günde bir): TZOB ziraat odaları listesi ve TOBB borsa web adresleri
+# depodaki hedef listeleriyle karşılaştırılır; liste dosyalarına yazılmaz, rapor sunucu paketiyle gelir.
+step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazeleme-son.json"
+# V7 derin araştırma programı (salt okur, TSİ gününe göre günde en çok bir kez): config/v7_gelistirme.json
+# derin_arastirma_gorevleri o günün pilot sorularını sırayla çalıştırır; arşive ve siteye yazmaz, özet pakete gelir.
+# Kalıcı öğrenme: her koşu önce sunucudaki deneyim belleğini okur (kaçınılacak kaynaklar), sonra kendini ona yazar.
+step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --tob-durum "$STATE/tob-erisim.sqlite3"
+# Bulamadığını araştırma (V7 CLC Aşama 4): derin araştırmanın eksikleri ve bilgi hazinesi eksik envanteri görev
+# kuyruğuna alınır; en yüksek puanlı görevler 6 dilde açık kaynaklarda (OpenAlex, Europe PMC, Crossref, DOAJ, Semantic
+# Scholar; robots kapısı, hız sınırı) aranır. Sonuç doğrulanacak aday çözümdür: hazineye ve siteye yazılmaz; denenen
+# kaynak × dil deneyim belleğine yazılır, boş dönen kaynak sonraki denemelerde geri sıraya düşer. Süre bütçesi 600 sn.
+step kuyruk_uret bash -c 'shopt -s nullglob; exec "$0" -m app.arastirma_kuyrugu uret --db "$1" --kayit "$2"/derin-arastirma/*/kayit.json' "$PY" "$STATE/arastirma-kuyrugu.sqlite3" "$OUT"
+step kuyruk_kesfi timeout 900 "$PY" -m app.cozum_kesfi --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --sahip sunucu --en-cok 6 --butce-sn 600 -n 5 --metin-ust 3 --out "$OUT/kuyruk-kesfi"
+# Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
+# aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
+step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
+# Tarım teknolojisi taraması (agtech-research.yml'nin sunucu karşılığı; günde bir): son 30 günün yayınları, editör
+# inceleme dosyaları $OUT/agtech altında. Yayın yok.
+periyot agtech 24 bash -c '"$0" -m app.agtech_discovery "$1/agtech/discovery.json" --since "$(date -u -d "29 days ago" +%F)" && "$0" -m app.agtech_catalog "$1/agtech/discovery.json" "$1/agtech" && "$0" -m app.agtech "$1/agtech"' "$PY" "$OUT"
+# Kaynak keşfi (source-discovery.yml'nin sunucu karşılığı; haftada bir): yeni kaynak adayları $OUT/kaynak-arama altında.
+periyot kaynak_arama 168 "$PY" -m app.source_discovery "$OUT/kaynak-arama"
+# V7 sunucu doğrulaması (haftada bir, salt okur): eksik ürünlerin AGROVOC kavramı ve talimat dergilerinin OpenAlex kaydı;
+# rapor sunucu paketiyle gelir, yapılandırmaya ekleme editör PR'ıyla.
+step v7_dogrulama "$PY" -m app.v7_dogrulama "$OUT" --son "$STATE/v7-dogrulama-son.json"
+# Patent kanalları (haftada bir): lisansı editörce doğrulanmış ve anahtarı sunucuda olan kanal sorgulanır; diğerlerinde
+# yalnız koşul sayfasına erişim ölçülür. Depoda tüm kanallar kapalı (config/patent_kanallari.json).
+step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-kanallari-son.json"
+# TOB/TAGEM kurumsal kaynak ağı (saatte bir, küçük parti, sıralı): 81 il müdürlüğü ve bağlı kuruluşların robots izinli
+# erişim ölçümü, belge bağlantısı keşfi ve erişim hafızası (DURUM/tob-erisim.sqlite3; yarıda kalan iş sonraki döngüde sürer).
+# Belge indirmez; PDF bağlantıları tob_belge adımına bırakılır. Engel aşılmaz.
+step tob_erisim timeout 420 "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob-erisim.sqlite3" --parti 10 --butce-sn 300 --son "$STATE/tob-erisim-son.json"
+# TOB/TAGEM belge işleme (aşama 2, saatte bir): kuyruktaki PDF'ler sıralı, en çok 8 belge ve 600 sn (OpenAlex künyeleri dahil); Docling + Türkçe kural
+# tabanlı alan çıkarımı, tablolardan sayısal kayıt, okunamayan tablo doğrulama kuyruğuna. Docling sunucuda isteğe bağlıdır
+# (bootstrap: /etc/agroengine/docling-enabled); kurulu değilse adım istek göndermeden atlanır. Servis bellek sınırı 3 GB; Docling her belgede ayrı süreçte.
+# Docling modelleri kurulumda indirildi (bootstrap); döngü yeniden indirmez, yalnız bu klasörü kullanır.
+[ -d "$STATE/docling-modeller" ] && export DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1
+step tob_belge timeout 900 "$PY" -m app.tob_belge "$OUT" --durum "$STATE/tob-erisim.sqlite3" --son "$STATE/tob-belge-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"

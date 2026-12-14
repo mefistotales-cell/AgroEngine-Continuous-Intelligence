@@ -1,0 +1,2804 @@
+{
+ "no": 8,
+ "ad": "buzagi-sagligi",
+ "baslik": "Buzağı sağlığının geliştirilmesi",
+ "soru": "Buzağı hastalıklarının erken teşhisi ve koruyucu bakım (kolostrum, besleme, barınak) hangi ölçülmüş sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "calf health colostrum diarrhea pneumonia prevention"
+  ],
+  [
+   "tr",
+   "buzağı sağlığı kolostrum ishal pnömoni"
+  ],
+  [
+   "de",
+   "Kälbergesundheit Kolostrum Durchfall"
+  ],
+  [
+   "fr",
+   "santé des veaux colostrum diarrhée"
+  ],
+  [
+   "es",
+   "salud de terneros calostro diarrea neumonía"
+  ],
+  [
+   "pt",
+   "saúde de bezerros colostro diarreia"
+  ],
+  [
+   "ja",
+   "子牛 下痢 初乳"
+  ],
+  [
+   "zh",
+   "犊牛 腹泻 初乳"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "calf health colostrum diarrhea pneumonia prevention",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "calf health colostrum diarrhea pneumonia prevention",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "calf health colostrum diarrhea pneumonia prevention",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "calf health colostrum diarrhea pneumonia prevention",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "buzağı sağlığı kolostrum ishal pnömoni",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "buzağı sağlığı kolostrum ishal pnömoni",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "buzağı sağlığı kolostrum ishal pnömoni",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Kälbergesundheit Kolostrum Durchfall",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Kälbergesundheit Kolostrum Durchfall",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Kälbergesundheit Kolostrum Durchfall",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "santé des veaux colostrum diarrhée",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "santé des veaux colostrum diarrhée",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "santé des veaux colostrum diarrhée",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "salud de terneros calostro diarrea neumonía",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "salud de terneros calostro diarrea neumonía",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "salud de terneros calostro diarrea neumonía",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "saúde de bezerros colostro diarreia",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "saúde de bezerros colostro diarreia",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "saúde de bezerros colostro diarreia",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "子牛 下痢 初乳",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "子牛 下痢 初乳",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "子牛 下痢 初乳",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "犊牛 腹泻 初乳",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "犊牛 腹泻 初乳",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "犊牛 腹泻 初乳",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 199,
+ "tekil_aday": 104,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1016/j.vas.2022.100238",
+   "doi": "10.1016/j.vas.2022.100238",
+   "baslik": "Vaccination for the Prevention of Neonatal Calf Diarrhea in Cow-Calf Operations: A Scoping Review",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Veterinary and Animal Science",
+   "url": "https://doi.org/10.1016/j.vas.2022.100238",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19044/esj.2020.v16n27p313",
+   "doi": "10.19044/esj.2020.v16n27p313",
+   "baslik": "Epidémiologie de Diarrhée des Veaux dans les Troupeaux Bovins au Sud du Togo",
+   "yil": 2020,
+   "dil": "fr",
+   "dergi": "European Scientific Journal ESJ",
+   "url": "https://doi.org/10.19044/esj.2020.v16n27p313",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:fr",
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "More than 60% of the herds visited recorded a mortality rate higher than 20%.",
+     "sinif": "bulgu",
+     "birimler": [
+      "20%",
+      "60%"
+     ]
+    },
+    {
+     "cumle": "As a result, there is a low rate of increment in the number of herds.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GH",
+     "TG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37609/akya.4279.c17587",
+   "doi": "10.37609/akya.4279.c17587",
+   "baslik": "Buzağı Kayıpları ve Önlenme Yolları",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Buzağı Besleme ve Yetiştirme",
+   "url": "https://doi.org/10.37609/akya.4279.c17587",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37609/akya.4279.c17597",
+   "doi": "10.37609/akya.4279.c17597",
+   "baslik": "Buzağı Beslemede Bitkisel Ekstraktlar",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Buzağı Besleme ve Yetiştirme",
+   "url": "https://doi.org/10.37609/akya.4279.c17597",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/vetsci13060547",
+   "doi": "10.3390/vetsci13060547",
+   "baslik": "Intrapartum Risk Factors for Calf Morbidity and Mortality in Dairy Cattle: A Systematic Review (2000-2025).",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Veterinary sciences",
+   "url": "https://doi.org/10.3390/vetsci13060547",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Severe cases of dystocia raised the risk of mortality from 11.2 to 53.17 and even cases of moderate dystocia led to an increased risk of mortality from 2.04 to 11.6.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Passive transfer of immunity was improved by more frequent birth monitoring.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This systematic review provides evidence that intrapartum factors have an influence on calf morbidity and mortality and shows possibilities to improve calf health outcomes.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "25 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16213454",
+   "doi": "10.3390/ani16213454",
+   "baslik": "The Impact of Vaccination Practices in Cow-Calf Operations on Bovine Respiratory Disease Morbidity and Mortality in Beef Calves: A Rapid Scoping Review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16213454",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/pathogens15080826",
+   "doi": "10.3390/pathogens15080826",
+   "baslik": "A Combined Intranasal and Parenteral Vaccination Strategy Reduces Morbidity and Antimicrobial Treatments Associated with Bovine Respiratory Disease in Danish Commercial Veal Calves.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Pathogens (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/pathogens15080826",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results Vaccination significantly reduced BRD-associated morbidity across all evaluation periods (from day 5 after arrival to slaughter), with relative reductions of 18.8-24.6% and 30% fewer antimicrobial treatment days.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "24.6%",
+      "30%"
+     ]
+    },
+    {
+     "cumle": "Pulmonary and pleural lesions were significantly less frequent in vaccinated calves (≈36% reduction).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "36%"
+     ]
+    },
+    {
+     "cumle": "Conclusions Combined IN + SC/IM vaccination was associated with lower BRD-associated morbidity, antimicrobial treatments, and slaughterhouse respiratory lesions under commercial conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani15213064",
+   "doi": "10.3390/ani15213064",
+   "baslik": "Main Husbandry Practices and Health Conditions That Affect Welfare in Calves: A Narrative Review.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani15213064",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Evidence-based recommendations are presented to improve calf welfare, emphasizing timely colostrum administration, biologically appropriate milk volumes, access to clean water from birth, gradual weaning, and stable social housing.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2015-10728",
+   "doi": "10.3168/jds.2015-10728",
+   "baslik": "Colostrum and milk pasteurization improve health status and decrease mortality in neonatal calves receiving appropriate colostrum ingestion",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2015-10728",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The objective of the study was to evaluate if on-farm heat treatment of colostrum and bulk tank milk can improve calf health status and morbidity and mortality rates during the first 21d of life in neonatal Holstein calves receiving appropriate colostrum ingestion.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "21d"
+     ]
+    },
+    {
+     "cumle": "On-farm heat treatment for colostrum and milk reduced total plate counts and total coliform counts between 1 and 2 log10.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Pasteurization of colostrum and milk significantly decreased the morbidity and mortality (5.2 and 2.8%) in comparison with calves receiving nonpasteurized colostrum and milk (15.0 and 6.5%), respectively, during the first 21d of life, even in animals receiving appropriate colostrum ingestion.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "2.8%",
+      "21d",
+      "6.5%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5897/jvmah2014.0351",
+   "doi": "10.5897/jvmah2014.0351",
+   "baslik": "A review on major bacterial causes of calf diarrhea and its diagnostic method",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Journal of Veterinary Medicine and Animal Health",
+   "url": "https://doi.org/10.5897/jvmah2014.0351",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1155/vmi/2388659",
+   "doi": "10.1155/vmi/2388659",
+   "baslik": "Calf Morbidity and Mortality: Critical Challenges for Smallholder Dairy Farmers in Northern Ethiopia.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Veterinary medicine international",
+   "url": "https://doi.org/10.1155/vmi/2388659",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Ninety percent of KIIs, 66.2% of the participants of community-based epidemiology, and 27.87% of questionnaire survey respondents suggested that calf morbidity and mortality occur in less than one-week-aged calves.",
+     "sinif": "bulgu",
+     "birimler": [
+      "27.87%",
+      "66.2%"
+     ]
+    },
+    {
+     "cumle": "Calf morbidity and mortality pose significant economic challenges for smallholder dairy farms in Ethiopia, resulting in direct losses from calf deaths, replacement costs, treatment expenses, and reduced lifetime productivity.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16193116",
+   "doi": "10.3390/ani16193116",
+   "baslik": "A Rapid Scoping Review of Nutritional Management of Beef Cows and Pre-Weaning Calves and the Occurrence of Bovine Respiratory Disease in Pre- and Post-Weaning Calves in North America.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16193116",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Evidence remains insufficient for specific recommendations.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16111726",
+   "doi": "10.3390/ani16111726",
+   "baslik": "Mapping Variability in Bovine Respiratory Disease Risk Factors in Beef Production Systems: A Scoping Review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16111726",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fvets.2026.1820966",
+   "doi": "10.3389/fvets.2026.1820966",
+   "baslik": "Progress in the application of traditional Chinese medicine and natural products for the prevention and treatment of calf diarrhea: a review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in veterinary science",
+   "url": "https://doi.org/10.3389/fvets.2026.1820966",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/searchrxiv.2025.00950",
+   "doi": "10.1079/searchrxiv.2025.00950",
+   "baslik": "Vaccination for the Prevention of Neonatal Calf Diarrhea (PubMed).",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://doi.org/10.1079/searchrxiv.2025.00950",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The objective of the study was to provide a comprehensive overview of the literature on studies of vaccines to prevent neonatal calf diarrhea relevant to cow-calf operations.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/searchrxiv.2025.00951",
+   "doi": "10.1079/searchrxiv.2025.00951",
+   "baslik": "Vaccination for the Prevention of Neonatal Calf Diarrhea (BIOSIS).",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://doi.org/10.1079/searchrxiv.2025.00951",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The objective of the study was to provide a comprehensive overview of the literature on studies of vaccines to prevent neonatal calf diarrhea relevant to cow-calf operations.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/searchrxiv.2025.00952",
+   "doi": "10.1079/searchrxiv.2025.00952",
+   "baslik": "Vaccination for the Prevention of Neonatal Calf Diarrhea (CAB Abstracts).",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://doi.org/10.1079/searchrxiv.2025.00952",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The objective of the study was to provide a comprehensive overview of the literature on studies of vaccines to prevent neonatal calf diarrhea relevant to cow-calf operations.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/vetsci11030108",
+   "doi": "10.3390/vetsci11030108",
+   "baslik": "Neonatal Calf Diarrhea and Gastrointestinal Microbiota: Etiologic Agents and Microbiota Manipulation for Treatment and Prevention of Diarrhea",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Veterinary Sciences",
+   "url": "https://doi.org/10.3390/vetsci11030108",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12917-023-03815-w",
+   "doi": "10.1186/s12917-023-03815-w",
+   "baslik": "Calf morbidity, mortality, and management practices in dairy farms in Jimma City, Southwestern Ethiopia",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "BMC Veterinary Research",
+   "url": "https://doi.org/10.1186/s12917-023-03815-w",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "CONCLUSION: The rates of morbidity and mortality reported in the study were higher than the economically acceptable, also affecting the welfare of the animals.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET",
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29278/azd.1352051",
+   "doi": "10.29278/azd.1352051",
+   "baslik": "Erzurum İli Aşkale İlçesi Sığırcılık İşletmelerinde Buzağı Yetiştirme Uygulamaları",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Akademik Ziraat Dergisi",
+   "url": "https://doi.org/10.29278/azd.1352051",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12968/live.2023.28.2.58",
+   "doi": "10.12968/live.2023.28.2.58",
+   "baslik": "Newborn calf welfare: effects of birth assistance, colostrum feeding and cow–calf separation",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Livestock",
+   "url": "https://doi.org/10.12968/live.2023.28.2.58",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani11082221",
+   "doi": "10.3390/ani11082221",
+   "baslik": "A Narrative Review on the Unexplored Potential of Colostrum as a Preventative Treatment and Therapy for Diarrhea in Neonatal Dairy Calves",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani11082221",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3406/bavf.2021.70929",
+   "doi": "10.3406/bavf.2021.70929",
+   "baslik": "Les coronavirus des bovins : clinique, épidémiologie, immunité et prévention",
+   "yil": 2021,
+   "dil": "fr",
+   "dergi": "Bulletin de l Académie vétérinaire de France",
+   "url": "https://doi.org/10.3406/bavf.2021.70929",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2015.28.4.3033",
+   "doi": "10.20870/productions-animales.2015.28.4.3033",
+   "baslik": "Conséquences du stress maternel pendant la gestation sur l'immunité et la santé des nouveau-nés en élevage",
+   "yil": 2020,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2015.28.4.3033",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5578/kvj.24243",
+   "doi": "10.5578/kvj.24243",
+   "baslik": "Parenteral Applications of Colostrum Serums in Treatment and Prevention of Neonatal Calf Diarrhea",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Kocatepe Veterinary Journal",
+   "url": "https://doi.org/10.5578/kvj.24243",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:en",
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s13028-014-0075-x",
+   "doi": "10.1186/s13028-014-0075-x",
+   "baslik": "Advances in prevention and therapy of neonatal dairy calf diarrhoea: a systematical review with emphasis on colostrum management and fluid therapy",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Acta Veterinaria Scandinavica",
+   "url": "https://doi.org/10.1186/s13028-014-0075-x",
+   "acik_erisim": true,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2026-28833",
+   "doi": "10.3168/jds.2026-28833",
+   "baslik": "Effect of colostrum supplementation administered at a behavior-based alert for calf diarrhea",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2026-28833",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, CR calves had lower odds of receiving an NSAID (OR = 0.10; 95% CI: 0.02-0.45) and milk supplementation (OR = 0.26; 95% CI: 0.09-0.80) than MR calves 14 d post-alert.",
+     "sinif": "bulgu",
+     "birimler": [
+      "14 d",
+      "95%"
+     ]
+    },
+    {
+     "cumle": "These findings suggest that colostrum supplementation following a behavior-based alert may support recovery and longer-term performance in calves that developed diarrhea.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The objective of this randomized clinical trial was to determine whether supplementing colostrum at the time of a behavior-based alert would reduce diarrhea severity and improve feeding behavior, activity, and growth in Holstein calves.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Diarrhea duration did not differ between treatments (incidence rate ratio = 1.11; 95% CI: 0.86-1.43).",
+    "Short-term colostrum supplementation at the time of a behavior-based alert did not reduce diarrhea duration but reduced the need for additional treatments and improved feeding behavior, activity, and growth."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "DK",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/jas/skaf458",
+   "doi": "10.1093/jas/skaf458",
+   "baslik": "The effect of feeding a whey-based colostrum replacer product to calves during the first two weeks of life on calf heath and performance.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of animal science",
+   "url": "https://doi.org/10.1093/jas/skaf458",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Supplementing milk replacer with CR20 tended to reduce (P = 0.06) the incidence of calves treated with antibiotics for diarrhea.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, CR supplementation significantly reduced (P = 0.03) the incidence of calves treated with antibiotics for any reason.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Finally, mortality was significantly reduced (P < 0.01) by more than two-thirds for CR20.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17582/journal.vsrr/2023/9.1.74.81",
+   "doi": "10.17582/journal.vsrr/2023/9.1.74.81",
+   "baslik": "The Effect of Colostrum Feeding Quantities on Calf Immunity and Health",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Veterinary Sciences Research and Reviews",
+   "url": "https://doi.org/10.17582/journal.vsrr/2023/9.1.74.81",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The study found that the group C calves, which received 4 liters of colostrum, had higher body weight, average daily weight gain, and total weight gain than groups A and B.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The findings suggest that providing 4 liters of colostrum to crossbred Holstein Friesian calves within 30 minutes of birth can improve their immunity and health.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Additionally, the total feed intake, average daily feed intake, total serum protein, and serum antibody IgG levels of group C were also higher than those of groups B and A.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22456/1679-9216.17242",
+   "doi": "10.22456/1679-9216.17242",
+   "baslik": "Efeito da suplementação de colostro enriquecido sobre as características morfológicas da mucosa intestinal de bezerros neonatos",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": "Acta Scientiae Veterinariae",
+   "url": "https://doi.org/10.22456/1679-9216.17242",
+   "acik_erisim": true,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This study compares morphologic features of small intestine of calves fed a colostrum second meal at 12 hours of life with concentrations of immunoglobulin G (IgG) higher than 100mg mL -1 (fresh colostrum or artificially prepared with addition of lyophilized colostrum) or smaller than 30mg mL-1.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Use of colostrum with high IgG concentrations, with or without addition of lyophilized colostrum, influenced the precocity of the intestinal mucosa development in newborn calves, suggesting earlier maturation of the mucosa.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.68959/ep.e2604",
+   "doi": "10.68959/ep.e2604",
+   "baslik": "Evaluación del calostro fresco y congelado en la transferencia de inmunidad pasiva de terneros neonatos",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Epistemia Multidisciplinar. Revista Científica y Académica",
+   "url": "https://doi.org/10.68959/ep.e2604",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These findings suggest that frozen colostrum may represent a viable alternative for neonatal calf feeding, provided that appropriate preservation, thawing, and administration procedures are followed.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Statistical analysis revealed no significant differences in immunoglobulin content between fresh and frozen colostrum."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7213/acad.2026.2408",
+   "doi": "10.7213/acad.2026.2408",
+   "baslik": "Transferência de imunidade passiva em bezerros leiteiros aleitados com colostro in natura",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Revista Acadêmica Ciência Animal",
+   "url": "https://doi.org/10.7213/acad.2026.2408",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conclui-se que, embora os resultados indiquem boa eficiência na TIP, a mortalidade neonatal ainda se encontra acima do ideal, sugerindo necessidade de melhorias no manejo higiênico-sanitário e no ambiente de criação dos bezerros.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37609/akya.4279.c17579",
+   "doi": "10.37609/akya.4279.c17579",
+   "baslik": "Buzağı Besleme Teknolojisinin Temelleri",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Buzağı Besleme ve Yetiştirme",
+   "url": "https://doi.org/10.37609/akya.4279.c17579",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1155/vmi/3319844",
+   "doi": "10.1155/vmi/3319844",
+   "baslik": "Molecular and Clinical Study of Bovine Coronavirus and &lt;i&gt;Staphylococcus aureus&lt;/i&gt; Co-Infection Associated With Bovine Respiratory Disease in Iraqi Calves.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Veterinary medicine international",
+   "url": "https://doi.org/10.1155/vmi/3319844",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Local BCoV strains showed considerable sequence divergence compared with international reference strains, suggesting ongoing viral evolution.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17180/vcrz-4s30",
+   "doi": "10.17180/vcrz-4s30",
+   "baslik": "Avis du CNR BEA sur les conséquences du transport chez des veaux âgés de moins de 5 semaines",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.inrae.fr/hal-05325316",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "En 2023, la Commission européenne a publié une proposition de règlement relative à la protection des animaux pendant le transport en vue de remplacer le règlement (CE) nº 1/2005 du Conseil.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "La nouvelle proposition de réglementation augmenterait l’âge minimal autorisé pour le transport des veaux à 5 semaines, alors que l’âge minimal est aujourd’hui de 10 jours (transports de plus de 100 km) à 14 jours (transports de plus de 8 heures).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Des recommandations pour le transport des veaux non sevrés formulées dans l’avis de l’EFSA ou par d’autres auteurs sont rappelées tout au long du rapport.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33785/ijds.2025.v78i01.008",
+   "doi": "10.33785/ijds.2025.v78i01.008",
+   "baslik": "Colostrum quality and the neonatal calf nutrition and growth with or without a source of PUFA supplement",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Indian Journal of Dairy Science",
+   "url": "https://doi.org/10.33785/ijds.2025.v78i01.008",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The colostrum quality or immunoglobulins (Ig) were reduced from 93 to 39 mg/mL on the second day.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The marginal improvement in weight gains and reduced disease risk prompts the recommendation of the supplement/drench FSO 30 mL/d for neonatal calves.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Weight gain in the male calves was higher than in the female calves, although their intake was statistically comparable.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4190/jjlac.16.111",
+   "doi": "10.4190/jjlac.16.111",
+   "baslik": "Study on nutritional infusion therapy in calves with diarrhea based on pathophysiology",
+   "yil": 2025,
+   "dil": "ja",
+   "dergi": "Japanese Journal of Large Animal Clinics",
+   "url": "https://doi.org/10.4190/jjlac.16.111",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1155/vmi/8463332",
+   "doi": "10.1155/vmi/8463332",
+   "baslik": "Impact of Host and Management Factors on Calf Morbidity and Mortality Rates in Smallholder Dairy Farms in Central Ethiopia: A Prospective Cohort Study.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Veterinary medicine international",
+   "url": "https://doi.org/10.1155/vmi/8463332",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/vaccines13070709",
+   "doi": "10.3390/vaccines13070709",
+   "baslik": "Field Monitoring of Colostral BVDV-, BoHV-1-, and BRSV-Specific Serum Antibody Levels in Dairy Calves from Birth to Weaning Fed with Pasteurized Colostrum Pools Obtained from Vaccinated Dams.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Vaccines",
+   "url": "https://doi.org/10.3390/vaccines13070709",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "BoHV-1, BVDV, and BRSV antibody levels decreased steadily until weaning by 69.14%, 38%, and 53%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "38%",
+      "53%",
+      "69.14%"
+     ]
+    },
+    {
+     "cumle": "Conclusions : Vaccination strategies should be planned by considering the presence of maternally derived antibodies and minimizing stress that may negatively affect vaccine titers, thus maximizing vaccine efficacy in calves.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:morte súbita em bezerros",
+   "doi": null,
+   "baslik": "MORTE SÚBITA EM BEZERROS",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Anais do UNIC - Congresso Regional de Práticas Investigativas",
+   "url": "https://periodicos.unifev.edu.br/unic/article/view/1820",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A maternidade deve apresentar água, sombra, conforto, higiene e com localidade de fácil acesso uma vez que a assistência no parto pode ser necessária, após o parto os cuidados com o neonato nas suas primeiras 24 horas são importantes, o mesmo deve realizar ingestão de colostro, que é um leite rico…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10%",
+      "7%"
+     ]
+    },
+    {
+     "cumle": "Por meio das informações obtidas nesse projeto de pesquisa foi observado a inerente necessidade dos cuidados e manejos essenciais da cria de bezerros, buscando evitar ou reduzir a mortalidade.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.19182/remvt.37197",
+   "doi": "10.19182/remvt.37197",
+   "baslik": "Caractérisation des gènes de virulence des souches d’Escherichia coli isolées des veaux souffrant de diarrhée dans la commune de Nikki au Bénin",
+   "yil": 2024,
+   "dil": "fr",
+   "dergi": "Revue d’élevage et de médecine vétérinaire des pays tropicaux",
+   "url": "http://dx.doi.org/10.19182/remvt.37197",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "BJ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51249/easn19.2024.2310",
+   "doi": "10.51249/easn19.2024.2310",
+   "baslik": "Epidemiologia e resistência antimicrobiana da Escherichia coli isoladas de pneumonia em bezerros",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Estudos Interdisciplinares em Ciências da Saúde",
+   "url": "https://doi.org/10.51249/easn19.2024.2310",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2023.36.1.7491",
+   "doi": "10.20870/productions-animales.2023.36.1.7491",
+   "baslik": "Devenir des jeunes ruminants laitiers : comment concilier élevage et attentes sociétales",
+   "yil": 2023,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2023.36.1.7491",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12935/jvma.76.e18",
+   "doi": "10.12935/jvma.76.e18",
+   "baslik": "Identifications and Distributions of Multiple Species and Genotypes of Cryptosporidium at Farms with Calf Deaths and Treatments against Parasites",
+   "yil": 2023,
+   "dil": "ja",
+   "dergi": "Journal of the Japan Veterinary Medical Association",
+   "url": "http://dx.doi.org/10.12935/jvma.76.e18",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22533/at.ed.9732172210126",
+   "doi": "10.22533/at.ed.9732172210126",
+   "baslik": "ESTIMACIÓN DEL COSTO DE TRATAMIENTO PARA DIARREAS Y PROBLEMAS RESPIRATORIOS EN BECERRAS HOLSTEIN LACTANTES SUPLEMENTADAS CON AGUA ELECTROLIZADA",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Journal of Agricultural Sciences Research (2764-0973)",
+   "url": "https://doi.org/10.22533/at.ed.9732172210126",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The cost of treatments was 52.3% lower in the animals where electrolyzed water was supplied.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "52.3%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29393/chjaas37-19pbca50019",
+   "doi": "10.29393/chjaas37-19pbca50019",
+   "baslik": "PRESENCIA DEL VIRUS DE LA LEUCOSIS BOVINA EN MUESTRAS DE CALOSTRO Y SU POTENCIAL PARA INFECTAR TERNEROS",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Chilean journal of agricultural &amp; animal sciences",
+   "url": "https://doi.org/10.29393/chjaas37-19pbca50019",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32707/ercivet.1015846",
+   "doi": "10.32707/ercivet.1015846",
+   "baslik": "Süt Sığırlarında Kuru Dönem Parametreleri ile Buzağı Doğum Ağırlığı ve Neonatal Dönem Sağlık Durumu İlişkisi",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Erciyes Üniversitesi Veteriner Fakültesi Dergisi",
+   "url": "https://doi.org/10.32707/ercivet.1015846",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.35229/jaes.886678",
+   "doi": "10.35229/jaes.886678",
+   "baslik": "Gebe Sığırlara İnaktif Escherichia coli Aşısı Uygulamasının Kolostrum ve Buzağı Kan Serumlarındaki IgG Seviyelerine Etkisinin Araştırılması",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Journal of Anatolian Environmental and Animal Sciences",
+   "url": "https://doi.org/10.35229/jaes.886678",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12935/jvma.74.781",
+   "doi": "10.12935/jvma.74.781",
+   "baslik": "Alimentary Mycosis Caused by Pichia kudriavzevii Associated with Rumen Acidosis in a Calf",
+   "yil": 2021,
+   "dil": "ja",
+   "dergi": "Journal of the Japan Veterinary Medical Association",
+   "url": "https://doi.org/10.12935/jvma.74.781",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4190/jjlac.12.59",
+   "doi": "10.4190/jjlac.12.59",
+   "baslik": "Serum diamine oxidase activity in Japanese Black calves with diarrhea",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Japanese Journal of Large Animal Clinics",
+   "url": "https://doi.org/10.4190/jjlac.12.59",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12935/jvma.72.33",
+   "doi": "10.12935/jvma.72.33",
+   "baslik": "Investigation of Viral Copy Number of Bovine Viral Diarrhea Virus in Serum of Persistently Infected Calves with Colostral Antibodies",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Journal of the Japan Veterinary Medical Association",
+   "url": "https://doi.org/10.12935/jvma.72.33",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29185/hayuretim.359971",
+   "doi": "10.29185/hayuretim.359971",
+   "baslik": "Buzağılarda Yaşama Gücünün Anahtarı “Kolostrum”",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Hayvansal Üretim",
+   "url": "https://doi.org/10.29185/hayuretim.359971",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/cabicompendium.90092",
+   "doi": "10.1079/cabicompendium.90092",
+   "baslik": "calf diarrhea due to mixed infections",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "CABI Compendium",
+   "url": "https://doi.org/10.1079/cabicompendium.90092",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2016-11334",
+   "doi": "10.3168/jds.2016-11334",
+   "baslik": "Effect of concentrate supplementation during the dry period on colostrum quality and effect of colostrum feeding regimen on passive transfer of immunity, calf health, and performance",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2016-11334",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "IE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4314/jab.v104i1.6",
+   "doi": "10.4314/jab.v104i1.6",
+   "baslik": "Effets de la perfusion intensive sur quelques paramètres sanguins chez des veaux atteints de diarrhée aiguë",
+   "yil": 2016,
+   "dil": "fr",
+   "dergi": "Journal of Applied Biosciences",
+   "url": "https://doi.org/10.4314/jab.v104i1.6",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12935/jvma.67.670",
+   "doi": "10.12935/jvma.67.670",
+   "baslik": "Therapeutic Effect of Withholding Milk on Metabolic Acidosis in Diarrhetic Japanese Black Calves",
+   "yil": 2014,
+   "dil": "ja",
+   "dergi": "Journal of the Japan Veterinary Medical Association",
+   "url": "https://doi.org/10.12935/jvma.67.670",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja",
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2012-6339",
+   "doi": "10.3168/jds.2012-6339",
+   "baslik": "Effect of feeding maternal colostrum or plasma-derived or colostrum-derived colostrum replacer on passive transfer of immunity, health, and performance of preweaning heifer calves",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2012-6339",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4190/jjlac.2.7",
+   "doi": "10.4190/jjlac.2.7",
+   "baslik": "Effects of feeding colostrum from E.coli vaccinated dams on protection against Cryptosporidium parvum and lymphocyte subset population in neonatal calves",
+   "yil": 2011,
+   "dil": "ja",
+   "dergi": "Japanese Journal of Large Animal Clinics",
+   "url": "https://doi.org/10.4190/jjlac.2.7",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5354/0716-260x.1991.4651",
+   "doi": "10.5354/0716-260x.1991.4651",
+   "baslik": "Enterotoxigenicidad de cepas de Escherichia coli aisladas desde terneros con diarrea",
+   "yil": 2010,
+   "dil": "es",
+   "dergi": "Avances en Ciencias Veterinarias",
+   "url": "https://doi.org/10.5354/0716-260x.1991.4651",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Temperature equal or higher than 80ºC affected the biological activity of ST (p ≤ 0,05) tested with the suckling mouse assay.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5354/0716-260x.1992.4682",
+   "doi": "10.5354/0716-260x.1992.4682",
+   "baslik": "Detección de anticuerpos antivirus de la leucosis enzoótica bovina en terneros de lechería alimentados con calostro de vacas seropositivas en los primeros meses de vida",
+   "yil": 2010,
+   "dil": "es",
+   "dergi": "Avances en Ciencias Veterinarias",
+   "url": "https://doi.org/10.5354/0716-260x.1992.4682",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 25,
+  "ornek": [
+   {
+    "baslik": "Malatya İli Süt Sığırcılığı İşletmelerinde Malatya İli Süt Sığırcılığı İşletmelerinde Süt Verimi, Buzağı Yaşama Gücü ve Sütten Kesim Uygula…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Buzağı Yetiştirme Programı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Buzağı Yetiştirmede Ekonomik ve Sosyal Boyut",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Buzağı Beslemede Vitaminlerin Önemi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Buzağılarda Solunum Yolu Kompleksi (brdc): Viral-bakteriyel Enfeksiyonlar ve Sürü Düzeyinde Biyogüvenlik Yönetimi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Effects of Prepartum Immunotropic Treatment on Growth Performance, Physiological Status, and Early-Life Adaptation of Holstein Calves",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Case series of neonatal lamb diarrhea syndrome treated with an evidence-based protocol to reduce antibacterial use.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Associations of antimicrobial and multidrug resistance in &lt;i&gt;Escherichia coli&lt;/i&gt; from the fecal flora and housing environment…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "El calostro: fuente de vida para el ternero",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "PREVENÇÃO E TRATAMENTO DE DIARREIA BACTERIANA EM BEZERROS",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Eficiência do manejo de vacinação em matrizes no pré parto como prevenção de diarreia neonatal em bezerros",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Neonatal buzağı ishal olgularında enterik virusların (BRV, BCoV, BVDV, BToV) çoklu enfeksiyonu",
+    "neden": "dışlama terimi: hasta"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1016/j.vas.2022.100238",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.sciencedirect.com/science/article/pii/S2451943X22000096/pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.19044/esj.2020.v16n27p313",
+   "lisans": "cc-by-nc-nd",
+   "yol": "açık PDF https://eujournal.org/index.php/esj/article/download/13423/13564",
+   "durum": "okundu",
+   "sozcuk": 6953,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "a mortality rate higher than 20%.",
+     "sinif": "bulgu",
+     "birimler": [
+      "20%"
+     ]
+    },
+    {
+     "cumle": "cette mortalité a diminué progressivement à mesure que l’âge avance (53%",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "53%"
+     ]
+    },
+    {
+     "cumle": "result, there is a low rate of increment in the number of herds.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "3381 animals",
+    "46 herds",
+    "n=12",
+    "n=8"
+   ]
+  },
+  {
+   "doi": "10.3390/vetsci13060547",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13308302",
+   "durum": "okundu",
+   "sozcuk": 5065,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "In Holstein cows, for example, the risk of dystocia increases 1.38-fold from day 283 of gestation onwards [35].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Calving in an individual calving pen or under tie-stall conditions reduced the risk of increased respiratory sounds during the first 90 days of life compared with births occurring in group calving pens or in cubicles [52].",
+     "sinif": "bulgu",
+     "birimler": [
+      "90 days"
+     ]
+    },
+    {
+     "cumle": "Similarly, overall morbidity during the first 90 days of life was not increased [47].",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "90 days"
+     ]
+    },
+    {
+     "cumle": "In another study, the risk of mortality in the first 60 days of life was lower under these conditions [42].",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "60 days"
+     ]
+    },
+    {
+     "cumle": "Only the use of deep bedding (≥15 cm) reduced the risk of perinatal mortality compared with the other bedding systems [20].",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The reported incidence of dystocia in dairy cows ranges from 2% to 7%, with primiparous cows showing higher rates of dystocia [73].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2%",
+      "7%"
+     ]
+    },
+    {
+     "cumle": "The daily hazard of death during the first 90 days of life was higher in calves born from dystocia [67].",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "90 days"
+     ]
+    },
+    {
+     "cumle": "Severe dystocia increased calf mortality until weaning [66] and up to 120 days of age [58] compared to eutocia.",
+     "sinif": "bulgu",
+     "birimler": [
+      "120 days"
+     ]
+    },
+    {
+     "cumle": "In contrast, another study found no increased risk of death up to 120 days of age after moderate dystocia [58].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "120 days"
+     ]
+    },
+    {
+     "cumle": "Considering the passive transfer of immunity, the risk of calf morbidity, and the risk of calf mortality used as outcomes, the population is dairy calves, and the interventions were induction of parturition, recommended management procedures of the calving cow, performing birth monitoring, and cows…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The direction of statistically significant effects is indicated with “+” to mark a positive or desirable effect, “=” to mark no effect or a neutral effect, and −to mark a negative or undesirable effect.",
+    "No significant effect of birth induction on this parameter was detected.",
+    "In all investigated groups, calf vitality did not differ from that of calves born after spontaneous parturition, with the exception of the aglepristone group."
+   ],
+   "orneklem": [
+    "139,600 cows",
+    "1449 cows",
+    "3 cows",
+    "3081 cows",
+    "559,304 cows",
+    "n = 1",
+    "n = 2",
+    "n = 3"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "University of Guelph",
+    "sayi": 54
+   },
+   {
+    "ad": "Universidade de São Paulo",
+    "sayi": 26
+   },
+   {
+    "ad": "University of California, Davis",
+    "sayi": 23
+   },
+   {
+    "ad": "Cornell University",
+    "sayi": 22
+   },
+   {
+    "ad": "Teagasc - The Irish Agriculture and Food Development Authority",
+    "sayi": 18
+   },
+   {
+    "ad": "The Ohio State University",
+    "sayi": 18
+   },
+   {
+    "ad": "Kansas State University",
+    "sayi": 17
+   },
+   {
+    "ad": "Ghent University",
+    "sayi": 17
+   },
+   {
+    "ad": "New York State College of Veterinary Medicine",
+    "sayi": 15
+   },
+   {
+    "ad": "University of Minnesota",
+    "sayi": 13
+   },
+   {
+    "ad": "Michigan State University",
+    "sayi": 13
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 12
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 237
+   },
+   {
+    "ad": "Canada",
+    "sayi": 93
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 68
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 47
+   },
+   {
+    "ad": "China",
+    "sayi": 45
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 39
+   },
+   {
+    "ad": "Spain",
+    "sayi": 30
+   },
+   {
+    "ad": "Russia",
+    "sayi": 30
+   },
+   {
+    "ad": "Germany",
+    "sayi": 29
+   },
+   {
+    "ad": "Ethiopia",
+    "sayi": 28
+   },
+   {
+    "ad": "France",
+    "sayi": 27
+   },
+   {
+    "ad": "Egypt",
+    "sayi": 26
+   }
+  ],
+  "turkiye": 39
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 133.0,
+ "ram_mb_tepe": 140.3,
+ "ts": "2026-12-13T21:18:45Z",
+ "publish_enabled": false
+}

@@ -5,7 +5,7 @@ from contextlib import closing
 import duckdb
 from app.site_memory import canonical
 
-DERIVED={"site_review","date_confidence"}
+DERIVED={"site_review","date_confidence","okuyan_ortam"}  # okuyan_ortam: dağıtık toplamada hangi ortamın okuduğu (içerik değil)
 
 def digest(payload):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()

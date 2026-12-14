@@ -46,6 +46,9 @@ AGENT = "AgroEngine research (https://github.com/mefistotales-cell/AgroEngine-Co
 ARALIK = {"api.openalex.org": 0.2, "api.crossref.org": 1.0, "www.ebi.ac.uk": 2.0, "doaj.org": 1.0,
           "api.semanticscholar.org": 3.0}
 YENIDEN, BEKLE_UST = 2, 30
+# Devre kesici (14 Aralık 2026, benchmark-100 görev 7/82): bir host aynı çalıştırmada KESICI_ESIK kez 429'u yeniden
+# denemelere rağmen sürdürürse, KESICI_SN boyunca o hosta istek gönderilmez (kaynak dinlenir; tekrar eden boş istek yok).
+KESICI_ESIK, KESICI_SN = 2, 900
 # Otomatik aramayı reddeden kaynaklar (ad → neden): yayınlarına izinli dizinlerden (OpenAlex) ulaşılır.
 # AGRIS (13 Aralık 2026): robots.txt'nin ikinci `*` grubu /search/*?query=* adresine izin veriyor (RFC 9309 grup
 # birleştirme), fakat sunucu aramada bot doğrulaması (Cloudflare "Just a moment", HTTP 403) döndürüyor; tarayıcıyla
@@ -66,13 +69,38 @@ class Erisilemedi(Exception):
         self.neden = neden
 
 
-def _ham_get(url, timeout=30, max_bytes=4_000_000):
-    req = _ureq.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
+# Kabul başlığı: arama API'leri JSON, Europe PMC tam metni XML (yalnız JSON kabulünde HTTP 406), açık kopyalar PDF/HTML
+# döndürür. 13 Aralık 2026 ölçümü: PMC6332916 fullTextXML, "application/json" ile 406, bu başlıkla 200 (~25–32 sn).
+KABUL = "application/json, application/xml;q=0.9, text/xml;q=0.9, application/pdf;q=0.8, text/html;q=0.7, */*;q=0.5"
+
+
+# Host başına okuma zaman aşımı (sn). Europe PMC REST ilk bayta 13 Aralık 2026'da 18–45 sn yanıt verdi.
+ZAMAN_ASIMI = {"www.ebi.ac.uk": 90}
+
+
+def _ham_get(url, timeout=None, max_bytes=4_000_000):
+    timeout = timeout or ZAMAN_ASIMI.get(_up.urlsplit(url).hostname, 45)
+    req = _ureq.Request(url, headers={"User-Agent": AGENT, "Accept": KABUL})
     with _ureq.urlopen(req, timeout=timeout) as r:
         raw = r.read(max_bytes + 1)
     if len(raw) > max_bytes:
         raise ValueError("yanıt çok büyük")
     return raw
+
+
+def retry_after_sn(deger, varsayilan):
+    """Retry-After: saniye ya da HTTP tarihi (RFC 9110). Okunamazsa varsayılan."""
+    s = str(deger or "").strip()
+    if s.isdigit():
+        return int(s)
+    if s:
+        from email.utils import parsedate_to_datetime
+        from datetime import datetime, timezone
+        try:
+            return max(0, int((parsedate_to_datetime(s) - datetime.now(timezone.utc)).total_seconds()))
+        except (TypeError, ValueError):
+            pass
+    return varsayilan
 
 
 class Istemci:
@@ -81,6 +109,7 @@ class Istemci:
     def __init__(self, get=None, robots_get=None, sleep=_time.sleep, clock=_time.monotonic):
         self.get, self.robots_get = get or _ham_get, robots_get or (lambda u: _ham_get(u, max_bytes=500_000))
         self.sleep, self.clock, self.son = sleep, clock, {}
+        self.hiz_reddi, self.kesik = {}, {}  # host → üst üste kalıcı 429 sayısı; host → kesicinin açılacağı an
 
     def json(self, url):
         return json.loads(self.ham(url))
@@ -98,18 +127,26 @@ class Istemci:
             if kurallar.kind == robots_gate.PARSED:
                 raise Erisilemedi("robots.txt izin vermiyor")
             raise Erisilemedi(f"robots.txt doğrulanamadı, temkinli ret: {kurallar.reason}")
+        if self.kesik.get(host, -1e9) > self.clock():
+            raise Erisilemedi(f"HTTP 429: {host} bu çalıştırmada hız sınırında, istek gönderilmedi (devre kesici)")
         for deneme in range(YENIDEN + 1):
             bekle = ARALIK.get(host, 1.0) - (self.clock() - self.son.get(host, -1e9))
             if bekle > 0:
                 self.sleep(bekle)
             try:
-                return self.get(url)
+                yanit = self.get(url)
+                self.hiz_reddi.pop(host, None)
+                return yanit
             except _uerr.HTTPError as e:
                 if e.code == 429 or e.code >= 500:
                     if deneme == YENIDEN:
+                        if e.code == 429:
+                            self.hiz_reddi[host] = self.hiz_reddi.get(host, 0) + 1
+                            if self.hiz_reddi[host] >= KESICI_ESIK:
+                                self.kesik[host] = self.clock() + KESICI_SN
                         raise Erisilemedi(f"HTTP {e.code}: {YENIDEN} yeniden denemeden sonra sürdü") from e
                     ra = (e.headers or {}).get("Retry-After") if hasattr(e, "headers") else None
-                    self.sleep(min(int(ra) if str(ra or "").isdigit() else 2 ** (deneme + 1), BEKLE_UST))
+                    self.sleep(min(retry_after_sn(ra, 2 ** (deneme + 1)), BEKLE_UST))
                     continue
                 raise Erisilemedi(f"HTTP {e.code}: kaynak isteği reddetti") from e
             except (_uerr.URLError, TimeoutError, OSError) as e:

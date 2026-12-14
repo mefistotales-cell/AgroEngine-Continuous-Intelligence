@@ -1,0 +1,76 @@
+{
+ "gorev": 10,
+ "aday": 709,
+ "etiketli_yayin": 79,
+ "etiketli_cumle": 50,
+ "kural_setleri": {
+  "K0": {
+   "ilgili_yayin": 709,
+   "bulgu_cumlesi": 311,
+   "yayin_kesinlik": 0.57,
+   "yayin_duyarlilik": 1.0,
+   "yayin_konu_disi_orani": 0.43,
+   "yayin_karisiklik": {
+    "dp": 45,
+    "yp": 34,
+    "yn": 0,
+    "dn": 0
+   },
+   "bulgu_kesinlik": 0.24,
+   "bulgu_duyarlilik": 1.0,
+   "bulgu_karisiklik": {
+    "dp": 12,
+    "yp": 38,
+    "yn": 0
+   },
+   "dersler": null
+  },
+  "K1": {
+   "ilgili_yayin": 362,
+   "bulgu_cumlesi": 47,
+   "yayin_kesinlik": 0.868,
+   "yayin_duyarlilik": 0.733,
+   "yayin_konu_disi_orani": 0.132,
+   "yayin_karisiklik": {
+    "dp": 33,
+    "yp": 5,
+    "yn": 12,
+    "dn": 29
+   },
+   "bulgu_kesinlik": 0.667,
+   "bulgu_duyarlilik": 0.333,
+   "bulgu_karisiklik": {
+    "dp": 4,
+    "yp": 2,
+    "yn": 8
+   },
+   "dersler": null
+  },
+  "K2": {
+   "ilgili_yayin": 361,
+   "bulgu_cumlesi": 23,
+   "yayin_kesinlik": 0.868,
+   "yayin_duyarlilik": 0.733,
+   "yayin_konu_disi_orani": 0.132,
+   "yayin_karisiklik": {
+    "dp": 33,
+    "yp": 5,
+    "yn": 12,
+    "dn": 29
+   },
+   "bulgu_kesinlik": 0.667,
+   "bulgu_duyarlilik": 0.167,
+   "bulgu_karisiklik": {
+    "dp": 2,
+    "yp": 1,
+    "yn": 10
+   },
+   "dersler": [
+    "D01",
+    "D02",
+    "D08",
+    "D09"
+   ]
+  }
+ }
+}

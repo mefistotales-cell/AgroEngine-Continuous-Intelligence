@@ -125,7 +125,7 @@ class GitHub:
             headers={"Authorization": "Bearer " + self.token, "Accept": "application/vnd.github+json",
                      "Content-Type": "application/json", "User-Agent": "AgroEngine-health"})
         with urllib.request.urlopen(req, timeout=25) as r:
-            return json.loads(r.read(8_000_000) or b"null")
+            return json.loads(r.read(16_000_000) or b"null")
 
     def runs(self):
         data = self.request("GET", f"/actions/workflows/{WORKFLOW}/runs?branch=main&status=completed&per_page=10")
@@ -138,21 +138,30 @@ class GitHub:
             return None
         return commit["commit"]["committer"]["date"]
 
-    def queue_report(self):
-        """data dalındaki bekleyen analiz özeti; yoksa None (kuyruk henüz kurulmadı)."""
+    def archive_json(self, path):
+        """data dalındaki JSON dosyası; yoksa None.
+
+        İçerik API'si 1 MB'tan büyük dosyada `content` alanını boş döndürür (encoding "none"); bu durumda aynı
+        dosya git blob API'sinden (100 MB'a kadar, base64) okunur. server-status.json 13 Aralık 2026'da 1,5 MB'a
+        büyüdü ve sağlık denetimi boş metni JSON diye çözmeye çalışırken çöküyordu.
+        """
         try:
-            data = self.request("GET", "/contents/archive/analysis-queue.json?ref=data")
+            data = self.request("GET", f"/contents/{path}?ref=data")
         except urllib.error.HTTPError:
             return None
-        return json.loads(base64.b64decode(data["content"]))
+        content = data.get("content") or ""
+        if not content.strip() or data.get("encoding") == "none":
+            data = self.request("GET", f"/git/blobs/{data['sha']}")
+            content = data.get("content") or ""
+        return json.loads(base64.b64decode(content))
+
+    def queue_report(self):
+        """data dalındaki bekleyen analiz özeti; yoksa None (kuyruk henüz kurulmadı)."""
+        return self.archive_json("archive/analysis-queue.json")
 
     def server_status(self):
         """Sunucunun son paketi (data: archive/server-status.json); yoksa None (eşitleme henüz kurulmadı)."""
-        try:
-            data = self.request("GET", "/contents/archive/server-status.json?ref=data")
-        except urllib.error.HTTPError:
-            return None
-        return json.loads(base64.b64decode(data["content"]))
+        return self.archive_json("archive/server-status.json")
 
     def ensure_label(self):
         try:

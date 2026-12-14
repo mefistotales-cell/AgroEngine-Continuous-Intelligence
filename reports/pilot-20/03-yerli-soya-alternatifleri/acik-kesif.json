@@ -1,0 +1,292 @@
+{
+ "gorev": {
+  "gorev_id": "arg-1ce8374677e47dc1",
+  "konu": "yem",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "Mısır silajı, KM en yüksek örnek: enerji: enerji değeri kaydı yok; protein: protein oranı kaydı yok",
+  "oncelik": "P1",
+  "puan": 60
+ },
+ "sure_sn": 187.3,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 4,
+  "ham_sonuc": 88,
+  "ilgili_yayin": 46,
+  "cozum_cumlesi_olan": 24,
+  "olculmus_etki_olan": 10,
+  "acik_erisim": 38,
+  "turkiye_adresli": 4,
+  "dil_basina": {
+   "en": 20,
+   "es": 6,
+   "tr": 6,
+   "pt": 5,
+   "de": 3,
+   "fr": 3,
+   "sp": 1,
+   "fa": 1,
+   "bilinmiyor": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=alternative%20feed%20cost%20reduction",
+   "tr": "https://search.scielo.org/?q=alternatif%20yem%20maliyet%20azaltma",
+   "es": "https://search.scielo.org/?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
+   "pt": "https://search.scielo.org/?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
+   "fr": "https://search.scielo.org/?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
+   "de": "https://search.scielo.org/?q=alternative%20Futtermittel%20Kostensenkung"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=alternative%20feed%20cost%20reduction",
+   "tr": "https://dergipark.org.tr/tr/search?q=alternatif%20yem%20maliyet%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
+   "pt": "https://dergipark.org.tr/tr/search?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
+   "fr": "https://dergipark.org.tr/tr/search?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
+   "de": "https://dergipark.org.tr/tr/search?q=alternative%20Futtermittel%20Kostensenkung"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=alternative%20feed%20cost%20reduction",
+   "tr": "https://hal.science/search/index/?q=alternatif%20yem%20maliyet%20azaltma",
+   "es": "https://hal.science/search/index/?q=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
+   "pt": "https://hal.science/search/index/?q=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
+   "fr": "https://hal.science/search/index/?q=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
+   "de": "https://hal.science/search/index/?q=alternative%20Futtermittel%20Kostensenkung"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=alternative%20feed%20cost%20reduction",
+   "tr": "https://agris.fao.org/search/en?query=alternatif%20yem%20maliyet%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=alimentaci%C3%B3n%20alternativa%20reducci%C3%B3n%20costos",
+   "pt": "https://agris.fao.org/search/en?query=alimentos%20alternativos%20redu%C3%A7%C3%A3o%20custos",
+   "fr": "https://agris.fao.org/search/en?query=aliments%20alternatifs%20r%C3%A9duction%20co%C3%BBts",
+   "de": "https://agris.fao.org/search/en?query=alternative%20Futtermittel%20Kostensenkung"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Kaba Yem Kaynağı Olarak Şerbetçi Otu (Humulus lupulus L.)",
+   "yil": 2021,
+   "doi": null,
+   "url": "https://dergipark.org.tr/tr/pub/bseufbd/issue/70447/1027051",
+   "dergi": "Bilecik Şeyh Edebali Üniversitesi Fen Bilimleri Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "For this reason, alternative roughage sources should be included in the rations.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Optimal dairy feed input selection under alternative feeds availability and relative prices",
+   "yil": 2019,
+   "doi": "10.1016/j.inpa.2019.03.004",
+   "url": "https://doi.org/10.1016/j.inpa.2019.03.004",
+   "dergi": "Information Processing in Agriculture",
+   "dil": "en",
+   "ulkeler": [
+    "NL",
+    "OM",
+    "US"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Furthermore, and on average, multiple meal feed scenarios provided 10% higher dietary crude protein contents compared to grain based feed scenarios (i.e.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Meanwhile, multiple meal feeding cost was 11% lower than that in the grain based feeding scenarios.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Additionally, the use of multiple meals reduces alfalfa dietary inclusion by 7% on dry matter basis.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Welding productivity improvement by novel high deposition dual wire gas metal arc welding technology",
+   "yil": 2026,
+   "doi": "10.1016/j.jmrt.2026.11.223",
+   "url": "http://www.sciencedirect.com/science/article/pii/S223878542603142X",
+   "dergi": "Journal of Materials Research and Technology",
+   "dil": "en",
+   "ulkeler": [
+    "NL"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Results demonstrate that a preheated secondary wire feeding ratio of 67% (2/3 of the primary wire speed during filling passes) ensures smooth wire entry and prevents solid-to-solid contact.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "This optimized configuration yielded a 30% reduction in total welding time and a 30% decrease in total cumulative linear energy, preserving the low-heat-input regime characteristic of GMAW.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "However, current strategies to improve productivity, such as increasing wire feed speed or wire diameter, are limited by process stability and inherently result in higher heat input negatively affecting joint properties.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Sunflower Protein Concentrate as an Alternative to Soybean Meal in Broiler Diets: Effects on Growth Performance, Ileal Amino Acid Digestibility, and Intestinal Fermentation.",
+   "yil": 2026,
+   "doi": "10.3390/ani16223646",
+   "url": "https://doi.org/10.3390/ani16223646",
+   "dergi": "Animals : an open access journal from MDPI",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Increasing SBM replacement with SFC improved growth performance, with significant linear responses for body weight (BW), BW gain (BWG), and feed conversion ratio (FCR) over the 35-day experimental period ( p   p   p  < 0.05), indicating reduced proteolytic fermentation.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Despite higher feed costs with increasing SFC inclusion, SFC 2/3 provided the most favorable balance between performance and economic return.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The combined biological and economic responses indicate that partial replacement, particularly around two-thirds of SBM protein, may provide a more favorable balance than complete replacement under the price conditions evaluated.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Uso de residuos citrícolas en la alimentación de bovinos y caprinos lecheros: revisión sistemática",
+   "yil": 2026,
+   "doi": "10.29059/cvpa.v4i1.49",
+   "url": "https://doi.org/10.29059/cvpa.v4i1.49",
+   "dergi": "Ciencias Veterinarias y Producción Animal",
+   "dil": "es",
+   "ulkeler": [
+    "MX"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "En ganado bovino, la inclusión del 12.3% en MS en la dieta mejora la producción láctea diaria (38.0 kg/d.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "En cabras la inclusión del 59.4% en MS mejora la producción de leche diaria (reportando hasta 2.01 kg/d).",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Alimentos funcionales, una nueva alternativa de alimentación",
+   "yil": 2006,
+   "doi": "10.22579/20112629.194",
+   "url": "http://dx.doi.org/10.22579/20112629.194",
+   "dergi": "Orinoquia",
+   "dil": "es",
+   "ulkeler": [
+    "ES"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "El consecuente crecimiento en la producción, mercado y consumo de los alimentos funcionales crea nuevas alternativas económicas y empresariales, que para muchos países pueden constituir además de la generación de divisas, una excelente alternativa en la lucha por mejorar la nutrición y salud de sus ",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Resulta casi familiar encontrar actualmente en los supermercados de muchos países del mundo, alimentos que reducen el colesterol, ayudan a disminuir el peso corporal, evitan la osteoporosis, regulan la tensión arterial, o inclusive caramelos que evitan la caries dental.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Foods that reduce cholesterol intake, help weight loss, avoid osteoporosis, regulate blood pressure and even candy that prevents dental cavities can habitually be found in many supermarkets around the world.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "[ICT in the evaluation of the quality of medical care].",
+   "yil": 2025,
+   "doi": "10.5281/zenodo.14901762",
+   "url": "https://doi.org/10.5281/zenodo.14901762",
+   "dergi": "Revista medica del Instituto Mexicano del Seguro Social",
+   "dil": "sp",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The cost of the IP was 9.3 times higher than that of the VV.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Background The Virtual Verification Application (VVA) was developed as an information and communication technology with the potential to support the formative aspect of evaluation, reduce costs, improve productivity, and provide results and feedback immediately.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Conclusions The VVA and the IP evaluations have similar performance, with a significant reduction in costs.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "<b>Fish by-product meal in diets for commercial laying hens",
+   "yil": 2017,
+   "doi": "10.4025/actascianimsci.v39i3.34102",
+   "url": "https://periodicos.uem.br/ojs/index.php/ActaSciAnimSci/article/view/34102",
+   "dergi": "Acta Scientiarum: Animal Sciences",
+   "dil": "en",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "This study aimed to evaluate the increasing levels (0, 1, 2, 3 e 4%) of fish by-product meal in diets for laying hens on performance, egg quality and economic analysis.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "It can be concluded that fish by-product meal can be used in diets for hens as alternative feed, with better results in egg production, feed conversion, egg weight, yolk-albumen ratio and a reduction in feed cost and production cost.",
+     "tur": "nitel_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}
