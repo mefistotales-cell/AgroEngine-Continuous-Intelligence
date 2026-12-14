@@ -363,7 +363,7 @@ def test_ozet_bilgisi_kapali_erisim_once_ozet_metni_saklanmaz(tmp_path):
 
     db = tb.baglan(durum)
     r = tb.ozet_bilgileri(db, {**c, "belge_isleme": {**c["belge_isleme"]}}, SIMDI, 2, getir, yol, uyku=lambda s: None)
-    assert r == {"secilen": 2, "ozetli": 1, "hata": None}
+    assert r == {"secilen": 2, "sorulan": 2, "ozetli": 1, "hata": None}
     assert "W2%7CW3" in istek[0] or "W2|W3" in istek[0]  # kapalı önce, sonra en yeni yıl
     assert "mailto" not in istek[0]
     rows = {o: (k, json.loads(a)) for o, k, a in db.execute("SELECT openalex, kullanim, alanlar FROM ozet_bilgi")}
@@ -620,3 +620,88 @@ def test_ortalama_hatali_satir_baslik_sayilmaz():
         ("Initial weight [g]", "30.2", "0.48", None, "g"), ("Initial weight [g]", "30.21", "0.44", None, "g"),
         ("Weight gain [%]", "166.95", "9.07", "a", "%"), ("Weight gain [%]", "164.7", "10.8", "b", "%")]
     assert [d["neden"] for d in dog] == ["birim yok", "birim yok"]  # SGR: birim yazmıyor
+
+
+def test_ozet_429_alinan_partiler_korunur_kisa_retry_after_bir_kez_beklenir(tmp_path):
+    import urllib.error
+    from email.message import Message
+    c = te.yapilandirma()
+    durum = hazir(tmp_path, [])
+    yol = kunye_dosyasi(tmp_path, [kn(i, yil=2020) for i in range(1, 121)])  # 3 parti (50+50+20)
+
+    def h(ra):
+        m = Message()
+        m["Retry-After"] = str(ra)
+        return urllib.error.HTTPError("https://api.openalex.org/works", 429, "Too Many", m, None)
+    yanitlar = [{"results": []}, h(5), {"results": []}, h(3600)]
+    bekle = []
+
+    def getir(url):
+        y = yanitlar.pop(0)
+        if isinstance(y, Exception):
+            raise y
+        return y
+    db = tb.baglan(durum)
+    r = tb.ozet_bilgileri(db, c, SIMDI, 120, getir, yol, uyku=bekle.append)
+    assert r["secilen"] == 120 and r["sorulan"] == 100 and "Retry-After 3600" in r["hata"]
+    assert 5 in bekle and 3600 not in bekle  # kısa bekleme bir kez; uzun beklenmez
+    assert db.execute("SELECT count(*) FROM ozet_bilgi").fetchone()[0] == 100  # sorulmayan 20 sonraki çalışmaya kalır
+    r2 = tb.ozet_bilgileri(db, c, SIMDI, 120, lambda u: {"results": []}, yol, uyku=lambda s: None)
+    assert r2["secilen"] == 20 and r2["hata"] is None
+
+
+def test_sure_asimi_belge_hatasi_sayilmaz_ve_butce_yetmezse_yeni_belge_baslamaz(tmp_path):
+    c = te.yapilandirma()
+    durum = hazir(tmp_path, [("https://adana.tarimorman.gov.tr/Belgeler/a.pdf", "il-01", "Adana"),
+                             ("https://adana.tarimorman.gov.tr/Belgeler/b.pdf", "il-01", "Adana")])
+
+    def donustur(data, cfg):
+        raise TimeoutError("Docling tek belge süre sınırı (5 sn)")
+    indir = lambda url, meta: {"status": "yeni", "data": PDF, "meta": {"sha256": url, "status": "yeni"}}  # noqa: E731
+    k = dict(indir=indir, donustur=donustur, robots_for=lambda u: Kural(), iller=["Adana"])
+    out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI, c=c, **k)
+    assert {r["durum"] for r in out["calisma"]["sonuclar"]} == {"sure_asimi"}
+    assert out["kayit"]["dogrulama_kuyrugu"] == 0  # süre aşımı doğrulama kuyruğuna girmez
+    db = tb.baglan(durum)
+    assert {r[0] for r in db.execute("SELECT sonraki_deneme FROM dosya")} == {(SIMDI + timedelta(days=1)).isoformat(timespec="seconds")}
+    c2 = json.loads(json.dumps(c))
+    c2["belge_isleme"]["en_az_kalan_sn"] = c2["belge_isleme"]["butce_sn"] + 1  # bütçe yetmiyor
+    out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI + timedelta(days=2), c=c2, **k)
+    assert out["calisma"]["secilen"] == 2 and out["calisma"]["islenen"] == 0
+    assert "alt_surec_tepe_mb" in out["kaynak_tuketimi"]
+
+
+def test_docling_alt_surecte_sure_dolunca_sonlandirilir(monkeypatch):
+    import time as _t
+
+    from app.comparison import science_fulltext as sf
+
+    class Havuz:
+        def __init__(self):
+            self.sonlandi = False
+
+        def apply_async(self, f, args):
+            class S:
+                def get(self, timeout):
+                    import multiprocessing
+                    _t.sleep(0)
+                    raise multiprocessing.TimeoutError()
+            return S()
+
+        def terminate(self):
+            self.sonlandi = True
+
+        def join(self):
+            pass
+    h = Havuz()
+
+    class Baglam:
+        def Pool(self, n, maxtasksperchild=None):  # noqa: N802
+            return h
+    import multiprocessing
+    monkeypatch.setattr(multiprocessing, "get_context", lambda yontem: Baglam())
+    try:
+        sf.docling_isolated(b"%PDF", {}, 5)
+        raise AssertionError("TimeoutError bekleniyordu")
+    except TimeoutError as e:
+        assert "5 sn" in str(e) and h.sonlandi

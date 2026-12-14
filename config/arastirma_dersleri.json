@@ -175,6 +175,32 @@
         "deger": "Tablo başlığında tek bir açık birim yazıyorsa ve sütun başlığı ile satır etiketinde birim yoksa birim tablo başlığından alınır; kayıt birim_kaynagi: tablo_basligi taşır (tob_kurumlari.json belge_isleme.tablo_basligi_birimi)."
       },
       "onlem": "Editör onayı bekliyor; varsayılan kapalı. Açılmadan önce yanlış birim atanan hücre sayısı ölçülmeli (hedef 0); başlıkta birden çok birim varsa uygulanmaz."
+    },
+    {
+      "id": "D22",
+      "durum": "aday",
+      "ilk_gorulme": "bilim motoru künye denetimi (14 Aralık 2026): 70 künyenin 3'ü diş hekimliği yayını (10.1016/j.jdsr.2025.12.001, 10.1186/s12903-026-07688-x, 10.1186/s12903-026-08289-4)",
+      "hata": "Kök kanalı yıkaması ('irrigation activation'), implant ve tükürük çalışmaları 'irrigation' sözcüğüyle tarımsal sulama araştırması sanıldı; ortak dışlama listesinde diş hekimliği terimi yok.",
+      "kural": {
+        "tur": "dislama",
+        "terimler": [
+          "root canal",
+          "endodontic",
+          "endodontics",
+          "dental",
+          "dentistry",
+          "tooth",
+          "teeth",
+          "periodontal",
+          "orthodontic",
+          "dental implant",
+          "salivary",
+          "oral health",
+          "diş hekimliği",
+          "kök kanal"
+        ]
+      },
+      "onlem": "Editör onayı bekliyor. Etkin olursa ortak dışlamaya girer (cozum_kesfi, science, arastirma_yurutucu). 'dental' ve 'tooth' tarımda nadirdir; hayvan diş sağlığı yayınlarını da dışlar, yanlış negatif riski ölçülmeli."
     }
   ]
 }

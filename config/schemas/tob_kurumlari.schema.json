@@ -304,6 +304,18 @@
     "tablo_basligi_birimi": {
      "type": "boolean",
      "description": "Ders D21 (aday): birimi tablo başlığından (caption) al; varsayılan kapalı, açmak editör onayı ister."
+    },
+    "tek_belge_sn": {
+     "type": "integer",
+     "minimum": 30,
+     "maximum": 900,
+     "description": "Tek belgenin Docling alt sürecine verilen en uzun süre; dolarsa süreç sonlandırılır, belge ertesi gün yeniden denenir."
+    },
+    "en_az_kalan_sn": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 600,
+     "description": "Bütçede bu kadar süre kalmadıysa yeni belgeye başlanmaz (adım süresi bütçeyi aşmasın)."
     }
    }
   },

@@ -318,6 +318,28 @@ def convert(pdf_bytes, cfg):
             return converter().convert(str(path)).document
 
 
+def _docling_child(pdf_bytes, cfg):
+    """Alt süreç: PDF → (bloklar, tablolar, alt sürecin tepe belleği MB)."""
+    import resource
+    blocks, tables = blocks_from_docling(convert(pdf_bytes, cfg))
+    return blocks, tables, round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)
+
+
+def docling_isolated(pdf_bytes, cfg, timeout_s):
+    """Docling'i ayrı süreçte çalıştırır: modeller ve sayfa görüntüleri her belgeden sonra bırakılır (sunucu 4 GB, servis
+    sınırı 2 GB). Süre dolarsa alt süreç sonlandırılır ve TimeoutError fırlar. → (bloklar, tablolar, tepe MB)."""
+    import multiprocessing
+    from app.comparison import science_fulltext as modul  # -m ile çalışınca da işlev adıyla taşınabilir olsun
+    pool = multiprocessing.get_context("spawn").Pool(1, maxtasksperchild=1)
+    try:
+        return pool.apply_async(modul._docling_child, (pdf_bytes, cfg)).get(timeout=max(1, timeout_s))
+    except multiprocessing.TimeoutError:
+        raise TimeoutError(f"Docling tek belge süre sınırı ({int(timeout_s)} sn)") from None
+    finally:
+        pool.terminate()
+        pool.join()
+
+
 def blocks_from_docling(doc):
     """Docling belgesi → (bloklar, tablolar). Blok: {"kind": "heading"|"text", "text", "page"}.
     Tablo: {"index", "page", "rows", "caption"} (hücre metni; hazineye yazılmaz, yalnız eşleştirmede kullanılır)."""
@@ -553,7 +575,8 @@ def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None
         except Exception as e:  # kanal sorulamadı: PDF'i olmayan kayıt bu çalışmada sürümlenmez (yanlış "kanal yok" yazılmaz)
             records = None
             out["epmc_error"] = f"{type(e).__name__}: {str(e)[:160]}"
-    pdf_extract = extract or (lambda data, c: blocks_from_docling(convert(data, c)))
+    # PDF kanalı Docling'i ayrı süreçte çalıştırır (bellek her belgeden sonra bırakılır; tek belge en çok 300 sn).
+    pdf_extract = extract or (lambda data, c: docling_isolated(data, c, c.get("pdf_timeout_s", 300))[:2])
     pdf_seen = 0
     for key, p, sources in chosen:
         ft = p["fulltext"]
