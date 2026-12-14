@@ -346,3 +346,12 @@ def test_ozetteki_html_kalintisi_cumlelere_tasinmaz():
     assert c[1].startswith("A utilização de lodo")
     assert "kg ha\u22121" in c[2] and "p < 0.05" in c[2]
     assert not any("&" in x or "<p>" in x for x in c)
+
+
+def test_verim_hafizasindaki_birlesim_istenmez_ama_kayda_gecer():
+    hasta = _work("10.1/don", "Frost protection of citrus", "Microsprinkler irrigation reduced frost damage of citrus by 30%.")
+    ag = _don_agi(**{"api.openalex.org/works?search=citrus": _openalex(hasta)})
+    s = ck.kesfet("Narenciyede don", "don", "citrus", istemci=ag.istemci(), saglayicilar=["openalex"], diller=["en"], metin_ust=0,
+                  atla={("openalex", "en"): "verim hafızası: 40 denemede 0 özgün ilgili yayın"})
+    assert s["adaylar"] == [] and s["denemeler"][0]["durum"] == "atlandi"
+    assert s["denemeler"][0]["neden"].startswith("verim hafızası") and s["ozet"]["deneme"] == 0 and s["ozet"]["atlandi"] == 1

@@ -229,3 +229,25 @@ def test_tam_metin_kalici_hatayi_ve_engelli_hostu_yeniden_istemez(tmp_path):
     assert [x["durum"].split(" (")[0] for x in out] == ["atlandı: hafızada kalıcı erişim hatası"] * 5 + \
         ["atlandı: hafızada izin reddeden host"] * 2  # hafıza atlaması deneme hakkı tüketmez; f ve g yine denenir
     assert len(ist.istenen) == 2
+
+
+def test_verim_hafizasi_ozgun_ilgili_getirmeyen_birlesimi_atlar(tmp_path):
+    import json
+    import time
+    simdi = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    ham = tmp_path / "onceki" / "ham"
+    ham.mkdir(parents=True)
+    for i in range(25):
+        (ham / f"{i:02d}-x.json").write_text(json.dumps({"ts": simdi, "denemeler": [
+            {"saglayici": "doaj", "dil": "ja", "durum": "sonuc_yok", "ilgili": 0},
+            {"saglayici": "openalex", "dil": "zh", "durum": "sonuc_var", "ilgili": 1},  # az ama özgün: korunur
+            {"saglayici": "semanticscholar", "dil": "en", "durum": "erisilemedi", "ilgili": 0},  # 429 verimsizlik değildir
+            {"saglayici": "doaj", "dil": "atlanan", "durum": "atlandi"}],
+            "adaylar": [{"karar": "ilgili", "bulan": ["openalex:zh"]}, {"karar": "ilgili", "bulan": ["openalex:zh", "doaj:ja"]}]}),
+            encoding="utf-8")
+    (ham / "99-eski.json").write_text(json.dumps({"ts": "2025-01-01T00:00:00Z", "denemeler": [
+        {"saglayici": "openalex", "dil": "fr", "durum": "sonuc_yok", "ilgili": 0}] * 30}), encoding="utf-8")
+    v = gc.verim(tmp_path)
+    assert v[("doaj", "ja")] == {"deneme": 25, "ilgili": 0, "ozgun": 0, "erisilemedi": 0}
+    assert ("openalex", "fr") not in v and ("doaj", "atlanan") not in v  # bayat kayıt ve atlanan deneme sayılmaz
+    assert list(gc.verimsiz(v)) == [("doaj", "ja")]
