@@ -44,6 +44,15 @@ def test_cumle_siniflari_arka_plan_bulgu_degildir():
     assert d["basarisiz"] == ["Milk yield did not differ between groups."]
 
 
+def test_basligi_derleme_olan_yayin_saha_denemesi_sayilmaz():
+    ozet = "We reviewed field trials on 3 commercial farms and greenhouse experiments."
+    assert gc.calisma_turu("Thermography for disease detection in livestock: A scoping review " + ozet,
+                           "Thermography for disease detection in livestock: A scoping review") == ("derleme", 4)
+    assert gc.calisma_turu("Heat stress in dairy cows: a meta-analysis " + ozet, "Heat stress in dairy cows: a meta-analysis")[0] == "meta-analiz"
+    assert gc.calisma_turu("Sprinkler cooling of cows " + ozet, "Sprinkler cooling of cows") == ("saha denemesi", 2)
+    assert gc.calisma_turu(ozet) == ("saha denemesi", 2)  # başlık verilmezse eski davranış
+
+
 def test_doi_tek_basina_kanit_degil_ve_uretici_iddiasi():
     d = gc.denetle({"baslik": "Cooling fans for dairy cow heat stress", "ozet": "Our patented product® by Acme Ltd lowers heat load.",
                     "cozumler": []}, SICAK, CFG)

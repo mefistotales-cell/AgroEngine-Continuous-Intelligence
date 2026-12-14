@@ -1,0 +1,1780 @@
+{
+ "no": 58,
+ "ad": "tagem-dunya-karsilastirma",
+ "baslik": "Türkiye'de tarımsal araştırma çıktıları",
+ "soru": "Türkiye'deki tarımsal araştırmalar (TAGEM enstitüleri, üniversiteler) su, toprak, bitki ve hayvan konularında hangi ölçülmüş sonuçları yayımladı?",
+ "sorgular": [
+  [
+   "en",
+   "Turkey agricultural research institute field trial yield"
+  ],
+  [
+   "tr",
+   "Türkiye tarımsal araştırma enstitüsü tarla denemesi verim"
+  ],
+  [
+   "de",
+   "Türkei landwirtschaftliche Forschung Feldversuch"
+  ],
+  [
+   "fr",
+   "Turquie recherche agricole essai au champ"
+  ],
+  [
+   "es",
+   "Turquía investigación agrícola ensayo de campo"
+  ],
+  [
+   "pt",
+   "Turquia pesquisa agrícola ensaio de campo"
+  ],
+  [
+   "ja",
+   "トルコ 農業研究 圃場試験"
+  ],
+  [
+   "zh",
+   "土耳其 农业研究 田间试验"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Turkey agricultural research institute field trial yield",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Turkey agricultural research institute field trial yield",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Turkey agricultural research institute field trial yield",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Turkey agricultural research institute field trial yield",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Türkiye tarımsal araştırma enstitüsü tarla denemesi verim",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Türkiye tarımsal araştırma enstitüsü tarla denemesi verim",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Türkiye tarımsal araştırma enstitüsü tarla denemesi verim",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Türkei landwirtschaftliche Forschung Feldversuch",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Türkei landwirtschaftliche Forschung Feldversuch",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Türkei landwirtschaftliche Forschung Feldversuch",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Turquie recherche agricole essai au champ",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Turquie recherche agricole essai au champ",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Turquie recherche agricole essai au champ",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Turquía investigación agrícola ensayo de campo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Turquía investigación agrícola ensayo de campo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Turquía investigación agrícola ensayo de campo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Turquia pesquisa agrícola ensaio de campo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Turquia pesquisa agrícola ensaio de campo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Turquia pesquisa agrícola ensaio de campo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "トルコ 農業研究 圃場試験",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "トルコ 農業研究 圃場試験",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "トルコ 農業研究 圃場試験",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "土耳其 农业研究 田间试验",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "土耳其 农业研究 田间试验",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "土耳其 农业研究 田间试验",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 200,
+ "tekil_aday": 58,
+ "adaylar": [
+  {
+   "anahtar": "baslik:determining yield losses in rice cultivars resulting from rice white tip nematode aphelenchoides besseyi in field condition",
+   "doi": null,
+   "baslik": "Determining yield losses in rice cultivars resulting from rice white tip nematode Aphelenchoides besseyi in field condition.",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Pakistan Journal of Nematology",
+   "url": "http://www.pjn.com.pk/files/vol%2032%20no.%202/4.pdf",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In nematode-contaminated plots where it was seen that decreases of yiel d and weight of 1000 seeds found statistically important at the level 0.01 (P < 0.01).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Compared to the control trea tment, in naturally infected treatment cultivars Halilbey, Ed irne, Gala and Tunca exhibited 26.7%, 15.8%, 15.6% and 8.1% yield decrease, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "15.6%",
+      "15.8%",
+      "26.7%",
+      "8.1%"
+     ]
+    },
+    {
+     "cumle": "Halilbey, Edirne, Gala and Tu nca exhibited 29.6%, 14%, 13.5% and 5.1% yield decrease, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "13.5%",
+      "14%",
+      "29.6%",
+      "5.1%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1093/jisesa/ieag118",
+   "doi": "10.1093/jisesa/ieag118",
+   "baslik": "Efficacy and integration of different control methods against Ostrinia nubilalis Hübner (Lepidoptera: Crambidae) and Sesamia nonagrioides Lefebvre (Lepidoptera: Noctuidae) in Çukurova, Turkey.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of insect science (Online)",
+   "url": "https://doi.org/10.1093/jisesa/ieag118",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "nonagrioides reduced egg mass densities by 37%-73% relative to UC across both years.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "37%",
+      "73%"
+     ]
+    },
+    {
+     "cumle": "These findings demonstrate that combining MD with augmentative T.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15223499",
+   "doi": "10.3390/plants15223499",
+   "baslik": "Fiber Accumulation Is Associated with Forage Quality Decline in Grass Pea (&lt;i&gt;Lathyrus sativus&lt;/i&gt; L.): Genotypic and Harvest Stage Effects.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15223499",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12870-026-09713-1",
+   "doi": "10.1186/s12870-026-09713-1",
+   "baslik": "Yield stability and forage quality of Festulolium cultivars across six environments in Central Anatolia: an AMMI and GGE biplot approach.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC plant biology",
+   "url": "https://doi.org/10.1186/s12870-026-09713-1",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Achillis and Lofa are recommended on the basis of their combined mean dry matter yield and ASV-based stability.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Conclusions Achillis and Lofa are recommended for irrigated Festulolium production in Central Anatolia.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-025-17939-6",
+   "doi": "10.1038/s41598-025-17939-6",
+   "baslik": "Heterosis and combining ability analysis of Phytophthora capsici induced root rot resistance and horticultural traits in Capsicum annuum.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-025-17939-6",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.8051747",
+   "doi": "10.5281/zenodo.8051747",
+   "baslik": "Sunflower (Helianthus annuus L.) Advanced Breeding Materials in Field Trials in Different Geographical Regions of Turkey",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://zenodo.org/record/8051748",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36846/cjafs.2022.84",
+   "doi": "10.36846/cjafs.2022.84",
+   "baslik": "Çukurova Üniversitesinin Uzun Süreli (Çakılı) Tarla Denemeleri ve Araştırma Çıktıları",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Çukurova Üniversitesi Ziraat Fakültesi dergisi/Çukurova tarım ve gıda bilimleri dergisi :/Çukurova tarım ve gıda bilimleri dergisi",
+   "url": "https://doi.org/10.36846/cjafs.2022.84",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31590/ejosat.655662",
+   "doi": "10.31590/ejosat.655662",
+   "baslik": "Yaygın Mürdümük (Lathyrus sativus L.) Genotiplerinin Yarı Kurak İklim Koşullarında Bazı Tarımsal Özellikleri ile Verim Performanslarının Belirlenmesi",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "European Journal of Science and Technology",
+   "url": "https://doi.org/10.31590/ejosat.655662",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "According to these results, genotypes ETH WIR-70 and IFLS 257 were suggested for the herbage/hay production, while Sel 1794 was suggested for the seed production.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19159/tutad.300586",
+   "doi": "10.19159/tutad.300586",
+   "baslik": "Çinko Uygulamasının Makarnalık Buğday Çeşitlerinde Verim ve Bazı Tarımsal Özellikler Üzerine Etkisi",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+   "url": "https://doi.org/10.19159/tutad.300586",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2298/hel1053077t",
+   "doi": "10.2298/hel1053077t",
+   "baslik": "Sunflower (Helianthus annuus L.) researches in the Aegean region of Turkey",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Helia",
+   "url": "https://doi.org/10.2298/hel1053077t",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18016/ksudobil.349261",
+   "doi": "10.18016/ksudobil.349261",
+   "baslik": "Arpa Ön Verim Denemesi Materyalinin Arpa Çizgili Yaprak Lekesi Hastalığına Karşı Reaksiyonlarının Belirlenmesi",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "url": "https://doi.org/10.18016/ksudobil.349261",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Hastalığın kontrolünde dayanıklı çeşitlerin kullanılması önerilmektedir.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.70177/agriculturae.v2i2.1994",
+   "doi": "10.70177/agriculturae.v2i2.1994",
+   "baslik": "THE ROLE OF AUGMENTED REALITY TECHNOLOGY IN AGRICULTURAL TRAINING AND EXTENSION IN TURKEY",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Techno Agriculturae Studium of Research",
+   "url": "https://doi.org/10.70177/agriculturae.v2i2.1994",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that 75% of farmers experienced increased understanding, while 60% felt more confident in applying the techniques learned.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "60%",
+      "75%"
+     ]
+    },
+    {
+     "cumle": "Further research is recommended to evaluate the long-term impact of AR on the productivity and efficiency of the agricultural sector in Turkey.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The conclusion of this study is that AR makes a significant contribution in improving the quality of agricultural training, although limited access to technology is still a major obstacle.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT",
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36229/978-65-5866-600-4.cap.01",
+   "doi": "10.36229/978-65-5866-600-4.cap.01",
+   "baslik": "Fisiologia e adaptação de folhosas a condições de estresse hídrico e de temperatura: tendências de pesquisa e implicações para cenários futuros",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Editora Poisson eBooks",
+   "url": "https://doi.org/10.36229/978-65-5866-600-4.cap.01",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados revelam um aumento significativo na produção científica após 2020, impulsionado por preocupações globais relacionadas à intensificação da seca e ao aumento das temperaturas.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "A síntese ecofisiológica mostra tendências consistentes, incluindo redução da fotossíntese e da condutância estomática, aumento do acúmulo de prolina, maior atividade antioxidante e queda da eficiência fotoquímica sob estresse hídrico e térmico.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.dib.2025.111668",
+   "doi": "10.1016/j.dib.2025.111668",
+   "baslik": "Maize breeding trial dataset supporting yield increase in multiple managed and non-managed environments with increasing vapor pressure deficit.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Data in brief",
+   "url": "https://doi.org/10.1016/j.dib.2025.111668",
+   "acik_erisim": true,
+   "lisans": "cc by-nc",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The dataset comprises more than 2900 plot-level observations, capturing genetic variance, genotype-by-environment interaction, and yield responses to increasing VPD.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "11-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:an overview of agricultural extension services in turkey",
+   "doi": null,
+   "baslik": "AN OVERVIEW OF AGRICULTURAL EXTENSION SERVICES IN TURKEY",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Bulgarian Portal for Open Science",
+   "url": "https://agriacad.eu/ojs/index.php/bjas/article/view/4695",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1260/014459806779398802",
+   "doi": "10.1260/014459806779398802",
+   "baslik": "Energy Exploitation of Agricultural Biomass Potential in Turkey",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Energy Exploration & Exploitation",
+   "url": "https://doi.org/10.1260/014459806779398802",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.46309/biodicon.2025.1478001",
+   "doi": "10.46309/biodicon.2025.1478001",
+   "baslik": "Conservation and development of agricultural biological diversity, the example of Eskişehir Transitional Zone Agricultural Research Institute",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Biological Diversity and Conservation",
+   "url": "https://doi.org/10.46309/biodicon.2025.1478001",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Findings: Eskişehir Transitional Zone Agricultural Research Institute; Its works for the protection and development of agricultural biological diversity started on December 13, 1925 and it still continues its activities in a total area of 646 hectares in 3 separate campuses, including the Central C…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Purpose: In this study, it was aimed to evaluate the study and research outputs intented at the protection and development of agricultural biological diversity carried out at the Eskişehir Transitional Zone Agricultural Research Institute from its establishment (1925) until today.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7717/peerj.21771",
+   "doi": "10.7717/peerj.21771",
+   "baslik": "Morphological traits, photosynthetic pigments and phenolic metabolism in globe artichoke (&lt;i&gt;Cynara scolymus&lt;/i&gt; L.) genotypes.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PeerJ",
+   "url": "https://doi.org/10.7717/peerj.21771",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Yield-related traits, photosynthetic pigments (chlorophyll a, chlorophyll b, total chlorophyll, and carotenoids), total phenolics, flavonoids, and antioxidant capacity were evaluated using the 2,2-diphenyl-1-picrylhydrazyl (DPPH) radical scavenging and cupric reducing antioxidant capacity (CUPRAC)…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "These findings demonstrate substantial physiological and biochemical diversity among globe artichoke genotypes and highlight promising materials for breeding programmes aimed at improving both yield and functional quality.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub862.c3492",
+   "doi": "10.58830/ozgur.pub862.c3492",
+   "baslik": "The Impact of Climate Variables on Wheat Yield in Turkey",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub862.c3492",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:the role of the thrace agricultural research institute and dr hali l sürek in the development of rice in turkey",
+   "doi": null,
+   "baslik": "THE ROLE OF THE THRACE AGRICULTURAL RESEARCH INSTITUTE AND DR. HALİL SÜREK IN THE DEVELOPMENT OF RICE IN TURKEY",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Çağdaş Türkiye Tarihi Araştırmaları Dergisi",
+   "url": "https://dergipark.org.tr/tr/pub/cttad/issue/75586/1244602",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.53040/gppb7.2021.97",
+   "doi": "10.53040/gppb7.2021.97",
+   "baslik": "Food legumes breeding program in eastern Mediterranean region and Turkey",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Genetics, Physiology and Plant Breeding",
+   "url": "https://doi.org/10.53040/gppb7.2021.97",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This breeding program aimed to develop new variety of recommended legumes varieties for different regions and will stimulate an increase in cultivation area.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19159/tutad.722971",
+   "doi": "10.19159/tutad.722971",
+   "baslik": "Farklı Fosfor Dozlarının Kişniş (Coriandrum sativum L.) Bitkisinde Verim ve Bazı Tarımsal Özelliklere Etkisi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+   "url": "https://doi.org/10.19159/tutad.722971",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "sativum L.)’in kışlık olarak yetiştiriciliğinde, tohum verimi amacıyla dekara saf 8.7 kg P2O5 hesabıyla fosforlu gübreleme yapılması önerilmektedir.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "8.7 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.46291/ispecjasvol3iss1pp9-18",
+   "doi": "10.46291/ispecjasvol3iss1pp9-18",
+   "baslik": "Bazı Tane Sorgum ve Sorgum X Sudanotu Melezi Çeşitlerinde Ekim Zamanının Verim ve Verim Unsurlarına Etkisi Üzerine Bir Araştırma",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "ISPEC Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.46291/ispecjasvol3iss1pp9-18",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu araştırma sonucunda ele alınan özellikler irdelendiğinde Şanlıurfa ili Viranşehir ilçesi koşullarında sorgum bitkisinin tane verimi bakımından Akdarı ve Hay day çeşitlerinin ilk ekim zamanı, yeşil ot bakımından Fito ve Kws çeşitlerinin ilk ekim zamanı önerilmektedir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:developing silage maize hybrids with the cooperation among public agricultural research institutes of turkey",
+   "doi": null,
+   "baslik": "Developing Silage Maize Hybrids with the Cooperation Among Public Agricultural Research Institutes of Turkey",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://dergipark.org.tr/tr/pub/ejar/issue/37295/430705",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.18016/ksudobil.349191",
+   "doi": "10.18016/ksudobil.349191",
+   "baslik": "Konya Şartlarında Seleksiyon ile Geliştirilen Aspir Hatlarının Verim ve Verim unsurları Bakımından Değerlendirilmesi",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "url": "https://doi.org/10.18016/ksudobil.349191",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21566/tarbitderg.280505",
+   "doi": "10.21566/tarbitderg.280505",
+   "baslik": "Türkiye Tarımsal Yüksek Öğretiminin ve Tarla Bitkileri Bölümünün Durumu",
+   "yil": 2016,
+   "dil": "tr",
+   "dergi": "Tarla Bitkileri Merkez Araştırma Enstitüsü Dergisi",
+   "url": "https://doi.org/10.21566/tarbitderg.280505",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Turkey’s first agricultural higher education started with named “Ziraat Talimhanesi” in 1847, İstanbul Ayamama; which is followed by several other schools: Halkalı Agriculture Grand School, Ankara High Agriculture School and Agricultural Faculty of High Agriculture Institute (present Ankara Univers…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "There were only 7 state universities between 1933-1960 when total number of universities rapidly increased and reached 19 by 1980 and 53 by 2005.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In a duration of 9 years between 2006 and 2015, 56 additional universities are founded and total number of Turkish universities are increased to 109.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "9 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21566/tarbitderg.280396",
+   "doi": "10.21566/tarbitderg.280396",
+   "baslik": "Türkiye Tohumculuk Sektöründeki Gelişmeler ile Bu Gelişmelerin Sertifikalı Tohumluk Kullanımına ve Verim Üzerine Muhtemel Etkileri",
+   "yil": 2016,
+   "dil": "tr",
+   "dergi": "Tarla Bitkileri Merkez Araştırma Enstitüsü Dergisi",
+   "url": "https://doi.org/10.21566/tarbitderg.280396",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Seed quality with appropriate agronomic practices may increase yield of crops up to 20-30%in self-pollinated crops whereas 100% in hybrids.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100%",
+      "30%"
+     ]
+    },
+    {
+     "cumle": "Private seed sector has been developed faster and their share in certified wheat seed increased to 58%in 2013 from 4%in 1996.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "4%",
+      "58%"
+     ]
+    },
+    {
+     "cumle": "Turkey showed an increase in the average yield of wheat in the year; In 1996, the yield per decare to 198 kg, 236 kg in 2006 and reached 284 kg in 2013.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "198 kg",
+      "236 kg",
+      "284 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7717/peerj.21990",
+   "doi": "10.7717/peerj.21990",
+   "baslik": "Wide variation in kernel quality, fatty acid profile, and proximate composition across fourteen almond (&lt;i&gt;Prunus dulcis&lt;/i&gt; Mill.) varieties grown in Turkey.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PeerJ",
+   "url": "https://doi.org/10.7717/peerj.21990",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 30,
+  "ornek": [
+   {
+    "baslik": "Explorando las prioridades de valores en el modelo educativo del siglo de Turquía",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Ege Tarımsal Araştırma Enstitüsü (ETAE) “IZ” Herbaryumu’nun Revizyonu ve Dijitalleştirilmesinin Türkiye Florası’na Katkısı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Stability analysis of seed yield and agronomic performance of black cumin (Nigella Sativa L.) genotypes in Amhara Region, Ethiopia.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Lighting Manipulation in Poultry Incubation from 2000 to 2025: A Focused Scopus-Based Bibliometric Analysis.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Exogenous saponin-containing Gypsophila root extract mitigates flooding stress damage in spinach.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Harnessing exotic germplasm for red clover improvement: Tracking genomic introgression and deploying genomic selection.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Anti-Mycotoxin Agents in Poultry Production Through the Lens of Circular Economy and Life Cycle Assessment: A Narrative Review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Combining blast resistance and high yield in F&lt;sub&gt;1&lt;/sub&gt; aromatic rice through classical hybrid breeding.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Morphological and molecular characterization of &lt;i&gt;Alternaria alternata&lt;/i&gt; causing Alternaria blight in lentil (&lt;i&gt;Lens…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Que fait le travail ethnographique à l’engagement féministe ?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "An Turkey's Biodiesel Potential and the Economics of Related Agricultural Products",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Development of doubled haploid lines in spring wheat (&lt;i&gt;Triticum aestivum&lt;/i&gt; L.) through wheat × maize hybridization and colc…",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1093/jisesa/ieag118",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13739341",
+   "durum": "okundu",
+   "sozcuk": 7787,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "nonagrioides reduced egg mass densities by 37%–73% relative to UC across both years.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "37%",
+      "73%"
+     ]
+    },
+    {
+     "cumle": "In Turkey, maize ranks second in cereal production following wheat, and production has increased substantially over the past decades, reaching ∼8.5 million tons in 2024.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In both years, an early season outbreak of beet armyworm, Spodoptera exigua (Hübner) (Lepidoptera: Noctuidae), was controlled with emamectin benzoate (Proclaim; Syngenta) at 40 g/da applied to all plots on 9 July 2012 and 6 July 2013, before stem borer populations reached economically significant d…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "40 g/d"
+     ]
+    },
+    {
+     "cumle": "nonagrioides egg-mass reduction (Table 1) showed a significant application × year interaction (quasi-Poisson F = 22.8; df = 3, 16, P < 0.001), consistent with the larger suppression achieved in 2012 than in 2013 described below, rather than being read only as a large but formally nonsignificant eff…",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    },
+    {
+     "cumle": "Values are seasonal egg-mass density (EP/100 plants; summed across all sampling dates of both generations), mean ± SE across the three sub-plots, with the percentage reduction relative to UC (seasonal efficacy) in parentheses.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100 plants"
+     ]
+    },
+    {
+     "cumle": "In 2013, UC peak egg populations were lower (29.0 EP/100 plants in generation 3; 80.3 EP/100 plants in generation 4).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100 plants"
+     ]
+    },
+    {
+     "cumle": "It should also be noted that the apparent CM reduction relative to UC was much smaller in 2013 (27.2% seasonal efficacy) than in 2012 (72.8%), and given the absence of treatment-level replication, the smaller 2013 value cannot be confidently distinguished from sampling variation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "27.2%",
+      "72.8%"
+     ]
+    },
+    {
+     "cumle": "Pooled across generations, seasonal parasitism in 2012 was similar in the integrated (55.0%), biotechnical (52.6%), and untreated (47.2%) plots and much lower in the chemical plots (25.2%); the same pattern held in 2013 (IM 21.3%, BTM 22.0%, UC 21.5%, CM 11.4%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "11.4%",
+      "21.3%",
+      "21.5%",
+      "22.0%",
+      "25.2%",
+      "47.2%"
+     ]
+    },
+    {
+     "cumle": "Parasitism differed among applications (P < 0.001) and between years (P < 0.001), with a significant application × year interaction (P = 0.018); however, integrated and BTM did not differ from the UC, and only CM was significantly lower.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    },
+    {
+     "cumle": "A joint model across both years showed no significant application × year interaction for plant height (F = 0.20; df = 3, 16, P = 0.89), so the 2013 nonsignificance most likely reflects reduced power in a single year rather than a genuinely different treatment effect: pooling both years, UC plants (…",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "For each response, we first tested the application × year interaction: where it was not significant, treatment means were pooled across years and separated by Tukey’s HSD (reported as “combined-year” separations); where it was significant, indicating that the treatment ranking differed between year…",
+    "nonagrioides egg-mass reduction (Table 1) showed a significant application × year interaction (quasi-Poisson F = 22.8; df = 3, 16, P < 0.001), consistent with the larger suppression achieved in 2012 than in 2013 described below, rather than being read only as a large but formally nonsignificant eff…",
+    "No significant differences in O."
+   ],
+   "orneklem": [
+    "100 plants",
+    "120 plants",
+    "n = 3"
+   ]
+  },
+  {
+   "doi": "10.3390/plants15223499",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13807473",
+   "durum": "okundu",
+   "sozcuk": 6063,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "With later harvests, ADF and NDF generally increased, CP declined after peaking at the third harvest (29.07%), and calculated digestible dry matter and relative feed value decreased.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "29.07%"
+     ]
+    },
+    {
+     "cumle": "CP increased from 27.68% at the first harvest to 29.07% at the third harvest and then declined to 24.78% at the fifth harvest.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "24.78%",
+      "27.68%",
+      "29.07%"
+     ]
+    },
+    {
+     "cumle": "ADF and NDF increased overall from 19.16% and 30.53% at the first harvest to 29.00% and 36.19% at the fifth harvest.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "19.16%",
+      "29.00%",
+      "30.53%",
+      "36.19%"
+     ]
+    },
+    {
+     "cumle": "This increase was not monotonic: ADF and NDF at the third harvest (20.81% and 30.78%) were similar to or lower than those at the second harvest (21.05% and 32.40%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20.81%",
+      "21.05%",
+      "30.78%",
+      "32.40%"
+     ]
+    },
+    {
+     "cumle": "The largest change occurred between the third and fourth harvests, when ADF increased by 5.74 percentage points (to 26.56%) and NDF by 3.50 percentage points (to 34.27%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "26.56%",
+      "34.27%"
+     ]
+    },
+    {
+     "cumle": "Means followed by different lowercase letters within each column denote statistically significant differences (p < 0.05) according to Tukey’s honestly significant difference (HSD) test.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "P increased from 0.374% at the first harvest to 0.461% at the third harvest and was slightly lower at the fourth and fifth harvests (0.447% and 0.441%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.374%",
+      "0.441%",
+      "0.447%",
+      "0.461%"
+     ]
+    },
+    {
+     "cumle": "Mg increased from 0.186% at the first harvest to 0.261–0.263% at the third to fifth harvests.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.186%",
+      "0.263%"
+     ]
+    },
+    {
+     "cumle": "K was highest at the first and second harvests (2.30% and 2.41%) and decreased to 1.80% and 1.72% at the fourth and fifth harvests, whereas Ca changed little (1.10–1.17%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1.17%",
+      "1.72%",
+      "1.80%",
+      "2.30%",
+      "2.41%"
+     ]
+    },
+    {
+     "cumle": "The Ca/P ratio decreased from 3.12 at the first harvest to 2.50–2.55 at the third to fifth harvests, and the mass-based K/(Ca + Mg) ratio decreased from 1.71–1.77 at the first two harvests to 1.27–1.29 at the last two.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Genotype means for ADF (22.09–23.81%), NDF (31.75–33.97%), and the calculated indices did not differ significantly; for example, ‘Leo’ had numerically the lowest ADF and the highest DDM and RFV, but these differences were not statistically significant.",
+    "HT, harvest timing; G, genotype; ***, *: significant at p < 0.001, and 0.05, respectively; ns, not significant (F test; residual = genotype × harvest timing interaction, 44 df; F values in Supplementary Table S1).",
+    "The critical value of 2.2 [25] applies to the ratio expressed in chemical equivalents and therefore cannot be compared directly with the values shown; expressed in equivalents, the ratio ranged from 0.48 to 0.97 across all samples (see text). ***, **, *: significant at p < 0.001, 0.01, and 0.05, re…"
+   ],
+   "orneklem": [
+    "n = 12",
+    "n = 5",
+    "n = 60"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "CGIAR",
+    "sayi": 501
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 360
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 349
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 301
+   },
+   {
+    "ad": "Agricultural Research Service",
+    "sayi": 249
+   },
+   {
+    "ad": "Agricultural Research Center",
+    "sayi": 232
+   },
+   {
+    "ad": "Ministry of Agriculture and Forestry",
+    "sayi": 217
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 217
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 202
+   },
+   {
+    "ad": "Cukurova University",
+    "sayi": 196
+   },
+   {
+    "ad": "University of London",
+    "sayi": 195
+   },
+   {
+    "ad": "University of KwaZulu-Natal",
+    "sayi": 181
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "Turkey",
+    "sayi": 3526
+   },
+   {
+    "ad": "United States",
+    "sayi": 3452
+   },
+   {
+    "ad": "India",
+    "sayi": 1445
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 1426
+   },
+   {
+    "ad": "China",
+    "sayi": 1063
+   },
+   {
+    "ad": "Italy",
+    "sayi": 1008
+   },
+   {
+    "ad": "Germany",
+    "sayi": 1001
+   },
+   {
+    "ad": "France",
+    "sayi": 829
+   },
+   {
+    "ad": "Canada",
+    "sayi": 795
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 764
+   },
+   {
+    "ad": "Australia",
+    "sayi": 756
+   },
+   {
+    "ad": "Spain",
+    "sayi": 661
+   }
+  ],
+  "turkiye": 3526
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 223.3,
+ "ram_mb_tepe": 204.7,
+ "ts": "2026-12-14T06:29:04Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 5,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.21657/topraksu.770874",
+    "baslik": "Çukurova Bölgesinde Farklı Damla Sulama Yöntemleriyle Yetiştirilen Kinoa Bitkisinin Sulama ve Ekonomik Açıdan Değerlendirilmesi",
+    "kaynak": "agroengine-benchmark-100/53-israil-su-verimliligi",
+    "bulgu": []
+   },
+   {
+    "doi": "10.31590/ejosat.738796",
+    "baslik": "Türkiye’de Yetiştirilen Bazı Ekmeklik Buğday Çeşitlerinin Yarı Kurak İklim Koşullarında (T. Aestivum L.) Kalite Özellikleri İle Verim ve Verim Unsurlarının İncelenmesi",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   },
+   {
+    "doi": "10.24925/turjaf.v6i10.1339-1346.1825",
+    "baslik": "Determination and Assessments the Yield Gap Between the Wheat Yield and Potential Yield in Turkey",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   },
+   {
+    "doi": "10.29133/yyutbd.236278",
+    "baslik": "Türkiye’de Tescil Edilmiş Bazı Ekmeklik Buğday (Triticum aestivum L.) Çeşitlerinin Mardin - Kızıltepe Koşullarında Verim ve Bazı Verim Özelliklerinin Belirlenmesi",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   },
+   {
+    "doi": "10.31196/huvfd.828885",
+    "baslik": "Şanlıurfa İli Süt Sığırı İşletmelerindeki Süt Verim Kaybına Isı Stresinin Etkisi",
+    "kaynak": "pilot-global-solutions-20/07-sut-sigiri-sicak-stres",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

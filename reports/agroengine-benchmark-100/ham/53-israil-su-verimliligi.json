@@ -1,0 +1,2711 @@
+{
+ "no": 53,
+ "ad": "israil-su-verimliligi",
+ "baslik": "İsrail'in su verimliliği araştırmaları",
+ "soru": "İsrail'de damla sulama, arıtılmış su ve açık su yönetimi araştırmaları su kullanım etkinliğini ve verimi hangi büyüklüklerde değiştirdi?",
+ "sorgular": [
+  [
+   "en",
+   "Israel irrigation water use efficiency drip treated wastewater"
+  ],
+  [
+   "tr",
+   "İsrail sulama su verimliliği damla arıtılmış su"
+  ],
+  [
+   "de",
+   "Israel Bewässerung Wassernutzungseffizienz Tropf"
+  ],
+  [
+   "fr",
+   "Israël irrigation efficience de l'eau goutte à goutte"
+  ],
+  [
+   "es",
+   "Israel riego eficiencia uso del agua goteo"
+  ],
+  [
+   "pt",
+   "Israel irrigação eficiência uso da água gotejamento"
+  ],
+  [
+   "ja",
+   "イスラエル 灌漑 水利用効率 点滴"
+  ],
+  [
+   "zh",
+   "以色列 灌溉 水分利用效率 滴灌"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Israel irrigation water use efficiency drip treated wastewater",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Israel irrigation water use efficiency drip treated wastewater",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Israel irrigation water use efficiency drip treated wastewater",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Israel irrigation water use efficiency drip treated wastewater",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "İsrail sulama su verimliliği damla arıtılmış su",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "İsrail sulama su verimliliği damla arıtılmış su",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "İsrail sulama su verimliliği damla arıtılmış su",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Israel Bewässerung Wassernutzungseffizienz Tropf",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Israel Bewässerung Wassernutzungseffizienz Tropf",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Israel Bewässerung Wassernutzungseffizienz Tropf",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Israël irrigation efficience de l'eau goutte à goutte",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Israël irrigation efficience de l'eau goutte à goutte",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Israël irrigation efficience de l'eau goutte à goutte",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Israel riego eficiencia uso del agua goteo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Israel riego eficiencia uso del agua goteo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Israel riego eficiencia uso del agua goteo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Israel irrigação eficiência uso da água gotejamento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Israel irrigação eficiência uso da água gotejamento",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Israel irrigação eficiência uso da água gotejamento",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "イスラエル 灌漑 水利用効率 点滴",
+   "durum": "sonuc_var",
+   "sayi": 8,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "イスラエル 灌漑 水利用効率 点滴",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "イスラエル 灌漑 水利用効率 点滴",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "以色列 灌溉 水分利用效率 滴灌",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "以色列 灌溉 水分利用效率 滴灌",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "以色列 灌溉 水分利用效率 滴灌",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 179,
+ "tekil_aday": 112,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.23857/pc.v10i8.10185",
+   "doi": "10.23857/pc.v10i8.10185",
+   "baslik": "Revisión sistemática de sistemas de control y monitoreo en riego para optimizar la eficiencia del agua en cultivos agrícolas: Propuesta integrada de mejora",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Polo del Conocimiento",
+   "url": "https://doi.org/10.23857/pc.v10i8.10185",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Según los hallazgos, las soluciones de riego inteligente, incluyendo el Internet de las Cosas (IoT) y los sensores de humedad del suelo, pueden ayudar a avanzar en un riego dirigido y eficiente mientras reducen el uso de agua entre un 30% y un 50% en comparación con la práctica regular.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "30%",
+      "50%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "EC"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:impacto de los índices de vegetación en la eficiencia del riego tecnificado una revisión sistemática",
+   "doi": null,
+   "baslik": "Impacto de los índices de vegetación en la eficiencia del riego tecnificado: una revisión sistemática",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Polo del Conocimiento",
+   "url": "https://polodelconocimiento.com/ojs/index.php/es/article/view/10184",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.20944/preprints202211.0110.v1",
+   "doi": "10.20944/preprints202211.0110.v1",
+   "baslik": "Optimal Irrigation Levels can Improve Maize Growth, Yield, and Irrigation Water Use Efficiency under Drip Irrigation in Northwest China",
+   "yil": 2022,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.20944/preprints202211.0110.v1",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The dry matter transfer effi-ciency, contribution of dry matter translocation to grain and the harvest index with T3 showed significant increase of 13.86%, 26.06%, 29.93% and 7.62% compared to T1, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "13.86%",
+      "26.06%",
+      "29.93%",
+      "7.62%"
+     ]
+    },
+    {
+     "cumle": "In com-parison to T1, T2 and T4, the yield of T3 increased by 32.17%, 13.54% and 11.27% respectively, and the irrigation water use efficiency (IWUE) increased by 2.80%, 0.93% and 23.63% respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.93%",
+      "11.27%",
+      "13.54%",
+      "2.80%",
+      "23.63%",
+      "32.17%"
+     ]
+    },
+    {
+     "cumle": "These results demonstrate that the optimized irrigation quota (5400m3&amp;middot;hm-2 treatment) can effectively improve the growth, yield and irrigation water use efficiency of drip irrigation maize in North-west China.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "5400m3"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1061/(asce)ir.1943-4774.0000745",
+   "doi": "10.1061/(asce)ir.1943-4774.0000745",
+   "baslik": "Water Use Efficiency of Surface Drip Irrigation versus an Alternative Subsurface Drip Irrigation Method",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Journal of Irrigation and Drainage Engineering",
+   "url": "https://doi.org/10.1061/(asce)ir.1943-4774.0000745",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results show that the alternative subsurface irrigation method seems to perform better than the drip irrigation one because the yield and the irrigation water use efficiency were higher for the first one.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": [
+     "three-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5102360",
+   "doi": "10.2139/ssrn.5102360",
+   "baslik": "Improving Irrigation Water Use Efficiency and Maximizing&amp;nbsp;Vegetable Yields with Drip Irrigation and Poly-Mulching: A Climate-Smart Approach",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.2139/ssrn.5102360",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The application of 4, 3, and&amp;nbsp;2 mm/day irrigation with poly-mulching significantly reduced the weed biomass by 5% compared to&amp;nbsp;the same irrigation conditions on bare ridges.",
+     "sinif": "bulgu",
+     "birimler": [
+      "2 mm",
+      "5%"
+     ]
+    },
+    {
+     "cumle": "Similarly, 4 and 3 mm/day irrigation conditions with&amp;nbsp;poly-mulching significantly increased the tomato yield by 5% compared to 2 mm/day on bare ridges.",
+     "sinif": "bulgu",
+     "birimler": [
+      "2 mm",
+      "3 mm",
+      "5%"
+     ]
+    },
+    {
+     "cumle": "The results of a two-way ANOVA show that irrigation&amp;nbsp;conditions with poly-mulching reduced the weed biomass significantly, and improved yields and&amp;nbsp;water use efficiency compared to the irrigation conditions on bare ridges.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/w16233458",
+   "doi": "10.3390/w16233458",
+   "baslik": "Improving Irrigation Water Use Efficiency and Maximizing Vegetable Yields with Drip Irrigation and Poly-Mulching: A Climate-Smart Approach",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Water",
+   "url": "https://doi.org/10.3390/w16233458",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The application of 4, 3, and 2 mm/day irrigation with poly-mulching significantly reduced the weed biomass by 5% compared to the same irrigation conditions on bare ridges.",
+     "sinif": "bulgu",
+     "birimler": [
+      "2 mm",
+      "5%"
+     ]
+    },
+    {
+     "cumle": "Similarly, 4 and 3 mm/day irrigation conditions with poly-mulching significantly increased the tomato yield by 5% compared to 2 mm/day on bare ridges.",
+     "sinif": "bulgu",
+     "birimler": [
+      "2 mm",
+      "3 mm",
+      "5%"
+     ]
+    },
+    {
+     "cumle": "The results of a two-way ANOVA show that irrigation conditions with poly-mulching reduced the weed biomass significantly, and improved yields and water use efficiency compared to the irrigation conditions on bare ridges.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29327/9786527212911.836433",
+   "doi": "10.29327/9786527212911.836433",
+   "baslik": "EFICIÊNCIA NO USO DA ÁGUA EM CULTIVO DE COENTRO SOB IRRIGAÇÃO POR GOTEJAMENTO",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Livro de Memórias do Sustentare &amp; WIPIS",
+   "url": "https://doi.org/10.29327/9786527212911.836433",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani12162025",
+   "doi": "10.3390/ani12162025",
+   "baslik": "Is Dairy Effluent an Alternative for Maize Crop Fertigation in Semiarid Regions? An Approach to Agronomic and Environmental Effects.",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani12162025",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A slight increase in soil organic matter was observed in both treatments for the 20-60 cm soil depth.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Nevertheless, the net GHG emissions from the dairy effluent were lower than the theoretical CO 2 eq emission that would have been emitted during urea manufacturing or the longer storage of the effluent if it had not been used, showing the need for life-cycle assessments.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Local-specific emission factors for N 2 O were determined (0.07%), which were substantially lower than the default value (0.5%) of IPCC 2019.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.07%",
+      "0.5%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5194/egusphere-egu26-8945",
+   "doi": "10.5194/egusphere-egu26-8945",
+   "baslik": "Numerical Modelling of Drip Irrigation to Improve Water Use Efficiency in Semi-Arid Agroecosystems",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.5194/egusphere-egu26-8945",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/membranes13060612",
+   "doi": "10.3390/membranes13060612",
+   "baslik": "Challenges and Solutions for Global Water Scarcity.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Membranes",
+   "url": "https://doi.org/10.3390/membranes13060612",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/w13111527",
+   "doi": "10.3390/w13111527",
+   "baslik": "Treated Wastewater Irrigation—A Review",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Water",
+   "url": "https://doi.org/10.3390/w13111527",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Therefore, water resources should be used with greater efficiency, and the use of non-traditional water resources, such as Treated Wastewater (TW), should be increased.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "To reduce these unfavorable effects when using TW in irrigation, proper guidelines for wastewater reuse and management should be followed to limit negative effects significantly.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "EG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5897/ijwree2014.0556",
+   "doi": "10.5897/ijwree2014.0556",
+   "baslik": "Irrigation system in Israel: A review",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "International Journal of Water Resources and Environmental Engineering",
+   "url": "https://doi.org/10.5897/ijwree2014.0556",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ET"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7127/rbai.v4n200028",
+   "doi": "10.7127/rbai.v4n200028",
+   "baslik": "Desempenho da irrigação em um projeto hidroagrícola no sul da espanha: metodologia para análise da eficiência de uso da água",
+   "yil": 2010,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Agricultura Irrigada",
+   "url": "https://doi.org/10.7127/rbai.v4n200028",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "ES"
+    ],
+    "sure": [
+     "2005 season",
+     "2006 seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2136/vzj2007.0026",
+   "doi": "10.2136/vzj2007.0026",
+   "baslik": "Wastewater Irrigation: The State of Play",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "Vadose Zone Journal",
+   "url": "https://doi.org/10.2136/vzj2007.0026",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Globally, around 20 million ha of land are irrigated with wastewater, and this is likely to increase markedly during the next few decades as water stress intensifies.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "In 1995, around 2.3 billion people lived in water‐stressed river basins and this could increase to 3.5 billion by 2025.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29133/yyutbd.236253",
+   "doi": "10.29133/yyutbd.236253",
+   "baslik": "Damla Sulama ile Sulanan Elma Ağaçlarında Farklı Malç Uygulamaları ve Sulama Programlarının Vejetatif Gelişim ve Su Tüketimine Etkisi",
+   "yil": 2014,
+   "dil": "tr",
+   "dergi": "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.29133/yyutbd.236253",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Water saving was obtained from black textile treatments compared to control as 21-32 %.",
+     "sinif": "bulgu",
+     "birimler": [
+      "32 %"
+     ]
+    },
+    {
+     "cumle": "Water saving was obtained from mulch treatments compared to control as 22-40 %, 20-35 % and 16-26 % in 2009, 2010 and 2011, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "26 %",
+      "35 %",
+      "40 %"
+     ]
+    },
+    {
+     "cumle": "Recommended irrigation is according to the 1 st irrigation program (starting at irrigation when available water holding capacity of 20 % at the effective root zone was used) when the available water resources are sufficient or 2 nd irrigation program (starting at irrigation when available water hol…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20 %",
+      "40 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.68351/3093-9488/vol1-1-2026-2",
+   "doi": "10.68351/3093-9488/vol1-1-2026-2",
+   "baslik": "Water use efficiency under drip irrigation",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "RESEARCH &amp; INNOVATION IN AGRICULTURE",
+   "url": "https://doi.org/10.68351/3093-9488/vol1-1-2026-2",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/w17142083",
+   "doi": "10.3390/w17142083",
+   "baslik": "Agricultural Irrigation Using Treated Wastewater: Challenges and Opportunities",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Water",
+   "url": "https://doi.org/10.3390/w17142083",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Though it may be nutrient-rich and can increase agricultural output while showing resource reuse and environmental conservation, high treatment costs, public acceptance, and contamination hazards limit its use.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "IR",
+     "TR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41545-025-00438-6",
+   "doi": "10.1038/s41545-025-00438-6",
+   "baslik": "Transition from irrigation with untreated wastewater to treated wastewater and associated benefits and risks",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "npj Clean Water",
+   "url": "https://doi.org/10.1038/s41545-025-00438-6",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17561/xxxix_cnr.pb03",
+   "doi": "10.17561/xxxix_cnr.pb03",
+   "baslik": "Evaluación de la Eficiencia en el Uso del Agua (EUA) en el riego por superficie y por goteo en el cultivo de algodón en una granja piloto en la provincia de Bujará (Uzbekistán)",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Actas del XXXIX Congreso Nacional de Riegos (Úbeda, Jaén)",
+   "url": "https://doi.org/10.17561/xxxix_cnr.pb03",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La diferencia entre los valores de la EUA obtenidos, considerando únicamente como variable el sistema de riego empleado en la explotación piloto, indican que se puede realizar un ahorro de agua de 1,97 m3 por cada kg/ha de algodón crudo producido transformando el sistema de riego de inundación a go…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1,97 m3"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/cuadv16n13-094",
+   "doi": "10.55905/cuadv16n13-094",
+   "baslik": "Produtividade e eficiência no uso da água do pimentão irrigado por pulsos",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Cuadernos de Educación y Desarrollo",
+   "url": "https://doi.org/10.55905/cuadv16n13-094",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/revconv.16n.11-104",
+   "doi": "10.55905/revconv.16n.11-104",
+   "baslik": "Produtividade e eficiência do uso da água de cultivares do feijão-caupi sob irrigação por gotejamento",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "CONTRIBUCIONES A LAS CIENCIAS SOCIALES",
+   "url": "https://doi.org/10.55905/revconv.16n.11-104",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "As cultivares de melhor desempenho agronômico foram a BRS Rouxinol e BRS Tumucumaque possuindo maiores produtividades, na demanda hídrica de 40% e 60% da ET0, respectivamente, sendo também as mais eficientes juntamente com a cultivar BRS Itaim no menor nível de reposição de água (40% da ET0).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "40%",
+      "60%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21657/topraksu.770874",
+   "doi": "10.21657/topraksu.770874",
+   "baslik": "Çukurova Bölgesinde Farklı Damla Sulama Yöntemleriyle Yetiştirilen Kinoa Bitkisinin Sulama ve Ekonomik Açıdan Değerlendirilmesi",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Toprak Su Dergisi",
+   "url": "https://doi.org/10.21657/topraksu.770874",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This study was carried out to determine the effect of different irrigation treatmants and economic analysis on surface and subsurface methods in quinoa under the Mediterranean climate conditions at the experimental fields of the Çukurova University during 2016 and 2017 growing seasons in Turkey.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "There was no significant differences in yields between surface and subsurface drip irrigation methods for quinoa however, different irrigation treatments resulted significantly (P<0.01) for yields."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "2017 growing seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4995/ia.2021.15915",
+   "doi": "10.4995/ia.2021.15915",
+   "baslik": "Metodología para la evaluación de la eficiencia en el uso del agua en sistemas de riego de parques urbanos extensos",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Ingeniería del agua",
+   "url": "https://doi.org/10.4995/ia.2021.15915",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22209/rt.v44n2a02",
+   "doi": "10.22209/rt.v44n2a02",
+   "baslik": "Eficiencia de Uso del Agua en Riego por Goteo Superficial y Subsuperficial en Zea mays L.",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Revista Tecnica De La Facultad De Ingenieria Universidad Del Zulia",
+   "url": "https://doi.org/10.22209/rt.v44n2a02",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su12219055",
+   "doi": "10.3390/su12219055",
+   "baslik": "Water Scarcity and Wastewater Reuse in Crop Irrigation",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su12219055",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Due to climate change, two-thirds of mankind will face water scarcity by 2025, while by 2050, global food production must increase by at least 50% to feed 9 billion people.",
+     "sinif": "arka plan",
+     "birimler": [
+      "50%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "RO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56469/rcti.v18i21.367",
+   "doi": "10.56469/rcti.v18i21.367",
+   "baslik": "EFICIENCIA DEL AGUA EN PRODUCCIÓN DE REMOLACHA BAJO MÉTODOS DE RIEGO POR CAPILARIDAD Y GOTEO",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Revista de Ciencia, Tecnología e Innovación",
+   "url": "https://doi.org/10.56469/rcti.v18i21.367",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Considerando que los cultivos agrícolas requieren del agua en todo su proceso productivo, los cuales deben recibir el líquido vital de forma natural o artificial, en este sentido se busca determinar la eficiencia del agua, utilizando un diseño experimental de un bloque con dos tratamientos y su rep…",
+     "sinif": "nitel",
+     "birimler": [
+      "0D"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21657/topraksu.680346",
+   "doi": "10.21657/topraksu.680346",
+   "baslik": "Mısır ve Ceviz Arazilerinde Kurulu Damla Sulama Sistemlerinde Bazı Performans Ölçütlerinin Belirlenmesi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Toprak Su Dergisi",
+   "url": "https://doi.org/10.21657/topraksu.680346",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Since these measured parameters are directly related to water distribution in the soil, efficient water use and yield, soil and plant properties should be taken into consideration and the system should be operated in accordance with the technique before the system is installed.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15809/irriga.2019v24n1p162-176",
+   "doi": "10.15809/irriga.2019v24n1p162-176",
+   "baslik": "PRODUTIVIDADE DE COLMOS E EFICIÊNCIA DO USO DA ÁGUA EM CANA-DE-AÇÚCAR IRRIGADA POR GOTEJAMENTO SUBSUPERFICIAL",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "IRRIGA",
+   "url": "https://doi.org/10.15809/irriga.2019v24n1p162-176",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21657/topraksu.655611",
+   "doi": "10.21657/topraksu.655611",
+   "baslik": "Yüzeyaltı Damla Sulama Yöntemiyle Sulanan Yalova İncisi Sofralık Üzüm Çeşidinde Yaprak Su Potansiyeline Göre Sulama Programının Oluşturulması",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Toprak Su Dergisi",
+   "url": "https://doi.org/10.21657/topraksu.655611",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33202/comuagri.476982",
+   "doi": "10.33202/comuagri.476982",
+   "baslik": "Çeltikte Damla Sulama ile Su Tutma Bariyerinin Kullanımı",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "ÇOMÜ Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.33202/comuagri.476982",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "% 15±5’i tüketildiğinde azaldığı kısmın tarla kapasitesine tamamlanması",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "çiftçi uygulamasına göre %83,3’lük bir tasarruf sağlamıştır.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15809/irriga.2009v14n4p564-577",
+   "doi": "10.15809/irriga.2009v14n4p564-577",
+   "baslik": "CARACTERIZAÇÃO DA DISTRIBUIÇÃO DA ÁGUA NO SOLO PARA IRRIGAÇÃO POR GOTEJAMENTO",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "IRRIGA",
+   "url": "https://doi.org/10.15809/irriga.2009v14n4p564-577",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Comparing different dripper flow rates, we observed higher water storage for 8 L h-1, with 30, 33 and 34% of applied water accumulating in the first layer (0-0.10m) for dripper flow rates of 2, 4 and 8 L h-1, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "34%",
+      "8 L"
+     ]
+    },
+    {
+     "cumle": "The results suggest that based on the volume and frequency used in this experiment, it would be advantageous to apply small amounts of water at more frequent intervals to reduce deep percolation losses of applied water.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Considerando os resultados de diferentes perfis, observa-se um maior armazenamento da água próximo do gotejador diminuindo progressivamente para frente de molhamento.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26788/riepg.v7i3.345",
+   "doi": "10.26788/riepg.v7i3.345",
+   "baslik": "Efecto de la dosis de riego en el consumo y eficiencia de uso del agua de un ecotipo local de quinua (chenopodium quinoa willd) en ccaje, 2015 – 2016",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Revista de Investigaciones",
+   "url": "https://doi.org/10.26788/riepg.v7i3.345",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4035/jsfwr.53.183",
+   "doi": "10.4035/jsfwr.53.183",
+   "baslik": "Influence of Drip Irrigation and Drip Fertigation on the Yield of Bell Peppers in Open Fields",
+   "yil": 2018,
+   "dil": "ja",
+   "dergi": "Japanese Journal of Farm Work Research",
+   "url": "https://doi.org/10.4035/jsfwr.53.183",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/9781315207384-9",
+   "doi": "10.1201/9781315207384-9",
+   "baslik": "Water use efficiency for sugarcane under drip irrigation",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Micro Irrigation Scheduling and Practices",
+   "url": "https://doi.org/10.1201/9781315207384-9",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Drip irrigation resulted in higher number of tillers and millable canes than that from surface irrigated crop.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "It was observed that tiller mortality was higher in the treatments which gave higher number of tillers before onset of monsoon.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30878/ces.v24n2a7",
+   "doi": "10.30878/ces.v24n2a7",
+   "baslik": "Eficiencia y productividad del cultivo de frijol en un sistema de riego por bombeo en Zacatecas, México",
+   "yil": 2017,
+   "dil": "es",
+   "dergi": "CIENCIA ergo sum",
+   "url": "https://doi.org/10.30878/ces.v24n2a7",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/9781315207384-10",
+   "doi": "10.1201/9781315207384-10",
+   "baslik": "Water use efficiency of sorghum under drip irrigation",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Micro Irrigation Scheduling and Practices",
+   "url": "https://doi.org/10.1201/9781315207384-10",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21657/topraksu.338303",
+   "doi": "10.21657/topraksu.338303",
+   "baslik": "Eskişehir Koşullarında Damla Sulama İle Sulanan Şekerpancarında \"Su Verim İlişkileri, Su Tüketimi ve Su Kullanım Etkinliği",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Toprak Su Dergisi",
+   "url": "https://doi.org/10.21657/topraksu.338303",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13031/aim.20162460172",
+   "doi": "10.13031/aim.20162460172",
+   "baslik": "Tuber yield, irrigation water use efficiency and starch content of two potato varieties as affected by drip tape and solid set irrigation systems",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "2016 ASABE International Meeting",
+   "url": "https://doi.org/10.13031/aim.20162460172",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The DTI increased the shoot height (SH), root dry matter (RDM), and root length (RL) by 11, 34 and 35% respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "35%"
+     ]
+    },
+    {
+     "cumle": "The microclimate under the SS system not only delayed the germination by 9 days, but also prolonged the growing season due to its effect on increasing the required cumulative growing degree days (GDD) at each growing stage.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "9 days"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:irrigação fertirrigação em fruticultura de clima temperado no brasil",
+   "doi": null,
+   "baslik": "Irrigação/fertirrigação em fruticultura de clima temperado no Brasil.",
+   "yil": 2016,
+   "dil": "pt",
+   "dergi": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+   "url": "http://www.alice.cnptia.embrapa.br/handle/doc/1052113",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.21657/tsd.50765",
+   "doi": "10.21657/tsd.50765",
+   "baslik": "Eskişehir ve Sakarya İlleri'nde Kurulu Bazı Damla Sulama Sistemlerinde Performans Göstergelerinin Değerlendirilmesi Damla sulama sistemlerinde performans göstergeleri",
+   "yil": 2015,
+   "dil": "tr",
+   "dergi": "TOPRAK SU DERGİSİ",
+   "url": "https://doi.org/10.21657/tsd.50765",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It is strongly recommended that the farmers used drip irrigation systems must get appropriate training.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/b18800-23",
+   "doi": "10.1201/b18800-23",
+   "baslik": "- WATER PRODUCTIVITY AND FERTILIZER USE EFFICIENCY OF DRIP IRRIGATED MAIZE",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Water and Fertigation Management in Micro Irrigation",
+   "url": "https://doi.org/10.1201/b18800-23",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20289/zfdergi.69607",
+   "doi": "10.20289/zfdergi.69607",
+   "baslik": "Damla Sulama İle Sulanan Karpuzda Su Stresinin Bitki Su Tüketimine, Su Kullanım Randımanına, Verime ve Kalite Parametrelerine Etkisi",
+   "yil": 2015,
+   "dil": "tr",
+   "dergi": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.20289/zfdergi.69607",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12702/ii.inovagri.2014-a108",
+   "doi": "10.12702/ii.inovagri.2014-a108",
+   "baslik": "Rendimento e Eficiência de Uso da Água de Cultivares de Algodoeiro Herbáceo sob Diferentes Lâminas de Irrigação",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Anais do II Inovagri International Meeting - 2014",
+   "url": "https://doi.org/10.12702/ii.inovagri.2014-a108",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O rendimento das cultivares foi afetado pelas lâminas de irrigação aplicadas e que a as cultivares BRS Araripe e BRS 286 apresentaram crescentes rendimentos com o aumento da lâmina de irrigação, destacando-se a cultivar BRS Araripe com maior rendimento.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "A eficiência de uso da água das cultivares de algodoeiro herbáceo foi afetada pelas lâminas de irrigação, decrescendo com o aumento da lâmina de irrigação aplicada, implicando-se dizer que as cultivares estudadas obtiveram um melhor aproveitamento da água quando esta era escassa.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v3i1.35-39.175",
+   "doi": "10.24925/turjaf.v3i1.35-39.175",
+   "baslik": "Possible Use of Treated Wastewater as Irrigation Water at Urban Green Area",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v3i1.35-39.175",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33110/rnee.v3i1.106",
+   "doi": "10.33110/rnee.v3i1.106",
+   "baslik": "El uso racional del agua de riego en México: entre la eficiencia y la institucionalidad",
+   "yil": 2013,
+   "dil": null,
+   "dergi": "Revista Nicolaita de Estudios Económicos",
+   "url": "https://doi.org/10.33110/rnee.v3i1.106",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "El uso racional desde el punto de vista económico no coincide con el uso racional de los regantes, ya que éstos tienen un incentivo para usar una mayor cantidad de agua de la técnicamente recomendable.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Este análisis permite realizar recomendaciones de política pública.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.35196/rfm.2012.especial_5.53",
+   "doi": "10.35196/rfm.2012.especial_5.53",
+   "baslik": "RENDIMIENTO, CALIDAD DE FRUTO Y EFICIENCIA EN EL USO DEL AGUA DEL CHILE ‘MIRASOL’ BAJO RIEGO DEFICITARIO",
+   "yil": 2012,
+   "dil": null,
+   "dergi": "Revista Fitotecnia Mexicana",
+   "url": "https://doi.org/10.35196/rfm.2012.especial_5.53",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "El ahorro promedio de agua en RD 85, RD 70, RD 55 y RD 40 fue de 8, 16, 23 y 30 %, respectivamente.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30 %"
+     ]
+    },
+    {
+     "cumle": "El RD 40 incrementó la EUAR, y redujo el volumen de agua aplicada en 1520 m3 ha-1 comparado con RC.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1520 m3"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18633/biotecnia.v12i1.673",
+   "doi": "10.18633/biotecnia.v12i1.673",
+   "baslik": "Efecto del agua y nitrógeno en alfalfa (Medicago sativa L.) bajo riego por goteo",
+   "yil": 2010,
+   "dil": null,
+   "dergi": "Biotecnia",
+   "url": "https://doi.org/10.18633/biotecnia.v12i1.673",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5747/ca.2006.v02.n1.a20",
+   "doi": "10.5747/ca.2006.v02.n1.a20",
+   "baslik": "O ESTADO DA ARTE DA IRRIGAÇÃO POR GOTEJAMENTO SUBSUPERFICIAL",
+   "yil": 2006,
+   "dil": "pt",
+   "dergi": "Colloquium Agrariae",
+   "url": "https://doi.org/10.5747/ca.2006.v02.n1.a20",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Esse tipo de sistema permite o aumento de produção e da eficiência do uso dos nutrientes, mas ainda não foi pesquisado de forma abrangente e detalhada, apesar de já haver milhares de hectares irrigados com esse tipo de sistema no mundo.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1501/tarimbil_0000000417",
+   "doi": "10.1501/tarimbil_0000000417",
+   "baslik": "Damla Sulama Yöntemi ile Sulanan Fasulyenin (Phaseolus vulgaris L.) Su Kullanım Özellikleri",
+   "yil": 2005,
+   "dil": "tr",
+   "dergi": "Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.1501/tarimbil_0000000417",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22533/at.ed.7282413118",
+   "doi": "10.22533/at.ed.7282413118",
+   "baslik": "MEDIDAS PREVENTIVAS E OPERACIONAIS PARA EVITAR OBSTRUÇÕES DE TUBULAÇÕES E EMISSORES DE SISTEMAS DE IRRIGAÇÃO E FERTIRRIGAÇÃO POR GOTEJAMENTO OU MICROASPERSÃO EM ÁGUAS CONTENDO AGENTES DE NATUREZA FISICA, QUIMICA E BIOLÓ…",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": null,
+   "url": "http://dx.doi.org/10.22533/at.ed.7282413118",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Além disso apresententar Exemplos de Cálculos e de Dosagem dos Produtos e práqticas recomendadas para o Controle de Agentes de Naureza Físicas, Químicas e/ou Biológicas causadores dessas obstruções; bem como fornecer Informações Técnicas das Medidas Preventivas, dos Níveis de Riscos Baixos, dos Ris…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Além disso fornecer recomendações Operacionais dos Sistemas de Irrigação/Fertirrigação visando Melhor Operacionalidade e Eficiências dos Sistemas de Irrigação por Gotejamento ou por Microaspersão.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Como Conclusão recomendam-se proceder antes da Aquisição e da Instalações dos Sistemas de Irrigação no campo ter Atenção Especial para a necessidade de se fazer Análise da Qualidade da Água a ser utilizada na Irrigação; bem como de conhecer e adotar os Procedimentos de Coleta da Água para Análises…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7127/iv-inovagri-meeting-2017-res2330500",
+   "doi": "10.7127/iv-inovagri-meeting-2017-res2330500",
+   "baslik": "EFEITO DA UTILIZAÇÃO DE SISTEMAS ALTERNATIVOS DE MANEJO DE IRRIGAÇÃO SOBRE A PRODUTIVIDADE DE GRÃOS E EFICIÊNCIA DE USO DE ÁGUA EM ARROZ IRRIGADO",
+   "yil": 2017,
+   "dil": "pt",
+   "dergi": "Anais do IV Inovagri International Meeting - 2017",
+   "url": "https://doi.org/10.7127/iv-inovagri-meeting-2017-res2330500",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/b18967-28",
+   "doi": "10.1201/b18967-28",
+   "baslik": "Effects of Treated Wastewater on Water Use Efficiency of Potato",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Wastewater Management for Irrigation",
+   "url": "https://doi.org/10.1201/b18967-28",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12702/iii.inovagri.2015-a302",
+   "doi": "10.12702/iii.inovagri.2015-a302",
+   "baslik": "EFICIÊNCIA NO USO DA ÁGUA DE VARIEDADES DE CANA-DE-AÇÚCAR SOB LÂMINAS DE IRRIGAÇÃO",
+   "yil": 2015,
+   "dil": "pt",
+   "dergi": "Anais do III Inovagri International Meeting - 2015",
+   "url": "https://doi.org/10.12702/iii.inovagri.2015-a302",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12702/ii.inovagri.2014-a352",
+   "doi": "10.12702/ii.inovagri.2014-a352",
+   "baslik": "Eficiência no Uso da Água em Irrigação por Gotejamento para o Tomateiro Grape",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Anais do II Inovagri International Meeting - 2014",
+   "url": "https://doi.org/10.12702/ii.inovagri.2014-a352",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 58,
+  "ornek": [
+   {
+    "baslik": "Comment les pratiques et infrastructures agroécologiques améliorent la disponibilité en eau des agroécosystèmes ?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Reusing water, reshaping nitrogen: Unravelling nitrogen dynamics in soils receiving treated wastewater.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Harnessing biochar and plant growth-promoting bacteria for sustainable crop production under reclaimed water irrigation: A review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Tropical fruits in the Mediterranean Basin: current research status, priorities, and knowledge gaps. A systematic review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Microbial-Based Agrochemicals: Cell-in and Cell-free Formulations, Application, and Production via Agricultural Byproducts for a Circular E…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Desempenho de sistema de irrigação por gotejamento superficial e subsuperficial",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Réutiliser les eaux usées traitées : quelles perspectives pour l’agriculture française ?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Climate Change Impacts on Greenhouse Horticulture in the Mediterranean Basin: Challenges and Adaptation Strategies.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Multi-Omic Advances in Olive Tree (&lt;i&gt;Olea europaea&lt;/i&gt; subsp. &lt;i&gt;europaea&lt;/i&gt; L.) Under Salinity: Stepping Towards…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Biochar for ameliorating soil fertility and microbial diversity: From production to action of the black gold.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Van koşullarında damla sulama yöntemi ile sulanan elma ağaçları için teorik bitki su tüketimine dayalı sulama programının oluşturulması",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "QUALIDADE DA ÁGUA SOBRE O OLHAR DA IRRIGAÇÃO POR GOTEJAMENTO COM AVANÇO PRODUTIVO",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.23857/pc.v10i8.10185",
+   "lisans": "cc-by-nc-sa",
+   "yol": "açık PDF https://polodelconocimiento.com/ojs/index.php/es/article/download/10185/pdf",
+   "durum": "okundu",
+   "sozcuk": 8284,
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "eficiente mientras reducen el uso de agua entre un 30% y un 50% en comparación con la práctica",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30%",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "advance targeted and efficient irrigation while reducing water use by 30% to 50% compared to",
+     "sinif": "bulgu",
+     "birimler": [
+      "30%",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "eficiente, reduzindo o uso de água em 30% a 50% em comparação com a prática regular.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30%",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "Esto mejora la eficiencia del agua en un 40%;",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "40%"
+     ]
+    },
+    {
+     "cumle": "Esto aumenta el rendimiento del cultivo al 90%, maximizando la calidad y cantidad de la cosecha.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "90%"
+     ]
+    },
+    {
+     "cumle": "uso de agua (hasta un 50%) y aumentar la salud del cultivo.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50%"
+     ]
+    },
+    {
+     "cumle": "La recomendación para la adopción de sistemas de control y monitoreo de riego de última",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "• Enfoque Tecnológico: Los artículos deben centrarse en el examen de nuevas",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "recomendaciones del protocolo PRISMA.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Para una mejora significativa en la eficiencia del riego, se recomienda la introducción de las",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "n=100",
+    "n=24",
+    "n=50",
+    "n=85"
+   ]
+  },
+  {
+   "doi": "10.20944/preprints202211.0110.v1",
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "yol": "açık PDF https://www.mdpi.com/2073-4441/14/23/3822/pdf?version=1670300726",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1061/(asce)ir.1943-4774.0000745",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://ascelibrary.org/doi/pdf/10.1061/%28ASCE%29IR.1943-4774.0000745",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/w16233458",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://www.mdpi.com/2073-4441/16/23/3458/pdf?version=1733033633",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.29327/9786527212911.836433",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://even3.blob.core.windows.net/anais/836433.pdf?v=638871809086410693",
+   "durum": "erişilemedi: HTTP 401: kaynak isteği reddetti"
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 39
+   },
+   {
+    "ad": "Ben-Gurion University of the Negev",
+    "sayi": 36
+   },
+   {
+    "ad": "Agricultural Research Organization",
+    "sayi": 36
+   },
+   {
+    "ad": "Gouvernement de la République française",
+    "sayi": 27
+   },
+   {
+    "ad": "Ministère de l'Europe et des Affaires étrangères",
+    "sayi": 26
+   },
+   {
+    "ad": "Ministère de l'Enseignement Supérieur, de la Recherche et de l'Espace",
+    "sayi": 26
+   },
+   {
+    "ad": "Institut de Recherche pour le Développement",
+    "sayi": 26
+   },
+   {
+    "ad": "Université Paris-Saclay",
+    "sayi": 25
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 24
+   },
+   {
+    "ad": "Université de Montpellier",
+    "sayi": 24
+   },
+   {
+    "ad": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement",
+    "sayi": 23
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 23
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 169
+   },
+   {
+    "ad": "Spain",
+    "sayi": 104
+   },
+   {
+    "ad": "Israel",
+    "sayi": 94
+   },
+   {
+    "ad": "China",
+    "sayi": 81
+   },
+   {
+    "ad": "Italy",
+    "sayi": 79
+   },
+   {
+    "ad": "France",
+    "sayi": 74
+   },
+   {
+    "ad": "India",
+    "sayi": 74
+   },
+   {
+    "ad": "Germany",
+    "sayi": 66
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 65
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 54
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 47
+   },
+   {
+    "ad": "Australia",
+    "sayi": 45
+   }
+  ],
+  "turkiye": 31
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 153.2,
+ "ram_mb_tepe": 243.7,
+ "ts": "2026-12-14T06:22:39Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 42,
+  "bugunku_kurallarla_bulgu": 12,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.1016/j.agwat.2026.110727",
+    "baslik": "Oxygen nanobubble drip irrigation differentially regulates yield, ascorbate accumulation, and flavor quality in watermelon",
+    "kaynak": "agroengine-benchmark-100/43-nanokabarcik",
+    "bulgu": [
+     "Oxygen nanobubble irrigation increased yield by 8.36%-23.65% and improved single-fruit weight and fruit quality relative to CK, but the optimum treatment differed among target traits.",
+     "OB 1 produced the highest yield and single-fruit weight; in the autumn crop cycle, it also produced the highest ascorbic acid content, 188.71% higher than CK and 14.15%-83.99% higher than the other oxygen treatments."
+    ]
+   },
+   {
+    "doi": "10.1007/s40710-023-00624-z",
+    "baslik": "Growth, Yield and Water Productivity of Tomato as Influenced by Deficit Irrigation Water Management",
+    "kaynak": "pilot-global-solutions-20/01-su-kitligi-cozumleri",
+    "bulgu": [
+     "The drip irrigation system with -10 kPa soil moisture regime reduced total water input by 22.6% and 19.8% and gave 28% and 22% higher fruit yields in 2020 and 2021, respectively, compared with furrow irrigation system.",
+     "Plant growth was higher and flowering occurred earlier (3 days) with drip irrigation system than with furrow irrigation."
+    ]
+   },
+   {
+    "doi": "10.3389/fpls.2026.1909849",
+    "baslik": "Alternate partial root zone subsurface drip irrigation increases alfalfa water production function by increasing hay yield, rather than actual crop evapotranspiration.",
+    "kaynak": "pilot-global-solutions-20/01-su-kitligi-cozumleri",
+    "bulgu": [
+     "AI significantly reduced the alfalfa ETa by 10 and 17% under 20 and 30 mm irrigation volumes, respectively, in 2017 compared with CI.",
+     "Over more, hay yield was linearly correlated with the alfalfa ETa, and the increase in the slope of the alfalfa-water production function of AI compared to the equivalent slope of CI was 180%."
+    ]
+   },
+   {
+    "doi": "10.22271/tpi.2026.v15.i11a.26697",
+    "baslik": "Effect of oxygen nanobubble water irrigation on growth, essential oil yield and eugenol content of holy basil (Ocimum tenuiflorum)",
+    "kaynak": "agroengine-benchmark-100/43-nanokabarcik",
+    "bulgu": [
+     "ONB 100% irrigation increased plant height by 34.6% (52.1 vs 38.7 cm; p < 0.001), fresh herb weight by 41.3% (287.4 vs 203.5 g/plant; p < 0.001) and essential oil yield by 69.0% (0.71 vs 0.42% v/w; p < 0.001) relative to the control."
+    ]
+   },
+   {
+    "doi": null,
+    "baslik": "Enhancing Potato (Solanum tuberosum L.) Production in a Semi-arid Environment in Morocco Using Subsurface Drip Irrigation and Other Water-Saving Strategies",
+    "kaynak": "pilot-global-solutions-20/01-su-kitligi-cozumleri",
+    "bulgu": [
+     "Establishing potato crops solely with SDI proved challenging, leading to non-uniform germination and a 25% yield reduction at the plot level compared to DI."
+    ]
+   },
+   {
+    "doi": "10.3390/agronomy13122862",
+    "baslik": "Effect of Regulated Deficit Irrigation on the Growth, Yield, and Irrigation Water Productivity of Processing Tomatoes under Drip Irrigation and Mulching",
+    "kaynak": "pilot-global-solutions-20/01-su-kitligi-cozumleri",
+    "bulgu": [
+     "Compared with RI, W1 exhibited an increase in yield and irrigation water productivity of 12.13% and 22.39%, respectively; however, other treatments exhibited a decrease."
+    ]
+   },
+   {
+    "doi": "10.3389/fpls.2026.1780528",
+    "baslik": "Coupling photosynthetic physiology and C&lt;sub&gt;4&lt;/sub&gt; enzyme regulation enhances grain yield in no-tillage intercropped maize in an irrigated oasis region.",
+    "kaynak": "pilot-global-solutions-20/04-misir-sicaklik-stresi",
+    "bulgu": [
+     "Results The results showed that compared with the NT×IM×I2 group, the grain yields of the CT×IM×I2 and NT×SM×I2 groups increased significantly by 10.5% and 27.2% respectively."
+    ]
+   },
+   {
+    "doi": "10.54386/jam.v21i1.204",
+    "baslik": "Effect of sowing date, irrigation and mulch on thermal time requirement and heat use efficiency of maize (Zea mays L.)",
+    "kaynak": "pilot-global-solutions-20/04-misir-sicaklik-stresi",
+    "bulgu": [
+     "Among irrigation regimes, the HUE was higher (2.89 kg ha-1oC day-1) in IW: CPE = 0.75 level of irrigation ascompared to IW: CPE = 1.00 (2.81 kg ha-1oCday-1) and higher HUE was obtained with mulch application (M1) (2.92 kg ha-1oCday-1) as compared to without mulch (M2) (2.76 kg ha-1oCday-1)."
+    ]
+   },
+   {
+    "doi": "10.1038/s41598-026-41347-z",
+    "baslik": "Aeroponic and NFT system optimization for lettuce: effects of flow rate and nutrient source on water use efficiency, growth, and profitability.",
+    "kaynak": "pilot-global-solutions-20/15-topraksiz-tarim",
+    "bulgu": [
+     "The aeroponic system enhanced water use efficiency by 64.65 and 64.34% compared with the NFT system under nutrient solution and fish culture, respectively."
+    ]
+   },
+   {
+    "doi": "10.31545/intagr/150413",
+    "baslik": "Effects of nanobubble in subsurface drip irrigation on the yield, quality, irrigation water use efficiency and nitrogen partial productivity of watermelon and muskmelon",
+    "kaynak": "agroengine-benchmark-100/43-nanokabarcik",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

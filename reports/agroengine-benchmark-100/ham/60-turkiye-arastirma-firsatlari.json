@@ -1,0 +1,2770 @@
+{
+ "no": 60,
+ "ad": "turkiye-arastirma-firsatlari",
+ "baslik": "Türkiye için araştırma fırsatları",
+ "soru": "Türkiye'nin başlıca ürün ve hayvancılık sorunlarında (kuraklık, tuzluluk, sıcak stres, su kıtlığı) hangi yeni yöntemler ölçülmüş başarı gösterdi?",
+ "sorgular": [
+  [
+   "en",
+   "Turkey drought salinity heat stress agriculture new method"
+  ],
+  [
+   "tr",
+   "Türkiye kuraklık tuzluluk sıcak stresi yeni yöntem"
+  ],
+  [
+   "de",
+   "Türkei Dürre Versalzung Hitzestress Landwirtschaft"
+  ],
+  [
+   "fr",
+   "Turquie sécheresse salinité stress thermique"
+  ],
+  [
+   "es",
+   "Turquía sequía salinidad estrés térmico"
+  ],
+  [
+   "pt",
+   "Turquia seca salinidade estresse térmico"
+  ],
+  [
+   "ja",
+   "トルコ 干ばつ 塩害 高温"
+  ],
+  [
+   "zh",
+   "土耳其 干旱 盐碱 热胁迫"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Turkey drought salinity heat stress agriculture new method",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Turkey drought salinity heat stress agriculture new method",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Turkey drought salinity heat stress agriculture new method",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Turkey drought salinity heat stress agriculture new method",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Türkiye kuraklık tuzluluk sıcak stresi yeni yöntem",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Türkiye kuraklık tuzluluk sıcak stresi yeni yöntem",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Türkiye kuraklık tuzluluk sıcak stresi yeni yöntem",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Türkei Dürre Versalzung Hitzestress Landwirtschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Türkei Dürre Versalzung Hitzestress Landwirtschaft",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Türkei Dürre Versalzung Hitzestress Landwirtschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Turquie sécheresse salinité stress thermique",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Turquie sécheresse salinité stress thermique",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Turquie sécheresse salinité stress thermique",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Turquía sequía salinidad estrés térmico",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Turquía sequía salinidad estrés térmico",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Turquía sequía salinidad estrés térmico",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Turquia seca salinidade estresse térmico",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Turquia seca salinidade estresse térmico",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Turquia seca salinidade estresse térmico",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "トルコ 干ばつ 塩害 高温",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "トルコ 干ばつ 塩害 高温",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "トルコ 干ばつ 塩害 高温",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "土耳其 干旱 盐碱 热胁迫",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "土耳其 干旱 盐碱 热胁迫",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "土耳其 干旱 盐碱 热胁迫",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 197,
+ "tekil_aday": 93,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1002/jsfa.70430",
+   "doi": "10.1002/jsfa.70430",
+   "baslik": "Effect of bio-fertilization and edapho-climatic conditions on chickpea nodulation, grain yields, and seed protein in a Mediterranean context: a meta-analysis approach.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of the science of food and agriculture",
+   "url": "https://doi.org/10.1002/jsfa.70430",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Regarding soil types, fine-textured soils showed the most significant inoculation benefits for NN (+36.54 nodules) and NDW (+212.63 mg plant -1 ), whereas medium-textured soils showed the highest increase in SDW (+9.21 g plant -1 ) and GY (+1517.02 kg ha -1 ).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1517.02 kg"
+     ]
+    },
+    {
+     "cumle": "consortium showed a promising improvement in NN, GY, and SP.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "For seed protein content (SP), rhizobial inoculation showed no significant effect."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.1787705",
+   "doi": "10.3389/fmicb.2026.1787705",
+   "baslik": "Biocontrol potential of endophytic bacteria against &lt;i&gt;Fusarium&lt;/i&gt; wilt pathogen (&lt;i&gt;Fusarium&lt;/i&gt; &lt;i&gt;oxysporum&lt;/i&gt; f. sp. &lt;i&gt;ciceris&lt;/i&gt;) in chickpea.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2026.1787705",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1822164",
+   "doi": "10.3389/fpls.2026.1822164",
+   "baslik": "Molecular phylogenetics and evolutionary history of &lt;i&gt;Bienertia sinuspersici&lt;/i&gt;: implications for crop improvement in South Asia.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1822164",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5772/intechopen.1009400",
+   "doi": "10.5772/intechopen.1009400",
+   "baslik": "Advancements in Genetic Engineering Technology for Improving Salinity and Drought Tolerance in Agricultural Crops",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Genetics",
+   "url": "https://www.semanticscholar.org/paper/782aaa6de3aeab3ca899a69f0173bfa3af5d9e05",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Abiotic stress factors, including drought, salinity, water-logging, temperature extremes (heat, freezing, and chilling), herbicides, and high heavy metals, reduce global annual food production by more than 50%.",
+     "sinif": "arka plan",
+     "birimler": [
+      "50%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/15592324.2025.2578712",
+   "doi": "10.1080/15592324.2025.2578712",
+   "baslik": "Roles of endophytic fungi in plant resilience under abiotic stress: A mechanistic review with implications for climate-smart agriculture",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Plant Signalling & Behavior",
+   "url": "https://www.semanticscholar.org/paper/c48a24aa1e9f1325bcd3d013b090de6f86aaca7d",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants14142157",
+   "doi": "10.3390/plants14142157",
+   "baslik": "Sustainable Foliar Applications to Improve Grapevine Responses to Drought, High Temperatures, and Salinity: Impacts on Physiology, Yields, and Berry Quality.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants14142157",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Synthesizing the recent findings from the last ten years (160 articles), it provides direct insights into the potential of these compounds to alleviate each type of stress, highlighting their effects on grapevine physiology, yield components, and secondary metabolites in berries.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In conclusion, integrating foliar applications into vineyard management represents a sustainable technique to mitigate abiotic stresses associated with climate change, such as salinity, water deficit, and heat stress, while preserving or enhancing the quality of grapes and wines.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "While their mechanism of action is not entirely clear and their efficacy can vary depending on the type of compound used and the grapevine variety, most studies report a beneficial effect or no effect on grapevines under abiotic stresses (either single or combined)."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "ten years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12870-026-09635-y",
+   "doi": "10.1186/s12870-026-09635-y",
+   "baslik": "Pseudarthrobacter sp. from Hordeum marinum enhances wheat salt tolerance by modulating antioxidant enzymatic activity and reducing oxidative damage.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC plant biology",
+   "url": "https://doi.org/10.1186/s12870-026-09635-y",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "enhanced shoot fresh weight under salt treatment by 11%, 13% and 16%, respectively, and increased shoot length by 7%, 5% and 11%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "11%",
+      "13%",
+      "16%",
+      "5%",
+      "7%"
+     ]
+    },
+    {
+     "cumle": "showed lower MDA levels in both leaves and roots, along with significantly higher catalase activity in leaves and increased superoxide activity in the roots compared to uninoculated plants.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Conclusions These findings demonstrate that the halotolerant isolate S9 (Pseudarthrobacter sp.) enhances wheat tolerance to salinity by improving plant growth, maintaining plant water status, reducing oxidative damage, and modulating antioxidant enzyme activities.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51532/meyve.1272283",
+   "doi": "10.51532/meyve.1272283",
+   "baslik": "In Vitro Koşullarda Farklı Poliamin Uygulamalarının Çilekte Tuzluluk Stresi Üzerine Etkileri",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Meyve Bilimi",
+   "url": "https://doi.org/10.51532/meyve.1272283",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7161/omuanajas.785167",
+   "doi": "10.7161/omuanajas.785167",
+   "baslik": "In Vitro Koşullarda Farklı Glisin Konsantrasyonlarının Çileklerde Tuzluluk Stresi Üzerine Etkileri",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "ANADOLU JOURNAL OF AGRICULTURAL SCIENCES",
+   "url": "https://doi.org/10.7161/omuanajas.785167",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The result of the study, shoot number, shoot length and shoot fresh and dry weight decreased depend on increasing salinity concentrations under in vitro conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Furthermore, depend on increasing glycine concentrations, shoot number, shoot fresh and dry weight were increased, but shoot length was decreased.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture11050463",
+   "doi": "10.3390/agriculture11050463",
+   "baslik": "Response and Defence Mechanisms of Vegetable Crops against Drought, Heat and Salinity Stress",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture11050463",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5846/stxb201101030003",
+   "doi": "10.5846/stxb201101030003",
+   "baslik": "Antioxidant properties of four native grasses in Loess Plateau under drought stress",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Acta Ecologica Sinica",
+   "url": "https://doi.org/10.5846/stxb201101030003",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Assays were conducted on the leaf tissue to determine the activities of the following antioxidant enzymes:superoxide dismutase (SOD, EC 1.15.1.1), catalase (CAT, EC 1.11.1.6), peroxidase (POD, EC 1.11.1.7), ascorbate peroxidase (APX, EC 1.11.1.11), glutathione reductase (GR, EC 1.6.4.2), monodehydr…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In addition, we determined the contents of hydrogen peroxide (H 2 O 2 ), malondialdehyde (MDA), reduced glutathione (GSH), reduced ascorbic acid (AsA) and carotenoid (Car) in the leaves.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The results showed that the MDA and H 2 O 2 contents in the leaves of the four grasses increased with increasing levels of drought stress.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/app16104685",
+   "doi": "10.3390/app16104685",
+   "baslik": "Biostimulants for Sustainable Agriculture: Enhancing Plant Growth and Stress Resilience",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Applied Sciences",
+   "url": "https://www.semanticscholar.org/paper/3963a738bcd5149f0f1865110b8e8c4b6b2ab788",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Numerous studies show that biostimulant application can prevent 15–50% of potential yield losses caused by stressful environmental conditions.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.47495/okufbed.1698435",
+   "doi": "10.47495/okufbed.1698435",
+   "baslik": "Aspir Bitkisinde Kuraklık Stresi ve Yönetim Stratejileri",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Osmaniye Korkut Ata Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+   "url": "https://doi.org/10.47495/okufbed.1698435",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Kuraklık, aspir tohum verimi ve yağ içeriğinde azalma genotipe bağlı olarak değişkenlik göstermektedir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15111982",
+   "doi": "10.3390/foods15111982",
+   "baslik": "Chickpea (&lt;i&gt;Cicer arietinum&lt;/i&gt; L.): Integrating Nutritional Excellence, Health Benefits, and Abiotic Stress Resilience for Sustainable Food Systems.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15111982",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36229/978-65-5866-600-4.cap.02",
+   "doi": "10.36229/978-65-5866-600-4.cap.02",
+   "baslik": "Turvidão presente nos tecidos dos rizomas tuberosos de Colocasia esculenta",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Editora Poisson eBooks",
+   "url": "https://doi.org/10.36229/978-65-5866-600-4.cap.02",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os países com maior número de publicações incluem China, Espanha, Turquia, Coreia do Sul, Estados Unidos e Brasil, refletindo tanto a capacidade científica quanto a vulnerabilidade climática.A análise de coautoria (679 autores, 45 países) indica uma estrutura colaborativa ampla, porém desigual.A an…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Os resultados revelam um aumento significativo na produção científica após 2020, impulsionado por preocupações globais relacionadas à intensificação da seca e ao aumento das temperaturas.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36229/978-65-5866-600-4.cap.01",
+   "doi": "10.36229/978-65-5866-600-4.cap.01",
+   "baslik": "Fisiologia e adaptação de folhosas a condições de estresse hídrico e de temperatura: tendências de pesquisa e implicações para cenários futuros",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Editora Poisson eBooks",
+   "url": "https://doi.org/10.36229/978-65-5866-600-4.cap.01",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados revelam um aumento significativo na produção científica após 2020, impulsionado por preocupações globais relacionadas à intensificação da seca e ao aumento das temperaturas.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "A síntese ecofisiológica mostra tendências consistentes, incluindo redução da fotossíntese e da condutância estomática, aumento do acúmulo de prolina, maior atividade antioxidante e queda da eficiência fotoquímica sob estresse hídrico e térmico.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36229/978-65-5866-600-4.cap.03",
+   "doi": "10.36229/978-65-5866-600-4.cap.03",
+   "baslik": "Uso da Moringa oleifera para fins alimentícios — avanços recentes, aplicações, processamento e evidências científicas",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Editora Poisson eBooks",
+   "url": "https://doi.org/10.36229/978-65-5866-600-4.cap.03",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados revelam um aumento significativo na produção científica após 2020, impulsionado por preocupações globais relacionadas à intensificação da seca e ao aumento das temperaturas.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "A síntese ecofisiológica mostra tendências consistentes, incluindo redução da fotossíntese e da condutância estomática, aumento do acúmulo de prolina, maior atividade antioxidante e queda da eficiência fotoquímica sob estresse hídrico e térmico.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36229/978-65-5866-600-4.cap.04",
+   "doi": "10.36229/978-65-5866-600-4.cap.04",
+   "baslik": "Tecnologias adotadas pela média avicultura de postura em Pernambuco-Brasil: período 2018-2022",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Editora Poisson eBooks",
+   "url": "https://doi.org/10.36229/978-65-5866-600-4.cap.04",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados revelam um aumento significativo na produção científica após 2020, impulsionado por preocupações globais relacionadas à intensificação da seca e ao aumento das temperaturas.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "A síntese ecofisiológica mostra tendências consistentes, incluindo redução da fotossíntese e da condutância estomática, aumento do acúmulo de prolina, maior atividade antioxidante e queda da eficiência fotoquímica sob estresse hídrico e térmico.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36229/978-65-5866-600-4.cap.05",
+   "doi": "10.36229/978-65-5866-600-4.cap.05",
+   "baslik": "Planejamento estratégico na produção de açaí: uma análise do elo produtivo em Santa Bárbara do Pará- Pará",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Editora Poisson eBooks",
+   "url": "https://doi.org/10.36229/978-65-5866-600-4.cap.05",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados revelam um aumento significativo na produção científica após 2020, impulsionado por preocupações globais relacionadas à intensificação da seca e ao aumento das temperaturas.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "A síntese ecofisiológica mostra tendências consistentes, incluindo redução da fotossíntese e da condutância estomática, aumento do acúmulo de prolina, maior atividade antioxidante e queda da eficiência fotoquímica sob estresse hídrico e térmico.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36229/978-65-5866-600-4.cap.06",
+   "doi": "10.36229/978-65-5866-600-4.cap.06",
+   "baslik": "Mercado da cachaça no Brasil: uma análise quantitativa da produção, comercialização e os desafios do setor artesanal",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Editora Poisson eBooks",
+   "url": "https://doi.org/10.36229/978-65-5866-600-4.cap.06",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados revelam um aumento significativo na produção científica após 2020, impulsionado por preocupações globais relacionadas à intensificação da seca e ao aumento das temperaturas.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "A síntese ecofisiológica mostra tendências consistentes, incluindo redução da fotossíntese e da condutância estomática, aumento do acúmulo de prolina, maior atividade antioxidante e queda da eficiência fotoquímica sob estresse hídrico e térmico.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51470/psa.2026.11.1.01",
+   "doi": "10.51470/psa.2026.11.1.01",
+   "baslik": "Breeding for Climate Resilience: Genetic Strategies for Developing Drought and Heat Tolerant Crops",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Plant Science Archives",
+   "url": "https://www.semanticscholar.org/paper/6f9cf8cb27d45d697c6a781f93592bebae7a74aa",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These climatic impacts are huge hampering factors in terms of the growth, development, and yield of crops resulting in a far-reaching economic loss that intensifies the problem of malnutrition among the debt populations.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su17020719",
+   "doi": "10.3390/su17020719",
+   "baslik": "Improving Crop Tolerance to Abiotic Stress for Sustainable Agriculture: Progress in Manipulating Ascorbic Acid Metabolism via Genome Editing",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Sustainability",
+   "url": "https://www.semanticscholar.org/paper/2ea45982e7734c32d3d1365cb918ab646df41d6d",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53762/grjnst.03.03.35",
+   "doi": "10.53762/grjnst.03.03.35",
+   "baslik": "Role of Seed Priming in Enhancing Germination under Abiotic Stresses (Drought, Salinity, Heat)",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Global Research Journal of Natural Science and Technology",
+   "url": "https://doi.org/10.53762/grjnst.03.03.35",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Primed seeds exhibit enhanced enzymatic activity, antioxidant defense, osmotic regulation, and hormonal balance, resulting in improved germination, seedling vigor, and stress resilience.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Recent advancements such as molecular, nano-, and bio-priming demonstrate the potential to enhance crop tolerance and productivity sustainably.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v12i6.1093-1103.6619",
+   "doi": "10.24925/turjaf.v12i6.1093-1103.6619",
+   "baslik": "Effects of Heat and Drought Stress on Sustainable Agriculture and Future Food Security in Türkiye",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v12i6.1093-1103.6619",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/stresses2010009",
+   "doi": "10.3390/stresses2010009",
+   "baslik": "Physiological Responses to Drought, Salinity, and Heat Stress in Plants: A Review",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Stresses",
+   "url": "https://www.semanticscholar.org/paper/f4b98f02ca4dfc51ab709a2d3d0b0080a5f911a1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Initially, these studies were concentrated on model plants, and, later, they expanded their studies in several economically important crops such as rice, corn, soybeans, coffee, and others.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53365/nrfhh/144175",
+   "doi": "10.53365/nrfhh/144175",
+   "baslik": "Nanoparticles in Agriculture: Characterization, Uptake and Role in Mitigating Heat Stress",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Natural Resources for Human Health",
+   "url": "https://www.semanticscholar.org/paper/6a6c439195b3d8184867f28ea4dccf3036948c1b",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31590/ejosat.784997",
+   "doi": "10.31590/ejosat.784997",
+   "baslik": "Asmalarda Kuraklık ve Tuz Stresi",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "European Journal of Science and Technology",
+   "url": "https://doi.org/10.31590/ejosat.784997",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17714/gumusfenbil.568384",
+   "doi": "10.17714/gumusfenbil.568384",
+   "baslik": "Kuraklık Stresi ve Bitki Proteomiği",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Gümüşhane Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+   "url": "https://doi.org/10.17714/gumusfenbil.568384",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3354/cr01074",
+   "doi": "10.3354/cr01074",
+   "baslik": "Projecting climate change, drought conditions and crop productivity in Turkey",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Climate Research",
+   "url": "https://doi.org/10.3354/cr01074",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The model projects an increase in air temperature of 5 to 7°C during the summer season over the west and an increase of 3.5°C for the winter season for the eastern part of the country.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3.5°C",
+      "7°C"
+     ]
+    },
+    {
+     "cumle": "Precipitation is predicted to be 40% less in the southwest, although it may increase by 25% in the eastern part of the Black Sea region and north-eastern Turkey.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "25%",
+      "40%"
+     ]
+    },
+    {
+     "cumle": "The results suggest more frequent, intense and long-lasting droughts in the country particularly along the western and southern coasts under future climate conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL",
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.21088742",
+   "doi": "10.5281/zenodo.21088742",
+   "baslik": "Bir Kentsel Açık Yeşil Alanın Sürdürülebilirlik Açısından Değerlendirilmesi: Muğla/Ortaca 100. Yıl Cumhuriyet Parkı Örneği",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "International Journal of Social Humanities Sciences Research (JSHSR)",
+   "url": "https://doi.org/10.5281/zenodo.21088742",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1963962",
+   "doi": "10.3389/fpls.2026.1963962",
+   "baslik": "Combined heat and salinity stress accelerates oxidative injury and ABA-mediated stress response in cucumber seedlings.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1963962",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results Combined HT and 150 mM salt stress caused greater damage to photosynthetic pigments (49-68%), and >98% reduction in growth-promoting hormones, resulting in reduced plant growth (67-93%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "150 mM",
+      "68%",
+      "93%",
+      "98%"
+     ]
+    },
+    {
+     "cumle": "Combined stress drastically depleted essential nutrients (94-99.6%) despite lower Na + and Cl - ion concentrations compared to 150 mM NaCl stress alone.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "150 mM",
+      "99.6%"
+     ]
+    },
+    {
+     "cumle": "Moreover, plant growth reprogramming toward survival rather than growth was observed with a 206-fold increase in abscisic acid (ABA) and ~99% decline in indole acetic acid, gibberellic acid, and zeatin.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "99%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1892793",
+   "doi": "10.3389/fpls.2026.1892793",
+   "baslik": "Crop wild relatives of legumes: evolutionary resources for climate-responsive pre-breeding.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1892793",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-025-32185-6",
+   "doi": "10.1038/s41598-025-32185-6",
+   "baslik": "Linking drought indicators and crop yields through causality and information transfer: a phenology-based analysis.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-025-32185-6",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56027/joasd.142025",
+   "doi": "10.56027/joasd.142025",
+   "baslik": "Effet de la date de semis et du génotype sur la production des variétés locales et importées de trois espèces condimentaires cultivés en Tunisie",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "JOURNAL OF OASIS AGRICULTURE AND SUSTAINABLE DEVELOPMENT",
+   "url": "https://doi.org/10.56027/joasd.142025",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La diminution de la hauteur dépasse 50% pour la coriandre, 30% pour le cumin et 33 % pour l’anis.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30%",
+      "33 %",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "La diminution du nombre des grains par plante dépasse 70% pour les variétés de cumin et d’anis et peut atteindre 85% pour les deux variétés de coriandre.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "70%",
+      "85%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1098/rstb.2024.0228",
+   "doi": "10.1098/rstb.2024.0228",
+   "baslik": "Crops under stress: can we mitigate the impacts of climate change on agriculture and launch the ‘Resilience Revolution’?",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Philosophical transactions of the Royal Society of London. Series B, Biological sciences",
+   "url": "https://www.semanticscholar.org/paper/76ef3ad681913428554e4649a9fc878e2785924f",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-981-96-5735-3_13",
+   "doi": "10.1007/978-981-96-5735-3_13",
+   "baslik": "Utilization of Nanotechnology for Mitigation of Drought and Heat Stress in Crop Plants",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Drought and Heat Stress in Agriculture",
+   "url": "https://doi.org/10.1007/978-981-96-5735-3_13",
+   "acik_erisim": false,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-981-96-5735-3_4",
+   "doi": "10.1007/978-981-96-5735-3_4",
+   "baslik": "Drought and Heat Stress in Fruit Crops: Implications, Mitigation, and Policy Perspectives",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Drought and Heat Stress in Agriculture",
+   "url": "https://doi.org/10.1007/978-981-96-5735-3_4",
+   "acik_erisim": false,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-981-96-5735-3_9",
+   "doi": "10.1007/978-981-96-5735-3_9",
+   "baslik": "Potential Mitigation of Drought and Heat Stress in Common Food Crops Using Indigenous Rhizobacterial Populations",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Drought and Heat Stress in Agriculture",
+   "url": "https://doi.org/10.1007/978-981-96-5735-3_9",
+   "acik_erisim": false,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.stress.2024.100544",
+   "doi": "10.1016/j.stress.2024.100544",
+   "baslik": "Solid humic substance enhanced spinach abiotic stress tolerance under combined drought, salinity, and daily heat stress",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Plant Stress",
+   "url": "https://doi.org/10.1016/j.stress.2024.100544",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "HS and HS×Salinity treatments more than doubled shoot and root FW and DW, leaf area, root length, and root surface area compared to other stresses, indicating HS improved growth and stress tolerance.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Improved growth was matched with improved resource use efficiency, as HS and HS×Salinity treated plants exhibited the greatest WUE.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "No HS effect was observed in shoot Na+ accumulation, but HS reduced Na+ in roots under the Drought×Salinity treatment.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Drought and salinity differentially impacted MDA, proline, and antioxidant content and activities, while HS showed no effect."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants12193501",
+   "doi": "10.3390/plants12193501",
+   "baslik": "Impact of Heat and Drought Stress on Grasspea and Its Wild Relatives",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://doi.org/10.3390/plants12193501",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, under heat stress, there was a significant increase of 33% in ODAP content, and under combined stress (heat + drought), the increase reached 83%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "33%",
+      "83%"
+     ]
+    },
+    {
+     "cumle": "Crude protein content ranged from 15.64 to 28.67% among no stress plants and decreased significantly by 23% under heat stress and by 36% under combined stress.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "23%",
+      "28.67%",
+      "36%"
+     ]
+    },
+    {
+     "cumle": "In general, heat stress individually or in combination with drought expedited phenology, reduced relative leaf water content, stimulated proline synthesis, and influenced chlorophyll concentration; the effects were more severe under the combined heat + drought stress.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "GB",
+     "LB",
+     "MA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2022.1082513",
+   "doi": "10.3389/fpls.2022.1082513",
+   "baslik": "Genetic dissection of marker trait associations for grain micro-nutrients and thousand grain weight under heat and drought stress conditions in wheat",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.semanticscholar.org/paper/b85cf693db2c473f22f16986e891694573fc3849",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20289/zfdergi.1117366",
+   "doi": "10.20289/zfdergi.1117366",
+   "baslik": "Domates genotiplerinin kuraklık stresine tolerans açısından tohum çimlendirme ve vegetatif gelişme aşamalarında hızlı taranmasına uygun testlerin optimizasyonu",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Ege Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.20289/zfdergi.1117366",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Su kültürüne alınan fidelere 7 gün sonra kuraklık stresi (Ψs= -1.0 MPa) kademeli olarak (-0.25, -0.5 -0.75 ve -1.0 MPa) her 48 saatte bir artırılarak uygulanmıştır.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5772/intechopen.105576",
+   "doi": "10.5772/intechopen.105576",
+   "baslik": "Interactive Effects of Salinity, Drought, and Heat Stresses on Physiological Process and Selection Criteria for Breeding Stress-Resistant Cotton",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "IntechOpen eBooks",
+   "url": "https://doi.org/10.5772/intechopen.105576",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The classical breeding methods and molecular approaches should be combined for breeding new cotton varieties.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In this chapter, the effects of high temperature, salinity, and drought on cotton plants and characteristics associated with tolerance were focused on cotton improvement.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:different methods for preventing drought stress in some wheat varieties",
+   "doi": null,
+   "baslik": "Different Methods for Preventing Drought Stress in Some Wheat Varieties",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Muş Alparslan University Journal of Agriculture and Nature",
+   "url": "https://dergipark.org.tr/tr/pub/maujan/issue/70204/1158416",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "baslik:the struggle of wheat triticum aestivum plant using herbal solutions against drought and salt stress",
+   "doi": null,
+   "baslik": "The Struggle of Wheat (Triticum aestivum) Plant Using Herbal Solutions Against Drought and Salt Stress",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Journal of Agricultural Biotechnology",
+   "url": "https://dergipark.org.tr/tr/pub/joinabt/issue/74139/1163076",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.18182/tjf.817212",
+   "doi": "10.18182/tjf.817212",
+   "baslik": "Anadolu karaçamı [Pinus nigra J.F. Arnold ssp. pallasiana (Lamb.) Holmboe] tohumlarında polietilen glikol ile erken kuraklık testi",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Forestry | Türkiye Ormancılık Dergisi",
+   "url": "https://doi.org/10.18182/tjf.817212",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Paşa provenances, which represent regions with lower rainfall, had higher germination values up to -0.6 and -0.8 MPa water stress levels compared to other provenances.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Our results revealed that germination values significantly decreased with increasing water stress level among provenances.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33202/comuagri.881226",
+   "doi": "10.33202/comuagri.881226",
+   "baslik": "Kuraklık Stresi Koşullarında Yetiştirilen Soya Fasulyesinin (Glycine max L.) Bazı Fizyolojik Özellikleri Üzerine Rizobacterium (PGPR) Uygulamalarının Etkisi",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "ÇOMÜ Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.33202/comuagri.881226",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Denemede, 4 farklı rizobakteri izolatı (Kontrol (B0), Azospirillum lipoferum (1x106 kob/ml), Bacillus megaterium (1x105 kob/ml) ve bir adet mikro yeşil alg (Chlorella saccharophilia (2x104 kob/ml)) ile üç farklı kuraklık seviyesinin (normal sulama (K1), ½ azaltılmış (K2) ve 3/4 azaltılmış (K3)) soy…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:evaluation of wheat genotypes under irrigated heat stress and drought conditions",
+   "doi": null,
+   "baslik": "Evaluation of Wheat Genotypes under Irrigated, Heat Stress and Drought Conditions",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Biology and Today s World",
+   "url": "https://www.iomcworld.org/articles/evaluation-of-wheat-genotypes-under-irrigated-heat-stress-and-drought-conditions.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.16984/saufenbilder.303300",
+   "doi": "10.16984/saufenbilder.303300",
+   "baslik": "Kuraklık Stresi altındaki ekmeklik buğday türlerinde nitrik oksit etkisinin istatiksel ve nümerik analizi",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "SAÜ Fen Bilimleri Enstitüsü Dergisi",
+   "url": "https://doi.org/10.16984/saufenbilder.303300",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.16882/derim.2016.92026",
+   "doi": "10.16882/derim.2016.92026",
+   "baslik": "Mısırda normal ve kuraklık stresi koşullarında tane verimi ile ilişkili seleksiyon kriterlerinin belirlenmesi",
+   "yil": 2016,
+   "dil": "tr",
+   "dergi": "Derim",
+   "url": "https://doi.org/10.16882/derim.2016.92026",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Path analysis showed that selection for the number of days to tasseling, number of days to silking, thousand kernel weight and number of ears per plant can increase the possibility for obtaining high-yielding varieties under normal conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.16882/derim.2015.90060",
+   "doi": "10.16882/derim.2015.90060",
+   "baslik": "Kuraklık stresi ve bitki fizyolojisi",
+   "yil": 2015,
+   "dil": "tr",
+   "dergi": "Derim",
+   "url": "https://doi.org/10.16882/derim.2015.90060",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5772/56078",
+   "doi": "10.5772/56078",
+   "baslik": "Abiotic Stress Tolerance in Plants with Emphasizing on Drought and Salinity Stresses in Walnut",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Abiotic Stress - Plant Responses and Applications in Agriculture",
+   "url": "https://doi.org/10.5772/56078",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30972/fac.3619271",
+   "doi": "10.30972/fac.3619271",
+   "baslik": "Tolerancia al estrés osmótico en dos anuros Neotropicales: efectos de la salinidad en el crecimiento y desarrollo larvario",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "FACENA",
+   "url": "https://doi.org/10.30972/fac.3619271",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La salinidad incrementó la mortalidad en ambas especies en etapas embrionarias y larvales, con valores de LC₅₀ entre 6–9,7 g/l en R.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "9,7 g/l"
+     ]
+    },
+    {
+     "cumle": "Estos resultados indican que incluso incrementos moderados de salinidad en charcas temporales pueden reducir el reclutamiento, y que la duración de la exposición es un factor clave.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-981-96-5735-3_14",
+   "doi": "10.1007/978-981-96-5735-3_14",
+   "baslik": "New-Generation Mitigation Practices for Drought Management in Rice",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Drought and Heat Stress in Agriculture",
+   "url": "https://doi.org/10.1007/978-981-96-5735-3_14",
+   "acik_erisim": false,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 39,
+  "ornek": [
+   {
+    "baslik": "Microbial Inoculants as Modulators of Plant Acclimation to Drought, Salinity, and Heat Stress: Hormonal, Redox, Osmotic, Ionic, and Hydraul…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "La sécheresse de 2021-2024",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Une sécheresse exceptionnelle, vraiment ?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "La sécheresse et autres risques",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "La sécheresse dans son environnement",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sustainable Food Security Through Nanotechnology-Based Seed Priming in Rice and Wheat.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Genome-wide identification and tissue-specific profiling of microRNAs in lentil (Lens culinaris Medik.).",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Enhancing pepper resilience to tebucanozole stress: role of copper and Bacillus subtilis microorganisms.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Intelligent irrigation management system for arid and semi-arid regions under climate change.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Charcoal rot in sesame: infection biology, host resistance mechanism, and genomic-enabled strategies for durable resistance breeding.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Climate Change and the Incidence of Drought and Heat Stress in Agriculture",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Machine Learning-Led Solutions in Indian Agriculture: Case of Drought and Heat Stresses",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1002/jsfa.70430",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13743399",
+   "durum": "okundu",
+   "sozcuk": 7842,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Regarding soil types, fine‐textured soils showed the most significant inoculation benefits for NN (+36.54 nodules) and NDW (+212.63 mg plant−1), whereas medium‐textured soils showed the highest increase in SDW (+9.21 g plant−1) and GY (+1517.02 kg ha−1).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1517.02 kg"
+     ]
+    },
+    {
+     "cumle": "1 , 2 , 3 , 4 Furthermore, conventional farming practices, particularly the intensive use of N‐P‐K fertilizers and pesticides, contribute significantly to the environmental crisis by affecting water and soil quality, as well as increasing CO2 emissions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "5 , 6 To mitigate these negative impacts, adopting sustainable and climate‐resilient agricultural practices is crucial.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "8 , 9 , 10 Its cultivation is documented to improve soil fertility and health due to chickpea's ability to fix atmospheric nitrogen (N2), meeting up to 87% of its total N requirements, demonstrating the potential to optimize sustainable nutrient cycling.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "87%"
+     ]
+    },
+    {
+     "cumle": "13 , 14 Moreover, the synergic effect of rhizobia with other free‐living bacteria, identified as plant growth‐promoting bacteria (PGPB), such as Bacillus sp., Pseudomonas sp., Enterobacter sp., and Burkholderia sp., has demonstrated a positive effect on chickpea plants' growth and nitrogen accumula…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "16 , 20 , 21 , 22 , 23 These PGPB are implicated as important biogeochemical processes in the agroecosystems through enhancing nitrogen fixation, phosphate and micro‐nutrient solubilization, phytohormone production, plant defense and nutrient acquisition, and improving soil fertility, resulting in…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "23 Therefore, the isolation of native rhizobia, assessment of their efficiency through inoculation, and study of the effect of environmental factors on chickpea production under Mediterranean conditions were the topic of several research investigations, showing significantly higher above‐ground dry…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "34 These studies revealed an improvement in native rhizobia‐inoculated chickpea performance, attributed to the increased supply of N through enhanced biological N fixation compared to non‐inoculated plants.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This is evidenced by an increase in NN and SDW of 218.2% and 38.88%, respectively, relative to non‐inoculated controls.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "218.2%",
+      "38.88%"
+     ]
+    },
+    {
+     "cumle": "Otherwise, lower phosphorus (P2O5) availability significantly enhanced nodulation following inoculation (P < 0.001), as evidenced by greater NN response in low‐P2O5 soils (MD = 30.45 nodules plant−1) than in medium‐P2O5 soils (MD = 15.75 nodules plant−1).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "For seed protein content (SP), rhizobial inoculation showed no significant effect.",
+    "Similarly, EC had no significant effect on chickpea NN response to rhizobial inoculation (P > 0.05), with similar mean differences in non‐saline (MD = 26 nodules plant−1) and low‐saline soils (MD = 28.7 nodules plant−1).",
+    "The significance of the P‐value of the overall effect is located at the top right of each covariate, with P > 0.05, not significant; P < 0.05, significant; P < 0.001, highly significant; P < 0.0001, very highly significant."
+   ],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3389/fmicb.2026.1787705",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13254275",
+   "durum": "okundu",
+   "sozcuk": 5716,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Nitrate is reduced by RLB E-25, RLB E-33, and RLB E-64 isolates.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Growth increased at 50 °C for most isolates with RLB E-30, RLB E-1 and RLB E-64 thrived well.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50 °C"
+     ]
+    },
+    {
+     "cumle": "Growth was reduced at 70 °C except for RLB E-30, which exhibited greater inhibition even at these high temperatures.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "70 °C"
+     ]
+    },
+    {
+     "cumle": "RLB E-25 and RLB E-1 possessed lower tolerance levels but yet maintained growth at higher salt levels.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "On the contrary, the majority effects of salt increased for RLB E-30 and RLB E-64 with no or negative growth under salt conditions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "RLB E-33 and RLB E-25 displayed fair to moderate resistance to drought, with RLB E-33 being the best performer at 3% PEG, while a prominent increase in growth was shown by RLB E-25 at 9% PEG.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "3%",
+      "9%"
+     ]
+    },
+    {
+     "cumle": "Less disease incidence (0.00–6.67% in T16; 8.89–15.55% in T18; 4.45–8.89% in T20) and minimum seedling mortality (13.48–16.46%), obtained by combined treatments, proved distinctly superior against their respective single priming or single drenching treatments, which assumed much higher values for d…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15.55%",
+      "16.46%",
+      "6.67%",
+      "8.89%"
+     ]
+    },
+    {
+     "cumle": "Germination in the field ranged from 51.53% in the control to 94.76% in T15, where T15, T13, T14, and T6 came out on top by virtue of improved seed vigour and lesser pathogen interference.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "51.53%",
+      "94.76%"
+     ]
+    },
+    {
+     "cumle": "Treatments such as T16 (E-33 RLB), T18, T20 in pot conditions and T15, T13, T14, T6 in field conditions have good disease suppression with enhanced germination, better seedling establishment, and high yields, thus showing promise as sustainable and efficient management options for chickpea wilt.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "It is worth noting that it had strong indole-3-acetic acid (IAA) production (0.886), suggesting a possible role in promoting plant growth by indole-3-acetic acid production via auxin.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The production of urease was revealed by the strong reaction of RLB E-1, with RLB E-33 also being positive, while all other isolates failed to show urease production."
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 199
+   },
+   {
+    "ad": "CGIAR",
+    "sayi": 151
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 142
+   },
+   {
+    "ad": "University of Agriculture Faisalabad",
+    "sayi": 129
+   },
+   {
+    "ad": "King Saud University",
+    "sayi": 125
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 124
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 118
+   },
+   {
+    "ad": "Atatürk University",
+    "sayi": 117
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 105
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 104
+   },
+   {
+    "ad": "Agricultural Research Center",
+    "sayi": 101
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 96
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "Turkey",
+    "sayi": 1383
+   },
+   {
+    "ad": "United States",
+    "sayi": 874
+   },
+   {
+    "ad": "India",
+    "sayi": 769
+   },
+   {
+    "ad": "China",
+    "sayi": 706
+   },
+   {
+    "ad": "Italy",
+    "sayi": 496
+   },
+   {
+    "ad": "Pakistan",
+    "sayi": 433
+   },
+   {
+    "ad": "Egypt",
+    "sayi": 409
+   },
+   {
+    "ad": "Iran",
+    "sayi": 365
+   },
+   {
+    "ad": "Spain",
+    "sayi": 364
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 338
+   },
+   {
+    "ad": "Australia",
+    "sayi": 331
+   },
+   {
+    "ad": "Germany",
+    "sayi": 330
+   }
+  ],
+  "turkiye": 1383
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 122.7,
+ "ram_mb_tepe": 277.7,
+ "ts": "2026-12-14T06:24:05Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 57,
+  "bugunku_kurallarla_bulgu": 5,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.3390/agronomy13051390",
+    "baslik": "Alternative Furrow Irrigation Combined with Topdressing Nitrogen at Jointing Help Yield Formation and Water Use of Winter Wheat under No-Till Ridge Furrow Planting System in Semi-Humid Drought-Prone Areas of China",
+    "kaynak": "agroengine-benchmark-100/54-avustralya-kuraklik",
+    "bulgu": [
+     "In addition, compared with the NTN, the TN pattern significantly increased the water computation by wheat from booting to maturity, enhanced leaf Pn after anthesis and POA, and finally resulted in the increase in grain yield (14.7–21.9%) and WUE (9.6–21.1%)."
+    ]
+   },
+   {
+    "doi": "10.1186/s12870-025-06399-9",
+    "baslik": "Silicon seed inoculation enhances antioxidants, physiology and yield of hybrid maize under heat stress.",
+    "kaynak": "pilot-global-solutions-20/04-misir-sicaklik-stresi",
+    "bulgu": [
+     "Secondly, a field experiment was conducted to evaluate the effect of Si seed inoculation [Si 0 = 0.0 mM (control); Si 1 = 3.0 mM (recommended); Si 2 = 6.0 mM] on physiology, growth, antioxidants activity and yield traits of two selected maize hybrids; H 1 = AA-9633 (heat sensitive); H 2 = YH-5427 (…"
+    ]
+   },
+   {
+    "doi": "10.3390/plants15050712",
+    "baslik": "Iodine as a Heat Stress Mitigator During the Flowering Phase in Maize Plants",
+    "kaynak": "pilot-global-solutions-20/04-misir-sicaklik-stresi",
+    "bulgu": [
+     "Under HS, foliar application of iodine, compared with no iodine application mitigated stress, increasing Fv:Fm by 58% (values of 0.73 for foliar iodine application versus 0.02 for no iodine application), RWC by 83% (values of 99% for foliar iodine application), and grain yield by 35%, along with hi…"
+    ]
+   },
+   {
+    "doi": "10.1016/j.stress.2022.100106",
+    "baslik": "Effects of post-flowering heat and drought stresses on physiology, yield, and quality in maize (Zea mays L.)",
+    "kaynak": "pilot-global-solutions-20/04-misir-sicaklik-stresi",
+    "bulgu": [
+     "Averaged over genotypes, decreased stomatal conductance (67.4%) and increased leaf temperature (5.6 °C) under combined stress treatments resulted in a significant yield reduction (78.9%) compared to control."
+    ]
+   },
+   {
+    "doi": "10.1016/j.agwat.2026.110302",
+    "baslik": "Integrating drought indices and machine learning approaches to predict rainfed potato yield in North China",
+    "kaynak": "pilot-global-solutions-20/19-erken-uyari-platformlari",
+    "bulgu": [
+     "Under climate change emission scenarios SSP245/SSP585, future potato yield reduction rates in northern China remain relatively stable compared to current climate condition except a 20% decrease in yield reduction rate in the northern agro-pastoral ecotone under the SSP585 scenario during 20712100."
+    ]
+   },
+   {
+    "doi": "10.1007/s00425-022-03828-z",
+    "baslik": "Stress memory responses and seed priming correlate with drought tolerance in plants: an overview",
+    "kaynak": "agroengine-benchmark-100/41-epigenetik-stres-hafizasi",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/ijms232112918",
+    "baslik": "Transcriptional Stress Memory and Transgenerational Inheritance of Drought Tolerance in Plants",
+    "kaynak": "agroengine-benchmark-100/41-epigenetik-stres-hafizasi",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1007/s10725-021-00755-z",
+    "baslik": "Seed priming of plants aiding in drought stress tolerance and faster recovery: a review",
+    "kaynak": "agroengine-benchmark-100/41-epigenetik-stres-hafizasi",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1016/j.plaphy.2023.107769",
+    "baslik": "DNA methylation levels of TaP5CS and TaBADH are associated with enhanced tolerance to PEG-induced drought stress triggered by drought priming in wheat",
+    "kaynak": "agroengine-benchmark-100/41-epigenetik-stres-hafizasi",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1038/s41598-022-14570-7",
+    "baslik": "Molecular mechanisms associated with microbial biostimulant-mediated growth enhancement, priming and drought stress tolerance in maize plants",
+    "kaynak": "agroengine-benchmark-100/41-epigenetik-stres-hafizasi",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

@@ -336,3 +336,13 @@ def test_ders_kaydi_D01_konu_disi_yayini_kesifte_eler():
     ham = ck.kesfet("Narenciyede don", "don", "citrus", istemci=ag.istemci(), saglayicilar=["openalex"], diller=["en"], metin_ust=0,
                     ders_dislama=False)
     assert "10.1/hst" in [a["doi"] for a in ham["adaylar"]]  # ölçüm betikleri ham adayları görür
+
+
+def test_ozetteki_html_kalintisi_cumlelere_tasinmaz():
+    ozet = ("Mulch increased yield by 5% compared to&amp;nbsp;bare ridges.<p><p>A utilização de lodo é promissora para sistemas. "
+            "Grain yield was higher under CA (+806 kg ha&amp;#8722;1) than CV, p < 0.05 in both years.")
+    c = ck.cumleler(ozet)
+    assert c[0] == "Mulch increased yield by 5% compared to bare ridges."
+    assert c[1].startswith("A utilização de lodo")
+    assert "kg ha\u22121" in c[2] and "p < 0.05" in c[2]
+    assert not any("&" in x or "<p>" in x for x in c)

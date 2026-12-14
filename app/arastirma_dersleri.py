@@ -33,9 +33,10 @@ SIFIR = re.compile(r"\b(no significant|not significant\w*|did not (affect|differ
                    r"no (effect|difference|benefit)|non-?significant|unaffected|failed to|ineffective|not effective|"
                    r"anlamlı (bir )?(fark|etki) (bulunmadı|yok|görülmedi)|etkisiz|sin efecto|sin diferencias|sem efeito|"
                    r"keine signifikant|pas d'effet|aucun effet)\b", re.I)
-BIRIM = re.compile(r"\d+(?:[.,]\d+)?\s*(?:%|°C|℃|t\s?ha[- ]?1|t/ha|kg\s?ha[- ]?1|kg/ha|kg/da|mg\s?(?:kg|L|l)[- ]?1|mg/(?:kg|L|l)|"
-                   r"g\s?(?:kg|d|L)[- ]?1|g/(?:d|day|kg|L)|dS\s?m[- ]?1|dS/m|mm\b|m3|m³|L\b|kWh|kg\b|days?\b|d\b|h\b|"
-                   r"cows|animals|plants|plots|farms|trees|calves|ha\b|da\b|ppm|μmol|µmol|cells/mL|×\s?10)", re.I)
+# Birim tanıma (14 Aralık 2026, benchmark-100 görev 26): Unicode eksi (−, –, ⁻), önde yüzde (%12,5), ppb ve µg.
+BIRIM = re.compile(r"%\s?\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*(?:%|°C|℃|t\s?ha[-−–⁻ ]?1|t/ha|kg\s?ha[-−–⁻ ]?1|kg/ha|kg/da|mg\s?(?:kg|L|l)[-−–⁻ ]?1|mg/(?:kg|L|l)|"
+                   r"g\s?(?:kg|d|L)[-−–⁻ ]?1|g/(?:d|day|kg|L)|dS\s?m[-−–⁻ ]?1|dS/m|mm\b|m3|m³|L\b|kWh|kg\b|days?\b|d\b|h\b|"
+                   r"cows|animals|plants|plots|farms|trees|calves|ha\b|da\b|ppm|ppb|µg|μg|μmol|µmol|cells/mL|×\s?10)", re.I)
 # Nicel değişim (aşırı filtreleme düzeltmesi, 14 Aralık 2026): "yields increased by 50%", "enhanced shoot weight by 11%",
 # "%42 tasarruf", "reduced N input by up to 49.6%" karşılaştırma sözcüğü olmadan da karşılaştırmalı sonuçtur (sınav 100:
 # 12 gerçek bulgunun 6'sı yalnız bu yüzden kaçırılıyordu).

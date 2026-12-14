@@ -31,6 +31,12 @@ def test_bulgu_birim_ister():
     assert ad.cumle_sinifi("No significant difference was found between treatments.") == "etkisiz/başarısız"
 
 
+def test_birim_unicode_eksi_onde_yuzde_ve_ppb():
+    for c in ("reduced by 0.35 t ha−1", "1.5 mg kg⁻1 lower", "verim %12,5 arttı", "13.9–20 ppb than", "12 µg/L"):
+        assert ad.BIRIM.search(c), c
+    assert not ad.BIRIM.search("in 2021 and 2022 compared")  # yıl birim değildir
+
+
 def test_nicel_degisim_karsilastirmadir_ve_ikincil_etkisizligi_ezer():
     for c in ("CA increasing yields by around 50% for chickpea", "enhanced shoot fresh weight under salt treatment by 11%",
               "yield was 12% higher in T2",
