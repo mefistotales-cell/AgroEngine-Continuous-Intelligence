@@ -311,6 +311,18 @@ Açıklama, modülün kendi belge dizesinin Türkçesidir. Belge dizesi yoksa ko
   - İzin başvurusu taslağı `docs/izin-basvurusu/tarim-orman-bakanligi.md` (gönderilmedi; yalnız editör gönderir).
   - Ayrıntı `docs/TOB_TAGEM_ERISIM.md`.
   - Testler: `tests/test_tob_openalex.py`, `tests/test_tob_belge.py`, `tests/test_tob_envanter.py`, `tests/test_izin_basvurusu.py`, `tests/test_science.py`.
+- **Doğrulama kuyruğu: tablo çıkarma düzeltmesi ve ön tarama (14 Aralık 2026):** `app/tob_belge.py` ayrıştırıcı sürümü 2: tanımlayıcı ilk sütun ("GN 15"), çok satırlı başlık ve birim mirası (yalnız başlık satırlarında soldan doldurma), Docling 0,1,2 sütun adları, istatistik satırı (`tur: "istatistik"`, silinmez); yıl sütununda birim uydurulmaz. Raporda `dogrulama_on_tarama` (tablo başına iş yükü ve 6 sınıf; doğrulama değildir) ve `ayristirici`. Eski belgelerin yeniden işlenmesi (`yeniden_isleme_parti`) ve tablo başlığından birim (ders D21, aday) varsayılan kapalı; sunucuda açmak editör onayı ister. `science_fulltext.blocks_from_docling` tabloya `caption` ekler. Ölçüm `reports/dogrulama-kuyrugu/OLCUM.md`. Test `tests/test_tob_belge.py`.
+- **Tablo hücresi: ortalama ± hata ve önemlilik harfi (14 Aralık 2026):** `app/tob_belge.py` ayrıştırıcı sürümü 3, `hucre_ayristir`: "30.20 ± 0.48 a" → değer 30.2, `sapma` 0.48, `onem` a. Başlık satırı denetimi de aynı ayrıştırıcıyı kullanır. 10 belgelik ölçümde sayısal kayıt 2.456'dan 3.145'e, birimli kayıt 442'den 585'e çıktı; yanlış birim 0 (`reports/dogrulama-kuyrugu/OLCUM.md` §5). Test `tests/test_tob_belge.py`.
+- **Sunucu kaynak hataları (14 Aralık 2026):**
+  - `tob_belge` ve `science_fulltext` PDF kanalı Docling'i her belgede ayrı süreçte çalıştırır (`science_fulltext.docling_isolated`). Bellek belgeden sonra bırakılır, tek belge süre sınırını aşarsa süreç sonlandırılır. Süre aşımı belge hatası sayılmaz; belge ertesi gün yeniden denenir.
+  - Bütçe kesin: yeni belgeye ancak `en_az_kalan_sn` kaldıysa başlanır. Son döngüde adım 702 sn sürmüştü, bütçe 600 sn.
+  - Ölçüm: ana süreç 30 MB; tek belgenin alt süreç tepe belleği TURJAF'ta 2.432 MB, pensoft'ta 2.091 MB. Döngü servisinin bellek sınırı bu yüzden 3 GB'a çıkarıldı (editör kararı). Kurulumla geçerli olur.
+  - OpenAlex özet isteğinde 429 artık bütün çalışmayı boşa çıkarmıyor. Alınan partiler kaydedilir; Retry-After en çok 60 sn ise bir kez beklenir. Yanıtı alınmayan kayıt "görüldü" sayılmaz.
+  - `pdf_tables.number` boşluklu sayıyı yalnız katı binlik biçimdeyse okur ("1 2 3" artık 123 değil).
+  - Sunucu döngüsünde tam metin okuma adımı (`science_fulltext`, en çok 5 belge, 420 sn) eksikti; 94 künye hiç okunmadan bekliyordu. Adım eklendi; çıktıyı `knowledge` adımı hazineye yazar.
+  - Ders adayı D22: diş hekimliği yayınlarının dışlanması (editör onayı bekler).
+
+  Testler: `tests/test_tob_belge.py`, `tests/test_cost_discovery.py`.
 - **Patent: anahtarsız EPO açık kanalı (14 Aralık 2026):** `app/patent_kanallari.py` `epo_acik` kanalı iki adımda çalışır:
   - **Bulma:** EPO Linked Open Data SPARQL (CC BY 4.0). Son 30 günün çarşamba EP yayınlarında tarım CPC sınıfları (A01B–A01K, A23K, C05) aranır.
   - **Okuma:** European Publication Server REST v1.2 belge XML'i. Başlık, özet, İngilizce ilk istem, IPC, başvuru sahibi, aile ve hukuki durum (B tescil, A başvuru) alınır; tam metin saklanmaz.

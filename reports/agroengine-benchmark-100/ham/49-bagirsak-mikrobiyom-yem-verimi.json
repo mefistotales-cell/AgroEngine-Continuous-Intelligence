@@ -1,0 +1,1244 @@
+{
+ "no": 49,
+ "ad": "bagirsak-mikrobiyom-yem-verimi",
+ "baslik": "Hayvan bağırsak mikrobiyomu ve yem verimliliği",
+ "soru": "Bağırsak ve rumen mikrobiyomu yem dönüşüm etkinliğini nasıl açıkladı ve mikrobiyom müdahaleleri yem verimliliğini hangi büyüklüklerde değiştirdi?",
+ "sorgular": [
+  [
+   "en",
+   "gut microbiome feed efficiency residual feed intake livestock"
+  ],
+  [
+   "tr",
+   "bağırsak mikrobiyomu yem verimliliği"
+  ],
+  [
+   "de",
+   "Darmmikrobiom Futtereffizienz Nutztiere"
+  ],
+  [
+   "fr",
+   "microbiote intestinal efficacité alimentaire"
+  ],
+  [
+   "es",
+   "microbioma intestinal eficiencia alimenticia"
+  ],
+  [
+   "pt",
+   "microbioma intestinal eficiência alimentar"
+  ],
+  [
+   "ja",
+   "腸内細菌叢 飼料効率"
+  ],
+  [
+   "zh",
+   "肠道微生物 饲料效率"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "gut microbiome feed efficiency residual feed intake livestock",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "gut microbiome feed efficiency residual feed intake livestock",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "gut microbiome feed efficiency residual feed intake livestock",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "gut microbiome feed efficiency residual feed intake livestock",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "bağırsak mikrobiyomu yem verimliliği",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "bağırsak mikrobiyomu yem verimliliği",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "bağırsak mikrobiyomu yem verimliliği",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Darmmikrobiom Futtereffizienz Nutztiere",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Darmmikrobiom Futtereffizienz Nutztiere",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Darmmikrobiom Futtereffizienz Nutztiere",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "microbiote intestinal efficacité alimentaire",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "microbiote intestinal efficacité alimentaire",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "microbiote intestinal efficacité alimentaire",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "microbioma intestinal eficiencia alimenticia",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "microbioma intestinal eficiencia alimenticia",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "microbioma intestinal eficiencia alimenticia",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "microbioma intestinal eficiência alimentar",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "microbioma intestinal eficiência alimentar",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "microbioma intestinal eficiência alimentar",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "腸内細菌叢 飼料効率",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "腸内細菌叢 飼料効率",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "腸内細菌叢 飼料効率",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "肠道微生物 饲料效率",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "肠道微生物 饲料效率",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "肠道微生物 饲料效率",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 187,
+ "tekil_aday": 100,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/ijms27219707",
+   "doi": "10.3390/ijms27219707",
+   "baslik": "Integrated Host Genome Rumen Microbiome Metabolome Prediction of Low-Methane, High-Feed-Efficiency Sheep Under Climate Stress.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": "https://doi.org/10.3390/ijms27219707",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Evidence suggests that methane production is repeatable and genetically influenced, and that rumen microbiome composition is associated with methane emission and feed efficiency, although current evidence does not show that specific microbial taxa directly cause these traits.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Integrating host genotype with microbial and metabolic information may therefore improve statistical prediction of methane emissions and residual feed intake, which is not the same as identifying validated biomarkers or showing biological causation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.psj.2026.108159",
+   "doi": "10.1016/j.psj.2026.108159",
+   "baslik": "Effects of two doses of a compound probiotic on growth performance and intestinal microbiota in yellow-feathered broilers.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Poultry science",
+   "url": "https://doi.org/10.1016/j.psj.2026.108159",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Over the entire experimental period, compared with the control group, the low‑dose probiotic group showed a 4.90% increase in total weight gain, a 2.33% increase in average daily gain, a 2.52% decrease in feed conversion ratio, and a 3.12% increase in survival rate.",
+     "sinif": "bulgu",
+     "birimler": [
+      "2.33%",
+      "2.52%",
+      "3.12%",
+      "4.90%"
+     ]
+    },
+    {
+     "cumle": "The low‑dose probiotic enriched short‑chain fatty acid (SCFA)‑producing genera, with Prevotellaceae_UCG‑001 at day 21, and Clostridia_UCG‑014, RF39 and NK4A214_group at day 42, whereas antibiotics reduced microbial diversity and promoted Escherichia‑Shigella.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "However, the low‑dose probiotic group consistently showed numerical improvements during the early and middle phases, whereas performance declined during the late phase.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "No significant differences in growth performance were found among groups."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11250-026-05050-5",
+   "doi": "10.1007/s11250-026-05050-5",
+   "baslik": "A bibliometric review about scientific trends and advances on residual feed intake (RFI) and feed efficiency in ruminants.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Tropical animal health and production",
+   "url": "https://doi.org/10.1007/s11250-026-05050-5",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fphys.2026.1852759",
+   "doi": "10.3389/fphys.2026.1852759",
+   "baslik": "Redefining feed efficiency through the livestock gut microbiome",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Physiology",
+   "url": "https://doi.org/10.3389/fphys.2026.1852759",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "doaj:en",
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We contend that feed efficiency should be reframed as an emergent property of diet-microbiome-host interactions rather than as a simple input-output trait.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "NG",
+     "UG",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2026.1995937",
+   "doi": "10.3389/fmicb.2026.1995937",
+   "baslik": "Feed additives as systems-level modulators of the ruminant host-microbiome interaction: a multi-omics perspective on efficiency, resistance, and reproduction.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2026.1995937",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s42523-026-00581-6",
+   "doi": "10.1186/s42523-026-00581-6",
+   "baslik": "Shifts in rumen prokaryotic communities of grazing beef cows with divergent feed efficiency in response to seasonal grazing.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animal microbiome",
+   "url": "https://doi.org/10.1186/s42523-026-00581-6",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In FNR, the abundance of the dominant bacterial taxon Christensenellaceae R-7 group increased, while Prevotella declined.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "We further identified feeding regimen-specific associations between microbial taxa and feed efficiency, suggesting diet-microbiome interactions influencing grazing cow's feed efficiency.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Bacterial diversity was highest in DL and declined during grazing, while archaeal diversity increased in SNR compared to PP and FNR.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s42523-025-00394-z",
+   "doi": "10.1186/s42523-025-00394-z",
+   "baslik": "Interaction between cecal microbiota and liver genes of laying ducks with different residual feed intake",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animal Microbiome",
+   "url": "https://doi.org/10.1186/s42523-025-00394-z",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "At the phylum level, 31 phylums had higher mean abundance in the low residual feed intake ( LRFI) group than in the high residual feed intake (HRFI) group.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Among them, the expression of microbiome Elusimicrobiota was significantly higher in the LRFI group than in the HRFI group (P < 0.05).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-021-01040-x",
+   "doi": "10.1186/s40168-021-01040-x",
+   "baslik": "Joint contributions of the gut microbiota and host genetics to feed efficiency in chickens",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Microbiome",
+   "url": "https://doi.org/10.1186/s40168-021-01040-x",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The cecal microbiota accounted for 28% of the RFI variance, a value higher than that explained by the duodenal, jejunal, ileal, and fecal microbiota.",
+     "sinif": "arka plan",
+     "birimler": [
+      "28%"
+     ]
+    },
+    {
+     "cumle": "Specifically, lower abundances of duodenal Akkermansia muciniphila and cecal Parabacteroides and higher abundances of cecal Lactobacillus, Corynebacterium, Coprobacillus, and Slackia were related to better feed efficiency.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.animal.2020.100161",
+   "doi": "10.1016/j.animal.2020.100161",
+   "baslik": "Characterization of the rumen microbiota and its relationship with residual feed intake in sheep",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "animal",
+   "url": "https://doi.org/10.1016/j.animal.2020.100161",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "High-RFI sheep had a higher abundance of three bacterial taxa (Prevotellaceae, Negativicutes, and Selenomonadales), and one taxa was overrepresented in the L-RFI sheep (Succinivibrio), respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s40104-020-00542-2",
+   "doi": "10.1186/s40104-020-00542-2",
+   "baslik": "Linkage between the intestinal microbiota and residual feed intake in broiler chickens",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Animal Science and Biotechnology/Journal of animal science and biotechnology",
+   "url": "https://doi.org/10.1186/s40104-020-00542-2",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "RESULTS: No significant difference in evenness, richness, and overall diversity of the microbiota in the ileum, cecum, or cloaca was observed between high and low RFI chickens."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0129174",
+   "doi": "10.1371/journal.pone.0129174",
+   "baslik": "Rumen Microbiome from Steers Differing in Feed Efficiency",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0129174",
+   "acik_erisim": true,
+   "lisans": "public-domain",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This study suggests the involvement of the rumen microbiome as a component influencing the efficiency of weight gain at the 16S level, which can be utilized to better understand variations in microbial ecology as well as host factors that will improve feed efficiency.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "No significant changes in diversity or richness were indicated, and UniFrac principal coordinate analysis did not show any separation of microbial communities within the rumen."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.19573069",
+   "doi": "10.5281/zenodo.19573069",
+   "baslik": "Les probiotiques en nutrition infantile – Modulation du microbiote intestinal chez le nourrisson",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.19573069",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33448/rsd-v9i3.2475",
+   "doi": "10.33448/rsd-v9i3.2475",
+   "baslik": "Importância da saúde intestinal em frangos de corte",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "Research Society and Development",
+   "url": "https://doi.org/10.33448/rsd-v9i3.2475",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0363542",
+   "doi": "10.1371/journal.pone.0363542",
+   "baslik": "Effects of long-term exposure to four widely used drinking water regimens on growth performance and fecal microbiota in C57BL/6J mice.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0363542",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "In terms of growth performance, no significant intergroup differences in body weight or gross weight gain were observed, whereas feed and water intake were markedly altered by different drinking water regimens."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ijbiomac.2025.139938",
+   "doi": "10.1016/j.ijbiomac.2025.139938",
+   "baslik": "A comprehensive study of liver-gut microbiota and antioxidant enzyme activity mediated regulation of late-laying hens by high and low residual feed intake",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "International Journal of Biological Macromolecules",
+   "url": "https://doi.org/10.1016/j.ijbiomac.2025.139938",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51859/amplla.des5474-15",
+   "doi": "10.51859/amplla.des5474-15",
+   "baslik": "DESENVOLVIMENTO DA MICROBIOTA INTESTINAL EM AVES DE PRODUÇÃO E MARCADORES BACTERIANOS DA EFICIÊNCIA PRODUTIVA",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Desafios e estratégias para segurança alimentar mundial",
+   "url": "https://doi.org/10.51859/amplla.des5474-15",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani14243615",
+   "doi": "10.3390/ani14243615",
+   "baslik": "Genomic and Gut Microbiome Evaluations of Growth and Feed Efficiency Traits in Broilers",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani14243615",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In this study, we combined genomic and gut microbiome data to evaluate 13 economically important growth and feed efficiency traits in 407 Dahen broilers, including body weight (BW) at four, six, nine, and ten weeks of age (BW4, BW6, BW9, and BW10), as well as the average daily gain (ADG6, ADG9, and…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.psj.2022.102393",
+   "doi": "10.1016/j.psj.2022.102393",
+   "baslik": "Genetic and microbiome analysis of feed efficiency in laying hens",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Poultry Science",
+   "url": "https://doi.org/10.1016/j.psj.2022.102393",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Moderate heritability estimates for FCR (h2 = 0.31) and RFI (h2 = 0.52) were observed, suggesting that proper selection programs can directly improve feed efficiency.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The microbiability estimates for FCR (m2 = 0.03) and RFI (m2 = 0.16) suggested the gut microbiota was also involved in the regulation of feed efficiency.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Since the RFI has the highest microbiability, we further screened out three genera, including Anaerosporobacter, Candidatus Stoquefichus, and Fournierella, which were negatively correlated with RFI and played positive roles in improving the feed efficiency.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "In addition, our results showed that the effect of host genetics on fecal microbiota was minor in three aspects: 1) microbial diversity indexes had low heritability estimates, and genera with heritability estimates more than 0.1 accounted for only 1.07% of the tested fecal microbiota; 2) the geneti…"
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/jbg.12539",
+   "doi": "10.1111/jbg.12539",
+   "baslik": "Genetic relationships between feed efficiency and gut microbiome in pig lines selected for residual feed intake",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Journal of Animal Breeding and Genetics",
+   "url": "https://doi.org/10.1111/jbg.12539",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The α-diversity indexes were higher in the LRFI line than in the HRFI line (p < .01), with h2 estimates of 0.19 ± 0.08 (Shannon) and 0.12 ± 0.06 (Simpson).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "These results suggest that a sizable part of the variability of the gut microbial community is under genetic control and has genetic relationships with FE, including diversity indicators.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2018.02698",
+   "doi": "10.3389/fmicb.2018.02698",
+   "baslik": "Feed Restriction Modulates the Fecal Microbiota Composition, Nutrient Retention, and Feed Efficiency in Chickens Divergent in Residual Feed Intake",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2018.02698",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, restrictive feeding-associated changes in the fecal microbiota were not similar in low and high RFI chickens, which may have been related to the higher nutrient retention and thus lower fecal nutrient availability in restrictively fed high RFI chickens.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This may also explain the decreased RFI value in restrictively fed high RFI chickens indicating improved FE, with a stronger effect in females.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT",
+     "GB",
+     "IE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 80,
+  "ornek": [
+   {
+    "baslik": "Efecto de la colina protegida en el rendimiento productivo y microbioma ruminal de corderos en crecimiento",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Importancia de la microbiota intestinal en el desempeño productivo de cerdos: revisión sistemática y metaanálisis",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Microbioma do Trigo e Saúde Humana: Impactos dos Sistemas de Cultivo Orgânico e Convencional na Qualidade e Segurança Alimentar",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Microbioma do solo no contexto de saúde única: uma revisão de literatura",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "USO DE PROBIÓTICOS Y SIMBIÓTICOS EN PORCICULTURA: SALUD INTESTINAL, PRODUCTIVIDAD Y SOSTENIBILIDAD",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Microbioma intestinal e saúde sistêmica: interações, impactos e perspectivas terapêuticas",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Bağırsak Mikrobiyotası ve Ağrı: Bağırsak Beyin Ekseni Çift Yönlü Regülasyonu",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Microbiote intestinal, clous de girofle et inflammation métabolique",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "5. Tensions intestines",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Microbiomas en acuicultura: comunidades benéficas y patógenas en sistemas de cultivo de peces y camarón",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "MICROBIOTA/MICROBIOMA - RELAÇÃO ENTRE MICROBIOTA EM DOENÇAS NEURODEGENERATIVAS: REVISÃO INTEGRATIVA DA LITERATURA",
+    "neden": "dışlama terimi: covid"
+   },
+   {
+    "baslik": "Acil Serviste “Kronik” Karın Ağrısı: Fonksiyonel Bağırsak Hastalıkları ve İrritabl Bağırsak Sendromu",
+    "neden": "dışlama terimi: patient"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/ijms27219707",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13763460",
+   "durum": "okundu",
+   "sozcuk": 6164,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "Efficiency rankings measured under thermoneutral conditions may not hold under heat stress, which lowers feed intake and changes rumen fermentation [7,8] (Section 7, “Climate Stress in Sheep”).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Adding metabolomic information improved accuracy from 0.201 to 0.274 at one time point and from 0.081 to 0.158 at another; adding microbiome information improved one comparison from 0.216 to 0.247.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "For methane emissions, accuracy increased from 0.09 to 0.30 in a train–test evaluation and from 0.15 to 0.27 in five-fold cross-validation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Combining host genomic, rumen microbial, and metabolomic information has produced preliminary improvements in prediction, including modest gains in a 99-sheep proof-of-concept study [10].",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Evidence suggests that methane production is repeatable and genetically influenced, and that rumen microbiome composition is associated with methane emission and feed efficiency, although current evidence does not show that specific microbial taxa directly cause these traits.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Propionate formation, reductive acetogenesis, biohydrogenation of unsaturated fatty acids, and sulfate or nitrate reduction also take up hydrogen, so any intervention that suppresses methanogens should be checked for where the hydrogen goes instead.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "These factors should be considered when interpreting methane output and intensity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Stoichiometric analysis suggested this pathway could cut methane production by roughly 24%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "24%"
+     ]
+    },
+    {
+     "cumle": "Lower methane does not always translate into better growth, wool or milk output, so mitigation should be judged against production and not against emissions alone.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Daily methane production (g/day) and methane yield (g/kg dry-matter intake) are distinct traits; their heritabilities should be interpreted separately.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Paganoni et al. [6] reported that methane emission corrected for feed intake had weak and generally nonsignificant genetic correlations with most production traits, except for a modest favorable association with fleece weight."
+   ],
+   "orneklem": [
+    "1200 animals",
+    "99 animals"
+   ]
+  },
+  {
+   "doi": "10.1016/j.psj.2026.108159",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13834777",
+   "durum": "erişilemedi: HTTP 503: 2 yeniden denemeden sonra sürdü"
+  }
+ ],
+ "kurum_ulke": {
+  "atlandi": "D06 süre sınırı"
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 459.6,
+ "ram_mb_tepe": 29.4,
+ "ts": "2026-12-14T06:20:43Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": [
+   "tam_metin",
+   "kurum_ulke"
+  ]
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 0,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": []
+ },
+ "publish_enabled": false
+}

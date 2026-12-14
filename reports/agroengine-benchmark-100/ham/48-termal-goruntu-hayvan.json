@@ -1,0 +1,1660 @@
+{
+ "no": 48,
+ "ad": "termal-goruntu-hayvan",
+ "baslik": "Hayvan hastalıklarının termal görüntülemeyle tespiti",
+ "soru": "Kızılötesi termal görüntüleme hayvan hastalıklarını (mastitis, topallık, solunum) hangi duyarlılık ve özgüllükle, ne kadar erken tespit etti?",
+ "sorgular": [
+  [
+   "en",
+   "infrared thermography livestock disease early detection mastitis lameness"
+  ],
+  [
+   "tr",
+   "termal görüntüleme hayvan hastalığı erken tespit"
+  ],
+  [
+   "de",
+   "Infrarot-Thermografie Nutztiere Krankheit Früherkennung"
+  ],
+  [
+   "fr",
+   "thermographie infrarouge bétail maladie détection précoce"
+  ],
+  [
+   "es",
+   "termografía infrarroja ganado enfermedad detección temprana"
+  ],
+  [
+   "pt",
+   "termografia infravermelha bovinos doença detecção precoce"
+  ],
+  [
+   "ja",
+   "赤外線サーモグラフィ 家畜 疾病 早期発見"
+  ],
+  [
+   "zh",
+   "红外热成像 家畜 疾病 早期检测"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "infrared thermography livestock disease early detection mastitis lameness",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "infrared thermography livestock disease early detection mastitis lameness",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "infrared thermography livestock disease early detection mastitis lameness",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "infrared thermography livestock disease early detection mastitis lameness",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "termal görüntüleme hayvan hastalığı erken tespit",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "termal görüntüleme hayvan hastalığı erken tespit",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "termal görüntüleme hayvan hastalığı erken tespit",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Infrarot-Thermografie Nutztiere Krankheit Früherkennung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Infrarot-Thermografie Nutztiere Krankheit Früherkennung",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Infrarot-Thermografie Nutztiere Krankheit Früherkennung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "thermographie infrarouge bétail maladie détection précoce",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "thermographie infrarouge bétail maladie détection précoce",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "thermographie infrarouge bétail maladie détection précoce",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "bağlantı: TimeoutError",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "termografía infrarroja ganado enfermedad detección temprana",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "termografía infrarroja ganado enfermedad detección temprana",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "termografía infrarroja ganado enfermedad detección temprana",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "termografia infravermelha bovinos doença detecção precoce",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "termografia infravermelha bovinos doença detecção precoce",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "termografia infravermelha bovinos doença detecção precoce",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "赤外線サーモグラフィ 家畜 疾病 早期発見",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "赤外線サーモグラフィ 家畜 疾病 早期発見",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "赤外線サーモグラフィ 家畜 疾病 早期発見",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "红外热成像 家畜 疾病 早期检测",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "红外热成像 家畜 疾病 早期检测",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "红外热成像 家畜 疾病 早期检测",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 12,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 180,
+ "tekil_aday": 83,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.56557/upjoz/2026/v47i135734",
+   "doi": "10.56557/upjoz/2026/v47i135734",
+   "baslik": "Application of Machine Learning and Artificial Intelligence for Disease Detection in Dairy Animals: A Critical Review",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Uttar Pradesh Journal of Zoology",
+   "url": "https://www.semanticscholar.org/paper/7a554e78ec21562d94e9b26d754b13a1600b0b0e",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani14182691",
+   "doi": "10.3390/ani14182691",
+   "baslik": "Infrared Thermography as a Diagnostic Tool for the Assessment of Mastitis in Dairy Ruminants",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani14182691",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21611/qirt.2018.p5",
+   "doi": "10.21611/qirt.2018.p5",
+   "baslik": "Development of a software algorithm working with infrared images and useful for the early detection of mastitis in dairy cows",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Proceedings of the 2018 International Conference on Quantitative InfraRed Thermography",
+   "url": "https://doi.org/10.21611/qirt.2018.p5",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.tvjl.2026.106825",
+   "doi": "10.1016/j.tvjl.2026.106825",
+   "baslik": "The use of infrared thermography for diagnosing limb disorders in dairy cattle.",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "The Veterinary Journal",
+   "url": "https://www.semanticscholar.org/paper/38c30f0ec6ebeb35b8b63832aab86a86d91aff82",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fvets.2022.965622",
+   "doi": "10.3389/fvets.2022.965622",
+   "baslik": "Thermography for disease detection in livestock: A scoping review",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Veterinary Science",
+   "url": "https://doi.org/10.3389/fvets.2022.965622",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In this review, we investigate parameters that are essential to the progression of this tool and make recommendations for their use based on the literature found and the veterinary thermography guidelines from the American Academy of Thermology.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "We present guidelines for the standards of parameters that should be used and reported in future experiments and discuss potential opportunities and challenges associated with using IRT for disease detection in livestock.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53660/conj-1400-ag15",
+   "doi": "10.53660/conj-1400-ag15",
+   "baslik": "Infrared thermography on animal livestock",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Conjecturas",
+   "url": "https://doi.org/10.53660/conj-1400-ag15",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:infrared thermography and machine learning in livestock production",
+   "doi": null,
+   "baslik": "INFRARED THERMOGRAPHY AND MACHINE LEARNING IN LIVESTOCK PRODUCTION",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "INTERNATIONAL JOURNAL OF ADVANCED RESEARCH AND REVIEW (IJARR)",
+   "url": "https://www.ijarr.org/index.php/ijarr/article/view/366",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.2478/aoas-2019-0008",
+   "doi": "10.2478/aoas-2019-0008",
+   "baslik": "Risk Factors and Detection of Lameness Using Infrared Thermography in Dairy Cows – A Review",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Annals of Animal Science",
+   "url": "https://doi.org/10.2478/aoas-2019-0008",
+   "acik_erisim": true,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/3.0",
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18805/ajdfr.r-1746",
+   "doi": "10.18805/ajdfr.r-1746",
+   "baslik": "Infrared thermography as non-invasive technique for early detection of mastitis in dairy animals-A review",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "",
+   "url": "https://www.semanticscholar.org/paper/3ca77c19165d0ceeb86e392600bf0f409478a8e2",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15316/sjafs.2021.237",
+   "doi": "10.15316/sjafs.2021.237",
+   "baslik": "Early Detection of Mastitis by using Infrared Thermography in Holstein-Friesian Dairy Cows via Classification and Regression Tree (CART) Analysis",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Selcuk Journal of Agricultural and Food Sciences",
+   "url": "https://doi.org/10.15316/sjafs.2021.237",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:en",
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "According to California Mastitis Test CMT by using CART analysis in this study, 64.9% of cows with udder surface temperature lower than 38.85 were healthy, and 73.3% of cows higher than 38.85 were determined as unhealthy.",
+     "sinif": "bulgu",
+     "birimler": [
+      "64.9%",
+      "73.3%"
+     ]
+    },
+    {
+     "cumle": "As for SCC, 77.6% of cows with udder surface temperature lower than 38.65 were healthy and 58.6% of cows with higher than 38.65 were determined as unhealthy.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "58.6%",
+      "77.6%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "There was no significant difference between SCC and CMT tests in the area under the ROC curve (P>0.05)."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16132060",
+   "doi": "10.3390/ani16132060",
+   "baslik": "Infrared Thermography for Simultaneous Detection of Limb Pathology and Subclinical Mastitis in Dairy Cows",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani16132060",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Limbs with pathology showed significantly higher temperatures at all anatomical sites, with particularly large effect sizes in the hindlimbs (r around 0.80).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Each 1 °C increase in teat temperature increased the odds of CMT positivity by 5.3-fold (p < 0.001).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1 °C"
+     ]
+    },
+    {
+     "cumle": "A practical three-zone thermographic framework was established: <27 °C (healthy), 27-29.5 °C (monitoring recommended), and ≥29.5 °C (mastitis likely).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "27 °C",
+      "29.5 °C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "LT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16142220",
+   "doi": "10.3390/ani16142220",
+   "baslik": "A Posture-Constrained Infrared Thermography Framework for Dairy Cow Mastitis Detection with DAT-YOLO26",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Animals",
+   "url": "https://www.semanticscholar.org/paper/9b20f63a7b22bb40ace92e3303b62e333314a97e",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Detecting the disease early—particularly the hidden, subclinical form that shows no obvious outward signs—helps farmers respond sooner and reduces both animal suffering and economic loss.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16071058",
+   "doi": "10.3390/ani16071058",
+   "baslik": "Infrared Thermography of Cattle Hooves: Temperature Differences According to Lameness Score.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16071058",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The IR MEAN values for cows with LS0 (16.28 °C) were significantly ( p p < 0.01) lower compared to cows with LS3 (18.04 °C).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "16.28 °C",
+      "18.04 °C"
+     ]
+    },
+    {
+     "cumle": "The average values of IR MEAN, IR MIN and IR MIN of unhealthy hooves were significantly higher than the mean values of healthy hooves.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Under lower ambient recording conditions, significant differences in CB temperature were observed between cows with different lameness scores, while under higher ambient conditions these differences were not statistically significant.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16050790",
+   "doi": "10.3390/ani16050790",
+   "baslik": "Foot Pathologies in Dairy Cows: Preliminary Data on Clinical Assessment, Blood Biochemistry Analysis, and Infrared Thermography.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16050790",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Higher neutrophils, lymphocytes, platelets, α1-( p p p p < 0.001).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Though the small sample size and the short observation period limited the possibility of extending the results to the entire cow population, the infrared thermography proved to be a valuable non-invasive tool for detecting active lesions and monitoring healing, with higher temperatures correspondin…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5187/jast.2500286",
+   "doi": "10.5187/jast.2500286",
+   "baslik": "CowPainCheck: AI-based facial expression analysis for dairy cow welfare.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of animal science and technology",
+   "url": "https://doi.org/10.5187/jast.2500286",
+   "acik_erisim": true,
+   "lisans": "cc by-nc",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15302/j-fase-2025638",
+   "doi": "10.15302/j-fase-2025638",
+   "baslik": "Infrared thermography in early detection of subclinical mastitis: regional temperature thresholds and environmental effects",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers of Agricultural Science and Engineering",
+   "url": "https://doi.org/10.15302/j-fase-2025638",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "SM positive udder quarters had a higher temperature (as mean ± standard deviation; UP, 36.4 ± 1.79 °C; MC, 36.3 ± 1.79 °C; WP, 37.7 ± 1.84 °C; and CT, 38.3 ± 1.01 °C) compared to SM negative samples.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1.01 °C",
+      "1.79 °C",
+      "1.84 °C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "LK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani15081086",
+   "doi": "10.3390/ani15081086",
+   "baslik": "Application of Infrared Thermography in the Detection of Hoof Disease and Lameness in Cattle",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani15081086",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Scientific references were selected from databases based on their application of infrared thermography in detecting and preventing diseases in cattle.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "HR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33259/jlivestsci.2025.270-280",
+   "doi": "10.33259/jlivestsci.2025.270-280",
+   "baslik": "Exploring the multifaceted applications of Infrared Thermography in Livestock Management",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Livestock Science",
+   "url": "https://doi.org/10.33259/jlivestsci.2025.270-280",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.tvjl.2024.106176",
+   "doi": "10.1016/j.tvjl.2024.106176",
+   "baslik": "Early Detection of Sub-clinical Mastitis in Murrah Buffaloes through Udder Thermogram Analysis during the Natural Progression of Infection.",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "The Veterinary Journal",
+   "url": "https://www.semanticscholar.org/paper/dba504248b9835d0766ce607a4e7c73ecda770c3",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "There was a steep increment in the temperature from -2nd and -1st day to the 0th day of infection.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Sometimes, some quarters show an increment in temperature due to mastitis during morning hours but recover by evening milking due to the animal's innate immune system.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-024-80902-4",
+   "doi": "10.1038/s41598-024-80902-4",
+   "baslik": "AI-based prediction and detection of early-onset of digital dermatitis in dairy cows using infrared thermography",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Scientific Reports",
+   "url": "https://www.semanticscholar.org/paper/2be9a877606ce37d2327332880305c11849d674c",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/1809-6891v24e-76726e",
+   "doi": "10.1590/1809-6891v24e-76726e",
+   "baslik": "Infrared thermography for detection of clinical and subclinical mastitis in dairy cattle: comparison between Girolando and Jersey breeds",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Ciência Animal Brasileira",
+   "url": "https://www.semanticscholar.org/paper/b0bfa0f24d4c5627eb2d4d909a8ebb7bdea93f87",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.47278/journal.ijvs/2022.151",
+   "doi": "10.47278/journal.ijvs/2022.151",
+   "baslik": "Evaluation of Usefulness of Infrared Thermography for the Detection of Mastitis Based on Teat Skin Surface Temperatures in Dairy Cows",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International Journal of Veterinary Science",
+   "url": "https://doi.org/10.47278/journal.ijvs/2022.151",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our results showed that cows suspected of mastitis presented teat skin surface temperature (TSST) values that were 5.05°C higher, on average, then those of healthy cows.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "5.05°C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.14202/vetworld.2016.1075-1081",
+   "doi": "10.14202/vetworld.2016.1075-1081",
+   "baslik": "Infrared thermography: A potential noninvasive tool to monitor udder health status in dairy cows",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Veterinary World",
+   "url": "https://doi.org/10.14202/vetworld.2016.1075-1081",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The global economic losses per year due to mastitis amounts to USD 35 billion and for Indian dairy industry ₹6000 crores per year.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s150614513",
+   "doi": "10.3390/s150614513",
+   "baslik": "The Role of Infrared Thermography as a Non-Invasive Tool for the Detection of Lameness in Cattle",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "http://dx.doi.org/10.3390/s150614513",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Also apparent in these publications was that a controlled environment is an important issue that should be considered before image scanning.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "CH",
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2174/978160805143411201010085",
+   "doi": "10.2174/978160805143411201010085",
+   "baslik": "The Use of Infrared Thermography in Livestock Production and Veterinary Field",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Infrared Thermography Recent Advances and Future Trends",
+   "url": "https://doi.org/10.2174/978160805143411201010085",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "IRT is recommended as a method that can produce important information where the possibilities of conventional diagnostic techniques have been exhausted.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Changes in vascular circulation in living organisms result in an increase or decrease in tissue temperature, which is then used to evaluate the situation in the given area.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2008-1258",
+   "doi": "10.3168/jds.2008-1258",
+   "baslik": "Short Communication: Early Detection of Mastitis Using Infrared Thermography in Dairy Cows",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2008-1258",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4067/s0718-50732019000100055",
+   "doi": "10.4067/s0718-50732019000100055",
+   "baslik": "Detección de delaminaciones en puentes de concreto armado usando Termografía Infrarroja",
+   "yil": 2019,
+   "dil": "es",
+   "dergi": "Revista ingeniería de construcción",
+   "url": "https://doi.org/10.4067/s0718-50732019000100055",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results show that the specimens with lower w/c ratio could detect defects more easily than the specimens with higher w/c ratio.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BO",
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56048/mqr.2026.e408",
+   "doi": "10.56048/mqr.2026.e408",
+   "baslik": "Detección de puntos calientes mediante la termografía infrarroja en tableros de distribución en la facultad de ciencias administrativas y económicas.",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "MQRInvestigar",
+   "url": "https://doi.org/10.56048/mqr.2026.e408",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Mediante el software Matlab se desarrolló un script que genera una base de datos actualizable en Excel, clasifica automáticamente la criticidad de las anomalías y genera las acciones recomendadas basadas en el aumento de temperatura de los componentes mediante de la norma ANSI/NETA MTS-2023.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15517/mym.v10i0.41594",
+   "doi": "10.15517/mym.v10i0.41594",
+   "baslik": "Detección de infiltración por causas accidentales con termografía infrarroja: estudio de caso",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Métodos y Materiales",
+   "url": "https://doi.org/10.15517/mym.v10i0.41594",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results allowed to prove that the detection was possible with small thermal gradients, around 0.4 °C to 1.5 °C, where the affected areas were visualized with lower temperature due to the thermal inertia of the water.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.4 °C",
+      "1.5 °C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.rvsc.2025.105791",
+   "doi": "10.1016/j.rvsc.2025.105791",
+   "baslik": "Evaluating somatic cell count, the California mastitis test, and infrared thermography for subclinical mastitis detection in meat ewes",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Research in Veterinary Science",
+   "url": "https://doi.org/10.1016/j.rvsc.2025.105791",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26678/abcm.creem2023.cre2023-0102",
+   "doi": "10.26678/abcm.creem2023.cre2023-0102",
+   "baslik": "ANÁLISE NUMÉRICA PARA DETECÇÃO DE DEFEITOS INTERNOS EM LAMINADOS DE FIBRA METÁLICA UTILIZANDO TERMOGRAFIA INFRAVERMELHA ATIVA",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "XXIX Congresso Nacional de Estudantes de Engenharia Mecânica",
+   "url": "https://doi.org/10.26678/abcm.creem2023.cre2023-0102",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os estudos numéricos foram desenvolvidos no software comercial COMSOL, onde um pulso de fluxo de calor foi aplicado na superfície da peça para provocar uma perturbação térmica no material, possibilitando assim aumentar as chances de detecção dos defeitos por termografia infravermelha.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/oelv21n12-054",
+   "doi": "10.55905/oelv21n12-054",
+   "baslik": "A termografia de infravermelho como ferramenta de diagnóstico de mastite em cabras leiteiras",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "OBSERVATÓRIO DE LA ECONOMÍA LATINOAMERICANA",
+   "url": "http://dx.doi.org/10.55905/oelv21n12-054",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26678/abcm.creem2023.cre2023-0126",
+   "doi": "10.26678/abcm.creem2023.cre2023-0126",
+   "baslik": "ANÁLISE NUMÉRICA PARA DETECÇÃO DE CORROSÃO EM ESTRUTURAS A PARTIR DE TERMOGRAFIA INFRAVERMELHA",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "XXIX Congresso Nacional de Estudantes de Engenharia Mecânica",
+   "url": "https://doi.org/10.26678/abcm.creem2023.cre2023-0126",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3788/lop202158.0800002",
+   "doi": "10.3788/lop202158.0800002",
+   "baslik": "Research Progress of Early Disease Detection Technology Based on Infrared Thermography",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Laser &amp; Optoelectronics Progress",
+   "url": "https://doi.org/10.3788/lop202158.0800002",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 49,
+  "ornek": [
+   {
+    "baslik": "Aplicação da termografia infravermelha no monitoramento do bem-estar de equinos militares",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "INFLUÊNCIA DA COR SUPERFICIAL EM REVESTIMENTOS CERÂMICOS NA DETECÇÃO DE FALHAS DE ADERÊNCIA POR TERMOGRAFIA INFRAVERMELHA ATIVA",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Detecção de defeitos ocultos em peça metálica utilizando termografia infravermelha ativa",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "红外热成像技术在建筑外墙保温层缺陷检测中的判定标准研究",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "红外热成像技术在建筑围护结构节能缺陷检测中的应用研究",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "红外热成像技术在碳纤维复合材料缺陷检测中的应用研究",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Biophotonics in veterinary medicine: current clinical applications, translational challenges, and emerging opportunities.",
+    "neden": "dışlama terimi: surgery"
+   },
+   {
+    "baslik": "Closed-loop artificial intelligence agents for animal epidemic prediction and decision support in livestock farming: a review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Multimodal animal health monitoring in extensive livestock production systems.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Ocular infrared thermography combined with stacked ensemble machine learning enables contact-free rectal temperature prediction in Murrah b…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Computer Vision for Cattle Health and Welfare Monitoring: A Comprehensive Review of Methods, Applications, and Interdisciplinary Integratio…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Strategies for Advanced Production: A Review of the Use of AI in the Dairy Industry.",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [],
+ "kurum_ulke": {
+  "atlandi": "D06 süre sınırı"
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 383.6,
+ "ram_mb_tepe": 277.7,
+ "ts": "2026-12-14T06:14:54Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": [
+   "tam_metin",
+   "kurum_ulke"
+  ]
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 3,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.3390/s130202117",
+    "baslik": "Huanglongbing (Citrus Greening) Detection Using Visible, Near Infrared and Thermal Imaging Techniques",
+    "kaynak": "pilot-global-solutions-20/02-narenciye-hastaliklari",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1016/j.talanta.2010.10.008",
+    "baslik": "Mid-infrared spectroscopy for detection of Huanglongbing (greening) in citrus leaves",
+    "kaynak": "pilot-global-solutions-20/02-narenciye-hastaliklari",
+    "bulgu": []
+   },
+   {
+    "doi": "10.2184/lsj.39.250",
+    "baslik": "Near Infrared Spectroscopy for Mastitis Diagnosis",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

@@ -1,0 +1,1235 @@
+{
+ "no": 51,
+ "ad": "hollanda-hassas-tarim",
+ "baslik": "Hollanda'nın hassas tarım araştırmaları",
+ "soru": "Hollanda'da hassas tarım (değişken oranlı uygulama, sensör, karar destek) araştırmaları verim, girdi ve çevre etkisinde hangi ölçülmüş sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "Netherlands precision agriculture variable rate field trial"
+  ],
+  [
+   "tr",
+   "Hollanda hassas tarım"
+  ],
+  [
+   "de",
+   "Niederlande Präzisionslandwirtschaft"
+  ],
+  [
+   "fr",
+   "Pays-Bas agriculture de précision"
+  ],
+  [
+   "es",
+   "Países Bajos agricultura de precisión"
+  ],
+  [
+   "pt",
+   "Holanda agricultura de precisão"
+  ],
+  [
+   "ja",
+   "オランダ 精密農業"
+  ],
+  [
+   "zh",
+   "荷兰 精准农业"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Netherlands precision agriculture variable rate field trial",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Netherlands precision agriculture variable rate field trial",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Netherlands precision agriculture variable rate field trial",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Netherlands precision agriculture variable rate field trial",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Hollanda hassas tarım",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Hollanda hassas tarım",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Hollanda hassas tarım",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Niederlande Präzisionslandwirtschaft",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Niederlande Präzisionslandwirtschaft",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Niederlande Präzisionslandwirtschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Pays-Bas agriculture de précision",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Pays-Bas agriculture de précision",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Pays-Bas agriculture de précision",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Países Bajos agricultura de precisión",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Países Bajos agricultura de precisión",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Países Bajos agricultura de precisión",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Holanda agricultura de precisão",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Holanda agricultura de precisão",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Holanda agricultura de precisão",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "オランダ 精密農業",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "オランダ 精密農業",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "オランダ 精密農業",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "荷兰 精准农业",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "荷兰 精准农业",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "荷兰 精准农业",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 207,
+ "tekil_aday": 77,
+ "adaylar": [
+  {
+   "anahtar": "baslik:worldwide adoption and profitability of precision agriculture implications for brazil",
+   "doi": null,
+   "baslik": "Worldwide adoption and profitability of precision agriculture Implications for Brazil",
+   "yil": 2005,
+   "dil": "en",
+   "dergi": "Revista de Política Agrícola",
+   "url": "https://rpa.sede.embrapa.br/RPA/article/view/549",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This paper summarizes: 1) data on worldwide adoption of PA technology,2) review of PA economics studies and 3) implications for Brazil.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "15 years",
+     "three years"
+    ]
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/app12031047",
+   "doi": "10.3390/app12031047",
+   "baslik": "A Comprehensive Survey of the Recent Studies with UAV for Precision Agriculture in Open Fields and Greenhouses",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Applied Sciences",
+   "url": "https://doi.org/10.3390/app12031047",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, the minimum cost, maximum income, environmental pollution protection and the ability to save water and energy are all factors that should be taken into account in this process.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL",
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2750/arp.29.215",
+   "doi": "10.2750/arp.29.215",
+   "baslik": "Conditions for Market Penetration of Precision Agriculture in Field Crop Farms: Availability of GPS for Agriculture and Farmars' Adoption in Japan and US",
+   "yil": 2010,
+   "dil": "ja",
+   "dergi": "JOURNAL OF RURAL PLANNING ASSOCIATION",
+   "url": "https://doi.org/10.2750/arp.29.215",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "GPS guidance systems are cost efficient for the Japanese farms if they can reduce less than 1% of factor input and labor cost, which is likely to be low enough to adopt them.",
+     "sinif": "bulgu",
+     "birimler": [
+      "1%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fagro.2025.1566201",
+   "doi": "10.3389/fagro.2025.1566201",
+   "baslik": "Precision agriculture for improving crop yield predictions: a literature review",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Agronomy",
+   "url": "https://doi.org/10.3389/fagro.2025.1566201",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "RU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/rs12193136",
+   "doi": "10.3390/rs12193136",
+   "baslik": "Applications of Remote Sensing in Precision Agriculture: A Review",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Remote Sensing",
+   "url": "https://doi.org/10.3390/rs12193136",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "With growing recognition of the negative impacts of agriculture on the environment, new techniques and approaches should be able to meet future food demands while maintaining or reducing the environmental footprint of agriculture.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/jimaging5120089",
+   "doi": "10.3390/jimaging5120089",
+   "baslik": "Machine Vision Systems in Precision Agriculture for Crop Farming",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Journal of Imaging",
+   "url": "http://dx.doi.org/10.3390/jimaging5120089",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su9101863",
+   "doi": "10.3390/su9101863",
+   "baslik": "Can Precision Agriculture Increase the Profitability and Sustainability of the Production of Potatoes and Olives?",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su9101863",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our calculations show that PA in potatoes increases profit by 21% (420 € ha−1) and social profit by 26%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "21%",
+      "26%"
+     ]
+    },
+    {
+     "cumle": "In conclusion, PA increases sustainability in olives and both profitability and sustainability in potatoes.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GR",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29185/hayuretim.1743421",
+   "doi": "10.29185/hayuretim.1743421",
+   "baslik": "Endüstri 4.0 ile Hayvan Yetiştirme ve Besleme Alanında Hassas Tarım Uygulamalarının Kullanımı",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Hayvansal Üretim",
+   "url": "https://doi.org/10.29185/hayuretim.1743421",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Özellikle hayvancılık alanlarında sürdürülebilir bir üretim otomasyonunun sağlanması amacıyla dijital hayvancılık olarak adlandırılan hassas çiftlik üretim sistemleriyle verim performanslarını iyileştirmek amacıyla hayvanlar bireysel olarak fizyolojik, davranışsal ve üretim göstergeleri teknoloji y…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:agriculture de précision au burkina faso analyse exploratoire des contraintes institutionnelles techniques et économiques à sa promotion",
+   "doi": null,
+   "baslik": "Agriculture de précision au Burkina Faso : analyse exploratoire des contraintes institutionnelles, techniques et économiques à sa promotion",
+   "yil": 2026,
+   "dil": "fr",
+   "dergi": "Espace Géographique et Société Marocaine",
+   "url": "https://revues.imist.ma/index.php/EGSM/article/view/70031",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BF"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy15071714",
+   "doi": "10.3390/agronomy15071714",
+   "baslik": "Variable-Rate Nitrogen Application in Wheat Based on UAV-Derived Fertilizer Maps and Precision Agriculture Technologies",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy15071714",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed that VR-N reduced N input by up to 49.6% compared to the conventional uniform-rate N (UR-N) application, with no significant impact on wheat yield or grain quality.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "49.6%"
+     ]
+    },
+    {
+     "cumle": "In one of the fields, the improved gain of VR-N when compared to UR-N was 7.2%, corresponding to an economic gain of EUR 163.8 ha−1, while in the second field—where growing conditions were less favorable—no considerable VR-N economic gain was observed.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "163.8 ha",
+      "7.2%"
+     ]
+    },
+    {
+     "cumle": "The carbon footprint (CF) of the wheat crop was reduced by 6.4% to 22.0%, and residual soil nitrate (NO3−) levels at harvest were 13.6% to 36.1% lower in VR-N zones compared to UR-N zones.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "13.6%",
+      "22.0%",
+      "36.1%",
+      "6.4%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Results showed that VR-N reduced N input by up to 49.6% compared to the conventional uniform-rate N (UR-N) application, with no significant impact on wheat yield or grain quality."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "GR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.65520/erciyesfen.1748404",
+   "doi": "10.65520/erciyesfen.1748404",
+   "baslik": "YOLOv8 ve RF-DETR Kullanılarak Sarı Yapışkan Tuzaklardaki Böceklerin Yapay Zeka Destekli Tespiti ve Sınıflandırılması: Hassas Tarım için Derin Öğrenme Yaklaşımı",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Erciyes Üniversitesi Fen Bilimleri Enstitüsü Fen Bilimleri Dergisi",
+   "url": "https://doi.org/10.65520/erciyesfen.1748404",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36677/ideaseningenieria.v2i1.22176",
+   "doi": "10.36677/ideaseningenieria.v2i1.22176",
+   "baslik": "Sensores Electrónicos en la Agricultura de Precisión",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Ideas en Ciencias de la Ingeniería",
+   "url": "http://dx.doi.org/10.36677/ideaseningenieria.v2i1.22176",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.54856/jiswa.202012129",
+   "doi": "10.54856/jiswa.202012129",
+   "baslik": "Usage of Machine Learning Algorithms on Precision Agriculture Applications",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Journal of Intelligent Systems with Applications",
+   "url": "https://doi.org/10.54856/jiswa.202012129",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2339/politeknik.450792",
+   "doi": "10.2339/politeknik.450792",
+   "baslik": "Hassas Tarım Uygulamaları İçin Yeni Nesil Damla Sulama Sistemi Tasarımı Ve Gerçekleştirilmesi",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Politeknik Dergisi",
+   "url": "https://doi.org/10.2339/politeknik.450792",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:aplicación de la agricultura de precisión al viñedo retos y soluciones",
+   "doi": null,
+   "baslik": "Aplicación de la Agricultura de Precisión al viñedo: retos y soluciones",
+   "yil": 2014,
+   "dil": "es",
+   "dergi": "Dialnet (Universidad de la Rioja)",
+   "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=7483550",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3920/9789086867783_096",
+   "doi": "10.3920/9789086867783_096",
+   "baslik": "Heuristic optimization for variable rate nitrogen and seeding decisions",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Precision agriculture '13",
+   "url": "https://doi.org/10.3920/9789086867783_096",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results suggest that weather-based heuristics as a strategy of selecting optimal production practices is promising for enhancing profitability.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The model shows potential for providing useful insights into improved production management decisions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3920/9789086867783_097",
+   "doi": "10.3920/9789086867783_097",
+   "baslik": "Dispelling misperceptions regarding variable rate application",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Precision agriculture '13",
+   "url": "https://doi.org/10.3920/9789086867783_097",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:econometría espacial aplicada a la agricultura de precisión",
+   "doi": null,
+   "baslik": "Econometría Espacial Aplicada a la Agricultura de Precisión",
+   "yil": 2009,
+   "dil": "es",
+   "dergi": "Academic Production",
+   "url": "http://pa.bibdigital.ucc.edu.ar/3833/1/A_Bongiovanni.pdf",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Se debe tener en cuenta que se trata de un análisis “ex-post”, es decir, se asume que la respuesta del cultivo al N se conoce al momento de realizar la fertilización.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  }
+ ],
+ "dislanan": {
+  "sayi": 59,
+  "ornek": [
+   {
+    "baslik": "Innovación en agricultura de precisión: panorama de patentes",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "大数据技术支撑下农业精准种植的创新创业模式研究",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Field Evaluation and Efficiency Analysis of Centrifugal Variable-Rate Fertilization in Precision Agriculture",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Tarımsal Ekosistem Hakimiyeti: Türkiye'nin Tohum, Veri ve Hassas Tarım Çağında Gıda Egemenliği Krizi",
+    "neden": "dışlama terimi: pazarlama"
+   },
+   {
+    "baslik": "Hassas Tarımda Yapay Zeka Uzmanlığı Hakkında Paydaş Görüşlerini İncelenmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Dijital Tarımın Geleceği: Hassas Tarım Yaklaşımları",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Agricultura Inteligente en Panamá: Conceptualización del Uso de Robots Cuadrúpedos en Agricultura de Precisión",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "VEHÍCULO AÉREO NO TRIPULADO PARA AGRICULTURA DE PRECISIÓN",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Hassas Tarımda Değişken Oranlı Gübreleme Sistemleri",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Hassas Tarımda Yönetim Bölgeleri",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Systematic Mapping of the Literature on Dextran Hydrogels Produced by &lt;i&gt;Leuconostoc&lt;/i&gt; sp. for Agrobiotechnological Purposes.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Lighting Manipulation in Poultry Incubation from 2000 to 2025: A Focused Scopus-Based Bibliometric Analysis.",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/app12031047",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2076-3417/12/3/1047/pdf?version=1642671031",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3389/fagro.2025.1566201",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.frontiersin.org/journals/agronomy/articles/10.3389/fagro.2025.1566201/pdf",
+   "durum": "okundu",
+   "sozcuk": 9001,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "PUBLISHED 21 July 2025 technologies is to optimize crop yield and quality, while also working to lower",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "agricultural yield prediction and discovered that the combination of prediction accuracy of the 3D-CNN model was higher than that of",
+     "sinif": "bulgu",
+     "birimler": [
+      "3D"
+     ]
+    },
+    {
+     "cumle": "6.5 New developments and possible and biophysical properties of crops, we can enhance the input",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "With an accuracy of 74%, the suggested",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "74%"
+     ]
+    },
+    {
+     "cumle": "CROPUP, they developed a recommendation engine that uses deep with vanishing or ballooning gradients, which makes it difficult to",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "learning techniques like XGBoost to suggest appropriate crops.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "network infrastructure of future datacenters should be able to sensing.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "CROPUP—A crop yield prediction and recommendation system with geographical data",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "various management techniques and the findings demonstrated missing information, or poor quality can reduce the model’s",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "directions that can result in cloud services to ensure globally enhancing the predictability and interpretability of forecasts.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "segments, it failed to describe the time relation, which would have agricultural planning and decision-making."
+   ],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3390/rs12193136",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2072-4292/12/19/3136/pdf?version=1602214473",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/jimaging5120089",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://pmc.ncbi.nlm.nih.gov/articles/PMC8321169/pdf/",
+   "durum": "ayrıştırılamadı: ValueError"
+  },
+  {
+   "doi": "10.3390/su9101863",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2071-1050/9/10/1863/pdf?version=1508463731",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 585
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 494
+   },
+   {
+    "ad": "CGIAR",
+    "sayi": 281
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 268
+   },
+   {
+    "ad": "Aarhus University",
+    "sayi": 226
+   },
+   {
+    "ad": "Ministère de l'Agriculture et de la Souveraineté alimentaire",
+    "sayi": 224
+   },
+   {
+    "ad": "Leibniz Association",
+    "sayi": 214
+   },
+   {
+    "ad": "Ghent University",
+    "sayi": 212
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 208
+   },
+   {
+    "ad": "L'Institut Agro",
+    "sayi": 201
+   },
+   {
+    "ad": "Université Paris-Saclay",
+    "sayi": 196
+   },
+   {
+    "ad": "University of London",
+    "sayi": 170
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 2527
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 1494
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 1215
+   },
+   {
+    "ad": "Germany",
+    "sayi": 1211
+   },
+   {
+    "ad": "China",
+    "sayi": 1188
+   },
+   {
+    "ad": "Italy",
+    "sayi": 1145
+   },
+   {
+    "ad": "France",
+    "sayi": 1120
+   },
+   {
+    "ad": "Canada",
+    "sayi": 929
+   },
+   {
+    "ad": "Spain",
+    "sayi": 909
+   },
+   {
+    "ad": "Australia",
+    "sayi": 888
+   },
+   {
+    "ad": "India",
+    "sayi": 720
+   },
+   {
+    "ad": "Belgium",
+    "sayi": 578
+   }
+  ],
+  "turkiye": 287
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 179.2,
+ "ram_mb_tepe": 277.7,
+ "ts": "2026-12-14T06:17:54Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 0,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": []
+ },
+ "publish_enabled": false
+}

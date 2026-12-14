@@ -828,7 +828,11 @@
   "izinli_alan_soneki": ".gov.tr",
   "sayisal_kayit_siniri": 2000,
   "alan_araligi_sn": 10,
-  "ozet_parti": 200
+  "ozet_parti": 200,
+  "yeniden_isleme_parti": 0,
+  "tablo_basligi_birimi": false,
+  "tek_belge_sn": 420,
+  "en_az_kalan_sn": 90
  },
  "konu_sozlugu": {
   "arastirma_projesi": [
