@@ -123,7 +123,7 @@ def test_sinav_raporu_puan_uydurmaz(tmp_path):
 
 
 def test_motor_sarmalayicilari_agsiz(tmp_path):
-    for ad in ("maliyet_hesap", "toprak_sulama", "iklim", "hayvancilik"):
+    for ad in ("toprak_sulama", "iklim", "hayvancilik"):
         r = sy.SARMALAYICILAR[ad](tmp_path / "m")
         assert isinstance(r, dict)
     assert (tmp_path / "m" / "iklim.json").exists()

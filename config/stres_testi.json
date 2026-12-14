@@ -834,7 +834,7 @@
     "uretim_maliyeti",
     "ekonomik_hesap"
    ],
-   "tur": "ag",
+   "tur": "cpu",
    "kilitler": [],
    "aralik_dk": 240,
    "zaman_asimi_sn": 600,
@@ -844,11 +844,8 @@
    "komut": [
     "{PY}",
     "-m",
-    "app.stres_yurutucu",
-    "motor",
-    "maliyet_hesap",
-    "--out",
-    "{OUT}/motor"
+    "app.agroengine_hesap",
+    "gaps"
    ]
   },
   {

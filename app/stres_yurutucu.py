@@ -755,11 +755,6 @@ def motor_yem(out, db=None, state=None):
     return _yaz(out, "yem.json", {"usda_kiyas": usda, "durum": durum.get("durum") if isinstance(durum, dict) else durum, "ozet": oz, "satir": len(rows)})
 
 
-def motor_maliyet_hesap(out, db=None, state=None):
-    from app import agroengine_hesap
-    return _yaz(out, "maliyet_hesap.json", agroengine_hesap.gap_report(agroengine_hesap.load()))
-
-
 def motor_iklim(out, db=None, state=None):
     """SPI/SPEI kuraklık arşivini depodaki CHIRPS ve AgERA5 il serilerinden yeniden üretir ve depodakiyle karşılaştırır
     (yeniden üretilebilirlik denetimi; ağ yok)."""
@@ -815,7 +810,7 @@ def motor_ekonomi(out, db=None, state=None):
 
 
 SARMALAYICILAR = {
-    "hayvancilik": motor_hayvancilik, "yem": motor_yem, "maliyet_hesap": motor_maliyet_hesap, "iklim": motor_iklim,
+    "hayvancilik": motor_hayvancilik, "yem": motor_yem, "iklim": motor_iklim,
     "toprak_sulama": motor_toprak_sulama, "grafik": motor_grafik, "ekonomi": motor_ekonomi,
 }
 
