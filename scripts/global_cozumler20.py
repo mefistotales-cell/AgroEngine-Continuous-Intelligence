@@ -312,6 +312,21 @@ def pdf_metni(raw, sayfa=25):
         return "\n".join((pg.extract_text() or "") for pg in pdf.pages[:sayfa])
 
 
+def sekil_ozeti(raw, sayfa=25, ornek=3):
+    """Açık PDF'teki vektörel grafiklerden okunan değerler (app.sekil_verisi). Değerler doğrulanmamıştır: kayda
+    yalnız özet ve birkaç örnek girer, bilgi hazinesine yazılmaz."""
+    import pdfplumber
+    from app import sekil_verisi as sv
+    try:
+        with pdfplumber.open(io.BytesIO(raw)) as pdf:
+            s = [x for i, pg in enumerate(pdf.pages[:sayfa], 1) for x in sv.sayfa_sekilleri(pg, i)]
+    except Exception as e:  # noqa: BLE001 — şekil okuma tam metni düşürmez
+        return {"hata": type(e).__name__}
+    okunan = [x for x in s if x["durum"] == "okundu"]
+    return {"sekil": len(s), "okunan": len(okunan), "raster": sum(x["durum"].startswith("raster") for x in s),
+            "uyari": sv.UYARI, "ornek": okunan[:ornek]}
+
+
 def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5, bitis=None, onceki=None, basarisiz=None, engelli_host=None):
     """İlgili ve CC lisanslı adaylar: önce Europe PMC tam metin (PMC), yoksa OpenAlex'teki açık PDF.
     `bitis` (time.monotonic) geçildiyse yeni belge istenmez (D06). `onceki` (hafiza()["tam_metin"]): daha önce
@@ -361,6 +376,7 @@ def tam_metin(ist, adaylar, t, g, okuma_ust=2, deneme_ust=5, bitis=None, onceki=
                 if raw[:5] != b"%PDF-":
                     raise ValueError("PDF değil")
                 metin = pdf_metni(raw)
+                kayit["sekiller"] = sekil_ozeti(raw)
             else:
                 continue
         except mp.Erisilemedi as e:
