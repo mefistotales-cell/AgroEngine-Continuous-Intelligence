@@ -44,3 +44,21 @@ def test_is_akisi():
     assert all(len(s["uses"].split("@")[1]) == 40 for s in wf["jobs"]["indir"]["steps"] if "uses" in s)
     metin = yol.read_text(encoding="utf-8")
     assert "git push" not in metin and "secrets." not in metin
+
+
+def test_bitis_gunu_gelecek_tarih_sormaz():
+    import datetime as dt
+    assert n.bitis_gunu(2025, dt.date(2026, 12, 11)) == "20251231"
+    assert n.bitis_gunu(2026, dt.date(2026, 12, 11)) == "20261210"
+    assert n.bitis_gunu(2027, dt.date(2027, 1, 1)) == "20261231"
+
+
+def test_aylik_is_akisi():
+    yol = Path(".github/workflows/nasa-power-aylik.yml")
+    wf = yaml.safe_load(yol.read_text(encoding="utf-8"))
+    tetik = wf.get("on") or wf.get(True)
+    assert set(tetik) == {"schedule", "workflow_dispatch"} and tetik["schedule"][0]["cron"] == "41 3 8 * *"
+    assert wf["permissions"] == {"contents": "read"} and wf["jobs"]["aylik"]["permissions"] == {"contents": "write"}
+    assert all(len(s["uses"].split("@")[1]) == 40 for s in wf["jobs"]["aylik"]["steps"] if "uses" in s)
+    metin = yol.read_text(encoding="utf-8")
+    assert "git push" not in metin and "secrets." not in metin and "--clobber" in metin

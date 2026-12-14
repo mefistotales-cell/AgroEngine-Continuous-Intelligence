@@ -80,9 +80,20 @@ def _baglan(hazine):
 
 
 def _son(con, kind, kosul, param):
+    """Her anahtarın en son sürümü; geri çekilen kayıt (`geri_cekildi`) dönmez. Hazineyi sistemin okuyucuları
+    (`app.knowledge.latest`) gibi okur: eski sürümler tabloda kalır ama cevap sayılmaz (K-019)."""
     rows = con.execute(f"SELECT key, payload, sources FROM knowledge_entries WHERE kind=? AND {kosul} "
-                       "ORDER BY recorded DESC", [kind, *param]).fetchall()
-    return [(k, json.loads(p) if isinstance(p, str) else p, s) for k, p, s in rows]
+                       "ORDER BY recorded DESC, TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest",
+                       [kind, *param]).fetchall()
+    out, gorulen = [], set()
+    for k, p, s in rows:
+        if k in gorulen:
+            continue
+        gorulen.add(k)
+        p = json.loads(p) if isinstance(p, str) else p
+        if not p.get("geri_cekildi"):
+            out.append((k, p, s))
+    return out
 
 
 def cevap_hazine_yem(c, hazine):

@@ -36,8 +36,11 @@ KINDS = (
     ("zaman_asimi", re.compile(r"timed? ?out|TimeoutError", re.I)),
     ("baglanti", re.compile(r"Connection (refused|reset|aborted)|Remote end closed|RemoteDisconnected|unreachable", re.I)),
     ("yonlendirme", re.compile(r"redirect", re.I)),
-    ("akis_yok", re.compile(r"no[ _]feed|sitemap|no[ _](news[ _])?items", re.I)),
-    ("ayristirma", re.compile(r"ParseError|not well-formed|XML|syntax error", re.I)),
+    ("akis_yok", re.compile(r"no[ _]feed|sitemap|no[ _](news[ _])?items|liste_tarihli", re.I)),
+    ("akis_html", re.compile(r"akış yerine HTML", re.I)),
+    ("ayristirma", re.compile(r"ParseError|not well-formed|XML|syntax error|mismatched tag|invalid token|unclosed token"
+                              r"|junk after|akış yerine JSON|boş gövde|tanınmayan gövde", re.I)),
+    ("yanit_cok_buyuk", re.compile(r"Response too large", re.I)),
 )
 DETAIL_CHARS = 120
 
@@ -71,6 +74,16 @@ def failures(sources):
     return dict(sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0]))), dict(sorted(detail.items()))
 
 
+def _enabled_split(sources, failed):
+    try:
+        from app.research_network import registry
+        enabled = {r["name"] for r in registry() if r.get("enabled")}
+    except (OSError, ValueError, KeyError):
+        return {}
+    names = {s["name"] for s in sources}
+    return {"sources_enabled": len(names & enabled), "sources_failed_enabled": sorted(set(failed) & enabled)}
+
+
 def summarize(output):
     p = Path(output)
     load = lambda name: json.loads((p / name).read_text()) if (p / name).exists() else {}
@@ -79,15 +92,21 @@ def summarize(output):
     science, queue = load("science-report.json"), load("analysis-queue.json")
     content = load("content-report.json")
     sources = intake.get("sources", [])
-    failed = sorted(s["name"] for s in sources if s.get("status") != "ok")
+    # "sunucuda": dağıtık toplamada kaynak sunucudan okunur (GitHub denemedi); başarısız sayılmaz.
+    failed = sorted(s["name"] for s in sources if s.get("status") not in ("ok", "sunucuda"))
     open_gaps = [g for g in gaps.get("gaps", []) if g.get("status") == "open"]
     items = drafts.get("items", [])
     summary = {
         "sources_registered": intake.get("registered_sources", len(sources)),
         "sources_ok": sum(s.get("status") == "ok" for s in sources),
+        "sources_routed_server": sum(s.get("status") == "sunucuda" for s in sources),
         "sources_failed": len(failed),
+        # Kayıtta devre dışı (enabled: false, elle inceleme) kaynaklar da her çalışmada denenir; ayrı sayılır (K-001).
+        **_enabled_split(sources, failed),
         # Neden sınıfları ve kaynak başına kısa hata (V3 §3: başarısız kaynakların kök nedeni).
         **dict(zip(("failure_kinds", "failed_detail"), failures(sources))),
+        # Onarım zinciriyle bu çalışmada geri kazanılan kaynaklar (yol adıyla); kayıt değişmedi, öneri raporda.
+        "sources_repaired": {s["name"]: s["onarim"]["yol"] for s in sources if s.get("onarim")},
         "news_items": len(intake.get("candidates", [])),
         "world_funnel": comparison.get("funnel"),
         "memory_versions_added": knowledge.get("added_versions"),
@@ -103,6 +122,12 @@ def summarize(output):
         "publish_enabled": False,
     }
     return summary, failed
+
+
+def sources_for_memory(output):
+    p = Path(output) / "source-intake.json"
+    # "sunucuda": GitHub bu kaynağı denemedi (sunucudan okunuyor); erişim hafızasına başarısızlık olarak girmez.
+    return [s for s in json.loads(p.read_text()).get("sources", []) if s.get("status") != "sunucuda"] if p.exists() else []
 
 
 def degraded(history, current_failed, limit=DEGRADED_AFTER):
@@ -135,6 +160,21 @@ def record(output, db_path, run_id=None):
             summary["kusurlar"] = kusur_kaydi.esitle(db, summary)
         except Exception as e:  # kusur kaydı çalışma özetini düşürmez; hata özete yazılır, gizlenmez
             summary["kusurlar"] = {"hata": f"{type(e).__name__}: {str(e)[:200]}"}
+        # Erişim hafızası (Aşama 4.1): kaynak başına son çalışan akış ve ardışık sonuç; onarım zinciri bunu kullanır.
+        try:
+            from app import erisim_onarim
+            erisim_onarim.hafiza_yaz(db, sources_for_memory(output), datetime.now(timezone.utc).replace(tzinfo=None))
+        except Exception as e:  # hafıza yazılamazsa özet düşmez; hata özete yazılır
+            summary["erisim_hafizasi_hata"] = f"{type(e).__name__}: {str(e)[:200]}"
+        # Dağıtık toplama: GitHub'daki okumanın kaynak sonuçları ortam başarı hafızasına (sunucununki paketle gelir).
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            try:
+                from app import toplama_paketi
+                intake = json.loads((Path(output) / "source-intake.json").read_text())
+                toplama_paketi.ortam_kaydet(db, "github", intake.get("sources", []), intake.get("date"),
+                                            datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+            except Exception as e:  # hafıza yazımı çalışma özetini düşürmez; hata özete yazılır
+                summary["ortam_hafizasi_hata"] = f"{type(e).__name__}: {str(e)[:160]}"
         db.execute("INSERT OR REPLACE INTO run_ledger VALUES (?, ?, ?, ?)",
                    [run_id, datetime.now(timezone.utc).replace(tzinfo=None), json.dumps(summary, ensure_ascii=False), json.dumps(failed)])
     (Path(output) / "run-ledger.json").write_text(json.dumps({"run_id": run_id, **summary}, ensure_ascii=False, indent=2))

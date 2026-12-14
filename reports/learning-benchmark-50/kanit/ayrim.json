@@ -1,0 +1,44 @@
+{
+ "sinav_doi": 680,
+ "onceki_doi": 2158,
+ "kesisim": [
+  "10.24925/turjaf.v13i12.4308-4314.8142",
+  "10.29327/9786527201779",
+  "10.3389/fpls.2026.1826388",
+  "10.3389/fvets.2026.1820966",
+  "10.3390/ani9040133",
+  "10.34188/bjaerv9n4-189",
+  "10.47797/llamkasun.v2i2.39",
+  "10.55257/ethabd.1999332",
+  "10.66473/rcmg.v7i2.1432"
+ ],
+ "kesisim_gorev": {
+  "10.24925/turjaf.v13i12.4308-4314.8142": [
+   "ps:13-hayvan-davranisi-yapay-zeka"
+  ],
+  "10.3390/ani9040133": [
+   "ps:11-hayvan-hastalik-erken-teshis"
+  ],
+  "10.55257/ethabd.1999332": [
+   "ps:01-toprak-mikrobiyomu"
+  ],
+  "10.34188/bjaerv9n4-189": [
+   "ps:13-hayvan-davranisi-yapay-zeka"
+  ],
+  "10.3389/fpls.2026.1826388": [
+   "gs:04-misir-sicaklik-stresi"
+  ],
+  "10.66473/rcmg.v7i2.1432": [
+   "ps:13-hayvan-davranisi-yapay-zeka"
+  ],
+  "10.47797/llamkasun.v2i2.39": [
+   "ps:17-atik-biyoteknoloji"
+  ],
+  "10.29327/9786527201779": [
+   "ps:13-hayvan-davranisi-yapay-zeka"
+  ],
+  "10.3389/fvets.2026.1820966": [
+   "gs:08-buzagi-sagligi"
+  ]
+ }
+}

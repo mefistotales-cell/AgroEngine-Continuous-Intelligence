@@ -107,9 +107,11 @@ def test_hazine_scan_and_existing_orchestrator_graph(tmp_path):
 
 
 def test_three_prototype_questions_run_all_steps_on_repo_data():
-    """V2 §16: üç prototip sorusu yapılandırmadan çalışır; eksik veride koşullu sonuç, tam hesap yok."""
-    sorular = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]}
-    assert set(sorular) == {"prototip-a-cukurova-misir", "prototip-b-sut-ekonomisi", "prototip-c-cukurova-narenciye"}
+    """V2 §16: prototip soruları (üç özgün + dört SPB ürünü) yapılandırmadan çalışır; eksik veride koşullu sonuç, tam hesap yok."""
+    sorular = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]
+               if s["id"].startswith("prototip-")}
+    assert set(sorular) == {"prototip-a-cukurova-misir", "prototip-b-sut-ekonomisi", "prototip-c-cukurova-narenciye",
+                            "prototip-d-ege-incir", "prototip-e-antep-fistigi", "prototip-f-kanatli", "prototip-g-su-urunleri"}
     sonuc = {i: ay.arastir(s, simdi=SIMDI) for i, s in sorular.items()}
     for i, k in sonuc.items():
         assert all(a["durum"] == "tamam" for a in k["adimlar"] if a["adim"] != "hazine"), (i, k["adimlar"])
@@ -123,8 +125,178 @@ def test_three_prototype_questions_run_all_steps_on_repo_data():
     c = sonuc["prototip-c-cukurova-narenciye"]
     assert any("Çok yıllık ürün (citrus)" in u for u in c["sonuc"]["motorlar"]["ekonomi"]["uyari"])
     assert c["sonuc"]["motorlar"]["uretim"]["bulgu"]["Adana"]["citrus"]["uretim_ton"] > 0
+    # SPB ürünleri (maliyet kataloğunda olmayan incir ve Antep fıstığı): SPB kaydı ve TÜİK madde fiyatı gelir, maliyet yok
+    for i, il, u, madde in (("prototip-d-ege-incir", "Aydın", "fig", "Figs"),
+                            ("prototip-e-antep-fistigi", "Gaziantep", "pistachio", "Pistachios")):
+        mo = sonuc[i]["sonuc"]["motorlar"]
+        assert mo["uretim"]["bulgu"][il][u]["spb"] and mo["ekonomi"]["spb"]
+        assert [x["madde"] for x in mo["pazar"]["ulusal"][u].values()] == [madde]
+        assert "maliyet kataloğunda yok" in sonuc[i]["sonuc"]["ekonomi"]["sonuclar"][f"{il}/{u}"]["neden"][0]
+    f = sonuc["prototip-f-kanatli"]["sonuc"]["motorlar"]
+    assert f["yem"]["bulgu"] == {} and f["yem"]["eksik"][0][1] == "poultry"  # geviş getiren yem senaryosu kanatlıya uygulanmaz
+    assert f["hayvancilik"]["spb"]["Türkiye/poultry"]
+    g = sonuc["prototip-g-su-urunleri"]["sonuc"]["motorlar"]
+    assert len(g["pazar"]["ulusal"]["aquaculture"]) == 4 and g["hayvancilik"]["spb"]["Türkiye/aquaculture"]
+    assert not [x for x in g["hayvancilik"]["spb"]["Türkiye/aquaculture"]
+                if "avcılı" in ay._kucuk(" ".join(map(str, x["alanlar"].values())))]  # yetiştiricilik ≠ avcılık
 
 
 def test_national_question_rejects_province_engines():
     k = ay.arastir(dict(SORU, iller=[], motorlar=["iklim", "bilim"]), simdi=SIMDI)
     assert k["adimlar"][0]["durum"] == "basarisiz" and "il verilmeden çalışmayan motor: ['iklim']" in k["adimlar"][0]["hata"]
+
+
+def test_new_datasets_feed_existing_engines_era5land_soilgrids_250m_and_support(tmp_path):
+    """Gece §3: ERA5-Land tarım ağırlıklı iklim, SoilGrids 250 m ek değişkenleri ve destek mevcut motorlara bağlı;
+    destek maliyetten ayrı, koşullu destek toplanmaz."""
+    k = ay.arastir(SORU, simdi=SIMDI)
+    mo = k["sonuc"]["motorlar"]
+    e5 = mo["iklim"]["bulgu"]["Mersin"]["era5land_tarim_agirlikli"]
+    assert e5["donem"] == "2015-2025" and e5["yil_sayisi"] == 11 and e5["gun_tanimi"] == "UTC"
+    # Mersin merkezi hücresi Toroslarda: tarım ağırlıklı seri daha sıcak ve daha az donlu
+    assert e5["ort_sicaklik_c"] > mo["iklim"]["bulgu"]["Mersin"]["ort_sicaklik_c"]
+    assert e5["don_gunu"] < mo["iklim"]["bulgu"]["Mersin"]["don_gunu"]
+    assert not any("tarım alanı ağırlıklı sıcaklık" in e[3] for e in mo["iklim"]["eksik"])
+    assert any("ERA5-Land" in s["ad"] for s in mo["iklim"]["kaynaklar"])
+    tp = mo["toprak"]["bulgu"]["Adana"]
+    assert {"ocs_0-30cm_250m", "wv0033_0-5cm_250m", "cfvo_0-5cm_250m"} <= set(tp)
+    d = mo["ekonomi"]["bulgu"]["Adana"]["maize"]["destek"]
+    assert d["uygulanir"] and d["yillar"][2025]["temel_tl_da"] > 0
+    assert "planli_uretim" in d["yillar"][2025]["kosullu"]  # koşullu ayrı, temel desteğe eklenmez
+    assert d["yillar"][2025]["temel_tl_da"] == 244.0  # mısır dane katsayı 1 × 244 TL (2025)
+    assert mo["ekonomi"]["bulgu"]["Adana"]["maize"]["toplam_aralik"] is None  # destek maliyet toplamına girmez
+    md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
+    assert "## Destek (ayrı gelir kalemi" in md and "ERA5-Land, tarım alanı ağırlıklı" in md and "## Toprak" in md
+
+
+def test_technology_engine_reads_cordis_title_matches_and_turkish_partners():
+    r = ay.motor_teknoloji({"urunler": ["citrus"], "iller": []})
+    c = r["bulgu"]["cordis"]
+    assert c["baslikta_eslesen"] >= c["turkiye_ortakli"] >= 1
+    assert all(p["id"] and p["baslik"] for p in c["turkiye_ortakli_projeler"])
+    assert any("CORDIS" in k["ad"] and k["lisans"] == "CC BY 4.0" for k in r["kaynaklar"])
+    assert any("kanıt değildir" in u for u in r["uyari"])
+
+
+def test_water_engine_gives_dsi_tariff_only_as_national_range_not_cost(tmp_path):
+    k = ay.arastir(SORU, simdi=SIMDI)
+    su = k["sonuc"]["motorlar"]["su"]
+    t = su["bulgu"]["Adana"]["dsi_sulama_ucreti_turkiye_araligi"]
+    assert t["yil"] == 2026 and t["alan_tl_da"] == [149, 3428] and "ikincil" in t["dogrulama"]
+    assert any("ürün ve sulama birliği bazında DSİ sulama ücreti yok" in e[3] for e in su["eksik"])
+    assert k["sonuc"]["motorlar"]["ekonomi"]["bulgu"]["Adana"]["maize"]["toplam_aralik"] is None
+    md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
+    assert "DSİ sulama ücreti 2026 (Türkiye geneli" in md
+
+
+def test_climate_engine_flags_provinces_where_era5land_rain_departs_from_chirps(tmp_path):
+    soru = {**SORU, "id": "deneme-yagis", "iller": ["Iğdır", "Adana"], "motorlar": ["iklim"]}
+    k = ay.arastir(soru, simdi=SIMDI)
+    b = k["sonuc"]["motorlar"]["iklim"]["bulgu"]
+    assert b["Iğdır"]["era5land_tarim_agirlikli"]["chirps_yagis_orani"]["oran"] > ay.YAGIS_ORAN_ARALIGI[1]
+    assert "tek başına kullanılmamalı" in b["Iğdır"]["era5land_tarim_agirlikli"]["yagis_uyarisi"]
+    assert "yagis_uyarisi" not in b["Adana"]["era5land_tarim_agirlikli"]
+    assert b["Adana"]["era5land_tarim_agirlikli"]["chirps_yagis_orani"]["yil_sayisi"] == 11
+    md = (ay.yaz(k, tmp_path / "o") / "rapor.md").read_text(encoding="utf-8")
+    assert "**Iğdır**: ERA5-Land tarım ağırlıklı yağışı" in md
+
+
+def _es(urunler, iller):
+    return {"urunler": urunler, "iller": iller}
+
+
+def test_water_engine_finds_guide_etc_for_crop_variants_maize():
+    """Pilot hatası: motor 'mısır' arıyordu, rehber anahtarı 'mısır (dane)' / 'mısır (silajlık)' — yanlış 'ETc yok'."""
+    r = ay.motor_su(_es(["maize"], ["Adana", "Mersin"]))
+    assert r["bulgu"]["Adana"]["urun_etc_cesit_mm"]["maize"] == {"mısır (dane)": 628.0, "mısır (silajlık)": 358.0}
+    assert r["bulgu"]["Mersin"]["urun_etc_mm"]["maize"] == 850.0  # birincil çeşit: dane
+    assert not [e for e in r["eksik"] if e[1] == "maize"]
+
+
+def test_water_engine_aquastat_prefers_official_value_and_flags_series_break():
+    aq = ay.motor_su(_es(["maize"], ["Adana"]))["ulusal"]["aquastat"]
+    alan = aq["Area equipped for irrigation: total [4313]"]
+    assert alan["resmi"]["sembol"] == "A" and alan["resmi"]["yil"] == "2022" and alan["resmi"]["deger"] == 3564.0
+    assert alan["son"]["sembol"] == "E" and "seri kırılması" in alan["uyari"]  # 2023 tahmini 1958 bin ha
+    assert "uyari" not in aq["Agricultural water withdrawal [4250]"]
+
+
+def test_spb_records_reach_production_and_economics_with_source_trace():
+    es = _es(["citrus"], ["Adana", "Mersin"])
+    ur = ay.motor_uretim(es)
+    spb = ur["bulgu"]["Adana"]["citrus"]["spb"]
+    por = [x for x in spb if x["deger_alani"] == "Üretim" and x["alanlar"]["Ürün"].startswith("Portakal [")]
+    assert [(x["yil"], x["deger"]) for x in por] == [(2023, 631276.0)]
+    assert all(x["kaynak"].startswith("turuncgil SPB, EK") and "PDF s." in x["kaynak"] and x["dogrulama"] for x in spb)
+    assert any("TAGEM/TOB" in k["ad"] for k in ur["kaynaklar"])
+    ek = ay.motor_ekonomi(es, hesap=lambda il, u: {})["spb"]
+    assert ek and all(k.startswith("Türkiye/") or k.split("/")[0] in es["iller"] for k in ek)
+
+
+def test_spb_term_match_is_word_start_and_uses_only_label_fields():
+    kay, _ = ay._spb_kayitlar(_es(["dairy"], []), {"Hayvancılık maliyet", "Hayvan performans"}, {"Türkiye"})
+    assert kay and all("süt" in ay._kucuk(" ".join(str(a.get(k, "")) for k in ay.SPB_ETIKET)) for _, _, a in kay)
+    son = ay._spb_son(kay)
+    assert len({(x["sayfa"], json.dumps(x["alanlar"], sort_keys=True), x["deger_alani"])
+                for xs in son.values() for x in xs}) == sum(len(xs) for xs in son.values())  # anahtar başına tek (son) yıl
+
+
+def test_hazine_scan_uses_whole_words_on_values_not_column_names(tmp_path):
+    import duckdb
+    yol = tmp_path / "h.duckdb"
+    with duckdb.connect(str(yol)) as db:
+        db.execute("CREATE TABLE t (hucre_sutun VARCHAR, not_ VARCHAR)")
+        db.execute("INSERT INTO t VALUES ('Süt ineği', 'x'), ('a', 'sütun: Toplam'), ('b', 'çiğ süt fiyatı Adana')")
+    k = ay.arastir({"id": "d-sut", "soru": "süt?", "urunler": ["dairy"], "iller": [], "motorlar": ["hayvancilik"]},
+                   hazine=[yol], simdi=SIMDI)
+    assert k["sonuc"]["hazine"]["sayimlar"] == {"h.t": {"urun": 2, "urun_ve_il": 0}}
+
+
+def test_tree_crop_yield_gap_points_to_spb_area_and_tree_count_not_missing_source():
+    k = ay.arastir({**SORU, "id": "d-narenciye", "urunler": ["citrus"], "motorlar": ["uretim", "ekonomi", "pazar"]},
+                   simdi=SIMDI)
+    m = k["sonuc"]["ekonomi"]["sonuclar"]["Adana/citrus"]
+    assert not m["hesaplandi"] and "editör kararı" in m.get("brut_gelir_yok", "")
+
+
+def test_memory_and_report_handle_province_with_only_spb_records():
+    """Birleşik test (#365+#366): MEDAS kaydı olmayıp yalnız SPB kaydı olan il/ürün hafıza adımını düşürmemeli."""
+    spb = [{"sayfa": "Üretim verim", "alanlar": {"Ürün": "Portakal [x]"}, "yil": 2023, "deger_alani": "Üretim",
+            "deger": 10.0, "kaynak": "turuncgil SPB, EK 2.12, PDF s.1", "dogrulama": "d"}]
+    ctx = {"sonuc": {"motorlar": {"uretim": {"bulgu": {"Hatay": {"citrus": {"spb": spb}}}}}}}
+    h = ay.adim_hafiza(ctx)
+    assert h["adaylar"] == [{"tur": "resmi_yayin", "il": "Hatay", "urun": "citrus", "yil": 2023,
+                             "alanlar": {"Ürün": "Portakal [x]"}, "Üretim": 10.0, "kaynak": spb[0]["kaynak"],
+                             "dogrulama": "d"}] and h["yazildi"] is False
+
+
+def test_v7_pilot_sorulari_calisir():
+    """V7 §25: yapılandırmadaki V7 pilot soruları (config/v7_gelistirme.json soru_id) tanımlı ve bütün adımlar tamamlanır."""
+    tum = {s["id"]: s for s in json.loads((ay.ROOT / "config" / "arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]}
+    v7 = json.loads((ay.ROOT / "config" / "v7_gelistirme.json").read_text(encoding="utf-8"))
+    istenen = {p["soru_id"] for p in v7["pilot_arastirmalar"] if p["soru_id"]}
+    assert istenen <= set(tum)
+    for i in sorted(x for x in istenen if x.startswith("v7-")):
+        k = ay.arastir(tum[i], simdi=SIMDI)
+        assert all(a["durum"] == "tamam" for a in k["adimlar"] if a["adim"] != "hazine"), (i, k["adimlar"])
+        assert k["sonuc"]["eksikler"]["eksikler"], i  # eksik bilgi açıkça listelenir
+
+
+def test_kalici_ogrenme_onceki_deneyimi_okur_sonra_yazar(tmp_path):
+    """Kalıcı öğrenme: ilk koşu deneyimi yazar; ikinci koşu (yeni gorev_id) önceki deneyimi okur. Aynı veriyle
+    tekrarlanan koşu yeni olay saymaz; kaçınılacak kaynak için en az iki ayrı olay gerekir."""
+    from datetime import datetime, timedelta, timezone
+
+    from app import arastirma_kuyrugu as kq
+    soru = next(s for s in json.loads((ay.ROOT / "config/arastirma_sorulari.json").read_text(encoding="utf-8"))["sorular"]
+                if s["id"] == "v7-yerli-yem")
+    db = str(tmp_path / "kuyruk.sqlite3")
+    t0 = datetime(2026, 12, 13, 9, tzinfo=timezone.utc)
+    k1 = ay.arastir(soru, simdi=t0, kuyruk=db)
+    assert k1["deneyim"] == {} and k1["deneyim_kaydi"]["yeni_kosu"] is True and "deneyim_hatasi" not in k1
+    k2 = ay.arastir(soru, simdi=t0 + timedelta(days=1), kuyruk=db)
+    eks = (k2["sonuc"]["eksikler"]["eksikler"])
+    assert k2["deneyim"] and set(k2["deneyim"]) <= {kq._arg_kimligi(e) for e in eks}
+    assert all("kacinilacak" in v and v["deneyim"] for v in k2["deneyim"].values())
+    assert k2["deneyim_kaydi"]["yeni_kosu"] is True
+    assert ay.arastir(soru, simdi=t0, kuyruk=db)["deneyim_kaydi"]["yeni_kosu"] is False  # aynı koşu ikinci kez yazılmaz

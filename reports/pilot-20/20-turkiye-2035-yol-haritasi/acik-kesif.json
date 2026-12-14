@@ -1,0 +1,183 @@
+{
+ "gorev": {
+  "gorev_id": "arg-35f8c75a15ff0f7f",
+  "konu": "yerli sanayi kapasitesi envanteri",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "bu konu için uzman motor ya da veri yok",
+  "oncelik": "P2",
+  "puan": 30
+ },
+ "sure_sn": 12.9,
+ "ozet": {
+  "deneme": 4,
+  "erisilemedi": 0,
+  "ham_sonuc": 10,
+  "ilgili_yayin": 9,
+  "cozum_cumlesi_olan": 6,
+  "olculmus_etki_olan": 2,
+  "acik_erisim": 7,
+  "turkiye_adresli": 2,
+  "dil_basina": {
+   "tr": 7,
+   "bilinmiyor": 2
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "tr": "https://search.scielo.org/?q=yerli%20sanayi%20kapasitesi%20envanteri"
+  },
+  "DergiPark": {
+   "tr": "https://dergipark.org.tr/tr/search?q=yerli%20sanayi%20kapasitesi%20envanteri"
+  },
+  "HAL": {
+   "tr": "https://hal.science/search/index/?q=yerli%20sanayi%20kapasitesi%20envanteri"
+  },
+  "AGRIS": {
+   "tr": "https://agris.fao.org/search/en?query=yerli%20sanayi%20kapasitesi%20envanteri"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Türkiye’de Kâğıt Sanayi",
+   "yil": 2024,
+   "doi": "10.33688/aucbd.1503847",
+   "url": "https://doi.org/10.33688/aucbd.1503847",
+   "dergi": "Coğrafi Bilimler Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Bu bağlamda coğrafi bakış açısıyla değerlendirilen bazı öneriler sunulmuştur.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "TARSUS’TA DOKUMA SANAYİNİN TARİHİ GELİŞİMİ VE ÇUKUROVA SANAYİ İŞLETMELERİ",
+   "yil": 2021,
+   "doi": "10.22520/tubaked.2021.23.009",
+   "url": "https://doi.org/10.22520/tubaked.2021.23.009",
+   "dergi": "Türkiye Bilimler Akademisi Kültür Envanteri Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Today, most of the buildings belonging to the weaving industry in Tarsus and should be evaluated within the concept of industrial heritage, are not taken under protection and some of them have been demolished and new structures have been built instead.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Bir Organize Sanayi Bölgesinde Sera Gazı Envanteri Hazırlanması ve Emisyon Azaltım Projelerinin Belirlenmesi",
+   "yil": 2024,
+   "doi": "10.21324/dacd.1410541",
+   "url": "https://doi.org/10.21324/dacd.1410541",
+   "dergi": "Doğal Afetler ve Çevre Dergisi",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Bu çalışmada Kütahya 30 Ağustos Organize Sanayi Bölgesinin sınırları içinde tüketilen doğalgaz, elektrik ve motorin nedeniyle oluşan sera gazı emisyonu hesaplanmış ve azaltım faaliyetlerine yönelik çalışmalar yapılmıştır.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Doğalgaz kaynaklı doğrudan emisyon 2019 yılında 105394,84 tCO2e olarak hesaplanmışken 2020’de bu emisyon azalmış, 2021’de tekrar 2019’u yakalamıştır.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "İthal elektrik kaynaklı dolaylı emisyon ise 2019 yılında 64269,12 tCO2e olurken, 2020 ve 2021’de elektrik kaynaklı emisyon miktarı artmıştır.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "İŞLETME YÖNETİMİNDE SANAYİ 4.0 KAVRAMI İLE FARKINDALIK OLUŞTURARAK ETKİN BİR ŞEKİLDE DEĞİŞİMİ SAĞLAMAK",
+   "yil": 2017,
+   "doi": "10.16992/asos.12648",
+   "url": "https://doi.org/10.16992/asos.12648",
+   "dergi": "the Journal of Academic Social Sciences",
+   "dil": "tr",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "İşletme yönetiminde geleceğin vizyonu olan Sanayi 4.0; ürün geliştirimi, üretim süreci, üretim sonrası hizmet süreçlerinin iyileştirilmesi ve birbirleriyle iletişimi, makineler ile ürünler arasında bilgi alışverişi, otonom kontrol ve optimizasyon, modüler yapılı fabrikalardaki fiziksel işlemleri içe",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "İşletmelerde Özümseme Kapasitesi - İşletme Performansı İlişkisi",
+   "yil": 2022,
+   "doi": "10.37609/akya.1417",
+   "url": "https://doi.org/10.37609/akya.1417",
+   "dergi": null,
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Araştırma sonuçlarına dayanarak, işletmelerin özümseme kapasitelerini artırmak için öneriler sunulmaktadır.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Based on the research findings, recommendations are provided for increasing businesses' absorptive capacities.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "TEKNOLOJİK ÇÖZÜMLERİN YERLİ VE MİLLİ SÖYLEMİ ÜZERİNDEN DEĞERLENDİRİLMESİ",
+   "yil": 2024,
+   "doi": "10.53662/esamdergisi.1296384",
+   "url": "https://doi.org/10.53662/esamdergisi.1296384",
+   "dergi": "ESAM Ekonomik ve Sosyal Araştırmalar Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "CH"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Bu çalışmada, “yerli ve millî” yaklaşımın riskleri ve avantajları detaylı olarak analiz edilmiş, bu analizler ışığında Türkiye'de uygulanabilecek etkili stratejiler ve politika önerileri sunulmuştur.",
+     "tur": "oneri"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

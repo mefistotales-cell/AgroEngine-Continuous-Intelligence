@@ -1,0 +1,93 @@
+# ===== YEM SPB 2020-2024 (editör yüklemesi 2026-12-12) =====
+YEMV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "yem_veri.json"), encoding="utf-8"))
+M["yemspb"] = dict(doi=None, url="doğrulanmadı (editör yüklemesi; TOB Yem Sektör Politika Belgesi 2020-2024)", baslik="Yem Sektör Politika Belgesi 2020-2024",
+    yazar="T.C. Tarım ve Orman Bakanlığı, TAGEM", yil=2021, web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı="Belirtilmemiş (kamu yayını; lisans ibaresi aranmadı)",
+    Doğrulama_durumu="PDF metninden okundu (sütun konumuyla ayrıştırıldı; il toplamı, tür toplamı ve dış ticaret grup toplamları denetlendi); yayın adresi doğrulanmadı"))
+add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=2021, Başlık=M["yemspb"]["baslik"], Yazar=M["yemspb"]["yazar"], Yayın_yılı=2021, Dil="Türkçe", Tam_metin_URL=M["yemspb"]["url"], Lisans=M["yemspb"]["web"]["Kaynak_lisansı"],
+    Geri_çekilme_durumu="Uygulanmaz (kamu politika belgesi)", Güvenilirlik="Resmî kamu yayını (TOB TAGEM)",
+    Not="Girilenler: T14, T15, T27, T30, T39, T40 ve Ek Tablo 5-10, 12-18. Dünya tabloları, projeksiyonlar (T20-T21 ihtiyaç tahminleri, T44-T45) ve model ekleri girilmedi. "
+        "Ek Tablo 4 (yem bitkileri üretimi 1988-2019) sütun düzeni belirsiz olduğu için alınmadı (2015 sonrası TÜİK MEDAS il verisinde var). Ek Tablo 19-20 çok parçalı olduğu için T39-T40 kullanıldı.", **mk("yemspb", "Künye"))
+_GY = "Resmî kamu yayını (TOB SPB; birincil TÜİK/GKGM/BÜGEM/TÜRKİYEMBİR)"
+def _dky(y_): return f"DİKKAT: {y_} değeri, 2026 değil."
+for y_, (kn, bk, dg, tp) in YEMV["E6"]:
+    for lab, v in (("kanatlı", kn), ("büyükbaş ve küçükbaş", bk), ("diğer", dg), ("toplam", tp)):
+        if v is None: continue
+        add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"Karma yem üretimi: {lab} [TOB Yem SPB Ek 6]", Üretim=v, Üretim_birimi="ton", Güvenilirlik=_GY, Not=_dky(y_), **mk("yemspb", "Ek Tablo 6"))
+for il_, (bk, kn, dg, tp) in YEMV["E7"]:
+    i2, a2 = (TG, TGI) if il_ == "Toplam" else (il_, "İl geneli")
+    for lab, v in (("büyükbaş ve küçükbaş karma yemi", bk), ("kanatlı karma yemi", kn), ("diğer karma yemler", dg), ("toplam", tp)):
+        if v is None: continue
+        add("Üretim verim", i2, İlçe_veya_alt_bölge=a2, Yıl=2019, Ürün=f"Karma yem üretimi: {lab} [TOB Yem SPB Ek 7]", Üretim=v, Üretim_birimi="ton", Güvenilirlik="Resmî kamu yayını (TOB SPB; birincil GKGM 2020)",
+            Not="DİKKAT: 2019 değeri, 2026 değil. Fabrikanın bulunduğu il (tüketildiği il değil)." + (" Belgede toplam 89.262 (bileşen 89.261)." if il_ == "Yozgat" and lab == "toplam" else ""), **mk("yemspb", "Ek Tablo 7"))
+for t, on, sf in (("E8", "Rendering ürünü", "Ek Tablo 8"), ("E9", "Karma yem katkı/premiks", "Ek Tablo 9"), ("E10", "Balık yemi", "Ek Tablo 10")):
+    for ad, d in YEMV[t]["satirlar"]:
+        for y_, v in d.items():
+            if v is None: continue
+            add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"{on}: {ad.replace('Levrek emi', 'Levrek yemi')} [TOB Yem SPB]", Üretim=v, Üretim_birimi="ton", Güvenilirlik=_GY,
+                Not=_dky(y_) + (" Belgede 'Levrek emi' yazılı." if ad == "Levrek emi" else ""), **mk("yemspb", sf))
+for y_, (fs, fd, kp, kd, ko) in YEMV["E5"]:
+    for lab, v, b_ in (("faal fabrika sayısı", fs, "adet"), ("faal kapasite", kp, "bin ton/yıl"), ("kapasite kullanım oranı (tek vardiya)", ko, "%")):
+        if v is None: continue
+        add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"Karma yem sanayi: {lab} [TOB Yem SPB Ek 5]", Üretim=v, Üretim_birimi=b_, Güvenilirlik=_GY,
+            Not=_dky(y_) + (" 2017'den itibaren kendi yemini üreten işletmeler de dahil; fabrika sayısı ve kapasite önceki yıllarla karşılaştırılamaz (belge dipnotu)." if int(y_) >= 2017 else "") +
+                " Kapasite 2014'e kadar 8 saat × 250 iş günü, 2015'te 300 iş günü varsayımıyla (belge dipnotu).", **mk("yemspb", "Ek Tablo 5"))
+for t, ak, kv in (("E12", "İthalat", "Değer"), ("E13", "İthalat", "Miktar"), ("E14", "İhracat", "Değer"), ("E15", "İhracat", "Miktar")):
+    for ad, d in YEMV[t]["satirlar"]:
+        for y_, v in d.items():
+            if v is None: continue
+            x = dict(Değer=v, Para_birimi="USD (bin)") if kv == "Değer" else dict(Miktar=v, Birim="ton")
+            add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"Karma yem ve hammaddeleri: {ad} [TOB Yem SPB]", HS_kodu="belgedeki GTİP grubu (Tablo 3)", Partner_ülke="Dünya", Akış=ak,
+                Güvenilirlik=_GY, Not=_dky(y_) + (" Ek Tablo 13'te satır adları kaymış; Ek Tablo 12 sırasıyla eşlendi, grup toplamları her yıl tutuyor." if t == "E13" else ""), **x, **mk("yemspb", {"E12": "Ek Tablo 12", "E13": "Ek Tablo 13", "E14": "Ek Tablo 14", "E15": "Ek Tablo 15"}[t]))
+for y_, (ef, ed, ee, yf, yd, ye) in YEMV["E16"]:
+    for lab, v in (("Etlik piliç yemi", ef), ("Yumurta tavuğu yemi", yf)):
+        if v is None: continue
+        add("Girdi fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Girdi=f"Karma yem: {lab} [TOB Yem SPB Ek 16]", Fiyat=v, Para_birimi="TL", Birim="TL/ton", Fiyat_tarihi=f"{y_} yıllık",
+            Güvenilirlik=_GY, Not=_dky(y_) + (" 2005 öncesi değerler yeni TL cinsinden görünüyor (belgede belirtilmemiş)." if y_ < 2005 else ""), **mk("yemspb", "Ek Tablo 16"))
+_AY = ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12")
+for ad, y_, vs, ok in YEMV["E17"]:
+    for ay, v in zip(_AY, vs):
+        if v is None: continue
+        add("Girdi fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Girdi=f"Karma yem: {ad} [TOB Yem SPB Ek 17]", Fiyat=v, Para_birimi="TL", Birim="TL/ton", Fiyat_tarihi=f"{y_}-{ay}",
+            Güvenilirlik=_GY, Not=_dky(y_) + " Aylık fiyat.", **mk("yemspb", "Ek Tablo 17"))
+for ad, d in YEMV["E18"]["satirlar"]:
+    for y_, v in d.items():
+        if v is None: continue
+        add("Girdi fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Girdi=f"Yem hammaddesi: {ad} [TOB Yem SPB Ek 18]", Fiyat=v, Para_birimi="TL", Birim="TL/ton", Fiyat_tarihi=f"{y_} yıllık",
+            Güvenilirlik=_GY, Not=_dky(y_) + (" Belgede 'ATK (28 protein)' / 'ATK (36 protein)' iki satıra bölünmüş." if ad.startswith("ATK") else ""), **mk("yemspb", "Ek Tablo 18"))
+for ad, um, dm, sm in YEMV["T30"]:
+    add("Bitkisel maliyet", TG, İlçe_veya_alt_bölge=TGI, Yıl=2019, Ürün=f"Yem: {ad}", Para_birimi="TL", Alan_birimi="da", Güvenilirlik="Resmî kamu yayını (TOB SPB; birincil SGB 2020)",
+        Not=f"DİKKAT: 2019 değeri, 2026 değil. Ürün maliyeti {um:g} TL/kg; değişen masraflar {dm:g} TL/da; sabit masraflar {sm:g} TL/da (belgede toplam verilmemiş).", **mk("yemspb", "Tablo 30"))
+for y_, v in YEMV["T15"]:
+    for lab, x in zip(("çayır-mera ve orman içi meralardan", "yem bitkileri ekilişlerinden", "alternatif kaba yemler", "bahçe ve orman içi otlaklardan", "sap-saman grubu", "toplam (sap-saman dahil)", "toplam (sap-saman hariç)"), v):
+        if x is None: continue
+        add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=y_, Ürün=f"Kaba yem üretimi: {lab} [TOB Yem SPB T15]", Üretim=x, Üretim_birimi="milyon ton", Güvenilirlik="Resmî kamu yayını (TOB SPB; birincil BÜGEM)",
+            Not=_dky(y_) + " Belgede tahmini değer olduğu belirtilmiyor; BÜGEM hesaplaması.", **mk("yemspb", "Tablo 15"))
+for bol, v in YEMV["T14"]:
+    if bol == "Yem bitkileri üretimi": continue
+    for y_, a in zip((1970, 1991, 2001, 2019), v[:4]):
+        add("Üretim verim", TG, İlçe_veya_alt_bölge=("Türkiye geneli" if bol == "Toplam" else f"{bol} Bölgesi"), Yıl=y_, Ürün="Mera alanı [TOB Yem SPB T14]", Alan=a, Alan_birimi="ha",
+            Verim=v[4] if len(v) > 4 and y_ == 2019 else None, Verim_birimi="kg/ha kuru ot" if len(v) > 4 and y_ == 2019 else None, Güvenilirlik="Resmî kamu yayını (TOB SPB; birincil BÜGEM 2020)",
+            Not=_dky(y_) + (" Kuru ot verimi belgede yılsız verilmiş; 2019 satırına yazıldı." if len(v) > 4 and y_ == 2019 else ""), **mk("yemspb", "Tablo 14"))
+for y_, cs, tt, al in YEMV["T39"]:
+    destek("yemspb", "Tablo 39", y_, "Yem bitkileri", "Yem bitkileri desteği (toplam ödeme)", tt, "TL", "milyon TL", uyg=f"{cs:,.0f} çiftçi; desteklenen ekim alanı {al:g} bin ha".replace(",", "."),
+           not_=_dky(y_) + " Kaynak: BÜGEM 2020.", gv="Resmî kamu yayını (TOB SPB)")
+_T40 = {"Yonca (sulu)": {2000: 17, 2005: 95, 2010: 125, 2011: 130, 2012: 130, 2013: 50, 2014: 50, 2015: 50, 2016: 60, 2017: 60, 2019: 90},
+        "Yonca (kuru)": {2010: 70, 2011: 70, 2012: 70, 2013: 30, 2014: 30, 2015: 30, 2016: 35, 2017: 40, 2019: 40},
+        "Korunga": {2000: 14, 2005: 55, 2010: 80, 2011: 90, 2012: 90, 2013: 40, 2014: 40, 2015: 40, 2016: 45, 2017: 60, 2019: 90},
+        "Tek yıllıklar": {2000: 7, 2005: 37, 2010: 30, 2011: 30, 2012: 30, 2013: 35, 2014: 35, 2015: 35, 2016: 40, 2017: 40, 2018: 60, 2019: 60},
+        "Silajlık tek yıllıklar": {2010: 45, 2011: 45, 2012: 45, 2013: 50, 2014: 50, 2015: 50, 2016: 55, 2017: 40},
+        "Silajlık mısır (sulu)": {2000: 10, 2005: 60, 2010: 50, 2011: 55, 2012: 55, 2013: 75, 2014: 75, 2015: 75, 2016: 90, 2017: 90, 2019: 100},
+        "Silajlık mısır (kuru)": {2010: 30, 2011: 30, 2012: 30, 2013: 35, 2014: 35, 2015: 35, 2016: 45, 2017: 40, 2019: 40},
+        "Silajlık mısır": {2018: 100}, "Çok yıllıklar": {2018: 90}, "Yapay çayır-mera": {2010: 75, 2011: 75, 2012: 75, 2013: 100, 2014: 100, 2015: 100, 2016: 150, 2017: 60, 2019: 150},
+        "Arpa (yeşil ot), buğday (yeşil ot)": {2019: 30}, "Diğer çok yıllıklar (sulu)": {2019: 90}, "Diğer çok yıllıklar (kuru)": {2019: 40}, "Kuru şartlarda ekilişi yapılan yem bitkileri": {2018: 40}}
+for ur, d in _T40.items():
+    for y_, v in d.items():
+        destek("yemspb", "Tablo 40", y_, f"Yem bitkisi: {ur}", "Yem bitkileri birim desteği", v, "TL", "TL/da", not_=_dky(y_) + (" 2019 değeri belgede Yonca (sulu) satırının altında ayrı yazılmış; Yonca (kuru) 2019 olarak okundu." if ur == "Yonca (kuru)" and y_ == 2019 else ""),
+               gv="Resmî kamu yayını (TOB SPB)")
+for ur, y_, v in (("Bakanlıkça belirlenen hayvancılık yetiştiricilik bölgesindeki illerde yem bitkisi ekilişi (ilave)", 2018, 25), ("Patates siğili görülen alanlarda yem bitkisi üretimi (ilave)", 2016, 50), ("Patates siğili görülen alanlarda yem bitkisi üretimi (ilave)", 2017, 50)):
+    destek("yemspb", "Tablo 40", y_, "Yem bitkileri", ur, v, None, "% (alınan desteğe ilave)", not_=_dky(y_), gv="Resmî kamu yayını (TOB SPB)")
+for tip, gr, n in (("Karma yem üreten", "Onaylı", 336), ("Kendi yemini üreten", "Onaylı", 112), ("Premiks üreten", "Onaylı", 154), ("Yem katkı üreten", "Onaylı", 34), ("Kedi-köpek maması ve çiğneme ürünü üreten", "Onaylı", 53),
+                   ("Hayvansal yan ürün üreten", "Onaylı", 81), ("Yem katkı ve premiks satış yeri", "Onaylı", 1310), ("Onaylı toplam", "Onaylı", 2080), ("Karma yem üreten", "Kayıtlı", 390), ("Kendi yemini üreten", "Kayıtlı", 576),
+                   ("Yem katkı ve premiks üreten", "Kayıtlı", 37), ("Blok mineral yem (yalama taşı) üreten", "Kayıtlı", 27), ("Perakende depolama ve satışa arz yeri", "Kayıtlı", 12288), ("Kayıtlı toplam", "Kayıtlı", 13318), ("Genel toplam", "Onaylı + kayıtlı", 15398)):
+    bulgu("yemspb", "Tablo 27", "GKGM işletme kaydı (Ekim 2020)", "Türkiye, yem işletmeleri", f"{gr} işletme — {tip}: {n:,} adet".replace(",", "."), "işletme (adet)", yil=2020, ur="Yem sanayi", not_="DİKKAT: 2020 değeri, 2026 değil.")
+

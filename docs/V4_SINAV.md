@@ -35,6 +35,19 @@ Bulgular:
 - **V4P-S6 ve V4P-S7:** diş hekimliği makaleleri hazinede tarım kanıtı olarak duruyordu. Editör kararıyla geri çekiliyor (#327).
 - **V4P-S2:** 10.1016/j.fcr.2021.108368 için sistem 2021 yazıyor. Crossref'te `issued` ve `published-print` 2022-02, `created` 2021-11-25; `published-online` alanı yok. Sistemin yıl tanımı belgelenmeli.
 
+## İkinci ölçüm (11 Aralık 2026 gece; hazine: data dalı `c29ae13`)
+Değişen tek şey sınavın hazine okuyucusu: artık her anahtarın son sürümünü okuyor ve geri çekilen kaydı görmüyor
+(`app.knowledge.latest` ile aynı). İlk ölçümde S6 ve S7, geri çekme sürümü yazılmış olduğu hâlde eski sürümden sayılmıştı.
+Soru, anahtar ve puanlama değişmedi.
+
+| Bölüm | Doğru | Yanlış | Doğru çekimser | Cevap vermemeliydi | Ölçülemedi |
+|---|---|---|---|---|---|
+| Geliştirme (35) | 25 | 0 | 10 | 0 | 0 |
+| Nihai (15) | 8 | 1 (V4P-S2) | 6 | 0 | 0 |
+
+- V4P-S2 açık: yayın yılı tanımı (Crossref `issued` 2022, sistem 2021) editör kararı bekliyor; sınava göre ayarlanmadı.
+- Nihai bölüm bu düzeltmeye girdi olmadı: düzeltmenin sebebi geliştirme sorusu S7 ve K-019'dur.
+
 ## Sınırlar
 - Soruların çoğu belirlenimci motorları ölçüyor. Yürütücü yalnız bir soruda (E5) ölçülüyor; açık uçlu araştırma kalitesi ölçülmüyor.
 - Nihai sorular aynı depoda duruyor ve soruları yazan aynı kişi (Claude) ilk ölçümü yaptı. Gerçek 300'lük nihai set,

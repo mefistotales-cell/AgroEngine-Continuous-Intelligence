@@ -1,0 +1,119 @@
+{
+ "gorev": {
+  "gorev_id": "pilot20-04-konu",
+  "konu": "Küçükbaş mera ekonomisi",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "Küçükbaş mera ekonomisi",
+  "oncelik": "—",
+  "puan": null
+ },
+ "sure_sn": 30.9,
+ "ozet": {
+  "deneme": 4,
+  "erisilemedi": 0,
+  "ham_sonuc": 10,
+  "ilgili_yayin": 9,
+  "cozum_cumlesi_olan": 3,
+  "olculmus_etki_olan": 1,
+  "acik_erisim": 4,
+  "turkiye_adresli": 4,
+  "dil_basina": {
+   "tr": 5,
+   "bilinmiyor": 4
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "tr": "https://search.scielo.org/?q=K%C3%BC%C3%A7%C3%BCkba%C5%9F%20mera%20ekonomisi"
+  },
+  "DergiPark": {
+   "tr": "https://dergipark.org.tr/tr/search?q=K%C3%BC%C3%A7%C3%BCkba%C5%9F%20mera%20ekonomisi"
+  },
+  "HAL": {
+   "tr": "https://hal.science/search/index/?q=K%C3%BC%C3%A7%C3%BCkba%C5%9F%20mera%20ekonomisi"
+  },
+  "AGRIS": {
+   "tr": "https://agris.fao.org/search/en?query=K%C3%BC%C3%A7%C3%BCkba%C5%9F%20mera%20ekonomisi"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Yayla ve Mera Yasaklarının Küçükbaş Hayvancılık Faaliyetleri Üzerindeki Etkisi: Van Örneği",
+   "yil": 2020,
+   "doi": "10.17295/ataunidcd.693283",
+   "url": "https://doi.org/10.17295/ataunidcd.693283",
+   "dergi": "Doğu Coğrafya Dergisi",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr",
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Socıo-Economıc And Anımal Health Impact Of Transhumance, Ecole Inter-Etats des Sciences et Médecine Vétérinaires BP 5 077 Dakar, Senegal.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "GÖÇER HAYVANCILIKTA KÜÇÜKBAŞ HAYVANLARDA KARŞILAŞILAN BAZI PROBLEMLER",
+   "yil": 2019,
+   "doi": null,
+   "url": "https://dergipark.org.tr/tr/pub/ja/issue/45840/567521",
+   "dergi": "Journal of Agriculture",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Bu çalışma, Iğdır ilinde göçer hayvancılıkla geçimini sağlayan yetiştiricilerin hayvancılıkla ilgili karşılaştıkları problemleri ve çözüm önerilerini değerlendirmek ve alternatif bilgi sunmak üzere yürütülmüştür.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "problemleri ve çözüm önerilerini değerlendirmek ve alternatif bilgi sunmak",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Hakkâri İli Küçükbaş Hayvancılık İşletmelerinin Yapısal Özellikleri",
+   "yil": 2023,
+   "doi": "10.29185/hayuretim.1277515",
+   "url": "http://dx.doi.org/10.29185/hayuretim.1277515",
+   "dergi": "Hayvansal Üretim",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Sonuç: Küçükbaş hayvan yetiştiriciliğinin sürdürülebilirliği bakımından; sektördeki genç nüfus istihdamının daha cazip hale getirilmesi, yetiştiricilerin eğitim seviyesinin yükseltilmesi ve hayvancılık işletmelerine yapılan devlet desteklerinin artırılması önemlidir.",
+     "tur": "nitel_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

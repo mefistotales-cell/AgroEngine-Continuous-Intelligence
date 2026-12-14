@@ -1,0 +1,45 @@
+{
+ "id": "pilot20-zirai-don",
+ "soru": "Akdeniz, İç Anadolu ve Doğu Anadolu'da zirai don riski ekim takvimiyle nasıl örtüşüyor; hangi ürün ve illerde don koruması öncelikli?",
+ "urunler": [
+  "citrus",
+  "tomato",
+  "maize",
+  "wheat"
+ ],
+ "iller": [
+  "Adana",
+  "Mersin",
+  "Antalya",
+  "Konya",
+  "Malatya"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "frost",
+  "freeze",
+  "don"
+ ],
+ "alternatifler": [
+  {
+   "ad": "don koruma (rüzgâr makinesi, yağmurlama)",
+   "anahtar_kelimeler": [
+    "frost protection",
+    "wind machine"
+   ]
+  }
+ ]
+}

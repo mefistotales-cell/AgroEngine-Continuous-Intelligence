@@ -44,8 +44,12 @@ def period(text):
 
 
 def number(text):
-    """Türkçe/İngilizce sayı biçimi. Belirsizse None (tahmin yok)."""
-    t = re.sub(r"[\s ]", "", str(text or "")).strip()
+    """Türkçe/İngilizce sayı biçimi. Belirsizse None (tahmin yok). Rakamlar arasındaki boşluk yalnız katı binlik ayırıcıysa
+    ("1 234", "12 345,6") kabul edilir; "1 2 3" ya da birleşmiş hücre "812 356 12" tek sayı değildir."""
+    t = str(text or "").strip()
+    if re.search(r"\d[\s\xa0]+\d", t) and not re.fullmatch(r"\d{1,3}(?:[\s\xa0]\d{3})+(?:[.,]\d+)?", t):
+        return None
+    t = re.sub(r"[\s\xa0]", "", t)
     if not re.fullmatch(r"\d[\d.,]*", t):
         return None
     if "." in t and "," in t:

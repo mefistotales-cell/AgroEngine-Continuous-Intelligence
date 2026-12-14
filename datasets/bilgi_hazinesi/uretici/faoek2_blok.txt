@@ -1,0 +1,22 @@
+
+# ===== FAOSTAT ek veri setleri, 2. tur (editör release'i veri-faostat-ek: FAOSTAT_A-S_E.zip, FAOSTAT_T-Z_E.zip; dunya/fao_ek2.py) =====
+for _s in ("İklim değişimi (ek)", "Çevre göstergeleri (ek)", "Cinsiyet göstergeleri (ek)", "SDG göstergeleri (ek)", "Beslenme ve diyet (ek)", "Ormancılık (ek)"):
+    H[_s] = GEN_EK_H
+FAOEK2 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fao_ek2_tur.json"), encoding="utf-8"))
+FAOEK2_AD = {"RFM": "Fertilizers detailed trade matrix", "ET": "Temperature change on land", "OER": "Employment Indicators: Rural", "SDGB": "SDG Indicators",
+             "CAHD": "Cost and Affordability of a Healthy Diet", "SUAFD": "Food and Diet: Availability (SUA)", "BE": "Bioenergy", "EP": "Pesticides indicators",
+             "EL": "Land use indicators", "ESS": "Soil nutrient budget", "SXS": "Suite of Gender Indicators", "CISP": "Country Investment Statistics Profile",
+             "GFDI": "Value shares by industry and primary factors", "FO": "Forestry Production and Trade", "FOP": "Pulp and paper capacities", "TI": "Trade Indices"}
+for _k in sorted({_kv["Belge_sayfası"].split(",")[0] for _s, _kv in FAOEK2 if _kv.get("Belge_sayfası")}):
+    if _k not in FAOEK2_AD:
+        continue
+    _u = f"https://www.fao.org/faostat/en/#data/{_k}"
+    add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=2026, Başlık=f"FAOSTAT {FAOEK2_AD[_k]} ({_k}), toplu paket", Yazar="FAO", Yayın_yılı=2026, Dil="İngilizce",
+        Tam_metin_URL=_u, Lisans="FAO istatistik veri tabanı kullanım koşulları (dosyada yazmıyor)", Geri_çekilme_durumu="Uygulanmaz (istatistik veri tabanı)",
+        Güvenilirlik="Uluslararası resmî istatistik (FAO)", Not="Veri tabanı. I bayraklı değerler girilmedi; E yalnız FAO oran/endeks/gösterge/bilançosunda girildi; model ürünleri girilmedi.",
+        Kaynak_URL=_u, Belge_sayfası="Künye", Erişim_tarihi="2026-12-12 (editör release'i veri-faostat-ek)", Kaynak_lisansı="FAO istatistik veri tabanı kullanım koşulları",
+        Doğrulama_durumu="Toplu CSV'den birebir okundu")
+for _s, _kv in FAOEK2:
+    _kv = dict(_kv)
+    _kv["İlçe_veya_alt_bölge"] = TGI
+    add(_s, TG, **_kv)

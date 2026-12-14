@@ -1,0 +1,157 @@
+{
+ "not": "Yeni ders adayları. Hiçbiri config/arastirma_dersleri.json'a yazılmadı; editör onayı olmadan kalıcılaştırılmaz. Çakışma denetimi her adayda.",
+ "adaylar": [
+  {
+   "id": "D12-aday",
+   "durum": "aday",
+   "ilk_gorulme": "öğrenme sınavı 50 (görev 23, 24, 29)",
+   "hata": "D08 birim şartı '2 kat', 'P<0.05', 'LER 1,13', '12 g/birim' gibi ölçüleri birimsiz saydı; doğru bulgular 'zayıf bulgu'ya indi (sınav örnekleminde D08 sonrası 4 doğru bulgudan 2'si kayboldu).",
+   "kural": {
+    "tur": "bulgu_tanimi_ek",
+    "deger": "kat değişimi, oran indeksleri ve istatistik anlamlılık + yön birim yerine geçer"
+   },
+   "cakisma": {
+    "ders": "D08",
+    "tur": "değiştirir (gevşetir)",
+    "not": "D08'in amacı birimsiz sayıyı bulgu saymamaktı; aday, D08'i kaldırmaz, ölçü türlerini genişletir. Editör kararı gerekir."
+   },
+   "olcum": "İzole ölçüm: K2'de bulgu kesinliği 0,667→0,800, duyarlılık 0,167→0,333 (12 olumlu cümle). Aday sınav örnekleminden türetildi: bu kazanç sınav kanıtı sayılmaz, yeni örneklemde doğrulanmalı."
+  },
+  {
+   "id": "D10 (mevcut aday) için yeni kanıt",
+   "durum": "aday (değişmedi)",
+   "ilk_gorulme": "pilot-global-solutions-20; sınavda yeniden görüldü",
+   "hata": "Sınav örneklemindeki 12 doğru bulgunun 5'inde cümlede konu terimi yok (gönderme ya da kısaltma: 'S3 treatment', 'the proposed methodology'); A ve B grubu ikisi de kaçırdı.",
+   "kural": {
+    "tur": "cumle_baglami",
+    "deger": "Gönderme zamiriyle (this/these/such ...) başlayan cümlede ilişki denetimi önceki cümleyle birlikte yapılır."
+   },
+   "cakisma": {
+    "ders": "yok",
+    "not": "D10 zaten aday; sınav onaya destek kanıtı ekler."
+   },
+   "olcum": "İzole ölçüm: duyarlılık 0,167→0,417, kesinlik 0,667→0,556 (yanlış pozitif 1→4). Kesinlik düşüşü nedeniyle tek başına değil, D12 ile birlikte değerlendirilmeli (birlikte: kesinlik 0,636, duyarlılık 0,583)."
+  },
+  {
+   "id": "D13-aday",
+   "durum": "aday",
+   "ilk_gorulme": "öğrenme sınavı 50, hafızanın yeniden sınıflanması (pilot-global-solutions-20 görev 08)",
+   "hata": "'More than 60% of the herds ... higher than 20%' gibi betimleyici eşik ifadeleri 'than' nedeniyle karşılaştırma sayıldı.",
+   "kural": {
+    "tur": "karsilastirma_tanimi",
+    "deger": "'higher/more/less than N' yanında karşılaştırma grubu (control, compared, versus) yoksa karşılaştırma değildir"
+   },
+   "cakisma": {
+    "ders": "yok",
+    "not": "KARSILASTIRMA desenini daraltır; D08 ve D10 ile çakışmaz."
+   },
+   "olcum": "İzole ölçüm: örneklemde etkisi yok (0 değişim); toplam bulgu 56→53. Yeterli kanıt yok."
+  },
+  {
+   "id": "D14-aday",
+   "durum": "aday",
+   "ilk_gorulme": "öğrenme sınavı 50 (görev 23, 26)",
+   "hata": "Hem ölçülmüş etki hem 'fark yok' içeren karışık cümleler bütünüyle 'etkisiz/başarısız' sınıfına düştü (ör. 'bezelyede sürgün biyokütlesi %65 arttı, arpada fark yok', DOI 10.1016/j.still.2024.106023).",
+   "kural": {
+    "tur": "cumle_sinifi",
+    "deger": "karışık cümle: etki parçası ile etkisiz parçası ayrı sınıflanır"
+   },
+   "cakisma": {
+    "ders": "yok",
+    "not": "SIFIR deseninin önceliğini değiştirir; D02/D08 ile çakışmaz."
+   },
+   "olcum": "Ölçülmedi (kod değişikliği gerekir)."
+  },
+  {
+   "id": "D15-aday",
+   "durum": "aday",
+   "ilk_gorulme": "öğrenme sınavı 50 (görev 26, 30)",
+   "hata": "Ön baskılar (Research Square 10.21203, bioRxiv 10.1101/10.64898) hakemli yayınlardan ayrılmıyor; sınav adaylarında 8 ön baskı var, görev 26'daki bir bulgu ön baskıdan.",
+   "kural": {
+    "tur": "kaynak_turu",
+    "deger": "ön baskı DOI önekleri ve sunucuları 'ön baskı' olarak işaretlenir; bulgu raporunda ayrı gösterilir"
+   },
+   "cakisma": {
+    "ders": "D03",
+    "not": "D03 (DOI kanıt değildir) ile uyumlu; kaynak türünü inceltir."
+   },
+   "olcum": "Sayım: 709 adayda 8 ön baskı DOI'si."
+  },
+  {
+   "id": "D16-aday",
+   "durum": "aday",
+   "ilk_gorulme": "öğrenme sınavı 50 (görev 23)",
+   "hata": "Ölçüm yöntemi karşılaştırmaları ('silindirle ölçülen hacim ağırlığı kutuya göre %6,83 yüksek') bilimsel etki bulgusu sayıldı.",
+   "kural": {
+    "tur": "arka_plan_kalibi",
+    "kaliplar": [
+     "measured from",
+     "method",
+     "apparatus",
+     "sampler"
+    ]
+   },
+   "cakisma": {
+    "ders": "D02",
+    "not": "D02 arka plan kalıplarına eklenir; çakışma yok, ancak 'method' geniş bir terim: yanlış eleme riski ölçülmeli."
+   },
+   "olcum": "Ölçülmedi."
+  },
+  {
+   "id": "D17-aday",
+   "durum": "aday",
+   "ilk_gorulme": "öğrenme sınavı 50 (görev 30, 22)",
+   "hata": "Ortak tarım bağlamı listesinde ürün adları eksik (pear, apple, tomato yok): elma karalekesi ve armut siyah lekesi yayınları 'belirsiz' kaldı (örneklemde 3 yanlış negatif).",
+   "kural": {
+    "tur": "tarim_baglam_ek",
+    "terimler": [
+     "apple",
+     "pear",
+     "tomato",
+     "grape",
+     "olive",
+     "cotton",
+     "potato",
+     "barley",
+     "soybean",
+     "rice"
+    ]
+   },
+   "cakisma": {
+    "ders": "yok",
+    "not": "Kapsamı genişletir; konu dışı yayın oranını artırabilir — ölçülmeli."
+   },
+   "olcum": "Ölçülmedi."
+  },
+  {
+   "id": "D18-aday",
+   "durum": "aday",
+   "ilk_gorulme": "öğrenme sınavı 50 (görev 3 denetimi)",
+   "hata": "Ders modülünün belgesi app.cozum_kesfi ve app.comparison.science motorlarının dersleri uyguladığını söylüyor, ancak bu motorlar modülü içe aktarmıyor; dersler yalnız scripts/global_cozumler20.py yolunda uygulanıyor.",
+   "kural": {
+    "tur": "surec",
+    "deger": "her ders kaydı, uygulandığı motorları test ile kanıtlar (motor başına bir sınama)"
+   },
+   "cakisma": {
+    "ders": "yok",
+    "not": "Ayrı PR gerekir; bu sınav kodu değiştirmez."
+   },
+   "olcum": "Kod denetimi: 5 motorda içe aktarma 0."
+  },
+  {
+   "id": "D19-aday",
+   "durum": "aday",
+   "ilk_gorulme": "öğrenme sınavı 50 (görev 3)",
+   "hata": "D06 (görev başına 300 sn üst sınırı) 'etkin' görünüyor ama kodda yok; pilot-global-solutions-20'de görev 02 370 sn sürdü.",
+   "kural": {
+    "tur": "surec",
+    "deger": "etkin ders, kodda karşılığı ve testi olmadan 'etkin' işaretlenmez"
+   },
+   "cakisma": {
+    "ders": "D06",
+    "not": "D06'nın durumunu 'uygulanmadı' olarak düzeltme önerisi; editör kararı."
+   },
+   "olcum": "Kod denetimi."
+  }
+ ]
+}

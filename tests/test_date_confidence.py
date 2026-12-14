@@ -35,3 +35,29 @@ def test_date_confidence_does_not_create_new_version(tmp_path):
     rm.store(tmp_path / "db.duckdb", [item], "2026-12-07")
     r = rm.store(tmp_path / "db.duckdb", [item | {"date_confidence": "yüksek"}], "2026-12-08")
     assert r["versions"] == 1
+
+
+def test_ay_gun_tarihi_yalniz_beyanla_ve_tahminsiz():
+    # USPTO rss.xml: 'Sat, 12/12/2026 - 09:47' (ABD ay/gün sırası); kaynak beyan etmeden çözülmez
+    assert si.ay_gun_tarihi("Sat, 12/12/2026 - 09:47") == "2026-12-12"
+    assert si.ay_gun_tarihi("Thu, 12/10/2026 - 14:09") == "2026-12-10"
+    assert si.ay_gun_tarihi("03/04/2026") == "2026-03-04"
+    assert si.date_info(si.ay_gun_tarihi("Fri, 12/11/2026 - 06:37")) == ("2026-12-11", "orta")
+    # RFC 822 ya da ISO tarih olduğu gibi geçer
+    assert si.ay_gun_tarihi("Sat, 12 Dec 26 09:47:00 -0500") == "Sat, 12 Dec 26 09:47:00 -0500"
+    with pytest.raises(ValueError):  # 13. ay yok: gün/ay sanılıp çevrilmez
+        si.ay_gun_tarihi("13/12/2026")
+    with pytest.raises(ValueError):  # 12 Aralık 2026 cumartesidir; yazılı gün uyuşmazsa tarih tahmin edilmez
+        si.ay_gun_tarihi("Mon, 12/12/2026 - 09:47")
+    with pytest.raises(ValueError):  # beyan yoksa bu biçim çözülmez
+        si.date_info("Sat, 12/12/2026 - 09:47")
+
+
+def test_build_item_ay_gun_beyani():
+    src = {"name": "USPTO", "region": "ABD", "language": "en", "topics": ["technology"], "tarih_sirasi": "ay_gun"}
+    oge = si.build_item(src, "2026-12-13", "https://www.uspto.gov/x", "Plant patents for crop varieties",
+                        "Fri, 12/11/2026 - 06:37", "")
+    assert oge["published"] == "2026-12-11" and oge["date_confidence"] == "orta"
+    with pytest.raises(ValueError):
+        si.build_item({**src, "tarih_sirasi": None}, "2026-12-13", "https://www.uspto.gov/x",
+                      "Plant patents for crop varieties", "Fri, 12/11/2026 - 06:37", "")

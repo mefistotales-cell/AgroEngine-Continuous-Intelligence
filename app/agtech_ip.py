@@ -1,6 +1,7 @@
 """Patent ve açık kaynak takibi. Anahtar isteyen servis çağrılmaz. Yayın yok."""
 
 import json
+import re
 from collections import Counter
 from urllib.parse import quote, urlencode
 
@@ -323,3 +324,87 @@ def failed_trials(records):
             continue
         out.append(evidence(record))
     return out
+
+
+# ---------------------------------------------------------------------------
+# V7 §13-14: patent kayıt standardı. Yalnız künye ve kaynaklı kanıt tutulur; ihlale yönelik öneri üretilmez.
+# Başvuru, tescil, prototip ve çalışan ticari ürün ayrı alanlardır; patent kaydı tek başına ürün ya da başarı sayılmaz.
+IPC_TARIM = {"A01B": "Toprak işleme", "A01C": "Ekim ve gübreleme", "A01D": "Hasat", "A01F": "Hasat sonrası işlemler",
+             "A01G": "Bitki yetiştirme ve bahçecilik", "A01J": "Süt üretim ekipmanları", "A01K": "Hayvan yetiştiriciliği",
+             "A23K": "Hayvan yemleri", "C05": "Gübreler"}
+IPC_GENIS = {"G06V": "Görüntü tanıma", "G01N": "Madde ve numune analizleri", "G05D": "Otomatik kontrol sistemleri",
+             "B25J": "Robotik sistemler"}
+HUKUKI_DURUM = {"başvuru", "tescil", "geri çekildi", "reddedildi", "süresi doldu", "düştü", UNKNOWN}
+TARIM_SOZCUKLERI = ("agri", "farm", "crop", "plant", "soil", "harvest", "livestock", "cattle", "dairy", "milk", "poultry",
+                    "animal", "feed", "greenhouse", "irrigat", "seed", "fruit", "tarım", "hayvan", "bitki", "toprak", "sera")
+_IPC = re.compile(r"^[A-H]\d{2}[A-Z](?: ?\d{1,4}/\d{1,6})?$")
+
+
+def ipc_sinifi(kod):
+    """'A01B 79/00' → 'A01B'; C05 ailesinde üç karakter. Geçersiz kod ValueError."""
+    kod = " ".join(str(kod).split()).upper()
+    if not _IPC.match(kod):
+        raise ValueError(f"IPC/CPC kodu geçersiz: {kod}")
+    return "C05" if kod.startswith("C05") else kod[:4]
+
+
+def tarimla_ilgili(siniflar, metin=""):
+    """Tarım sınıfı varsa evet; yalnız geniş sınıf (G06V, G01N, G05D, B25J) varsa başlık/özette tarım sözcüğü aranır."""
+    if any(s in IPC_TARIM for s in siniflar):
+        return True
+    if any(s in IPC_GENIS for s in siniflar):
+        m = str(metin).casefold()
+        return any(w in m for w in TARIM_SOZCUKLERI)
+    return False
+
+
+def patent_record(raw):
+    """V7 §14 patent kaydı. Bilinmeyen alan 'bilinmiyor' kalır; kaynak ve aile zorunlu."""
+    if not valid_source(raw.get("source") or ""):
+        raise ValueError("Patent kaydı https kaynak adresi ister")
+    numara = str(raw.get("publication_number") or "").strip()
+    aile = str(raw.get("patent_family") or "").strip()
+    if not numara or not aile:
+        raise ValueError("Yayın numarası ve patent ailesi zorunlu (aile, ülke tekrarlarını tekilleştirir)")
+    durum = raw.get("legal_status") or UNKNOWN
+    if durum not in HUKUKI_DURUM:
+        raise ValueError("Hukuki durum tanımsız")
+    siniflar = sorted({ipc_sinifi(k) for k in (raw.get("ipc") or []) + (raw.get("cpc") or [])})
+    metin = f"{raw.get('title', '')} {raw.get('abstract', '')}"
+    kanit = {}
+    for alan in ("prototype_evidence", "commercial_evidence", "publication_link"):
+        v = raw.get(alan)
+        if v in (None, "", UNKNOWN):
+            kanit[alan] = UNKNOWN
+        elif not valid_source(v):
+            raise ValueError(f"{alan}: https kaynak olmalı")
+        else:
+            kanit[alan] = v
+    rec = {"publication_number": numara, "application_number": raw.get("application_number") or UNKNOWN,
+           "patent_family": aile, "applicants": list(raw.get("applicants") or []), "inventors": list(raw.get("inventors") or []),
+           "country": raw.get("country") or UNKNOWN, "filing_date": raw.get("filing_date") or UNKNOWN,
+           "publication_date": raw.get("publication_date") or UNKNOWN, "legal_status": durum,
+           "ipc_cpc": siniflar, "siniflar": {s: IPC_TARIM.get(s) or IPC_GENIS.get(s) for s in siniflar if s in IPC_TARIM or s in IPC_GENIS},
+           "tarimla_ilgili": tarimla_ilgili(siniflar, metin),
+           "problem": raw.get("problem") or UNKNOWN, "innovation": raw.get("innovation") or UNKNOWN,
+           "subject": raw.get("subject") or UNKNOWN, "turkey_link": raw.get("turkey_link") or UNKNOWN,
+           **kanit, "source": raw["source"], "type": "patent", "status": "aday",
+           "asama": ("ticari ürün kanıtı" if kanit["commercial_evidence"] != UNKNOWN else
+                     "prototip kanıtı" if kanit["prototype_evidence"] != UNKNOWN else
+                     "tescil" if durum == "tescil" else "başvuru" if durum == "başvuru" else UNKNOWN),
+           "ihlal_onerisi": "üretilmez"}
+    return rec
+
+
+def aile_sayimi(records):
+    """Aynı patent ailesinin farklı ülke yayınları tek sayılır; tarımla ilgisiz kayıt ayrı sayılır."""
+    aileler, ilgisiz = {}, set()
+    for r in records:
+        key = _key_text(r["patent_family"])
+        if r.get("tarimla_ilgili"):
+            aileler.setdefault(key, []).append(r["publication_number"])
+        else:
+            ilgisiz.add(key)
+    ilgisiz -= set(aileler)
+    return {"aile": len(aileler), "yayin": sum(len(v) for v in aileler.values()), "tarimla_ilgisiz_aile": len(ilgisiz),
+            "not": "Patent sayısındaki artış tek başına teknoloji başarısı değildir."}

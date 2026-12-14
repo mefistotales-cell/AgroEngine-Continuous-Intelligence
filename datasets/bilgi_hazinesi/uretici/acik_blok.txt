@@ -1,0 +1,18 @@
+# ===== BİLGİ AÇIĞI: KAYNAKTA BULUNMAYAN VERİLER (editör teyidi 2026-12-12) =====
+_AT = "Editör teyidi 2026-12-12: TÜİK'te de yok"
+for konu, bek, mev, eks in (
+    ("Bitkisel üretim değeri (il)", "81 il, 1995-2025", "1995-2021", "2022-2025"),
+    ("Sağılan hayvan sayısı", "Türkiye ve il, 2015-2025", "2019'a kadar", "2020-2025"),
+    ("Çiğ süt (aylık toplanan)", "2015-2025", "2020-2021", "2020-2021 dışındaki yıllar"),
+    ("İl bazında sığır sütü üretimi", "81 il, 2015-2025", "diğer yıllar", "2020 ve 2024"),
+    ("İl bazında tarım alet-makine varlığı", "81 il, güncel yıllar", "yok (Türkiye geneli dışında)", "il kırılımı"),
+    ("Ürün fiyatları (zeytinyağı dışı, MEDAS)", "ürün bazında üretici fiyatları", "zeytinyağı ve belgelerden alınan seriler", "MEDAS ürün fiyat serileri"),
+    ("Tarım girdi ve üretici fiyat endeksleri (il)", "il bazında endeks", "Türkiye geneli", "il kırılımı"),
+    ("İl bazında kırmızı et üretimi ve kesim", "81 il", "Türkiye geneli", "il kırılımı")):
+    add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu=konu, Beklenen_kapsam=bek, Mevcut_kapsam=mev, Eksik_kayıt=eks, Öncelik="Düşük (kaynakta yok)", Sorumlu="Editör",
+        Durum="Kapatıldı: kaynakta yok", Kaynak_URL="TÜİK (editör teyidi; otomatik erişimle doğrulanmadı)", Belge_sayfası="Uygulanmaz", Erişim_tarihi="2026-12-12", Kaynak_lisansı="Uygulanmaz",
+        Güvenilirlik="Editör beyanı", Doğrulama_durumu=_AT, Not="Değer uydurulmadı; hücreler boş bırakıldı. TÜİK yeni yayın yaparsa yeniden açılmalı.")
+for konu, neden in (("TÜİK veri portalı (veriportali.tuik.gov.tr)", "Otomatik erişimde 403; engel aşılmadı."),
+                    ("TARMAKBİR makine verileri", "Erişilemedi; engel aşılmadı.")):
+    add("Bilgi açığı", TG, İlçe_veya_alt_bölge=TGI, Konu=konu, Öncelik="Orta", Sorumlu="Editör", Durum="Açık: erişim engeli (editör dosya yüklerse işlenir)",
+        Kaynak_URL="Uygulanmaz", Belge_sayfası="Uygulanmaz", Erişim_tarihi="2026-12-12", Kaynak_lisansı="Uygulanmaz", Güvenilirlik="Erişim denemesi", Doğrulama_durumu="Erişim engeli", Not=neden)

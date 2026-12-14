@@ -150,6 +150,36 @@ def test_records_keep_unknowns():
         )
 
 
+def test_v7_alanlar_ve_prototip_ayrimi():
+    from app.agtech_records import AREA_COUNT, areas, technology_record
+
+    assert AREA_COUNT == 39 and areas()[35:] == [
+        "Hassas ekim", "Tarımsal dijital ikizler", "Gıda işleme otomasyonu", "Tarımsal karar destek yazılımları"]
+    base = {"name": "Dijital ikiz denemesi", "problem": "Sulama zamanlaması", "area_id": 37, "sources": [SRC]}
+    rec = technology_record(base)
+    assert rec["area"] == "Tarımsal dijital ikizler"
+    assert rec["prototype_status"] == rec["field_trial"] == rec["labour_saving"] == "bilinmiyor"
+    rec = technology_record({**base, "prototype_status": "saha prototipi", "field_trial": "2 sezon, 3 parsel",
+                             "labour_saving": {"value": 12, "unit": "saat/da", "source": SRC, "origin": "bağımsız saha"}})
+    assert rec["labour_saving"]["value"] == 12 and rec["prototype_status"] == "saha prototipi"
+    with pytest.raises(ValueError):
+        technology_record({**base, "prototype_status": "hemen hemen ürün"})
+    with pytest.raises(ValueError):  # patent ya da prototip ticari ürün olarak yazılamaz
+        technology_record({**base, "prototype_status": "ticari ürün"})
+    with pytest.raises(ValueError):
+        technology_record({**base, "area_id": 40})
+
+
+def test_v7_senaryolari():
+    out = agtech.v7_scenarios({"teknoloji": _case(claim_class="bağımsız saha sonucu"), "kooperatif": _case()})
+    assert [r["senaryo"] for r in out["rows"]] == ["mevcut", "teknoloji", "kooperatif"]
+    assert out["kanitlanmis"] == ["teknoloji"] and out["varsayimsal"] == ["kooperatif"]
+    assert out["eksik"] == ["dusuk_yatirim", "orta_yatirim", "olumsuz_piyasa"]
+    assert out["rows"][1]["yillik_net_fark"] == 25 and out["rows"][1]["geri_odeme_yil"] == 4 and out["yatirim_tavsiyesi"] == "verilmez"
+    with pytest.raises(ValueError):
+        agtech.v7_scenarios({"mucize": _case()})
+
+
 def test_matrix_and_claim_split():
     cases = []
     for scale in agtech.SCALES:

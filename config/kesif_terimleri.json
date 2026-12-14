@@ -1,0 +1,560 @@
+{
+  "note": "Çözüm odaklı çok dilli keşif terimleri (V7 CLC Aşama 4). Sorun → dünyada denenmiş çözüm. Terimler çeviridir, veri değildir; sorgu kurmak içindir. Etki ve öneri kalıpları özetten aday çözüm cümlesi seçmek içindir; seçilen cümle kanıt değil adaydır. `cekirdek`: başlık ya da özette en az biri sözcük başında geçmeyen yayın konu dışı sayılır (her dil).",
+  "diller": [
+    "en",
+    "tr",
+    "es",
+    "pt",
+    "fr",
+    "de"
+  ],
+  "konu_esleme": {
+    "thi": "sicak_stresi",
+    "hayvancilik": "hayvan_verimi",
+    "uretim": "verim_acigi",
+    "teknoloji": "teknoloji",
+    "politika": "politika",
+    "bilim": "verim_acigi"
+  },
+  "sorunlar": {
+    "don": {
+      "en": "frost protection damage",
+      "tr": "don zararı korunma",
+      "es": "protección contra heladas daño",
+      "pt": "proteção contra geada danos",
+      "fr": "protection contre le gel dégâts",
+      "de": "Frostschutz Frostschäden"
+    },
+    "sicak_stresi": {
+      "en": "heat stress mitigation",
+      "tr": "sıcaklık stresi azaltma",
+      "es": "mitigación estrés por calor",
+      "pt": "mitigação estresse térmico",
+      "fr": "atténuation stress thermique",
+      "de": "Hitzestress Minderung"
+    },
+    "su": {
+      "en": "irrigation water saving scheduling",
+      "tr": "sulama su tasarrufu programlama",
+      "es": "riego ahorro de agua programación",
+      "pt": "irrigação economia de água manejo",
+      "fr": "irrigation économie d'eau pilotage",
+      "de": "Bewässerung Wassereinsparung Steuerung"
+    },
+    "ekonomi": {
+      "en": "reducing production cost",
+      "tr": "üretim maliyeti azaltma",
+      "es": "reducción costos de producción",
+      "pt": "redução custo de produção",
+      "fr": "réduction coût de production",
+      "de": "Senkung Produktionskosten"
+    },
+    "yem": {
+      "en": "alternative feed cost reduction",
+      "tr": "alternatif yem maliyet azaltma",
+      "es": "alimentación alternativa reducción costos",
+      "pt": "alimentos alternativos redução custos",
+      "fr": "aliments alternatifs réduction coûts",
+      "de": "alternative Futtermittel Kostensenkung"
+    },
+    "hayvan_verimi": {
+      "en": "improving productivity",
+      "tr": "verim artırma",
+      "es": "mejora de la productividad",
+      "pt": "melhoria da produtividade",
+      "fr": "amélioration de la productivité",
+      "de": "Leistungssteigerung"
+    },
+    "verim_acigi": {
+      "en": "yield gap closing practices",
+      "tr": "verim açığı kapatma uygulamaları",
+      "es": "brecha de rendimiento prácticas",
+      "pt": "lacuna de produtividade práticas",
+      "fr": "écart de rendement pratiques",
+      "de": "Ertragslücke Maßnahmen"
+    },
+    "pazar": {
+      "en": "market access farm gate price",
+      "tr": "pazarlama üretici fiyatı",
+      "es": "comercialización precio al productor",
+      "pt": "comercialização preço ao produtor",
+      "fr": "commercialisation prix producteur",
+      "de": "Vermarktung Erzeugerpreis"
+    },
+    "teknoloji": {
+      "en": "precision agriculture adoption benefits",
+      "tr": "hassas tarım benimsenmesi fayda",
+      "es": "agricultura de precisión adopción beneficios",
+      "pt": "agricultura de precisão adoção benefícios",
+      "fr": "agriculture de précision adoption bénéfices",
+      "de": "Präzisionslandwirtschaft Einführung Nutzen"
+    },
+    "toprak": {
+      "en": "soil fertility management",
+      "tr": "toprak verimliliği yönetimi",
+      "es": "manejo de la fertilidad del suelo",
+      "pt": "manejo da fertilidade do solo",
+      "fr": "gestion de la fertilité du sol",
+      "de": "Bodenfruchtbarkeit Management"
+    },
+    "iklim": {
+      "en": "climate adaptation practices",
+      "tr": "iklim uyum uygulamaları",
+      "es": "adaptación al cambio climático prácticas",
+      "pt": "adaptação às mudanças climáticas práticas",
+      "fr": "adaptation au changement climatique pratiques",
+      "de": "Klimaanpassung Maßnahmen"
+    },
+    "zararli": {
+      "en": "pest control integrated management",
+      "tr": "zararlı mücadele entegre",
+      "es": "control de plagas manejo integrado",
+      "pt": "controle de pragas manejo integrado",
+      "fr": "lutte contre les ravageurs intégrée",
+      "de": "Schädlingsbekämpfung integriert"
+    },
+    "hastalik": {
+      "en": "disease control management",
+      "tr": "hastalık mücadelesi",
+      "es": "control de enfermedades manejo",
+      "pt": "controle de doenças manejo",
+      "fr": "lutte contre les maladies",
+      "de": "Krankheitsbekämpfung"
+    },
+    "hayvan_sagligi": {
+      "en": "animal health disease prevention",
+      "tr": "hayvan sağlığı hastalık önleme",
+      "es": "sanidad animal prevención",
+      "pt": "sanidade animal prevenção",
+      "fr": "santé animale prévention",
+      "de": "Tiergesundheit Prävention"
+    },
+    "periyodisite": {
+      "en": "alternate bearing management",
+      "tr": "periyodisite var yılı yok yılı",
+      "es": "vecería manejo",
+      "pt": "alternância de produção manejo",
+      "fr": "alternance de production gestion",
+      "de": "Alternanz Ertrag Regulierung"
+    },
+    "aflatoksin": {
+      "en": "aflatoxin prevention",
+      "tr": "aflatoksin önleme",
+      "es": "prevención de aflatoxinas",
+      "pt": "prevenção de aflatoxinas",
+      "fr": "prévention des aflatoxines",
+      "de": "Aflatoxin Vermeidung"
+    },
+    "politika": {
+      "en": "agricultural support policy impact",
+      "tr": "tarımsal destek politikası etkisi",
+      "es": "política de apoyo agrícola impacto",
+      "pt": "política de apoio agrícola impacto",
+      "fr": "politique de soutien agricole impact",
+      "de": "Agrarförderung Wirkung"
+    }
+  },
+  "urunler": {
+    "maize": {
+      "en": "maize",
+      "tr": "mısır",
+      "es": "maíz",
+      "pt": "milho",
+      "fr": "maïs",
+      "de": "Mais"
+    },
+    "wheat": {
+      "en": "wheat",
+      "tr": "buğday",
+      "es": "trigo",
+      "pt": "trigo",
+      "fr": "blé",
+      "de": "Weizen"
+    },
+    "barley": {
+      "en": "barley",
+      "tr": "arpa",
+      "es": "cebada",
+      "pt": "cevada",
+      "fr": "orge",
+      "de": "Gerste"
+    },
+    "cotton": {
+      "en": "cotton",
+      "tr": "pamuk",
+      "es": "algodón",
+      "pt": "algodão",
+      "fr": "coton",
+      "de": "Baumwolle"
+    },
+    "sunflower": {
+      "en": "sunflower",
+      "tr": "ayçiçeği",
+      "es": "girasol",
+      "pt": "girassol",
+      "fr": "tournesol",
+      "de": "Sonnenblume"
+    },
+    "citrus": {
+      "en": "citrus",
+      "tr": "narenciye",
+      "es": "cítricos",
+      "pt": "citros",
+      "fr": "agrumes",
+      "de": "Zitrus"
+    },
+    "olive": {
+      "en": "olive",
+      "tr": "zeytin",
+      "es": "olivo",
+      "pt": "oliveira",
+      "fr": "olivier",
+      "de": "Olive"
+    },
+    "grape": {
+      "en": "grapevine",
+      "tr": "üzüm bağ",
+      "es": "vid",
+      "pt": "videira",
+      "fr": "vigne",
+      "de": "Weinrebe"
+    },
+    "tomato": {
+      "en": "tomato",
+      "tr": "domates",
+      "es": "tomate",
+      "pt": "tomate",
+      "fr": "tomate",
+      "de": "Tomate"
+    },
+    "pepper": {
+      "en": "pepper",
+      "tr": "biber",
+      "es": "pimiento",
+      "pt": "pimentão",
+      "fr": "poivron",
+      "de": "Paprika"
+    },
+    "potato": {
+      "en": "potato",
+      "tr": "patates",
+      "es": "papa",
+      "pt": "batata",
+      "fr": "pomme de terre",
+      "de": "Kartoffel"
+    },
+    "hazelnut": {
+      "en": "hazelnut",
+      "tr": "fındık",
+      "es": "avellano",
+      "pt": "avelã",
+      "fr": "noisetier",
+      "de": "Haselnuss"
+    },
+    "apple": {
+      "en": "apple",
+      "tr": "elma",
+      "es": "manzano",
+      "pt": "macieira",
+      "fr": "pommier",
+      "de": "Apfel"
+    },
+    "fig": {
+      "en": "fig",
+      "tr": "incir",
+      "es": "higuera",
+      "pt": "figueira",
+      "fr": "figuier",
+      "de": "Feige"
+    },
+    "pistachio": {
+      "en": "pistachio",
+      "tr": "antep fıstığı",
+      "es": "pistacho",
+      "pt": "pistache",
+      "fr": "pistachier",
+      "de": "Pistazie"
+    },
+    "rice": {
+      "en": "rice",
+      "tr": "çeltik",
+      "es": "arroz",
+      "pt": "arroz",
+      "fr": "riz",
+      "de": "Reis"
+    },
+    "soy": {
+      "en": "soybean",
+      "tr": "soya",
+      "es": "soja",
+      "pt": "soja",
+      "fr": "soja",
+      "de": "Sojabohne"
+    },
+    "dairy": {
+      "en": "dairy cows",
+      "tr": "süt sığırı",
+      "es": "vacas lecheras",
+      "pt": "vacas leiteiras",
+      "fr": "vaches laitières",
+      "de": "Milchkühe"
+    },
+    "cattle": {
+      "en": "beef cattle",
+      "tr": "besi sığırı",
+      "es": "ganado de carne",
+      "pt": "gado de corte",
+      "fr": "bovins viande",
+      "de": "Mastrinder"
+    },
+    "sheep": {
+      "en": "sheep",
+      "tr": "koyun",
+      "es": "ovinos",
+      "pt": "ovinos",
+      "fr": "ovins",
+      "de": "Schafe"
+    },
+    "goat": {
+      "en": "goats",
+      "tr": "keçi",
+      "es": "caprinos",
+      "pt": "caprinos",
+      "fr": "caprins",
+      "de": "Ziegen"
+    },
+    "poultry": {
+      "en": "broiler poultry",
+      "tr": "kanatlı broyler",
+      "es": "pollos de engorde",
+      "pt": "frangos de corte",
+      "fr": "poulets de chair",
+      "de": "Masthähnchen"
+    },
+    "aquaculture": {
+      "en": "aquaculture fish farming",
+      "tr": "su ürünleri yetiştiriciliği",
+      "es": "acuicultura",
+      "pt": "aquicultura",
+      "fr": "aquaculture",
+      "de": "Aquakultur"
+    },
+    "honey": {
+      "en": "beekeeping honey",
+      "tr": "arıcılık bal",
+      "es": "apicultura",
+      "pt": "apicultura",
+      "fr": "apiculture",
+      "de": "Imkerei"
+    }
+  },
+  "etki_kaliplari": {
+    "en": "\\b(increas\\w*|decreas\\w*|reduc\\w*|improv\\w*|enhanc\\w*|lower\\w*|higher|prevent\\w*|protect\\w*|sav(ed|ing|es)|mitigat\\w*|alleviat\\w*)\\b",
+    "tr": "\\b(art(ır|ır)\\w*|art(tı|mış)\\w*|azal\\w*|düşür\\w*|iyileş\\w*|önle\\w*|koru\\w*|tasarruf\\w*|yüksel\\w*)",
+    "es": "\\b(aument\\w*|reduj\\w*|reduc\\w*|disminu\\w*|mejor\\w*|increment\\w*|previn\\w*|proteg\\w*|ahorr\\w*|mitig\\w*)",
+    "pt": "\\b(aument\\w*|reduz\\w*|redução|diminu\\w*|melhor\\w*|increment\\w*|previn\\w*|proteg\\w*|economi\\w*|mitig\\w*)",
+    "fr": "\\b(augment\\w*|rédui\\w*|réduction|diminu\\w*|amélior\\w*|préven\\w*|protég\\w*|économi\\w*|atténu\\w*)",
+    "de": "(erhöh\\w*|verringer\\w*|reduzier\\w*|verbesser\\w*|steiger\\w*|senk\\w*|verhinder\\w*|schütz\\w*|einspar\\w*|minder\\w*)"
+  },
+  "oneri_kaliplari": {
+    "en": "\\b(recommend\\w*|should be|is advised|suggest\\w*)\\b",
+    "tr": "(öneril\\w*|tavsiye\\w*|yapılmalı\\w*)",
+    "es": "\\b(recomiend\\w*|recomend\\w*|se sugiere|debe(n|rían)?)\\b",
+    "pt": "\\b(recomend\\w*|sugere-se|deve(m|riam)?)\\b",
+    "fr": "\\b(recommand\\w*|préconis\\w*|conseill\\w*)\\b",
+    "de": "(empfohlen|empfehl\\w*|sollte\\w*)"
+  },
+  "cekirdek": {
+    "don": [
+      "frost",
+      "freez",
+      "geada",
+      "helada",
+      "gel",
+      "gelée",
+      "Frost",
+      "don",
+      "dona",
+      "soğuk",
+      "congela",
+      "cold"
+    ],
+    "sicak_stresi": [
+      "heat",
+      "thermal",
+      "termic",
+      "térmic",
+      "calor",
+      "chaleur",
+      "Hitze",
+      "sıcak",
+      "THI",
+      "temperature-humidity"
+    ],
+    "su": [
+      "irrigat",
+      "water",
+      "riego",
+      "agua",
+      "irriga",
+      "água",
+      "eau",
+      "Bewässer",
+      "Wasser",
+      "sulama",
+      "su "
+    ],
+    "ekonomi": [
+      "cost",
+      "costo",
+      "custo",
+      "coût",
+      "Kosten",
+      "maliyet",
+      "profit",
+      "rentab",
+      "lucr",
+      "margin",
+      "marj"
+    ],
+    "yem": [
+      "feed",
+      "ration",
+      "diet",
+      "forage",
+      "alimenta",
+      "ração",
+      "ración",
+      "Futter",
+      "yem",
+      "rasyon",
+      "silage",
+      "silaje",
+      "silagem",
+      "ensil"
+    ],
+    "hayvan_verimi": [
+      "yield",
+      "productiv",
+      "performance",
+      "milk",
+      "weight gain",
+      "rendimiento",
+      "produtiv",
+      "Leistung",
+      "verim",
+      "süt"
+    ],
+    "verim_acigi": [
+      "yield gap",
+      "yield",
+      "rendimiento",
+      "produtividade",
+      "rendement",
+      "Ertrag",
+      "verim"
+    ],
+    "pazar": [
+      "market",
+      "price",
+      "precio",
+      "preço",
+      "prix",
+      "Preis",
+      "Markt",
+      "pazar",
+      "fiyat",
+      "comerciali"
+    ],
+    "teknoloji": [
+      "precision",
+      "sensor",
+      "digital",
+      "precisión",
+      "precisão",
+      "précision",
+      "Präzision",
+      "hassas",
+      "drone",
+      "GPS"
+    ],
+    "toprak": [
+      "soil",
+      "suelo",
+      "solo",
+      "sol",
+      "Boden",
+      "toprak"
+    ],
+    "iklim": [
+      "climate",
+      "clima",
+      "climat",
+      "Klima",
+      "iklim",
+      "drought",
+      "sequía",
+      "seca",
+      "sécheresse",
+      "kuraklık"
+    ],
+    "zararli": [
+      "pest",
+      "plaga",
+      "praga",
+      "ravageur",
+      "Schädling",
+      "zararlı",
+      "insect",
+      "insecto",
+      "inseto"
+    ],
+    "hastalik": [
+      "disease",
+      "enfermedad",
+      "doença",
+      "maladie",
+      "Krankheit",
+      "hastalık",
+      "pathogen",
+      "fung"
+    ],
+    "hayvan_sagligi": [
+      "health",
+      "disease",
+      "sanidad",
+      "sanidade",
+      "santé",
+      "Gesundheit",
+      "sağlık",
+      "hastalık",
+      "mastitis"
+    ],
+    "periyodisite": [
+      "alternate bearing",
+      "biennial",
+      "vecería",
+      "alternância",
+      "alternance",
+      "Alternanz",
+      "periyodisite",
+      "var yılı",
+      "on-year",
+      "off-year"
+    ],
+    "aflatoksin": [
+      "aflatox"
+    ],
+    "politika": [
+      "policy",
+      "subsid",
+      "support",
+      "política",
+      "politique",
+      "Politik",
+      "Förder",
+      "destek",
+      "politika"
+    ]
+  }
+}

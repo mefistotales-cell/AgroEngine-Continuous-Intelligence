@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ziraat odaları ek hedef listesi (config/ziraat_odalari.json)",
+  "type": "object",
+  "required": ["aciklama", "kaynak", "odalar"],
+  "additionalProperties": false,
+  "properties": {
+    "aciklama": {"type": "string", "minLength": 10},
+    "kaynak": {
+      "type": "object",
+      "required": ["url"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"type": "string", "pattern": "^https://"},
+        "sayfa_guncelleme": {"type": ["string", "null"]}
+      }
+    },
+    "odalar": {
+      "type": "array",
+      "minItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["ad", "il", "ilce", "kayit", "kanal"],
+        "additionalProperties": false,
+        "properties": {
+          "ad": {"type": "string", "pattern": " Ziraat Odası$"},
+          "il": {"type": "string", "minLength": 2},
+          "ilce": {"type": "string", "minLength": 2},
+          "kayit": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 2}},
+          "kanal": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 2}}
+        }
+      }
+    }
+  }
+}

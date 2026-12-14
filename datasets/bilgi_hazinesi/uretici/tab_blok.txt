@@ -1,0 +1,82 @@
+# ===== TIBBİ VE AROMATİK BİTKİLER SPB 2020-2024 (editör yüklemesi 2026-12-12) =====
+TABV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tab_veri.json"), encoding="utf-8"))
+M["tab"] = dict(doi=None, url="doğrulanmadı (editör yüklemesi; TOB Tıbbi ve Aromatik Bitkiler Sektör Politika Belgesi 2020-2024)", baslik="Tıbbi ve Aromatik Bitkiler Sektör Politika Belgesi 2020-2024",
+    yazar="T.C. Tarım ve Orman Bakanlığı, TAGEM", yil=2021, web=dict(Erişim_tarihi="2026-12-12 (editör yüklemesi)", Kaynak_lisansı="Belirtilmemiş (kamu yayını; lisans ibaresi aranmadı)",
+    Doğrulama_durumu="PDF metninden okundu (sütun konumuyla ayrıştırıldı, tablo toplamlarıyla denetlendi); yayın adresi doğrulanmadı"))
+add("Bilimsel makale", TG, İlçe_veya_alt_bölge=TGI, Yıl=2021, Başlık=M["tab"]["baslik"], Yazar=M["tab"]["yazar"], Yayın_yılı=2021, Dil="Türkçe", Tam_metin_URL=M["tab"]["url"], Lisans=M["tab"]["web"]["Kaynak_lisansı"],
+    Geri_çekilme_durumu="Uygulanmaz (kamu politika belgesi)", Güvenilirlik="Resmî kamu yayını (TOB TAGEM)",
+    Not="Resmî sektör politika belgesi (Ankara 2021). Girilenler: Türkiye tabloları T26, T27, T32-T34, T36-T39, T41 ve Ek Tablo 7-13. Dünya tabloları (T1-T25, Ek 1-4), öngörü tabloları (T44-T49) ve laboratuvar analiz ekleri (Ek 16-32) girilmedi. "
+        "Ek Tablo 13'ün sayfa geçişinden sonraki 11 satırı sütun konumu belirsiz olduğu için alınmadı.", **mk("tab", "Künye"))
+_GT = "Resmî kamu yayını (TOB SPB; birincil TÜİK/BÜGEM/OGM)"
+def _tn(a): return re.sub(r"[^a-zçğıöşü]", "", a.lower().split("(")[0])
+def _dkt(y_): return f"DİKKAT: {y_} değeri, 2026 değil."
+_A = {_tn(r[0]): (r[0], r[2]) for r in TABV["T26"]["satirlar"]}; _U = {_tn(r[0]): (r[0], r[2]) for r in TABV["T27"]["satirlar"]}
+for k in sorted(set(_A) | set(_U)):
+    ad = (_U.get(k) or _A.get(k))[0]; da = (_A.get(k) or (None, {}))[1]; du = (_U.get(k) or (None, {}))[1]
+    for y_ in sorted(set(da) | set(du), key=int):
+        a, u = da.get(y_), du.get(y_)
+        if a is None and u is None: continue
+        add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"Tıbbi-aromatik: {'toplam' if ad == 'Toplam' else ad} [TOB SPB T26-T27]", Alan=a, Alan_birimi="da" if a is not None else None,
+            Üretim=u, Üretim_birimi="ton" if u is not None else None, Güvenilirlik=_GT, Not=_dkt(y_) + " Kaynak: TÜİK 2020a. Haşhaş ve çemen değerleri MEDAS il toplamlarıyla (2015, 2019) birebir aynı.", **mk("tab", "Tablo 26-27, s.27-29"))
+for t, birim, mkey in (("E7", "ton", "Miktar"), ("E8", "bin ton", "Miktar"), ("E9", None, "Değer"), ("E10", None, "Değer")):
+    ak = "İhracat" if t in ("E7", "E9") else "İthalat"; sf = {"E7": "Ek Tablo 7", "E8": "Ek Tablo 8", "E9": "Ek Tablo 9", "E10": "Ek Tablo 10"}[t]
+    for ad, kod, d, kon in TABV[t]["satirlar"]:
+        for y_, v in d.items():
+            kv = dict(Miktar=v, Birim=birim) if mkey == "Miktar" else dict(Değer=v, Para_birimi="USD (milyon)")
+            nt = _dkt(y_) + " Kaynak: TÜİK dış ticaret (belge eki)."
+            if t == "E7" and ad in ("Kapari", "Salep"): nt += " Veri çelişki: tab_e7_kapari_salep."
+            add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"Tıbbi-aromatik: {ad} [TOB SPB]", HS_kodu=kod or ("toplam" if ad == "Toplam" else None), Partner_ülke="Dünya", Akış=ak,
+                Güvenilirlik=_GT, Not=nt, **kv, **mk("tab", sf))
+for t, hs, ur, ak in (("T32", "0910", "Zencefil, safran, kekik, defne vb.", "İhracat"), ("T33", "3301", "Uçucu yağlar vb.", "İhracat"), ("T34", "0909", "Anason, rezene, kişniş, kimyon vb.", "İhracat"),
+                      ("T36", "0901", "Kahve, kahve kabuk ve kapçıkları vb.", "İthalat")):
+    for ad, kod, d, kon in TABV[t]["satirlar"]:
+        if ad == "Toplam": continue
+        for y_, v in d.items():
+            add("Ticaret", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"Tıbbi-aromatik: {ur} [TOB SPB, ülke dağılımı]", HS_kodu=hs, Partner_ülke=ad, Akış=ak, Değer=v, Para_birimi="USD (milyon)",
+                Güvenilirlik=_GT, Not=_dkt(y_) + " Kaynak: TÜİK 2020b. Toplam satırı Ek Tablo 9/10'da (Partner Dünya).", **mk("tab", "Tablo " + t[1:]))
+for ad, kod, d, kon in TABV["T39"]["satirlar"]:
+    for y_, v in d.items():
+        if v is None: continue
+        add("Ürün fiyat", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"Tıbbi-aromatik: {ad} [TOB SPB]", Pazar="Üretici fiyatı (TÜİK)", Fiyat=v, Para_birimi="TL", Birim="TL/kg", Güvenilirlik=_GT,
+            Not=_dkt(y_) + (" 2019 verisi geçici (belgede belirtilmiş)." if y_ == "2019" else "") + " Kaynak: TÜİK 2020c.", **mk("tab", "Tablo 39, s.48"))
+for ad, dm, sm, tm, vr, fy, um in TABV["T38"]:
+    hes = tm / vr
+    nt = f"DİKKAT: 2019 değeri, 2026 değil. Değişen masraflar {dm:g} TL/da, sabit masraflar {sm:g} TL/da; verim {vr:g} kg/da; ürün maliyeti {um:g} TL/kg (belgede)."
+    if abs(hes - um) > 0.02: nt += f" Toplam masraf / verim = {hes:.2f} TL/kg; belgedeki ürün maliyetiyle tutmuyor, hesaplama yöntemi belgede açıklanmamış."
+    add("Bitkisel maliyet", TG, İlçe_veya_alt_bölge=TGI, Yıl=2019, Ürün=f"Tıbbi-aromatik: {ad}", Toplam_maliyet=tm, Verim=vr, Satış_fiyatı=fy, Para_birimi="TL (maliyet TL/da, fiyat TL/kg)", Alan_birimi="da",
+        Güvenilirlik="Resmî kamu yayını (TOB SPB; birincil SGB 2020)", Not=nt, **mk("tab", "Tablo 38, s.46"))
+for ad, kod, d, kon in TABV["E11"]["satirlar"]:
+    for y_, v in d.items():
+        if v is None: continue
+        add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=int(y_), Ürün=f"Odun dışı orman ürünü (doğadan toplama): {ad} [TOB SPB Ek 11]", Üretim=v, Üretim_birimi="ton", Güvenilirlik=_GT,
+            Not=_dkt(y_) + " Orman alanlarından toplanan miktar (yetiştiricilik değil). Kaynak: OGM.", **mk("tab", "Ek Tablo 11"))
+for ad, (us, al, ur) in TABV["E12"]:
+    add("Üretim verim", TG, İlçe_veya_alt_bölge=TGI, Yıl=None, Ürün=f"Organik tıbbi-aromatik: {ad} [TOB SPB Ek 12]", Alan=al, Alan_birimi="ha", Üretim=ur, Üretim_birimi="ton", Güvenilirlik=_GT,
+        Not=f"Yıl belgede belirtilmemiş (kaynak BÜGEM 2020b). Üretici sayısı {us:g}.", **mk("tab", "Ek Tablo 12"))
+_E13 = set()
+for ad, kod, d, kon in TABV["E13"]["satirlar"]:
+    _E13.add(_tn(ad))
+    for y_, v in d.items():
+        if v is None: continue
+        bulgu("tab", "Ek Tablo 13", "Çiftçi Kayıt Sistemi (ÇKS) kaydı", "Türkiye, ÇKS'ye kayıtlı üreticiler", f"{ad}: {v:,.0f} çiftçi".replace(",", "."), "çiftçi (ÇKS kayıtlı)", yil=int(y_), ur=f"Tıbbi-aromatik: {ad}",
+              not_=_dkt(y_) + " Kaynak: TRGM 2020.")
+for ad, v in TABV["T37"]:
+    if _tn(ad) in _E13: continue
+    bulgu("tab", "Tablo 37, s.45", "Çiftçi Kayıt Sistemi (ÇKS) kaydı", "Türkiye, ÇKS'ye kayıtlı üreticiler", f"{ad}: {v:,} çiftçi".replace(",", "."), "çiftçi (ÇKS kayıtlı)", yil=2019, ur=f"Tıbbi-aromatik: {ad}",
+          not_="DİKKAT: 2019 değeri, 2026 değil. Kaynak: TRGM 2020. (Ek Tablo 13'te sütun konumu belirsiz olduğu için bu ürünün yıllık serisi alınmadı.)")
+for prog, tutar, br, uyg in (("Mazot desteği", 15, "TL/da", "ÇKS'ye kayıtlı tıbbi-aromatik üreticileri"), ("Gübre desteği", 4, "TL/da", "ÇKS'ye kayıtlı tıbbi-aromatik üreticileri"),
+        ("Organik tarım desteği (bireysel sertifika)", "10-70", "TL/da", "Bireysel ürün sertifikası"), ("Organik tarım desteği (grup sertifikası)", "5-35", "TL/da", "Grup ürün sertifikası"),
+        ("İyi tarım uygulamaları desteği (bireysel sertifika)", "30-100", "TL/da", "Bireysel sertifika (2016'da başladı)"), ("İyi tarım uygulamaları desteği (grup sertifikası)", "30-50", "TL/da", "Grup sertifikası"),
+        ("Standart fidan/fide kullanım desteği", 100, "TL (belgede birim belirtilmemiş)", "Standart fidan/fide kullanan üreticiler"), ("Sertifikalı fidan/fide kullanım desteği", 280, "TL (belgede birim belirtilmemiş)", "Sertifikalı fidan/fide kullanan üreticiler"),
+        ("Küçük aile işletmesi desteği", 100, "TL (belgede birim belirtilmemiş)", "ÇKS'ye kayıtlı, 5 da ve altı alan"),
+        ("Zirai kredi faiz indirimi (2 milyon TL'ye kadar)", 50, "% indirim", "Ziraat Bankası / TKK işletme kredisi; kekik, biberiye, adaçayı, sumak, keçiboynuzu, defne, fesleğen, likapa, ıhlamur, safran, jojoba vb."),
+        ("Zirai kredi faiz indirimi (2-3 milyon TL)", 25, "% indirim", "Aynı ürünler")):
+    destek("tab", "Tablo 41, s.60", 2019, "Tıbbi ve aromatik bitkiler", prog, tutar if isinstance(tutar, (int, float)) else None, "TL" if "TL" in br else None, br, uyg=uyg,
+           not_=("DİKKAT: 2019 değeri, 2026 değil." + ("" if isinstance(tutar, (int, float)) else f" Tutar aralık olarak verilmiş: {tutar} {br}.")), gv="Resmî kamu yayını (TOB SPB)")
+destek("tab", "Tablo 41, s.60", 2017, "Tıbbi ve aromatik bitkiler", "Hazine taşınmazlarının kiraya verilmesi", None, None, None, uyg="Hak sahipleri; aynı ilçede en fazla 1.000.000 m²",
+       mev="379 Sıra Nolu Milli Emlak Genel Tebliği (24.11.2017)", not_="Kira bedeli: ilk yıl rayiç bedelin binde biri; çok yıllık bitkiler 10 yıla, tek yıllıklar 5 yıla kadar.", gv="Resmî kamu yayını (TOB SPB)")
+KARAR["tab_e7_kapari_salep"] = KK + "Ek Tablo 7'de (ihracat, ton) kapari her yıl 0, salep 2001-2006'da 2-3,7 bin ton; Ek Tablo 9'da (ihracat, milyon $) ise kapari 2001-2006'da 3,3-8,5 milyon $, salep 0. Satırlar büyük olasılıkla yer değiştirmiş; birincil TÜİK verisiyle doğrulanamadı. Değerler belgedeki gibi girildi; kapari/salep ton satırlarını analizde kullanmayın."
+celiski("tab", "Ek Tablo 7 ve Ek Tablo 9", "2001-2006", "tab_e7_kapari_salep", "Kapari ve salep ihracatı", "Ek Tablo 7 (ton)", "kapari 0; salep 3.038 (2001)", "Ek Tablo 9 (milyon $)", "kapari 8,5; salep 0,0 (2001)", "ton / milyon $", "Belge içi satır kayması şüphesi")
+KARAR["tab_e7_toplam_2001"] = KK + "Ek Tablo 7'de 2001 toplamı 32.182 ton; alt grupların (07: 3.258, 12: 29.563) toplamı 32.821 ton. Diğer yıllarda toplam tutuyor. Alt grup değerlerini kullanın."
+celiski("tab", "Ek Tablo 7", 2001, "tab_e7_toplam_2001", "Tıbbi-aromatik ihracat toplamı", "Ek Tablo 7 toplam satırı", 32182, "Alt grupların toplamı", 32821, "ton", "Belge içi toplam hatası")
+

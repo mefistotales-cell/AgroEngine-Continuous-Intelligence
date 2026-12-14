@@ -1,0 +1,616 @@
+{
+ "not": "İlgili yayınların en sık geçtiği dergi ve arşivler (≥2 yayın). Güvenilirlik denetlenmedi.",
+ "adaylar": [
+  {
+   "dergi_ya_da_arsiv": "Frontiers in plant science",
+   "ilgili_yayin": 32,
+   "acik_erisimli": 32,
+   "cc_lisansli": 32,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    12,
+    13,
+    15,
+    17,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Plants (Basel, Switzerland)",
+   "ilgili_yayin": 24,
+   "acik_erisimli": 24,
+   "cc_lisansli": 24,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12,
+    13,
+    15,
+    17,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Agronomy",
+   "ilgili_yayin": 24,
+   "acik_erisimli": 19,
+   "cc_lisansli": 14,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    11,
+    13,
+    15,
+    17
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Frontiers in Plant Science",
+   "ilgili_yayin": 19,
+   "acik_erisimli": 19,
+   "cc_lisansli": 11,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    15,
+    17,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Journal of Dairy Science",
+   "ilgili_yayin": 19,
+   "acik_erisimli": 19,
+   "cc_lisansli": 6,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Agriculture",
+   "ilgili_yayin": 17,
+   "acik_erisimli": 13,
+   "cc_lisansli": 13,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    1,
+    4,
+    5,
+    6,
+    9,
+    11,
+    13,
+    15,
+    17,
+    20
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Animals : an open access journal from MDPI",
+   "ilgili_yayin": 17,
+   "acik_erisimli": 17,
+   "cc_lisansli": 17,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Field Crops Research",
+   "ilgili_yayin": 16,
+   "acik_erisimli": 8,
+   "cc_lisansli": 2,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    1,
+    3,
+    4,
+    10,
+    13
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Scientific reports",
+   "ilgili_yayin": 14,
+   "acik_erisimli": 14,
+   "cc_lisansli": 14,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    1,
+    2,
+    11,
+    12,
+    13,
+    14,
+    15,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "PloS one",
+   "ilgili_yayin": 11,
+   "acik_erisimli": 11,
+   "cc_lisansli": 10,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    2,
+    3,
+    7,
+    11,
+    13,
+    15,
+    16,
+    20
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Remote Sensing",
+   "ilgili_yayin": 10,
+   "acik_erisimli": 6,
+   "cc_lisansli": 7,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    2,
+    6,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Computers and Electronics in Agriculture",
+   "ilgili_yayin": 9,
+   "acik_erisimli": 7,
+   "cc_lisansli": 3,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    2,
+    5,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Sensors (Basel, Switzerland)",
+   "ilgili_yayin": 9,
+   "acik_erisimli": 9,
+   "cc_lisansli": 9,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    2,
+    3,
+    5,
+    9,
+    15,
+    19,
+    20
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Scientific Reports",
+   "ilgili_yayin": 9,
+   "acik_erisimli": 8,
+   "cc_lisansli": 5,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    3,
+    6,
+    11,
+    13,
+    15,
+    16,
+    17,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Asian citrus psyllid: biology, ecology and management of the Huanglongbing vector",
+   "ilgili_yayin": 8,
+   "acik_erisimli": 0,
+   "cc_lisansli": 0,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    2
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Plants",
+   "ilgili_yayin": 8,
+   "acik_erisimli": 8,
+   "cc_lisansli": 5,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    3,
+    4,
+    15,
+    16,
+    17
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Acta Horticulturae",
+   "ilgili_yayin": 8,
+   "acik_erisimli": 0,
+   "cc_lisansli": 0,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    15
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Journal of Hazardous Materials",
+   "ilgili_yayin": 8,
+   "acik_erisimli": 2,
+   "cc_lisansli": 1,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    17
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "BMC plant biology",
+   "ilgili_yayin": 7,
+   "acik_erisimli": 7,
+   "cc_lisansli": 7,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    1,
+    2,
+    4,
+    15
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Ecotoxicology and Environmental Safety",
+   "ilgili_yayin": 7,
+   "acik_erisimli": 7,
+   "cc_lisansli": 1,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    2,
+    17
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Zenodo (CERN European Organization for Nuclear Research)",
+   "ilgili_yayin": 7,
+   "acik_erisimli": 7,
+   "cc_lisansli": 7,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    2,
+    4,
+    6,
+    15,
+    17,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Horticulturae",
+   "ilgili_yayin": 7,
+   "acik_erisimli": 6,
+   "cc_lisansli": 3,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    13,
+    15,
+    16
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Foods (Basel, Switzerland)",
+   "ilgili_yayin": 7,
+   "acik_erisimli": 7,
+   "cc_lisansli": 7,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    16
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Environmental Pollution",
+   "ilgili_yayin": 7,
+   "acik_erisimli": 4,
+   "cc_lisansli": 3,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    17
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Insects",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 6,
+   "cc_lisansli": 3,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    2,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "PLoS ONE",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 6,
+   "cc_lisansli": 4,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    2,
+    6,
+    11
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Management of citrus greening for the rehabilitation of the citrus industry in Asia",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 0,
+   "cc_lisansli": 0,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    2
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Revista Mexicana de Ciencias Agrícolas",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 3,
+   "cc_lisansli": 6,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    2,
+    10,
+    12,
+    15
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Sustainability",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 4,
+   "cc_lisansli": 5,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    4,
+    5,
+    7,
+    10,
+    12,
+    18
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Brazilian Journal of Animal and Environmental Research",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 6,
+   "cc_lisansli": 6,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    4,
+    9,
+    11,
+    20
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Animals",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 4,
+   "cc_lisansli": 6,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    7,
+    8,
+    9
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Heliyon",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 6,
+   "cc_lisansli": 6,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    14,
+    15
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Polymers",
+   "ilgili_yayin": 6,
+   "acik_erisimli": 6,
+   "cc_lisansli": 6,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    16,
+    17
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Irriga",
+   "ilgili_yayin": 5,
+   "acik_erisimli": 5,
+   "cc_lisansli": 5,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    1,
+    4,
+    12
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Phytopathology",
+   "ilgili_yayin": 5,
+   "acik_erisimli": 4,
+   "cc_lisansli": 0,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    2,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Journal of Agriculture and Food Research",
+   "ilgili_yayin": 5,
+   "acik_erisimli": 5,
+   "cc_lisansli": 1,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    2,
+    5,
+    13,
+    16
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Smart Agricultural Technology",
+   "ilgili_yayin": 5,
+   "acik_erisimli": 5,
+   "cc_lisansli": 1,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    2,
+    5,
+    15,
+    20
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Agricultural Water Management",
+   "ilgili_yayin": 5,
+   "acik_erisimli": 4,
+   "cc_lisansli": 1,
+   "doaj_ile_bulundu": true,
+   "gorevler": [
+    3,
+    4,
+    14,
+    15,
+    19
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Crop Science",
+   "ilgili_yayin": 5,
+   "acik_erisimli": 5,
+   "cc_lisansli": 4,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    3,
+    4,
+    10
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  },
+  {
+   "dergi_ya_da_arsiv": "Agronomy Journal",
+   "ilgili_yayin": 5,
+   "acik_erisimli": 5,
+   "cc_lisansli": 5,
+   "doaj_ile_bulundu": false,
+   "gorevler": [
+    3,
+    10,
+    17
+   ],
+   "guvenilirlik": "denetlenmedi — editör hakemlik, yayıncı ve dizin durumunu doğrulamalı"
+  }
+ ],
+ "kurum_kaynaklari": [
+  {
+   "ad": "Europe PMC (tam metin XML)",
+   "durum": "bu çalışmada kullanıldı, Accept düzeltmesiyle çalıştı"
+  },
+  {
+   "ad": "OpenAlex group_by (kurum/ülke)",
+   "durum": "kullanıldı"
+  },
+  {
+   "ad": "CGIAR açık arşivi (CGSpace)",
+   "durum": "sorgulanmadı; aday"
+  },
+  {
+   "ad": "CORDIS (AB projeleri)",
+   "durum": "sorgulanmadı; aday"
+  },
+  {
+   "ad": "FAO AGRIS",
+   "durum": "bot erişimi engelli; zorlanmadı"
+  },
+  {
+   "ad": "DergiPark",
+   "durum": "robots kısıtı; zorlanmadı"
+  },
+  {
+   "ad": "EPO OPS / Lens (patent)",
+   "durum": "anahtar gerekir; sorgulanmadı"
+  },
+  {
+   "ad": "USDA NAL / AgEcon",
+   "durum": "sorgulanmadı; aday"
+  }
+ ]
+}

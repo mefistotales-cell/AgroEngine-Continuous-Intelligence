@@ -38,6 +38,30 @@ def yer(m):
     return " ".join(x for x, ok in (("sunucu", m["runs_on_server"]), ("GitHub", m["runs_on_github"]), ("betik", m["runs_via_script"])) if ok) or "otomatik çalıştırıcı yok"
 
 
+def modules_md(mods, root=ROOT):
+    """MODULES.md ile kod: hiç anılmayan app modülleri ve tablo satırı adı kodda (app, scripts, config) bulunmayanlar.
+
+    Yalnız metin eşleşmesidir: bir modülün adının geçmesi, açıklamasının doğru olduğu anlamına gelmez.
+    """
+    import re
+    text = (root / "MODULES.md").read_text(encoding="utf-8")
+    anilmayan = sorted(m for m in mods if not any(re.search(r"(?<![\w])" + re.escape(x) + r"(?![\w])", text)
+                                                   for x in {m, m.split(".")[-1]}))
+    adlar = set()
+    for satir in text.splitlines():
+        if satir.startswith("| ") and not satir.startswith(("| Modül", "|---")):
+            for t in re.split(r"/|,|\+| ve ", satir.split("|")[1]):
+                t = re.sub(r"\(.*?\)", "", t).strip().strip("`")
+                if t:
+                    adlar.add(t)
+    kisa = {m.split(".")[-1] for m in mods}
+    # app modülü değilse belge, betik, test, yapılandırma ya da veri dosyası adında geçiyor mu (büyük/küçük harf duyarsız)
+    dosyalar = [p.relative_to(root).as_posix().lower() for d in ("scripts", "config", "docs", "tests", "datasets")
+                if (root / d).is_dir() for p in (root / d).rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+    var = lambda t: t in mods or t in kisa or any(t.lower() in f for f in dosyalar)  # noqa: E731
+    return anilmayan, sorted(t for t in adlar if not var(t))
+
+
 def render(audit, reg):
     mods = audit["modules"]
     eng = {e["name"]: e for e in reg["engines"]}
@@ -100,6 +124,12 @@ def render(audit, reg):
         m = mods[n]
         e = eng.get(n.split(".")[-1])
         out.append(f"| `{n}` | {e['status'] if e else 'yok'} | {'var' if m['cli'] else 'yok'} | {m['purpose'].replace('|', '/')[:110] or '—'} |")
+    anilmayan, kodsuz = modules_md(mods)
+    out += ["", "## MODULES.md ile kod", "",
+            "Metin eşleşmesi (ad geçiyor mu); açıklamanın doğruluğunu denetlemez.", "",
+            f"MODULES.md'de adı hiç geçmeyen {len(anilmayan)} app modülü: " + (", ".join(f"`{x}`" for x in anilmayan) or "yok") + ".", "",
+            f"Tablo satır adı app modülü olmayan ve scripts, config, docs, tests, datasets altında hiçbir dosya adında geçmeyen {len(kodsuz)} kayıt (belge başlığı, "
+            "eski ad ya da başka yerdeki dosya olabilir; silinmedi): " + (", ".join(f"`{x}`" for x in kodsuz) or "yok") + "."]
     out += ["", "## Ölçülmüş kaynak tüketimi", "", "| Bileşen | Ölçüm |", "|---|---|"]
     out += [f"| `{k}` | {v} |" for k, v in OLCUMLER.items()] + [f"| {k} | {v} |" for k, v in OLCUM_DISI]
     out += ["", "En yüksek ölçülen bellek 1.364 MB (`consistency`); 4 GB sunucu sınırının altında. Ölçülmeyen motorlar için değer yazılmadı.", ""]

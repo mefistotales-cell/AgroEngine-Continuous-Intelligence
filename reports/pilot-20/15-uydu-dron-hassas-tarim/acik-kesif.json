@@ -1,0 +1,152 @@
+{
+ "gorev": {
+  "gorev_id": "arg-d0de24cac11e8706",
+  "konu": "teknoloji yatırımı için Türkiye teklif fiyatları",
+  "urun": null,
+  "kapsam": "Türkiye",
+  "eksik": "bu konu için uzman motor ya da veri yok",
+  "oncelik": "P2",
+  "puan": 40
+ },
+ "sure_sn": 38.5,
+ "ozet": {
+  "deneme": 4,
+  "erisilemedi": 1,
+  "ham_sonuc": 10,
+  "ilgili_yayin": 10,
+  "cozum_cumlesi_olan": 5,
+  "olculmus_etki_olan": 0,
+  "acik_erisim": 5,
+  "turkiye_adresli": 2,
+  "dil_basina": {
+   "tr": 6,
+   "bilinmiyor": 4
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "tr": "https://search.scielo.org/?q=teknoloji%20yat%C4%B1r%C4%B1m%C4%B1%20i%C3%A7in%20T%C3%BCrkiye%20teklif%20fiyatlar%C4%B1"
+  },
+  "DergiPark": {
+   "tr": "https://dergipark.org.tr/tr/search?q=teknoloji%20yat%C4%B1r%C4%B1m%C4%B1%20i%C3%A7in%20T%C3%BCrkiye%20teklif%20fiyatlar%C4%B1"
+  },
+  "HAL": {
+   "tr": "https://hal.science/search/index/?q=teknoloji%20yat%C4%B1r%C4%B1m%C4%B1%20i%C3%A7in%20T%C3%BCrkiye%20teklif%20fiyatlar%C4%B1"
+  },
+  "AGRIS": {
+   "tr": "https://agris.fao.org/search/en?query=teknoloji%20yat%C4%B1r%C4%B1m%C4%B1%20i%C3%A7in%20T%C3%BCrkiye%20teklif%20fiyatlar%C4%B1"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "Türkiye nin İhracata Dayalı Büyümesinin Ekonometrik Analizi",
+   "yil": 2016,
+   "doi": "10.21121/eab.2017124251",
+   "url": "https://doi.org/10.21121/eab.2017124251",
+   "dergi": "Ege Akademik Bakis (Ege Academic Review)",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Export led Hypothesis (ELH) which indicates that export positively affects economic growth is usually tested by linear causality tests.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Evidence of nonlinear causality is found from export to economic growth when Diks and Panchenko’s (2006) model is applied.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Varlık Fiyatları Enflasyonu: Türkiye Örneği",
+   "yil": 2026,
+   "doi": "10.59617/efepub2026504",
+   "url": "https://doi.org/10.59617/efepub2026504",
+   "dergi": null,
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Sonuç kısmında ise elde edilen bulgular, test edilen hipoçalışmaler ışığında yorumlanmakta ve politika yapıcılar için çeşitli öneriler geliştirilmektedir.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Yakın Yüzey Bertaraf Tesislerinin Maliyetlendirilmesi, Türkiye için Senaryo   Analizi",
+   "yil": 2023,
+   "doi": "10.29109/gujsc.1395633",
+   "url": "https://doi.org/10.29109/gujsc.1395633",
+   "dergi": "Gazi Üniversitesi Fen Bilimleri Dergisi Part C: Tasarım ve Teknoloji",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Ülkemiz içinde 8 veya 12 büyük ölçekli nükleer reaktörün kurulması yani yaklaşık kurulu gücün 10 GWe ve 15 GWe olması durumları için senaryo analizleri yapılarak önerilerde bulunulmuş ve genel değerlendirme yapılmıştır.",
+     "tur": "oneri"
+    }
+   ]
+  },
+  {
+   "baslik": "Yabancı Yaptırımlar Yoluyla Teknoloji Transferi: İrlanda Örneğinden Türkiye için Dersler",
+   "yil": 2006,
+   "doi": "10.1501/sbfder_0000001348",
+   "url": "https://doi.org/10.1501/sbfder_0000001348",
+   "dergi": "Ankara Üniversitesi SBF Dergisi",
+   "dil": "tr",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Yaklaşık yarım asır önce yabancı sermayeyi ülkeye çekme karan veren Türkiye, aynı kararlılığı uygulamada gösterememiş ve böylece teknoloji düzeyini yükseltme fırsatlarından birini değerlendirememiştir.",
+     "tur": "nitel_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "GİRİŞİMCİLİĞİN FİNANSMANINDA MELEK SERMAYE VE TÜRKİYE UYGULAMASI",
+   "yil": 2016,
+   "doi": "10.14783/od.v12i45.1000020017",
+   "url": "https://doi.org/10.14783/od.v12i45.1000020017",
+   "dergi": "Öneri Dergisi",
+   "dil": "tr",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "İhtiyaç duyulduğunda tavsiye ve geri bildirimlerle girişimcilik faaliyetlerine önemli ölçüde katkı sağlayan bu başarılı kişiler melekler şeklinde de adlandırılmaktadır.",
+     "tur": "oneri"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

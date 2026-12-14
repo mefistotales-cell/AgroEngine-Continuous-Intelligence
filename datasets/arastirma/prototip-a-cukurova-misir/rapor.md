@@ -1,16 +1,16 @@
 # Adana ve Mersin koşullarında mısır üretim maliyeti, verim korunarak bilimsel yöntemler ve yeni teknolojilerle nasıl azaltılabilir?
 
-Görev: `prototip-a-cukurova-misir-20261211T083804Z-b9b53044` · iç analiz, yayın yok · 2026-12-11T08:38:04Z
+Görev: `prototip-a-cukurova-misir-20261211T192349Z-b9b53044` · iç analiz, yayın yok · 2026-12-11T19:23:49Z
 
 ## Adımlar
 
 | # | Adım | Durum | Süre | Not |
 |---|---|---|---|---|
-| 1 | Sorunun çerçevesi | tamam | 2 ms |  |
-| 2 | Ürün ve coğrafya eşleştirme | tamam | 4 ms |  |
-| 3 | Ortak hazine taraması | tamam | 1775 ms |  |
+| 1 | Sorunun çerçevesi | tamam | 1 ms |  |
+| 2 | Ürün ve coğrafya eşleştirme | tamam | 3 ms |  |
+| 3 | Ortak hazine taraması | tamam | 1584 ms |  |
 | 4 | Eksik bilgiler | tamam | 0 ms |  |
-| 5 | Uzman motorlar | tamam | 2131 ms |  |
+| 5 | Uzman motorlar | tamam | 1630 ms |  |
 | 6 | Kaynak doğrulama | tamam | 0 ms |  |
 | 7 | Bilimsel kanıt | tamam | 0 ms |  |
 | 8 | Türkiye uyarlaması | tamam | 1 ms |  |
@@ -24,15 +24,15 @@ Görev: `prototip-a-cukurova-misir-20261211T083804Z-b9b53044` · iç analiz, yay
 
 | Motor | Durum | Süre | Eksik | Uyarı |
 |---|---|---|---|---|
-| iklim | tamam | 421 ms | 2 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru). |
+| iklim | tamam | 385 ms | 0 | İklim değerleri model/yeniden analiz türevidir, istasyon ölçümü değildir.; AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).; ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil). |
 | don | tamam | 1 ms | 0 |  |
-| toprak | tamam | 10 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
-| su | tamam | 76 ms | 2 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir. |
-| uretim | tamam | 1542 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
-| ekonomi | tamam | 61 ms | 14 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir. |
-| pazar | tamam | 11 ms | 1 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
-| bilim | tamam | 8 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
-| teknoloji | tamam | 1 ms | 1 | Pilot tasarımları gerçekleşmiş saha denemesi değildir. |
+| toprak | tamam | 13 ms | 0 | SoilGrids model tahminidir; tarla analizinin yerini tutmaz. |
+| su | tamam | 62 ms | 4 | Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.; DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı. |
+| uretim | tamam | 1090 ms | 0 | MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir. |
+| ekonomi | tamam | 60 ms | 14 | AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.; Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz. |
+| pazar | tamam | 7 ms | 1 | İşlem olmayan günler sıfır fiyat sayılmaz; birim 'kanit_gerekli' olan fiyat kg fiyatı varsayılmaz.; TÜİK fiyatı Türkiye geneli aylık ortalama üretici fiyatıdır; il ya da borsa işlem fiyatı değildir. |
+| bilim | tamam | 4 ms | 0 | DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez. |
+| teknoloji | tamam | 8 ms | 1 | Pilot tasarımları gerçekleşmiş saha denemesi değildir.; CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir. |
 
 ## İklim
 
@@ -43,6 +43,13 @@ AgERA5 sütunları il ağırlık merkezindeki tek hücredir (model türevi). Tar
 | Adana | 37.4, 35.6 | 2015-2025 | 19.2 | 1119.9 | 751.2 | 67.6 | 5.0 | 5/2016-2025 |
 | Mersin | 36.7, 33.8 | 2015-2025 | 10.4 | 520.3 | 731.1 | 0.0 | 113.5 | 3/2016-2025 |
 - **Adana**: tek hücre yağışı 1119.9 mm, tarım alanı normali 751.2 mm (%+49); tek hücre değerleri bu il için tarımı temsil etmiyor.
+
+ERA5-Land, tarım alanı ağırlıklı (0,1°, yeniden analiz; gün UTC). Tek hücreden farkı temsil farkıdır.
+
+| İl | Dönem | Sıcaklık °C | Yağış mm | Tmax≥35 gün | Don günü | Tarım kapsaması |
+|---|---|---|---|---|---|---|
+| Adana | 2015-2025 | 18.2 | 885.8 | 19.7 | 8.5 | 0.9525 |
+| Mersin | 2015-2025 | 16.2 | 621.3 | 1.6 | 15.7 | 0.9699 |
 
 ## Üretim (TÜİK MEDAS)
 
@@ -63,6 +70,13 @@ AgERA5 sütunları il ağırlık merkezindeki tek hücredir (model türevi). Tar
 | Adana | 1350.0 | 2015-2025 | — | 0.98 (2024) |
 | Mersin | 1316.0 | 2015-2025 | — | 0.76 (2024) |
 
+DSİ sulama ücreti 2026 (Türkiye geneli, ürün ayrımı yok, ikincil derleme): alan 149–3428 TL/da, hacim 200–1104 TL/1000 m³. Maliyete konmadı.
+
+## Toprak (ISRIC SoilGrids 2.0, model tahmini; tarla analizi değil)
+
+- Adana: clay_0-5cm_mean 31.0687 %; phh2o_0-5cm_mean 6.8930 pH; sand_0-5cm_mean 31.2191 %; soc_0-5cm_mean 45.1802 g/kg; ocd_0-5cm_250m 39.6479 kg/m3; ocs_0-30cm_250m 47.6709 t/ha; cfvo_0-5cm_250m 16.6275 vol%; wv0033_0-5cm_250m 30.7326 vol%; wv1500_0-5cm_250m 20.547 vol%
+- Mersin: clay_0-5cm_mean 25.9723 %; phh2o_0-5cm_mean 7.0898 pH; sand_0-5cm_mean 36.2646 %; soc_0-5cm_mean 44.9070 g/kg; ocd_0-5cm_250m 38.9118 kg/m3; ocs_0-30cm_250m 45.9255 t/ha; cfvo_0-5cm_250m 20.0835 vol%; wv0033_0-5cm_250m 29.7991 vol%; wv1500_0-5cm_250m 19.4424 vol%
+
 ## Ulusal üretici fiyatı (TÜİK, Türkiye geneli aylık; il ya da borsa fiyatı değil)
 
 | Ürün | Madde | Son dönem | Son değer | Son 12 kayıt aralığı | Bir yıl önce aynı ay | Birim |
@@ -78,9 +92,9 @@ Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 t
 
 ## Eksik bilgiler (20)
 
-- iklim / Adana: tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)
-- iklim / Mersin: tarım alanı ağırlıklı sıcaklık, don günü ve sıcak gün serisi yok (yalnız il ağırlık merkezindeki tek hücre var)
+- su / Adana: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
 - su / maize / Adana: TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok
+- su / Mersin: ürün ve sulama birliği bazında DSİ sulama ücreti yok (yalnız Türkiye geneli en düşük–en yüksek aralığı); sulama maliyeti hesaplanmadı
 - su / maize / Mersin: TAGEM-DSİ 2017 rehberinde bu ürün için il ETc yok
 - ekonomi / maize / Adana: Gübre: kullanım miktarı kaynağı bulunamadı
 - ekonomi / maize / Adana: Mazot: kullanım miktarı kaynağı bulunamadı
@@ -88,14 +102,14 @@ Sezonluk üründe kayıt olmayan ay boştur (sıfır değil); son 12 kayıt 12 t
 - ekonomi / maize / Adana: Tohum: kullanım miktarı kaynağı bulunamadı
 - ekonomi / maize / Adana: İşçilik: kullanım miktarı kaynağı bulunamadı
 - ekonomi / maize / Adana: Sulama: kullanım miktarı kaynağı bulunamadı
-- ekonomi / maize / Adana: Kira: fiyat başka bir ile ait
+- ekonomi / maize / Adana: Kira: kaynaklı fiyat bulunamadı
 - ekonomi / maize / Mersin: Gübre: kullanım miktarı kaynağı bulunamadı
 - ekonomi / maize / Mersin: Mazot: kullanım miktarı kaynağı bulunamadı
 - ekonomi / maize / Mersin: İlaç: kullanım miktarı kaynağı bulunamadı
 - ekonomi / maize / Mersin: Tohum: kullanım miktarı kaynağı bulunamadı
 - ekonomi / maize / Mersin: İşçilik: kullanım miktarı kaynağı bulunamadı
 - ekonomi / maize / Mersin: Sulama: kullanım miktarı kaynağı bulunamadı
-- ekonomi / maize / Mersin: Kira: fiyat başka bir ile ait
+- ekonomi / maize / Mersin: Kira: kaynaklı fiyat bulunamadı
 - pazar / maize / Mersin: işlem görmüş borsa fiyatı yok
 - teknoloji / Türkiye: eşleşen pilot/proje tasarımı yok
 
@@ -107,6 +121,19 @@ Tam maliyet, kg/da verim ve TL/kg işlem fiyatının üçü de yoksa brüt marj,
   - Brüt gelir (maliyet düşülmemiş, marj değil): 12774.3–16689.75 TL/da; fiyat Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt); Türkiye geneli aylık üretici fiyatı (il fiyatı değil).
 - **Mersin/maize**: marj hesaplanmadı — Maliyet hesaplanamadı: 7 kalemden 7'si eksik; TL/kg birimi doğrulanmış işlem fiyatı yok
   - Brüt gelir (maliyet düşülmemiş, marj değil): 13614.86–17787.95 TL/da; fiyat Maize 11.06–14.45 TL/kg (2025-11–2026-10, son 12 kayıt); Türkiye geneli aylık üretici fiyatı (il fiyatı değil).
+
+## Destek (ayrı gelir kalemi; maliyetten düşülmez)
+
+Temel destek koşulsuzdur; koşullu destekler (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) kesin gelir sayılmaz ve toplanmaz.
+
+| İl | Ürün | Yıl | Temel TL/da | Koşullu TL/da |
+|---|---|---|---|---|
+| Adana | maize (Mısır (dane)) | 2025 | 244.0 | planli_uretim: 244, yerli_sertifikali_tohum: 146.4 |
+| Adana | maize (Mısır (dane)) | 2026 | 477.1 | planli_uretim: 477.1, yerli_sertifikali_tohum: 220.2 |
+| Adana | maize (Mısır (dane)) | 2027 | 574.6 | planli_uretim: 574.6, yerli_sertifikali_tohum: 442 |
+| Mersin | maize (Mısır (dane)) | 2025 | 244.0 | planli_uretim: 244, yerli_sertifikali_tohum: 146.4 |
+| Mersin | maize (Mısır (dane)) | 2026 | 477.1 | planli_uretim: 477.1, yerli_sertifikali_tohum: 220.2 |
+| Mersin | maize (Mısır (dane)) | 2027 | 574.6 | planli_uretim: 574.6, yerli_sertifikali_tohum: 442 |
 
 ## Bilimsel kanıt
 
@@ -120,7 +147,11 @@ Eksik etkenler: farm_scale, infrastructure, regulation, animal_welfare_or_crop_h
 
 - AgERA5 il değerleri il ağırlık merkezindeki tek hücredir; tarım alanını temsil etmeyebilir. Tarım ağırlıklı değerler: CHIRPS yağış normali, AgERA5 ET₀ (su motoru).
 - AgroEngine maliyeti türetilmiş iç analizdir; resmî maliyet değildir.
+- CORDIS eşleşmesi yalnız proje başlığındaki ürün adıdır; proje sonucu ya da kanıt değildir, ilgisiz başlıklar (ör. arkeoloji) eşleşebilir.
 - DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez.
+- DSİ sulama ücreti yalnız Türkiye geneli aralıktır (ürün ve birlik ayrımı yok, ikincil kaynak); maliyete konmadı.
+- Destek ayrı gelir kalemidir, maliyetten düşülmez; yalnız temel destek koşulsuz sayılır, diğerleri koşulludur (planlı üretim, sertifikalı tohum, yeraltı suyu kısıtı) ve kesin gelir sayılmaz.
+- ERA5-Land tarım ağırlıklı değerler de yeniden analizdir (0,1°); AgERA5 tek hücre değeriyle farkı temsil farkıdır, ölçüm hatası sayılmaz. Gün UTC'dir (TSİ değil).
 - MEDAS son yıl geçici olabilir (TÜİK dipnotu); il toplamları Türkiye toplamına eşit olmayabilir.
 - Pilot tasarımları gerçekleşmiş saha denemesi değildir.
 - Rehber ETc 2017 istasyon hesabıdır; tarla sulama ihtiyacı yöntem ve toprağa göre değişir.
@@ -141,20 +172,24 @@ Eksik etkenler: farm_scale, infrastructure, regulation, animal_welfare_or_crop_h
 ## Kaynaklar
 
 - Copernicus AgERA5 il yıllık özeti (tek hücre) (model_yeniden_analiz_turevi, 2015-2025) — https://doi.org/10.24381/cds.6c68c9bb · sha256 5fdab0397584 · izlenebilir
+- Copernicus ERA5-Land il yıllık özeti (tarım alanı ağırlıklı) (model_yeniden_analiz_turevi, 2015-2025) — https://doi.org/10.24381/cds.e2161bac · sha256 c878c60d49e3 · izlenebilir
 - CHIRPS il yağış normali 1991-2020 (tarım alanı ağırlıklı) (uydu_istasyon_birlesik, 1991-2020) — datasets/iklim/chirps_il_normal_1991_2020.csv.gz · sha256 e58f18bc054c · izlenebilir
 - SPI/SPEI il aylık (CHIRPS + AgERA5 ET₀, il alanı ortalaması) (model_yeniden_analiz_turevi) — datasets/iklim/kuraklik_spi_spei_il_aylik.csv.gz · sha256 36d2f57e1180 · izlenebilir
 - Karaoğlu 2014 don takvimi × TAGEM-DSİ 2017 ekim rehberi (yayin_tablosu, 1978-2012) — datasets/iklim/don_rehber_ekim_karsilastirma.csv · sha256 8a0646f9ab9d · izlenebilir
 - ISRIC SoilGrids 2.0 il ortalaması (model_tahmini) — datasets/su_toprak/soilgrids_il.csv.gz · sha256 cce16bc49353 · izlenebilir
+- ISRIC SoilGrids 2.0, 250 m il özeti (Google Earth Engine, ek dosya) (model_tahmini) — datasets/su_toprak/ek/soilgrids_gee_250m_il_ozet.csv.gz · sha256 bbb427090f5d · izlenebilir
 - AgERA5 FAO-56 ET₀ (tarım ağırlıklı) (model_yeniden_analiz_turevi) — datasets/iklim/agera5_et0_il_yillik.csv.gz · sha256 3a7c2e7cbf81 · izlenebilir
 - TAGEM-DSİ 2017 bitki su tüketimi rehberi × MEDAS (resmi_yayin, 2017) — datasets/ekim/il_urun_rehber_medas.csv · sha256 c0b86de2716e · izlenebilir
 - DSİ 2024 istatistikleri, sulama oranı (resmi_istatistik) — datasets/su_toprak/dsi_su_kaynaklari_2024.csv.gz · sha256 8d6bfe09d74b · izlenebilir
+- DSİ sulama ücret tarifeleri 2017–2026 (ikincil derleme) (ikincil_derleme, 2026) — config/tepge_raporlari.json · sha256 73ffd8292177 · izlenebilir
 - TÜİK MEDAS bitkisel üretim il tablosu (resmi_istatistik) — https://biruni.tuik.gov.tr/medas/ · sha256 1c027e7d81aa · izlenebilir
-- AgroEngine girdi fiyatları (kaynakli_fiyat) — config/agroengine_girdi_fiyatlari.json · sha256 81eed1ba2cfa · izlenebilir
+- AgroEngine girdi fiyatları (kaynakli_fiyat) — config/agroengine_girdi_fiyatlari.json · sha256 71232246d3fd · izlenebilir
 - İl × ürün pazar matrisi (turetilmis_kapsam) — datasets/pazar/il_urun_pazar_matrisi.csv · sha256 356b01b237ee · izlenebilir
 - Adana Ticaret Borsası (borsa_bulteni, 2026-12-09) — https://adanatb.org.tr/wp-content/uploads/2026/12/09122026.pdf · sha256 d820a61c4bb8 · izlenebilir
 - TÜİK aylık üretici fiyatları (Tarım-ÜFE madde fiyatı, SDMX DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2) (resmi_istatistik, 2024-01–2026-10) — https://nsiws.tuik.gov.tr/rest/data/TR,DF_TARIM_URUNLERI_UFE_MADDE_FIYAT_V2,1.0/all?startPeriod=2019 · sha256 9a06048d5795 · izlenebilir
 - Eksik araştırma kayıtları (#289, Europe PMC künye) (bilimsel_kunye) — datasets/bilim/eksik_arastirma.json · sha256 cee25862ec31 · izlenebilir
 - AgTech pilot tasarımları (tasarim_gerceklesmemis) — datasets/agtech/projects.json · sha256 ecdc440cec0c · izlenebilir
+- CORDIS H2020 ve Horizon Europe tarım projeleri (editörün ara dosyasından) (proje_kaydi, 2014-2027) — https://cordis.europa.eu/ · sha256 b8ead6d65cd0 · izlenebilir
 
 ![Yıllık yağış normali](yagis.svg)
 

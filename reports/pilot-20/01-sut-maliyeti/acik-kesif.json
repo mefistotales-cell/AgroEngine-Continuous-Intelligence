@@ -1,0 +1,275 @@
+{
+ "gorev": {
+  "gorev_id": "arg-0eb2013b6b8c5c56",
+  "konu": "ekonomi",
+  "urun": "dairy",
+  "kapsam": "Adana",
+  "eksik": "Sulama: kullanım miktarı kaynağı bulunamadı",
+  "oncelik": "P0",
+  "puan": 75
+ },
+ "sure_sn": 79.9,
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 75,
+  "ilgili_yayin": 27,
+  "cozum_cumlesi_olan": 20,
+  "olculmus_etki_olan": 15,
+  "acik_erisim": 22,
+  "turkiye_adresli": 1,
+  "dil_basina": {
+   "en": 12,
+   "pt": 5,
+   "es": 3,
+   "bilinmiyor": 3,
+   "fr": 2,
+   "tr": 1,
+   "de": 1
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=dairy%20cows%20reducing%20production%20cost",
+   "tr": "https://search.scielo.org/?q=s%C3%BCt%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://search.scielo.org/?q=vacas%20lecheras%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://search.scielo.org/?q=vacas%20leiteiras%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://search.scielo.org/?q=vaches%20laiti%C3%A8res%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://search.scielo.org/?q=Milchk%C3%BChe%20Senkung%20Produktionskosten"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=dairy%20cows%20reducing%20production%20cost",
+   "tr": "https://dergipark.org.tr/tr/search?q=s%C3%BCt%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://dergipark.org.tr/tr/search?q=vacas%20lecheras%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=vacas%20leiteiras%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://dergipark.org.tr/tr/search?q=vaches%20laiti%C3%A8res%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://dergipark.org.tr/tr/search?q=Milchk%C3%BChe%20Senkung%20Produktionskosten"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=dairy%20cows%20reducing%20production%20cost",
+   "tr": "https://hal.science/search/index/?q=s%C3%BCt%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://hal.science/search/index/?q=vacas%20lecheras%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=vacas%20leiteiras%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://hal.science/search/index/?q=vaches%20laiti%C3%A8res%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://hal.science/search/index/?q=Milchk%C3%BChe%20Senkung%20Produktionskosten"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=dairy%20cows%20reducing%20production%20cost",
+   "tr": "https://agris.fao.org/search/en?query=s%C3%BCt%20s%C4%B1%C4%9F%C4%B1r%C4%B1%20%C3%BCretim%20maliyeti%20azaltma",
+   "es": "https://agris.fao.org/search/en?query=vacas%20lecheras%20reducci%C3%B3n%20costos%20de%20producci%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=vacas%20leiteiras%20redu%C3%A7%C3%A3o%20custo%20de%20produ%C3%A7%C3%A3o",
+   "fr": "https://agris.fao.org/search/en?query=vaches%20laiti%C3%A8res%20r%C3%A9duction%20co%C3%BBt%20de%20production",
+   "de": "https://agris.fao.org/search/en?query=Milchk%C3%BChe%20Senkung%20Produktionskosten"
+  }
+ },
+ "adaylar": [
+  {
+   "baslik": "FOTOVOLTAİK VE BİYOGAZ ENERJİ SİSTEMLERİNİN ENERJİ VE ÇEVRESEL POTANSİYELLERİNİN İNCELENMESİ: SÜT SIĞIRI ÇİFTLİĞİ ÖRNEĞİ",
+   "yil": 2024,
+   "doi": "10.17482/uumfd.1434976",
+   "url": "https://doi.org/10.17482/uumfd.1434976",
+   "dergi": "Uludağ University Journal of The Faculty of Engineering",
+   "dil": "tr",
+   "ulkeler": [
+    "TR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Güneş enerji sistemi için RETScreen programı kullanılarak süt sığırı çiftliğinin toplamda 1.026.597 kWh/yıl’lık elektrik üreteceği ve sistemin toplamda 345 tCO2/yıl sera gazı emisyonu azaltılabileceği tespit edilmiştir.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Covering and Flaring Manure Storage Units as a Methane Mitigation Strategy for Small- to Midsize Dairy Operations in the United States.",
+   "yil": 2026,
+   "doi": "10.1021/acs.est.6c08139",
+   "url": "https://doi.org/10.1021/acs.est.6c08139",
+   "dergi": "Environmental science & technology",
+   "dil": "en",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "While AD systems are more economically feasible for large operations, the dairy segment with fewer than 1,000 cows still produces approximately 34% of U.S.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "We estimated technical CH4 mitigation potential under full cap-and-flare adoption using the IPCC Tier 2 model for 8,675 dairy farms across 38 US states.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Under 100% adoption, liquid storage CH4 mitigation potential (GWP100 = 27) ranged from 5.53 MMT CO2e yr-1 (central 90% interval: 3.70-6.63) to 10.36 (central 90% interval: 6.93-12.42) depending on the Arrhenius activation energy and reference temperature constants applied, representing 16-30% of the",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Feeding lower-protein diets based on red clover and grass or alfalfa and corn silage does not affect milk production but improves nitrogen use efficiency in dairy cows",
+   "yil": 2023,
+   "doi": "10.3168/jds.2022-22607",
+   "url": "http://www.sciencedirect.com/science/article/pii/S0022030223000358",
+   "dergi": "Journal of Dairy Science",
+   "dil": "en",
+   "ulkeler": [
+    "US"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:en"
+   ],
+   "alintilar": [
+    {
+     "cumle": "The NUE was 5.7 percentage units higher in cows fed L than H.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Feeding L also decreased milk and plasma urea concentrations by 4.4 mg/dL and 0.78 mmol/L, respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In study 2, DM intake was 2 kg/d lower in cows receiving L50 than H50.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Perdas econômicas ocasionadas pelas enfermidades podais em vacas leiteiras confinadas em sistema free stall Economic losses caused by sequels of lameness in free-stall-housed dairy cows",
+   "yil": 2006,
+   "doi": "10.1590/s0102-09352006000600002",
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0102-09352006000600002",
+   "dergi": "Arquivo Brasileiro de Medicina Veterinária e Zootecnia",
+   "dil": "en",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "O custo com tratamento e redução na produção de leite foi de US$95.80/vaca, o que representou US$52.69 por vaca alojada/ano.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The total individual cost including treatment and reduction of milk production was US$95.80/cow or US$52.69 per housed cow/year.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "EFEITO DO MANEJO SANITÁRIO SOBRE A PRODUTIVIDADE DE VACAS LEITEIRAS",
+   "yil": 2026,
+   "doi": "10.63330/livroautoral1032026-029",
+   "url": "https://doi.org/10.63330/livroautoral1032026-029",
+   "dergi": "Aurum Editora eBooks",
+   "dil": "pt",
+   "ulkeler": [],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "A higiene das instalações, o monitoramento sanitário e a desinfecção dos tetos reduziram a contaminação bacteriana, a mastite clínica e subclínica e a contagem de células somáticas, o que pode elevar a produção leiteira em 7% a 10%.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Na reprodução, as doenças infecciosas foram responsáveis por 37% a 50% das perdas gestacionais, e a vacinação contra BVD, BoHV-1 e leptospirose favoreceu o aumento das taxas de prenhez.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Evaluación del Residuo del Cultivo de Agaricus bisporus como Alimento de Vacas Lecheras en Lactancia Media",
+   "yil": 2014,
+   "doi": "10.15446/rfnam.v67n2.44175",
+   "url": "https://doi.org/10.15446/rfnam.v67n2.44175",
+   "dergi": "Revista Facultad Nacional de Agronomía Medellín",
+   "dil": "es",
+   "ulkeler": [
+    "CO"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "openalex:es",
+    "doaj:es"
+   ],
+   "alintilar": [
+    {
+     "cumle": "El tratamiento experimental redujo los nutrientes digeribles totales de la dieta total en 2%.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "bisporus (Champiñosa) se obtenía una reducción en los costos de alimentación de $403 pesos colombianos/vaca/día.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Entansif Koşullarda Üretim Yapan Bir Siyah Alaca Süt Sığırı İşletmesinde Süt Üretim Maliyeti ve Karlılık Durumu İçin Ekonomik Analiz",
+   "yil": 2024,
+   "doi": "10.29278/azd.1433917",
+   "url": "https://doi.org/10.29278/azd.1433917",
+   "dergi": "Akademik Ziraat Dergisi",
+   "dil": null,
+   "ulkeler": [],
+   "acik_erisim": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "alintilar": [
+    {
+     "cumle": "Mevcut işletmede (Toplam gelir)⁄(Toplam gider) oranı ortalama 1.259 TL olarak belirlenmiş ve işletmenin yıllık karı ortalama %84.72 oranında artmıştır.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Yem maliyetinin azaltılması ya da süt veriminin artırılması ile 1 L sütten elde edilen gelir artırılabilir.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  },
+  {
+   "baslik": "Impacto da pandemia SARS-CoV-2 sobre o custo dos principais insumos de alimentação de vacas leiteiras",
+   "yil": 2023,
+   "doi": "10.14488/enegep2023_tn_wg_405_1994_45421",
+   "url": "https://doi.org/10.14488/enegep2023_tn_wg_405_1994_45421",
+   "dergi": "Anais do Encontro Nacional de Engenharia de Produção",
+   "dil": "pt",
+   "ulkeler": [
+    "BR"
+   ],
+   "acik_erisim": true,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "alintilar": [
+    {
+     "cumle": "A pandemia SARS-CoV-2, popularmente conhecida como COVID-19, causou um colapso no sistema de sade dos pases, mudando toda a estrutura de aquisio de produtos, alimentao e matria-prima, acarretando no aumento excessivo da inflao e dificultando a importao e exportao destes produtos.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Foi possvel identificar um aumento considervel na cadeia de todos os gros analisados, com a soja apresentando um aumento de 33,97%, o milho 42,24% e o sorgo granfero 52,38%, valores adequados composio da rao bovina.",
+     "tur": "olculmus_etki"
+    }
+   ]
+  }
+ ],
+ "uyari": "Aday çözüm cümleleri yayın özetinden seçilmiştir; tam metin, konu ilgisi ve Türkiye uygunluğu denetlenmedi. Doğrulanacak bilgi adayıdır, hazineye ve siteye yazılmaz.",
+ "publish_enabled": false
+}

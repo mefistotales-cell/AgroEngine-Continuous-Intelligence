@@ -1,0 +1,338 @@
+{
+ "arama": [
+  {
+   "gorev": 21,
+   "istemci": "A_eski",
+   "durum": "erisilemedi: bağlantı: TimeoutError",
+   "sayi": 0,
+   "sn": 30.8
+  },
+  {
+   "gorev": 21,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 13.4
+  },
+  {
+   "gorev": 22,
+   "istemci": "A_eski",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 16.4
+  },
+  {
+   "gorev": 22,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 0.9
+  },
+  {
+   "gorev": 23,
+   "istemci": "A_eski",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 16.0
+  },
+  {
+   "gorev": 23,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 4.5
+  },
+  {
+   "gorev": 24,
+   "istemci": "A_eski",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 9.4
+  },
+  {
+   "gorev": 24,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 29.2
+  },
+  {
+   "gorev": 25,
+   "istemci": "A_eski",
+   "durum": "erisilemedi: bağlantı: TimeoutError",
+   "sayi": 0,
+   "sn": 30.4
+  },
+  {
+   "gorev": 25,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 11.4
+  },
+  {
+   "gorev": 26,
+   "istemci": "A_eski",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 15.2
+  },
+  {
+   "gorev": 26,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 0.9
+  },
+  {
+   "gorev": 27,
+   "istemci": "A_eski",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 25.5
+  },
+  {
+   "gorev": 27,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 8.7
+  },
+  {
+   "gorev": 28,
+   "istemci": "A_eski",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 23.7
+  },
+  {
+   "gorev": 28,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 27.9
+  },
+  {
+   "gorev": 29,
+   "istemci": "A_eski",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 1.7
+  },
+  {
+   "gorev": 29,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 2.3
+  },
+  {
+   "gorev": 30,
+   "istemci": "A_eski",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 2.3
+  },
+  {
+   "gorev": 30,
+   "istemci": "B_yeni",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "sn": 2.1
+  }
+ ],
+ "tam_metin": [
+  {
+   "gorev": 21,
+   "pmcid": "PMC13595432",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 2.1
+  },
+  {
+   "gorev": 21,
+   "pmcid": "PMC13595432",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 11010,
+   "sn": 48.8
+  },
+  {
+   "gorev": 21,
+   "pmcid": "PMC13591347",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 0.5
+  },
+  {
+   "gorev": 21,
+   "pmcid": "PMC13591347",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 8424,
+   "sn": 27.8
+  },
+  {
+   "gorev": 22,
+   "pmcid": "PMC13529322",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 5.7
+  },
+  {
+   "gorev": 22,
+   "pmcid": "PMC13529322",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 1973,
+   "sn": 22.4
+  },
+  {
+   "gorev": 22,
+   "pmcid": "PMC13728493",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 1.7
+  },
+  {
+   "gorev": 22,
+   "pmcid": "PMC13728493",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 8037,
+   "sn": 9.7
+  },
+  {
+   "gorev": 23,
+   "pmcid": "PMC13843335",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 1.7
+  },
+  {
+   "gorev": 23,
+   "pmcid": "PMC13843335",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 9426,
+   "sn": 57.1
+  },
+  {
+   "gorev": 23,
+   "pmcid": "PMC13582654",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 0.6
+  },
+  {
+   "gorev": 23,
+   "pmcid": "PMC13582654",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 4158,
+   "sn": 2.3
+  },
+  {
+   "gorev": 24,
+   "pmcid": "PMC13468445",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 23.9
+  },
+  {
+   "gorev": 24,
+   "pmcid": "PMC13468445",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 6810,
+   "sn": 24.3
+  },
+  {
+   "gorev": 24,
+   "pmcid": "PMC13772793",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 0.5
+  },
+  {
+   "gorev": 24,
+   "pmcid": "PMC13772793",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 7399,
+   "sn": 17.1
+  },
+  {
+   "gorev": 25,
+   "pmcid": "PMC13824962",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 2.8
+  },
+  {
+   "gorev": 25,
+   "pmcid": "PMC13824962",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 6569,
+   "sn": 22.5
+  },
+  {
+   "gorev": 25,
+   "pmcid": "PMC13844847",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 13.1
+  },
+  {
+   "gorev": 25,
+   "pmcid": "PMC13844847",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 8346,
+   "sn": 24.2
+  },
+  {
+   "gorev": 26,
+   "pmcid": "PMC13375488",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: HTTP 406: kaynak isteği reddetti",
+   "sozcuk": 0,
+   "sn": 0.6
+  },
+  {
+   "gorev": 26,
+   "pmcid": "PMC13375488",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 5861,
+   "sn": 24.8
+  },
+  {
+   "gorev": 26,
+   "pmcid": "PMC13293118",
+   "istemci": "A_eski",
+   "durum": "erisilemedi: bağlantı: TimeoutError",
+   "sozcuk": 0,
+   "sn": 30.3
+  },
+  {
+   "gorev": 26,
+   "pmcid": "PMC13293118",
+   "istemci": "B_yeni",
+   "durum": "okundu",
+   "sozcuk": 1752,
+   "sn": 13.1
+  }
+ ]
+}

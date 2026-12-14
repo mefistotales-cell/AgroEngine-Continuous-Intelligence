@@ -27,6 +27,9 @@ TERMS = {
     "banana": ["bananas"], "avocado": ["avocados"], "goat": ["goats"], "honey": ["honey"],
     "chickpea": ["chickpeas"], "lentil": ["lentils"], "dry_bean": ["dry beans", "beans"], "onion": ["onions"],
     "tea": ["tea"], "hazelnut": ["hazelnuts"], "apricot": ["apricots"], "sugar_beet": ["sugar beet"], "oats": ["oats"],
+    # V7 maliyet listesi (config/v7_gelistirme.json maliyet_urunleri), 13 Aralık 2026. Bulunamayan terim not_found'a düşer.
+    "silage_maize": ["silage maize", "forage maize", "fodder maize"], "cucumber": ["cucumbers"], "apple": ["apples"],
+    "cherry": ["sweet cherries", "cherries"], "alfalfa": ["lucerne", "alfalfa"],
 }
 
 

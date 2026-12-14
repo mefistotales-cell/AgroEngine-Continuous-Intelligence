@@ -1,0 +1,56 @@
+{
+ "id": "v7-besi-ekonomisi",
+ "soru": "Türkiye'de besi sığırcılığında kilogram canlı ağırlık artışı maliyeti, yem dönüşümü ve et-yem paritesi işletme kârlılığını nasıl belirliyor?",
+ "urunler": [
+  "cattle"
+ ],
+ "iller": [
+  "Konya",
+  "Adana",
+  "İzmir",
+  "Bursa",
+  "Samsun",
+  "Erzurum",
+  "Şanlıurfa"
+ ],
+ "motorlar": [
+  "iklim",
+  "don",
+  "toprak",
+  "su",
+  "uretim",
+  "ekonomi",
+  "pazar",
+  "bilim",
+  "teknoloji",
+  "hayvancilik",
+  "yem",
+  "thi"
+ ],
+ "anahtar_kelimeler": [
+  "beef cattle",
+  "feedlot",
+  "fattening",
+  "average daily gain",
+  "feed conversion"
+ ],
+ "alternatifler": [
+  {
+   "ad": "hassas yemleme",
+   "anahtar_kelimeler": [
+    "precision feeding"
+   ]
+  },
+  {
+   "ad": "sıcak stresi azaltma",
+   "anahtar_kelimeler": [
+    "heat stress"
+   ]
+  }
+ ],
+ "motoru_olmayan_konular": [
+  "besi işletmesi gider kalemleri (veteriner, işçilik, amortisman) kaynaklı kayıt",
+  "besi süresi ve başlangıç ağırlığına göre işletme örnekleri"
+ ],
+ "iller_notu": "Türkiye düzeyi soru; il düzeyi motorlar için yedi bölgeden örnek il (temsil iddiası yok)"
+}

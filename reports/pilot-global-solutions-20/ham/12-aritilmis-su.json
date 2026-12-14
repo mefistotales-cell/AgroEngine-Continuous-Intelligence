@@ -1,0 +1,2854 @@
+{
+ "no": 12,
+ "ad": "aritilmis-su",
+ "baslik": "Arıtılmış suyun tarımda kullanımı",
+ "soru": "Arıtılmış atık suyun sulamada kullanımı ürün, toprak ve sağlık açısından hangi ölçülmüş sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "treated wastewater irrigation reclaimed water heavy metals pathogens crops"
+  ],
+  [
+   "tr",
+   "arıtılmış atık su sulama ağır metal"
+  ],
+  [
+   "de",
+   "gereinigtes Abwasser Bewässerung Schwermetalle"
+  ],
+  [
+   "fr",
+   "eaux usées traitées irrigation métaux lourds"
+  ],
+  [
+   "es",
+   "aguas residuales tratadas riego metales pesados"
+  ],
+  [
+   "pt",
+   "água residuária tratada irrigação metais pesados"
+  ],
+  [
+   "ja",
+   "再生水 灌漑 重金属"
+  ],
+  [
+   "zh",
+   "再生水 灌溉 重金属"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "treated wastewater irrigation reclaimed water heavy metals pathogens crops",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "treated wastewater irrigation reclaimed water heavy metals pathogens crops",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "treated wastewater irrigation reclaimed water heavy metals pathogens crops",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "treated wastewater irrigation reclaimed water heavy metals pathogens crops",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "arıtılmış atık su sulama ağır metal",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "arıtılmış atık su sulama ağır metal",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "arıtılmış atık su sulama ağır metal",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "gereinigtes Abwasser Bewässerung Schwermetalle",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "gereinigtes Abwasser Bewässerung Schwermetalle",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "gereinigtes Abwasser Bewässerung Schwermetalle",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "eaux usées traitées irrigation métaux lourds",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "eaux usées traitées irrigation métaux lourds",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "eaux usées traitées irrigation métaux lourds",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "aguas residuales tratadas riego metales pesados",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "aguas residuales tratadas riego metales pesados",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "aguas residuales tratadas riego metales pesados",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "água residuária tratada irrigação metais pesados",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "água residuária tratada irrigação metais pesados",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "água residuária tratada irrigação metais pesados",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "再生水 灌漑 重金属",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "再生水 灌漑 重金属",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "再生水 灌漑 重金属",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "再生水 灌溉 重金属",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "再生水 灌溉 重金属",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "再生水 灌溉 重金属",
+   "durum": "sonuc_var",
+   "sayi": 6,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 211,
+ "tekil_aday": 127,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1002/jeq2.70301",
+   "doi": "10.1002/jeq2.70301",
+   "baslik": "Reusing water, reshaping nitrogen: Unravelling nitrogen dynamics in soils receiving treated wastewater.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of environmental quality",
+   "url": "https://doi.org/10.1002/jeq2.70301",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Identified knowledge and methodological gaps suggest long-term field studies across TWW regimes, soil types, and climates; designs capable of disentangling co-varying drivers at field scale; and laboratory studies addressing contaminant-specific impacts, microbial functional persistence, and potent…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijerph13030298",
+   "doi": "10.3390/ijerph13030298",
+   "baslik": "Study on the Effects of Irrigation with Reclaimed Water on the Content and Distribution of Heavy Metals in Soil",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "International Journal of Environmental Research and Public Health",
+   "url": "https://doi.org/10.3390/ijerph13030298",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "By exploring the effects of reclaimed water after secondary treatment on the content and distribution characteristics of heavy metals in tomatoes and the heavy metal balance in the soil-crop system under different conditions, the study shows that there are no significant differences in the heavy me…"
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5846/stxb201305020887",
+   "doi": "10.5846/stxb201305020887",
+   "baslik": "Ecological risks and sustainable utilization of reclaimed water and wastewater irrigation",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Acta Ecologica Sinica",
+   "url": "https://doi.org/10.5846/stxb201305020887",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Since the 1940s, wastewater irrigated croplands gradually expanded, and by 1998 it increased to 3.62 million hectares.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Undoubtedly, reclaimed water irrigation should be encouraged nationwide.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "At last, for safe and sustainable uses of reclaimed water irrigation in China, we recommend: (a) following the best management practices in irrigation management, (b) improving soil quality appropriately, (c) monitoring nutrient, salt, and pollutant inputs to ensure proper plant growth and prevent…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": [
+     "five-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:study on quality of tomato and heavy metal in soil and fruit contribution with irrigation of rejuvenated water",
+   "doi": null,
+   "baslik": "Study on Quality of Tomato and Heavy Metal in Soil and Fruit Contribution with Irrigation of Rejuvenated Water",
+   "yil": 2007,
+   "dil": "zh",
+   "dergi": "Shuitu Baochi Xuebao",
+   "url": "https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=TRQS200702040",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1919603",
+   "doi": "10.3389/fpls.2026.1919603",
+   "baslik": "Nutrient recovery from treated municipal wastewater for basil production in indoor farming.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1919603",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results showed that primarily treated wastewater significantly enhanced basil production compared to the tap water, although the large relative increase was partly attributable to the extremely low biomass under tap-water irrigation.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ma18215028",
+   "doi": "10.3390/ma18215028",
+   "baslik": "Recent Developments in Cellulose/Chitosan Biopolymer Composites for Winery Wastewater Treatment and Reuse: A Review.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Materials (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/ma18215028",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.6008/cbpc2179-6858.2019.004.0010",
+   "doi": "10.6008/cbpc2179-6858.2019.004.0010",
+   "baslik": "Estatística multivariada na qualidade da água residuária utilizadas na irrigação na região semiárida brasileira",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Revista Ibero-Americana de Ciências Ambientais",
+   "url": "https://doi.org/10.6008/cbpc2179-6858.2019.004.0010",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijerph2007010011",
+   "doi": "10.3390/ijerph2007010011",
+   "baslik": "Pathogens Assessment in Reclaimed Effluent Used for Industrial Crops Irrigation",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "International Journal of Environmental Research and Public Health",
+   "url": "https://doi.org/10.3390/ijerph2007010011",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PS"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/jeq2.70209",
+   "doi": "10.1002/jeq2.70209",
+   "baslik": "Harnessing biochar and plant growth-promoting bacteria for sustainable crop production under reclaimed water irrigation: A review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of environmental quality",
+   "url": "https://doi.org/10.1002/jeq2.70209",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms27073255",
+   "doi": "10.3390/ijms27073255",
+   "baslik": "Environmental Risks of Antibiotics and Antibiotic Resistance Elements: Occurrence, Fate, and Assessment.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": "https://doi.org/10.3390/ijms27073255",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants14243835",
+   "doi": "10.3390/plants14243835",
+   "baslik": "Assessing the Ecotoxicological Effects of Emerging Drug and Dye Pollutants on Plant-Soil Systems Pre- and Post-Photocatalytic Wastewater Treatment.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants14243835",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.totert.2023.100051",
+   "doi": "10.1016/j.totert.2023.100051",
+   "baslik": "Use of treated sewage or wastewater as an irrigation water for agricultural purposes- Environmental, health, and economic impacts",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Total Environment Research Themes",
+   "url": "https://doi.org/10.1016/j.totert.2023.100051",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "MX",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s00103-023-03710-7",
+   "doi": "10.1007/s00103-023-03710-7",
+   "baslik": "Gesundheitsrisiken durch die Bewässerung von Nutzpflanzen mit aufbereitetem Abwasser, das Antibiotikarückstände, Resistenzgene und resistente Mikroorganismen enthält",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Bundesgesundheitsblatt - Gesundheitsforschung - Gesundheitsschutz",
+   "url": "https://doi.org/10.1007/s00103-023-03710-7",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/w13111527",
+   "doi": "10.3390/w13111527",
+   "baslik": "Treated Wastewater Irrigation—A Review",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Water",
+   "url": "https://doi.org/10.3390/w13111527",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Therefore, water resources should be used with greater efficiency, and the use of non-traditional water resources, such as Treated Wastewater (TW), should be increased.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "To reduce these unfavorable effects when using TW in irrigation, proper guidelines for wastewater reuse and management should be followed to limit negative effects significantly.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "EG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15809/irriga.2020v25n3p562-589",
+   "doi": "10.15809/irriga.2020v25n3p562-589",
+   "baslik": "ÁGUAS RESIDUÁRIAS PARA IRRIGAÇÃO NO BRASIL: UMA ABORDAGEM QUÍMICA, FÍSICA E MICROBIOLÓGICA",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "Irriga",
+   "url": "https://doi.org/10.15809/irriga.2020v25n3p562-589",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15809/irriga.2020v25n4p683-688",
+   "doi": "10.15809/irriga.2020v25n4p683-688",
+   "baslik": "IRRIGAÇÃO SUPLEMENTAR DO ALGODOEIRO COM ÁGUA RESIDUÁRIA TRATADA: ANÁLISES BIOMÉTRICAS E PRODUÇÃO DE BIOMASSA",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "IRRIGA",
+   "url": "https://doi.org/10.15809/irriga.2020v25n4p683-688",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "30 anos",
+     "30 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.rser.2020.109959",
+   "doi": "10.1016/j.rser.2020.109959",
+   "baslik": "A transition from conventional irrigation to fertigation with reclaimed wastewater: Prospects and challenges",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Renewable and Sustainable Energy Reviews",
+   "url": "https://doi.org/10.1016/j.rser.2020.109959",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GR",
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17561/at.13.4115",
+   "doi": "10.17561/at.13.4115",
+   "baslik": "Futuro de la gestión integrada “aguas residuales tratadas/agricultura periurbana” en Túnez. Caso del perímetro de riego público (PRP) de Zaouia (Susa)",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Agua y Territorio",
+   "url": "https://doi.org/10.17561/at.13.4115",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15809/irriga.2018v1n1p101-111",
+   "doi": "10.15809/irriga.2018v1n1p101-111",
+   "baslik": "QUALIDADE DA ÁGUA RESIDUÁRIA PARA REUSO NA AGRICULTURA IRRIGADA",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": "Irriga",
+   "url": "https://doi.org/10.15809/irriga.2018v1n1p101-111",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "QUALIDADE DA ÁGUA RESIDUÁRIA PARA REUSO NA AGRICULTURA IRRIGADA TAMIRES LIMA DA SILVA¹ ¹ Departamento de Engenharia Rural, Faculdade de Ciências Agronômicas, Universidade Estadual Paulista (UNESP), Botucatu, SP, CEP 18610-307, Botucatu, SP, Brasil, E-mail: [e-posta silindi]; 1 RESUMO A irriga…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "No Brasil, é previsto um acréscimo de 45 % da área irrigada até 2030 (de 6,95 milhões de hectares-Mha para 10 Mha), resultando assim em um aumento da demanda hídrica.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "45 %"
+     ]
+    },
+    {
+     "cumle": "WASTEWATER QUALITY FOR REUSE IN IRRIGATED AGRICULTURE 2 ABSTRACT Irrigation is a technique that aims at increasing agricultural productivity.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1021/acs.est.6b02073",
+   "doi": "10.1021/acs.est.6b02073",
+   "baslik": "Wastewater Reuse for Agriculture: Development of a Regional Water Reuse Decision-Support Model (RWRM) for Cost-Effective Irrigation Sources",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Environmental Science & Technology",
+   "url": "https://doi.org/10.1021/acs.est.6b02073",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1071/9780643093522.ch13",
+   "doi": "10.1071/9780643093522.ch13",
+   "baslik": "Social psychological considerations in the acceptance of reclaimed water for horticultural irrigation",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Growing Crops with Reclaimed Wastewater",
+   "url": "https://doi.org/10.1071/9780643093522.ch13",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2025.1729855",
+   "doi": "10.3389/fmicb.2025.1729855",
+   "baslik": "Impact of treated wastewater reuse in agriculture on the transfer of antimicrobial-resistant bacteria and genes to edible crops: a One Health perspective.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2025.1729855",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Resistance gene profiles followed a similar trend: secondary-treated water contained the highest absolute and relative abundances of bla CTX - M -1 , bla TEM , sul1 , and tetA , while tertiary treatment substantially reduced but did not completely eliminate them.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In lettuce, ARG levels on lettuce were substantially lower than in the corresponding irrigation waters, representing only 4 and 6% of the concentrations detected in tertiary- and secondary-treated wastewater, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "6%"
+     ]
+    },
+    {
+     "cumle": "This reduction indicates limited transfer and/or persistence of ARGs on the plant surface despite detectable levels in the irrigation water.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4067/s0718-34292016000100003",
+   "doi": "10.4067/s0718-34292016000100003",
+   "baslik": "Metales pesados y calidad agronómica del agua residual tratada",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Idesia",
+   "url": "https://doi.org/10.4067/s0718-34292016000100003",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The SAR values were lower than 5.5 meq L -1 , the joint EC-SAR values show that water use is restricted by salinity risk when applied to irrigation.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5039/agraria.v2i1a392",
+   "doi": "10.5039/agraria.v2i1a392",
+   "baslik": "Efeito da irrigação com água residuária tratada sobre a produção de milho forrageiro",
+   "yil": 2007,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Ciências Agrárias - Brazilian Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.5039/agraria.v2i1a392",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed that there was linear increase in corn production as a function of the increase of nitrogen doses incorporated to the soil, having verified an increment of 21.37% between doses of 0 and 60 kg N, reduction of 12.47% when the dose increased from 60 to 90 kg of N ha-1, increase of t…",
+     "sinif": "bulgu",
+     "birimler": [
+      "12.47%",
+      "120 kg",
+      "144%",
+      "180 kg",
+      "19.9%",
+      "21.37%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:gıda sanayii arıtma tesisi atık suyu nun sulama suyu olarak kullanım olanağı",
+   "doi": null,
+   "baslik": "Gıda Sanayii Arıtma Tesisi Atık Suyu'nun Sulama Suyu Olarak Kullanım Olanağı",
+   "yil": 2005,
+   "dil": "tr",
+   "dergi": "Uludağ Üniversitesi Ziraat Fakültesi dergisi/Bursa uludağ üniversitesi ziraat fakültesi dergisi",
+   "url": "https://dergipark.org.tr/en/pub/ziraatuludag/article/174127",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu amaçla atık su analiz değerleri 7.01.1991 tarih, 20748 sayılı resmi gazetede yayımlanan “Su Kirliliği Kontrolü Yönetmeliği Teknik Usuller Tebliği”nde belirtilen ve suların araziye verilmesi ve sulamaya uygunluğu açısından önerilen sınır değerlerle karşılaştırılmıştır.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1016/j.rcradv.2026.200338",
+   "doi": "10.1016/j.rcradv.2026.200338",
+   "baslik": "Revisiting regulatory standards for treated wastewater utilization in edible crop irrigation",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Resources Conservation & Recycling Advances",
+   "url": "https://doi.org/10.1016/j.rcradv.2026.200338",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The findings show that while developed economies have well-defined standards, many developing countries, particularly in Africa, either rely on international guidelines or lack formal regulations.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.61728/ae26000350",
+   "doi": "10.61728/ae26000350",
+   "baslik": "Estudio de la calidad del agua residual tratada mediante sistemas biológicos para el uso en cultivos forrajeros",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://doi.org/10.61728/ae26000350",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/ece3.74804",
+   "doi": "10.1002/ece3.74804",
+   "baslik": "Reclaimed Wastewater Irrigation Alters Rhizosphere Microbiome and Function in Urban Green Spaces.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Ecology and evolution",
+   "url": "https://doi.org/10.1002/ece3.74804",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Metagenomic sequencing and soil analysis showed that RW irrigation increased root biomass after 3 months ( p p p Rhizophagus abundance, while W1 and W2 increased Rhizopus abundance.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The abundance of the potential plant pathogen Colletotrichum increased after 3 months, and Fusarium increased after 5 months under RW irrigation.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-35758-1",
+   "doi": "10.1038/s41598-026-35758-1",
+   "baslik": "Prevalence of antibiotic resistance gene in different wastewater treatment systems and effluent-irrigated soils through metagenomic analysis.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific reports",
+   "url": "https://doi.org/10.1038/s41598-026-35758-1",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "Seasonal variations did not significantly influence the distribution of ARGs in the two WWTSs."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15030433",
+   "doi": "10.3390/plants15030433",
+   "baslik": "&lt;i&gt;Symphytum officinale&lt;/i&gt; L. Plays a Dominant Role in Mitigating Nitrogen Accumulation in Soil Under Long-Term Irrigation with Treated Poultry Wastewater.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15030433",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In grassland, soil pH at all depths increased by one unit and EC in the subsoil increased by 33.5-42.4%, while TN and NO 3 - -N in the surface soil decreased by 26.7% and 64.5%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "26.7%",
+      "42.4%",
+      "64.5%"
+     ]
+    },
+    {
+     "cumle": "The composition and structure of the bacterial community in the grassland dramatically changed, and the relative abundances of nitrite-oxidizing bacteria Nitrospira and ammonifying bacterium Flavobacterium and Pseudomonas increased by 0.1-3.6-, 3.8-11.0- and 0.1-6.0-fold, respectively, while those…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "83.2%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "six-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/femsec/fiag087",
+   "doi": "10.1093/femsec/fiag087",
+   "baslik": "Soil-plant microbiomes shaped by soil type and wastewater quality as shown by a combination of cultivation-dependent and independent techniques.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "FEMS microbiology ecology",
+   "url": "https://doi.org/10.1093/femsec/fiag087",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Spiking increased relative abundances of class 1 integrons, sulfonamide, tetracycline resistance genes in soil and rhizosphere, and erythromycin and fluoroquinolone resistance genes in phyllosphere.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56027/joasd.262025",
+   "doi": "10.56027/joasd.262025",
+   "baslik": "Valorisation des microalgues cultivées sur des eaux usées : Potentiel de fertilisation et de production de méthane",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "JOURNAL OF OASIS AGRICULTURE AND SUSTAINABLE DEVELOPMENT",
+   "url": "https://doi.org/10.56027/joasd.262025",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Cependant, les essais en pots ont montré que l’irrigation avec les extraits d’algues (10, 20, 40 g/L) entraine une amélioration significative des différents paramètres de croissance (poids sec, longueur des racines et des parties aériennes, teneur en chlorophylle) principalement pour la dose de 20…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20 g/L",
+      "40 g/L"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "DZ",
+     "TN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.54975/isubuzfd.1763163",
+   "doi": "10.54975/isubuzfd.1763163",
+   "baslik": "Arıtılmış Atık Suyun Sulamada Kullanımında Su Kalitesinin Önemi: Van İli Örneği",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Ziraat fakültesi dergisi",
+   "url": "https://doi.org/10.54975/isubuzfd.1763163",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Böylece Van-Merkez ileri biyolojik arıtma tesisinin arıtılmış atık suyunun sulamada kullanımı önerilebilir olmuş, bu sayede Van Gölü’ne deşarjın azaltılmasıyla çevresel sürdürülebilirliğe sağlanan katkının önemi de dikkate değer olarak bulunmuştur.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Literatürde arıtma tesisi çıkış suyunun sulama amaçlı kullanımına yönelik su kalitesinin irdelendiği çalışmaların sınırlı olduğu düşünülerek, bu çalışma, Van ilinde bulunan ileri biyolojik arıtma tesisinin arıtılmış atık suyunun sulamada kullanılabilirliğini, ilde aktif bitki üretimi gerçekleştiril…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.54899/dcs.v22i85.3858",
+   "doi": "10.54899/dcs.v22i85.3858",
+   "baslik": "AGRICULTURA SUSTENTÁVEL COM REÚSO DE EFLUENTES TRATADOS: BENEFÍCIOS NUTRICIONAIS, REGULAMENTAÇÃO E RISCOS À SAÚDE",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Derecho y cambio social",
+   "url": "https://doi.org/10.54899/dcs.v22i85.3858",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4000/15fzb",
+   "doi": "10.4000/15fzb",
+   "baslik": "Réutiliser les eaux usées traitées : quelles perspectives pour l’agriculture française ?",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Économie rurale",
+   "url": "https://doi.org/10.4000/15fzb",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55408/eawag:32884",
+   "doi": "10.55408/eawag:32884",
+   "baslik": "Wasserwiederverwendung in der Schweiz. Bedarf, Chancen, Risiken und abgeleitete Handlungsempfehlungen für Verantwortliche",
+   "yil": 2024,
+   "dil": "de",
+   "dergi": null,
+   "url": "https://doi.org/10.55408/eawag:32884",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Daher wird empfohlen, in praktischen Pilotprojekten Erfahrungen zu sammeln und projektspezifische Informationen zu ermitteln (Kosten, benötigte Infrastruktur etc.).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Parallel dazu sollte ein koordinierter Gesetzesanpassungsprozess stattfinden, der einen sicheren Umsetzungsrahmen für die Praxis in der Schweiz schafft.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36659/dae.2023.045",
+   "doi": "10.36659/dae.2023.045",
+   "baslik": "Avaliação legal e prática da aplicação de águas residuárias tratadas no solo no contexto do reúso de água no Brasil",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Revista DAE",
+   "url": "https://doi.org/10.36659/dae.2023.045",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.28940/terra.v40i0.1045",
+   "doi": "10.28940/terra.v40i0.1045",
+   "baslik": "Concentración y transferencia de metales pesados en lechuga (Lactuca sativa L.) irrigadas con aguas tratadas",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Terra Latinoamericana",
+   "url": "https://doi.org/10.28940/terra.v40i0.1045",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33412/apanac.2021.3188",
+   "doi": "10.33412/apanac.2021.3188",
+   "baslik": "Reutilización de aguas tratadas para riego. Caso de estudio: Efluente de Planta de Tratamiento de Aguas Residuales de Chitré, Panamá (2019-2020)",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Congreso Nacional de Ciencia y Tecnología – APANAC",
+   "url": "https://doi.org/10.33412/apanac.2021.3188",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Se recomienda hacer un análisis detallado de los parámetros biológicos.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "El objetivo fue evaluar la viabilidad de humedales artificiales, para mejorar la calidad del efluente de la Planta de Tratamiento de Aguas Residuales de Chitré para fines de riego.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Los resultados indican que la mayoría de los parámetros fisicoquímicos, mejoran tras el proceso de tratamiento con los humedales artificiales.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su12219055",
+   "doi": "10.3390/su12219055",
+   "baslik": "Water Scarcity and Wastewater Reuse in Crop Irrigation",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su12219055",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Due to climate change, two-thirds of mankind will face water scarcity by 2025, while by 2050, global food production must increase by at least 50% to feed 9 billion people.",
+     "sinif": "arka plan",
+     "birimler": [
+      "50%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "RO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.28940/terra.v38i4.556",
+   "doi": "10.28940/terra.v38i4.556",
+   "baslik": "Impacto de aguas residuales sobre algunas propiedades y acumulación de metales pesados en el suelo",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Terra Latinoamericana",
+   "url": "https://doi.org/10.28940/terra.v38i4.556",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": [
+     "10 años"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v11i1.2084",
+   "doi": "10.29312/remexca.v11i1.2084",
+   "baslik": "Caracterización de aguas residuales tratadas de la comarca lagunera y su viabilidad en el riego agrícola",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v11i1.2084",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33462/jotaf.589446",
+   "doi": "10.33462/jotaf.589446",
+   "baslik": "Arıtılmış Atık Suyun Farklı Sulama Yöntemleriyle Uygulanmasının Silajlık Mısırda Makro-Mikro Element ve Ağır Metal Birikimine Etkisi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.33462/jotaf.589446",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18011/bioeng2019v13n4p301-311",
+   "doi": "10.18011/bioeng2019v13n4p301-311",
+   "baslik": "UNIFORMIDADE DE UM SISTEMA DE IRRIGAÇÃO POR GOTEJAMENTO SOB DIFERENTES CONCENTRAÇÕES DE ÁGUA RESIDUÁRIA TRATADA POR RADIAÇÃO SOLAR",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Revista Brasileira de Engenharia de Biossistemas",
+   "url": "https://doi.org/10.18011/bioeng2019v13n4p301-311",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O sistema de irrigação apresentou uma redução nos coeficientes de uniformidade, no entanto, ainda ficaram próximos a 90%, e após a lavagem das mangueiras gotejadoras com solução de cloro livre na concentração de 50 mg L-1, os valores ficaram próximos ao da uniformidade inicial do sistema.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50 mg L-1",
+      "90%"
+     ]
+    },
+    {
+     "cumle": "Permitindo concluir que, ARD-TRS diminui a uniformidade do sistema de irrigação, porém reversível após a lavagem da fita gotejadora.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15809/irriga.2019v24n3p645-661",
+   "doi": "10.15809/irriga.2019v24n3p645-661",
+   "baslik": "UTILIZAÇÃO DA ÁGUA RESIDUÁRIA TRATADA POR RADIAÇÃO SOLAR NA IRRIGAÇÃO DA CULTURA DE CEBOLINHA",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Irriga",
+   "url": "https://doi.org/10.15809/irriga.2019v24n3p645-661",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:pt",
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Foi concluído que a utilização de ARD-TRS é bem-vinda, pois traz incrementos produtivos para a cultura, além de seus valores de E.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In conclusion, the use of ARD-TRS is welcome because it brings productive increases to the culture, moreover, its E.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4314/jab.v139i1.6",
+   "doi": "10.4314/jab.v139i1.6",
+   "baslik": "Effets génotoxiques de l’irrigation à long-terme par des eaux usées traitées : cas du périmètre Cebala- Borj Touil",
+   "yil": 2019,
+   "dil": "fr",
+   "dergi": "Journal of Applied Biosciences",
+   "url": "https://doi.org/10.4314/jab.v139i1.6",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The metal composition showed higher levels in the TWW irrigated soils compared to the control soil never irrigated (P0).",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "TN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:arıtılmış atık su kalitesinin sulama suyu açısından ilgili mevzuatlar çerçevesinde değerlendirilmesi van ili örneği",
+   "doi": null,
+   "baslik": "Arıtılmış atık su kalitesinin sulama suyu açısından ilgili mevzuatlar çerçevesinde değerlendirilmesi: Van ili örneği",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi",
+   "url": "https://dergipark.org.tr/tr/pub/mkutbd/issue/51091/651889",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.28948/ngumuh.432827",
+   "doi": "10.28948/ngumuh.432827",
+   "baslik": "ARITILMIŞ ATIKSULARIN YENİDEN KULLANIM ALANLARININ DEĞERLENDİRİLMESİ",
+   "yil": 2018,
+   "dil": "tr",
+   "dergi": "Ömer Halisdemir Üniversitesi Mühendislik Bilimleri Dergisi",
+   "url": "https://doi.org/10.28948/ngumuh.432827",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30969/acsa.v11i2.580",
+   "doi": "10.30969/acsa.v11i2.580",
+   "baslik": "Crescimento e produção de rabanete irrigado com água residuária tratada em ambiente protegido",
+   "yil": 2015,
+   "dil": "pt",
+   "dergi": "AGROPECUÁRIA CIENTÍFICA NO SEMIÁRIDO",
+   "url": "http://dx.doi.org/10.30969/acsa.v11i2.580",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O experimento foi conduzido em lisímetros de drenagem no período de abril a maio de 2014, em ambiente protegido.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:evaluation de la qualite physicochimique et bacteriologique des eaux usees brutes et epurees de la ville d ouargla possibilite de leur valorisation en irrigation",
+   "doi": null,
+   "baslik": "EVALUATION DE LA QUALITE PHYSICOCHIMIQUE ET BACTERIOLOGIQUE DES EAUX USEES BRUTES ET EPUREES DE LA VILLE D’OUARGLA. POSSIBILITE DE LEUR VALORISATION EN IRRIGATION",
+   "yil": 2014,
+   "dil": "fr",
+   "dergi": "Larhyss journal",
+   "url": "http://www.larhyss.net/ojs/index.php/larhyss/article/view/245",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results of microbiological analysis confirmed the presence of various germs such as total bacteria, total and faecal coliforms, faecal streptococci and sulphite-reducing clostridia in number greatly appreciated.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The solids and nitrogen compounds removal appear ineffective due to massive algal blooms in the various stages of biological treatment in particular the finishing basin."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "DZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.5433/1679-0359.2014v35n2p695",
+   "doi": "10.5433/1679-0359.2014v35n2p695",
+   "baslik": "Irrigação por gotejamento com água residuária tratada da indústria da castanha de caju sob pressões de serviço",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Semina: Ciências Agrárias",
+   "url": "https://doi.org/10.5433/1679-0359.2014v35n2p695",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For application of treated wastewater from cashew nut it is not recommended the use of drippers with low flow rate (?",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4136/ambi-agua.1309",
+   "doi": "10.4136/ambi-agua.1309",
+   "baslik": "Teores de metais pesados em cambissolo irrigado com água residuária doméstica e água de poço",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Ambiente e Agua - An Interdisciplinary Journal of Applied Science",
+   "url": "https://doi.org/10.4136/ambi-agua.1309",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:pt",
+    "doaj:pt",
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4136/ambi-agua.1220",
+   "doi": "10.4136/ambi-agua.1220",
+   "baslik": "Viabilidade do uso de água residuária tratada na irrigação da cultura do rabanete (Raphanus sativus L.)",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Ambiente e Agua - An Interdisciplinary Journal of Applied Science",
+   "url": "https://doi.org/10.4136/ambi-agua.1220",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:mise au point d un système intégré de gestion des eaux usées",
+   "doi": null,
+   "baslik": "MISE AU POINT D'UN SYSTÈME INTÉGRÉ DE GESTION DES EAUX USÉES",
+   "yil": 2013,
+   "dil": "fr",
+   "dergi": "Edinburgh Research Explorer (University of Edinburgh)",
+   "url": "https://www.research.ed.ac.uk/en/publications/1a1cc988-5c18-49b9-9304-4deefc16641a",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BJ",
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.5772/16128",
+   "doi": "10.5772/16128",
+   "baslik": "Effects of Reclaimed Water on Citrus Growth and Productivity",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "InTech eBooks",
+   "url": "https://doi.org/10.5772/16128",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:yeraltı suyu kirliliği açısından atık su kullanımı",
+   "doi": null,
+   "baslik": "Yeraltı Suyu Kirliliği Açısından Atık Su Kullanımı",
+   "yil": 2011,
+   "dil": "tr",
+   "dergi": "International Journal of Agricultural and Natural Sciences",
+   "url": "https://www.ijans.org/index.php/ijans/article/view/116",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.21273/hortsci.45.11.1626",
+   "doi": "10.21273/hortsci.45.11.1626",
+   "baslik": "Reclaimed Water as an Alternative Water Source for Crop Irrigation",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "HortScience",
+   "url": "https://doi.org/10.21273/hortsci.45.11.1626",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Although reclaimed water in Florida was initially promoted as a way to improve surface water quality, it has now become an important alternate source of water to help meet water shortages and urban demand.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "40 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2750/arp.29.281",
+   "doi": "10.2750/arp.29.281",
+   "baslik": "Heavy Metal Concentrations in Reclaimed Wastewater in Combined Household Wastewater Treatment Facilities for Individual Houses and Its Safety under Reusing the Reclaimed Wastewater for Irrigation",
+   "yil": 2010,
+   "dil": "ja",
+   "dergi": "JOURNAL OF RURAL PLANNING ASSOCIATION",
+   "url": "https://doi.org/10.2750/arp.29.281",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4314/afsci.v3i1.61234",
+   "doi": "10.4314/afsci.v3i1.61234",
+   "baslik": "Analyse de la qualité physico-chimique des eaux souterraines de la communauté des Mzamza, au voisinage des eaux usées",
+   "yil": 2010,
+   "dil": "fr",
+   "dergi": "Afrique Science Revue Internationale des Sciences et Technologie",
+   "url": "https://doi.org/10.4314/afsci.v3i1.61234",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4995/ia.2009.2946",
+   "doi": "10.4995/ia.2009.2946",
+   "baslik": "Riego subsuperficial con aguas residuales tratadas",
+   "yil": 2009,
+   "dil": "es",
+   "dergi": "Ingeniería del agua",
+   "url": "https://doi.org/10.4995/ia.2009.2946",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Durante el ciclo agrícola 2002/03, se realizó un ensayo experimental usando dos tipos de agua: limpia (AL) y residual tratada (AR) en un sistema mixto combinando un reactor biológico con laguna de maduración y tres tipos de protectores del emisor: micro dosis de trifluralina (W), manta geotextil (G…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "La observación directa de las raíces indicó un buen comportamiento del geotextil, no obstante se considera muy importante emplear ciertas estrategias de manejo del agua de riego para reducir el peligro potencial de obturaciones.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AR",
+     "CO",
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 51,
+  "ornek": [
+   {
+    "baslik": "Caractéristiques et qualité des eaux usées du Canal de la SIG Madina (Conakry)",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Valorisation des eaux usées traitées en agriculture : enjeux agronomiques, risques environnementaux et sanitaires, technologies de traiteme…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Estudio computacional para desarrollo de andamios porosos para remoción de metales pesados en aguas residuales: Una revisión",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Humedales construidos con plantas ornamentales para la eliminación de metales pesados en aguas residuales: una revisión sistemática",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Dimensionierung nachhaltiger Infektionsbarrieren bei der Trinkwassergewinnung: Integration von QMRA, DNA/RNA-Diagnostik, hydrologischer Mod…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "« Une solution d’adaptation sans regret » : pourquoi la réutilisation des eaux usées traitées se déploie-t-elle sur les littoraux ?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Coexister avec une matière récalcitrante : le cas des eaux usées traitées (EUT)",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "An Integrated Review of Pesticides and Antibiotics in Agricultural Environments: Occurrence, Cross-Media Transport, and Plant Uptake.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Transmission, Health Risks and Attenuation Strategies of Antibiotic Resistance Genes in Soil-Plant Systems.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sustainable Membrane Technologies for Enhancing Urban Climate Resilience.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Minerales no metálicos activados para remoción de metales pesados de aguas residuales",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "La réutilisation des eaux usées traitées à travers trois études",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1002/jeq2.70301",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13740134",
+   "durum": "okundu",
+   "sozcuk": 13317,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Across different sites in California spanning primary to tertiary treatment, overall soil enzyme activity increased 1.3‐ to 3.2‐fold relative to paired controls, with secondary‐treated sites showing the weakest and least consistent response (W.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In a wheat–maize rotation field study in the presence of inorganic N fertilization, TWW irrigation increased concentrations of N2O by 12.33%–73.82%, NO by 13.74%–36.59% within a depth range of 0–30 cm, and of NO2 − after fertilization, accompanied by an increase in AOA (as amoA gene copies).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "12.33%",
+      "13.74%",
+      "36.59%",
+      "73.82%"
+     ]
+    },
+    {
+     "cumle": "In line with this, TWW irrigation significantly increased N2O by 33.8% relative to control when no fertilizer N was present, but only by 4.1% once urea fertilizer was already applied (source × N‐fertilizer interaction significant).",
+     "sinif": "bulgu",
+     "birimler": [
+      "33.8%",
+      "4.1%"
+     ]
+    },
+    {
+     "cumle": "On the other hand, TWW irrigation significantly decreased cumulative NH3 emissions by 35% without nitrogen fertilizer application in paddy soils but caused an increase in NH3 emissions when applied in combination with nitrogen fertilization, with the former being attributed to improved yield (M.‐Y.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "35%"
+     ]
+    },
+    {
+     "cumle": "A Delhi 5, 10, and 20 years gradient showed metal‐specific responses, with Zn rising progressively, Fe peaking at just 5 years, and then declining, and Ni declining from 10 to 20 years, with Pb plateauing from 10 years, with the same pH drop and organic carbon increase mechanism increasing bioavail…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Across a 445‐field survey (mixed treatment levels, including SAT), the leaf accumulation factor of three frequently detected pharmaceuticals was consistently and significantly lower in trees (citrus and avocado) than in annual crops (tomato, potato, carrot, and leafy greens) grown in the same soil…",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Identified knowledge and methodological gaps suggest long‐term field studies across TWW regimes, soil types, and climates; designs capable of disentangling co‐varying drivers at field scale; and laboratory studies addressing contaminant‐specific impacts, microbial functional persistence, and potent…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "As the reuse of TWW is increasing, these issues, along with the potential impact on critical nitrogen cycling processes, should be efficiently addressed through evidence‐based characterization of TWW quality by treatment level, identification of the soil and microbial drivers most reliably linked t…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Taken together, nitrifier tolerance and sensitivity should be a subject of group‐specific properties and not solely dependent on inherent attributes of AOA or AOB.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "On the other hand, the study reported greater rates of potential nitrification in pots treated with wastewater than in control pots, from 155% to 250%, depending on planted species, suggesting adaptation of nitrifier communities due to changing soil conditions.",
+     "sinif": "bulgu",
+     "birimler": [
+      "155%",
+      "250%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "There is clear evidence that increasing treatment levels reduce microbial biomass; for example, soil bacterial biomass increased only under raw wastewater, but there was no significant change under constructed wetland or membrane‐bioreactor reclaimed water (RW) (Moulia et al., 2023).",
+    "Abbreviations: AMF, arbuscular mycorrhizal fungi; DEH/DHA, dehydrogenase activity; DGGE, denaturing gradient gel electrophoresis; EC, electrical conductivity; FDA, fluorescein diacetate activity; FW, freshwater; GW, groundwater; ITS, internal transcribed spacer; MAB, mesophilic aerobic bacteria; MB…",
+    "Abbreviations: A2O, anaerobic–anoxic–oxic; FW, freshwater; N/A, not applicable; n.s., not significant; UF, ultrafiltration; UV, ultraviolet."
+   ],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3390/ijerph13030298",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/1660-4601/13/3/298/pdf?version=1457432873",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3389/fpls.2026.1919603",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13627342",
+   "durum": "okundu",
+   "sozcuk": 7573,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Different lowercase letters indicate significant differences among treatments at P < 0.05.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "When utilizing the treated wastewater, the PW treatment evidently increased the fresh shoot biomass from 0.5754 to 8.2033g, corresponding to a 1326% increase compared with the TAP treatment (P < 0.05; Figure 2C).",
+     "sinif": "bulgu",
+     "birimler": [
+      "1326%"
+     ]
+    },
+    {
+     "cumle": "Additionally, plant height and leaf number were notably enhanced by 585% and 167%, respectively, with the PW treatment compared to TAP (Figures 2A, B).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "167%",
+      "585%"
+     ]
+    },
+    {
+     "cumle": "Different lowercase letters indicate significant differences among treatments at P < 0.05.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "With the PW wastewater irrigation, K concentrations in basil shoot were significantly increased by 1166% and 1036%, respectively, compared to that with TAP and RW.",
+     "sinif": "bulgu",
+     "birimler": [
+      "1036%",
+      "1166%"
+     ]
+    },
+    {
+     "cumle": "However, the PW treatment resulted in a significant 17% decrease in root potassium (K) concentration compared to TAP.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "17%"
+     ]
+    },
+    {
+     "cumle": "For instance, Mn levels in basil irrigated with PW wastewater evidently increased by 308% and 474%, respectively, compared to that with TAP and RW.",
+     "sinif": "bulgu",
+     "birimler": [
+      "308%",
+      "474%"
+     ]
+    },
+    {
+     "cumle": "However, basil grown with NUT exhibited similar Mn concentrations in the roots as TAP, while basil irrigated with PW showed 229% and 170% higher Mn concentrations in roots than TAP and NUT, respectively.",
+     "sinif": "bulgu",
+     "birimler": [
+      "170%",
+      "229%"
+     ]
+    },
+    {
+     "cumle": "Different lowercase letters indicate significant differences among treatments at P < 0.05.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Different lowercase letters indicate significant differences among treatments at P < 0.05.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Interestingly, no significant difference was observed in dry biomass between the NUT and PW treatments.",
+    "No significant difference was observed between these treatments (Figure 3A).",
+    "Moreover, there was no significant difference among shoot Zn concentration with TAP, PW and RW treatments."
+   ],
+   "orneklem": [
+    "n = 3",
+    "n=3"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 48
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 46
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 42
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 40
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 37
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 36
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 34
+   },
+   {
+    "ad": "King Saud University",
+    "sayi": 29
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 29
+   },
+   {
+    "ad": "National Research Council",
+    "sayi": 27
+   },
+   {
+    "ad": "Delft University of Technology",
+    "sayi": 25
+   },
+   {
+    "ad": "University of Technology Sydney",
+    "sayi": 24
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 415
+   },
+   {
+    "ad": "China",
+    "sayi": 254
+   },
+   {
+    "ad": "India",
+    "sayi": 236
+   },
+   {
+    "ad": "Spain",
+    "sayi": 206
+   },
+   {
+    "ad": "Italy",
+    "sayi": 191
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 172
+   },
+   {
+    "ad": "Germany",
+    "sayi": 135
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 134
+   },
+   {
+    "ad": "Australia",
+    "sayi": 128
+   },
+   {
+    "ad": "Egypt",
+    "sayi": 127
+   },
+   {
+    "ad": "Canada",
+    "sayi": 103
+   },
+   {
+    "ad": "France",
+    "sayi": 95
+   }
+  ],
+  "turkiye": 87
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 195.1,
+ "ram_mb_tepe": 223.8,
+ "ts": "2026-12-13T21:18:18Z",
+ "publish_enabled": false
+}

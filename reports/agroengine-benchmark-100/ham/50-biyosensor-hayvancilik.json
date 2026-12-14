@@ -1,0 +1,1653 @@
+{
+ "no": 50,
+ "ad": "biyosensor-hayvancilik",
+ "baslik": "Hayvancılıkta yeni nesil biyosensörler",
+ "soru": "Giyilebilir ve süt/ter/tükürük tabanlı biyosensörler hayvan sağlığı ve üremesini hangi doğrulukla izledi?",
+ "sorgular": [
+  [
+   "en",
+   "wearable biosensor livestock health monitoring cattle"
+  ],
+  [
+   "tr",
+   "hayvancılık biyosensör giyilebilir sağlık izleme"
+  ],
+  [
+   "de",
+   "Biosensor Nutztiere Gesundheitsüberwachung"
+  ],
+  [
+   "fr",
+   "biocapteur bétail surveillance santé"
+  ],
+  [
+   "es",
+   "biosensor ganado monitoreo salud"
+  ],
+  [
+   "pt",
+   "biossensor bovinos monitoramento saúde"
+  ],
+  [
+   "ja",
+   "バイオセンサー 家畜 健康監視"
+  ],
+  [
+   "zh",
+   "生物传感器 家畜 健康监测"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "wearable biosensor livestock health monitoring cattle",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "wearable biosensor livestock health monitoring cattle",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "wearable biosensor livestock health monitoring cattle",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "wearable biosensor livestock health monitoring cattle",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "hayvancılık biyosensör giyilebilir sağlık izleme",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "hayvancılık biyosensör giyilebilir sağlık izleme",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "hayvancılık biyosensör giyilebilir sağlık izleme",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Biosensor Nutztiere Gesundheitsüberwachung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Biosensor Nutztiere Gesundheitsüberwachung",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Biosensor Nutztiere Gesundheitsüberwachung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "biocapteur bétail surveillance santé",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "biocapteur bétail surveillance santé",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "biocapteur bétail surveillance santé",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "biosensor ganado monitoreo salud",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "biosensor ganado monitoreo salud",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "biosensor ganado monitoreo salud",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "biossensor bovinos monitoramento saúde",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "biossensor bovinos monitoramento saúde",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "biossensor bovinos monitoramento saúde",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "バイオセンサー 家畜 健康監視",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "バイオセンサー 家畜 健康監視",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "バイオセンサー 家畜 健康監視",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "生物传感器 家畜 健康监测",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "生物传感器 家畜 健康监测",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "生物传感器 家畜 健康监测",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 160,
+ "tekil_aday": 44,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/ani11102779",
+   "doi": "10.3390/ani11102779",
+   "baslik": "Wearable Wireless Biosensor Technology for Monitoring Cattle: A Review",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani11102779",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The WWSS showed high performance in most parameters, although some parameters (e.g., drinking time) need to be improved, and considerable heterogeneity of performance levels was observed under various conditions (average I2 = 76%).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "76%"
+     ]
+    },
+    {
+     "cumle": "Therefore, guidelines for the evaluation criteria for studies evaluating WWSS performance should be drawn up.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.62310/liab.v6i2.436",
+   "doi": "10.62310/liab.v6i2.436",
+   "baslik": "AI-assisted disease diagnosis and health monitoring in livestock: Current applications, challenges, and future prospects",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Letters In Animal Biology",
+   "url": "https://doi.org/10.62310/liab.v6i2.436",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ID",
+     "PK",
+     "UZ"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5713/ab.260154",
+   "doi": "10.5713/ab.260154",
+   "baslik": "- Invited Review - Biosensors in precision livestock farming in dairy production: decoding animals' needs.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animal bioscience",
+   "url": "https://doi.org/10.5713/ab.260154",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fendo.2026.1799702",
+   "doi": "10.3389/fendo.2026.1799702",
+   "baslik": "Endocrine-metabolic regulation during the transition period in dairy cows: mechanisms, biomarkers, and emerging diagnostics for subclinical ketosis.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in endocrinology",
+   "url": "https://doi.org/10.3389/fendo.2026.1799702",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Alterations in circulating insulin, growth hormone, insulin-like growth factor-1, and cortisol promote nutrient partitioning toward lactation, enhance adipose tissue lipolysis, and increase the release of non-esterified fatty acids (NEFAs) into the bloodstream.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17051/njahsl/03.01.11",
+   "doi": "10.17051/njahsl/03.01.11",
+   "baslik": "Smart Biosensor-Based Health Monitoring System for Early Disease Detection in Livestock",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "National Journal of Animal Health and Sustainable Livestock",
+   "url": "https://aasrresearch.com/index.php/NJAHSL/article/view/430",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The suggested system will combine multi-modal wearable biosensors that could detect the body temperature, heart rate, rumination patterns, and locomotion activity, and deliver the information to a mobile and cloud-based analytics system.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Early warning sent by the system helped to intervene swiftly and in the process, it cut down on the costs of treatment and as well as lowered the losses incurred in productivity and enhanced the overall recovery results.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Such results highlight the potential of smart biosensing technologies in the provision of sustainable livestock health management, increased disease prevention approaches, and the long-term sustainability of the agricultural sector.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani15152313",
+   "doi": "10.3390/ani15152313",
+   "baslik": "The Role of Sensor Technologies in Estrus Detection in Beef Cattle: A Review of Current Applications.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani15152313",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:uso de biosensores enzimáticos para la determinación de cadmio en aguas naturales empleadas en la industria lechera",
+   "doi": null,
+   "baslik": "Uso de biosensores enzimáticos para la determinación de cadmio en aguas naturales empleadas en la industria lechera",
+   "yil": 2011,
+   "dil": "es",
+   "dergi": "Revista Politécnica",
+   "url": "https://revistas.elpoli.edu.co/index.php/pol/article/view/201",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1002/vms3.71207",
+   "doi": "10.1002/vms3.71207",
+   "baslik": "Precision Livestock Farming Technologies for Sheep Welfare in Extensive Systems: A Comprehensive Review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Veterinary medicine and science",
+   "url": "https://doi.org/10.1002/vms3.71207",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conclusions Advances in cost-effective sensors, standardized welfare indicators and participatory technology design may facilitate wider adoption of PLF tools, supporting improved animal welfare, productivity and sustainability in extensive sheep production systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/bios16060316",
+   "doi": "10.3390/bios16060316",
+   "baslik": "Magnetometry for Agriculture and Animal Systems: From Classical Sensors to Quantum-Enabled Biosensing.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Biosensors",
+   "url": "https://doi.org/10.3390/bios16060316",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16091333",
+   "doi": "10.3390/ani16091333",
+   "baslik": "Sensor-Based Precision Feeding Systems in Animal Production: Technologies and Applications.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16091333",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/v18060608",
+   "doi": "10.3390/v18060608",
+   "baslik": "From Control to Eradication: The Role of Point-of-Care Testing in Modernising Australia's Bovine Viral Diarrhoea (BVD) Disease Management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Viruses",
+   "url": "https://doi.org/10.3390/v18060608",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fvets.2026.1807199",
+   "doi": "10.3389/fvets.2026.1807199",
+   "baslik": "Estrus detection in dairy cattle: an updated review on strategies and technologies.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in veterinary science",
+   "url": "https://doi.org/10.3389/fvets.2026.1807199",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16162516",
+   "doi": "10.3390/ani16162516",
+   "baslik": "Heat Stress Detection in Dairy Cattle Using Intraruminal Bolus Sensors.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16162516",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/ojim.2025.3589706",
+   "doi": "10.1109/ojim.2025.3589706",
+   "baslik": "3D-Printed Wearable Biosensors for Livestock Health Monitoring",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "IEEE Open Journal of Instrumentation and Measurement",
+   "url": "https://doi.org/10.1109/ojim.2025.3589706",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods14050744",
+   "doi": "10.3390/foods14050744",
+   "baslik": "Recent Advances in Biosensor Technologies for Meat Production Chain.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods14050744",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33545/26174693.2024.v8.i4sf.1027",
+   "doi": "10.33545/26174693.2024.v8.i4sf.1027",
+   "baslik": "Digital livestock farming: A review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "International Journal of Advanced Biochemistry Research",
+   "url": "https://doi.org/10.33545/26174693.2024.v8.i4sf.1027",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.54097/jsmr3p86",
+   "doi": "10.54097/jsmr3p86",
+   "baslik": "Research on Biosensor Technology in Wearable Health Monitoring Equipment",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Highlights in Science, Engineering and Technology",
+   "url": "https://doi.org/10.54097/jsmr3p86",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.smhl.2022.100369",
+   "doi": "10.1016/j.smhl.2022.100369",
+   "baslik": "Intelligent wearable devices and biosensors for monitoring cattle health conditions: A review and classification",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Smart Health",
+   "url": "https://doi.org/10.1016/j.smhl.2022.100369",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.sbsr.2016.11.004",
+   "doi": "10.1016/j.sbsr.2016.11.004",
+   "baslik": "Recent advances in wearable sensors for animal health management",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Sensing and Bio-Sensing Research",
+   "url": "https://doi.org/10.1016/j.sbsr.2016.11.004",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/iembs.2008.4650309",
+   "doi": "10.1109/iembs.2008.4650309",
+   "baslik": "A survey on wearable biosensor systems for health monitoring",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "2008 30th Annual International Conference of the IEEE Engineering in Medicine and Biology Society",
+   "url": "https://doi.org/10.1109/iembs.2008.4650309",
+   "acik_erisim": false,
+   "lisans": "https://doi.org/10.15223/policy-029",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:smart livestock monitoring using iot and biosensor technologies",
+   "doi": null,
+   "baslik": "Smart Livestock Monitoring Using IoT and Biosensor Technologies",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Indo-American Journal of Agricultural and Veterinary Sciences",
+   "url": "https://iajavs.org/index.php/iajavs/article/view/56",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared to conventional twice-daily visual observation, the platform reduced disease event detection latency by 73% and increased oestrus detection rate by 31%.",
+     "sinif": "bulgu",
+     "birimler": [
+      "31%",
+      "73%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT",
+     "CH",
+     "EE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.55041/isjem08103",
+   "doi": "10.55041/isjem08103",
+   "baslik": "Smart Livestock Monitoring and Disease Prediction System",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Scientific Journal of Engineering and Management",
+   "url": "https://doi.org/10.55041/isjem08103",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.48175/ijarsct-31375",
+   "doi": "10.48175/ijarsct-31375",
+   "baslik": "Wearable Cattle Health and GPS Tracker",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Journal of Advanced Research in Science Communication and Technology",
+   "url": "https://doi.org/10.48175/ijarsct-31375",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/siu55565.2022.9864690",
+   "doi": "10.1109/siu55565.2022.9864690",
+   "baslik": "Giyilebilir Sensörler ile İnsan Hareketlerini İzleme Human Activity Monitoring via Wearable Sensors",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "2022 30th Signal Processing and Communications Applications Conference (SIU)",
+   "url": "https://doi.org/10.1109/siu55565.2022.9864690",
+   "acik_erisim": false,
+   "lisans": "https://doi.org/10.15223/policy-029",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31590/ejosat.658020",
+   "doi": "10.31590/ejosat.658020",
+   "baslik": "Sağlık 4.0’da Giyilebilir Teknolojilerden Sensör Yamalar Üzerine Bir İnceleme",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "European Journal of Science and Technology",
+   "url": "https://doi.org/10.31590/ejosat.658020",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.bios.2017.07.015",
+   "doi": "10.1016/j.bios.2017.07.015",
+   "baslik": "Recent advancement in biosensors technology for animal and livestock health management",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Biosensors and Bioelectronics",
+   "url": "https://doi.org/10.1016/j.bios.2017.07.015",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "TW"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:toxicologia de edulcorantes não calóricos sacarina ciclamato de sódio aspartame e sucralose revisão de literatura partes 1 e 2",
+   "doi": null,
+   "baslik": "Toxicologia de edulcorantes não calóricos: sacarina, ciclamato de sódio, aspartame e sucralose: revisão de literatura - partes 1 e 2",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+   "url": "https://hdl.handle.net/1843/4868",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "baslik:el mercado de entornos de vida mejorados para adultos mayores a través de la detección de bacterias patógenas en agua y alimentos una revisión para incorporar biosensores qcm",
+   "doi": null,
+   "baslik": "El mercado de entornos de vida mejorados para adultos mayores a través de la detección de bacterias patógenas en agua y alimentos: una revisión para incorporar biosensores QCM",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "Aglala",
+   "url": "https://revistas.uninunez.edu.co/aglala/article/view/2502",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.12677/sea.2021.102009",
+   "doi": "10.12677/sea.2021.102009",
+   "baslik": "Design and Implementation of Human Health Intelligent Monitoring System with Multi-Sensor",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Software Engineering and Applications",
+   "url": "https://doi.org/10.12677/sea.2021.102009",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1587/bplus.5.21",
+   "doi": "10.1587/bplus.5.21",
+   "baslik": "Data Gathering of a Vital Sensor and Its Application to Ubiquitous Health Care Monitoring",
+   "yil": 2011,
+   "dil": "ja",
+   "dergi": "IEICE Communications Society Magazine",
+   "url": "https://doi.org/10.1587/bplus.5.21",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 14,
+  "ornek": [
+   {
+    "baslik": "A Blockchain-Enabled Federated Neuro-Symbolic Framework for Secure Wearable Biosensor-Based Health Monitoring",
+    "neden": "dışlama terimi: patient"
+   },
+   {
+    "baslik": "Validation of Biosensors for Monitoring Feeding Behaviors in Hanwoo Cattle",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Dijital (Hassas) Teknolojiler ve Süt Sığırcılığında Kullanımı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Towards the One Exposome: harnessing artificial intelligence and digital health technologies across One Health toxicology, new approach met…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "- Invited Review - Advancing precision livestock farming: integrating artificial intelligence and emerging technologies for sustainable liv…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Serum amyloid A in the oral microenvironment: implications for inflammation, host-microbe interactions, and disease monitoring.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Impact of Farm Management Practices on &lt;i&gt;Salmonella&lt;/i&gt; Occurrence at the Farm Level-A Blend of Traditional Methods and Artifi…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Avances Tecnológicos en el Laboratorio Clínico para la Evaluación de la Función Renal en Pacientes Diabéticos e Hipertensos",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Explorando los avances y desafíos en la monitorización continua de los temblores para la enfermedad de Parkinson: una revisión sistemática",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Guía de Biotecnología Ambiental",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "MONITORAMENTO ATMOSFÉRICO DA PRESENÇA DE PESTICIDAS EMPREGANDO UM SISTEMA BIOSSENSOR-DRONE EM UMA LOCALIDADE AGRÍCOLA DA ILHA DO MARANHÃO",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Biyolojik Sistemlerde Gelecekteki Nano / biyosensör Ürünlerine Hazırlık",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/ani11102779",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2076-2615/11/10/2779/pdf?version=1632638843",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.62310/liab.v6i2.436",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://liabjournal.com/index.php/liab/article/download/436/137",
+   "durum": "okundu",
+   "sozcuk": 9741,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "in low-income and middle-income economies where the access to 99: 1-6.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Socio-economic implications of COVID-19 Syamsu JA, Natsir A, Yamin AA, Zain M, Tanuwiria UH, Yunilas, Amal I. (2024).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "IOCAG2023-16878 Frontier for Crop Improvement.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Another approach suggested a Siamese attention model",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "were combined with species-specific terms such as cattle, poultry, reduction of disease outbreaks.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.5713/ab.260154",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13089215",
+   "durum": "okundu",
+   "sozcuk": 9184,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Over the next 5 yr, progress will depend on improving robustness and long-term consistency, strengthening reference data acquisition, and integrating biosensors into cloud-based management systems with AI-assisted decision support.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Taken together, these trends suggest that biosensing is moving toward continuous, automated, and scalable monitoring infrastructures across dairy production systems [8,12].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This expanded definition implies that PLF biosensors should be viewed as components of a monitoring system, rather than as single analytical instruments.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Thus, the PLF-oriented definition clarifies why modern biosensing in dairy farming naturally spans biochemical, behavioral, and environmental domains and why it should be framed in relation to decision support rather than solely detection.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "From a management perspective, the decision point of at-animal biosensors is continuous monitoring of behavior and physiology, which enables early warning and timely intervention, for example, estrus alerts, deviations suggestive of health disorders, and patterns consistent with heat stress risk.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Biosensing in PLF should be understood as a system rather than a standalone device, because practical value is created only when signals are transformed into reliable information and delivered in a form that supports management actions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This stack clarifies why PLF biosensing should be evaluated not only by sensing accuracy but also by end-to-end reliability, including data transmission stability, the validity and generalizability of analytics, and the usability of visualization under commercial farm conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "This section summarizes representative biosensor systems by category, emphasizing their advantages, constraints, and recommended farm settings.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Ear tags are often recommended when farms want a lightweight device that can add temperature information in addition to activity and feeding proxies.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "They are recommended when locomotion monitoring is a priority and when barn hygiene and tag cleaning logistics are manageable.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "100 animals"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 18
+   },
+   {
+    "ad": "University of Guelph",
+    "sayi": 13
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 12
+   },
+   {
+    "ad": "Virginia Tech",
+    "sayi": 11
+   },
+   {
+    "ad": "Texas A&M University",
+    "sayi": 11
+   },
+   {
+    "ad": "University of Milan",
+    "sayi": 9
+   },
+   {
+    "ad": "Indian Veterinary Research Institute",
+    "sayi": 8
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 8
+   },
+   {
+    "ad": "Magyar Agrár- és Élettudományi Egyetem",
+    "sayi": 7
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 7
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 7
+   },
+   {
+    "ad": "National Research Council",
+    "sayi": 7
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "India",
+    "sayi": 109
+   },
+   {
+    "ad": "United States",
+    "sayi": 95
+   },
+   {
+    "ad": "China",
+    "sayi": 71
+   },
+   {
+    "ad": "Italy",
+    "sayi": 51
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 44
+   },
+   {
+    "ad": "Canada",
+    "sayi": 33
+   },
+   {
+    "ad": "Australia",
+    "sayi": 31
+   },
+   {
+    "ad": "South Korea",
+    "sayi": 28
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 27
+   },
+   {
+    "ad": "Nigeria",
+    "sayi": 24
+   },
+   {
+    "ad": "Germany",
+    "sayi": 21
+   },
+   {
+    "ad": "Spain",
+    "sayi": 21
+   }
+  ],
+  "turkiye": 16
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 249.0,
+ "ram_mb_tepe": 243.7,
+ "ts": "2026-12-14T06:20:06Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 9,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.3389/fpls.2026.1909243",
+    "baslik": "VOC biomarker-based wearable gas sensors for real-time &lt;i&gt;in situ&lt;/i&gt; monitoring of plant stress and health: applications and technical barriers.",
+    "kaynak": "agroengine-benchmark-100/46-uok-hastalik-erken-teshis",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1201/9781003758976-11",
+    "baslik": "Developments in sensor-based milk monitoring: assessing mastitis",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   },
+   {
+    "doi": "10.21203/rs.3.rs-6590196/v1",
+    "baslik": "Ion-Gated 3D-Printed Sensor for In Situ, Teat-Level Detection of Subclinical Mastitis",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3389/fvets.2025.1726719",
+    "baslik": "Supervised machine learning approaches for early detection of metabolic and udder health disorders in dairy cows using sensor-derived data.",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3168/jds.2020-19097",
+    "baslik": "Novel ways to use sensor data to improve mastitis management",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   },
+   {
+    "doi": "10.13031/2013.29771",
+    "baslik": "Time Series Analysis of Inline Sensor Milk Data in Mastitis Detection",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/ani13050780",
+    "baslik": "Innovations in Cattle Farming: Application of Innovative Technologies and Sensors in the Diagnosis of Diseases.",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3920/9789086867424_077",
+    "baslik": "The role of sensor measurements in treating mastitis on farms with an automatic milking system",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   },
+   {
+    "doi": null,
+    "baslik": "NOVEL SENSOR TECHNOLOGY FOR PLANT HEALTH MONITORING: LITERATURE REVIEW, REVISIT PRIOR ART, SENSOR PROTOTYPING, AND DEVELOP A NON-INVASIVE TESTING FRAMEWORK",
+    "kaynak": "pilot-global-solutions-20/20-bulus-firsatlari",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

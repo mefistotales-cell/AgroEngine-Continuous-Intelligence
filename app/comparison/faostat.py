@@ -12,11 +12,16 @@ import tempfile
 import urllib.parse
 import urllib.request
 import zipfile
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 API = "https://fenixservices.fao.org/faostat/api/v1/en/data/QCL"
 # API erişilemezse FAOSTAT toplu indirme dosyası (aynı veri, CSV).
 BULK = "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip"
+# K-014: aynı ham QCL ZIP'i aylık "FAOSTAT toplu" iş akışı `veri-faostat` Release ekine koyar. API düşünce önce o okunur;
+# FAO toplu sunucusuna ancak o da okunamazsa gidilir (aynı dosya iki yoldan indirilmesin).
+RELEASE_BULK = ("https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-faostat/"
+                "Production_Crops_Livestock_E_All_Data_.Normalized.zip")
 BULK_LIMIT = 400_000_000
 # Çukurova ile iklimce kıyaslanabilir Akdeniz ülkeleri + büyük üreticiler.
 AREAS = {223: "Türkiye", 203: "İspanya", 106: "İtalya", 84: "Yunanistan", 68: "Fransa", 231: "ABD", 59: "Mısır"}
@@ -41,6 +46,15 @@ PP_CITATION = "FAO. {year}. FAOSTAT: Agricultural producer prices. Accessed on {
 METHOD = "FAOSTAT QCL verim (üretim / hasat alanı veya hayvan başına); değer FAOSTAT biriminde, dönüştürülmedi"
 
 
+def _valid_value(value):
+    """Reject missing, nonnumeric, nonfinite and negative measurements; keep zero."""
+    try:
+        number = Decimal(str(value))
+        return number.is_finite() and number >= 0
+    except (InvalidOperation, ValueError, TypeError):
+        return False
+
+
 def url(years):
     items = list(ITEMS) + [i for i in PRODUCTION_ITEMS if i not in ITEMS]
     query = {"area": ",".join(map(str, AREAS)), "item": ",".join(map(str, items)),
@@ -63,7 +77,7 @@ def parse(payload, years):
             continue
         if area not in AREAS or item not in ITEMS or year not in {str(y) for y in years}:
             continue
-        if value in (None, "") or not unit or "yield" not in str(row.get("Element", "")).lower():
+        if not _valid_value(value) or not unit or "yield" not in str(row.get("Element", "")).lower():
             continue
         metric, subject = ITEMS[item]
         out.append({
@@ -93,7 +107,7 @@ def parse_prices(payload, years, accessed):
         element, unit, value, year = str(row.get("Element") or ""), str(row.get("Unit") or "").strip(), row.get("Value"), str(row.get("Year"))
         if area not in AREAS or item not in ITEMS or year not in {str(y) for y in years}:
             continue
-        if "producer price" not in element.lower() or "usd" not in (element + unit).lower() or value in (None, "") or not unit:
+        if "producer price" not in element.lower() or "usd" not in (element + unit).lower() or not _valid_value(value) or not unit:
             continue
         out.append({"metric": "producer_price", "label": "fiyat", "kind": "fiyat", "subject": ITEMS[item][1], "region": AREAS[area],
                     "period": year, "unit": unit, "value": str(value), "method": PP_METHOD,
@@ -119,7 +133,7 @@ def parse_production(payload, years):
             continue
         year, value, unit = str(row.get("Year")), row.get("Value"), str(row.get("Unit") or "").strip()
         if (area != TURKEY or item not in PRODUCTION_ITEMS or year not in {str(y) for y in years}
-                or str(row.get("Element", "")).lower() != "production" or value in (None, "") or unit not in ("t", "tonnes")):
+                or str(row.get("Element", "")).lower() != "production" or not _valid_value(value) or unit not in ("t", "tonnes")):
             continue
         out.append({"metric": "crop_production", "subject": PRODUCTION_ITEMS[item], "region": "Türkiye", "period": year, "unit": "t",
                     "method": PRODUCTION_METHOD, "value": str(value),
@@ -158,8 +172,8 @@ def bulk_rows(path, years):
                 yield row
 
 
-def fetch_bulk(years, opener=urllib.request.urlopen):
-    req = urllib.request.Request(BULK, headers={"User-Agent": "AgroEngineResearch"})
+def fetch_bulk(years, opener=urllib.request.urlopen, source=BULK):
+    req = urllib.request.Request(source, headers={"User-Agent": "AgroEngineResearch"})
     with tempfile.NamedTemporaryFile(suffix=".zip") as tmp:
         with opener(req, timeout=300) as r:
             size = 0
@@ -172,13 +186,17 @@ def fetch_bulk(years, opener=urllib.request.urlopen):
         return {"data": list(bulk_rows(tmp.name, years))}
 
 
+def fetch_release(years, opener=urllib.request.urlopen):
+    return fetch_bulk(years, opener, source=RELEASE_BULK)
+
+
 def run(output, years, opener=urllib.request.urlopen):
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
     attempts = []
     observations, status, method = [], "unavailable", None
     production = []
-    for name, getter in (("api", fetch), ("bulk", fetch_bulk)):
+    for name, getter in (("api", fetch), ("release", fetch_release), ("bulk", fetch_bulk)):
         try:
             payload = getter(years, opener)
             observations = parse(payload, years)
