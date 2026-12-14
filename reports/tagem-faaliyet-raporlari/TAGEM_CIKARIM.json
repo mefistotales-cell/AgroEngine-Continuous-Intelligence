@@ -1,0 +1,3180 @@
+{
+ "not": "Editörün sağladığı TAGEM birim faaliyet raporlarından otomatik çıkarım. Doğrulama adayıdır; bilgi hazinesine yazılmadı. Alıntılar en çok 300 karakter; belge depoya kopyalanmadı.",
+ "belgeler": {
+  "2022": {
+   "dosya": "0302b19b-2022_TAGEM_Faaliyet_Raporu.docx",
+   "sha256": "cf1e1cd306b6c26727d0bbb7f4c5f3a45c0076414773600d3df759881771caa4",
+   "birim_sayisi": 3252,
+   "referans": "paragraf"
+  },
+  "2023": {
+   "dosya": "60e6d359-2023_TAGEM_Faaliyet_Raporu.docx",
+   "sha256": "8ab1cc544aa892129d5d2c3f636e39659065479bce43b5f9ae28386fc572114f",
+   "birim_sayisi": 3317,
+   "referans": "paragraf"
+  },
+  "2024": {
+   "dosya": "c5163f39-2024_Y_l__TAGEM_Birim_Faaliyet_Raporu.pdf",
+   "sha256": "57df242a39bb69385a0fc9742147df8da67861ed1d1e2a3d3e85ce88b7d127f8",
+   "birim_sayisi": 74,
+   "referans": "sayfa"
+  },
+  "2025": {
+   "dosya": "40eb2ff0-TAGEM_Faaliyet_Raporu_2025.pdf",
+   "sha256": "45fd4e24e66a985eebfa003ee119de9ee20bef0b71d7eb85de539c3b5086d115",
+   "birim_sayisi": 90,
+   "referans": "sayfa"
+  }
+ },
+ "yillar": {
+  "2022": {
+   "gostergeler": [
+    {
+     "kod": "1.1.4",
+     "ad": "Bitkisel üretim için geliştirilecek çeşit sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 68,
+     "hedef_B": 394,
+     "gerceklesme_C": 408,
+     "performans_yuzde": 104.3,
+     "yer": "p. 3771"
+    },
+    {
+     "kod": "1.1.5",
+     "ad": "Bitki sağlığında geliştirilen biyolojik ve/veya biyoteknik mücadele ürünü ve metodu sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 3,
+     "hedef_B": 15,
+     "gerceklesme_C": 15,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3777"
+    },
+    {
+     "kod": "1.2.4",
+     "ad": "Geliştirilen biyolojik ürün, teşhis metodu ve epidemiyolojisi tespit edilen hastalıkların sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 5,
+     "hedef_B": 25,
+     "gerceklesme_C": 25,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3810"
+    },
+    {
+     "kod": "1.2.5",
+     "ad": "Enstitülerde hayvan ıslahına yönelik yürütülen yıllık proje sayısı",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 10,
+     "hedef_B": 10,
+     "gerceklesme_C": 10,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3816"
+    },
+    {
+     "kod": "1.3.4",
+     "ad": "Alt sektörler için hazırlanan orta ve uzun vadeli politika raporu sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 25,
+     "baslangic_A": 5,
+     "hedef_B": 20,
+     "gerceklesme_C": 20,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3850"
+    },
+    {
+     "kod": "3.1.3",
+     "ad": "Yıllık stokları belirlenen ticari olarak avcılığı yapılan balık türü sayısı",
+     "hedefe_etki_yuzde": 35,
+     "baslangic_A": 5,
+     "hedef_B": 5,
+     "gerceklesme_C": 5,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3878"
+    },
+    {
+     "kod": "5.1.1",
+     "ad": "Erozyon ve Çölleşme ile mücadele kapsamında yürütülen ulusal ve uluslararası proje sayısı (Kümülatif )*",
+     "hedefe_etki_yuzde": 50,
+     "baslangic_A": 15,
+     "hedef_B": 17,
+     "gerceklesme_C": 18,
+     "performans_yuzde": 150.0,
+     "yer": "p. 3908"
+    },
+    {
+     "kod": "5.1.3",
+     "ad": "Erozyon ve çölleşme ile mücadele kapsamında eğitim verilen uzman/personel sayısı (Kümülatif )*",
+     "hedefe_etki_yuzde": 30,
+     "baslangic_A": 40,
+     "hedef_B": 75,
+     "gerceklesme_C": 75,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3914"
+    },
+    {
+     "kod": "5.2.2",
+     "ad": "Arazi tahribatı ve erozyonu önlemeye yönelik sonuçlanan araştırma proje sayısı (Kümülatif )*",
+     "hedefe_etki_yuzde": 40,
+     "baslangic_A": 3,
+     "hedef_B": 4,
+     "gerceklesme_C": 3,
+     "performans_yuzde": 0.0,
+     "yer": "p. 3944"
+    },
+    {
+     "kod": "5.3.1",
+     "ad": "İklim değişikliğine uyum ve tarımsal kuraklık proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 11,
+     "hedef_B": 24,
+     "gerceklesme_C": 29,
+     "performans_yuzde": 138.46,
+     "yer": "p. 3974"
+    },
+    {
+     "kod": "5.3.2",
+     "ad": "Emisyonları ölçme, izleme ve azaltım proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 4,
+     "hedef_B": 11,
+     "gerceklesme_C": 14,
+     "performans_yuzde": 142.86,
+     "yer": "p. 3980"
+    },
+    {
+     "kod": "5.3.3",
+     "ad": "Tarım ve mera topraklarında erozyonu belirlemek ve önlemek için yapılan proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 9,
+     "hedef_B": 17,
+     "gerceklesme_C": 17,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3986"
+    },
+    {
+     "kod": "6.1.1",
+     "ad": "Halk elinde ve Araştırma Enstitülerinde canlı olarak korunan hayvan ırkı sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 30,
+     "baslangic_A": 25,
+     "hedef_B": 27,
+     "gerceklesme_C": 27,
+     "performans_yuzde": 100.0,
+     "yer": "p. 4017"
+    },
+    {
+     "kod": "6.1.2",
+     "ad": "Arazi ve tohum gen bankalarında korunan bitki örneğindeki artış oranı (%)",
+     "hedefe_etki_yuzde": 50,
+     "baslangic_A": 1.24,
+     "hedef_B": 0.5,
+     "gerceklesme_C": 1.87,
+     "performans_yuzde": 374.0,
+     "yer": "p. 4023"
+    },
+    {
+     "kod": "6.1.3",
+     "ad": "Gıda endüstrisinde kullanılan yerli starter kültürlerin geliştirilmesine yönelik yapılan proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 1,
+     "hedef_B": 5,
+     "gerceklesme_C": 6,
+     "performans_yuzde": 125.0,
+     "yer": "p. 4029"
+    },
+    {
+     "kod": "7.3.2",
+     "ad": "Hizmet içi eğitimler kapsamında yabancı dil eğitimine katılan Ar-Ge personeli sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 50,
+     "hedef_B": 323,
+     "gerceklesme_C": 267,
+     "performans_yuzde": 79.5,
+     "yer": "p. 4059"
+    },
+    {
+     "kod": "7.4.2",
+     "ad": "Ar-Ge destek programı ve Kamu – Özel sektör işbirliği kapsamında yapılan proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 50,
+     "baslangic_A": 52,
+     "hedef_B": 216,
+     "gerceklesme_C": 214,
+     "performans_yuzde": 98.8,
+     "yer": "p. 4087"
+    }
+   ],
+   "personel_toplam": {
+    "deger": 6615,
+    "yer": "p. 189"
+   },
+   "butce_tl": {
+    "baslangic": 197231000,
+    "revize": 214523530,
+    "harcama": 213528590,
+    "yer": "p. 1632"
+   },
+   "gorevler": {
+    "1": {
+     "gorev": "Su kıtlığı",
+     "toplam_eslesme": 21,
+     "ornekler": [
+      {
+       "yer": "p. 867",
+       "alinti": "Bu kapsamda bugüne kadar yapılan Ar-Ge çalışmalarıyla elde edilen veriler değerlendirilerek “Türkiye’de Yetiştirilen Kültür Bitkileri için Kısıntılı Sulama Rehberi” 2022 yılında basılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 872",
+       "alinti": "Bitkinin ne zaman ve ne kadar sulama suyuna gereksinim duyduğunun tahmin edilmesinde kullanılan yöntemlerden, özellikle İHA (İnsansız Hava Araçları) sistemlerinin yaygın olarak kullanılması ile birlikte hassas tarımda uzaktan algılama yöntemlerinin kullanımı yaygınlaşmaktadır. (İHA) üzerine yerleşt…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 876",
+       "alinti": "Bu çalışmalar neticesinde elde edilen sonuçlara dayandırılarak Yüzey altı damla sulama destekleme programı Bakanlığımızca yayınlanmakta olan 2016–2020 Kırsal Kalkınma Destekleri Kapsamında Bireysel Sulama Sistemlerinin Desteklenmesi Hakkında Tebliğ (TEBLİĞ NO: 2017/48) içerisinde yer almıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 881",
+       "alinti": "Türkiye’de Kullanılan Damla Sulama Sistemlerinin Teknik Performanslarının Belirlenmesi ve Damla Sulama Desteklemelerinin Etki Analizi Projesi tanıtım faaliyetleri 2022 yılında devam etmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 896",
+       "alinti": "“Tarımsal Su Kullanım Etkinliğinin Uydu ve İnsansız Hava Araçları Kullanılarak İyileştirilmesi” projesi (AB Eğitim Programları 2020), AB Eğitim ve Gençlik Programları Merkezi Başkanlığı Erasmus+Programı Mesleki Eğitim Stratejik Ortaklıklar (KA202) Faaliyeti kapsamında TAGEM partnerliğininde yer ald…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 903",
+       "alinti": "Bakü Avrasiya Üniversitesi tarafından 28 Nisan 2022 tarihinde organize edilen Uluslararası Bilimsel Araştırma kongresinde “Yüzeyaltı damla Sulamada İşletme, Bakım ve Yönetim” başlıklı bildiri sunulmuştur.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 904",
+       "alinti": "Dicle Üniversitesi tarafından 12-15 Mayıs 2022tarihinde organize edilen Uluslararası Tarımsal Yapılar ve Sulama Kongre ve Çalıştayı kapsamında, “Tarımsal Sulama Araştırmalarında “Yüzeyaltı Damla Sulama” Projelerinin Değerlendirilmesi”, “Su Şurası Kapsamında Sulama Araştırma Geliştirme Faaliyetleri…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 927",
+       "alinti": "Toplam 22 Enstitü Laboratuvarı tarımsal amaçlı toprak, bitki ve sulama suyu analizlerinde yetkilendirilmiş olup, 3 laboratuvar (Ankara, İzmir ve Gaziantep) toprak ve gübre analizlerinde akredite olmuşlardır.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "2": {
+     "gorev": "Narenciye hastalıkları",
+     "toplam_eslesme": 9,
+     "ornekler": [
+      {
+       "yer": "p. 453",
+       "alinti": "Turunçgil dünyasının bilinen en prestijli organizasyonu, ilki 1968’de Amerika Birleşik Devletleri’nde yapılan ve her 4 yılda bir dünyanın farklı ülkelerinde düzenlenen ‘’Uluslararası Turunçgil Kongresi’’nin 14.sü Mersin’de 6-11 Kasım 2022 tarihlerinde düzenlenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 517",
+       "alinti": "2022 yılında Örtü Altı Sebze Yetiştiriciliği, Turunçgil, Mercimek, Nohut, Zeytin, Bağ, Kiraz ve Vişne, Fındık, Pamuk, Antepfıstığı, Patates, Elma Armut ve Ayva, Şeftali ve Nektarin, Mısır, Kayısı, Buğday, Çeltik, Nar, Domates, Çilek, Ayçiçeği, Badem, İncir, Yaprağı Yenen Sebzeler, Ceviz Entegre Müc…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 335",
+       "alinti": "Portakal ve Diğer Turunçgillerde İhracata Yönelik Uçucu Yağların Elde Edilmesi.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 492",
+       "alinti": "KKTC’de Turunçgillerde Virüslerden Arındırma ve Çeşit Geliştirme Projesi",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 544",
+       "alinti": "Turunçgil Unlu biti (Planococcus citri)",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 548",
+       "alinti": "Turunçgil Unlu biti (Planococcus citri)",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 574",
+       "alinti": "Turunçgil Kırmızı kabuklu biti (Aonidiella aurantii)",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 579",
+       "alinti": "Turunçgilde Yaprak biti ve unlu bit",
+       "sayi_var": false
+      }
+     ]
+    },
+    "3": {
+     "gorev": "Buğday verim sınırı",
+     "toplam_eslesme": 23,
+     "ornekler": [
+      {
+       "yer": "p. 471",
+       "alinti": "Avrupa Birliği Horizon programı ERA-NET CoFund Gıda Sistemleri ve İklim (Food Systems and Climate) programı tarafından açılan çağrı sonucunda ülkemizin partner olarak yer aldığı “Bitkilerde Küresel Isınmanın Etkileri İle Mücadele Etme:CROPS FOR CHANGE (C4C)” projesi kapsamında patlıcan, pirinç ve b…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 517",
+       "alinti": "2022 yılında Örtü Altı Sebze Yetiştiriciliği, Turunçgil, Mercimek, Nohut, Zeytin, Bağ, Kiraz ve Vişne, Fındık, Pamuk, Antepfıstığı, Patates, Elma Armut ve Ayva, Şeftali ve Nektarin, Mısır, Kayısı, Buğday, Çeltik, Nar, Domates, Çilek, Ayçiçeği, Badem, İncir, Yaprağı Yenen Sebzeler, Ceviz Entegre Müc…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 810",
+       "alinti": "Ülkemizde yerleşik (Ankara) ofisleri bulunan CGIAR Araştırma Merkezleri; (1) CIMMYT Uluslararası Mısır ve Buğday Geliştirme Merkezi ve (2) ICARDA Uluslararası Kurak Alanlar Tarımsal Araştırma Merkezi.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 826",
+       "alinti": "2021 yılı Mart, Mayıs ve Haziran aylarında 3 kere özellikle buğday ve arpa için geleceğe yönelik tahminlere yönelik anket formları doldurulmuştur (hem ülke geneli hem de il düzeyinde saha gözlemlerinden yararlanılarak sorular cevaplanmaktadır).",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 873",
+       "alinti": "Tarımda dijitalleşme sürecinde, farklı iklim bölgelerinde buğday ve buna ek olarak, her bir bölgede öne çıkan stratejik bir bitki için İHA ve uydu sistemleri verilerine dayanan modeller geliştirilerek bitkisel üretim alanlarında bitki su tüketimi (ETc), kuraklık, vejetasyon takibi ve verim tahmini…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1175",
+       "alinti": "Ülkemizin en önemli stratejik ürünleri olan üzüm ve incirin Ege Bölgesi şartlarında iklim değişikliğinin fenolojik süreçlere, verim ve kaliteye olan etkilerini belirlemek için çalışmalar 2022 yılında devam etmiştir “İklim Değişikliğinin Tarım Üzerine Etkileri” çatı projesi kapsamında; “Artırılmış C…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1175",
+       "alinti": "Bitki gelişim modelleri ve IPCC’nin farklı RCP (4,5 ve 8,5) senaryoları dikkate alınarak buğday bitkisinin gelecek yıllardaki verim ve fizyolojik parametrelerindeki değişimini belirlemeyi amaçlayan “Farklı Bitki Gelişim Modelleri ile İklim Değişikliğinin Bazı Buğday Çeşitlerinde Verim ve Fizyolojik…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1175",
+       "alinti": "Ayrıca 2022 yılında “Buğday Yetiştiriciliğinin İklim Değişkenliğinden Etkilenebilirlik Derecesi ve Uyum Kapasitesinin Belirlenmesi” projesi gündeme alınmış ve proje ile Menemen bölgesinde farklı kotlarda buğday üretimi yapan çiftçilerin iklim değişikliğine uyum kapasitelerinin ve etkilenebilirlik d…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "4": {
+     "gorev": "Mısır sıcaklık stresi",
+     "toplam_eslesme": 18,
+     "ornekler": [
+      {
+       "yer": "p. 383",
+       "alinti": "Türkiye, değişmekle beraber yaklaşık olarak 2-2,5 milyon ton mısır ithal etmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 517",
+       "alinti": "2022 yılında Örtü Altı Sebze Yetiştiriciliği, Turunçgil, Mercimek, Nohut, Zeytin, Bağ, Kiraz ve Vişne, Fındık, Pamuk, Antepfıstığı, Patates, Elma Armut ve Ayva, Şeftali ve Nektarin, Mısır, Kayısı, Buğday, Çeltik, Nar, Domates, Çilek, Ayçiçeği, Badem, İncir, Yaprağı Yenen Sebzeler, Ceviz Entegre Müc…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 810",
+       "alinti": "Ülkemizde yerleşik (Ankara) ofisleri bulunan CGIAR Araştırma Merkezleri; (1) CIMMYT Uluslararası Mısır ve Buğday Geliştirme Merkezi ve (2) ICARDA Uluslararası Kurak Alanlar Tarımsal Araştırma Merkezi.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 812",
+       "alinti": "CGIAR’ın en üst düzey yönetim organı olarak kabul edilen ve sisteme katkı sağlayan donör ülke/kuruluşlardan oluşan Sistem Konseyi’nde ülkemiz, 2016 yılından günümüze İran ile dönüşümlü olarak (iki yıllık dönemler halinde) Batı Asya ve Kuzey Afrika (WANA) Bölgesi ülkelerini (Türkiye, Mısır, İran, Li…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 872",
+       "alinti": "Bitkinin ne zaman ve ne kadar sulama suyuna gereksinim duyduğunun tahmin edilmesinde kullanılan yöntemlerden, özellikle İHA (İnsansız Hava Araçları) sistemlerinin yaygın olarak kullanılması ile birlikte hassas tarımda uzaktan algılama yöntemlerinin kullanımı yaygınlaşmaktadır. (İHA) üzerine yerleşt…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1185",
+       "alinti": "Ülkemiz tarımsal üretiminde stratejik ürünleri olan buğday, ayçiçeği ve mısır da agrometeorolojik modeller ile uzaktan algılama yöntemleri ve coğrafi bilgi sistemleri kullanılarak verim-rekolte tahmin ve izleme çalışmaları “Ürün Verim Tahmin ve İzleme” Ülkesel Projesi ile 8 adet alt projede yürütül…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1194",
+       "alinti": "05-13 Kasım 2022 tarihlerinde Şarm El-Şeyh/MISIR’da düzenlenen Birleşmiş Milletler İklim Değişikliği Konferansına TAGEM (COP27) Tarım başlığında müzakerelere aktif katılım sağlanmış ve \"Türkiye Tarımında İklim Değişikliğine Uyum ve Azaltım Araştırmaları\" başlıklı bir sunum gerçekleştirilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1415",
+       "alinti": "2022 yılında yapılan GDO başvurularının değerlendirilmesi için bilimsel komiteler oluşturulmuş ve yapılan değerlendirmeler sonucunda; yem amaçlı genetiği değiştirilmiş 3 adet Soya ve 5 adet Mısır ile endüstriyel 4 adet Enzim ve yem amaçlı 2 adet Enzim onaylanmıştır.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "5": {
+     "gorev": "Robotik yabancı ot",
+     "toplam_eslesme": 13,
+     "ornekler": [
+      {
+       "yer": "p. 347",
+       "alinti": "TAGEM/18/AR-GE/40 “IMI Grubu Yabancı Ot İlaçlarına Dayanıklı Çeltik Çeşit ve Hatları Geliştirme Projesi” adlı proje ile; Elde edilen ümit var hatlar, önce gözlem bahçesi ve ön verim denemelerinde değerlendirildikten sonra, verim ve bölge verim denemelerinde denendi.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 347",
+       "alinti": "Çeltik verimi ve kalitesi yönünden üstün performans gösteren, IMI yabancı ot ilaçlarına dayanıklı hatlardan 2 tanesi tescile aday gösterildi.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 517",
+       "alinti": "Bitki zararlıları araştırmaları değerlendirme toplantısında 94 adet, bitki hastalıkları araştırmaları değerlendirme toplantısında 105 adet, ilaç ve toksikoloji araştırmaları değerlendirme toplantısında 21 adet ve yabancı ot araştırmaları değerlendirme toplantısında 26 adet proje olmak üzere toplam…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1307",
+       "alinti": "Yerli otonom sıra üzeri çapa makinası (ROBOTAGEM) ile ilgili çalışmalara 2022 yılında devam edilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 401",
+       "alinti": "Herbicide Resistant Rice Development For European Continental Project / Avrupa Ülkeleri İçin Yabancı Ot İlacına Dayanıklı Çeltik Geliştirme Projesi,",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 515",
+       "alinti": "Ülkemizde mevcut hastalık, zararlı ve yabancı otlar ile mücadelede, başta biyolojik mücadele olmak üzere alternatif mücadele metotlarının kullanılmasına öncelik vermek, zirai mücadele ilaçlarının kullanımını asgariye indirmek suretiyle, zirai mücadelenin ekonomik ve etkili bir şekilde yapılabilmesi…",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1204",
+       "alinti": "Lavanta ve Benzeri Tıbbi Aromatik Bitkilerin Yabancı Ot Mücadelesinde ve Hasadında Kullanılabilecek Prototip Tasarımı ve Uygulama Olanaklarının Araştırılması",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1205",
+       "alinti": "Bu faktörlerden birisi lavanta ve benzeri bitkilerin üretiminde karşılaşılan yabancı ot problemidir.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "6": {
+     "gorev": "Zirai don",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "7": {
+     "gorev": "Süt sığırı sıcak stres",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "p. 1175",
+       "alinti": "İklim değişikliğinin ve özellikle de artan sıcaklık şartlarında hayvansal üretim üzerine etkilerini belirlemek için “Artan Sıcaklık Stresinin Bazı Sığır Irklarında Süt Verimi ve Döl Verimine Etkisinin Belirlenmesi” projesi çalışmaları devam etmiştir.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "8": {
+     "gorev": "Buzağı sağlığı",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "p. 645",
+       "alinti": "2022 yılında 22 baş olmak üzere toplamda 517 embriyo transferi buzağısı elde edilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1375",
+       "alinti": "Buzağı İshallerine Neden Olan Escherichia coli Suşlarına Karşı Terapötik Bakteriyofaj Kokteyl Prototip Ürün Geliştirilmesi",
+       "sayi_var": false
+      }
+     ]
+    },
+    "9": {
+     "gorev": "Süt kalitesi sensörleri",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "10": {
+     "gorev": "Alternatif yem bitkileri",
+     "toplam_eslesme": 11,
+     "ornekler": [
+      {
+       "yer": "p. 280",
+       "alinti": "Yapılan toplantıda Serin İklim Tahılları grubunda 87 adet, Sıcak İklim Tahılları grubunda 22 adet, Yemeklik Tane Baklagiller grubunda 36 adet, Çayır Mera ve Yem Bitkileri grubunda 44 adet, Endüstri Bitkileri çalışma grubunda 91 adet ve Tıbbi ve Aromatik Bitkiler grubunda 56 adet proje görüşülmüş ve…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 329",
+       "alinti": "Bu amaç doğrultusunda her yıl olduğu gibi bu yıl da yürütülen bu projeler sonucunda 2022 yılında araştırma enstitülerinde tarla bitkileri türlerinde toplam 44 çeşit tescil ettirilmiştir (Serin İklimTahılları; 23, Sıcak İklim Tahılları; 4, Endüstri Bitkileri; 7, Çayır Mera ve Yem Bitkileri; 5, Yemek…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 430",
+       "alinti": "Genel Müdürlüğümüz ev sahipliğinde 22-23 Mart 2022 tarihlerinde “Yem Bitkileri Üretimi, Mevcut Durumu ve İklim Değişikliği Kapsamında Alınacak Önlemleri Değerlendirme Çalıştayı” düzenlenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 921",
+       "alinti": "Tescillenmiş olan AZOTEK-1, AZOTEK-2, AZOTEK-3 ve AZOTEK-FASULYE mikrobiyal gübreleriyle mikrobiyal gübre kullanımının yaygınlaştırılması ve çiftçilerimizde farkındalık yaratılması amacıyla nohut, kurufasulye, mercimek, fiğ, soya ve bezelye bitkileri ile Ankara, Antalya, Eskişehir, İzmir, Samsun, Ş…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1176",
+       "alinti": "Ege Bölgesinde organik ve konvansiyonel tarım sistemlerinde yetiştirilen çok yıllık bitkilerden olan yoncanın (Medicago sativa L.) toprak özellikleri, verim ve CO2 emisyonu üzerine etkisini araştırmaya yönelik iki adet projenin araştırma faaliyetlerine 2022 yılında başlanmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 2963",
+       "alinti": "Endüstri Bitkileri; 7, Çayır Mera ve Yem Bitkileri; 5, Yemeklik Tane Baklagiller; 1, Tıbbi ve Aromatik Bitkiler; 4 adet)",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 303",
+       "alinti": "Çayır Mera ve Yem Bitkileri Araştırmaları",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 334",
+       "alinti": "Mera Islahında Kullanılabilecek Yem Bitkisi Türlerinde Uygun Karışımların Belirlenmesi.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "11": {
+     "gorev": "Mera rehabilitasyonu",
+     "toplam_eslesme": 16,
+     "ornekler": [
+      {
+       "yer": "p. 280",
+       "alinti": "Yapılan toplantıda Serin İklim Tahılları grubunda 87 adet, Sıcak İklim Tahılları grubunda 22 adet, Yemeklik Tane Baklagiller grubunda 36 adet, Çayır Mera ve Yem Bitkileri grubunda 44 adet, Endüstri Bitkileri çalışma grubunda 91 adet ve Tıbbi ve Aromatik Bitkiler grubunda 56 adet proje görüşülmüş ve…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 329",
+       "alinti": "Bu amaç doğrultusunda her yıl olduğu gibi bu yıl da yürütülen bu projeler sonucunda 2022 yılında araştırma enstitülerinde tarla bitkileri türlerinde toplam 44 çeşit tescil ettirilmiştir (Serin İklimTahılları; 23, Sıcak İklim Tahılları; 4, Endüstri Bitkileri; 7, Çayır Mera ve Yem Bitkileri; 5, Yemek…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1182",
+       "alinti": "Kurak ve yarı kurak alanlarda sürdürülebilir arazi yönetimin sağlanması başlığı altında; iklim değişikliğinin arazi bozunumu üzerindeki etkilerinin belirlenmesi, arazi üretkenlik dinamiğinin bozulması ve yeniden kazanılmasının sağlanmasında süreçler, mera ve tarım topraklarında karbon tutulumu ve e…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1190",
+       "alinti": "“ERA-GAS Grass to Gas-Meralarda Sera Gazı Yönetimi” projesi ve ICT Agri – 2 ortak çağrısında Avrupa Birliği Horizon 2020 Programı kapsamında desteklenen “Hayvansal Üretim Sistemlerinin Sera Gazı Yoğunluğunu Azaltmak İçin Yeni Teknolojiler, Çözümler ve Sistemler -G2G” projesi İngilterenin Koordinatö…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 2963",
+       "alinti": "Endüstri Bitkileri; 7, Çayır Mera ve Yem Bitkileri; 5, Yemeklik Tane Baklagiller; 1, Tıbbi ve Aromatik Bitkiler; 4 adet)",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 3986",
+       "alinti": "PG 5.3.3 Tarım ve mera topraklarında erozyonu belirlemek ve önlemek için yapılan proje sayısı (Kümülatif)",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 3997",
+       "alinti": "Çalışmalar ile yutak alanları olarak meralardan karbon kayıpları ile atmosfere salınan CO2 salımının azaltılması/sınırlandırılması hedeflenmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 303",
+       "alinti": "Çayır Mera ve Yem Bitkileri Araştırmaları",
+       "sayi_var": false
+      }
+     ]
+    },
+    "12": {
+     "gorev": "Arıtılmış su",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "p. 883",
+       "alinti": "Bu kapsamda yapılan Ar-Ge çalışmaları ile marjinal suların tarımda kullanılma imkanları ve koşulları araştırılarak düşük nitelikli suların çevreye duyarlı teknikler ile sulamada kullanılmasına katkı sağlaması amacı ile “Marjinal Suların Tarımsal Sulamada Kullanımının Araştırılması ve Döngüsel Ekono…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 892",
+       "alinti": "Avrupa Yeşil Eylem Mutabakatına Uyum Eylem Planı hedefleri içerisinde yer alan “Arıtılmış atık suların kullanımının geliştirilmesi ve yaygınlaştırılması ve Su kaynaklarının yönetiminde uzaktan algılama, sensörler ve bilişim uygulamalarının kullanımı, faydaları, gelişmeye açık yönleri üzerinde araşt…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "13": {
+     "gorev": "Agrivoltaik",
+     "toplam_eslesme": 4,
+     "ornekler": [
+      {
+       "yer": "p. 1334",
+       "alinti": "2022 yılı yatırım programına “Yenilenebilir Enerji Kaynaklarının Geliştirilmesi Projesi” kapsamında TAGEM ’in 49 Araştırma Enstitüsünün enerji ihtiyaçlarını yenilenebilir enerji kaynaklarından karşılamak amacıyla enstitülerin arazi ve çatı alanlarına Güneş Enerjisi Santralleri (GES) kurulması planl…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1334",
+       "alinti": "5 Yıl içerisinde tüm Araştırma Enstitülerimizde üretim için harcanan yüksek miktarda elektrik tüketiminin büyük bir kısmının güneş enerjisi ile karşılanarak elektrik tüketimine kullanılan bütçenin Ar-Ge çalışmalarında kullanılması sağlanacaktır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1324",
+       "alinti": "Bioreaktör ve Güneş Enerji Sistemlerinden Oluşan Sistemin Isıl Enerji Veriminin Araştırılmas",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 2834",
+       "alinti": "Bioreaktör ve Güneş Enerji Sistemlerinden Oluşan Sistemin Isıl Enerji Veriminin Araştırılması",
+       "sayi_var": false
+      }
+     ]
+    },
+    "14": {
+     "gorev": "Yağmur suyu hasadı",
+     "toplam_eslesme": 7,
+     "ornekler": [
+      {
+       "yer": "p. 1180",
+       "alinti": "Bu kapsamda; başta GAP Bölgesi olmak üzere, Ege Bölgesi ile İç Anadolu Bölgelerinde antepfıstığı, zeytin, kavun ile ağaçlandırma konularında 5 adet su hasadı araştırma projelerinden Ege Bölgesinde zeytin, Şanlıurfa yöresinde antepfıstığı ve Konya’da ağaçlandırma konularında yürütülen projeler sonuç…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1180",
+       "alinti": "Su Hasadı Projelerinde yağmur suyundan %85-90’a varan oranlarda toprakta bitki kökünde biriktirilmesi sağlanmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1180",
+       "alinti": "Yağmur suyu hasadı çalışılan ürünlerde kuru tarım konusuna göre 3-4 kat fazla verim alınmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1180",
+       "alinti": "2022 yılı içerisinde “Mikrohavza Su Hasadı ile Koruyucu Uygulamaların Toprakta Nem Birikimi, Buğday Verimi ve Karbon Bütçesine Etkileri” projesi gündeme alınmış ve proje ile su hasadı teknikleri ile karbon bütçesi arasında ilişkilerin ortaya konması hedeflenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1179",
+       "alinti": "Kuraklıkla Mücadelede Su Hasadı Teknikleri",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1180",
+       "alinti": "Kurak ve Yarı kurak bölgelerde suyun kısıtlı olduğu bölgelerde tarımsal üretimin sağlanması için yağmur suyunun yönetimi ve toprakta nemin tutulması amacıyla bölgelerinde ekonomik olarak önem kazanmış ürünleri dikkate alınarak hazırlanan ve ekonomik analizlerle desteklenen Su Hasadı Projeleri yürüt…",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1180",
+       "alinti": "Küresel iklim değişikliğinin önemli sonuçlarından biri olan ve ülkemizin sık sık etkisinde kaldığı kuraklıkla mücadelede yağmur suyunun bir damlasının bile etkin olarak kullanıldığı su hasadı çalışmaları üreticilere yol gösterici olmaktadır.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "15": {
+     "gorev": "Topraksız tarım",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "16": {
+     "gorev": "Raf ömrü",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "p. 4202",
+       "alinti": "Hasat ve hasat sonrası kayıpların azaltılmasına yönelik Ar-Ge faaliyetleri yürütülecektir.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "17": {
+     "gorev": "Mikroplastik",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "18": {
+     "gorev": "Araştırma sistemleri",
+     "toplam_eslesme": 39,
+     "ornekler": [
+      {
+       "yer": "p. 330",
+       "alinti": "Bu faaliyetlerde Kamu-Üniversite-Özel Sektör iş birliğini sağlamak amacıyla Ar-Ge Destek Programı kapsamında Tarla Bitkileri Araştırmaları Daire Başkanlığı olarak 2022 yılında Tarla Bitkileri alanında aşağıda belirtilen çağrı başlıklarında ilana çıkılmış olup, müracaat eden projelerin değerlendirme…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 337",
+       "alinti": "2022 yılında, AR-GE Destek Programı kapsamında önceki yıllarda desteklenen 10 adet proje sonuçlandırılmış olup;",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 345",
+       "alinti": "TÜBİTAK 1501 proje kapsamında başlatılan mutasyon ıslahından elde edilen materyaller ile çalışmalara devam edilmiş ve yeni dayanıklı kaynaklar geliştirilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 481",
+       "alinti": "Tarım ve Orman Bakanlığı Ar-Ge Destek Programı kapsamında 5 sebzecilik, 1 süs bitkileri ve 7 meyvecilik alanında olmak üzere 13 proje halen devam etmekte olup, bu projelere 2.626.256 TL destek verilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 593",
+       "alinti": "Tarım ve Orman Bakanlığı Ar-Ge Destek Programı 17.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 719",
+       "alinti": "Su Ürünleri Genetik Kaynakları Tescil Ulusal Komitesinin 27.05.2022 tarihinde gerçekleştirilen olağan toplantısında Mezgit (Merlangius merlangus), Mercan (Pagellus erythrinus), Dişlisazancık (Anatolichthys iconii) ve Kırkgöz Dişlisazancığı (Paraphanius mentoides) türlerinin tescil edilmesine karar…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 771",
+       "alinti": "2022 Yılında AR-GE Destek Programı kapsamında önceki yıllarda kabul edilerek devam eden 104 proje için 29-30 Haziran 2022 ve 06 Aralık 2022 tarihlerinde Değerlendirme Kurulu Toplantısı yapılarak projelerin gelişme ve sonuç raporları görüşülmüştür.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 771",
+       "alinti": "2022 yılında Ar-Ge Destek Programı projeleri için 10,1 milyon TL destekleme ödemesi gerçekleştirilmiştir.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "19": {
+     "gorev": "Erken uyarı platformları",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "20": {
+     "gorev": "Buluş fırsatları",
+     "toplam_eslesme": 14,
+     "ornekler": [
+      {
+       "yer": "p. 1203",
+       "alinti": "Bu amaçla baklagilleri hasat ederek baklaları parçalayabilen, tohumu, baklayı ve sapı ayırabilen farklı tabla konfigrasyonlarına sahip hasat makinası prototipleri geliştirme projesine 2022 yılında devam edilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 634",
+       "alinti": "Proje kapsamında, yeni türlerle ilgili ileri araştırma ve geliştirme çalışmalarının yapılacağı, büyüme ve kültür özelliklerinin belirleneceği, aynı zamanda uzun süreli ıslah, seleksiyon, tescil ve patent çalışmalarının yürütüleceği bir Ar-Ge Merkezinin kurulması amaçlanmaktadır.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 683",
+       "alinti": "Türkiye Patentli Büyük Ebeveyn ve Ebeveyn Geliştirme Projeleri",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1202",
+       "alinti": "Baklagil Hasat Makinası Tasarımı ve Prototip İmalatı",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1204",
+       "alinti": "Lavanta ve Benzeri Tıbbi Aromatik Bitkilerin Yabancı Ot Mücadelesinde ve Hasadında Kullanılabilecek Prototip Tasarımı ve Uygulama Olanaklarının Araştırılması",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1205",
+       "alinti": "Bu proje kapsamında yapılacak işlemlerden birisi lavanta üretim alanlarında geliştirilen çapalama makinası prototipi ile yabancı ot mücadelesini sağlayarak maliyet ve zaman tasarrufu sağlanmasıdır.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1205",
+       "alinti": "Bu proje de düşük güç grubundaki traktörlerle çalıştırılabilecek, üç nokta askı sistemine bağlı ve traktör yanında çalışabilecek bir hasat makinası prototipi dizaynı ve imali ile en az kayıp ve yağ üretimine uygun hasat makinasının geliştirilmesini kapsayan proje devam etmektedir.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1307",
+       "alinti": "Prototip bağcılıkta gelecekte uygulanabilecek ilaçlama, gübreleme, toprak işleme vb. kültürel faaliyetlerde birlikte kullanılabilmesi amacıyla daha fazla güce ihtiyaç olduğu durumlarda sadece motor ve motor sürücü değiştirilerek araç üzerinde güncelleme yapılabilecek şekilde tasarlanacaktır.",
+       "sayi_var": false
+      }
+     ]
+    }
+   }
+  },
+  "2023": {
+   "gostergeler": [
+    {
+     "kod": "1.1.4",
+     "ad": "Bitkisel üretim için geliştirilecek çeşit sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 68,
+     "hedef_B": 394,
+     "gerceklesme_C": 408,
+     "performans_yuzde": 104.3,
+     "yer": "p. 3434"
+    },
+    {
+     "kod": "1.1.5",
+     "ad": "Bitki sağlığında geliştirilen biyolojik ve/veya biyoteknik mücadele ürünü ve metodu sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 3,
+     "hedef_B": 15,
+     "gerceklesme_C": 15,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3440"
+    },
+    {
+     "kod": "1.2.4",
+     "ad": "Geliştirilen biyolojik ürün, teşhis metodu ve epidemiyolojisi tespit edilen hastalıkların sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 5,
+     "hedef_B": 25,
+     "gerceklesme_C": 25,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3473"
+    },
+    {
+     "kod": "1.2.5",
+     "ad": "Enstitülerde hayvan ıslahına yönelik yürütülen yıllık proje sayısı",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 10,
+     "hedef_B": 10,
+     "gerceklesme_C": 10,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3479"
+    },
+    {
+     "kod": "1.3.4",
+     "ad": "Alt sektörler için hazırlanan orta ve uzun vadeli politika raporu sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 25,
+     "baslangic_A": 5,
+     "hedef_B": 20,
+     "gerceklesme_C": 20,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3513"
+    },
+    {
+     "kod": "3.1.3",
+     "ad": "Yıllık stokları belirlenen ticari olarak avcılığı yapılan balık türü sayısı",
+     "hedefe_etki_yuzde": 35,
+     "baslangic_A": 5,
+     "hedef_B": 5,
+     "gerceklesme_C": 5,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3541"
+    },
+    {
+     "kod": "5.1.1",
+     "ad": "Erozyon ve Çölleşme ile mücadele kapsamında yürütülen ulusal ve uluslararası proje sayısı (Kümülatif )*",
+     "hedefe_etki_yuzde": 50,
+     "baslangic_A": 15,
+     "hedef_B": 17,
+     "gerceklesme_C": 18,
+     "performans_yuzde": 150.0,
+     "yer": "p. 3571"
+    },
+    {
+     "kod": "5.1.3",
+     "ad": "Erozyon ve çölleşme ile mücadele kapsamında eğitim verilen uzman/personel sayısı (Kümülatif )*",
+     "hedefe_etki_yuzde": 30,
+     "baslangic_A": 40,
+     "hedef_B": 75,
+     "gerceklesme_C": 75,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3577"
+    },
+    {
+     "kod": "5.2.2",
+     "ad": "Arazi tahribatı ve erozyonu önlemeye yönelik sonuçlanan araştırma proje sayısı (Kümülatif )*",
+     "hedefe_etki_yuzde": 40,
+     "baslangic_A": 3,
+     "hedef_B": 4,
+     "gerceklesme_C": 3,
+     "performans_yuzde": 0.0,
+     "yer": "p. 3607"
+    },
+    {
+     "kod": "5.3.1",
+     "ad": "İklim değişikliğine uyum ve tarımsal kuraklık proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 11,
+     "hedef_B": 24,
+     "gerceklesme_C": 29,
+     "performans_yuzde": 138.46,
+     "yer": "p. 3637"
+    },
+    {
+     "kod": "5.3.2",
+     "ad": "Emisyonları ölçme, izleme ve azaltım proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 4,
+     "hedef_B": 11,
+     "gerceklesme_C": 14,
+     "performans_yuzde": 142.86,
+     "yer": "p. 3643"
+    },
+    {
+     "kod": "5.3.3",
+     "ad": "Tarım ve mera topraklarında erozyonu belirlemek ve önlemek için yapılan proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 9,
+     "hedef_B": 17,
+     "gerceklesme_C": 17,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3649"
+    },
+    {
+     "kod": "6.1.1",
+     "ad": "Halk elinde ve Araştırma Enstitülerinde canlı olarak korunan hayvan ırkı sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 30,
+     "baslangic_A": 25,
+     "hedef_B": 27,
+     "gerceklesme_C": 27,
+     "performans_yuzde": 100.0,
+     "yer": "p. 3680"
+    },
+    {
+     "kod": "6.1.2",
+     "ad": "Arazi ve tohum gen bankalarında korunan bitki örneğindeki artış oranı (%)",
+     "hedefe_etki_yuzde": 50,
+     "baslangic_A": 1.24,
+     "hedef_B": 0.5,
+     "gerceklesme_C": 1.87,
+     "performans_yuzde": 374.0,
+     "yer": "p. 3686"
+    },
+    {
+     "kod": "6.1.3",
+     "ad": "Gıda endüstrisinde kullanılan yerli starter kültürlerin geliştirilmesine yönelik yapılan proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 1,
+     "hedef_B": 5,
+     "gerceklesme_C": 6,
+     "performans_yuzde": 125.0,
+     "yer": "p. 3692"
+    },
+    {
+     "kod": "7.3.2",
+     "ad": "Hizmet içi eğitimler kapsamında yabancı dil eğitimine katılan Ar-Ge personeli sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 20,
+     "baslangic_A": 50,
+     "hedef_B": 323,
+     "gerceklesme_C": 267,
+     "performans_yuzde": 79.5,
+     "yer": "p. 3722"
+    },
+    {
+     "kod": "7.4.2",
+     "ad": "Ar-Ge destek programı ve Kamu – Özel sektör işbirliği kapsamında yapılan proje sayısı (Kümülatif)",
+     "hedefe_etki_yuzde": 50,
+     "baslangic_A": 52,
+     "hedef_B": 216,
+     "gerceklesme_C": 214,
+     "performans_yuzde": 98.8,
+     "yer": "p. 3750"
+    }
+   ],
+   "personel_toplam": {
+    "deger": 6482,
+    "yer": "p. 193"
+   },
+   "butce_tl": {
+    "baslangic": 410419000,
+    "revize": 523441896,
+    "harcama": 521530359,
+    "yer": "p. 1612"
+   },
+   "gorevler": {
+    "1": {
+     "gorev": "Su kıtlığı",
+     "toplam_eslesme": 20,
+     "ornekler": [
+      {
+       "yer": "p. 823",
+       "alinti": "Bitkinin ne zaman ve ne kadar sulama suyuna gereksinim duyduğunun tahmin edilmesinde kullanılan yöntemlerden, özellikle İHA (İnsansız Hava Araçları) sistemlerinin yaygın olarak kullanılması ile birlikte hassas tarımda uzaktan algılama yöntemlerinin kullanımı yaygınlaşmaktadır. (İHA) üzerine yerleşt…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 827",
+       "alinti": "Bu çalışmalar neticesinde elde edilen sonuçlara dayandırılarak Yüzeyaltı damla sulama destekleme programı Bakanlığımızca yayınlanmakta olan 2016–2020 Kırsal Kalkınma Destekleri Kapsamında Bireysel Sulama Sistemlerinin Desteklenmesi Hakkında Tebliğ (TEBLİĞ NO: 2017/48) içerisinde yer almıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 844",
+       "alinti": "“Tarımsal Su Kullanım Etkinliğinin Uydu ve İnsansız Hava Araçları Kullanılarak İyileştirilmesi” projesi (AB Eğitim Programları 2020), AB Eğitim ve Gençlik Programları Merkezi Başkanlığı Erasmus+Programı Mesleki Eğitim Stratejik Ortaklıklar (KA202) Faaliyeti kapsamında TAGEM’ in partner olarak yer a…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 849",
+       "alinti": "05 ve 06 Temmuz tarihlerindeki, SYGM organizasyonunda “TAIEX-Sulama Suyu Hizmetlerinin Fiyatlandırma İlkeleri ve Finansal Modelleri” Çalıştay programına katılım sağlanmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 875",
+       "alinti": "Toplam 23 Enstitü Laboratuvarı tarımsal amaçlı toprak, bitki ve sulama suyu analizlerinde yetkilendirilmiş olup, 3 laboratuvar (Ankara, İzmir ve Gaziantep) toprak ve gübre analizlerinde akredite olmuşlardır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 875",
+       "alinti": "Aşağıdaki tabloda görüldüğü üzere 2023 yılında Ocak- Kasım 2023 arasında toplam 16.933 adet toprak, 30.765 adet bitki, 738 sulama suyu ve 1.182 adet gübre örneğinde çeşitli analizler yapılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 2889",
+       "alinti": "Bitkinin ne zaman ve ne kadar sulama suyuna gereksinim duyduğunun tahmin edilmesinde kullanılan yöntemlerden, özellikle İHA (İnsansız Hava Araçları) sistemlerinin yaygın olarak kullanılması ile birlikte hassas tarımda uzaktan algılama yöntemlerinin kullanımı yaygınlaşmaktadır. (İHA) üzerine yerleşt…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 2909",
+       "alinti": "“Tarımsal Su Kullanım Etkinliğinin Uydu ve İnsansız Hava Araçları Kullanılarak İyileştirilmesi” projesi (AB Eğitim Programları 2020), AB Eğitim ve Gençlik Programları Merkezi Başkanlığı Erasmus+Programı Mesleki Eğitim Stratejik Ortaklıklar (KA202) Faaliyeti kapsamında TAGEM’in partner olarak yer al…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "2": {
+     "gorev": "Narenciye hastalıkları",
+     "toplam_eslesme": 10,
+     "ornekler": [
+      {
+       "yer": "p. 566",
+       "alinti": "TAGEM Araştırma Enstitülerimizden Alata Bahçe Kültürleri Araştırma Enstitüsü Müdürlüğü ev sahipliğinde, Adana Biyolojik Mücadele Araştırma Enstitüsü ve Bornova Zirai Mücadele Araştırma Enstitü Müdürlüğü ile birlikte kısırlaştırılmış Akdenizmeyve Sineği ve turunçgil bahçeleinde zararlı türlere fayda…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 301",
+       "alinti": "Portakal ve Diğer Turunçgillerde İhracata Yönelik Uçucu Yağların Eldesi.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 432",
+       "alinti": "KKTC’de Farklı Turunçgil Anaçlarının Performanslarının Belirlenmesi",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 480",
+       "alinti": "Turunçgil Unlu biti (Planococcus citri)",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 484",
+       "alinti": "Turunçgil Unlu biti (Planococcus citri)",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 508",
+       "alinti": "Turunçgil Unlubiti (Planococcus citri),",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 523",
+       "alinti": "Turunçgil Kırmızı kabuklu biti (Aonidiella aurantii)",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 527",
+       "alinti": "Turunçgil Unlubiti (Planococcus citri)",
+       "sayi_var": false
+      }
+     ]
+    },
+    "3": {
+     "gorev": "Buğday verim sınırı",
+     "toplam_eslesme": 21,
+     "ornekler": [
+      {
+       "yer": "p. 294",
+       "alinti": "Bazı türlere ait geliştirdiğimiz yeni çeşitlerimizin tohumculuk üretiminde kullanım oranları; buğdayda %60, arpada %68, tritikalede %72, yulafta %67, çeltikte %45, nohutta %68, mercimekte %84, pamukta %17, kuru fasulyede %2,53, ayçiçeğinde %0,26, mısırda %0,13, fiğde %81, yoncada %42 ve korungada %…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 568",
+       "alinti": "İzmir’de 1-10 Mayıs 2023 tarihlerinde Kazakistan, Kırgızistan, Fas, Türkiye, Tacikistan ve Özbekistan'dan uzmanların katılımıyla on günlük Buğday pası hastalıklarının bölgesel gıda güvenliğine yönelik büyüyen tehdidini değerlendirmek amacıyla eğitim çalıştayı düzenlenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 569",
+       "alinti": "2 Haziran 2023 tarihinde Bişkek'te “Kırgızistan'da buğday pası hastalıklarının yönetimine yönelik ulusal strateji ve acil durum planının onaylanması” başlıklı çalıştaya katılım sağlanmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 771",
+       "alinti": "Ülkemizde yerleşik (Ankara) ofisleri bulunan CGIAR Araştırma Merkezleri; (1) CIMMYT Uluslararası Mısır ve Buğday Geliştirme Merkezi ve (2) ICARDA Uluslararası Kurak Alanlar Tarımsal Araştırma Merkezi.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 795",
+       "alinti": "2023 yılı Mart, Mayıs ve Haziran aylarında MED-Amin erken uyarı tahminleri kapsamında buğday ve arpa özelinde anket formları hem ülke geneli hem de il düzeyinde saha gözlemlerinden yararlanılarak cevaplandırılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1116",
+       "alinti": "Bitki gelişim modelleri ve IPCC’nin farklı RCP (4,5 ve 8,5) senaryoları dikkate alınarak buğday bitkisinin gelecek yıllardaki verim ve fizyolojik parametrelerindeki değişimini belirlemeyi amaçlayan “Farklı Bitki Gelişim Modelleri ile İklim Değişikliğinin Bazı Buğday Çeşitlerinde Verim ve Fizyolojik…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1117",
+       "alinti": "Çiftçi ve üreticilerimizin değişen iklim şartlarındaki değişimlere olan farkındalığını belirlemek, iklim değişikliğine karşı dayanıklılıklarını tanımlamak ve arttırmaya yönelik öncelikleri belirlemek, değişen şartlara uyumu sağlamak için çiftçilerimize rehber olabilecek nitelikte “Tarımsal Üreticil…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1122",
+       "alinti": "Ülkesel ve bölgesel ölçekte çalışmalarımızın yanında lokal ölçekte çalışmalarımız kapsamında «Ankara İli Buğday Parsellerinde Tarımsal Kuraklık Hassasiyetinin Belirlenmesi, İzlenmesi ve Kuraklığa Dayanaklı Yönetim Politikalarının Geliştirilmesi» projesi ile “İklim Odası Koşullarında Kuraklık Stresi…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "4": {
+     "gorev": "Mısır sıcaklık stresi",
+     "toplam_eslesme": 16,
+     "ornekler": [
+      {
+       "yer": "p. 294",
+       "alinti": "Bazı türlere ait geliştirdiğimiz yeni çeşitlerimizin tohumculuk üretiminde kullanım oranları; buğdayda %60, arpada %68, tritikalede %72, yulafta %67, çeltikte %45, nohutta %68, mercimekte %84, pamukta %17, kuru fasulyede %2,53, ayçiçeğinde %0,26, mısırda %0,13, fiğde %81, yoncada %42 ve korungada %…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 322",
+       "alinti": "Türkiye, değişmekle beraber yaklaşık olarak 2-2,5 milyon ton mısır ithal etmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 771",
+       "alinti": "Ülkemizde yerleşik (Ankara) ofisleri bulunan CGIAR Araştırma Merkezleri; (1) CIMMYT Uluslararası Mısır ve Buğday Geliştirme Merkezi ve (2) ICARDA Uluslararası Kurak Alanlar Tarımsal Araştırma Merkezi.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 772",
+       "alinti": "CGIAR’ın en üst düzey yönetim organı olarak kabul edilen ve sisteme katkı sağlayan donör ülke/kuruluşlardan oluşan Sistem Konseyi’nde ülkemiz, 2016 yılından günümüze İran ile dönüşümlü olarak (iki yıllık dönemler halinde) Batı Asya ve Kuzey Afrika (WANA) Bölgesi ülkelerini (Türkiye, Mısır, İran, Li…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 823",
+       "alinti": "Bitkinin ne zaman ve ne kadar sulama suyuna gereksinim duyduğunun tahmin edilmesinde kullanılan yöntemlerden, özellikle İHA (İnsansız Hava Araçları) sistemlerinin yaygın olarak kullanılması ile birlikte hassas tarımda uzaktan algılama yöntemlerinin kullanımı yaygınlaşmaktadır. (İHA) üzerine yerleşt…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1116",
+       "alinti": "Değişen iklim koşullarının tarımsal zararlı yönetimi açısından değerlendirilmesini amaçlayan “Üç Farklı Ekolojik Lokasyonda İklim Değişikliğinin, Coccinellidae Türlerinin Populasyon Dağılımına Etkilerinin Belirlenmesi” projesinin sonuç raporu hazırlanmış olup proje ile 23 tür teşhis edilmiş ve bunl…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 2889",
+       "alinti": "Bitkinin ne zaman ve ne kadar sulama suyuna gereksinim duyduğunun tahmin edilmesinde kullanılan yöntemlerden, özellikle İHA (İnsansız Hava Araçları) sistemlerinin yaygın olarak kullanılması ile birlikte hassas tarımda uzaktan algılama yöntemlerinin kullanımı yaygınlaşmaktadır. (İHA) üzerine yerleşt…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 299",
+       "alinti": "Mısır, Yeşil Mercimek ve Kuru Fasulye Bitkilerinde İleri Teknolojiler Kullanılarak Abiyotik ve Biyotik Stres Faktörlerine Dayanıklı/Toleranslı, Pazar Taleplerine Uygun Çeşit Geliştirilmesi ve Yaygınlaştırılması.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "5": {
+     "gorev": "Robotik yabancı ot",
+     "toplam_eslesme": 16,
+     "ornekler": [
+      {
+       "yer": "p. 453",
+       "alinti": "Bitki zararlıları araştırmaları değerlendirme toplantısında 87 adet, bitki hastalıkları araştırmaları değerlendirme toplantısında 104 adet, ilaç ve toksikoloji araştırmaları değerlendirme toplantısında 19 adet ve yabancı ot araştırmaları değerlendirme toplantısında 28 adet proje olmak üzere toplam…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1256",
+       "alinti": "Yerli otonom sıra üzeri çapa makinası (ROBOTAGEM) ile ilgili çalışmalara 2023 yılında devam edilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1262",
+       "alinti": "Artan bu önem sebebiyle tarımda verim ve kaliteyi artırmak, kaynakların sürdürülebilir ve etkin kullanımını sağlamak, yabancı ot, hastalık ve bitki zararlıları ile mücadele yönetimi oluşturmak için tarımsal ilaçlama helikopteri TARKOPTER üretimi için 2023 yılında başlayan çalışmalarımız devam etmek…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1265",
+       "alinti": "Tip sıyırma yapabilen otonom robot tasarımı 2023 yılında tamamlanmış olup ve ticarileştirilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 334",
+       "alinti": "Avrupa Ülkeleri İçin Yabancı Ot İlacına Dayanıklı Çeltik Geliştirme Projesi (Herbicide Resistant Rice Development For European Continental Project) ile Agroekosistemler ve Ürün Etkinliğinin Geliştirilmesi İçin Su ve Besin Elementi Kullanımında Çözümler isimli projeler yürütülmektedir.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 449",
+       "alinti": "Ülkemizde mevcut hastalık, zararlı ve yabancı otlar ile mücadelede, başta biyolojik mücadele olmak üzere alternatif mücadele metotlarının kullanılmasına öncelik vermek, zirai mücadele ilaçlarının kullanımını asgariye indirmek suretiyle, zirai mücadelenin ekonomik ve etkili bir şekilde yapılabilmesi…",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 809",
+       "alinti": "Toplantıda, Azerbaycan tarafından tarla bitkileri alanında pamuk, şeker pancarı, ayçiçeği ve mısır önemli ürünler olarak sayılmış; bitki koruma (zararlı ve hastalıklarla mücadele, yabancı otlar, kimyasal uygulamalar) ve biyoteknoloji öncelikli alanlar olarak belirtilmiştir.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1144",
+       "alinti": "Lavanta ve Benzeri Tıbbi Aromatik Bitkilerin Yabancı Ot Mücadelesinde ve Hasadında Kullanılabilecek Prototip Tasarımı ve Uygulama Olanaklarının Araştırılması",
+       "sayi_var": false
+      }
+     ]
+    },
+    "6": {
+     "gorev": "Zirai don",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "p. 1260",
+       "alinti": "Proje kapsamında, üretilmesi planlanan İHA ve zirai donatımlar için, yerli ve kolay kullanımlı yer kontrol istasyonu yazılımı geliştirilmesi planlanmaktadır.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "7": {
+     "gorev": "Süt sığırı sıcak stres",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "p. 1116",
+       "alinti": "Bitki gelişim modelleri ve IPCC’nin farklı RCP (4,5 ve 8,5) senaryoları dikkate alınarak buğday bitkisinin gelecek yıllardaki verim ve fizyolojik parametrelerindeki değişimini belirlemeyi amaçlayan “Farklı Bitki Gelişim Modelleri ile İklim Değişikliğinin Bazı Buğday Çeşitlerinde Verim ve Fizyolojik…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "8": {
+     "gorev": "Buzağı sağlığı",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "p. 629",
+       "alinti": "AAGP’si kapsamında Kasım 2005 ile Kasım 2023 yılları arasında toplam 530 baş Embriyo Transferi (ET) buzağı doğmuştur.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1324",
+       "alinti": "Buzağı İshallerine Neden Olan Escherichia coli Suşlarına Karşı Terapötik Bakteriyofaj Kokteyl Prototip Ürün Geliştirilmesi",
+       "sayi_var": false
+      }
+     ]
+    },
+    "9": {
+     "gorev": "Süt kalitesi sensörleri",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "10": {
+     "gorev": "Alternatif yem bitkileri",
+     "toplam_eslesme": 13,
+     "ornekler": [
+      {
+       "yer": "p. 235",
+       "alinti": "Yapılan toplantıda Serin İklim Tahılları grubunda 80 adet, Sıcak İklim Tahılları grubunda 23 adet, Yemeklik Tane Baklagiller grubunda 38 adet, Çayır Mera ve Yem Bitkileri grubunda 44 adet, Endüstri Bitkileri çalışma grubunda 90 adet ve Tıbbi ve Aromatik Bitkiler grubunda 59 adet proje görüşülmüş ve…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 292",
+       "alinti": "Bu amaç doğrultusunda her yıl olduğu gibi bu yılda yürütülen bu projeler sonucunda 2023 yılında araştırma enstitülerinde tarla bitkileri türlerinde toplam 42 çeşit tescil ettirilmiştir (Serin İklimTahılları; 13, Sıcak İklim Tahılları; 0, Endüstri Bitkileri; 21, Çayır Mera ve Yem Bitkileri; 5, Yemek…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 294",
+       "alinti": "Bazı türlere ait geliştirdiğimiz yeni çeşitlerimizin tohumculuk üretiminde kullanım oranları; buğdayda %60, arpada %68, tritikalede %72, yulafta %67, çeltikte %45, nohutta %68, mercimekte %84, pamukta %17, kuru fasulyede %2,53, ayçiçeğinde %0,26, mısırda %0,13, fiğde %81, yoncada %42 ve korungada %…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 377",
+       "alinti": "Genel Müdürlüğümüzde Daire Başkanlığımız Çalışma Gruplarının görev ve sorumlulukları kapsamında yapılan çalışmaları ile ilgili olarak; 10 Ekim 2023 tarihinde Tahıllar ve Yemeklik Tane Baklagiller Araştırmaları Çalışma Grubu’nca “Dallı Darının Geleceği-Darı Yılında Dallı Darıyı Yeşertiyoruz” konusun…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 868",
+       "alinti": "Tescillenmiş olan AZOTEK-1, AZOTEK-2, AZOTEK-3 ve AZOTEK-FASULYE mikrobiyal gübreleriyle mikrobiyal gübre kullanımının yaygınlaştırılması ve çiftçilerimizde farkındalık yaratılması amacıyla nohut, kurufasulye, mercimek, fiğ, soya ve bezelye bitkileri ile Ankara, Antalya, Eskişehir, İzmir, Samsun, Ş…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1116",
+       "alinti": "Değişen iklim koşullarının tarımsal zararlı yönetimi açısından değerlendirilmesini amaçlayan “Üç Farklı Ekolojik Lokasyonda İklim Değişikliğinin, Coccinellidae Türlerinin Populasyon Dağılımına Etkilerinin Belirlenmesi” projesinin sonuç raporu hazırlanmış olup proje ile 23 tür teşhis edilmiş ve bunl…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1118",
+       "alinti": "Ege Bölgesinde organik ve konvansiyonel tarım sistemlerinde yetiştirilen çok yıllık bitkilerden olan yoncanın toprak özellikleri, verim ve CO2 emisyonu üzerine etkisini araştırmaya yönelik projenin araştırma faaliyetlerine 2023 yılında devam edilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 274",
+       "alinti": "Çayır Mera ve Yem Bitkileri Araştırmaları",
+       "sayi_var": false
+      }
+     ]
+    },
+    "11": {
+     "gorev": "Mera rehabilitasyonu",
+     "toplam_eslesme": 16,
+     "ornekler": [
+      {
+       "yer": "p. 235",
+       "alinti": "Yapılan toplantıda Serin İklim Tahılları grubunda 80 adet, Sıcak İklim Tahılları grubunda 23 adet, Yemeklik Tane Baklagiller grubunda 38 adet, Çayır Mera ve Yem Bitkileri grubunda 44 adet, Endüstri Bitkileri çalışma grubunda 90 adet ve Tıbbi ve Aromatik Bitkiler grubunda 59 adet proje görüşülmüş ve…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 292",
+       "alinti": "Bu amaç doğrultusunda her yıl olduğu gibi bu yılda yürütülen bu projeler sonucunda 2023 yılında araştırma enstitülerinde tarla bitkileri türlerinde toplam 42 çeşit tescil ettirilmiştir (Serin İklimTahılları; 13, Sıcak İklim Tahılları; 0, Endüstri Bitkileri; 21, Çayır Mera ve Yem Bitkileri; 5, Yemek…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 377",
+       "alinti": "Genel Müdürlüğümüzde Daire Başkanlığımız Çalışma Gruplarının görev ve sorumlulukları kapsamında yapılan çalışmaları ile ilgili olarak; 10 Ekim 2023 tarihinde Tahıllar ve Yemeklik Tane Baklagiller Araştırmaları Çalışma Grubu’nca “Dallı Darının Geleceği-Darı Yılında Dallı Darıyı Yeşertiyoruz” konusun…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1126",
+       "alinti": "Kurak ve yarı kurak alanlarda sürdürülebilir arazi yönetimin sağlanması başlığı altında; iklim değişikliğinin arazi bozunumu üzerindeki etkilerinin belirlenmesi, arazi üretkenlik dinamiğinin bozulması ve yeniden kazanılmasının sağlanmasında süreçler, mera ve tarım topraklarında karbon tutulumu ve e…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1131",
+       "alinti": "“ERA-GAS Grass to Gas-Meralarda Sera Gazı Yönetimi” projesi ve ICT Agri – 2 ortak çağrısında Avrupa Birliği Horizon 2020 Programı kapsamında desteklenen “Hayvansal Üretim Sistemlerinin Sera Gazı Yoğunluğunu Azaltmak İçin Yeni Teknolojiler, Çözümler ve Sistemler -G2G” projesi İngilterenin Koordinatö…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 3649",
+       "alinti": "PG 5.3.3 Tarım ve mera topraklarında erozyonu belirlemek ve önlemek için yapılan proje sayısı (Kümülatif)",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 3660",
+       "alinti": "Çalışmalar ile yutak alanları olarak meralardan karbon kayıpları ile atmosfere salınan CO2 salımının azaltılması/sınırlandırılması hedeflenmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 274",
+       "alinti": "Çayır Mera ve Yem Bitkileri Araştırmaları",
+       "sayi_var": false
+      }
+     ]
+    },
+    "12": {
+     "gorev": "Arıtılmış su",
+     "toplam_eslesme": 3,
+     "ornekler": [
+      {
+       "yer": "p. 834",
+       "alinti": "Bu kapsamda yapılan Ar-Ge çalışmaları ile marjinal suların tarımda kullanılma imkanları ve koşulları araştırılarak düşük nitelikli suların çevreye duyarlı teknikler ile sulamada kullanılmasına katkı sağlaması amacı ile “Marjinal Suların Tarımsal Sulamada Kullanımının Araştırılması ve Döngüsel Ekono…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 850",
+       "alinti": "10-12 Temmuz 2023 tarihinde SYGM organizasyonunda “TAIEX-Atık Su Yeniden Kullanımı Risk Yönetimi” Çalıştayına katılım sağlanmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 840",
+       "alinti": "Avrupa Yeşil Eylem Mutabakatına Uyum Eylem Planı hedefleri içerisinde yer alan “Arıtılmış atık suların kullanımının geliştirilmesi ve yaygınlaştırılması ve Su kaynaklarının yönetiminde uzaktan algılama, sensörler ve bilişim uygulamalarının kullanımı, faydaları, gelişmeye açık yönleri üzerinde araşt…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "13": {
+     "gorev": "Agrivoltaik",
+     "toplam_eslesme": 3,
+     "ornekler": [
+      {
+       "yer": "p. 1284",
+       "alinti": "2022 yılı yatırım programına “Yenilenebilir Enerji Kaynaklarının Geliştirilmesi Projesi” kapsamında TAGEM ’in 49 Araştırma Enstitüsünün enerji ihtiyaçlarını yenilenebilir enerji kaynaklarından karşılamak amacıyla enstitülerin arazi ve çatı alanlarına Güneş Enerjisi Santralleri (GES) kurulması planl…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1284",
+       "alinti": "5 Yıl içerisinde tüm Araştırma Enstitülerimizde üretim için harcanan yüksek miktarda elektrik tüketiminin büyük bir kısmının güneş enerjisi ile karşılanarak elektrik tüketimine kullanılan bütçenin Ar-Ge çalışmalarında kullanılması sağlanacaktır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1276",
+       "alinti": "Bioreaktör ve Güneş Enerji Sistemlerinden Oluşan Sistemin Isıl Enerji Veriminin Araştırılması Projesi",
+       "sayi_var": false
+      }
+     ]
+    },
+    "14": {
+     "gorev": "Yağmur suyu hasadı",
+     "toplam_eslesme": 4,
+     "ornekler": [
+      {
+       "yer": "p. 1124",
+       "alinti": "Bu kapsamda; Ege bölgesinde yürütülen “Mikrohavza Su Hasadı Tekniğinin Zeytinde Sulamaya Etkisi” projesinde gelişme dönemi başında (2023) ve sonunda fidan gövde çapları ve fidan boyu gibi vejetatif ölçümler alınmıştır. “Mikrohavza Su Hasadı ile Koruyucu Uygulamaların Toprakta Nem Birikimi, Buğday V…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1124",
+       "alinti": "Su hasadı araştırmaları kapsamında kavun bitkisinde “Mikro Havza Su Hasadı Tekniklerinde Plastik Malç ile Organik Materyal Kullanımının Ankara Koşullarında Sera Gazı Emisyonu ve Toprak Nemine Etkileri” projesinin toplu sonuç raporu 2023 yılında hazırlanmış olup projede kullanılan malç ve organik ma…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 1123",
+       "alinti": "Kuraklıkla Mücadelede Su Hasadı Teknikleri",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1124",
+       "alinti": "Kurak ve Yarı kurak bölgelerde suyun kısıtlı olduğu bölgelerde tarımsal üretimin sağlanması için yağmur suyunun yönetimi ve toprakta nemin tutulması amacıyla bölgelerinde ekonomik olarak önem kazanmış ürünleri dikkate alınarak hazırlanan ve ekonomik analizlerle desteklenen Su Hasadı Projeleri yürüt…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "15": {
+     "gorev": "Topraksız tarım",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "16": {
+     "gorev": "Raf ömrü",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "p. 1353",
+       "alinti": "Az tuzlu sofralık doğal siyah zeytinin raf ömrünü artırmaya yönelik yenilikçi teknolojilerin geliştirilmesi",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 3807",
+       "alinti": "Hasat ve hasat sonrası kayıpların azaltılmasına yönelik Ar-Ge faaliyetleri yürütülecektir.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "17": {
+     "gorev": "Mikroplastik",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "p. 1124",
+       "alinti": "Su hasadı araştırmaları kapsamında kavun bitkisinde “Mikro Havza Su Hasadı Tekniklerinde Plastik Malç ile Organik Materyal Kullanımının Ankara Koşullarında Sera Gazı Emisyonu ve Toprak Nemine Etkileri” projesinin toplu sonuç raporu 2023 yılında hazırlanmış olup projede kullanılan malç ve organik ma…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "18": {
+     "gorev": "Araştırma sistemleri",
+     "toplam_eslesme": 48,
+     "ornekler": [
+      {
+       "yer": "p. 296",
+       "alinti": "Bu faaliyetlerde Kamu-Üniversite-Özel Sektör iş birliğini sağlamak amacıyla Ar-Ge Destek Programı kapsamında Tarla Bitkileri Araştırmaları Daire Başkanlığı olarak 2023 yılında Tarla Bitkileri alanında aşağıda belirtilen çağrı başlıklarında ilana çıkılmış olup, müracaat eden projelerin değerlendirme…",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 368",
+       "alinti": "TÜBİTAK 2221- Konuk veya Akademik İzinli Bilim İnsanı Destekleme Programı kapsamında “Tıbbi ve Aromatik Bitkiler” çalıştayı 11-12 Eylül 2023 tarihlerinde Ankara Zirai Mücadele Merkez Araştırma Enstitüsü kampüsünde düzenlenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 397",
+       "alinti": "TÜBİTAK tarafından desteklenen ve Bakanlığımızın Müşteri Kurum olduğu “Kışlık Sebze Yetiştiriciliğinde Hat ve Çeşit Geliştirme Projesi”nin sonuç raporu hakem değerlendirme ve proje kapanış toplantısı 05.Mayıs.2023 tarihinde TAGEM ev sahipliğinde Ankara’da yapılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 422",
+       "alinti": "Tarım ve Orman Bakanlığı Ar-Ge Destek Programı kapsamında 4 sebzecilik, 1 süs bitkileri ve 7 meyvecilik alanında olmak üzere 12 proje halen devam etmekte olup, bu projelere 2.691.209,67 TL destek verilmiştir",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 555",
+       "alinti": "Tarım ve Orman Bakanlığı Ar-Ge Destek Programı 18.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 616",
+       "alinti": "Karadeniz’de halen TAGEM destekli 5 ayrı proje ile TÜBİTAK işbirliğinde DEN-İZ projesi kapsamında deniz sörveyleri yürütülmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 671",
+       "alinti": "ANADOLU-T Saf hat ve büyük ebeveynlerinde ıslah çalışmaları 6 TAGEM ve 2 TÜBİTAK projesi ile devam etmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 689",
+       "alinti": "2023 yılında Karagöz İstavrit (Trachurus trachurus), Kolyoz (Scomber colias), Kadife Balığı (Tinca tinca), Akbalık ( Squalius lepidus), ve Beyaz Kum Midyesi (Chamelea gallina) 27 Ekim 2023 tarihli ve 32352 Sayılı Resmî Gazete’de yayımlanan karar ile Bakanlığımız adına tescil edilmiştir.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "19": {
+     "gorev": "Erken uyarı platformları",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "p. 795",
+       "alinti": "2023 yılı Mart, Mayıs ve Haziran aylarında MED-Amin erken uyarı tahminleri kapsamında buğday ve arpa özelinde anket formları hem ülke geneli hem de il düzeyinde saha gözlemlerinden yararlanılarak cevaplandırılmıştır.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "20": {
+     "gorev": "Buluş fırsatları",
+     "toplam_eslesme": 12,
+     "ornekler": [
+      {
+       "yer": "p. 1143",
+       "alinti": "Bu amaçla baklagilleri hasat ederek baklaları parçalayabilen, tohumu, baklayı ve sapı ayırabilen farklı tabla konfigrasyonlarına sahip hasat makinası prototipleri geliştirme projesine 2023 yılında devam edilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "p. 658",
+       "alinti": "Türkiye Patentli Büyük Ebeveyn ve Ebeveyn Geliştirme Projeleri",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1142",
+       "alinti": "Baklagil Hasat Makinası Tasarımı ve Prototip İmalatı",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1144",
+       "alinti": "Lavanta ve Benzeri Tıbbi Aromatik Bitkilerin Yabancı Ot Mücadelesinde ve Hasadında Kullanılabilecek Prototip Tasarımı ve Uygulama Olanaklarının Araştırılması",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1145",
+       "alinti": "Bu proje kapsamında yapılacak işlemlerden birisi lavanta üretim alanlarında geliştirilen çapalama makinası prototipi ile yabancı ot mücadelesini sağlayarak maliyet ve zaman tasarrufu sağlanmasıdır.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1145",
+       "alinti": "Bu proje de düşük güç grubundaki traktörlerle çalıştırılabilecek, üç nokta askı sistemine bağlı ve traktör yanında çalışabilecek bir hasat makinası prototipi dizaynı ve imali ile en az kayıp ve yağ üretimine uygun hasat makinasının geliştirilmesini kapsayan proje devam etmektedir.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1256",
+       "alinti": "Prototip bağcılıkta gelecekte uygulanabilecek ilaçlama, gübreleme, toprak işleme vb. kültürel faaliyetlerde birlikte kullanılabilmesi amacıyla daha fazla güce ihtiyaç olduğu durumlarda sadece motor ve motor sürücü değiştirilerek araç üzerinde güncelleme yapılabilecek şekilde tasarlanacaktır.",
+       "sayi_var": false
+      },
+      {
+       "yer": "p. 1324",
+       "alinti": "Buzağı İshallerine Neden Olan Escherichia coli Suşlarına Karşı Terapötik Bakteriyofaj Kokteyl Prototip Ürün Geliştirilmesi",
+       "sayi_var": false
+      }
+     ]
+    }
+   }
+  },
+  "2024": {
+   "gostergeler": [
+    {
+     "kod": "1.2.4",
+     "ad": "Bitkisel üretimde verim ve kaliteyi arttırmaya",
+     "baslangic_A": 2563,
+     "hedef_B": 2643,
+     "gerceklesme_C": 2660,
+     "performans_yuzde": 121.3,
+     "yer": "s. 65"
+    },
+    {
+     "kod": "1.2.5",
+     "ad": "Bitkisel üretimde tescil edilen çeşit sayısı",
+     "baslangic_A": 1980,
+     "hedef_B": 2040,
+     "gerceklesme_C": 2051,
+     "performans_yuzde": 118.3,
+     "yer": "s. 65"
+    },
+    {
+     "kod": "1.4.5",
+     "ad": "Hayvan ıslahına yönelik yürütülen Ar-Ge",
+     "baslangic_A": 10,
+     "hedef_B": 11,
+     "gerceklesme_C": 11,
+     "performans_yuzde": 100.0,
+     "yer": "s. 65"
+    },
+    {
+     "kod": "1.4.6",
+     "ad": "Hayvancılıkta geliştirilen / tescil edilen hat/ırk",
+     "baslangic_A": 77,
+     "hedef_B": 77,
+     "gerceklesme_C": 77,
+     "performans_yuzde": 100.0,
+     "yer": "s. 65"
+    },
+    {
+     "kod": "1.5.6",
+     "ad": "Tescili yapılan su ürünleri tür sayısı",
+     "baslangic_A": 37,
+     "hedef_B": 39,
+     "gerceklesme_C": 39,
+     "performans_yuzde": 100.0,
+     "yer": "s. 65"
+    },
+    {
+     "kod": "2.2.4",
+     "ad": "Tarım-gıda sanayi atık artıklarının azaltılmasına ve ekonomiye kazandırılmasına",
+     "baslangic_A": 5,
+     "hedef_B": 12,
+     "gerceklesme_C": 10,
+     "performans_yuzde": 71.4,
+     "yer": "s. 66"
+    },
+    {
+     "kod": "2.3.4",
+     "ad": "Biyolojik ve biyoteknik mücadele",
+     "baslangic_A": 3,
+     "hedef_B": 6,
+     "gerceklesme_C": 6,
+     "performans_yuzde": 100.0,
+     "yer": "s. 66"
+    },
+    {
+     "kod": "2.4.5",
+     "ad": "Hayvan sağlığı alanında sonuçlandırılan",
+     "baslangic_A": 13,
+     "hedef_B": 23,
+     "gerceklesme_C": 35,
+     "performans_yuzde": 220.0,
+     "yer": "s. 66"
+    },
+    {
+     "kod": "4.2.4",
+     "ad": "Alt sektörler için hazırlanan orta ve uzun vadeli",
+     "baslangic_A": 25,
+     "hedef_B": 30,
+     "gerceklesme_C": 29,
+     "performans_yuzde": 80.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "4.3.1",
+     "ad": "Ar-Ge destek programı ve Kamu–Özel sektör iş",
+     "baslangic_A": 790,
+     "hedef_B": 830,
+     "gerceklesme_C": 862,
+     "performans_yuzde": 180.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "4.3.2",
+     "ad": "Gıda ve yem alanında sonuçlandırılan proje sayısı",
+     "baslangic_A": 39,
+     "hedef_B": 64,
+     "gerceklesme_C": 64,
+     "performans_yuzde": 100.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "4.3.3",
+     "ad": "Halk elinde ülkesel hayvan ıslahı proje sayısı",
+     "baslangic_A": 242,
+     "hedef_B": 247,
+     "gerceklesme_C": 247,
+     "performans_yuzde": 100.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "4.4.1",
+     "ad": "Yerli ve milli gübre geliştirmek için sonuçlanan",
+     "baslangic_A": 23,
+     "hedef_B": 27,
+     "gerceklesme_C": 26,
+     "performans_yuzde": 75.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "4.4.2",
+     "ad": "Geliştirilen ve üretilen kanatlı aşıları sayısı",
+     "baslangic_A": 0,
+     "hedef_B": 1,
+     "gerceklesme_C": 1,
+     "performans_yuzde": 100.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "4.4.3",
+     "ad": "Gıda endüstrisinde kullanılan yerli starter",
+     "baslangic_A": 6,
+     "hedef_B": 7,
+     "gerceklesme_C": 7,
+     "performans_yuzde": 100.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "4.5.1",
+     "ad": "Tarım makinaları ve teknolojileri konusunda",
+     "baslangic_A": 20,
+     "hedef_B": 23,
+     "gerceklesme_C": 23,
+     "performans_yuzde": 100.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "4.5.2",
+     "ad": "Pestisit ve gübre kullanımını azaltmak için",
+     "baslangic_A": 5,
+     "hedef_B": 7,
+     "gerceklesme_C": 6,
+     "performans_yuzde": 50.0,
+     "yer": "s. 67"
+    },
+    {
+     "kod": "5.1.1",
+     "ad": "Gübreler ve gübrelerin etkin kullanımı için",
+     "baslangic_A": 31,
+     "hedef_B": 33,
+     "gerceklesme_C": 33,
+     "performans_yuzde": 100.0,
+     "yer": "s. 68"
+    },
+    {
+     "kod": "5.1.2",
+     "ad": "Arazi uygunluk sınıflarının belirlenmesi",
+     "baslangic_A": 3,
+     "hedef_B": 4,
+     "gerceklesme_C": 4,
+     "performans_yuzde": 100.0,
+     "yer": "s. 68"
+    },
+    {
+     "kod": "5.1.3",
+     "ad": "Koruyucu toprak işleme ve doğrudan ekim",
+     "baslangic_A": 15,
+     "hedef_B": 17,
+     "gerceklesme_C": 17,
+     "performans_yuzde": 100.0,
+     "yer": "s. 68"
+    },
+    {
+     "kod": "5.3.1",
+     "ad": "Halk elinde ve araştırma enstitülerinde",
+     "baslangic_A": 34,
+     "hedef_B": 35,
+     "gerceklesme_C": 34,
+     "performans_yuzde": 0.0,
+     "yer": "s. 68"
+    },
+    {
+     "kod": "5.3.2",
+     "ad": "Ulusal Su Ürünleri Gen Bankasında",
+     "baslangic_A": 24000,
+     "hedef_B": 25000,
+     "gerceklesme_C": 25000,
+     "performans_yuzde": 100.0,
+     "yer": "s. 68"
+    },
+    {
+     "kod": "5.3.3",
+     "ad": "Arazi ve tohum gen bankalarında korunan",
+     "baslangic_A": 120796,
+     "hedef_B": 121296,
+     "gerceklesme_C": 121869,
+     "performans_yuzde": 214.6,
+     "yer": "s. 68"
+    },
+    {
+     "kod": "5.3.4",
+     "ad": "Tescili ve korunmasına yönelik çalışma",
+     "baslangic_A": 37,
+     "hedef_B": 37,
+     "gerceklesme_C": 45,
+     "performans_yuzde": 121.6,
+     "yer": "s. 68"
+    },
+    {
+     "kod": "6.1.1",
+     "ad": "İklim değişikliğinin tarıma etkileri ve uyum",
+     "baslangic_A": 7,
+     "hedef_B": 11,
+     "gerceklesme_C": 15,
+     "performans_yuzde": 200.0,
+     "yer": "s. 69"
+    },
+    {
+     "kod": "6.1.2",
+     "ad": "Tarım ve mera topraklarında erozyon ve arazi",
+     "baslangic_A": 75,
+     "hedef_B": 76,
+     "gerceklesme_C": 76,
+     "performans_yuzde": 100.0,
+     "yer": "s. 69"
+    },
+    {
+     "kod": "6.2.1",
+     "ad": "Tarımda sera gazı emisyonları ölçümü ve azaltım",
+     "baslangic_A": 3,
+     "hedef_B": 5,
+     "gerceklesme_C": 5,
+     "performans_yuzde": 100.0,
+     "yer": "s. 69"
+    },
+    {
+     "kod": "6.2.2",
+     "ad": "Tarımsal atıkların toprakta kullanımı için",
+     "baslangic_A": 12,
+     "hedef_B": 14,
+     "gerceklesme_C": 13,
+     "performans_yuzde": 50.0,
+     "yer": "s. 69"
+    },
+    {
+     "kod": "6.2.3",
+     "ad": "Yenilenebilir enerji kaynaklarının tarımsal",
+     "baslangic_A": 5,
+     "hedef_B": 6,
+     "gerceklesme_C": 6,
+     "performans_yuzde": 100.0,
+     "yer": "s. 69"
+    },
+    {
+     "kod": "6.3.1",
+     "ad": "Tarımsal kuraklığın belirlenmesi ve izlenmesi",
+     "baslangic_A": 19,
+     "hedef_B": 20,
+     "gerceklesme_C": 20,
+     "performans_yuzde": 100.0,
+     "yer": "s. 69"
+    },
+    {
+     "kod": "6.3.2",
+     "ad": "Tarımda etkin su yönetimi için sonuçlanan Ar-Ge",
+     "baslangic_A": 107,
+     "hedef_B": 113,
+     "gerceklesme_C": 113,
+     "performans_yuzde": 100.0,
+     "yer": "s. 69"
+    },
+    {
+     "kod": "7.3.5",
+     "ad": "Kadın erkek fırsat eşitliğinin güçlendirilmesi amacıyla düzenlenen atölye ve farkındalık faaliyeti sayısı",
+     "baslangic_A": 0,
+     "hedef_B": 4,
+     "gerceklesme_C": 0,
+     "performans_yuzde": 0.0,
+     "yer": "s. 70"
+    }
+   ],
+   "personel_toplam": {
+    "deger": 6843,
+    "yer": "s. 17"
+   },
+   "butce_tl": {
+    "baslangic": 932523000,
+    "revize": 958930270,
+    "harcama": 957089677,
+    "yer": "s. 21"
+   },
+   "gorevler": {
+    "1": {
+     "gorev": "Su kıtlığı",
+     "toplam_eslesme": 9,
+     "ornekler": [
+      {
+       "yer": "s. 54",
+       "alinti": "Toprak ve Su Kaynakları Araştırmaları Tarımsal Sulama ve Arazi Islahı Araştırmaları Tarımsal Sulama ve Arazi Islahı Çalışma Grubu Araştırmaları alanında 2024 yılı kapsamında 4 adet yeni teklif, 45 adet devam eden, 7 adet sonuçlanan proje gündeme alınmıştır.Bu projeler, sulama suyunun etkin ve sürdü…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 54",
+       "alinti": "Sulama Suyu Kalitesi ve Drenaj ve Arazi Islahı Ar-Ge Çalışmaları “Marjinal Suların Tarımsal Sulamada Kullanımının Araştırılması ve Döngüsel Ekonomiye Katkısının Belirlenmesi (MARSUDE)” projesi ile evsel arıtılmış atık suların 5 farklı bölgede yürütülmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 56",
+       "alinti": "edilen genel sonuçlar 12.12.2024 tarihinde düzenlenen toplantıda ulusal paydaş grubu ile paylaşılmıştır. “Tarımsal Su Kullanım Etkinliğinin Uydu ve İnsansız Hava Araçları Kullanılarak İyileştirilmesi” projesi (AB Eğitim Programları 2020), AB Eğitim ve Gençlik Programları Merkezi Başkanlığı Erasmus+…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 63",
+       "alinti": "Toplam 23 Enstitü Laboratuvarı tarımsal amaçlı toprak, bitki ve sulama suyu analizlerinde yetkilendirilmiş olup, 3 laboratuvar (Ankara, İzmir ve Gaziantep) toprak ve gübre analizlerinde akredite olmuşlardır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 63",
+       "alinti": "Aşağıdaki tabloda görüldüğü üzere 2024 yılında 19.625 adet toprak, 40.628 adet bitki, 1.329 sulama suyu ve 955 adet gübre örneğinde çeşitli analizler yapılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 55",
+       "alinti": "firma aracılığı ile geliştirilen damla sulama filtre sistemi çiftçi serasında uygulamaya alınmıştır.",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 55",
+       "alinti": "Damla Sulama Ek Parçalarında Kullanılmak Üzere Lif Bitkilerinden Keten, Kenevir Ve Isırgan Otu Takviyeli Polimerik Kompozit Malzemelerin Geliştirilmesi projesi;TAGEM, Üniversite ve Özel sektör iş birliğinde AR GE Destek Programı kapsamında yürütülmüştür.",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 55",
+       "alinti": "Havzalarda Sulama Suyu İhtiyacının Tespit Edilmesi Batı Akdeniz Havzasında Optimum Bitki Deseni ve Sulama Suyu İhtiyaçlarının Belirlenerek, Stratejik ve Politik Karar Destek Araçlarının Oluşturulması (BAKAROL)projesi: Havzalar bazında optimum bitki deseni çalışmaları yapılarak, ele alınacak havzala…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "2": {
+     "gorev": "Narenciye hastalıkları",
+     "toplam_eslesme": 4,
+     "ornekler": [
+      {
+       "yer": "s. 24",
+       "alinti": "Bitkisel Üretim Genel Müdürlüğü tarafından Mersin'de 07-08 Mayıs 2024 tarihlerinde “Üretim Planlamasında Turunçgil Yol Haritası Çalıştayı\" düzenlenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 27",
+       "alinti": "Tablo 4: 2024 Yılı Salımı Yapılan Biyolojik Mücadele Etmenlerine Ait Bilgiler Salım Üretim Yeri Biyolojik Mücadele Etmeni Neye Karşı Kullanıldığı Miktarı Cryptolaemus montrouzieri 650.000 Turunçgil Unlu biti (Planococcus citri) Antalya Batı Akdeniz (Predatör) Tarımsal Araştırma Enstitüsü Leptomasti…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 40",
+       "alinti": "Yapay Sinir Ağları İle Ürün Fiyat Tahmini: Kuru İncir ve Kuru Üzüm Örneği Diğer yandan,  2024 yılı içerisinde, ülkemiz tarım politikalarının belirlenmesi ve uygulanması kapsamında alt sektörlerin mevcut durumunu ve gelecek eğilimlerini belirlemek ve alt sektörler bazında karar vericiler için alter…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 26",
+       "alinti": "İş Paketi)  KKTC’de Turunçgillerde Virüslerden Arındırma ve Çeşit Geliştirme Projesi Biyoçeşitlilik ve Genetik Kaynak Araştırmaları TAGEM’e bağlı iki Tohum Gen Bankası ve vegetatif materyalin muhafaza edildiği Arazi Gen Bankası ile bitki genetik kaynaklarının ex-situ koruma faaliyetleri sürdürülme…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "3": {
+     "gorev": "Buğday verim sınırı",
+     "toplam_eslesme": 13,
+     "ornekler": [
+      {
+       "yer": "s. 25",
+       "alinti": "İGSAŞ tarafından 5 Aralık 2024 tarihinde İstanbul’da gerçekleştirilen “Türkiye Buğdayları Kitabı Lansmanı”na katılım sağlanmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 28",
+       "alinti": "2024 Yılı Sonuçlanan AR-GE Projeleri  Pestisit Kalıntılarının Tespit Edilmesi için Biyosensör Geliştirilmesi  Hyphantria cunea granulovirus (HycuGV) Orjinli Yerel Viral Biyopestisitin Amerikan Beyaz Kelebeği (Hyphantria cunea, Drury, Lepidoptera: Arctiidae)’nin Mücadelesinde Kullanılma Potansiyel…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 28",
+       "alinti": "Uluslararası Bitki Koruma Kongresine katılım sağlanmıştır.  22-25 Temmuz 2024 tarihlerinde Türkmenistan'da Buğday Pas Hastalıklarının Yönetimi için Bölgesel İşbirliğinin ve Ulusal Kapasitelerin Güçlendirilmesi (CACRust)\" projesi kapsamında bir çalıştay yapılmıştır.  3 Ekim 2024 tarihinde Tarladan…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 29",
+       "alinti": " 14 Kasım 2024 tarihinde Ankara'da \"Türkiye'de Buğday Pası Hastalıklarının Önlenmesi ve Yönetimi İçin Ulusal Bir Strateji ve Acil Durum Planı konulu Çalıştay yapılmıştır.  28-29 Kasım 2024 Development of Plant Health Priorities and Strategies in Central Asia and the Caucasus (CAC+) Region Worksho…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 29",
+       "alinti": "FAO iş birliğinde “Orta Asya ve Kafkasya'da Buğday Pas Hastalıkları Yönetimi ve Dayanıklılık Islahına Yönelik Bölgesel İşbirliğinin ve Ulusal Kapasitelerin Güçlendirilmesi” projesi kapsamında 14 Kasım 2024 tarihinde Ankara'da “Türkiye'de Buğday Pası Hastalıklarının Önlenmesi ve Yönetimi İçin Ulusal…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 29",
+       "alinti": "CIMMYT iş birliğinde yürütülen Toprak Kökenli Patojenlerden Tahıl Kist Nematodları ve Kök Boğazı Çürüklüğü Fenotipleme Merkezinin Geliştirilmesi ve Uygulamaya Konulması projesi kapsamında; 823 adet buğday genotipi Fusarium culmorum’a karşı testlenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 39",
+       "alinti": "TR 7 (Orta Anadolu) Bölgelerinde Buğday Üretiminde Zirai Mücadele Uygulamalarının Etkisinin Araştırılması 2.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 43",
+       "alinti": "Ülkemizde yerleşik (Ankara) ofisleri bulunan CGIAR Araştırma Merkezleri; (1) CIMMYT Uluslararası Mısır ve Buğday Geliştirme Merkezi ve (2) ICARDA Uluslararası Kurak Alanlar Tarımsal Araştırma Merkezi.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "4": {
+     "gorev": "Mısır sıcaklık stresi",
+     "toplam_eslesme": 16,
+     "ornekler": [
+      {
+       "yer": "s. 22",
+       "alinti": "Gel. ve Uygulama Merkezi 29.745.000 55.586.728 39.890.789 72 Ülkesel Mısır Islah Teknolojileri Araştırma Merkezi 7.200.000 1 0 0 Ülkesel Ayçiçeği Islah Teknolojileri Araştırma Merkezi 28.049.000 33.244.100 17.500.000 53 Bitki Sağlığı Araştırmaları Merkez Laboratuvarı Projesi 6.040.000 6.040.000 6.0…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 24",
+       "alinti": "Yerli tohumculuğumuzu Ar-Ge çalışmaları ile desteklemek ve geliştirmek üzere Bakanlığımızın müşteri kurum olduğu “Sebze, Mısır ve Ayçiçeği Tohumculuğunda İklim 10",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 43",
+       "alinti": "Ülkemizde yerleşik (Ankara) ofisleri bulunan CGIAR Araştırma Merkezleri; (1) CIMMYT Uluslararası Mısır ve Buğday Geliştirme Merkezi ve (2) ICARDA Uluslararası Kurak Alanlar Tarımsal Araştırma Merkezi.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 48",
+       "alinti": "Tablo 8: 2024 Yılında Araştırma Enstitülerini Ziyaret Eden Yabancı Katılımcı Sayısı Sıra Enstitü Adı Kişi Sayısı 1 Tekirdağ Bağcılık Araştırma Enstitüsü 20 2 Diyarbakır GAP Uluslararası Tarımsal Araştırma Ve Eğitim Merkezi 8 3 Yalova Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü Müdürlüğü 14…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 49",
+       "alinti": "İlana çıkılan çağrı başlıkları; • Mera Islahına Uygun Yem Bitkisi Karışım Oranlarının Belirlenmesi • Soğuğa ve Yatmaya Toleranslı Yem Bezelyesi Islahı • Ayçiçeği, Pamuk, Şeker Pancarı Bitkilerinde İleri Teknolojiler Kullanılarak Abiyotik ve/veya Biyotik Stres Faktörlerine Dayanıklı/Toleranslı Çeşit…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 50",
+       "alinti": "2025 yılı için; Ayçiçeği, Şeker Pancarı bitkilerinde ileri teknolojiler kullanılarak abiyotik ve biyotik stres faktörlerine dayanıklı/toleranslı, pazar taleplerine uygun çeşit geliştirilmesi ve yaygınlaştırılması; Mısır bitkisinde ileri teknolojiler kullanılarak abiyotik ve biyotik stres faktörleri…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 52",
+       "alinti": "3-7 Haziran 2024 tarihinde Antalya Batı Akdeniz Tarımsal Araştırma Enstitüsü Müdürlüğü tarafından “Mısır Konferansı” düzenlenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 53",
+       "alinti": "İlana çıkılan çağrı başlıkları; • Mera Islahına Uygun Yem Bitkisi Karışım Oranlarının Belirlenmesi • Soğuğa ve Yatmaya Toleranslı Yem Bezelyesi Islahı • Ayçiçeği, Pamuk, Şeker Pancarı Bitkilerinde İleri Teknolojiler Kullanılarak Abiyotik ve/veya Biyotik Stres Faktörlerine Dayanıklı/Toleranslı Çeşit…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "5": {
+     "gorev": "Robotik yabancı ot",
+     "toplam_eslesme": 5,
+     "ornekler": [
+      {
+       "yer": "s. 27",
+       "alinti": "1.2.Bitki Sağlığı Araştırmaları Bitki Sağlığı Araştırmaları Projesi Ülkemizde mevcut hastalık, zararlı ve yabancı otlar ile mücadelede, başta biyolojik mücadele olmak üzere alternatif mücadele metotlarının kullanılmasına öncelik vermek, zirai mücadele ilaçlarının kullanımını asgariye indirmek suret…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 27",
+       "alinti": "Bitki zararlıları araştırmaları değerlendirme toplantısında 49 adet, bitki hastalıkları araştırmaları değerlendirme toplantısında 61 adet, ilaç ve toksikoloji araştırmaları değerlendirme toplantısında 18 adet ve yabancı ot araştırmaları değerlendirme toplantısında 31 adet proje olmak üzere toplam 1…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 50",
+       "alinti": "HORİZON-2020 Herbicide Resistant Rice Development For European Continental Project / Avrupa Ülkeleri İçin Yabancı Ot İlacına Dayanıklı Çeltik Geliştirme Projesi, Agroekosistemler ve ürün etkinliğinin geliştirilmesi için su ve besin elementi kullanımında çözümler projeleri yürütülmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 60",
+       "alinti": " Otomatik Tamburlu Sulama Makinalarına Uygun Fertigasyon Sisteminin Tasarımı ve Prototip (ilk örnek) İmalatı  Lavanta ve Benzeri Tıbbi Aromatik Bitkilerin Yabancı Ot Mücadelesinde ve Hasadında Kullanılabilecek Prototip Tasarımı ve Uygulama Olanaklarının Araştırılması  Şeritvari Toprak İşleme Mak…",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 60",
+       "alinti": "Bu çerçevede yürütülen çalışmalar:  Bitkisel Üretimde Değişken Düzeyli Gübre Uygulamalarının Planlanması, Geliştirilmesi ve Yaygınlaştırılması (HAS-TARIM) Projesi  Meyve Bahçesi İlaçlamaları İçin Time-of-Flight Sensör Teknolojisine Sahip Akıllı Püskürtme Sistemi Geliştirilmesi  Derin Öğrenme Yön…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "6": {
+     "gorev": "Zirai don",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "7": {
+     "gorev": "Süt sığırı sıcak stres",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "8": {
+     "gorev": "Buzağı sağlığı",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "s. 32",
+       "alinti": "Anadolu Alacası Geliştirme Projesi Proje kapsamında 2024 yılı itibariyle toplam 695 adet “Ticari Sığır Embriyosu” üretilerek dondurulmuş ve toplam 567 baş “Embriyo Transfer Buzağısı” doğmuştur.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "9": {
+     "gorev": "Süt kalitesi sensörleri",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "10": {
+     "gorev": "Alternatif yem bitkileri",
+     "toplam_eslesme": 8,
+     "ornekler": [
+      {
+       "yer": "s. 39",
+       "alinti": "Süt Sığırcılığı Yapan İşletmelerde Kaba Yem Bitkisi Üretim Kararlarını Etkileyen Faktörlerin Yapısal Eşitlik Modeli İle Belirlenmesi (TRA1, Kars) 25",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 48",
+       "alinti": "Yapılan toplantıda Serin İklim Tahılları grubunda 79 adet, Sıcak İklim Tahılları grubunda 33 adet, Yemeklik Tane Baklagiller grubunda 49 adet, Çayır Mera ve Yem Bitkileri grubunda 42 adet, Endüstri Bitkileri çalışma grubunda 83 adet, Endüstri Bitkileri (Pamuk) grubunda 29, Tıbbi ve Aromatik Bitkile…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 49",
+       "alinti": "PROGRAM DEVAM SONUÇ YENİ TOPLAM 1 Sıcak İklim Tahılları Araştırmaları 23 - 10 33 2 Yemeklik Tane Baklagil Araştırmaları 32 9 8 49 Endüstri Bitkileri (Yağlı Tohumlu 3 Bitkiler, Patates ve Diğer Endüstri 48 9 26 83 Bitkileri) Araştırmaları 4 Endüstri Bitkileri (Pamuk ) Araştırmaları 16 7 6 29 5 Serin…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 49",
+       "alinti": "Bu amaç doğrultusunda her yıl olduğu yürütülen bu projeler sonucunda 2024 yılında araştırma enstitülerinde tarla bitkileri türlerinde toplam 51 çeşit tescil ettirilmiştir (Serin İklimTahılları; 16, Sıcak İklim Tahılları; 2, Endüstri Bitkileri; 14, Çayır Mera ve Yem Bitkileri; 6, Yemeklik Tane Bakla…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 49",
+       "alinti": "İlana çıkılan çağrı başlıkları; • Mera Islahına Uygun Yem Bitkisi Karışım Oranlarının Belirlenmesi • Soğuğa ve Yatmaya Toleranslı Yem Bezelyesi Islahı • Ayçiçeği, Pamuk, Şeker Pancarı Bitkilerinde İleri Teknolojiler Kullanılarak Abiyotik ve/veya Biyotik Stres Faktörlerine Dayanıklı/Toleranslı Çeşit…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 53",
+       "alinti": "İlana çıkılan çağrı başlıkları; • Mera Islahına Uygun Yem Bitkisi Karışım Oranlarının Belirlenmesi • Soğuğa ve Yatmaya Toleranslı Yem Bezelyesi Islahı • Ayçiçeği, Pamuk, Şeker Pancarı Bitkilerinde İleri Teknolojiler Kullanılarak Abiyotik ve/veya Biyotik Stres Faktörlerine Dayanıklı/Toleranslı Çeşit…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 57",
+       "alinti": "Önemli hayvancılık potansiyeline sahip Konya’da toprak işlemenin azaltılmasına ve toprakta karbon tutulumunun artmasına katkı sağlayacak çok yıllık yem bitkilerinin değişen iklim koşullarında yarı kurak bölgelerde farklı yem bitkilerinin karbon tutulum potansiyellerinin belirlenmesi yönelik bir pro…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 62",
+       "alinti": "Toprak Gübre ve Su Kaynakları Merkez Araştırma Enstitüsü tarafından yürütülen projeler sonucunda tescili alınan AZOTEK-1, AZOTEK-2, AZOTEK-3 ve AZOTEK-FASULYE mikrobiyal gübreleriyle mikrobiyal gübre kullanımının yaygınlaştırılması ve çiftçilerimizde farkındalık yaratılması amacıyla nohut, kuru fas…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "11": {
+     "gorev": "Mera rehabilitasyonu",
+     "toplam_eslesme": 13,
+     "ornekler": [
+      {
+       "yer": "s. 20",
+       "alinti": "İklim değişikliğine uyum kapasitesini artırmak 6.1.1 İklim değişikliğinin tarıma etkileri ve uyum konusunda sonuçlanan Ar-Ge proje sayısı 6.1.2 Tarım ve mera topraklarında erozyon ve arazi bozulumu alanında sonuçlanan Ar-Ge proje sayısı 6.2.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 48",
+       "alinti": "Yapılan toplantıda Serin İklim Tahılları grubunda 79 adet, Sıcak İklim Tahılları grubunda 33 adet, Yemeklik Tane Baklagiller grubunda 49 adet, Çayır Mera ve Yem Bitkileri grubunda 42 adet, Endüstri Bitkileri çalışma grubunda 83 adet, Endüstri Bitkileri (Pamuk) grubunda 29, Tıbbi ve Aromatik Bitkile…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 49",
+       "alinti": "PROGRAM DEVAM SONUÇ YENİ TOPLAM 1 Sıcak İklim Tahılları Araştırmaları 23 - 10 33 2 Yemeklik Tane Baklagil Araştırmaları 32 9 8 49 Endüstri Bitkileri (Yağlı Tohumlu 3 Bitkiler, Patates ve Diğer Endüstri 48 9 26 83 Bitkileri) Araştırmaları 4 Endüstri Bitkileri (Pamuk ) Araştırmaları 16 7 6 29 5 Serin…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 49",
+       "alinti": "Bu amaç doğrultusunda her yıl olduğu yürütülen bu projeler sonucunda 2024 yılında araştırma enstitülerinde tarla bitkileri türlerinde toplam 51 çeşit tescil ettirilmiştir (Serin İklimTahılları; 16, Sıcak İklim Tahılları; 2, Endüstri Bitkileri; 14, Çayır Mera ve Yem Bitkileri; 6, Yemeklik Tane Bakla…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 49",
+       "alinti": "İlana çıkılan çağrı başlıkları; • Mera Islahına Uygun Yem Bitkisi Karışım Oranlarının Belirlenmesi • Soğuğa ve Yatmaya Toleranslı Yem Bezelyesi Islahı • Ayçiçeği, Pamuk, Şeker Pancarı Bitkilerinde İleri Teknolojiler Kullanılarak Abiyotik ve/veya Biyotik Stres Faktörlerine Dayanıklı/Toleranslı Çeşit…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 50",
+       "alinti": "2025 yılı için; Ayçiçeği, Şeker Pancarı bitkilerinde ileri teknolojiler kullanılarak abiyotik ve biyotik stres faktörlerine dayanıklı/toleranslı, pazar taleplerine uygun çeşit geliştirilmesi ve yaygınlaştırılması; Mısır bitkisinde ileri teknolojiler kullanılarak abiyotik ve biyotik stres faktörleri…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 51",
+       "alinti": "2022-2024 yılları arasında yürütülen “Yapay Meralarda Botanik ve Fitokimyasal Çeşitliliğin Ot Verimi, Toprak Özellikleri ve Kuzularda Canlı Ağırlık Artışı ile Antihelmintik Etkilerinin Belirlenmesi Projesi” ile “70 kuzu 1 hektar alanda kısa besi programında ilave yemleme yapılmadan canlı ağırlığını…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 53",
+       "alinti": "İlana çıkılan çağrı başlıkları; • Mera Islahına Uygun Yem Bitkisi Karışım Oranlarının Belirlenmesi • Soğuğa ve Yatmaya Toleranslı Yem Bezelyesi Islahı • Ayçiçeği, Pamuk, Şeker Pancarı Bitkilerinde İleri Teknolojiler Kullanılarak Abiyotik ve/veya Biyotik Stres Faktörlerine Dayanıklı/Toleranslı Çeşit…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "12": {
+     "gorev": "Arıtılmış su",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "s. 54",
+       "alinti": "Sulama Suyu Kalitesi ve Drenaj ve Arazi Islahı Ar-Ge Çalışmaları “Marjinal Suların Tarımsal Sulamada Kullanımının Araştırılması ve Döngüsel Ekonomiye Katkısının Belirlenmesi (MARSUDE)” projesi ile evsel arıtılmış atık suların 5 farklı bölgede yürütülmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 55",
+       "alinti": "Avrupa Yeşil Eylem Mutabakatı Çalışmaları Avrupa Yeşil Eylem Mutabakatına Uyum Eylem Planı hedefleri içerisinde yer alan “Arıtılmış atık suların kullanımının geliştirilmesi ve yaygınlaştırılması ve Su kaynaklarının yönetiminde uzaktan algılama, sensörler ve bilişim uygulamalarının kullanımı, faydal…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "13": {
+     "gorev": "Agrivoltaik",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "s. 60",
+       "alinti": "Bu çerçevede yürütülen çalışmalar:  Yenilenebilir Enerji Kaynaklarının Geliştirilmesi Alt Yapı Projesi  Hava Kaynaklı ve Farklı Soğutma Düzeneklerine Sahip Bir Fotovoltaik-Termal Hibrit Sistemin Üzüm Kurutmada Performans Analizi Projesi  Güneş Enerjisi-Biyokütle Hibrit Kurutucuda Cevizlerin Kuru…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 61",
+       "alinti": " Ketencik Bitkisinin (Camelina sativa) Yeşil Dizel, Biyoetanol, Pelet ve Aktif Kömür Eldesinde Hammadde Kaynağı Olarak Kullanımının Araştırılması  Farklı Bağlayıcı Maddelerin, Kenevir Sapı Peletlerinin Kalite Özelliklerine Etkisinin Belirlenmesi  Tarımsal Artıklardan Elde Edilen Peletlerin Muhaf…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "14": {
+     "gorev": "Yağmur suyu hasadı",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "s. 58",
+       "alinti": "Kurak ve yarı kurak alanlarda yağmur suyunun kök bölgesinde tutularak toprak nemini sağlamak ve tarımsal kuraklığının etkilerini azaltmaya yönelik su hasadı araştırmaları kapsamında incir bitkisinde “Farklı Eğimlerde Mikro Havza Su Hasadı Tekniği İle Birlikte Su Tutucu Polimer Uygulamalarının İncir…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "15": {
+     "gorev": "Topraksız tarım",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "16": {
+     "gorev": "Raf ömrü",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "17": {
+     "gorev": "Mikroplastik",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "s. 62",
+       "alinti": "2024 yılında tarımsal alanlarda mikroplastik birikiminin tespitine yönelik 1 proje programa alınmış ve proje çalışmalarına 2025 yılında başlanması planlanmaktadır.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "18": {
+     "gorev": "Araştırma sistemleri",
+     "toplam_eslesme": 30,
+     "ornekler": [
+      {
+       "yer": "s. 19",
+       "alinti": "Tarımsal üretime yönelik Ar-Ge faaliyetleri geliştirmek ve sonuçlarının uygulamaya aktarılmasını sağlamak 4.3.1 Ar-Ge destek programı ve Kamu – Özel sektör iş birliği kapsamında sonuçlanan proje sayısı 4.3.2 Gıda ve yem alanında sonuçlandırılan proje sayısı 4.3.3 Halk elinde ülkesel hayvan ıslahı p…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 23",
+       "alinti": "Genel Müdürlüğümüzce yürütülen Hayvan Gen Kaynağı Desteklemesi ve Ar-ge Destekleme ödemeleri kapsamında destekleme ödemelerinde onbinde 5 oranında komisyon ödemesi kesilmektedir.2024 yılı içinde 1.350.000 TL destekleme ödemesi komisyonu tahsis edilmiş, Revizeli ödeneği 1.215.000 TL dir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 23",
+       "alinti": "Toplantı ve Faaliyetler Tübitak 1001 programı tarafından desteklenene “Islah Hedeflerinin Tedarik Zinciri Odaklı Belirlenmesi: Armut Örneği” isimli proje kapsamında “Ateş Yanıklığı Hastalığına Toleranslı Armut Çeşit Islahı” ile Isparta Eğirdir Meyvecilik Araştırma Enstitüsü tarafından Ateş yanıklığ…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 24",
+       "alinti": "TÜBİTAK tarafından desteklenen ve Bakanlığımızın Müşteri Kurum olduğu “Kışlık Sebze Yetiştiriciliğinde Hat ve Çeşit Geliştirme Projesi” çıktıları tanıtım lansmanı 10 Aralık 2024 tarihinde Antalya’da Bakanımızın katılımlarıyla gerçekleştirilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 26",
+       "alinti": "AR-GE Destek Projeleri TAGEM – Ar-Ge Destek Programı kapsamında Ilıman İklim Meyveleri Araştırmaları Programı kapsamında 3 adet sonuçlanan, 1 adet devam eden, Subtropik İklim Meyveleri Araştırmaları Programı kapsamında 1 adet sonuçlanan ve 1 adet devam eden, Sebzecilik ve Süs Bitkileri Araştırmalar…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 28",
+       "alinti": "Tablo 5: Araştırma Haricinde Yürütülen Bitki Sağlığı Faaliyetleri Faaliyetin Konusu Sayısı Fitoklinik: 2.005 Bitki Sağlığı Kliniği Analizler Sertifikasyon: 5.154 Bitki Koruma Ürünleri Analizleri 1.344 Hizmet İçi Eğitim 106 Yan Etki Denemeleri 37 Sertifikasyon, ithalat, ihracat, özel istek analizi,…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 34",
+       "alinti": "ANADOLU-T’nin elde edilmesinde kullanılan Saf hatlarda ıslah çalışmaları 6 TAGEM ve 2 TÜBİTAK projesi ile devam etmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 37",
+       "alinti": "2023 yılında Karagöz İstavrit (Trachurus trachurus), Kolyoz (Scomber colias), Kadife Balığı (Tinca tinca), Akbalık ( Squalius lepidus), ve Beyaz Kum Midyesi (Chamelea gallina) 27 Ekim 2023 tarihli ve 32352 Sayılı Resmî Gazete’de yayımlanan karar ile Bakanlığımız adına tescil edilmiştir.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "19": {
+     "gorev": "Erken uyarı platformları",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "20": {
+     "gorev": "Buluş fırsatları",
+     "toplam_eslesme": 6,
+     "ornekler": [
+      {
+       "yer": "s. 22",
+       "alinti": "Tablo 3: TAGEM ve Enstitüler 2024 Yılı Sermaye Giderleri (YİKOB dahil) Revize Harcama KBÖ Harcama Proje Adı Ödenek Oranı (%) 1 2 3 (3/2) Türkiye Patentli Büyük Ebeveyn ve Ebeveyn 81.000.000 84.692.884 67.348.757 80 Yumurtacı Damızlık Geliştirme Projesi 39.600.000 35.640.000 35.628.505 100 Etçi Damı…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 59",
+       "alinti": "Ayrıca Tekirdağ Bağcılık Araştırma Enstitüsü, Toprak Su ve Çölleşme ile Mücadele Araştırma Enstitüsü-Konya, Doğu Akdeniz Tarımsal Araştırma Enstitüsü-Şanlıurfa Müdürlükleri bünyesinde kurulan merkezler Tarım alet ve makinalarının testlerini yapmak üzere yetkilendirilmiş, kurulan merkezlerimizde içi…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 71",
+       "alinti": "IV-KURUMSAL KABİLİYET VE KAPASİTENİN DEĞERLENDİRİLMESİ A-Üstünlükler • Bakanlığımız Tarımsal Ar- Ge Faaliyetlerinin Cumhuriyet dönemine kadar dayanan köklü bir geçmişe sahip olması • Tarımsal Ar-Ge organizasyonu içerisinde 49 Araştırma Enstitüsü ve 25 Araştırma Yetkisi verilen Bakanlık kuruluşu olm…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 33",
+       "alinti": "Türkiye Patentli Büyük Ebeveyn ve Ebeveyn Geliştirme Projeleri Yumurtacı Damızlık Geliştirme Projesi Islah çalışmaları sonunda geliştirilerek Atabey, Atak, Atak-S ve Akbay ismi verilen yerli yumurtacı damızlıkların enstitüdeki sayısı arttırılarak, sektöre sunulan yerli yumurtacı ebeveyn ve hibrit m…",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 60",
+       "alinti": " Otomatik Tamburlu Sulama Makinalarına Uygun Fertigasyon Sisteminin Tasarımı ve Prototip (ilk örnek) İmalatı  Lavanta ve Benzeri Tıbbi Aromatik Bitkilerin Yabancı Ot Mücadelesinde ve Hasadında Kullanılabilecek Prototip Tasarımı ve Uygulama Olanaklarının Araştırılması  Şeritvari Toprak İşleme Mak…",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 60",
+       "alinti": "Bu çerçevede yürütülen çalışmalar:  Bitkisel Üretimde Değişken Düzeyli Gübre Uygulamalarının Planlanması, Geliştirilmesi ve Yaygınlaştırılması (HAS-TARIM) Projesi  Meyve Bahçesi İlaçlamaları İçin Time-of-Flight Sensör Teknolojisine Sahip Akıllı Püskürtme Sistemi Geliştirilmesi  Derin Öğrenme Yön…",
+       "sayi_var": false
+      }
+     ]
+    }
+   }
+  },
+  "2025": {
+   "gostergeler": [
+    {
+     "kod": "1.2.4",
+     "ad": "Bitkisel üretimde verim ve kaliteyi arttırmaya",
+     "baslangic_A": 2563,
+     "hedef_B": 2723,
+     "gerceklesme_C": 2817,
+     "performans_yuzde": 158.75,
+     "yer": "s. 81"
+    },
+    {
+     "kod": "1.2.5",
+     "ad": "Bitkisel üretimde tescil edilen çeşit sayısı",
+     "baslangic_A": 1980,
+     "hedef_B": 2100,
+     "gerceklesme_C": 2123,
+     "performans_yuzde": 119.17,
+     "yer": "s. 81"
+    },
+    {
+     "kod": "1.4.5",
+     "ad": "Hayvan ıslahına yönelik yürütülen Ar-Ge proje",
+     "baslangic_A": 10,
+     "hedef_B": 12,
+     "gerceklesme_C": 12,
+     "performans_yuzde": 100.0,
+     "yer": "s. 81"
+    },
+    {
+     "kod": "1.4.6",
+     "ad": "Hayvancılıkta geliştirilen / tescil edilen hat / ırk",
+     "baslangic_A": 77,
+     "hedef_B": 78,
+     "gerceklesme_C": 77,
+     "performans_yuzde": 0.0,
+     "yer": "s. 81"
+    },
+    {
+     "kod": "1.5.6",
+     "ad": "Tescili yapılan su ürünleri tür sayısı",
+     "baslangic_A": 37,
+     "hedef_B": 40,
+     "gerceklesme_C": 46,
+     "performans_yuzde": 300.0,
+     "yer": "s. 81"
+    },
+    {
+     "kod": "2.2.4",
+     "ad": "Tarım-gıda sanayi atık artıklarının azaltılmasına ve ekonomiye kazandırılmasına",
+     "baslangic_A": 5,
+     "hedef_B": 15,
+     "gerceklesme_C": 15,
+     "performans_yuzde": 100.0,
+     "yer": "s. 82"
+    },
+    {
+     "kod": "2.3.4",
+     "ad": "Biyolojik ve biyoteknik mücadele",
+     "baslangic_A": 3,
+     "hedef_B": 9,
+     "gerceklesme_C": 9,
+     "performans_yuzde": 100.0,
+     "yer": "s. 82"
+    },
+    {
+     "kod": "2.4.5",
+     "ad": "Hayvan sağlığı alanında sonuçlandırılan",
+     "baslangic_A": 13,
+     "hedef_B": 33,
+     "gerceklesme_C": 43,
+     "performans_yuzde": 150.0,
+     "yer": "s. 82"
+    },
+    {
+     "kod": "4.2.4",
+     "ad": "Alt sektörler için hazırlanan orta ve uzun vadeli",
+     "baslangic_A": 25,
+     "hedef_B": 35,
+     "gerceklesme_C": 29,
+     "performans_yuzde": 40.0,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "4.3.1",
+     "ad": "Ar-Ge destek programı ve Kamu–Özel sektör iş",
+     "baslangic_A": 790,
+     "hedef_B": 860,
+     "gerceklesme_C": 889,
+     "performans_yuzde": 141.4,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "4.3.2",
+     "ad": "Gıda ve yem alanında sonuçlandırılan proje sayısı",
+     "baslangic_A": 39,
+     "hedef_B": 89,
+     "gerceklesme_C": 87,
+     "performans_yuzde": 96.0,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "4.3.3",
+     "ad": "Halk elinde ülkesel hayvan ıslahı proje sayısı",
+     "baslangic_A": 242,
+     "hedef_B": 248,
+     "gerceklesme_C": 226,
+     "performans_yuzde": 0.0,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "4.4.1",
+     "ad": "Yerli ve milli gübre geliştirmek için sonuçlanan",
+     "baslangic_A": 23,
+     "hedef_B": 36,
+     "gerceklesme_C": 33,
+     "performans_yuzde": 76.9,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "4.4.2",
+     "ad": "Geliştirilen ve üretilen kanatlı aşıları sayısı",
+     "baslangic_A": 0,
+     "hedef_B": 1,
+     "gerceklesme_C": 1,
+     "performans_yuzde": 100.0,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "4.4.3",
+     "ad": "Gıda endüstrisinde kullanılan yerli starter",
+     "baslangic_A": 6,
+     "hedef_B": 8,
+     "gerceklesme_C": 9,
+     "performans_yuzde": 150.0,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "4.5.1",
+     "ad": "Tarım makinaları ve teknolojileri konusunda",
+     "baslangic_A": 20,
+     "hedef_B": 29,
+     "gerceklesme_C": 26,
+     "performans_yuzde": 66.6,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "4.5.2",
+     "ad": "Pestisit ve gübre kullanımını azaltmak için",
+     "baslangic_A": 5,
+     "hedef_B": 9,
+     "gerceklesme_C": 8,
+     "performans_yuzde": 75.0,
+     "yer": "s. 83"
+    },
+    {
+     "kod": "5.1.1",
+     "ad": "Gübreler ve gübrelerin etkin kullanımı için",
+     "baslangic_A": 31,
+     "hedef_B": 40,
+     "gerceklesme_C": 38,
+     "performans_yuzde": 77.78,
+     "yer": "s. 84"
+    },
+    {
+     "kod": "5.1.2",
+     "ad": "Arazi uygunluk sınıflarının belirlenmesi",
+     "baslangic_A": 3,
+     "hedef_B": 5,
+     "gerceklesme_C": 5,
+     "performans_yuzde": 100.0,
+     "yer": "s. 84"
+    },
+    {
+     "kod": "5.1.3",
+     "ad": "Koruyucu toprak işleme ve doğrudan ekim",
+     "baslangic_A": 15,
+     "hedef_B": 19,
+     "gerceklesme_C": 17,
+     "performans_yuzde": 50.0,
+     "yer": "s. 84"
+    },
+    {
+     "kod": "5.3.1",
+     "ad": "Halk elinde ve araştırma enstitülerinde",
+     "baslangic_A": 34,
+     "hedef_B": 36,
+     "gerceklesme_C": 35,
+     "performans_yuzde": 50.0,
+     "yer": "s. 84"
+    },
+    {
+     "kod": "5.3.2",
+     "ad": "Ulusal Su Ürünleri Gen Bankasında",
+     "baslangic_A": 24000,
+     "hedef_B": 27000,
+     "gerceklesme_C": 33700,
+     "performans_yuzde": 323.3,
+     "yer": "s. 84"
+    },
+    {
+     "kod": "5.3.3",
+     "ad": "Arazi ve tohum gen bankalarında korunan",
+     "baslangic_A": 120796,
+     "hedef_B": 121796,
+     "gerceklesme_C": 122750,
+     "performans_yuzde": 195.4,
+     "yer": "s. 84"
+    },
+    {
+     "kod": "5.3.4",
+     "ad": "Tescili ve korunmasına yönelik çalışma",
+     "baslangic_A": 37,
+     "hedef_B": 41,
+     "gerceklesme_C": 49,
+     "performans_yuzde": 300.0,
+     "yer": "s. 84"
+    },
+    {
+     "kod": "6.1.1",
+     "ad": "İklim değişikliğinin tarıma etkileri ve uyum",
+     "baslangic_A": 7,
+     "hedef_B": 12,
+     "gerceklesme_C": 16,
+     "performans_yuzde": 180.0,
+     "yer": "s. 85"
+    },
+    {
+     "kod": "6.1.2",
+     "ad": "Tarım ve mera topraklarında erozyon ve arazi",
+     "baslangic_A": 75,
+     "hedef_B": 78,
+     "gerceklesme_C": 80,
+     "performans_yuzde": 166.6,
+     "yer": "s. 85"
+    },
+    {
+     "kod": "6.2.1",
+     "ad": "Tarımda sera gazı emisyonları ölçümü ve azaltım",
+     "baslangic_A": 3,
+     "hedef_B": 7,
+     "gerceklesme_C": 5,
+     "performans_yuzde": 50.0,
+     "yer": "s. 85"
+    },
+    {
+     "kod": "6.2.2",
+     "ad": "Tarımsal atıkların toprakta kullanımı için",
+     "baslangic_A": 12,
+     "hedef_B": 17,
+     "gerceklesme_C": 14,
+     "performans_yuzde": 40.0,
+     "yer": "s. 85"
+    },
+    {
+     "kod": "6.2.3",
+     "ad": "Yenilenebilir enerji kaynaklarının tarımsal",
+     "baslangic_A": 5,
+     "hedef_B": 10,
+     "gerceklesme_C": 7,
+     "performans_yuzde": 40.0,
+     "yer": "s. 85"
+    },
+    {
+     "kod": "6.3.1",
+     "ad": "Tarımsal kuraklığın belirlenmesi ve izlenmesi",
+     "baslangic_A": 19,
+     "hedef_B": 22,
+     "gerceklesme_C": 23,
+     "performans_yuzde": 133.3,
+     "yer": "s. 85"
+    },
+    {
+     "kod": "6.3.2",
+     "ad": "Tarımda etkin su yönetimi için sonuçlanan Ar-Ge",
+     "baslangic_A": 107,
+     "hedef_B": 129,
+     "gerceklesme_C": 119,
+     "performans_yuzde": 54.5,
+     "yer": "s. 85"
+    },
+    {
+     "kod": "7.3.5",
+     "ad": "Kadın erkek fırsat eşitliğinin güçlendirilmesi amacıyla düzenlenen atölye ve farkındalık faaliyeti sayısı",
+     "baslangic_A": 0,
+     "hedef_B": 8,
+     "gerceklesme_C": 0,
+     "performans_yuzde": 0.0,
+     "yer": "s. 86"
+    }
+   ],
+   "personel_toplam": {
+    "deger": 6865,
+    "yer": "s. 17"
+   },
+   "butce_tl": {
+    "baslangic": 1835525000,
+    "revize": 2619204600,
+    "harcama": 2611746021,
+    "yer": "s. 22"
+   },
+   "gorevler": {
+    "1": {
+     "gorev": "Su kıtlığı",
+     "toplam_eslesme": 12,
+     "ornekler": [
+      {
+       "yer": "s. 47",
+       "alinti": "Konya ve Sakarya İlleri Dane Mısır ve Buğday Üreticilerinin Sulama Suyu Kullanım Davranışı ve Üretim Maliyetleri Açısından Karşılaştırılması 3.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 63",
+       "alinti": "Proje ekibine görüntü işleme eğitimi verilerek kapasite geliştirme çalışmalarına devam edilmiştir Su Tasarrufu Sağlayan Sulama Yöntemlerinin Geliştirilmesi Kısıtlı Su Koşullarında Su Tasarrufu Sağlayan Sulama Yöntemlerine Göre Bitki Sulama Programlarının Oluşturulması projesi: 2025 yılında; Bu prog…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 63",
+       "alinti": "Sulama Suyu Kalitesi ve Drenaj ve Arazi Islahı Ar-Ge Çalışmaları Marjinal suların tarımda kullanılma imkanları ve koşulları araştırılarak düşük nitelikli suların çevreye duyarlı teknikler ile sulamada kullanılmasına katkı sağlaması amacı ile “Marjinal Suların Tarımsal Sulamada Kullanımının Araştırı…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 64",
+       "alinti": "Tarımsal sulamada alternatif su kaynakları kullanımının artırılması için yağmur sularının hasadı, arıtılmış atık suların sulama suyu kalitesine getirilmesi ve deniz suyunun tuzdan arındırılarak sulamada kullanımına yönelik Ar-Ge faaliyetleri yürütülecektir” ve “505.1.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 78",
+       "alinti": "Toplam 23 Enstitü Laboratuvarı tarımsal amaçlı toprak, bitki ve sulama suyu analizlerinde yetkilendirilmiş olup, 3 laboratuvar (Ankara, İzmir ve Gaziantep) toprak ve gübre analizlerinde akredite olmuşlardır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 78",
+       "alinti": "Aşağıdaki tabloda görüldüğü üzere 2025 yılında 14.401 adet toprak, 12.397 adet bitki, 1.157 sulama suyu ve 522 adet gübre örneğinde çeşitli analizler yapılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 58",
+       "alinti": "Projenin amacı; pamukta su kullanım etkinliğinin artırılması, sürdürülebilir pamuk üretiminin tanımlanması, iklim değişikliğine dayanıklı pamuk ıslahı ve üretimi, tuzluluk, pamuk zararlı ve hastalıkları yönetimi konularında eğitimler verilerek teknik destek sağlanmasıdır.",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 62",
+       "alinti": "Bu projeler, sulama suyunun etkin ve sürdürülebilir kullanımına yönelik, su tasarrufunun sağlanması, bitkitoprak-su ilişkilerine dayalı ürün verim ve kalitesinin artırılmasına yönelik ayrıca tarım sektöründe su kalitesini de dikkate alındığı su kaynaklarının yönetiminde bütüncül bir yaklaşım ile de…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "2": {
+     "gorev": "Narenciye hastalıkları",
+     "toplam_eslesme": 5,
+     "ornekler": [
+      {
+       "yer": "s. 28",
+       "alinti": "Tablo 4: 2025 Yılı Salımı Yapılan Biyolojik Mücadele Etmenlerine Ait Bilgiler Biyolojik Mücadele Etmeni Salım Miktarı Neye Karşı Kullanıldığı Cryptolaemus montrouzieri (Col.: Coccinellidae) 67.200 Turunçgil Unlubiti Leptomastix dactylopii (Hym.: Encyrtidae) 113.580 Turunçgil Unlubiti Nephus include…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 29",
+       "alinti": "Bitki Koruma Kongresi Ankara  12 Eylül 2025 Doktora Tez Öneri Yönlendirme Komisyonu Toplantısı  12 Eylül 2025 Fikrî Haklar Komisyon Toplantısı  25 Eylül 2025 Kahverengi Kokarca Mücadelesi Koordinasyon Toplantısı  03 Ekim 2025 Turunçgil Entegre Mücadele Toplantısı  14 Ekim 2025 Master Plan Açıl…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 30",
+       "alinti": "Değerlendirme Toplantısı Çevrimiçi olarak yapılmıştır.  10-11 Aralık 2025 Bitki Koruma Kongresi  15 Aralık 2025 TAGEM Haftalık Koordinasyon Toplantısı  18-19 Aralık 2025 Adana- Mersin’de Turunçgil Entegre Mücadele Toplantısı  22 Aralık 2025 TAGEM Haftalık Koordinasyon Toplantısı 1.3.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 25",
+       "alinti": "Çiftçiler, çiftçi örgütleri, Bakanlık teşkilatları ve Tarım Kredi Kooperatifleri uzmanlarının katılım sağladığı seminerde Muz, Turunçgil ve Avokado’da don öncesi veya don sonrası yapılabilecek tedbirler ile don sonrası kurtarılması mümkün olan bitkilerin hızla toparlanmasını sağlayacak bakım faaliy…",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 27",
+       "alinti": "İş Paketi)  KKTC’de Turunçgillerde Virüslerden Arındırma ve Çeşit Geliştirme Projesi Biyoçeşitlilik ve Genetik Kaynak Araştırmaları TAGEM’e bağlı iki Tohum Gen Bankası ve vegetatif materyalin muhafaza edildiği Arazi Gen Bankası ile bitki genetik kaynaklarının ex-situ koruma faaliyetleri sürdürülme…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "3": {
+     "gorev": "Buğday verim sınırı",
+     "toplam_eslesme": 15,
+     "ornekler": [
+      {
+       "yer": "s. 29",
+       "alinti": " 03-08 Şubat 2025 tarihlerinde Bitki Zararlıları Araştırmaları Proje Değerlendirme Grup Toplantısı yapılmıştır.  17-19 Şubat 2025 Yabancı Ot Araştırmaları Proje Değerlendirme Grup Toplantısı yapılmıştır.  19-21 Şubat 2025 tarihlerinde Taşkent/Özbekistan'da yapılan Buğday Pası Hastalığının (CACRu…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 30",
+       "alinti": " 01 Aralık 2025 TAGEM Haftalık Koordinasyon Toplantısı  01 Aralık 2025 Avrupa Birliği ve Dış İlişkiler Genel Müdürlüğü Müzakere Yönetim Kurulu Hazırlık Toplantısı  02 Aralık 2025 tarihinde Orta Asya ve Kafkasya’da Buğday Pas Hastalıklarının Yönetimi ve Dayanıklılık Islahı Konusunda Bölgesel İşbi…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 47",
+       "alinti": "Konya ve Sakarya İlleri Dane Mısır ve Buğday Üreticilerinin Sulama Suyu Kullanım Davranışı ve Üretim Maliyetleri Açısından Karşılaştırılması 3.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 54",
+       "alinti": "Ülkemizde yerleşik (Ankara) ofisleri bulunan CGIAR Araştırma Merkezleri; (1) CIMMYT Uluslararası Mısır ve Buğday Geliştirme Merkezi ve (2) ICARDA Uluslararası Kurak Alanlar Tarımsal Araştırma Merkezi.  CGIAR’ın en üst düzey yönetim organı olarak kabul edilen ve sisteme katkı sağlayan donör ülke/ku…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 57",
+       "alinti": "Bazı türlere ait geliştirdiğimiz yeni çeşitlerimizin tohumculuk üretiminde kullanım oranları; buğdayda %40, arpada %48, tritikalede %76, yulafta %61, çeltikte %30, nohutta %70, kırmızı mercimekte %54, tütünde %85’dir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 59",
+       "alinti": "IWWIP (Uluslararası Kışlık Buğday Geliştirme Programı) Programı Türkiye- ICARDA-CIMMYT ortaklığında CWANA (Orta, Batı Asya ve Kuzey Afrika) bölgesi ve talep eden diğer ülkelere ıslah materyali temin etmek amacıyla devam eden IWWIP programı kapsamında günümüze kadar 145 çeşit geliştirilmiş olup bunu…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 60",
+       "alinti": "29 Mayıs 2025 tarihinde Doğu Akdeniz Tarımsal Araştırma Enstitüsü Müdürlüğü tarafından geliştirilen yerli ve milli yeni buğday ve arpa çeşitlerimizin tanıtımı amacıyla tarla günü etkinliği düzenlenmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 61",
+       "alinti": "Bakanlığımız ile uluslararası araştırma kuruluşları CIMMYT ve ICARDA iş birliğinde, 1986 yılından bu yana yürütülen Uluslararası Kışlık Buğday Geliştirme Programı'nın (IWWIP) yıllık değerlendirme toplantısı, kuruluşunun 100. yılını kutlayan Eskişehir Geçit Kuşağı Tarımsal Araştırma Enstitümüz ev sa…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "4": {
+     "gorev": "Mısır sıcaklık stresi",
+     "toplam_eslesme": 10,
+     "ornekler": [
+      {
+       "yer": "s. 47",
+       "alinti": "Konya ve Sakarya İlleri Dane Mısır ve Buğday Üreticilerinin Sulama Suyu Kullanım Davranışı ve Üretim Maliyetleri Açısından Karşılaştırılması 3.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 54",
+       "alinti": "Ülkemizde yerleşik (Ankara) ofisleri bulunan CGIAR Araştırma Merkezleri; (1) CIMMYT Uluslararası Mısır ve Buğday Geliştirme Merkezi ve (2) ICARDA Uluslararası Kurak Alanlar Tarımsal Araştırma Merkezi.  CGIAR’ın en üst düzey yönetim organı olarak kabul edilen ve sisteme katkı sağlayan donör ülke/ku…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 55",
+       "alinti": "MAYZEM Yönetim Kurulu Toplantısı 10-11 Aralık 2025 tarihinde, Kahire/Mısır’da hibrit formatta yapılmış olup toplantıya Alternatif Delege çevrimiçi katılım sağlamıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 60",
+       "alinti": "Eğitim ve Yayın Dairesi Başkanlığı desteği ile Adana İl Tarım ve Orman Müdürlüğü koordinatörlüğünde, Doğu Akdeniz Tarımsal Araştırma Enstitüsü Müdürlüğü, Sakarya Mısır 46",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 61",
+       "alinti": "Araştırma Enstitüsü Müdürlüğü ve Çukurova Üniversitesi Ziraat Fakültesi Tarla Bitkileri Bölümü iş birliğinde yürütülen \"Kale Gibi Mısır Çeşidi\" yayım projesinin 2025 yılı tarla günü Adana Doğu Akdeniz Tarımsal Araştırma Enstitüsü Müdürlüğünde yapılmıştır. “Azotu Toprağa Bağlayan Seni Dünyaya Bağlar…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 25",
+       "alinti": "Yerli tohumculuğumuzu Ar-Ge çalışmaları ile desteklemek ve geliştirmek üzere Bakanlığımızın müşteri kurum olduğu “Sebze, Mısır ve Ayçiçeği Tohumculuğunda İklim Değişikliğine Uyumlu, Abiyotik ve Biyotik Stres Koşullarına Dayanıklı/Tolerant Yeni Hat/Çeşit ve Anaçların Geliştirilmesi” başlıklı proje ç…",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 57",
+       "alinti": "İlana çıkılan çağrı başlıkları;  Acı bakla (Lupinus albus L.) bitkisinden yem, sağlık ve kozmetik alanında ticarete konu olabilecek ara ürün veya son ürün elde edilmesi.  Ayçiçeği ve şeker pancarı bitkisinde ileri teknolojiler kullanılarak biyotik ve abiyotik stres faktörlerine dayanıklı/tolerans…",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 58",
+       "alinti": "Ayrıca “Akdeniz Çeltik Temelli Tarım Ekosistemlerinde Sürdürülebilir Su Kullanımına Doğru” ve “Stres Toleransının Geliştirilmesi İçin Akdeniz Mısır Germplazmının Kapitalizasyonu” projeleri yürütülmektedir.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "5": {
+     "gorev": "Robotik yabancı ot",
+     "toplam_eslesme": 15,
+     "ornekler": [
+      {
+       "yer": "s. 27",
+       "alinti": "1.2.Bitki Sağlığı Araştırmaları Bitki Sağlığı Araştırmaları Projesi Ülkemizde mevcut hastalık, zararlı ve yabancı otlar ile mücadelede, başta biyolojik mücadele olmak üzere alternatif mücadele metotlarının kullanılmasına öncelik vermek, zirai mücadele ilaçlarının kullanımını asgariye indirmek suret…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 27",
+       "alinti": "2025 yılı Bitki Sağlığı Araştırmaları Proje Değerlendirme Grup toplantılarında; Bitki zararlıları araştırmaları değerlendirme toplantısında 42 adet, bitki hastalıkları araştırmaları değerlendirme toplantısında 62 adet, ilaç ve toksikoloji araştırmaları değerlendirme toplantısında 23 adet ve yabancı…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 29",
+       "alinti": " 03-08 Şubat 2025 tarihlerinde Bitki Zararlıları Araştırmaları Proje Değerlendirme Grup Toplantısı yapılmıştır.  17-19 Şubat 2025 Yabancı Ot Araştırmaları Proje Değerlendirme Grup Toplantısı yapılmıştır.  19-21 Şubat 2025 tarihlerinde Taşkent/Özbekistan'da yapılan Buğday Pası Hastalığının (CACRu…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 29",
+       "alinti": "Dönem Toplantısı çevrimiçi olarak yapılmıştır.  20 Mart 2025 Yabancı Ot Standart İlaç Deneme Metodu toplantısı  18- 21 Mart 2025 Bitki Zararlıları Standart İlaç Deneme Metodu ve Zirai Mücadele Teknik Talimatı Toplantısı  18-21 Mart 2025 tarihlerinde Bitki Hastalıkları Zirai Mücadele Teknik Talim…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 29",
+       "alinti": "Bitki Koruma Kongresi Ankara  12 Eylül 2025 Doktora Tez Öneri Yönlendirme Komisyonu Toplantısı  12 Eylül 2025 Fikrî Haklar Komisyon Toplantısı  25 Eylül 2025 Kahverengi Kokarca Mücadelesi Koordinasyon Toplantısı  03 Ekim 2025 Turunçgil Entegre Mücadele Toplantısı  14 Ekim 2025 Master Plan Açıl…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 32",
+       "alinti": "Bu süreçte; Hayvan Besleme ve Yem Araştırmaları kapsamında 1 Ar-Ge ve 9 araştırma projesi, Bitkisel Gıda Araştırmaları kapsamında 25 proje ve Hayvansal Gıda Araştırmaları kapsamında 13 proje denetlenmiştir  Genel Müdürlüğümüz ve Hayvancılık Genel Müdürlüğü’nün desteklediği  Türkiye Geleneksel Pey…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 58",
+       "alinti": "HORİZON-2020 “Herbicide Resistant Rice Development For European Continental Project / Avrupa Ülkeleri İçin Yabancı Ot İlacına Dayanıklı Çeltik Geliştirme Projesi” ve “Agroekosistemler ve Ürün Etkinliğinin Geliştirilmesi İçin Su ve Besin Elementi Kullanımında Çözümler” projeleri yürütülmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 73",
+       "alinti": "Bunlardan “Gübre Sıyırma Robotu Prototipi” tamamlanarak, 42 adet üretimi ve ülke içi satışı gerçekleştirilmiştir.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "6": {
+     "gorev": "Zirai don",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "s. 25",
+       "alinti": "Yaşanan zirai don sonrası Genel Müdürlüğümüze bağlı 12 araştırma enstitümüz tarafında 53 ilde İl Tarım ve Orman Müdürlükleri ile iş birliği içinde, uzman araştırmacılarla birlikte zirai don öncesi ve sonrası alınabilecek önlemler konusunda hem teorik hem de uygulamalı eğitimler düzenlemiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 25",
+       "alinti": "Alata Bahçe Kültürleri Araştırma Enstitüsü tarafından 28.03.2025 tarihinde, Akdeniz Bölgesinde meydana gelen don zararı sonrası, çiftçilere yönelik, don zararı gören meyve bahçelerinde yapılabileceklerin ele alındığı seminer çevrimiçi olarak gerçekleştirilmiştir.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "7": {
+     "gorev": "Süt sığırı sıcak stres",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "8": {
+     "gorev": "Buzağı sağlığı",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "s. 36",
+       "alinti": "Bu embriyolardan elde edilen embriyo transfer buzağı sayısı toplam 582 baş olup, bunların 12 başı 2025 yılı içerisinde doğmuştur.",
+       "sayi_var": true
+      }
+     ]
+    },
+    "9": {
+     "gorev": "Süt kalitesi sensörleri",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "10": {
+     "gorev": "Alternatif yem bitkileri",
+     "toplam_eslesme": 8,
+     "ornekler": [
+      {
+       "yer": "s. 56",
+       "alinti": "Yapılan toplantıda Serin İklim Tahılları grubunda 83 adet, Sıcak İklim Tahılları grubunda 28 adet, Yemeklik Tane Baklagiller grubunda 46 adet, Çayır Mera ve Yem Bitkileri grubunda 45 adet, Endüstri Bitkileri çalışma grubunda 69 adet, Endüstri Bitkileri (Pamuk) grubunda 31, Tıbbi ve Aromatik Bitkile…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 56",
+       "alinti": "PROGRAM DEVAM SONUÇ YENİ TOPLAM 1 Sıcak İklim Tahılları Araştırmaları 7 14 7 28 2 Yemeklik Tane Baklagil Araştırmaları 32 9 5 46 Endüstri Bitkileri (Yağlı Tohumlu Bitkiler, Patates ve 3 32 25 12 69 Diğer Endüstri Bitkileri) Araştırmaları 4 Endüstri Bitkileri (Pamuk) Araştırmaları 13 6 12 31 5 Serin…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 57",
+       "alinti": "Bu amaç doğrultusunda her yıl olduğu gibi yürütülen bu projeler sonucunda 2025 yılında araştırma enstitülerinde tarla bitkileri türlerinde toplam 44 çeşit tescil ettirilmiştir (Serin İklimTahılları; 13, Endüstri Bitkileri; 21, Çayır Mera ve Yem Bitkileri; 4, Yemeklik Tane Baklagiller; 4, Tıbbi ve A…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 60",
+       "alinti": "Doğu Akdeniz Tarımsal Araştırma Enstitüsü Müdürlüğü tarafından iklim değişikliğine uygun kuraklığa yüksek toleranslı ülkemizin tescilli ilk C4 yem bitkisi olan Rodos otu çeşidi, “Gündel” adıyla tescil edilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 67",
+       "alinti": "Bu kapsamda, Ege Bölgesi’nde konvansiyonel, organik ve iyi tarım yöntemiyle üretilen kütlü pamuğun Yaşam Döngüsü Analizi metodolojisi ile karbon emisyonlarına etkisinin belirlenmesinin amaçlandığı “Konvansiyonel, Organik ve İyi Tarım Yöntemiyle Üretilen Pamuğun Yaşam Döngüsü Değerlendirmesi: Ege Bö…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 77",
+       "alinti": "Toprak Gübre ve Su Kaynakları Merkez Araştırma Enstitüsü tarafından yürütülen projeler sonucunda tescili alınan AZOTEK-1, AZOTEK-2, AZOTEK-3 ve AZOTEK-FASULYE mikrobiyal gübreleriyle mikrobiyal gübre kullanımının yaygınlaştırılması ve çiftçilerimizde farkındalık yaratılması amacıyla nohut, kuru fas…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 77",
+       "alinti": "Bu süreçte, 2025 yılında; İzmir Menemen Uluslararası Tarımsal Araştırma ve Eğitim Merkezi Müdürlüğü tarafından geliştirilen Azotol Bakla, Azotol BBF, Azotol Bezelye, Azotol Fiğ, Azotol Nohut ve Azotol Yonca ile Şanlıurfa GAP Tarımsal Araştırma Enstitüsü Müdürlüğü tarafından geliştirilen HIZIR mikro…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 59",
+       "alinti": "Eskişehir Geçit Kuşağı Tarımsal Araştırma Enstitüsü Müdürlüğü danışmanlığında KKTC Tarım ve Doğal Kaynaklar Bakanlığı’na hazırlanan “Bazı Yem Bitkilerinin Kuzey Kıbrıs Koşullarında Performansının Belirlenmesi” projesi kapsamında ilk saha çalışması yapılmıştır.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "11": {
+     "gorev": "Mera rehabilitasyonu",
+     "toplam_eslesme": 15,
+     "ornekler": [
+      {
+       "yer": "s. 20",
+       "alinti": "İklim değişikliğine uyum kapasitesini artırmak 6.1.1 İklim değişikliğinin tarıma etkileri ve uyum konusunda sonuçlanan Ar-Ge proje sayısı 6.1.2 Tarım ve mera topraklarında erozyon ve arazi bozulumu alanında sonuçlanan Ar-Ge proje sayısı 6.2.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 35",
+       "alinti": "Bu alt yapılar, hayvanların beslenmesinde işçilik yükünü de azaltacak olan Yem Hazırlama ve Otomatik Yemleme Ünitesinin yapılması, ağıllarda birikecek olan katı ve sıvı atıkların uzaklaştırılması ve değerlendirilmesi amacı ile Ağılların Atık Yönetim Sisteminin Tesisi, gerek hayvanların temel su iht…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 56",
+       "alinti": "Yapılan toplantıda Serin İklim Tahılları grubunda 83 adet, Sıcak İklim Tahılları grubunda 28 adet, Yemeklik Tane Baklagiller grubunda 46 adet, Çayır Mera ve Yem Bitkileri grubunda 45 adet, Endüstri Bitkileri çalışma grubunda 69 adet, Endüstri Bitkileri (Pamuk) grubunda 31, Tıbbi ve Aromatik Bitkile…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 56",
+       "alinti": "PROGRAM DEVAM SONUÇ YENİ TOPLAM 1 Sıcak İklim Tahılları Araştırmaları 7 14 7 28 2 Yemeklik Tane Baklagil Araştırmaları 32 9 5 46 Endüstri Bitkileri (Yağlı Tohumlu Bitkiler, Patates ve 3 32 25 12 69 Diğer Endüstri Bitkileri) Araştırmaları 4 Endüstri Bitkileri (Pamuk) Araştırmaları 13 6 12 31 5 Serin…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 57",
+       "alinti": "Bu amaç doğrultusunda her yıl olduğu gibi yürütülen bu projeler sonucunda 2025 yılında araştırma enstitülerinde tarla bitkileri türlerinde toplam 44 çeşit tescil ettirilmiştir (Serin İklimTahılları; 13, Endüstri Bitkileri; 21, Çayır Mera ve Yem Bitkileri; 4, Yemeklik Tane Baklagiller; 4, Tıbbi ve A…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 60",
+       "alinti": "İklim değişikliğinin neden olduğu kuraklık nedeniyle, mera ıslahında değeri artan çalımsılar konusunda BÜGEM ortaklığında 4 güdümlü proje başlatılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 68",
+       "alinti": "Toprak ve rüzgar erozyonunun en fazla görüldüğü Konya ovasında; Farklı toprak işleme tekniklerinin rüzgâr erozyonunda taşınan sediment miktarı, toprak nemi, karbon tutulumu ve verim değerleri üzerindeki etkileri araştırılması, Samsun Bölgesinde arazi bozunumuna yol açan ekolojik ve antropojenik fak…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 68",
+       "alinti": "Arazi bozunumu ve erozyonla mücadele kapsamında yürütülmüş olan ve 2025 yılında sonuçlanmış araştırma projelerimiz; a. “İnsansız Hava Aracı ile RUSLE Örtü Yönetimi Faktörünün Tarım Alanlarında Tespit Edilebilme Olanaklarının Araştırılması”, b. “Farklı Toprak İşleme Metotlarının Sediment Taşınımına…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "12": {
+     "gorev": "Arıtılmış su",
+     "toplam_eslesme": 3,
+     "ornekler": [
+      {
+       "yer": "s. 64",
+       "alinti": "Tarımsal sulamada alternatif su kaynakları kullanımının artırılması için yağmur sularının hasadı, arıtılmış atık suların sulama suyu kalitesine getirilmesi ve deniz suyunun tuzdan arındırılarak sulamada kullanımına yönelik Ar-Ge faaliyetleri yürütülecektir” ve “505.1.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 66",
+       "alinti": "SYGM ev sahipliğinde 26 Kasım tarihinde \"Arıtılmış atık suların tarımda kullanımı\" alt kurul çalışmalarına katılım sağlanmış, TAGEM tarafından yürütülen MARSUDE projesi hakkında bilgilendirme yapılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 64",
+       "alinti": "Avrupa Yeşil Eylem Mutabakatı Çalışmaları Avrupa Yeşil Eylem Mutabakatına Uyum Eylem Planı hedefleri içerisinde yer alan “Arıtılmış atık suların kullanımının geliştirilmesi ve yaygınlaştırılması ve Su kaynaklarının yönetiminde uzaktan algılama, sensörler ve bilişim uygulamalarının kullanımı, faydal…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "13": {
+     "gorev": "Agrivoltaik",
+     "toplam_eslesme": 3,
+     "ornekler": [
+      {
+       "yer": "s. 74",
+       "alinti": "Bu çerçevede yürütülen çalışmalar:  Hava Kaynaklı ve Farklı Soğutma Düzeneklerine Sahip Bir Fotovoltaik-Termal Hibrit Sistemin Üzüm Kurutmada Performans Analizi Projesi  Güneş Enerjisi-Biyokütle Hibrit Kurutucuda Cevizlerin Kurutulması Projesi  Ketencik Bitkisinin (Camelina sativa) Yeşil Dizel,…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 65",
+       "alinti": "Türkiye ile tarımsal bilim, eğitim ve ticaret alanlarında sinerjilerin ortaya çıkarılması çerçevesinde Oregon Devlet Üniversitesi ziyareti bünyesinde gerçekleştirilen etkinliğe katılım sağlanarak Agrivoltaik sistemlerin su, gıda, enerji döngüsünde kullanılmasına ilişkin sunum gerçekleştirilmiştir.",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 75",
+       "alinti": " Bioreaktör ve Güneş Enerji Sistemlerinden Oluşan Sistemin Isıl Enerji Veriminin Araştırılması  Biyokimyasal/Termokimyasal Hibrit Biyokütle Enerji Üretim Teknolojilerinin Kullanımıyla, Sıfır Atıklı, Düşük İşletim Maliyetli, Esnek Üretim Sistemli Modern Seraların Geliştirilmesi  Sürdürülebilir Bi…",
+       "sayi_var": false
+      }
+     ]
+    },
+    "14": {
+     "gorev": "Yağmur suyu hasadı",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "s. 68",
+       "alinti": "Kurak ve yarı kurak bölgelerde yağışların yetersiz olduğu dönemlerde, yağmur suyunun bitki kök bölgesinde depolanmasına yönelik su hasadı projeleri entegre su ve gıda sistemi yönetimine önemli katkılar sağlamaktadır.",
+       "sayi_var": false
+      },
+      {
+       "yer": "s. 68",
+       "alinti": "Su hasadı Ar-Ge çalışmaları kapsamında, zeytin, buğday ve incir de Mikro Havza Su Hasadı Teknikleri ve karbon bütçesine etkileri konularında çalışmalar yürütülmektedir.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "15": {
+     "gorev": "Topraksız tarım",
+     "toplam_eslesme": 0,
+     "ornekler": []
+    },
+    "16": {
+     "gorev": "Raf ömrü",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "s. 71",
+       "alinti": "MAKİNE SINIFI Müdürlüğü DENEY/TEST ADEDİ 2022 2023 2024 2025 TOPLAM Toprak işleme 8 25 8 40 81 Hasat Harmana Makineleri 1 8 3 3 Gübre Depolama Hazırlama Dağıtma Makineleri 4 2 1 6 13 Sulama Drenaj Makine 44 72 125 241 Hayvancılık Mekanizasyonu Makine ve Ekipmanları 2 2 17 16 37 Taşıma, İletim ve Yü…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "17": {
+     "gorev": "Mikroplastik",
+     "toplam_eslesme": 2,
+     "ornekler": [
+      {
+       "yer": "s. 77",
+       "alinti": "Bu kapsamda Menemen ovasında ve İzmir Aliağa bölgesinde tarımsal kaynaklı nitrat, fosfor ağır metal birikimi ile doğal radyonolüklid düzeyinin belirlenmesi, erozyona maruz kalmış alanların biyolojik yöntemlerle iyileştirilmesi ve tarımsal alanlardaki mikroplastik düzeyinin tespitine ilişkin araştır…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 44",
+       "alinti": "Son günlerde gündemde olan mikroplastik kirliliğinin su ürünleri canlıları genetik yapısına etkisi konusunda proje örnekleme ve laboratuvar analizleri tamamlanmış, sonuç raporu Bakanlığımıza sunulmuştur.",
+       "sayi_var": false
+      }
+     ]
+    },
+    "18": {
+     "gorev": "Araştırma sistemleri",
+     "toplam_eslesme": 42,
+     "ornekler": [
+      {
+       "yer": "s. 19",
+       "alinti": "Tarımsal üretime yönelik Ar-Ge faaliyetleri geliştirmek ve sonuçlarının uygulamaya aktarılmasını sağlamak 4.3.1 Ar-Ge destek programı ve Kamu – Özel sektör iş birliği kapsamında sonuçlanan proje 5",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 24",
+       "alinti": "Genel Müdürlüğümüzce yürütülen Hayvan Gen Kaynağı Desteklemesi ve Ar-ge Destekleme ödemeleri kapsamında onbinde 5 oranında komisyon ödemesi kesilmektedir.2025 yılı içinde 787.000 TL destekleme ödemesi komisyonu tahsis edilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 26",
+       "alinti": "AR-GE Destek Projeleri TAGEM – Ar-Ge Destek Programı kapsamında Sebzecilik ve Süs Bitkileri Araştırmaları Programı kapsamında 3 adet sonuçlanan ve 1 adet devam eden, Ilıman İklim Meyveleri Araştırmaları Programı kapsamında 1 adet devam eden, Subtropik İklim Meyveleri Araştırmaları Programı kapsamın…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 28",
+       "alinti": "Tablo 5: Araştırma Haricinde Yürütülen Bitki Sağlığı Faaliyetleri Faaliyetin Konusu Sayısı Fitoklinik: 1.888 Bitki Sağlığı Kliniği Analizler Sertifikasyon: 20.693 Bitki Koruma Ürünleri Analizleri 938 Hizmet İçi Eğitim 106 Yan Etki Denemeleri - Sertifikasyon, ithalat, ihracat, özel istek analizi, sü…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 31",
+       "alinti": "Ar-Ge Destek Programı Özel sektör–kamu iş birliği kapsamında yürütülen ve tedavide antibiyotiklere alternatif yöntemlerden bakteriyofajlar konusunda 2 proje tamamlanmış olup aynı konuda 1 proje devam etmektedir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 32",
+       "alinti": "Ar-Ge Destek Programı Ar-Ge Destek Programı kapsamında; Hayvan Besleme ve Hayvansal Gıda alanlarında toplam 3 proje devam ederken; 20.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 33",
+       "alinti": "TÜBİTAK İş Birliği Faaliyetleri Genel Müdürlüğümüz ve TÜBİTAK arasında imzalanan protokol kapsamında desteklenen “Analitik Mikotoksin Standartlarının Yerli Olarak Üretilmesi” TÜBİTAK 1007 projesi ile ilgili proje iş paketlerinde yer alan saflaştırma, toksinlerin yeterli sayıda tespiti ve pilot ölçe…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 38",
+       "alinti": "Efe Arısı genetik kaynağının korunması, sürdürülebilir arıcılık uygulamalarında kullanımının artırılması ve bölgesel arıcılık verimliliğine katkı sağlanması amacıyla, İzmir İli Arı Yetiştiricileri Birliği ile Bakanlığımız arasında 2007/1 Kamu–Özel Sektör İşbirliği Programı çerçevesinde protokol çal…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "19": {
+     "gorev": "Erken uyarı platformları",
+     "toplam_eslesme": 1,
+     "ornekler": [
+      {
+       "yer": "s. 31",
+       "alinti": "Genel Müdürlüğümüz ve Hayvancılık Genel Müdürlüğü’nün desteklediği; Türkiye’de Büyükbaş ve Küçükbaş Hayvanlarda Atık Etkenlerinin Etiyolojilerinin Moleküler Yöntemlerle Araştırılması” ile Mikrobiyal Genetik Kaynakların Kültür Koleksiyonlarının Oluşturulması” güdümlü projeleri 2025 yılında başlatılm…",
+       "sayi_var": true
+      }
+     ]
+    },
+    "20": {
+     "gorev": "Buluş fırsatları",
+     "toplam_eslesme": 17,
+     "ornekler": [
+      {
+       "yer": "s. 23",
+       "alinti": "Tablo 3: TAGEM ve Enstitüler 2025 Yılı Sermaye Giderleri (YİKOB Dahil) Revize Harcama KBÖ Harcama Proje Adı Ödenek Oranı (%) 1 2 3 (3/2) Türkiye Patentli Büyük Ebeveyn ve Ebeveyn Geliştirme Projesi 105.859.000 122.972.205 102.559.806 83 Yumurtacı Damızlık Geliştirme Projesi 51.750.000 51.750.000 51…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 31",
+       "alinti": "Patent Başvuruları Hayvan sağlığı alanında, 3 proje başvurusu yapılmıştır.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 46",
+       "alinti": "Su Ürünleri Diğer Faaliyetler Trabzon Su Ürünleri Merkez Araştırma Enstitüsü Müdürlüğü'nün \"Ulusal Su Ürünleri Genetik Veri Tabanı (TAGEM/HAYSÜD/Ü/23/A6/P3/6022)\" projesi kapsamında “Trachurus Türlerinin qPCR Tabanlı Genotipleme Yöntemiyle Ayırt Edilmesine Yönelik Primer-Probe Tasarımı” başlıklı bu…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 46",
+       "alinti": "Trabzon Su Ürünleri Merkez Araştırma Enstitüsü Müdürlüğü'nün “Nanolif Tabanlı Aktif Gıda Ambalaj Materyali ve Üretim Yöntemi” başlıklı buluş, Türk Patent ve Marka Kurumu (TÜRKPATENT) tarafından yapılan inceleme sonucunda patentlenebilir bulunmuş ve 2020/14383 başvuru numarası ile patent verilmesine…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 72",
+       "alinti": "Araştırmacılarımız tarafından yerli teknolojilerle 2025 yılında geliştirilen ve patent başvuru süreci tamamlanan tarım makinaları projelerimiz: Lavanta Hasat Makinası Tasarımı ve Prototip İmalatı: Tekirdağ Bağcılık Araştırma Enstitüsü Müdürlüğü tarafından geliştirilen projede düşük güç grubundaki (…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 72",
+       "alinti": "Araştırmacılarımız tarafından yerli teknolojilerle 2025 yılında geliştirilen ve Faydalı Model başvuru süreci tamamlanan tarım makinaları projelerimiz: Baklagil Hasat Makinası Tasarımı ve Prototip İmalatı Projesi: Mercimek ve nohut, ülkemizde ve dünya gıda ticaretinde önemli yeri olan baklagillerden…",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 73",
+       "alinti": "Bunlardan “Gübre Sıyırma Robotu Prototipi” tamamlanarak, 42 adet üretimi ve ülke içi satışı gerçekleştirilmiştir.",
+       "sayi_var": true
+      },
+      {
+       "yer": "s. 32",
+       "alinti": "Patent Başvuruları Hayvan Besleme ve Gıda alanında yedi projenin buluş bildirimi yapılmıştır.",
+       "sayi_var": false
+      }
+     ]
+    }
+   }
+  }
+ },
+ "tekrar": {
+  "2022->2023": {
+   "satir": 1410,
+   "ayni": 599,
+   "oran_yuzde": 42.5,
+   "ayni_degerli_gostergeler": [
+    "1.1.4",
+    "1.1.5",
+    "1.2.4",
+    "1.2.5",
+    "1.3.4",
+    "3.1.3",
+    "5.1.1",
+    "5.1.3",
+    "5.2.2",
+    "5.3.1",
+    "5.3.2",
+    "5.3.3",
+    "6.1.1",
+    "6.1.2",
+    "6.1.3",
+    "7.3.2",
+    "7.4.2"
+   ]
+  },
+  "2023->2024": {
+   "satir": 2000,
+   "ayni": 33,
+   "oran_yuzde": 1.6,
+   "ayni_degerli_gostergeler": []
+  },
+  "2024->2025": {
+   "satir": 2548,
+   "ayni": 590,
+   "oran_yuzde": 23.2,
+   "ayni_degerli_gostergeler": [
+    "4.4.2"
+   ]
+  }
+ }
+}

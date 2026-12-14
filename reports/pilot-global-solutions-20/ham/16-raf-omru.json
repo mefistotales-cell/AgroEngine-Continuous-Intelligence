@@ -1,0 +1,4969 @@
+{
+ "no": 16,
+ "ad": "raf-omru",
+ "baslik": "Meyve ve sebzede raf ömrünün uzatılması",
+ "soru": "Akıllı ambalaj, kontrollü atmosfer ve yenilebilir kaplamalar hasat sonrası kayıp ve kaliteyi ne ölçüde koruyor?",
+ "sorgular": [
+  [
+   "en",
+   "postharvest edible coating modified atmosphere packaging shelf life fruit"
+  ],
+  [
+   "tr",
+   "hasat sonrası yenilebilir kaplama modifiye atmosfer raf ömrü"
+  ],
+  [
+   "de",
+   "Nacherntebehandlung essbare Beschichtung Schutzatmosphäre Haltbarkeit"
+  ],
+  [
+   "fr",
+   "post-récolte enrobage comestible atmosphère modifiée durée de conservation"
+  ],
+  [
+   "es",
+   "poscosecha recubrimiento comestible atmósfera modificada vida útil"
+  ],
+  [
+   "pt",
+   "pós-colheita revestimento comestível atmosfera modificada vida útil"
+  ],
+  [
+   "ja",
+   "鮮度保持 可食性コーティング 貯蔵"
+  ],
+  [
+   "zh",
+   "采后 可食涂膜 气调 货架期"
+  ],
+  [
+   "en (ikinci tur)",
+   "edible coating shelf life fruit postharvest"
+  ],
+  [
+   "en (ikinci tur)",
+   "modified atmosphere packaging fresh produce quality"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "postharvest edible coating modified atmosphere packaging shelf life fruit",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "postharvest edible coating modified atmosphere packaging shelf life fruit",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "postharvest edible coating modified atmosphere packaging shelf life fruit",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "postharvest edible coating modified atmosphere packaging shelf life fruit",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "hasat sonrası yenilebilir kaplama modifiye atmosfer raf ömrü",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "hasat sonrası yenilebilir kaplama modifiye atmosfer raf ömrü",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "hasat sonrası yenilebilir kaplama modifiye atmosfer raf ömrü",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Nacherntebehandlung essbare Beschichtung Schutzatmosphäre Haltbarkeit",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Nacherntebehandlung essbare Beschichtung Schutzatmosphäre Haltbarkeit",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Nacherntebehandlung essbare Beschichtung Schutzatmosphäre Haltbarkeit",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "post-récolte enrobage comestible atmosphère modifiée durée de conservation",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "post-récolte enrobage comestible atmosphère modifiée durée de conservation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "post-récolte enrobage comestible atmosphère modifiée durée de conservation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "poscosecha recubrimiento comestible atmósfera modificada vida útil",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "poscosecha recubrimiento comestible atmósfera modificada vida útil",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "poscosecha recubrimiento comestible atmósfera modificada vida útil",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "pós-colheita revestimento comestível atmosfera modificada vida útil",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "pós-colheita revestimento comestível atmosfera modificada vida útil",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "pós-colheita revestimento comestível atmosfera modificada vida útil",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "鮮度保持 可食性コーティング 貯蔵",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "鮮度保持 可食性コーティング 貯蔵",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "鮮度保持 可食性コーティング 貯蔵",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "采后 可食涂膜 气调 货架期",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "采后 可食涂膜 气调 货架期",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "采后 可食涂膜 气调 货架期",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "edible coating shelf life fruit postharvest",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "edible coating shelf life fruit postharvest",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 14
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "edible coating shelf life fruit postharvest",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "edible coating shelf life fruit postharvest",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "edible coating shelf life fruit postharvest",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "modified atmosphere packaging fresh produce quality",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "modified atmosphere packaging fresh produce quality",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "modified atmosphere packaging fresh produce quality",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "modified atmosphere packaging fresh produce quality",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "modified atmosphere packaging fresh produce quality",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 321,
+ "tekil_aday": 129,
+ "adaylar": [
+  {
+   "anahtar": "pmid:IND609532059",
+   "doi": null,
+   "baslik": "Comparative study of postharvest treatments for extending tomato shelf life: a network meta-analysis",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "European food research & technology",
+   "url": null,
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Immersion in a hydroxyapatite–gelatin (HAG)-based liposome coating solution most effectively reduced the respiration rate (RR), while immersion in an oleaster gum (OG) + 0.1% cuminaldehyde (CA) coating solution resulted in the lowest weight loss.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.1%"
+     ]
+    },
+    {
+     "cumle": "Immersion in nano-SiOx/chitosan complex (NSCC) solution was most effective in preserving total phenolic content (TPC) and enhancing catalase (CAT) activity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1111/1541-4337.13417",
+   "doi": "10.1111/1541-4337.13417",
+   "baslik": "Advances in strawberry postharvest preservation and packaging: A comprehensive review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Comprehensive Reviews in Food Science and Food Safety",
+   "url": "https://doi.org/10.1111/1541-4337.13417",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Additionally, commercially used techniques were discussed to provide insight into current developments in strawberry preservation and suggest future research directions in this field of study.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fufo.2023.100277",
+   "doi": "10.1016/j.fufo.2023.100277",
+   "baslik": "Extending the postharvest life of wild blueberries with proprietary plastic pallet covers",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Future Foods",
+   "url": "http://www.sciencedirect.com/science/article/pii/S266683352300062X",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": [
+     "Two seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2478/contagri-2018-0011",
+   "doi": "10.2478/contagri-2018-0011",
+   "baslik": "Postharvest Practices for Organically Grown Products",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Contemporary Agriculture",
+   "url": "https://doi.org/10.2478/contagri-2018-0011",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": [
+     "five years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21741/9781644904176-76",
+   "doi": "10.21741/9781644904176-76",
+   "baslik": "Machine learning optimization of 1-MCP and chitosan/Aloe vera coatings for climate-resilient, sustainable fig postharvest preservation",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Materials Research Proceedings",
+   "url": "https://www.semanticscholar.org/paper/64bbdf1eb71cddd67fd05dd374b9d38bf8fe1032",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/1541-4337.70675",
+   "doi": "10.1111/1541-4337.70675",
+   "baslik": "Edible Biopolymer Coatings for Postharvest Preservation in Warm-Chain Horticultural Supply Chain: Mechanisms, Materials, Design Strategies, and Future Directions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Comprehensive reviews in food science and food safety",
+   "url": "https://doi.org/10.1111/1541-4337.70675",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/jfpp.14989",
+   "doi": "10.1111/jfpp.14989",
+   "baslik": "Novel postharvest intervention using rice bran wax edible coating for shelf‐life enhancement of Solanum lycopersicum fruit",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Food Processing and Preservation",
+   "url": "https://doi.org/10.1111/jfpp.14989",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods12152978",
+   "doi": "10.3390/foods12152978",
+   "baslik": "Hydroxypropyl Methylcellulose and Gum Arabic Composite Edible Coatings Amended with Geraniol to Control Postharvest Brown Rot and Maintain Quality of Cold-Stored Plums",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Foods",
+   "url": "https://www.mdpi.com/2304-8158/12/15/2978",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "HPMC coatings containing 0.2% GE reduced the incidence and severity of brown rot by 37.5 and 64.8%, respectively, compared to uncoated fruit after 5 weeks of storage at 1 °C.",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.2%",
+      "1 °C",
+      "64.8%"
+     ]
+    },
+    {
+     "cumle": "HPMC-coated plums, with and without GE, showed the highest level of firmness, the lowest change in external peel color parameters (L*, a*, b*, C*, hue), and the lowest flesh bleeding compared to uncoated control and GA-coated samples throughout the entire storage period, which correlated with a hig…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33545/2618060x.2026.v9.i12b.92926",
+   "doi": "10.33545/2618060x.2026.v9.i12b.92926",
+   "baslik": "Advances in antioxidant-enriched edible coatings for extending the postharvest shelf life of ber (Ziziphus mauritiana Lamk.): A review",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International Journal of Research in Agronomy",
+   "url": "https://doi.org/10.33545/2618060x.2026.v9.i12b.92926",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Ber (Ziziphus mauritiana Lamk․) is a subtropical‚ nutritionally valuable fruit containing ascorbic acid‚ phenolics‚ flavonoids‚ minerals‚ and other components that rapidly degrade and reduce product quality during 4-6 days of storage at ambient temperatures․ Factors contributing to ber quality loss…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "6 days"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1039/d6ra07736f",
+   "doi": "10.1039/d6ra07736f",
+   "baslik": "Sustainable edible coatings from naturally derived waxes for fruit preservation applications.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "RSC advances",
+   "url": "https://doi.org/10.1039/d6ra07736f",
+   "acik_erisim": true,
+   "lisans": "cc by-nc",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These can therefore help to greatly increase the commercial shelf life of highly perishable climacteric and non-climacteric fruits by 7 to 15 days.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "15 days"
+     ]
+    },
+    {
+     "cumle": "Recent empirical studies have demonstrated that wax-coated fruits exhibit delayed senescence, reduced microbial decay, and better retention of critical quality parameters, including tissue firmness, titratable acidity, and antioxidant activity compared with uncoated fruits.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15183349",
+   "doi": "10.3390/foods15183349",
+   "baslik": "Postharvest Management of Fruits: Navigating the Affordability, Efficacy, and Non-Destructive Quality Evaluation of Thermal Versus Non-Thermal Interventions.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15183349",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15183299",
+   "doi": "10.3390/foods15183299",
+   "baslik": "Active Packaging, Fruit Volatilome, and the Preservation of Taste and Aroma Quality in Fresh Fruits: A Review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15183299",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15224103",
+   "doi": "10.3390/foods15224103",
+   "baslik": "Insights into Postharvest Pericarp Browning in Litchi.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15224103",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15162875",
+   "doi": "10.3390/foods15162875",
+   "baslik": "Research Progress, Challenges, and Future Trends of Modified Atmosphere Packaging (MAP) Technology for Food and Agricultural Products: A Bibliometric Analysis (2016-2025).",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15162875",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1039/d6fb00155f",
+   "doi": "10.1039/d6fb00155f",
+   "baslik": "From waste to resource: next-generation edible coatings for food preservation, waste valorization, and sustainable food technology",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sustainable Food Technology",
+   "url": "https://pubs.rsc.org/fb/article-pdf/4/6/5531/14681339/d6fb00155f.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20944/preprints202610.0900.v1",
+   "doi": "10.20944/preprints202610.0900.v1",
+   "baslik": "Polysaccharide-Based Edible Coating As a Sustainable Preservation Technique for Post -Harvest Shelf-Life Extension of Tomato (<em>Solanum lycopersicum</em>): A Review",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.20944/preprints202610.0900.v1",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The study suggests further studies on the development of low-cost, multifunctional, food-safe, polysaccharide-based coatings, especially those sourced from agricultural waste and other locally available resources.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Depending on the polymer concentration, molecular properties, fruit species, storage temperature, and coating formulation, it further demonstrated that, incorporating coatings with two or more polysaccharides, essential oils, plant extracts, and nanoparticles show improved preservative properties.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s12602-026-11096-6",
+   "doi": "10.1007/s12602-026-11096-6",
+   "baslik": "Current Trends and Advances in Probiotic and Biological Systems for Postharvest Disease Management in Fresh Produce: A Review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Probiotics and antimicrobial proteins",
+   "url": "https://doi.org/10.1007/s12602-026-11096-6",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.foodres.2026.120094",
+   "doi": "10.1016/j.foodres.2026.120094",
+   "baslik": "Integrated preservation strategies and packaging for extended shelf life and food safety of fresh-cut pineapple.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Food research international (Ottawa, Ont.)",
+   "url": "https://doi.org/10.1016/j.foodres.2026.120094",
+   "acik_erisim": false,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1039/d5fb00567a/v1/review1",
+   "doi": "10.1039/d5fb00567a/v1/review1",
+   "baslik": "Review for \"Intelligent &amp; edible biopolymer-based packaging technologies for postharvest shelf-life enhancement of Litchi (Litchi Chinensis) fruit: A comprehensive review\"",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Publons reviews and discussion",
+   "url": "https://doi.org/10.1039/d5fb00567a/v1/review1",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1039/d5fb00567a/v3/decision1",
+   "doi": "10.1039/d5fb00567a/v3/decision1",
+   "baslik": "Decision letter for \"Intelligent &amp; edible biopolymer-based packaging technologies for postharvest shelf-life enhancement of Litchi (Litchi Chinensis) fruit: A comprehensive review\"",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Publons reviews and discussion",
+   "url": "https://doi.org/10.1039/d5fb00567a/v3/decision1",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s44279-025-00348-8",
+   "doi": "10.1007/s44279-025-00348-8",
+   "baslik": "A comprehensive review of edible coatings for postharvest management of fruits and vegetables: enhancing food and nutrition security",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Discover Agriculture",
+   "url": "https://doi.org/10.1007/s44279-025-00348-8",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The review concluded that these edible coatings, when used at appropriate concentrations, lowered postharvest losses of fruit and vegetables during storage, thereby resulting in improved food and nutrition security.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1051/bioconf/202411002012",
+   "doi": "10.1051/bioconf/202411002012",
+   "baslik": "Advances in Postharvest Management of Cherry Tomato",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "BIO Web of Conferences",
+   "url": "https://www.bio-conferences.org/articles/bioconf/pdf/2024/29/bioconf_icrahor2024_02012.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jafr.2024.101249",
+   "doi": "10.1016/j.jafr.2024.101249",
+   "baslik": "Challenges of postharvest water loss in fruits: Mechanisms, influencing factors, and effective control strategies – A comprehensive review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of Agriculture and Food Research",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2666154324002862",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1051/bioconf/202411002011",
+   "doi": "10.1051/bioconf/202411002011",
+   "baslik": "Recent advancement in minimal processing of fruits and vegetables: A Review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "BIO Web of Conferences",
+   "url": "https://www.bio-conferences.org/articles/bioconf/pdf/2024/29/bioconf_icrahor2024_02011.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The application of oil based nanoemulsions to minimally processed fruits and vegetables, used as cleaning or disinfecting agents, or added to food coatings, has been shown to significantly improve the microbiological quality and safety of minimally processed f&v.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods12193570",
+   "doi": "10.3390/foods12193570",
+   "baslik": "Edible Coatings as a Natural Packaging System to Improve Fruit and Vegetable Shelf Life and Quality",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Foods",
+   "url": "https://doi.org/10.3390/foods12193570",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The aim of this review was to compile the current data available to give a global vision of the formulation process and the different ways to improve the characteristics of the coats applied to both fruits and vegetables.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriengineering5010034",
+   "doi": "10.3390/agriengineering5010034",
+   "baslik": "Application of Edible Coating in Extension of Fruit Shelf Life: Review",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "AgriEngineering",
+   "url": "https://doi.org/10.3390/agriengineering5010034",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "HU",
+     "VN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/ijfs.16180/v1/review2",
+   "doi": "10.1111/ijfs.16180/v1/review2",
+   "baslik": "Review for \"Effect of Aloevera gel /Tamarind starch/Whey Protein Based Edible Coating on Shelf Life and Postharvest Quality of Ber fruit ( &lt;i&gt;Ziziphusmauritiana&lt;/i&gt; ) Stored at 4±1°C and at 25±2°C\"",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Publons reviews and discussion",
+   "url": "https://doi.org/10.1111/ijfs.16180/v1/review2",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants10112432",
+   "doi": "10.3390/plants10112432",
+   "baslik": "Effects of Edible Coating and Modified Atmosphere Technology on the Physiology and Quality of Mangoes after Low-Temperature Transportation at 13 °C in Vibration Mitigation Packaging",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://www.mdpi.com/2223-7747/10/11/2432",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared with the CK, the compound treatment containing MAP prolonged the peak respiration of the mangoes by 6 d and suppressed the increase in the total soluble solids and relative conductivity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "6 d"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20546/ijcmas.2020.911.359",
+   "doi": "10.20546/ijcmas.2020.911.359",
+   "baslik": "Edible Coatings in Fruits -A Review",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Journal of Current Microbiology and Applied Sciences",
+   "url": "https://doi.org/10.20546/ijcmas.2020.911.359",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.scienta.2019.109074",
+   "doi": "10.1016/j.scienta.2019.109074",
+   "baslik": "Recent developments on postharvest application of edible coatings on stone fruit: A review",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Scientia Horticulturae",
+   "url": "https://doi.org/10.1016/j.scienta.2019.109074",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/10408398.2016.1211087",
+   "doi": "10.1080/10408398.2016.1211087",
+   "baslik": "Recent advances in modified atmosphere packaging and edible coatings to maintain quality of fresh-cut fruits and vegetables",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Critical Reviews in Food Science and Nutrition",
+   "url": "https://doi.org/10.1080/10408398.2016.1211087",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/10408398.2017.1375892",
+   "doi": "10.1080/10408398.2017.1375892",
+   "baslik": "Innovative processes and technologies for modified atmosphere packaging of fresh and fresh-cut fruits and vegetables",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Critical Reviews in Food Science and Nutrition",
+   "url": "https://doi.org/10.1080/10408398.2017.1375892",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/87559129.2014.981826",
+   "doi": "10.1080/87559129.2014.981826",
+   "baslik": "Recent Application of Modified Atmosphere Packaging (MAP) in Fresh and Fresh-Cut Foods",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Food Reviews International",
+   "url": "https://doi.org/10.1080/87559129.2014.981826",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CN"
+    ],
+    "sure": [
+     "90 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4172/2157-7110.1000227",
+   "doi": "10.4172/2157-7110.1000227",
+   "baslik": "Application of Chitosan Based Coating in Fruit and Vegetable Preservation: A Review",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Journal of Food Processing & Technology",
+   "url": "https://doi.org/10.4172/2157-7110.1000227",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "After applying improved chitosan-based coating, the preserving effects were increased in most of the cases compared with single chitosan coating.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/9780470959145.ch1",
+   "doi": "10.1002/9780470959145.ch1",
+   "baslik": "Modified Atmosphere Packaging for Fresh‐Cut Fruits and Vegetables",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Modified Atmosphere Packaging for Fresh‐Cut Fruits and Vegetables",
+   "url": "https://doi.org/10.1002/9780470959145.ch1",
+   "acik_erisim": false,
+   "lisans": "http://doi.wiley.com/10.1002/tdm_license_1.1",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11947-011-0525-7",
+   "doi": "10.1007/s11947-011-0525-7",
+   "baslik": "Modified Atmosphere Packaging of Pomegranate Fruit and Arils: A Review",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Food and Bioprocess Technology",
+   "url": "https://doi.org/10.1007/s11947-011-0525-7",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2212/spr.2006.1.3",
+   "doi": "10.2212/spr.2006.1.3",
+   "baslik": "Effect of modified atmosphere packaging on the quality of fresh-cut fruits",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Stewart Postharvest Review",
+   "url": "https://doi.org/10.2212/spr.2006.1.3",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Findings: Hypoxic atmospheres containing moderate CO2 concentrations (< 20 kPa depending on the fruit) enhance quality preservation of most fresh-cut fruits.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55730/1300-011x.3275",
+   "doi": "10.55730/1300-011x.3275",
+   "baslik": "Postharvest application of 1-methylcyclopropene and modified atmosphere packaging extends shelf life and maintains eating quality of mango fruit cv. Sufaid Chaunsa",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Turkish Journal of Agriculture and Forestry Sciences",
+   "url": "https://www.semanticscholar.org/paper/b44ec3f4264ff120ed0ef5d64d7a8e9e64ee512b",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Aqueous treatment of MAP-packed mango fruits with 1-MCP also effectively reduced fruit weight loss (0.11% loss per day) compared to fumigation treatment (0.19% loss per day) and control (0.51% loss per day).",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.11%",
+      "0.19%",
+      "0.51%"
+     ]
+    },
+    {
+     "cumle": "Likewise, mango fruits aqueous-treated with 1-MCP and packed in MAP retained higher total soluble solids and ascorbic acid, whereas mango fruits fumigated with 1-MCP and packed in MAP retained higher antioxidant activity compared to the other two cases.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "However, comparative research suggesting an appropriate method to treat mangoes with 1-MCP is limited.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "PK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/gels8100645",
+   "doi": "10.3390/gels8100645",
+   "baslik": "Physicochemical, Morphological, and Functional Characterization of Edible Anthocyanin-Enriched <i>Aloe</i><i>vera</i> Coatings on Fresh Figs (<i>Ficus carica</i> L.)",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Gels",
+   "url": "https://www.mdpi.com/2310-2861/8/10/645",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results of the present study revealed that the T4 treatment was the most effective for reducing the weight loss in fig fruits throughout the storage period (~4%), followed by T3, T2, and T1.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "4%"
+     ]
+    },
+    {
+     "cumle": "The minimum weight loss after 12 days of storage (3.76%) was recorded for the T4 treatment, followed by T3 (4.34%), which was significantly higher than that of uncoated fruit (~11%).",
+     "sinif": "bulgu",
+     "birimler": [
+      "11%",
+      "12 days",
+      "3.76%",
+      "4.34%"
+     ]
+    },
+    {
+     "cumle": "Similarly, the total soluble solids in the T4-coated fruits increased marginally (0.43 °Brix) compared to the uncoated control fruits (>2 °Brix) after 12 days of storage at 4 °C.",
+     "sinif": "bulgu",
+     "birimler": [
+      "12 days",
+      "4 °C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0363664",
+   "doi": "10.1371/journal.pone.0363664",
+   "baslik": "Allicin-loaded OSA-Pickering emulsion films: A novel edible coating for extending the shelf life of bananas.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0363664",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "On bananas stored for 15 days at 25 ± 1 °C and 70 ± 5% RH, the 0.3% coating (M-0.3) held weight loss to 8.0 ± 0.6% at day 12 against 18.6 ± 1.2% in the uncoated control (about 57% lower), kept pulp firmness at 21.0 ± 4.5 N at day 15, and stretched commercial acceptability from roughly 6 days to at…",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.3%",
+      "0.6%",
+      "1 °C",
+      "1.2%",
+      "15 days",
+      "5%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ijbiomac.2026.154670",
+   "doi": "10.1016/j.ijbiomac.2026.154670",
+   "baslik": "Aloe vera-mediated ZnO NP-reinforced polysaccharide nanocomposite dispersions for postharvest preservation of kiwifruit.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of biological macromolecules",
+   "url": "https://doi.org/10.1016/j.ijbiomac.2026.154670",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Under storage conditions of approximately 25 °C and 90 to 95% relative humidity, the optimized formulation (CGC-Z2) enhanced the quality more than the uncoated controls.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "25 °C",
+      "95%"
+     ]
+    },
+    {
+     "cumle": "The percentage of weight loss lowered to about 10-12% vs 18-20% in the control, firmness improved (2.0 kg cm -2 vs 0.2 kg cm -2 ), and the percentage of decay was 15.4% vs 64.5% in uncoated fruit.",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.2 kg",
+      "12%",
+      "15.4%",
+      "2.0 kg",
+      "20%",
+      "64.5%"
+     ]
+    },
+    {
+     "cumle": "Coated fruit experienced greater retention of TSS and more stable pH, moderate rises in total soluble solids, colour retention, and increased sensory acceptability scores (8/9) vs control (4/9).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1177/10820132261499147",
+   "doi": "10.1177/10820132261499147",
+   "baslik": "Biopolymer-based technology for maintaining quality parameters and extending the shelf life of figs.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Food science and technology international = Ciencia y tecnologia de los alimentos internacional",
+   "url": "https://doi.org/10.1177/10820132261499147",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "During refrigerated storage, chitosan-coated figs showed reduced deterioration, with up to 78% reduction in fruit decay compared with the control.",
+     "sinif": "bulgu",
+     "birimler": [
+      "78%"
+     ]
+    },
+    {
+     "cumle": "In addition, chitosan treatments reduced sugar accumulation, with 1.2% chitosan limiting reducing sugar increase to 29.09%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1.2%",
+      "29.09%"
+     ]
+    },
+    {
+     "cumle": "Correlation analysis indicated the preservative effect of the biopolymer, associating coated fruits with improved maintenance of physicochemical quality indicators during storage.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae10010080",
+   "doi": "10.3390/horticulturae10010080",
+   "baslik": "Chitosan Coating Incorporated with Carvacrol Improves Postharvest Guava (<i>Psidium guajava</i>) Quality",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Horticulturae",
+   "url": "https://www.mdpi.com/2311-7524/10/1/80",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Chitosan coating (2%, <i>w</i>/<i>v</i>, 310–375 kDa) containing 0.2% (<i>v</i>/<i>v</i>) carvacrol maintained postharvest quality compared to chitosan alone, with higher firmness, soluble solid content, total acid, and total phenol content, and lower weight loss and pericarp browning.",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.2%",
+      "2%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/1750-3841.16885",
+   "doi": "10.1111/1750-3841.16885",
+   "baslik": "Eco‐safe composite edible coating of hydrocolloids with papaya leaf extract improves postharvest quality and shelf life of papaya fruit under ambient storage",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of Food Science",
+   "url": "https://doi.org/10.1111/1750-3841.16885",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The \"CMC + PLE\" treatment enhanced the fruit gloss score by 70.1%, phenolics by 6.1%, ascorbic acid by 22.3%, total carotenoid content by 7.4%, and fruit predilection score by 22.0% over the control fruit.",
+     "sinif": "bulgu",
+     "birimler": [
+      "22.0%",
+      "22.3%",
+      "6.1%",
+      "7.4%",
+      "70.1%"
+     ]
+    },
+    {
+     "cumle": "However, it lowered (controlling) the physiological loss in weight by 51.0%, decay incidence by 66.6%, and polygalacturonase and pectin methylesterase activity by 24.92% and 35.29%, respectively, over control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "24.92%",
+      "35.29%",
+      "51.0%",
+      "66.6%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21203/rs.3.rs-3663933/v1",
+   "doi": "10.21203/rs.3.rs-3663933/v1",
+   "baslik": "Effect of postharvest edible coatings on quality and shelf life of pear fruit cv. Punjab Beauty",
+   "yil": 2023,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.21203/rs.3.rs-3663933/v1",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results reflected that SNP @ 1 mmol + Beeswax @ 5% treatment showed a significant reduction in weight loss and spoilage loss while maintained highest firmness, TSS and titratable acidity as compared to other treatments as well as uncoated fruit.",
+     "sinif": "bulgu",
+     "birimler": [
+      "5%"
+     ]
+    },
+    {
+     "cumle": "It was found that a postharvest application of SNP @ 1 mmol + Beeswax @ 5% was beneficial in delaying the ripening process and can be used to enhance the shelf life of pear fruit with acceptable fruit quality upto the 60th day of storage period.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "5%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/9781315161020-7",
+   "doi": "10.1201/9781315161020-7",
+   "baslik": "Edible Coating: A Safe Way To Enhance Shelf Life Of Vegetable Crops",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Advances in Postharvest Technologies of Vegetable Crops",
+   "url": "https://doi.org/10.1201/9781315161020-7",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The shelf life of shellac-coated capsicum is increased to 30-35 days at refrigerated storage temperature of 10°C as against 5-6 days of fully control capsicum during refrigerated storage.",
+     "sinif": "bulgu",
+     "birimler": [
+      "10°C",
+      "35 days",
+      "6 days"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/jsfa.71048",
+   "doi": "10.1002/jsfa.71048",
+   "baslik": "Modulation of oxidative metabolism and quality preservation of strawberries by a CMC-alginate bilayer edible coating during cold storage.",
+   "yil": 2027,
+   "dil": "en",
+   "dergi": "Journal of the science of food and agriculture",
+   "url": "https://doi.org/10.1002/jsfa.71048",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "From a physiological perspective, coated fruit showed enhanced antioxidant enzyme activities and reduced oxidative damage, as confirmed by lower polyphenol oxidase, lipoxygenase, and malondialdehyde levels, suggesting improved membrane integrity and delayed senescence.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Results Compared to control fruit, coated strawberries exhibited reduced weight loss and higher firmness retention indicating a delay in ripening processes.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55627/agrivet.005.02.2035",
+   "doi": "10.55627/agrivet.005.02.2035",
+   "baslik": "Comparative Effects of Chitosan and Gum Arabic Coatings under Ambient, Modified-Atmosphere and Controlled-Atmosphere Storage on Guava Shelf Life and Ascorbic Acid Retention",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Journal of Agriculture and Veterinary Science",
+   "url": "https://www.semanticscholar.org/paper/d8f4fef78f5cf64bc1ba6cf2ddd688ea6f08a9f9",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results demonstrate that chitosan coating, particularly when combined with controlled atmosphere storage, is the most effective treatment for minimizing postharvest ascorbic acid loss and extending guava shelf life, while gum Arabic offers a comparable, lower-cost alternative when CA facilities…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13652/j.spjx.1003.5788.2025.80284",
+   "doi": "10.13652/j.spjx.1003.5788.2025.80284",
+   "baslik": "Research progress on functional characteristics of bioactive substances and preservation and processing technologies of Clausena lansium",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Shipin yu jixie",
+   "url": "http://ifoodmm.com/spyjx/article/html/202602027?st=article_issue",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15237//gida.gd25081",
+   "doi": "10.15237//gida.gd25081",
+   "baslik": "ALANYA’DA YETİŞTİRİLEN BAZI TROPİKAL MEYVELERDEN ÜRETİLEN YENİLEBİLİR KAPLAMALARIN ÇİLEK RAF ÖMRÜ KALİTESİNE ETKİSİNİN İNCELENMESİ",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Gıda",
+   "url": "https://doi.org/10.15237//gida.gd25081",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15193509",
+   "doi": "10.3390/foods15193509",
+   "baslik": "Integration of Micro/Nanobubbles into Biopolymer-Based Coatings: An Innovative Concept and Hypothetical Approach for Postharvest Preservation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15193509",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In addition, manipulation of gases, including ozone (O 3 ), CO 2 , O 2, and ethylene levels, resulted in the formation of an antimicrobial environment to reduce microbial spoilage and maintain the physicochemical properties and consumer acceptability of produce by retarding oxidative stress, moistu…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15234387",
+   "doi": "10.3390/foods15234387",
+   "baslik": "&lt;i&gt;Moringa oleifera&lt;/i&gt; Leaf Crude Polysaccharide-Based Active Composite Films: Preparation, Characterization, and Application in Blueberry and Cherry Preservation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15234387",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "When applied as a coating, MCZ-2 reduced decay and weight loss and delayed softening in blueberries and Meizao sweet cherries during 10 days of storage.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10 days"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/molecules31183347",
+   "doi": "10.3390/molecules31183347",
+   "baslik": "Development of Orange Peel-Derived Alginate-Pectin Edible Coatings with Chitosan and Clove Essential Oil for Postharvest Preservation of Cherry Tomatoes.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Molecules (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/molecules31183347",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Incorporation of clove essential oil in F3 substantially improved DPPH radical scavenging activity relative to F1 and F2, and showed the highest total phenolic content (TPC) on a wet-weight basis, with the best overall visual quality among coated formulations observed when stored at 4 °C for 15 day…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15 days",
+      "4 °C"
+     ]
+    },
+    {
+     "cumle": "Mechanical analysis demonstrated that formulation modifications had minimal effect on Young's modulus but significantly influenced peak force values, suggesting alterations in structural integrity and fracture resistance of the films.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The use of chitosan significantly reduced film moisture content, indicating denser polymer network formation with lower water retention.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15111951",
+   "doi": "10.3390/foods15111951",
+   "baslik": "Development of an Antifungal Edible Coating for Avocado Fruit from Avocado Residues By-Products Through a Circular Economy Approach.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15111951",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Films containing 10% LAE ® exhibited strong antifungal activity, and their efficacy was higher at 12 °C than at 22 °C.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "10%",
+      "12 °C",
+      "22 °C"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22099/iar.2025.52975.1681",
+   "doi": "10.22099/iar.2025.52975.1681",
+   "baslik": "Assessment of physiochemical and antioxidant characteristics of bell pepper (Capsicum annuum L.) using principal component analysis by guar, xanthan gum, and carboxymethyl cellulose as edible coatings",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Iran Agricultural Research",
+   "url": "https://iar.shirazu.ac.ir/article_8538_693c5745c34c80fa3738780f4b5951ec.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "According to a biplot analysis, carotenoid content, firmness, and TSS were substantially improved by XAN gum at 1 % and CMC at 0.5 and 1 %.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1 %"
+     ]
+    },
+    {
+     "cumle": "In contrast, starch, chlorophyll, phenol, and vitamin C contents increased by XAN gum at 0.5 % and GU gum at 0.5 and 1 %.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.5 %",
+      "1 %"
+     ]
+    },
+    {
+     "cumle": "In conclusion, the GU gum coating at 1 % was the most effective treatment for enhancing postharvest quality and maintaining the shelf life of bell peppers.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-026-37376-3",
+   "doi": "10.1038/s41598-026-37376-3",
+   "baslik": "The effect of the composite of Aloe vera gel and peppermint essential oil as natural coatings on the postharvest characteristics of kiwifruits",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-026-37376-3",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The coating significantly reduced weight loss (by 41%) and fruit spoilage (by 65%), and microbial content particularly at ALVG 50%-Es1000 ppm.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "1000 ppm",
+      "41%",
+      "50%",
+      "65%"
+     ]
+    },
+    {
+     "cumle": "Moreover, it improved antioxidant-related metrics, including phenolic and flavonoid concentrations, catalase activity, and total protein levels, while diminishing oxidative stress indicators such as malondialdehyde (MDA) and reactive oxygen species (ROS).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The findings indicate that an edible coating infused with ALVG and peppermint essential oil provides an effective, natural method to improve postharvest quality and prolong storage life in kiwifruit.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11694-026-04724-w",
+   "doi": "10.1007/s11694-026-04724-w",
+   "baslik": "Effects of polysaccharide-based edible coatings on the postharvest quality and shelf life of peeled lychee fruit",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Food Measurement & Characterization",
+   "url": "https://doi.org/10.1007/s11694-026-04724-w",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TW"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/polym18233024",
+   "doi": "10.3390/polym18233024",
+   "baslik": "Development and Characterization of Cassava Starch-Aloe Vera-Eucalyptus Oil Edible Coatings for Papaya (&lt;i&gt;Carica papaya&lt;/i&gt; L.) Preservation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Polymers",
+   "url": "https://doi.org/10.3390/polym18233024",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Incorporating oil significantly improved matrix properties, achieving water vapor permeability of 7.03-8.39 × 10 -10 g m -1 s -1 Pa -1 , tensile strength up to 1.44 MPa, and elongation at break reaching 22.27%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "22.27%",
+      "8.39 × 10"
+     ]
+    },
+    {
+     "cumle": "Therefore, cassava starch-Aloe vera bio-edible coatings enriched with 4% eucalyptus essential oil represent a promising, eco-friendly postharvest technology to enhance tropical fruit preservation.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "4%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.13925/j.cnki.gsxb.20250029",
+   "doi": "10.13925/j.cnki.gsxb.20250029",
+   "baslik": "Effects of hypertonic CO2 preservation bags combined with 1-MCP slowrelease agent and chitosan on postharvest softening ofAkizuki pear",
+   "yil": 2025,
+   "dil": "zh",
+   "dergi": "Guoshu xuebao",
+   "url": "http://fruitsci.zzgss.cn/english/upload/down/month_2509/250920250915.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results showed after 15 days of storage, the hardness of the hypertonic CO2 film bags treatment and the hypertonic CO2 film bags with 1-MCP slow-release agent treatment decreased to 4.06 kg·cm-2 and 5.00 kg·cm-2, respectively, and the stem freshness indices were 21 and 73, respectively, and del…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "15 days",
+      "4.06 kg",
+      "5.00 kg"
+     ]
+    },
+    {
+     "cumle": "The peak of respiration was delayed for 4 days and 6 days and the peak values increased by 18.2% and 15.9% respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15.9%",
+      "18.2%",
+      "4 days",
+      "6 days"
+     ]
+    },
+    {
+     "cumle": "The hypertonic CO2 film bags with 1-MCP slow-release agent treatment delayed ethylene rate for 2 days and the peak values increased by 30.4%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2 days",
+      "30.4%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18615/anadolu.1797532",
+   "doi": "10.18615/anadolu.1797532",
+   "baslik": "Farklı Ön İşlem ve Modifiye Atmosfer Paketleme Uygulamalarının Raf Ömrü Süresince Kurutulmuş Trabzon Hurması Meyvelerinin Kalitesine Etkilerinin Belirlenmesi",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "ANADOLU Ege Tarımsal Araştırma Enstitüsü Dergisi",
+   "url": "https://doi.org/10.18615/anadolu.1797532",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "SMB ön işlemi uygulanarak kurutulan ürünlerde SO2 miktarı 79,68 mg kg-1 olarak saptanmış, raf ömrü sonunda azalmıştır.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "79,68 mg kg-1"
+     ]
+    },
+    {
+     "cumle": "Sonuç olarak, SMB ön uygulamasının renk değişimini sınırlama, toplam fenolik madde miktarı ve antioksidan aktiviteyi artırma açısından etkili olduğu belirlenmiş, bu nedenle Trabzon hurması meyvelerinin kurutulmasında ön işlem olarak kullanılması önerilebilmektedir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:yenilebilir film kaplama kitosan uygulamalarının sweetheart kiraz çeşidinde raf ömrü ve kalite kriterleri üzerine etkileri",
+   "doi": null,
+   "baslik": "Yenilebilir Film Kaplama Kitosan Uygulamalarının ‘Sweetheart’ Kiraz Çeşidinde Raf Ömrü ve Kalite Kriterleri Üzerine Etkileri",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Cukurova University - AVESIS",
+   "url": "https://avesis.cu.edu.tr/publication/details/6f5c7476-339e-46ae-90a9-7d77e339c62a/oai",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.15237/gida.gd25047",
+   "doi": "10.15237/gida.gd25047",
+   "baslik": "SÜRDÜRÜLEBİLİRLİK VE GIDA İSRAFI YÖNÜNDEN HASAT SONRASI İŞLEMLER VE KOMBİNE UYGULAMALAR",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "GIDA / THE JOURNAL OF FOOD",
+   "url": "https://doi.org/10.15237/gida.gd25047",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fpsl.2025.101569",
+   "doi": "10.1016/j.fpsl.2025.101569",
+   "baslik": "Lipid-based food packaging film/coating in postharvest fruit preservation",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Food Packaging and Shelf Life",
+   "url": "https://doi.org/10.1016/j.fpsl.2025.101569",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s44447-025-00009-8",
+   "doi": "10.1007/s44447-025-00009-8",
+   "baslik": "Postharvest quality of guava with a novel gum Arabic-beeswax-coconut oil coating under ambient and chilling storage",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of the Saudi Society of Agricultural Sciences",
+   "url": "https://doi.org/10.1007/s44447-025-00009-8",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Coated chilled guavas achieved the longest postharvest shelf life of 35 to 40 days and they demonstrated superior performance, retaining firmness (1192.30 g), and exhibiting slower increments in TSS (10.67°Brix) and TA (0.79%).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0.79%",
+      "40 days"
+     ]
+    },
+    {
+     "cumle": "In conclusion, the gum Arabic-beeswax-coconut oil coating effectively extends guava shelf life, presenting a promising strategy for reducing postharvest losses in tropical fruits.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Abstract Postharvest losses of tropical fruits like guava remain a significant challenge, with traditional preservation methods often proving ineffective."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/fsn3.70491",
+   "doi": "10.1002/fsn3.70491",
+   "baslik": "Improving Guava Shelf Life and Preserving Postharvest Quality With Edible Coatings",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Food Science & Nutrition",
+   "url": "https://doi.org/10.1002/fsn3.70491",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BD"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.ijbiomac.2025.139965",
+   "doi": "10.1016/j.ijbiomac.2025.139965",
+   "baslik": "The combined effects of Aloe vera gel enriched with Adhatoda vasica Nees. Leaves extract edible coating on improving postharvest shelf-life and quality of jamun fruit (Syzygium cumini L. Skeels)",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "International Journal of Biological Macromolecules",
+   "url": "https://doi.org/10.1016/j.ijbiomac.2025.139965",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18016/ksutarimdoga.vi.1481617",
+   "doi": "10.18016/ksutarimdoga.vi.1481617",
+   "baslik": "Melatonin Uygulamasının Kabarcık Üzüm Çeşidinde Hasat Sonrası Kalite ve Raf Ömrü Üzerine Etkileri",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "url": "https://doi.org/10.18016/ksutarimdoga.vi.1481617",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Böylece, 25 μmol L–1 melatonin çok düşük ve etkisiz olarak görülürken, 250 μmol L–1 melatonin üzüm tanesinde ağırlık kaybını önlemede etkili bir çözüm olarak tespit edilmiştir.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "25 μmol",
+      "250 μmol"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Böylece, 25 μmol L–1 melatonin çok düşük ve etkisiz olarak görülürken, 250 μmol L–1 melatonin üzüm tanesinde ağırlık kaybını önlemede etkili bir çözüm olarak tespit edilmiştir."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7235/hort.20240026",
+   "doi": "10.7235/hort.20240026",
+   "baslik": "Enhancing the Quality of Ripened ‘Irwin’ Mangoes and the Shelf Life through Chitosan Edible Coating and Modified Atmosphere Packaging",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Horticultural Science and Technology",
+   "url": "http://dx.doi.org/10.7235/hort.20240026",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The soluble solids content, titratable acidity, and respiration rates were not significant, and firmness was decreased significantly only in the control treatment in the days after cold storage.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The soluble solids content, titratable acidity, and respiration rates were not significant, and firmness was decreased significantly only in the control treatment in the days after cold storage."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30910/turkjans.1543537",
+   "doi": "10.30910/turkjans.1543537",
+   "baslik": "Portola ve Kabarla çilek çeşitlerinde hasat öncesi farklı gübre uygulamalarının hasat sonrası performansı üzerine etkisi",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+   "url": "https://doi.org/10.30910/turkjans.1543537",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Elde edilen sonuçlara göre organomineral gübre ile yetiştirilen meyvelerin hasat döneminde daha kaliteli meyveler oluşturduğu ve bu kaliteyi hasat sonrası diğer uygulamalara nazaran koruduğu tespit edilmiştir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55257/ethabd.1561278",
+   "doi": "10.55257/ethabd.1561278",
+   "baslik": "Yenilebilir Mikro Boyutlu Kompozit Kaplama Uygulamalarının Albion Çilek Meyvelerinin Soğukta Muhafazasına Etkisi",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "Erciyes Tarım ve Hayvan Bilimleri Dergisi",
+   "url": "https://doi.org/10.55257/ethabd.1561278",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu sonuçlar KMP+SeMP ve KMP+SeMP+Yağ uygulamalarını çilek meyvelerinin kalitesinin korunmasında ve derim sonrası raf ömrünün uzatılmasında kullanılabilecek yenilebilir kaplamalar olabileceğini göstermektedir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/app142311074",
+   "doi": "10.3390/app142311074",
+   "baslik": "Strategies to Extend the Shelf Life of Fresh and Minimally Processed Fruit and Vegetables with Edible Coatings and Modified Atmosphere Packaging",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Applied Sciences",
+   "url": "https://doi.org/10.3390/app142311074",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fpsl.2024.101364",
+   "doi": "10.1016/j.fpsl.2024.101364",
+   "baslik": "Carboxymethyl cellulose based edible nanocomposite coating with tunable functionalities and the application on the preservation of postharvest Satsuma mandarin fruit",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Food Packaging and Shelf Life",
+   "url": "https://doi.org/10.1016/j.fpsl.2024.101364",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51532/meyve.1389298",
+   "doi": "10.51532/meyve.1389298",
+   "baslik": "Farklı Hasat Dönemlerinin ve Askorbik Asit Uygulamalarının ‘Eşme’ Ayva Çeşidinde Raf Ömrü Üzerine Etkileri",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Meyve Bilimi",
+   "url": "https://doi.org/10.51532/meyve.1389298",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.afres.2024.100434",
+   "doi": "10.1016/j.afres.2024.100434",
+   "baslik": "Novel edible coating based on Macadamia Nut oil and chitosan to maintain the antioxidant and physical properties of tomato fruits",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Applied Food Research",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2772502224000465",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The findings indicated that 1 % macadamia nut oil exhibited the highest retention of antioxidant and physical properties, and lowest decrease in ascorbic acid content from 0.014 mg/100 g on the 5th day to 0.0096 mg/100 g on the 20th day was observed.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1 %"
+     ]
+    },
+    {
+     "cumle": "Thus, the findings from this study suggest that the macadamia nuts can serve as a cheap and low-cost source of edible oil suitable for prolonging the shelf life of tomatoes and related fruits.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "On contrast, the decrease of decay, weight loss, the lightness (L), blue-yellow (b*), chroma, and ascorbic acid content was lower for coated compared to control tomatoes.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:evaluation of neem leaf extract and arabic gum as an edible coatting on the shelf life of tomato fruits",
+   "doi": null,
+   "baslik": "EVALUATION OF NEEM LEAF EXTRACT AND ARABIC GUM AS AN EDIBLE COATTING ON THE SHELF-LIFE OF TOMATO FRUITS",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Scientific Study & Research: Chemistry & Chemical Engineering, Biotechnology, Food Industry",
+   "url": "https://pubs.ub.ro/?pg=revues&rev=cscc6&num=202404&vol=4&aid=5681",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Arabic gum-coating treatments and those that combined it with neem leaf extract during storage resulted in improved weight loss, total soluble solids, titratable acidity, and colour parameters for tomatoes.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The coating treatment with a mixture of Arabic gum with neem leaf extract was the best treatment as it proved effective in maintaining the quality characteristics and increasing the shelf life of tomatoes.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "RO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1590/s0102-0536-2023-e2503",
+   "doi": "10.1590/s0102-0536-2023-e2503",
+   "baslik": "Edible coating with microalgae and modified atmosphere packaging for post-harvest conservation of tomatoes",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Horticultura Brasileira",
+   "url": "https://doi.org/10.1590/s0102-0536-2023-e2503",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "associated with PVC, showed the lowest mass losses, representing a reduction of 73.79% and 78.47%, respectively, in relation to the control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "73.79%",
+      "78.47%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18016/ksutarimdoga.vi.1122965",
+   "doi": "10.18016/ksutarimdoga.vi.1122965",
+   "baslik": "Hasat Sonrası UV-C Uygulamalarının Angeleno Erik Çeşidinde Muhafaza Süresince Meyve Kalitesine Etkileri",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "url": "https://doi.org/10.18016/ksutarimdoga.vi.1122965",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Sonuç olarak ‘Angeleno’ erik çeşitlerinde 10 dak ve 20 dak UV-C uygulamalarının soğukta depolama ve raf ömrü koşullarında meyvelerde kalite özelliklerini koruyarak muhafaza süresini uzatmada umut verici sonuçlar verdiği tespit edilmiştir.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19044/esj.2023.v19n5p54",
+   "doi": "10.19044/esj.2023.v19n5p54",
+   "baslik": "Etude de l’Efficacité d’Une Cire à Base d’Huiles Végétales Sur la Conservation Post-Récolte de l’Ananas en Côte d’Ivoire",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "European Scientific Journal, ESJ",
+   "url": "https://doi.org/10.19044/esj.2023.v19n5p54",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It is in this context of improving the quality of fruit for export and ensuring consumer safety that this experiment was initiated.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36253/ahsc-13838",
+   "doi": "10.36253/ahsc-13838",
+   "baslik": "CO2 modified atmosphere packaging: stress condition or treatment to preserve fruit and vegetable quality?",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Advances in Horticultural Science",
+   "url": "https://oaj.fupress.net/index.php/ahs/article/view/13838",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "On the other hand, this fruit proved to be sensitive to CO2 accumulation (over 20kPa) in hypoxic conditions, since it caused an increase in respiration rate and the biosynthesis of volatile fermentative metabolites.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Finally, for fresh-cut artichokes, a short-term CO2 treatment, up to 10kPa, reduced respiration rate and browning index, preserving the volatile profile, while high CO2 (40 kPa) may have caused fermentative metabolism.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "However, as O2 and/or CO2 values that might cause injury are strictly related to the commodity, they should be optimized for each product.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24180/ijaws.1087053",
+   "doi": "10.24180/ijaws.1087053",
+   "baslik": "Yenilebilir Kaplama Uygulamalarının Trabzon Hurması (Diospyros kaki L.) Muhafazasına Etkileri",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Uluslararası Tarım ve Yaban Hayatı Bilimleri Dergisi",
+   "url": "https://doi.org/10.24180/ijaws.1087053",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Araştırma sonuçlarına göre, Guar gam uygulaması, kontrole kıyasla ağırlık kaybını ve solunum hızını azaltmıştır.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Sonuç olarak, uygun dozda Guar gam ile yüzey kaplamanın Fuyu Trabzon hurması çeşidinde kaliteyi korumak ve depolama ömrünü uzatmak için kullanılabileceğini göstermektedir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/15538362.2022.2043221",
+   "doi": "10.1080/15538362.2022.2043221",
+   "baslik": "Improving Postharvest Quality of Sweet Cherry Fruit by Using Tragacanth and Eremurus",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International Journal of Fruit Science",
+   "url": "https://www.tandfonline.com/doi/10.1080/15538362.2022.2043221",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "According to the results, fruits coated with 12.5 g L−1 TG and also 12.5 g L−1 EE coatings individually showed reduction in weight loss compared to the control treatment.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4314/gjs.v63i2.4",
+   "doi": "10.4314/gjs.v63i2.4",
+   "baslik": "Gum arabic and beeswax as edible coatings for extending the postharvest shelf life of tomato (Lycopersicon esculentum. L) fruit",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Ghana Journal of Science",
+   "url": "https://doi.org/10.4314/gjs.v63i2.4",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Furthermore, the combination of the beeswax and gum arabic resulted in the highest performance with reduced weight loss of 26.7%, and 13.9% decay after 20 days in storage.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "13.9%",
+      "20 days",
+      "26.7%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GH",
+     "TH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/ijfs.16180",
+   "doi": "10.1111/ijfs.16180",
+   "baslik": "Effect of Aloevera gel /tamarind starch/whey protein based edible coating on shelf life and postharvest quality of ber fruit (Ziziphusmauritiana) stored at 4 ± 1°C and at 25 ± 2°C",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International Journal of Food Science & Technology",
+   "url": "https://doi.org/10.1111/ijfs.16180",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29057/icap.v7i14.7582",
+   "doi": "10.29057/icap.v7i14.7582",
+   "baslik": "Uso de recubrimientos a base de nanoemulsión como alternativa para conservar la calidad poscosecha del jitomate",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Boletín de Ciencias Agropecuarias del ICAP",
+   "url": "https://doi.org/10.29057/icap.v7i14.7582",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.scienta.2019.108853",
+   "doi": "10.1016/j.scienta.2019.108853",
+   "baslik": "Modified atmosphere packaging of fresh-cut papaya using alginate based edible coating: Quality evaluation and shelf life study",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Scientia Horticulturae",
+   "url": "https://www.semanticscholar.org/paper/ca20eb136603f2714eec03ab151c161597459210",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Papaya cubes were packed in low density polypropylene trays which further prevented loss of water and firmness and stored at 4 °C.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "4 °C"
+     ]
+    },
+    {
+     "cumle": "Increasing the concentration of essential oil increased the shelf life as well as the moisture retention capacity but showed negative responses from the sensory panel due to the strong odor of essential oils.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.47440/jafe.2020.1303",
+   "doi": "10.47440/jafe.2020.1303",
+   "baslik": "Effects of modified atmosphere packaging (MAP) and natural edible coatings on controlling postharvest fungal infection, shelf life extension and quality retention of strawberry (Fragaria × ananassa Duch.)",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Agriculture, Food and Environment",
+   "url": "https://journal.safebd.org/index.php/jafe/article/view/19/17",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en",
+    "semanticscholar:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "There-fore, combined treatment of LDPPB along with edible garlic coatings was found to be better in respect of significantly reducing postharvest fungal infection, shelf life prolongation and quality retention of strawberry.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BD"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.24180/ijaws.781564",
+   "doi": "10.24180/ijaws.781564",
+   "baslik": "Raf Ömrü Süresince Karayemiş Meyvesinin (Prunus laurocerasus L.) Kalite Özellikleri Üzerine Modifiye Atmosfer Paket ve Aloe vera Uygulamalarının Etkisi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Uluslararası Tarım ve Yaban Hayatı Bilimleri Dergisi",
+   "url": "https://doi.org/10.24180/ijaws.781564",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.jafr.2019.100019",
+   "doi": "10.1016/j.jafr.2019.100019",
+   "baslik": "Effect of novel coconut oil and beeswax edible coating on postharvest quality of lemon at ambient storage",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Agriculture and Food Research",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2666154319300195",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results revealed that coconut oil only and mixtures with beeswax (both formulations) coating especially with MAP had immense effect on retaining green colour, reducing respiration, ethylene production, weight loss and shriveling, preserving firmness and moisture content of lemon throughout the…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21273/hortsci14732-19",
+   "doi": "10.21273/hortsci14732-19",
+   "baslik": "Reducing Postharvest Losses of Spinach Stored at Nonoptimum Temperatures with the Implementation of Passive Modified Atmosphere Packaging",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "HortScience",
+   "url": "https://journals.ashs.org/hortsci/view/journals/hortsci/55/3/article-p326.xml",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The spinach stored in passive MAP at 13 or 21 °C demonstrated significantly higher overall quality during storage and 2 and 1 day longer storage life, respectively, when compared with the control.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1 day",
+      "21 °C"
+     ]
+    },
+    {
+     "cumle": "This study shows that passive MAP can be a valuable tool for reducing the food losses occurring in small-acreage fruit and vegetable operations that have limited access to cooling and refrigerated storage.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21597/jist.452662",
+   "doi": "10.21597/jist.452662",
+   "baslik": "The Influence of Modified Atmosphere Packaging on Quality Properties of Kiwifruits During Cold Storage and Shelf Life",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Iğdır Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+   "url": "https://doi.org/10.21597/jist.452662",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In all treatments firstly respiration rate increased, but it abruptly decreased after 60 days of cold storage and shelf life.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "60 days"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22364/eeb.17.11",
+   "doi": "10.22364/eeb.17.11",
+   "baslik": "Elicitor-mediated sanitization in combination with edible coatings improve postharvest shelf life and antioxidant potential of mango fruit",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Environmental and Experimental Biology",
+   "url": "https://doi.org/10.22364/eeb.17.11",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19159/tutad.300716",
+   "doi": "10.19159/tutad.300716",
+   "baslik": "Hasat Sonrası UV-C ve Yenilebilir Yüzey Kaplama Uygulamalarının Kiraz Meyve Kalitesi ile Muhafaza Süresi Üzerine Etkileri",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Türkiye Tarımsal Araştırmalar Dergisi",
+   "url": "https://doi.org/10.19159/tutad.300716",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Increases in weight loss, total soluble solids and decreases in fruit firmness and titratable acidity, depending on varying proportions of treatments were determined.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "UVC treatments showed a significant protective effect on fruit decay and increased the amount of phenolic compounds.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s10343-017-0397-5",
+   "doi": "10.1007/s10343-017-0397-5",
+   "baslik": "Evaluation of Aloe vera Gel as an Alternative Edible Coating for Peach Fruits During Cold Storage Period",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Gesunde Pflanzen",
+   "url": "https://doi.org/10.1007/s10343-017-0397-5",
+   "acik_erisim": false,
+   "lisans": "http://www.springer.com/tdm",
+   "bulan": [
+    "crossref:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1155/2017/8573549",
+   "doi": "10.1155/2017/8573549",
+   "baslik": "Effect of Hydroxypropyl Methylcellulose-Beeswax Composite Edible Coatings Formulated with or without Antifungal Agents on Physicochemical Properties of Plums during Cold Storage",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Journal of Food Quality",
+   "url": "http://dx.doi.org/10.1155/2017/8573549",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "All the coatings reduced plum weight and firmness loss and coated fruit showed higher titratable acidity, soluble solids content, and hue angle values at the end of the storage period.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In addition, physiological disorders such as flesh browning and bleeding were reduced in coated samples compared to uncoated controls.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, these results demonstrated the potential of selected edible coatings containing antifungal food additives to extend the postharvest life of plums, although further studies should focus on improving some properties of the coatings to enhance gas barrier properties and further increase stora…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/jfs.12376",
+   "doi": "10.1111/jfs.12376",
+   "baslik": "Effect of modified atmosphere packaging on preserving various types of fresh produce",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Journal of Food Safety",
+   "url": "https://doi.org/10.1111/jfs.12376",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "MAP using CO 2 gas resulted in lower levels of total mesophilic bacteria, Escherichia coli /coliform, and yeast/mold in the fresh produce compared than the air packaging.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Higher levels of electrolyte leakage were observed in fresh produce packaged under CO 2 gas than that under air, except for grapes and lotus roots.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Practical applications These results suggest that although MAP may be useful for improving the shelf‐life of some root vegetables and fruits during storage, its application would be limited for certain types of fresh produce because of quality deterioration.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1515/pjfns-2016-0023",
+   "doi": "10.1515/pjfns-2016-0023",
+   "baslik": "Qualitative Performance and Consumer Acceptability of Starch Films for the Blueberry Modified Atmosphere Packaging Storage",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Polish Journal of Food and Nutrition Sciences",
+   "url": "http://www.degruyter.com/view/j/pjfns.2017.67.issue-2/pjfns-2016-0023/pjfns-2016-0023.xml?format=INT",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17533/udea.vitae.v23n3a06",
+   "doi": "10.17533/udea.vitae.v23n3a06",
+   "baslik": "APLICACIÓN Y EFECTO DE UN RECUBRIMIENTO COMESTIBLE SOBRE LA VIDA ÚTIL DE LA MORA DE CASTILLA (RUBUS GLAUCUS BENTH)",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Revista Vitae",
+   "url": "https://doi.org/10.17533/udea.vitae.v23n3a06",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Antecedentes: en los últimos años ha incrementado el interés por el consumo de frutas en estado fresco debido al potencial nutricional que estas contienen, además, por el alto consumo energético que se generan en la aplicación de una cadena en frío, se ha incursionado en la aplicación de recubrimie…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18067/jbfs.v3i3.101",
+   "doi": "10.18067/jbfs.v3i3.101",
+   "baslik": "Utilização de revestimento comestível à base de quitosana para aumentar a vida útil de melão minimamente processado",
+   "yil": 2016,
+   "dil": "pt",
+   "dergi": "Journal of bioenergy and Food Science",
+   "url": "https://doi.org/10.18067/jbfs.v3i3.101",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s13197-016-2359-9",
+   "doi": "10.1007/s13197-016-2359-9",
+   "baslik": "Optimization of edible coating formulations for improving postharvest quality and shelf life of pear fruit using response surface methodology",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Journal of Food Science and Technology",
+   "url": "https://doi.org/10.1007/s13197-016-2359-9",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18677/agrarian_academy_002",
+   "doi": "10.18677/agrarian_academy_002",
+   "baslik": "CONSERVAÇÃO PÓS-COLHEITA DE BANANA ‘MAÇÃ’ COM REVESTIMENTO COMESTÍVEL A BASE DE FÉCULA DE MANDIOCA",
+   "yil": 2015,
+   "dil": "pt",
+   "dergi": "Agrarian Academy",
+   "url": "https://doi.org/10.18677/agrarian_academy_002",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "As avaliações foram realizadas aos 0, 4, 8, 12 e 16 dias de armazenamento para as variáveis, sólidos solúveis (SS), pH, acidez titulável (AT), relação sólidos solúveis e acidez titulável (SS/AT), e até 12 dias de armazenamento para perda de massa fresca (PMF), cor de casca (CC), e vida útil (VU).A…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "8%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31910/rudca.v18.n1.2015.468",
+   "doi": "10.31910/rudca.v18.n1.2015.468",
+   "baslik": "Efecto de recubrimientos protectores sobre la calidad del mango (Mangifera indica L.) en poscosecha",
+   "yil": 2015,
+   "dil": "es",
+   "dergi": "Revista U D C A Actualidad & Divulgación Científica",
+   "url": "https://doi.org/10.31910/rudca.v18.n1.2015.468",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Within the improvements, most studied currently, the application of edible coatings for fruits of commercial interest that allow to improve their physiological and sensory characteristics, is found.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15446/acag.v63n1.40149",
+   "doi": "10.15446/acag.v63n1.40149",
+   "baslik": "Aplicación de tratamiento térmico, recubrimiento comestible y baño químico como tratamientos poscosecha para la conservación de hortalizas mínimamente procesadas",
+   "yil": 2014,
+   "dil": "es",
+   "dergi": "Acta Agronómica",
+   "url": "https://doi.org/10.15446/acag.v63n1.40149",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:shelf life improvement and postharvest quality of cherry tomato solanum lycopersicum l fruit using basil mucilage edible coating and cumin essential oil",
+   "doi": null,
+   "baslik": "Shelf life Improvement and Postharvest Quality of Cherry Tomato (Solanum lycopersicum L.) Fruit Using Basil Mucilage Edible Coating and Cumin Essential Oil",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "International Journal of Agronomy and Plant Production",
+   "url": "http://ijappjournal.com/wp-content/uploads/2013/07/2346-2353.pdf",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "During the post treatment storage the tomatoes treated with basil gum displayed higher significant impact on ‘L*’ ‘a*’ and ‘b*’ (P<0.05) color rating values in comparison with other treated and untreated.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The results suggest that by using basil gum as an edible coating, the weight loss can be delayed and the storage life of tomatoes stored at 20 ◦ C can be extended.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The aim of this study was to improve tomato storability by testing the effect of a novel edible coating with basil mucilage, cumin essential oils and mixture of basil mucilage and cumin essential oil on tomato postharvest quality.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.4314/ijbcs.v6i2.21",
+   "doi": "10.4314/ijbcs.v6i2.21",
+   "baslik": "Essai d’amélioration de la durée de conservation des aubergines aux températures ambiantes au Gabon",
+   "yil": 2012,
+   "dil": "fr",
+   "dergi": "International Journal of Biological and Chemical Sciences",
+   "url": "https://doi.org/10.4314/ijbcs.v6i2.21",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Les résultats ont montré que les traitements à l’huile d’arachide produisaient les meilleures conditions de conservation, avec des rallongements significatifs de durée de +18 jours, et des atténuations des pertes de masse, de dureté et d’intégrité.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "L’usage de cette technique peut donc être conseillé comme méthode de conservation valable des fruits d’aubergine.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CI",
+     "GA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0006-87052011000200029",
+   "doi": "10.1590/s0006-87052011000200029",
+   "baslik": "Atmosfera modificada e refrigeração para conservação pós-colheita da nêspera 'Fukuhara'",
+   "yil": 2011,
+   "dil": null,
+   "dergi": "Bragantia",
+   "url": "https://doi.org/10.1590/s0006-87052011000200029",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados mostraram que a utilização de filme PEBD e PP para a conservação pós-colheita da nêspera, apesar de ser eficaz na redução da perda de massa e não alterar a cidez titulável, o pH e a firmeza dos frutos, não é indicada para o aumento do período de conservação, pois deprecia sua qualidad…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s1413-70542011000100018",
+   "doi": "10.1590/s1413-70542011000100018",
+   "baslik": "Qualidade pós-colheita de caqui 'fuyu' com utilização de diferentes concentrações de cobertura comestível",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Ciência e Agrotecnologia",
+   "url": "https://doi.org/10.1590/s1413-70542011000100018",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.postharvbio.2010.05.005",
+   "doi": "10.1016/j.postharvbio.2010.05.005",
+   "baslik": "Gum arabic as a novel edible coating for enhancing shelf-life and improving postharvest quality of tomato (Solanum lycopersicum L.) fruit",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Postharvest Biology and Technology",
+   "url": "https://doi.org/10.1016/j.postharvbio.2010.05.005",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MY"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.foodchem.2026.152212",
+   "doi": "10.1016/j.foodchem.2026.152212",
+   "baslik": "Development of multifunctional chitosan-based edible coatings enriched with L-cysteine, tea polyphenols, and tea polyphenol-loaded chitosan nanoparticles for fresh-cut apple preservation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Food chemistry",
+   "url": "https://doi.org/10.1016/j.foodchem.2026.152212",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "During 16 days of storage at 4 °C, LTC exhibited superior preservation performance compared with CK, LT, and LC, characterized by reduced browning index, weight loss, reactive oxygen species accumulation, PPO and POD activities, and microbial growth, together with enhanced antioxidant enzyme activi…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "16 days",
+      "4 °C"
+     ]
+    },
+    {
+     "cumle": "Transcriptomic analysis revealed that LTC modulated PPO-, laccase-, and peroxidase-related gene expression during early storage while MdPOD4, MdPOD5, and MdPOD6 expression was lower than in CK on day 16.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1021/acsfoodscitech.4c00151",
+   "doi": "10.1021/acsfoodscitech.4c00151",
+   "baslik": "Impact of Indirect Cold Plasma Combined with Modified Atmosphere Packaging on Quality Attributes of Fresh Produce",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "ACS Food Science & Technology",
+   "url": "https://doi.org/10.1021/acsfoodscitech.4c00151",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The combined treatment not only effectively reduced microbial load and rendered microbial proliferation at lower levels but also reduced the respiration rate by 29.1% compared with the control group.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "29.1%"
+     ]
+    },
+    {
+     "cumle": "To reduce the microbial load without compromising quality parameters of fresh produce, a combination of indirect cold plasma with modified atmosphere packaging was developed for preservation of cherry tomato, cucumber, and lettuce in this study.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 23,
+  "ornek": [
+   {
+    "baslik": "Biopolymer-Based Nanocomposite Edible Coatings for Postharvest Preservation of Horticultural Crops: Mechanisms, Functional Additives, and S…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Hydrophobic Smart Packaging for Food Protection: Materials, Design, Performance, and Challenges.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Designing Packaging for Sustainable Protection of Lipid-Rich Foods.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Hasat Sonrası Melatonin ve Modifiye Atmosfer Paketleme Uygulamalarının Bayramiç Beyazı Meyvelerinin Muhafazası Üzerine Etkileri",
+    "neden": "dışlama terimi: pazarlama"
+   },
+   {
+    "baslik": "Jamun (Syzygium cumini): An underutilized potential fruit crop in Asia",
+    "neden": "dışlama terimi: marketing"
+   },
+   {
+    "baslik": "Recent Advances in Packaging and Edible Coating for Shelf Life Enhancement in Fruit Crops",
+    "neden": "dışlama terimi: marketing"
+   },
+   {
+    "baslik": "Quality and postharvest-shelf life of cold-stored strawberry fruit as affected by gum arabic (Acacia senegal) edible coating",
+    "neden": "dışlama terimi: marketing"
+   },
+   {
+    "baslik": "Efecto del recubrimiento comestible sobre los atributos físicoquímicos de mango “Tommy Atkins” mínimamente procesado y refrigerado",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "EFECTO DEL USO COMBINADO DE LA RADIACIÓN UV-C Y ATMÓSFERA MODIFICADA SOBRE EL TIEMPO DE VIDA ÚTIL DE UVILLA (PHYSALIS PERUVIANA L.) ORGÁNICA",
+    "neden": "dışlama terimi: hasta"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1111/1541-4337.70675",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13676768",
+   "durum": "okundu",
+   "sozcuk": 15160,
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "cumleler": [
+    {
+     "cumle": "Title and abstract screening using the following criteria reduced this to a final set of 150 studies for full synthesis, comprising 87 original research articles and 63 review articles.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "It is a fundamental design constraint, because a coating formulated to provide optimal gas regulation at 20°C will progressively over‐restrict oxygen as temperature rises and commodity respiration accelerates, creating the precise conditions for anaerobic deterioration that coating application was…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20°C"
+     ]
+    },
+    {
+     "cumle": "The lack of standardized warm‐chain validation protocols, as noted in Pillar 4, prevents determining the correct explanation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Schematic bioactive release profiles over 21 days of storage for free bioactive incorporation, current encapsulation approaches, and the release profile required for sustained protection, illustrating the controlled‐release design gap.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "21 days"
+     ]
+    },
+    {
+     "cumle": "The second is the engineering, economic, and regulatory feasibility of translating coating systems into operational warm‐chain supply contexts, which determines whether Pillar 4 validation outcomes can be implemented at commercial scale.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "As an illustrative reasoning exercise rather than a data‐derived estimate, applying typical raw‐material prices to the application rates in Table 2 suggests costs on the order of $0.02 to $0.15 per kilogram, a range that would be affordable for smallholder operations if postharvest loss reduction o…",
+     "sinif": "bulgu",
+     "birimler": [
+      "15%",
+      "25%"
+     ]
+    },
+    {
+     "cumle": "Phase 4 calibrates the release kinetics of any incorporated bioactive compound against the commodity's actual microbial and oxidative pressure timeline, following the design logic set out in Section 6.2, so that protection is sustained when deterioration pressure is highest rather than concentrated…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Controlled‐release calibration (Section 6.2) sits between the two horizons: matching release kinetics to a single commodity's protection timeline is achievable in the near term, but generalizing that calibration across commodity classes is a longer‐term undertaking that depends on the classificatio…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The commodity‐specific coating architecture and standardized warm‐chain validation protocols proposed in Sections 6.3 and 6.4 would mitigate this risk by providing a structured reporting framework in which negative results contribute to cumulative knowledge rather than remaining unpublished.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "WVP values are compiled from reviewed studies reported under variable laboratory measurement conditions; direct cross‐material comparison requires matched measurement conditions, and the ranges should be interpreted as indicative rather than precisely equivalent.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.1039/d6ra07736f",
+   "lisans": "cc by-nc",
+   "yol": "Europe PMC tam metin PMC13817845",
+   "durum": "okundu",
+   "sozcuk": 8997,
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "cumleler": [
+    {
+     "cumle": "These can therefore help to greatly increase the commercial shelf life of highly perishable climacteric and non-climacteric fruits by 7 to 15 days.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "15 days"
+     ]
+    },
+    {
+     "cumle": "Ester makes up more than 80% of carnauba wax, and aliphatic esters contain monocarboxylic acids and monohydric alcohols with medium chain lengths of C26–C32 and C44–C62, respectively.12 While carnauba wax is composed of branched hydrocarbons, candelilla wax is composed of straight-chain hydrocarbon…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50%",
+      "79 °C",
+      "80%"
+     ]
+    },
+    {
+     "cumle": "The general function of edible coatings on fresh fruits is to form a semi-permeable barrier that controls the movement of gases and water at the fruit surface and, consequently, slows the metabolic activities that accelerate fruit quality degradation.23 The most important barrier parameter for fres…",
+     "sinif": "bulgu",
+     "birimler": [
+      "50%"
+     ]
+    },
+    {
+     "cumle": "3a and b, the mechanical strength and deformation capacity of films decreased gradually with the increase of beeswax content.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "At 5 wt% beeswax (CGW-5), these values decreased to 673 MPa, 20 MPa, 12%, and 165 mJ mm−3, respectively, whereas at 20 wt% beeswax (CGW-20), Young's modulus and UTS declined to approximately 481 MPa and 8 MPa, respectively, with strain at break and toughness falling to 4% and 22 mJ mm−3.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "12%",
+      "4%"
+     ]
+    },
+    {
+     "cumle": "3c and d) showed that the heat resistance index increased from approximately 72.4 °C for CGW-0 to 95.3 °C for CGW-20, indicating better overall thermal resistance according to the study's index.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "72.4 °C",
+      "95.3 °C"
+     ]
+    },
+    {
+     "cumle": "However, the decomposition connected to glycerol was changed from around 173 °C to 148 °C with increasing beeswax content, indicating that a better resilience to heat does not necessarily imply a better stability of all components.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "148 °C",
+      "173 °C"
+     ]
+    },
+    {
+     "cumle": "3e and f), with water uptake at 100% relative humidity decreasing from 48.3% for CGW-0 to 30.7% for CGW-5 and 23.0% for CGW-20, and the water vapor transmission rate (WVTR) decreasing from around 9500 to 7000 and 2400 g per m2 per day, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100%",
+      "23.0%",
+      "30.7%",
+      "48.3%"
+     ]
+    },
+    {
+     "cumle": "At the same time, the water contact angle increased from approximately 42° to 105°, and the grease-resistance value reached 12 at beeswax concentrations higher than 5 wt%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "3g and h) showed a similar decrease in degradation-related performance.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Some of these include cost-effectiveness, stability, non-stickiness, beneficial substances, good adherence, and no effect on sensory qualities."
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 121
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 111
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 103
+   },
+   {
+    "ad": "Agricultural Research Center",
+    "sayi": 87
+   },
+   {
+    "ad": "University of Agriculture Faisalabad",
+    "sayi": 74
+   },
+   {
+    "ad": "Lovely Professional University",
+    "sayi": 72
+   },
+   {
+    "ad": "Universiti Putra Malaysia",
+    "sayi": 69
+   },
+   {
+    "ad": "Islamic Azad University",
+    "sayi": 55
+   },
+   {
+    "ad": "Embrapa",
+    "sayi": 52
+   },
+   {
+    "ad": "Stellenbosch University",
+    "sayi": 51
+   },
+   {
+    "ad": "King Saud University",
+    "sayi": 51
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 48
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 1084
+   },
+   {
+    "ad": "India",
+    "sayi": 846
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 459
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 409
+   },
+   {
+    "ad": "Italy",
+    "sayi": 376
+   },
+   {
+    "ad": "Spain",
+    "sayi": 346
+   },
+   {
+    "ad": "United States",
+    "sayi": 318
+   },
+   {
+    "ad": "Iran",
+    "sayi": 311
+   },
+   {
+    "ad": "Egypt",
+    "sayi": 263
+   },
+   {
+    "ad": "Indonesia",
+    "sayi": 217
+   },
+   {
+    "ad": "Pakistan",
+    "sayi": 204
+   },
+   {
+    "ad": "Malaysia",
+    "sayi": 193
+   }
+  ],
+  "turkiye": 409
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 259.0,
+ "ram_mb_tepe": 218.0,
+ "ts": "2026-12-13T21:24:09Z",
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "edible coating shelf life fruit postharvest",
+   "modified atmosphere packaging fresh produce quality"
+  ],
+  "ham": 120,
+  "eklenen": 49,
+  "sure_sn": 99.4
+ }
+}

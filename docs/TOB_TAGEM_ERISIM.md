@@ -83,7 +83,7 @@ Sonraki deneme zamanı şöyle belirlenir:
 ## Sunucu sınırları (§9)
 
 - Erişim ölçümü: parti 10 kaynak, istekler sıralı, süre bütçesi 300 sn (`timeout 420`), 6 saatte bir.
-- Belge işleme: parti 2 PDF, sıralı, 600 sn bütçe (`timeout 900`), en çok 60 sayfa ve 30 MB, 6 saatte bir. Döngü servisi 2 GB bellek ve 45 dk ile sınırlıdır; bütçeler buna göre seçildi.
+- Belge işleme: parti 2 PDF, sıralı, 600 sn bütçe (`timeout 900`), en çok 60 sayfa ve 30 MB, 6 saatte bir. Döngü servisi 3 GB bellek (14 Aralık 2026'ya kadar 2 GB) ve 45 dk ile sınırlıdır; bütçeler buna göre seçildi. Docling her belgede ayrı süreçte çalışır (bellek belgeden sonra bırakılır); tek belge en çok `tek_belge_sn`, bütçede `en_az_kalan_sn` kalmadıysa yeni belgeye başlanmaz. Ölçüm: tek belgenin tepe belleği 2,1–2,4 GB. Docling'i hafifletmek denendi (sayfa partisi 4→1, iş parçacığı 4→1/2): tablo çıktısı aynı kaldı, ama tepe bellek yalnız %0–7 düştü (TURJAF 2.509→2.393 MB, pensoft 2.141→2.003 MB) ve süre %30'a kadar uzadı. Bu yüzden Docling ayarları değiştirilmedi; servis sınırı 3 GB'a çıkarıldı.
 - Süreç bellek sınırı (RLIMIT_AS) 1,5 GB'tır.
 - Profil her kaynaktan sonra yazılır. Yarıda kalan iş, sonraki döngüde en eski "sonraki deneme" zamanından devam eder.
 - Erişim ölçümü belge indirmez; PDF bağlantılarını `belge` tablosuna yazar. Belge işleme bu tablodan okur.
@@ -158,6 +158,24 @@ Her öğe özgün metinden kısa alıntı ve sayfa numarasıdır; sayısal sonu�
 **Sayısal kayıtlar:** tablolardaki etiketli sayısal hücreler: satır etiketi, sütun başlığı, ham hücre, sayı, birim, il, yıl, ürün, kaynak adresi, köken (belge SHA-256). Birim ya da satır etiketi yoksa kayıt doğrulama kuyruğuna da yazılır.
 
 **Doğrulama kuyruğu:** okunamayan tablo, sayısal hücresi olmayan tablo, birimsiz ya da etiketsiz hücre, Docling hatası.
+
+**Tablo çıkarma kuralları (ayrıştırıcı sürümü 2, 14 Aralık 2026):** Yalnız belgede açıkça yazan alınır.
+- Tanımlayıcı ilk sütun: ilk sütun başlığı GN, genotip, hat, çeşit, no, kod, accession, izolat, ID, parsel, plot, uygulama, örnek gibi bir tanımlayıcıysa, o sütundaki sayısal ve alfasayısal kodlar satır etiketi olur ("GN 15"). Metin etiketlere ("Geleneksel") başlık eklenmez.
+- Çok satırlı başlık: üstte kalan ve ilk sütun dışında sayı içermeyen satırlar başlıktır. Üst başlık satırlarındaki boş hücre birleştirilmiş hücre sayılır ve soldan doldurulur; yalnız başlık satırlarında yapılır. Sütun başlığı katların birleşimidir ("Control / Fruit Weight (g) / 1st Harv"). Birim, en alttan üste ilk açık birimdir.
+- Docling başlığı tanımazsa sütun adları 0, 1, 2… olur: bu satır başlık sayılmaz, altındaki başlık satırları kullanılır.
+- İstatistik satırları (LSD, CV, SD, SE, SEM, P, F, df, ortalama…) `tur: "istatistik"` olarak işaretlenir. Bulgu değildir ama silinmez.
+- Tahmin yok: yıl başlıklı sütunda birim yazmıyorsa birim boş kalır. Parantez içindeki salt sayı ya da yıl ("(2023)") birim sayılmaz.
+- Birim kabı parantez ya da köşeli parantezdir ("[g · kg -1 ]" bütünüyle birimdir). Kabın içeriği ancak bütün sözcükleri birim sözcüğüyse birimdir; "(large fish)", "(n=3)", "(2023)" birim değildir. Kap dışında üs gösterimi varsa ("kg ha-1") tek başına "kg" alınmaz. Yanlış birim atamaktansa birimsiz bırakıp doğrulamaya göndermek yeğlenir.
+- Ara başlık: bütün veri sütunlarına yayılmış tek metinli satır ("Proximate composition [%]") ara başlıktır. Birimi sonraki ara başlığa kadar geçerlidir (`birim_kaynagi: "ara_baslik"`).
+- Çelişki: başlıktaki birim ile satır etiketindeki birim farklıysa birim seçilmez ve hücre "birim çelişkili (başlık ve satır)" ile kuyruğa gider.
+- Sıra sütunu: ilk sütun sıra numarası ("N") ve ikinci sütun tanımlayıcıysa ("GN"), etiket ikinci sütundan alınır.
+- Yapı denetimi: veri hücrelerinin %5'inden çoğu birleşik çoklu sayıysa ("12.4 105.3 10.1"; ± ile yazılan değer hariç) sütun hizası güvenilmez. Bu tabloda birim atanmaz, hücreler "tablo yapısı şüpheli (birleşik hücre)" ile kuyruğa gider.
+- Ortalama ± hata (sürüm 3): "30.20 ± 0.48 a" hücresinde değer ortalamadır, hata `sapma`, önemlilik harfi ya da yıldızı `onem` olarak ayrı tutulur. SD mi SE mi olduğu başlıkta yazar, tahmin edilmez. Başlık satırı denetimi de bu ayrıştırıcıyı kullanır.
+- Birimin tablo başlığından (caption) alınması aday derstir (D21). Varsayılan kapalıdır (`belge_isleme.tablo_basligi_birimi: false`); açmak editör onayı ister. Açıldığında yalnız başlıkta tek bir açık birim varsa uygulanır ve kayıt `birim_kaynagi: "tablo_basligi"` taşır.
+
+**Ön tarama (`dogrulama_on_tarama`):** Kuyruk hücre başınadır, editörün iş birimi ise tablodur. Rapordaki blok `dogrulama` ile `sayisal` tablolarını birleştirerek hesaplanır; yeni tablo ya da veritabanı açılmaz, `dogrulama_kuyrugu` ve `dogrulama_nedenleri` aynı anlamda kalır. Alanlar: `kuyruk_satiri`, `incelenecek_tablo` ((köken, tablo) çiftleri), `siniflar` (tablo_okunamadi, istatistik_satiri, etiket_yok_tanimlayici_olabilir, birim_ust_baslikta_olabilir, birim_belgede_yok, insan_incelemesi), `en_buyuk_tablolar` (ilk 10). Ön tarama doğrulama değildir; hiçbir kayıt doğrulanmış sayılmaz ve ana hazineye yazılmaz.
+
+**Yeniden işleme:** Eski kayıtlarda ilk sütunun ham değeri saklanmadığı için geriye dönük düzeltme yapılamaz. `belge_isleme.yeniden_isleme_parti` (varsayılan 0 = kapalı) eski ayrıştırıcı sürümüyle işlenmiş belgeleri, yeni belgelerden sonra kalan bütçeyle, en çok doğrulama satırı olandan başlayarak koşulsuz yeniden indirir ve işler. Eski satırlar ancak yeni çözümleme başarılı olursa silinir. Sunucuda açmak editör onayı ister; TURJAF 1808 tek başına Docling'de yaklaşık 350 sn sürdüğü için parti 1 önerilir. Ölçüm: `reports/dogrulama-kuyrugu/OLCUM.md`.
 
 **Tekillik ve köken:** Belge içerik özetiyle tekildir; farklı adreslerden gelen aynı dosya tek belgedir (`kopyalar`), mükerrer oranı raporda. Aynı kökenli kayıtlar bağımsız doğrulama sayılmaz; her kayıt `koken` taşır.
 

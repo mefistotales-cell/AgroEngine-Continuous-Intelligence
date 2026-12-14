@@ -1,0 +1,2377 @@
+{
+ "no": 10,
+ "ad": "alternatif-yem-bitkileri",
+ "baslik": "Alternatif yem bitkileri",
+ "soru": "Türkiye'de yaygın olmayan yem bitkilerinin (sorgum-sudan otu, tritikale, kinoa, ot bezelyesi, bakla vb.) besin değeri ve iklim uyumu sahada ne gösterdi?",
+ "sorgular": [
+  [
+   "en",
+   "alternative forage crops sorghum triticale nutritive value drought"
+  ],
+  [
+   "tr",
+   "alternatif yem bitkisi sorgum tritikale besin değeri"
+  ],
+  [
+   "de",
+   "alternative Futterpflanzen Sorghum Triticale Futterwert"
+  ],
+  [
+   "fr",
+   "cultures fourragères alternatives sorgho triticale valeur nutritive"
+  ],
+  [
+   "es",
+   "cultivos forrajeros alternativos sorgo triticale valor nutritivo"
+  ],
+  [
+   "pt",
+   "forrageiras alternativas sorgo triticale valor nutritivo"
+  ],
+  [
+   "ja",
+   "飼料作物 ソルガム ライコムギ"
+  ],
+  [
+   "zh",
+   "饲草作物 高粱 小黑麦 营养价值"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "alternative forage crops sorghum triticale nutritive value drought",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "alternative forage crops sorghum triticale nutritive value drought",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "alternative forage crops sorghum triticale nutritive value drought",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "alternative forage crops sorghum triticale nutritive value drought",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "alternatif yem bitkisi sorgum tritikale besin değeri",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "alternatif yem bitkisi sorgum tritikale besin değeri",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "alternatif yem bitkisi sorgum tritikale besin değeri",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "alternative Futterpflanzen Sorghum Triticale Futterwert",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "alternative Futterpflanzen Sorghum Triticale Futterwert",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "alternative Futterpflanzen Sorghum Triticale Futterwert",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "cultures fourragères alternatives sorgho triticale valeur nutritive",
+   "durum": "sonuc_var",
+   "sayi": 6,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "cultures fourragères alternatives sorgho triticale valeur nutritive",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "cultures fourragères alternatives sorgho triticale valeur nutritive",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "cultivos forrajeros alternativos sorgo triticale valor nutritivo",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "cultivos forrajeros alternativos sorgo triticale valor nutritivo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "cultivos forrajeros alternativos sorgo triticale valor nutritivo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "forrageiras alternativas sorgo triticale valor nutritivo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "forrageiras alternativas sorgo triticale valor nutritivo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "forrageiras alternativas sorgo triticale valor nutritivo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "飼料作物 ソルガム ライコムギ",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "飼料作物 ソルガム ライコムギ",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "飼料作物 ソルガム ライコムギ",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "饲草作物 高粱 小黑麦 营养价值",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "饲草作物 高粱 小黑麦 营养价值",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "饲草作物 高粱 小黑麦 营养价值",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "yeni": 10,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 166,
+ "tekil_aday": 91,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/su14063637",
+   "doi": "10.3390/su14063637",
+   "baslik": "Effect of Sowing Rate and Maturity on the Yield and Nutritive Value of Triticale–Field Pea Forage Crops",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su14063637",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The pea content was higher in Morgan compared to Parafield crops (486.4 vs.",
+     "sinif": "bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The crude protein (CP) content was higher when pea were sown at 80 kg ha−1 compared to 40 kg ha−1 (124.9 vs.",
+     "sinif": "bulgu",
+     "birimler": [
+      "40 kg",
+      "80 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "three years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/agj2.21334",
+   "doi": "10.1002/agj2.21334",
+   "baslik": "Cover crop forage potential and subsequent sorghum silage yield and nutritive value",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Agronomy Journal",
+   "url": "https://doi.org/10.1002/agj2.21334",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The neutral detergent fiber content in sorghum silage was 4.8%–5.1% greater with all cover crops, and crude protein was 3%–8% lower with GL and GBL compared to NCC.",
+     "sinif": "bulgu",
+     "birimler": [
+      "3%",
+      "4.8%",
+      "5.1%",
+      "8%"
+     ]
+    },
+    {
+     "cumle": "This study demonstrates that replacing fallow with winter cover crops in irrigated silage production systems could provide good quality forage from cover crops without a decrease in subsequent sorghum silage yield.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "3 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7717/peerj.17840",
+   "doi": "10.7717/peerj.17840",
+   "baslik": "Forage yields and nutritive values of oat and triticale pastures for grazing sheep in early spring",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "PeerJ",
+   "url": "https://doi.org/10.7717/peerj.17840",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Additionally, while DMI showed different trends each year based on the periods, it generally decreased by the end of the grazing period.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Over the years, as the grazing period progressed, CP levels decreased while neutral detergent fiber (NDF), ADF, and acid detergent lignin (ADL) increased, resulting in reduced DDM and ME values.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The phosphorus (P) content in triticale was higher than in oats, but there were no differences in the content of other minerals between them.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "for oat, respectively, and DMI exhibited no significant differences across pastures.",
+    "Although there was no difference in DMI between 2015 and 2016, the lowest consumption occurred in 2017 ("
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "2 years",
+     "three years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s10705-022-10240-2",
+   "doi": "10.1007/s10705-022-10240-2",
+   "baslik": "Nitrogen fertilization with pig slurry in a barley-sorghum double-annual forage cropping system",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Nutrient Cycling in Agroecosystems",
+   "url": "https://doi.org/10.1007/s10705-022-10240-2",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The barley yields were reduced by a 26% (6.9 Mg DM ha −1) and a 64% (5.3 Mg DM ha −1) with N rates of 250 and 170 kg N ha −1 year −1, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "170 kg",
+      "26%",
+      "64%"
+     ]
+    },
+    {
+     "cumle": "Indeed, the application of N rates above the maximum amount allowed by the Nitrates Directive in areas vulnerable to nitrate contamination (NVZ) (170 kg N ha −1 year −1 in form of pig slurry), improved the total annual DM yield by 10–18%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "170 kg",
+      "18%"
+     ]
+    },
+    {
+     "cumle": "However, N rates of 250 kg N ha −1 year −1 increased by 69% the unrecovered N compared to applying 170 kg N ha −1 year −1.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "170 kg",
+      "250 kg",
+      "69%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": [
+     "1 year",
+     "4 year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/1678-4499.20200423",
+   "doi": "10.1590/1678-4499.20200423",
+   "baslik": "Forage potential of sorghum-clover intercropping systems in semi-arid conditions",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Bragantia",
+   "url": "https://doi.org/10.1590/1678-4499.20200423",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The land equivalent ratio for DM yield was higher than one in all intercropping treatments but were significantly higher in the additive intercropping systems.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, it could be concluded that sorghum and clover additive intercropping systems increased forage yield and quality, however if simultaneous increase of the quantity and quality of forage is the interest of this study then the S100C100 system had a significant advantage over other treatments a…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": [
+     "2017 growing seasons",
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15414/afz.2020.23.mi-fpap.7-14",
+   "doi": "10.15414/afz.2020.23.mi-fpap.7-14",
+   "baslik": "Nutritive value of ensiled Italian ryegrass and winter cereal mixture",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Acta fytotechnica et zootechnica/Acta fytotechnica  et zootechnica",
+   "url": "https://doi.org/10.15414/afz.2020.23.mi-fpap.7-14",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These results suggest that the high NDF and CP digestibility and energy concentration implies that this mixture can be included successfully in dairy cattle diets.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "HU"
+    ],
+    "sure": [
+     "4 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/agg2.20484",
+   "doi": "10.1002/agg2.20484",
+   "baslik": "Nutritive value and forage accumulation of a black oat germplasm in the northeastern United States",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Agrosystems Geosciences & Environment",
+   "url": "https://doi.org/10.1002/agg2.20484",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The IVDOM concentrations averaged 78% across all treatments during the first harvest and decreased to 66% during the second harvest.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "66%",
+      "78%"
+     ]
+    },
+    {
+     "cumle": "Black oat is currently recommended for fall and winter production in USDA Plant Hardiness ones 8b–10a, which is beyond the northeastern United States (Zones 2a–6a).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "TriCal 342) and Legend 567 oat (Avena sativa L.) were included as controls, as well as Haden oat and Gunner triticale, as regionally recommended cultivars.",
+     "sinif": "bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/jas/sky025",
+   "doi": "10.1093/jas/sky025",
+   "baslik": "Animal performance and environmental efficiency of cool- and warm-season annual grazing systems.",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Journal of animal science",
+   "url": "https://doi.org/10.1093/jas/sky025",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "An in vitro study showed that daily production of CH4 was 84% lower, respectively, in turnip (Brassica rapa L.) and rapeseed (B.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "84%"
+     ]
+    },
+    {
+     "cumle": "Feeding of brown mid-rib sorghum × sudangrass reduced daily production of CH4 and CH4 per gram of NDF fed by 66% and 50%, respectively, compared with a perennial cool-season forage in continuous culture.",
+     "sinif": "bulgu",
+     "birimler": [
+      "50%",
+      "66%"
+     ]
+    },
+    {
+     "cumle": "Cool- and warm-season annual pastures not only provide increased animal gains, but also increase soil cover and in vitro data suggest that annual forages (i.e., brassicas and warm-season annual grasses) decrease enteric CH4 emissions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v16i8.3886",
+   "doi": "10.29312/remexca.v16i8.3886",
+   "baslik": "Alternativas de cultivo para la producción de forraje en el sur de Sonora",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v16i8.3886",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Los resultados mostraron diferencias estadísticas entre especies para las variables de forraje, donde los maíces mostraron mayor producción de forraje verde (FV) y seco (FS), mientras que las líneas de triticale TCL3, TCL7 y TCL9 se conformaron como una segunda opción en producción de FV y FS, las…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.52832/wed.115.689",
+   "doi": "10.52832/wed.115.689",
+   "baslik": "CAPÍTULO 8 - ANÁLISE DA PRODUÇÃO DE MASSA SECA E VALOR NUTRITIVO DE QUATRO GRAMÍNEAS FORRAGEIRAS SOB DIFERENTES CONDIÇÕES DE FERTILIZAÇÃO",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Produção Vegetal na Agronomia: abordagens e aplicações",
+   "url": "https://doi.org/10.52832/wed.115.689",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O Capítulo 7 – aborda a germinação de sementes de feijão plantadas em diferentes profundidades, havendo melhores resultados para a germinações e altura de plantas no plantio superficial.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Os diferentes cortes apresentaram correlação positiva (P<0,05) em todas as variáveis analisadas No Capítulo 14 – estudou a condutividade elétrica (CE) de dois tipos de solo adubados com quatro tipos de compostos orgânicos, ao longo de quatro ciclos sucessivos de alface em cultivo protegido.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "As doses de 250 e 500 ml ha-1 aumentaram a altura das plantas e o número de folhas expandidas.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33188/vetheder.499308",
+   "doi": "10.33188/vetheder.499308",
+   "baslik": "Bazı tritikale çeşitlerinde farklı olgunlaşma dönemlerinin silolamada fermantasyon özellikleri ve yem değeri üzerine etkileri",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Veteriner Hekimler Derneği Dergisi",
+   "url": "https://doi.org/10.33188/vetheder.499308",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "sindirilebilirliklerini ise artmıştır (P&amp;lt;0,05).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani15223245",
+   "doi": "10.3390/ani15223245",
+   "baslik": "Sustainability of Animal Production Chains: Alternative Protein Sources as an Ecological Driver in Animal Feeding: A Review.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani15223245",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Insects supported optimal growth in fish at 25-30% inclusion, whereas maximum recommended levels are 15% in broilers and 24% in laying hens to sustain growth, egg production, and quality.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15%",
+      "24%",
+      "30%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26848/rbgf.v16.6.p3225-2545",
+   "doi": "10.26848/rbgf.v16.6.p3225-2545",
+   "baslik": "Modelo de Simulação AquaCrop na Determinação do Yield Gap do Milheto e do Sorgo Forrageiro em Ambiente Semiárido: Uma Revisão Bibliográfica",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Geografia Física",
+   "url": "https://doi.org/10.26848/rbgf.v16.6.p3225-2545",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Os resultados indicam que a adoção de práticas resilientes, como a irrigação e a cobertura morta, melhora o desempenho dessas culturas nessa região.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "O modelo AquaCrop se mostra como uma ferramenta valiosa para subsidiar o planejamento dos sistemas de produção de forragem no semiárido, permitindo uma melhor compreensão do \"Yield Gap\" das culturas e otimizando as tomadas de decisões.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/fg-2010-0125-01-rv",
+   "doi": "10.1094/fg-2010-0125-01-rv",
+   "baslik": "Forage Sorghum Nutritive Value: A Review",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Forage &amp; Grazinglands",
+   "url": "https://doi.org/10.1094/fg-2010-0125-01-rv",
+   "acik_erisim": false,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22319/rmcp.v14i1.6225",
+   "doi": "10.22319/rmcp.v14i1.6225",
+   "baslik": "Rendimiento y valor nutricional de brásicas forrajeras en comparación con forrajes tradicionales",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Pecuarias",
+   "url": "https://doi.org/10.22319/rmcp.v14i1.6225",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Las brásicas presentaron similar composición nutricional al trébol Alejandrino y mejor al de los cereales, principalmente por su mayor contenido de energía neta para lactancia (ENL; 6.57 a 7.32 MJ kg-1 MS).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "En general, las brásicas forrajeras pueden incrementar el rendimiento de nutrientes respecto a los cereales y al trébol Alejandrino, especialmente en la producción de ENL (27.5 a 47.3 %).",
+     "sinif": "bulgu",
+     "birimler": [
+      "47.3 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/jas/skag057.040",
+   "doi": "10.1093/jas/skag057.040",
+   "baslik": "153. Nutritive Effects of Wind on Drought Stressed Forage Sorghum",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Journal of Animal Science",
+   "url": "https://doi.org/10.1093/jas/skag057.040",
+   "acik_erisim": null,
+   "lisans": "https://academic.oup.com/pages/standard-publication-reuse-rights",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The W0 treatment had increased TDN compared to the W1 and W2 treatments, 64.47% vs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "64.47%"
+     ]
+    },
+    {
+     "cumle": "Nitrates were substantially higher in the wind treatments, with nitrate levels approximating 181, 357, and 397 ppm for W0, W1, and W2, respectively (P ≤ 0.05).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "397 ppm"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Total biomass at the soft dough stage was greatest for W0, with no difference between W1 and W2 (P ≤ 0.05)."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37609/akya.4339.c20384",
+   "doi": "10.37609/akya.4339.c20384",
+   "baslik": "Ağaç Yapraklarının Hayvan Beslemede Alternatif Fonksiyonel Yem Kaynağı Olarak Değerlendirilmesi: Besin Değeri, Biyoaktif Bileşikler ve Besleme Stratejileri",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Hayvan Besleme, Yetiştirme Sistemleri ve Ekonomik Sürdürülebilirlik Bakımından Fonksiyonel ve Alternatif Yemler",
+   "url": "https://doi.org/10.37609/akya.4339.c20384",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Sonuçta ağaç yaprakları; doğru tür, uygun işleme ve hassas rasyon yönetimiyle uygulandığında yem maliyetini düşüren, yem kaynaklarını çeşitlendiren, metan ve azot kayıplarını sınırlayan ve sürdürülebilir hayvancılığı destekleyen bir kaynak olarak değerlendirilebilir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.64707/revstsna.v44i2.1976",
+   "doi": "10.64707/revstsna.v44i2.1976",
+   "baslik": "Importance des cultures de sorgho et de niébé a double objectif dans les exploitations en zone nord soudanienne : cas de deux villages dans la province du Yatenga",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Sciences Naturelles et Appliquées",
+   "url": "https://doi.org/10.64707/revstsna.v44i2.1976",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Au Burkina Faso, dans le but d’améliorer le disponible et la qualité du fourrage tout en contribuant à satisfaire les besoins vivriers familiaux des producteurs, des travaux ont été conduit durant la compagne agricole 2018/2019 dans deux villages de la province du Yatenga.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/agj2.70154",
+   "doi": "10.1002/agj2.70154",
+   "baslik": "Biomass and forage nutritive value of spring‐planted cover crops in a semiarid region",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agronomy Journal",
+   "url": "https://doi.org/10.1002/agj2.70154",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22319/rmcp.v16i1.6301",
+   "doi": "10.22319/rmcp.v16i1.6301",
+   "baslik": "Rendimiento de forraje y valor nutritivo del ensilado de forrajes alternativos y tradicionales de otoño-invierno",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Pecuarias",
+   "url": "https://doi.org/10.22319/rmcp.v16i1.6301",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5014479",
+   "doi": "10.2139/ssrn.5014479",
+   "baslik": "Forage Yield, Proportions of Morphological Fractions and Nutritive Value of Stay-Green Sorghum (Sorghum Biochar L.) as Affected by Variety and Growth Stage",
+   "yil": 2024,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.2139/ssrn.5014479",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/agj2.21316",
+   "doi": "10.1002/agj2.21316",
+   "baslik": "Nutritive value and net return of forage crop rotations in the central Great Plains",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Agronomy Journal",
+   "url": "https://doi.org/10.1002/agj2.21316",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The cost of production for forage sorghum and triticale were more economical compared to purchasing commercial feedstuffs.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18016/ksutarimdoga.vi.1224673",
+   "doi": "10.18016/ksutarimdoga.vi.1224673",
+   "baslik": "Kışlık Ara Ürün Fiğ (Vicia sativa L.) Tarımında Farklı Organik Gübre Kaynaklarının Ot Verimi ve Kalitesi Üzerine Etkileri",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi",
+   "url": "http://dx.doi.org/10.18016/ksutarimdoga.vi.1224673",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Organik gübre kullanımı ile yemde bulunan NDF, ADF ve ADL oranın azalmasıyla sindirilebilirliğinin arttığı, ham kül ve ham protein içeriğinin olumlu yönde etkilendiği belirlenmiştir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20479/bursauludagziraat.1140890",
+   "doi": "10.20479/bursauludagziraat.1140890",
+   "baslik": "Çavdarın Yem Bitkisi Olarak Arpa ve Tritikale İle Karşılaştırılması; Ot Verimi ve Kalitesinin Biçim Dönemine Bağlı Değişimi",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.20479/bursauludagziraat.1140890",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1139/cjps-2022-0171",
+   "doi": "10.1139/cjps-2022-0171",
+   "baslik": "Forage sorghum grown in a conventional wheat–grain sorghum–fallow rotation increased cropping system productivity and profitability",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Canadian Journal of Plant Science",
+   "url": "https://doi.org/10.1139/cjps-2022-0171",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The objective of this research was to quantify the impact of increasing crop intensity by growing forages in a traditional W–GS–FL rotation on cropping system productivity, water use, precipitation use efficiency, and net income.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v13i5.2714",
+   "doi": "10.29312/remexca.v13i5.2714",
+   "baslik": "Aporte de carbono y nitrógeno al suelo por residuos de cultivos forrajeros alternativos",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v13i5.2714",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.53268/bkf22040705",
+   "doi": "10.53268/bkf22040705",
+   "baslik": "TECNOLOGIA NIR, RENDIMENTO E VALOR NUTRITIVO DE CEREAIS DE INVERNO PARA SILAGEM",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Bookerfield Editora",
+   "url": "https://doi.org/10.53268/bkf22040705",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32473/edis-aa269-2022",
+   "doi": "10.32473/edis-aa269-2022",
+   "baslik": "Silage Crops for Dairy and Beef Cattle II: Sorghum and Other Forage Crops",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "EDIS",
+   "url": "https://doi.org/10.32473/edis-aa269-2022",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/csc2.20565",
+   "doi": "10.1002/csc2.20565",
+   "baslik": "Rotation and tillage effects on forage cropping systems productivity and resource use",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Crop Science",
+   "url": "https://doi.org/10.1002/csc2.20565",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33724/zm.862669",
+   "doi": "10.33724/zm.862669",
+   "baslik": "Döner Tamburlu Makina ile Hasat Edilen Fiğ + Tritikale Karışımı Haylaj Üretiminde Enerji Bilançosu",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Ziraat Mühendisliği",
+   "url": "https://doi.org/10.33724/zm.862669",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": [
+     "3 yıl"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/cft2.20075",
+   "doi": "10.1002/cft2.20075",
+   "baslik": "Fall dry matter yield and nutritive value of winter rye, wheat, and triticale cultivars in Wisconsin",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Crop, Forage &amp; Turfgrass Management",
+   "url": "https://doi.org/10.1002/cft2.20075",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "There was little evidence that fall yields were improved by delaying the harvest date beyond 15 October.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Spring yields of cereal rye were reduced compared with other species in 2019 and 2020 but no differences were detected in 2018.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/csc2.20251",
+   "doi": "10.1002/csc2.20251",
+   "baslik": "Dryland cropping system impact on forage accumulation, nutritive value, and rainfall use efficiency",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Crop Science",
+   "url": "https://doi.org/10.1002/csc2.20251",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2019-16516",
+   "doi": "10.3168/jds.2019-16516",
+   "baslik": "Optimal harvest timing for brown midrib forage sorghum yield, nutritive value, and ration performance",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2019-16516",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2012.11.014",
+   "doi": "10.1016/j.fcr.2012.11.014",
+   "baslik": "Comparison of sorghum classes for grain and forage yield and forage nutritive value",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2012.11.014",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s1516-35982011001000005",
+   "doi": "10.1590/s1516-35982011001000005",
+   "baslik": "Silagem de cereais de inverno submetidos ao manejo de duplo propósito",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Zootecnia",
+   "url": "https://doi.org/10.1590/s1516-35982011001000005",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s1516-35982010000100008",
+   "doi": "10.1590/s1516-35982010000100008",
+   "baslik": "Perdas e valor nutritivo de silagens de milho, sorgo-sudão, sorgo forrageiro e girassol",
+   "yil": 2010,
+   "dil": null,
+   "dergi": "Revista Brasileira de Zootecnia",
+   "url": "https://doi.org/10.1590/s1516-35982010000100008",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.anifeedsci.2010.07.009",
+   "doi": "10.1016/j.anifeedsci.2010.07.009",
+   "baslik": "Chromium (VI) influenced nutritive value of forage sorghum (Sorghum bicolor L.)",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Animal Feed Science and Technology",
+   "url": "https://doi.org/10.1016/j.anifeedsci.2010.07.009",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2009.11.009",
+   "doi": "10.1016/j.fcr.2009.11.009",
+   "baslik": "Dry matter yield and nutritive value of corn, forage sorghum, and BMR forage sorghum at different plant populations and nitrogen rates",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2009.11.009",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4241/kyubyochu.55.105",
+   "doi": "10.4241/kyubyochu.55.105",
+   "baslik": "Effect of infestation by the maize orange leafhopper Cicadulina bipunctata on six summer-seeding forage crops.",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Kyushu Plant Protection Research",
+   "url": "https://doi.org/10.4241/kyubyochu.55.105",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1094/fg-2006-0920-01-rs",
+   "doi": "10.1094/fg-2006-0920-01-rs",
+   "baslik": "Broiler Litter Fertility Regimes Influence Forage Nutritive Value of Sorghum‐Sudangrass",
+   "yil": 2006,
+   "dil": null,
+   "dergi": "Forage &amp; Grazinglands",
+   "url": "https://doi.org/10.1094/fg-2006-0920-01-rs",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our results show that lower rates of broiler litter, applied based on the P requirement of the crop and supplemented with inorganic N, can produce forage with similar nutritive value to that fertilized with inorganic fertilizer only or broiler litter applied to meet crop N requirements.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18512/1980-6477/rbms.v5n2p266-279",
+   "doi": "10.18512/1980-6477/rbms.v5n2p266-279",
+   "baslik": "Influência da Altura de Corte das Plantas nas Características Agronômicas e Valor Nutritivo das Silagens de Milho e de Diferentes Tipos de Sorgo",
+   "yil": 2006,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Milho e Sorgo",
+   "url": "https://doi.org/10.18512/1980-6477/rbms.v5n2p266-279",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18512/1980-6477/rbms.v4n2p224-242",
+   "doi": "10.18512/1980-6477/rbms.v4n2p224-242",
+   "baslik": "Efeito do Tamanho da Partícula e do Tipo de Silo Sobre o Valor Nutritivo da Silagem de Sorgo (Sorghum bicolor L. Moench)",
+   "yil": 2005,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Milho e Sorgo",
+   "url": "https://doi.org/10.18512/1980-6477/rbms.v4n2p224-242",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/oelv23n12-071",
+   "doi": "10.55905/oelv23n12-071",
+   "baslik": "Análise de parâmetros bromatológicos de silagens de trigo e triticale",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "OBSERVATÓRIO DE LA ECONOMÍA LATINOAMERICANA",
+   "url": "https://doi.org/10.55905/oelv23n12-071",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A silagem é o processo resultante da ensilagem, na qual a forragem verde é colhida, picada e armazenada em silos, sem a presença de oxigênio, sofrendo um processo fermentativo que proporciona aumento da qualidade e da conservação do alimento.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "A partir dos dados bromatológicos analisados nas amostras utilizadas neste trabalho, conclui-se um padrão das amostras avaliadas e diante disso, é possível adotar alternativas no processo de produção que permitam o aumento no valor nutritivo das silagens de triticale.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.48209/978-65-5417-358-1",
+   "doi": "10.48209/978-65-5417-358-1",
+   "baslik": "VALOR NUTRITIVO DA SILAGEM DE SORGO COM ADIÇÃO DO FARELO DE VAGEM DE ALGAROBA",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Compêndio de pesquisas do programa de pós-graduação em zootecnia tropical: avanços científicos de 2021 a 2024",
+   "url": "https://doi.org/10.48209/978-65-5417-358-1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18633/biotecnia.v24i2.1620",
+   "doi": "10.18633/biotecnia.v24i2.1620",
+   "baslik": "Rendimiento y valor nutritivo de cereales y cártamo forrajero en la Comarca Lagunera",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "BIOtecnia",
+   "url": "https://doi.org/10.18633/biotecnia.v24i2.1620",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Los incrementos fueron en producción de materia seca (MS) (26.3 a 39.0 %), proteína cruda (34.8 %), energía neta para lactancia (34.2 %) y MS digestible (29.4 a 34.8 %).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "34.2 %",
+      "34.8 %",
+      "39.0 %"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/0103-8478cr20130840",
+   "doi": "10.1590/0103-8478cr20130840",
+   "baslik": "Rendimento, valor nutritivo e características fermentativas de silagens de cereais de inverno",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Ciência Rural",
+   "url": "https://doi.org/10.1590/0103-8478cr20130840",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18512/1980-6477/rbms.v5n2p241-256",
+   "doi": "10.18512/1980-6477/rbms.v5n2p241-256",
+   "baslik": "Qualidade e Valor Nutritivo das Silagens de Três Híbridos de Sorgo (Sorghum bicolor L.) Colhidos em Diferentes Estádios de Maturação",
+   "yil": 2006,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Milho e Sorgo",
+   "url": "https://doi.org/10.18512/1980-6477/rbms.v5n2p241-256",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Houve, ainda, aumento nos teores de MS, que atingiram o nível ideal entre 21 e 28 dias após o florescimento.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 44,
+  "ornek": [
+   {
+    "baslik": "Yem Bitkileri Üreticileri İçin Tarımsal İlaçlama Dronu Seçimi: Çok Kriterli Karar Verme Yaklaşımı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "PRODUÇÃO E QUALIDADE DE SILAGEM DE FORRAGEIRAS DE INVERNO EM SISTEMAS DE TRANSIÇÃO AGROECOLÓGICA",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Wheat forage quality: significance, genetic and genomic advances, knowledge gaps, and future directions.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Alternatif Protein Kaynakları Olarak Böcekler: Besin Değeri, Sürdürülebilirlik ve Potansiyel Uygulamalar",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Bazı Alternatif Yem Kaynaklarının Besin Maddesi Kompozisyonları ve Potansiyel Yem Değerlerinin Belirlenmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Yem Bitkilerinin Yem Değeri ve Kalitesine Etki Eden Faktörler",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Reensilagem: Valor Nutritivo de Silagens de Milho Reensiladas",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Isolation of T-2 toxin-producing fungi from forage corn grown in northern Japan",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Türkiye’de Yem Bitkileri Üretimi ve Hayvan Varlığı Arasındaki İlişki: Faktör Analizi Yaklaşımı",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A selection of African traditional and emerging foods: processing, composition, nutritional, sensory and nutraceutical aspects.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "REQUERIMIENTO TÉRMICO, PRODUCCIÓN Y VALOR NUTRITIVO DE FORRAJE DE GENOTIPOS DE SORGO",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Valoriser une diversité de biomasses pour répondre aux enjeux techniques, environnementaux et sociétaux des élevages de ruminants",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/su14063637",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://www.mdpi.com/2071-1050/14/6/3637/pdf?version=1647695741",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1002/agj2.21334",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/agj2.21334",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.7717/peerj.17840",
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "yol": "açık PDF https://pmc.ncbi.nlm.nih.gov/articles/PMC11344997/pdf/peerj-12-17840.pdf",
+   "durum": "ayrıştırılamadı: ValueError"
+  },
+  {
+   "doi": "10.1007/s10705-022-10240-2",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://link.springer.com/content/pdf/10.1007/s10705-022-10240-2.pdf",
+   "durum": "okundu",
+   "sozcuk": 9886,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "yields were reduced by a 26% (6.9 Mg DM ha−1) and",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "26%"
+     ]
+    },
+    {
+     "cumle": "Maresma 250 kg N ha−1 year−1 increased by 69% the unrecov-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "250 kg",
+      "69%"
+     ]
+    },
+    {
+     "cumle": "The Northeast region of Spain contains 51% ghum bicolor L.) has increased in popularity among",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "51%"
+     ]
+    },
+    {
+     "cumle": "of the total Spanish pig census; 28% in Catalonia and farmers due to its higher resistance to drought than",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "28%"
+     ]
+    },
+    {
+     "cumle": "Rainfall was higher in the 2012/13 growing sea-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "(8.5 Mg ha−1) was significantly lower than the yield",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "ing season was significant as well as the interaction was significantly higher than T1 (92 kg N ha−1,",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "92 kg"
+     ]
+    },
+    {
+     "cumle": "(227 kg N ha−1) was significantly higher than the rest treatments (Table 5).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "227 kg"
+     ]
+    },
+    {
+     "cumle": "ments were observed in all growing seasons of the higher ANE than sorghum, 62.1 kg kg−1 compared to",
+     "sinif": "bulgu",
+     "birimler": [
+      "62.1 kg"
+     ]
+    },
+    {
+     "cumle": "Up to 487 kg N O −-N yields in T3 were 23% higher than in T2.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "23%",
+      "487 kg"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "NS: not significant. *, ** and ***significant for P < 0.05, P < 0.01 and P < 0.001, respectively",
+    "The effect of the growing season and its In barley no significant differences were found",
+    "NS: not significant. *, ** and ***significant for P < 0.05,"
+   ],
+   "orneklem": []
+  },
+  {
+   "doi": "10.1590/1678-4499.20200423",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.scielo.br/j/brag/a/FRDvx8DYHR8hKmnKDBGt9wr/?lang=en&format=pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Kansas State University",
+    "sayi": 23
+   },
+   {
+    "ad": "United States Department of Agriculture",
+    "sayi": 13
+   },
+   {
+    "ad": "Agricultural Research Service",
+    "sayi": 11
+   },
+   {
+    "ad": "University of Saskatchewan",
+    "sayi": 9
+   },
+   {
+    "ad": "New Mexico State University",
+    "sayi": 7
+   },
+   {
+    "ad": "University of Florida",
+    "sayi": 7
+   },
+   {
+    "ad": "Agricultural Research & Education Organization",
+    "sayi": 7
+   },
+   {
+    "ad": "University of KwaZulu-Natal",
+    "sayi": 7
+   },
+   {
+    "ad": "University of Nebraska–Lincoln",
+    "sayi": 6
+   },
+   {
+    "ad": "Magyar Agrár- és Élettudományi Egyetem",
+    "sayi": 6
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 6
+   },
+   {
+    "ad": "Islamic Azad University",
+    "sayi": 5
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 91
+   },
+   {
+    "ad": "China",
+    "sayi": 23
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 23
+   },
+   {
+    "ad": "Italy",
+    "sayi": 20
+   },
+   {
+    "ad": "Canada",
+    "sayi": 17
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 17
+   },
+   {
+    "ad": "Australia",
+    "sayi": 16
+   },
+   {
+    "ad": "France",
+    "sayi": 16
+   },
+   {
+    "ad": "India",
+    "sayi": 16
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 15
+   },
+   {
+    "ad": "Spain",
+    "sayi": 12
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 11
+   }
+  ],
+  "turkiye": 23
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 99.2,
+ "ram_mb_tepe": 218.0,
+ "ts": "2026-12-13T21:18:11Z",
+ "publish_enabled": false
+}

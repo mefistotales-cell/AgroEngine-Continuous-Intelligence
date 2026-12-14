@@ -1,0 +1,1758 @@
+{
+ "no": 20,
+ "ad": "bulus-firsatlari",
+ "baslik": "Türkiye için tarımsal buluş fırsatları",
+ "soru": "Bilimsel yayın ve kurum verisine göre Türkiye'de henüz yeterince çalışılmamış hangi tarım teknolojileri var?",
+ "sorgular": [
+  [
+   "en",
+   "novel agricultural technology invention prototype field validation"
+  ],
+  [
+   "tr",
+   "tarım yeni teknoloji buluş prototip"
+  ],
+  [
+   "de",
+   "neue Agrartechnik Erfindung Prototyp"
+  ],
+  [
+   "fr",
+   "nouvelle technologie agricole invention prototype"
+  ],
+  [
+   "es",
+   "nueva tecnología agrícola invención prototipo"
+  ],
+  [
+   "pt",
+   "nova tecnologia agrícola invenção protótipo"
+  ],
+  [
+   "ja",
+   "農業 新技術 試作"
+  ],
+  [
+   "zh",
+   "农业 新技术 发明 样机"
+  ],
+  [
+   "en (ikinci tur)",
+   "agricultural robot prototype field test"
+  ],
+  [
+   "en (ikinci tur)",
+   "novel sensor agriculture prototype validation"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "novel agricultural technology invention prototype field validation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "novel agricultural technology invention prototype field validation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "novel agricultural technology invention prototype field validation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "novel agricultural technology invention prototype field validation",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "tarım yeni teknoloji buluş prototip",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "tarım yeni teknoloji buluş prototip",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "tarım yeni teknoloji buluş prototip",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "neue Agrartechnik Erfindung Prototyp",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "neue Agrartechnik Erfindung Prototyp",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "neue Agrartechnik Erfindung Prototyp",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "nouvelle technologie agricole invention prototype",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "nouvelle technologie agricole invention prototype",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "nouvelle technologie agricole invention prototype",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "nueva tecnología agrícola invención prototipo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "nueva tecnología agrícola invención prototipo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "nueva tecnología agrícola invención prototipo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "nova tecnologia agrícola invenção protótipo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "nova tecnologia agrícola invenção protótipo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "nova tecnologia agrícola invenção protótipo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "農業 新技術 試作",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "農業 新技術 試作",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "農業 新技術 試作",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "农业 新技术 发明 样机",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "农业 新技术 发明 样机",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "农业 新技术 发明 样机",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "agricultural robot prototype field test",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 15
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "agricultural robot prototype field test",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "agricultural robot prototype field test",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "agricultural robot prototype field test",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "agricultural robot prototype field test",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "novel sensor agriculture prototype validation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 14
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "novel sensor agriculture prototype validation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "novel sensor agriculture prototype validation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "novel sensor agriculture prototype validation",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "sorgu": "novel sensor agriculture prototype validation",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 290,
+ "tekil_aday": 79,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1002/rob.70199",
+   "doi": "10.1002/rob.70199",
+   "baslik": "Control System for the Navigation of the Agricultural Robots: A Review",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Field Robotics",
+   "url": "https://doi.org/10.1002/rob.70199",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "CO"
+    ],
+    "sure": [
+     "11 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0361992",
+   "doi": "10.1371/journal.pone.0361992",
+   "baslik": "Agri-PIDNet-S: Lightweight semantic segmentation for field-structure and obstacle perception in seedling-stage cotton fields.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0361992",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Relative to PIDNet-S under the same comparison protocol, mIoU increased by 3.53 percentage points, while obstacle IoU improved from 79.60% to 88.67%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "79.60%",
+      "88.67%"
+     ]
+    },
+    {
+     "cumle": "Under the evaluated conditions, the task-oriented modifications achieved higher segmentation point estimates than PIDNet-S while maintaining computational efficiency; the external results provide preliminary evidence of cross-crop structural transfer.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s11119-025-10257-x",
+   "doi": "10.1007/s11119-025-10257-x",
+   "baslik": "Trends in agricultural technology: a review of US patents",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Precision Agriculture",
+   "url": "https://doi.org/10.1007/s11119-025-10257-x",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conclusions The interrelated nature of these technology categories highlights the need for an integrated approach to innovation, where advances in one area can synergistically enhance others.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": [
+     "four years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/engproc2025085041",
+   "doi": "10.3390/engproc2025085041",
+   "baslik": "Experimental Analysis of an Autonomous Driving Strategy for a Four-Wheel Differential Drive Agricultural Rover",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Engineering Proceedings",
+   "url": "https://www.mdpi.com/2673-4591/85/1/41",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture13071464",
+   "doi": "10.3390/agriculture13071464",
+   "baslik": "Agricultural Greenhouses: Resource Management Technologies and Perspectives for Zero Greenhouse Gas Emissions",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture13071464",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The purpose of this systematic literature review was to generate new perspectives and insights regarding the development of resource management and optimized environments in greenhouses, thereby lowering energy requirements and CO2 emissions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/machines11080776",
+   "doi": "10.3390/machines11080776",
+   "baslik": "Designing and Implementing a Versatile Agricultural Robot: A Vehicle Manipulator System for Efficient Multitasking in Farming Operations",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Machines",
+   "url": "https://doi.org/10.3390/machines11080776",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "RU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25165/j.ijabe.20181104.4032",
+   "doi": "10.25165/j.ijabe.20181104.4032",
+   "baslik": "Simulation software and virtual environments for acceleration of agricultural robotics: Features highlights and performance comparison",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "International journal of agricultural and biological engineering",
+   "url": "https://doi.org/10.25165/j.ijabe.20181104.4032",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This review suggests that an open-source software platform for agricultural robotics will significantly accelerate effective collaborations between different research groups for sharing existing workspaces, algorithms, and reusing the materials.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "GB",
+     "MY",
+     "NO",
+     "NZ",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:novel sensor technology for plant health monitoring literature review revisit prior art sensor prototyping and develop a non invasive testing framework",
+   "doi": null,
+   "baslik": "NOVEL SENSOR TECHNOLOGY FOR PLANT HEALTH MONITORING: LITERATURE REVIEW, REVISIT PRIOR ART, SENSOR PROTOTYPING, AND DEVELOP A NON-INVASIVE TESTING FRAMEWORK",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Life sciences leaflets",
+   "url": "https://petsd.org/ojs/index.php/lifesciencesleaflets/article/view/1948",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Experimental results demonstrated a progressive 77.6% reduction in measured resistance from an initial baseline of 47.853 kiloohm to 10.729 kiloohm, with a minimum recorded resistance of 0.790 kiloohm under the highest salinity condition.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "77.6%"
+     ]
+    },
+    {
+     "cumle": "Controlled additions of sodium chloride were used to generate incremental electrolyte concentrations that simulated changes in sap ionic composition, enabling quantitative assessment of sensor sensitivity, linearity, and repeatability.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0360517",
+   "doi": "10.1371/journal.pone.0360517",
+   "baslik": "Controlled image-based prediction of soil nutrient concentrations (NPK) using machine and deep learning.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0360517",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The findings suggest that the proposed framework could contribute to image-assisted decision-making in smart farming and support improved soil management practices, particularly in regions where laboratory testing facilities are limited.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "To minimize data leakage, all validation procedures were performed at the physical-sample level, and augmented images were restricted to the training data.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/mi17070863",
+   "doi": "10.3390/mi17070863",
+   "baslik": "Portable Sensing Systems in Biological and Chemical Analyses: A Review of Sensor Technologies, Miniaturized Platforms, Data Processing, and Field Applications.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Micromachines",
+   "url": "https://doi.org/10.3390/mi17070863",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s25185915",
+   "doi": "10.3390/s25185915",
+   "baslik": "A Novel TMR Cantilever-Based Bi-Directional Flow Sensor for Agricultural and Domestic Applications",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s25185915",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "SA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26678/abcm.conem2022.con22-0280",
+   "doi": "10.26678/abcm.conem2022.con22-0280",
+   "baslik": "Desenvolvimento de um protótipo de estufa agrícola robotizada com tecnologia de controle numérico",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Proceedings of the XI Congresso Nacional de Engenharia Mecânica - CONEM 2022",
+   "url": "https://doi.org/10.26678/abcm.conem2022.con22-0280",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1115/imece2017-71216",
+   "doi": "10.1115/imece2017-71216",
+   "baslik": "ByeLab: An Agricultural Mobile Robot Prototype for Proximal Sensing and Precision Farming",
+   "yil": 2017,
+   "dil": null,
+   "dergi": "Volume 4A: Dynamics, Vibration, and Control",
+   "url": "https://doi.org/10.1115/imece2017-71216",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s26175665",
+   "doi": "10.3390/s26175665",
+   "baslik": "High-Resolution CSRR-Based Microwave Sensor for Soil Moisture Content Monitoring.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s26175665",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/en17051244",
+   "doi": "10.3390/en17051244",
+   "baslik": "Power Consumption Analysis of a Prototype Lightweight Autonomous Electric Cargo Robot in Agricultural Field Operation Scenarios",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Energies",
+   "url": "https://doi.org/10.3390/en17051244",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/machines11010048",
+   "doi": "10.3390/machines11010048",
+   "baslik": "Recent Advancements in Agriculture Robots: Benefits and Challenges",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Machines",
+   "url": "https://doi.org/10.3390/machines11010048",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:the icarus floating membrane photobioreactor for microalgae cultivation in wastewater advancing technology from lab to field prototype",
+   "doi": null,
+   "baslik": "The ICARUS Floating Membrane Photobioreactor for Microalgae Cultivation in Wastewater: Advancing Technology from Lab to Field Prototype",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Digital Commons - University of South Florida (University of South Florida)",
+   "url": "https://scholarcommons.usf.edu/etd/8136",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Crop protection capabilities were tested in the lab using two membrane types and pore sizes (50kDa PVDF and 7μm Nylon) against a common algal grazer, the rotifer.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "WWTP cultures achieve nearly a 6x higher density and 10x higher percent solids.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Completing the suggested future work will readily move the technology to TRL 6 and beyond.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.34188/bjaerv9n1-015",
+   "doi": "10.34188/bjaerv9n1-015",
+   "baslik": "Inovações na agricultura familiar: um estudo de caso sobre a invenção de uma máquina adubadora",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Brazilian Journal of Animal and Environmental Research",
+   "url": "https://doi.org/10.34188/bjaerv9n1-015",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s13593-024-00949-5",
+   "doi": "10.1007/s13593-024-00949-5",
+   "baslik": "Agricultural technology as a driver of sustainable intensification: insights from the diffusion and focus of patents",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Agronomy for Sustainable Development",
+   "url": "https://doi.org/10.1007/s13593-024-00949-5",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Since 1970, only 4% of agricultural patents and 6% of high-impact patents were related to SI targets (i.e., promoting both agricultural efficiency and environmental friendliness), but the attention to SI has increased over time.",
+     "sinif": "arka plan",
+     "birimler": [
+      "4%",
+      "6%"
+     ]
+    },
+    {
+     "cumle": "Our results reveal that while the rate of patent issuance has dramatically increased over the past five decades, the rate at which patents diffused to different countries had decreased over time.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "DE",
+     "IT",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.34746/cahierscostech199",
+   "doi": "10.34746/cahierscostech199",
+   "baslik": "La recherche agricole et les agriculteurs: Émergence des paysans-chercheurs-innovateurs",
+   "yil": 2024,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-04762733v1/document",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Les innovations en agriculture, autrement dit les inventions qui donnent lieu à une activité économiques, seront celles qui ont été construites avec les agriculteurs qui cherchent des solutions à leurs problèmes, quotidiennement.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Dans ces conditions, soutenir la transformation de l’agriculture impose de réfléchir aux modalités de soutien économique aux exploitations agricoles dont le dirigeant a une posture de paysan chercheur et se montre demandeur de recherches spécifiques et de formations.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": [
+     "10000 ans"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.18845/tm.v37i6.7270",
+   "doi": "10.18845/tm.v37i6.7270",
+   "baslik": "Prototipo IOT para el sector agrícola",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Revista Tecnología en Marcha",
+   "url": "https://doi.org/10.18845/tm.v37i6.7270",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5455/pt.2024.08",
+   "doi": "10.5455/pt.2024.08",
+   "baslik": "Utilization of endophytic bacteria for liquid biofertilizer production with a newly designed prototype fermenter for sustainable agriculture",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Plant Trends",
+   "url": "https://doi.org/10.5455/pt.2024.08",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BD",
+     "SA",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2024.100426",
+   "doi": "10.1016/j.atech.2024.100426",
+   "baslik": "Cable-driven agribot prototype: Enabling precision agriculture through innovative design",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://doi.org/10.1016/j.atech.2024.100426",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:des inventions et des innovations pour favoriser la contribution des systèmes d élevage au pâturage à la transition agroécologique de l agriculture",
+   "doi": null,
+   "baslik": "Des inventions et des innovations pour favoriser la contribution des systèmes d'élevage au pâturage à la transition agroécologique de l'agriculture",
+   "yil": 2022,
+   "dil": "fr",
+   "dergi": "Agritrop (Cirad)",
+   "url": "http://agritrop.cirad.fr/601912/",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR",
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmedsd.2019.29.2503",
+   "doi": "10.1299/jsmedsd.2019.29.2503",
+   "baslik": "Prototype Design for Agricultural Robot with Paddle Wheel",
+   "yil": 2019,
+   "dil": "ja",
+   "dergi": "The Proceedings of Design &amp; Systems Conference",
+   "url": "https://doi.org/10.1299/jsmedsd.2019.29.2503",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/jsan8030045",
+   "doi": "10.3390/jsan8030045",
+   "baslik": "Smart Agriculture Using IoT Multi-Sensors: A Novel Watering Management System",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Journal of Sensor and Actuator Networks",
+   "url": "http://dx.doi.org/10.3390/jsan8030045",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR",
+     "VN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/jsen.2018.2861431",
+   "doi": "10.1109/jsen.2018.2861431",
+   "baslik": "A uW Backscatter-Morse-Leaf Sensor for Low-Power Agricultural Wireless Sensor Networks",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "IEEE Sensors Journal",
+   "url": "https://doi.org/10.1109/jsen.2018.2861431",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The latter, can result in the prevention of water waste (water-use efficiency), when is connected to an irrigation system.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/icdcsw.2013.10",
+   "doi": "10.1109/icdcsw.2013.10",
+   "baslik": "A Prototype Wireless Sensor Network for Precision Agriculture",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "2013 IEEE 33rd International Conference on Distributed Computing Systems Workshops",
+   "url": "https://doi.org/10.1109/icdcsw.2013.10",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37423/230708040",
+   "doi": "10.37423/230708040",
+   "baslik": "IMERSÃO DIGITAL DA ENGENHARIA AGRÍCOLA: ROMPENDO AS FRONTEIRAS DO METAVERSO",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Editora Conhecimento Livre eBooks",
+   "url": "http://dx.doi.org/10.37423/230708040",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "dışlandı",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Nesse contexto, além dos benefícios para as próprias edificações e para os ocupantes, o uso extensivo de telhados verdes pode reduzir as temperaturas nas grandes cidades em 1°C ou 2°C.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1°C",
+      "2°C"
+     ]
+    },
+    {
+     "cumle": "Baixas temperaturas são, portanto, essenciais para limitar o consumo de energia para resfriamento e melhorar as condições de conforto térmico.A redução da temperatura interior do edifício deve-se ao fato de a camada inferior e a vegetação da cobertura verde atuar como manta isolante.A cobertura veg…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Resumo: Desde a era industrial, a energia tem se mostrado cada vez mais fundamental na sociedade, nos proporcionando conforto e comodidade.Com o aumento desenfreado do seu uso, ela tem se tornado cada vez mais cara e em breve, insuficiente.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın",
+   "neden": "dışlama terimi (yeniden denetim): metaverso"
+  },
+  {
+   "anahtar": "baslik:sanayi devriminden 1700 yıl önce yapılmış erken bir keşif heron un buhar türbini aerolipie",
+   "doi": null,
+   "baslik": "Sanayi Devriminden 1700 Yıl Önce Yapılmış Erken Bir Keşif: Heron’un Buhar Türbini (Aerolipie)",
+   "yil": 2016,
+   "dil": "tr",
+   "dergi": "DergiPark",
+   "url": "https://dergipark.org.tr/en/pub/adibd/article/782841",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "dışlandı",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "1700 yıl"
+    ]
+   },
+   "kaynak_turu": "DOI'siz kayıt",
+   "neden": "dışlama terimi (yeniden denetim): buhar türbini"
+  }
+ ],
+ "dislanan": {
+  "sayi": 97,
+  "ornek": [
+   {
+    "baslik": "Developing a farmer-centered framework for assessing adoption readiness of digital agricultural technologies: Validation with German farmers",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Design and implementation of a traffic monitoring, collision awareness and advisory prototype for hot air balloons.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Moonrat II: A portable incubator.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "An attention-augmented lightweight convolutional framework for fine-grained plant leaf disease classification.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Diagnostics for human pathogenic fungal infections: Current status and future prospects.",
+    "neden": "dışlama terimi: patient"
+   },
+   {
+    "baslik": "Molecular insights into antimicrobial resistance in human bacterial pathogens: mechanisms, resistance genes, and translational diagnostic a…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A Systematic Review of On-Site Rapid Detection Methods for Antibiotic Residues in Aquatic Products (2021-2025).",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Discovery tools: How powerful new scientific methods and instruments emerge and catalyze innovation.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Role of nanomaterials for effective lignocellulosic biomass wastes conversion to hydrogen: a biorefinery perspective on commercialization a…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Indústria 4.0: tecnologias implantadas no processo produtivo de uma indústria de máquinas agrícolas",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Drive-by-wire automation and field validation of a commercial electric vehicle for autonomous crop monitoring",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Tecnologías agrícolas abiertas: Una mirada desde el diseño en Argentina",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1007/s11119-025-10257-x",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://link.springer.com/content/pdf/10.1007/s11119-025-10257-x.pdf",
+   "durum": "okundu",
+   "sozcuk": 7405,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "4A). ‘Manufacturing Technologies & Equipment’ showed an increase from 2014 to",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "tion, Control and Robotics showed a slight growth with an increase of 213% over the last 10",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "213%"
+     ]
+    },
+    {
+     "cumle": "(2018) found a significant increase in data and automation patents, from 5% in 2010 to 15%",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "15%",
+      "5%"
+     ]
+    },
+    {
+     "cumle": "ture: Technology and economic perspectives, 21–77.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Small Business Economics, 9, 361–381.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Economic Review (01612387).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "related, while weaker connections suggest more peripheral relationships.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "had weaker links, suggesting that it was more peripheral (Fig.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "This finding suggests that the future of agricultural",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "highlighting that patents are becoming less disruptive and suggesting focusing on quality",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3390/agriculture13071464",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2077-0472/13/7/1464/pdf?version=1690267703",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.34188/bjaerv9n1-015",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://ojs.brazilianjournals.com.br/ojs/index.php/BJAER/article/download/85117/58046",
+   "durum": "okundu",
+   "sozcuk": 3938,
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "cumleler": [],
+   "basarisiz": [],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "University of London",
+    "sayi": 58
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 52
+   },
+   {
+    "ad": "United States Department of Energy",
+    "sayi": 51
+   },
+   {
+    "ad": "University of Cambridge",
+    "sayi": 36
+   },
+   {
+    "ad": "Aalto University",
+    "sayi": 34
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 32
+   },
+   {
+    "ad": "University of Oxford",
+    "sayi": 30
+   },
+   {
+    "ad": "Massachusetts Institute of Technology",
+    "sayi": 30
+   },
+   {
+    "ad": "Université Paris-Saclay",
+    "sayi": 29
+   },
+   {
+    "ad": "University of California, Berkeley",
+    "sayi": 29
+   },
+   {
+    "ad": "Politecnico di Milano",
+    "sayi": 26
+   },
+   {
+    "ad": "Delft University of Technology",
+    "sayi": 26
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 794
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 458
+   },
+   {
+    "ad": "China",
+    "sayi": 280
+   },
+   {
+    "ad": "India",
+    "sayi": 260
+   },
+   {
+    "ad": "Italy",
+    "sayi": 228
+   },
+   {
+    "ad": "France",
+    "sayi": 215
+   },
+   {
+    "ad": "Germany",
+    "sayi": 206
+   },
+   {
+    "ad": "Canada",
+    "sayi": 182
+   },
+   {
+    "ad": "Australia",
+    "sayi": 170
+   },
+   {
+    "ad": "Spain",
+    "sayi": 143
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 143
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 129
+   }
+  ],
+  "turkiye": 95
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 224.7,
+ "ram_mb_tepe": 176.9,
+ "ts": "2026-12-13T21:24:12Z",
+ "publish_enabled": false,
+ "ikinci_tur": {
+  "sorgular": [
+   "agricultural robot prototype field test",
+   "novel sensor agriculture prototype validation"
+  ],
+  "ham": 91,
+  "eklenen": 17,
+  "sure_sn": 99.0
+ }
+}

@@ -298,6 +298,20 @@ def test_kuyruk_sure_butcesi_dolunca_yeni_gorev_almaz(tmp_path):
         assert c.execute("SELECT count(*) FROM gorevler WHERE durum='pending'").fetchone()[0] == 1
 
 
+def test_kuyruk_en_uzun_gorev_kalan_butceye_sigmazsa_yeni_gorev_almaz(tmp_path):
+    db = str(tmp_path / "k.sqlite")
+    t0 = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    es = [{"konu": "don", "urun": "citrus", "il": il, "neden": "x"} for il in ("Adana", "Mersin", "Antalya")]
+    aq.uret(db, aq.yurutucu_gorevleri({"soru": {"id": "s1"}, "sonuc": {"eksikler": {"eksikler": es}}}), t0)
+    # bütçe 600: 1. görev 0–350 sn sürdü; 350 + 350 > 600 olduğundan 2. görev başlamaz (eski davranışta başlardı)
+    saniye = iter([0, 0, 350, 999])
+    out = ck.kuyruktan(db, "k", 3, tmp_path / "o", istemci=Sahte({}).istemci(), simdi=t0, saglayicilar=["openalex"],
+                       diller=["en"], metin_ust=0, butce_sn=600, saat=lambda: next(saniye))
+    assert len(out) == 1
+    with aq.baglan(db) as c:
+        assert c.execute("SELECT count(*) FROM gorevler WHERE durum='pending'").fetchone()[0] == 2
+
+
 def test_sunucu_dongusu_eksikleri_kuyruga_alir_ve_acik_kaynakta_arastirir():
     c = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8")
     i, j = c.index("step derin_arastirma"), c.index("step kuyruk_kesfi")
@@ -311,3 +325,33 @@ def test_motoru_olmayan_konuda_genel_cumle_yerine_konu_aranir():
     assert ck.gorev_sorunu({"konu": "don", "eksik": "x eksik"}) == "x eksik"
     qs = ck.sorgular(g["konu"], None, ck.terimler(), serbest=ck.gorev_sorunu(g))
     assert qs == [("tr", "robotların Türkiye fiyatı ve servis ağı")]
+
+
+def test_ders_kaydi_D01_konu_disi_yayini_kesifte_eler():
+    hasta = _work("10.1/hst", "Frost protection of citrus and hospital patient outcomes",
+                  "Microsprinkler irrigation reduced frost damage of citrus by 30% compared with control; patient survey.")
+    ag = _don_agi(**{"api.openalex.org/works?search=citrus": _openalex(hasta)})
+    s = ck.kesfet("Narenciyede don", "don", "citrus", istemci=ag.istemci(), saglayicilar=["openalex"], diller=["en"], metin_ust=0)
+    assert "10.1/hst" not in [a["doi"] for a in s["adaylar"]] and s["denemeler"][0]["ders_dislanan"] == 1
+    ham = ck.kesfet("Narenciyede don", "don", "citrus", istemci=ag.istemci(), saglayicilar=["openalex"], diller=["en"], metin_ust=0,
+                    ders_dislama=False)
+    assert "10.1/hst" in [a["doi"] for a in ham["adaylar"]]  # ölçüm betikleri ham adayları görür
+
+
+def test_verim_hafizasindaki_birlesim_istenmez_ama_kayda_gecer():
+    hasta = _work("10.1/don", "Frost protection of citrus", "Microsprinkler irrigation reduced frost damage of citrus by 30%.")
+    ag = _don_agi(**{"api.openalex.org/works?search=citrus": _openalex(hasta)})
+    s = ck.kesfet("Narenciyede don", "don", "citrus", istemci=ag.istemci(), saglayicilar=["openalex"], diller=["en"], metin_ust=0,
+                  atla={("openalex", "en"): "verim hafızası: 40 denemede 0 özgün ilgili yayın"})
+    assert s["adaylar"] == [] and s["denemeler"][0]["durum"] == "atlandi"
+    assert s["denemeler"][0]["neden"].startswith("verim hafızası") and s["ozet"]["deneme"] == 0 and s["ozet"]["atlandi"] == 1
+
+
+def test_ozetteki_html_kalintisi_cumlelere_tasinmaz():
+    ozet = ("Mulch increased yield by 5% compared to&amp;nbsp;bare ridges.<p><p>A utilização de lodo é promissora para sistemas. "
+            "Grain yield was higher under CA (+806 kg ha&amp;#8722;1) than CV, p < 0.05 in both years.")
+    c = ck.cumleler(ozet)
+    assert c[0] == "Mulch increased yield by 5% compared to bare ridges."
+    assert c[1].startswith("A utilização de lodo")
+    assert "kg ha\u22121" in c[2] and "p < 0.05" in c[2]
+    assert not any("&" in x or "<p>" in x for x in c)
