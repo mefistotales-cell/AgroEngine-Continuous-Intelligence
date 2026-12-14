@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "arastirma_gundemi.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aciklama",
+    "publish_enabled",
+    "kaynak",
+    "alanlar",
+    "yatay_konular",
+    "kayit_alanlari",
+    "programlar"
+  ],
+  "properties": {
+    "aciklama": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "kaynak": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alanlar": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ad",
+          "agirlik_yuzde",
+          "v7_alan",
+          "konular"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z_]+$"
+          },
+          "ad": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agirlik_yuzde": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "v7_alan": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "konular": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "yatay_konular": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ad",
+          "agirlik_yuzde",
+          "bagli_alanlar",
+          "konular",
+          "not"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ad": {
+            "type": "string",
+            "minLength": 1
+          },
+          "agirlik_yuzde": {
+            "type": "null"
+          },
+          "bagli_alanlar": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "konular": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "not": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "kayit_alanlari": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "tanim"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "sorun",
+              "yontem",
+              "kanit",
+              "karsit_bulgu",
+              "ekonomik_etki",
+              "turkiye_kosullari",
+              "belirsizlikler"
+            ]
+          },
+          "tanim": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "programlar": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ad",
+          "amac",
+          "kayit_boyutlari",
+          "kurallar",
+          "durum"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z_]+$"
+          },
+          "ad": {
+            "type": "string",
+            "minLength": 1
+          },
+          "amac": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kayit_boyutlari": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "kurallar": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "durum": {
+            "enum": [
+              "tanim",
+              "bagli"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "arastirma_kaydi": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "alan",
+        "sorun",
+        "yontem",
+        "kanit",
+        "karsit_bulgu",
+        "ekonomik_etki",
+        "turkiye_kosullari",
+        "belirsizlikler"
+      ],
+      "properties": {
+        "alan": {
+          "enum": [
+            "tarim_teknolojisi",
+            "hayvancilik_yem",
+            "uretim_maliyetleri",
+            "patent_arge",
+            "iklim_su_toprak"
+          ]
+        },
+        "yatay": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hasat_sonrasi"
+            ]
+          }
+        },
+        "sorun": {
+          "type": "string",
+          "minLength": 1
+        },
+        "yontem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kanit": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "bulgu",
+              "kaynak"
+            ],
+            "properties": {
+              "bulgu": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kaynak": {
+                "type": "string",
+                "minLength": 1
+              },
+              "birim": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "karsit_bulgu": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ekonomik_etki": {
+          "type": "string",
+          "minLength": 1
+        },
+        "turkiye_kosullari": {
+          "type": "string",
+          "minLength": 1
+        },
+        "belirsizlikler": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

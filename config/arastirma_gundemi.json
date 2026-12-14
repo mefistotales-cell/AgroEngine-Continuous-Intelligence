@@ -1,0 +1,219 @@
+{
+ "aciklama": "V7 Geliştirme talimatı 1 §5 ve §6 (14 Aralık 2026): araştırma gündemi ağırlıkları, araştırma kaydının ayrı alanları ve beş farklılaştırıcı programın tanımı. Yalnız tanımdır; motorlara ve görev kuyruğunun puanına (app.arastirma_kuyrugu.puanla) bağlanmadı. Bağlama sonraki aşamada ayrı PR ile yapılır. Ağırlıklar talimattan alınmıştır, ölçüm değildir.",
+ "publish_enabled": false,
+ "kaynak": "AGROENGINE V7 Geliştirme talimatı 1, 14 Aralık 2026, §5-§6",
+ "alanlar": [
+  {
+   "id": "tarim_teknolojisi",
+   "ad": "Tarım teknolojisi",
+   "agirlik_yuzde": 25,
+   "v7_alan": "tarim_teknolojisi",
+   "konular": [
+    "otonom makineler",
+    "görüntüyle hastalık teşhisi",
+    "değişken oranlı gübreleme",
+    "akıllı sulama",
+    "hasat robotları",
+    "sensörler",
+    "yatırım geri dönüşü"
+   ]
+  },
+  {
+   "id": "hayvancilik_yem",
+   "ad": "Hayvancılık ve yem",
+   "agirlik_yuzde": 25,
+   "v7_alan": "hayvancilik_yem",
+   "konular": [
+    "süt robotları",
+    "alternatif yemler",
+    "yem dönüşüm verimi",
+    "sıcaklık stresi",
+    "sürü sağlığı",
+    "genetik",
+    "buzağı kayıpları"
+   ]
+  },
+  {
+   "id": "uretim_maliyetleri",
+   "ad": "Üretim maliyetleri",
+   "agirlik_yuzde": 25,
+   "v7_alan": "ekonomi_piyasa",
+   "konular": [
+    "dekar başına girdi",
+    "makine amortismanı",
+    "arazi kirası",
+    "enerji",
+    "finansman",
+    "rotasyon",
+    "başabaş fiyatı"
+   ]
+  },
+  {
+   "id": "patent_arge",
+   "ad": "Patent ve Ar-Ge",
+   "agirlik_yuzde": 15,
+   "v7_alan": "patent_arge",
+   "konular": [
+    "patent aileleri",
+    "teknolojik boşluklar",
+    "bilimsel öncüller",
+    "prototip maliyetleri",
+    "Türkiye uyarlaması"
+   ]
+  },
+  {
+   "id": "iklim_su_toprak",
+   "ad": "İklim, su ve toprak",
+   "agirlik_yuzde": 10,
+   "v7_alan": null,
+   "konular": [
+    "su bütçesi",
+    "sulama verimliliği",
+    "kuraklık",
+    "don",
+    "toprak özellikleri",
+    "bölgesel verim"
+   ]
+  }
+ ],
+ "yatay_konular": [
+  {
+   "id": "hasat_sonrasi",
+   "ad": "Hasat sonrası teknolojiler",
+   "agirlik_yuzde": null,
+   "bagli_alanlar": [
+    "tarim_teknolojisi",
+    "hayvancilik_yem",
+    "uretim_maliyetleri",
+    "patent_arge",
+    "iklim_su_toprak"
+   ],
+   "konular": [
+    "silo yönetimi",
+    "mikotoksinler",
+    "soğuk zincir",
+    "kurutma maliyeti",
+    "depolama kayıpları",
+    "raf ömrü"
+   ],
+   "not": "Ayrı ağırlığı yoktur; görev bağlı olduğu alanın ağırlığını alır, toplam %100'ü aşmaz."
+  }
+ ],
+ "kayit_alanlari": [
+  {
+   "id": "sorun",
+   "tanim": "Araştırılan sorun, kapsamı ve kimi etkilediği."
+  },
+  {
+   "id": "yontem",
+   "tanim": "Kaynaktaki çalışmanın yöntemi: deney, gözlem, model, örneklem."
+  },
+  {
+   "id": "kanit",
+   "tanim": "Kaynaklı bulgular; her bulgu kaynağıyla (DOI, URL) ve birimiyle."
+  },
+  {
+   "id": "karsit_bulgu",
+   "tanim": "Aynı konuda farklı ya da olumsuz sonuç veren kaynaklar; yoksa 'bulunamadı' yazılır, boş geçilmez."
+  },
+  {
+   "id": "ekonomik_etki",
+   "tanim": "Maliyet, tasarruf, verim ya da gelir etkisi; kaynaksız sayı yazılmaz."
+  },
+  {
+   "id": "turkiye_kosullari",
+   "tanim": "İl, iklim, toprak, su, işletme ölçeği ve altyapı uyumu; veri yoksa uygunluk iddiası üretilmez."
+  },
+  {
+   "id": "belirsizlikler",
+   "tanim": "Ölçülmeyen, doğrulanamayan ya da çelişen noktalar."
+  }
+ ],
+ "programlar": [
+  {
+   "id": "basarisiz_teknoloji_arsivi",
+   "ad": "Başarısız teknoloji arşivi",
+   "amac": "Başarısız veya etkisiz uygulamaları koşullarıyla kaydetmek.",
+   "kayit_boyutlari": [
+    "iklim",
+    "işletme ölçeği",
+    "bakım",
+    "maliyet",
+    "yöntem"
+   ],
+   "kurallar": [
+    "Olumsuz sonuçlar gizlenmez."
+   ],
+   "durum": "tanim"
+  },
+  {
+   "id": "turkiye_uyarlama_atlasi",
+   "ad": "Türkiye uyarlama atlası",
+   "amac": "Teknolojiyi Türkiye'nin yerel koşullarıyla eşleştirmek.",
+   "kayit_boyutlari": [
+    "il/ilçe",
+    "ürün",
+    "iklim",
+    "toprak",
+    "su",
+    "işletme büyüklüğü",
+    "altyapı"
+   ],
+   "kurallar": [
+    "Veri yoksa uygunluk iddiası üretilmez."
+   ],
+   "durum": "tanim"
+  },
+  {
+   "id": "yatirim_fizibilitesi",
+   "ad": "Tarım yatırım fizibilitesi",
+   "amac": "Yatırımın ekonomik sonucunu senaryolarla göstermek.",
+   "kayit_boyutlari": [
+    "yatırım maliyeti",
+    "işletme maliyeti",
+    "tasarruf",
+    "nakit akışı",
+    "geri ödeme",
+    "NPV",
+    "duyarlılık senaryoları"
+   ],
+   "kurallar": [
+    "Varsayımlar açıkça ayrılır.",
+    "Maliyet sonuçları iç analizdir, siteye gitmez."
+   ],
+   "durum": "tanim"
+  },
+  {
+   "id": "yan_urun_ekonomisi",
+   "ad": "Tarımsal yan ürün ekonomisi",
+   "amac": "Atıklardan yem, gübre, enerji ve katma değerli ürün seçeneklerini karşılaştırmak.",
+   "kayit_boyutlari": [
+    "güvenlik",
+    "mevzuat",
+    "lojistik",
+    "maliyet"
+   ],
+   "kurallar": [
+    "Her seçenek dört boyutta ayrı değerlendirilir."
+   ],
+   "durum": "tanim"
+  },
+  {
+   "id": "bilimsel_celiski_analizi",
+   "ad": "Bilimsel çelişki analizi",
+   "amac": "Aynı konudaki farklı sonuçları karşılaştırmak.",
+   "kayit_boyutlari": [
+    "örneklem",
+    "yöntem",
+    "doz",
+    "iklim",
+    "istatistik",
+    "çalışma kalitesi"
+   ],
+   "kurallar": [
+    "Nedensellik iddiası kanıt düzeyine bağlanır."
+   ],
+   "durum": "tanim"
+  }
+ ]
+}
