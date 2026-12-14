@@ -7,12 +7,20 @@ dosyası sunucuda okunabiliyorsa sorgulanır. Koşul doğrulanana kadar sunucu y
 Yanıtlar `app.agtech_ip.patent_record` ile §14 kaydına çevrilir: aile ülke tekrarlarını tekilleştirir, ihlal önerisi
 üretilmez, yayın yok. Ayrıştırıcılar (`epo_ops`, `lens`) örnek yanıtla doğrulanmadı; ilk gerçek yanıt editör
 incelemesinden geçer. Çıktı `<out>/patent-kanallari.json` (küçük; sunucu paketine `son_kesif` ile girer).
+
+Sunucu istemcisi (`sorgula`): yalnız açık kanalda çağrılır. Anahtar yalnız sunucudaki dosyadan okunur; rapora, hataya ya da
+günlüğe yazılmaz (hata metninden anahtar ve jeton silinir). API adresinde de robots.txt denetlenir. Kanal başına haftada
+bir arama, tek sayfa (`kanal_basina_en_cok`); 429/503 yanıtında Retry-After kaydedilir ve yeniden denenmez. İstek biçimi
+(EPO OPS CQL + OAuth istemci kimliği; Lens POST + erişim belirteci) belgelerden yazıldı, gerçek yanıtla doğrulanmadı.
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import re
+import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -154,6 +162,97 @@ def kosul_olc(url, get=None, robots_fetch=None):
         return {"durum": "hata", "adres": url, "hata": str(e)[:160]}
 
 
+# ---------- sunucu istemcisi ----------
+class KanalHatasi(Exception):
+    """Kanal isteği başarısız; metinde anahtar ya da jeton bulunmaz."""
+
+
+def anahtar_oku(yol):
+    """Anahtar dosyası: tek satır. EPO için 'istemci_kimligi:gizli', Lens için erişim belirteci. Boş dosya hatadır."""
+    deger = Path(yol).read_text(encoding="utf-8").strip()
+    if not deger:
+        raise KanalHatasi("anahtar dosyası boş")
+    return deger
+
+
+def _temiz(metin, gizliler):
+    metin = str(metin)
+    for g in gizliler:
+        if g:
+            metin = metin.replace(g, "***")
+    return metin[:160]
+
+
+def tarih_araligi(sorgu, simdi):
+    bas = (simdi - timedelta(days=sorgu["son_gun"])).date()
+    return bas, simdi.date()
+
+
+def epo_cql(sorgu, simdi):
+    """OPS CQL: IPC sınıflarından biri ve yayın tarihi aralığı. 'C05' gibi kısa sınıf önek araması olur."""
+    bas, bit = tarih_araligi(sorgu, simdi)
+    siniflar = " or ".join(f"ic={k}" for k in sorgu["ipc_siniflari"])
+    return f'({siniflar}) and pd within "{bas:%Y%m%d} {bit:%Y%m%d}"'
+
+
+def lens_govdesi(sorgu, simdi):
+    bas, bit = tarih_araligi(sorgu, simdi)
+    siniflar = " OR ".join(f"{k}*" for k in sorgu["ipc_siniflari"])
+    return {"query": {"bool": {"must": [{"query_string": {"query": f"class_ipcr.symbol:({siniflar})"}},
+                                        {"range": {"date_published": {"gte": f"{bas:%Y-%m-%d}", "lte": f"{bit:%Y-%m-%d}"}}}]}},
+            "size": sorgu["kanal_basina_en_cok"],
+            "include": ["lens_id", "date_published", "biblio", "families", "legal_status", "abstract"]}
+
+
+def _ac(req, timeout=60):
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.status, dict(r.headers.items()), r.read(5_000_000)
+
+
+def sorgula(kanal, sorgu, simdi=None, ac=None, anahtar=None, robots_fetch=None):
+    """Açık kanalın tek arama isteği → ham JSON. `ac(Request)` → (kod, başlıklar, gövde); testte sahte verilir."""
+    simdi = simdi or datetime.now(timezone.utc)
+    ac = ac or _ac
+    gizli = anahtar if anahtar is not None else anahtar_oku(kanal["anahtar_dosyasi"])
+    gizliler = [gizli] + gizli.split(":", 1)
+    api = kanal["api_adresi"].rstrip("/")
+    if robots_fetch is not None:
+        kural = robots_gate.rules_for(api + "/", robots_fetch)
+        if not kural.can_fetch(AGENT, api + "/"):
+            raise KanalHatasi("robots.txt API adresine izin vermiyor")
+    ust = {"User-Agent": AGENT, "Accept": "application/json"}
+    try:
+        if kanal["bicim"] == "epo_ops":
+            if ":" not in gizli:
+                raise KanalHatasi("EPO anahtar dosyası 'istemci_kimligi:gizli' biçiminde olmalı")
+            kimlik = base64.b64encode(gizli.encode()).decode()
+            kok = api.rsplit("/rest-services", 1)[0]
+            _, _, govde = ac(urllib.request.Request(
+                f"{kok}/auth/accesstoken", data=b"grant_type=client_credentials", method="POST",
+                headers={**ust, "Authorization": f"Basic {kimlik}", "Content-Type": "application/x-www-form-urlencoded"}))
+            jeton = json.loads(govde).get("access_token")
+            if not jeton:
+                raise KanalHatasi("EPO erişim jetonu alınamadı")
+            gizliler.append(jeton)
+            q = urllib.parse.urlencode({"q": epo_cql(sorgu, simdi), "Range": f"1-{min(100, sorgu['kanal_basina_en_cok'])}"})
+            _, _, govde = ac(urllib.request.Request(f"{api}/published-data/search/biblio?{q}",
+                                                    headers={**ust, "Authorization": f"Bearer {jeton}"}))
+        elif kanal["bicim"] == "lens":
+            _, _, govde = ac(urllib.request.Request(
+                api, data=json.dumps(lens_govdesi(sorgu, simdi)).encode(), method="POST",
+                headers={**ust, "Authorization": f"Bearer {gizli}", "Content-Type": "application/json"}))
+        else:
+            raise KanalHatasi(f"biçim için istemci yok: {kanal.get('bicim')}")
+        return json.loads(govde)
+    except urllib.error.HTTPError as e:
+        ra = e.headers.get("Retry-After") if e.headers is not None else None
+        raise KanalHatasi(f"HTTP {e.code}" + (f"; Retry-After {ra}; yeniden denenmez" if e.code in (429, 503) else "")) from None
+    except KanalHatasi:
+        raise
+    except Exception as e:  # noqa: BLE001 — metinden anahtar/jeton silinir
+        raise KanalHatasi(_temiz(f"{type(e).__name__}: {e}", gizliler)) from None
+
+
 def calistir(out, cfg=None, simdi=None, get=None, robots_fetch=None, anahtar_var=None, sorgula=None):
     """Kapalı kanalda koşul sayfası ölçülür; açık kanalda `sorgula(kanal, sorgu)` ham yanıt döndürür (sunucu istemcisi)."""
     cfg = cfg or yukle()
@@ -198,7 +297,8 @@ def main(argv=None):
         except (OSError, ValueError, KeyError, TypeError):
             pass
     from app.source_intake import fetch_robots
-    rapor = calistir(a.out, simdi=simdi, robots_fetch=fetch_robots)
+    rapor = calistir(a.out, simdi=simdi, robots_fetch=fetch_robots,
+                     sorgula=lambda k, s: sorgula(k, s, simdi=simdi, robots_fetch=fetch_robots))
     print("PATENT_KANALLARI " + json.dumps([{k: s.get(k) for k in ("ad", "acik", "neden")} for s in rapor["kanallar"]], ensure_ascii=False))
     if a.son:
         Path(a.son).parent.mkdir(parents=True, exist_ok=True)
