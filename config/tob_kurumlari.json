@@ -59,14 +59,14 @@
    "tur": "genel_mudurluk",
    "ust": "tob",
    "adresler": [
-    "https://arastirma.tarimorman.gov.tr/tagem"
+    "https://www.tarimorman.gov.tr/TAGEM"
    ],
    "belge_kokleri": [
-    "https://arastirma.tarimorman.gov.tr/tagem/Belgeler/"
+    "https://www.tarimorman.gov.tr/TAGEM/Belgeler/"
    ],
-   "bilinen_erisim": "http_404",
-   "kanit": "Sunucu okuması 13 Ara 2026: 'HTTP Error 404: NOT FOUND' (kayıtlı ana sayfa)",
-   "not": "Adres değişmiş olabilir; portal kökünden yeniden keşfedilir (onarım adayı: config/kaynak_onarim_adaylari.json)."
+   "bilinen_erisim": "robots_yasagi_olasi",
+   "kanit": "Sunucu okuması 13 Ara 2026: eski adres arastirma.tarimorman.gov.tr/tagem 'HTTP Error 404: NOT FOUND'. TAGEM belgeleri www.tarimorman.gov.tr/TAGEM/Belgeler/ altında yayımlanıyor (web araması 14 Ara 2026); www.tarimorman.gov.tr robots.txt 'User-agent: * Disallow: /' (kutu ölçümü 14 Ara 2026).",
+   "not": "Ana alan adı robots ile kapalı: sunucu tarayıcısı istek göndermez. TAGEM belgeleri tarayıcı listesine (okuma_protokolu.tarayici_belgeleri) yazıldı; enstitüler arastirma.tarimorman.gov.tr/<kod> altında okunur."
   },
   {
    "id": "tepge",
@@ -201,6 +201,71 @@
    "not": "TAGEM'e bağlı araştırma enstitüsü; bilimsel yayınları ayrıca OpenAlex künye listesinden (datasets/bilim/tob_kunyeler.jsonl.gz) gelir."
   },
   {
+   "id": "tagem-batem",
+   "ad": "Batı Akdeniz Tarımsal Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/batem"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Kutu ölçümü 14 Ara 2026: HTTP 200, başlık 'Batı Akdeniz Tarımsal Araştırma Enstitüsü Müdürlüğü', 134 bağlantı",
+   "not": "SharePoint; robots yalnız /_layouts/, /_vti_bin/, /_catalogs/ yollarını kapatır."
+  },
+  {
+   "id": "tagem-tarlabitkileri",
+   "ad": "Tarla Bitkileri Merkez Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/tarlabitkileri"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Kutu ölçümü 14 Ara 2026: HTTP 200, başlık 'Tarla Bitkileri Merkez Araştırma Enstitüsü Müdürlüğü', 167 bağlantı",
+   "not": "SharePoint; robots yalnız /_layouts/, /_vti_bin/, /_catalogs/ yollarını kapatır."
+  },
+  {
+   "id": "tagem-marem",
+   "ad": "Meyvecilik Araştırma Enstitüsü (Eğirdir)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/marem"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Kutu ölçümü 14 Ara 2026: HTTP 200, başlık 'Meyvecilik Araştırma Enstitüsü Müdürlüğü - Eğirdir/Isparta', 133 bağlantı",
+   "not": "SharePoint; robots yalnız /_layouts/, /_vti_bin/, /_catalogs/ yollarını kapatır."
+  },
+  {
+   "id": "tagem-pamuk",
+   "ad": "Pamuk Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/pamuk"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Kutu ölçümü 14 Ara 2026: HTTP 200, başlık 'Pamuk Araştırma Enstitüsü Müdürlüğü', 130 bağlantı, 19 PDF",
+   "not": "SharePoint; robots yalnız /_layouts/, /_vti_bin/, /_catalogs/ yollarını kapatır."
+  },
+  {
+   "id": "tagem-cukurovataem",
+   "ad": "Doğu Akdeniz (Çukurova) Tarımsal Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/cukurovataem"
+   ],
+   "belge_kokleri": [],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Web araması 14 Ara 2026: arastirma.tarimorman.gov.tr/cukurovataem/Sayfalar/Detay.aspx (Tarihçe sayfası); kutu ölçümünde bağlantı zaman aşımı",
+   "not": "SharePoint; robots yalnız /_layouts/, /_vti_bin/, /_catalogs/ yollarını kapatır."
+  },
+  {
    "id": "vetkontrol-pendik",
    "ad": "Pendik Veteriner Kontrol Enstitüsü",
    "tur": "enstitu",
@@ -250,7 +315,7 @@
    "belge_kokleri": [],
    "bilinen_erisim": "olculmedi",
    "kanit": "Sunucu kaynak keşfinin dış bağlantıları (TAGEM ve il müdürlüğü sayfaları, server-status.json kaynak_kesfi, 13 Ara 2026)",
-   "not": "Ana alan adından (www, robots Disallow: /) ayrı alt alan adı; kendi robots.txt'si sunucuda ölçülür."
+   "not": "Ana alan adından (www, robots Disallow: /) ayrı alt alan adı; kendi robots.txt'si sunucuda ölçülür. 13 Ara 2026 sunucu ve 14 Ara 2026 kutu ölçümünde TLS el sıkışması zaman aşımı; tarayıcı listesinde."
   },
   {
    "id": "tob-bulten",
@@ -393,7 +458,7 @@
    "belge_kokleri": [],
    "bilinen_erisim": "robots_yasagi",
    "kanit": "Sunucu okuması 13 Ara 2026: 'robots disallows homepage: robots.txt okundu'",
-   "not": "Yasak aşılmaz; izin değişirse profil 30 günde bir yeniden değerlendirir."
+   "not": "Yasak aşılmaz. DSİ'nin faaliyet raporu, performans programı ve mali durum raporları Bakanlık belge sunucusunda (cdniys.tarimorman.gov.tr, robots.txt 404 = izinli) yayımlandığı için okuma_protokolu.dogrudan_belgeler ile kuyruğa girer; dsi.gov.tr sayfaları tarayıcı listesindedir."
   },
   {
    "id": "tigem",
@@ -449,13 +514,13 @@
  "alan_adi_karsiliklari": {
   "arastirma.tarim.gov.tr": "arastirma.tarimorman.gov.tr",
   "vetkontrol.tarim.gov.tr": "vetkontrol.tarimorman.gov.tr",
-  "www.tarim.gov.tr": "www.tarimorman.gov.tr"
+  "www.tarim.gov.tr": "www.tarimorman.gov.tr",
+  "konya.tarim.gov.tr": "konya.tarimorman.gov.tr"
  },
  "il_mudurlugu": {
   "adres_kurali": "https://{slug}.tarimorman.gov.tr/",
   "kesif_yollari": [
-   "Haber",
-   "Duyuru"
+   "HaberArsivi"
   ],
   "sunucu_olcumu_ok": [
    "Adana",
@@ -1059,6 +1124,151 @@
    "yatırım fırsat",
    "yatırım rehberi",
    "yatırımcı"
+  ]
+ },
+ "okuma_protokolu": {
+  "aciklama": "Kurum okuma protokolü (14 Aralık 2026). Sunucu tarayıcısı robots.txt'ye uyar, kimlik taklidi yapmaz, engel ve CAPTCHA aşmaz, TLS doğrulamasını kapatmaz; aynı alan adına en çok saniyede bir istek gönderir. Robots yasağı ya da istemci engeli olan değerli belgeler tarayici_belgeleri listesine yazılır ve kutudaki tarayıcıyla tek tek indirilir. DergiPark için toplu tarama yapılmaz (robots.txt yorumundaki kullanım ilkesi); künyeler tob_openalex ile gelir.",
+  "istek_araligi_sn": 1.0,
+  "sharepoint_en_az_baglanti": 5,
+  "derin_sayfa_siniri": 6,
+  "derin_anahtar_sozcukler": [
+   "yayın",
+   "yayin",
+   "istatistik",
+   "brifing",
+   "tarımsal veri",
+   "tarimsal veri",
+   "tarımsal yapı",
+   "rapor",
+   "faaliyet",
+   "tarım takvimi",
+   "tarim takvimi",
+   "ürün deseni",
+   "urun deseni",
+   "çiftçi kayıt",
+   "ciftci kayit",
+   "bülten",
+   "bulten",
+   "kitap",
+   "broşür",
+   "brosur",
+   "sonuçlanan projeler",
+   "sonuclanan projeler",
+   "tagem projeleri",
+   "yetiştiricilik",
+   "yetistiricilik"
+  ],
+  "derin_haric_sozcukler": [
+   "ihale",
+   "personel",
+   "misafirhane",
+   "yemek",
+   "sınav",
+   "sinav",
+   "iletişim",
+   "iletisim",
+   "kvkk",
+   "staj",
+   "alım",
+   "alimi"
+  ],
+  "dogrudan_belgeler": [
+   {
+    "kurum": "dsi",
+    "url": "https://cdniys.tarimorman.gov.tr/api/File/GetGaleriFile/425/DosyaGaleri/594/dsi_2024_yili_faaliyet_raporu.pdf",
+    "ne": "DSİ 2024 Yılı İdare Faaliyet Raporu",
+    "kanit": "Web araması 14 Ara 2026; cdniys.tarimorman.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
+   },
+   {
+    "kurum": "dsi",
+    "url": "https://cdniys.tarimorman.gov.tr/api/File/GetFile/425/Sayfa/759/1107/DosyaGaleri/dsi_2023_yili_faaliyet_raporu.pdf",
+    "ne": "DSİ 2023 Yılı İdare Faaliyet Raporu",
+    "kanit": "Web araması 14 Ara 2026; cdniys robots.txt HTTP 404"
+   },
+   {
+    "kurum": "dsi",
+    "url": "https://cdniys.tarimorman.gov.tr/api/File/GetFile/425/Sayfa/760/1108/DosyaGaleri/dsi_2025_yili_performans_programi.pdf",
+    "ne": "DSİ 2025 Yılı Performans Programı",
+    "kanit": "Kutu ölçümü 14 Ara 2026: HTTP 200, application/pdf"
+   },
+   {
+    "kurum": "dsi",
+    "url": "https://cdniys.tarimorman.gov.tr/api/File/GetGaleriFile/425/DosyaGaleri/601/2023__yili__kurumsal__mali__durum__ve_beklentiler_raporu.pdf",
+    "ne": "DSİ 2023 Yılı Kurumsal Mali Durum ve Beklentiler Raporu",
+    "kanit": "Web araması 14 Ara 2026; cdniys robots.txt HTTP 404"
+   }
+  ],
+  "tarayici_belgeleri": [
+   {
+    "kurum": "dsi",
+    "url": "https://www.dsi.gov.tr/Sayfa/Detay/2186",
+    "ne": "DSİ resmî istatistikler sayfası (sulama alanları)",
+    "neden_onemli": "İl bazında sulama alanı ve su kaynakları tabloları; su ve toprak katmanının sulama girdisi",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "dsi",
+    "url": "https://www.dsi.gov.tr/Sayfa/Detay/720",
+    "ne": "DSİ istatistik/rapor sayfası",
+    "neden_onemli": "Sulama ve baraj istatistiklerinin bağlantıları",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "dsi",
+    "url": "https://www.dsi.gov.tr/Sayfa/Detay/784",
+    "ne": "DSİ sayfası (Wayback arşivinde kopyası var)",
+    "neden_onemli": "Faaliyet ve istatistik belgelerinin listesi",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "dsi",
+    "url": "https://www.dsi.gov.tr/Sayfa/Detay/1916",
+    "ne": "DSİ faaliyet raporları sayfası",
+    "neden_onemli": "Yıllara göre faaliyet raporları; eski yıllar burada",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "dsi",
+    "url": "https://takk.dsi.gov.tr/Sayfa/Detay/839",
+    "ne": "DSİ TAKK Dairesi sayfası (Rakamlarla DSİ)",
+    "neden_onemli": "Rakamlarla DSİ özet tabloları",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "tagem",
+    "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2024%20Y%C4%B1l%C4%B1%20TAGEM%20Birim%20Faaliyet%20Raporu.pdf",
+    "ne": "TAGEM 2024 Birim Faaliyet Raporu",
+    "neden_onemli": "TAGEM proje, enstitü ve çıktı sayıları",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "tagem",
+    "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2023%20TAGEM%20Faaliyet%20Raporu.docx",
+    "ne": "TAGEM 2023 Faaliyet Raporu",
+    "neden_onemli": "Önceki yıl karşılaştırması",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "tagem",
+    "url": "https://www.tarimorman.gov.tr/TAGEM",
+    "ne": "TAGEM ana sayfası",
+    "neden_onemli": "Yayınlar, proje listeleri ve enstitü bağlantıları",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "tob-istatistik",
+    "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2184",
+    "ne": "Bakanlık istatistik portalı sayfası (sulama)",
+    "neden_onemli": "Bakanlık resmî tarım istatistikleri",
+    "engel": "robots_yasagi"
+   },
+   {
+    "kurum": "tob-kutuphane",
+    "url": "https://kutuphane.tarimorman.gov.tr/",
+    "ne": "Bakanlık Kütüphanesi (VuFind katalog)",
+    "neden_onemli": "TAGEM proje sonuç raporları ve enstitü yayınlarının katalog kayıtları",
+    "engel": "ssl"
+   }
   ]
  }
 }

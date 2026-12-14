@@ -313,3 +313,40 @@ Aşağıdaki ölçütler `tob-erisim.json` → `kabul` ve `tob-belge.json` → `
 | Kaynaklı sayısal veri çıkarılan belge | En az 3 |
 
 Bu belge yazılırken sunucu ölçümü yoktu. Ölçütler sunucuya kurulumdan sonraki döngülerde ölçülecek.
+
+
+## Okuma protokolü düzeltmesi (14 Aralık 2026)
+
+Mustafa'nın isteği: TAGEM ve enstitüleri, 81 il tarım ve orman müdürlüğü ve DSİ verisi izin verilen her yoldan çekilsin. Sunucu tarayıcısı robots.txt'ye uymayı sürdürür; kimlik taklidi, engel ya da CAPTCHA aşımı yoktur, TLS doğrulaması kapatılmaz.
+
+### Önceki ölçüm: neden okunamıyordu
+
+Sunucu raporu (`server-status.json` → `tob_erisim`, 14 Ara 2026 15.11 TSİ): 113 kaynağın 5'i okundu. Hata dağılımı:
+
+| Neden | Kaynak | Gerçek durum |
+|---|---|---|
+| `sharepoint` | 96 | 81 il müdürlüğü ve araştırma portalındaki enstitüler SharePoint ile kurulu. Sayfa okunuyordu, ama gövdede `_layouts/` stil bağlantısı geçtiği için `icerik_sinifi` sayfayı içeriksiz saydı ve bağlantılar hiç çıkarılmadı. Kutu ölçümünde Adana ana sayfasında 100'ü aşkın bağlantı, "Yayınlarımız" sayfasında 15 PDF var. |
+| `robots_yasagi` | 10 | www.tarimorman.gov.tr (genel müdürlükler ve TAGEM), istatistik.tarimorman.gov.tr ve dsi.gov.tr robots.txt'de yalnız arama motorlarına izin verir, `User-agent: *` için `Disallow: /` yazar. Yasak gerçektir. |
+| `http_404` | 1 | TAGEM'in kayıtlı adresi (arastirma.tarimorman.gov.tr/tagem) yanlıştı. TAGEM sayfaları ve belgeleri www.tarimorman.gov.tr/TAGEM altında, yani robots yasağının içinde. |
+| `robots_erisilemez` | 1 | kutuphane.tarimorman.gov.tr: TLS el sıkışması zaman aşımı (sunucu ve kutu). |
+
+### Yapılan değişiklik
+
+`config/tob_kurumlari.json` → `okuma_protokolu` (şemalı) ve `app/tob_envanter.py`:
+
+1. **SharePoint:** Bağlantı içeren SharePoint sayfası okunmuş sayılır, sayfaya `platform: sharepoint` yazılır. Yalnız bağlantısı `sharepoint_en_az_baglanti` değerinin (5) altında kalan sayfa `sharepoint` nedeniyle başarısız sayılır.
+2. **İkinci katman:** Okunan ana sayfadaki aynı alan adı bağlantılarından metni ya da yolu `derin_anahtar_sozcukler` içerenler (yayın, istatistik, brifing, tarımsal veri, rapor, faaliyet, tarım takvimi, ürün deseni, çiftçi kayıt, bülten, sonuçlanan projeler…) kaynak başına en çok `derin_sayfa_siniri` (6) sayfa okunur. `derin_haric_sozcukler` (ihale, personel, sınav, KVKK…) geçen bağlantılar okunmaz. Her sayfa için robots.txt yeniden sorulur.
+3. **Kibar aralık:** Aynı alan adına iki istek arasında en az `istek_araligi_sn` (1 sn) beklenir; robots.txt istekleri de bu sınıra girer (`Nazik`).
+4. **Belge yolları:** `/BelgelerArsiv/` ve `/SiteAssets/` belge yolu sayılır. Eski `<il>.tarim.gov.tr` alan adı `<il>.tarimorman.gov.tr` adresine çevrilir (site haritaları eski adı taşıyor).
+5. **DSİ, izinli yol:** DSİ'nin faaliyet raporları, performans programı ve mali durum raporu Bakanlık belge sunucusunda (cdniys.tarimorman.gov.tr) da yayımlanıyor. Bu sunucunun robots.txt'si HTTP 404 döner; RFC 9309'a göre izinlidir. Bu belgeler `dogrudan_belgeler` ile kuyruğa eklenir, `app.tob_belge` indirmeden önce robots.txt'ye yeniden bakar.
+6. **Tarayıcı listesi:** Robots yasağı, 403, TLS hatası, zaman aşımı ya da JavaScript yüzünden okunamayan sayfalar ve `tarayici_belgeleri` içindeki değerli belgeler `tarayici-indirme-listesi.json` dosyasına yazılır (adres, kurum, ne olduğu, neden önemli, engel). Bu adreslere sunucudan istek gitmez; liste kutudaki tarayıcıyla, insan hızında tek tek indirilir.
+7. **TAGEM ve enstitüler:** TAGEM kaydı www.tarimorman.gov.tr/TAGEM adresine düzeltildi (`robots_yasagi_olasi`). Kutuda doğrulanan 4 enstitü eklendi: batem, tarlabitkileri, marem, pamuk. Çukurova (cukurovataem) web aramasıyla bulundu ve `olculmedi` durumunda.
+8. **İl keşif yolu:** Var olmayan `/Haber` ve `/Duyuru` yolları yerine `/HaberArsivi` kullanılır. Yayın ve istatistik sayfaları ikinci katmanda bulunur, çünkü menü numaraları ilden ile değişir. İl adları yine `il_merkezleri.json` dosyasından gelir.
+
+### DergiPark
+
+DergiPark robots.txt'si `User-agent: *` için `/tr/journal/`, `/tr/search` ve `/api/` yollarını kapatır. Yorumdaki kullanım ilkesi toplu tarama ve toplu PDF indirmeyi yasaklar. Bu yüzden enstitü dergileri DergiPark'tan taranmaz. Künyeler OpenAlex'ten gelir (`tob_openalex`, açık kanal yayınları); tek tek gereken makaleler kutudaki tarayıcıyla açılır.
+
+### Etki
+
+Değişiklik sunucuda deploy sonrası çalışır. Ölçüm sunucunun bir sonraki `tob_erisim` döngüsünde `server-status.json` → `tob_erisim` (`okuma_protokolu`, `tarayici_listesi`) alanlarına yazılır. Kutu ölçümü gösterge niteliğindedir: kutunun ağ çıkışı gov.tr adreslerinde sık sık zaman aşımına düşüyor, bu yüzden yalnız sunucu ölçümü esas alınır.
