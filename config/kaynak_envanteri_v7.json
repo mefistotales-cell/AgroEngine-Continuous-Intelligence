@@ -1,0 +1,719 @@
+{
+ "aciklama": "V7 Geliştirme talimatı 1 §4 ve §7: 17 yeni kaynak adayının erişim envanteri. Kayıt değil, değerlendirmedir: config/kuresel_1000.json, config/source_inventory.json ve config/source_candidates.json'daki kayıtlar çoğaltılmaz, mevcut_kayitlar alanında anılır. Denemeler kutudan, 14 Aralık 2026, kimliğini açıkça söyleyen ajanla (AgroEngine-SourceInventory/1.0), robots.txt RFC 9309 kapısından geçerek yapıldı; 403, 429, robots yasağı ve TLS hatası olduğu gibi yazıldı, aşılmadı. Lisans yalnız okunmuş kaynaktan yazılır, gerisi 'doğrulanmadı'. Durumlar: aday (henüz okunmadı ya da yalnız ana sayfa), okunmuş (izinli bir uç nokta içerik döndü), doğrulanmış (lisansı okunmuş ve verisi depoda), reddedilmiş (izinli otomatik yol yok).",
+ "publish_enabled": false,
+ "kontrol_tarihi": "2026-12-14",
+ "durumlar": [
+  "aday",
+  "okunmuş",
+  "doğrulanmış",
+  "reddedilmiş"
+ ],
+ "kaynaklar": [
+  {
+   "id": "asabe",
+   "ad": "ASABE",
+   "url": "https://asabe.org/",
+   "kalici_kimlik": null,
+   "kurum": "American Society of Agricultural and Biological Engineers",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "tarim_teknolojisi"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "erişilemez (bağlantı yok: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029))",
+   "son_basarili_erisim": null,
+   "hata": "kutudan TLS bağlantısı kesildi (SSLEOFError); robots.txt okunamadığı için sayfa istenmedi",
+   "alternatif": "ASABE dergileri OpenAlex üzerinden (datasets/agtech/openalex_venues.json)",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Tarım mühendisliği standartları ve hakemli yayınlar",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md",
+    "datasets/agtech/openalex_venues.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://asabe.org/",
+     "tarih": "2026-12-14T15:06:56Z",
+     "robots": "erişilemez (bağlantı yok: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029))",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": ""
+    }
+   ],
+   "not": "Sunucudan ayrıca denenmeli; TLS denetimi kapatılmaz."
+  },
+  {
+   "id": "aef",
+   "ad": "AEF (Agricultural Industry Electronics Foundation)",
+   "url": "https://www.aef-online.org/",
+   "kalici_kimlik": null,
+   "kurum": "AEF",
+   "ulke": "Almanya",
+   "dil": "en",
+   "konu": [
+    "tarim_teknolojisi"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt yok (404)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "ISOBUS ve makine uyumluluğu bilgisi",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.aef-online.org/",
+     "tarih": "2026-12-14T15:07:05Z",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "aggateway",
+   "ad": "AgGateway",
+   "url": "https://aggateway.org/",
+   "kalici_kimlik": null,
+   "kurum": "AgGateway",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "tarim_teknolojisi",
+    "veri_standartlari"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "ADAPT veri çerçevesi sayfası (aggateway.org/Resources/ADAPT)",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Tarım veri standartları (ADAPT, Ag eStandards)",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md",
+    "config/source_candidates.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://aggateway.org/",
+     "tarih": "2026-12-14T15:07:08Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "grdc",
+   "ad": "GRDC (Grains Research and Development Corporation)",
+   "url": "https://grdc.com.au/",
+   "kalici_kimlik": null,
+   "kurum": "GRDC",
+   "ulke": "Avustralya",
+   "dil": "en",
+   "konu": [
+    "tarim_teknolojisi",
+    "uretim_maliyeti"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt yok (403)",
+   "son_basarili_erisim": null,
+   "hata": "HTTP 403 (kutu, 14 Ara 2026; derin yoklamada da 403, 13 Ara 2026)",
+   "alternatif": "NVT saha deneyi verisi için ayrı yol araştırılmalı; engel aşılmaz",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Tahıl saha deneyleri",
+   "durum": "reddedilmiş",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md",
+    "config/source_candidates.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://grdc.com.au/",
+     "tarih": "2026-12-14T15:07:10Z",
+     "robots": "robots.txt yok (403)",
+     "robots_izin": true,
+     "http": 403,
+     "sonuc": "Forbidden"
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "ktbl",
+   "ad": "KTBL",
+   "url": "https://www.ktbl.de/",
+   "kalici_kimlik": null,
+   "kurum": "Kuratorium für Technik und Bauwesen in der Landwirtschaft",
+   "ulke": "Almanya",
+   "dil": "de",
+   "konu": [
+    "uretim_maliyeti",
+    "tarim_teknolojisi"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": "daten.ktbl.de HTTP 403",
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Makine ve işletme maliyet katsayıları",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/source_candidates.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.ktbl.de/",
+     "tarih": "2026-12-14T15:07:13Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    },
+    {
+     "url": "https://daten.ktbl.de/",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 403,
+     "sonuc": "Forbidden"
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "agmip",
+   "ad": "AgMIP",
+   "url": "https://agmip.org/",
+   "kalici_kimlik": null,
+   "kurum": "Agricultural Model Intercomparison and Improvement Project",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "iklim_su_toprak",
+    "tarim_teknolojisi"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Verim ve iklim modeli karşılaştırmaları",
+   "durum": "aday",
+   "mevcut_kayitlar": [],
+   "denemeler": [
+    {
+     "url": "https://agmip.org/",
+     "tarih": "2026-12-14T15:07:16Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    }
+   ],
+   "not": "Önceki kayıtlarda yok (yeni)."
+  },
+  {
+   "id": "woah",
+   "ad": "WOAH / WAHIS",
+   "url": "https://www.woah.org/",
+   "kalici_kimlik": null,
+   "kurum": "Dünya Hayvan Sağlığı Örgütü",
+   "ulke": "Uluslararası",
+   "dil": "en",
+   "konu": [
+    "hayvancilik_yem"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "doğrulanamadı",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "config/source_inventory.json 'woah' kaydındaki not geçerli; yeniden yayın şartları okunmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "WAHIS kamusal arayüzü (wahis.woah.org, HTTP 200)",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Hayvan hastalığı bildirimleri",
+   "durum": "okunmuş",
+   "mevcut_kayitlar": [
+    "config/source_inventory.json#woah",
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md",
+    "config/source_candidates.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.woah.org/en/home/",
+     "tarih": "2026-12-14T15:07:19Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    }
+   ],
+   "not": "Mükerrer kayıt açılmadı; ayrıntı source_inventory'de."
+  },
+  {
+   "id": "interbull",
+   "ad": "Interbull",
+   "url": "https://interbull.org/",
+   "kalici_kimlik": null,
+   "kurum": "Interbull Centre",
+   "ulke": "İsveç",
+   "dil": "en",
+   "konu": [
+    "hayvancilik_yem"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt yok (400)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Sığır genetik değerlendirme bilgisi",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://interbull.org/",
+     "tarih": "2026-12-14T15:07:24Z",
+     "robots": "robots.txt yok (400)",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "eppo",
+   "ad": "EPPO Global Database",
+   "url": "https://gd.eppo.int/",
+   "kalici_kimlik": null,
+   "kurum": "European and Mediterranean Plant Protection Organization",
+   "ulke": "Uluslararası",
+   "dil": "en",
+   "konu": [
+    "bitki_sagligi"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "robots yasak (data.eppo.int)",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": "data.eppo.int robots ile tümü yasak",
+   "alternatif": "gd.eppo.int sayfaları (robots izinli, HTTP 200)",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Zararlı organizma kayıtları ve dağılımı",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://gd.eppo.int/",
+     "tarih": "2026-12-14T15:07:27Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    },
+    {
+     "url": "https://data.eppo.int/",
+     "tarih": "2026-12-14T15:07:30Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "robots.txt 'User-agent: * Disallow: /' (data.eppo.int)"
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "nasem",
+   "ad": "NASEM besleme gereksinimleri",
+   "url": "https://www.nationalacademies.org/",
+   "kalici_kimlik": null,
+   "kurum": "National Academies of Sciences, Engineering, and Medicine",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "hayvancilik_yem"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "NAP kitap sayfası (Nutrient Requirements of Dairy Cattle, 8. baskı, katalog 25806) HTTP 200",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Hayvan besleme gereksinim tabloları",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_kesif.json",
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.nationalacademies.org/",
+     "tarih": "2026-12-14T15:07:32Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    },
+    {
+     "url": "https://nap.nationalacademies.org/catalog/25806/nutrient-requirements-of-dairy-cattle-eighth-revised-edition",
+     "tarih": "2026-12-14T15:07:34Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    }
+   ],
+   "not": "Derin yoklamada (13 Ara) 403 idi; 14 Ara kutudan 200."
+  },
+  {
+   "id": "gbif",
+   "ad": "GBIF",
+   "url": "https://www.gbif.org/",
+   "kalici_kimlik": null,
+   "kurum": "Global Biodiversity Information Facility",
+   "ulke": "Uluslararası",
+   "dil": "en",
+   "konu": [
+    "bitki_sagligi",
+    "iklim_su_toprak"
+   ],
+   "erisim_yolu": "api",
+   "ucretsiz_api": "evet",
+   "anahtar_gerekir": false,
+   "lisans": "kayıt düzeyinde lisans (her kaydın license alanı); kullanım koşulu sayfası HTTP 403, okunmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "sürekli",
+   "veri_katkisi": "Tür dağılım kayıtları (zararlı ve yabancı ot)",
+   "durum": "okunmuş",
+   "mevcut_kayitlar": [
+    "config/kuresel_kesif.json",
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://api.gbif.org/v1/occurrence/search?country=TR&limit=1",
+     "tarih": "2026-12-14T15:07:36Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "JSON, country=TR için count 4681646"
+    }
+   ],
+   "not": "Arama API'si anahtarsız yanıt verdi; toplu indirme için hesap gerekip gerekmediği doğrulanmadı."
+  },
+  {
+   "id": "cordis",
+   "ad": "CORDIS",
+   "url": "https://cordis.europa.eu/",
+   "kalici_kimlik": null,
+   "kurum": "Avrupa Komisyonu",
+   "ulke": "AB",
+   "dil": "en",
+   "konu": [
+    "patent_arge"
+   ],
+   "erisim_yolu": "toplu_indirme",
+   "ucretsiz_api": "toplu indirme",
+   "anahtar_gerekir": false,
+   "lisans": "config/source_inventory.json 'cordis' kaydı (CC BY 4.0, istisnalarla)",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "data.europa.eu toplu indirme (scripts/cordis_tarim.py)",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "AB proje sonuçları",
+   "durum": "doğrulanmış",
+   "mevcut_kayitlar": [
+    "config/source_inventory.json#cordis",
+    "scripts/cordis_tarim.py",
+    "datasets/agtech/cordis/manifest.json",
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://cordis.europa.eu/",
+     "tarih": "2026-12-14T15:07:39Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": ""
+    }
+   ],
+   "not": "Önceki veri paketi var (datasets/agtech/cordis); yeni adaptör açılmadı."
+  },
+  {
+   "id": "zenodo",
+   "ad": "Zenodo",
+   "url": "https://zenodo.org/",
+   "kalici_kimlik": null,
+   "kurum": "CERN / OpenAIRE",
+   "ulke": "Uluslararası",
+   "dil": "en",
+   "konu": [
+    "patent_arge",
+    "bilim"
+   ],
+   "erisim_yolu": "oai_pmh",
+   "ucretsiz_api": "robots yasak (REST); OAI-PMH izinli",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": "REST arama API'si robots ile yasak",
+   "alternatif": "OAI-PMH (zenodo.org/oai2d, izinli; Crawl-delay 10)",
+   "guncelleme_sikligi": "sürekli",
+   "veri_katkisi": "Araştırma veri setleri",
+   "durum": "okunmuş",
+   "mevcut_kayitlar": [
+    "config/agtech.json",
+    "app/multilingual_pilot.py",
+    "config/source_candidates.json",
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://zenodo.org/api/records?q=agriculture&size=1",
+     "tarih": "2026-12-14T15:07:42Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "robots.txt 'Disallow: /api' (yalnız /api/records/*/files izinli), Crawl-delay: 10"
+    },
+    {
+     "url": "https://zenodo.org/oai2d?verb=Identify",
+     "tarih": "2026-12-14T15:07:44Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "OAI-PMH Identify XML"
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "openaire",
+   "ad": "OpenAIRE",
+   "url": "https://www.openaire.eu/",
+   "kalici_kimlik": null,
+   "kurum": "OpenAIRE AMKE",
+   "ulke": "AB",
+   "dil": "en",
+   "konu": [
+    "bilim",
+    "patent_arge"
+   ],
+   "erisim_yolu": "api",
+   "ucretsiz_api": "evet",
+   "anahtar_gerekir": false,
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt yok (404)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": "Graph v1 uç noktası 405 döndü",
+   "alternatif": null,
+   "guncelleme_sikligi": "sürekli",
+   "veri_katkisi": "Araştırma çıktıları ve proje bağları",
+   "durum": "okunmuş",
+   "mevcut_kayitlar": [
+    "config/source_candidates.json",
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://api.openaire.eu/graph/v1/researchProducts?search=agriculture&pageSize=1",
+     "tarih": "2026-12-14T15:07:46Z",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 405,
+     "sonuc": "graph/v1/researchProducts GET 405"
+    },
+    {
+     "url": "https://api.openaire.eu/search/publications?keywords=agriculture&size=1&format=json",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "JSON, total 947521"
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "dryad",
+   "ad": "Dryad",
+   "url": "https://datadryad.org/",
+   "kalici_kimlik": null,
+   "kurum": "Dryad",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "bilim"
+   ],
+   "erisim_yolu": "api",
+   "ucretsiz_api": "evet",
+   "anahtar_gerekir": false,
+   "lisans": "CC0 (datadryad.org/stash/terms okundu, 14 Ara 2026)",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "sürekli",
+   "veri_katkisi": "Ham bilimsel veri setleri",
+   "durum": "okunmuş",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://datadryad.org/api/v2/search?q=agriculture&per_page=1",
+     "tarih": "2026-12-14T15:07:50Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "JSON (HAL), arama sonucu"
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "osf",
+   "ad": "OSF",
+   "url": "https://osf.io/",
+   "kalici_kimlik": null,
+   "kurum": "Center for Open Science",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "bilim"
+   ],
+   "erisim_yolu": "api",
+   "ucretsiz_api": "robots yasak",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "doğrulanmadı",
+   "robots_durumu": "robots.txt okundu",
+   "son_basarili_erisim": null,
+   "hata": "api.osf.io robots ile tümü yasak",
+   "alternatif": "Makaleye bağlı OSF verisi DOI üzerinden tek tek; otomatik tarama yok",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Yöntem ve deney verisi",
+   "durum": "reddedilmiş",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md",
+    "datasets/agtech/openalex_snapshot.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://api.osf.io/v2/nodes/?filter%5Btitle%5D=agriculture&page%5Bsize%5D=1",
+     "tarih": "2026-12-14T15:07:52Z",
+     "robots": "robots.txt okundu",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "robots.txt 'User-agent: * Disallow: /' (api.osf.io)"
+    }
+   ],
+   "not": ""
+  },
+  {
+   "id": "soilgrids",
+   "ad": "SoilGrids",
+   "url": "https://soilgrids.org/",
+   "kalici_kimlik": null,
+   "kurum": "ISRIC – World Soil Information",
+   "ulke": "Uluslararası",
+   "dil": "en",
+   "konu": [
+    "iklim_su_toprak"
+   ],
+   "erisim_yolu": "toplu_indirme",
+   "ucretsiz_api": "evet (beta)",
+   "anahtar_gerekir": false,
+   "lisans": "CC BY 4.0 (config/su_toprak.json, config/source_inventory.json)",
+   "robots_durumu": "robots.txt yok (404)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "WCS / WebDAV (mevcut çekim yolu)",
+   "guncelleme_sikligi": "sabit",
+   "veri_katkisi": "Toprak özellik haritaları (model tahmini, ölçüm değil)",
+   "durum": "doğrulanmış",
+   "mevcut_kayitlar": [
+    "config/su_toprak.json#soilgrids",
+    "config/source_inventory.json#soilgrids",
+    "config/kuresel_1000.json",
+    "docs/KURESEL_1000_DERIN_YOKLAMA.md"
+   ],
+   "denemeler": [
+    {
+     "url": "https://rest.isric.org/soilgrids/v2.0/properties/query?lon=34.9&lat=36.9&property=phh2o&depth=0-5cm&value=mean",
+     "tarih": "2026-12-14T15:07:53Z",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "GeoJSON, phh2o 0-5 cm katmanı"
+    }
+   ],
+   "not": "Belgeye göre REST v2.0 beta duraklatılmış, ama 14 Ara denemesi 200 verdi; mevcut çekim WCS/WebDAV ile, yeni adaptör yok."
+  }
+ ]
+}
