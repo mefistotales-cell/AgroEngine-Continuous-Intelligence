@@ -983,3 +983,9 @@ def test_case_variant_match_is_not_superseded_on_full_reread(tmp_path):
     out = cd.persist(again, archive)
     assert out == {"new": 0, "matched": 1, "superseded": 0, "total": 1, "progress_docs": 1}
     assert _statuses(archive)[("dairy", "TÜRKİYE ORTALAMASI — MALİYET(TL/LT)", "TL/LT")] == ("aday", "total_cost")
+
+
+def test_number_bosluklu_sayi_yalniz_kati_binlik():
+    from app.pdf_tables import number
+    assert number("1 234") == "1234" and number("12 345,6") == "12345.6" and number("1\xa0234") == "1234"
+    assert number("1 2 3 4 5") is None and number("812 356 12") is None and number("14.7 22.7") is None

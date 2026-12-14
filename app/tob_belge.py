@@ -665,17 +665,30 @@ def _baslik_mi(satir, cfg):
     return sf.heading_section(satir.replace("İ", "i"), cfg) is not None
 
 
-def cozumle(data, cfg, donustur=None):
-    """PDF → (bloklar, tablolar, yöntem). Docling önce; Docling kurulu değilse pdfplumber (metin tabanlı PDF)."""
+def docling_alt_surecte(data, cfg, sure_sn):
+    """Docling'i ayrı süreçte çalıştırır (`science_fulltext.docling_isolated`): bellek her belgeden sonra bırakılır,
+    `sure_sn` dolarsa alt süreç sonlandırılır ve TimeoutError fırlar (belge hatası değildir)."""
     from app.comparison import science_fulltext as sf
-    if donustur is not None or docling_var():
-        bloklar, tablolar = sf.blocks_from_docling((donustur or sf.convert)(data, cfg))
+    return sf.docling_isolated(data, cfg, sure_sn)
+
+
+def cozumle(data, cfg, donustur=None, sure_sn=None):
+    """PDF → (bloklar, tablolar, yöntem). Docling önce (sunucuda alt süreçte, süre sınırlı); Docling kurulu değilse
+    pdfplumber (metin tabanlı PDF). `donustur` (testler) verilirse aynı süreçte çalışır."""
+    from app.comparison import science_fulltext as sf
+    if donustur is not None:
+        bloklar, tablolar = sf.blocks_from_docling(donustur(data, cfg))
+        return bloklar, tablolar, "docling"
+    if docling_var():
+        bloklar, tablolar, mb = docling_alt_surecte(data, cfg, sure_sn or 600)
+        cfg["_alt_surec_mb"] = mb
         return bloklar, tablolar, "docling"
     bloklar, tablolar = pdfplumber_cozumle(data, cfg)
     return bloklar, tablolar, "pdfplumber"
 
 
-def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_listesi, kurum_adi, hiz=None, yeniden=False):
+def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_listesi, kurum_adi, hiz=None, yeniden=False,
+         sure_sn=None):
     """Tek belge. Döner: {"durum", ...}. İstisna fırlatmaz.
     `yeniden`: eski ayrıştırıcı sürümüyle işlenmiş belge koşulsuz yeniden indirilir (ham PDF saklanmaz) ve kayıtları
     yeni sürümle değiştirilir; eski sayısal ve doğrulama satırları ancak yeni çözümleme başarılı olursa silinir."""
@@ -736,8 +749,11 @@ def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_l
         _dosya_yaz(db, url, got["meta"], "islendi", None, simdi)
         return {"url": url, "durum": "mukerrer", "koken": ozet}
     try:
-        bloklar, tablolar, cozumleyici = cozumle(data, cfg, donustur)
+        bloklar, tablolar, cozumleyici = cozumle(data, cfg, donustur, sure_sn)
     except Exception as e:  # noqa: BLE001 — Docling hatası doğrulama kuyruğuna; ortam hatası belge hatası sayılmaz
+        if isinstance(e, TimeoutError):  # süre bütçesi doldu: belge hatası değil, ertesi gün yeniden denenir
+            _dosya_yaz(db, url, got["meta"], "hata", f"süre sınırı: {e}", simdi, 1)
+            return {"url": url, "durum": "sure_asimi", "hata": str(e)[:160]}
         if ortam_hatasi_mi(e):
             _dosya_yaz(db, url, got["meta"], "ortam_hatasi", f"ortam: {type(e).__name__}: {e}", simdi, 1)
             return {"url": url, "durum": "ortam_hatasi", "hata": str(e)[:160]}
@@ -777,7 +793,8 @@ def isle(db, satir, c, simdi, indir, donustur, robots_for, sozluk, iller, ilce_l
                (ozet, url, kaynak_id, il, json.dumps(sorted(kop) if yeniden else [url]), sayfa, len(tablolar), len(sayi), len(dog), sn, ts,
                 json.dumps(al, ensure_ascii=False)))
     _dosya_yaz(db, url, got["meta"], "islendi", None, simdi)
-    return {"url": url, "durum": "yeniden_islendi" if yeniden else "islendi", "koken": ozet, "tablo": len(tablolar), "sayisal": len(sayi), "dogrulama": len(dog), "sn": sn}
+    return {"url": url, "durum": "yeniden_islendi" if yeniden else "islendi", "koken": ozet, "tablo": len(tablolar), "sayisal": len(sayi), "dogrulama": len(dog), "sn": sn,
+            **({"bellek_mb": cfg["_alt_surec_mb"]} if cfg.get("_alt_surec_mb") else {})}
 
 
 def yeniden_islenecekler(db, simdi, parti):
@@ -929,6 +946,7 @@ def rapor(db, c, calisma, durum_kb=None):
         "pilotlar": pilot_kanit(db, c["pilotlar"]),
         "kunye": kunye_raporu(db),
         "kaynak_tuketimi": {"cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "tepe_bellek_mb": round(ru.ru_maxrss / 1024, 1),
+                            "alt_surec_tepe_mb": round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024, 1),
                             "durum_dosyasi_kb": durum_kb},
         "publish_enabled": False,
     }
@@ -1016,9 +1034,14 @@ def ters_dizin_metni(ters):
     return " ".join(k for _, k in yer)
 
 
-def openalex_ozetleri(kimlikler, getir=None, uyku=time.sleep):
-    """OpenAlex'ten özetler (50'lik toplu sorgu, saniyede en çok 1 istek, kişisel bilgi yok). Döner: {W…: metin}."""
+def openalex_ozetleri(kimlikler, getir=None, uyku=time.sleep, durum=None):
+    """OpenAlex'ten özetler (50'lik toplu sorgu, saniyede en çok 1 istek, kişisel bilgi yok). Döner: {W…: metin}.
+    `durum` (sözlük) verilirse: `sorulan` (yanıtı alınan kimlikler) ve `hata` yazılır; 429/503'te Retry-After en çok 60 sn
+    ise bir kez beklenip yeniden denenir, daha uzunsa durulur ve alınan partiler korunur (sonraki çalışma kalanı ister)."""
+    import urllib.error
     import urllib.request
+    durum = durum if durum is not None else {}
+    durum.setdefault("sorulan", [])
     if getir is None:
         def getir(url):
             req = urllib.request.Request(url, headers={"User-Agent": AJAN, "Accept": "application/json"})
@@ -1028,12 +1051,26 @@ def openalex_ozetleri(kimlikler, getir=None, uyku=time.sleep):
     for i in range(0, len(kimlikler), 50):
         if i:
             uyku(1)
-        q = urllib.parse.urlencode({"filter": "openalex_id:" + "|".join(kimlikler[i:i + 50]), "per_page": 50,
+        parti = kimlikler[i:i + 50]
+        q = urllib.parse.urlencode({"filter": "openalex_id:" + "|".join(parti), "per_page": 50,
                                     "select": "id,abstract_inverted_index"}, safe=":|,")
-        for w in getir("https://api.openalex.org/works?" + q).get("results", []):
+        yanit = None
+        for deneme in range(2):
+            try:
+                yanit = getir("https://api.openalex.org/works?" + q)
+                break
+            except urllib.error.HTTPError as e:
+                ra = retry_after(e) if e.code in (429, 503) else None
+                if deneme == 0 and ra is not None and ra <= 60:
+                    uyku(ra)
+                    continue
+                durum["hata"] = f"{te.neden(e)}: HTTP {e.code}" + (f"; Retry-After {ra}" if ra is not None else "")
+                return out
+        for w in (yanit or {}).get("results", []):
             metin = ters_dizin_metni(w.get("abstract_inverted_index"))
             if metin:
                 out[str(w["id"]).rsplit("/", 1)[-1]] = metin
+        durum["sorulan"] += parti
     return out
 
 
@@ -1050,12 +1087,14 @@ def ozet_bilgileri(db, c, simdi, sinir, getir=None, yol=KUNYE, uyku=time.sleep):
         aday = [k for k in map(json.loads, f) if k["openalex"] not in gor and not k.get("geri_cekildi")]
     aday.sort(key=lambda k: (k["acik_erisim"], -(k.get("yil") or 0), k["openalex"]))
     aday = aday[:sinir]
+    durum = {}
     try:
-        ozetler = openalex_ozetleri([k["openalex"] for k in aday], getir, uyku)
-    except Exception as e:  # noqa: BLE001 — erişim hatası: sonraki çalışmada yeniden
-        return {"secilen": len(aday), "ozetli": 0, "hata": f"{te.neden(e)}: {str(e)[:120]}"}
+        ozetler = openalex_ozetleri([k["openalex"] for k in aday], getir, uyku, durum)
+    except Exception as e:  # noqa: BLE001 — erişim hatası: alınan partiler korunur, kalanı sonraki çalışmada
+        ozetler, durum["hata"] = {}, f"{te.neden(e)}: {str(e)[:120]}"
+    sorulan = set(durum.get("sorulan") or [])
     cfg, ts, n = _cfg(c), simdi.isoformat(timespec="seconds"), 0
-    for k in aday:
+    for k in [k for k in aday if k["openalex"] in sorulan]:  # yalnız yanıtı alınan kayıtlar "görüldü" sayılır
         metin = ozetler.get(k["openalex"])
         baglanti = f"https://doi.org/{k['doi']}" if k.get("doi") else f"https://openalex.org/{k['openalex']}"
         ft = sc.fulltext_status({"open_access": {"is_oa": k["acik_erisim"]}, "best_oa_location": {"license": k["lisans"]}})
@@ -1073,7 +1112,7 @@ def ozet_bilgileri(db, c, simdi, sinir, getir=None, yol=KUNYE, uyku=time.sleep):
                    (k["openalex"], k.get("doi"), baglanti, k.get("yil"), kullanim, json.dumps(k["kurumlar"] + k.get("adres_eslesmesi", [])),
                     ts, json.dumps({"baslik": k["baslik"], "dergi": k.get("dergi"), "ozet_var": bool(metin), "bilgi": al}, ensure_ascii=False)))
     db.commit()
-    return {"secilen": len(aday), "ozetli": n, "hata": None}
+    return {"secilen": len(aday), "sorulan": len(sorulan), "ozetli": n, "hata": durum.get("hata")}
 
 
 def calistir(cikti, durum, simdi=None, c=None, indir=None, donustur=None, robots_for=None, iller=None, ozet_getir=None,
@@ -1097,19 +1136,24 @@ def calistir(cikti, durum, simdi=None, c=None, indir=None, donustur=None, robots
     t0, sonuclar = time.monotonic(), []
     il_ilce = ilceler()
     hiz = Hiz(b.get("alan_araligi_sn", 0), uyku)
-    for satir in secilen:  # sıralı: Docling bellekte bir belge
-        if time.monotonic() - t0 > b["butce_sn"]:
+    def kalan():  # bütçenin kalanı; tek belge `tek_belge_sn` ile de sınırlı (alt süreç süre dolunca sonlandırılır)
+        return min(b.get("tek_belge_sn", b["butce_sn"]), b["butce_sn"] - (time.monotonic() - t0))
+
+    for satir in secilen:  # sıralı: Docling ayrı süreçte, bir belge
+        if kalan() < b.get("en_az_kalan_sn", 0):
             break
-        r = isle(db, satir, c, simdi, indir, donustur, robots_for, c["urun_sozlugu"], iller, il_ilce, kurum_adi, hiz)
+        r = isle(db, satir, c, simdi, indir, donustur, robots_for, c["urun_sozlugu"], iller, il_ilce, kurum_adi, hiz,
+                 sure_sn=kalan())
         sonuclar.append(r)
         db.commit()
         if r["durum"] == "ortam_hatasi":  # model dosyası yok: kalan belgeler de aynı hatayı verir
             break
     yeniden = yeniden_islenecekler(db, simdi, b.get("yeniden_isleme_parti", 0)) if cozumleyici_var else []
     for satir in yeniden:  # düşük öncelik: yeni belgelerden sonra, kalan bütçeyle
-        if time.monotonic() - t0 > b["butce_sn"] or (sonuclar and sonuclar[-1]["durum"] == "ortam_hatasi"):
+        if kalan() < b.get("en_az_kalan_sn", 0) or (sonuclar and sonuclar[-1]["durum"] == "ortam_hatasi"):
             break
-        r = isle(db, satir, c, simdi, indir, donustur, robots_for, c["urun_sozlugu"], iller, il_ilce, kurum_adi, hiz, yeniden=True)
+        r = isle(db, satir, c, simdi, indir, donustur, robots_for, c["urun_sozlugu"], iller, il_ilce, kurum_adi, hiz, yeniden=True,
+                 sure_sn=kalan())
         sonuclar.append(r)
         db.commit()
     calisma = {"ts": simdi.isoformat(timespec="seconds"), "kunye_kuyruga_eklenen": eklenen, "ozet_bilgisi": ozet,

@@ -83,7 +83,7 @@ Sonraki deneme zamanı şöyle belirlenir:
 ## Sunucu sınırları (§9)
 
 - Erişim ölçümü: parti 10 kaynak, istekler sıralı, süre bütçesi 300 sn (`timeout 420`), 6 saatte bir.
-- Belge işleme: parti 2 PDF, sıralı, 600 sn bütçe (`timeout 900`), en çok 60 sayfa ve 30 MB, 6 saatte bir. Döngü servisi 2 GB bellek ve 45 dk ile sınırlıdır; bütçeler buna göre seçildi.
+- Belge işleme: parti 2 PDF, sıralı, 600 sn bütçe (`timeout 900`), en çok 60 sayfa ve 30 MB, 6 saatte bir. Döngü servisi 3 GB bellek (14 Aralık 2026'ya kadar 2 GB) ve 45 dk ile sınırlıdır; bütçeler buna göre seçildi. Docling her belgede ayrı süreçte çalışır (bellek belgeden sonra bırakılır); tek belge en çok `tek_belge_sn`, bütçede `en_az_kalan_sn` kalmadıysa yeni belgeye başlanmaz. Ölçüm: tek belgenin tepe belleği 2,1–2,4 GB.
 - Süreç bellek sınırı (RLIMIT_AS) 1,5 GB'tır.
 - Profil her kaynaktan sonra yazılır. Yarıda kalan iş, sonraki döngüde en eski "sonraki deneme" zamanından devam eder.
 - Erişim ölçümü belge indirmez; PDF bağlantılarını `belge` tablosuna yazar. Belge işleme bu tablodan okur.
