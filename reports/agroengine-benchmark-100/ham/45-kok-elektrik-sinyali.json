@@ -1,0 +1,1257 @@
+{
+ "no": 45,
+ "ad": "kok-elektrik-sinyali",
+ "baslik": "Bitki köklerinden elektriksel sinyal ölçümü",
+ "soru": "Bitki elektrofizyolojisi (kök/gövde elektriksel sinyali) stresi ölçülmüş hangi doğrulukla ve ne kadar erken tespit etti?",
+ "sorgular": [
+  [
+   "en",
+   "plant electrophysiology electrical signal root stress detection sensor"
+  ],
+  [
+   "tr",
+   "bitki elektriksel sinyal kök stres tespiti"
+  ],
+  [
+   "de",
+   "Pflanzen Elektrophysiologie elektrisches Signal Stress"
+  ],
+  [
+   "fr",
+   "électrophysiologie végétale signal électrique stress"
+  ],
+  [
+   "es",
+   "electrofisiología vegetal señal eléctrica estrés"
+  ],
+  [
+   "pt",
+   "eletrofisiologia vegetal sinal elétrico estresse"
+  ],
+  [
+   "ja",
+   "植物 電気信号 ストレス 検出"
+  ],
+  [
+   "zh",
+   "植物 电信号 胁迫 检测"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "plant electrophysiology electrical signal root stress detection sensor",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "plant electrophysiology electrical signal root stress detection sensor",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "plant electrophysiology electrical signal root stress detection sensor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "plant electrophysiology electrical signal root stress detection sensor",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "bitki elektriksel sinyal kök stres tespiti",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "bitki elektriksel sinyal kök stres tespiti",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "bitki elektriksel sinyal kök stres tespiti",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Pflanzen Elektrophysiologie elektrisches Signal Stress",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Pflanzen Elektrophysiologie elektrisches Signal Stress",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Pflanzen Elektrophysiologie elektrisches Signal Stress",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "électrophysiologie végétale signal électrique stress",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "électrophysiologie végétale signal électrique stress",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "électrophysiologie végétale signal électrique stress",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "electrofisiología vegetal señal eléctrica estrés",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "electrofisiología vegetal señal eléctrica estrés",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "electrofisiología vegetal señal eléctrica estrés",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "eletrofisiologia vegetal sinal elétrico estresse",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "eletrofisiologia vegetal sinal elétrico estresse",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "eletrofisiologia vegetal sinal elétrico estresse",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "植物 電気信号 ストレス 検出",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "植物 電気信号 ストレス 検出",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "植物 電気信号 ストレス 検出",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "植物 电信号 胁迫 检测",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "植物 电信号 胁迫 检测",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "植物 电信号 胁迫 检测",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 14,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 170,
+ "tekil_aday": 39,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.51244/ijrsi.2025.1213cs0016",
+   "doi": "10.51244/ijrsi.2025.1213cs0016",
+   "baslik": "Integrating Artificial Intelligence with Plant Electrophysiology for Early Stress Diagnosis: A Scoping Review",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of research and scientific innovation",
+   "url": "https://doi.org/10.51244/ijrsi.2025.1213cs0016",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Some studies have also shown the increasing use of wearable plant biosensors and real-time electrome monitoring systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "LK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20870/oeno-one.2024.58.4.8209",
+   "doi": "10.20870/oeno-one.2024.58.4.8209",
+   "baslik": "Water status assessment in grapevines using plant electrophysiology",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "OENO One",
+   "url": "https://doi.org/10.20870/oeno-one.2024.58.4.8209",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results obtained from both models indicate significant differences in irrigation status between well-watered and water-deficit plants, with the latter showing reduced growth and physiological activity, confirming the water stress status of the plant.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.7161206",
+   "doi": "10.2139/ssrn.7161206",
+   "baslik": "Early Detection of Water Stress by Plant Electrophysiology: Machine Learning for Irrigation Management",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.2139/ssrn.7161206",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/app11041414",
+   "doi": "10.3390/app11041414",
+   "baslik": "Classification of Plant Electrophysiology Signals for Detection of Spider Mites Infestation in Tomatoes",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Applied Sciences",
+   "url": "https://doi.org/10.3390/app11041414",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The classification model built using the signal samples recorded during daylight and employing a reduced feature subset performs with an accuracy of 80% in identifying the plant’s stressed state.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "80%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.pbi.2026.102954",
+   "doi": "10.1016/j.pbi.2026.102954",
+   "baslik": "Plant electrical signals: From scattered observations to functional understanding",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Current Opinion in Plant Biology",
+   "url": "https://doi.org/10.1016/j.pbi.2026.102954",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "SE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/15592324.2026.2768605",
+   "doi": "10.1080/15592324.2026.2768605",
+   "baslik": "Plant electrointelligence (PeI): exploring plant intelligence via plant electrophysiology",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant Signaling & Behavior",
+   "url": "https://doi.org/10.1080/15592324.2026.2768605",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "CN",
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/bios16060316",
+   "doi": "10.3390/bios16060316",
+   "baslik": "Magnetometry for Agriculture and Animal Systems: From Classical Sensors to Quantum-Enabled Biosensing.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Biosensors",
+   "url": "https://doi.org/10.3390/bios16060316",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15091363",
+   "doi": "10.3390/plants15091363",
+   "baslik": "Spatial Optimization of Electrophysiological Signal Acquisition in &lt;i&gt;Clivia&lt;/i&gt; Leaves Under a Controlled Leaf-Surface Salt-Treatment Model.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15091363",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/technologies10060121",
+   "doi": "10.3390/technologies10060121",
+   "baslik": "Simulation Analysis of Signal Conditioning Circuits for Plants’ Electrical Signals",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Technologies",
+   "url": "https://doi.org/10.3390/technologies10060121",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2017.02173",
+   "doi": "10.3389/fpls.2017.02173",
+   "baslik": "The Integration of Electrical Signals Originating in the Root of Vascular Plants",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2017.02173",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5772/28600",
+   "doi": "10.5772/28600",
+   "baslik": "Electrophysiology of Woody Plants",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "InTech eBooks",
+   "url": "https://doi.org/10.5772/28600",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1126/sciadv.ady1400",
+   "doi": "10.1126/sciadv.ady1400",
+   "baslik": "Adaptable thermoresponsive polymer for long-term electrical coupling in plant electrophysiology monitoring",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Science Advances",
+   "url": "https://doi.org/10.1126/sciadv.ady1400",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "SG"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1943951",
+   "doi": "10.3389/fpls.2026.1943951",
+   "baslik": "Optimizing cultivation density for &lt;i&gt;Pseudostellaria heterophylla&lt;/i&gt;: a novel evaluation strategy integrating electrophysiological and traditional traits for early growth indication.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1943951",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "When plant density was 80,000 to 100,000 plants per 667 m 2 , the above-ground part and underground part grew best, and total biomass and economic benefits were also optimal.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "100,000 plants"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/15592324.2026.2657093",
+   "doi": "10.1080/15592324.2026.2657093",
+   "baslik": "Leaf electrophysiological readouts reveal bicarbonate-associated shifts in early water-deficit response modes in &lt;i&gt;Broussonetia papyrifera&lt;/i&gt; and &lt;i&gt;Morus alba&lt;/i&gt;.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant signaling & behavior",
+   "url": "https://doi.org/10.1080/15592324.2026.2657093",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.bios.2024.117062",
+   "doi": "10.1016/j.bios.2024.117062",
+   "baslik": "Machine learning-assisted implantable plant electrophysiology microneedle sensor for plant stress monitoring",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Biosensors and Bioelectronics",
+   "url": "https://doi.org/10.1016/j.bios.2024.117062",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.14210/cotb.v15.p325-327",
+   "doi": "10.14210/cotb.v15.p325-327",
+   "baslik": "Diálogo Elétrico em Plantas: Técnicas de Aprendizado de Máquina Aplicadas à Identificação de Estresse",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Anais do Computer on the Beach",
+   "url": "https://doi.org/10.14210/cotb.v15.p325-327",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/app11125640",
+   "doi": "10.3390/app11125640",
+   "baslik": "Identifying General Stress in Commercial Tomatoes Based on Machine Learning Applied to Plant Electrophysiology",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Applied Sciences",
+   "url": "https://doi.org/10.3390/app11125640",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:aufklärung der molekularen struktur und funktion des r typ anionenkanals quac1 in schließzellen",
+   "doi": null,
+   "baslik": "Aufklärung der molekularen Struktur und Funktion des R-Typ Anionenkanals QUAC1 in Schließzellen",
+   "yil": 2016,
+   "dil": "de",
+   "dergi": null,
+   "url": "https://opus.bibliothek.uni-wuerzburg.de/files/13686/Dennis_Imes_ Dissertation_Aufklaerung_ R-Typ.pdf",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Struktur-Funktionsanalysen sollten die umstrittene Topologie von ALMT-ahnlichen Proteinen beleuchten und die molekulare Herkunft der Phosphorylierungsaktivierung aufzeigen, sowie die Malatabhangigkeit und die starke Spannungsabhangigkeit von QUAC1 aufklaren.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1007/978-3-540-37843-3_20",
+   "doi": "10.1007/978-3-540-37843-3_20",
+   "baslik": "Electrophysiology and Plant Responses to Biotic Stress",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Plant Electrophysiology",
+   "url": "https://doi.org/10.1007/978-3-540-37843-3_20",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4321/s0465-546x2015000100006",
+   "doi": "10.4321/s0465-546x2015000100006",
+   "baslik": "Factores de riesgo psicosocial y estrés percibido en trabajadores de una empresa eléctrica en Chile",
+   "yil": 2015,
+   "dil": "es",
+   "dergi": "Medicina y Seguridad del Trabajo",
+   "url": "https://doi.org/10.4321/s0465-546x2015000100006",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conclusions: The workers evaluated show the perceived stress increase, when the psychosocials risks of work also increase.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 19,
+  "ornek": [
+   {
+    "baslik": "Neuroscience-Inspired Plant Electrophysiology: From Signal Decoding to Plant-Computer Interfaces",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Ag/AgCl Nanoparticle Incorporation into &lt;i&gt;Epipremnum aureum&lt;/i&gt; for Electrothermal Signal Amplification and Machine-Learning-B…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Hydraulic Signaling in Plants: From Physical Perturbation to Distributed Perception and Context-Dependent Decoding.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Endogenous Circadian Rhythms in Plant Bioelectric Signals: Cross-Station Replication and Visitor-Driven Suppression in a Public Exhibition.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Long-term on-leaf monitoring of plant electrophysiology with printed adhesive gel bioelectrodes.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Machine-Learning-Enabled Hydrogel Biosensors for Wearable Health Monitoring.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Guard cell signal transduction mechanisms controlling stomatal movements by light, abscisic acid, CO2, VPD and heat.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Measurement of Net NH&lt;sub&gt;4&lt;/sub&gt; &lt;sup&gt;+&lt;/sup&gt; Fluxes Using the Non-invasive Micro-Test Technology (NMT) System in…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Fungal Frontiers in (Bio)sensing.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Advancements in Machine Learning-Assisted Flexible Electronics: Technologies, Applications, and Future Prospects.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Machine Learning Distinguishes Plant Bioelectric Recordings with and Without Nearby Human Movement.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "INTELIGÊNCIA E ELETROFISIOLOGIA VEGETAL",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.51244/ijrsi.2025.1213cs0016",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://rsisinternational.org/journals/ijrsi/uploads/vol12-iss13-pg194-201-202601_pdf.pdf",
+   "durum": "erişilemedi: HTTP 404: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.20870/oeno-one.2024.58.4.8209",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://oeno-one.eu/article/download/8209/40616",
+   "durum": "okundu",
+   "sozcuk": 10737,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "1 week of acclimatisation, 2 weeks of low irrigation (as trial 3) reasons, including reducing complexity, as long time series",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Statistical analysis significant decrease in SWC was observed from day 7 for",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "of WD-4 grapevines presented a reduction (62.8 ± 2.9 % FC)",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2.9 %"
+     ]
+    },
+    {
+     "cumle": "a higher leaf area (Figure S1) than WD-3 (day 0: 8.5 ± 1.7),",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In the long-moderate trials, irrigation of WD-3 was reduced From day 7, a significant reduction of net photosynthesis (A),",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "reduction of irrigation by 50 % on WD-4 began after 1 week and 2 (Figure 4A).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "50 %"
+     ]
+    },
+    {
+     "cumle": "Comparing WW-1 and WD-1, a reduction",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "WW-4 and SWC values were maintained at 74.8 ± 9.5 and were found between WW-2 and WD-2, with a reduction of",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "a significant reduction of gs on WD-1 and WD-2 compared plants showed a significant decrease in leaf transpiration",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "After 2 days of reduced irrigation on long-moderate water",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2 days"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "No significant differences were observed in the same period Reduction of photosynthetic activity due to water"
+   ],
+   "orneklem": [
+    "1 plants",
+    "16 plants",
+    "2 plants",
+    "3 plants",
+    "8 plants"
+   ]
+  },
+  {
+   "doi": "10.3390/app11041414",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2076-3417/11/4/1414/pdf?version=1612877771",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1016/j.pbi.2026.102954",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.sciencedirect.com/science/article/pii/S136952662600097X/pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1080/15592324.2026.2768605",
+   "lisans": "cc-by-nc",
+   "yol": "açık PDF https://www.tandfonline.com/doi/pdf/10.1080/15592324.2026.2768605?needAccess=true",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 32
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 32
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 18
+   },
+   {
+    "ad": "Board of the Swiss Federal Institutes of Technology",
+    "sayi": 14
+   },
+   {
+    "ad": "Institut des Sciences Biologiques",
+    "sayi": 14
+   },
+   {
+    "ad": "Helmholtz Association of German Research Centres",
+    "sayi": 13
+   },
+   {
+    "ad": "National Research Council",
+    "sayi": 13
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 12
+   },
+   {
+    "ad": "University of Würzburg",
+    "sayi": 12
+   },
+   {
+    "ad": "University of Florence",
+    "sayi": 12
+   },
+   {
+    "ad": "Ministère de l'Agriculture et de la Souveraineté alimentaire",
+    "sayi": 11
+   },
+   {
+    "ad": "University of London",
+    "sayi": 10
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 157
+   },
+   {
+    "ad": "China",
+    "sayi": 105
+   },
+   {
+    "ad": "Germany",
+    "sayi": 94
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 93
+   },
+   {
+    "ad": "France",
+    "sayi": 65
+   },
+   {
+    "ad": "Italy",
+    "sayi": 65
+   },
+   {
+    "ad": "Spain",
+    "sayi": 40
+   },
+   {
+    "ad": "India",
+    "sayi": 38
+   },
+   {
+    "ad": "Switzerland",
+    "sayi": 34
+   },
+   {
+    "ad": "Australia",
+    "sayi": 27
+   },
+   {
+    "ad": "Canada",
+    "sayi": 26
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 24
+   }
+  ],
+  "turkiye": 8
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 195.0,
+ "ram_mb_tepe": 277.7,
+ "ts": "2026-12-14T06:08:31Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 0,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": []
+ },
+ "publish_enabled": false
+}

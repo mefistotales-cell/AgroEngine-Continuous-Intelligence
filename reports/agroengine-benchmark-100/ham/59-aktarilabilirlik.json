@@ -1,0 +1,1898 @@
+{
+ "no": 59,
+ "ad": "aktarilabilirlik",
+ "baslik": "Yabancı araştırmaların Türkiye'ye aktarılabilirliği",
+ "soru": "Akdeniz ve yarı kurak iklimde (Türkiye'ye benzer) yapılan tarla denemeleri hangi uygulamaların benzer koşullarda tekrarlanabildiğini gösterdi?",
+ "sorgular": [
+  [
+   "en",
+   "Mediterranean semi-arid field trial transferability yield conservation agriculture"
+  ],
+  [
+   "tr",
+   "Akdeniz yarı kurak tarla denemesi koruyucu tarım"
+  ],
+  [
+   "de",
+   "Mittelmeer semiarid Feldversuch konservierende Landwirtschaft"
+  ],
+  [
+   "fr",
+   "méditerranéen semi-aride essai agriculture de conservation"
+  ],
+  [
+   "es",
+   "mediterráneo semiárido ensayo agricultura de conservación"
+  ],
+  [
+   "pt",
+   "mediterrâneo semiárido ensaio agricultura de conservação"
+  ],
+  [
+   "ja",
+   "地中海性気候 半乾燥 圃場試験"
+  ],
+  [
+   "zh",
+   "地中海 半干旱 田间试验"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Mediterranean semi-arid field trial transferability yield conservation agriculture",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Mediterranean semi-arid field trial transferability yield conservation agriculture",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Mediterranean semi-arid field trial transferability yield conservation agriculture",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Mediterranean semi-arid field trial transferability yield conservation agriculture",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Akdeniz yarı kurak tarla denemesi koruyucu tarım",
+   "durum": "sonuc_var",
+   "sayi": 6,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Akdeniz yarı kurak tarla denemesi koruyucu tarım",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Akdeniz yarı kurak tarla denemesi koruyucu tarım",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Mittelmeer semiarid Feldversuch konservierende Landwirtschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Mittelmeer semiarid Feldversuch konservierende Landwirtschaft",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Mittelmeer semiarid Feldversuch konservierende Landwirtschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "méditerranéen semi-aride essai agriculture de conservation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "méditerranéen semi-aride essai agriculture de conservation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "méditerranéen semi-aride essai agriculture de conservation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "mediterráneo semiárido ensayo agricultura de conservación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "mediterráneo semiárido ensayo agricultura de conservación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "mediterráneo semiárido ensayo agricultura de conservación",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "mediterrâneo semiárido ensaio agricultura de conservação",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "mediterrâneo semiárido ensaio agricultura de conservação",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "mediterrâneo semiárido ensaio agricultura de conservação",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "地中海性気候 半乾燥 圃場試験",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "地中海性気候 半乾燥 圃場試験",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "地中海性気候 半乾燥 圃場試験",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "地中海 半干旱 田间试验",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "地中海 半干旱 田间试验",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "地中海 半干旱 田间试验",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 9,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 191,
+ "tekil_aday": 82,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/agriculture11080711",
+   "doi": "10.3390/agriculture11080711",
+   "baslik": "Durum Wheat Yield and Grain Quality in Early Transition from Conventional to Conservation Tillage in Semi-Arid Mediterranean Conditions",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture11080711",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Tillage systems had a significant effect on the average yield of the 2 years, with NT being 28% and 35% higher than CT and MT, respectively—a trend even more evident in the second year under observation.",
+     "sinif": "bulgu",
+     "birimler": [
+      "28%",
+      "35%"
+     ]
+    },
+    {
+     "cumle": "The superiority of NT (p &lt; 0.001) in the second year (2020) is mainly due to the increased spikes density (318.93 spikes m2 under NT vs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "A decrease of 51% is noted regardless of the tillage treatment, which negatively affected the grain yield in that year (1.9 vs.",
+     "sinif": "bulgu",
+     "birimler": [
+      "51%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "2 years",
+     "2020 season",
+     "2020 seasons"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture16030312",
+   "doi": "10.3390/agriculture16030312",
+   "baslik": "A Five-Year Field Investigation of Conservation Tillage on Soil Hydrothermal Regimes and Crop Yield Stability in Semi-Arid Agroecosystems",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture16030312",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results show that relative to RT and DP, NT consistently elevated soil water content within the 0–30 cm profile during the growing season, with the most marked increases from pre-sowing to the V12 stage.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Despite reduced heat accumulation, NT achieved the greatest efficiencies for both heat and water use (PEsoil and WUE), showing increases of 62.03% and 16.64% over RT, respectively, without yield penalty.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "16.64%",
+      "62.03%"
+     ]
+    },
+    {
+     "cumle": "Regarding temperature, NT lowered the daily mean soil temperature and accumulated growing degree days (GDD) in early growth phases, a result of residue cover buffering thermal changes.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "five-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.farsys.2025.100151",
+   "doi": "10.1016/j.farsys.2025.100151",
+   "baslik": "Conservation agriculture for closing maize yield gap and enhancing climate resilience in semi-arid Eastern Rwanda",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Farming System",
+   "url": "https://doi.org/10.1016/j.farsys.2025.100151",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, national maize yields (1.52 t ha −1 ) remain significantly lower than the global (5.88 t ha −1 ) and African (2.27 t ha −1 ) averages, posing a challenge to food security and economic growth.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "This study evaluates the agronomic and economic performance of CA compared to conventional tillage (CT) using survey data from 222 farms in the Kirehe district.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "222 farms"
+     ]
+    },
+    {
+     "cumle": "Results show that CA farmers incurred higher total production costs (p < 0.001), particularly for fertilizers, seeds, weeding, and irrigation, while CT farmers had significantly higher land preparation costs (p < 0.001).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CI",
+     "LB",
+     "RW"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/land14071331",
+   "doi": "10.3390/land14071331",
+   "baslik": "Superior Wheat Yield and Profitability in Conservation Agriculture with Diversified Rotations vs. Conventional Tillage in Cold Arid Climates",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Land",
+   "url": "https://doi.org/10.3390/land14071331",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In two-year-rotations, yield differences between CA and CT were largest in wheat–wheat and wheat–lentil, with CA increasing yields by around 50% and 60% for chickpea and lentil, respectively.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "50%",
+      "60%"
+     ]
+    },
+    {
+     "cumle": "Our study clearly demonstrated the advantages of CA over CT in terms of production, soil quality and economics.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "CH",
+     "DE",
+     "TR"
+    ],
+    "sure": [
+     "Four-year",
+     "four-year",
+     "two-year"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/jxb/erv087",
+   "doi": "10.1093/jxb/erv087",
+   "baslik": "Development and use of bioenergy feedstocks for semi-arid and arid lands",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Journal of Experimental Botany",
+   "url": "https://doi.org/10.1093/jxb/erv087",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Increasing competition between agricultural freshwater use and municipal or industrial uses suggest that crops with greater heat and drought durability and greater water-use efficiency will be crucial for sustainable biomass production systems in the future.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Global climate change is predicted to increase heat, drought, and soil-drying conditions, and thereby increase crop sensitivity to water vapour pressure deficit, resulting in productivity losses.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Refined environmental productivity indices and geographical information systems modelling have provided estimates of Agave and Opuntia biomass productivity and terrestrial sequestration of atmospheric CO2; however, the accuracy of such modelling efforts can be improved through the expansion of fiel…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "GB",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.9734/ajea/2014/8670",
+   "doi": "10.9734/ajea/2014/8670",
+   "baslik": "Long-Term Fertilization Effect on Agronomic Yield and Soil Organic Carbon under Semi-Arid Mediterranean Region",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "American Journal of Experimental Agriculture",
+   "url": "https://doi.org/10.9734/ajea/2014/8670",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Between 1996 and 2010, the SOC concentration in 0-15 cm depth of the unfertilized control decreased from 0.96% to 0.87%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.87%",
+      "0.96%"
+     ]
+    },
+    {
+     "cumle": "Agronomic yield was also significantly affected by organic and inorganic fertilizer treatments, which declined over time in the control but increased in treatments receiving compost, manure and compost + mycorrhizae.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1017/s0014479705002826",
+   "doi": "10.1017/s0014479705002826",
+   "baslik": "EFFECTS OF MANURE AND FERTILIZER ON GRAIN YIELD, SOIL CARBON AND PHOSPHORUS IN A 13-YEAR FIELD TRIAL IN SEMI-ARID KENYA",
+   "yil": 2005,
+   "dil": null,
+   "dergi": "Experimental Agriculture",
+   "url": "https://doi.org/10.1017/s0014479705002826",
+   "acik_erisim": null,
+   "lisans": "https://www.cambridge.org/core/terms",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Only 10 t ha −1 manure increased Olsen P.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Measurements of both SOC and Olsen P are recommended.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Management systems with occasional manure application and intermediate fertilizer applications should be assessed.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "13 years",
+     "four years",
+     "three years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su17125452",
+   "doi": "10.3390/su17125452",
+   "baslik": "Roles of Organic Agriculture for Water Optimization in Arid and Semi-Arid Regions",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su17125452",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:zeytinyağı yan ürünlerin hayvansal beslemede alternatif yem kaynağı olarak kullanımı",
+   "doi": null,
+   "baslik": "Zeytinyağı Yan Ürünlerin Hayvansal Beslemede Alternatif Yem Kaynağı Olarak Kullanımı",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Kayseri University - Avesis",
+   "url": "https://avesis.kayseri.edu.tr/publication/details/be532202-ce6a-4a16-ad23-6d0ffa4bba6f/oai",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/plants12020323",
+   "doi": "10.3390/plants12020323",
+   "baslik": "History, Phylogeny, Biodiversity, and New Computer-Based Tools for Efficient Micropropagation and Conservation of Pistachio (<i>Pistacia</i> spp.) Germplasm.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants12020323",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "000 years",
+     "3000 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy12051112",
+   "doi": "10.3390/agronomy12051112",
+   "baslik": "Open Questions and Research Needs in the Adoption of Conservation Agriculture in the Mediterranean Area",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy12051112",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DZ",
+     "ES",
+     "FR",
+     "GR",
+     "IT",
+     "MA",
+     "PT",
+     "TN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/w12030785",
+   "doi": "10.3390/w12030785",
+   "baslik": "Trends and Challenges in Irrigation Scheduling in the Semi-Arid Area of Spain",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Water",
+   "url": "http://dx.doi.org/10.3390/w12030785",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Higher agricultural productivity means water should be applied more efficiently, which requires instant information on weather, soil, and plant conditions throughout the growing season.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3934/agrfood.2016.1.67",
+   "doi": "10.3934/agrfood.2016.1.67",
+   "baslik": "An overview of Conservation Agriculture in the dry Mediterranean environments with a special focus on Syria and Lebanon",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "AIMS Agriculture and Food",
+   "url": "https://doi.org/10.3934/agrfood.2016.1.67",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "GB",
+     "LB",
+     "SY"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5194/egusphere-egu24-20791",
+   "doi": "10.5194/egusphere-egu24-20791",
+   "baslik": "Conservation Agriculture to increase water productivity of durum wheat under semi-arid Mediterranean conditions",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.5194/egusphere-egu24-20791",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For yields lower than 2 t ha-1, more water was needed in AC than in CV to produce the same amount of grain; Whereas for yields greater than 2 t ha-1, the opposite was revealed.",
+     "sinif": "bulgu",
+     "birimler": [
+      "2 t ha-1"
+     ]
+    },
+    {
+     "cumle": "On the other hand, grain yield and above-ground biomass were higher under CA compared to CV (+806 and +2468 kg ha&amp;#8722;1 for YLD and AGB respectively) in the dry growing season (year2), while in the favorable growing season (year1), the opposite was observed (-315 and -604 kg ha&amp;#8722;1 fo…",
+     "sinif": "bulgu",
+     "birimler": [
+      "2468 kg",
+      "604 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7132/jrcsa.31_1_1",
+   "doi": "10.7132/jrcsa.31_1_1",
+   "baslik": "Relationship between Vegetation Density Surrounding Weather Stations and Aridity Correction in Computing Reference Evapotranspiration in Semi-Arid Regions",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Rainwater Catchment Systems",
+   "url": "https://doi.org/10.7132/jrcsa.31_1_1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Measured air temperature and vapor pressure were strongly correlated with the vegetation density surrounding these stations during the dry summer season, probably because irrigated agriculture provided moisture to the atmosphere, reducing aridity and cooling the air temperature.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33202/comuagri.1627653",
+   "doi": "10.33202/comuagri.1627653",
+   "baslik": "Yarı Kurak Tarım Koşullarında Buğday Üretiminde Toprak İşlemenin Yabancı Ot Varlığı ve Ürün Verimine Etkisi",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "ÇOMÜ Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.33202/comuagri.1627653",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.4853720",
+   "doi": "10.2139/ssrn.4853720",
+   "baslik": "Enhancing Maize Yield and Economic Viability Through Conservation Agriculture in Eastern Rawanda's Semi-Arid Regions",
+   "yil": 2024,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.2139/ssrn.4853720",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.envexpbot.2023.105397",
+   "doi": "10.1016/j.envexpbot.2023.105397",
+   "baslik": "Sustainable agricultural management of saline soils in arid and semi-arid Mediterranean regions through halophytes, microbial and soil-based technologies",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Environmental and Experimental Botany",
+   "url": "https://doi.org/10.1016/j.envexpbot.2023.105397",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "We conclude that the combined use of plant, soil- and microbial-based technologies is a valuable option to relieve saline stress exposure and improve crops growth and yield in saline conditions.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES",
+     "PT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29050/harranziraat.1314562",
+   "doi": "10.29050/harranziraat.1314562",
+   "baslik": "Yarı kurak iklim şartlarında ekmeklik buğday (Triticum aestivum L.) çeşitlerinde verim ve bazı kalite unsurlarının belirlenmesi",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Harran Tarım ve Gıda Bilimleri Dergisi",
+   "url": "https://doi.org/10.29050/harranziraat.1314562",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bu çalışmada Ceyhan 99, Pehlivan ve Sgittario çeşitleri tane verimi için Mardin ili ve çevresine önerilebilir.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30910/turkjans.1246539",
+   "doi": "10.30910/turkjans.1246539",
+   "baslik": "Yarı Kurak İklim Koşullarında Bazı Mürdümük (Lathyrus sativus L.) Genotiplerinin Performanslarının Belirlenmesi",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+   "url": "https://doi.org/10.30910/turkjans.1246539",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29050/harranziraat.1226284",
+   "doi": "10.29050/harranziraat.1226284",
+   "baslik": "Yarı kurak iklim koşullarında bazı nohut (Cicer arietinum L.) hat ve çeşitlerinin verim ve verim unsurlarının belirlenmesi",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Harran Tarım ve Gıda Bilimleri Dergisi",
+   "url": "https://doi.org/10.29050/harranziraat.1226284",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4067/s0717-92002023000200315",
+   "doi": "10.4067/s0717-92002023000200315",
+   "baslik": "Variación intraespecífica en Nothofagus alessandrii una especie endémica en peligro de extinción de los bosques mediterráneos de Chile",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "Bosque (Valdivia)",
+   "url": "https://doi.org/10.4067/s0717-92002023000200315",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1079/9781789245745.0015",
+   "doi": "10.1079/9781789245745.0015",
+   "baslik": "Effect of conservation agriculture on soil properties and maize grain yield in the semi-arid Laikipia county, Kenya.",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Conservation agriculture in Africa: climate smart agricultural development",
+   "url": "https://doi.org/10.1079/9781789245745.0015",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Participatory farmer experimentation with Conservation Agriculture (CA) was undertaken for six consecutive growing seasons between July 2013 and December 2016 to determine the effectiveness of CA as a method of improving soil properties and enhancing maize yields with the limited rainfall quantitie…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The research findings obtained demonstrated that the use of CA impacts positively on soil properties and is a viable practice for enhancing maize yields in these moisture deficit-prone parts of the country.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Maize grain yield data also showed that the use of a CA package comprising chisel tine ripping combined with mulching by plant residues and use of mineral fertilizer resulted in a two- to threefold increase in grain yields above the farmer practice control.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30910/turkjans.688173",
+   "doi": "10.30910/turkjans.688173",
+   "baslik": "Comparing The Performances of Sunflower Hybrids in Semi-Arid Condition",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+   "url": "https://doi.org/10.30910/turkjans.688173",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "During the growing period of sunflower, 130 mm of precipitation recorded in 2012, and this precipitation was normal compared to long-term anomaly, but the 40 mm precipitation in 2013 was approximately 70% lower than the long-term.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "130 mm",
+      "40 mm",
+      "70%"
+     ]
+    },
+    {
+     "cumle": "The yield decreases varied from 13% to 50% comparing the years and these changes were attributed to the genetic abilities of the cultivars and limited precipitation in 2013.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "13%",
+      "50%"
+     ]
+    },
+    {
+     "cumle": "The decrease in the amount of precipitation between research years caused a significant decrease in the plant height (16.57%), head diameter (18.90%), 1000 seed weight (20.00%), oil yield (29.70%) and seed yield (30.59%) of cultivars.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "16.57%",
+      "18.90%",
+      "20.00%",
+      "29.70%",
+      "30.59%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5209/mare.58370",
+   "doi": "10.5209/mare.58370",
+   "baslik": "Efecto de técnicas de agricultura de conservación en la respiración del suelo en plantaciones de almendro en la región mediterránea (SE, España)",
+   "yil": 2017,
+   "dil": "es",
+   "dergi": "M+A Revista Electrónica de Medioambiente",
+   "url": "https://doi.org/10.5209/mare.58370",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The CO2 emission rates from soil presented the following increasing trend MTSV>MT>MTT, showing highly variability in the short term.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Also, higher CO2 soil emissions were recorded during the spring, in contrast to autumn.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29050/harranziraat.282268",
+   "doi": "10.29050/harranziraat.282268",
+   "baslik": "Yarı Kurak İklim Koşullarında Bazı Pamuk Çeşitlerinde Verim ve Farklı Hasat Tarihlerine Göre Tohum ve Lif Özelliklerinin Belirlenmesi",
+   "yil": 2016,
+   "dil": "tr",
+   "dergi": "Harran Tarım ve Gıda Bilimleri Dergisi",
+   "url": "https://doi.org/10.29050/harranziraat.282268",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-12-394278-4.00004-0",
+   "doi": "10.1016/b978-0-12-394278-4.00004-0",
+   "baslik": "Conservation Agriculture in the Semi-Arid Tropics",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Advances in agronomy",
+   "url": "https://doi.org/10.1016/b978-0-12-394278-4.00004-0",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-90-481-9513-8_7",
+   "doi": "10.1007/978-90-481-9513-8_7",
+   "baslik": "Conservation Tillage and Sustainable Agriculture in Semi-arid Dryland Farming",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Sustainable Agriculture Reviews",
+   "url": "https://doi.org/10.1007/978-90-481-9513-8_7",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en",
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25518/0037-9565.10197",
+   "doi": "10.25518/0037-9565.10197",
+   "baslik": "Enjeux de conservation des endémiques chasmophytes de basse altitude en Méditerranée : cas du genre Silene section Siphonomorpha (Caryophyllaceae) en Algérie",
+   "yil": 2021,
+   "dil": "fr",
+   "dergi": "Bulletin de la Société Royale des Sciences de Liège",
+   "url": "https://doi.org/10.25518/0037-9565.10197",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Leurs statuts de conservation ont été établis selon les recommandations de l’UICN et validés par le processus officiel de Liste Rouge.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Des mesures de conservation in situ sont très recommandées concernant S.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DZ",
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4000/vertigo.25404",
+   "doi": "10.4000/vertigo.25404",
+   "baslik": "Étude des lichens saxicoles de la steppe semi-aride de Djebel Zdimm (Nord-Est de l’Algérie)",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "VertigO",
+   "url": "https://doi.org/10.4000/vertigo.25404",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3724/sp.j.1011.2008.01122",
+   "doi": "10.3724/sp.j.1011.2008.01122",
+   "baslik": "Evaluation of adaptability of conservation tillage in Loess Plateau semi-arid areas",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "CHINESE JOURNAL OF ECO-AGRICULTURE",
+   "url": "https://doi.org/10.3724/sp.j.1011.2008.01122",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 51,
+  "ornek": [
+   {
+    "baslik": "Smart non-destructive prediction of antioxidant, mineral, and essential oil traits in Persian parsley (Petroselinum crispum Mill.) landrace…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Crop wild relatives of legumes: evolutionary resources for climate-responsive pre-breeding.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Agronomic management enhances nutritional quality and functional food potential of purslane (&lt;i&gt;Portulaca oleracea&lt;/i&gt; L.): a r…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Letter of Thanks for UEG Week 2026 Reviewers",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Usage du sol et érosion hydrique : application de l’EPM de Gavrilović au bassin d’Abou Al-Aswad (sud-ouest du Liban, milieu méditerranéen s…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Cómo acaban los plásticos de la agricultura en las profundidades del Mediterráneo",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Optimizing planting dates and irrigation schedules to enhance wheat production in Fars Province under future climate scenarios using the CE…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Risk assessment of &lt;i&gt;Phlyctinus callosus&lt;/i&gt; for the EU.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Semi-arid Agriculture Systems Institute – Research Update",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Changement climatique et agriculture : Entre perception, réalité et pratiques dans la région semi-aride de la plaine de la Beqaa (Liban)",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Abenteuer am Mittelmeer – Meer und Familie im Herzog Herpin",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Wasserspiele. Erzählen vom Mittelmeer im Trojanerkrieg Konrads von Würzburg",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/agriculture11080711",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://www.mdpi.com/2077-0472/11/8/711/pdf?version=1627464302",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/agriculture16030312",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://www.mdpi.com/2077-0472/16/3/312/pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/land14071331",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2073-445X/14/7/1331/pdf?version=1750658531",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/su17125452",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2071-1050/17/12/5452/pdf?version=1749809353",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/plants12020323",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC9864209",
+   "durum": "okundu",
+   "sozcuk": 10340,
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "cumleler": [
+    {
+     "cumle": "More recently, the number of species and genera have increased to 83 genera, comprising around 860 species of trees [39,40].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The genus Pistacia was taxonomically firstly included in the family Pistaciaceae by Adans in 1763 based on some morphological differences (flower structure, pollen and style) [44] but recent studies in both morphological and molecular aspects, have shown that it belongs to the family of Anacardiace…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Pistachio is considered one of the main economical crops of Central and Eastern Asia, Mediterranean Sea (South Europa, Western Asia, and North Africa), and North America, according to latest Food and Agriculture Organization’s report [12]; a total of approximately 1,125,305 t of pistachios were har…",
+     "sinif": "arka plan",
+     "birimler": [
+      "17%",
+      "26%",
+      "42%",
+      "6%",
+      "7%",
+      "98.64%"
+     ]
+    },
+    {
+     "cumle": "Despite this, there are still historical pistachio fields hosting very old trees of pistachio (~700 up to 1800-years-old) in some countries such as Iran and Syria and these fields need to be safeguarded in order to prevent acts of vandalism which are causing the complete loss of local varieties [37…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The interspecific hybrid ‘UCB1’ shows exceptional vigor and produces much higher yields than ‘Kerman’, as it anticipates the entry into production of the graft-section much earlier; in fact, production started at 4–5 years, as has occurred in the San Joaquin Valley of California [90], instead of at…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Slow growth protocols require modification of the usual in vitro culture conditions by various means, such as reducing the incubation temperature (but always keeping it above 0 °C) [152], light intensity or even eliminating it completely [153], nutrient concentration in the culture medium and/or su…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0 °C"
+     ]
+    },
+    {
+     "cumle": "Barghchi, in 1986, pioneered the development of an efficient protocol to increase subcultures interval in pistachio to 18 months by reducing the growth chamber temperature from 26 °C to 4 °C, applying readjustments in photoperiods and light intensity, supplementing the basal culture media with grow…",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "26 °C",
+      "4 °C"
+     ]
+    },
+    {
+     "cumle": "More recently, Kocand co-workers induced cold storage by reducing the temperature of incubation to 4 °C in dark for 2–12 months.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "4 °C"
+     ]
+    },
+    {
+     "cumle": "vera L., some authors have recommended an increase in both the MS boron concentration (up to 100–1000 µM) and calcium concentration (15 mM calcium gluconate [192] or 12–24 mM CaCl2·2H2O [194]).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "15 mM",
+      "24 mM"
+     ]
+    },
+    {
+     "cumle": "On the other hand, depletion of MS NH4NO3 and CaCl2 (10.33 mM and 1 mM, respectively) and enhancing FeSO4·7H2O and Na2EDTA·2H2O (both 0.15 mM) has been recommended to control STN and LY (chlorosis) in P.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "0.15 mM",
+      "1 mM",
+      "10.33 mM"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Finally, Almehdi and co-workers documented the significant effects of genotype, part of the shoot from which the cutting was taken and shoot collection data on successful rooting percentage (40%) of the rootstock ‘UCB1’ cuttings, but no effect of IBA concentration and shoot lengths was found [132]."
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 219
+   },
+   {
+    "ad": "CGIAR",
+    "sayi": 135
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 97
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 95
+   },
+   {
+    "ad": "Ministère de l'Agriculture et de la Souveraineté alimentaire",
+    "sayi": 94
+   },
+   {
+    "ad": "L'Institut Agro",
+    "sayi": 91
+   },
+   {
+    "ad": "Centre de Coopération Internationale en Recherche Agronomique pour le Développement",
+    "sayi": 81
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 75
+   },
+   {
+    "ad": "Université de Montpellier",
+    "sayi": 73
+   },
+   {
+    "ad": "Gouvernement de la République française",
+    "sayi": 73
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 71
+   },
+   {
+    "ad": "Ministère de l'Europe et des Affaires étrangères",
+    "sayi": 70
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "United States",
+    "sayi": 586
+   },
+   {
+    "ad": "Italy",
+    "sayi": 443
+   },
+   {
+    "ad": "China",
+    "sayi": 380
+   },
+   {
+    "ad": "Spain",
+    "sayi": 368
+   },
+   {
+    "ad": "France",
+    "sayi": 359
+   },
+   {
+    "ad": "Germany",
+    "sayi": 327
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 302
+   },
+   {
+    "ad": "Australia",
+    "sayi": 289
+   },
+   {
+    "ad": "India",
+    "sayi": 247
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 247
+   },
+   {
+    "ad": "Canada",
+    "sayi": 168
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 166
+   }
+  ],
+  "turkiye": 166
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 137.3,
+ "ram_mb_tepe": 243.7,
+ "ts": "2026-12-14T06:26:45Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 14,
+  "bugunku_kurallarla_bulgu": 4,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": null,
+    "baslik": "Enhancing Potato (Solanum tuberosum L.) Production in a Semi-arid Environment in Morocco Using Subsurface Drip Irrigation and Other Water-Saving Strategies",
+    "kaynak": "pilot-global-solutions-20/01-su-kitligi-cozumleri",
+    "bulgu": [
+     "Establishing potato crops solely with SDI proved challenging, leading to non-uniform germination and a 25% yield reduction at the plot level compared to DI."
+    ]
+   },
+   {
+    "doi": "10.3390/life16071062",
+    "baslik": "Agrivoltaics Combined with Integrated Water-Fertilizer Management Promotes Soybean Yield in a Semi-Arid Sandy Region.",
+    "kaynak": "pilot-global-solutions-20/13-agrivoltaik",
+    "bulgu": [
+     "Soybean grain yield was 60.7% and 38.2% higher in the Gap and Under treatments, respectively, than in the Open."
+    ]
+   },
+   {
+    "doi": "10.7717/peerj.11904",
+    "baslik": "Influence of tied-ridge-furrow with inorganic fertilizer on grain yield across semiarid regions of Asia and Africa: A meta-analysis.",
+    "kaynak": "pilot-global-solutions-20/14-yagmur-suyu-hasadi",
+    "bulgu": [
+     "Grain yield of millet significantly increased by 20-40% in Africa from 18 study observations in tied-ridge-furrow with fertilizer application as compared to tied-ridge-furrow without mulching or fertilizer treatments."
+    ]
+   },
+   {
+    "doi": "10.1080/14735903.2018.1523828",
+    "baslik": "Effectiveness of agricultural water management technologies on rainfed cereals crop yield and runoff in semi-arid catchment: a meta-analysis",
+    "kaynak": "pilot-global-solutions-20/14-yagmur-suyu-hasadi",
+    "bulgu": [
+     "Subgroup analyses showed greatest yield responses on silty-clay-loam, clay-loam and sandy soils compared to clay and loam-sandy soils, and higher yield increase under low rainfall regime (200–500 mm) than under high rainfall regime (500–800 mm)."
+    ]
+   },
+   {
+    "doi": "10.5194/egusphere-egu26-8945",
+    "baslik": "Numerical Modelling of Drip Irrigation to Improve Water Use Efficiency in Semi-Arid Agroecosystems",
+    "kaynak": "agroengine-benchmark-100/53-israil-su-verimliligi",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1002/agg2.70214",
+    "baslik": "Impacts of long‐fallow wheat stubble management on soil water, microclimate, and wheat yield in a Mediterranean climate",
+    "kaynak": "agroengine-benchmark-100/54-avustralya-kuraklik",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1002/jsfa.70430",
+    "baslik": "Effect of bio-fertilization and edapho-climatic conditions on chickpea nodulation, grain yields, and seed protein in a Mediterranean context: a meta-analysis approach.",
+    "kaynak": "agroengine-benchmark-100/60-turkiye-arastirma-firsatlari",
+    "bulgu": []
+   },
+   {
+    "doi": "10.31590/ejosat.738796",
+    "baslik": "Türkiye’de Yetiştirilen Bazı Ekmeklik Buğday Çeşitlerinin Yarı Kurak İklim Koşullarında (T. Aestivum L.) Kalite Özellikleri İle Verim ve Verim Unsurlarının İncelenmesi",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/agriculture16212392",
+    "baslik": "Integrating Agrivoltaics with Water–Fertilizer Management Enhances Wheat Growth and Yield in a Semi-Arid Sandy Region",
+    "kaynak": "pilot-global-solutions-20/13-agrivoltaik",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1016/j.heliyon.2022.e09164",
+    "baslik": "Sorghum (<i>Sorghum bicolor L.</i>) yield response to rainwater harvesting practices in the semi-arid farming environments of Zimbabwe: A meta-analysis.",
+    "kaynak": "pilot-global-solutions-20/14-yagmur-suyu-hasadi",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

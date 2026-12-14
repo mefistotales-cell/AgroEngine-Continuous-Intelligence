@@ -150,9 +150,9 @@
       "hata": "'These modifications reduced floral injury rates to 17.8% ... compared with 28.2%' cümlesi önceki cümleye gönderme yaptığı için konu terimi içermiyor; 'soruyla ilişkisiz' sayıldı, oysa sorunun ana bulgusu.",
       "kural": {
         "tur": "cumle_baglami",
-        "deger": "Gönderme zamiriyle (this/these/such ...) başlayan cümlede ilişki denetimi önceki cümleyle birlikte yapılır."
+        "deger": "Yayın düzeyinde konu + çözüm + tarım bağlamı denetimini geçen yayının özet cümlesinde soruyla ilişki yayından devralınır (gönderme zamirli cümleler bu kapsamın içindedir)."
       },
-      "onlem": "Editör onayı bekliyor; uygulanırsa yanlış pozitif riski ölçülmeli (yalnızca aynı özetteki bir önceki cümle)."
+      "onlem": "Editör onayı bekliyor. Ölçüm (14 Aralık 2026, yapay zekâ etiketi, scripts/ders_olcumu.py K2→K3): sınav-100 örneklemi cümle F1 0,636→0,800; bağımsız sınav-50 örneklemi cümle P 0,75→0,875, R 0,25→0,583, F1 0,375→0,700. Yayın kararları değişmez."
     },
     {
       "id": "D11",

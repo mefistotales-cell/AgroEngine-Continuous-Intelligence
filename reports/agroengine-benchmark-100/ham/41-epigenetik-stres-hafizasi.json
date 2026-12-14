@@ -1,0 +1,2131 @@
+{
+ "no": 41,
+ "ad": "epigenetik-stres-hafizasi",
+ "baslik": "Bitkilerde epigenetik stres hafızası",
+ "soru": "Bitkilerde stres hafızası (DNA metilasyonu, histon değişimi, priming) sonraki strese dayanıklılığı ölçülmüş hangi büyüklüklerde değiştirdi?",
+ "sorgular": [
+  [
+   "en",
+   "plant stress memory epigenetic DNA methylation priming drought tolerance"
+  ],
+  [
+   "tr",
+   "bitki stres hafızası epigenetik DNA metilasyonu"
+  ],
+  [
+   "de",
+   "Pflanzen Stressgedächtnis Epigenetik DNA-Methylierung"
+  ],
+  [
+   "fr",
+   "mémoire du stress plantes épigénétique méthylation"
+  ],
+  [
+   "es",
+   "memoria de estrés plantas epigenética metilación"
+  ],
+  [
+   "pt",
+   "memória de estresse plantas epigenética metilação"
+  ],
+  [
+   "ja",
+   "植物 ストレス記憶 エピジェネティック メチル化"
+  ],
+  [
+   "zh",
+   "植物 胁迫记忆 表观遗传 DNA甲基化"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "plant stress memory epigenetic DNA methylation priming drought tolerance",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "plant stress memory epigenetic DNA methylation priming drought tolerance",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "plant stress memory epigenetic DNA methylation priming drought tolerance",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "plant stress memory epigenetic DNA methylation priming drought tolerance",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "bitki stres hafızası epigenetik DNA metilasyonu",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "bitki stres hafızası epigenetik DNA metilasyonu",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "bitki stres hafızası epigenetik DNA metilasyonu",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Pflanzen Stressgedächtnis Epigenetik DNA-Methylierung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Pflanzen Stressgedächtnis Epigenetik DNA-Methylierung",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Pflanzen Stressgedächtnis Epigenetik DNA-Methylierung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "mémoire du stress plantes épigénétique méthylation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "mémoire du stress plantes épigénétique méthylation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "mémoire du stress plantes épigénétique méthylation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "memoria de estrés plantas epigenética metilación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "memoria de estrés plantas epigenética metilación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "memoria de estrés plantas epigenética metilación",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "memória de estresse plantas epigenética metilação",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "memória de estresse plantas epigenética metilação",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "memória de estresse plantas epigenética metilação",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "植物 ストレス記憶 エピジェネティック メチル化",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "植物 ストレス記憶 エピジェネティック メチル化",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "植物 ストレス記憶 エピジェネティック メチル化",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "植物 胁迫记忆 表观遗传 DNA甲基化",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "植物 胁迫记忆 表观遗传 DNA甲基化",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "植物 胁迫记忆 表观遗传 DNA甲基化",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 183,
+ "tekil_aday": 88,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/ijms272210356",
+   "doi": "10.3390/ijms272210356",
+   "baslik": "From Rehydration to Resilience: Mechanisms of Drought Stress Memory in Wheat.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": "https://doi.org/10.3390/ijms272210356",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Experimental evidence shows that physiological and biochemical recovery is generally more complete after moderate than severe drought, while field study involving numerous wheat genotypes reported enhanced antioxidant responses and reduced yield losses during subsequent drought following earlier st…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/9781003736424-16",
+   "doi": "10.1201/9781003736424-16",
+   "baslik": "Epigenetic Memory and Its Contribution to Transgenerational Stress Adaptation in Plants",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Epigenetic Regulation of Plant Stress Tolerance",
+   "url": "https://doi.org/10.1201/9781003736424-16",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Case studies in rice, wheat, maize, barley, soybean, and tomato demonstrate that stress-induced epigenetic reprogramming can lead to enhanced yield stability, improved stress resilience, and better product quality across generations.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fphgy.2026.1894927",
+   "doi": "10.3389/fphgy.2026.1894927",
+   "baslik": "Epigenetic and metabolic regulation of drought stress memory in maize: from molecular mechanisms to field-applicable priming strategies",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Frontiers in Plant Physiology",
+   "url": "https://doi.org/10.3389/fphgy.2026.1894927",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.stress.2026.101370",
+   "doi": "10.1016/j.stress.2026.101370",
+   "baslik": "Quantifying stress memory in seeds: Molecular, epigenetic, and priming-based perspectives",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant Stress",
+   "url": "https://doi.org/10.1016/j.stress.2026.101370",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fgene.2026.1845967",
+   "doi": "10.3389/fgene.2026.1845967",
+   "baslik": "Plant stress memory: epigenetic mechanisms for abiotic stress acclimation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in genetics",
+   "url": "https://doi.org/10.3389/fgene.2026.1845967",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15203166",
+   "doi": "10.3390/plants15203166",
+   "baslik": "DNA Methylation-Mediated Regulation of Plant Adaptation to Abiotic Stress.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15203166",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15223528",
+   "doi": "10.3390/plants15223528",
+   "baslik": "Molecular Mechanisms Underlying Plant Responses to Environmental Cues: From Signal Perception and Integration to Stress Memory and Crop Improvement.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15223528",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s00425-026-05154-0",
+   "doi": "10.1007/s00425-026-05154-0",
+   "baslik": "Scion-based drought stress memory affects potato response to water deficit.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Planta",
+   "url": "https://doi.org/10.1007/s00425-026-05154-0",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms27209250",
+   "doi": "10.3390/ijms27209250",
+   "baslik": "An Overview of Seed Germination Mechanisms as a Target for Seed Priming.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": "https://doi.org/10.3390/ijms27209250",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms27157022",
+   "doi": "10.3390/ijms27157022",
+   "baslik": "Seed Biopriming for Climate Stress Resilience: Molecular, Physiological, and Epigenetic Mechanisms.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "International journal of molecular sciences",
+   "url": "https://doi.org/10.3390/ijms27157022",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This review synthesizes current evidence demonstrating that seed biopriming promotes the accumulation of osmoprotectants, strengthens antioxidant defenses, enhances secondary metabolism, and generates priming-specific proteomic responses.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1990950",
+   "doi": "10.3389/fpls.2026.1990950",
+   "baslik": "Phytohormonal crosstalk: a plant defense network in response to abiotic and biotic stresses.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1990950",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub928.c3906",
+   "doi": "10.58830/ozgur.pub928.c3906",
+   "baslik": "Tarla Bitkilerinde Abiyotik Stres Tepkilerinin Epigenetik Düzenlenmesi",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub928.c3906",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.61882/gebsj.13.1.5",
+   "doi": "10.61882/gebsj.13.1.5",
+   "baslik": "The role of Stress Memory in the Adaptation of Plants to Drought Stress Conditions: Molecular Approaches and Perspectives",
+   "yil": 2024,
+   "dil": "fa",
+   "dergi": "Genetic Engineering and Biosafety Journal",
+   "url": "https://doi.org/10.61882/gebsj.13.1.5",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Stress memory manifests in two primary forms: (1) sustained activation or repression of genes even after the stressor is removed, and (2) enhanced and modified transcriptional responses to repeated stress events compared to unprimed plants.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/epigenomes8030030",
+   "doi": "10.3390/epigenomes8030030",
+   "baslik": "Unravelling the Epigenetic Code: DNA Methylation in Plants and Its Role in Stress Response",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Epigenomes",
+   "url": "https://doi.org/10.3390/epigenomes8030030",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s00425-022-03828-z",
+   "doi": "10.1007/s00425-022-03828-z",
+   "baslik": "Stress memory responses and seed priming correlate with drought tolerance in plants: an overview",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Planta",
+   "url": "https://doi.org/10.1007/s00425-022-03828-z",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "MAIN CONCLUSION: Environmental-friendly techniques based on plant stress memory, cross-stress tolerance, and seed priming help sustainable agriculture by mitigating negative effects of dehydration stress.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms232112918",
+   "doi": "10.3390/ijms232112918",
+   "baslik": "Transcriptional Stress Memory and Transgenerational Inheritance of Drought Tolerance in Plants",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International Journal of Molecular Sciences",
+   "url": "https://doi.org/10.3390/ijms232112918",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "KR",
+     "VN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijms23136910",
+   "doi": "10.3390/ijms23136910",
+   "baslik": "DNA Methylation in Plant Responses and Adaption to Abiotic Stresses",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International Journal of Molecular Sciences",
+   "url": "https://doi.org/10.3390/ijms23136910",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants10061096",
+   "doi": "10.3390/plants10061096",
+   "baslik": "In Response to Abiotic Stress, DNA Methylation Confers EpiGenetic Changes in Plants",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://doi.org/10.3390/plants10061096",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "PK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s10725-021-00755-z",
+   "doi": "10.1007/s10725-021-00755-z",
+   "baslik": "Seed priming of plants aiding in drought stress tolerance and faster recovery: a review",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Plant Growth Regulation",
+   "url": "https://doi.org/10.1007/s10725-021-00755-z",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2020.595603",
+   "doi": "10.3389/fpls.2020.595603",
+   "baslik": "Small DNA Methylation, Big Player in Plant Abiotic Stress Responses and Memory",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2020.595603",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.plantsci.2026.113586",
+   "doi": "10.1016/j.plantsci.2026.113586",
+   "baslik": "A distributed drought stress memory framework: Reconciling physiological and agronomic perspectives on crop resilience.",
+   "yil": 2027,
+   "dil": "en",
+   "dergi": "Plant science : an international journal of experimental plant biology",
+   "url": "https://doi.org/10.1016/j.plantsci.2026.113586",
+   "acik_erisim": false,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.31413/nat.v14i2.20402",
+   "doi": "10.31413/nat.v14i2.20402",
+   "baslik": "INDUÇÃO DE PRIMING NO CRESCIMENTO E NA MANUTENÇÃO DO EQUILÍBRIO HÍDRICO EM MUDAS DE EUCALIPTO SUBMETIDAS A ESTRESSE POR ALAGAMENTO",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Nativa",
+   "url": "https://doi.org/10.31413/nat.v14i2.20402",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Priming minimized the impact of flooding, and plants showed a smaller decrease in RWC.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Plants subjected to PAA showed a smaller reduction in growth rate when compared to the other treatments.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1201/9781003736424-9",
+   "doi": "10.1201/9781003736424-9",
+   "baslik": "Epigenetic Priming of Plant Stress Tolerance",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Epigenetic Regulation of Plant Stress Tolerance",
+   "url": "https://doi.org/10.1201/9781003736424-9",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Stress memory works at various levels, as the primed plants not only physiologically regulate better but, at the same time, show enhanced stomatal control and antioxidant capacity, and undergo biochemical adjustments like the high activity of metabolic pathways responsible for fast osmolyte product…",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.21206916",
+   "doi": "10.5281/zenodo.21206916",
+   "baslik": "Epigenética: la memoria invisible de las plantas",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.21206916",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1889001",
+   "doi": "10.3389/fpls.2026.1889001",
+   "baslik": "Maize phytochemicals in stressful environments: impacts and adaptation.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1889001",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/pce.70914",
+   "doi": "10.1111/pce.70914",
+   "baslik": "Expression GWAS and Differential Methylome Profiling Reveal Upstream Regulators of Drought Memory Genes in Arabidopsis thaliana.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant, cell & environment",
+   "url": "https://doi.org/10.1111/pce.70914",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1042/ebc20250050",
+   "doi": "10.1042/ebc20250050",
+   "baslik": "Plant defence priming and memory mechanisms under climate change.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Essays in biochemistry",
+   "url": "https://doi.org/10.1042/ebc20250050",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub928.c3905",
+   "doi": "10.58830/ozgur.pub928.c3905",
+   "baslik": "Eksojen Abiyotik İndükleyiciler ve Bitki Epigenetiğinde Yeniden programlamadaki Rolleri",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub928.c3905",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Bulgular, eksojen uygulamaların yalnızca geçici stres yanıtlarını değil, aynı zamanda epigenetik hafıza oluşumunu da tetikleyerek gelecek nesillerde stres toleransını artırabileceğini göstermektedir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub928.c3910",
+   "doi": "10.58830/ozgur.pub928.c3910",
+   "baslik": "Bitkilerin Adaptasyon Sürecinde Epigenetiğin Rolü",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub928.c3910",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Sonuç olarak epigenetik; ekoloji, taksonomi ve bitki bilimi arasındaki boşluğu doldurarak, bitki evrimine yeni bakış açıları ve küresel iklim zorlukları karşısında tarımsal iyileştirme için pratik yollar sunmaktadır.",
+     "sinif": "arka plan",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub928.c3911",
+   "doi": "10.58830/ozgur.pub928.c3911",
+   "baslik": "DNA Metilasyonundan Epigenom Düzenlemeye: Bitki Epigenetik Mekanizmalarının Stres Toleransı ve Ürün İyileştirmeye Entegre Edilmesi",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub928.c3911",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub928.c3902",
+   "doi": "10.58830/ozgur.pub928.c3902",
+   "baslik": "Epigenetik Mekanizmalar: DNA Metilasyonu, Histon Modifikasyonları, RNA Tabanlı Düzenlemeler",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub928.c3902",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub928.c3909",
+   "doi": "10.58830/ozgur.pub928.c3909",
+   "baslik": "Yabancı Otlarda Epigenetik Stres Hafızası ve Nesiller Arası Adaptasyon",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub928.c3909",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr",
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "Sonuç olarak, yabancı ot araştırmalarında epigenetik bakış açılarının uygulanması, adaptasyonu izlemek için biyobelirteçlerden yararlanarak ve stres hafızası mekanizmalarını etkisiz hale getiren agronomik uygulamaları uyarlayarak sürdürülebilir kontrolü ilerletilebilmektedir."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub928.c3903",
+   "doi": "10.58830/ozgur.pub928.c3903",
+   "baslik": "Epigenetik Temeller ve Tarımsal Önemi",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub928.c3903",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub928.c3904",
+   "doi": "10.58830/ozgur.pub928.c3904",
+   "baslik": "Bitkilerde Epigenetik Düzenlemeler ve Abiyotik Stres Adaptasyonu",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub928.c3904",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/genes15101286",
+   "doi": "10.3390/genes15101286",
+   "baslik": "DNA Methylation Participates in Drought Stress Memory and Response to Drought in Medicago ruthenica",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Genes",
+   "url": "https://doi.org/10.3390/genes15101286",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results: Methylation analysis showed that drought stress resulted in an approximately 4.41% decrease in M.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "4.41%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.plaphy.2023.107769",
+   "doi": "10.1016/j.plaphy.2023.107769",
+   "baslik": "DNA methylation levels of TaP5CS and TaBADH are associated with enhanced tolerance to PEG-induced drought stress triggered by drought priming in wheat",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Plant Physiology and Biochemistry",
+   "url": "https://doi.org/10.1016/j.plaphy.2023.107769",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-022-14570-7",
+   "doi": "10.1038/s41598-022-14570-7",
+   "baslik": "Molecular mechanisms associated with microbial biostimulant-mediated growth enhancement, priming and drought stress tolerance in maize plants",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-022-14570-7",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ZA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.stress.2021.100011",
+   "doi": "10.1016/j.stress.2021.100011",
+   "baslik": "Halo- and UV-B priming-mediated drought tolerance and recovery in rice seedlings",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Plant Stress",
+   "url": "https://doi.org/10.1016/j.stress.2021.100011",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Thus, these results suggest that halo and UV-B priming of Oryza sativa seeds is an effective means for reducing drought stress impacts and enhancing the recovery rate from drought at the seedling stage .",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "However, the seed priming resulted in the enhanced production of various metabolites such as proline, amino acids, soluble protein, total phenolics and total soluble sugar.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-12-817892-8.00007-6",
+   "doi": "10.1016/b978-0-12-817892-8.00007-6",
+   "baslik": "Drought stress memory and subsequent drought stress tolerance in plants",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Priming-Mediated Stress and Cross-Stress Tolerance in Crop Plants",
+   "url": "https://doi.org/10.1016/b978-0-12-817892-8.00007-6",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22490/26194759.4337",
+   "doi": "10.22490/26194759.4337",
+   "baslik": "La revolución de la epigénetica en la interaccion de planta virus y medio ambiente",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Biociencias (UNAD)",
+   "url": "https://doi.org/10.22490/26194759.4337",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/pce.13526",
+   "doi": "10.1111/pce.13526",
+   "baslik": "Stress priming, memory, and signalling in plants",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Plant Cell & Environment",
+   "url": "https://doi.org/10.1111/pce.13526",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.plaphy.2017.07.007",
+   "doi": "10.1016/j.plaphy.2017.07.007",
+   "baslik": "Seed priming and transgenerational drought memory improves tolerance against salt stress in bread wheat",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Plant Physiology and Biochemistry",
+   "url": "https://doi.org/10.1016/j.plaphy.2017.07.007",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "PK",
+     "SA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-3-319-28899-4_4",
+   "doi": "10.1007/978-3-319-28899-4_4",
+   "baslik": "Chemical Priming-Induced Drought Stress Tolerance in Plants",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Drought Stress Tolerance in Plants, Vol 1",
+   "url": "https://doi.org/10.1007/978-3-319-28899-4_4",
+   "acik_erisim": false,
+   "lisans": "http://www.springer.com/tdm",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-81-322-0807-5_17",
+   "doi": "10.1007/978-81-322-0807-5_17",
+   "baslik": "DNA Methylation-Associated Epigenetic Changes in Stress Tolerance of Plants",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Molecular Stress Physiology of Plants",
+   "url": "https://doi.org/10.1007/978-81-322-0807-5_17",
+   "acik_erisim": false,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "OM"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 44,
+  "ornek": [
+   {
+    "baslik": "DNA Methylation as a Central Regulator of Plant Stress Adaptation",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "ASMALARDA ABİYOTİK STRES MİRASININ KANIT TEMELLİ DEĞERLENDİRİLMESİ: ARDIŞIK STRESLER, EPİGENETİK İŞARETLER VE BAĞCILIKTA AKTARILABİLİRLİK",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Epigenetic Adaptation as a Possible Component of Plant Breeding.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Lessons from Plant-Microbe Interactions: Concepts for Improving Plant Nutrition and Stress Tolerance.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Programming plant resilience with CRISPR/dCas9 epigenome editing: from proof of concept to crop deployment.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Epigenética y epidemiología ambiental: una visión a futuro en la medicina",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Impacto de los MicroArns en la regulación epigenética del estrés abiótico en plantas cultivadas una revisión critica y perspectivas biotecn…",
+    "neden": "dışlama terimi: cancer"
+   },
+   {
+    "baslik": "İn vitro Bitki Doku Kültürü Kaynaklı Epigenetik Değişimler, Özellikle DNA Metilasyonu ve Somaklonal Varyasyon Ekseninde",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Geleceğin Yabancı Ot Bilimi ve Kontrol Stratejilerinin Şekillendirilmesinde Epigenetik Mekanizmaların Rolü",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Entomolojide Epigenetik: Moleküler Mekanizmalar, Uygulamalar ve Araştırma Perspektifleri Durumu",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Herança Epigenética e Memória Genética: Mecanismos, Evidências e Implicações",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Research Progress on Polycystic Ovary Syndrome and Epigenetic DNA Methylation Regulation",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/ijms272210356",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13804866",
+   "durum": "okundu",
+   "sozcuk": 8625,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "PBW 644 generally exhibited higher antioxidant activity and lower oxidative damage than PBW 343.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Similarly, pretreatment with 24-epibrassinolide has been associated with improved drought tolerance and increased accumulation of protective proteins, including dehydrins, in wheat [69].",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In LH-7 and YM-16, vegetative drought priming improved antioxidant defense, photosynthetic performance, photoprotection, and plant water status during subsequent post-anthesis drought.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In a field experiment involving 27 synthetic and bread wheat genotypes, previous drought exposure was generally associated with stronger antioxidant responses and smaller yield reductions during subsequent drought [57].",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In the field experiment involving 27 wheat genotypes [57], drought priming at jointing generally provided greater protection against subsequent drought than seed priming.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Increasing water deficit was associated with a marked increase in global 5-methylcytosine levels in AK58 leaves.",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Heterologous overexpression of tae-miR531_L-2 improved drought tolerance in Arabidopsis thaliana.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "These studies suggest that transcriptional regulation and chromatin modifications may contribute to drought-history-dependent responses across different plant species.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "However, the established roles of these hormones in drought tolerance should be distinguished from their proposed contributions to stress memory.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Their findings also suggested that JA acts upstream of ABA in regulating priming-associated drought tolerance.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3389/fphgy.2026.1894927",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://www.frontiersin.org/journals/plant-physiology/articles/10.3389/fphgy.2026.1894927/pdf",
+   "durum": "okundu",
+   "sozcuk": 5099,
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "cumleler": [
+    {
+     "cumle": "fresh weights increase by 97% and 247%, respectively, under Thesemetabolicadjustmentsrepresentthefunctionaloutputof",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "247%",
+      "97%"
+     ]
+    },
+    {
+     "cumle": "MDA are reduced by 38% and 67%, and CAT, POD, and SOD cellular energy balance, osmotic homeostasis, and antioxidant",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "38%",
+      "67%"
+     ]
+    },
+    {
+     "cumle": "respectively.NanoprimingwithAgNPs(40mg/L)enhancedroot",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "40mg/L"
+     ]
+    },
+    {
+     "cumle": "Although light-mediated regulation of PEPC-protein kinase tional pathways, whereas CuO@SiO (20 mg/L) improved nutri-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20 mg/L"
+     ]
+    },
+    {
+     "cumle": "activitylevelsorthespecificinvivophosphorylationstatusofSer-15 Rhizobium and Pseudomonas improves agronomic and physio-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "priming +Zn(0.732gSi+0.014gSe+2.875gZn.kg-1seed)improvesgerminationpercentage,speedof PEG-induced 2025)",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "efficiency(+17%),enhancedSODandPODactivities,reducedH2O2andMDAaccumulation,and well-irrigatedand",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "17%"
+     ]
+    },
+    {
+     "cumle": "improvedyieldtraitsincludingcoblength(+59%),kernelrowspercob(+27%),and100-kernelweight deficitirrigation",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "27%",
+      "59%"
+     ]
+    },
+    {
+     "cumle": "Nanopriming Coppernanoparticle(nano-Cu0)priming(69.4μM)increaseddroughttolerancebymaintainingshoot Greenhousepot (VanNguyen",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "biomass(78%biomassreductionvs.87%incontrol),enhancinganthocyanin,chlorophyll,andcarotenoid experimentwith etal.,2022)",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "78%",
+      "87%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "failed to undergo this demethylation.",
+    "though gas exchange and field biomass were not significantly ROShomeostasis."
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 82
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 62
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 62
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 57
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 56
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 46
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 39
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 38
+   },
+   {
+    "ad": "Université Paris-Saclay",
+    "sayi": 33
+   },
+   {
+    "ad": "Max Planck Society",
+    "sayi": 30
+   },
+   {
+    "ad": "Institut des Sciences Biologiques",
+    "sayi": 29
+   },
+   {
+    "ad": "Nanjing Agricultural University",
+    "sayi": 28
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 367
+   },
+   {
+    "ad": "United States",
+    "sayi": 205
+   },
+   {
+    "ad": "India",
+    "sayi": 200
+   },
+   {
+    "ad": "Germany",
+    "sayi": 137
+   },
+   {
+    "ad": "France",
+    "sayi": 133
+   },
+   {
+    "ad": "Spain",
+    "sayi": 109
+   },
+   {
+    "ad": "Italy",
+    "sayi": 108
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 99
+   },
+   {
+    "ad": "Australia",
+    "sayi": 72
+   },
+   {
+    "ad": "Pakistan",
+    "sayi": 63
+   },
+   {
+    "ad": "Turkey",
+    "sayi": 54
+   },
+   {
+    "ad": "Poland",
+    "sayi": 47
+   }
+  ],
+  "turkiye": 54
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 240.2,
+ "ram_mb_tepe": 189.0,
+ "ts": "2026-12-14T06:05:12Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 1,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.3390/plants15192936",
+    "baslik": "Engineering Wheat for Compound Climate Extremes: Molecular Trade-Offs, Stress Memory, and Precision Genome Editing for Yield-Stable Resilience.",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}
