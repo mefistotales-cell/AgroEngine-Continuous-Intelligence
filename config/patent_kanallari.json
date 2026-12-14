@@ -2,6 +2,17 @@
  "aciklama": "Patent veri tabanı kanalları (V7 §14, 13 Aralık 2026). Okuyucu yalnız sunucuda çalışır ve bir kanal ancak üç koşul birlikte sağlanınca sorgulanır: etkin=true, lisans_dogrulandi=true (editör kullanım koşullarını okuyup onayladı) ve anahtar_dosyasi sunucuda okunabilir. Anahtar depoya konmaz. Koşullar doğrulanana kadar tüm kanallar kapalıdır; sunucu yalnız koşul sayfasına erişimi (robots izinli) ölçer. Ayrıştırıcılar örnek yanıtla doğrulanmadı: ilk gerçek yanıt editör incelemesinden geçer. İhlal önerisi üretilmez, yayın yok.",
  "kanallar": [
   {
+   "ad": "EPO açık veri (Linked Open Data + European Publication Server)",
+   "kuresel_ad": "Avrupa Patent Ofisi (EPO)",
+   "bicim": "epo_acik",
+   "api_adresi": "https://data.epo.org/linked-data/query",
+   "kosullar_adresi": "https://data.epo.org/linked-data/",
+   "anahtar_dosyasi": null,
+   "etkin": true,
+   "lisans_dogrulandi": true,
+   "not": "Anahtarsız. Bulma: EPO Linked Open Data SPARQL (CC BY 4.0), son 30 günün çarşamba EP yayınlarında tarım CPC sınıfları. Okuma: European Publication Server REST v1.2 belge XML'i (ücretsiz API): başlık, özet, İngilizce ilk istem, IPC, başvuru sahibi; tam metin saklanmaz. robots.txt: /linked-data/query ve /publication-server/rest izinli; /linked-data/representation gibi yasak yollar istenmez. Saniyede en çok 1 istek. Editör kararı (14 Aralık 2026, sohbet): bu iki kaynak açık veri ve ücretsiz API olarak onaylandı; yalnız bilgi amaçlı, yayın ve ticari kullanım yok. Gerçek erişim bu tarihte doğrulandı (3 tarım patenti okundu)."
+  },
+  {
    "ad": "EPO Open Patent Services",
    "kuresel_ad": "EPO Open Patent Services",
    "bicim": "epo_ops",
@@ -47,7 +58,17 @@
   }
  ],
  "sorgu": {
-  "ipc_siniflari": ["A01B", "A01C", "A01D", "A01F", "A01G", "A01J", "A01K", "A23K", "C05"],
+  "ipc_siniflari": [
+   "A01B",
+   "A01C",
+   "A01D",
+   "A01F",
+   "A01G",
+   "A01J",
+   "A01K",
+   "A23K",
+   "C05"
+  ],
   "son_gun": 30,
   "kanal_basina_en_cok": 50
  }
