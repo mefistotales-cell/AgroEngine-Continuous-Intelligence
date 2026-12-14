@@ -337,3 +337,54 @@ def test_kosu_kaydi_ders_ozetini_tasir():
     k = ay.arastir({**SORU, "motorlar": ["bilim"]}, simdi=SIMDI)
     assert k["dersler"]["kaynak"] == "config/arastirma_dersleri.json" and k["dersler"]["uygulanan"]
     assert "ders" in k["sonuc"]["bilim"] and "Ortak ders kaydı" in k["rapor"]["markdown"]
+
+
+def test_bilim_motoru_hazinedeki_tam_metin_incelemesini_okur(tmp_path, monkeypatch):
+    """Künye ile tam metin arasındaki boşluk: hazinede incelenmiş künye 'okunmadı' kalmaz; inceleme düzeyi, yöntem ve
+    sonuç alıntısı (ders kaydıyla sınıflı) gelir. Lisansı alıntıya kapalı kayıt okunmuş sayılır, bulgusu kaynağında."""
+    from app.comparison import science_fulltext as sf
+    (tmp_path / "bilim").mkdir()
+    giris = lambda t, d: {"payload": {"title": t, "doi": d, "finding": "künye: bulgu metni okunmadı", "year": 2024,  # noqa: E731
+                                      "science_level": "B1"}}
+    (tmp_path / "bilim" / "eksik_arastirma.json").write_text(json.dumps({"entries": [
+        giris("Wheat yield under drip irrigation", "10.1/A"), giris("Wheat nitrogen rates", "10.1/b"),
+        giris("Wheat sowing dates", "10.1/c")]}), encoding="utf-8")
+    arsiv = tmp_path / "research.duckdb"
+    arsiv.write_bytes(b"")
+    hazine = [{"doi": "10.1/a", "science_level": "B3", "b4_candidate": False, "license": "cc-by", "quotes_withheld": None,
+               "design": [{"text": "A randomized complete block design was used.", "anchor": "sec2", "label": "tesadüf blokları"}],
+               "sample": [], "control": [], "limitations": [], "level_reason": "yöntem okundu", "source_url": "https://x/a",
+               "results": [{"text": "Drip irrigation increased wheat yield by 18% compared with furrow (612 kg/da).",
+                            "anchor": "sec3", "match": "tabloyla eşleşti"}]},
+              {"doi": "10.1/b", "science_level": "B2", "b4_candidate": False, "license": "cc by-nd",
+               "quotes_withheld": "lisans 'cc by-nd' yeniden dağıtıma kapalı", "design": [], "sample": [], "control": [],
+               "limitations": [], "results": [], "level_reason": "özet okundu", "source_url": "https://x/b"}]
+    monkeypatch.setattr(sf, "bulgular", lambda a, min_level="B2": hazine)
+    monkeypatch.setattr(ay, "KANIT_ARSIVI", (str(arsiv),))
+    m = ay.motor_bilim({"urunler": ["wheat"], "anahtar_kelimeler": []}, data=tmp_path)
+    k = {x["doi"]: x for x in m["bulgu"]["kayitlar"]}
+    assert k["10.1/A"]["duzey"] == "B3" and k["10.1/A"]["bulgu"].startswith("Drip irrigation increased")
+    assert k["10.1/A"]["kanit"]["sonuclar"][0]["sinif"] == "bulgu" and k["10.1/A"]["kanit"]["tasarim"][0]["etiket"] == "tesadüf blokları"
+    assert "lisans alıntıya kapalı" in k["10.1/b"]["bulgu"] and k["10.1/c"]["bulgu"].startswith("künye")
+    assert any(x["tur"] == "bilimsel_tam_metin" for x in m["kaynaklar"])
+    b = ay.adim_bilim({"sonuc": {"motorlar": {"bilim": {"durum": "tamam", **m}}}})
+    assert b["bulgu_metni_okunmamis"] == 1 and b["tam_metin"]["incelenen"] == 2 and b["tam_metin"]["bulgu_cumlesi_olan"] == 1
+    assert b["tam_metin"]["alinti_lisansla_kapali"] == 1 and b["tam_metin"]["tabloyla_eslesen_sonuc"] == 1
+
+
+def test_derin_arastirma_arsivi_bilim_motoruna_verir(tmp_path):
+    from app import derin_arastirma as da
+    alinan = {}
+
+    class Y:
+        @staticmethod
+        def arastir(soru, simdi=None, **k):
+            alinan.update(k)
+            return {"adimlar": [], "sonuc": {}}
+
+        @staticmethod
+        def yaz(k, out):
+            pass
+    gun = next(g for g, v in da.plan().items() if any(x != da.DENETIM for x in v))
+    da.calistir(tmp_path, gun, arsiv="/arsiv/research.duckdb", yurutucu=Y)
+    assert alinan.get("kanit_arsivi") == ["/arsiv/research.duckdb"]
