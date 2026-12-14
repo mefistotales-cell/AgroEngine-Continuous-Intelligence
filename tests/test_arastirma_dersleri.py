@@ -29,3 +29,9 @@ def test_bulgu_birim_ister():
     assert ad.cumle_sinifi("Yield increased by 12% compared with the control.") == "bulgu"
     assert ad.cumle_sinifi("Treatment 3 was better than treatment 1.") == "zayıf bulgu"
     assert ad.cumle_sinifi("No significant difference was found between treatments.") == "etkisiz/başarısız"
+
+
+def test_birim_unicode_eksi_onde_yuzde_ve_ppb():
+    for c in ("reduced by 0.35 t ha−1", "1.5 mg kg⁻1 lower", "verim %12,5 arttı", "13.9–20 ppb than", "12 µg/L"):
+        assert ad.BIRIM.search(c), c
+    assert not ad.BIRIM.search("in 2021 and 2022 compared")  # yıl birim değildir

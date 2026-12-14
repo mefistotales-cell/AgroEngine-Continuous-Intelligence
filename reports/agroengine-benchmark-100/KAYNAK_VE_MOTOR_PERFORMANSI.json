@@ -1,0 +1,117 @@
+{
+ "kapsam": "20 görev (41–60), 8 dil, 4 sağlayıcı + Europe PMC; 1. tur eski kod, 2. tur düzeltilmiş kod + hafıza",
+ "saglayici_tur1": {
+  "openalex": {
+   "deneme": 160,
+   "sonuc_var": 145,
+   "sonuc": 1485,
+   "ilgili": 558,
+   "sonuc_yok": 15
+  },
+  "crossref": {
+   "deneme": 160,
+   "sonuc_var": 159,
+   "sonuc": 1892,
+   "ilgili": 678,
+   "erisilemedi": 1
+  },
+  "doaj": {
+   "deneme": 160,
+   "sonuc_yok": 147,
+   "sonuc": 35,
+   "ilgili": 31,
+   "sonuc_var": 10,
+   "erisilemedi": 3
+  },
+  "semanticscholar": {
+   "deneme": 20,
+   "erisilemedi": 18,
+   "sonuc": 24,
+   "ilgili": 23,
+   "sonuc_var": 2
+  },
+  "europepmc": {
+   "deneme": 20,
+   "sonuc_var": 20,
+   "sonuc": 300,
+   "ilgili": 0
+  }
+ },
+ "saglayici_notlar": {
+  "openalex": "En verimli ikinci; 145/160 denemede sonuç.",
+  "crossref": "En çok ilgili sonuç (678).",
+  "doaj": "147/160 denemede sonuç yok; düşük verim.",
+  "semanticscholar": "Anahtarsız ücretsiz kotada 18/20 (1. tur) ve 19/20 (2. tur) HTTP 429; 2. turda devre kesici 12 görevde açıldı ve boşa bekleme kesildi. Anahtar istenmedi, ücretli kota açılmadı.",
+  "europepmc": "300 sonuç; 'ilgili' sayısı telemetriye yazılmıyor (0 görünüyor, ölçüm açığı, gerçek değer değil)."
+ },
+ "dil_tur1": {
+  "en": {
+   "sonuc": 812,
+   "ilgili": 412
+  },
+  "tr": {
+   "sonuc": 394,
+   "ilgili": 144
+  },
+  "de": {
+   "sonuc": 256,
+   "ilgili": 85
+  },
+  "fr": {
+   "sonuc": 420,
+   "ilgili": 157
+  },
+  "es": {
+   "sonuc": 463,
+   "ilgili": 209
+  },
+  "pt": {
+   "sonuc": 466,
+   "ilgili": 211
+  },
+  "ja": {
+   "sonuc": 451,
+   "ilgili": 43
+  },
+  "zh": {
+   "sonuc": 474,
+   "ilgili": 29
+  }
+ },
+ "dil_notu": "Yalnız o dilde bulunan ilgili yayın: en 265, es 37, tr 36, pt 32, fr 9, ja 4, de 3, zh 2. ja/zh terimleri çok sonuç ama düşük ilgi (ja 43/451, zh 29/474).",
+ "tam_metin_tur1": {
+  "okundu": 29,
+  "erişilemedi: HTTP 403: kaynak isteği reddetti": 21,
+  "erişilemedi: HTTP 404: kaynak isteği reddetti": 1,
+  "erişilemedi: HTTP 500: 2 yeniden denemeden sonra sürdü": 1,
+  "erişilemedi: HTTP 503: 2 yeniden denemeden sonra sürdü": 1,
+  "ayrıştırılamadı: ValueError": 1,
+  "erişilemedi: HTTP 401: kaynak isteği reddetti": 1
+ },
+ "tur2": {
+  "toplam_sure_1": 4578.5,
+  "toplam_sure_2": 2642.4,
+  "sure_iyilesme_yuzde": 42.3,
+  "medyan_sure_1": 201.45,
+  "medyan_sure_2": 139.05,
+  "indirme_1": 29,
+  "indirme_2": 8,
+  "hafizadan_2": 28,
+  "basarisiz_1": 26,
+  "basarisiz_2": 28,
+  "ayni_basarisiz_tekrar": 23,
+  "s2_429_1": 18,
+  "s2_429_2": 19,
+  "s2_kesici_2": 12,
+  "tekrar_indirme_azalmasi_yuzde": 77.8
+ },
+ "erisim_denetimi": {
+  "AGRIS": "robots /search?query'ye izin veriyor; istek HTTP 403 (bot denetimi). Aşılmaya çalışılmadı.",
+  "DergiPark": "robots.txt genel ajana /search, /journal/, /api/ yasak; toplu indirme yasak. Kullanılmadı.",
+  "tarimorman.gov.tr": "Bu ortamdan bağlantı sıfırlandı; ölçülemedi."
+ },
+ "uyarilar": [
+  "Süre iyileşmesi karışık etkenli: 1. tur Docling ölçümüyle eşzamanlı koştu; HTTP önbelleği yok.",
+  "Başarısız DOI'ler hafızaya yazılmıyor: 23 DOI 2. turda yeniden denendi."
+ ]
+}
