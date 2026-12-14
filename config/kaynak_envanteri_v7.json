@@ -141,10 +141,10 @@
    "erisim_yolu": "html",
    "ucretsiz_api": "bilinmiyor",
    "anahtar_gerekir": "bilinmiyor",
-   "lisans": "Online Farm Trials kullanım koşulları okundu (farmtrials.com.au/terms-of-use, 14 Aralık 2026): içerik telif korumalıdır, katkıcının koşulları OFT koşullarından önce gelir, bazı kayıtlar ayrı lisans (ör. CC) taşır. Üstveri için açık bir yeniden kullanım lisansı ya da otomatik toplu okuma izni yazmıyor.",
+   "lisans": "Katkıcı koşulları OFT koşullarından önce gelir; her denemenin lisansı kayıtta taşınır (örnek okumada 'CC BY 4.0' ya da 'lisans_belirsiz'). OFT koşulları (farmtrials.com.au/terms-of-use, 14 Aralık 2026): site 'open and free access' sunar, otomatik erişimi yasaklamaz; istenenler siteyi aksatmamak, her denemenin lisansına uymak ve kaynak göstermek. Lisansı belli olmayan kayıt doğrulanmış sayılmaz.",
    "robots_durumu": "robots.txt yok (403)",
    "son_basarili_erisim": "2026-12-14",
-   "hata": "HTTP 403 (kutu, 14 Ara 2026; derin yoklamada da 403, 13 Ara 2026)",
+   "hata": "grdc.com.au HTTP 403 (kapalı kalır, aşılmaz). OFT trial_data_explorer.php 403 verir ve robots'ta bingbot/msnbot için yasaktır: çağrılmaz. /*export.php robots ile yasak: çağrılmaz.",
    "alternatif": "Online Farm Trials (farmtrials.com.au, GRDC destekli): Advanced-Search GET ile robots izinli, HTTP 200, wheat 3.809 / canola 1.754 sonuç. NVT (nvtonline 522), data.gov.au (GRDC sorgusu 0 sonuç), CSIRO DAP (betik kabuğu), research.data.gov.au API (400) çalışmadı.",
    "guncelleme_sikligi": "bilinmiyor",
    "veri_katkisi": "Tahıl saha deneyleri",
@@ -252,7 +252,7 @@
      "sonuc": "Betik kabuğu (4,6 KB), sonuç yok; Content-Signal: ai-train=no, use=reference"
     }
    ],
-   "not": "grdc.com.au'nun kendisi 403 vermeye devam ediyor (ana sayfa, robots, sitemap, RSS); aşılmadı. Durum alternatif OFT yoluyla 'okunmuş'. OFT kullanım koşulları (Terms of use) okunmadı; dışa aktarma yolları (/*export.php) robots ile yasak, kullanılmaz. ADAPTÖR YAZILMADI: koşullar otomatik toplu okumaya açık izin vermiyor, lisans belirsiz, belgelenmiş API yok (arama sayfası ~1,4 MB HTML), dışa aktarma yolları (/*export.php) robots ile yasak. İzin için OFT ekibine (CeRDI, Federation University) yazılması gerekir; bu bir dış mesajdır ve Mustafa'nın onayı olmadan gönderilmez. O zamana kadar yalnız elle arama."
+   "not": "grdc.com.au'nun kendisi 403 vermeye devam ediyor (ana sayfa, robots, sitemap, RSS); aşılmadı. GRDC destekli Online Farm Trials için okuyucu yazıldı: app/oft_arama.py (14 Aralık 2026). Önceki karar ('adaptör yazılmadı; koşullar açık izin vermiyor') geri alındı: Mustafa kullanımın ticari olmayan bilgi taraması olduğunu bildirdi ve koşullar otomatik erişimi yasaklamıyor. Okuyucu yalnız /Advanced-Search arama sayfasını okur (≥1 sn aralık, Retry-After, robots); başlık, ürün, yıl, yer, katkıcı kurum, fon veren, lisans, adres ve sitenin atıf biçimini alır. Araştırmacı adı/e-posta, dosya ve sonuç verisi alınmaz. Lisansı belli olmayan kayıtlar 'lisans_belirsiz' işaretlenir. Durum 'okunmuş' kalır (doğrulanmış değil): üstveri aday, deneme içeriği doğrulanmadı."
   },
   {
    "id": "ktbl",
