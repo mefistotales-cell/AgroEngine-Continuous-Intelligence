@@ -103,7 +103,8 @@
               "html",
               "api",
               "oai_pmh",
-              "toplu_indirme"
+              "toplu_indirme",
+              "elle"
             ]
           },
           "ucretsiz_api": {
@@ -240,6 +241,25 @@
               }
             },
             "description": "Betikle alınamayan, tarayıcıyla açılan sayfalar: insan hızında haftalık tarayıcı çekimine aday mı. aday=true koşulların otomatik/elle okumayı yasaklamadığı anlamına gelir; bot engeli aşılmaz."
+          },
+          "saha_kaynagi": {
+            "type": "boolean",
+            "description": "Küresel saha verisi araştırmasında (14 Aralık 2026) değerlendirilen kaynak. Yabancı veri Türkiye verisi değildir, yalnız karşılaştırma."
+          },
+          "mevcut_kayit": {
+            "enum": [
+              "mevcut",
+              "kismen",
+              "yeni"
+            ],
+            "description": "Kaynak başka envanterde (kuresel_1000, source_inventory, source_candidates, global_sources, cost_sources) zaten kayıtlı mı: mevcut = kayıtlı, yeni kayıt açılmadı; kismen = kurum kayıtlı, veri arşivi/tablosu değil; yeni = hiçbir envanterde yok."
+          },
+          "otomatik_cekim": {
+            "enum": [
+              "elle",
+              "robots okununca ve izinliyse"
+            ],
+            "description": "elle: robots tüm siteyi ya da veri yollarını kapatıyor ya da robots okunamadı; otomatik çekim yok, yalnız elle indirme."
           }
         }
       }
