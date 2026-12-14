@@ -133,3 +133,22 @@ def test_D06_tam_metin_bitis_gecince_belge_istemez():
     a = {"denetim": {"karar": "ilgili"}, "lisans": "cc-by", "doi": "10.1/x", "acik_kopyalar": []}
     out = gc.tam_metin(None, [a], {}, SICAK, bitis=0)
     assert out == [{"doi": None, "durum": "atlandı: D06 süre sınırı"}]
+
+
+def test_hafiza_onceki_calismadan_okur_ve_tam_metni_yeniden_indirmez(tmp_path):
+    import json
+    ham = tmp_path / "eski-calisma" / "ham"
+    ham.mkdir(parents=True)
+    bulgu = "Cooling with fans and soakers reduced heat stress and increased milk yield by 2.1 kg/d compared with control cows."
+    (ham / "01-x.json").write_text(json.dumps({
+        "adaylar": [{"anahtar": "k1", "doi": "10.1/eski", "baslik": "Heat stress cooling of dairy cows", "karar": "ilgili",
+                     "cumleler": [{"cumle": bulgu, "sinif": "zayıf bulgu"}]},
+                    {"anahtar": "k2", "doi": "10.1/golf", "baslik": "Golf course turf", "karar": "ilgili", "cumleler": []}],
+        "tam_metin": [{"doi": "10.1/ESKI", "durum": "okundu", "yol": "Europe PMC tam metin PMC1", "sozcuk": 5000,
+                       "cumleler": [{"cumle": bulgu, "sinif": "zayıf bulgu"}]}]}), encoding="utf-8")
+    h = gc.hafiza(SICAK, kok=tmp_path)
+    assert [y["doi"] for y in h["yayin"]] == ["10.1/eski"] and h["yayin"][0]["bulgu"] == [bulgu]  # bugünkü kuralla yeniden sınıflandı
+    a = {"denetim": {"karar": "ilgili"}, "lisans": "cc-by", "doi": "10.1/eski", "acik_kopyalar": []}
+    out = gc.tam_metin(None, [a], {}, SICAK, onceki=h["tam_metin"])  # ist=None: ağ isteği yapılsaydı hata verirdi
+    assert out[0]["durum"] == "okundu" and out[0]["yol"].startswith("hafıza: eski-calisma/01-x")
+    assert out[0]["cumleler"][0]["sinif"] == "bulgu"
