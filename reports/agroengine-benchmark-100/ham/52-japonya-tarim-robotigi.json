@@ -1,0 +1,2209 @@
+{
+ "no": 52,
+ "ad": "japonya-tarim-robotigi",
+ "baslik": "Japonya'nın tarımsal robotik çalışmaları",
+ "soru": "Japonya'da tarım robotları (hasat, otonom traktör, ayıklama) hangi başarı oranları ve iş gücü tasarrufu sağladı?",
+ "sorgular": [
+  [
+   "en",
+   "Japan agricultural robot harvesting autonomous tractor"
+  ],
+  [
+   "tr",
+   "Japonya tarım robotu hasat otonom traktör"
+  ],
+  [
+   "de",
+   "Japan Agrarroboter Ernte autonomer Traktor"
+  ],
+  [
+   "fr",
+   "Japon robot agricole récolte tracteur autonome"
+  ],
+  [
+   "es",
+   "Japón robot agrícola cosecha tractor autónomo"
+  ],
+  [
+   "pt",
+   "Japão robô agrícola colheita trator autônomo"
+  ],
+  [
+   "ja",
+   "農業ロボット 収穫 自動運転トラクター"
+  ],
+  [
+   "zh",
+   "日本 农业机器人 采摘 自动驾驶拖拉机"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Japan agricultural robot harvesting autonomous tractor",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Japan agricultural robot harvesting autonomous tractor",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Japan agricultural robot harvesting autonomous tractor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Japan agricultural robot harvesting autonomous tractor",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Japonya tarım robotu hasat otonom traktör",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Japonya tarım robotu hasat otonom traktör",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Japonya tarım robotu hasat otonom traktör",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Japan Agrarroboter Ernte autonomer Traktor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Japan Agrarroboter Ernte autonomer Traktor",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Japan Agrarroboter Ernte autonomer Traktor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Japon robot agricole récolte tracteur autonome",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Japon robot agricole récolte tracteur autonome",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Japon robot agricole récolte tracteur autonome",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Japón robot agrícola cosecha tractor autónomo",
+   "durum": "sonuc_var",
+   "sayi": 8,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Japón robot agrícola cosecha tractor autónomo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Japón robot agrícola cosecha tractor autónomo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Japão robô agrícola colheita trator autônomo",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Japão robô agrícola colheita trator autônomo",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Japão robô agrícola colheita trator autônomo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "農業ロボット 収穫 自動運転トラクター",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "農業ロボット 収穫 自動運転トラクター",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "農業ロボット 収穫 自動運転トラクター",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "日本 农业机器人 采摘 自动驾驶拖拉机",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "日本 农业机器人 采摘 自动驾驶拖拉机",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "日本 农业机器人 采摘 自动驾驶拖拉机",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 175,
+ "tekil_aday": 72,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.2139/ssrn.6296367",
+   "doi": "10.2139/ssrn.6296367",
+   "baslik": "AI-Driven Closed-Loop Agricultural Robotics for Precision Phenotyping and Autonomous Selective Harvesting",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.2139/ssrn.6296367",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2026.102094",
+   "doi": "10.1016/j.atech.2026.102094",
+   "baslik": "Autonomous navigation of orchard harvesting robot via light-weight salient object detection",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://doi.org/10.1016/j.atech.2026.102094",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmeiip.2026.iip-f2-4",
+   "doi": "10.1299/jsmeiip.2026.iip-f2-4",
+   "baslik": "Verification of Water-Based Mobility and Harvesting Mechanisms for a Junsai Automatic Harvesting Robot",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "The Proceedings of the Conference on Information, Intelligence and Precision Equipment : IIP",
+   "url": "https://doi.org/10.1299/jsmeiip.2026.iip-f2-4",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1109/lra.2025.3542322",
+   "doi": "10.1109/lra.2025.3542322",
+   "baslik": "Autonomous Robotic Pepper Harvesting: Imitation Learning in Unstructured Agricultural Environments",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "IEEE Robotics and Automation Letters",
+   "url": "https://doi.org/10.1109/lra.2025.3542322",
+   "acik_erisim": true,
+   "lisans": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.atech.2024.100454",
+   "doi": "10.1016/j.atech.2024.100454",
+   "baslik": "A small autonomous field robot for strawberry harvesting",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Smart Agricultural Technology",
+   "url": "https://doi.org/10.1016/j.atech.2024.100454",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0304657",
+   "doi": "10.1371/journal.pone.0304657",
+   "baslik": "Designing and development of agricultural rovers for vegetable harvesting and soil analysis.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0304657",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Field experiments indicate that this agricultural rover is effective and promising for improving crop management and soil monitoring in modern agriculture, hence achieving the UN's SDG 2 Zero Hunger goals.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s20092672",
+   "doi": "10.3390/s20092672",
+   "baslik": "Agricultural Robotics for Field Operations",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "http://dx.doi.org/10.3390/s20092672",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The optimization and further development of agricultural robotics are vital, and should be evolved by producing faster processing algorithms, better communication between the robotic platforms and the implements, and advanced sensing systems.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE",
+     "GR",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/rob.21889",
+   "doi": "10.1002/rob.21889",
+   "baslik": "An autonomous strawberry‐harvesting robot: Design, development, integration, and field evaluation",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Journal of Field Robotics",
+   "url": "https://doi.org/10.1002/rob.21889",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Upon an additional attempt, the pick success rate increased to a range of 75–100%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100%"
+     ]
+    },
+    {
+     "cumle": "However, the picking speed improved upon previous systems, taking just 6.1 s for manipulation operation in the one‐arm mode and 4.6 s in the two‐arm mode.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "In addition to manipulation, an improved vision system is more resilient to lighting variations, which was developed based on the modeling of color against light intensity.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25165/j.ijabe.20181106.3605",
+   "doi": "10.25165/j.ijabe.20181106.3605",
+   "baslik": "Adaptive turning control for an agricultural robot tractor",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "International Journal of Agricultural and Biological Engineering",
+   "url": "https://doi.org/10.25165/j.ijabe.20181106.3605",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared to a conventional turning scheme, the time consumption and turning trajectory were decreased by 17% and 21%, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "17%",
+      "21%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s16040578",
+   "doi": "10.3390/s16040578",
+   "baslik": "Vision-Based Leader Vehicle Trajectory Tracking for Multiple Agricultural Vehicles.",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s16040578",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Noise in the data acquisition was reduced by using the least-squares method.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.17341/gazimmfd.1199140",
+   "doi": "10.17341/gazimmfd.1199140",
+   "baslik": "Kamkat meyvesi için derin öğrenmeye dayalı otonom hasat robotu tasarımı",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Gazi Üniversitesi Mühendislik Mimarlık Fakültesi Dergisi",
+   "url": "https://doi.org/10.17341/gazimmfd.1199140",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Ayrıca literatürde hasat performansını düşüren yaprak sorunu ele alınmış ve çözüm önerilmiştir.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy13071780",
+   "doi": "10.3390/agronomy13071780",
+   "baslik": "Row Detection BASED Navigation and Guidance for Agricultural Robots and Autonomous Vehicles in Row-Crop Fields: Methods and Applications",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy13071780",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmemovic.2011.12.399",
+   "doi": "10.1299/jsmemovic.2011.12.399",
+   "baslik": "D203 Improvement of Recognition for Automatic Harvesting of Sweet Pepper by Machine Vision",
+   "yil": 2011,
+   "dil": "ja",
+   "dergi": "The Proceedings of the Symposium on the Motion and Vibration Control",
+   "url": "https://doi.org/10.1299/jsmemovic.2011.12.399",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In consequence, it was possible to improve the distinction ability.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmemecjo.2007.5.0_463",
+   "doi": "10.1299/jsmemecjo.2007.5.0_463",
+   "baslik": "4226 Improvement of Picking Ability for Sweet Pepper Picking Robot in Greenhouse Horticulture",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "The proceedings of the JSME annual meeting",
+   "url": "https://doi.org/10.1299/jsmemecjo.2007.5.0_463",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The improved lighting system substituted LED for fluorescent that was located around the CCD camera.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmermd.2025.2p2-b02",
+   "doi": "10.1299/jsmermd.2025.2p2-b02",
+   "baslik": "Development of automatic citrus unshiu harvesting robot",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "The Proceedings of JSME annual Conference on Robotics and Mechatronics (Robomec)",
+   "url": "https://doi.org/10.1299/jsmermd.2025.2p2-b02",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51470/plantarchives.2024.v24.sp-gabels.023",
+   "doi": "10.51470/plantarchives.2024.v24.sp-gabels.023",
+   "baslik": "AGRICULTURAL FRUIT HARVESTING ROBOT: AN OVERVIEW OF DIGITAL AGRICULTURE",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "PLANT ARCHIVES",
+   "url": "https://doi.org/10.51470/plantarchives.2024.v24.sp-gabels.023",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants13233372",
+   "doi": "10.3390/plants13233372",
+   "baslik": "Advancements in Agricultural Ground Robots for Specialty Crops: An Overview of Innovations, Challenges, and Prospects.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants13233372",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s10846-022-01793-z",
+   "doi": "10.1007/s10846-022-01793-z",
+   "baslik": "A Survey of Robotic Harvesting Systems and Enabling Technologies.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of intelligent & robotic systems",
+   "url": "https://doi.org/10.1007/s10846-022-01793-z",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s22228901",
+   "doi": "10.3390/s22228901",
+   "baslik": "Robotic Platform for Horticulture: Assessment Methodology and Increasing the Level of Autonomy.",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s22228901",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The purpose of the study was to increase the level of autonomy of a robotic platform for picking apple fruits based on a new method, develop a system of factors to determine the effectiveness of the introduction of robots in horticulture, and develop a control system using integrated processing of…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/robotics9040097",
+   "doi": "10.3390/robotics9040097",
+   "baslik": "Localization and Mapping for Robots in Agriculture and Forestry: A Survey",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Robotics",
+   "url": "https://doi.org/10.3390/robotics9040097",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.61467/2007.1558.2020.v11i3.171",
+   "doi": "10.61467/2007.1558.2020.v11i3.171",
+   "baslik": "Review of control on agricultural robot tractors",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "International Journal of Combinatorial Optimization Problems and Informatics",
+   "url": "https://doi.org/10.61467/2007.1558.2020.v11i3.171",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agriengineering2010010",
+   "doi": "10.3390/agriengineering2010010",
+   "baslik": "An Extensive Review of Mobile Agricultural Robotics for Field Operations: Focus on Cotton Harvesting",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "AgriEngineering",
+   "url": "http://dx.doi.org/10.3390/agriengineering2010010",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26740/inajeee.v2n1.p1-6",
+   "doi": "10.26740/inajeee.v2n1.p1-6",
+   "baslik": "Harvesting System for Autonomous Robotic in Agriculture: A Review.",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "INAJEEE Indonesian Journal of Electrical and Eletronics Engineering",
+   "url": "https://doi.org/10.26740/inajeee.v2n1.p1-6",
+   "acik_erisim": true,
+   "lisans": "cc-by-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ID"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1541/ieejjournal.146.612",
+   "doi": "10.1541/ieejjournal.146.612",
+   "baslik": "The Evolution of Agricultural Robotics: Artemy&lt;sup&gt;®&lt;/sup&gt;, a Fully Automated Truss Cherry Tomato Harvesting Robot",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "The Journal of The Institute of Electrical Engineers of Japan",
+   "url": "https://doi.org/10.1541/ieejjournal.146.612",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmermd.2025.2p1-f10",
+   "doi": "10.1299/jsmermd.2025.2p1-f10",
+   "baslik": "Harvesting System for Autonomous Harvesting Robot",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "The Proceedings of JSME annual Conference on Robotics and Mechatronics (Robomec)",
+   "url": "https://doi.org/10.1299/jsmermd.2025.2p1-f10",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s24123753",
+   "doi": "10.3390/s24123753",
+   "baslik": "3D Camera and Single-Point Laser Sensor Integration for Apple Localization in Spindle-Type Orchard Systems.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s24123753",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.51202/9783181024270-533",
+   "doi": "10.51202/9783181024270-533",
+   "baslik": "Outdoor computer vision for aiding agricultural implement hitching by autonomous tractor",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "LAND.TECHNIK AgEng 2023",
+   "url": "https://doi.org/10.51202/9783181024270-533",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s23104944",
+   "doi": "10.3390/s23104944",
+   "baslik": "Development of Path Generation and Algorithm for Autonomous Combine Harvester Using Dual GPS Antenna.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s23104944",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s23083810",
+   "doi": "10.3390/s23083810",
+   "baslik": "Recognition and Counting of Apples in a Dynamic State Using a 3D Camera and Deep Learning Algorithms for Robotic Harvesting Systems.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s23083810",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In terms of counting apples, YOLOv5 and YOLOv7 showed a higher number of detections in outdoor dynamic conditions, achieving a counting accuracy of 86.6%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "86.6%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22451/5817.ibj2022.vol6.1.11064",
+   "doi": "10.22451/5817.ibj2022.vol6.1.11064",
+   "baslik": "Robotización en la Industria y la Agricultura",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Iberoamerican Business Journal",
+   "url": "https://doi.org/10.22451/5817.ibj2022.vol6.1.11064",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy12071594",
+   "doi": "10.3390/agronomy12071594",
+   "baslik": "Autonomous Robotic System for Pumpkin Harvesting",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy12071594",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "HU",
+     "IR",
+     "JP",
+     "SK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-3-030-75271-2_5",
+   "doi": "10.1007/978-3-030-75271-2_5",
+   "baslik": "A Novel Design for an Autonomous Mobile Agricultural Fruit Harvesting Robot",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Mechanisms and Machine Science",
+   "url": "https://doi.org/10.1007/978-3-030-75271-2_5",
+   "acik_erisim": false,
+   "lisans": "https://www.springer.com/tdm",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12677/hjas.2021.112018",
+   "doi": "10.12677/hjas.2021.112018",
+   "baslik": "Research Status of Fruit Picking Robot Picking Device",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Hans Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.12677/hjas.2021.112018",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.26745/ahbvuibfd.706304",
+   "doi": "10.26745/ahbvuibfd.706304",
+   "baslik": "Otonom Kara ve Hava Araçları ile Akıllı Tarım: Hasat Optimizasyonu Üzerine Bir Uygulama",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Ankara Hacı Bayram Veli Üniversitesi İktisadi ve İdari Bilimler Fakültesi  Dergisi",
+   "url": "https://doi.org/10.26745/ahbvuibfd.706304",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29136/mediterranean.805378",
+   "doi": "10.29136/mediterranean.805378",
+   "baslik": "RTK GPS alıcısının yön açısı ölçüm doğruluğunun dijital pusula yardımı ile belirlenmesi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Mediterranean Agricultural Sciences",
+   "url": "https://doi.org/10.29136/mediterranean.805378",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5154/r.inagbi.2014.05.004",
+   "doi": "10.5154/r.inagbi.2014.05.004",
+   "baslik": "TRAJECTORY OF A TRACTOR WITH AUTOMATIC GUIDANCE",
+   "yil": 2014,
+   "dil": "es",
+   "dergi": "Ingeniería Agrícola y Biosistemas",
+   "url": "https://doi.org/10.5154/r.inagbi.2014.05.004",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Using vector equations, the ideal trajectory was obtained; it was also observed that in straight line travel, when the speed was increased from 5 to 9 km∙h-1, the mean trajectory error increased from 2.0 to 7.0 cm.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In the case of center pivot travel, with the same increase in speed, the mean error increased from 6.1 to 7.8 cm, with significant differences among treatments (P ≤ 0.05).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3182/20130327-3-jp-3017.00022",
+   "doi": "10.3182/20130327-3-jp-3017.00022",
+   "baslik": "Development of Robot Tractor Associating with Human-drive Tractor for Farm Work",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "IFAC Proceedings Volumes",
+   "url": "https://doi.org/10.3182/20130327-3-jp-3017.00022",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:robot farming system using multiple robot tractors in japan",
+   "doi": null,
+   "baslik": "Robot Farming System Using Multiple Robot Tractors in Japan",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "World Congress",
+   "url": "http://www.nt.ntnu.no/users/skoge/prost/proceedings/ifac11-proceedings/data/html/papers/3838.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "One of the key elements of the robot farming system is that it should be more economical to the farmers.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmemecjo.2007.5.0_461",
+   "doi": "10.1299/jsmemecjo.2007.5.0_461",
+   "baslik": "4225 A consideration on success rate improvement for a robot to harvest strawberry grown on table top culture",
+   "yil": 2007,
+   "dil": "ja",
+   "dergi": "The proceedings of the JSME annual meeting",
+   "url": "https://doi.org/10.1299/jsmemecjo.2007.5.0_461",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "To solve the problem, it was considered that machine vision recognition, addition of a rotational joint for bending peduncles, and horticultural approach to enhance to expose hidden fruits and peduncles.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmemecjo.2007.5.0_469",
+   "doi": "10.1299/jsmemecjo.2007.5.0_469",
+   "baslik": "4229 The labeling of the crop object in the Mikan Harvest Robot",
+   "yil": 2007,
+   "dil": "ja",
+   "dergi": "The proceedings of the JSME annual meeting",
+   "url": "https://doi.org/10.1299/jsmemecjo.2007.5.0_469",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.23919/sice48898.2020.9240351",
+   "doi": "10.23919/sice48898.2020.9240351",
+   "baslik": "Model predictive driving for tractor-trailer mobile robot with an omni-directional tractor",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "2020 59th Annual Conference of the Society of Instrument and Control Engineers of Japan (SICE)",
+   "url": "https://doi.org/10.23919/sice48898.2020.9240351",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmemecjo.2007.5.0_467",
+   "doi": "10.1299/jsmemecjo.2007.5.0_467",
+   "baslik": "4228 A Control Method for Tomato Cluster Harvesting Robot",
+   "yil": 2007,
+   "dil": "ja",
+   "dergi": "The proceedings of the JSME annual meeting",
+   "url": "https://doi.org/10.1299/jsmemecjo.2007.5.0_467",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.energy.2022.126520",
+   "doi": "10.1016/j.energy.2022.126520",
+   "baslik": "Motion energy perspective of tracked locomotion system of autonomous tractor-trailer robot",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Energy",
+   "url": "https://doi.org/10.1016/j.energy.2022.126520",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3182/20110828-6-it-1002.03355",
+   "doi": "10.3182/20110828-6-it-1002.03355",
+   "baslik": "Autonomous Navigation System of Crawler-Type Robot Tractor",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "IFAC Proceedings Volumes",
+   "url": "https://doi.org/10.3182/20110828-6-it-1002.03355",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3724/sp.j.1004.2011.00471",
+   "doi": "10.3724/sp.j.1004.2011.00471",
+   "baslik": "Stabilization of Multi-steering Tractor-trailer Mobile Robot",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Acta Automatica Sinica",
+   "url": "https://doi.org/10.3724/sp.j.1004.2011.00471",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1299/jsmermd.2008._2a1-b03_1",
+   "doi": "10.1299/jsmermd.2008._2a1-b03_1",
+   "baslik": "2A1-B03 Development of Asparagus Harvesting Robot",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "The Proceedings of JSME annual Conference on Robotics and Mechatronics (Robomec)",
+   "url": "https://doi.org/10.1299/jsmermd.2008._2a1-b03_1",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:ja"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 26,
+  "ornek": [
+   {
+    "baslik": "ANALYSIS OF THE INFLUENCE GEOMETRIC PARAMETERS THE TRACKED DRIVE ON THE MANOEUVRABILITY OF THE AUTONOMOUS AGRICULTURAL ROBOT AGBOT 5.115T2",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Agroéquipements intelligents et robotique pour l'agriculture de demain : l'Unité TSCF, lieu d'innovation pour le développement des nouvelle…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Ethik autonomer Waffensysteme",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A Review of Key Technologies for Mountainous Characteristic Agricultural Robots Based on Embodied Intelligence.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "From compaction to coexistence: A review of chassis engineering for intelligent agricultural machinery in complex paddy field ecosystems.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Applications of sensor-based technologies in vegetable crops: a narrative review.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Bitkisel Tarımda Kullanılan Ürün İzleme Teknolojilerinin İncelenmesi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Smart agriculture in Asia.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Robô Autônomo para Rondas de Supervisão de Manômetros Analógicos Industriais: Uma Abordagem de Visão Computaciona",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "DESENVOLVIMENTO DE PROTÓTIPO DE ROBÔ AUTÔNOMO DE COLETA DE LIXO",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Sensing and Perception in Robotic Weeding: Innovations and Limitations for Digital Agriculture.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "DESARROLLO TECNOLÓGICO EN EL CAMPO: UNA INVESTIGACIÓN DESDE LOS RANCHOS PLATANEROS DE TEAPA TABASCO",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1371/journal.pone.0304657",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC11192377",
+   "durum": "okundu",
+   "sozcuk": 6722,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Field experiments indicate that this agricultural rover is effective and promising for improving crop management and soil monitoring in modern agriculture, hence achieving the UN’s SDG 2 Zero Hunger goals.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Technological innovations were responsible for a 15.7 percent increase in the overall performance of China, a 47.4 percent increase in overall performance in Japan, and an 84.2 percent increase in the United States between 1960 and 1980 [4].",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "However, we opted to reduce the computational complexity for the 6-dof robot arm and curtail the possible solution into a single valued solution that would be a satisfactory sub-optimal solution in all the use cases we aim for.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "To train the model, 150 epochs have been used, which tested the training performances and increased the rate of precision.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The model rapidly enhanced its precision, recall, and mean average precision metrics, displaying significant improvement until approximately 150 epochs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Also, there is an indication of the model overfitting the training data, quantified by an increase in the difference between training and validation loss around 150 epochs.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Crop yield and general soil health are improved by a 4:2:1 NPK ratio in the soil [24].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "To ensure that the correct ripe tomato is always included in the input images, the ripe tomato detective should be used.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The findings indicate that before selecting tomatoes, the end-effector should be turned three times about the fruit, first clockwise for 60°, then counterclockwise for 120°, until the fruit is 60° counterclockwise to the initial alignment.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The findings indicate that before selecting tomatoes, the end-effector should be turned three times in reference to the fruit, first clockwise for 60°, then counterclockwise for 120°, until the fruit is 60° counterclockwise to the initial alignment [6].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  },
+  {
+   "doi": "10.3390/s20092672",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/1424-8220/20/9/2672/pdf",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1002/rob.21889",
+   "lisans": "cc-by-nc-nd",
+   "yol": "açık PDF https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/rob.21889",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/s16040578",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC4851092",
+   "durum": "okundu",
+   "sozcuk": 5000,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "Furthermore, the accuracy of the leader-follower relative position observation was improved after data estimation and smoothing, and the RMS errors of the relative distance and relative angle were reduced to 4.6 cm and 2.87°, respectively (Figure 11).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Compared with the camera observation data before estimation and smoothing, the dispersion of the estimated and smoothed data were also reduced, with the standard deviations of the relative distance and relative angle reduced from 4.9 to 4.2 cm and 3.74 to 2.55°, respectively (Figure 12).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The FOLLOW and GOTO algorithms were developed to control multiple vehicles in a flexible way, both in formation and independently [5].When considering the farming task style, a common operational method of multiple autonomous vehicles should be effective when an autonomous or a human-driven leader…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "In further research, the leader should be converted to a remote control unit to make it unnecessary for the operator to be on-board the leader vehicle.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Noise in the data acquisition was reduced by using the least-squares method.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "To expand the scope to adapt to various illumination conditions, a commonly used normal distribution of the image histogram method was utilized to enhance image contrast.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The estimation and smoothing of the observation data were necessary to ensure the accurate tracking of the leader vehicle and also to improve the motion stability of the follower vehicle.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "To improve the control freedom of the follower vehicle to realize the tracking of the uncertain leader vehicle trajectory, a control point C, located on the centerline of the follower vehicle, was introduced.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In comparison with the straight path, the turning and zigzag path tracking showed higher error.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "To expand the scope to adapt to various illumination conditions, the image contrast was enhanced using a histogram method that ensured stable observation under various light conditions while conducting experiments during the daytime.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Jiangsu University",
+    "sayi": 36
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 35
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 34
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 24
+   },
+   {
+    "ad": "Hokkaido University",
+    "sayi": 22
+   },
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 18
+   },
+   {
+    "ad": "Nanjing Institute of Agricultural Mechanization",
+    "sayi": 18
+   },
+   {
+    "ad": "China Agricultural University",
+    "sayi": 17
+   },
+   {
+    "ad": "Nanjing Agricultural University",
+    "sayi": 14
+   },
+   {
+    "ad": "Universidad Politécnica de Madrid",
+    "sayi": 14
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 13
+   },
+   {
+    "ad": "Leibniz Association",
+    "sayi": 13
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "China",
+    "sayi": 180
+   },
+   {
+    "ad": "United States",
+    "sayi": 147
+   },
+   {
+    "ad": "India",
+    "sayi": 139
+   },
+   {
+    "ad": "Japan",
+    "sayi": 98
+   },
+   {
+    "ad": "Italy",
+    "sayi": 72
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 64
+   },
+   {
+    "ad": "Germany",
+    "sayi": 53
+   },
+   {
+    "ad": "Spain",
+    "sayi": 51
+   },
+   {
+    "ad": "Canada",
+    "sayi": 41
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 38
+   },
+   {
+    "ad": "Australia",
+    "sayi": 34
+   },
+   {
+    "ad": "France",
+    "sayi": 33
+   }
+  ],
+  "turkiye": 28
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 185.0,
+ "ram_mb_tepe": 29.6,
+ "ts": "2026-12-14T06:23:48Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 2,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.31908/19098367.3814",
+    "baslik": "Planificación de trayectorias por técnica de A* y suavizado por curvas de Bezier para la herramienta del sistema de remoción de maleza de un robot dedicado a labores de agricultura de precisión",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3182/20101206-3-jp-3009.00027",
+    "baslik": "Robotic weeding of a maize field based on navigation data of the tractor that performed the seeding",
+    "kaynak": "pilot-global-solutions-20/05-robotik-yabanci-ot",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

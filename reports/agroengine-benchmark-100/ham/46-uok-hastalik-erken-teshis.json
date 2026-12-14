@@ -1,0 +1,1728 @@
+{
+ "no": 46,
+ "ad": "uok-hastalik-erken-teshis",
+ "baslik": "Uçucu bileşiklerle hastalık erken teşhisi",
+ "soru": "Uçucu organik bileşik (VOC) ölçümü ve elektronik burun bitki hastalıklarını belirtiden ne kadar önce ve hangi doğrulukla tespit etti?",
+ "sorgular": [
+  [
+   "en",
+   "volatile organic compounds electronic nose plant disease early detection"
+  ],
+  [
+   "tr",
+   "uçucu organik bileşik elektronik burun bitki hastalığı erken teşhis"
+  ],
+  [
+   "de",
+   "flüchtige organische Verbindungen elektronische Nase Pflanzenkrankheit"
+  ],
+  [
+   "fr",
+   "composés organiques volatils nez électronique maladie des plantes"
+  ],
+  [
+   "es",
+   "compuestos orgánicos volátiles nariz electrónica enfermedad"
+  ],
+  [
+   "pt",
+   "compostos orgânicos voláteis nariz eletrônico doença"
+  ],
+  [
+   "ja",
+   "揮発性有機化合物 電子鼻 病害 早期診断"
+  ],
+  [
+   "zh",
+   "挥发性有机物 电子鼻 病害 早期检测"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "volatile organic compounds electronic nose plant disease early detection",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "volatile organic compounds electronic nose plant disease early detection",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "volatile organic compounds electronic nose plant disease early detection",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "volatile organic compounds electronic nose plant disease early detection",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "uçucu organik bileşik elektronik burun bitki hastalığı erken teşhis",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "uçucu organik bileşik elektronik burun bitki hastalığı erken teşhis",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "uçucu organik bileşik elektronik burun bitki hastalığı erken teşhis",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "flüchtige organische Verbindungen elektronische Nase Pflanzenkrankheit",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "flüchtige organische Verbindungen elektronische Nase Pflanzenkrankheit",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "flüchtige organische Verbindungen elektronische Nase Pflanzenkrankheit",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "composés organiques volatils nez électronique maladie des plantes",
+   "durum": "sonuc_var",
+   "sayi": 8,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "composés organiques volatils nez électronique maladie des plantes",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "composés organiques volatils nez électronique maladie des plantes",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "compuestos orgánicos volátiles nariz electrónica enfermedad",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "compuestos orgánicos volátiles nariz electrónica enfermedad",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "compuestos orgánicos volátiles nariz electrónica enfermedad",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "bağlantı: TimeoutError",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "compostos orgânicos voláteis nariz eletrônico doença",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "compostos orgânicos voláteis nariz eletrônico doença",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "compostos orgânicos voláteis nariz eletrônico doença",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "揮発性有機化合物 電子鼻 病害 早期診断",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "揮発性有機化合物 電子鼻 病害 早期診断",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "揮発性有機化合物 電子鼻 病害 早期診断",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "挥发性有机物 电子鼻 病害 早期检测",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "挥发性有机物 电子鼻 病害 早期检测",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "挥发性有机物 电子鼻 病害 早期检测",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 186,
+ "tekil_aday": 80,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/molecules28041598",
+   "doi": "10.3390/molecules28041598",
+   "baslik": "On-Site Detection of Volatile Organic Compounds (VOCs)",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Molecules",
+   "url": "https://doi.org/10.3390/molecules28041598",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": [
+     "five years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/bios12040239",
+   "doi": "10.3390/bios12040239",
+   "baslik": "Emerging Methods of Monitoring Volatile Organic Compounds for Detection of Plant Pests and Disease",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Biosensors",
+   "url": "https://doi.org/10.3390/bios12040239",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA",
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3923/pjbs.2026.179.192",
+   "doi": "10.3923/pjbs.2026.179.192",
+   "baslik": "Finding Hidden Huanglongbing using an Electronic Nose.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Pakistan journal of biological sciences : PJBS",
+   "url": "https://doi.org/10.3923/pjbs.2026.179.192",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/aab.12272",
+   "doi": "10.1111/aab.12272",
+   "baslik": "Early detection of bacterial diseases in apple plants by analysis of volatile organic compounds profiles and use of electronic nose",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Annals of Applied Biology",
+   "url": "https://doi.org/10.1111/aab.12272",
+   "acik_erisim": null,
+   "lisans": "http://doi.wiley.com/10.1002/tdm_license_1.1",
+   "bulan": [
+    "crossref:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:early detection of diseases in tomato crops an electronic nose and intelligent systems approach",
+   "doi": null,
+   "baslik": "Early detection of diseases in tomato crops: An electronic nose and intelligent systems approach",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Research Repository (Delft University of Technology)",
+   "url": "https://resolver.tudelft.nl/8a8d7f87-7012-4786-8518-6e8f7eb613a6",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/s26134072",
+   "doi": "10.3390/s26134072",
+   "baslik": "AI and IoT in Sugar Beet Systems: A Review of Monitoring, VOC Sensing, and Post-Harvest Applications.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s26134072",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "AI technologies are also shown to enhance supply chain efficiency through improved demand forecasting, logistics optimization, and real-time data analytics.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1909243",
+   "doi": "10.3389/fpls.2026.1909243",
+   "baslik": "VOC biomarker-based wearable gas sensors for real-time &lt;i&gt;in situ&lt;/i&gt; monitoring of plant stress and health: applications and technical barriers.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2026.1909243",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fnut.2026.1948342",
+   "doi": "10.3389/fnut.2026.1948342",
+   "baslik": "Enzymatic browning in fresh-cut fruits and vegetables: a comprehensive review of biochemical etiologies, detection techniques, and control strategies.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in nutrition",
+   "url": "https://doi.org/10.3389/fnut.2026.1948342",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "While sPPO assays remain valuable for mechanistic screening, evidence from a limited number of comparative studies suggests they may not fully predict inhibitor performance in intact food matrices, and the extent of this limitation requires further investigation.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1080/10408398.2025.2562369",
+   "doi": "10.1080/10408398.2025.2562369",
+   "baslik": "Volatile biomarkers of fungal infection and mycotoxin contamination in fruits and vegetables: emerging targets for monitoring and early warning.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Critical reviews in food science and nutrition",
+   "url": "https://doi.org/10.1080/10408398.2025.2562369",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Fruits and vegetables are highly vulnerable to postharvest spoilage caused by fungal infections, resulting in substantial economic losses and health risks due to mycotoxin contamination.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/chemosensors6040045",
+   "doi": "10.3390/chemosensors6040045",
+   "baslik": "Applications of Electronic-Nose Technologies for Noninvasive Early Detection of Plant, Animal and Human Diseases",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Chemosensors",
+   "url": "http://dx.doi.org/10.3390/chemosensors6040045",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "doaj:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CH",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s18020378",
+   "doi": "10.3390/s18020378",
+   "baslik": "Plant Pest Detection Using an Artificial Nose System: A Review",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s18020378",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s17112596",
+   "doi": "10.3390/s17112596",
+   "baslik": "Potential Applications and Limitations of Electronic Nose Devices for Plant Disease Diagnosis",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s17112596",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In conclusion, the use of electronic nose technology is suggested to assist, direct, and optimise traditionally adopted diagnostic techniques.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s00374-010-0442-3",
+   "doi": "10.1007/s00374-010-0442-3",
+   "baslik": "Volatile organic compounds (VOCs) in soils",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Biology and Fertility of Soils",
+   "url": "https://doi.org/10.1007/s00374-010-0442-3",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s6111428",
+   "doi": "10.3390/s6111428",
+   "baslik": "Application of Electronic Noses for Disease Diagnosis and Food Spoilage Detection",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s6111428",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results suggest the possibility of using this new technology both inmedical diagnostics and in food control management.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.46254/ap07.20260301",
+   "doi": "10.46254/ap07.20260301",
+   "baslik": "Volatile Organic Compounds (VOCs) Biomarker-based Early Warning System for Spodoptera frugiperda Detection and Monitoring Using an Electronic Nose",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Proceedings of the International Conference on Industrial Engineering and Operations Management",
+   "url": "https://doi.org/10.46254/ap07.20260301",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Results show that VOC responses from fall armyworm-infested plants significantly increased, while mechanically damaged plants spiked quickly but then decreased rapidly compared to healthy plants.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Traditional management methods are often ineffective, as this pest grows rapidly and spreads widely."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15224039",
+   "doi": "10.3390/foods15224039",
+   "baslik": "Effects of Different LED Light-Quality Treatments on Bioactive Compounds and Instrumental Sensory Profiles of Tea Chrysanthemum.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15224039",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Principal component analysis suggested that several compounds, including octyl 2-methylpropanoate, germacrene D, and bornyl acetate were associated with the separation of white-light-treated samples and could serve as candidate discriminating compounds.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "GC-MS-based volatile profiling detected 1948 volatile metabolites, and higher relative abundances of several aroma-related compounds were observed under white light.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Overall, blue light was associated with the highest composite index of the five measured bioactive compounds, whereas white light was associated with higher relative abundances of several potentially aroma-relevant volatile compounds.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.9734/jsrr/2025/v31i103580",
+   "doi": "10.9734/jsrr/2025/v31i103580",
+   "baslik": "E-NOSE Technology: An Eminent Tool for Early Detection of Plant Diseases",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Scientific Research and Reports",
+   "url": "https://doi.org/10.9734/jsrr/2025/v31i103580",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22302/iribb.jur.mp.v90i1.472",
+   "doi": "10.22302/iribb.jur.mp.v90i1.472",
+   "baslik": "Potensi electronic nose 118 untuk mendeteksi penyakit busuk pangkal batang pada kelapa sawit",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Menara Perkebunan",
+   "url": "http://mp.iribb.org/index.php/mpjurnal/article/view/472",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ID"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15332/dt.inv.2021.01860",
+   "doi": "10.15332/dt.inv.2021.01860",
+   "baslik": "Evaluación de las emisiones de H2S, NH3 y compuestos orgánicos volátiles en la PTAR el salitre a través del régimen climático de Bogotá",
+   "yil": 2021,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.15332/dt.inv.2021.01860",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:colonización bronquial por pseudomonas aeruginosa en pacientes con bronquiectasias nuevos métodos diagnósticos",
+   "doi": null,
+   "baslik": "Colonización bronquial por Pseudomonas aeruginosa en pacientes con bronquiectasias : nuevos métodos diagnósticos",
+   "yil": 2017,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://ddd.uab.cat/pub/tesis/2017/hdl_10803_457710/grsc1de1.pdf",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.70010/fpel4049",
+   "doi": "10.70010/fpel4049",
+   "baslik": "Dosage de composés organiques volatils dans l’air par spectrométrie de masse",
+   "yil": 2012,
+   "dil": "fr",
+   "dergi": "PhareSST",
+   "url": "https://doi.org/10.70010/fpel4049",
+   "acik_erisim": true,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Volume et débit d'échantillonnage recommandés VEMP 1 : Voir en annexe II.VECD 1 : Voir en annexe II.Analyse Chromatographe en phase gazeuse couplé à un spectromètre de masse (GC-MS).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1166/sl.2011.1479",
+   "doi": "10.1166/sl.2011.1479",
+   "baslik": "Electronic Nose System for Ganoderma Detection",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Sensor Letters",
+   "url": "https://doi.org/10.1166/sl.2011.1479",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/foods15213981",
+   "doi": "10.3390/foods15213981",
+   "baslik": "Artificial Intelligence-Driven Tea Quality Evaluation: A State-of-the-Art Review.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Foods (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/foods15213981",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "five years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.47197/retos.v49.97451",
+   "doi": "10.47197/retos.v49.97451",
+   "baslik": "Calidad de vida y hábitos saludables en las aulas. Una alternativa para el diagnóstico y monitorización de la diabetes mellitus a través de compuestos volátiles orgánicos (Quality of life and healthy habits in the class…",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "Retos",
+   "url": "https://doi.org/10.47197/retos.v49.97451",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "sistematik derleme",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Se concluye que la principal ventaja de este enfoque muestra un método no invasivo que puede ayudar a mejorar la calidad de vida de las personas.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "It’s concluded that the main advantage of this approach shows a non invasive method that can help improve people’s quality of life.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.35172/rvz.2020.v27.524",
+   "doi": "10.35172/rvz.2020.v27.524",
+   "baslik": "UTILIZAÇÃO DO NARIZ ELETRÔNICO (e-nose) COMO FERRAMENTA DE ANÁLISE RÁPIDA DE ALIMENTOS",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "Veterinária e Zootecnia",
+   "url": "https://doi.org/10.35172/rvz.2020.v27.524",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It has been increasingly studied for food analysis, due to its ease of handling, low cost and rapid testing, indicating benefits for the industrial and laboratory routine.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12938-026-01580-z",
+   "doi": "10.1186/s12938-026-01580-z",
+   "baslik": "Operational mechanisms and application advances in artificial olfactory systems.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Biomedical engineering online",
+   "url": "https://doi.org/10.1186/s12938-026-01580-z",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The comparative analysis indicates that bioreceptor-based platforms achieve superior sensitivity suitable for trace biomarker detection, whereas nonbioreceptor-based sensors offer enhanced operational stability for continuous monitoring, and hybrid architectures integrating biological selectivity w…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fnut.2026.1930432",
+   "doi": "10.3389/fnut.2026.1930432",
+   "baslik": "Functional resilience strategies for environmental destabilization of antagonistic yeast metabolite-mediated postharvest biocontrol management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in nutrition",
+   "url": "https://doi.org/10.3389/fnut.2026.1930432",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.70368/gecs.v1i1.11353",
+   "doi": "10.70368/gecs.v1i1.11353",
+   "baslik": "Emissões de compostos orgânicos voláteis no contexto das doenças respiratórias: revisão de escopo",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Gestão &amp; Cuidado em Saúde",
+   "url": "https://doi.org/10.70368/gecs.v1i1.11353",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/chemosensors8030073",
+   "doi": "10.3390/chemosensors8030073",
+   "baslik": "Robust and Rapid Detection of Mixed Volatile Organic Compounds in Flow Through Air by a Low Cost Electronic Nose",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Chemosensors",
+   "url": "https://doi.org/10.3390/chemosensors8030073",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/978-1-0716-5743-0_19",
+   "doi": "10.1007/978-1-0716-5743-0_19",
+   "baslik": "Electronic Nose for the Detection of Volatile Organic Compounds",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Springer Protocols Handbooks",
+   "url": "https://doi.org/10.1007/978-1-0716-5743-0_19",
+   "acik_erisim": false,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.32629/eep.v9i1.3038",
+   "doi": "10.32629/eep.v9i1.3038",
+   "baslik": "挥发性有机物快速检测方法对比与应用评价",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "生态环境与保护",
+   "url": "https://doi.org/10.32629/eep.v9i1.3038",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.37155/3041-0827-0201-74",
+   "doi": "10.37155/3041-0827-0201-74",
+   "baslik": "挥发性有机化合物光离子化检测仪示值误差测量结果不确定度评定",
+   "yil": 2026,
+   "dil": "zh",
+   "dergi": "工程技术与质量管理",
+   "url": "https://doi.org/10.37155/3041-0827-0201-74",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.56050/rm-47-2-003",
+   "doi": "10.56050/rm-47-2-003",
+   "baslik": "Nuevas tecnologías e innovaciones en el tamizaje del cáncer de pulmón",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Medicina",
+   "url": "https://doi.org/10.56050/rm-47-2-003",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Los esfuerzos actuales se centran en el diseño e implementación de métodos de diagnóstico temprano eficientes, en particular mediante la tomografía computarizada de baja dosis (LDCT), que ha demostrado mejorar las tasas de supervivencia.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5239157",
+   "doi": "10.2139/ssrn.5239157",
+   "baslik": "Rapid Detection of Volatile Organic Compound -Based Odor Compounds in Water Using Gas Chromatography–Flame Ionization Detection/Olfactometry Based Electronic Nose",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "SSRN Electronic Journal",
+   "url": "https://doi.org/10.2139/ssrn.5239157",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5162/eurosensorsxxxvi/ot5.180",
+   "doi": "10.5162/eurosensorsxxxvi/ot5.180",
+   "baslik": "OT5.180 - Development and Optimization of SPRI-based Electronic Nose for Highly Selective Detection of Volatile Organic Compounds",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Lectures",
+   "url": "https://doi.org/10.5162/eurosensorsxxxvi/ot5.180",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.62836/environment.v1i1.148",
+   "doi": "10.62836/environment.v1i1.148",
+   "baslik": "环境检测中挥发性有机物检测方法的作用探讨",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "环球资源与环境进展",
+   "url": "https://doi.org/10.62836/environment.v1i1.148",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22463/0122820x.2955",
+   "doi": "10.22463/0122820x.2955",
+   "baslik": "Análisis de volátiles en el proceso de fermentado de cacao, mediante una nariz electrónica para el control de calidad del producto en Norte de Santander-Cúcuta",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Respuestas",
+   "url": "https://doi.org/10.22463/0122820x.2955",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 43,
+  "ornek": [
+   {
+    "baslik": "Flüchtige organische Verbindungen in der Ausatemluft sind bei leichtem allergischem Asthma signifikant verändert und reagieren auf eine spe…",
+    "neden": "dışlama terimi: patient"
+   },
+   {
+    "baslik": "SPE-Type Collection Device for Volatile Organic Compounds",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "An Overview of the Legal Framework for Volatile Organic Compounds (VOCs)",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "挥发性有机物废气治理工艺对比及工程优化研究",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Electronic Nose Technology for Tea Quality Control, from Current Applications to Intelligent Manufacturing Prospects.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Recent developments in strawberry aroma: Essential aroma-active components and their formation mechanisms, influencing factors, and analyti…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Plant Wearable Sensors for Data-Driven Precision Agriculture: From Multilevel Sensing to Crop-State Assessment and Adaptive Management.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "From detection to decision: molecular, genomic, and AI innovations for managing &lt;i&gt;Ganoderma boninense&lt;/i&gt; in oil palm.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Effects of different drying methods on the aroma and metabolic profiles of &lt;i&gt;Chrysanthemum morifolium&lt;/i&gt; cv. Chuju.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Advances in Salt Reduction in Salt-Dependent Traditional Fermented Foods: From Microecological Responses to Flavor and Safety Control.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Asthma: Flüchtige organische Substanzen als Biomarker für eosinophile Atemwegsinflammation",
+    "neden": "dışlama terimi: patient"
+   },
+   {
+    "baslik": "Electronic Nose for Detecting Colorectal Cancer",
+    "neden": "dışlama terimi: cancer"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/molecules28041598",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/1420-3049/28/4/1598/pdf?version=1676867397",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/bios12040239",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.mdpi.com/2079-6374/12/4/239/pdf?version=1649848834",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.3390/s26134072",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC13363746",
+   "durum": "okundu",
+   "sozcuk": 10286,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumleler": [
+    {
+     "cumle": "Producing sugar from sugar beet is often considered more economically favorable than extracting sugar from sugarcane because sugar beet typically contains approximately 25% more sugar than sugarcane [10].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "25%"
+     ]
+    },
+    {
+     "cumle": "According to the United Nations Food and Agriculture Organization (FAO), nearly one-third of all food produced for human consumption, approximately 1.3 billion tons, is either lost or wasted every year, representing an estimated economic loss of around USD 990 billion globally [20,21].",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "In Ethiopia alone, reducing post-harvest losses could potentially provide sufficient food for approximately 23 million people while saving the government an estimated USD 1.2 billion annually in food import costs [25].",
+     "sinif": "arka plan",
+     "birimler": []
+    },
+    {
+     "cumle": "Studies have suggested that the implementation of technological solutions in storage facilities alone could reduce post-harvest losses from as high as 50–60% to as little as 1–2% when appropriate monitoring and management systems are applied [31].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2%",
+      "60%"
+     ]
+    },
+    {
+     "cumle": "In one study, an SnO2/TiO2-based flexible sensor demonstrated a clear selective response to acetic acid vapor when exposed to UV light, suggesting that light-assisted sensing can enhance VOC detection performance without relying on high-temperature operation [91].",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "For industrial implementation, AI-based VOC monitoring systems should be modular and compatible with existing control infrastructure, including Programmable Logic Controllers (PLCs) and Supervisory Control and Data Acquisition (SCADA) systems.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Instead of functioning only as separate monitoring dashboards, these systems should be able to support automatic decisions, such as activating ventilation or cooling when early fermentation indicators are detected.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "AI technologies are also shown to enhance supply chain efficiency through improved demand forecasting, logistics optimization, and real-time data analytics.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "As a result, increasing attention has been directed toward the use of advanced digital technologies that can improve monitoring, transparency, and decision-making across the supply chain.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Emerging technologies such as blockchain and artificial intelligence (AI) have shown considerable potential for improving post-harvest management by enhancing traceability, optimizing logistics, and enabling data-driven decision-making processes [29,30].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "These losses are primarily attributed to ineffective harvesting techniques, inadequate storage infrastructure, insufficient processing facilities, and limited access to modern agricultural technologies [27]."
+   ],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "atlandi": "D06 süre sınırı"
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 301.5,
+ "ram_mb_tepe": 28.9,
+ "ts": "2026-12-14T06:13:03Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": [
+   "tam_metin",
+   "kurum_ulke"
+  ]
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 0,
+  "bugunku_kurallarla_bulgu": 0,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": []
+ },
+ "publish_enabled": false
+}
