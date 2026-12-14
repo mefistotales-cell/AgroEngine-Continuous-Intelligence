@@ -4,6 +4,7 @@ K0  #432 kuralları   : yayın düzeyinde ilgi denetimi yok; sayı içeren çöz
 K1  kalite katmanı   : konu + çözüm + tarım bağlamı denetimi, cümle-soru ilişkisi ve karşılaştırma; ders kaydı uygulanmaz
                        (dışlama terimi yok, arka plan kalıbı yalnız temel hâliyle, birim şartı yok).
 K2  etkin dersler    : config/arastirma_dersleri.json'daki etkin derslerin hepsi (bugünkü davranış).
+K3  K2 + D10 adayı   : ilgili yayının özetindeki cümle, görev terimi içermese de soruyla ilişkili sayılır.
 
 Adaylar bir kez çekilir (önbellek, depo dışında; özet metni depoya yazılmaz) ve üç kural seti aynı adaylara uygulanır;
 böylece fark yalnız kurallardan gelir. Doğruluk, kural kararları görülmeden etiketlenen rastgele örneklemle ölçülür.
@@ -52,21 +53,28 @@ def kural_setleri():
     gc.ARKA_PLAN = TEMEL_ARKA_PLAN
     return {"K0": {"cfg": k1, "arka": None, "birim": False, "yayin": False},
             "K1": {"cfg": k1, "arka": TEMEL_ARKA_PLAN, "birim": False, "yayin": True},
-            "K2": {"cfg": k2, "arka": k2_arka, "birim": True, "yayin": True, "dersler": k2.get("uygulanan_dersler")}}
+            "K2": {"cfg": k2, "arka": k2_arka, "birim": True, "yayin": True, "dersler": k2.get("uygulanan_dersler")},
+            "K3": {"cfg": k2, "arka": k2_arka, "birim": True, "yayin": True, "devral": True,
+                   "dersler": (k2.get("uygulanan_dersler") or []) + ["D10 (aday: cümle ilgisi yayından devralınır)"]}}
 
 
 def sayi_var(c):
     return bool(gc.ck.SAYI.search(gc.ck.ATIF_NO.sub(" ", c)))
 
 
-def cumle_bulgu_mu(c, g, ks):
+def cumle_bulgu_mu(c, g, ks, yayin_ilgili=False):
+    """yayin_ilgili: cümle konu + çözüm + tarım bağlamı denetimini geçmiş yayının özetinden gelir; ilgi yayından devralınır."""
     if not ks["yayin"]:  # K0: sayı içeren çözüm cümlesi
         return sayi_var(c)
-    if gc.SIFIR.search(c) or ks["arka"].search(c):
+    if gc.ad.etkisiz(c) or ks["arka"].search(c):
         return False
-    if not gc.desen(g["konu"] + g["cozum"]).search(gc.kucuk(c)):
+    if not yayin_ilgili and not gc.desen(g["konu"] + g["cozum"]).search(gc.kucuk(c)):
         return False
-    return sayi_var(c) and bool(gc.KARSILASTIRMA.search(c)) and (bool(gc.BIRIM.search(c)) or not ks["birim"])
+    return sayi_var(c) and gc.ad.karsilastirmali(c) and (bool(gc.BIRIM.search(c)) or not ks["birim"])
+
+
+def ks_devral(ks):
+    return bool(ks.get("devral"))
 
 
 def yayin_karari(a, g, ks):
@@ -141,7 +149,7 @@ def olc(onbellek, etiket_yolu):
             for a in v["adaylar"]:
                 if yayin_karari(a, gorev[no], k) == "ilgili":
                     top_il += 1
-                    top_bul += sum(cumle_bulgu_mu(c, gorev[no], k) for c in a["cumleler"])
+                    top_bul += sum(cumle_bulgu_mu(c, gorev[no], k, ks_devral(k)) for c in a["cumleler"])
         # örneklem: yayın düzeyi
         yp = yn = fp = fn = 0
         for y in et["yayinlar"]:
@@ -157,7 +165,8 @@ def olc(onbellek, etiket_yolu):
         for c in et["cumleler"]:
             if c["bulgu"] is None:
                 continue
-            b = cumle_bulgu_mu(c["cumle"], gorev[c["gorev"]], k)
+            no, i = c["gorev"], int(c["id"].split("-")[1])
+            b = cumle_bulgu_mu(c["cumle"], gorev[no], k, ks_devral(k) and yayin_karari(veri[no]["adaylar"][i], gorev[no], k) == "ilgili")
             cp += b and c["bulgu"]
             cf += b and not c["bulgu"]
             cn += (not b) and c["bulgu"]
