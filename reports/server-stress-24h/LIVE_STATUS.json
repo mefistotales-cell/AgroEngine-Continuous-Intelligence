@@ -1,17 +1,18 @@
 {
- "guncelleme": "2026-12-14T14:47:20Z",
+ "guncelleme": "2026-12-14T15:24:52Z",
  "baslangic": "2026-12-14T13:27:19Z",
  "bitis": "2026-12-15T13:27:19Z",
- "gecen_saat": 1.33,
+ "gecen_saat": 1.96,
  "asama": "kaynak_taramasi",
  "code_version": "9239269796ccc904981da7fb0027f9ce1b2935c0",
  "calisan": [
-  "tob_belge"
+  "haber_zinciri",
+  "kuyruk_kesfi"
  ],
  "eszamanlilik_siniri": 12,
  "baski": 0,
- "ram_pct": 53.4,
- "swap_mb": 132,
+ "ram_pct": 21.8,
+ "swap_mb": 134,
  "disk_pct": 26.2,
  "askida": [
   "agtech"
