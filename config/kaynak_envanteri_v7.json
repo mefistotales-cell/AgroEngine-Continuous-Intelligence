@@ -1,5 +1,5 @@
 {
- "aciklama": "V7 Geliştirme talimatı 1 §4 ve §7: 17 yeni kaynak adayının erişim envanteri. Kayıt değil, değerlendirmedir: config/kuresel_1000.json, config/source_inventory.json ve config/source_candidates.json'daki kayıtlar çoğaltılmaz, mevcut_kayitlar alanında anılır. Denemeler kutudan, 14 Aralık 2026, kimliğini açıkça söyleyen ajanla (AgroEngine-SourceInventory/1.0), robots.txt RFC 9309 kapısından geçerek yapıldı; 403, 429, robots yasağı ve TLS hatası olduğu gibi yazıldı, aşılmadı. Lisans yalnız okunmuş kaynaktan yazılır, gerisi 'doğrulanmadı'. Durumlar: aday (henüz okunmadı ya da yalnız ana sayfa), okunmuş (izinli bir uç nokta içerik döndü), doğrulanmış (lisansı okunmuş ve verisi depoda), reddedilmiş (izinli otomatik yol yok).",
+ "aciklama": "V7 Geliştirme talimatı 1 §4 ve §7: 17 yeni kaynak adayının erişim envanteri. Kayıt değil, değerlendirmedir: config/kuresel_1000.json, config/source_inventory.json ve config/source_candidates.json'daki kayıtlar çoğaltılmaz, mevcut_kayitlar alanında anılır. Denemeler kutudan, 14 Aralık 2026, kimliğini açıkça söyleyen ajanla (AgroEngine-SourceInventory/1.0), robots.txt RFC 9309 kapısından geçerek yapıldı; 403, 429, robots yasağı ve TLS hatası olduğu gibi yazıldı, aşılmadı. Lisans yalnız okunmuş kaynaktan yazılır, gerisi 'doğrulanmadı'. Durumlar: aday (henüz okunmadı ya da yalnız ana sayfa), okunmuş (izinli bir uç nokta içerik döndü), doğrulanmış (lisansı okunmuş ve verisi depoda), reddedilmiş (izinli otomatik yol yok). 14 Aralık 2026 ek deneme: GRDC ve OSF için izinli alternatif yollar (Online Farm Trials, DataCite) denendi.",
  "publish_enabled": false,
  "kontrol_tarihi": "2026-12-14",
  "durumlar": [
@@ -143,12 +143,12 @@
    "anahtar_gerekir": "bilinmiyor",
    "lisans": "doğrulanmadı",
    "robots_durumu": "robots.txt yok (403)",
-   "son_basarili_erisim": null,
+   "son_basarili_erisim": "2026-12-14",
    "hata": "HTTP 403 (kutu, 14 Ara 2026; derin yoklamada da 403, 13 Ara 2026)",
-   "alternatif": "NVT saha deneyi verisi için ayrı yol araştırılmalı; engel aşılmaz",
+   "alternatif": "Online Farm Trials (farmtrials.com.au, GRDC destekli): Advanced-Search GET ile robots izinli, HTTP 200, wheat 3.809 / canola 1.754 sonuç. NVT (nvtonline 522), data.gov.au (GRDC sorgusu 0 sonuç), CSIRO DAP (betik kabuğu), research.data.gov.au API (400) çalışmadı.",
    "guncelleme_sikligi": "bilinmiyor",
    "veri_katkisi": "Tahıl saha deneyleri",
-   "durum": "reddedilmiş",
+   "durum": "okunmuş",
    "mevcut_kayitlar": [
     "config/kuresel_1000.json",
     "docs/KURESEL_1000_DERIN_YOKLAMA.md",
@@ -162,9 +162,97 @@
      "robots_izin": true,
      "http": 403,
      "sonuc": "Forbidden"
+    },
+    {
+     "url": "https://grdc.com.au/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (403)",
+     "robots_izin": true,
+     "http": 403,
+     "sonuc": "Forbidden"
+    },
+    {
+     "url": "https://grdc.com.au/sitemap.xml",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (403)",
+     "robots_izin": true,
+     "http": 403,
+     "sonuc": "Forbidden"
+    },
+    {
+     "url": "https://grdc.com.au/rss",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (403)",
+     "robots_izin": true,
+     "http": 403,
+     "sonuc": "Forbidden"
+    },
+    {
+     "url": "https://www.farmtrials.com.au/Advanced-Search",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Online Farm Trials arama sayfası; robots yalnız /admin, /error, /utils, /*export.php yasak, Crawl-delay 1"
+    },
+    {
+     "url": "https://www.farmtrials.com.au/Advanced-Search?action=search&query=wheat",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "HTML arama sonucu: 3,809 results"
+    },
+    {
+     "url": "https://www.farmtrials.com.au/Advanced-Search?action=search&query=canola",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "HTML arama sonucu: 1,754 results"
+    },
+    {
+     "url": "https://www.farmtrials.com.au/trial_data_explorer.php",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 403,
+     "sonuc": "Forbidden (robots genel ajana izinli, sunucu 403)"
+    },
+    {
+     "url": "https://nvtonline.com.au/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "erişilemez (HTTP Error 522)",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "istek yok (robots okunamadı)"
+    },
+    {
+     "url": "https://data.gov.au/data/api/3/action/package_search?q=GRDC&rows=2",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "CKAN JSON, count 0"
+    },
+    {
+     "url": "https://researchdata.edu.au/api/registry/activities?query=GRDC",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 400,
+     "sonuc": "Bad Request; /registry/ robots ile yasak değil ama API yanıt vermedi"
+    },
+    {
+     "url": "https://data.csiro.au/search?query=GRDC",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Betik kabuğu (4,6 KB), sonuç yok; Content-Signal: ai-train=no, use=reference"
     }
    ],
-   "not": ""
+   "not": "grdc.com.au'nun kendisi 403 vermeye devam ediyor (ana sayfa, robots, sitemap, RSS); aşılmadı. Durum alternatif OFT yoluyla 'okunmuş'. OFT kullanım koşulları (Terms of use) okunmadı; dışa aktarma yolları (/*export.php) robots ile yasak, kullanılmaz."
   },
   {
    "id": "ktbl",
@@ -652,12 +740,12 @@
    "anahtar_gerekir": "bilinmiyor",
    "lisans": "doğrulanmadı",
    "robots_durumu": "robots.txt okundu",
-   "son_basarili_erisim": null,
+   "son_basarili_erisim": "2026-12-14",
    "hata": "api.osf.io robots ile tümü yasak",
-   "alternatif": "Makaleye bağlı OSF verisi DOI üzerinden tek tek; otomatik tarama yok",
+   "alternatif": "DataCite REST API (api.datacite.org, OSF DOI öneki 10.17605): robots izinli, anahtarsız, HTTP 200. osf.io tekil proje sayfaları robots izinli ama içerik betikle geliyor.",
    "guncelleme_sikligi": "bilinmiyor",
    "veri_katkisi": "Yöntem ve deney verisi",
-   "durum": "reddedilmiş",
+   "durum": "okunmuş",
    "mevcut_kayitlar": [
     "config/kuresel_1000.json",
     "docs/KURESEL_1000_DERIN_YOKLAMA.md",
@@ -671,9 +759,57 @@
      "robots_izin": false,
      "http": null,
      "sonuc": "robots.txt 'User-agent: * Disallow: /' (api.osf.io)"
+    },
+    {
+     "url": "https://api.datacite.org/dois?prefix=10.17605&page%5Bsize%5D=1",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "DataCite JSON, toplam 589.255 DOI (yayıncı OSF)"
+    },
+    {
+     "url": "https://api.datacite.org/dois?prefix=10.17605&query=agriculture&page%5Bsize%5D=2",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "DataCite JSON, 'agriculture' 1.664 DOI; örnek 10.17605/osf.io/c95dg"
+    },
+    {
+     "url": "https://osf.io/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "User-agent * : Disallow /api/*, *?view_only=; crawl-delay 10. GPTBot vb. için Disallow: /"
+    },
+    {
+     "url": "https://osf.io/c95dg/",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Tekil proje sayfası robots izinli, HTTP 200; içerik betikle yükleniyor (kabuk 4 KB), üstveri okunamadı"
+    },
+    {
+     "url": "https://share.osf.io/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "SHARE: /api/*, /o/*, /oai-pmh/* yasak"
+    },
+    {
+     "url": "https://share-discover.osf.io/api/v3/index-card-search?cardSearchText=agriculture",
+     "tarih": "2026-12-14",
+     "robots": "erişilemez (SSLEOFError)",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "istek yok (robots okunamadı)"
     }
    ],
-   "not": ""
+   "not": "api.osf.io robots ile tümü yasak, kullanılmadı. DataCite yalnız üstveri (başlık, DOI, tür, tarih) verir; dosya ve tam içerik vermez. DataCite üstverisi için lisans ayrıca doğrulanmadı."
   },
   {
    "id": "soilgrids",

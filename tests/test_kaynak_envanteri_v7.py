@@ -70,3 +70,14 @@ def test_korunan_kurumlar_eklenmez():
     yasak = ("cgiar", "cimmyt", "ilri", "wur.nl", "inrae", "embrapa", "usda.gov", "teagasc", "ahdb")
     for k in K:
         assert not any(y in k["url"].lower() for y in yasak), k["id"]
+
+
+def test_grdc_osf_alternatif_yollar():
+    by = {k["id"]: k for k in K}
+    for kid, host in (("grdc", "www.farmtrials.com.au"), ("osf", "api.datacite.org")):
+        k = by[kid]
+        assert k["durum"] == "okunmuş" and k["son_basarili_erisim"]
+        assert any(host in d["url"] and d["http"] == 200 and d["robots_izin"] for d in k["denemeler"]), kid
+    # yasaklı yollar kullanılmamış: api.osf.io isteği yok, OFT dışa aktarma yok
+    assert all(d["http"] is None for d in by["osf"]["denemeler"] if "api.osf.io" in d["url"])
+    assert not any("export.php" in d["url"] for d in by["grdc"]["denemeler"])
