@@ -193,6 +193,12 @@ class KibarIstemci:
         raise ErisimHatasi("deneme bitti")
 
 
+def varsayilan_robots_fetch():
+    """Üstveri okuyucularının varsayılan robots.txt getirici: robots kapısı (RFC 9309) kapalı bırakılamaz."""
+    from app.source_intake import fetch_robots
+    return fetch_robots
+
+
 def _ac(req, timeout=60):
     from app import tls
     with tls.urlopen(req, timeout=timeout) as r:

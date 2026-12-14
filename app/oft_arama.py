@@ -13,7 +13,7 @@ import html as _html
 import re
 import urllib.parse
 
-from app.dis_kaynak_erisim import ErisimHatasi, KibarIstemci, ayar
+from app.dis_kaynak_erisim import ErisimHatasi, KibarIstemci, ayar, varsayilan_robots_fetch
 
 V2_KATMAN = "Kaynak keşfi"  # motor envanteri (V2 §12) katmanı
 HOST = "www.farmtrials.com.au"
@@ -29,7 +29,7 @@ _ALANLAR = ("deneme_no", "baslik", "urun", "yil", "yer", "kurumlar", "fonlayanla
 def _istemci(istemci=None, aralik=None, robots_fetch=None):
     if istemci is not None:
         return istemci
-    return KibarIstemci(aralik={HOST: 1.0, **((ayar().get("aralik_sn") or {})), **(aralik or {})}, robots_fetch=robots_fetch)
+    return KibarIstemci(aralik={HOST: 1.0, **((ayar().get("aralik_sn") or {})), **(aralik or {})}, robots_fetch=robots_fetch or varsayilan_robots_fetch())
 
 
 def url_kur(sorgu, ofset=0, boyut=SAYFA_BOYUT):
