@@ -97,6 +97,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
           MODEL_ORDER: ${{ vars.MODEL_ORDER }}
           MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}

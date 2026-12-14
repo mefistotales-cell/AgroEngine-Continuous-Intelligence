@@ -41,6 +41,7 @@ import time as _time
 import urllib.error as _uerr
 import urllib.parse as _up
 import urllib.request as _ureq
+from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
 
 AGENT = "AgroEngine research (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 ARALIK = {"api.openalex.org": 0.2, "api.crossref.org": 1.0, "www.ebi.ac.uk": 2.0, "doaj.org": 1.0,
@@ -80,7 +81,7 @@ ZAMAN_ASIMI = {"www.ebi.ac.uk": 90}
 
 def _ham_get(url, timeout=None, max_bytes=4_000_000):
     timeout = timeout or ZAMAN_ASIMI.get(_up.urlsplit(url).hostname, 45)
-    req = _ureq.Request(url, headers={"User-Agent": AGENT, "Accept": KABUL})
+    req = _ureq.Request(openalex_url(url), headers={"User-Agent": AGENT, "Accept": KABUL})
     with _ureq.urlopen(req, timeout=timeout) as r:
         raw = r.read(max_bytes + 1)
     if len(raw) > max_bytes:

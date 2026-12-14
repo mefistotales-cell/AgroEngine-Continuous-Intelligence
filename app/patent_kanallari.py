@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import os
 import json
 import re
 import urllib.error
@@ -48,10 +49,15 @@ def acik_mi(kanal, anahtar_var=None):
         return False, "kapalı (kullanım koşulları editörce doğrulanmadı)"
     if not kanal.get("bicim") or not kanal.get("api_adresi"):
         return False, "kapalı (API adresi ya da ayrıştırıcı yok)"
-    yol = kanal.get("anahtar_dosyasi")
-    var = anahtar_var(yol) if anahtar_var else bool(yol and Path(yol).is_file())
-    if yol and not var:
-        return False, "kapalı (anahtar sunucuda yok)"
+    yol, ortam = kanal.get("anahtar_dosyasi"), kanal.get("anahtar_ortam")
+    if not (yol or ortam):
+        return True, ""
+    if anahtar_var:
+        var = anahtar_var(yol)
+    else:
+        var = bool((ortam and os.environ.get(ortam, "").strip()) or (yol and Path(yol).is_file()))
+    if not var:
+        return False, "kapalı (anahtar sunucuda yok" + (f": {ortam} ortam değişkeni" if ortam else "") + ")"
     return True, ""
 
 
@@ -205,7 +211,35 @@ def epo_acik_kayitlari(veri):
     return out
 
 
-AYRISTIRICILAR = {"epo_ops": epo_ops_kayitlari, "lens": lens_kayitlari, "epo_acik": epo_acik_kayitlari}
+def uspto_parametreleri(sorgu, simdi):
+    """USPTO ODP patent başvuru araması (GET, basit sorgu sözdizimi): verilme tarihi aralığı ve CPC önekleri.
+    Belgelerden yazıldı (data.uspto.gov API Syntax Examples); gerçek yanıtla doğrulanmadı."""
+    bas, bit = tarih_araligi(sorgu, simdi)
+    siniflar = " OR ".join(f"applicationMetaData.cpcClassificationBag:{k}*" for k in sorgu["ipc_siniflari"])
+    return {"q": f"({siniflar}) AND applicationMetaData.grantDate:[{bas:%Y-%m-%d} TO {bit:%Y-%m-%d}]",
+            "limit": min(100, sorgu["kanal_basina_en_cok"]), "offset": 0}
+
+
+def uspto_odp_kayitlari(veri):
+    """USPTO ODP 'patentFileWrapperDataBag' JSON'u → patent_record girdileri (verilmiş patentler)."""
+    out = []
+    for r in (veri or {}).get("patentFileWrapperDataBag") or []:
+        m = r.get("applicationMetaData") or {}
+        no = str(m.get("patentNumber") or "").strip()
+        if not no:
+            continue
+        cpc = [str(c) for c in _liste(m.get("cpcClassificationBag"))]
+        basv = [a.get("applicantNameText") for a in _liste(m.get("applicantBag")) if isinstance(a, dict)]
+        out.append({"publication_number": f"US{no}", "patent_family": str(r.get("applicationNumberText") or f"US{no}"),
+                    "country": "US", "publication_date": _tarih(m.get("grantDate")), "title": m.get("inventionTitle") or "",
+                    "ipc": [k for k in (_ipc4(c) for c in cpc) if k], "applicants": [b for b in basv if b],
+                    "legal_status": "tescil",
+                    "source": f"https://data.uspto.gov/patent-file-wrapper/search/details/{r.get('applicationNumberText') or no}"})
+    return out
+
+
+AYRISTIRICILAR = {"epo_ops": epo_ops_kayitlari, "lens": lens_kayitlari, "epo_acik": epo_acik_kayitlari,
+                  "uspto_odp": uspto_odp_kayitlari}
 
 
 def kayitlara_cevir(bicim, veri):
@@ -246,6 +280,17 @@ def kosul_olc(url, get=None, robots_fetch=None):
 # ---------- sunucu istemcisi ----------
 class KanalHatasi(Exception):
     """Kanal isteği başarısız; metinde anahtar ya da jeton bulunmaz."""
+
+
+def kanal_anahtari(kanal):
+    """Önce anahtar_ortam ortam değişkeni (ör. LENS_API_TOKEN), yoksa anahtar_dosyasi. Değer yazılmaz."""
+    ortam = kanal.get("anahtar_ortam")
+    deger = (os.environ.get(ortam) or "").strip() if ortam else ""
+    if deger:
+        return deger
+    if kanal.get("anahtar_dosyasi"):
+        return anahtar_oku(kanal["anahtar_dosyasi"])
+    raise KanalHatasi("anahtar yok" + (f" ({ortam})" if ortam else ""))
 
 
 def anahtar_oku(yol):
@@ -294,7 +339,8 @@ def sorgula(kanal, sorgu, simdi=None, ac=None, anahtar=None, robots_fetch=None):
     """Açık kanalın tek arama isteği → ham JSON. `ac(Request)` → (kod, başlıklar, gövde); testte sahte verilir."""
     simdi = simdi or datetime.now(timezone.utc)
     ac = ac or _ac
-    gizli = anahtar if anahtar is not None else (anahtar_oku(kanal["anahtar_dosyasi"]) if kanal.get("anahtar_dosyasi") else "")
+    gizli = anahtar if anahtar is not None else (
+        kanal_anahtari(kanal) if (kanal.get("anahtar_dosyasi") or kanal.get("anahtar_ortam")) else "")
     gizliler = [g for g in [gizli] + gizli.split(":", 1) if g]
     api = kanal["api_adresi"].rstrip("/")
     if robots_fetch is not None:
@@ -324,6 +370,9 @@ def sorgula(kanal, sorgu, simdi=None, ac=None, anahtar=None, robots_fetch=None):
             _, _, govde = ac(urllib.request.Request(
                 api, data=json.dumps(lens_govdesi(sorgu, simdi)).encode(), method="POST",
                 headers={**ust, "Authorization": f"Bearer {gizli}", "Content-Type": "application/json"}))
+        elif kanal["bicim"] == "uspto_odp":
+            q = urllib.parse.urlencode(uspto_parametreleri(sorgu, simdi))
+            _, _, govde = ac(urllib.request.Request(f"{api}?{q}", headers={**ust, "X-API-KEY": gizli}))
         else:
             raise KanalHatasi(f"biçim için istemci yok: {kanal.get('bicim')}")
         return json.loads(govde)

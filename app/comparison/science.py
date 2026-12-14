@@ -21,6 +21,7 @@ from pathlib import Path
 
 from app import arastirma_dersleri as ad
 from app.knowledge import revision
+from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
 
 MAX_GAPS = 15
 PER_GAP = 3
@@ -41,7 +42,7 @@ def get_json(url, fetcher=None):
         raise ValueError("İzin verilmeyen bilimsel kaynak adresi")
     if fetcher:
         return fetcher(url)
-    req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
+    req = urllib.request.Request(openalex_url(url), headers={"User-Agent": AGENT, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
         raw = r.read(3_000_001)
     if len(raw) > 3_000_000:
