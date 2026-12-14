@@ -11,6 +11,7 @@ import urllib.parse
 
 from app.dis_kaynak_erisim import ErisimHatasi, KibarIstemci, ayar
 
+V2_KATMAN = "Kaynak keşfi"  # motor envanteri (V2 §12) katmanı
 HOST = "api.datacite.org"
 OSF_ONEKI = "10.17605"
 SAYFA_BOYUT_UST = 100
