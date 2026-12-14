@@ -1,21 +1,20 @@
 {
- "guncelleme": "2026-12-14T13:28:15Z",
+ "guncelleme": "2026-12-14T14:45:25Z",
  "baslangic": "2026-12-14T13:27:19Z",
  "bitis": "2026-12-15T13:27:19Z",
- "gecen_saat": 0.02,
- "asama": "baslangic",
+ "gecen_saat": 1.3,
+ "asama": "kaynak_taramasi",
  "code_version": "9239269796ccc904981da7fb0027f9ce1b2935c0",
  "calisan": [
-  "agris",
-  "hedef_tazeleme",
-  "kaynak_arama",
-  "kaynak_kesfi"
+  "tob_belge"
  ],
- "eszamanlilik_siniri": 4,
+ "eszamanlilik_siniri": 12,
  "baski": 0,
- "ram_pct": 24.6,
- "swap_mb": 75,
- "disk_pct": 26.1,
- "askida": [],
+ "ram_pct": 49.7,
+ "swap_mb": 132,
+ "disk_pct": 26.2,
+ "askida": [
+  "agtech"
+ ],
  "publish_enabled": false
 }
