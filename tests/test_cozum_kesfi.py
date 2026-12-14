@@ -298,6 +298,20 @@ def test_kuyruk_sure_butcesi_dolunca_yeni_gorev_almaz(tmp_path):
         assert c.execute("SELECT count(*) FROM gorevler WHERE durum='pending'").fetchone()[0] == 1
 
 
+def test_kuyruk_en_uzun_gorev_kalan_butceye_sigmazsa_yeni_gorev_almaz(tmp_path):
+    db = str(tmp_path / "k.sqlite")
+    t0 = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    es = [{"konu": "don", "urun": "citrus", "il": il, "neden": "x"} for il in ("Adana", "Mersin", "Antalya")]
+    aq.uret(db, aq.yurutucu_gorevleri({"soru": {"id": "s1"}, "sonuc": {"eksikler": {"eksikler": es}}}), t0)
+    # bütçe 600: 1. görev 0–350 sn sürdü; 350 + 350 > 600 olduğundan 2. görev başlamaz (eski davranışta başlardı)
+    saniye = iter([0, 0, 350, 999])
+    out = ck.kuyruktan(db, "k", 3, tmp_path / "o", istemci=Sahte({}).istemci(), simdi=t0, saglayicilar=["openalex"],
+                       diller=["en"], metin_ust=0, butce_sn=600, saat=lambda: next(saniye))
+    assert len(out) == 1
+    with aq.baglan(db) as c:
+        assert c.execute("SELECT count(*) FROM gorevler WHERE durum='pending'").fetchone()[0] == 2
+
+
 def test_sunucu_dongusu_eksikleri_kuyruga_alir_ve_acik_kaynakta_arastirir():
     c = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8")
     i, j = c.index("step derin_arastirma"), c.index("step kuyruk_kesfi")
