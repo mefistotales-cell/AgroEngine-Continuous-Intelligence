@@ -231,9 +231,13 @@
         "ekonomik": "Veri kaybında tuik (533 bin + 178 bin satır) ve tutarlılık kayıtları kurtarılamaz"
       },
       "oncelik": "P1",
-      "durum": "açık",
-      "duzeltme_pr": [],
-      "regresyon_testi": [],
+      "durum": "düzeltiliyor",
+      "duzeltme_pr": [
+        346
+      ],
+      "regresyon_testi": [
+        "tests/test_backup_verify.py::test_backup_workflow_copies_every_database_and_never_uploads_unencrypted"
+      ],
       "yeniden_dogrulama": {
         "sonuc": "bekliyor"
       },

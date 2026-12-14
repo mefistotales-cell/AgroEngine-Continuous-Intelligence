@@ -1,0 +1,1692 @@
+{
+ "no": 9,
+ "ad": "rumen-mikrobiyomu",
+ "baslik": "Rumen mikrobiyomu",
+ "soru": "Rumen mikroorganizmaları hayvan sağlığını, yem sindirimini ve performansı nasıl etkiler?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "rumen microbiome feed efficiency cattle"
+  ],
+  [
+   "tr",
+   "rumen mikrobiyomu yem verimliliği sığır"
+  ],
+  [
+   "de",
+   "Pansenmikrobiom Futtereffizienz Rinder"
+  ],
+  [
+   "fr",
+   "microbiote ruminal efficacité alimentaire bovins"
+  ],
+  [
+   "es",
+   "microbioma ruminal eficiencia alimenticia bovinos"
+  ],
+  [
+   "pt",
+   "microbioma ruminal eficiência alimentar bovinos"
+  ],
+  [
+   "ja",
+   "ルーメン 微生物叢 牛"
+  ],
+  [
+   "zh",
+   "瘤胃 微生物 牛"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "rumen microbiome feed efficiency cattle",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "rumen microbiome feed efficiency cattle",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "rumen microbiome feed efficiency cattle",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "rumen microbiome feed efficiency cattle",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "rumen mikrobiyomu yem verimliliği sığır",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "rumen mikrobiyomu yem verimliliği sığır",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "rumen mikrobiyomu yem verimliliği sığır",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Pansenmikrobiom Futtereffizienz Rinder",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Pansenmikrobiom Futtereffizienz Rinder",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Pansenmikrobiom Futtereffizienz Rinder",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "microbiote ruminal efficacité alimentaire bovins",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "microbiote ruminal efficacité alimentaire bovins",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "microbiote ruminal efficacité alimentaire bovins",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "microbioma ruminal eficiencia alimenticia bovinos",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "microbioma ruminal eficiencia alimenticia bovinos",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "microbioma ruminal eficiencia alimenticia bovinos",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "microbioma ruminal eficiência alimentar bovinos",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "microbioma ruminal eficiência alimentar bovinos",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "microbioma ruminal eficiência alimentar bovinos",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "ルーメン 微生物叢 牛",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "ルーメン 微生物叢 牛",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "ルーメン 微生物叢 牛",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "瘤胃 微生物 牛",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "瘤胃 微生物 牛",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "瘤胃 微生物 牛",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 163,
+  "ilgili_yayin": 58,
+  "cozum_cumlesi_olan": 33,
+  "olculmus_etki_olan": 17,
+  "dil_basina": {
+   "en": 25,
+   "bilinmiyor": 9,
+   "es": 8,
+   "fr": 5,
+   "pt": 5,
+   "de": 3,
+   "ja": 3
+  },
+  "acik_erisim": 48,
+  "turkiye_adresli": 0,
+  "ozet_tamamlanan": 6,
+  "ozetsiz": 3,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.55813/gaea/ccri/v7/n1/1492",
+   "doi": "10.55813/gaea/ccri/v7/n1/1492",
+   "baslik": "Asparagopsis taxiformis y extractos vegetales alternativas en la reducción de metano en rumiantes: revisión",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Código Científico Revista de Investigación",
+   "url": "https://doi.org/10.55813/gaea/ccri/v7/n1/1492",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "taxiformis presenta una elevada capacidad antimethanogénica, logrando reducciones superiores al 70 % debido principalmente a la acción inhibitoria del bromoformo sobre arqueas metanogénicas y a la modificación de las rutas fermentativas del hidrógeno ruminal.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "De igual manera, compuestos vegetales como taninos, saponinas, flavonoides y aceites esenciales evidenciaron efectos moduladores sobre la microbiota ruminal, con disminuciones de CH₄ entre 10 % y 40 %, sin alterar significativamente la digestibilidad ni los parámetros productivos.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Asimismo, la combinación entre macroalgas y fitocompuestos mostró respuestas sinérgicas con mitigaciones cercanas al 80 % y mejoras en la eficiencia fermentativa.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.animal.2025.101730",
+   "doi": "10.1016/j.animal.2025.101730",
+   "baslik": "Predictive ability and mediation effects of the rumen microbiome on feed efficiency and methane traits in Hereford beef cattle",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "animal",
+   "url": "https://doi.org/10.1016/j.animal.2025.101730",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "US",
+    "UY"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "All animals were genotyped using 100 k single-nucleotide polymorphism panels, and rumen microbial abundances were determined through enzyme-restriction reduced representation sequencing (ER-RRS) analysis.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "We found that the use of genome and rumen microbiome information improved predictive ability for BW (r = 0.48-0.52), as assessed by Pearson's correlation between observed and predicted values, but not for RFI (r = 0.15-0.14), DMI (r = 0.72-0.73), or MY (r = 0.68-0.69).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "However, given the large number of tests performed, these findings should be interpreted with caution due to the increased risk of false positives.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "n = 123"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/microorganisms13020310",
+   "doi": "10.3390/microorganisms13020310",
+   "baslik": "Impact of Feed Composition on Rumen Microbial Dynamics and Phenotypic Traits in Beef Cattle",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Microorganisms",
+   "url": "https://www.mdpi.com/2076-2607/13/2/310",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Grain-based diets reduced bacterial and fungal counts compared to forage diets (1.1 × 10<sup>11</sup> vs.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Methane emissions were lower in grain-fed bulls (14.8 vs.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12767/buel.v99i1.287",
+   "doi": "10.12767/buel.v99i1.287",
+   "baslik": "Das Rind: ein klassischer Holobiont",
+   "yil": 2021,
+   "dil": "de",
+   "dergi": "Berichte über Landwirtschaft - Zeitschrift für Agrarpolitik und Landwirtschaft",
+   "url": "https://buel.bmel.de/index.php/buel/article/view/287",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Im Hinblick auf eine weitere Minderung der CH4-Emission im Rahmen sehr intensiver Milchproduktionssysteme mit Holsteinrindern (mittlere Laktationsleistungen ≥11.000 kg Milch(EKM)/Kuh/Laktation) sind zugehörige CH4-Minderungspotenziale vorrangig durch diätetische Maßnahmen einschließlich Nutzung spe…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "With regard to a further reduction in CH4-emissions in the context of very intensive milk production systems with Holstein cattle (mean lactation capacities ≥11,000 kg milk (EKM)/cow/lactation), associated CH4-reduction potentials are primarily through dietary measures, including the use of specifi…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1631/jzus.b2200504",
+   "doi": "10.1631/jzus.b2200504",
+   "baslik": "Effects of rumen microorganisms on the decomposition of recycled straw residue",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of Zhejiang University-SCIENCE B",
+   "url": "https://doi.org/10.1631/jzus.b2200504",
+   "acik_erisim": true,
+   "lisans": "https://www.springernature.com/gp/researchers/text-and-data-mining",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results showed that RMs significantly enhanced the degradation rate of straw in the soil, reaching 39.52%, which was 41.37% higher than that of the control on the 30th day after straw return.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "According to the soil physicochemical parameters, the application of rumen fluid expedited soil matter transformation and nutrient buildup, and increased the urease, sucrase, and cellulase activity by 10%‒20%.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2024-26063",
+   "doi": "10.3168/jds.2024-26063",
+   "baslik": "Invited review: Interplay of rumen microbiome and the cattle host in modulating feed efficiency and methane emissions",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2024-26063",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "These additives reduce enteric CH4 emissions by 30% to 80%, yet the anticipated gains in feed efficiency remain inconsistent.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Some reports suggest that a less diverse rumen microbiome is associated with improved feed efficiency, whereas other studies suggest that microbial diversity does not differ between low- and high-efficiency cattle of the same breed, fed identical diets.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Although reducing enteric CH4 emissions offers a dual benefit in terms of improved feed efficiency and a reduced environmental footprint, recent findings indicate that these outcomes are not always consistent in ruminants.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "These additives reduce enteric CH4 emissions by 30% to 80%, yet the anticipated gains in feed efficiency remain inconsistent."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.animal.2023.100825",
+   "doi": "10.1016/j.animal.2023.100825",
+   "baslik": "Modulation of milking performance, methane emissions, and rumen microbiome on dairy cows by dietary supplementation of a blend of essential oils",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Animal",
+   "url": "http://www.sciencedirect.com/science/article/pii/S1751731123001210",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "NL"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Supplementing 1 g/d of BEO reduces CH4 emissions on absolute terms (l/d) and diminishes the amount of CH4 produced by unit of DM consumed by cows relatively soon after the first supplementation, and the effect is sustained over time without impacting intake or milking performance.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "However, cows on BEO exhaled less CH4 (444 ± 12.5 l/d) than cows on Control (479 ± 12.5 l/d), and exhaled less (P < 0.05) CH4/kg of DM consumed (17.6 vs 20.1 ± 0.53 l/kg, respectively) from the first week of study, with no interaction with time, which suggests a fast action of BEO of CH4 emissions.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Essential oils are a group of plant secondary metabolites obtained from volatile fractions of plants that have been shown to exert changes in the rumen fermentation and may alter feed efficiency and to reduce methane production.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "12 cows",
+    "n = 20"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-018-0447-y",
+   "doi": "10.1186/s40168-018-0447-y",
+   "baslik": "Assessment of microbiome changes after rumen transfaunation: implications on improving feed efficiency in beef cattle",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Microbiome",
+   "url": "https://doi.org/10.1186/s40168-018-0447-y",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA",
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Besides, the association of 18 bacterial phylotypes with host fermentation parameters suggest that these phylotypes should also be considered as the regulating targets in improving host feed efficiency.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "CONCLUSIONS: The highly individualized microbial re-establishment process suggested the importance of considering host genetics, microbial functional genomics, and host fermentation/performance assessment when developing effective and selective microbial manipulation methods for improving animal fe…",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "The current study aimed to understand how rumen microbiota were altered and re-established after being emptied and receiving content from donor, thus to understand the impact of such process on rumen microbial fermentation and to explore the microbial phylotypes with higher manipulation potentials.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.aninu.2022.07.014",
+   "doi": "10.1016/j.aninu.2022.07.014",
+   "baslik": "Yak rumen microbiome elevates fiber degradation ability and alters rumen fermentation pattern to increase feed efficiency",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Animal Nutrition",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2405654522001007",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The rumen fermentation profile differed also, Qaidam yellow cattle having a higher molar proportion of acetate but a lower molar proportion of propionate than dzomo and plateau yak (P < 0.05).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In particular, the plateau yak rumen microbiome has more enzymes genes involved in cellulase and hemicellulase than that of cattle, resulting higher fibrolytic enzyme activities in yak, further providing stronger fiber degradation function.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "6 samples"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56926/repia.v5i1.129",
+   "doi": "10.56926/repia.v5i1.129",
+   "baslik": "Efecto de la colina protegida en el rendimiento productivo y microbioma ruminal de corderos en crecimiento",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista Peruana de Investigación Agropecuaria",
+   "url": "https://doi.org/10.56926/repia.v5i1.129",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La suplementación con CPDR incrementó la GDP de forma dependiente del tratamiento, y mejoró la CA sin afectar el CMS (p ≤ 0.05).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "El objetivo del estudio fue evaluar el efecto de la suplementación con colina protegida de la degradación ruminal (CPDR) sobre el rendimiento productivo y el microbioma ruminal en corderos.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-024-02019-0",
+   "doi": "10.1186/s40168-024-02019-0",
+   "baslik": "Rumen DNA virome and its relationship with feed efficiency in dairy cows",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Microbiome",
+   "url": "https://doi.org/10.1186/s40168-024-02019-0",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Two pathways were proposed to explain how rumen viruses might modulate FE: (1) Lytic viruses could lyse beneficial host bacteria linked to favorable cattle phenotypes, such as vOTU1836 targeting Ruminococcaceae, resulting in diminished organic acid production and consequently lower FE; (2) AMG-medi…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "RESULTS: Integrated NGS and HiFi sequencing enhanced the length, completeness, and resolution of viral operational taxonomic units (vOTUs) compared to NGS.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0129174",
+   "doi": "10.1371/journal.pone.0129174",
+   "baslik": "Rumen Microbiome from Steers Differing in Feed Efficiency",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0129174",
+   "acik_erisim": true,
+   "lisans": "public-domain",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This study suggests the involvement of the rumen microbiome as a component influencing the efficiency of weight gain at the 16S level, which can be utilized to better understand variations in microbial ecology as well as host factors that will improve feed efficiency.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "No significant changes in diversity or richness were indicated, and UniFrac principal coordinate analysis did not show any separation of microbial communities within the rumen."
+   ],
+   "orneklem": [
+    "n=148",
+    "n=16",
+    "n=197"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v10i7.1264-1269.5245",
+   "doi": "10.24925/turjaf.v10i7.1264-1269.5245",
+   "baslik": "Biyogaz Miktarının Artırılması Amacıyla Sığır Gübresi ve Rumen Atıklarının Anaerobik Birlikte Sindirimi",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v10i7.1264-1269.5245",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Treatment with 50% application of RW cosubstrate, 65.51% biogas and 70.64% methane production efficiency increases were achieved compared to monosubstrate CM bioreactor.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s40104-019-0406-x",
+   "doi": "10.1186/s40104-019-0406-x",
+   "baslik": "Residual feed intake divergence during the preweaning period is associated with unique hindgut microbiome and metabolome profiles in neonatal Holstein heifer calves",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Journal of Animal Science and Biotechnology",
+   "url": "https://doi.org/10.1186/s40104-019-0406-x",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Although milk replacer intake did not differ between groups, compared with L-eff, M-eff heifers had lower starter intake (P < 0.01) between d 18 to 42 of age, whereas no differences (P > 0.05) for ADG, cumulative BWG, or body measurements were observed between RFI groups during the preweaning perio…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "Although milk replacer intake did not differ between groups, compared with L-eff, M-eff heifers had lower starter intake (P < 0.01) between d 18 to 42 of age, whereas no differences (P > 0.05) for ADG, cumulative BWG, or body measurements were observed between RFI groups during the preweaning perio…"
+   ],
+   "orneklem": [
+    "n = 13"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:informe final del proyecto rol de la microbiota ruminal en la eficiencia de conversión y emisiones de metano en ganado de carne",
+   "doi": null,
+   "baslik": "Informe final del proyecto: Rol de la microbiota ruminal en la eficiencia de conversión y emisiones de metano en ganado de carne",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+   "url": "https://hdl.handle.net/20.500.12381/5384",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los resultados mostraron que animales más eficientes consumen hasta un 20% menos alimento, reduciendo costos sin afectar su crecimiento.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29393/chjaas40-38smla90038",
+   "doi": "10.29393/chjaas40-38smla90038",
+   "baslik": "SARGAZO PELÁGICO: UNA ALTERNATIVA NUTRICIONAL PARA LA GANADERÍA TROPICAL EN EL SURESTE MEXICANO",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Chilean journal of agricultural & animal science",
+   "url": "https://doi.org/10.29393/chjaas40-38smla90038",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Ante este desafío, los florotaninos y el bromoformo presentes en las macroalgas son eficientes inhibidores de la metanogénesis en los rumiantes, con reducciones de hasta un 95% en las emisiones de CH4.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2012.25.4.3223",
+   "doi": "10.20870/productions-animales.2012.25.4.3223",
+   "baslik": "Analyse quantitative de l’effet des bactéries probiotiques sur les fermentations dans le rumen et les performances des bovins en production",
+   "yil": 2012,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2012.25.4.3223",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "En revanche, chez la vache laitière la supplémentation en BP + SC a permis d’augmenter l’ingestion (+ 1,7 kg/j) et la production de lait (+ 2,36 kg/j) sans modifier sa composition.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-019-0618-5",
+   "doi": "10.1186/s40168-019-0618-5",
+   "baslik": "Comparative metagenomic and metatranscriptomic analyses reveal the breed effect on the rumen microbiome and its associations with feed efficiency in beef cattle",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Microbiome",
+   "url": "https://doi.org/10.1186/s40168-019-0618-5",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA",
+    "GB"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "RESULTS: Rumen metagenomes were more closely clustered together and thus more conserved among individuals than metatranscriptomes, suggesting that inter-individual functional variations at the RNA level were higher than those at the DNA level.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "As total RNA-based metatranscriptomics seem to avoid potential biases caused by mRNA enrichment and allow simultaneous use of rRNA for generation of compositional profiles, we suggest their use for linking the rumen microbiome with host phenotypes in future studies.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "However, if exploration of specific lowly expressed genes is desired, mRNA enrichment is recommended as it will enhance the resolution of mRNA.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "n = 48"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15517/nat.v18i2.61205",
+   "doi": "10.15517/nat.v18i2.61205",
+   "baslik": "Reducción de emisiones de metano en bovinos mediante selección metagenómica",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Nutrición animal tropical",
+   "url": "http://dx.doi.org/10.15517/nat.v18i2.61205",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CR"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Esto se debe a las potenciales oportunidades de seleccionar rumiantes que puedan transmitir a su descendencia características que generen microbiomas más sostenibles para los propósitos de los sistemas productivos, tales como mejorar la eficiencia alimenticia y productividad mientras se reducen las…",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "El objetivo de esta revisión fue exponer una selección de documentación científica relacionada con el análisis del microbioma y su relevancia como potencial estrategia para la selección de rumiantes en los programas de mejora genética.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Se ha concluido que la integración de tecnologías de análisis metagenómico en la investigación del microbioma del rumen ofrece nuevas perspectivas para la mejora genética en la producción de rumiantes.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31533/pubvet.v16n06a1137.1-12",
+   "doi": "10.31533/pubvet.v16n06a1137.1-12",
+   "baslik": "SARA (Subacute Ruminal Acidosis) e medidas preventivas para minimizar seus efeitos em bovinos: Revisão",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Pubvet",
+   "url": "https://doi.org/10.31533/pubvet.v16n06a1137.1-12",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In the past, the genetic production potential of ruminants was lower than the high levels obtained after the turn of the millennium.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "In this way, the molecules used as buffers were less potent because the rumen acidification potential was lower.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The roughage/concentrate ratio from before was modified with an increase in concentrate and a decrease in roughage.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2023.1282851",
+   "doi": "10.3389/fmicb.2023.1282851",
+   "baslik": "Rumen and fecal microbiomes are related to diet and production traits in Bos indicus beef cattle",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1282851/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Therefore, using shotgun metagenomics, we investigated the impact of diet on the composition and functionality of the Nelore microbiome, and explored the associations between specific microbial taxa and their functionality with feed efficiency and methane emission.ResultsThe ruminal microbiome exhi…",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Multiple genera were associated with an increase or decrease of the phenotypes.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-019-0699-1",
+   "doi": "10.1186/s40168-019-0699-1",
+   "baslik": "Host genetics influence the rumen microbiota and heritable rumen microbial features associate with feed efficiency in cattle",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Microbiome",
+   "url": "https://doi.org/10.1186/s40168-019-0699-1",
+   "acik_erisim": true,
+   "lisans": "http://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The diversity indices, the relative abundance of ~ 34% of microbial taxa (59 out of 174), and the copy number of total bacteria had a heritability estimate (h2) ≥ 0.15, suggesting that they are heritable elements affected by host additive genetics.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "CONCLUSIONS: These findings suggest that some rumen microbial features are heritable and could be influenced by host genetics, highlighting a potential to manipulate and obtain a desirable and efficient rumen microbiota using genetic selection and breeding.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.32747/2015.7600020.bard",
+   "doi": "10.32747/2015.7600020.bard",
+   "baslik": "Uncovering rumen microbiome components shaping feed efficiency in dairy cows",
+   "yil": 2015,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.32747/2015.7600020.bard",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Our findings from phylogenetic analysis of cultured OTUs on the lower branches of the phylogenetic tree suggest that multifactorial traits govern cultivability.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "These findings add another unique dimension to the complexity of the rumen microbiome and suggest that a large number of different organisms can be cultured in a single cultivation effort.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56083/rcv6n10-045",
+   "doi": "10.56083/rcv6n10-045",
+   "baslik": "MODULAÇÃO DA MICROBIOTA RUMINAL: FATORES DETERMINANTES E IMPACTOS SOBRE A FERMENTAÇÃO, DESEMPENHO E EMISSÃO DE METANO",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Revista Contemporânea",
+   "url": "https://doi.org/10.56083/rcv6n10-045",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Entretanto, alterações taxonômicas nem sempre resultam em mudanças proporcionais na digestibilidade, no desempenho ou na mitigação de CH₄.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Conclui-se que a modulação da microbiota ruminal apresenta potencial para aumentar a eficiência produtiva e a sustentabilidade da pecuária, desde que considerada de forma integrada à dieta e ao hospedeiro.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12767/buel.v93i3.66",
+   "doi": "10.12767/buel.v93i3.66",
+   "baslik": "Das ruminale Mikrobiom des Rindes (1. Teil)",
+   "yil": 2015,
+   "dil": "de",
+   "dergi": "Berichte über Landwirtschaft - Zeitschrift für Agrarpolitik und Landwirtschaft",
+   "url": "https://buel.bmel.de/index.php/buel/article/view/66",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The coexistence of microbes with their ruminant hosts – the result of joint co-evolution over millions of years – should be a model for how we could solve, by systematically using microorganisms in specially built facilities, our energy problems and increasing our protein needs in the future.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s42523-024-00337-0",
+   "doi": "10.1186/s42523-024-00337-0",
+   "baslik": "Relationship between the rumen microbiome and liver transcriptome in beef cattle divergent for feed efficiency",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animal Microbiome",
+   "url": "https://doi.org/10.1186/s42523-024-00337-0",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU",
+    "IE"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "CONCLUSIONS: Results from this study highlight the interactive relationships between rumen microbiome and hepatic transcriptome data of cattle divergent for RFI, whilst also increasing our understanding of the underlying biology of both DMI and ADG in beef cattle.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1128/aem.00061-17",
+   "doi": "10.1128/aem.00061-17",
+   "baslik": "Metatranscriptomic Profiling Reveals Linkages between the Active Rumen Microbiome and Feed Efficiency in Beef Cattle",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Applied and Environmental Microbiology",
+   "url": "https://doi.org/10.1128/aem.00061-17",
+   "acik_erisim": true,
+   "lisans": "https://journals.asm.org/non-commercial-tdm-license",
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "These findings suggest that the rumen microbiomes of inefficient cattle have more diverse activities than those of efficient cattle, which may be related to the host feed efficiency variation.IMPORTANCE This study applied total RNA-based metatranscriptomics and showed the linkage between the active…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "n = 10"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ani15233416",
+   "doi": "10.3390/ani15233416",
+   "baslik": "Microbial Biomarkers Differ for Various Feed Efficiency Metrics in Beef Cattle",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://www.mdpi.com/2076-2615/15/23/3416",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Bull feed efficiency status had greater impacts in the fecal microbiome compared to the rumen, but results should be taken in context since the animals were classified within each contemporary group.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.33448/rsd-v15i7.51391",
+   "doi": "10.33448/rsd-v15i7.51391",
+   "baslik": "Utilização de óleos essenciais na modulação da microbiota ruminal em bovinos: Uma revisão da literatura",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Research, Society and Development",
+   "url": "https://doi.org/10.33448/rsd-v15i7.51391",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:es",
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Compostos bioativos como carvacrol, timol, eugenol e alicina apresentaram resultados promissores na inibição de microrganismos específicos, redução da produção de metano e melhoria na eficiência do aproveitamento dos nutrientes.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2020.01229",
+   "doi": "10.3389/fmicb.2020.01229",
+   "baslik": "Identification of Microbial Genetic Capacities and Potential Mechanisms Within the Rumen Microbiome Explaining Differences in Beef Cattle Feed Efficiency",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2020.01229",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CH",
+    "GB"
+   ],
+   "bulan": [
+    "openalex:en",
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Populations associated with fucose sensing or hemolysin production, both mechanisms specifically described in the lower gut by activating the immune system to compete with pathogenic colonizers, were also identified to affect feed efficiency using rumen microbiome information.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "72 animals"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2527/jas.2016-0524",
+   "doi": "10.2527/jas.2016-0524",
+   "baslik": "Does the rumen microbiome play a role in feed efficiency of beef cattle?1",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Journal of Animal Science",
+   "url": "https://doi.org/10.2527/jas.2016-0524",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The microbiome of L-RFI animals possessed characteristics associated with higher metabolic function and cell survivability, suggesting that enhanced fermentation capacity and adaptability of the microbiome may be key factors to improve nutrient availability.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2024.1336278",
+   "doi": "10.3389/fmicb.2024.1336278",
+   "baslik": "Metagenomic and metabolomic analyses reveal differences in rumen microbiota between grass- and grain-fed Sanhe heifers",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2024.1336278/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "However, the grass-fed group exhibited carbohydrate metabolism and methane production higher than that of the grain-fed group; these increases were observed as a higher abundance of various bacterial phyla (Firmicutes, Bacteroidetes, Actinobacteria, Lentisphaerae, and Verrucomicrobia), families (La…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "n = 20"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55813/gaea/ccri/v7/n1/1544",
+   "doi": "10.55813/gaea/ccri/v7/n1/1544",
+   "baslik": "Uso de probióticos en la optimización de la fermentación ruminal",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Código Científico Revista de Investigación",
+   "url": "https://doi.org/10.55813/gaea/ccri/v7/n1/1544",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "El objetivo de esta revisión fue analizar los beneficios de los probióticos en bovinos lecheros y su contribución a la reducción de emisiones de metano.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.53588/alpa.300503",
+   "doi": "10.53588/alpa.300503",
+   "baslik": "Use of feed additives to improve feed efficiency and growth of feedlot cattle",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Archivos Latinoamericanos de Producción Animal",
+   "url": "https://doi.org/10.53588/alpa.300503",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v3i7.522-528.341",
+   "doi": "10.24925/turjaf.v3i7.522-528.341",
+   "baslik": "Süt Sığırlarında Esansiyel Yağların Yem Değerlendirme, Sindirilebilirlik, Rumen Fermentasyonu ile Süt Verimi ve Bileşimi Üzerine Etkileri",
+   "yil": 2015,
+   "dil": null,
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v3i7.522-528.341",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2026.39.1.9470",
+   "doi": "10.20870/productions-animales.2026.39.1.9470",
+   "baslik": "Réduction des émissions de méthane entérique chez les ruminants : enjeux, solutions et perspectives à l’échelle de l’animal et des systèmes d’élevage",
+   "yil": 2026,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2026.39.1.9470",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.25592/uhhfdm.18950",
+   "doi": "10.25592/uhhfdm.18950",
+   "baslik": "Fütterung von Wiederkäuern mit Mikroalgen zur Reduzierung der Emission von Methan",
+   "yil": 2026,
+   "dil": "de",
+   "dergi": "Universität Hamburg eBooks",
+   "url": "https://www.fdr.uni-hamburg.de/record/18951",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31274/wcgalp.23446",
+   "doi": "10.31274/wcgalp.23446",
+   "baslik": "Rumen microbiome mediates genetic effects on feed efficiency in beef cattle",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "World Congress on Genetics Applied to Livestock Production Digital Archive -",
+   "url": "https://doi.org/10.31274/wcgalp.23446",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "ulkeler": [
+    "US",
+    "UY"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fanim.2025.1613829",
+   "doi": "10.3389/fanim.2025.1613829",
+   "baslik": "Molecular and metabolic insights into muscle development and feed efficiency in beef cattle",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Animal Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fanim.2025.1613829/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-023-43097-8",
+   "doi": "10.1038/s41598-023-43097-8",
+   "baslik": "Multi-breed host rumen epithelium transcriptome and microbiome associations and their relationship with beef cattle feed efficiency",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-023-43097-8",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA",
+    "IE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.1016/j.animal.2025.101730",
+   "doi": "10.1016/j.animal.2025.101730",
+   "pmcid": null,
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S1751731125003131/pdf",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2024-26063",
+   "doi": "10.3168/jds.2024-26063",
+   "pmcid": null,
+   "pdf": "https://www.journalofdairyscience.org/article/S0022-0302(25)00216-4/pdf",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.1186/s40168-018-0447-y",
+   "doi": "10.1186/s40168-018-0447-y",
+   "pmcid": null,
+   "pdf": "https://microbiomejournal.biomedcentral.com/track/pdf/10.1186/s40168-018-0447-y",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 6128,
+   "yontem": [
+    "Technologies,Wilmington,DE).Pooledsamplecontaining variance (ANOVA) within SAS (version 9.2).",
+    "control group and the transfaunation group were per- exchangetypes.AsshowninTable2,mostofthemeasure-",
+    "the cross-over effects by the original rumen microbiota, stand the microbial changes after introducing exogenous"
+   ],
+   "orneklem": [
+    "12 animals",
+    "16 animals",
+    "N=4",
+    "n=10"
+   ],
+   "sonuclar": [
+    {
+     "cumle": "teria population and fermentation parameters was evalu- Fircimutes decreased at D28 for Animal 73 and the pro-",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "73-7 pair 9/231, Succiniclasticum increased in both ani-",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "teriaceae UCG-002 increased in Animal 201 from <0.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "01 to 0.6% and decreased in Animal 247 from 2.6 to",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "ANOSIM R = 0.823; P = 0.029 ther “increased” or “decreased”), their changing",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "mals 31/481/483 were similar to the donors’ D0 pro- (Additional file 2: Figure S4) quickly increased signifi-",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "formed following the same procedures.Changesof micro- ments did not change after the animals receiving non-",
+    "Distinctionofmicrobialcommunitybeforerumen RFI did not affect the clustering; the microbial pro-",
+    "leading to the inconsistent responses to transfaunation bacteria species richness would decrease soon after the"
+   ],
+   "asama": "belirsiz"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=rumen%20microbiome%20feed%20efficiency%20cattle",
+   "tr": "https://search.scielo.org/?q=rumen%20mikrobiyomu%20yem%20verimlili%C4%9Fi%20s%C4%B1%C4%9F%C4%B1r",
+   "de": "https://search.scielo.org/?q=Pansenmikrobiom%20Futtereffizienz%20Rinder",
+   "fr": "https://search.scielo.org/?q=microbiote%20ruminal%20efficacit%C3%A9%20alimentaire%20bovins",
+   "es": "https://search.scielo.org/?q=microbioma%20ruminal%20eficiencia%20alimenticia%20bovinos",
+   "pt": "https://search.scielo.org/?q=microbioma%20ruminal%20efici%C3%AAncia%20alimentar%20bovinos",
+   "ja": "https://search.scielo.org/?q=%E3%83%AB%E3%83%BC%E3%83%A1%E3%83%B3%20%E5%BE%AE%E7%94%9F%E7%89%A9%E5%8F%A2%20%E7%89%9B",
+   "zh": "https://search.scielo.org/?q=%E7%98%A4%E8%83%83%20%E5%BE%AE%E7%94%9F%E7%89%A9%20%E7%89%9B"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=rumen%20microbiome%20feed%20efficiency%20cattle",
+   "tr": "https://dergipark.org.tr/tr/search?q=rumen%20mikrobiyomu%20yem%20verimlili%C4%9Fi%20s%C4%B1%C4%9F%C4%B1r",
+   "de": "https://dergipark.org.tr/tr/search?q=Pansenmikrobiom%20Futtereffizienz%20Rinder",
+   "fr": "https://dergipark.org.tr/tr/search?q=microbiote%20ruminal%20efficacit%C3%A9%20alimentaire%20bovins",
+   "es": "https://dergipark.org.tr/tr/search?q=microbioma%20ruminal%20eficiencia%20alimenticia%20bovinos",
+   "pt": "https://dergipark.org.tr/tr/search?q=microbioma%20ruminal%20efici%C3%AAncia%20alimentar%20bovinos",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E3%83%AB%E3%83%BC%E3%83%A1%E3%83%B3%20%E5%BE%AE%E7%94%9F%E7%89%A9%E5%8F%A2%20%E7%89%9B",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E7%98%A4%E8%83%83%20%E5%BE%AE%E7%94%9F%E7%89%A9%20%E7%89%9B"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=rumen%20microbiome%20feed%20efficiency%20cattle",
+   "tr": "https://hal.science/search/index/?q=rumen%20mikrobiyomu%20yem%20verimlili%C4%9Fi%20s%C4%B1%C4%9F%C4%B1r",
+   "de": "https://hal.science/search/index/?q=Pansenmikrobiom%20Futtereffizienz%20Rinder",
+   "fr": "https://hal.science/search/index/?q=microbiote%20ruminal%20efficacit%C3%A9%20alimentaire%20bovins",
+   "es": "https://hal.science/search/index/?q=microbioma%20ruminal%20eficiencia%20alimenticia%20bovinos",
+   "pt": "https://hal.science/search/index/?q=microbioma%20ruminal%20efici%C3%AAncia%20alimentar%20bovinos",
+   "ja": "https://hal.science/search/index/?q=%E3%83%AB%E3%83%BC%E3%83%A1%E3%83%B3%20%E5%BE%AE%E7%94%9F%E7%89%A9%E5%8F%A2%20%E7%89%9B",
+   "zh": "https://hal.science/search/index/?q=%E7%98%A4%E8%83%83%20%E5%BE%AE%E7%94%9F%E7%89%A9%20%E7%89%9B"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=rumen%20microbiome%20feed%20efficiency%20cattle",
+   "tr": "https://agris.fao.org/search/en?query=rumen%20mikrobiyomu%20yem%20verimlili%C4%9Fi%20s%C4%B1%C4%9F%C4%B1r",
+   "de": "https://agris.fao.org/search/en?query=Pansenmikrobiom%20Futtereffizienz%20Rinder",
+   "fr": "https://agris.fao.org/search/en?query=microbiote%20ruminal%20efficacit%C3%A9%20alimentaire%20bovins",
+   "es": "https://agris.fao.org/search/en?query=microbioma%20ruminal%20eficiencia%20alimenticia%20bovinos",
+   "pt": "https://agris.fao.org/search/en?query=microbioma%20ruminal%20efici%C3%AAncia%20alimentar%20bovinos",
+   "ja": "https://agris.fao.org/search/en?query=%E3%83%AB%E3%83%BC%E3%83%A1%E3%83%B3%20%E5%BE%AE%E7%94%9F%E7%89%A9%E5%8F%A2%20%E7%89%9B",
+   "zh": "https://agris.fao.org/search/en?query=%E7%98%A4%E8%83%83%20%E5%BE%AE%E7%94%9F%E7%89%A9%20%E7%89%9B"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 61.9,
+ "ram_mb_tepe": 185.1,
+ "ts": "2026-12-13T20:38:12Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 18.7
+}

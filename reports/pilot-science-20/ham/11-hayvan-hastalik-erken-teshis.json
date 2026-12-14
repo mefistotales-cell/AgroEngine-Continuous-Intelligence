@@ -1,0 +1,1443 @@
+{
+ "no": 11,
+ "ad": "hayvan-hastalik-erken-teshis",
+ "baslik": "Hayvan hastalıklarının erken teşhisi",
+ "soru": "Termal kamera, ses analizi, hareket sensörü ve yapay zekâ hastalığı ne kadar erken yakalıyor?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "early disease detection livestock sensor infrared thermography accelerometer machine learning"
+  ],
+  [
+   "tr",
+   "hayvan hastalık erken teşhis sensör termal kamera"
+  ],
+  [
+   "de",
+   "Früherkennung Tierkrankheiten Sensoren Thermografie"
+  ],
+  [
+   "fr",
+   "détection précoce maladies élevage capteurs thermographie"
+  ],
+  [
+   "es",
+   "detección temprana enfermedades ganado sensores termografía"
+  ],
+  [
+   "pt",
+   "detecção precoce doenças bovinos sensores termografia"
+  ],
+  [
+   "ja",
+   "家畜 疾病 早期検出 センサー"
+  ],
+  [
+   "zh",
+   "家畜 疾病 早期检测 传感器"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "early disease detection livestock sensor infrared thermography accelerometer machine learning",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "early disease detection livestock sensor infrared thermography accelerometer machine learning",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "early disease detection livestock sensor infrared thermography accelerometer machine learning",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "early disease detection livestock sensor infrared thermography accelerometer machine learning",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "hayvan hastalık erken teşhis sensör termal kamera",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "hayvan hastalık erken teşhis sensör termal kamera",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "hayvan hastalık erken teşhis sensör termal kamera",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Früherkennung Tierkrankheiten Sensoren Thermografie",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Früherkennung Tierkrankheiten Sensoren Thermografie",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Früherkennung Tierkrankheiten Sensoren Thermografie",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "détection précoce maladies élevage capteurs thermographie",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "détection précoce maladies élevage capteurs thermographie",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "détection précoce maladies élevage capteurs thermographie",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "detección temprana enfermedades ganado sensores termografía",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "detección temprana enfermedades ganado sensores termografía",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "detección temprana enfermedades ganado sensores termografía",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "detecção precoce doenças bovinos sensores termografia",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "detecção precoce doenças bovinos sensores termografia",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "detecção precoce doenças bovinos sensores termografia",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "家畜 疾病 早期検出 センサー",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "家畜 疾病 早期検出 センサー",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "家畜 疾病 早期検出 センサー",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "家畜 疾病 早期检测 传感器",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "家畜 疾病 早期检测 传感器",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "家畜 疾病 早期检测 传感器",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 134,
+  "ilgili_yayin": 64,
+  "cozum_cumlesi_olan": 16,
+  "olculmus_etki_olan": 4,
+  "dil_basina": {
+   "bilinmiyor": 24,
+   "en": 11,
+   "pt": 11,
+   "fr": 8,
+   "tr": 7,
+   "es": 3
+  },
+  "acik_erisim": 22,
+  "turkiye_adresli": 5,
+  "ozet_tamamlanan": 8,
+  "ozetsiz": 15,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.18845/tm.v29i4.3043",
+   "doi": "10.18845/tm.v29i4.3043",
+   "baslik": "Evaluación de tecnologías de sensores para la detección temprana de incendios forestales",
+   "yil": 2017,
+   "dil": null,
+   "dergi": "Revista Tecnología en Marcha",
+   "url": "https://doi.org/10.18845/tm.v29i4.3043",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La DTIF está concebida para dar la alarma cuando se ha iniciado el fuego, y es por esta razón que se deben utilizar sensores para las variables indicadoras de la existencia del fuego: la variable química (emisiones de humo, CO, CO&lt;sub&gt;2&lt;/sub&gt;, CH&lt;sub&gt;4&lt;/sub&gt;) y la variable f…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Además, la concentración de humo y gas cerca del punto de detección se reduce debido a la dispersión en el bosque y esto afecta el rendimiento de los sensores que requieren de una cantidad mínima de ppm o de porcentaje de oscurecimiento)&lt;/p&gt;&lt;p class=\"p1\"&gt;Las emisiones o variables químic…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.67079/bbc.0123",
+   "doi": "10.67079/bbc.0123",
+   "baslik": "ARTIFICIAL INTELLIGENCE AND DEEP LEARNING FOR AUTOMATED DIAGNOSIS OF BOVINE RESPIRATORY DISEASE COMPLEX FROM INFRARED THERMOGRAPHY AND AUDIO SIGNAL",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Biology and Biotechnology Communications",
+   "url": "https://doi.org/10.67079/bbc.0123",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "PK"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Results were validated across nine detailed tables containing physiological and behavioral metrics for over 180 cattle instances, demonstrating a consistent correlation between elevated temperature, increased cough frequency, and BRD risk.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ani9040133",
+   "doi": "10.3390/ani9040133",
+   "baslik": "Precision Livestock Farming in Swine Welfare: A Review for Swine Practitioners",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "http://dx.doi.org/10.3390/ani9040133",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This review, intended for swine veterinarians and specialists, (1) includes an introduction to algorithms and machine learning, (2) summarizes current literature on relevant sensors and sensor network systems, and drawing from industry pig welfare audit criteria, (3) explains how these applications…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/s19163444",
+   "doi": "10.3390/s19163444",
+   "baslik": "Infrared Thermography Sensor for Disease Activity Detection in Rheumatoid Arthritis Patients",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s19163444",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "For patients with high disease activity, a lower area under the heating curve and a lower difference between the area under the rewarming curve and the cooling curve were observed, as well as a smaller total change in mean temperature due to rewarming, compared to patients with moderate disease act…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "n = 16",
+    "n = 42",
+    "n = 50"
+   ],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/technologies13010007",
+   "doi": "10.3390/technologies13010007",
+   "baslik": "Enhancing Early Breast Cancer Detection with Infrared Thermography: A Comparative Evaluation of Deep Learning and Machine Learning Models",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Technologies",
+   "url": "https://doi.org/10.3390/technologies13010007",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Infrared thermography offers a non-invasive imaging alternative that enhances early detection by capturing subtle thermal variations indicative of breast abnormalities.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "To maximize detection accuracy, data preprocessing, feature extraction, and dimensionality reduction were implemented to isolate distinguishing characteristics across tissue types.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fvets.2022.965622",
+   "doi": "10.3389/fvets.2022.965622",
+   "baslik": "Thermography for disease detection in livestock: A scoping review",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Veterinary Science",
+   "url": "https://doi.org/10.3389/fvets.2022.965622",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In this review, we investigate parameters that are essential to the progression of this tool and make recommendations for their use based on the literature found and the veterinary thermography guidelines from the American Academy of Thermology.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "We present guidelines for the standards of parameters that should be used and reported in future experiments and discuss potential opportunities and challenges associated with using IRT for disease detection in livestock.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56048/mqr.2026.e150",
+   "doi": "10.56048/mqr.2026.e150",
+   "baslik": "Inteligencia artificial en radiología: revisión sistemática de las aplicaciones del aprendizaje profundo para la detección temprana de enfermedades",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "MQRInvestigar",
+   "url": "https://doi.org/10.56048/mqr.2026.e150",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Se llevó a cabo un estudio de revisión sistemática de la literatura considerando las recomendaciones de PRISMA 2020.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/app112211045",
+   "doi": "10.3390/app112211045",
+   "baslik": "Application of the Machine Vision Technology and Infrared Thermography to the Detection of Hoof Diseases in Dairy Cows: A Review",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Applied Sciences",
+   "url": "https://doi.org/10.3390/app112211045",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CZ"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Subsequently, recommendations for future IRT measurements are discussed.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26820/reciamuc/10.(3).agos.2026.683-699",
+   "doi": "10.26820/reciamuc/10.(3).agos.2026.683-699",
+   "baslik": "Avances en resonancia magnética para la detección temprana de enfermedades: revisión sistemática",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "RECIAMUC",
+   "url": "https://doi.org/10.26820/reciamuc/10.(3).agos.2026.683-699",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Conclusiones: La RM avanzada y la IA mejoran la detección temprana de enfermedades, pero su implementación clínica requiere estandarización de protocolos, validación externa y evaluación del impacto clínico real.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ani15081086",
+   "doi": "10.3390/ani15081086",
+   "baslik": "Application of Infrared Thermography in the Detection of Hoof Disease and Lameness in Cattle",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani15081086",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "HR"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Scientific references were selected from databases based on their application of infrared thermography in detecting and preventing diseases in cattle.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18677/encibio_2020d5",
+   "doi": "10.18677/encibio_2020d5",
+   "baslik": "ASPECTOS GERAIS, FÍSICOS E APLICABILIDADES MÉDICA VETERINÁRIA DA TERMOGRAFIA INFRAVERMELHO",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "Enciclopédia Biosfera",
+   "url": "https://doi.org/10.18677/encibio_2020d5",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Atualmente, com a evolução dos aparelhos termográficos, a realização dessa técnica deve ser cada vez mais alavancada e utilizada como ferramenta para a detecção das enfermidades que produzem alterações na temperatura da superfície corporal.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51891/978-65-6054-353-9-02",
+   "doi": "10.51891/978-65-6054-353-9-02",
+   "baslik": "BARREIRAS NA DETECÇÃO PRECOCE DE DOENÇAS DE NOTIFICAÇÃO COMPULSÓRIA",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "DESAFIOS CONTEMPORÂNEOS DA SAÚDE PÚBLICA: UMA ABORDAGEM INTERDISCIPLINAR",
+   "url": "https://doi.org/10.51891/978-65-6054-353-9-02",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Conclui-se que fortalecer a detecção precoce e a notificação compulsória é essencial para qualificar a vigilância e proteger a saúde coletiva.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18605/2175-7275/cereus.v17n3p99-110",
+   "doi": "10.18605/2175-7275/cereus.v17n3p99-110",
+   "baslik": "Monitoramento Escolar: A Importância de uma Ferramenta Notificadora para a Detecção Precoce de Doenças Infecciosas",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Revista Cereus",
+   "url": "https://doi.org/10.18605/2175-7275/cereus.v17n3p99-110",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This research provides benefits by highlighting the importance of school monitoring and its proper completion, as well as demonstrating how school monitoring improves communication between primary care, management, surveillance, and education, enabling decision-making and guidance for the community…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5935/978-65-5848-589-6.c0005",
+   "doi": "10.5935/978-65-5848-589-6.c0005",
+   "baslik": "Triagem neonatal: rastreamento e detecção precoce de doenças e alterações no recém-nascido",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Protenf: Programa de Atualização para Técnicos em Enfermagem: Ciclo 14: Volume 4",
+   "url": "https://doi.org/10.5935/978-65-5848-589-6.c0005",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A equipe de enfermagem deve orientar os pais ainda no pré-natal sobre a importância de providenciarem os exames da triagem logo após o nascimento.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26678/abcm.creem2020.cre2020-0063",
+   "doi": "10.26678/abcm.creem2020.cre2020-0063",
+   "baslik": "ANÁLISE NUMÉRICA DA TERMOGRAFIA DINÂMICA PARA DETECÇÃO PRECOCE DO CÂNCER DE MAMA",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "XXVII Congresso Nacional de Estudantes de Engenharia Mecânica",
+   "url": "https://doi.org/10.26678/abcm.creem2020.cre2020-0063",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Os resultados apontam para um comportamento coerente do fenômeno, uma vez que ampliar a intensidade do estresse a frio está atrelado à melhorias no contraste térmico.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.71350/30621925123",
+   "doi": "10.71350/30621925123",
+   "baslik": "ELMAS temelli yapay zekâ ve nanoteknoloji destekli çok katmanlı akıllı ilaç sistemi ile kolorektal kanserin erken tespiti ve hedefli tedavisi",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Advanced Research Journal",
+   "url": "https://doi.org/10.71350/30621925123",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Önerilen sistem, bağırsak içinde gerçek zamanlı görüntüleme ve derin öğrenme tabanlı analiz ile tümöral dokunun tespitini sağlayan bir algılama katmanı, sıvı biyopsi ve genomik veriler aracılığıyla nano-kapsül hedeflerinin dinamik olarak güncellendiği bir uyarlama (rolling update) mekanizması, yaln…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.1139/cjas-2024-0067",
+   "doi": "10.1139/cjas-2024-0067",
+   "baslik": "The Use of Infrared Thermography in the Assessment of Stress, Health and Metabolism in Domestic Animals",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Canadian Journal of Animal Science",
+   "url": "https://doi.org/10.1139/cjas-2024-0067",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:integrating precision livestock farming technologies for early detection of zoonotic disease outbreaks",
+   "doi": null,
+   "baslik": "Integrating Precision Livestock Farming Technologies for Early Detection of Zoonotic Disease Outbreaks",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "National Journal of Animal Health and Sustainable Livestock",
+   "url": "https://aasrresearch.com/index.php/NJAHSL/article/view/68",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "HR",
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/bioengineering12060639",
+   "doi": "10.3390/bioengineering12060639",
+   "baslik": "Breast Cancer Detection Using Infrared Thermography: A Survey of Texture Analysis and Machine Learning Approaches",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Bioengineering",
+   "url": "https://doi.org/10.3390/bioengineering12060639",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-024-80902-4",
+   "doi": "10.1038/s41598-024-80902-4",
+   "baslik": "AI-based prediction and detection of early-onset of digital dermatitis in dairy cows using infrared thermography",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-024-80902-4",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "IL",
+    "RO",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36561/ing.27.4",
+   "doi": "10.36561/ing.27.4",
+   "baslik": "Machine Learning en la detección y predicción de enfermedades del ganado: una visión general",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Memoria Investigaciones en Ingeniería",
+   "url": "https://doi.org/10.36561/ing.27.4",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "PA"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1080/17686733.2025.2458952",
+   "doi": "10.1080/17686733.2025.2458952",
+   "baslik": "In vitro analysis of breast tumour detection using rotational infrared thermal imaging and machine learning techniques",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Quantitative InfraRed Thermography Journal",
+   "url": "https://doi.org/10.1080/17686733.2025.2458952",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.1080/17686733.2025.2540662",
+   "doi": "10.1080/17686733.2025.2540662",
+   "baslik": "Review of unsupervised machine learning methods in active infrared thermography for defect detection and analysis",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Quantitative InfraRed Thermography Journal",
+   "url": "https://doi.org/10.1080/17686733.2025.2540662",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "CN",
+    "IT",
+    "TW"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18677/encibio_2019a104",
+   "doi": "10.18677/encibio_2019a104",
+   "baslik": "PRINCIPAIS MÉTODOS DE DETECÇÃO DE MASTITES CLÍNICAS E SUBCLÍNICAS DE BOVINOS",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Enciclopédia Biosfera",
+   "url": "https://doi.org/10.18677/encibio_2019a104",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/proceedings2019027045",
+   "doi": "10.3390/proceedings2019027045",
+   "baslik": "Machine Learning and Infrared Thermography for Breast Cancer Detection",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "The 15th International Workshop on Advanced Infrared Technology and Applications",
+   "url": "https://doi.org/10.3390/proceedings2019027045",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [
+    "BR",
+    "DE"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.mmifmc.2025.04.080",
+   "doi": "10.1016/j.mmifmc.2025.04.080",
+   "baslik": "Développement et validation d'un modèle de machine learning pour la détection précoce du sepsis en milieu hospitalier.",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "Médecine et Maladies Infectieuses Formation",
+   "url": "https://doi.org/10.1016/j.mmifmc.2025.04.080",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26507/paper.3124",
+   "doi": "10.26507/paper.3124",
+   "baslik": "Termografía un estudio diagnóstico complementario como apoyo en la detección temprana de anomalías de mama femenina",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Encuentro Internacional de Educación en Ingeniería",
+   "url": "https://doi.org/10.26507/paper.3124",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26678/abcm.creem2023.cre2023-0092",
+   "doi": "10.26678/abcm.creem2023.cre2023-0092",
+   "baslik": "ESTUDO NUMÉRICO COMPARATIVO ENTRE DIFERENTES PROCEDIMENTOS DE HIPOTERMIA PARA OTIMIZAR O CONTRASTE TÉRMICO NA DETECÇÃO PRECOCE DE TUMORES MAMÁRIOS POR TERMOGRAFIA INFRAVERMELHA",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "XXIX Congresso Nacional de Estudantes de Engenharia Mecânica",
+   "url": "https://doi.org/10.26678/abcm.creem2023.cre2023-0092",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21611/qirt.2022.1027",
+   "doi": "10.21611/qirt.2022.1027",
+   "baslik": "The use of machine learning for face regions detection in thermograms",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Proceedings of the 2021 International Conference on Quantitative InfraRed Thermography",
+   "url": "https://doi.org/10.21611/qirt.2022.1027",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36825/riti.10.21.008",
+   "doi": "10.36825/riti.10.21.008",
+   "baslik": "Implementación de una mini-red de sensores inalámbricos para detección temprana de incendios forestales",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Revista de Investigación en Tecnologías de la Información",
+   "url": "https://doi.org/10.36825/riti.10.21.008",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.47573/xiiiseb.61",
+   "doi": "10.47573/xiiiseb.61",
+   "baslik": "A Termografia infravermelha para detecção precoce de câncer de mama com aprendizado computacional",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "XIII SEB",
+   "url": "https://doi.org/10.47573/xiiiseb.61",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.35172/rvz.2020.v27.473",
+   "doi": "10.35172/rvz.2020.v27.473",
+   "baslik": "TERMOGRAFIA INFRAVERMELHA EM MEDICINA VETERINÁRIA – HISTÓRICO, PRINCÍPIOS BÁSICOS E APLICAÇÕES",
+   "yil": 2020,
+   "dil": "pt",
+   "dergi": "Veterinária e Zootecnia",
+   "url": "https://doi.org/10.35172/rvz.2020.v27.473",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26871/oactiva.v1i1.192",
+   "doi": "10.26871/oactiva.v1i1.192",
+   "baslik": "LA RADIOGRAFÍA PANORÁMICA EN LA DETECCIÓN TEMPRANA DE ENFERMEDADES CARDIOVASCULARES ASINTOMÁTICAS: REVISIÓN DE LA LITERATURA",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Odontología Activa Revista Científica",
+   "url": "https://doi.org/10.26871/oactiva.v1i1.192",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36948/ijfmr.2026.v08i05.87554",
+   "doi": "10.36948/ijfmr.2026.v08i05.87554",
+   "baslik": "Fusionner N’est Pas Additionner Une Architecture Multi-capteurs Orientée Objectif Pour La Détection Précoce Et Le Pronostic Industriel",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "International Journal For Multidisciplinary Research",
+   "url": "https://doi.org/10.36948/ijfmr.2026.v08i05.87554",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51161/iii-conaci/71631",
+   "doi": "10.51161/iii-conaci/71631",
+   "baslik": "AVANÇOS DAS TÉCNICAS DE IMAGINOLOGIA NA DETECÇÃO PRECOCE DAS DOENÇAS CARDIOVASCULARES: ATUAÇÃO DO BIOMÉDICO",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Anais do III Congresso Nacional Multidisciplinar em Ciências da Saúde",
+   "url": "https://doi.org/10.51161/iii-conaci/71631",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51161/iii-conavis/93874",
+   "doi": "10.51161/iii-conavis/93874",
+   "baslik": "INTELIGÊNCIA ARTIFICIAL NA DETECÇÃO PRECOCE DE SURTOS DE DOENÇAS INFECCIOSAS",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Anais do III Congresso Nacional Multidisciplinar de Vigilância em Saúde",
+   "url": "https://doi.org/10.51161/iii-conavis/93874",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51534/tiha.1899356",
+   "doi": "10.51534/tiha.1899356",
+   "baslik": "Hayvancılıkta İnsansız Hava Aracı Seçimi İçin Bulanık Mantık Tabanlı Çok Kriterli Karar Verme Yaklaşımı",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Türkiye İnsansız Hava Araçları Dergisi",
+   "url": "https://doi.org/10.51534/tiha.1899356",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.54899/dcs.v23i86.4092",
+   "doi": "10.54899/dcs.v23i86.4092",
+   "baslik": "NOVOS PARADIGMAS NA HEPATOLOGIA PEDIÁTRICA: BIOMARCADORES TRADICIONAIS VS. INOVADORES NA DETECÇÃO PRECOCE DE DOENÇAS HEPÁTICAS",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Revista DCS",
+   "url": "https://doi.org/10.54899/dcs.v23i86.4092",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.58728/joinabt.1831254",
+   "doi": "10.58728/joinabt.1831254",
+   "baslik": "Entegre Zararlı Yönetimi Çalışmalarında Akıllı Tarım Sistemlerinin Kullanım Olanakları",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Journal of Agricultural Biotechnology",
+   "url": "https://doi.org/10.58728/joinabt.1831254",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.5152/2812",
+   "doi": "10.5152/2812",
+   "baslik": "Kulak Burun Boğaz Hastalıkları ve Nanoteknoloji",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": null,
+   "url": "https://doi.org/10.5152/2812",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": true
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.3390/ani9040133",
+   "doi": "10.3390/ani9040133",
+   "pmcid": null,
+   "pdf": "https://www.mdpi.com/2076-2615/9/4/133/pdf?version=1555319939",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.3390/s19163444",
+   "doi": "10.3390/s19163444",
+   "pmcid": null,
+   "pdf": "https://www.mdpi.com/1424-8220/19/16/3444/pdf?version=1565150256",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.3389/fvets.2022.965622",
+   "doi": "10.3389/fvets.2022.965622",
+   "pmcid": null,
+   "pdf": "https://www.frontiersin.org/articles/10.3389/fvets.2022.965622/pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 7520,
+   "yontem": [],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "outbydosSantosSousaetal.(64),wefindthatε 0.98 0.01 and Charolais cow: 0.88 0.03, which are much lower than",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Swiss cows, maximum eye temperature increased during and (16.36%)andrangedfrom 40to2,000 C.Asanexample,Lowe",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "(308.15K), the peak of thermal energy intensity peaks around this resolution or higher (n 12; 11.01%).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Lens,field-of-view(FOV),instantaneousfield-of-view 24 and 45 lenses showed similar decreases of around 1.5–",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "for cameras to be calibrated annually by the manufacturer IR temperature was just 0.21 C higher than the reference",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "NETD was reported in 24 papers (22.01%), inconsistencies in measurements and recommended the use of a higher quality",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "McGowan et al. (154) reported that contradictedthefindingsofSoerensenetal.(123)andZhanget",
+    "However, angle reporting was inconsistent: some papers forlivestockisharmonized,robust,reproducibleandrepeatable."
+   ],
+   "asama": "belirsiz"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=early%20disease%20detection%20livestock%20sensor%20infrared%20thermography%20accelerometer%20machine%20learning",
+   "tr": "https://search.scielo.org/?q=hayvan%20hastal%C4%B1k%20erken%20te%C5%9Fhis%20sens%C3%B6r%20termal%20kamera",
+   "de": "https://search.scielo.org/?q=Fr%C3%BCherkennung%20Tierkrankheiten%20Sensoren%20Thermografie",
+   "fr": "https://search.scielo.org/?q=d%C3%A9tection%20pr%C3%A9coce%20maladies%20%C3%A9levage%20capteurs%20thermographie",
+   "es": "https://search.scielo.org/?q=detecci%C3%B3n%20temprana%20enfermedades%20ganado%20sensores%20termograf%C3%ADa",
+   "pt": "https://search.scielo.org/?q=detec%C3%A7%C3%A3o%20precoce%20doen%C3%A7as%20bovinos%20sensores%20termografia",
+   "ja": "https://search.scielo.org/?q=%E5%AE%B6%E7%95%9C%20%E7%96%BE%E7%97%85%20%E6%97%A9%E6%9C%9F%E6%A4%9C%E5%87%BA%20%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC",
+   "zh": "https://search.scielo.org/?q=%E5%AE%B6%E7%95%9C%20%E7%96%BE%E7%97%85%20%E6%97%A9%E6%9C%9F%E6%A3%80%E6%B5%8B%20%E4%BC%A0%E6%84%9F%E5%99%A8"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=early%20disease%20detection%20livestock%20sensor%20infrared%20thermography%20accelerometer%20machine%20learning",
+   "tr": "https://dergipark.org.tr/tr/search?q=hayvan%20hastal%C4%B1k%20erken%20te%C5%9Fhis%20sens%C3%B6r%20termal%20kamera",
+   "de": "https://dergipark.org.tr/tr/search?q=Fr%C3%BCherkennung%20Tierkrankheiten%20Sensoren%20Thermografie",
+   "fr": "https://dergipark.org.tr/tr/search?q=d%C3%A9tection%20pr%C3%A9coce%20maladies%20%C3%A9levage%20capteurs%20thermographie",
+   "es": "https://dergipark.org.tr/tr/search?q=detecci%C3%B3n%20temprana%20enfermedades%20ganado%20sensores%20termograf%C3%ADa",
+   "pt": "https://dergipark.org.tr/tr/search?q=detec%C3%A7%C3%A3o%20precoce%20doen%C3%A7as%20bovinos%20sensores%20termografia",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E5%AE%B6%E7%95%9C%20%E7%96%BE%E7%97%85%20%E6%97%A9%E6%9C%9F%E6%A4%9C%E5%87%BA%20%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E5%AE%B6%E7%95%9C%20%E7%96%BE%E7%97%85%20%E6%97%A9%E6%9C%9F%E6%A3%80%E6%B5%8B%20%E4%BC%A0%E6%84%9F%E5%99%A8"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=early%20disease%20detection%20livestock%20sensor%20infrared%20thermography%20accelerometer%20machine%20learning",
+   "tr": "https://hal.science/search/index/?q=hayvan%20hastal%C4%B1k%20erken%20te%C5%9Fhis%20sens%C3%B6r%20termal%20kamera",
+   "de": "https://hal.science/search/index/?q=Fr%C3%BCherkennung%20Tierkrankheiten%20Sensoren%20Thermografie",
+   "fr": "https://hal.science/search/index/?q=d%C3%A9tection%20pr%C3%A9coce%20maladies%20%C3%A9levage%20capteurs%20thermographie",
+   "es": "https://hal.science/search/index/?q=detecci%C3%B3n%20temprana%20enfermedades%20ganado%20sensores%20termograf%C3%ADa",
+   "pt": "https://hal.science/search/index/?q=detec%C3%A7%C3%A3o%20precoce%20doen%C3%A7as%20bovinos%20sensores%20termografia",
+   "ja": "https://hal.science/search/index/?q=%E5%AE%B6%E7%95%9C%20%E7%96%BE%E7%97%85%20%E6%97%A9%E6%9C%9F%E6%A4%9C%E5%87%BA%20%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC",
+   "zh": "https://hal.science/search/index/?q=%E5%AE%B6%E7%95%9C%20%E7%96%BE%E7%97%85%20%E6%97%A9%E6%9C%9F%E6%A3%80%E6%B5%8B%20%E4%BC%A0%E6%84%9F%E5%99%A8"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=early%20disease%20detection%20livestock%20sensor%20infrared%20thermography%20accelerometer%20machine%20learning",
+   "tr": "https://agris.fao.org/search/en?query=hayvan%20hastal%C4%B1k%20erken%20te%C5%9Fhis%20sens%C3%B6r%20termal%20kamera",
+   "de": "https://agris.fao.org/search/en?query=Fr%C3%BCherkennung%20Tierkrankheiten%20Sensoren%20Thermografie",
+   "fr": "https://agris.fao.org/search/en?query=d%C3%A9tection%20pr%C3%A9coce%20maladies%20%C3%A9levage%20capteurs%20thermographie",
+   "es": "https://agris.fao.org/search/en?query=detecci%C3%B3n%20temprana%20enfermedades%20ganado%20sensores%20termograf%C3%ADa",
+   "pt": "https://agris.fao.org/search/en?query=detec%C3%A7%C3%A3o%20precoce%20doen%C3%A7as%20bovinos%20sensores%20termografia",
+   "ja": "https://agris.fao.org/search/en?query=%E5%AE%B6%E7%95%9C%20%E7%96%BE%E7%97%85%20%E6%97%A9%E6%9C%9F%E6%A4%9C%E5%87%BA%20%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC",
+   "zh": "https://agris.fao.org/search/en?query=%E5%AE%B6%E7%95%9C%20%E7%96%BE%E7%97%85%20%E6%97%A9%E6%9C%9F%E6%A3%80%E6%B5%8B%20%E4%BC%A0%E6%84%9F%E5%99%A8"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 59.3,
+ "ram_mb_tepe": 219.3,
+ "ts": "2026-12-13T20:39:04Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 20.8
+}

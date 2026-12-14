@@ -1,0 +1,1472 @@
+{
+ "no": 16,
+ "ad": "otonom-sensor-aglari",
+ "baslik": "Otonom tarımsal sensör ağları",
+ "soru": "Toprak, bitki, iklim ve hayvan sensörlerinin birlikte çalıştığı ağlar sahada ne kadar güvenilir?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "wireless sensor network IoT agriculture soil moisture"
+  ],
+  [
+   "tr",
+   "kablosuz sensör ağı nesnelerin interneti tarım"
+  ],
+  [
+   "de",
+   "drahtloses Sensornetzwerk IoT Landwirtschaft"
+  ],
+  [
+   "fr",
+   "réseau de capteurs sans fil IoT agriculture"
+  ],
+  [
+   "es",
+   "red de sensores inalámbricos IoT agricultura"
+  ],
+  [
+   "pt",
+   "rede de sensores sem fio IoT agricultura"
+  ],
+  [
+   "ja",
+   "無線センサネットワーク 農業 IoT"
+  ],
+  [
+   "zh",
+   "无线传感器网络 农业 物联网"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "wireless sensor network IoT agriculture soil moisture",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "wireless sensor network IoT agriculture soil moisture",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "wireless sensor network IoT agriculture soil moisture",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "wireless sensor network IoT agriculture soil moisture",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "kablosuz sensör ağı nesnelerin interneti tarım",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "kablosuz sensör ağı nesnelerin interneti tarım",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "kablosuz sensör ağı nesnelerin interneti tarım",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "drahtloses Sensornetzwerk IoT Landwirtschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "drahtloses Sensornetzwerk IoT Landwirtschaft",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "drahtloses Sensornetzwerk IoT Landwirtschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "réseau de capteurs sans fil IoT agriculture",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "réseau de capteurs sans fil IoT agriculture",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "réseau de capteurs sans fil IoT agriculture",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "red de sensores inalámbricos IoT agricultura",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "red de sensores inalámbricos IoT agricultura",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "red de sensores inalámbricos IoT agricultura",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "rede de sensores sem fio IoT agricultura",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "rede de sensores sem fio IoT agricultura",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "rede de sensores sem fio IoT agricultura",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "無線センサネットワーク 農業 IoT",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "無線センサネットワーク 農業 IoT",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "無線センサネットワーク 農業 IoT",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "无线传感器网络 农业 物联网",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "无线传感器网络 农业 物联网",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "无线传感器网络 农业 物联网",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 160,
+  "ilgili_yayin": 113,
+  "cozum_cumlesi_olan": 26,
+  "olculmus_etki_olan": 10,
+  "dil_basina": {
+   "en": 28,
+   "pt": 17,
+   "bilinmiyor": 17,
+   "tr": 16,
+   "fr": 13,
+   "es": 10,
+   "ja": 7,
+   "de": 4,
+   "zh": 1
+  },
+  "acik_erisim": 80,
+  "turkiye_adresli": 15,
+  "ozet_tamamlanan": 29,
+  "ozetsiz": 10,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.58830/ozgur.pub1644.c7107",
+   "doi": "10.58830/ozgur.pub1644.c7107",
+   "baslik": "Lojistikte Nesnelerin İnterneti Uygulamaları",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub1644.c7107",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Özellikle soğuk zincirlerde sensör tabanlı izleme sistemlerinin, otomatik iklim kontrolü aracılığıyla bozulma oranlarını %40’a kadar azaltma potansiyeline sahip olduğu bilinmektedir.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Depo ortamlarında ise IoT destekli otomasyonun, iş gücü maliyetlerini eş zamanlı olarak azaltırken sipariş toplama doğruluğunu ve işlem hacmini %25’in üzerinde artırdığı belirlenmiştir.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Ayrıca IoT destekli öngörücü bakım uygulamalarının, araç bakım maliyetlerini %30’a kadar azaltarak filo kullanım oranlarının daha yüksek seviyelere ulaşmasını sağlayabildiği görülmektedir.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.3390/mi14071395",
+   "doi": "10.3390/mi14071395",
+   "baslik": "Internet-of-Things-Based Multiple-Sensor Monitoring System for Soil Information Diagnosis Using a Smartphone",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Micromachines",
+   "url": "https://www.mdpi.com/2072-666X/14/7/1395",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The RMSE, MAE, and MAPE of the DQN Bi-OS-P were all reduced, and the R2 was improved by 0.1% when compared to other methods.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/s23218839",
+   "doi": "10.3390/s23218839",
+   "baslik": "EEDC: An Energy Efficient Data Communication Scheme Based on New Routing Approach in Wireless Sensor Networks for Future IoT Applications",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://www.mdpi.com/1424-8220/23/21/8839",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The simulation results show that the suggested methodology reduces energy usage by almost 31% in sensor nodes and provides almost 38% improved packet drop ratio.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17341/gazimmfd.962375",
+   "doi": "10.17341/gazimmfd.962375",
+   "baslik": "Nesnelerin interneti ortamlarında derin öğrenme ve makine öğrenmesi tabanlı anomali tespiti",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Gazi Üniversitesi Mühendislik-Mimarlık Fakültesi Dergisi",
+   "url": "https://doi.org/10.17341/gazimmfd.962375",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Kullanılan veri seti üzerinde SVM algoritması Accuracy %85, F1 %98, Recall %100 olarak; Naive Bayes (NB) algoritması Accuracy %89, F1 %86, Recall %100 olarak; LSTM Loss %6,7, Accuracy %98, F1 %98, Recall %98 olarak iyileştirme yapmıştır.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.37815/rte.v38n2.1527",
+   "doi": "10.37815/rte.v38n2.1527",
+   "baslik": "Evaluación de eficiencia de algoritmos de cifrado en redes de sensores inalámbricos sobre microcontroladores ESP32",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista Tecnológica - ESPOL",
+   "url": "https://doi.org/10.37815/rte.v38n2.1527",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los resultados demuestran que el 3DES alcanza el menor tiempo de cifrado (6 µs) y la menor latencia (230 ms), mientras que el AES-128 ofrece el mejor balance seguridad-eficiencia con 3,18 kbps de rendimiento, 390 ms de latencia y 648 mWh de consumo.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:スマート農業用圃場環境計測モジュールの開発と dio do it ourselves によるセンサネットワーク構築の基礎研究",
+   "doi": null,
+   "baslik": "スマート農業用圃場環境計測モジュールの開発と DIO Do It Ourselves によるセンサネットワーク構築の基礎研究",
+   "yil": 2024,
+   "dil": "ja",
+   "dergi": "Institutional Repositories DataBase (IRDB)",
+   "url": "https://oecu.repo.nii.ac.jp/records/2000277",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In the 10 years from 2010 to 2020, the number of farmers in Japan has decreased from 2.05 million to 1.36 million, and the aging of the farming population is also a serious problem.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3917/epas.ferna.2021.01.0725",
+   "doi": "10.3917/epas.ferna.2021.01.0725",
+   "baslik": "Annuaire français de relations internationales",
+   "yil": 2021,
+   "dil": "fr",
+   "dergi": "Éditions Panthéon-Assas eBooks",
+   "url": "https://doi.org/10.3917/epas.ferna.2021.01.0725",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Enfin, la combinaison de la 5G et de l’IA crée des conditions propices à dégrader le niveau de protection des données personnelles en Europe, malgré le Règlement général sur la protection des données (RGPD).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12721/2237-5112.v04n02a03",
+   "doi": "10.12721/2237-5112.v04n02a03",
+   "baslik": "Agricultura de Precisão com Rede de Sensores sem Fio",
+   "yil": 2014,
+   "dil": "pt",
+   "dergi": "Revista de Tecnologia da Informação e Comunicação",
+   "url": "https://doi.org/10.12721/2237-5112.v04n02a03",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Este artigo descreve uma aplicação de controladores lógico programáveis (CLP) em conjunto com inversores de frequência em sistemas de irrigação por pivô central com o objetivo de aumentar a eficiência do uso da energia elétrica, utilizando redes ZigBee (802.15.4), Modbus-RTU e CompobusR , para comu…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51859/amplla.sset.4126-12",
+   "doi": "10.51859/amplla.sset.4126-12",
+   "baslik": "EFICIÊNCIA ENERGÉTICA NA COMUNICAÇÃO SEM FIO EM SISTEMAS IOT COM AGRUPAMENTO K-MEANS",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Science Society and Emerging Technologies",
+   "url": "https://doi.org/10.51859/amplla.sset.4126-12",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Os resultados da simulação indicam que a eficiência energética melhora com o aumento do número de clusters, sendo o método mais eficaz na redução do consumo de energia quando utilizados grupos de 64 clusters de sensores IoT.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5162/sensoren2019/2.3.3",
+   "doi": "10.5162/sensoren2019/2.3.3",
+   "baslik": "2.3.3 SMERS - Energieautarkes drahtloses Sensornetzwerk zur Detektion von Katastrophen und zur Lagebilderfassung in U-Bahnsystemen",
+   "yil": 2019,
+   "dil": "de",
+   "dergi": "Tagungsband",
+   "url": "https://doi.org/10.5162/sensoren2019/2.3.3",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "crossref:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Um die Robustheit zu erhöhen befindet sich alle 50-100 m ein Sensorknotenpaar, welches energieautark betrieben wird.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v5i11.1279-1289.1282",
+   "doi": "10.24925/turjaf.v5i11.1279-1289.1282",
+   "baslik": "Sera Çevre Koşullarının Nesnelerin İnterneti Tabanlı İzleme ve Analiz Sistemi ile Denetlenmesi",
+   "yil": 2017,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v5i11.1279-1289.1282",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Bu çalışmada, düşük maliyetli, esnek ve ölçeklenebilir bir veri toplama ve analiz sistemi ile nesnelerin interneti uygulaması önerilmektedir.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Önerilen sistem, modüler yapısı sayesinde ve özellikle küçük işletmeler için, iç ortam iklim verilerinin izlenmesi, havalandırma, sulama ve ısıtma sistemlerinin kontrol edilmesi amacıyla faydalı olabilir.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.14483/23448393.14437",
+   "doi": "10.14483/23448393.14437",
+   "baslik": "Red de Sensores Inalámbricos para la Adquisición de Datos en Casas de Cultivo",
+   "yil": 2019,
+   "dil": "es",
+   "dergi": "Ingeniería",
+   "url": "https://doi.org/10.14483/23448393.14437",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "CU"
+   ],
+   "bulan": [
+    "openalex:es",
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Resultados: Los experimentos demostraron la efectividad del diseño, almacenando todas las mediciones transmitidas desde diferentes lugares dentro de las casas de cultivos protegidos.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Conclusiones: Con el sistema de adquisición expuesto se podrían mantener o modificar los valores de las variables efectivas para reducir pérdidas de recursos y mejorar la eficiencia productiva.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.47644/turkishstudies.41888",
+   "doi": "10.47644/turkishstudies.41888",
+   "baslik": "İşletmelerin Dijital Dönüşüm Sürecinde “Nesnelerin İnterneti” Teknolojisinin Etkisi",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "Turkish Studies - Economics Finance Politics",
+   "url": "https://doi.org/10.47644/turkishstudies.41888",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In addition, advice and suggestions were made to individuals, researchers, organizations, institutions and non-governmental organizations about the benefits, disadvantages and difficulties of this digital transformation.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "However, the individual, organizational and social effects of this transformation should be examined by economics and management sciences, and the subject should be dealt with in depth by being covered in the literature.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.22267/rcia.163302.57",
+   "doi": "10.22267/rcia.163302.57",
+   "baslik": "Una red de sensores inalámbricos para la automatización y control del riego localizado",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Revista de Ciencias Agrícolas",
+   "url": "https://doi.org/10.22267/rcia.163302.57",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "En este trabajo, se describe el diseño e implementación de una red de sensores inalámbricos que es capaz de obtener mediciones de humedad del suelo de diferentes zonas de un cultivo de fresas y, según los datos recogidos, determina el tiempo de riego y la zona particular que se debe regar utilizand…",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Los resultados de la implementación de la red y el sistema de control muestran un incremento en la eficiencia del uso de agua, además de una mejora en la calidad de los frutos con respecto al método de riego tradicional.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1109/access.2023.3346299",
+   "doi": "10.1109/access.2023.3346299",
+   "baslik": "Internet of Things and Wireless Sensor Networks for Smart Agriculture Applications: A Survey",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "IEEE Access",
+   "url": "https://doi.org/10.1109/access.2023.3346299",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BD",
+    "GB",
+    "TR",
+    "US",
+    "ZA"
+   ],
+   "bulan": [
+    "openalex:en",
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "It provides clear recommendations for the future, emphasizing the integration of advanced technology aiming to contribute to the future development of smart agriculture systems.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.1051/e3sconf/202672601015",
+   "doi": "10.1051/e3sconf/202672601015",
+   "baslik": "Machine learning-based water stress detection using wireless sensor network data",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "E3S Web of Conferences",
+   "url": "https://www.e3s-conferences.org/articles/e3sconf/pdf/2026/44/e3sconf_ic2em-sdt26_01015.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results demonstrate that KNN provides the best balance between detection reliability and false alarm reduction.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ecsa-11-20528",
+   "doi": "10.3390/ecsa-11-20528",
+   "baslik": "Internet of Things (IoT)-Based Smart Agriculture Irrigation and Monitoring System Using Ubidots Server",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Engineering Proceedings",
+   "url": "https://www.mdpi.com/2673-4591/82/1/99",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Traditional irrigation techniques usually result in overwatering or underwatering, which wastes energy and water and reduces agricultural productivity.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.35633/inmateh-68-43",
+   "doi": "10.35633/inmateh-68-43",
+   "baslik": "LOW POWER CONSUMPTION MONITORING METHOD OF AGRICULTURAL GREENHOUSE ENVIRONMENT BASED ON WIRELESS SENSOR NETWORK",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "INMATEH Agricultural Engineering",
+   "url": "https://doi.org/10.35633/inmateh-68-43",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The experimental results show that the data transmission of the research method is stable and reliable, and the node’s power consumption in the process of internal environment monitoring of the research object is effectively reduced.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.13031/aea.31.10694",
+   "doi": "10.13031/aea.31.10694",
+   "baslik": "Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Applied Engineering in Agriculture",
+   "url": "https://doi.org/10.13031/aea.31.10694",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "When field equipment such as a fertilizer or chemical applicator impacted the mount, the mount was capable of protecting the antenna from damage by the equipment.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31510/infa.v23i1.2449",
+   "doi": "10.31510/infa.v23i1.2449",
+   "baslik": "DESENVOLVIMENTO DE MVP PARA MONITORAMENTO AUTOMATIZADO DE AGRICULTURA VERTICAL HIDROPÔNICA COM IOT",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Revista Interface Tecnológica",
+   "url": "https://doi.org/10.31510/infa.v23i1.2449",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Os resultados demonstram que a automação acessível não apenas mitiga falhas operacionais, mas também viabiliza a produção sustentável em espaços reduzidos.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2339/politeknik.627825",
+   "doi": "10.2339/politeknik.627825",
+   "baslik": "Nesnelerin İnterneti (IoT) ve Kablosuz Algılayıcı Ağların Güvenliğine Yapılan Saldırıların Tespit Edilmesi ve Önlenmesi",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Politeknik Dergisi",
+   "url": "https://doi.org/10.2339/politeknik.627825",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "güvenlik çözümü önerilmiştir, fakat sınırlı enerji, kısıtlı batarya süresi, zayıf işlemci gücü ve",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51257/a-v1-h5390",
+   "doi": "10.51257/a-v1-h5390",
+   "baslik": "Sécurité des Réseaux de Capteurs sans Fil",
+   "yil": 2015,
+   "dil": "fr",
+   "dergi": "Sécurité des systèmes d'information",
+   "url": "https://doi.org/10.51257/a-v1-h5390",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Il démontre dans un premier temps que les principales causes de vulnérabilités de cette technologie découlent des propriétés mêmes qui ont fait son succès: réduction des coûts de déploiement, miniaturisation des noeuds, communication sans fil multi-sauts et déploiement au sein de l'environnement ph…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.54033/cadpedv22n13-080",
+   "doi": "10.54033/cadpedv22n13-080",
+   "baslik": "Uso de IoT em sistemas de irrigação sustentável: perspectivas para a agricultura familiar amazônica",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Caderno Pedagógico",
+   "url": "https://doi.org/10.54033/cadpedv22n13-080",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Os resultados mostram que os sistemas inteligentes de irrigação contribuem para o uso racional da água, a redução de custos e o aumento da eficiência produtiva.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.14209/sbrt.2012.98",
+   "doi": "10.14209/sbrt.2012.98",
+   "baslik": "Otimização de rede de sensores sem fio através de algoritmo de codificação de rede",
+   "yil": 2012,
+   "dil": "pt",
+   "dergi": "Anais de XXX Simpósio Brasileiro de Telecomunicações",
+   "url": "https://doi.org/10.14209/sbrt.2012.98",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In this work are compared two techniques using network coding to reduce the total number of transmissions in sensor networks and the transmission time, resulting in a more efficient network.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26650/b/et07.2021.003.22",
+   "doi": "10.26650/b/et07.2021.003.22",
+   "baslik": "Tıbbi Nesnelerin İnterneti",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Tıp Bilişimi",
+   "url": "https://doi.org/10.26650/b/et07.2021.003.22",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Sonuç olarak nesnelerin interneti sağlık hizmeti veren personellere destek vermek, hizmet alan bireylerin iyileşme süreçlerine yardımcı olmak, memuniyet oranını arttırmak, kaynakların verimli kullanılmasını sağlamak ve sağlıklı yaşama destek vermek amacıyla kullanılmaktadır.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.5638/thagis.27.99",
+   "doi": "10.5638/thagis.27.99",
+   "baslik": "Trend of GIS—Integration of Cyber and Physical Systems with Geo IoT",
+   "yil": 2019,
+   "dil": "ja",
+   "dergi": "Theory and Applications of GIS",
+   "url": "https://doi.org/10.5638/thagis.27.99",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "JP"
+   ],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A transformation of our mindset on GIS from ‘location + attributes’ to ‘location×attributes’ is recommended for creating value-added GI services.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.17942351",
+   "doi": "10.5281/zenodo.17942351",
+   "baslik": "Agriculture Monitoring System Using Wireless Sensor Network: An IoT-Based Approach",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi-ds.org/doilink/12.2025-11619867/ADEJ/V2/I3/AMMS",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1051/bioconf/202414102025",
+   "doi": "10.1051/bioconf/202414102025",
+   "baslik": "Wireless hybrid sensor network for agriculture monitoring",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "BIO Web of Conferences",
+   "url": "https://www.bio-conferences.org/articles/bioconf/pdf/2024/60/bioconf_AgriculturalScience2024_02025.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1155/2022/7678570",
+   "doi": "10.1155/2022/7678570",
+   "baslik": "Development of a Wireless Sensor Network and IoT-based Smart Irrigation System",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Applied and Environmental Soil Science",
+   "url": "https://doi.org/10.1155/2022/7678570",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "KE",
+    "NG"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/s22103913",
+   "doi": "10.3390/s22103913",
+   "baslik": "A Wireless Underground Sensor Network Field Pilot for Agriculture and Ecology: Soil Moisture Mapping Using Signal Attenuation",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://www.mdpi.com/1424-8220/22/10/3913",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1002/dac.4785",
+   "doi": "10.1002/dac.4785",
+   "baslik": "Designing efficient soil resistivity measurement technique for agricultural wireless sensor network",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "International Journal of Communication Systems",
+   "url": "https://doi.org/10.1002/dac.4785",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1155/2020/8396164",
+   "doi": "10.1155/2020/8396164",
+   "baslik": "Review of Sensor Network-Based Irrigation Systems Using IoT and Remote Sensing",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Advances in Meteorology",
+   "url": "http://dx.doi.org/10.1155/2020/8396164",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/chemosensors8040125",
+   "doi": "10.3390/chemosensors8040125",
+   "baslik": "Fully Printed Disposable IoT Soil Moisture Sensors for Precision Agriculture",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Chemosensors",
+   "url": "https://doi.org/10.3390/chemosensors8040125",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CZ"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "ticari",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.14569/ijacsa.2018.090614",
+   "doi": "10.14569/ijacsa.2018.090614",
+   "baslik": "Wireless Sensor Network and Internet of Things in Precision Agriculture",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "International Journal of Advanced Computer Science and Applications",
+   "url": "https://doi.org/10.14569/ijacsa.2018.090614",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.3390/s21217243",
+   "doi": "10.3390/s21217243",
+   "baslik": "A Wireless Sensor Network Deployment for Soil Moisture Monitoring in Precision Agriculture",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s21217243",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ES"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22395/rium.v15n29a4",
+   "doi": "10.22395/rium.v15n29a4",
+   "baslik": "Adaptación de una metaheurística evolutiva para generar árboles enrutadores en una red de sensores inalámbricos del contexto de la agricultura de precisión",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Revista Ingenierías Universidad de Medellín",
+   "url": "https://doi.org/10.22395/rium.v15n29a4",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es",
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-025-24425-6",
+   "doi": "10.1038/s41598-025-24425-6",
+   "baslik": "Improved Weighted Quantum Whale Optimization with vision transformer for intrusion detection, atmospheric monitoring and recommendation in smart agriculture",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-025-24425-6",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5312269",
+   "doi": "10.2139/ssrn.5312269",
+   "baslik": "Using a Wireless Sensor Network and the Internet of Things (Iot) to Automate a Lateral Move Irrigation System Based on Real-Time Soil Moisture Data",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.2139/ssrn.5312269",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.52783/jes.2399",
+   "doi": "10.52783/jes.2399",
+   "baslik": "IoT and Machine Learning based Precision Agriculture through the Integration of Wireless Sensor Networks",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of Electrical Systems",
+   "url": "https://doi.org/10.52783/jes.2399",
+   "acik_erisim": true,
+   "lisans": "cc-by-nd",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22105/bdcv.2022.332447.1056",
+   "doi": "10.22105/bdcv.2022.332447.1056",
+   "baslik": "Soil quality based agricultural activity through IoT and wireless sensor network",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Big Data and Computing Visions",
+   "url": "https://www.bidacv.com/article_163358_e283de922ea343b4dd92e681a2e045a7.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "IR"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=wireless%20sensor%20network%20IoT%20agriculture%20soil%20moisture",
+   "tr": "https://search.scielo.org/?q=kablosuz%20sens%C3%B6r%20a%C4%9F%C4%B1%20nesnelerin%20interneti%20tar%C4%B1m",
+   "de": "https://search.scielo.org/?q=drahtloses%20Sensornetzwerk%20IoT%20Landwirtschaft",
+   "fr": "https://search.scielo.org/?q=r%C3%A9seau%20de%20capteurs%20sans%20fil%20IoT%20agriculture",
+   "es": "https://search.scielo.org/?q=red%20de%20sensores%20inal%C3%A1mbricos%20IoT%20agricultura",
+   "pt": "https://search.scielo.org/?q=rede%20de%20sensores%20sem%20fio%20IoT%20agricultura",
+   "ja": "https://search.scielo.org/?q=%E7%84%A1%E7%B7%9A%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%20%E8%BE%B2%E6%A5%AD%20IoT",
+   "zh": "https://search.scielo.org/?q=%E6%97%A0%E7%BA%BF%E4%BC%A0%E6%84%9F%E5%99%A8%E7%BD%91%E7%BB%9C%20%E5%86%9C%E4%B8%9A%20%E7%89%A9%E8%81%94%E7%BD%91"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=wireless%20sensor%20network%20IoT%20agriculture%20soil%20moisture",
+   "tr": "https://dergipark.org.tr/tr/search?q=kablosuz%20sens%C3%B6r%20a%C4%9F%C4%B1%20nesnelerin%20interneti%20tar%C4%B1m",
+   "de": "https://dergipark.org.tr/tr/search?q=drahtloses%20Sensornetzwerk%20IoT%20Landwirtschaft",
+   "fr": "https://dergipark.org.tr/tr/search?q=r%C3%A9seau%20de%20capteurs%20sans%20fil%20IoT%20agriculture",
+   "es": "https://dergipark.org.tr/tr/search?q=red%20de%20sensores%20inal%C3%A1mbricos%20IoT%20agricultura",
+   "pt": "https://dergipark.org.tr/tr/search?q=rede%20de%20sensores%20sem%20fio%20IoT%20agricultura",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E7%84%A1%E7%B7%9A%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%20%E8%BE%B2%E6%A5%AD%20IoT",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E6%97%A0%E7%BA%BF%E4%BC%A0%E6%84%9F%E5%99%A8%E7%BD%91%E7%BB%9C%20%E5%86%9C%E4%B8%9A%20%E7%89%A9%E8%81%94%E7%BD%91"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=wireless%20sensor%20network%20IoT%20agriculture%20soil%20moisture",
+   "tr": "https://hal.science/search/index/?q=kablosuz%20sens%C3%B6r%20a%C4%9F%C4%B1%20nesnelerin%20interneti%20tar%C4%B1m",
+   "de": "https://hal.science/search/index/?q=drahtloses%20Sensornetzwerk%20IoT%20Landwirtschaft",
+   "fr": "https://hal.science/search/index/?q=r%C3%A9seau%20de%20capteurs%20sans%20fil%20IoT%20agriculture",
+   "es": "https://hal.science/search/index/?q=red%20de%20sensores%20inal%C3%A1mbricos%20IoT%20agricultura",
+   "pt": "https://hal.science/search/index/?q=rede%20de%20sensores%20sem%20fio%20IoT%20agricultura",
+   "ja": "https://hal.science/search/index/?q=%E7%84%A1%E7%B7%9A%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%20%E8%BE%B2%E6%A5%AD%20IoT",
+   "zh": "https://hal.science/search/index/?q=%E6%97%A0%E7%BA%BF%E4%BC%A0%E6%84%9F%E5%99%A8%E7%BD%91%E7%BB%9C%20%E5%86%9C%E4%B8%9A%20%E7%89%A9%E8%81%94%E7%BD%91"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=wireless%20sensor%20network%20IoT%20agriculture%20soil%20moisture",
+   "tr": "https://agris.fao.org/search/en?query=kablosuz%20sens%C3%B6r%20a%C4%9F%C4%B1%20nesnelerin%20interneti%20tar%C4%B1m",
+   "de": "https://agris.fao.org/search/en?query=drahtloses%20Sensornetzwerk%20IoT%20Landwirtschaft",
+   "fr": "https://agris.fao.org/search/en?query=r%C3%A9seau%20de%20capteurs%20sans%20fil%20IoT%20agriculture",
+   "es": "https://agris.fao.org/search/en?query=red%20de%20sensores%20inal%C3%A1mbricos%20IoT%20agricultura",
+   "pt": "https://agris.fao.org/search/en?query=rede%20de%20sensores%20sem%20fio%20IoT%20agricultura",
+   "ja": "https://agris.fao.org/search/en?query=%E7%84%A1%E7%B7%9A%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%20%E8%BE%B2%E6%A5%AD%20IoT",
+   "zh": "https://agris.fao.org/search/en?query=%E6%97%A0%E7%BA%BF%E4%BC%A0%E6%84%9F%E5%99%A8%E7%BD%91%E7%BB%9C%20%E5%86%9C%E4%B8%9A%20%E7%89%A9%E8%81%94%E7%BD%91"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 54.1,
+ "ram_mb_tepe": 247.6,
+ "ts": "2026-12-13T20:40:49Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 12.6
+}

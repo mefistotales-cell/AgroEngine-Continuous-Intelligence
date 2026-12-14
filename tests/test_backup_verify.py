@@ -130,3 +130,14 @@ def test_compare_profiles_reports_duplicates_and_missing_table():
     out = bv.compare_profiles("x.duckdb", e, g)
     assert "x.duckdb/t: anahtar farklı" in out and any("1 mükerrer" in p for p in out)
     assert bv.compare_profiles("x.duckdb", e, {}) == ["x.duckdb/t: tablo yok"]
+
+
+def test_backup_workflow_copies_every_database_and_never_uploads_unencrypted():
+    """K-007 ve gece §17: üç veritabanı da yedekte; sır yoksa şifresiz yükleme yerine iş durur (depo herkese açık)."""
+    from pathlib import Path
+    wf = (Path(__file__).resolve().parents[1] / ".github/workflows/backup.yml").read_text(encoding="utf-8")
+    assert "data-branch/archive/research.duckdb" in wf
+    for db in bv.EXTRA_DBS:
+        assert db in wf, db
+    assert "şifresiz yükleniyor" not in wf and 'PKG=agroengine-archive.tar.gz"' not in wf
+    assert "şifresiz paket yüklenmez" in wf

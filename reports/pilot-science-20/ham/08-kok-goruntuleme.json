@@ -1,0 +1,1320 @@
+{
+ "no": 8,
+ "ad": "kok-goruntuleme",
+ "baslik": "Toprak altı kök görüntüleme",
+ "soru": "Kök gelişimini izleyen sensör, görüntüleme ve yapay zekâ yöntemleri ne kadar olgun?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "root phenotyping imaging minirhizotron deep learning"
+  ],
+  [
+   "tr",
+   "kök görüntüleme fenotipleme rizotron derin öğrenme"
+  ],
+  [
+   "de",
+   "Wurzelphänotypisierung Bildgebung Minirhizotron"
+  ],
+  [
+   "fr",
+   "phénotypage racinaire imagerie minirhizotron"
+  ],
+  [
+   "es",
+   "fenotipado de raíces imágenes minirrizotrón"
+  ],
+  [
+   "pt",
+   "fenotipagem de raízes imagem minirrizotron"
+  ],
+  [
+   "ja",
+   "根 フェノタイピング 画像解析"
+  ],
+  [
+   "zh",
+   "根系表型 成像 深度学习"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "root phenotyping imaging minirhizotron deep learning",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "root phenotyping imaging minirhizotron deep learning",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "root phenotyping imaging minirhizotron deep learning",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "root phenotyping imaging minirhizotron deep learning",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "kök görüntüleme fenotipleme rizotron derin öğrenme",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "kök görüntüleme fenotipleme rizotron derin öğrenme",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "kök görüntüleme fenotipleme rizotron derin öğrenme",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Wurzelphänotypisierung Bildgebung Minirhizotron",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Wurzelphänotypisierung Bildgebung Minirhizotron",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Wurzelphänotypisierung Bildgebung Minirhizotron",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "phénotypage racinaire imagerie minirhizotron",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "phénotypage racinaire imagerie minirhizotron",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "phénotypage racinaire imagerie minirhizotron",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "fenotipado de raíces imágenes minirrizotrón",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "fenotipado de raíces imágenes minirrizotrón",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "fenotipado de raíces imágenes minirrizotrón",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "fenotipagem de raízes imagem minirrizotron",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "fenotipagem de raízes imagem minirrizotron",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "fenotipagem de raízes imagem minirrizotron",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "根 フェノタイピング 画像解析",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "根 フェノタイピング 画像解析",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "根 フェノタイピング 画像解析",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "根系表型 成像 深度学习",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "根系表型 成像 深度学习",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "根系表型 成像 深度学习",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 0,
+  "ham_sonuc": 122,
+  "ilgili_yayin": 33,
+  "cozum_cumlesi_olan": 11,
+  "olculmus_etki_olan": 5,
+  "dil_basina": {
+   "bilinmiyor": 14,
+   "en": 12,
+   "pt": 2,
+   "ja": 2,
+   "es": 2,
+   "fr": 1
+  },
+  "acik_erisim": 20,
+  "turkiye_adresli": 0,
+  "ozet_tamamlanan": 3,
+  "ozetsiz": 6,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.64898/2026.07.07.737053",
+   "doi": "10.64898/2026.07.07.737053",
+   "baslik": "RootQuant: Automated Root Trait Quantification from Minirhizotron Images Using Deep Learning",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "bioRxiv",
+   "url": "https://doi.org/10.64898/2026.07.07.737053",
+   "acik_erisim": true,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The same mixed-species model generalized strongly across species, yielding an 8% relative improvement in R",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "and a 30% lower RMSE on maize compared with the same architecture trained on a single species and applied zero-shot.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1080/1343943x.2026.2656510",
+   "doi": "10.1080/1343943x.2026.2656510",
+   "baslik": "Deep learning-assisted minirhizotron imaging for two-dimensional root distribution dynamics: validation against trench profile and core sampling methods",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plant Production Science",
+   "url": "https://doi.org/10.1080/1343943x.2026.2656510",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "JP"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "To improve understanding of spatiotemporal root systems dynamics, we aimed (1) to evaluate the relationship and relative performance of a minirhizotron method using deep learning-based image analysis in comparison with the trench profile method, with soil core sampling used as a common reference, b…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Although the minirhizotron method tended to overestimate roots below 30 cm after the heading stage, previous studies suggest that root observations within the top 30 cm during stem elongation are sufficient to detect cultivar and environmental differences.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Error-based accuracy metrics derived from Deming regression consistently demonstrated lower prediction errors for the minirhizotron method across soil depths and growth stages, indicating superior predictive performance relative to the trench method.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/s25164956",
+   "doi": "10.3390/s25164956",
+   "baslik": "Improved U-Shaped Convolutional Neural Network with Convolutional Block Attention Module and Feature Fusion for Automated Segmentation of Fine Roots in Field Rhizotron Imagery",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://www.mdpi.com/1424-8220/25/16/4956",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Our approach integrates (1) a Convolutional Block Attention Module (CBAM) to enhance feature representation for fine-root detection; (2) an additive feature fusion strategy (UpAdd) during decoding to preserve morphological details, particularly in low-contrast regions; and (3) a transfer learning p…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The improved U-Net segmentation demonstrated strong agreement with the manual method for quantifying fine-root length, particularly for third-order roots, though optimization of lower-order root identification is required to enhance overall accuracy.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5194/egusphere-egu22-11150",
+   "doi": "10.5194/egusphere-egu22-11150",
+   "baslik": "Towards fully automated root phenotyping in the field: from Minirhizotron image acquisition to data analysis&amp;#160;",
+   "yil": 2022,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.5194/egusphere-egu22-11150",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "These images are saved to a &amp;amp;#8220;Raspberry Pi&amp;amp;#8221; device which is accessible by a network cable allowing users to control the system remotely.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "832 images"
+   ],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17648/sas.v1i2.29",
+   "doi": "10.17648/sas.v1i2.29",
+   "baslik": "Uma abordagem não destrutiva na fenotipagem de raízes de amendoim",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "South American Sciences                                                                              ISSN  2675-7222",
+   "url": "https://doi.org/10.17648/sas.v1i2.29",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Os resultados obtidos evidenciam que a cultivar BRS 421 OL, apresentou o melhor equilíbrio entre, diâmetro médio, comprimento total e volume de raízes, se comparado à média dos demais genótipos analisados (37% e 200% superior à média dos demais genótipos avaliados, para volume total e comprimento t…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1093/aob/mcaf160",
+   "doi": "10.1093/aob/mcaf160",
+   "baslik": "Winter wheat phenotyping for deep root growth and function, reduced water stress and increased uptake of deep N and water",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Annals of Botany",
+   "url": "https://www.semanticscholar.org/paper/ba2bb6df1621fca9d3c7c6550f5892c0b9956847",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Conclusions Our findings show strong relationships between deep rooting and deep root functions, which indicate that deep rooting is a desirable trait that should be targeted.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Furthermore, the methods used in this study are effective and should be developed for further application.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Key Results Deep rooting was positively correlated with uptake of deep-placed N and water, and uptake of deep-placed N was three times higher in the genotype with deepest roots compared with the shallowest.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s11104-023-06253-7",
+   "doi": "10.1007/s11104-023-06253-7",
+   "baslik": "Non-invasive phenotyping for water and nitrogen uptake by deep roots explored using machine learning",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Plant and Soil",
+   "url": "https://doi.org/10.1007/s11104-023-06253-7",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DK"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The correlations were higher in 2018.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "120 genotypes"
+   ],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s13007-022-00874-2",
+   "doi": "10.1186/s13007-022-00874-2",
+   "baslik": "Installation and imaging of thousands of minirhizotrons to phenotype root systems of field-grown plants",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Plant Methods",
+   "url": "https://doi.org/10.1186/s13007-022-00874-2",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "CONCLUSION: The scale of minirhizotron installation was increased by two orders of magnitude by simultaneously using four tractor-mounted, hydraulic soil corers with modifications to ensure high quality, rapid operation.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "300,000 images"
+   ],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22541/au.167365587.77636790/v1",
+   "doi": "10.22541/au.167365587.77636790/v1",
+   "baslik": "NAPPN Annual Conference Abstract: Automated root phenotyping via deep learning- based landmark detection using SLEAP",
+   "yil": 2023,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.22541/au.167365587.77636790/v1",
+   "acik_erisim": null,
+   "lisans": "https://opensource.org/licenses/MIT",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A high-throughput image analysis pipeline was developed to facilitate root phenotyping by reducing time-consuming labeling while maintaining phenotyping accuracy.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1093/jxb/erac427",
+   "doi": "10.1093/jxb/erac427",
+   "baslik": "High frequency root dynamics: sampling and interpretation using replicated robotic minirhizotrons",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Experimental Botany",
+   "url": "https://doi.org/10.1093/jxb/erac427",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BE",
+    "DE",
+    "ES",
+    "IE",
+    "IT"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This may only affect high frequency imagery and should be considered in interpreting such data.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17766/1808-981x.2013v9n1p25-32",
+   "doi": "10.17766/1808-981x.2013v9n1p25-32",
+   "baslik": "PRODUTIVIDADE DE RAÍZES DE MANDIOCA EM FUNÇÃO DE DOSES DE POTÁSSIO",
+   "yil": 2013,
+   "dil": "pt",
+   "dergi": "Revista Raízes e Amidos Tropicais",
+   "url": "https://doi.org/10.17766/1808-981x.2013v9n1p25-32",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Houve acréscimo na altura das plantas com o incremento das doses de potássio, mas a produtividade de raízes não foi influenciada pela adição do nutriente, possivelmente porque o solo apresentava quantidade adequada do nutriente para as plantas.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s13007-022-00864-4",
+   "doi": "10.1186/s13007-022-00864-4",
+   "baslik": "MultipleXLab: A high-throughput portable live-imaging root phenotyping platform using deep learning and computer vision",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Plant Methods",
+   "url": "https://doi.org/10.1186/s13007-022-00864-4",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34133/plantphenomics.0175",
+   "doi": "10.34133/plantphenomics.0175",
+   "baslik": "Fast and Efficient Root Phenotyping via Pose Estimation",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Plant Phenomics",
+   "url": "https://www.semanticscholar.org/paper/5545652c5c49f01e5992f9cb536afa23cbef0f28",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "semanticscholar:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34133/2022/9758532",
+   "doi": "10.34133/2022/9758532",
+   "baslik": "Development and Validation of a Deep Learning Based Automated Minirhizotron Image Analysis Pipeline",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Plant Phenomics",
+   "url": "https://doi.org/10.34133/2022/9758532",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "36,500 images"
+   ],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1111/pce.14227",
+   "doi": "10.1111/pce.14227",
+   "baslik": "Semifield root phenotyping: Root traits for deep nitrate uptake",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Plant Cell & Environment",
+   "url": "https://doi.org/10.1111/pce.14227",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "DK"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22541/au.167105700.08287650/v1",
+   "doi": "10.22541/au.167105700.08287650/v1",
+   "baslik": "High-frequency in situ root phenotyping achieved by automated Minirhizotron image acquisition and analysis",
+   "yil": 2022,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.22541/au.167105700.08287650/v1",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s13007-019-0550-5",
+   "doi": "10.1186/s13007-019-0550-5",
+   "baslik": "Computer vision and machine learning enabled soybean root phenotyping pipeline",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Plant Methods",
+   "url": "https://doi.org/10.1186/s13007-019-0550-5",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34133/2020/3194308",
+   "doi": "10.34133/2020/3194308",
+   "baslik": "A Deep Learning-Based Phenotypic Analysis of Rice Root Distribution from Field Images",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Plant Phenomics",
+   "url": "https://doi.org/10.34133/2020/3194308",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "JP"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5294966",
+   "doi": "10.2139/ssrn.5294966",
+   "baslik": "Rootex 2.0: Multi-Head Deep Learning and Graph-Based Analysis for Automated Barley Root Phenotyping",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Expert systems with applications",
+   "url": "https://doi.org/10.2139/ssrn.5294966",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en",
+    "semanticscholar:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1111/2041-210x.70257/v3/decision1",
+   "doi": "10.1111/2041-210x.70257/v3/decision1",
+   "baslik": "Decision letter for \"Automated Quantification of Fine Root Production from Minirhizotron Image Time Series\"",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Publons reviews and discussion",
+   "url": "https://doi.org/10.1111/2041-210x.70257/v3/decision1",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:de",
+    "crossref:de",
+    "crossref:fr",
+    "crossref:fr",
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1111/2041-210x.70257/v2/review1",
+   "doi": "10.1111/2041-210x.70257/v2/review1",
+   "baslik": "Review for \"Automated Quantification of Fine Root Production from Minirhizotron Image Time Series\"",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Publons reviews and discussion",
+   "url": "https://doi.org/10.1111/2041-210x.70257/v2/review1",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21273/hortsci.41.4.996d",
+   "doi": "10.21273/hortsci.41.4.996d",
+   "baslik": "Automatic Detection of Fine Roots in Minirhizotron Images",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "HortScience",
+   "url": "https://doi.org/10.21273/hortsci.41.4.996d",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3117/rootres.34.37",
+   "doi": "10.3117/rootres.34.37",
+   "baslik": "A guide to observing, recording and image analysis of spatial root distribution and root growth in the rhizobox",
+   "yil": 2025,
+   "dil": "ja",
+   "dergi": "Root Research",
+   "url": "https://doi.org/10.3117/rootres.34.37",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB",
+    "JP"
+   ],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.33448/rsd-v10i8.17265",
+   "doi": "10.33448/rsd-v10i8.17265",
+   "baslik": "Fenotipagem de raízes de milho visando tolerância à seca: Uma revisão",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Research, Society and Development",
+   "url": "https://doi.org/10.33448/rsd-v10i8.17265",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5965/1808312909122014182",
+   "doi": "10.5965/1808312909122014182",
+   "baslik": "O caráter imagético da tipografia: as raízes futuristas do uso das palavras enquanto imagem",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": "DAPesquisa",
+   "url": "https://doi.org/10.5965/1808312909122014182",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5377/realidad.v0i125.3297",
+   "doi": "10.5377/realidad.v0i125.3297",
+   "baslik": "Razón y sensualidad en la psicología patrística: las raíces de nuestras imágenes de masculino y femenino",
+   "yil": 2017,
+   "dil": null,
+   "dergi": "Realidad, Revista de Ciencias Sociales y Humanidades",
+   "url": "https://doi.org/10.5377/realidad.v0i125.3297",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1270/jsbbr.26j11",
+   "doi": "10.1270/jsbbr.26j11",
+   "baslik": "Advancing genetic and breeding insights for root system architecture in rice",
+   "yil": 2026,
+   "dil": "ja",
+   "dergi": "Breeding Research",
+   "url": "https://doi.org/10.1270/jsbbr.26j11",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "JP"
+   ],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.23899/vy4xx020",
+   "doi": "10.23899/vy4xx020",
+   "baslik": "Festival Raízes: Contribuições para a luta antirracista dentro do espaço acadêmico",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "RELACult - Revista Latino-Americana de Estudos em Cultura e Sociedade",
+   "url": "https://doi.org/10.23899/vy4xx020",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12957/intellectus.2020.48115",
+   "doi": "10.12957/intellectus.2020.48115",
+   "baslik": "Retornando a nossas Raízes: as ressonâncias do pensamento de García Calderón sobre a obra Raízes do Brasil de Sérgio Buarque de Holanda",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Intellèctus",
+   "url": "https://doi.org/10.12957/intellectus.2020.48115",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5771/9789563928211-1",
+   "doi": "10.5771/9789563928211-1",
+   "baslik": "Raíces del contrato de servicios, Las",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Raíces del contrato de servicios, Las",
+   "url": "https://doi.org/10.5771/9789563928211-1",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12795/admira.2017.02.05",
+   "doi": "10.12795/admira.2017.02.05",
+   "baslik": "Entre raíces: la dicotomía campo/ciudad, ¿eje configurador de un subgénero en la narrativa y el cine actuales en España?.",
+   "yil": 2017,
+   "dil": "es",
+   "dergi": "AdMIRA-Análisis de Medios, Imágenes y Relatos Audiovisuales",
+   "url": "https://doi.org/10.12795/admira.2017.02.05",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "ES"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1515/9782763712208-006",
+   "doi": "10.1515/9782763712208-006",
+   "baslik": "Développement du système racinaire des arbres",
+   "yil": 2010,
+   "dil": "fr",
+   "dergi": "La dendroécologie",
+   "url": "https://doi.org/10.1515/9782763712208-006",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22456/1981-4526.5991",
+   "doi": "10.22456/1981-4526.5991",
+   "baslik": "As raízes de Paulo Honório: uma leitura de São Bernardo a partir de Raízes do Brasil",
+   "yil": 2008,
+   "dil": null,
+   "dergi": "Nau Literária",
+   "url": "https://doi.org/10.22456/1981-4526.5991",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.1080/1343943x.2026.2656510",
+   "doi": "10.1080/1343943x.2026.2656510",
+   "pmcid": null,
+   "pdf": "https://www.tandfonline.com/doi/pdf/10.1080/1343943X.2026.2656510?needAccess=true",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.1007/s11104-023-06253-7",
+   "doi": "10.1007/s11104-023-06253-7",
+   "pmcid": null,
+   "pdf": "https://link.springer.com/content/pdf/10.1007/s11104-023-06253-7.pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 8766,
+   "yontem": [
+    "tion measurements showed strong position effects, Sqrt_pRLD measurements for each replicate in the",
+    "It is a collection of low correlated decision ated using cross-validation.",
+    "Essentially, the GB model nested cross-validation to optimize these parameters."
+   ],
+   "orneklem": [
+    "120 genotypes",
+    "300 plants"
+   ],
+   "sonuclar": [
+    {
+     "cumle": "water stress as 13C concentration increase under",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "include data for different depth increments at differ- mm inner diameter and total length of 5.5 m were",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "decreased to 12% VWC at 1 m soil depth.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "2 m depth, soil temperature was higher (1 °C) in 2018",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "winter wheat, which resulted in higher soil tem- Importance of deep roots for 15N uptake and 13C",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "the GB model exhibited higher variability in its role in the 13C discrimination process, offering valuable",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "asama": "prototip"
+  },
+  {
+   "anahtar": "doi:10.1186/s13007-022-00874-2",
+   "doi": "10.1186/s13007-022-00874-2",
+   "pmcid": null,
+   "pdf": "https://plantmethods.biomedcentral.com/track/pdf/10.1186/s13007-022-00874-2",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 7093,
+   "yontem": [
+    "DOY replicated blocks on the experimental farms of the Uni-"
+   ],
+   "orneklem": [
+    "300,000 images",
+    "783 plots"
+   ],
+   "sonuclar": [
+    {
+     "cumle": "liferation would be observed in gaps between the soil installation per worker per hour to increase from 3.37",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In 2017, only 70% of the installed tubes were imaged the number root system traits will increase.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "183-cm (6 ft.) length, 5.715-cm diameter, wall thickness sively reduced as tubes needed to be installed in wetter",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "ing surface of the tube at increments of 1.3 cm down the",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "from vertical are most commonly recommended for use a single experiment in each of three successive grow-",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Conclusion: The scale of minirhizotron installation was increased by two orders of magnitude by simultaneously",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "asama": "saha"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=root%20phenotyping%20imaging%20minirhizotron%20deep%20learning",
+   "tr": "https://search.scielo.org/?q=k%C3%B6k%20g%C3%B6r%C3%BCnt%C3%BCleme%20fenotipleme%20rizotron%20derin%20%C3%B6%C4%9Frenme",
+   "de": "https://search.scielo.org/?q=Wurzelph%C3%A4notypisierung%20Bildgebung%20Minirhizotron",
+   "fr": "https://search.scielo.org/?q=ph%C3%A9notypage%20racinaire%20imagerie%20minirhizotron",
+   "es": "https://search.scielo.org/?q=fenotipado%20de%20ra%C3%ADces%20im%C3%A1genes%20minirrizotr%C3%B3n",
+   "pt": "https://search.scielo.org/?q=fenotipagem%20de%20ra%C3%ADzes%20imagem%20minirrizotron",
+   "ja": "https://search.scielo.org/?q=%E6%A0%B9%20%E3%83%95%E3%82%A7%E3%83%8E%E3%82%BF%E3%82%A4%E3%83%94%E3%83%B3%E3%82%B0%20%E7%94%BB%E5%83%8F%E8%A7%A3%E6%9E%90",
+   "zh": "https://search.scielo.org/?q=%E6%A0%B9%E7%B3%BB%E8%A1%A8%E5%9E%8B%20%E6%88%90%E5%83%8F%20%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=root%20phenotyping%20imaging%20minirhizotron%20deep%20learning",
+   "tr": "https://dergipark.org.tr/tr/search?q=k%C3%B6k%20g%C3%B6r%C3%BCnt%C3%BCleme%20fenotipleme%20rizotron%20derin%20%C3%B6%C4%9Frenme",
+   "de": "https://dergipark.org.tr/tr/search?q=Wurzelph%C3%A4notypisierung%20Bildgebung%20Minirhizotron",
+   "fr": "https://dergipark.org.tr/tr/search?q=ph%C3%A9notypage%20racinaire%20imagerie%20minirhizotron",
+   "es": "https://dergipark.org.tr/tr/search?q=fenotipado%20de%20ra%C3%ADces%20im%C3%A1genes%20minirrizotr%C3%B3n",
+   "pt": "https://dergipark.org.tr/tr/search?q=fenotipagem%20de%20ra%C3%ADzes%20imagem%20minirrizotron",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E6%A0%B9%20%E3%83%95%E3%82%A7%E3%83%8E%E3%82%BF%E3%82%A4%E3%83%94%E3%83%B3%E3%82%B0%20%E7%94%BB%E5%83%8F%E8%A7%A3%E6%9E%90",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E6%A0%B9%E7%B3%BB%E8%A1%A8%E5%9E%8B%20%E6%88%90%E5%83%8F%20%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=root%20phenotyping%20imaging%20minirhizotron%20deep%20learning",
+   "tr": "https://hal.science/search/index/?q=k%C3%B6k%20g%C3%B6r%C3%BCnt%C3%BCleme%20fenotipleme%20rizotron%20derin%20%C3%B6%C4%9Frenme",
+   "de": "https://hal.science/search/index/?q=Wurzelph%C3%A4notypisierung%20Bildgebung%20Minirhizotron",
+   "fr": "https://hal.science/search/index/?q=ph%C3%A9notypage%20racinaire%20imagerie%20minirhizotron",
+   "es": "https://hal.science/search/index/?q=fenotipado%20de%20ra%C3%ADces%20im%C3%A1genes%20minirrizotr%C3%B3n",
+   "pt": "https://hal.science/search/index/?q=fenotipagem%20de%20ra%C3%ADzes%20imagem%20minirrizotron",
+   "ja": "https://hal.science/search/index/?q=%E6%A0%B9%20%E3%83%95%E3%82%A7%E3%83%8E%E3%82%BF%E3%82%A4%E3%83%94%E3%83%B3%E3%82%B0%20%E7%94%BB%E5%83%8F%E8%A7%A3%E6%9E%90",
+   "zh": "https://hal.science/search/index/?q=%E6%A0%B9%E7%B3%BB%E8%A1%A8%E5%9E%8B%20%E6%88%90%E5%83%8F%20%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=root%20phenotyping%20imaging%20minirhizotron%20deep%20learning",
+   "tr": "https://agris.fao.org/search/en?query=k%C3%B6k%20g%C3%B6r%C3%BCnt%C3%BCleme%20fenotipleme%20rizotron%20derin%20%C3%B6%C4%9Frenme",
+   "de": "https://agris.fao.org/search/en?query=Wurzelph%C3%A4notypisierung%20Bildgebung%20Minirhizotron",
+   "fr": "https://agris.fao.org/search/en?query=ph%C3%A9notypage%20racinaire%20imagerie%20minirhizotron",
+   "es": "https://agris.fao.org/search/en?query=fenotipado%20de%20ra%C3%ADces%20im%C3%A1genes%20minirrizotr%C3%B3n",
+   "pt": "https://agris.fao.org/search/en?query=fenotipagem%20de%20ra%C3%ADzes%20imagem%20minirrizotron",
+   "ja": "https://agris.fao.org/search/en?query=%E6%A0%B9%20%E3%83%95%E3%82%A7%E3%83%8E%E3%82%BF%E3%82%A4%E3%83%94%E3%83%B3%E3%82%B0%20%E7%94%BB%E5%83%8F%E8%A7%A3%E6%9E%90",
+   "zh": "https://agris.fao.org/search/en?query=%E6%A0%B9%E7%B3%BB%E8%A1%A8%E5%9E%8B%20%E6%88%90%E5%83%8F%20%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 51.2,
+ "ram_mb_tepe": 219.3,
+ "ts": "2026-12-13T20:38:04Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 25.4
+}

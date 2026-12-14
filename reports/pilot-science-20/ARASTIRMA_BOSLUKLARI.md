@@ -1,0 +1,43 @@
+# Bilimsel araştırma boşlukları
+
+Taramada kanıtı bulunamayan ya da Türkiye verisi eksik konular (sentez önerisi).
+
+- [1 Toprak mikrobiyomu] Türkiye'de PGPR için çok yıllı, çok lokasyonlu tarla denemesi kanıtı taramada bulunamadı.
+- [1 Toprak mikrobiyomu] Kök mikrobiyomu bileşimi ile verim etkisini birlikte ölçen Türkiye çalışması bulunamadı.
+- [2 Yeni nesil biyolojik gübreler] Biyogübre + azaltılmış mineral azot kombinasyonlarının Türkiye tarla denemesi sayısı düşük.
+- [2 Yeni nesil biyolojik gübreler] Ticari biyogübre ürünlerinin canlı hücre sayısı ve raf ömrü bağımsız denetimi bulunamadı.
+- [3 Kuraklığa dayanıklı bitkiler] Türkiye buğday ve arpa çeşitlerinde kök mimarisi fenotipleme verisi bulunamadı.
+- [3 Kuraklığa dayanıklı bitkiler] UPOV DUS sınavında kuraklık toleransının ele alınmadığı bildiriliyor (10.31009/indret.2021.i1.04) — Türkiye tescil sistemi için de açık konu.
+- [4 Tuzlu toprakların iyileştirilmesi] Halofit fitoremediasyonunun Türkiye'de çok yıllı saha ölçeğinde tekrarlanması bulunamadı.
+- [4 Tuzlu toprakların iyileştirilmesi] Tuzlu toprakta mikroorganizma (AMF) uygulamasının Türkiye tarla sonucu bulunamadı.
+- [5 Bitkilerin stres hafızası] Tarla bitkilerinde stres hafızasının sahada (laboratuvar dışı) verime yansıdığını gösteren deney bulunamadı.
+- [5 Bitkilerin stres hafızası] Tohum priming'inin kuşaklar arası etkisi Türkiye çeşitlerinde çalışılmamış.
+- [6 Biyolojik zararlı mücadelesi] Yonca alanlarındaki doğal düşman envanterinin bitişik ürünlerde zararlı baskısına etkisi ölçülmemiş.
+- [6 Biyolojik zararlı mücadelesi] İstilacı zararlılar (Ricania japonica) için Türkiye'de salım denemesi bulunamadı.
+- [7 Yeni nesil bitki ıslahı] Türkiye'de gen düzenlemeli hattın sera ya da tarla denemesi bulunamadı.
+- [7 Yeni nesil bitki ıslahı] Gen düzenlemenin mevzuattaki yeri (yabancı DNA içermeyen hatlar) için bilimsel değerlendirme raporu yok.
+- [8 Toprak altı kök görüntüleme] Türkiye'de kök fenotipleme altyapısı ve açık veri seti yok.
+- [8 Toprak altı kök görüntüleme] Ağır killi Türkiye topraklarında minirizotron görüntü segmentasyonunun doğruluğu bilinmiyor.
+- [9 Rumen mikrobiyomu] Türkiye yerli sığır ırklarının rumen mikrobiyom profili bulunamadı.
+- [9 Rumen mikrobiyomu] Mikrobiyom ile yem verimi ilişkisinin Türkiye rasyonlarında (saman ağırlıklı) test edilmesi yok.
+- [10 Hayvancılıkta metan azaltımı] Türkiye'de enterik metanın ölçüldüğü (solunum odası, GreenFeed, SF6) hayvan denemesi bulunamadı.
+- [10 Hayvancılıkta metan azaltımı] Otlayan hayvanda katkı maddesi sunumu için yöntem çalışması bulunamadı.
+- [11 Hayvan hastalıklarının erken teşhisi] Sorgu terimleri daraltılmalı (mastitis, BRD, topallık + sensör); Türkiye saha verisi yok.
+- [11 Hayvan hastalıklarının erken teşhisi] Termal kamera ile mastitis tespitinin Türkiye işletmelerinde doğrulanması yok.
+- [12 Hayvan ırklarının genetik dayanıklılığı] Türkiye yerli ırklarında ısı toleransı genomik ilişkilendirme çalışması bulunamadı.
+- [12 Hayvan ırklarının genetik dayanıklılığı] Yerli ırk × Holstein melezlerinde sıcak stres performansı karşılaştırması yok.
+- [13 Yapay zekâ ile hayvan davranış analizi] Türkiye işletmelerinden etiketli davranış video veri seti yok.
+- [13 Yapay zekâ ile hayvan davranış analizi] Laboratuvar doğruluklarının işletme koşulunda (ışık, kalabalık) korunduğu bilinmiyor.
+- [14 Geleceğin sera teknolojileri] Spektral dönüştürücü örtülerin Akdeniz serasında verim ve iç sıcaklık etkisi ölçülmemiş.
+- [14 Geleceğin sera teknolojileri] Türkiye seralarında LED ara aydınlatmanın kış verimine etkisi için tarla denemesi bulunamadı.
+- [15 Tarımsal dijital ikiz] Tarımsal dijital ikizlerin tahmin doğruluğunu sahada ölçen çalışma az.
+- [15 Tarımsal dijital ikiz] Türkiye'de ürün modeli ile sensör verisini birleştiren işletme ölçeğinde ikiz yok.
+- [16 Otonom tarımsal sensör ağları] Sahada uzun dönem (≥1 sezon) sensör güvenilirliği ve kalibrasyon kayması ölçümü az.
+- [16 Otonom tarımsal sensör ağları] Toprak, bitki ve hayvan sensörlerini birlikte işleten Türkiye işletmesi bulunamadı.
+- [17 Tarımsal atıkların biyoteknolojik dönüşümü] Türkiye'de pamuk sapı, fındık zürufu gibi bölgesel atıkların birlikte çürütme verimi saha ölçeğinde az.
+- [17 Tarımsal atıkların biyoteknolojik dönüşümü] Digestatın tarla gübresi olarak azot ve ağır metal etkisi için Türkiye denemesi bulunamadı.
+- [18 Arı sağlığı ve yeni nesil tozlaşma] Türkiye'de sera ve meyve bahçelerinde tozlaşma eksikliğinin verime etkisi sayısal olarak az ölçülmüş.
+- [18 Arı sağlığı ve yeni nesil tozlaşma] Robotik ya da mekanik tozlaşmanın Türkiye ürünlerinde denenmesi yok.
+- [19 Türkiye'nin yerel gen kaynakları] Türkiye yabani akrabaları için ulusal önceliklendirme listesi (İspanya örneği gibi) bulunamadı.
+- [19 Türkiye'nin yerel gen kaynakları] Gen bankası aksesyonlarının iklim stresine fenotiplenmesi verisi açık değil.
+- [20 Geleceğin tarım teknolojileri] 'Gelişmekte olan teknoloji' sorgusu tek başına isabetli değil; teknoloji başına ayrı sorgu gerekli.

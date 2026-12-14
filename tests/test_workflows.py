@@ -40,3 +40,47 @@ def test_push_paths_only_source_reading():
 
 def test_running_intake_never_cancelled():
     assert WF["concurrency"]["cancel-in-progress"] is False
+
+
+def test_arsiv_birlestirme_erisim_ve_ortam_hafizasini_tasir(tmp_path):
+    """Kalıcı arşive: erisim_hafizasi en son haliyle, kaynak_ortam_basari yalnız ortam='github' satırlarıyla geçer;
+    sunucu satırı (server-sync.yml yazar) gelen eski kopyayla ezilmez."""
+    import subprocess
+    import sys
+    import textwrap
+
+    import duckdb
+
+    from app.erisim_onarim import DDL
+    from app.toplama_paketi import ORTAM_DDL
+    root = Path(__file__).resolve().parents[1]
+    wf = (root / ".github/workflows/source-intake.yml").read_text(encoding="utf-8")
+    i = wf.index("incoming=Path('incoming/research.duckdb')")
+    blok = wf[wf.rfind("python - <<'PY'", 0, i):]
+    blok = blok[blok.index("\n") + 1:blok.index("\n          PY")]
+    (tmp_path / "incoming").mkdir()
+    (tmp_path / "memory-data/archive").mkdir(parents=True)
+    iv = "CREATE TABLE intake_versions (identity VARCHAR, digest VARCHAR, payload JSON, first_seen DATE, PRIMARY KEY(identity,digest))"
+    isg = "CREATE TABLE intake_sightings (identity VARCHAR, digest VARCHAR, observed DATE, PRIMARY KEY(identity,digest,observed))"
+    for yol, satirlar in (
+        ("memory-data/archive/research.duckdb",
+         ["INSERT INTO kaynak_ortam_basari VALUES ('TMO','sunucu','2026-12-13',5,0,'no_feed','x')",
+          "INSERT INTO kaynak_ortam_basari VALUES ('TÜİK','github','2026-12-13',1,0,'eski',NULL)",
+          "INSERT INTO erisim_hafizasi VALUES ('TMO','u1','h','rss',NULL,NULL,0,1,'e',NULL)"]),
+        ("incoming/research.duckdb",
+         ["INSERT INTO kaynak_ortam_basari VALUES ('TMO','sunucu','2026-12-13',1,0,'eski kopya','old')",
+          "INSERT INTO kaynak_ortam_basari VALUES ('TÜİK','github','2026-12-13',2,1,NULL,'20261213T060000Z')",
+          "INSERT INTO erisim_hafizasi VALUES ('TMO','u2','h','liste',NULL,NULL,0,2,'e2',NULL)"])):
+        c = duckdb.connect(str(tmp_path / yol))
+        for s in (iv, isg, ORTAM_DDL, DDL, *satirlar):
+            c.execute(s)
+        c.close()
+    (tmp_path / "merge.py").write_text(textwrap.dedent(blok))
+    r = subprocess.run([sys.executable, "merge.py"], cwd=tmp_path, capture_output=True, text=True,
+                       env={**__import__("os").environ, "PYTHONPATH": str(root)})
+    assert r.returncode == 0, r.stderr
+    c = duckdb.connect(str(tmp_path / "memory-data/archive/research.duckdb"), read_only=True)
+    ortam = {(n, o): (d, b) for n, o, _, d, b, *_ in c.execute("SELECT * FROM kaynak_ortam_basari").fetchall()}
+    assert ortam[("TMO", "sunucu")] == (5, 0)  # sunucu satırı korunur
+    assert ortam[("TÜİK", "github")] == (2, 1)  # GitHub satırı güncel haliyle geçer
+    assert c.execute("SELECT feed_url, fail_streak FROM erisim_hafizasi").fetchall() == [("u2", 2)]

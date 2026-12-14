@@ -1,0 +1,1660 @@
+{
+ "no": 3,
+ "ad": "kurakliga-dayanikli-bitkiler",
+ "baslik": "Kuraklığa dayanıklı bitkiler",
+ "soru": "Bitkilerin kuraklığa karşı biyolojik mekanizmaları, kök gelişimi ve yeni ıslah yaklaşımları nelerdir?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "drought tolerance root architecture breeding crop"
+  ],
+  [
+   "tr",
+   "kuraklığa dayanıklılık kök mimarisi ıslah"
+  ],
+  [
+   "de",
+   "Trockenstresstoleranz Wurzelarchitektur Züchtung"
+  ],
+  [
+   "fr",
+   "tolérance à la sécheresse architecture racinaire sélection"
+  ],
+  [
+   "es",
+   "tolerancia a la sequía arquitectura radicular mejoramiento"
+  ],
+  [
+   "pt",
+   "tolerância à seca arquitetura radicular melhoramento"
+  ],
+  [
+   "ja",
+   "乾燥耐性 根系 育種"
+  ],
+  [
+   "zh",
+   "抗旱性 根系构型 育种"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "drought tolerance root architecture breeding crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "drought tolerance root architecture breeding crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "drought tolerance root architecture breeding crop",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "drought tolerance root architecture breeding crop",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "kuraklığa dayanıklılık kök mimarisi ıslah",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "kuraklığa dayanıklılık kök mimarisi ıslah",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "kuraklığa dayanıklılık kök mimarisi ıslah",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Trockenstresstoleranz Wurzelarchitektur Züchtung",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Trockenstresstoleranz Wurzelarchitektur Züchtung",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Trockenstresstoleranz Wurzelarchitektur Züchtung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "tolérance à la sécheresse architecture racinaire sélection",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "tolérance à la sécheresse architecture racinaire sélection",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "tolérance à la sécheresse architecture racinaire sélection",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "tolerancia a la sequía arquitectura radicular mejoramiento",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "tolerancia a la sequía arquitectura radicular mejoramiento",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "tolerancia a la sequía arquitectura radicular mejoramiento",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "tolerância à seca arquitetura radicular melhoramento",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "tolerância à seca arquitetura radicular melhoramento",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "tolerância à seca arquitetura radicular melhoramento",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "乾燥耐性 根系 育種",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "乾燥耐性 根系 育種",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "乾燥耐性 根系 育種",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "抗旱性 根系构型 育种",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "抗旱性 根系构型 育种",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "抗旱性 根系构型 育种",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 161,
+  "ilgili_yayin": 78,
+  "cozum_cumlesi_olan": 35,
+  "olculmus_etki_olan": 11,
+  "dil_basina": {
+   "en": 33,
+   "bilinmiyor": 13,
+   "es": 10,
+   "pt": 9,
+   "fr": 8,
+   "ja": 2,
+   "zh": 1,
+   "de": 1,
+   "tr": 1
+  },
+  "acik_erisim": 48,
+  "turkiye_adresli": 1,
+  "ozet_tamamlanan": 12,
+  "ozetsiz": 12,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1093/jxb/err105",
+   "doi": "10.1093/jxb/err105",
+   "baslik": "Enhancing drought tolerance in C4 crops",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Journal of Experimental Botany",
+   "url": "https://doi.org/10.1093/jxb/err105",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "ES",
+    "GB",
+    "MX",
+    "ZA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "While many C(4) species have significant agronomic importance, most of the research effort on improving drought tolerance has focused on maize.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Possibilities for success in this regard are highlighted by studies on maize hybrids performed over the last 70 years that have demonstrated that yield potential and enhanced stress tolerance are associated traits.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "However, while our understanding of the molecular mechanisms that enable plants to tolerate drought has increased considerably in recent years, there have been relatively few applications of DNA marker technologies in practical C(4) breeding programmes for improved stress tolerance.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.35196/rfm.2011.4.247",
+   "doi": "10.35196/rfm.2011.4.247",
+   "baslik": "AVANCES EN EL MEJORAMIENTO GENÉTICO DEL FRIJOL EN MÉXICO POR TOLERANCIA A TEMPERATURA ALTA Y A SEQUÍA",
+   "yil": 2011,
+   "dil": null,
+   "dergi": "Revista Fitotecnia Mexicana",
+   "url": "https://doi.org/10.35196/rfm.2011.4.247",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Las variedades modernas mostraron mejores rendimientos de semilla y en sus componentes, así como en biomasa aérea final, y evidenciaron una considerable ganancia debida al mejoramiento genético, así como un avance en tolerancia a sequía sobre todo en el peso de 100 semillas.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "La TDC se relacionó positiva y significativamente (P &lt; 0.05) con RS, BF, NV y NS, donde los valores más altos correspondieron a las variedades con mejor rendimiento.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "El objetivo del presente trabajo fue estudiar la respuesta a sequía y a temperaturas altas, así como el avance en el mejoramiento genético, en un grupo de cultivares de frijol tipo ‘Flor de Mayo’.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/plants12193396",
+   "doi": "10.3390/plants12193396",
+   "baslik": "Sulla (<i>Hedysarum coronarium</i> L.) Response to Drought Stress during Early Vegetative Stage",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://www.mdpi.com/2223-7747/12/19/3396",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Compared to the well-watered treatment, drought-stressed plants showed lower values of fresh biomass (−69%), number of leaves (−68%), and root length (−49%).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Centauro also developed a higher root length (+70%, <i>P</i> < 0.05) across irrigation levels.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "ticari",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15517/am.v1i0.25324",
+   "doi": "10.15517/am.v1i0.25324",
+   "baslik": "La importancia del intervalo de la floración en el mejoramiento para la resistencia a sequía en maíz tropical",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Agronomía Mesoamericana",
+   "url": "https://doi.org/10.15517/am.v1i0.25324",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In all populations yield decreased by approximately 10 % per day increase in AST up to 8 days.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Yield under all levels of stress was significantly negatively correlated with AST, and as AST increased due to drought, kernels and ears per plant were significantly reduced.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Synthetics formed from one population following bidirectional selection and tested under drought showed adaptive advantage of cool canopy temperature, delayed leaf senescence, reduced AST and erect leaves, especially when all were combined with grain yield in a single index during selection.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5846/stxb201206120843",
+   "doi": "10.5846/stxb201206120843",
+   "baslik": "Responses of root morphology of peanut varieties differing in drought tolerance to water-deficient stress",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Acta Ecologica Sinica",
+   "url": "https://doi.org/10.5846/stxb201206120843",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Drought treatment significantly improved the distribution percentage of root length density, root surface area and volume of \"Huayu 22\" in the soil layer below 20 cm, while these morphological characteristics in \"Tangke 8\" only increased in the 20-40 cm soil layer.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The result showed that drought treatment improved the root to shoot ratio of drought-resistant varieties, while the effect on drought-sensitive variety was not obvious.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The root biomass, total root length, total root surface area and volume of drought-resistant varieties were significant higher than those of drought-sensitive variety.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "Though not significant in statistics similar phenomenons were also observed in another drought-resistant variety, \"Huayu 22\"."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1105/tpc.109.072694",
+   "doi": "10.1105/tpc.109.072694",
+   "baslik": "Root-Specific Reduction of Cytokinin Causes Enhanced Root Growth, Drought Tolerance, and Leaf Mineral Enrichment in Arabidopsis and Tobacco",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "The Plant Cell",
+   "url": "https://doi.org/10.1105/tpc.109.072694",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CZ",
+    "DE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Elongation of the primary root, root branching, and root biomass formation were increased by up to 60% in transgenic lines, increasing the root-to-shoot ratio.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The accumulation of several elements, including S, P, Mn, Mg, Zn, as well as Cd from a contaminated soil, was significantly increased in shoots.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.70577/qwqpty62",
+   "doi": "10.70577/qwqpty62",
+   "baslik": "Edición genética CRISPR en cultivos tolerantes a sequía y seguridad alimentaria.",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Salud Prointernacional",
+   "url": "https://doi.org/10.70577/qwqpty62",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La edición del gen OsWRKY5 incrementó el rendimiento del arroz bajo sequía en 36,42 %, mientras que la eliminación de OsSAPK3 redujo la supervivencia y la producción.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Nueve de los diez estudios analizados mostraron mejoras en crecimiento radical, ajuste osmótico, protección celular, recuperación vegetal y productividad.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.7818/ecos.2204",
+   "doi": "10.7818/ecos.2204",
+   "baslik": "Drought tolerance of Paspalum notatum subjected to defoliation",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Ecosistemas",
+   "url": "https://doi.org/10.7818/ecos.2204",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "notatum en condiciones sin estrés hídrico presentaron un aumento en su biomasa aérea en un 15 %, la acumulación de biomasa de rizoma de plantas defoliadas fue menor en relación a las plantas no defoliadas, la biomasa de raíces estuvo en dependencia del régimen hídrico, la biomasa acumulada total au…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:tolerância ao alumínio e eficiência na absorção de fósforo em sorgo",
+   "doi": null,
+   "baslik": "Tolerância ao alumínio e eficiência na absorção de fósforo em sorgo.",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+   "url": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1138346",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Com o aumento do pH, o Al 3+ precipita-se, formando Al(OH) 3 , O comprimento inicial da raiz seminal é medido antes do início dos tratamentos, seguindo-se novas medições após três e cinco dias (Figura 3).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31009/indret.2021.i1.04",
+   "doi": "10.31009/indret.2021.i1.04",
+   "baslik": "Obtenciones vegetales: análisis sobre la viabilidad de la inclusión de caracteres de tolerancia a la sequía en los exámenes DHE realizados al amparo del sistema de la UPOV",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "InDret",
+   "url": "https://doi.org/10.31009/indret.2021.i1.04",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "ES"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "266)], bajo el sistema de la UPOV no se han desarrollado orientaciones específicas ni se conocen prácticas sobre la inclusión de la tolerancia a la sequía en el examen DHE.Esta laguna podría estar frenando la innovación en el ámbito del fitomejoramiento dirigida a la creación de variedades mejor ad…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3733/ucanr.8630",
+   "doi": "10.3733/ucanr.8630",
+   "baslik": "Consejos sobre la sequía: La tolerancia del cultivo a la sal",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://doi.org/10.3733/ucanr.8630",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La mejor manera de describir la salinidad es mediante la conductividad eléctrica (EC, por sus siglas en inglés) del agua de riego (ECw, por sus siglas en inglés) o el EC de la pasta de suelo saturada (ECe, por sus siglas en inglés); entre más alta sea la concentración de sal disuelta, más alto es e…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:el genotipo y la fuente de nitrógeno influyen en la respuesta al estrés por sequía en plántulas de palma de aceite",
+   "doi": null,
+   "baslik": "El genotipo y la fuente de nitrógeno influyen en la respuesta al estrés por sequía en plántulas de palma de aceite",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Palmas",
+   "url": "https://publicaciones.fedepalma.org/index.php/palmas/article/view/14494",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This variability suggests that certain genotypes may be better suited to cultivation in specific environmental conditions, particularly drought-prone areas.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "The results showed that drought conditions universally reduced the biomass, with ammonium-fed plants exhibiting greater shoot biomass sensitivity than nitrate-fed plants.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Drought also significantly decreased the chlorophyll a, PhiPS2, and root-reducing sugar levels—critical indicators of photosynthetic efficiency and overall plant health.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.69849/revistaft/cs10202511161450",
+   "doi": "10.69849/revistaft/cs10202511161450",
+   "baslik": "MELHORAMENTO GENÉTICO DA SOJA E TOLERÂNCIA AO ESTRESSE HÍDRICO: ESTRATÉGIAS PARA UMA AGRICULTURA SUSTENTÁVEL",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Revista ft",
+   "url": "https://doi.org/10.69849/revistaft/cs10202511161450",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "O presente Trabalho de Conclusão de Curso aborda o desenvolvimento de cultivares de soja tolerantes à seca por meio do melhoramento genético, considerando a crescente demanda por sistemas agrícolas mais sustentáveis e adaptados às mudanças climáticas.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Os resultados indicam que o uso de tecnologias inovadoras têm reduzido o impacto da seca sobre a produtividade da soja, ampliando a estabilidade agrícola e contribuindo para a conservação dos recursos hídricos e do solo.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Conclui-se que o melhoramento genético voltado à tolerância à seca constitui uma das mais promissoras alternativas para o fortalecimento da agricultura sustentável, promovendo equilíbrio entre eficiência produtiva, preservação ambiental e desenvolvimento econômico.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1846481",
+   "doi": "10.3389/fpls.2026.1846481",
+   "baslik": "Drought adaptation in spring wheat seedlings relies on coordinated deep root architecture and cortical tissue allocation",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2026.1846481/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Our findings suggest that drought adaptation in spring wheat involves a strategic coupling in which specific cortical configurations facilitate the development of deep root architecture.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "These results provide clear phenotypic targets for early-stage screening, which should be further validated at later developmental stages and under field conditions before being applied in breeding programs.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1186/s12284-025-00800-9",
+   "doi": "10.1186/s12284-025-00800-9",
+   "baslik": "WOX11-OsPRX130 module confers rice drought tolerance by maintaining ROS homeostasis in rice root",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Rice",
+   "url": "https://doi.org/10.1186/s12284-025-00800-9",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In this study, we found that WOX11 directly binds to the promoter of the peroxidase gene OsPRX130, thereby enhancing drought tolerance by regulating CR growth.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "More importantly, our results deepen our understanding of how WOX11 regulates root development to enhance drought tolerance in rice and provide an alternative breeding strategy using WOX11 to control root system architecture for developing crop varieties with high drought adaptability.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2022.836063",
+   "doi": "10.3389/fpls.2022.836063",
+   "baslik": "Expression of Potato StDRO1 in Arabidopsis Alters Root Architecture and Drought Tolerance",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2022.836063",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "KE",
+    "PE",
+    "PK",
+    "UG"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The potato StDRO1 protein is mainly localized in the plasma membrane of tobacco leaf cells, and overexpression analysis of StDRO1 in Arabidopsis resulted in an increased lateral root number, but decreased lateral root angle, lateral branch angle, and silique angle.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Furthermore, StDRO1 expression was significantly higher in the drought-tolerant potato cultivar \"Unica\" compared to the drought-sensitive cultivar \"Atlantic.\" The transcriptional response of StDRO1 under drought stress occurred significantly earlier in Unica than in Atlantic.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17613/n6jq3-fmk11",
+   "doi": "10.17613/n6jq3-fmk11",
+   "baslik": "Genética de cultivos y su uso para aumentar la productividad",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Directory of Open access Books (OAPEN Foundation)",
+   "url": "https://editorialmarcaribe.es/ark:/10951/isbn.9789915715063",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Se concluye que la genética vegetal debe combinarse de manera integral con prácticas de manejo agronómico sostenible para alcanzar el máximo potencial productivo.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Los análisis revelaron incrementos significativos en la productividad agrícola atribuidos directamente a la aplicación de la genética moderna, esto con base en el rendimiento por hectárea en variedades editadas genéticamente y seleccionadas por marcadores moleculares en comparación con los genotipo…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31413/nativa.v3i3.2208",
+   "doi": "10.31413/nativa.v3i3.2208",
+   "baslik": "MELHORAMENTO GENÉTICO DO FEIJOEIRO, AVANÇOS, PERSPECTIVAS E NOVOS ESTUDOS",
+   "yil": 2015,
+   "dil": "pt",
+   "dergi": "Nativa",
+   "url": "http://dx.doi.org/10.31413/nativa.v3i3.2208",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Desta forma, são alcançados resultados satisfatórios para todas as características melhoradas.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Thus, satisfactory results are achieved for all improved features.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55905/oelv23n10-058",
+   "doi": "10.55905/oelv23n10-058",
+   "baslik": "Melhoramento genético de plantas\" voltado para a tolerância à seca e altas temperaturas no contexto das \"mudanças climáticas",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "OBSERVATÓRIO DE LA ECONOMÍA LATINOAMERICANA",
+   "url": "https://doi.org/10.55905/oelv23n10-058",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Recomenda-se piramidização de alelos estáveis para seca e calor, expansão de populações de treinamento representativas, validação multilocal em cenários climáticos-alvo e governança de dados e germoplasma para acelerar a entrega de cultivares resilientes em ambientes tropicais e semiáridos.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Conclui-se que pipelines que integrem, MAS/QTL/GWAS ↔ GS/edição ↔ HTP/G×E tendem a encurtar o ciclo “descoberta–validação–adoção”, aumentar a acurácia preditiva e reduzir riscos de falha em hotspots climáticos.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.7124/feeo.v37.1744",
+   "doi": "10.7124/feeo.v37.1744",
+   "baslik": "Crop breeding to drought tolerance",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Faktori eksperimental'noi evolucii organizmiv",
+   "url": "https://doi.org/10.7124/feeo.v37.1744",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Based on our own experimental results and analysis of publications of the world’s leading scientific institutions, to substantiate the need to strengthen breeding work to increase the adaptive potential and drought resistance of new varieties.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Under dry conditions, a unique breeding material of soybeans and chickpeas with a high level of drought resistance was obtained, which can serve as a genetic basis for further improvement of this trait.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5846/stxb202109042504",
+   "doi": "10.5846/stxb202109042504",
+   "baslik": "Effects of drought stress on root architecture of different root- type alfalfa",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Acta Ecologica Sinica",
+   "url": "https://doi.org/10.5846/stxb202109042504",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results showed that the total root length, total surface area, total root volume and root average diameter of different root-type alfalfa decreased with increasing of drought concentration.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Under severe stress, the total root length, total surface area, total root volume, specific root length, and specific surface area of rhizomatous rooted and creeping rooted alfalfa were higher than tap rooted alfalfa, which showed that the adaptation to drought environment of rhizomatous rooted and…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/plants14091327",
+   "doi": "10.3390/plants14091327",
+   "baslik": "Expansins in Salt and Drought Stress Adaptation: From Genome-Wide Identification to Functional Characterisation in Crops",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://www.mdpi.com/2223-7747/14/9/1327",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Additionally, enhanced accumulation of soluble sugars and proline in expansin-overexpressing plants suggests their involvement in osmotic adjustment mechanisms.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae9010001",
+   "doi": "10.3390/horticulturae9010001",
+   "baslik": "Drought Stress in Lentil (<i>Lens culinaris</i>, Medik) and Approaches for Its Management",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Horticulturae",
+   "url": "https://www.mdpi.com/2311-7524/9/1/1",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Furthermore, breeding and agronomic interventions to improve lentil performance in drought-prone environments were also discussed.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy8110241",
+   "doi": "10.3390/agronomy8110241",
+   "baslik": "Root Phenotyping for Drought Tolerance: A Review",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Agronomy",
+   "url": "http://dx.doi.org/10.3390/agronomy8110241",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "PK"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "On the basis of this review, it can be concluded that root traits are useful characters to be included in future breeding programs and for selecting better cultivars to increase crop yield under water-limited environments.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fchem.2017.00106",
+   "doi": "10.3389/fchem.2017.00106",
+   "baslik": "Drought Response in Wheat: Key Genes and Regulatory Mechanisms Controlling Root System Architecture and Transpiration Efficiency",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Frontiers in Chemistry",
+   "url": "https://doi.org/10.3389/fchem.2017.00106",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA",
+    "CO",
+    "JP"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Specifically, we discuss a few key genes such as, DRO1 in rice and ERECTA in Arabidopsis and rice that were identified to be the enhancers of drought tolerance via regulation of root traits and transpiration efficiency.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2017.02052",
+   "doi": "10.3389/fpls.2017.02052",
+   "baslik": "Ectopic Expression of Pumpkin NAC Transcription Factor CmNAC1 Improves Multiple Abiotic Stress Tolerance in Arabidopsis",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "http://journal.frontiersin.org/article/10.3389/fpls.2017.02052/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Our results indicated that CmNAC1 is a critical factor in ABA signaling pathways and it can be utilized in transgenic breeding to improve the abiotic stress tolerance of crops.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1360/csb-2025-0645",
+   "doi": "10.1360/csb-2025-0645",
+   "baslik": "植物抗旱性研究进展",
+   "yil": 2025,
+   "dil": "zh",
+   "dergi": "Chinese Science Bulletin (Chinese Version)",
+   "url": "https://doi.org/10.1360/csb-2025-0645",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Our results further suggest that the integration of multi-omics data, more reference genome information, and robust statistical analyses is likely to facilitate the identification of other causal genes associated with drought resistance.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s00122-012-1904-9",
+   "doi": "10.1007/s00122-012-1904-9",
+   "baslik": "Integrated genomics, physiology and breeding approaches for improving drought tolerance in crops",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Theoretical and Applied Genetics",
+   "url": "https://doi.org/10.1007/s00122-012-1904-9",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU",
+    "DE",
+    "FR",
+    "IN",
+    "MX",
+    "NE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Molecular breeding approaches such as marker-assisted backcrossing, marker-assisted recurrent selection and genome-wide selection have been suggested to be integrated in crop improvement strategies to develop drought-tolerant cultivars that will enhance food security in the context of a changing an…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24310/enbio.17.192.2025.22865",
+   "doi": "10.24310/enbio.17.192.2025.22865",
+   "baslik": "Biología química para mejorar la tolerancia de las plantas a la sequía",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Encuentros en la Biología",
+   "url": "https://doi.org/10.24310/enbio.17.192.2025.22865",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "De hecho, más del 34 % de las pérdidas de producción agrícola y ganadera se deben a la sequía, con un coste global para el sector de 37.000 millones de dólares.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55905/rcssv14n12-004",
+   "doi": "10.55905/rcssv14n12-004",
+   "baslik": "Avanços da biotecnologia e do melhoramento genético da soja no Cerrado: ênfase na tolerância ao déficit hídrico",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Revista Caribeña de Ciencias Sociales",
+   "url": "https://doi.org/10.55905/rcssv14n12-004",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Estudos recentes mostram que diferentes genótipos ativam mecanismos metabólicos e fisiológicos distintos sob seca, reforçando a necessidade de programas de melhoramento integrados à fenotipagem de alto rendimento, análises multiambiente e uso de germoplasma diversificado.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5007/2175-7925.2012v25n3p135",
+   "doi": "10.5007/2175-7925.2012v25n3p135",
+   "baslik": "Avaliação para tolerância ao estresse hídrico em feijão",
+   "yil": 2012,
+   "dil": "pt",
+   "dergi": "Biotemas",
+   "url": "https://doi.org/10.5007/2175-7925.2012v25n3p135",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "O caráter diâmetro do caule não deve ser utilizado para discriminar os genótipos de feijão como tolerantes ou suscetíveis a falta de água.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:perspectiva fisiológica en la producción y mejora del eucalipto",
+   "doi": null,
+   "baslik": "Perspectiva fisiológica en la producción y mejora del eucalipto",
+   "yil": 2007,
+   "dil": "es",
+   "dergi": "Repositorio Institucional de la Universidad de Huelva (Universidad de Huelva)",
+   "url": "http://hdl.handle.net/10272/1632",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Se enumeran las metodologías usadas y los resultados obtenidos en ambiente semicontrolado y en campo, subrayándose su aplicación en la selección, mejoramiento y obtención de material sobresaliente con fines productivos.__________________________________In the Introduction, the more relevant ecologi…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34188/bjaerv8n4-144",
+   "doi": "10.34188/bjaerv8n4-144",
+   "baslik": "Melhoramento genético do gênero Nopalea: uma revisão",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Brazilian Journal of Animal and Environmental Research",
+   "url": "https://doi.org/10.34188/bjaerv8n4-144",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR",
+    "US"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Estudos voltados aos marcadores moleculares específicos para o gênero ainda são escassos; recomenda-se que trabalhos futuros aprofundem a caracterização genética e a aplicação de técnicas de melhoramento assistido por marcadores.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.61186/jcb.15.45.11",
+   "doi": "10.61186/jcb.15.45.11",
+   "baslik": "Evaluation of Drought Tolerance in Safflower Genotypes using Tolerance Indices",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Journal of Crop Breeding",
+   "url": "https://doi.org/10.61186/jcb.15.45.11",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "IR"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Conclusion: Biplot and three- dimensional graph results for studied genotypes showed that Sina, Kerman and Faraman genotypes could be suggested as drought tolerant genotypes under flowering and seeding stress conditions.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.33837/msj.v1i1.55",
+   "doi": "10.33837/msj.v1i1.55",
+   "baslik": "Estudos genômicos de tolerância à seca em arroz",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "Multi-Science Journal",
+   "url": "https://doi.org/10.33837/msj.v1i1.55",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "O arroz de terras altas é sensível à seca principalmente durante a fase reprodutiva, quando até mesmo o estresse moderado pode resultar na redução drástica de produtividade.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.cj.2026.01.007",
+   "doi": "10.1016/j.cj.2026.01.007",
+   "baslik": "Root cortical senescence: An adaptive mechanism for drought tolerance in crops",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Crop Journal",
+   "url": "http://www.sciencedirect.com/science/article/pii/S2214514126000309",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2026.1832403",
+   "doi": "10.3389/fpls.2026.1832403",
+   "baslik": "Rhizosphere microbiome dynamics and plant adaptation to abiotic stress in major oilseed crops: a review",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2026.1832403/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.jgg.2024.05.001",
+   "doi": "10.1016/j.jgg.2024.05.001",
+   "baslik": "Crop root system architecture in drought response",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of genetics and genomics/Journal of Genetics and Genomics",
+   "url": "https://doi.org/10.1016/j.jgg.2024.05.001",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-024-55669-3",
+   "doi": "10.1038/s41598-024-55669-3",
+   "baslik": "Whole-genome sequencing of tetraploid potato varieties reveals different strategies for drought tolerance",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-024-55669-3",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2022.897256",
+   "doi": "10.3389/fpls.2022.897256",
+   "baslik": "Variation in Root-Related Traits Is Associated With Water Uptake in Lagenaria siceraria Genotypes Under Water-Deficit Conditions",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.897256/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.1105/tpc.109.072694",
+   "doi": "10.1105/tpc.109.072694",
+   "pmcid": null,
+   "pdf": "https://academic.oup.com/plcell/article-pdf/22/12/3905/36932998/plcell_v22_12_3905.pdf",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.3733/ucanr.8630",
+   "doi": "10.3733/ucanr.8630",
+   "pmcid": null,
+   "pdf": "https://anrcatalog.ucanr.edu/pdf/8630.pdf",
+   "lisans": "cc-by-nc-nd",
+   "durum": "ayrıştırılamadı: ValueError"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2022.836063",
+   "doi": "10.3389/fpls.2022.836063",
+   "pmcid": null,
+   "pdf": "https://www.frontiersin.org/articles/10.3389/fpls.2022.836063/pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 3619,
+   "yontem": [
+    "The vector was transiently transformed into compared to Col [p < 0.05; analysis of variance (ANOVA)]",
+    "controlappearedinboththeplasmamembraneandthenucleus variance (ANOVA)] (Figures 2C–E).",
+    "Atdro1,andhomozygousof35s:StDRO1inAtdro1;therulerlengthis1cm;Statisticaltests(ANOVA)werecarriedouttoevaluatethesignificanceofdifferences"
+   ],
+   "orneklem": [
+    "n=3"
+   ],
+   "sonuclar": [
+    {
+     "cumle": "StDRO1couldsuccessfullyrescuetheaerialorganphenotypesof and increased the Pro content (p < 0.05; t-test) (Figure 4).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Beauchamp,C.,andFridovich,I.(1971).Superoxidedismutase:improvedassays Agric.Sci.77,366–368.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "FujianAgricultureandForestry cells, and overexpression analysis of StDRO1 in Arabidopsis resulted in an increased",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "andTechnology,Turkey expression was significantly higher in the drought-tolerant potato cultivar “Unica”",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "complementation analysis showed that the overexpression of increased the activities of the examined antioxidant enzymes",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "was noteworthy that drought stress caused an increase in four",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "StatisticalDataAnalysis Unica, StDRO1 expression was observed to be non-significant"
+   ],
+   "asama": "laboratuvar"
+  },
+  {
+   "anahtar": "doi:10.17613/n6jq3-fmk11",
+   "doi": "10.17613/n6jq3-fmk11",
+   "pmcid": null,
+   "pdf": "https://editorialmarcaribe.es/ark:/10951/isbn.9789915715063/ebook.pdf",
+   "lisans": "cc-by-nc-nd",
+   "durum": "erişilemedi: robots.txt doğrulanamadı, temkinli ret: erişilemez (bağlantı yok: OSError: Tunnel connection failed: 502 Bad Gateway)"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=drought%20tolerance%20root%20architecture%20breeding%20crop",
+   "tr": "https://search.scielo.org/?q=kurakl%C4%B1%C4%9Fa%20dayan%C4%B1kl%C4%B1l%C4%B1k%20k%C3%B6k%20mimarisi%20%C4%B1slah",
+   "de": "https://search.scielo.org/?q=Trockenstresstoleranz%20Wurzelarchitektur%20Z%C3%BCchtung",
+   "fr": "https://search.scielo.org/?q=tol%C3%A9rance%20%C3%A0%20la%20s%C3%A9cheresse%20architecture%20racinaire%20s%C3%A9lection",
+   "es": "https://search.scielo.org/?q=tolerancia%20a%20la%20sequ%C3%ADa%20arquitectura%20radicular%20mejoramiento",
+   "pt": "https://search.scielo.org/?q=toler%C3%A2ncia%20%C3%A0%20seca%20arquitetura%20radicular%20melhoramento",
+   "ja": "https://search.scielo.org/?q=%E4%B9%BE%E7%87%A5%E8%80%90%E6%80%A7%20%E6%A0%B9%E7%B3%BB%20%E8%82%B2%E7%A8%AE",
+   "zh": "https://search.scielo.org/?q=%E6%8A%97%E6%97%B1%E6%80%A7%20%E6%A0%B9%E7%B3%BB%E6%9E%84%E5%9E%8B%20%E8%82%B2%E7%A7%8D"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=drought%20tolerance%20root%20architecture%20breeding%20crop",
+   "tr": "https://dergipark.org.tr/tr/search?q=kurakl%C4%B1%C4%9Fa%20dayan%C4%B1kl%C4%B1l%C4%B1k%20k%C3%B6k%20mimarisi%20%C4%B1slah",
+   "de": "https://dergipark.org.tr/tr/search?q=Trockenstresstoleranz%20Wurzelarchitektur%20Z%C3%BCchtung",
+   "fr": "https://dergipark.org.tr/tr/search?q=tol%C3%A9rance%20%C3%A0%20la%20s%C3%A9cheresse%20architecture%20racinaire%20s%C3%A9lection",
+   "es": "https://dergipark.org.tr/tr/search?q=tolerancia%20a%20la%20sequ%C3%ADa%20arquitectura%20radicular%20mejoramiento",
+   "pt": "https://dergipark.org.tr/tr/search?q=toler%C3%A2ncia%20%C3%A0%20seca%20arquitetura%20radicular%20melhoramento",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E4%B9%BE%E7%87%A5%E8%80%90%E6%80%A7%20%E6%A0%B9%E7%B3%BB%20%E8%82%B2%E7%A8%AE",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E6%8A%97%E6%97%B1%E6%80%A7%20%E6%A0%B9%E7%B3%BB%E6%9E%84%E5%9E%8B%20%E8%82%B2%E7%A7%8D"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=drought%20tolerance%20root%20architecture%20breeding%20crop",
+   "tr": "https://hal.science/search/index/?q=kurakl%C4%B1%C4%9Fa%20dayan%C4%B1kl%C4%B1l%C4%B1k%20k%C3%B6k%20mimarisi%20%C4%B1slah",
+   "de": "https://hal.science/search/index/?q=Trockenstresstoleranz%20Wurzelarchitektur%20Z%C3%BCchtung",
+   "fr": "https://hal.science/search/index/?q=tol%C3%A9rance%20%C3%A0%20la%20s%C3%A9cheresse%20architecture%20racinaire%20s%C3%A9lection",
+   "es": "https://hal.science/search/index/?q=tolerancia%20a%20la%20sequ%C3%ADa%20arquitectura%20radicular%20mejoramiento",
+   "pt": "https://hal.science/search/index/?q=toler%C3%A2ncia%20%C3%A0%20seca%20arquitetura%20radicular%20melhoramento",
+   "ja": "https://hal.science/search/index/?q=%E4%B9%BE%E7%87%A5%E8%80%90%E6%80%A7%20%E6%A0%B9%E7%B3%BB%20%E8%82%B2%E7%A8%AE",
+   "zh": "https://hal.science/search/index/?q=%E6%8A%97%E6%97%B1%E6%80%A7%20%E6%A0%B9%E7%B3%BB%E6%9E%84%E5%9E%8B%20%E8%82%B2%E7%A7%8D"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=drought%20tolerance%20root%20architecture%20breeding%20crop",
+   "tr": "https://agris.fao.org/search/en?query=kurakl%C4%B1%C4%9Fa%20dayan%C4%B1kl%C4%B1l%C4%B1k%20k%C3%B6k%20mimarisi%20%C4%B1slah",
+   "de": "https://agris.fao.org/search/en?query=Trockenstresstoleranz%20Wurzelarchitektur%20Z%C3%BCchtung",
+   "fr": "https://agris.fao.org/search/en?query=tol%C3%A9rance%20%C3%A0%20la%20s%C3%A9cheresse%20architecture%20racinaire%20s%C3%A9lection",
+   "es": "https://agris.fao.org/search/en?query=tolerancia%20a%20la%20sequ%C3%ADa%20arquitectura%20radicular%20mejoramiento",
+   "pt": "https://agris.fao.org/search/en?query=toler%C3%A2ncia%20%C3%A0%20seca%20arquitetura%20radicular%20melhoramento",
+   "ja": "https://agris.fao.org/search/en?query=%E4%B9%BE%E7%87%A5%E8%80%90%E6%80%A7%20%E6%A0%B9%E7%B3%BB%20%E8%82%B2%E7%A8%AE",
+   "zh": "https://agris.fao.org/search/en?query=%E6%8A%97%E6%97%B1%E6%80%A7%20%E6%A0%B9%E7%B3%BB%E6%9E%84%E5%9E%8B%20%E8%82%B2%E7%A7%8D"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 54.3,
+ "ram_mb_tepe": 132.6,
+ "ts": "2026-12-13T20:36:15Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 18.1
+}
