@@ -1,5 +1,5 @@
 {
- "aciklama": "V7 Geliştirme talimatı 1 §5 ve §6 (14 Aralık 2026): araştırma gündemi ağırlıkları, araştırma kaydının ayrı alanları ve beş farklılaştırıcı programın tanımı. Yalnız tanımdır; motorlara ve görev kuyruğunun puanına (app.arastirma_kuyrugu.puanla) bağlanmadı. Bağlama sonraki aşamada ayrı PR ile yapılır. Ağırlıklar talimattan alınmıştır, ölçüm değildir.",
+ "aciklama": "V7 Geliştirme talimatı 1 §5 ve §6 (14 Aralık 2026): araştırma gündemi ağırlıkları, araştırma kaydının ayrı alanları ve beş farklılaştırıcı programın tanımı. Görev kuyruğu seçicisine bağlıdır (app/arastirma_gundemi.py): alan ağırlığı yalnız eşit öncelik puanlı görevler arasında sıralama ölçütüdür, app.arastirma_kuyrugu.puanla değişmez. Ağırlıklar talimattan alınmıştır, ölçüm değildir. kuyruk_konulari: arastirma_kuyrugu görev konusunun hangi alana düştüğü; anahtar_kelimeler: konusu eşleşmeyen görevlerde eksik metni eşlemesi (isabet yoksa alan boş kalır).",
  "publish_enabled": false,
  "kaynak": "AGROENGINE V7 Geliştirme talimatı 1, 14 Aralık 2026, §5-§6",
  "alanlar": [
@@ -16,6 +16,18 @@
     "hasat robotları",
     "sensörler",
     "yatırım geri dönüşü"
+   ],
+   "kuyruk_konulari": [
+    "teknoloji"
+   ],
+   "anahtar_kelimeler": [
+    "otonom",
+    "robot",
+    "sensör",
+    "akıllı sulama",
+    "değişken oranlı",
+    "hastalık teşhisi",
+    "görüntü işleme"
    ]
   },
   {
@@ -31,6 +43,20 @@
     "sürü sağlığı",
     "genetik",
     "buzağı kayıpları"
+   ],
+   "kuyruk_konulari": [
+    "hayvancilik",
+    "yem",
+    "thi"
+   ],
+   "anahtar_kelimeler": [
+    "süt robotu",
+    "yem dönüşüm",
+    "buzağı",
+    "sürü sağlığı",
+    "sıcaklık stresi",
+    "alternatif yem",
+    "rasyon"
    ]
   },
   {
@@ -46,6 +72,19 @@
     "finansman",
     "rotasyon",
     "başabaş fiyatı"
+   ],
+   "kuyruk_konulari": [
+    "ekonomi",
+    "uretim"
+   ],
+   "anahtar_kelimeler": [
+    "maliyet",
+    "amortisman",
+    "kira",
+    "başabaş",
+    "dekar başına",
+    "finansman",
+    "rotasyon"
    ]
   },
   {
@@ -59,6 +98,13 @@
     "bilimsel öncüller",
     "prototip maliyetleri",
     "Türkiye uyarlaması"
+   ],
+   "kuyruk_konulari": [],
+   "anahtar_kelimeler": [
+    "patent",
+    "ar-ge",
+    "prototip",
+    "teknoloji boşluğu"
    ]
   },
   {
@@ -72,6 +118,20 @@
     "kuraklık",
     "don",
     "toprak özellikleri",
+    "bölgesel verim"
+   ],
+   "kuyruk_konulari": [
+    "iklim",
+    "su",
+    "toprak",
+    "don"
+   ],
+   "anahtar_kelimeler": [
+    "su bütçesi",
+    "sulama verimliliği",
+    "kuraklık",
+    "don ",
+    "toprak özellik",
     "bölgesel verim"
    ]
   }
@@ -96,7 +156,16 @@
     "depolama kayıpları",
     "raf ömrü"
    ],
-   "not": "Ayrı ağırlığı yoktur; görev bağlı olduğu alanın ağırlığını alır, toplam %100'ü aşmaz."
+   "not": "Ayrı ağırlığı yoktur; görev bağlı olduğu alanın ağırlığını alır, toplam %100'ü aşmaz.",
+   "anahtar_kelimeler": [
+    "silo",
+    "mikotoksin",
+    "soğuk zincir",
+    "kurutma",
+    "depolama kaybı",
+    "raf ömrü",
+    "hasat sonrası"
+   ]
   }
  ],
  "kayit_alanlari": [
@@ -144,7 +213,13 @@
    "kurallar": [
     "Olumsuz sonuçlar gizlenmez."
    ],
-   "durum": "tanim"
+   "durum": "bagli",
+   "anahtar_kelimeler": [
+    "başarısız",
+    "etkisiz",
+    "olumsuz sonuç",
+    "vazgeçil"
+   ]
   },
   {
    "id": "turkiye_uyarlama_atlasi",
@@ -162,7 +237,13 @@
    "kurallar": [
     "Veri yoksa uygunluk iddiası üretilmez."
    ],
-   "durum": "tanim"
+   "durum": "bagli",
+   "anahtar_kelimeler": [
+    "uyarlama",
+    "türkiye koşul",
+    "il/ilçe",
+    "yerel koşul"
+   ]
   },
   {
    "id": "yatirim_fizibilitesi",
@@ -181,7 +262,14 @@
     "Varsayımlar açıkça ayrılır.",
     "Maliyet sonuçları iç analizdir, siteye gitmez."
    ],
-   "durum": "tanim"
+   "durum": "bagli",
+   "anahtar_kelimeler": [
+    "fizibilite",
+    "geri ödeme",
+    "npv",
+    "nakit akışı",
+    "yatırım maliyeti"
+   ]
   },
   {
    "id": "yan_urun_ekonomisi",
@@ -196,7 +284,14 @@
    "kurallar": [
     "Her seçenek dört boyutta ayrı değerlendirilir."
    ],
-   "durum": "tanim"
+   "durum": "bagli",
+   "anahtar_kelimeler": [
+    "yan ürün",
+    "atık",
+    "küspe",
+    "bagas",
+    "budama artığı"
+   ]
   },
   {
    "id": "bilimsel_celiski_analizi",
@@ -213,7 +308,13 @@
    "kurallar": [
     "Nedensellik iddiası kanıt düzeyine bağlanır."
    ],
-   "durum": "tanim"
+   "durum": "bagli",
+   "anahtar_kelimeler": [
+    "çelişki",
+    "çelişen",
+    "karşıt bulgu",
+    "tutarsız sonuç"
+   ]
   }
  ]
 }
