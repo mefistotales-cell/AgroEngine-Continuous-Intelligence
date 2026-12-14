@@ -1,0 +1,3022 @@
+{
+ "no": 44,
+ "ad": "biyolojik-azot-fiksasyonu",
+ "baslik": "Biyolojik azot fiksasyonunu artırma",
+ "soru": "Rizobiyum aşılama, serbest yaşayan diazotroflar ve yeni yöntemler biyolojik azot fiksasyonunu ve verimi ölçülmüş hangi büyüklüklerde artırdı?",
+ "sorgular": [
+  [
+   "en",
+   "biological nitrogen fixation enhancement inoculation diazotroph cereal"
+  ],
+  [
+   "tr",
+   "biyolojik azot fiksasyonu aşılama rizobiyum"
+  ],
+  [
+   "de",
+   "biologische Stickstofffixierung Inokulation"
+  ],
+  [
+   "fr",
+   "fixation biologique de l'azote inoculation"
+  ],
+  [
+   "es",
+   "fijación biológica de nitrógeno inoculación"
+  ],
+  [
+   "pt",
+   "fixação biológica de nitrogênio inoculação"
+  ],
+  [
+   "ja",
+   "生物的窒素固定 接種 根粒菌"
+  ],
+  [
+   "zh",
+   "生物固氮 接种 根瘤菌"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "biological nitrogen fixation enhancement inoculation diazotroph cereal",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "biological nitrogen fixation enhancement inoculation diazotroph cereal",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "biological nitrogen fixation enhancement inoculation diazotroph cereal",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "biological nitrogen fixation enhancement inoculation diazotroph cereal",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "biyolojik azot fiksasyonu aşılama rizobiyum",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "biyolojik azot fiksasyonu aşılama rizobiyum",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "biyolojik azot fiksasyonu aşılama rizobiyum",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "biologische Stickstofffixierung Inokulation",
+   "durum": "sonuc_var",
+   "sayi": 8,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "biologische Stickstofffixierung Inokulation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "biologische Stickstofffixierung Inokulation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "fixation biologique de l'azote inoculation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "fixation biologique de l'azote inoculation",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "fixation biologique de l'azote inoculation",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "fijación biológica de nitrógeno inoculación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "fijación biológica de nitrógeno inoculación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "fijación biológica de nitrógeno inoculación",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "fixação biológica de nitrogênio inoculação",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "fixação biológica de nitrogênio inoculação",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "fixação biológica de nitrogênio inoculação",
+   "durum": "sonuc_var",
+   "sayi": 11,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "生物的窒素固定 接種 根粒菌",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "生物的窒素固定 接種 根粒菌",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "生物的窒素固定 接種 根粒菌",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "生物固氮 接种 根瘤菌",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "生物固氮 接种 根瘤菌",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "生物固氮 接种 根瘤菌",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 13,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 215,
+ "tekil_aday": 118,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1021/acssynbio.1c00049",
+   "doi": "10.1021/acssynbio.1c00049",
+   "baslik": "Enabling Biological Nitrogen Fixation for Cereal Crops in Fertilized Fields",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "ACS Synthetic Biology",
+   "url": "https://doi.org/10.1021/acssynbio.1c00049",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Derived from a wild nitrogen-fixing microbe isolated from agricultural soils, Klebsiella variicola 137-1036 (\"Kv137-1036\") retains the capacity of the parent strain to colonize corn roots while increasing nitrogen fixation activity 122-fold in nitrogen-rich environments.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Corn Belt, fields grown with Kv137-1036 exhibited both higher yields (0.35 ± 0.092 t/ha ± SE or 5.2 ± 1.4 bushels/acre ± SE) and reduced within-field yield variance by 25% in 2018 and 8% in 2019 compared to fields fertilized with synthetic nitrogen fertilizers alone.",
+     "sinif": "bulgu",
+     "birimler": [
+      "0.092 t/ha",
+      "25%",
+      "8%"
+     ]
+    },
+    {
+     "cumle": "This paper describes the identification, development, and deployment of the first microbial product optimized using synthetic biology tools to enable BNF for corn (Zea mays) in fertilized fields, demonstrating the successful, safe commercialization of root-associated diazotrophs and realizing the p…",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:contribución relativa del nitrógeno del suelo y del fijado biológicamente a la economía de la nutrición nitrogenada de maní arachis hypogaea l en diferentes condiciones de fertilidad relative contribution of biological fixed nitrogen and soil nitrogen to the nutrition economy of peanut arachis hypogaea l under different conditions of soil fertility",
+   "doi": null,
+   "baslik": "Contribución relativa del nitrógeno del suelo y del fijado biológicamente a la economía de la nutrición nitrogenada de maní (Arachis hypogaea L.) en diferentes condiciones de fertilidad Relative contribution of biologic…",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Agriscientia",
+   "url": "http://www.scielo.org.ar/scielo.php?script=sci_arttext&pid=S1668-298X2006000200002",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, a relative higher contribution of biological nitrogen fixation was observed in low nitrogen (~58% contribution) than in high nitrogen soil content (~27% contribution).",
+     "sinif": "bulgu",
+     "birimler": [
+      "27%",
+      "58%"
+     ]
+    },
+    {
+     "cumle": "The peanut crop showed a confectionary higher yield, although no significant, during the three years of experiments.",
+     "sinif": "etkisiz/başarısız",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The peanut crop showed a confectionary higher yield, although no significant, during the three years of experiments."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "AR"
+    ],
+    "sure": [
+     "3 años",
+     "three years"
+    ]
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-024-78243-3",
+   "doi": "10.1038/s41598-024-78243-3",
+   "baslik": "Genetic remodeling of soil diazotrophs enables partial replacement of synthetic nitrogen fertilizer with biological nitrogen fixation in maize",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-024-78243-3",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Data from small-plot and on-farm trials suggest that this technology can improve crop N status pre-flowering and has potential to mitigate the risk of yield loss associated with a reduction in synthetic N fertilizer inputs.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2024.1486607",
+   "doi": "10.3389/fpls.2024.1486607",
+   "baslik": "Co-inoculation of <i>Trichoderma viride</i> with <i>Azospirillum brasilense</i> could suppress the development of <i>Harpophora maydis</i>-infected maize in Egypt.",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2024.1486607",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Therefore, the aim of this study was to control LWD of maize using an alternative approach to reduce the use of chemical pesticides.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Further, there was a noticeable increase in all plant growth and yield parameters.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1128/aem.00590-17",
+   "doi": "10.1128/aem.00590-17",
+   "baslik": "An Environmentally Friendly Engineered Azotobacter Strain That Replaces a Substantial Amount of Urea Fertilizer while Sustaining the Same Wheat Yield.",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Applied and environmental microbiology",
+   "url": "https://doi.org/10.1128/aem.00590-17",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The yield of wheat was enhanced by ∼60% due to inoculation of seeds by A.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "60%"
+     ]
+    },
+    {
+     "cumle": "Wheat plants arising from the seeds inoculated with the engineered Azotobacter strain exhibited far superior overall performance, had much higher dry weight and nitrogen content, and assimilated molecular 15 N much better.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The engineered Azotobacter strain that we have reported here has considerably enhanced nitrogen fixation and excretion abilities and can replace ∼85 kg of urea per hectare but sustain the same wheat yield, if the seeds are inoculated with it before sowing.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "85 kg"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "In our endeavor to improve the nitrogen fixation efficiency of a soil diazotroph that would be unaffected by synthetic nitrogenous fertilizers, we have deleted a part of the negative regulatory gene nifL and constitutively expressed the positive regulatory gene nifA in the chromosome of Azotobacter…"
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "1 year",
+     "3 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:eignung von bradyrhizobien impfpräparaten zur inokulation von sojabohnen",
+   "doi": null,
+   "baslik": "Eignung von Bradyrhizobien-Impfpräparaten zur Inokulation von Sojabohnen",
+   "yil": 2012,
+   "dil": "de",
+   "dergi": "Organic Eprints (International Centre for Research in Organic Food Systems, and Research Institute of Organic Agriculture)",
+   "url": "http://orgprints.org/21462/1/21462_Zimmer.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Product 1 was inefficient to produce nodules, resulting in a severe reduction in soybean yield and protein content compared to the inoculation with other products.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-06832008000400027",
+   "doi": "10.1590/s0100-06832008000400027",
+   "baslik": "Effect of fertilizer-N application and seed coating with rhizobial inoculants on soybean yield in eastern Paraguay Efeito da aplicação de fertilizante-nitrogenado e da inoculação de sementes com rizóbios no rendimento d…",
+   "yil": 2008,
+   "dil": "en",
+   "dergi": "Revista Brasileira de Ciência do Solo",
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0100-06832008000400027",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Dry conditions in the first year delayed sowing and reduced plant number m-2 and pod number plant-1.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Grain yields were generally below 2 t ha-1 but the +N+I treatment increased yields by about 75%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "2 t ha-1",
+      "75%"
+     ]
+    },
+    {
+     "cumle": "Os rendimentos de grãos foram geralmente inferiores a 2 t ha-1; no entanto, o tratamento + N + I aumentou o rendimento em aproximadamente 75 %.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2 t ha-1",
+      "75 %"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "In the second year favorable conditions resulted in yields of around 4 t ha-1 and the treatments had no effect."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1501/tarimbil_0000000467",
+   "doi": "10.1501/tarimbil_0000000467",
+   "baslik": "Anız Yakılmış ve Yakılmamış Parseller Üzerine Uygulanan Tütün Atığının Soyada Biyolojik Azot Fiksasyonuna ve Verime Etkisi",
+   "yil": 2006,
+   "dil": "tr",
+   "dergi": "Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.1501/tarimbil_0000000467",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5433/1679-0359.2012v33n4p1333",
+   "doi": "10.5433/1679-0359.2012v33n4p1333",
+   "baslik": "Growth and nitrogen fixation in soybean treated with doses of composted sewage sludge<br>Crescimento e fixação biológica do nitrogênio em soja cultivada com doses de lodo de esgoto compostado",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Semina: Ciências Agrárias",
+   "url": "http://www.uel.br/revistas/uel/index.php/semagrarias/article/view/7107",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "There was an increase in the number and dry weight of nodules and shoot dry mass of soybeans due to the increase of the dose of sludge up to a dose of 20 t ha-1 and after this dose there was a decrease of these parameters.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "20 t ha-1"
+     ]
+    },
+    {
+     "cumle": "At a dose of 10 t ha-1 sludge compost inoculated seeds showed higher for foliar concentrations of N and number of nodules compared with uninoculated seeds.",
+     "sinif": "bulgu",
+     "birimler": [
+      "10 t ha-1"
+     ]
+    },
+    {
+     "cumle": "At a dose of 30 t ha-1 inoculated seeds were higher compared to uninoculated in all parameters.<p><p>A utilização de lodo de esgoto é uma prática altamente promissora para o desenvolvimento de sistemas agrícolas sustentáveis.",
+     "sinif": "bulgu",
+     "birimler": [
+      "30 t ha-1"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15517/0qb5h940",
+   "doi": "10.15517/0qb5h940",
+   "baslik": "Efecto de la inoculación con Rhizobium spp en el perfil de polifenoles del grano de frijol (Phaseolus vulgaris L.)",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Agronomía Costarricense",
+   "url": "https://revistas.ucr.ac.cr/index.php/ragrocost/article/view/4599",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.55905/cuadv16n6-194",
+   "doi": "10.55905/cuadv16n6-194",
+   "baslik": "Fijación biológica de nitrógeno y sostenibilidad agrícola",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Cuadernos de Educación y Desarrollo",
+   "url": "https://doi.org/10.55905/cuadv16n6-194",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15517/rac.v48i1.59136",
+   "doi": "10.15517/rac.v48i1.59136",
+   "baslik": "Incremento de la fijación biológica de nitrógeno y el crecimiento de la soya (Glycine max) mediante el uso de hongos solubilizadores de fósforo",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Agronomía Costarricense",
+   "url": "https://revistas.ucr.ac.cr/index.php/agrocost/article/view/59136",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22490/26653176.5475",
+   "doi": "10.22490/26653176.5475",
+   "baslik": "Fijación biológica de nitrógeno en caña de azúcar: una alternativa a gases nitrogenados efecto invernadero",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Agricolae & Habitat",
+   "url": "https://doi.org/10.22490/26653176.5475",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Conclusión: La fertilización nitrogenada a futuro, podría sustituirse parcial o totalmente con el aprovechamiento funcional de microrganismos fijadores de nitrógeno, con expectativas de mejorar condiciones ambientales causadas por fertilizantes nitrogenados de síntesis química.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2022.952212",
+   "doi": "10.3389/fpls.2022.952212",
+   "baslik": "Synergistic Effect of <i>Azotobacter nigricans</i> and Nitrogen Phosphorus Potassium Fertilizer on Agronomic and Yieldtraits of Maize (<i>Zea mays</i> L.).",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2022.952212",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It showed phosphate solubilization activity and tolerance to 20% salt, wide range of pH 5-9, higher levels of trace elements and heavy metals, and resistance to multiple antibiotics.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "20%"
+     ]
+    },
+    {
+     "cumle": "PR19 expressed significantly increased ( p In vitro condition, inoculation of maize with the PR19 showed a significant increase in seed germination and enhancement in elongation of root and shoot compared to untreated control.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:fixação biológica de nitrogênio em gramíneas e leguminosas no estado de mato grosso",
+   "doi": null,
+   "baslik": "Fixação biológica de nitrogênio em gramíneas e leguminosas no estado de Mato Grosso.",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+   "url": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1103780",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.5846/stxb201708211500",
+   "doi": "10.5846/stxb201708211500",
+   "baslik": "Effects of inoculation with arbuscular mycorrhizal fungi and rhizobia on growth of <i>Medicago sativa</i> under saline-alkaline stress",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Acta Ecologica Sinica",
+   "url": "https://doi.org/10.5846/stxb201708211500",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, inoculating rhizobia or AMF could significantly improve the salt tolerance of alfalfa (salinity ≤ 75 mmol/L, pH 7.0-9.79) and alleviate the inhibition of alfalfa's growth under saline-alkaline stress.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "The results suggested that SAS would strongly inhibit the growth and development of alfalfa and the damage was greater than that caused by salt stress or alkaline stress.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In terms of the different methods of inoculation, the dual inoculation of rhizobia and AMF worked best, the effect of inoculating with only rhizobia was second, and inoculating with rhizobia showed the lowest effect in the alleviating process.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The root nodule numbers and weight of alfalfa inoculated with AMF and rhizobia were slightly more than that of alfalfa inoculated with rhizobia alone, but the differences were not significant."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:efectividad de cepas rizobianas nativas de sabana en vigna unguiculata l walp cv c4a 3",
+   "doi": null,
+   "baslik": "Efectividad de cepas rizobianas nativas de sabana en Vigna unguiculata (L.) Walp. cv. C4A-3",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Revista Colombiana de Biotecnología",
+   "url": "https://revistas.unal.edu.co/index.php/biotecnologia/article/view/18592",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1501/tarimbil_0000001107",
+   "doi": "10.1501/tarimbil_0000001107",
+   "baslik": "Farklı Bakteri (Bradyrhizobium japonicum) Aşılama Yöntemlerinin Soyada Azot Fiksasyonu ve Tane Verimine",
+   "yil": 2009,
+   "dil": "tr",
+   "dergi": "Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.1501/tarimbil_0000001107",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results revealed that, bacteria inoculation methods increases nitrogen fixation as well as the methods examined in the research can be easily adapted to practice.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0100-204x2007001000013",
+   "doi": "10.1590/s0100-204x2007001000013",
+   "baslik": "Fixação de nitrogênio e produção de ácido indolacético in vitro por bactérias diazotróficas endofíticas",
+   "yil": 2007,
+   "dil": "pt",
+   "dergi": "Pesquisa Agropecuária Brasileira",
+   "url": "https://doi.org/10.1590/s0100-204x2007001000013",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:incremento en invernadero de la calidad y cantidad del follaje de la alfalfa medicago sativa l variedad florida 77 causado por la combinación de fertilización biológica y química en un suelo de la serie bermeo de la sabana de bogotá",
+   "doi": null,
+   "baslik": "INCREMENTO EN INVERNADERO DE LA CALIDAD Y CANTIDAD DEL FOLLAJE DE LA ALFALFA (Medicago Sativa L.) VARIEDAD FLORIDA 77 CAUSADO POR LA COMBINACIÓN DE FERTILIZACIÓN BIOLÓGICA Y QUÍMICA EN UN SUELO DE LA SERIE BERMEO DE LA…",
+   "yil": 2006,
+   "dil": "en",
+   "dergi": "Universitas Scientiarum",
+   "url": "https://docs.google.com/folder/d/0B_IdlsctkRrxeWVDeGlBYmRMd00/edit?usp=sharing&pli=1&docId=0B_IdlsctkRrxb0FxaGtoQTNFaVk",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Se seleccionó la variedad dealfalfa Florida 77 por su adaptabilidad a las condiciones del suelo, la cepa de Rhizobium (Sinorhizobium) melilotiGR-4 por su habilidad para mejorar el rendimiento y estimular la fijación simbiótica de nitrógeno en esta variedad y el hongo MA Archaeospora leptoticha por…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Estos resultados destacan el estímulo de los dos microsimbiontes en el aprovechamiento de la fertilización química.La inoculación dual también estimuló la fijación biológica de nitrógeno incrementándose los efectos de la inoculación rizobial al aumentar el rendimiento en 25% y el contenido de nitró…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "22%",
+      "25%"
+     ]
+    },
+    {
+     "cumle": "También superó el efecto de la inoculación fúngica aumentando el rendimiento en 31% (p<0.05) y la cantidad defósforo absorbido en 34% (p<0.05), demostrándose así los beneficios de la simbiosis tripartita alfalfa-rizobio-hongo MA en este Andisol.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "31%",
+      "34%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1007/s00248-026-02849-5",
+   "doi": "10.1007/s00248-026-02849-5",
+   "baslik": "Chronic Nitrogen Deposition Alters Diazotrophic Community Composition, Reduces Biological Nitrogen Fixation, and Restructures Fungal-Diazotroph CO-Occurrence Networks in Deadwood",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Microbial Ecology",
+   "url": "https://doi.org/10.1007/s00248-026-02849-5",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "broadleaved) strongly shaped richness and community response, with broadleaved and coniferous species showing distinct patterns.Overall, the largely robust diversity and community composition of diazotrophs and BNF activity under high N addition suggest that moderately increasing N deposition has l…",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Deadwood N concentrations increased over time in both control and N addition, with N addition resulting in higher N concentrations at the final sampling, although significant treatment effects were detected only in",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Chronic high-N addition was associated with reduced BNF activity, with significant suppression primarily observed in coniferous deadwood, while responses among broadleaved species were weak, variable, or absent.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "9 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants15152273",
+   "doi": "10.3390/plants15152273",
+   "baslik": "Plant-Microbe Interactions in Sorghum Nutrient Acquisition: Roles of Rhizosphere Microbes and N, P, and K Transporters.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Plants (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/plants15152273",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/su17135922",
+   "doi": "10.3390/su17135922",
+   "baslik": "Nitrogen Fixation by Diazotrophs: A Sustainable Alternative to Synthetic Fertilizers in Hydroponic Cultivation",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su17135922",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Case studies on staple crops have demonstrated enhanced NUE and yield productivity following diazotroph applications.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CL",
+     "MX",
+     "RU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22319/rmcp.v15i2.6539",
+   "doi": "10.22319/rmcp.v15i2.6539",
+   "baslik": "Contribución de gramíneas forrajeras a la fijación biológica de nitrógeno y su respuesta a la inoculación de diazótrofas. Revisión",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Pecuarias",
+   "url": "https://doi.org/10.22319/rmcp.v15i2.6539",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+   "bulan": [
+    "crossref:en",
+    "crossref:es",
+    "doaj:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO",
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.fcr.2022.108541",
+   "doi": "10.1016/j.fcr.2022.108541",
+   "baslik": "Biological nitrogen fixation and prospects for ecological intensification in cereal-based cropping systems",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Field Crops Research",
+   "url": "https://doi.org/10.1016/j.fcr.2022.108541",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "BD",
+     "IN",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.47094/iconneca.2021/11",
+   "doi": "10.47094/iconneca.2021/11",
+   "baslik": "REVISÃO: A FIXAÇÃO BIOLÓGICA DE NITROGÊNIO E SUA APLICAÇÃO PARA UMA AGRICULTURA SUSTENTÁVEL",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "ANAIS DO I CONGRESSO NORTE NORDESTE DE CIÊNCIAS AGRÁRIAS (ONLINE) – AVANÇO TECNOLÓGICO E SUSTENTABILIDADE",
+   "url": "https://doi.org/10.47094/iconneca.2021/11",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, the agricultural demand for the coming years is very large, with an estimated need for an increase of around 60% in production capacity.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "60%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/microorganisms9010125",
+   "doi": "10.3390/microorganisms9010125",
+   "baslik": "Molecular Biology in the Improvement of Biological Nitrogen Fixation by Rhizobia and Extending the Scope to Cereals",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Microorganisms",
+   "url": "https://doi.org/10.3390/microorganisms9010125",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "europepmc:en",
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CA"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33724/zm.635998",
+   "doi": "10.33724/zm.635998",
+   "baslik": "BAKLAGİLLERDE HERBİSİT-BİYOLOJİK AZOT BAĞLAMA ETKİLEŞİMİ",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Ziraat Mühendisliği",
+   "url": "https://doi.org/10.33724/zm.635998",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:biological nitrogen fixation in cereals an overview",
+   "doi": null,
+   "baslik": "Biological nitrogen fixation in cereals: An overview",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Journal of Cereal Research",
+   "url": "https://epubs.icar.org.in/index.php/JWR/article/view/67130",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1590/s0001-37652005000300014",
+   "doi": "10.1590/s0001-37652005000300014",
+   "baslik": "History on the biological nitrogen fixation research in graminaceous plants: special emphasis on the Brazilian experience",
+   "yil": 2005,
+   "dil": "en",
+   "dergi": "Anais da Academia Brasileira de Ciências",
+   "url": "https://doi.org/10.1590/s0001-37652005000300014",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Recent data suggest that more studies should be conducted on the endophytic association to strengthen the BNF potential.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Inoculation studies with diazotrophs showed that endophytic bacteria have a much higher BNF contribution potential than associative diazotrophs.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": [
+     "40 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.61286/e-rms.v4i.478",
+   "doi": "10.61286/e-rms.v4i.478",
+   "baslik": "Respuesta agronómica y fijación biológica de nitrógeno por cepas de Rhizobium spp. en cultivos de Vigna unguiculata (L.) Walp. y Pisum sativum L. para la sostenibilidad alimentaria",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "e-Revista Multidisciplinaria del Saber",
+   "url": "https://doi.org/10.61286/e-rms.v4i.478",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Al comparar estos resultados con los testigos sin inóculo, que presentaron valores de 143,48 kg/ha para el caupí y 114,31 kg/ha para la arveja, se confirma que el uso de cepas específicas incrementa sustancialmente el aporte de nitrógeno al sistema agrícola.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "114,31 kg/ha",
+      "143,48 kg/ha"
+     ]
+    },
+    {
+     "cumle": "En conclusión, el frejol caupí se posiciona como la opción más eficiente para programas de mejoramiento de suelos, debido a su superioridad en la fijación de nitrógeno.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:inoculation du bradyrhizobium japonicum sur la production du soja variétés canada impérial et machavu à kiwanja",
+   "doi": null,
+   "baslik": "Inoculation du Bradyrhizobium Japonicum sur la production du soja (variétés Canada, Impérial et Machavu) à Kiwanja",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "Parlons Terre et Biodiversité",
+   "url": "https://www.pugoma.com/index.php/PT/article/view/424",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CD"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.55905/rdelosv16.n45-017",
+   "doi": "10.55905/rdelosv16.n45-017",
+   "baslik": "Fixação biológica de nitrogênio em feijão-caupi em resposta á inoculação com bradyrhizobium e diferentes doses de molibdênio",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "DELOS Desarrollo Local Sostenible",
+   "url": "http://dx.doi.org/10.55905/rdelosv16.n45-017",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:pt",
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.22458/rc.v24i2.3887",
+   "doi": "10.22458/rc.v24i2.3887",
+   "baslik": "FIJACIÓN BIOLÓGICA DE NITRÓGENO EN ARVEJA (PISUM SPP) MEDIANTE TÉCNICAS ISOTÓPICAS DEL N15, EN UN SUELO ANDISOL, LLANO GRANDE CARTAGO",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Repertorio Científico",
+   "url": "https://doi.org/10.22458/rc.v24i2.3887",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La arveja (Pisum sativum L.) tiene la capacidad de fijar nitrógeno y es considerada una de las menos eficientes (70-300 kg/ha/año) es por ello por lo que se plantea la necesidad de mejorar el rendimiento del cultivo y de determinar la potencialidad de fijación de nitrógeno de la especie.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "300 kg/ha"
+     ]
+    },
+    {
+     "cumle": "Entre los resultados obtenidos los mejores resultados se presentaron cuando la arveja (Pisum spp), fue inoculada con azotobacter (Fabaceae + Azotobacter) con una cantidad de nitrógeno fijado en el caso del maíz de 26,38%, gracias a que la mayor contribución de nitrógeno fijado en los ecosistemas te…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "26,38%",
+      "28,93%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CR",
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5846/stxb202105181301",
+   "doi": "10.5846/stxb202105181301",
+   "baslik": "Effects of double inoculation with arbuscular mycorrhizal fungi and rhizobia under different water treatments on growth and nitrogen transfer of <i>Alhagi sparsifolia</i>",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Acta Ecologica Sinica",
+   "url": "https://doi.org/10.5846/stxb202105181301",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The infection rate of AMF, the aboveground, belowground total biomass and the nitrogen content of double inoculation treatment was higher than that of the single inoculation when there was a normal amount of water.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "However, the AMF infection rate, total biomass and Fv/Fm rate of the double inoculation treatment were all lower than those of single inoculation under drought stress.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "sparsifolia that had been treated with both AMF and rhizobia were higher than those inoculated singly.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "The nodule number, Fm , Fo and Fv/Fm did not differ from those of the single inoculation treatment.",
+    "There was no difference in the aboveground and belowground biomass, nodule number, Fm , Fo and nitrogen content compared with the single inoculation under drought stress."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:effets de la co inoculation des champignons mycorhiziens et rhizobiums sur les performances agronomiques de deux variétés de soja glycine max l a l ouest cameroun cas de l arrondissement de dschang",
+   "doi": null,
+   "baslik": "Effets De La Co-Inoculation Des Champignons Mycorhiziens Et Rhizobiums Sur Les Performances Agronomiques De Deux Variétés De Soja (Glycine Max L.) A l’Ouest Cameroun : Cas De l’Arrondissement De Dschang",
+   "yil": 2021,
+   "dil": "fr",
+   "dergi": "International Journal of Progressive Sciences and Technologies",
+   "url": "https://ijpsat.ijsht-journals.org/index.php/ijpsat/article/view/3070",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "En effet le traitement rhizobium et rhizobium+mycorhize présente un taux de chlorophylle de 42,04±3,79 mg/g et 31,16±9,23mg/g par rapport au témoin qui est de 23,32±5,8 mg/g et 11,89±3,60mg/g respectivement pour les variétés TGX 1834-5E et SC SAGA.Par contre l'interdépendance variétés et traitement…"
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CM"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/microorganisms9081582",
+   "doi": "10.3390/microorganisms9081582",
+   "baslik": "Examining the Effects of the Nitrogen Environment on Growth and N<sub>2</sub>-Fixation of Endophytic <i>Herbaspirillum seropedicae</i> in Maize Seedlings by Applying <sup>11</sup>C Radiotracing.",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Microorganisms",
+   "url": "https://doi.org/10.3390/microorganisms9081582",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "However, carbon availability was significantly diminished under low nitrate growth due to reduced host CO 2 fixation and reduced allocation of carbon resources to the roots.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Nitrogenase activity was also examined under the same growth conditions using the acetylene reduction assay.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "We found that plant growth under low nitrate resulted in higher nitrogenase activity as well as higher microbial demands for plant-borne carbon than plant growth under high nitrate.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:fijación biológica de nitrógeno en soja glicyne max aplicando dos métodos de inoculación en catriló provincia de la pampa",
+   "doi": null,
+   "baslik": "Fijación biológica de nitrógeno en soja (Glicyne max) aplicando dos métodos de inoculación en Catriló, provincia de La Pampa",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Semiárida Revista de la Facultad de Agronomía UNLPam",
+   "url": "https://cerac.unlpam.edu.ar/index.php/semiarida/article/view/5399",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "doaj:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Los métodos de inoculación utilizados fueron, Inoculación líquida de la semilla, Tratamiento Profesional de Semillas y Chorreados de inoculante líquido en el fondo del surco, los que dieron origen a los siguientes tratamientos: Tratamiento profesional de semillas, Optimize 2 en semilla (líquido), O…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.5433/1679-0359.2020v41n4p1177",
+   "doi": "10.5433/1679-0359.2020v41n4p1177",
+   "baslik": "Desempenho do feijoeiro à inoculação com azospirillum brasilense e rhizobium tropici, adubação nitrogenada e molíbdica em condições amazônicas",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Semina: Ciências Agrárias",
+   "url": "https://ojs.uel.br/revistas/uel/index.php/semagrarias/article/view/37359",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "brasilense, quando associada com 30 kg ha-1 de N em cobertura, incrementa a população de plantas, o número de vagens por planta e o rendimento de grãos.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "30 kg ha-1"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/plants9081011",
+   "doi": "10.3390/plants9081011",
+   "baslik": "Exploiting Biological Nitrogen Fixation: A Route Towards a Sustainable Agriculture",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Plants",
+   "url": "https://doi.org/10.3390/plants9081011",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "FR",
+     "IN",
+     "KE",
+     "MA",
+     "NG",
+     "SN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4314/ijbcs.v12i6.16",
+   "doi": "10.4314/ijbcs.v12i6.16",
+   "baslik": "Effet de l’inoculum bactérien de la souche IRAT–FA 3 de Bradyrhizobium japonicum sur la production de trois variétés de soja en Côte d’Ivoire",
+   "yil": 2019,
+   "dil": "fr",
+   "dergi": "International Journal of Biological and Chemical Sciences",
+   "url": "https://doi.org/10.4314/ijbcs.v12i6.16",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Thus, to remedy this, a study on bacterial inoculation whose objective was to determine an efficient dose capable of increasing the yield of soybean varieties was conducted.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CI"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:produtividade da soja e bioindicadores do solo em função da inoculação de bradyrhizobium e azospirillum em sucessão de cultivos",
+   "doi": null,
+   "baslik": "PRODUTIVIDADE DA SOJA E BIOINDICADORES DO SOLO EM FUNÇÃO DA INOCULAÇÃO DE BRADYRHIZOBIUM E AZOSPIRILLUM EM SUCESSÃO DE CULTIVOS",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Colloquium Agrariae",
+   "url": "http://journal.unoeste.br/index.php/ca/article/view/2668",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.15174/au.2018.2086",
+   "doi": "10.15174/au.2018.2086",
+   "baslik": "Promoción del crecimiento de plantas de albahaca utilizando hongos micorrízicos arbusculares y una bacteria marina",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Acta Universitaria",
+   "url": "https://www.actauniversitaria.ugto.mx/index.php/acta/article/view/2086/pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15446/acag.v67n2.56375",
+   "doi": "10.15446/acag.v67n2.56375",
+   "baslik": "Fixação biológica de nitrogênio e aspectos agronômicos da soja (Glycine max (L.) Merr.) sob diferentes doses de inoculante",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Acta Agronómica",
+   "url": "https://revistas.unal.edu.co/index.php/acta_agronomica/article/view/56375",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "O NVPL, NGPL foram aumentados significantemente com a adição de 600 mL ha–1 inoculante.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Conclui- se que a produtividade da cultura da soja foi aumentada com a adição de 600 mL ha–1 inoculante juntamente com a adição de Ca e B.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2018.01794",
+   "doi": "10.3389/fmicb.2018.01794",
+   "baslik": "Nitrogen Fixation in Cereals",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2018.01794",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IN",
+     "MX",
+     "PE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.4314/ijbcs.v11i5.30",
+   "doi": "10.4314/ijbcs.v11i5.30",
+   "baslik": "Efficacité symbiotique de cinq souches locales de rhizobiums sur les paramètres de croissance du soja",
+   "yil": 2018,
+   "dil": "fr",
+   "dergi": "International Journal of Biological and Chemical Sciences",
+   "url": "https://doi.org/10.4314/ijbcs.v11i5.30",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [
+    "For others, the inoculated strains had no effect."
+   ],
+   "kosul": {
+    "ulkeler": [
+     "CI",
+     "KE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1081/e-ess3-120053890",
+   "doi": "10.1081/e-ess3-120053890",
+   "baslik": "Biological Nitrogen Fixation: Enhancement Techniques",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Encyclopedia of Soil Science, Third Edition",
+   "url": "https://doi.org/10.1081/e-ess3-120053890",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1111/1462-2920.13376",
+   "doi": "10.1111/1462-2920.13376",
+   "baslik": "Major cereal crops benefit from biological nitrogen fixation when inoculated with the nitrogen‐fixing bacterium Pseudomonas protegens Pf‐5 X940",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Environmental Microbiology",
+   "url": "https://doi.org/10.1111/1462-2920.13376",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In this work, we demonstrate the use of the efficient nitrogen-fixing rhizobacterium Pseudomonas protegens Pf-5 X940 as a chassis to engineer the transfer of nitrogen fixed by BNF to maize and wheat under non-gnotobiotic conditions.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Inoculation of maize and wheat with Pf-5 X940 largely improved nitrogen content and biomass accumulation in both vegetative and reproductive tissues, and this beneficial effect was positively associated with high nitrogen fixation rates in roots.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AR",
+     "ES",
+     "GB"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:efeito da fixação biológica de nitrogênio e doses de nitrogênio em cobertura na produtividade do milho",
+   "doi": null,
+   "baslik": "EFEITO DA FIXAÇÃO BIOLÓGICA DE NITROGÊNIO E DOSES DE NITROGÊNIO EM COBERTURA NA PRODUTIVIDADE DO MILHO",
+   "yil": 2016,
+   "dil": "pt",
+   "dergi": "8ª Jornada Científica e Tecnológica e 5º Simpósio da Pós-Graduação do IFSULDEMINAS",
+   "url": "https://jornada.ifsuldeminas.edu.br/index.php/jcpas/jspas/paper/download/2688/1964",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Para massa de 1000 g graos a melhor dose de N em cobertura e de 210 kg ha -1 N em cobertura, assim tambem quando se utiliza 200 ml ha -1 do inoculante.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "210 kg"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.16230075",
+   "doi": "10.5281/zenodo.16230075",
+   "baslik": "RENDIMIENTO EN GRANO DE CINCO CULTIVARES DE \"ÑUÑA\" PHASEOLUS VULGARIS L. (FABACEAE) POR LA FIJACIÓN BIOLÓGICA DE NITRÓGENO ATMOSFÉRICO CON RHIZOBIUM PHASEOLI",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Biodiversity Heritage Library (Smithsonian Institution)",
+   "url": "https://www.biodiversitylibrary.org/part/249969",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Al evaluar los factores de Nodulación y fijación de nitrógeno en cuanto al número de días a la aparición de los nodulos en cultivares inoculados, el cultivar N°3 \"Huevo de Pava\" sobresalió con una media de 74.78 días y además el cultivar N°1 presentó mejor performance para el tamaño, número y peso…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15517/am.v6i0.24808",
+   "doi": "10.15517/am.v6i0.24808",
+   "baslik": "Selección de cepas nativas de Rhizobium leguminosarum bv phaseoli eficientes en fijación biológica de nitrógeno en suelos de Costa Rica.",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Agronomía Mesoamericana",
+   "url": "https://doi.org/10.15517/am.v6i0.24808",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15446/acag.v65n1.44300",
+   "doi": "10.15446/acag.v65n1.44300",
+   "baslik": "Doses de nitrogênio e inoculação de Herbaspirillum seropedicae na cultura do milho em condições de solo fértil",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Acta Agronómica",
+   "url": "https://revistas.unal.edu.co/index.php/acta_agronomica/article/view/44300",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/01000683rbcs20140322",
+   "doi": "10.1590/01000683rbcs20140322",
+   "baslik": "Resposta do Feijoeiro Comum à Inoculação com Rizóbio e Suplementação com Nitrogênio Mineral em Dois Biomas Brasileiros",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Revista Brasileira de Ciência do Solo",
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0100-06832015000400981&lng=en&tlng=en",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Na média das diferentes fontes de N na semeadura, a adubação de cobertura aumentou a produção de grãos de 2.367 para 2.542 kg ha-1.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "2.542 kg ha-1"
+     ]
+    },
+    {
+     "cumle": "Concluiu-se que em áreas sem cultivo prévio de feijão, a inoculação com estirpes comerciais de rizóbio aumentou o rendimento de grãos, em particular quando associada à adubação de cobertura com N.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0034-737x2014000200008",
+   "doi": "10.1590/s0034-737x2014000200008",
+   "baslik": "Desempenho agronômico a campo de híbridos de milho inoculados com Azospirillum",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Revista Ceres",
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0034-737X2014000200008&lng=en&tlng=en",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A inoculação manteve o teor de clorofila significativamente maior até o estádio R3 das plantas, para os três híbridos testados, aumentou o rendimento da matéria seca da parte aérea, dos híbridos AS 1575 e SHS 5050, o peso de 1000 grãos, para o híbrido P32R48 e altura, para o AS 1575.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5772/56992",
+   "doi": "10.5772/56992",
+   "baslik": "Effects of Rhizobium Inoculation on Nitrogen Fixation and Growth of Leguminous Green Manure Crop Hairy Vetch (Vicia villosa Roth)",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Advances in Biology and Ecology of Nitrogen Fixation",
+   "url": "https://doi.org/10.5772/56992",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:en",
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.5073/jfk.2013.11.01",
+   "doi": "10.5073/jfk.2013.11.01",
+   "baslik": "Unterscheidet sich das Inokulationsergebnis verschiedener Impfmittel bei Soja?",
+   "yil": 2013,
+   "dil": "de",
+   "dergi": "Journal für Kulturpflanzen",
+   "url": "https://ojs.openagrar.de/index.php/Kulturpflanzenjournal/article/view/12481",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Für die Optimierung der Inokulation sollten weiterhin spezifische Interaktionen zwischen Sojasorte und Rhizobienstamm geprüft werden.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:contribuições para melhoria da eficiência da fixação biológica de nitrogênio no feijoeiro comum no brasil",
+   "doi": null,
+   "baslik": "Contribuições para melhoria da eficiência da fixação biológica de nitrogênio no feijoeiro comum no Brasil.",
+   "yil": 2013,
+   "dil": "pt",
+   "dergi": "Americanae (AECID Library)",
+   "url": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1118397",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.1590/s0006-87052011000100027",
+   "doi": "10.1590/s0006-87052011000100027",
+   "baslik": "Contribuição da fixação biológica de nitrogênio, fertilizante nitrogenado e nitrogênio do solo no desenvolvimento de feijão e caupi",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Bragantia",
+   "url": "https://doi.org/10.1590/s0006-87052011000100027",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "crossref:pt",
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A FBN decresceu com o incremento da dose de N, variando de 81,5% a 55,6% para o caupi e de 71,9% a 55,1% para o feijão comum.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "55,1%",
+      "55,6%",
+      "71,9%",
+      "81,5%"
+     ]
+    },
+    {
+     "cumle": "O feijão comum necessita de dose de arranque (40 kg ha-1 de N) para a obtenção de produtividade economicamente aceitável.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "40 kg ha-1"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:nova legislação recomendação de doses de inoculantes e pré inoculação riscos ao sucesso da contribuição da fixação biológica do nitrogênio para a cultura da soja",
+   "doi": null,
+   "baslik": "Nova legislação, recomendação de doses de inoculantes e pré-inoculação: riscos ao sucesso da contribuição da fixação biológica do nitrogênio para a cultura da soja.",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+   "url": "http://www.alice.cnptia.embrapa.br/handle/doc/900267",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "baslik:produtividade da soja em resposta á inoculação padrão e co inoculação",
+   "doi": null,
+   "baslik": "PRODUTIVIDADE DA SOJA EM RESPOSTA Á INOCULAÇÃO PADRÃO E CO-INOCULAÇÃO",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Colloquium Agrariae",
+   "url": "http://journal.unoeste.br/index.php/ca/article/view/372",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "doaj:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  }
+ ],
+ "dislanan": {
+  "sayi": 44,
+  "ornek": [
+   {
+    "baslik": "Long-term nitrogen additions and mycorrhizal hyphae jointly shape free-living diazotroph communities and their nitrogen fixation potential",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "CAPÍTULO 3 -INTERAÇÕES NATURAIS SOLO-PLANTA: CONTRIBUIÇÕES DA MICROBIOTA NATIVA NA FIXAÇÃO BIOLÓGICA DE NITROGÊNIO E NO CRESCIMENTO VEGETAL",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "A Synthetic DNA Circuit Approach for Autonomous Biological Nitrogen Fixation in Cereal and Millet Crops",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "APORTES DE LAS TÉCNICAS ISOTÓPICAS DE 15N A LA FIJACIÓN BIOLÓGICA DE NITRÓGENO EN MÉXICO",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Associative Biological Nitrogen Fixation in Maize: From Diazotroph Recruitment to Sustainable Crop Nutrition",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Unlocking associative nitrogen fixation in Poaceae: molecular mechanisms, regulatory constraints, and pathways to sustainable productivity.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Plant growth-promoting rhizobacteria: dual roles in enhancing nutrition and mitigating climate-related abiotic stresses.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Fijación biológica de nitrógeno: una forma sostenible de producir alimentos",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Second Genome: Rhizosphere Microbiome as a Key External Driver of Nitrogen Use Efficiency in Maize.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Eficiencia en Fijación Biológica de Nitrógeno de Genotipos de Frijol Cultivado y Silvestre",
+    "neden": "dışlama terimi: hasta"
+   },
+   {
+    "baslik": "Identificación de leguminosas nativas con capacidad para la fijación biológica de nitrógeno en el área central de la Argentina",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Exploring potential phages infecting marine diazotrophs",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.1021/acssynbio.1c00049",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://pubs.acs.org/doi/pdf/10.1021/acssynbio.1c00049",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1038/s41598-024-78243-3",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.researchsquare.com/article/rs-4952488/latest.pdf",
+   "durum": "okundu",
+   "sozcuk": 10619,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "N supply by improving fertilizer timing, rate, source, and placement 16; optimizing the timing of crop N",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "demand via higher planting density, earlier planting dates, and crop genetic improvement 17; and",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "fertilizer use e\u0000ciency 13, there remain critical socio-economic barriers to grower adoption 13,19.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "reduction of N to ammonia, is downregulated by the presence of reactive N 21, such that N fertilizer",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "application greatly reduces the contribution of BNF to cereal N uptake 24.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Re-engineering diazotrophs’ genetic constraints can enhance BNF under high N fertility conditions 25–27.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "increase in nitrogenase activity in vitro in N-rich media 27.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Additionally, there was an 8 to 25% reduction in within-\u0000eld yield variability relative to an uninoculated",
+     "sinif": "bulgu",
+     "birimler": [
+      "25%"
+     ]
+    },
+    {
+     "cumle": "con\u0000rmed to excrete ammonium (NH +) due to passive excretion driven by higher rates of BNF 27, further",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In-vitro acetylene reduction assay con\u0000rmed that Ks6-5687 and Kv137-2253 exhibit BNF activity under",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "16 sites",
+    "6 replicates",
+    "n = 18",
+    "n = 9"
+   ]
+  },
+  {
+   "doi": "10.3389/fpls.2024.1486607",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC11839624",
+   "durum": "okundu",
+   "sozcuk": 9945,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "After the incubation period, the culture was centrifuged at 5000 rpm for 15 min, and chitinolytic activity was quantitatively assayed in culture filtrate by measuring the released reducing sugars from colloidal chitin.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Subsequently, the outer surface of the plants (40 days old) was sterilized with 70% (v/v) ethyl alcohol, and the pathogen was injected into the second lower internodes above the soil level.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "40 days",
+      "70%"
+     ]
+    },
+    {
+     "cumle": "2: Shrinking appears on the first internode; dark green longitudinal streaks extend to the second internode, and a slight yellowing occurs on the lower leaves.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "3: Shrinking extends to the second and third internodes while a few lower leaves appear slightly dry.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The decrease in H2O2 absorbance at 240 nm was monitored, and CAT activity was calculated as µmol/min/g of fresh weight.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The DS and DI increased throughout the tested time intervals till they reached their maximum after 120 days of infection in the susceptible hybrid ( Figures 5A–F ).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "120 days"
+     ]
+    },
+    {
+     "cumle": "In addition, the weight of seeds per plant decreased by 42.8% and 32.5% for susceptible and resistant cultivars, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "32.5%",
+      "42.8%"
+     ]
+    },
+    {
+     "cumle": "Conversely, grain yield/plant in the treatments (T5 & T6) for the susceptible hybrid increased by 44.3% and 67%, respectively, compared to the control plants in the T2 treatment.",
+     "sinif": "bulgu",
+     "birimler": [
+      "44.3%",
+      "67%"
+     ]
+    },
+    {
+     "cumle": "In addition, the increment in grain yield/plant for the tolerant cultivar increased by 16.9% and 55.9% for the same treatments ( Figure 6D ).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "16.9%",
+      "55.9%",
+      "6D"
+     ]
+    },
+    {
+     "cumle": "In addition, the weight of seeds per plant decreased by 42.8% and 32.5% for susceptible and resistant cultivars, respectively.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "32.5%",
+      "42.8%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "However, no significant differences were observed in PO activity among various treatments."
+   ],
+   "orneklem": [
+    "100 trees"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 56
+   },
+   {
+    "ad": "Embrapa",
+    "sayi": 42
+   },
+   {
+    "ad": "State Council of the People's Republic of China",
+    "sayi": 40
+   },
+   {
+    "ad": "Chinese Academy of Sciences",
+    "sayi": 39
+   },
+   {
+    "ad": "Ministry of Agriculture and Rural Affairs",
+    "sayi": 38
+   },
+   {
+    "ad": "Agricultural Research Center",
+    "sayi": 37
+   },
+   {
+    "ad": "Universidade Estadual Paulista (Unesp)",
+    "sayi": 33
+   },
+   {
+    "ad": "Universidade de São Paulo",
+    "sayi": 29
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 29
+   },
+   {
+    "ad": "Chinese Academy of Agricultural Sciences",
+    "sayi": 29
+   },
+   {
+    "ad": "Consejo Superior de Investigaciones Científicas",
+    "sayi": 25
+   },
+   {
+    "ad": "Centre National de la Recherche Scientifique",
+    "sayi": 24
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "India",
+    "sayi": 309
+   },
+   {
+    "ad": "United States",
+    "sayi": 209
+   },
+   {
+    "ad": "China",
+    "sayi": 208
+   },
+   {
+    "ad": "Brazil",
+    "sayi": 204
+   },
+   {
+    "ad": "Egypt",
+    "sayi": 89
+   },
+   {
+    "ad": "Pakistan",
+    "sayi": 75
+   },
+   {
+    "ad": "Canada",
+    "sayi": 64
+   },
+   {
+    "ad": "Germany",
+    "sayi": 62
+   },
+   {
+    "ad": "France",
+    "sayi": 60
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 60
+   },
+   {
+    "ad": "Italy",
+    "sayi": 60
+   },
+   {
+    "ad": "Spain",
+    "sayi": 54
+   }
+  ],
+  "turkiye": 35
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 207.9,
+ "ram_mb_tepe": 217.1,
+ "ts": "2026-12-14T06:08:40Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 1,
+  "bugunku_kurallarla_bulgu": 2,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.3389/fpls.2026.1959277",
+    "baslik": "Nitrogen metabolism, plant growth, leaf gas exchange and stomata density under inoculation of &lt;i&gt;Pseudomonas fluorescens&lt;/i&gt; and &lt;i&gt;Azospirillum brasilense&lt;/i&gt; into hydroponic arugula.",
+    "kaynak": "pilot-global-solutions-20/15-topraksiz-tarim",
+    "bulgu": [
+     "brasilense experiment, the nominal initial concentration of 3.2 × 10 4 CFU mL -1 increased shoot N accumulation by 144% relative to the corresponding non-inoculated control.",
+     "fluorescens experiment, the same nominal initial concentration increased shoot N accumulation by 202% relative to its respective non-inoculated control."
+    ]
+   }
+  ]
+ },
+ "publish_enabled": false
+}
