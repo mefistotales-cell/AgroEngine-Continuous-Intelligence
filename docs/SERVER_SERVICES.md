@@ -91,7 +91,7 @@ Sunucuya deploy ve dispatch anahtarının kurulumu kullanıcıdadır (bu belgede
 ## TÜİK SDMX toplayıcısı (`app/tuik_sdmx.py`)
 
 - **Anahtar:** Kullanıcının TÜİK API anahtarı sunucuda `/etc/agroengine/tuik-api-key` dosyasında (izin 640 root:agroengine).
-  - Kurulum: `TUIK_SDMX_API_KEY` secret'ı eklenir ve Server Bootstrap → `tuik-key` adımı çalıştırılır. Kurulumdan sonra **secret silinir.**
+  - Kurulum: Server Bootstrap → `deploy` adımı GitHub secret'ındaki anahtarı (`TUIK_API_KEY`, yoksa `TUIK_SDMX_API_KEY`) ssh'nin standart girdisinden bu dosyaya yazar. Secret boşsa sunucudaki dosyaya dokunulmaz. Anahtar loga yazılmaz.
   - Anahtar ve erişim belirteci hiçbir loga ya da pakete yazılmaz.
 - **Döngü:** Her döngüde (`cycle.sh` → `tuik_sdmx`) akışların SDMX-CSV yanıtı alınır. Özeti değişmeyen akış yeniden ayrıştırılmaz. Değişen yanıt `/var/lib/agroengine/tuik/files/<akış>-<özet>.csv` olarak arşivlenir.
   - Anahtar dosyası yoksa adım atlanır ve döngü kaydına yazılır.
