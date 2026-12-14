@@ -1,0 +1,1568 @@
+{
+ "no": 4,
+ "ad": "tuzlu-topraklar",
+ "baslik": "Tuzlu toprakların iyileştirilmesi",
+ "soru": "Tuzluluğa dayanıklı bitkiler ve biyolojik iyileştirme tuzlu toprakta neyi değiştirir?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "saline soil remediation salt tolerant crop halophyte"
+  ],
+  [
+   "tr",
+   "tuzlu toprak ıslahı tuza dayanıklı bitki"
+  ],
+  [
+   "de",
+   "Bodenversalzung Sanierung salztolerante Pflanzen"
+  ],
+  [
+   "fr",
+   "sols salins réhabilitation plantes tolérantes au sel halophytes"
+  ],
+  [
+   "es",
+   "suelos salinos recuperación cultivos tolerantes a la salinidad"
+  ],
+  [
+   "pt",
+   "solos salinos recuperação plantas tolerantes à salinidade"
+  ],
+  [
+   "ja",
+   "塩類土壌 耐塩性 改良"
+  ],
+  [
+   "zh",
+   "盐碱地 改良 耐盐作物"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "saline soil remediation salt tolerant crop halophyte",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "saline soil remediation salt tolerant crop halophyte",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "saline soil remediation salt tolerant crop halophyte",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "saline soil remediation salt tolerant crop halophyte",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "tuzlu toprak ıslahı tuza dayanıklı bitki",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "tuzlu toprak ıslahı tuza dayanıklı bitki",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "tuzlu toprak ıslahı tuza dayanıklı bitki",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Bodenversalzung Sanierung salztolerante Pflanzen",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Bodenversalzung Sanierung salztolerante Pflanzen",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Bodenversalzung Sanierung salztolerante Pflanzen",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "sols salins réhabilitation plantes tolérantes au sel halophytes",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "sols salins réhabilitation plantes tolérantes au sel halophytes",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "sols salins réhabilitation plantes tolérantes au sel halophytes",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "suelos salinos recuperación cultivos tolerantes a la salinidad",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "suelos salinos recuperación cultivos tolerantes a la salinidad",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "suelos salinos recuperación cultivos tolerantes a la salinidad",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "solos salinos recuperação plantas tolerantes à salinidade",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "solos salinos recuperação plantas tolerantes à salinidade",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "solos salinos recuperação plantas tolerantes à salinidade",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "塩類土壌 耐塩性 改良",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "塩類土壌 耐塩性 改良",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "塩類土壌 耐塩性 改良",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "盐碱地 改良 耐盐作物",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "盐碱地 改良 耐盐作物",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "盐碱地 改良 耐盐作物",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 146,
+  "ilgili_yayin": 70,
+  "cozum_cumlesi_olan": 33,
+  "olculmus_etki_olan": 15,
+  "dil_basina": {
+   "en": 19,
+   "pt": 14,
+   "es": 13,
+   "tr": 10,
+   "bilinmiyor": 9,
+   "fr": 4,
+   "ja": 1
+  },
+  "acik_erisim": 42,
+  "turkiye_adresli": 8,
+  "ozet_tamamlanan": 8,
+  "ozetsiz": 14,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3389/fmicb.2025.1565399",
+   "doi": "10.3389/fmicb.2025.1565399",
+   "baslik": "Microbial network-driven remediation of saline-alkali soils by salt-tolerant plants",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2025.1565399",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results indicated that the planting of TC, TA, and HM effectively reduced soil electrical conductivity (EC) by 82.9, 88.3, and 86.2%, respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "TC and TA significantly decreased the pH from 8.79 to 8.35 and 8.06, respectively, (p < 0.05).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "STPs also substantially altered the microbial community structure and function, with TC increasing bacterial richness (ACE and Chao1 indices) compared to other treatments (p < 0.05).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15302/j-fase-2026679",
+   "doi": "10.15302/j-fase-2026679",
+   "baslik": "Effect of split drip irrigation with limited water supply on soil water-salt dynamics and crop growth in a saline soil",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "ENGINEERING Agriculture",
+   "url": "https://doi.org/10.15302/j-fase-2026679",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Simulation experiments further revealed that increasing irrigation amounts to 40 or 50 mm effectively sustained soil water content, while producing salt leaching effects largely comparable to the 30-mm irrigation.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The lower soil salinity (0.53 g·kg–1) was recorded with split irrigation.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "It was concluded that with a limited 30-mm irrigation, split drip irrigation effectively delays soil water depletion, performs better than a single drip irrigation by enhancing overall soil water content and promoting desalination, and thereby facilitating improved crop growth.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "However, no significant differences in salinity were observed between the tested mulched drip-irrigation strategies within the 0−15 cm soil depth."
+   ],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24215/16699513e163",
+   "doi": "10.24215/16699513e163",
+   "baslik": "Enmiendas orgánicas aplicadas en cultivos hortícolas protegidos con suelos vertisoles",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Revista de la Facultad de Agronomía",
+   "url": "https://doi.org/10.24215/16699513e163",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Salinity (CE) increased with higher concentrations in T4 (max 9.33 dS.m-1).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In tomato, T1 was significantly lower during the first cycle, difference that disappeared in the second cycle (183-216 t.ha-1).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The quality of the fruits in the first tomato cycle was lower in T2, with a greater quantity of second rate fruits, T4 had a greater quantity of fruits with BER.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "The results showed that the incorporation of organic amendments did not affect the pH."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:deniz börülcesinin salicornia europaea harran ovası kireçli tuzlu ve tuzlu sodik topraklarında büyüme eğilimi ve toprağı i yileştirici etkisi",
+   "doi": null,
+   "baslik": "Deniz Börülcesinin (Salicornia europaea) Harran Ovası Kireçli Tuzlu ve Tuzlu-Sodik Topraklarında Büyüme Eğilimi ve Toprağı İyileştirici Etkisi",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Erciyes Üniversitesi Fen Bilimleri Enstitüsü Fen Bilimleri Dergisi",
+   "url": "https://dergipark.org.tr/tr/pub/erciyesfen/issue/62093/897285",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Elde edilen sonuçlar incelendiğinde, deniz börülcesinin, tuzlu-sodik toprağın ECe değerini 8.07 dS m-1 den 1.87 dS m-1’ye, tuzlu toprakta ise 4.31 dS m-1’den 1.59 dS m-1’ye düşürdüğü görülmüştür.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Deniz börülcesinin, sodikliğin ifadesi olan SAR değerini de 31.03’ten 20.82’ye düşürdüğü görülmüştür.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "baslik:adaptabilidade e potencial fitorremediador de espécies vegetais em solo salino",
+   "doi": null,
+   "baslik": "Adaptabilidade e potencial fitorremediador de espécies vegetais em solo salino",
+   "yil": 2016,
+   "dil": "pt",
+   "dergi": null,
+   "url": "http://www.tede2.ufrpe.br:8080/tede2/bitstream/tede2/4874/2/Monaliza%20Alves%20dos%20Santos.pdf",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Além disso, o efeito dos tratamentos foi comprovado pelo incremento na condutividade hidráulica, até três vezes superior ao tratamento controle, paralelamente, com o plantio das espécies, houve decréscimo de 23,68 g kg-1 nos teores de argila dispersa em água, enquanto que no tratamento controle foi…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Diante do exposto as espécies Atriplex nummularia, Azadirachta indica, Leucaena leucocephala e Mimosa caesalpiniifolia podem ser recomendadas na fitorremediação de solos afetados por sais.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "A melhoria nos atributos físicos foi constatada com o aumento da porosidade total e macroporosidade e redução da densidade do solo.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:türkiye orta anadolu bölgesi tuzlu alkali toprak koşullarında yaşam süren arbusküler mikorizal mantar çeşitliliğinin belirlenmesi",
+   "doi": null,
+   "baslik": "Türkiye Orta Anadolu Bölgesi tuzlu alkali toprak koşullarında yaşam süren arbusküler mikorizal mantar çeşitliliğinin belirlenmesi",
+   "yil": 2013,
+   "dil": "tr",
+   "dergi": null,
+   "url": "http://acikarsiv.ankara.edu.tr/browse/24843/",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Arbuskuler Mikoriza Funguslar (AMF) karasal ekosistemlerdeki bitkilerin %80’i ile simbiyoz icindedir ve olumsuz kosullara karsi bitkilerin yasama direncini artirici ozellikler sergiler.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "For example, increasing soil pH, decreasing plant nutritions and increasing soil salinity have been shown to decrease AMF spore colonization and density.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.18387/polibotanica.62.20",
+   "doi": "10.18387/polibotanica.62.20",
+   "baslik": "Sesuvium portulacastrum en la fitorremediation para suelos salinos como estrategia ambiental sostenible",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Polibotánica",
+   "url": "https://doi.org/10.18387/polibotanica.62.20",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A significant increase in copper (Cu) from 5.64 to 6.80 ppm was also observed, suggesting phytoextraction/phytostabilization mechanisms.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Extending the evaluation period is recommended to validate the long-term effects on organic matter and slowly transforming nutrients.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26848/rbgf.v17.1.p626-637",
+   "doi": "10.26848/rbgf.v17.1.p626-637",
+   "baslik": "ATUAÇÃO DE DIFERENTES CORRETIVOS NA RECUPERAÇÃO DE SOLO SALINO-SÓDICO CULTIVADO COM PITHECELLOBIUM DULCE (ROXB.) BENTH",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Geografia Física",
+   "url": "https://doi.org/10.26848/rbgf.v17.1.p626-637",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Dois experimentos foram conduzidos, em ambiente protegido, utilizando-se amostras de um solo salino-sódico, da camada de 0-20 cm, acondicionados em vasos, preenchidos com 3 dm3 do solo.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A adição do enxofre elementar foi eficiente na redução da alcalinidade e salinidade do solo.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.61325/ser.v4i2.196",
+   "doi": "10.61325/ser.v4i2.196",
+   "baslik": "Efecto de la Aplicación de Biochar e Hidrolizado de Pescado para el Mejoramiento de Suelos Salinos de la Yarada Los Palos en Tacna",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Sciencevolution",
+   "url": "https://doi.org/10.61325/ser.v4i2.196",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "El hidrolizado de pescado mostró mayor eficacia, reduciendo la conductividad eléctrica a 3.84 dS/m, estabilizando el pH en 7.18 y elevando el índice de germinación al 96.4 %.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Se recomienda su uso en zonas áridas o semiáridas y su evaluación a mayor escala.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.54370/ordubtd.1292439",
+   "doi": "10.54370/ordubtd.1292439",
+   "baslik": "Tuzlu Koşullarda Bentonit Uygulamasının Makarnalık ve Ekmeklik Buğdayların Kuru Madde Verimi ve Mineral Besin Elementleri Üzerine Etkisi",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Ordu Üniversitesi Bilim ve Teknoloji Dergisi",
+   "url": "https://doi.org/10.54370/ordubtd.1292439",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Tuzlu koşullarda ve artan (%0, %5 ve %10 toprak) dozlarda bentonit uygulamaları sonucunda, ekmeklik ve makarnalık buğday çeşitleri kontrol saksılarıyla kıyaslandığında; yeşil aksam fosfor, potasyum, demir, bakır ve çinko konsantrasyonunda artış meydana gelirken kalsiyum, magnezyum, sodyum, mangan v…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Elde edilen sonuçlara göre, tuzlu koşullarda artan dozlarda bentonit uygulamaları sonucunda ekmeklik ve makarnalık buğdayların kuru madde verimlerinin arttığı belirlenmiştir.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.5377/ribcc.v8i16.15015",
+   "doi": "10.5377/ribcc.v8i16.15015",
+   "baslik": "Stimulating Tropical Soils with Na+ Cl- Ions and Reclamation of Na+ Cl- Salinity Using Biochar and Hydro-Leaching Technology: A Sustainable Strategy for Management of Saline and Sodic Soils Under Climate Change",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Rev. iberoam. bioecon. cambio clim.",
+   "url": "https://doi.org/10.5377/ribcc.v8i16.15015",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Humanity suffered far-more-than 80% increase in environmental-climatic-ecosystem-degradation.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Biotechnical tools like Biochar at 70g are recommended for reclamation at a pot stage of salinity influence, and at a larger dosage for larger fields, as this could drive sustainable soil-productivity.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1093/pcp/pcv155",
+   "doi": "10.1093/pcp/pcv155",
+   "baslik": "eHALOPH a Database of Salt-Tolerant Plants: Helping put Halophytes to Work",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Plant and Cell Physiology",
+   "url": "https://doi.org/10.1093/pcp/pcv155",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "FR",
+    "GB",
+    "PE",
+    "PT",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Records of plant species tolerant of salt concentrations of around 80 mM sodium chloride or more have been collected, along with data on plant type, life form, ecotypes, maximum salinity tolerated, the presence or absence of salt glands, photosynthetic pathway, antioxidants, secondary metabolites,…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.33448/rsd-v13i12.47723",
+   "doi": "10.33448/rsd-v13i12.47723",
+   "baslik": "Biochar melhorou a salinidade do solo, mitigou a toxicidade do sódio e melhorou o crescimento das plantas em solos afetados pelo sal",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Research, Society and Development",
+   "url": "https://doi.org/10.33448/rsd-v13i12.47723",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Biochar reduziu CE para 3,20 dSm-1 e ESP para 2,56%.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.26871/killkanatecnica.v5i1.483",
+   "doi": "10.26871/killkanatecnica.v5i1.483",
+   "baslik": "Comportamiento espacial y temporal de la salinidad de suelos del Centro de Apoyo Manglaralto UPSE",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Killkana Técnica",
+   "url": "https://doi.org/10.26871/killkanatecnica.v5i1.483",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los análisis de 20 muestras fueron realizados por dos técnicas, el extracto de pasta de saturación y con una solución de suelo-agua 1:5, con el fin de encontrar el modelo de mejor ajuste y de esa forma estimar los valores CE en pasta saturada a partir de las mediciones en laboratorio de la CE en un…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1590/s0103-84782007000600021",
+   "doi": "10.1590/s0103-84782007000600021",
+   "baslik": "Características químicas e salino-sodicidade dos solos do Perímetro Irrigado Califórnia, SE, Brasil",
+   "yil": 2007,
+   "dil": "pt",
+   "dergi": "Ciência Rural",
+   "url": "https://doi.org/10.1590/s0103-84782007000600021",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "O aumento do pH do solo foi correlacionado significativamente com a porcentagem de sódio trocável, atingindo valores acima de 9,5.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18378/rvads.v10i3.2883",
+   "doi": "10.18378/rvads.v10i3.2883",
+   "baslik": "Estudo de caso de três espécies de plantas bioindicadoras de solos salinos",
+   "yil": 2015,
+   "dil": "pt",
+   "dergi": "Revista Verde de Agroecologia e Desenvolvimento Sustentável",
+   "url": "https://doi.org/10.18378/rvads.v10i3.2883",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "O objetivo desse trabalho é analisar três espécies de plantas resistentes ao estresse salino gerar recomendações a respeito das mesmas, disponibilizando uma indicação de espécie que possa recuperar o ambiente salinizado.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Recomendam-se ainda estudos mais aprofundados acerca desse assunto.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "The aim of this work is to analyze three species of plants resistant to salt stress generate recommendations regarding the same, providing an indication of species that can restore the environment salinized.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.61616/rvdc.v7i1.1209",
+   "doi": "10.61616/rvdc.v7i1.1209",
+   "baslik": "Biorremediación de suelos salinos con humus orgánico para mejorar la biocenosis del suelo Manglaralto",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista Veritas de Difusão Cientifica",
+   "url": "https://doi.org/10.61616/rvdc.v7i1.1209",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es",
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los suelos tratados con humus orgánico mostraron una reducción significativa en la conductividad eléctrica, así como mejoras en la textura y retención de humedad.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Los resultados obtenidos respaldan la eficacia del humus como agente biorremediador, ofreciendo una alternativa viable y sostenible para mitigar la salinización del suelo.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:comportamiento de la salinidad del suelo en la depresión de quíbor con el manejo agrícola",
+   "doi": null,
+   "baslik": "Comportamiento de la salinidad del suelo en la Depresión de Quíbor con el manejo agrícola",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Revista de la Facultad de Agronomía",
+   "url": "https://saber.ucv.ve/ojs/index.php/rev_agro/article/view/24371",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "VE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los resultados permitieron concluir que el descanso de los suelos (“barbecho”) es una práctica efectiva en la disminución de la salinidad con el agua de lluvia; las posiciones geomorfológicas retrasan o aceleran los procesos de lixiviación y acumulación de sales según su drenabilidad; el contenido…",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The results allowed to conclude that the fallow practice of the soils is an effective practice to decrease the salinity with rainwater; geomorphological positions may accelerate or delay the processes of leaching and accumulation of salts according to drainage condition; gypsum content is associate…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.33552/wjass.2020.05.000606",
+   "doi": "10.33552/wjass.2020.05.000606",
+   "baslik": "Use of Salt-Tolerant Plants and Halophytes as Potential Crops in Saline Soils in China",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "World Journal of Agriculture and Soil Science",
+   "url": "https://doi.org/10.33552/wjass.2020.05.000606",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The usage value according to the food, vegetables supply, saline land remediation, bioenergy production, and other economic value were briefly summarized.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:evaluación de tecnologías para la recuperación de suelos degradados por salinidad evaluation of technologies for the recovery of soils degraded by salinity",
+   "doi": null,
+   "baslik": "EVALUACIÓN DE TECNOLOGÍAS PARA LA RECUPERACIÓN DE SUELOS DEGRADADOS POR SALINIDAD EVALUATION OF TECHNOLOGIES FOR THE RECOVERY OF SOILS DEGRADED BY SALINITY",
+   "yil": 2011,
+   "dil": "es",
+   "dergi": "Revista Facultad Nacional de Agronomía Medellín",
+   "url": "https://revistas.unal.edu.co/index.php/refame/article/view/26378",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The most effective treatments in terms of physiological response and productivity were the biological using microorganisms (biofertilizers and electromagnetism), clarifying that electromagnetic stimulation was included to accelerate microbial activity and lower soil time recovery in salt affected s…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fmicb.2019.02791",
+   "doi": "10.3389/fmicb.2019.02791",
+   "baslik": "Salt-Tolerant Plant Growth Promoting Rhizobacteria for Enhancing Crop Productivity of Saline Soils",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Frontiers in Microbiology",
+   "url": "https://doi.org/10.3389/fmicb.2019.02791",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "DE",
+    "IN",
+    "UZ"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In the last few years, potential PGPR enhancing the productivity of plants facing salt-stress have been researched upon suggesting that ST-PGPR can be exploited for the reclamation of saline agro-ecosystems.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.11457/swsj.69.319",
+   "doi": "10.11457/swsj.69.319",
+   "baslik": "Salt-affected Soils and Management in Thailand",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Nippon Kaisui Gakkai-Shi/Nihon Kaisui Gakkaishi",
+   "url": "https://www.jstage.jst.go.jp/article/swsj/69/5/69_319/_pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In addition, reforestation on the recharge uplands has been recommended to lower groundwater hence, control salination in the discharge zone.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22541/au.174971526.65551372/v1",
+   "doi": "10.22541/au.174971526.65551372/v1",
+   "baslik": "Isolation of salt-tolerant phosphate-solubilizing bacteria for potential use in saline soil management",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.22541/au.174971526.65551372/v1",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "molecular identification and greenhouse trials, are recommended to",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v7i10.1648-1656.2755",
+   "doi": "10.24925/turjaf.v7i10.1648-1656.2755",
+   "baslik": "Manisa Yöresi Sulama Suyu Kaynaklarının Toprak, Bitki ve Damla Sulama Sistemi Yönünden Değerlendirilmesi",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v7i10.1648-1656.2755",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Oluşabilecek sorunun türüne göre yıkama, tuza dayanıklı bitki yetiştirme, organik madde ve doğal Ca kaynakları ilavesi ile seyreltik asit uygulamasını içeren bir dizi önlemler konusunda önerilerde bulunulmuştur.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.22491/rca.2018.2764",
+   "doi": "10.22491/rca.2018.2764",
+   "baslik": "Crescimento inicial e acúmulo de sódio em plantas de arroz submetidas à salinidade",
+   "yil": 2018,
+   "dil": "pt",
+   "dergi": "Revista de Ciências Agrarias - Amazon Journal of Agricultural and Environmental Sciences",
+   "url": "https://doi.org/10.22491/rca.2018.2764",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Based on the results obtained, it is concluded that the salinity reduces plant height, leaf area, shoot dry matter, and increases the sodium content in the cultivars’ tissues.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "417 cultivars"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29133/yyutbd.282762",
+   "doi": "10.29133/yyutbd.282762",
+   "baslik": "Tuza Tolerant Kabak Anaçlarının Hipokotil Özellikleri ve Hıyarla Aşı Uyuşum Durumlarının Belirlenmesi",
+   "yil": 2016,
+   "dil": "tr",
+   "dergi": "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.29133/yyutbd.282762",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Winter squash and pumpkins were recommended for use of rootstocks for the grafted watermelon, melon and cucumber growing in the saline soils.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.70773/revistatopicos/796624049",
+   "doi": "10.70773/revistatopicos/796624049",
+   "baslik": "SALINIDADE DO SOLO E ESTRESSE SALINO EM PLANTAS: IMPACTO FÍSICO-QUÍMICO, RESPOSTAS FISIOLÓGICAS E ESTRATÉGIAS DE MITIGAÇÃO",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Revista Tópicos",
+   "url": "https://doi.org/10.70773/revistatopicos/796624049",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "O delineamento metodológico compreende uma revisão de escopo, fundamentada nas recomendações do Joanna Briggs Institute (JBI) e nas diretrizes PRISMA-ScR, com recorte temporal de 2022 a 2026 e síntese descritiva e temática das evidências científicas.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:bazi hiyar cucumi s sati vus l genoti pleri ni n fi de dönemi nde tuza tolerans düzeyleri ni n beli rlenmesi",
+   "doi": null,
+   "baslik": "BAZI HIYAR (CUCUMİS SATİVUS L.) GENOTİPLERİNİN FİDE DÖNEMİNDE TUZA TOLERANS DÜZEYLERİNİN BELİRLENMESİ",
+   "yil": 2008,
+   "dil": "tr",
+   "dergi": "Derim",
+   "url": "https://dergipark.org.tr/tr/pub/derim/issue/4565/62604",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Salinity, which is one of abiyotic stress factors, result in decrease of yieldand quality.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "11 genotypes",
+    "343 genotypes"
+   ],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.3733/ucanr.8629",
+   "doi": "10.3733/ucanr.8629",
+   "baslik": "Consejos sobre la sequía: Recuperar los suelos salinos, sódicos y salino-sódicos",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://doi.org/10.3733/ucanr.8629",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Cada uno de estos tres tipos de suelos salinos tiene un impacto diferente en el crecimiento de las plantas y requiere de diferentes estrategias de recuperación, por lo tanto se debe determinar el tipo de suelo afectado por la sal antes de cultivación o recuperación.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21929/abanicomicrobiano/2026.5",
+   "doi": "10.21929/abanicomicrobiano/2026.5",
+   "baslik": "Caracterización de bacterias halotolerantes aisladas de suelos salinos del delta del río Cauto, Cuba",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Abanico Microbiano",
+   "url": "https://doi.org/10.21929/abanicomicrobiano/2026.5",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Strain GR3 showed the greatest increase in root length, whereas GR13 presented the highest values for leaf number, stem diameter, and seedling dry mass.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12677/hjss.2021.91003",
+   "doi": "10.12677/hjss.2021.91003",
+   "baslik": "Research Analysis and Development of Soil Saline-Alkali Land Improvement",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Hans Journal of Soil Science",
+   "url": "https://doi.org/10.12677/hjss.2021.91003",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This paper combs and summarizes the current situation, development and general situation of soil saline alkali land, compares the im-provement methods and coping strategies of saline alkali land, analyzes the advantages and dis-advantages of existing improvement methods and comprehensive management…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12677/aep.2019.93066",
+   "doi": "10.12677/aep.2019.93066",
+   "baslik": "Study on Improved Afforestation Technology of Coastal Saline-Alkali Land—A Case in Guandong Area of Yancheng",
+   "yil": 2019,
+   "dil": "en",
+   "dergi": "Advances in Environmental Protection",
+   "url": "https://doi.org/10.12677/aep.2019.93066",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The salt and alkali soil was improved by mixing with passenger soil, applying organic fertilizer, spraying sulfur and adding soil conditioner, washing salt with fresh water, digging trenches and ridging, etc., on this basis, following the principle of adapting measures to local conditions, planting…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:pour une agriculture intelligente face au changement climatique au sénégal recueil de bonnes pratiques d adaptation et d atténuation",
+   "doi": null,
+   "baslik": "Pour une agriculture intelligente face au changement climatique au Sénégal: Recueil de bonnes pratiques d'adaptation et d'atténuation",
+   "yil": 2014,
+   "dil": "fr",
+   "dergi": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+   "url": "https://hdl.handle.net/10568/51331",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The manual is based primarily on (1) both the institutional and peasant experiences of the actors; (2) the recommendations of the reports of the Inter-governmental Panel on Climate Change (IPCC); (3) the procedures manual for assessing climate change impacts and adaptation strategies; (4) the resul…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1201/9781003469278-13",
+   "doi": "10.1201/9781003469278-13",
+   "baslik": "Restoration of Saline and Sodic Soil Through Using Halophytes as Agroforestry Components",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Apple Academic Press eBooks",
+   "url": "https://doi.org/10.1201/9781003469278-13",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:recuperación de suelos salinos con la incorporación de sulfato de calcio hemidrato ca so4 1 2h2o en la comunidad de yotala",
+   "doi": null,
+   "baslik": "Recuperación de suelos salinos con la incorporación de sulfato de calcio hemidrato (Ca(SO4)1/2H2O) en la comunidad de Yotala",
+   "yil": 2014,
+   "dil": "es",
+   "dergi": "Dialnet (Universidad de la Rioja)",
+   "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=4883717",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1111/pce.70913",
+   "doi": "10.1111/pce.70913",
+   "baslik": "Integrated Strategies for Saline‐Alkali Soil Remediation and the Development of Salt‐Alkali‐Tolerant Crops",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Plant, Cell &amp; Environment",
+   "url": "https://doi.org/10.1111/pce.70913",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/biology10050353",
+   "doi": "10.3390/biology10050353",
+   "baslik": "Protection of Halophytes and Their Uses for Cultivation of Saline-Alkali Soil in China",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Biology",
+   "url": "https://doi.org/10.3390/biology10050353",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.52043/gs.v1i1.463",
+   "doi": "10.52043/gs.v1i1.463",
+   "baslik": "Perspectivas en Biorremediación para la recuperación de suelos salinos",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "REVISTA GUARRACUCO SOSTENIBLE",
+   "url": "https://doi.org/10.52043/gs.v1i1.463",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es",
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.46932/sfjdv3n1-026",
+   "doi": "10.46932/sfjdv3n1-026",
+   "baslik": "Caracterización fisicoquímica de suelos salinos agrícolas, en la localidad de Chicavasco, estado de Hidalgo, México",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "South Florida Journal of Development",
+   "url": "https://doi.org/10.46932/sfjdv3n1-026",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36846/cjafs.2021.56",
+   "doi": "10.36846/cjafs.2021.56",
+   "baslik": "Burdur Gölü Çevresindeki Tuzlu ve Borlu Toprakların Islahı İçin Gerekli Yıkama Suyu Miktarı ve Islah Süresi",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Çukurova Üniversitesi Ziraat Fakültesi dergisi/Çukurova tarım ve gıda bilimleri dergisi :/Çukurova tarım ve gıda bilimleri dergisi",
+   "url": "https://doi.org/10.36846/cjafs.2021.56",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": true
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.3389/fmicb.2025.1565399",
+   "doi": "10.3389/fmicb.2025.1565399",
+   "pmcid": null,
+   "pdf": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2025.1565399/pdf",
+   "lisans": "cc-by",
+   "durum": "ayrıştırılamadı: ValueError"
+  },
+  {
+   "anahtar": "doi:10.15302/j-fase-2026679",
+   "doi": "10.15302/j-fase-2026679",
+   "pmcid": null,
+   "pdf": "https://journal.hep.com.cn/fase/EN/PDF/10.15302/J-FASE-2026679",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: robots.txt doğrulanamadı, temkinli ret: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Connection reset by peer)"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=saline%20soil%20remediation%20salt%20tolerant%20crop%20halophyte",
+   "tr": "https://search.scielo.org/?q=tuzlu%20toprak%20%C4%B1slah%C4%B1%20tuza%20dayan%C4%B1kl%C4%B1%20bitki",
+   "de": "https://search.scielo.org/?q=Bodenversalzung%20Sanierung%20salztolerante%20Pflanzen",
+   "fr": "https://search.scielo.org/?q=sols%20salins%20r%C3%A9habilitation%20plantes%20tol%C3%A9rantes%20au%20sel%20halophytes",
+   "es": "https://search.scielo.org/?q=suelos%20salinos%20recuperaci%C3%B3n%20cultivos%20tolerantes%20a%20la%20salinidad",
+   "pt": "https://search.scielo.org/?q=solos%20salinos%20recupera%C3%A7%C3%A3o%20plantas%20tolerantes%20%C3%A0%20salinidade",
+   "ja": "https://search.scielo.org/?q=%E5%A1%A9%E9%A1%9E%E5%9C%9F%E5%A3%8C%20%E8%80%90%E5%A1%A9%E6%80%A7%20%E6%94%B9%E8%89%AF",
+   "zh": "https://search.scielo.org/?q=%E7%9B%90%E7%A2%B1%E5%9C%B0%20%E6%94%B9%E8%89%AF%20%E8%80%90%E7%9B%90%E4%BD%9C%E7%89%A9"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=saline%20soil%20remediation%20salt%20tolerant%20crop%20halophyte",
+   "tr": "https://dergipark.org.tr/tr/search?q=tuzlu%20toprak%20%C4%B1slah%C4%B1%20tuza%20dayan%C4%B1kl%C4%B1%20bitki",
+   "de": "https://dergipark.org.tr/tr/search?q=Bodenversalzung%20Sanierung%20salztolerante%20Pflanzen",
+   "fr": "https://dergipark.org.tr/tr/search?q=sols%20salins%20r%C3%A9habilitation%20plantes%20tol%C3%A9rantes%20au%20sel%20halophytes",
+   "es": "https://dergipark.org.tr/tr/search?q=suelos%20salinos%20recuperaci%C3%B3n%20cultivos%20tolerantes%20a%20la%20salinidad",
+   "pt": "https://dergipark.org.tr/tr/search?q=solos%20salinos%20recupera%C3%A7%C3%A3o%20plantas%20tolerantes%20%C3%A0%20salinidade",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E5%A1%A9%E9%A1%9E%E5%9C%9F%E5%A3%8C%20%E8%80%90%E5%A1%A9%E6%80%A7%20%E6%94%B9%E8%89%AF",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E7%9B%90%E7%A2%B1%E5%9C%B0%20%E6%94%B9%E8%89%AF%20%E8%80%90%E7%9B%90%E4%BD%9C%E7%89%A9"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=saline%20soil%20remediation%20salt%20tolerant%20crop%20halophyte",
+   "tr": "https://hal.science/search/index/?q=tuzlu%20toprak%20%C4%B1slah%C4%B1%20tuza%20dayan%C4%B1kl%C4%B1%20bitki",
+   "de": "https://hal.science/search/index/?q=Bodenversalzung%20Sanierung%20salztolerante%20Pflanzen",
+   "fr": "https://hal.science/search/index/?q=sols%20salins%20r%C3%A9habilitation%20plantes%20tol%C3%A9rantes%20au%20sel%20halophytes",
+   "es": "https://hal.science/search/index/?q=suelos%20salinos%20recuperaci%C3%B3n%20cultivos%20tolerantes%20a%20la%20salinidad",
+   "pt": "https://hal.science/search/index/?q=solos%20salinos%20recupera%C3%A7%C3%A3o%20plantas%20tolerantes%20%C3%A0%20salinidade",
+   "ja": "https://hal.science/search/index/?q=%E5%A1%A9%E9%A1%9E%E5%9C%9F%E5%A3%8C%20%E8%80%90%E5%A1%A9%E6%80%A7%20%E6%94%B9%E8%89%AF",
+   "zh": "https://hal.science/search/index/?q=%E7%9B%90%E7%A2%B1%E5%9C%B0%20%E6%94%B9%E8%89%AF%20%E8%80%90%E7%9B%90%E4%BD%9C%E7%89%A9"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=saline%20soil%20remediation%20salt%20tolerant%20crop%20halophyte",
+   "tr": "https://agris.fao.org/search/en?query=tuzlu%20toprak%20%C4%B1slah%C4%B1%20tuza%20dayan%C4%B1kl%C4%B1%20bitki",
+   "de": "https://agris.fao.org/search/en?query=Bodenversalzung%20Sanierung%20salztolerante%20Pflanzen",
+   "fr": "https://agris.fao.org/search/en?query=sols%20salins%20r%C3%A9habilitation%20plantes%20tol%C3%A9rantes%20au%20sel%20halophytes",
+   "es": "https://agris.fao.org/search/en?query=suelos%20salinos%20recuperaci%C3%B3n%20cultivos%20tolerantes%20a%20la%20salinidad",
+   "pt": "https://agris.fao.org/search/en?query=solos%20salinos%20recupera%C3%A7%C3%A3o%20plantas%20tolerantes%20%C3%A0%20salinidade",
+   "ja": "https://agris.fao.org/search/en?query=%E5%A1%A9%E9%A1%9E%E5%9C%9F%E5%A3%8C%20%E8%80%90%E5%A1%A9%E6%80%A7%20%E6%94%B9%E8%89%AF",
+   "zh": "https://agris.fao.org/search/en?query=%E7%9B%90%E7%A2%B1%E5%9C%B0%20%E6%94%B9%E8%89%AF%20%E8%80%90%E7%9B%90%E4%BD%9C%E7%89%A9"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 59.3,
+ "ram_mb_tepe": 167.1,
+ "ts": "2026-12-13T20:37:12Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 28.0
+}

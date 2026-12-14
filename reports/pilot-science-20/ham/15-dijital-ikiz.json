@@ -1,0 +1,1429 @@
+{
+ "no": 15,
+ "ad": "dijital-ikiz",
+ "baslik": "Tarımsal dijital ikiz",
+ "soru": "Tarla, sera ve hayvancılık dijital ikizleri hangi modellere dayanıyor ve nerede doğrulandı?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "digital twin agriculture farm"
+  ],
+  [
+   "tr",
+   "dijital ikiz tarım"
+  ],
+  [
+   "de",
+   "digitaler Zwilling Landwirtschaft"
+  ],
+  [
+   "fr",
+   "jumeau numérique agriculture"
+  ],
+  [
+   "es",
+   "gemelo digital agricultura"
+  ],
+  [
+   "pt",
+   "gêmeo digital agricultura"
+  ],
+  [
+   "ja",
+   "デジタルツイン 農業"
+  ],
+  [
+   "zh",
+   "数字孪生 农业"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "digital twin agriculture farm",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "digital twin agriculture farm",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "digital twin agriculture farm",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "digital twin agriculture farm",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "dijital ikiz tarım",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "dijital ikiz tarım",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "dijital ikiz tarım",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "digitaler Zwilling Landwirtschaft",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "digitaler Zwilling Landwirtschaft",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "digitaler Zwilling Landwirtschaft",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "jumeau numérique agriculture",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "jumeau numérique agriculture",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "jumeau numérique agriculture",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "gemelo digital agricultura",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "gemelo digital agricultura",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "gemelo digital agricultura",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "gêmeo digital agricultura",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "gêmeo digital agricultura",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "gêmeo digital agricultura",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "デジタルツイン 農業",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "デジタルツイン 農業",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "デジタルツイン 農業",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "数字孪生 农业",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "数字孪生 农业",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "数字孪生 农业",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 174,
+  "ilgili_yayin": 86,
+  "cozum_cumlesi_olan": 17,
+  "olculmus_etki_olan": 6,
+  "dil_basina": {
+   "en": 25,
+   "bilinmiyor": 14,
+   "es": 13,
+   "pt": 12,
+   "tr": 8,
+   "fr": 7,
+   "de": 4,
+   "ja": 1,
+   "nl": 1,
+   "zh": 1
+  },
+  "acik_erisim": 58,
+  "turkiye_adresli": 6,
+  "ozet_tamamlanan": 15,
+  "ozetsiz": 15,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 1,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 1,
+   "pmc_api": 0,
+   "meta_ozet": 1
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/app16010019",
+   "doi": "10.3390/app16010019",
+   "baslik": "Research on Lightweight Multi-Modal Behavior-Driven Methods for Pig Models",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Applied Sciences",
+   "url": "https://www.mdpi.com/2076-3417/16/1/19",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Experimental results demonstrate that the proposed method achieves significant improvements: it demonstrated superior computational efficiency with 95.2% reduction in computation time, memory storage space reduced by 91.7% through weight matrix sparsification (density controlled at 8.3%), and weigh…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The method effectively supports animation expression of eight typical pig behavioral patterns with key joint angle errors controlled within 2.3 degrees, providing a technically viable and economically feasible pathway for virtual modeling and intelligent interaction in smart agriculture.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:gemelos digitales y gestión energética en invernaderos revisión crítica y perspectiva de adopción en méxico",
+   "doi": null,
+   "baslik": "GEMELOS DIGITALES Y GESTIÓN ENERGÉTICA EN INVERNADEROS: REVISIÓN CRÍTICA Y PERSPECTIVA DE ADOPCIÓN EN MÉXICO",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Naturaleza y Tecnología",
+   "url": "http://www.naturalezaytecnologia.com/index.php/nyt/article/view/701",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La agricultura protegida en México supera las 77,000 hectáreas, pero enfrenta costos energéticos que representan entre el 20% y el 40% de los gastos de producción.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "En los casos documentados, los ahorros energéticos reportados oscilan entre el 5% y el 25%, aunque estos valores corresponden a invernaderos con alto nivel de digitalización y condiciones operativas que difieren sustancialmente del promedio mexicano.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.23811916",
+   "doi": "10.5281/zenodo.23811916",
+   "baslik": "La télédétection satellitaire au service du jumeau numérique des ressources naturelles du Val de Loire",
+   "yil": 2026,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-05846146v1",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "It processes Sentinel-2 and Landsat 8/9 imagery over Orléans and the Loire River: cloud and shadow masking, computation of the NDVI, NDWI, MNDWI and NDBI indices and land surface temperature, reduction to daily statistics, and injection as NGSI-v2 entities, without modifying the existing architectu…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:la plateforme maelia un jumeau numérique territorial pour accompagner la gestion quantitative de l eau en agriculture",
+   "doi": "10.20870/revue-set.2026.52.10380",
+   "baslik": "La plateforme MAELIA : un jumeau numérique territorial pour accompagner la gestion quantitative de l'eau en agriculture",
+   "yil": 2026,
+   "dil": "fr",
+   "dergi": "Sciences Eaux & Territoires",
+   "url": "https://revue-set.fr/article/view/10380",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr",
+    "doaj:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La ressource renouvelable a diminué d'environ 14 % en France entre 1990 et 2022, alors que l'agriculture concentre 58 % de la consommation totale.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.52641/cadcajv11i1.1589",
+   "doi": "10.52641/cadcajv11i1.1589",
+   "baslik": "Digital twins na agricultura familiar: avaliação econômico-financeira e implicações sociotécnicas em contextos de agricultura inteligente",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Cadernos Cajuína",
+   "url": "https://doi.org/10.52641/cadcajv11i1.1589",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A análise econômico-financeira baseou-se em uma economia operacional anual estimada de R$ 1.800,00 e em uma receita adicional decorrente do aumento da produtividade agrícola, aproximada em R$ 2.500,00, totalizando um retorno anual de R$ 4.300,00.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37609/akya.1414.c20674",
+   "doi": "10.37609/akya.1414.c20674",
+   "baslik": "Tarımda Teknoloji Uygulamaları Örneği: Dijital İkiz",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Biyosistem Mühendisliği III",
+   "url": "https://doi.org/10.37609/akya.1414.c20674",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "While increasing agricultural efficiency to meet the food demand of the growing world population has become a necessity, digital twin applications have begun to be adapted to the agricultural sector through the development of Industry 4.0, Internet of Things (IoT), and artificial intelligence techn…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.59267/ekopolj26041269n",
+   "doi": "10.59267/ekopolj26041269n",
+   "baslik": "EVALUATION OF DIGITAL TWIN ARCHITECTURES FOR PRECISION AGRICULTURE USING MULTI-CRITERIA DECISION ANALYSIS",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Ekonomika Poljoprivrede (1979)",
+   "url": "https://ea.bg.ac.rs/index.php/EA/article/view/2711",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "RS"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Itscontinued application is recommended, subject to a priorassessment of farms’ investment capacity and digitalreadiness.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Six alternatives were evaluatedusing assessments by seven experts in the field and tenpredefined technological, economic and environmentalcriteria.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.psj.2025.105497",
+   "doi": "10.1016/j.psj.2025.105497",
+   "baslik": "Digital twin in poultry production: A framework for enhancing workforce to job market readiness",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Poultry Science",
+   "url": "http://www.sciencedirect.com/science/article/pii/S0032579125007394",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Based on these insights, the study recommends the systematic integration of DT technology into poultry science curricula and programs, given its powerful role in enhancing interactive learning, stimulating student interest, bridging the gap between theory and practice, improving graduate readiness…",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "A qualitative descriptive approach was adopted, including a review of relevant literature, to evaluate the impact of DT technology on various aspects of animal production, poultry science, and educational practices in higher education institutions.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ai7030108",
+   "doi": "10.3390/ai7030108",
+   "baslik": "AI-Enabled Digital Twins in Agriculture",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "AI",
+   "url": "https://www.mdpi.com/2673-2688/7/3/108",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Yet it is suggested that DTs could eventually support more adaptive and resource-efficient farm management.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/agriengineering7030081",
+   "doi": "10.3390/agriengineering7030081",
+   "baslik": "From Simulation to Field Validation: A Digital Twin-Driven Sim2real Transfer Approach for Strawberry Fruit Detection and Sizing",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "AgriEngineering",
+   "url": "https://www.mdpi.com/2624-7402/7/3/81",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This study demonstrates that integrating digital twins with simulation tools can significantly reduce the need for resource-intensive field data collection while accelerating the development and refinement of agricultural robotics algorithms and hardware.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36561/ing.31.5",
+   "doi": "10.36561/ing.31.5",
+   "baslik": "Diseño de una arquitectura conceptual y prototipado en la nube para un futuro gemelo digital agrícola: un enfoque desde la ingeniería de sistemas",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Memoria Investigaciones en Ingeniería",
+   "url": "https://doi.org/10.36561/ing.31.5",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "MX",
+    "UY"
+   ],
+   "bulan": [
+    "openalex:es",
+    "doaj:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Finalmente, la tercera fase construye, valida (funcionalidad, viabilidad tecnológica y económica) y despliega el prototipo en la nube, contrastando los resultados con la realidad para generar confianza, aceptación y fomentar la mejora continua, tal que dueños y actores, adopten, y perciban que la t…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18520/cs/v131/i7/611-617",
+   "doi": "10.18520/cs/v131/i7/611-617",
+   "baslik": "Smart farms, virtual mirrors: AI-powered digital twins reshaping modern agriculture",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Current Science",
+   "url": "https://doi.org/10.18520/cs/v131/i7/611-617",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Reports from multiple studies show that DTs significantly enhance the prediction accuracy of crop yield, the detection of pests and diseases, irrigation efficiency, and livestock health monitoring, while reducing labour, resource waste, and environmental impact.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17180/7r33-9r97",
+   "doi": "10.17180/7r33-9r97",
+   "baslik": "Jumeaux numériques : Enjeux et perspectives pour les recherches menées à INRAE, mars 2024",
+   "yil": 2024,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-05451032v1",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La quatrième partie, s’appuyant sur les éléments précédents, décrit les enjeux stratégiques associés aux jumeaux numériques et propose un bilan, des perspectives et des recommandations pour INRAE.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.64197/reia.23.969",
+   "doi": "10.64197/reia.23.969",
+   "baslik": "El Gemelo Digital urbano como herramienta eficaz en la gestión de Smart Villages",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "REIA - Revista europea de investigación en arquitectura",
+   "url": "https://doi.org/10.64197/reia.23.969",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "ES"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La tecnología de los gemelos digitales deben ser bidireccionales basados en la monitorización y la sensorización.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.33586/hya.2026.4156",
+   "doi": "10.33586/hya.2026.4156",
+   "baslik": "Gemelo Digital de una Bóveda Gaussiana de Obra de Fábrica",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Hormigón y Acero",
+   "url": "https://doi.org/10.33586/hya.2026.4156",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Debido a su naturaleza intrínseca, las bóvedas gaussianas permiten la aparición de esfuerzos de tracción limitados, que deben ser cuidadosamente monitorizados y controlados.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.58830/ozgur.pub1105.c4431",
+   "doi": "10.58830/ozgur.pub1105.c4431",
+   "baslik": "Sürdürülebilirlik Çerçevesinde Kentsel Güvenlik Sorunlarının Çözümünde Dijital İkiz",
+   "yil": 2025,
+   "dil": "tr",
+   "dergi": "Özgür Yayınları eBooks",
+   "url": "https://doi.org/10.58830/ozgur.pub1105.c4431",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Bölümde, sürdürülebilirlik, kentsel güvenlik ve dijital ikiz kavramlarına yönelik literatür taraması ile veri toplanmış; sürdürülebilirlik anlayışını benimseyen akıllı kentlerdeki güvenlik uygulamalarının dijital ikiz uygulamalarıyla uyumlu hâle getirilmesinin ne gibi olumlu katkılar sunabileceğini…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.14488/enegep2024_tn_wpg_419_2060_47054",
+   "doi": "10.14488/enegep2024_tn_wpg_419_2060_47054",
+   "baslik": "INTEGRAÇÃO DO GÊMEO DIGITAL NA ECONOMIA CIRCULAR: UMA REVISÃO SISTEMÁTICA",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Anais do Encontro Nacional de Engenharia de Produção",
+   "url": "https://doi.org/10.14488/enegep2024_tn_wpg_419_2060_47054",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Os principais resultados revelam aplicaes em diversas reas do Gmeo Digital na promoo da Economia Circular, como a otimizao de processos industriais e a rastreabilidade de materiais e produtos.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17051/njsari/01.01.02",
+   "doi": "10.17051/njsari/01.01.02",
+   "baslik": "Digital Twin Models for Predictive Farm Management in Smart Agriculture",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "National Journal of Smart Agriculture and Rural Innovation",
+   "url": "https://doi.org/10.17051/njsari/01.01.02",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.9734/jeai/2026/v48i84385",
+   "doi": "10.9734/jeai/2026/v48i84385",
+   "baslik": "Digital Twins in Agriculture: Transforming Farm Management with Virtual Models",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of Experimental Agriculture International",
+   "url": "https://doi.org/10.9734/jeai/2026/v48i84385",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29321/maj.10.701159",
+   "doi": "10.29321/maj.10.701159",
+   "baslik": "Use of Virtual Reality Simulation Practices for Farmers Training",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Madras Agricultural Journal",
+   "url": "https://masujournal.org/view_journal.php?id=540",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1021/acs.jafc.4c01934",
+   "doi": "10.1021/acs.jafc.4c01934",
+   "baslik": "Digital Twins in Agriculture: Orchestration and Applications",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Journal of Agricultural and Food Chemistry",
+   "url": "https://doi.org/10.1021/acs.jafc.4c01934",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU",
+    "ES",
+    "GB"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/proceedings2024105023",
+   "doi": "10.3390/proceedings2024105023",
+   "baslik": "Harvesting Insights: AI-Driven Rice Yield Predictions and Big Data Analytics in Agriculture",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Proceedings",
+   "url": "https://www.mdpi.com/2504-3900/105/1/23",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.64751/ijdim.2024.v3.n1.1287",
+   "doi": "10.64751/ijdim.2024.v3.n1.1287",
+   "baslik": "AI-NATIVE WIRELESS DIGITAL TWINS FOR PRECISION AGRICULTURE: EDGE INTELLIGENCE AND PREDICTIVE FARM OPERATIONS IN 6G ECOSYSTEMS",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "International Journal of Data Science and IoT Management System",
+   "url": "https://doi.org/10.64751/ijdim.2024.v3.n1.1287",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.7717/peerj-cs.1943",
+   "doi": "10.7717/peerj-cs.1943",
+   "baslik": "Systematic review of predictive maintenance and digital twin technologies challenges, opportunities, and best practices",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "PeerJ Computer Science",
+   "url": "https://peerj.com/articles/cs-1943.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/s22020498",
+   "doi": "10.3390/s22020498",
+   "baslik": "Toward the Next Generation of Digitalization in Agriculture Based on Digital Twin Paradigm",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s22020498",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.46311/2178-2571.36.eurj3981",
+   "doi": "10.46311/2178-2571.36.eurj3981",
+   "baslik": "AGRICULTURA DE PRECISÃO E DIGITAL: PERSPECTIVAS E DESAFIOS DOS PRODUTORES RURAIS DO ESTADO DO PARANÁ",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "Uningá Review",
+   "url": "https://doi.org/10.46311/2178-2571.36.eurj3981",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt",
+    "doaj:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1109/iccworkshops63917.2026.11586519",
+   "doi": "10.1109/iccworkshops63917.2026.11586519",
+   "baslik": "{ farm-twin }: an Open Farm-Scale Digital Twin",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "2026 IEEE International Conference on Communications Workshops (ICC Workshops)",
+   "url": "https://doi.org/10.1109/iccworkshops63917.2026.11586519",
+   "acik_erisim": false,
+   "lisans": "https://doi.org/10.15223/policy-029",
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22463/0122820x.6166",
+   "doi": "10.22463/0122820x.6166",
+   "baslik": "Gemelos digitales habilitados por inteligencia artificial en sistemas eléctricos y energéticos: revisión sistemática de aplicaciones, arquitecturas, validación y tendencias emergentes",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Respuestas",
+   "url": "https://doi.org/10.22463/0122820x.6166",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34657/36597",
+   "doi": "10.34657/36597",
+   "baslik": "Experimentierfeld Südwest \"Förderung des branchenübergreifenden und überbetrieblichen Datenmanagements zur Unterstützung landwirtschaftlicher Wertschöpfungssysteme\" (EFSW) - Teilprojekt 5",
+   "yil": 2026,
+   "dil": "de",
+   "dergi": "RENATE",
+   "url": "https://oa.tib.eu/renate/handle/123456789/37529",
+   "acik_erisim": true,
+   "lisans": "cc-by-nd",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5281/zenodo.21412151",
+   "doi": "10.5281/zenodo.21412151",
+   "baslik": "Entregable del Paquete de Trabajo 4 (PT4) — Gemelos Digitales. Cátedra Internacional ENIA de Inteligencia Artificial y Agricultura (Universidad de Córdoba)",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Zenodo (CERN European Organization for Nuclear Research)",
+   "url": "https://doi.org/10.5281/zenodo.21412151",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.59722/synergia.v2i1.1239",
+   "doi": "10.59722/synergia.v2i1.1239",
+   "baslik": "Desarrollo Gemelo Digital para diseño de componentes mecánicos manufacturados por CNC - Industria Aeroespacial Mexicana",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Revista SyNerGia Empresarial",
+   "url": "https://doi.org/10.59722/synergia.v2i1.1239",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:análisis de variables agrícolas implementando un gemelo digital",
+   "doi": null,
+   "baslik": "Análisis de variables agrícolas implementando un gemelo digital",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": "Revista Metalnnova",
+   "url": "https://revistas.sena.edu.co/index.php/metalnnova/article/view/7021",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s42853-025-00256-1",
+   "doi": "10.1007/s42853-025-00256-1",
+   "baslik": "From Bytes to Farm: Transferability of Industrial Digital Twins in Agricultural Systems",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Biosystems Engineering",
+   "url": "https://doi.org/10.1007/s42853-025-00256-1",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/b978-0-443-14070-9.00008-1",
+   "doi": "10.1016/b978-0-443-14070-9.00008-1",
+   "baslik": "Enhancing wind farm energy prediction through digital twin integration",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Digital Twin Technology for the Energy Sector",
+   "url": "https://doi.org/10.1016/b978-0-443-14070-9.00008-1",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "ulkeler": [
+    "NO"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1201/9781003507390-8",
+   "doi": "10.1201/9781003507390-8",
+   "baslik": "Digital Twin Applications in the Agriculture and Farming Domain",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Blockchain and Digital Twin Applications in Smart Agriculture",
+   "url": "https://doi.org/10.1201/9781003507390-8",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34657/34533",
+   "doi": "10.34657/34533",
+   "baslik": "Verbundprojekt: Flexible und zuverlässige Konzepte für eine nachhaltige Wasserwiederverwendung in der Landwirtschaft (FlexTreat)",
+   "yil": 2025,
+   "dil": "de",
+   "dergi": "RENATE",
+   "url": "https://oa.tib.eu/renate/handle/123456789/35465",
+   "acik_erisim": true,
+   "lisans": "cc-by-nd",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:havacılık alanında dijital i kiz uygulamaları",
+   "doi": null,
+   "baslik": "Havacılık Alanında Dijital İkiz Uygulamaları",
+   "yil": 2024,
+   "dil": "tr",
+   "dergi": "Journal of Aerospace Science and Management",
+   "url": "https://dergipark.org.tr/tr/pub/jasam/issue/83175/1447349",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.1016/j.eja.2023.126809",
+   "doi": "10.1016/j.eja.2023.126809",
+   "baslik": "Smart agriculture and digital twins: Applications and challenges in a vision of sustainability",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "European Journal of Agronomy",
+   "url": "https://doi.org/10.1016/j.eja.2023.126809",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IT",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29367/issn.1809-3957.2023.10.214.136",
+   "doi": "10.29367/issn.1809-3957.2023.10.214.136",
+   "baslik": "DIGITAL TWIN ORIENTADO À CADEIAS DE SUPRIMENTOS DE MANUFATURA NA INDÚSTRIA 4.0: FRAMEWORK DE IMPLEMENTAÇÃO DO GÊMEO DA CADEIA DE SUPRIMENTOS DIGITAL",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Revista SODEBRAS",
+   "url": "http://doi.org/10.29367/issn.1809-3957.2023.10.214.136",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/s23167128",
+   "doi": "10.3390/s23167128",
+   "baslik": "Enhancing Smart Agriculture by Implementing Digital Twins: A Comprehensive Review",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "https://doi.org/10.3390/s23167128",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "GR",
+    "RO"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.5281/zenodo.23811916",
+   "doi": "10.5281/zenodo.23811916",
+   "pmcid": null,
+   "pdf": "https://hal.science/hal-05846146v1/file/17_Rapport_final_teledetection.pdf",
+   "lisans": "cc-by",
+   "durum": "ayrıştırılamadı: ValueError"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=digital%20twin%20agriculture%20farm",
+   "tr": "https://search.scielo.org/?q=dijital%20ikiz%20tar%C4%B1m",
+   "de": "https://search.scielo.org/?q=digitaler%20Zwilling%20Landwirtschaft",
+   "fr": "https://search.scielo.org/?q=jumeau%20num%C3%A9rique%20agriculture",
+   "es": "https://search.scielo.org/?q=gemelo%20digital%20agricultura",
+   "pt": "https://search.scielo.org/?q=g%C3%AAmeo%20digital%20agricultura",
+   "ja": "https://search.scielo.org/?q=%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%84%E3%82%A4%E3%83%B3%20%E8%BE%B2%E6%A5%AD",
+   "zh": "https://search.scielo.org/?q=%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F%20%E5%86%9C%E4%B8%9A"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=digital%20twin%20agriculture%20farm",
+   "tr": "https://dergipark.org.tr/tr/search?q=dijital%20ikiz%20tar%C4%B1m",
+   "de": "https://dergipark.org.tr/tr/search?q=digitaler%20Zwilling%20Landwirtschaft",
+   "fr": "https://dergipark.org.tr/tr/search?q=jumeau%20num%C3%A9rique%20agriculture",
+   "es": "https://dergipark.org.tr/tr/search?q=gemelo%20digital%20agricultura",
+   "pt": "https://dergipark.org.tr/tr/search?q=g%C3%AAmeo%20digital%20agricultura",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%84%E3%82%A4%E3%83%B3%20%E8%BE%B2%E6%A5%AD",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F%20%E5%86%9C%E4%B8%9A"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=digital%20twin%20agriculture%20farm",
+   "tr": "https://hal.science/search/index/?q=dijital%20ikiz%20tar%C4%B1m",
+   "de": "https://hal.science/search/index/?q=digitaler%20Zwilling%20Landwirtschaft",
+   "fr": "https://hal.science/search/index/?q=jumeau%20num%C3%A9rique%20agriculture",
+   "es": "https://hal.science/search/index/?q=gemelo%20digital%20agricultura",
+   "pt": "https://hal.science/search/index/?q=g%C3%AAmeo%20digital%20agricultura",
+   "ja": "https://hal.science/search/index/?q=%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%84%E3%82%A4%E3%83%B3%20%E8%BE%B2%E6%A5%AD",
+   "zh": "https://hal.science/search/index/?q=%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F%20%E5%86%9C%E4%B8%9A"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=digital%20twin%20agriculture%20farm",
+   "tr": "https://agris.fao.org/search/en?query=dijital%20ikiz%20tar%C4%B1m",
+   "de": "https://agris.fao.org/search/en?query=digitaler%20Zwilling%20Landwirtschaft",
+   "fr": "https://agris.fao.org/search/en?query=jumeau%20num%C3%A9rique%20agriculture",
+   "es": "https://agris.fao.org/search/en?query=gemelo%20digital%20agricultura",
+   "pt": "https://agris.fao.org/search/en?query=g%C3%AAmeo%20digital%20agricultura",
+   "ja": "https://agris.fao.org/search/en?query=%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%84%E3%82%A4%E3%83%B3%20%E8%BE%B2%E6%A5%AD",
+   "zh": "https://agris.fao.org/search/en?query=%E6%95%B0%E5%AD%97%E5%AD%AA%E7%94%9F%20%E5%86%9C%E4%B8%9A"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 59.4,
+ "ram_mb_tepe": 185.1,
+ "ts": "2026-12-13T20:40:07Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 18.5
+}

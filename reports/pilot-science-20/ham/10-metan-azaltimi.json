@@ -1,0 +1,1772 @@
+{
+ "no": 10,
+ "ad": "metan-azaltimi",
+ "baslik": "Hayvancılıkta metan azaltımı",
+ "soru": "Enterik metan neden oluşur, hangi deneyler emisyonu ölçülerek azalttı?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "enteric methane mitigation 3-nitrooxypropanol seaweed cattle"
+  ],
+  [
+   "tr",
+   "enterik metan azaltımı sığır yem katkı"
+  ],
+  [
+   "de",
+   "enterische Methanemissionen Minderung Rinder Futterzusatz"
+  ],
+  [
+   "fr",
+   "méthane entérique réduction bovins additif"
+  ],
+  [
+   "es",
+   "metano entérico mitigación bovinos aditivo"
+  ],
+  [
+   "pt",
+   "metano entérico mitigação bovinos aditivo"
+  ],
+  [
+   "ja",
+   "メタン 削減 牛 ルーメン"
+  ],
+  [
+   "zh",
+   "甲烷 减排 反刍"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "enteric methane mitigation 3-nitrooxypropanol seaweed cattle",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "enteric methane mitigation 3-nitrooxypropanol seaweed cattle",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "enteric methane mitigation 3-nitrooxypropanol seaweed cattle",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "enteric methane mitigation 3-nitrooxypropanol seaweed cattle",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "enterik metan azaltımı sığır yem katkı",
+   "durum": "sonuc_var",
+   "sayi": 5,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "enterik metan azaltımı sığır yem katkı",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "enterik metan azaltımı sığır yem katkı",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "enterische Methanemissionen Minderung Rinder Futterzusatz",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "enterische Methanemissionen Minderung Rinder Futterzusatz",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "enterische Methanemissionen Minderung Rinder Futterzusatz",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "méthane entérique réduction bovins additif",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "méthane entérique réduction bovins additif",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "méthane entérique réduction bovins additif",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "metano entérico mitigación bovinos aditivo",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "metano entérico mitigación bovinos aditivo",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "metano entérico mitigación bovinos aditivo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "metano entérico mitigação bovinos aditivo",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "metano entérico mitigação bovinos aditivo",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "metano entérico mitigação bovinos aditivo",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "メタン 削減 牛 ルーメン",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "メタン 削減 牛 ルーメン",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "メタン 削減 牛 ルーメン",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "甲烷 减排 反刍",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "甲烷 减排 反刍",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "甲烷 减排 反刍",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 149,
+  "ilgili_yayin": 66,
+  "cozum_cumlesi_olan": 37,
+  "olculmus_etki_olan": 26,
+  "dil_basina": {
+   "bilinmiyor": 14,
+   "en": 13,
+   "pt": 13,
+   "fr": 12,
+   "es": 10,
+   "de": 3,
+   "tr": 1
+  },
+  "acik_erisim": 39,
+  "turkiye_adresli": 1,
+  "ozet_tamamlanan": 5,
+  "ozetsiz": 9,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.52951/dasj.24160203",
+   "doi": "10.52951/dasj.24160203",
+   "baslik": "Impact of Zootechnical Additive of the Nitrooxypropanol to Minimize Methane Emission in Cattle: A Review",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Diyala Agricultural Sciences Journal",
+   "url": "https://doi.org/10.52951/dasj.24160203",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ES",
+    "IQ"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "This study aimed to investigate the impact and explore the relationship between raising and lowering levels of 3-NOP in bovine diets in order to impede methanogenesis.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The zootechnical supplement 3-NOP lowers the amount of enteric methane CH4 that cattle release during milk production and reproduction while raising the milk fat concentration.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In conclusion, the 3-NOP is established to be a practical CH4 mitigator at elevated and intermediate dosages, recommending that it may have application as an enteric CH4 mitigator.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ani11040951",
+   "doi": "10.3390/ani11040951",
+   "baslik": "Methane Emissions from Ruminants in Australia: Mitigation Potential and Applicability of Mitigation Strategies",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani11040951",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU",
+    "CH"
+   ],
+   "bulan": [
+    "openalex:en",
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Since 1950 atmospheric carbon dioxide has increased 28%, while methane has increased 70%.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The supplements, 3-nitrooxypropanol and the seaweed, Asparagopsis, reduced methane emissions by 40+% and 90%, respectively, with increases in animal productivity and small effects on animal health or product quality.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Genetic selection, vaccination, grape marc, nitrate or biochar reduced methane emissions by 10% or less.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.animal.2026.101767",
+   "doi": "10.1016/j.animal.2026.101767",
+   "baslik": "A meta-analysis of 3-nitrooxypropanol effects on methane production and yield in beef cattle",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "animal",
+   "url": "https://doi.org/10.1016/j.animal.2026.101767",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA",
+    "CH",
+    "NL",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The feed additive 3-nitrooxypropanol (3-NOP) has been shown to reduce CH4 emissions by inhibiting methyl-coenzyme M reductase, an enzyme critical to methanogenesis in archaea.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "This study aimed to quantify the effects of 3-NOP on CH4 production (g/d) and yield (g/kg DM intake; DMI) in beef cattle and to evaluate how diet composition influences the mitigation response.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Four types of models were developed, all including the intercept and 3-NOP dose as fixed predictors, differing as follows: (model 1) optional inclusion of 3-NOP dose2 when P < 0.10; (model 2) model 1 plus pre-inclusion of NDF concentration; (model 3) pre-inclusion of NDF concentration plus addition…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/ani11123540",
+   "doi": "10.3390/ani11123540",
+   "baslik": "A Review of 3-Nitrooxypropanol for Enteric Methane Mitigation from Ruminant Livestock",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani11123540",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA",
+    "CN"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "3-nitrooxypropanol specifically targets the methyl-coenzyme M reductase and inhibits the final catalytic step in methanogenesis in rumen archaea.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Providing 3-nitrooxypropanol to dairy and beef cattle in research studies has consistently decreased enteric CH4 production by 30% on average, with reductions as high as 82% in some cases.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "There is a significant body of peer-reviewed scientific literature to indicate that 3-nitrooxypropanol is effective and safe when incorporated into total mixed rations, but further research is required to fully understand the long-term effects and the interactions with other CH4 mitigating compound…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56369/tsaes.6372",
+   "doi": "10.56369/tsaes.6372",
+   "baslik": "Efecto de Cymbopogon citratus sobre la fermentación ruminal, producción de gas y metano in vitro",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Tropical and Subtropical Agroecosystems",
+   "url": "https://doi.org/10.56369/tsaes.6372",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Antecedentes: El ganado bovino es la fuente principal de emisiones de metano (CH 4 ) del sector agropecuario, este gas es 28 veces más potente que el dióxido de carbono (CO 2 ) para producir efecto invernadero y calentamiento global, por lo tanto, es necesario desarrollar estrategias de mitigación.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "La producción de CH 4 se redujo significativamente ( p < 0.01) por la suplementación con CC en ambos tratamientos a las 24 h, 40 % y 21 % respectivamente.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Sin embargo, a las 48 h de incubación, sólo se observó reducción en la producción de CH 4 en las dietas con RM a los niveles de suplementación de CC 0.5, 1.5 y 5.5 %.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1093/jas/skab235.338",
+   "doi": "10.1093/jas/skab235.338",
+   "baslik": "330 3-nitrooxypropanol Supplementation of a Forage Diet Decreased Enteric Methane Emissions from Beef Cattle Without Affecting Apparent Total-tract Digestibility",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Journal of Animal Science",
+   "url": "https://doi.org/10.1093/jas/skab235.338",
+   "acik_erisim": null,
+   "lisans": "https://academic.oup.com/journals/pages/open_access/funder_policies/chorus/standard_publication_model",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Supplementation of ruminant diets with the investigational methane (CH4) inhibitor 3-nitrooxypropanol (3-NOP; DSM Nutritional Products, Switzerland) is as a promising mitigation strategy.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Dry matter intake was lower (P = 0.001) for NOP (10.0 kg/d) as compared with control (10.2 kg/d).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Although total VFA concentration was not affected by treatment (P = 0.19), the reduction in acetate and increase in propionate proportion for NOP lowered (P &amp;lt; 0.001) the acetate to propionate ratio by 18% as compared with control.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fanim.2021.641590",
+   "doi": "10.3389/fanim.2021.641590",
+   "baslik": "3-Nitrooxypropanol Decreased Enteric Methane Production From Growing Beef Cattle in a Commercial Feedlot: Implications for Sustainable Beef Cattle Production",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Frontiers in Animal Science",
+   "url": "https://doi.org/10.3389/fanim.2021.641590",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Animals in the small pen CH 4 emissions study received a basal diet or a basal diet with 3-NOP, with the dose increased every 28 d: low (150 mg/kg DM; 1.27 g/d), medium (175 mg/kg DM; 2.25 g/d), and high (200 mg/kg DM; 2.75 g/d).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In the large pen study, total weight gained, average daily gain, and animal health variables were not affected by 3-NOP, but DM intake (DMI) tended to decrease ( P = 0.06) by 2.6% relative to control (8.07 kg/d), while gain:feed ratio tended to be improved ( P = 0.06) by 2.5% relative to control (0…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In the small pen study, average daily consumption of 3-NOP increased with inclusion rate whereas average DMI was decreased by 5.4% ( P = 0.02) compared with control (10.4 kg/d).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "n  = 25"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51189/v-conbiv/57106",
+   "doi": "10.51189/v-conbiv/57106",
+   "baslik": "MITIGAÇÃO DE METANO ENTÉRICO EM BOVINOS DE CORTE: DIETAS E CONFINAMENTO COMO ESTRATÉGIAS PARA A PECUÁRIA SUSTENTÁVEL",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Anais do V Congresso Brasileiro de Biodiversidade",
+   "url": "https://doi.org/10.51189/v-conbiv/57106",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A pecuária bovina, vital para a economia brasileira, é responsável por 16% das emissões globais de metano (CH₄), gás com elevado potencial de aquecimento climático.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Este estudo revisou estratégias para mitigar o CH₄ entérico em bovinos de corte, comparando sistemas de confinamento e não confinamento, com base em revisão sistemática integrativa (2020-2025) de 18 artigos científicos e relatórios técnicos.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Os resultados evidenciaram que, em sistemas sem confinamento, a suplementação com subprodutos regionais, como exemplo o caroço de açaí e resíduo de pequi, ricos em taninos, reduziu até 20% das emissões in vitro, enquanto o manejo intensivo de pastagens (ILP) diminuiu a emissão por kg de carcaça de…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1088/1755-1315/788/1/012152",
+   "doi": "10.1088/1755-1315/788/1/012152",
+   "baslik": "Enteric methane mitigation by using seaweed Eucheuma cottonii",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "IOP Conference Series: Earth and Environmental Science",
+   "url": "https://doi.org/10.1088/1755-1315/788/1/012152",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/3.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results showed that increasing level of EC on EG followed by declining methane gas produced by 7.66% ; 9.93%; and 16.74%, respectively (P&lt;0.01); increased total bacteria population up to 169.7%, reduced protozoa population up to 69.2%; increased dry matter and organic matter digestibility (P…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "cottonii on elephant grass basal diet on dose level of 4%, 8% and 12% reduced CH4 production as well as increased digestibility of the feed.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "cottonii supplementation in reducing CH4 production was 12% with can give reduction effect on CH4 up to 16.74% and increasing on digestibility up to 11.17%.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1071/an15705",
+   "doi": "10.1071/an15705",
+   "baslik": "Optimal dose of 3-nitrooxypropanol for decreasing enteric methane emissions from beef cattle fed high-forage and high-grain diets",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Animal Production Science",
+   "url": "https://doi.org/10.1071/an15705",
+   "acik_erisim": null,
+   "lisans": "https://doi.org/10.1071/journalslicense",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The NOP was provided in the ration daily with the dose increased gradually over the first 10 days of each period.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "With the high-forage diet, NOP supplementation lowered total CH4 emissions (g/day) (P = 0.05), with the response at 200 mg NOP/kg DM different from Control (P &amp;lt; 0.05).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Similarly, CH4 emissions corrected for DMI (g/kg DMI) and as a percentage of gross energy intake were linearly reduced in the high-forage diet with supplemental NOP (P &amp;lt; 0.01) and responses observed at 100, 150 and 200 mg NOP/kg DM differed from Control (P &amp;lt; 0.05).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:effet de l adjonction d un additif naturel riche en huiles essentielles de thym sur l émission du méthane entérique et sur les performances de production des bovins",
+   "doi": null,
+   "baslik": "Effet de l’adjonction d’un additif naturel riche en huiles essentielles de thym sur l’émission du méthane entérique et sur les performances de production des bovins",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Revue Marocaine des Sciences Agronomiques et Vétérinaires",
+   "url": "https://agrimaroc.org/index.php/Actes_IAVH2/article/view/1140",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "MA"
+   ],
+   "bulan": [
+    "doaj:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "L’addition du produit à l’alimentation des vaches a été à l’origine d’une réduction moyenne de 21% de la quantité de méthane entérique émise.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Le taux butyreux a aussi connu une amélioration significative chez les vaches supplémentées avec l’additif (p>0,05).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Une augmentation de la production laitière journalière a été notée chez toutes les vaches qui ont reçu l’additif par rapport aux vaches témoins.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2022-22091",
+   "doi": "10.3168/jds.2022-22091",
+   "baslik": "Invited review: Current enteric methane mitigation options",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2022-22091",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR",
+    "CA",
+    "CL",
+    "DE",
+    "GB",
+    "IE",
+    "IT",
+    "KE",
+    "NO",
+    "US",
+    "UY"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Decreasing the emissions of enteric CH4 from ruminant production is strategic to limit the global temperature increase to 1.5°C by 2050.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Research in the area of enteric CH4 mitigation has grown exponentially in the last 2 decades, with various strategies for enteric CH4 abatement being investigated: production intensification, dietary manipulation (including supplementation and processing of concentrates and lipids, and management o…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The most appropriate metrics should be used in quantifying the overall climate outcomes associated with mitigation of enteric CH4 emissions.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.61978/sativa.v2i1.1437",
+   "doi": "10.61978/sativa.v2i1.1437",
+   "baslik": "Methane Reduction in Livestock: Meta-Analytical Insights into the Efficacy, Safety, and Feasibility of 3-Nitrooxypropanol and Asparagopsis Supplements",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sativa Journal of Agricultural Sciences",
+   "url": "https://doi.org/10.61978/sativa.v2i1.1437",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ID"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "3-NOP consistently reduces CH₄ emissions by ~30% and has a favorable safety and regulatory profile.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In contrast, Asparagopsis can reduce methane by over 80%, though results vary with feed type, processing, and species.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37811/cl_rcm.v10i4.25666",
+   "doi": "10.37811/cl_rcm.v10i4.25666",
+   "baslik": "Aditivos nutricionales para la mitigación del metano entérico en bovinos: eficacia comparativa, productividad y riesgos (2021 2026)",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Ciencia Latina Revista Científica Multidisciplinar",
+   "url": "https://doi.org/10.37811/cl_rcm.v10i4.25666",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "PE"
+   ],
+   "bulan": [
+    "openalex:es",
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los resultados revelaron que los inhibidores directos de la metanogénesis, específicamente el 3-nitrooxipropanol (3-NOP) y los análogos de halometano como el bromoformo (Asparagopsis spp.), constituyen las herramientas más potentes, logrando reducciones de metano de entre el 31% y el 94% en sistema…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Sin embargo, la eficacia disminuye drásticamente al 24% en condiciones de pastoreo, evidenciando limitaciones por la forma de entrega y estabilidad del compuesto.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12767/buel.v99i1.287",
+   "doi": "10.12767/buel.v99i1.287",
+   "baslik": "Das Rind: ein klassischer Holobiont",
+   "yil": 2021,
+   "dil": "de",
+   "dergi": "Berichte über Landwirtschaft - Zeitschrift für Agrarpolitik und Landwirtschaft",
+   "url": "https://buel.bmel.de/index.php/buel/article/view/287",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Im Hinblick auf eine weitere Minderung der CH4-Emission im Rahmen sehr intensiver Milchproduktionssysteme mit Holsteinrindern (mittlere Laktationsleistungen ≥11.000 kg Milch(EKM)/Kuh/Laktation) sind zugehörige CH4-Minderungspotenziale vorrangig durch diätetische Maßnahmen einschließlich Nutzung spe…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "With regard to a further reduction in CH4-emissions in the context of very intensive milk production systems with Holstein cattle (mean lactation capacities ≥11,000 kg milk (EKM)/cow/lactation), associated CH4-reduction potentials are primarily through dietary measures, including the use of specifi…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5846/stxb201312022868",
+   "doi": "10.5846/stxb201312022868",
+   "baslik": "Using IPCC Tier 1 to analyze the trends and distribution patterns of enteric methane emissions from ruminant in China during 1990-2010",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Acta Ecologica Sinica",
+   "url": "https://doi.org/10.5846/stxb201312022868",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "crossref:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "However, enteric CH 4 emissions per kg of milk production decreased, indicating that the efficiency of dairy farming had greatly improved from 1990 to 2010.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In summary, ruminants represented (6.77 ± 0.46) Tg (of which more than 65% was from beef and draught cattle) of national enteric CH 4 emissions from 1990 to 2010, which initially increased and then decreased with advancing years.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1071/an20295",
+   "doi": "10.1071/an20295",
+   "baslik": "Feed additives as a strategic approach to reduce enteric methane production in cattle: modes of action, effectiveness and safety",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Animal Production Science",
+   "url": "https://doi.org/10.1071/an20295",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Although 3NOP and macroalgae affect methyl–coenzyme M reductase enzyme that is necessary in CH4 biosynthesis, the former is more specific to methanogens.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Feed additives have primarily been used to increase animal productivity, but advances in understanding the rumen has resulted in their development to mitigate CH4 emissions.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The efficacy of lipids has been studied extensively, and although supplementation with medium-chain and polyunsaturated fatty acids has shown substantial reduction in enteric CH4 production, the results have been variable.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "Similarly, secondary plant compounds and essential oils have shown inconsistent results, ranging from substantial reduction to modest increase in enteric CH4 emissions."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3168/jds.2021-21398",
+   "doi": "10.3168/jds.2021-21398",
+   "baslik": "Symposium review: Effective nutritional strategies to mitigate enteric methane in dairy cattle",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Journal of Dairy Science",
+   "url": "https://doi.org/10.3168/jds.2021-21398",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "KE",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A meta-analysis of studies with dairy cows fed the CH4 inhibitor 3-nitrooxypropanol (3-NOP) at the Pennsylvania State University showed (1) a consistent 28 to 32% decrease in daily CH4 emissions or emissions yield and intensity; (2) no effect on dry matter intake, milk production, body weight, or b…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Methane inhibitors, alternative electron sinks, vegetable oils and oilseeds, and tanniferous forages are among the recommended strategies for mitigating CH4 emissions from dairy and beef cattle and small ruminants.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "These strategies were also effective in decreasing CH4 emissions yield and intensity.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "A meta-analysis of studies with dairy cows fed the CH4 inhibitor 3-nitrooxypropanol (3-NOP) at the Pennsylvania State University showed (1) a consistent 28 to 32% decrease in daily CH4 emissions or emissions yield and intensity; (2) no effect on dry matter intake, milk production, body weight, or b…"
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:métodos utilizados para reducir la producción de metano endógeno en rumiantes",
+   "doi": null,
+   "baslik": "MÉTODOS UTILIZADOS PARA REDUCIR LA PRODUCCIÓN DE METANO ENDÓGENO EN RUMIANTES",
+   "yil": 2014,
+   "dil": "es",
+   "dergi": "Nutrición animal tropical",
+   "url": "https://dialnet.unirioja.es/descarga/articulo/5166300.pdf",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CR"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Una técnica también considerada es la selección genética, demostrando que al seleccionar animales de forma tradicional se disminuye la producción de CH4 entre un 11 y 26% en 10 años, resultando así en una alternativa fácil de emplear y que implicaría muy pocos cambios en los sistemas de producción…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "La emisión de metano (CH4)es uno de los principales impactos adversos que comete la ganadería sobre medio ambiente, este se produce en su mayoría en el rumen (87%) y se debe principalmente a la fermentación de fibra.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Su mitigación se puede realizar mediante el uso de suplementos basados en almidones, pastos molidos, asociados con leguminosas o mediante el ensilaje, este último con resultados muy variables dependiendo de la naturaleza del material usado.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fvets.2020.597430",
+   "doi": "10.3389/fvets.2020.597430",
+   "baslik": "Key Considerations for the Use of Seaweed to Reduce Enteric Methane Emissions From Cattle",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Frontiers in Veterinary Science",
+   "url": "https://doi.org/10.3389/fvets.2020.597430",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DK",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In late 2019, the World Wildlife Fund (WWF), the Advanced Research Projects Agency-Energy (ARPA-E) and the Foundation for Food and Agriculture Research (FFAR) convened approximately 50 stakeholders representing research and production of seaweeds, animal feeds, dairy cattle, and beef and dairy food…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "This Perspective article describes the considerations identified by the workshop participants and suggests next steps for the further development and evaluation of seaweed-based feed ingredients as enteric methane mitigants.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21929/abanico/2025.1.17",
+   "doi": "10.21929/abanico/2025.1.17",
+   "baslik": "Nitratos: una alternativa en la disminución de metano producido por el ganado bovino",
+   "yil": 2025,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://doi.org/10.21929/abanico/2025.1.17",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "En el caso del ganado bovino a quien se le atribuye el 85% de las emisiones de metano entérico producto de la actividad agropecuaria, se han establecido estrategias alimenticias, en lo particular, la inclusión de aditivos como los son los nitratos tanto de calcio como de amonia, los cuales de acuer…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Sin embargo, se recomienda que se siga haciendo investigación en relación a este tema y los resultados sean transmitidos al sector social.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2024.37.1.7648",
+   "doi": "10.20870/productions-animales.2024.37.1.7648",
+   "baslik": "Mesurer, prédire et réduire les émissions de méthane entérique en Afrique subsaharienne",
+   "yil": 2024,
+   "dil": "fr",
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2024.37.1.7648",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BF",
+    "BJ",
+    "FR",
+    "MA",
+    "SN"
+   ],
+   "bulan": [
+    "openalex:fr",
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Par ailleurs, les stratégies potentielles de réduction de eCH4 adaptées en ASS sont 1) l’utilisation de légumineuses arbustives, d’aliments concentrés à base de sous-produits, de coproduits et résidus de cultures, et de fourrages conservés ; 2) l’amélioration du pâturage ; 3) le remplacement des an…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Plusieurs méthodes ont été proposées pour la mesure in vivo, la prédiction et la réduction des émissions de méthane entérique (eCH4) des ruminants.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:protocolo boas práticas para a mitigação da emissão de metano entérico em bovinos leiteiros",
+   "doi": null,
+   "baslik": "Protocolo “Boas práticas para a mitigação da emissão de metano entérico em bovinos leiteiros”.",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+   "url": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1181331",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Para se produzir leite de forma mais sustentável, é necessário atentar-se a três aspectos: 1) ser socialmente justo, produzir alimento de alta qualidade e gerar empregos; 2) ser ambientalmente correto, sem agredir o meio ambiente; e 3) ser economicamente viável, gerando renda aos produtores e a tod…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1093/jas/skae019.047",
+   "doi": "10.1093/jas/skae019.047",
+   "baslik": "8 Opportunities in enteric methane emissions mitigation in beef cattle",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Journal of Animal Science",
+   "url": "https://doi.org/10.1093/jas/skae019.047",
+   "acik_erisim": null,
+   "lisans": "https://academic.oup.com/pages/standard-publication-reuse-rights",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Approximately 87% of the enteric methane produced from US beef cattle comes from animals not housed in feedlots, thus significantly opportunity lies in development and delivery of mitigation solutions to grazing situations.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.35229/jaes.1180444",
+   "doi": "10.35229/jaes.1180444",
+   "baslik": "Sığırlarda Enterik Metan Emisyonlarının Azaltılmasında Makroalg ve 3-Nitrooksipropanol’un Etkinliği",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Journal of Anatolian Environmental and Animal Sciences",
+   "url": "https://doi.org/10.35229/jaes.1180444",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Son çalışmalar, kimyasal olarak sentezlenen bileşik 3-Nitrooxypropanol (3-NOP), enterik CH4 üretimini %30'a kadar azaltma potansiyeline sahip olduğunu göstermiştir.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2166/wst.2019.302",
+   "doi": "10.2166/wst.2019.302",
+   "baslik": "Treatment of feces from beef cattle fed the enteric methane inhibitor 3-nitrooxypropanol",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Water Science and Technology",
+   "url": "https://doi.org/10.2166/wst.2019.302",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Spiking feces with 200 mg 3NOP kg−1 dry matter decreased CH4 production rate by 8.0–18.1% estimated from the Gompertz equation, increased the lag phase time (0.4–3.4 d) in all the treatments, while there was no significant difference in the overall CH4 yield.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "The results showed that CH4 yields were not significantly different from treatments using control feces and feces collected from cattle fed a diet supplemented with 3NOP in both CH4 potential and leach bed studies.",
+    "Spiking feces with 200 mg 3NOP kg−1 dry matter decreased CH4 production rate by 8.0–18.1% estimated from the Gompertz equation, increased the lag phase time (0.4–3.4 d) in all the treatments, while there was no significant difference in the overall CH4 yield."
+   ],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15517/am.v28i1.21466",
+   "doi": "10.15517/am.v28i1.21466",
+   "baslik": "Arbustivas forrajeras y ácidos grasos: estrategias para disminuir la producción de metano entérico en bovinos.",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Agronomía Mesoamericana",
+   "url": "https://doi.org/10.15517/am.v28i1.21466",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es",
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Aunque existe controversia sobre el verdadero aporte de metano por los rumiantes y su incidencia sobre la problemática ambiental, la cantidad de emisiones se deben tratar de mitigar.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "El objetivo de este trabajo fue analizar el uso de arbustos forrajeros y ácidos grasos poliinsaturados como estrategia nutricional para mitigar la producción de metano entérico en bovinos.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "El presente documento hace énfasis en la búsqueda de estrategias nutricionales, tales como la suplementación con especies arbustivas forrajeras y fuentes de ácidos grasos poliinsaturados, los cuales han demostrado tener potencial para mantener la e ciencia productiva del animal y una posible reducc…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:emissão e mitigação da produção de metano entérico por bovinos em pastagens",
+   "doi": null,
+   "baslik": "EMISSÃO E MITIGAÇÃO DA PRODUÇÃO DE METANO ENTÉRICO POR BOVINOS EM PASTAGENS",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Sinapse Múltipla",
+   "url": "https://periodicos.pucminas.br/sinapsemultipla/article/view/24065",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Thus, the objective was to discuss the main aspects related to the emission and mitigation of enteric methane production by cattle in pastures.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "A review of the main studies that evaluated strategies to reduce emissions of enteric methane by cattle kept in pastures was carried out.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24275/azc2026a007",
+   "doi": "10.24275/azc2026a007",
+   "baslik": "Proteínas y metano. La ganadería urbana de la CDMX",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "AZCATL",
+   "url": "https://doi.org/10.24275/azc2026a007",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los inventarios mostraron variaciones entre especies, mientras que la producción se mantuvo o incrementó según la especie.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Los resultados evidencian la necesidad de fortalecer el manejo productivo y considerar estrategias de mitigación para mejorar la eficiencia y reducir las emisiones en los sistemas pecuarios locales.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v11i5.987-993.6022",
+   "doi": "10.24925/turjaf.v11i5.987-993.6022",
+   "baslik": "Hayvansal Üretim Sistemlerinde Sera Gazı Emisyonlarının Etkisini Hafifletmeye Yönelik Öneriler",
+   "yil": 2023,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v11i5.987-993.6022",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Bu bağlamda, sera gazı emisyonlarını azaltma stratejilerinde hayvansal üretimin büyük bir rolü bulunmaktadır.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Hayvansal üretim sistemlerinde sera gazı üretimini artıran bazı faktörler bulunmaktadır.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.53588/340506",
+   "doi": "10.53588/340506",
+   "baslik": "Caracterización multivariada de las mediciones de metano entérico asociadas al comportamiento ingestivo de bovinos en condiciones de pastoreo",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Archivos Latinoamericanos de Producción Animal",
+   "url": "https://doi.org/10.53588/340506",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "It is concluded that multivariate analysis of records obtained with a laser methane detector (LMD) allows for the identification of patterns associated with ingestive behavior that are not detectable using the average CH₄ concentration, improving its usefulness for research on emissions mitigation,…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17533/udea.rccp.324839",
+   "doi": "10.17533/udea.rccp.324839",
+   "baslik": "Métodos de avaliação e estratégias de mitigação de metano entérico em ruminantes",
+   "yil": 2013,
+   "dil": null,
+   "dergi": "Revista Colombiana de Ciencias Pecuarias",
+   "url": "https://doi.org/10.17533/udea.rccp.324839",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The choice of which one will be adopted should be based on the capacity to reduce methane emissions associated with economical viability and the maintenance of animal performance.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1590/s1519-99402012000400010",
+   "doi": "10.1590/s1519-99402012000400010",
+   "baslik": "Produção de metano entérico em pastagens tropicais",
+   "yil": 2012,
+   "dil": "pt",
+   "dergi": "Revista Brasileira de Saúde e Produção Animal",
+   "url": "https://doi.org/10.1590/s1519-99402012000400010",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Isso possibilita à atividade uma oportunidade de redução do impacto causado ao meio ambiente, uma vez que ações tomadas, no sentido de melhorar o rendimento animal, devem resultar em um menor consumo de recursos naturais (terra e água) e maior eficiência do sistema digestivo animal.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55813/gaea/ccri/v7/n1/1497",
+   "doi": "10.55813/gaea/ccri/v7/n1/1497",
+   "baslik": "Alternativas nutricionales para mitigar la emisión de metano entérico en rumiantes: mecanismos antimethanogénicos y perspectivas sostenibles",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Código Científico Revista de Investigación",
+   "url": "https://doi.org/10.55813/gaea/ccri/v7/n1/1497",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Se concluye que la mitigación efectiva del metano entérico requiere estrategias integradas orientadas hacia nutrición de precisión, modulación microbiológica y sostenibilidad metabólica en sistemas pecuarios modernos.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.34188/bjaerv8n2-005",
+   "doi": "10.34188/bjaerv8n2-005",
+   "baslik": "Uso do núcleo mineral na mitigação de metano em bovinos confinados",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Brazilian Journal of Animal and Environmental Research",
+   "url": "https://doi.org/10.34188/bjaerv8n2-005",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Assim, conclui- se que a utilização do Rumitech Beef® em in vitro promovem redução da produção de metano entérico em bovinos confinados.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.64707/revstsna.v44i2.1913",
+   "doi": "10.64707/revstsna.v44i2.1913",
+   "baslik": "Strategies nutritionnelles pour la réduction des émissions de méthane entérique chez les ruminants en zone tropicale: synthèse bibliographique",
+   "yil": 2025,
+   "dil": "fr",
+   "dergi": "Sciences Naturelles et Appliquées",
+   "url": "https://doi.org/10.64707/revstsna.v44i2.1913",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BF",
+    "SE"
+   ],
+   "bulan": [
+    "openalex:fr",
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Les investigations montrent que plusieurs stratégies nutritionnelles dont les suivantes peuvent significativement atténuer ces émissions : (i) l’amélioration de la qualité du fourrage (ii) la valorisation des métabolites secondaires naturels, particulièrement les tanins condensés (iii) l’augmentati…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21071/az.v61i237.2958",
+   "doi": "10.21071/az.v61i237.2958",
+   "baslik": "Emisión de metano entérico en rumiantes en pastoreo",
+   "yil": 2011,
+   "dil": "es",
+   "dergi": "Archivos de Zootecnia",
+   "url": "https://doi.org/10.21071/az.v61i237.2958",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es",
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los resultados de los trabajos revisados sugieren que existen oportunidades para reducir las emisiones de metano por unidad de materia seca consumida cuando las prácticas de manejo de las pasturas aumenten las tasas de paso y el consumo voluntario.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31413/nat.v14i3.20912",
+   "doi": "10.31413/nat.v14i3.20912",
+   "baslik": "MÉTODOS PARA MENSURAÇÃO DE METANO ENTÉRICO EM RUMINANTES: UMA REVISÃO",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Nativa",
+   "url": "https://doi.org/10.31413/nat.v14i3.20912",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:es",
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:réduire les émissions de méthane entérique par l alimentation des ruminants",
+   "doi": null,
+   "baslik": "Réduire les émissions de méthane entérique par l'alimentation des ruminants",
+   "yil": 2017,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.inrae.fr/hal-02620071",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:estimativas de parâmetros genéticos da emissão de metano entérico por dia de coleta em bovinos da raça nelore",
+   "doi": null,
+   "baslik": "Estimativas de parâmetros genéticos da emissão de metano entérico por dia de coleta em bovinos da raça Nelore",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Archivos Latinoamericanos de Producción Animal",
+   "url": "https://revista.alpaenlinea.org/index.php/alpa/article/view/3673",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.3390/ani11040951",
+   "doi": "10.3390/ani11040951",
+   "pmcid": null,
+   "pdf": "https://www.mdpi.com/2076-2615/11/4/951/pdf?version=1617937702",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.1016/j.animal.2026.101767",
+   "doi": "10.1016/j.animal.2026.101767",
+   "pmcid": null,
+   "pdf": "https://www.biorxiv.org/content/biorxiv/early/2025/08/25/2025.08.21.671547.full.pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 7017,
+   "yontem": [
+    "36 evaluated using leave-one-out cross-validation.",
+    "128 following criteria: (1) report in vivo trials with beef cattle, (2) include a control group",
+    "231 out cross-validation (LOOCV)."
+   ],
+   "orneklem": [
+    "n = 1",
+    "n = 10",
+    "n = 2",
+    "n = 3",
+    "n = 4",
+    "n = 41",
+    "n = 48",
+    "n = 6"
+   ],
+   "sonuclar": [
+    {
+     "cumle": "20 shown to reduce CH emissions by inhibiting methyl-coenzyme M reductase, an",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "23 cattle and to evaluate how diet composition influences the mitigation response.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "33 significantly improved model accuracy (P < 0.10); and (model 4) additional predictors",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "On average, 3-NOP reduced CH production by 49.9 ±",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "43 and declined with increasing NDF concentration and BW.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Absolute reductions of 53.1",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "101 equations with contradictory NDF effects that vary between positive and negative",
+    "306 Although NDF concentration was not significantly associated with CH yield, its"
+   ],
+   "asama": "laboratuvar"
+  },
+  {
+   "anahtar": "doi:10.3390/ani11123540",
+   "doi": "10.3390/ani11123540",
+   "pmcid": null,
+   "pdf": "https://www.mdpi.com/2076-2615/11/12/3540/pdf?version=1639394397",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=enteric%20methane%20mitigation%203-nitrooxypropanol%20seaweed%20cattle",
+   "tr": "https://search.scielo.org/?q=enterik%20metan%20azalt%C4%B1m%C4%B1%20s%C4%B1%C4%9F%C4%B1r%20yem%20katk%C4%B1",
+   "de": "https://search.scielo.org/?q=enterische%20Methanemissionen%20Minderung%20Rinder%20Futterzusatz",
+   "fr": "https://search.scielo.org/?q=m%C3%A9thane%20ent%C3%A9rique%20r%C3%A9duction%20bovins%20additif",
+   "es": "https://search.scielo.org/?q=metano%20ent%C3%A9rico%20mitigaci%C3%B3n%20bovinos%20aditivo",
+   "pt": "https://search.scielo.org/?q=metano%20ent%C3%A9rico%20mitiga%C3%A7%C3%A3o%20bovinos%20aditivo",
+   "ja": "https://search.scielo.org/?q=%E3%83%A1%E3%82%BF%E3%83%B3%20%E5%89%8A%E6%B8%9B%20%E7%89%9B%20%E3%83%AB%E3%83%BC%E3%83%A1%E3%83%B3",
+   "zh": "https://search.scielo.org/?q=%E7%94%B2%E7%83%B7%20%E5%87%8F%E6%8E%92%20%E5%8F%8D%E5%88%8D"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=enteric%20methane%20mitigation%203-nitrooxypropanol%20seaweed%20cattle",
+   "tr": "https://dergipark.org.tr/tr/search?q=enterik%20metan%20azalt%C4%B1m%C4%B1%20s%C4%B1%C4%9F%C4%B1r%20yem%20katk%C4%B1",
+   "de": "https://dergipark.org.tr/tr/search?q=enterische%20Methanemissionen%20Minderung%20Rinder%20Futterzusatz",
+   "fr": "https://dergipark.org.tr/tr/search?q=m%C3%A9thane%20ent%C3%A9rique%20r%C3%A9duction%20bovins%20additif",
+   "es": "https://dergipark.org.tr/tr/search?q=metano%20ent%C3%A9rico%20mitigaci%C3%B3n%20bovinos%20aditivo",
+   "pt": "https://dergipark.org.tr/tr/search?q=metano%20ent%C3%A9rico%20mitiga%C3%A7%C3%A3o%20bovinos%20aditivo",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E3%83%A1%E3%82%BF%E3%83%B3%20%E5%89%8A%E6%B8%9B%20%E7%89%9B%20%E3%83%AB%E3%83%BC%E3%83%A1%E3%83%B3",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E7%94%B2%E7%83%B7%20%E5%87%8F%E6%8E%92%20%E5%8F%8D%E5%88%8D"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=enteric%20methane%20mitigation%203-nitrooxypropanol%20seaweed%20cattle",
+   "tr": "https://hal.science/search/index/?q=enterik%20metan%20azalt%C4%B1m%C4%B1%20s%C4%B1%C4%9F%C4%B1r%20yem%20katk%C4%B1",
+   "de": "https://hal.science/search/index/?q=enterische%20Methanemissionen%20Minderung%20Rinder%20Futterzusatz",
+   "fr": "https://hal.science/search/index/?q=m%C3%A9thane%20ent%C3%A9rique%20r%C3%A9duction%20bovins%20additif",
+   "es": "https://hal.science/search/index/?q=metano%20ent%C3%A9rico%20mitigaci%C3%B3n%20bovinos%20aditivo",
+   "pt": "https://hal.science/search/index/?q=metano%20ent%C3%A9rico%20mitiga%C3%A7%C3%A3o%20bovinos%20aditivo",
+   "ja": "https://hal.science/search/index/?q=%E3%83%A1%E3%82%BF%E3%83%B3%20%E5%89%8A%E6%B8%9B%20%E7%89%9B%20%E3%83%AB%E3%83%BC%E3%83%A1%E3%83%B3",
+   "zh": "https://hal.science/search/index/?q=%E7%94%B2%E7%83%B7%20%E5%87%8F%E6%8E%92%20%E5%8F%8D%E5%88%8D"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=enteric%20methane%20mitigation%203-nitrooxypropanol%20seaweed%20cattle",
+   "tr": "https://agris.fao.org/search/en?query=enterik%20metan%20azalt%C4%B1m%C4%B1%20s%C4%B1%C4%9F%C4%B1r%20yem%20katk%C4%B1",
+   "de": "https://agris.fao.org/search/en?query=enterische%20Methanemissionen%20Minderung%20Rinder%20Futterzusatz",
+   "fr": "https://agris.fao.org/search/en?query=m%C3%A9thane%20ent%C3%A9rique%20r%C3%A9duction%20bovins%20additif",
+   "es": "https://agris.fao.org/search/en?query=metano%20ent%C3%A9rico%20mitigaci%C3%B3n%20bovinos%20aditivo",
+   "pt": "https://agris.fao.org/search/en?query=metano%20ent%C3%A9rico%20mitiga%C3%A7%C3%A3o%20bovinos%20aditivo",
+   "ja": "https://agris.fao.org/search/en?query=%E3%83%A1%E3%82%BF%E3%83%B3%20%E5%89%8A%E6%B8%9B%20%E7%89%9B%20%E3%83%AB%E3%83%BC%E3%83%A1%E3%83%B3",
+   "zh": "https://agris.fao.org/search/en?query=%E7%94%B2%E7%83%B7%20%E5%87%8F%E6%8E%92%20%E5%8F%8D%E5%88%8D"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 57.6,
+ "ram_mb_tepe": 247.6,
+ "ts": "2026-12-13T20:39:02Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 15.0
+}

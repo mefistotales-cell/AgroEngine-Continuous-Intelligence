@@ -1,0 +1,1568 @@
+{
+ "no": 2,
+ "ad": "biyolojik-gubreler",
+ "baslik": "Yeni nesil biyolojik gübreler",
+ "soru": "Mikrobiyal gübreler, biyostimülantlar ve biyolojik azot fiksasyonu sahada ne kadar etkili?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "biofertilizer biostimulant field trial yield nitrogen fixation"
+  ],
+  [
+   "tr",
+   "biyogübre biyostimülan tarla denemesi verim azot fiksasyonu"
+  ],
+  [
+   "de",
+   "Biodünger Biostimulanzien Feldversuch Stickstofffixierung"
+  ],
+  [
+   "fr",
+   "biofertilisant biostimulant essai au champ fixation de l'azote"
+  ],
+  [
+   "es",
+   "biofertilizante bioestimulante ensayo de campo fijación de nitrógeno"
+  ],
+  [
+   "pt",
+   "biofertilizante bioestimulante ensaio de campo fixação biológica de nitrogênio"
+  ],
+  [
+   "ja",
+   "バイオ肥料 バイオスティミュラント 圃場試験"
+  ],
+  [
+   "zh",
+   "生物肥料 生物刺激素 田间试验"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "biofertilizer biostimulant field trial yield nitrogen fixation",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "biofertilizer biostimulant field trial yield nitrogen fixation",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "biofertilizer biostimulant field trial yield nitrogen fixation",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "biofertilizer biostimulant field trial yield nitrogen fixation",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "biyogübre biyostimülan tarla denemesi verim azot fiksasyonu",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "biyogübre biyostimülan tarla denemesi verim azot fiksasyonu",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "biyogübre biyostimülan tarla denemesi verim azot fiksasyonu",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Biodünger Biostimulanzien Feldversuch Stickstofffixierung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Biodünger Biostimulanzien Feldversuch Stickstofffixierung",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Biodünger Biostimulanzien Feldversuch Stickstofffixierung",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "biofertilisant biostimulant essai au champ fixation de l'azote",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "biofertilisant biostimulant essai au champ fixation de l'azote",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "biofertilisant biostimulant essai au champ fixation de l'azote",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "biofertilizante bioestimulante ensayo de campo fijación de nitrógeno",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "biofertilizante bioestimulante ensayo de campo fijación de nitrógeno",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "biofertilizante bioestimulante ensayo de campo fijación de nitrógeno",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "biofertilizante bioestimulante ensaio de campo fixação biológica de nitrogênio",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "biofertilizante bioestimulante ensaio de campo fixação biológica de nitrogênio",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "biofertilizante bioestimulante ensaio de campo fixação biológica de nitrogênio",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "バイオ肥料 バイオスティミュラント 圃場試験",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "バイオ肥料 バイオスティミュラント 圃場試験",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "バイオ肥料 バイオスティミュラント 圃場試験",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "生物肥料 生物刺激素 田间试验",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "生物肥料 生物刺激素 田间试验",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "生物肥料 生物刺激素 田间试验",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 126,
+  "ilgili_yayin": 62,
+  "cozum_cumlesi_olan": 26,
+  "olculmus_etki_olan": 17,
+  "dil_basina": {
+   "bilinmiyor": 18,
+   "en": 15,
+   "pt": 15,
+   "es": 11,
+   "fr": 1,
+   "tr": 1,
+   "de": 1
+  },
+  "acik_erisim": 36,
+  "turkiye_adresli": 0,
+  "ozet_tamamlanan": 12,
+  "ozetsiz": 8,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.12692/ijb/4.11.217-222",
+   "doi": "10.12692/ijb/4.11.217-222",
+   "baslik": "The effect of nitrogen biofertilizer and nitrogen chemical fertilizer on yield and yield components of white bean (Phaseolus vulgaris,cv.Dorsa)",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "International Journal of Biosciences (IJB)",
+   "url": "https://doi.org/10.12692/ijb/4.11.217-222",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The mean comparison of data showed that the using biofertilizer as seed stained + 150kg urea/hectare increased the number of pods and full pods per unit of area an average 69% compared with the control.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Also, the using bio-fertilizer as seed stained + 100kg urea/hectare increased the 100-grain weight and Seed yield an average 58% and 72% compared with the control, respectively.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The using bio-fertilizer as seed stained + 150kg urea/hectare decreased the number of empty pods an average 2/66 times compared with the control.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture16161783",
+   "doi": "10.3390/agriculture16161783",
+   "baslik": "Synergistic Effect of Microbial Biostimulants <i>Arthrobacter pascens</i> and <i>Bradyrhizobium japonicum</i>, as the Primary Driver of Climate-Resilient Soybean Productivity at 55° N Latitude in Europe",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://www.mdpi.com/2077-0472/16/16/1783",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "It established nodulation, increased SPAD value, shoot biomass (81%), plant height (19.16%), root biomass (40.1%), protein (6.9%), pods per plant, and grain yield (33.2%) over the uninoculated control.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The most positive response of soybean grain yield was observed with inoculation of BJ + AP, which increased grain yield by 35.65% over the untreated control.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "This study suggests identifying rhizobial inoculation as a strong climate-smart strategy for the launch of a productive, low-input, organic soybean system as an expansion poleward cultivation under the edaphic condition of Lithuania.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [
+    "The effects of combined biostimulant treatments in many cases were not significantly different from the single treatment of BJ."
+   ],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.32645/13906925.1045",
+   "doi": "10.32645/13906925.1045",
+   "baslik": "Alternativas de fertilización empleando bioestimulantes y biofertilizantes para el cultivo de papa (Solanum tuberosum L.), en Montúfar - Carchi",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "SATHIRI",
+   "url": "https://doi.org/10.32645/13906925.1045",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The T2 (100% NPK + Fosfotic) was the treatment that increased yield, with a weight of tubers of 2.29 Kg/plant and a quantity of first category of 12.88 tubers/plant.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "According To The economic analysis, the treatment that obtained the best profitability was T2, with a cost/benefit (C/B) of-0.11 USD increasing the yield, which compared with the control T1 (100% NPK) which has a utility of-0.20 USD, is better.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The positive results obtained, confirm the use of alternatives of biofertilization, thanks to the appropriate interaction of NPK and BSF that improve the consumption of nutrients present and conditioned in the soil, reforming the costs of production and Maintaining an appropriate return for the far…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "168 plants",
+    "30 plants"
+   ],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/nitrogen5010006",
+   "doi": "10.3390/nitrogen5010006",
+   "baslik": "Effectiveness of Rhizobium tropici sp. Strain UD5 Peat Biofertilizer Inoculant on Growth, Yield, and Nitrogen Concentration of Common Bean",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Nitrogen",
+   "url": "https://doi.org/10.3390/nitrogen5010006",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "strain UD5 increased the following parameters compared to the controls: plant height (T1 = 18.22%, T2 = 20.41%, and T3 = 19.93% for bioclimatic zone 1; T1 = 16.78%, T2 = 20.71%, and T3 = 19.93% for bioclimatic zone 2), root length (T1 = 13.26%, T2 = 21.28%, and T3 = 19.38% for zone 1; T1 = 15.06%,…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "UD5 peat inoculant formulation also increased the nitrogen concentration in leaves compared to the control (T1 = 3.75%, T2 = 1.12%, and T3 = 8.72%) in both bioclimatic zones.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "In addition to the application of fertilizers, scholarly research and crop farmers have shown that the use of biofertilizer inoculants improves the yield of legume crops.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.7764/rcia.v32i2.313",
+   "doi": "10.7764/rcia.v32i2.313",
+   "baslik": "Benefits of symbiotic nitrogen fixation in Chile.",
+   "yil": 2005,
+   "dil": null,
+   "dergi": "International Journal of Agriculture and Natural Resources",
+   "url": "https://doi.org/10.7764/rcia.v32i2.313",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Research to improve the efficiency of the SNF included strains characterization and laboratory selection (plasmid profiles, antibiotic resistance), greenhouse studies (dry matter (DM), N-accumulated, nodulation, C2H2 reduction, ureides, among others) and field validation studies (DM, N-accumulated,…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "This represents a benefit of US$ 178,000,000 per year, approximately, including improved and natural pastures.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Promising results have been obtained to increase the efficiency of the symbiotic systems that will facilitate their management, achieving higher productions and improving the quality of the crops, saving Nfertilizer, and at the same time reducing the environmental impacts associated with nitrogen f…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.19044/esj.2021.v17n17p213",
+   "doi": "10.19044/esj.2021.v17n17p213",
+   "baslik": "Evaluation des effets des doses de mycorhizes sur les paramètres de croissance et de la production de trois variétés de Voandzou dans la localité de Dschang, Ouest Cameroun",
+   "yil": 2021,
+   "dil": "fr",
+   "dergi": "European Scientific Journal ESJ",
+   "url": "https://doi.org/10.19044/esj.2021.v17n17p213",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CM"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "L’étude permet de conclure que la variété améliorée V1M et locale VL sont potentiellement aptes dans la zone à dose 20 g.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The two doses of mycorrhiza at 10 (D1) and 20 g (D2) increases plants growth of Bambara groundnuts.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Cette étude a montré que l’inoculation directe des CMA pendant le semis entraine une augmentation du rendement en gousse de la VL et améliore la production de la variété introduite V1M.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "3 varieties"
+   ],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37745/ijeards.15/vol9no1pp.38-139",
+   "doi": "10.37745/ijeards.15/vol9no1pp.38-139",
+   "baslik": "Biofertilizer Impacts on Soybean [Glycine max (L.)] Cultivation, Humid Tropics : Biological Nitrogen Fixation, Yield, Soil Health and Smart Agriculture Framework",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "International Journal of Agriculture Extension and Rural Development Studies",
+   "url": "https://doi.org/10.37745/ijeards.15/vol9no1pp.38-139",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "GF2 had significantly (P &lt; 0.05) higher number of leaves.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "GF1 had significantly (P &lt; 0.05) higher number of pods and seed weight/plant with lower biological nitrogen fixation, compared to other treatments.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1590/s0006-87052011000100027",
+   "doi": "10.1590/s0006-87052011000100027",
+   "baslik": "Contribuição da fixação biológica de nitrogênio, fertilizante nitrogenado e nitrogênio do solo no desenvolvimento de feijão e caupi",
+   "yil": 2011,
+   "dil": null,
+   "dergi": "Bragantia",
+   "url": "https://doi.org/10.1590/s0006-87052011000100027",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A FBN decresceu com o incremento da dose de N, variando de 81,5% a 55,6% para o caupi e de 71,9% a 55,1% para o feijão comum.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "O feijão comum necessita de dose de arranque (40 kg ha-1 de N) para a obtenção de produtividade economicamente aceitável.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy9020077",
+   "doi": "10.3390/agronomy9020077",
+   "baslik": "Effects of Biofertilizer Produced from Bradyrhizobium and Streptomyces griseoflavus on Plant Growth, Nodulation, Nitrogen Fixation, Nutrient Uptake, and Seed Yield of Mung Bean, Cowpea, and Soybean",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy9020077",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Therefore, Bradyrhizobium japonicum SAY3-7 plus Bradyrhizobium elkanii BLY3-8 and Streptomyces griseoflavus are effective bacteria that can be used together as biofertilizer for the production of economically important leguminous crops, especially soybean and mung bean.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Nitrogen fixation was measured using the acetylene reduction assay.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "In this study, significant increments in plant growth, nodulation, nitrogen fixation, nitrogen, phosphorus, and potassium (NPK) uptake, and seed yield were found in mung beans and soybeans.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4067/s0717-92002015000200018",
+   "doi": "10.4067/s0717-92002015000200018",
+   "baslik": "Fijación simbiótica de nitrógeno en Dimorphandra macrostachya de los bosques del altiplano de la Guayana Venezolana",
+   "yil": 2015,
+   "dil": "es",
+   "dergi": "Bosque (Valdivia)",
+   "url": "https://doi.org/10.4067/s0717-92002015000200018",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "VE"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Biological nitrogen fixing increased from the inner forest (2-8 kg ha -1 year -1 ) to the forest-savanna boundary (15-35 kg ha -1 year -1 ), depending on plant density that decreased from the forest boundary (1,178 plants ha -1 ) to forest inside (664 plants ha -1 ) and was not correlated to inorga…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Our results suggest that, contrary to the generally observed trend, biological nitrogen fixing is regulated by factors other than soil inorganic nitrogen as light environment and phosphorus availability.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "1,178 plants",
+    "664 plants"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21603/2308-4057-2026-1-669",
+   "doi": "10.21603/2308-4057-2026-1-669",
+   "baslik": "Rhizobia as complex biofertilizers for wheat: Biological nitrogen fixation and plant growth promotion",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Foods and raw materials",
+   "url": "https://doi.org/10.21603/2308-4057-2026-1-669",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IN",
+    "RU"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "tropici B-216 had longer shoots and roots, as well as higher contents of chlorophyll and carotenoids in some wheat varieties.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.52832/wed.198.1153",
+   "doi": "10.52832/wed.198.1153",
+   "baslik": "CAPÍTULO 3 -INTERAÇÕES NATURAIS SOLO-PLANTA: CONTRIBUIÇÕES DA MICROBIOTA NATIVA NA FIXAÇÃO BIOLÓGICA DE NITROGÊNIO E NO CRESCIMENTO VEGETAL",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Pesquisas em Ecologia e Sustentabilidade - Vol.3",
+   "url": "https://doi.org/10.52832/wed.198.1153",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Sejam bem-vindos(as) à obra intitulada “Pesquisas em Ecologia e Sustentabilidade”, volume 3, que reúne produções científicas frutos do III Congresso Nacional de Ecologia e Sustentabilidade On-line (III CONAECOS), que foca na área de Ecologia e Sustentabilidade e possuí relevância científica e acadê…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.47094/iconneca.2021/11",
+   "doi": "10.47094/iconneca.2021/11",
+   "baslik": "REVISÃO: A FIXAÇÃO BIOLÓGICA DE NITROGÊNIO E SUA APLICAÇÃO PARA UMA AGRICULTURA SUSTENTÁVEL",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "ANAIS DO I CONGRESSO NORTE NORDESTE DE CIÊNCIAS AGRÁRIAS (ONLINE) – AVANÇO TECNOLÓGICO E SUSTENTABILIDADE",
+   "url": "https://doi.org/10.47094/iconneca.2021/11",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "However, the agricultural demand for the coming years is very large, with an estimated need for an increase of around 60% in production capacity.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21608/jsas.2016.3051",
+   "doi": "10.21608/jsas.2016.3051",
+   "baslik": "EFFECT OF BIOFERTILIZER AND MINERAL NITROGEN LEVELS ON YIELD AND YIELD COMPONENTS OF TRITICALE",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "Journal of Sustainable Agricultural Sciences",
+   "url": "https://doi.org/10.21608/jsas.2016.3051",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The obtained results can be summarized as follows: Plant height (in both seasons) and chlorophyll content (in 2011/2012 season), grain no./spike, 1000-grain weight and grain weight/spike (in both seasons) were significantly increased under biofertilizer treatments compared with control treatment.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.70165/cglobal.v11i2.753",
+   "doi": "10.70165/cglobal.v11i2.753",
+   "baslik": "Revisión sistemática de la eficacia comparada de fuentes nutricionales agroecológicas en cultivos orgánicos",
+   "yil": 2026,
+   "dil": "es",
+   "dergi": "Revista Conocimiento Global",
+   "url": "https://conocimientoglobal.org/revista/index.php/cglobal/article/view/753",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Mature compost and green manures showed the most consistent evidence, with yield increases of up to 77 % in residual cycles and cumulative effects recorded over four decades.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.19053/01217488.v10.n2.2019.7958",
+   "doi": "10.19053/01217488.v10.n2.2019.7958",
+   "baslik": "Respuesta agronómica de mucilago de cacao (Theobroma cacao L.) en cultivo de maíz (Zea mays L.)",
+   "yil": 2019,
+   "dil": "es",
+   "dergi": "CIENCIA EN DESARROLLO",
+   "url": "https://doi.org/10.19053/01217488.v10.n2.2019.7958",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "En la evaluación de TAC en las dos variedades de Zea mays estudiadas se observó que la variedad calilla presentó mayor crecimiento en menor tiempo cuando se aplicó mucilago drenado al 5 % respecto de la variedad ICA V-305, por lo cual se consideró el mejor tratamiento para usar como abono líquido.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s11104-014-2131-8",
+   "doi": "10.1007/s11104-014-2131-8",
+   "baslik": "Agricultural uses of plant biostimulants",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Plant and Soil",
+   "url": "https://doi.org/10.1007/s11104-014-2131-8",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CA",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The global market for biostimulants is projected to increase 12 % per year and reach over $2,200 million by 2018.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.17921/1415-5141.2020v24n1p14-19",
+   "doi": "10.17921/1415-5141.2020v24n1p14-19",
+   "baslik": "Eficiência Nutricional e Produtividade de Milho pelo Uso de Biofertilizante Orgânico",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "UNICIÊNCIAS",
+   "url": "https://doi.org/10.17921/1415-5141.2020v24n1p14-19",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Para o microfiltrado, foi obervado que os nutrientes Fe, Cu, K e S, mantiveram os níveis exigidos para a cultura, indicando que para incrementar a produtividade é necessário um aporte de nutrientes que garantem as plantas suas necessidades, e que a produtividade apresenta estreita relação com as ta…",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Thus, it was clear the influence of the product Fert Bokashi® activated at seeding planting, with higher averages when applications occurred at seeding and in vegetative stages V4 and V8.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "For the microfilter, it was observed that the nutrients Fe, Cu, K and S, maintained the levels required for the culture, indicating that to increase productivity it is necessary to supply nutrients that guarantee the plants their needs, and that productivity has a close relationship with the rates…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24246/agric.2023.v35.i2.p193-204",
+   "doi": "10.24246/agric.2023.v35.i2.p193-204",
+   "baslik": "BIOFERTILIZER-COATED UREA FOR PROMOTING YIELD OF LETTUCE AND REDUCING NITROGEN FERTILIZER DOSE IN FIELD EXPERIMENT",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Agric",
+   "url": "https://doi.org/10.24246/agric.2023.v35.i2.p193-204",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In order to decrease the urea dose, cheap and renewable biofertilizer application is suggested.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "The experiment suggested that application of urea coated by carrier-based biofertilizer was reliable to support lettuce cultivation and reduce the urea dose.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Half dose of BCU resulted in the same shoot N uptake as one dose of urea but a dose of particular BCU formulation possibly decreased N uptake.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/nitrogen4010009",
+   "doi": "10.3390/nitrogen4010009",
+   "baslik": "Assessing Liquid Inoculant Formulation of Biofertilizer (Sinorhizobium meliloti) on Growth, Yield, and Nitrogen Uptake of Lucerne (Medicago sativa)",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Nitrogen",
+   "url": "https://doi.org/10.3390/nitrogen4010009",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Fertilizer in liquid inoculant formulations has demonstrated to contribute growth and yield increase for leguminous crops.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The strain RF14 (Sinorhizobium meliloti) was collected from the Agricultural Research Council at Roodeplaat (Plant Health and Protection located (East), Pretoria (South Africa).",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The results showed that lucerne inoculation with liquid inoculant formulation of Sinorhizobium meliloti significantly increased nodule number, size, growth, and yield in both bioclimatic zones.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51189/rema/1360",
+   "doi": "10.51189/rema/1360",
+   "baslik": "FIXAÇÃO BIOLÓGICA DE NITROGÊNIO NO FEIJOEIRO - RESTRIÇOES E MELHORAMENTO: UMA REVISÃO DE LITERATURA",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Anais do I Congresso de Engenharia de Biotecnologia",
+   "url": "https://doi.org/10.51189/rema/1360",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Material e Métodos: Foi realizada uma pesquisa em meios digitais e impressos de publicações nos idiomas português e inglês, utilizando como palavras chaves: Phaseolus vulgaris, genótipos superiores, fixação biológica de nitrogênio e melhoramento.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Resultados: Os programas de melhoramento do feijoeiro para essa característica visam identificar e selecionar genótipos que apresentam maior afinidade com essas bactérias.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "Conclusões: A seleção de genótipos superiores para essa característica na cultura é uma necessidade válida e exploratória aos argumentos de sustentabilidade, reduzindo os custos de produção e os impactos ambientais.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2478/v10298-012-0079-5",
+   "doi": "10.2478/v10298-012-0079-5",
+   "baslik": "Impact of Livestock Manure, Nitrogen and Biofertilizer (Azotobacter) on Yield and Yield Components Wheat (Triticum Aestivum L.)",
+   "yil": 2013,
+   "dil": null,
+   "dergi": "Cercetari agronomice in Moldova",
+   "url": "https://doi.org/10.2478/v10298-012-0079-5",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results showed that treatment with livestock manure, Azotobacter and chemical nitrogen increased plant height, biological and grain yield.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "In the light of the results achieved, we may conclude that using livestock manure and chemical nitrogen fertilizer together with the Azotobacter had the maximum impact on yield; and that we can decrease use of chemical fertilizers through using livestock manure and biologic fertilizers and to reach…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1007/s42452-025-07510-3",
+   "doi": "10.1007/s42452-025-07510-3",
+   "baslik": "Enhancing ecosystem restoration and soil productivity through PGPR: a sustainable approach to bioremediation and biofertilization",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Discover Applied Sciences",
+   "url": "https://doi.org/10.1007/s42452-025-07510-3",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "MA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The review further explores synergistic combinations involving PGPR, rock phosphate-enriched compost, and biostimulants, showing their effectiveness in field trials for increasing crop yields and remediating polluted soils.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/su18147098",
+   "doi": "10.3390/su18147098",
+   "baslik": "Biofertilizers and Biostimulants for Sustainable Rosaceae Crop Production",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Sustainability",
+   "url": "https://doi.org/10.3390/su18147098",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IT",
+    "MA",
+    "SA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Evidence from field, greenhouse, and controlled experimental studies has indicated that rhizobacteria and mycorrhizal fungi, as well as organic fertilizers, enhance nutrient uptake, photosynthetic efficiency, fruit yields, and quality while supporting soil biodiversity and long-term orchard sustain…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31274/farmprogressreports-180814-203",
+   "doi": "10.31274/farmprogressreports-180814-203",
+   "baslik": "Enhancing Yield and Biological Nitrogen Fixation of Common Beans",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "Iowa State University Digital Repository (Iowa State University)",
+   "url": "https://doi.org/10.31274/farmprogressreports-180814-203",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In these studies, we examined the dependence of pod filling on current assimilate supply, as well as the potential to improve nitrogen fixation using an inoculant shown to enhance biological nitrogen fixation under stressful conditions.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1501/tarimbil_0000001107",
+   "doi": "10.1501/tarimbil_0000001107",
+   "baslik": "Farklı Bakteri (Bradyrhizobium japonicum) Aşılama Yöntemlerinin Soyada Azot Fiksasyonu ve Tane Verimine",
+   "yil": 2009,
+   "dil": "tr",
+   "dergi": "Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.1501/tarimbil_0000001107",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The results revealed that, bacteria inoculation methods increases nitrogen fixation as well as the methods examined in the research can be easily adapted to practice.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.3390/nitrogen6040111",
+   "doi": "10.3390/nitrogen6040111",
+   "baslik": "Biofertilizers for Enhanced Nitrogen Use Efficiency: Mechanisms, Innovations, and Challenges",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Nitrogen",
+   "url": "https://doi.org/10.3390/nitrogen6040111",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CN",
+    "ES"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "ticari",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55905/cuadv16n6-194",
+   "doi": "10.55905/cuadv16n6-194",
+   "baslik": "Fijación biológica de nitrógeno y sostenibilidad agrícola",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Cuadernos de Educación y Desarrollo",
+   "url": "https://doi.org/10.55905/cuadv16n6-194",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2022.836702",
+   "doi": "10.3389/fpls.2022.836702",
+   "baslik": "A Meta-Analysis of Biostimulant Yield Effectiveness in Field Trials",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Plant Science",
+   "url": "https://doi.org/10.3389/fpls.2022.836702",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15446/rev.colomb.biote.v23n1.84808",
+   "doi": "10.15446/rev.colomb.biote.v23n1.84808",
+   "baslik": "Antagonismo de rizobacterias sobre hongos fitopatógenos, y su actividad microbiana con potencial biofertilizante, bioestimulante y biocontrolador",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Revista Colombiana de Biotecnología",
+   "url": "https://doi.org/10.15446/rev.colomb.biote.v23n1.84808",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "VE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15517/am.v6i0.24808",
+   "doi": "10.15517/am.v6i0.24808",
+   "baslik": "Selección de cepas nativas de Rhizobium leguminosarum bv phaseoli eficientes en fijación biológica de nitrógeno en suelos de Costa Rica.",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Agronomía Mesoamericana",
+   "url": "https://doi.org/10.15517/am.v6i0.24808",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "454 strains",
+    "477 strains"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.47820/recima21.v7i12.9735",
+   "doi": "10.47820/recima21.v7i12.9735",
+   "baslik": "PRODUÇÃO DE MICROALGAS ON-FARM COM O USO DE RACEWAY: UMA REVISÃO NARRATIVA",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "RECIMA21 - Revista Científica Multidisciplinar",
+   "url": "https://doi.org/10.47820/recima21.v7i12.9735",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2139/ssrn.5768653",
+   "doi": "10.2139/ssrn.5768653",
+   "baslik": "Unlocking the Biofertilizer Potential of Rhodopseudomonas palustris: Soil Factors and Microbial Partnerships Governing Enhanced Free-Living Nitrogen Fixation",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.2139/ssrn.5768653",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/agriculture15171842",
+   "doi": "10.3390/agriculture15171842",
+   "baslik": "Harnessing Microalgae and Cyanobacteria for Sustainable Agriculture: Mechanistic Insights and Applications as Biostimulants, Biofertilizers and Biocontrol Agents",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agriculture",
+   "url": "https://doi.org/10.3390/agriculture15171842",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ES",
+    "FR"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "ticari",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4067/s0718-34292024000300063",
+   "doi": "10.4067/s0718-34292024000300063",
+   "baslik": "Identificación de leguminosas nativas con capacidad para la fijación biológica de nitrógeno en el área central de la Argentina",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Idesia (Arica)",
+   "url": "https://doi.org/10.4067/s0718-34292024000300063",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "AR"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.61164/rmnm.v11i1.3107",
+   "doi": "10.61164/rmnm.v11i1.3107",
+   "baslik": "A IMPORTÂNCIA DE INOCULANTES NO SULCO DE PLANTIO",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Revista Multidisciplinar do Nordeste Mineiro",
+   "url": "http://dx.doi.org/10.61164/rmnm.v11i1.3107",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/horticulturae9121306",
+   "doi": "10.3390/horticulturae9121306",
+   "baslik": "From Lab to Field: Biofertilizers in the 21st Century",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Horticulturae",
+   "url": "https://doi.org/10.3390/horticulturae9121306",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ES"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "ticari",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18633/biotecnia.v23i1.1284",
+   "doi": "10.18633/biotecnia.v23i1.1284",
+   "baslik": "Rentabilidad y rendimiento de girasol en función del tipo de suelo, nitrógeno y biofertilizante",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Biotecnia",
+   "url": "https://doi.org/10.18633/biotecnia.v23i1.1284",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4067/s0718-34292020000200021",
+   "doi": "10.4067/s0718-34292020000200021",
+   "baslik": "Principales aspectos de la nodulación y fijación biológica de nitrógeno en Fabáceas",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Idesia (Arica)",
+   "url": "https://doi.org/10.4067/s0718-34292020000200021",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "AR"
+   ],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.47847/fagropec.v11n1a5",
+   "doi": "10.47847/fagropec.v11n1a5",
+   "baslik": "CONSECUENCIAS DE LA DEGRADACIÓN DE PASTURAS SOBRE LA FIJACIÓN DE NITRÓGENO",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Revista Facultad de Ciencias Agropecuarias -FAGROPEC",
+   "url": "https://doi.org/10.47847/fagropec.v11n1a5",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.3390/nitrogen5010006",
+   "doi": "10.3390/nitrogen5010006",
+   "pmcid": null,
+   "pdf": "https://www.mdpi.com/2504-3129/5/1/6/pdf?version=1706761449",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.3390/agronomy9020077",
+   "doi": "10.3390/agronomy9020077",
+   "pmcid": null,
+   "pdf": "https://www.mdpi.com/2073-4395/9/2/77/pdf?version=1550461711",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.4067/s0717-92002015000200018",
+   "doi": "10.4067/s0717-92002015000200018",
+   "pmcid": null,
+   "pdf": "https://www.scielo.cl/pdf/bosque/v36n2/art18.pdf",
+   "lisans": "cc-by-nc",
+   "durum": "erişilemedi: robots.txt izin vermiyor"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=biofertilizer%20biostimulant%20field%20trial%20yield%20nitrogen%20fixation",
+   "tr": "https://search.scielo.org/?q=biyog%C3%BCbre%20biyostim%C3%BClan%20tarla%20denemesi%20verim%20azot%20fiksasyonu",
+   "de": "https://search.scielo.org/?q=Biod%C3%BCnger%20Biostimulanzien%20Feldversuch%20Stickstofffixierung",
+   "fr": "https://search.scielo.org/?q=biofertilisant%20biostimulant%20essai%20au%20champ%20fixation%20de%20l%27azote",
+   "es": "https://search.scielo.org/?q=biofertilizante%20bioestimulante%20ensayo%20de%20campo%20fijaci%C3%B3n%20de%20nitr%C3%B3geno",
+   "pt": "https://search.scielo.org/?q=biofertilizante%20bioestimulante%20ensaio%20de%20campo%20fixa%C3%A7%C3%A3o%20biol%C3%B3gica%20de%20nitrog%C3%AAnio",
+   "ja": "https://search.scielo.org/?q=%E3%83%90%E3%82%A4%E3%82%AA%E8%82%A5%E6%96%99%20%E3%83%90%E3%82%A4%E3%82%AA%E3%82%B9%E3%83%86%E3%82%A3%E3%83%9F%E3%83%A5%E3%83%A9%E3%83%B3%E3%83%88%20%E5%9C%83%E5%A0%B4%E8%A9%A6%E9%A8%93",
+   "zh": "https://search.scielo.org/?q=%E7%94%9F%E7%89%A9%E8%82%A5%E6%96%99%20%E7%94%9F%E7%89%A9%E5%88%BA%E6%BF%80%E7%B4%A0%20%E7%94%B0%E9%97%B4%E8%AF%95%E9%AA%8C"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=biofertilizer%20biostimulant%20field%20trial%20yield%20nitrogen%20fixation",
+   "tr": "https://dergipark.org.tr/tr/search?q=biyog%C3%BCbre%20biyostim%C3%BClan%20tarla%20denemesi%20verim%20azot%20fiksasyonu",
+   "de": "https://dergipark.org.tr/tr/search?q=Biod%C3%BCnger%20Biostimulanzien%20Feldversuch%20Stickstofffixierung",
+   "fr": "https://dergipark.org.tr/tr/search?q=biofertilisant%20biostimulant%20essai%20au%20champ%20fixation%20de%20l%27azote",
+   "es": "https://dergipark.org.tr/tr/search?q=biofertilizante%20bioestimulante%20ensayo%20de%20campo%20fijaci%C3%B3n%20de%20nitr%C3%B3geno",
+   "pt": "https://dergipark.org.tr/tr/search?q=biofertilizante%20bioestimulante%20ensaio%20de%20campo%20fixa%C3%A7%C3%A3o%20biol%C3%B3gica%20de%20nitrog%C3%AAnio",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E3%83%90%E3%82%A4%E3%82%AA%E8%82%A5%E6%96%99%20%E3%83%90%E3%82%A4%E3%82%AA%E3%82%B9%E3%83%86%E3%82%A3%E3%83%9F%E3%83%A5%E3%83%A9%E3%83%B3%E3%83%88%20%E5%9C%83%E5%A0%B4%E8%A9%A6%E9%A8%93",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E7%94%9F%E7%89%A9%E8%82%A5%E6%96%99%20%E7%94%9F%E7%89%A9%E5%88%BA%E6%BF%80%E7%B4%A0%20%E7%94%B0%E9%97%B4%E8%AF%95%E9%AA%8C"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=biofertilizer%20biostimulant%20field%20trial%20yield%20nitrogen%20fixation",
+   "tr": "https://hal.science/search/index/?q=biyog%C3%BCbre%20biyostim%C3%BClan%20tarla%20denemesi%20verim%20azot%20fiksasyonu",
+   "de": "https://hal.science/search/index/?q=Biod%C3%BCnger%20Biostimulanzien%20Feldversuch%20Stickstofffixierung",
+   "fr": "https://hal.science/search/index/?q=biofertilisant%20biostimulant%20essai%20au%20champ%20fixation%20de%20l%27azote",
+   "es": "https://hal.science/search/index/?q=biofertilizante%20bioestimulante%20ensayo%20de%20campo%20fijaci%C3%B3n%20de%20nitr%C3%B3geno",
+   "pt": "https://hal.science/search/index/?q=biofertilizante%20bioestimulante%20ensaio%20de%20campo%20fixa%C3%A7%C3%A3o%20biol%C3%B3gica%20de%20nitrog%C3%AAnio",
+   "ja": "https://hal.science/search/index/?q=%E3%83%90%E3%82%A4%E3%82%AA%E8%82%A5%E6%96%99%20%E3%83%90%E3%82%A4%E3%82%AA%E3%82%B9%E3%83%86%E3%82%A3%E3%83%9F%E3%83%A5%E3%83%A9%E3%83%B3%E3%83%88%20%E5%9C%83%E5%A0%B4%E8%A9%A6%E9%A8%93",
+   "zh": "https://hal.science/search/index/?q=%E7%94%9F%E7%89%A9%E8%82%A5%E6%96%99%20%E7%94%9F%E7%89%A9%E5%88%BA%E6%BF%80%E7%B4%A0%20%E7%94%B0%E9%97%B4%E8%AF%95%E9%AA%8C"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=biofertilizer%20biostimulant%20field%20trial%20yield%20nitrogen%20fixation",
+   "tr": "https://agris.fao.org/search/en?query=biyog%C3%BCbre%20biyostim%C3%BClan%20tarla%20denemesi%20verim%20azot%20fiksasyonu",
+   "de": "https://agris.fao.org/search/en?query=Biod%C3%BCnger%20Biostimulanzien%20Feldversuch%20Stickstofffixierung",
+   "fr": "https://agris.fao.org/search/en?query=biofertilisant%20biostimulant%20essai%20au%20champ%20fixation%20de%20l%27azote",
+   "es": "https://agris.fao.org/search/en?query=biofertilizante%20bioestimulante%20ensayo%20de%20campo%20fijaci%C3%B3n%20de%20nitr%C3%B3geno",
+   "pt": "https://agris.fao.org/search/en?query=biofertilizante%20bioestimulante%20ensaio%20de%20campo%20fixa%C3%A7%C3%A3o%20biol%C3%B3gica%20de%20nitrog%C3%AAnio",
+   "ja": "https://agris.fao.org/search/en?query=%E3%83%90%E3%82%A4%E3%82%AA%E8%82%A5%E6%96%99%20%E3%83%90%E3%82%A4%E3%82%AA%E3%82%B9%E3%83%86%E3%82%A3%E3%83%9F%E3%83%A5%E3%83%A9%E3%83%B3%E3%83%88%20%E5%9C%83%E5%A0%B4%E8%A9%A6%E9%A8%93",
+   "zh": "https://agris.fao.org/search/en?query=%E7%94%9F%E7%89%A9%E8%82%A5%E6%96%99%20%E7%94%9F%E7%89%A9%E5%88%BA%E6%BF%80%E7%B4%A0%20%E7%94%B0%E9%97%B4%E8%AF%95%E9%AA%8C"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 51.7,
+ "ram_mb_tepe": 44.3,
+ "ts": "2026-12-13T20:36:12Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 14.8
+}

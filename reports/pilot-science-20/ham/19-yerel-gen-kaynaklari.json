@@ -1,0 +1,1462 @@
+{
+ "no": 19,
+ "ad": "yerel-gen-kaynaklari",
+ "baslik": "Türkiye'nin yerel gen kaynakları",
+ "soru": "Yerel tohumlar, gen bankaları ve yabani akrabalar üzerine hangi araştırmalar var?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "crop wild relatives landraces genetic diversity Turkey gene bank"
+  ],
+  [
+   "tr",
+   "yerel çeşit genetik kaynak gen bankası yabani akraba"
+  ],
+  [
+   "de",
+   "Landsorten genetische Ressourcen Genbank Wildverwandte"
+  ],
+  [
+   "fr",
+   "variétés locales ressources génétiques banque de gènes apparentés sauvages"
+  ],
+  [
+   "es",
+   "variedades locales recursos genéticos banco de germoplasma parientes silvestres"
+  ],
+  [
+   "pt",
+   "variedades crioulas recursos genéticos banco de germoplasma parentes silvestres"
+  ],
+  [
+   "ja",
+   "在来品種 遺伝資源 ジーンバンク"
+  ],
+  [
+   "zh",
+   "地方品种 种质资源 野生近缘种"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "crop wild relatives landraces genetic diversity Turkey gene bank",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "crop wild relatives landraces genetic diversity Turkey gene bank",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "crop wild relatives landraces genetic diversity Turkey gene bank",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "crop wild relatives landraces genetic diversity Turkey gene bank",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "yerel çeşit genetik kaynak gen bankası yabani akraba",
+   "durum": "sonuc_var",
+   "sayi": 4,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "yerel çeşit genetik kaynak gen bankası yabani akraba",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "yerel çeşit genetik kaynak gen bankası yabani akraba",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Landsorten genetische Ressourcen Genbank Wildverwandte",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Landsorten genetische Ressourcen Genbank Wildverwandte",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Landsorten genetische Ressourcen Genbank Wildverwandte",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "variétés locales ressources génétiques banque de gènes apparentés sauvages",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "variétés locales ressources génétiques banque de gènes apparentés sauvages",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "variétés locales ressources génétiques banque de gènes apparentés sauvages",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "variedades locales recursos genéticos banco de germoplasma parientes silvestres",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "variedades locales recursos genéticos banco de germoplasma parientes silvestres",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "variedades locales recursos genéticos banco de germoplasma parientes silvestres",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "variedades crioulas recursos genéticos banco de germoplasma parentes silvestres",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "variedades crioulas recursos genéticos banco de germoplasma parentes silvestres",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "variedades crioulas recursos genéticos banco de germoplasma parentes silvestres",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "在来品種 遺伝資源 ジーンバンク",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "在来品種 遺伝資源 ジーンバンク",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "在来品種 遺伝資源 ジーンバンク",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "地方品种 种质资源 野生近缘种",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "地方品种 种质资源 野生近缘种",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "地方品种 种质资源 野生近缘种",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 144,
+  "ilgili_yayin": 71,
+  "cozum_cumlesi_olan": 15,
+  "olculmus_etki_olan": 7,
+  "dil_basina": {
+   "en": 22,
+   "pt": 12,
+   "bilinmiyor": 11,
+   "es": 11,
+   "fr": 7,
+   "ja": 6,
+   "tr": 1,
+   "de": 1
+  },
+  "acik_erisim": 38,
+  "turkiye_adresli": 4,
+  "ozet_tamamlanan": 12,
+  "ozetsiz": 19,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.33732/td-34",
+   "doi": "10.33732/td-34",
+   "baslik": "Análisis ecogeográfico como herramienta para la conservación de parientes silvestres de cultivos",
+   "yil": 2025,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.33732/td-34",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La aplicación de los criterios de priorización redujo la lista a 578 especies, de las que 137 pertenecen al grupo de Alimentación Humana, 185 al de Pastos y Forraje, 161 al Ornamental y 95 al de Uso Industrial y Otros Usos.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Estas especies están clasificadas como En Peligro de Extinción (4 especies), Protegidas (4 especies) y Vulnerables (2 especies).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Sin embargo, al consultar los Catálogos Autonómicos se constató que aproximadamente el 74% de las especies estaba en al menos un catálogo autonómico y que seis de ellas están protegidas bajo el marco de dos catálogos autonómicos.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18512/1980-6477/rbms.v15n3p557-571",
+   "doi": "10.18512/1980-6477/rbms.v15n3p557-571",
+   "baslik": "ANÁLISE PRELIMINAR DE GERMOPLASMA DE VARIEDADES CRIOULAS DE MILHO DO SUL DO BRASIL",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Revista Brasileira de Milho e Sorgo",
+   "url": "https://doi.org/10.18512/1980-6477/rbms.v15n3p557-571",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A análise de variância sugeriu a presença de variabilidade genética em 17 dos 24 caracteres quantitativos avaliados, indicando que as populações testadas poderiam contribuir efetivamente para o melhoramento genético do milho no sul do Brasil.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A estatura de planta e a inserção da primeira espiga foram elevadas e o comportamento médio de produtividade de grãos das variedades crioulas foi de 2709 kg/ha, sendo baixo na comparação com variedades melhoradas.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Analysis of variance suggested the presence of genetic variability in 17 of the 24 quantitative traits evaluated, indicating that the populations tested could effectively contribute for the genetic improvement of maize in southern Brazil.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:importancia de la conservación de los germoplasmas nativos su diversidad e interés como recursos para enfrentar al cambio climático",
+   "doi": null,
+   "baslik": "Importancia de la conservación de los germoplasmas nativos, su diversidad e interés como recursos para enfrentar al cambio climático",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Epsilon Open Archive (Sveriges lantbruksuniversitet biblioteket (Swedish University of Agricultural Sciences))",
+   "url": "https://pub.epsilon.slu.se/22110/1/Importancia%20de%20la%20conservaci%C3%B3n%20de%20germoplasmas%20nativos.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "La temperatura promedio aumentó 1 °C durante el siglo XX en Sudamérica, pero mostró una gran variabilidad espacial y estacional.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Se produjo un aumento en la frecuencia de las noches cálidas durante el período 1960-2000 en América del Sur por debajo de los 10 °S.Igualmente, hubo una tendencia negativa en lluvias extremas en el sur de Perú y Chile.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "La disminución de las precipitaciones, el aumento de las inundaciones o las temperaturas extremas (> 2 °C) afectarán a la agricultura y afectarán de manera negativa a la seguridad alimentaria en especial en las zonas semiáridas y áridas de Sudamérica.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15446/acag.v65n3.48029",
+   "doi": "10.15446/acag.v65n3.48029",
+   "baslik": "Caracterización reológica de almidón y evaluación morfológica de 20 variedades de musáceas (Musa sp.), del banco de germoplasma Fedeplátano, Chinchiná - Caldas, Colombia",
+   "yil": 2016,
+   "dil": null,
+   "dergi": "Acta Agronómica",
+   "url": "https://doi.org/10.15446/acag.v65n3.48029",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Las variedades Cachaco Pelipita, Fougamou, Kelong Mekintu y SH-3436-9 presentaron porcentajes de materia seca superiores al 35% lo cual indica que estas variedades serian de gran importancia para el sector de las frituras ya que al contener menos agua el proceso se agilizara incrementando el rendim…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Las variedades que presentaron mejores comportamientos frente a las propiedades de viscosidad máxima, breakdown, facilidad de cocción y consistencia fueron FHIA-23, Guineo Enano, Banano Gran Enano, Pompo Comino, lo cual indica que estas variedades tenían gran capacidad para resistir los procesos de…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1051/ocl/2020004",
+   "doi": "10.1051/ocl/2020004",
+   "baslik": "Gene banks for wild and cultivated sunflower genetic resources",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "OCL",
+   "url": "https://doi.org/10.1051/ocl/2020004",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AR",
+    "BG",
+    "CA",
+    "DE",
+    "ES",
+    "FR",
+    "IN",
+    "RO",
+    "RS",
+    "RU",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Modern breeding of sunflower (Helianthus annuus L.), which started 100 years ago, increased the number and the diversity of cultivated forms.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1590/s0102-05362016003015",
+   "doi": "10.1590/s0102-05362016003015",
+   "baslik": "Cultivo e uso de variedades crioulas de abóboras ornamentais no Rio Grande do Sul",
+   "yil": 2016,
+   "dil": "pt",
+   "dergi": "Horticultura Brasileira",
+   "url": "https://doi.org/10.1590/s0102-05362016003015",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Foram entrevistados 12 doadores do BAG e, através destes, foram localizadas outras nove pessoas que também cultivam variedades crioulas de abóboras ornamentais, sendo possível o incremento de três novos acessos para o BAG.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2135/cropsci2016.10.0856",
+   "doi": "10.2135/cropsci2016.10.0856",
+   "baslik": "Utilization of Sunflower Crop Wild Relatives for Cultivated Sunflower Improvement",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Crop Science",
+   "url": "https://doi.org/10.2135/cropsci2016.10.0856",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The estimated annual economic contribution of the wild species for cultivated sunflower is between US$267 to 384 million.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "2519 accessions"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v0i8.1106",
+   "doi": "10.29312/remexca.v0i8.1106",
+   "baslik": "Exploración de germoplasma nativo de maíz en Nuevo León, México",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v0i8.1106",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Las recolecciones de germoplasma, como una fuente de diversidad genética deben ser caracterizadas para un manejo eficiente y un aprovechamiento efectivo que permita el mejoramiento y la productividad en el estado.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "No se descarta la posibilidad de que se haya perdido a través de los años, germoplasma reportado con anterioridad, por lo que las recolectas de maíces nativos deben de continuar en las regiones fisiográficas de Nuevo León.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "El objetivo del presente trabajo fue realizar una recolecta de poblaciones nativas de maíz en las regiones de la Gran Llanura de Norteamérica, Llanura Costera del Golfo Norte y Sierra Madre Oriental, para su conservación ex situ, caracterización y futuro aprovechamiento en diferentes programas…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36524/ric.v7i3.1488",
+   "doi": "10.36524/ric.v7i3.1488",
+   "baslik": "RECURSOS GENÉTICOS DE MILHO: IMPORTÂNCIA E USO NO MELHORAMENTO",
+   "yil": 2021,
+   "dil": "pt",
+   "dergi": "Revista Ifes Ciência",
+   "url": "https://doi.org/10.36524/ric.v7i3.1488",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Ações de conservação, agregação de valor e promoção do uso de acessos preservados em bancos de germoplasma por meio da conservação on farm ou do melhoramento devem ser desenvolvidas de forma conjunta para atingir a adequada preservação de recursos genéticos, permitir o seu uso e ainda para permitir…",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "O objetivo desse trabalho foi rever os recursos genéticos de milho desde a origem deste cereal até o uso da sua biodiversidade em programas de melhoramento com ênfase nas atividades desenvolvidas no âmbito do banco ativo de germoplasma de milho no Brasil preservado na Embrapa Milho e Sorgo em condi…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/genes14010174",
+   "doi": "10.3390/genes14010174",
+   "baslik": "Genetic Diversity, Conservation, and Utilization of Plant Genetic Resources",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Genes",
+   "url": "https://doi.org/10.3390/genes14010174",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU",
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Diversity should be maintained as a genetic resource for the sustainable development of new crop varieties.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:caracterización de variabilidad genética en acervos primarios de caraota phaseolus vulgaris l útiles para programas de premejoramiento genético",
+   "doi": null,
+   "baslik": "Caracterización de variabilidad genética en acervos primarios de caraota (Phaseolus vulgaris L.), útiles para programas de premejoramiento genético",
+   "yil": 2014,
+   "dil": "es",
+   "dergi": "Revista de la Facultad de Agronomía",
+   "url": "https://saber.ucv.ve/ojs/index.php/rev_agro/article/view/5907",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "VE"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Para ampliar la base genética en programas de premejoramiento genético de la caraota se recomienda el uso de los cultivares semi domesticados, debido a su mayor variabilidad morfológica, ausencia de características no deseadas y presencia de alelos de los dos acervos genéticos.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v15i8.3678",
+   "doi": "10.29312/remexca.v15i8.3678",
+   "baslik": "Recursos genéticos de papaya en México y su conservación para el mejoramiento genético",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v15i8.3678",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Por lo tanto, el objetivo del presente trabajo fue explorar la información existente sobre los recursos genéticos de la papaya (Carica papaya L.) en México, en cuanto a su conservación, colecciones biológicas, y el potencial de caracteres sobresalientes para ser incorporados a programas de mejorami…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1111/eva.12059",
+   "doi": "10.1111/eva.12059",
+   "baslik": "Crop‐to‐wild gene flow and spatial genetic structure in the closest wild relatives of the cultivated apple",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "Evolutionary Applications",
+   "url": "https://doi.org/10.1111/eva.12059",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "FR",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The low Sp values suggest high dispersal capacities for the wild apple relatives.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1590/1981.81222016000300008",
+   "doi": "10.1590/1981.81222016000300008",
+   "baslik": "Conservação ex situ e on farm de recursos genéticos: desafios para promover sinergias e complementaridades",
+   "yil": 2016,
+   "dil": "pt",
+   "dergi": "Boletim do Museu Paraense Emílio Goeldi Ciências Humanas",
+   "url": "https://doi.org/10.1590/1981.81222016000300008",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Atualmente, a Organização das Nações Unidas para a Alimentação e a Agricultura (FAO) reconhece que a diversidade genética deve ser mantida não só nos bancos de germoplasma, como também nos sistemas agrícolas locais, onde a participação dos agricultores é fundamental.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1079/9781845938512.0256",
+   "doi": "10.1079/9781845938512.0256",
+   "baslik": "Population level information management for crop wild relatives.",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Agrobiodiversity conservation: securing the diversity of crop wild relatives and landraces",
+   "url": "https://doi.org/10.1079/9781845938512.0256",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A great deal of the development work was devoted to improving the level of atomization of taxonomic and geographic information.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.2298/hel1155039t",
+   "doi": "10.2298/hel1155039t",
+   "baslik": "Genetic resources of sunflower (Helianthus annuus L.) in Turkey",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Helia",
+   "url": "https://doi.org/10.2298/hel1155039t",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.37066/ralap.v18i2.219",
+   "doi": "10.37066/ralap.v18i2.219",
+   "baslik": "UN CASO PARA LA PRESERVACIÓN Y UTILIZACIÓN DE PARIENTES SILVESTRES DE LOS CULTIVOS EN PAPA (Solanum tuberosum L.)",
+   "yil": 2016,
+   "dil": "es",
+   "dergi": "Revista Latinoamericana de la Papa",
+   "url": "https://doi.org/10.37066/ralap.v18i2.219",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "AR"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29133/yyutbd.236388",
+   "doi": "10.29133/yyutbd.236388",
+   "baslik": "Bazı Yerel Sofralık Domates Genotiplerinin Morfolojik ve Fenolojik Olarak Akrabalık Derecelerinin Belirlenmesi",
+   "yil": 2015,
+   "dil": "tr",
+   "dergi": "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi",
+   "url": "https://doi.org/10.29133/yyutbd.236388",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.5772/intechopen.1017679",
+   "doi": "10.5772/intechopen.1017679",
+   "baslik": "Perspective Chapter: Exploiting Landrace Genetic Diversity for Sustainable Crop Improvement",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "IntechOpen eBooks",
+   "url": "https://doi.org/10.5772/intechopen.1017679",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "GH"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18615/anadolu.1451161",
+   "doi": "10.18615/anadolu.1451161",
+   "baslik": "Bitki Genetik Kaynaklarının Ex situ Muhafazasında Tohum Gen Bankalarının Önemi ve Ulusal Tohum Gen Bankası",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "ANADOLU Ege Tarımsal Araştırma Enstitüsü Dergisi",
+   "url": "https://doi.org/10.18615/anadolu.1451161",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1093/jxb/erv122",
+   "doi": "10.1093/jxb/erv122",
+   "baslik": "Exploiting genetic diversity from landraces in wheat breeding for adaptation to climate change",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Journal of Experimental Botany",
+   "url": "https://doi.org/10.1093/jxb/erv122",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "EG",
+    "ES",
+    "JP",
+    "MX",
+    "TR",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.1007/s00122-017-3045-7",
+   "doi": "10.1007/s00122-017-3045-7",
+   "baslik": "Exploring the genetic and adaptive diversity of a pan-Mediterranean crop wild relative: narrow-leafed lupin",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Theoretical and Applied Genetics",
+   "url": "https://doi.org/10.1007/s00122-017-3045-7",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU",
+    "GB"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1111/j.1752-4571.2010.00137.x",
+   "doi": "10.1111/j.1752-4571.2010.00137.x",
+   "baslik": "Evolutionary response of landraces to climate change in centers of crop diversity",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "Evolutionary Applications",
+   "url": "https://doi.org/10.1111/j.1752-4571.2010.00137.x",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "CO",
+    "IT",
+    "MX",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1590/s0103-20032008000200005",
+   "doi": "10.1590/s0103-20032008000200005",
+   "baslik": "Sementes crioulas: o estado da arte no Rio Grande do Sul",
+   "yil": 2008,
+   "dil": "pt",
+   "dergi": "Revista de Economia e Sociologia Rural",
+   "url": "https://doi.org/10.1590/s0103-20032008000200005",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.53471/bahce.1508917",
+   "doi": "10.53471/bahce.1508917",
+   "baslik": "Marulda (Lactuca sativa var. Longifolia L.) Gen Havuzu Oluşturma Kapsamında Yerel Genetik Kaynakların Toplanması ve Morfolojik Karakterizasyon Çalışmaları",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "Bahçe",
+   "url": "https://doi.org/10.53471/bahce.1508917",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:applying figs to crop wild relatives and landraces in europe",
+   "doi": null,
+   "baslik": "Applying FIGS to crop wild relatives and landraces in Europe",
+   "yil": 2012,
+   "dil": "en",
+   "dergi": "CGSPace A Repository of Agricultural Research Outputs (Consultative Group for International Agricultural Research)",
+   "url": "https://hdl.handle.net/10568/42101",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:uso valoração e experiências exitosas com recursos genéticos vegetais no cerrado caatinga e pampa recursos genéticos do bioma pampa",
+   "doi": null,
+   "baslik": "Uso, Valoração e experiências exitosas com Recursos Genéticos Vegetais no Cerrado, Caatinga e Pampa: RECURSOS GENÉTICOS DO BIOMA PAMPA.",
+   "yil": 2012,
+   "dil": "pt",
+   "dergi": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+   "url": "http://www.alice.cnptia.embrapa.br/handle/doc/938607",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.52832/wed.221.1319",
+   "doi": "10.52832/wed.221.1319",
+   "baslik": "RECURSOS GENÉTICOS DO CACAUEIRO E ADAPTAÇÃO CLIMÁTICA: O PAPEL ESTRATÉGICO DO BANCO ATIVO DE GERMOPLASMA DA CEPLAC NA CONSERVAÇÃO DA BIODIVERSIDADE AGRÍCOLA",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Pesquisas Agronômicas: aspectos gerais e avanços tecnológicos",
+   "url": "https://doi.org/10.52832/wed.221.1319",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4060/cc6530es",
+   "doi": "10.4060/cc6530es",
+   "baslik": "Catálogo de recursos genéticos nativos de maíces blancos conservados en el Banco Nacional de Germoplasma de Nicaragua",
+   "yil": 2023,
+   "dil": "es",
+   "dergi": "FAO eBooks",
+   "url": "https://doi.org/10.4060/cc6530es",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:conservação ex situ de recursos genéticos",
+   "doi": null,
+   "baslik": "Conservação ex situ de recursos genéticos.",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)",
+   "url": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1111975",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22533/at.ed.86319180711",
+   "doi": "10.22533/at.ed.86319180711",
+   "baslik": "DIVERSIDADE GENÉTICA ENTRE ACESSOS DO BANCO DE GERMOPLASMA DE MACIEIRA DA EPAGRI",
+   "yil": 2019,
+   "dil": "pt",
+   "dergi": "Inventário de Recursos Genéticos",
+   "url": "https://doi.org/10.22533/at.ed.86319180711",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.22201/fesz.23958723e.2018.0.159",
+   "doi": "10.22201/fesz.23958723e.2018.0.159",
+   "baslik": "Domesticación, diversidad y recursos genéticos y genómicos de México: El caso de las calabazas",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "TIP Revista Especializada en Ciencias Químico-Biológicas",
+   "url": "https://doi.org/10.22201/fesz.23958723e.2018.0.159",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12816/0028836",
+   "doi": "10.12816/0028836",
+   "baslik": "La Valorisation et l’Utilisation des Ressources Génétiques Locales , Moyens de leur Conservation Durable en Tunisie = Valorization and Use of Local Genetic Resources , Sustainable Ways of Conservation in Tunisia",
+   "yil": 2015,
+   "dil": "fr",
+   "dergi": "Annales de l'Inrat",
+   "url": "https://doi.org/10.12816/0028836",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.20870/productions-animales.2012.25.5.3230",
+   "doi": "10.20870/productions-animales.2012.25.5.3230",
+   "baslik": "Diversité des formes de valorisation des populations animales locales et gestion des ressources génétiques animales",
+   "yil": 2012,
+   "dil": null,
+   "dergi": "INRAE Productions Animales",
+   "url": "https://doi.org/10.20870/productions-animales.2012.25.5.3230",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1079/9781845938512.0007",
+   "doi": "10.1079/9781845938512.0007",
+   "baslik": "<i>In situ</i> conservation of crop wild relatives: a strategy for identifying priority genetic reserve sites.",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Agrobiodiversity conservation: securing the diversity of crop wild relatives and landraces",
+   "url": "https://doi.org/10.1079/9781845938512.0007",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1079/9781845938512.0072",
+   "doi": "10.1079/9781845938512.0072",
+   "baslik": "Quality standards for genetic reserve conservation of crop wild relatives.",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Agrobiodiversity conservation: securing the diversity of crop wild relatives and landraces",
+   "url": "https://doi.org/10.1079/9781845938512.0072",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "ES"
+   ],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21930/rcta.vol11_num1_art:198",
+   "doi": "10.21930/rcta.vol11_num1_art:198",
+   "baslik": "Estado del arte de los recursos genéticos vegetales en Colombia: Sistema de Bancos de Germoplasma",
+   "yil": 2010,
+   "dil": "es",
+   "dergi": "Ciencia y Tecnología Agropecuaria",
+   "url": "https://doi.org/10.21930/rcta.vol11_num1_art:198",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.32958/gastoria.1598742",
+   "doi": "10.32958/gastoria.1598742",
+   "baslik": "YABANİ BİTKİLERİN VE YEREL OTLARIN GİRESUN YEMEK KÜLTÜRÜNDEKİ YERİ",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Gastroia: Journal of Gastronomy And Travel Research",
+   "url": "https://doi.org/10.32958/gastoria.1598742",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21930/agrosavia.escaneocientifico.2024.6",
+   "doi": "10.21930/agrosavia.escaneocientifico.2024.6",
+   "baslik": "Escaneo científico sobre tendencias en conservación integral de germoplasma",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": null,
+   "url": "https://doi.org/10.21930/agrosavia.escaneocientifico.2024.6",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.33326/26176033.2013.16.353",
+   "doi": "10.33326/26176033.2013.16.353",
+   "baslik": "EVALUACIÓN INTEGRAL DE SEIS VARIEDADES DE ACEITUNA (Olea europaea L) ACEITERAS DEL BANCO DE GERMOPLASMA DE OLIVO DEL INPREX - UNJBG - TACNA",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Ciencia &amp; Desarrollo",
+   "url": "https://doi.org/10.33326/26176033.2013.16.353",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.1051/ocl/2020004",
+   "doi": "10.1051/ocl/2020004",
+   "pmcid": null,
+   "pdf": "https://www.ocl-journal.org/articles/ocl/pdf/2020/01/ocl200004s.pdf",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.1590/s0102-05362016003015",
+   "doi": "10.1590/s0102-05362016003015",
+   "pmcid": null,
+   "pdf": "https://www.scielo.br/pdf/hb/v34n3/1806-9991-hb-34-03-00398.pdf",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.2135/cropsci2016.10.0856",
+   "doi": "10.2135/cropsci2016.10.0856",
+   "pmcid": null,
+   "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2135/cropsci2016.10.0856",
+   "lisans": "cc-by-nc-nd",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=crop%20wild%20relatives%20landraces%20genetic%20diversity%20Turkey%20gene%20bank",
+   "tr": "https://search.scielo.org/?q=yerel%20%C3%A7e%C5%9Fit%20genetik%20kaynak%20gen%20bankas%C4%B1%20yabani%20akraba",
+   "de": "https://search.scielo.org/?q=Landsorten%20genetische%20Ressourcen%20Genbank%20Wildverwandte",
+   "fr": "https://search.scielo.org/?q=vari%C3%A9t%C3%A9s%20locales%20ressources%20g%C3%A9n%C3%A9tiques%20banque%20de%20g%C3%A8nes%20apparent%C3%A9s%20sauvages",
+   "es": "https://search.scielo.org/?q=variedades%20locales%20recursos%20gen%C3%A9ticos%20banco%20de%20germoplasma%20parientes%20silvestres",
+   "pt": "https://search.scielo.org/?q=variedades%20crioulas%20recursos%20gen%C3%A9ticos%20banco%20de%20germoplasma%20parentes%20silvestres",
+   "ja": "https://search.scielo.org/?q=%E5%9C%A8%E6%9D%A5%E5%93%81%E7%A8%AE%20%E9%81%BA%E4%BC%9D%E8%B3%87%E6%BA%90%20%E3%82%B8%E3%83%BC%E3%83%B3%E3%83%90%E3%83%B3%E3%82%AF",
+   "zh": "https://search.scielo.org/?q=%E5%9C%B0%E6%96%B9%E5%93%81%E7%A7%8D%20%E7%A7%8D%E8%B4%A8%E8%B5%84%E6%BA%90%20%E9%87%8E%E7%94%9F%E8%BF%91%E7%BC%98%E7%A7%8D"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=crop%20wild%20relatives%20landraces%20genetic%20diversity%20Turkey%20gene%20bank",
+   "tr": "https://dergipark.org.tr/tr/search?q=yerel%20%C3%A7e%C5%9Fit%20genetik%20kaynak%20gen%20bankas%C4%B1%20yabani%20akraba",
+   "de": "https://dergipark.org.tr/tr/search?q=Landsorten%20genetische%20Ressourcen%20Genbank%20Wildverwandte",
+   "fr": "https://dergipark.org.tr/tr/search?q=vari%C3%A9t%C3%A9s%20locales%20ressources%20g%C3%A9n%C3%A9tiques%20banque%20de%20g%C3%A8nes%20apparent%C3%A9s%20sauvages",
+   "es": "https://dergipark.org.tr/tr/search?q=variedades%20locales%20recursos%20gen%C3%A9ticos%20banco%20de%20germoplasma%20parientes%20silvestres",
+   "pt": "https://dergipark.org.tr/tr/search?q=variedades%20crioulas%20recursos%20gen%C3%A9ticos%20banco%20de%20germoplasma%20parentes%20silvestres",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E5%9C%A8%E6%9D%A5%E5%93%81%E7%A8%AE%20%E9%81%BA%E4%BC%9D%E8%B3%87%E6%BA%90%20%E3%82%B8%E3%83%BC%E3%83%B3%E3%83%90%E3%83%B3%E3%82%AF",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E5%9C%B0%E6%96%B9%E5%93%81%E7%A7%8D%20%E7%A7%8D%E8%B4%A8%E8%B5%84%E6%BA%90%20%E9%87%8E%E7%94%9F%E8%BF%91%E7%BC%98%E7%A7%8D"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=crop%20wild%20relatives%20landraces%20genetic%20diversity%20Turkey%20gene%20bank",
+   "tr": "https://hal.science/search/index/?q=yerel%20%C3%A7e%C5%9Fit%20genetik%20kaynak%20gen%20bankas%C4%B1%20yabani%20akraba",
+   "de": "https://hal.science/search/index/?q=Landsorten%20genetische%20Ressourcen%20Genbank%20Wildverwandte",
+   "fr": "https://hal.science/search/index/?q=vari%C3%A9t%C3%A9s%20locales%20ressources%20g%C3%A9n%C3%A9tiques%20banque%20de%20g%C3%A8nes%20apparent%C3%A9s%20sauvages",
+   "es": "https://hal.science/search/index/?q=variedades%20locales%20recursos%20gen%C3%A9ticos%20banco%20de%20germoplasma%20parientes%20silvestres",
+   "pt": "https://hal.science/search/index/?q=variedades%20crioulas%20recursos%20gen%C3%A9ticos%20banco%20de%20germoplasma%20parentes%20silvestres",
+   "ja": "https://hal.science/search/index/?q=%E5%9C%A8%E6%9D%A5%E5%93%81%E7%A8%AE%20%E9%81%BA%E4%BC%9D%E8%B3%87%E6%BA%90%20%E3%82%B8%E3%83%BC%E3%83%B3%E3%83%90%E3%83%B3%E3%82%AF",
+   "zh": "https://hal.science/search/index/?q=%E5%9C%B0%E6%96%B9%E5%93%81%E7%A7%8D%20%E7%A7%8D%E8%B4%A8%E8%B5%84%E6%BA%90%20%E9%87%8E%E7%94%9F%E8%BF%91%E7%BC%98%E7%A7%8D"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=crop%20wild%20relatives%20landraces%20genetic%20diversity%20Turkey%20gene%20bank",
+   "tr": "https://agris.fao.org/search/en?query=yerel%20%C3%A7e%C5%9Fit%20genetik%20kaynak%20gen%20bankas%C4%B1%20yabani%20akraba",
+   "de": "https://agris.fao.org/search/en?query=Landsorten%20genetische%20Ressourcen%20Genbank%20Wildverwandte",
+   "fr": "https://agris.fao.org/search/en?query=vari%C3%A9t%C3%A9s%20locales%20ressources%20g%C3%A9n%C3%A9tiques%20banque%20de%20g%C3%A8nes%20apparent%C3%A9s%20sauvages",
+   "es": "https://agris.fao.org/search/en?query=variedades%20locales%20recursos%20gen%C3%A9ticos%20banco%20de%20germoplasma%20parientes%20silvestres",
+   "pt": "https://agris.fao.org/search/en?query=variedades%20crioulas%20recursos%20gen%C3%A9ticos%20banco%20de%20germoplasma%20parentes%20silvestres",
+   "ja": "https://agris.fao.org/search/en?query=%E5%9C%A8%E6%9D%A5%E5%93%81%E7%A8%AE%20%E9%81%BA%E4%BC%9D%E8%B3%87%E6%BA%90%20%E3%82%B8%E3%83%BC%E3%83%B3%E3%83%90%E3%83%B3%E3%82%AF",
+   "zh": "https://agris.fao.org/search/en?query=%E5%9C%B0%E6%96%B9%E5%93%81%E7%A7%8D%20%E7%A7%8D%E8%B4%A8%E8%B5%84%E6%BA%90%20%E9%87%8E%E7%94%9F%E8%BF%91%E7%BC%98%E7%A7%8D"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 52.4,
+ "ram_mb_tepe": 247.6,
+ "ts": "2026-12-13T20:41:41Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 17.6
+}

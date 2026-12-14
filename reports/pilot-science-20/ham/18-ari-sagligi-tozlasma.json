@@ -1,0 +1,1593 @@
+{
+ "no": 18,
+ "ad": "ari-sagligi-tozlasma",
+ "baslik": "Arı sağlığı ve yeni nesil tozlaşma",
+ "soru": "Arı sağlığı, doğal ve robotik tozlaşma bitkisel üretimi nasıl etkiler?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "honey bee health pollination crop yield pollinator"
+  ],
+  [
+   "tr",
+   "bal arısı sağlığı tozlaşma verim"
+  ],
+  [
+   "de",
+   "Bienengesundheit Bestäubung Ertrag"
+  ],
+  [
+   "fr",
+   "santé des abeilles pollinisation rendement"
+  ],
+  [
+   "es",
+   "salud de las abejas polinización rendimiento"
+  ],
+  [
+   "pt",
+   "saúde das abelhas polinização produtividade"
+  ],
+  [
+   "ja",
+   "ミツバチ 受粉 健康"
+  ],
+  [
+   "zh",
+   "蜜蜂 授粉 健康"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "honey bee health pollination crop yield pollinator",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "honey bee health pollination crop yield pollinator",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "honey bee health pollination crop yield pollinator",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "honey bee health pollination crop yield pollinator",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "bal arısı sağlığı tozlaşma verim",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 9
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "bal arısı sağlığı tozlaşma verim",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "bal arısı sağlığı tozlaşma verim",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Bienengesundheit Bestäubung Ertrag",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Bienengesundheit Bestäubung Ertrag",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Bienengesundheit Bestäubung Ertrag",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "santé des abeilles pollinisation rendement",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "santé des abeilles pollinisation rendement",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "santé des abeilles pollinisation rendement",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "salud de las abejas polinización rendimiento",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "salud de las abejas polinización rendimiento",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "salud de las abejas polinización rendimiento",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "saúde das abelhas polinização produtividade",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "saúde das abelhas polinização produtividade",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "saúde das abelhas polinização produtividade",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "ミツバチ 受粉 健康",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "ミツバチ 受粉 健康",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "ミツバチ 受粉 健康",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "蜜蜂 授粉 健康",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "蜜蜂 授粉 健康",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "蜜蜂 授粉 健康",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 155,
+  "ilgili_yayin": 109,
+  "cozum_cumlesi_olan": 25,
+  "olculmus_etki_olan": 10,
+  "dil_basina": {
+   "bilinmiyor": 22,
+   "en": 21,
+   "fr": 17,
+   "pt": 14,
+   "es": 14,
+   "tr": 12,
+   "de": 8,
+   "zh": 1
+  },
+  "acik_erisim": 70,
+  "turkiye_adresli": 8,
+  "ozet_tamamlanan": 9,
+  "ozetsiz": 27,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "doi:10.1016/j.agee.2021.107556",
+   "doi": "10.1016/j.agee.2021.107556",
+   "baslik": "The effect of protective covers on pollinator health and pollination service delivery",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Agriculture Ecosystems & Environment",
+   "url": "https://doi.org/10.1016/j.agee.2021.107556",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AU",
+    "NZ"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "We conducted a systematic literature review to synthesise knowledge about the effect of protective covers on pollinator health and pollination services and identified 290 relevant studies.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Bees were the dominant taxon used in protected systems (90%), represented by eusocial bees (e.g., bumble bees (Bombus spp.), honey bees (Apis spp.), stingless bees (Apidae: Meliponini)) and solitary bees (e.g., Amegilla spp., Megachile spp., and Osmia spp.).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Of the studies that assessed pollination services, 96% indicate that pollinators were active on the crop and/or their visits resulted in improved fruit production compared with flowers not visited by insects (i.e., insect visits prevented, or flowers were self- or mechanically pollinated).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-025-20265-6",
+   "doi": "10.1038/s41598-025-20265-6",
+   "baslik": "Pollination by honeybee increases yield and quality of faba bean (Vicia faba L.) in semi-arid regions of Egypt",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-025-20265-6",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "GB"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Our results demonstrate that OPP exhibited a 97.9% increase in pod formation, and an 86.7% higher percentage of flowers developing into pods compared to NPP.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Seed weight increased by 35.4%, and seed length by 27.8%, in OPP.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Average temperature and outgoing foragers were negatively correlated, suggesting bees reduce foraging activity under high heat.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.9734/arrb/2014/10200",
+   "doi": "10.9734/arrb/2014/10200",
+   "baslik": "The Economic Value of Bees as Pollinators of Crops in Iran",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Annual Research & Review in Biology",
+   "url": "https://doi.org/10.9734/arrb/2014/10200",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IR"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The economic value of crop pollination by bees was 6.59 billion dollars, of which, 5.72 billion dollars is attributable to the pollinators that are honey bees and 0.87 billion dollars is attributable to native bees.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A decline in the population of insect pollinators in ecosystems can result in a decrease in crop production, vegetation cover, an extinction of a number of plant species, and as a result the degradation of ecosystem services and health.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The economic value of bee pollinators was determined based on the portion of the value of crops attributed to pollination by bees.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-020-59995-0",
+   "doi": "10.1038/s41598-020-59995-0",
+   "baslik": "Bees increase crop yield in an alleged pollinator-independent almond variety",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-020-59995-0",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "AR",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Fruit set was 60% higher in bee-pollinated than bee-isolated trees, which translated into a 20% increase in kernel yield.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Based on these results, we recommend the use of bees, whether they are wild or managed, to maximize yield even in self-fertile almond varieties.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:importância das abelhas na produção agrícola",
+   "doi": null,
+   "baslik": "IMPORTÂNCIA DAS ABELHAS NA PRODUÇÃO AGRÍCOLA",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Anais da Feira do Conhecimento Tecnológico e Científico",
+   "url": "https://publicacoes.ifc.edu.br/index.php/fetec/article/view/6302",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Um exemplo é o café, que teria uma redução de produtividade em mais de 30% sem a polinização por abelhas.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "A presente análise deve promover a reflexão sobre as práticas que prejudicam esses insetos e também a conscientização sobre sua importância.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:as dificuldades da polinização na agricultura através da especie de abelha europeia apis mellifera",
+   "doi": null,
+   "baslik": "AS DIFICULDADES DA POLINIZAÇÃO NA AGRICULTURA ATRAVÉS DA ESPECIE DE ABELHA EUROPEIA APIS MELLIFERA",
+   "yil": 2017,
+   "dil": "pt",
+   "dergi": "ANAIS DO FÓRUM DE INICIAÇÃO CIENTÍFICA DO UNIFUNEC",
+   "url": "https://seer.unifunec.edu.br/index.php/forum/article/view/3182",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Entre 2000 e 2010 o uso de agrotóxicos aumentou cerca de 700% e em 2008 o Brasil foi classificado como maior consumidor de agrotóxicos do planeta, contabilizando anualmente mais de 300 mil toneladas de insumos químicos e 130 mil toneladas de ingredientes ativos dispersos no ambiente.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "CONCLUSÃO: Conhecendo a grande importância dessa espécie, considerando que todos os indivíduos estão interligados por relações de eussociabilidade, é necessário promover mudanças em alguns aspectos no manejo da agricultura brasileira, intensificando o uso de controle biológico reduzindo o uso de pe…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1201/b11318-19",
+   "doi": "10.1201/b11318-19",
+   "baslik": "Understanding the Impact of Honey Bee Disorders on Crop Pollination",
+   "yil": 2011,
+   "dil": "en",
+   "dergi": "Honey Bee Colony Health",
+   "url": "https://doi.org/10.1201/b11318-19",
+   "acik_erisim": true,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In the case of honey bees, a eusocial pollinator used widely in agriculture, disorders can affect pollination at any of three levels: (1) by impairing pollination efficacy of compromised individuals, (2) by impairing efficacy of compromised colonies, or (3) by reducing the availability of pollinato…",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The available evidence suggests that honey bee disorders impact pollination through the simple agency of killing colonies; however, hypotheses should be framed and tested with different model bee disorders, different pollinator species, and different model plants.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5377/ribcc.v8i15.14307",
+   "doi": "10.5377/ribcc.v8i15.14307",
+   "baslik": "Caracterización de plantas melíferas en la producción y conservación de las abejas",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Revista Iberoamericana de Bioeconomía y Cambio Climático",
+   "url": "https://doi.org/10.5377/ribcc.v8i15.14307",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "NI"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "As a result of the study, 50 plants belonging to 10 types of different families were identified, thus highlighting the Fabaceae family, it was also determined that there is a greater flowering between the months of March - May, and September - October, flowering decreases in all the zones.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "50 plants"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:impacto de las abejas apis mellifera l como agentes polinizadores en el rendimiento del cultivo de arveja pisum sativum l var televisión en el cantón riobamba provincia de chimborazo",
+   "doi": null,
+   "baslik": "Impacto de las Abejas (Apis mellifera L.) Como Agentes Polinizadores en el Rendimiento del cultivo de Arveja (Pisum sativum L.), Var. Televisión en el Cantón Riobamba, Provincia de Chimborazo",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Dominio de las Ciencias",
+   "url": "https://dialnet.unirioja.es/descarga/articulo/7504272.pdf",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Los mejores resultados obtenidos fue en el tratamiento T1 (Túnel con malla entomológica más abejas), comparado con el T2 (Túnel con malla antiafidos sin presencia de insectos) en los siguientes parámetros: menor número días (1,18) transcurridos desde la polinización a formación de vaina, 30.8% más…",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1051/ocl/2017050",
+   "doi": "10.1051/ocl/2017050",
+   "baslik": "Effet de l'activité des insectes pollinisateurs sur la pollinisation et le rendement du tournesol de consommation",
+   "yil": 2017,
+   "dil": "fr",
+   "dergi": "OCL",
+   "url": "https://doi.org/10.1051/ocl/2017050",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Yields of sunflowers have been stagnant over the past 30 years in France, and improvement of sunflower pollination has been proposed as a mean to increase yields in agricultural settings.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1111/aab.70097",
+   "doi": "10.1111/aab.70097",
+   "baslik": "Adequate honey bee density reduces the need for artificial pollination methods in a highly pollinator‐dependent crop",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Annals of Applied Biology",
+   "url": "https://doi.org/10.1111/aab.70097",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "However, a lack of clear pollination management guidelines, such as visitation frequency thresholds, hinders the opportunity to determine when corrective actions, particularly artificial pollination, should be applied to prevent kiwifruit production loss.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "were needed to reduce quality‐related deficits to near zero.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1016/j.sajb.2020.09.030",
+   "doi": "10.1016/j.sajb.2020.09.030",
+   "baslik": "Honey bees are important pollinators of South African blueberries despite their inability to sonicate",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "South African Journal of Botany",
+   "url": "https://doi.org/10.1016/j.sajb.2020.09.030",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "ZA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "We found that honey bee pollinated blueberry yields were lower than yields achieved through hand pollination, suggesting that there is potentially room to improve honey bee pollination.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Our results show that honey bees significantly increased berry mass and diameter.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1073/pnas.1517092112",
+   "doi": "10.1073/pnas.1517092112",
+   "baslik": "Non-bee insects are important contributors to global crop pollination",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Proceedings of the National Academy of Sciences",
+   "url": "https://doi.org/10.1073/pnas.1517092112",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "AR",
+    "AU",
+    "BR",
+    "CA",
+    "CH",
+    "DE",
+    "ES",
+    "GB",
+    "IE",
+    "IL",
+    "IT",
+    "JP",
+    "MX",
+    "NL",
+    "NZ",
+    "PL",
+    "PT",
+    "SE",
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "These results strongly suggest that non-bee insect pollinators play a significant role in global crop production and respond differently than bees to landscape structure, probably making their crop pollination services more robust to changes in land use.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "In the subset of studies that measured fruit set, fruit set increased with non-bee insect visits independently of bee visitation rates, indicating that non-bee insects provide a unique benefit that is not provided by bees.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0070182",
+   "doi": "10.1371/journal.pone.0070182",
+   "baslik": "Crop Pollination Exposes Honey Bees to Pesticides Which Alters Their Susceptibility to the Gut Pathogen Nosema ceranae",
+   "yil": 2013,
+   "dil": "en",
+   "dergi": "PLoS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0070182",
+   "acik_erisim": true,
+   "lisans": "public-domain",
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The insecticides esfenvalerate and phosmet were at a concentration higher than their median lethal dose in at least one pollen sample.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "While fungicides are typically seen as fairly safe for honey bees, we found an increased probability of Nosema infection in bees that consumed pollen with a higher fungicide load.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.24925/turjaf.v14i2.556-568.8541",
+   "doi": "10.24925/turjaf.v14i2.556-568.8541",
+   "baslik": "Kastamonu Kırsalında Arıcılık Faaliyetleri",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Turkish Journal of Agriculture - Food Science and Technology",
+   "url": "https://doi.org/10.24925/turjaf.v14i2.556-568.8541",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Bu bağlamda arıcılık faaliyetlerinde karşılaşılan sorunlar belirlenmeye çalışılarak çözüm önerileri sunulmuştur.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Elde edilen veriler doğrudan aktarılmış, mevcut bulgular doğrultusunda öneriler sunulmuştur.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.38211/joarps.2025.06.306",
+   "doi": "10.38211/joarps.2025.06.306",
+   "baslik": "The Impact of Honeybee in Pollination, Seed Setting and Yield of Niger (Guizotia abyssinica): A Review",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Journal of Applied Research in Plant Sciences",
+   "url": "https://joarps.org/index.php/ojs/article/view/306",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "PK"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Studies have shown that open pollination by honey bees significantly improves seed set, oil content, and germination rates, resulting in a substantial increase in crop productivity compared to self-pollination.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s43247-025-02082-x",
+   "doi": "10.1038/s43247-025-02082-x",
+   "baslik": "Poor air quality raises mortality in honey bees, a concern for all pollinators",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Communications Earth & Environment",
+   "url": "https://doi.org/10.1038/s43247-025-02082-x",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CA"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The risk of honey bee mortality increased with poor air quality (ozone and Air Quality Health Index) but was substantially reduced in regions with greater vegetation availability (Normalized Difference Vegetation Index).",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:a importância da suplementação para abelhas",
+   "doi": null,
+   "baslik": "A importância da suplementação para abelhas",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Caderno Verde de Agroecologia e Desenvolvimento Sustentável",
+   "url": "https://www.gvaa.com.br/revista/index.php/CVADS/article/view/10937",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "No entanto, a composição e a qualidade dos suplementos devem ser cuidadosamente ajustadas para evitar desequilíbrios nutricionais e efeitos adversos à saúde das colônias.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:la phytopharmacovigilance au service de la santé des abeilles",
+   "doi": null,
+   "baslik": "La phytopharmacovigilance au service de la santé des abeilles",
+   "yil": 2019,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-02537112",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Plusieurs facteurs liés à l'intensification de l'agriculture ont un impact sur les populations d'insectes pollinisateurs, comme la fragmentation du paysage qui entraîne une diminution et un éparpillement des habitats secondaires refuges (haies, bosquets) ou les pratiques agricoles en elles-mêmes, c…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.15454/ljuuog",
+   "doi": "10.15454/ljuuog",
+   "baslik": "DEPHY-Abeille, un réseau de systèmes de grandes cultures innovants, économes en pesticides et favorables aux abeilles : Co-construction, mise à l’épreuve et évaluation.",
+   "yil": 2019,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.science/hal-02478440v1/document",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Ceux-ci visaient à favoriser l’expression de la flore adventice messicole des cultures comme ressource alimentaire complémentaire des insectes pollinisateurs dans les parcelles, tout en répondant aux objectifs Ecophyto de baisse de l’indice de fréquence de traitement (IFT) et à assurer une rentabil…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55905/rdelosv17.n61-126",
+   "doi": "10.55905/rdelosv17.n61-126",
+   "baslik": "A importância das abelhas sem ferrão na polinização das culturas agrícolas no Brasil",
+   "yil": 2024,
+   "dil": null,
+   "dergi": "REVISTA DELOS",
+   "url": "https://doi.org/10.55905/rdelosv17.n61-126",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by-nc/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Portanto, a proteção e o manejo adequado dessas abelhas devem ser prioridades para promover a sustentabilidade e a segurança alimentar no país.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21829/azm.2023.3912565",
+   "doi": "10.21829/azm.2023.3912565",
+   "baslik": "¿Qué sabemos de las abejas sin aguijón (Hymenoptera: Apidae, Meliponini) en México?: Diversidad, Ecología y polinización",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "ACTA ZOOLÓGICA MEXICANA (N.S.)",
+   "url": "https://doi.org/10.21829/azm.2023.3912565",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-sa/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Nuestro objetivo fue sintetizar la información disponible para México e identificar áreas de oportunidad en el estudio de estas abejas, con el fin de promover mejores estrategias de conservación y manejo.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.51189/coneamb2023/19927",
+   "doi": "10.51189/coneamb2023/19927",
+   "baslik": "COMO AS MUDANÇAS CLIMÁTICAS PODEM AFETAR A POLINIZAÇÃO NOS TRÓPICOS? EFEITO DA SECA SOBRE A SINALIZAÇÃO QUÍMICA DAS FLORES ÀS ABELHAS",
+   "yil": 2023,
+   "dil": "pt",
+   "dergi": "Anais do III Congresso Nacional On-line de Conservação e Educação Ambiental",
+   "url": "https://doi.org/10.51189/coneamb2023/19927",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "No entanto, com as mudanças nos padrões de precipitação previstas pelo Painel Intergovernamental sobre Mudanças Climáticas (Intergovernmental Panel on Climate Change -IPCC, em inglês) a comunicação plantapolinizador pode ser afetada, o que pode ter consequências graves para o ecossistema e a econom…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.6008/cbpc2179-6858.2021.003.0009",
+   "doi": "10.6008/cbpc2179-6858.2021.003.0009",
+   "baslik": "Impactos da poluição atmosférica no processo de polinização das abelhas: cidade do Rio de Janeiro",
+   "yil": 2021,
+   "dil": null,
+   "dergi": "Revista Ibero-Americana de Ciências Ambientais",
+   "url": "https://doi.org/10.6008/cbpc2179-6858.2021.003.0009",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Todavia, estudos indicam a diminuição da população em espécies de abelhas em todo o planeta, relacionando tal fato com a poluição atmosférica, principalmente pelo aumento nos níveis de óxidos de nitrogênio (NOx), tendo como principal causa as emissões veiculares.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1590/s1519-99402012000200022",
+   "doi": "10.1590/s1519-99402012000200022",
+   "baslik": "Produtividade de mel e comportamento defensivo como índices de melhoramento genético de abelhas africanizadas (Apis mellifera L.)",
+   "yil": 2012,
+   "dil": null,
+   "dergi": "Revista Brasileira de Saúde e Produção Animal",
+   "url": "https://doi.org/10.1590/s1519-99402012000200022",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Este experimento foi conduzido com o objetivo de avaliar a correlação entre a produtividade de mel e o comportamento defensivo em colmeias de abelhas africanizadas Apis mellifera Linnaeus como índices de melhoramento genético.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36560/19520262260",
+   "doi": "10.36560/19520262260",
+   "baslik": "Abelhas sociais manejadas e polinização agrícola: importância ecológica, produtiva e desafios para a sanidade das colônias",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Scientific Electronic Archives",
+   "url": "https://doi.org/10.36560/19520262260",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:bal arılarında refah",
+   "doi": null,
+   "baslik": "Bal Arılarında Refah",
+   "yil": 2020,
+   "dil": "tr",
+   "dergi": "DergiPark",
+   "url": "https://dergipark.org.tr/tr/pub/bdhad/issue/51995/677984",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.1603/ice.2016.104847",
+   "doi": "10.1603/ice.2016.104847",
+   "baslik": "Assessment of honey bee health stressors and suggested management strategies for sustainable pollination, improved crop yield, and food security in North-Central Nigeria",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "2016 International Congress of Entomology",
+   "url": "https://doi.org/10.1603/ice.2016.104847",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4314/acsj.v26i1.1",
+   "doi": "10.4314/acsj.v26i1.1",
+   "baslik": "Western honey bee management for crop pollination",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "African Crop Science Journal",
+   "url": "https://doi.org/10.4314/acsj.v26i1.1",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BJ"
+   ],
+   "bulan": [
+    "openalex:en",
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.47149/pemo.v8.e15982",
+   "doi": "10.47149/pemo.v8.e15982",
+   "baslik": "Abelhas e polinização: uma análise dos livros didáticos",
+   "yil": 2026,
+   "dil": null,
+   "dergi": "Práticas Educativas, Memórias e Oralidades - Rev. Pemo",
+   "url": "https://doi.org/10.47149/pemo.v8.e15982",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.18617/liinc.v17i1.5608",
+   "doi": "10.18617/liinc.v17i1.5608",
+   "baslik": "Polinização, Abelhas-robô e a neutralidade da tecnologia",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Liinc em Revista",
+   "url": "https://doi.org/10.18617/liinc.v17i1.5608",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37885/250819869",
+   "doi": "10.37885/250819869",
+   "baslik": "MELANCIA: O PAPEL DAS ABELHAS NA POLINIZAÇÃO",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Editora Científica Digital eBooks",
+   "url": "https://doi.org/10.37885/250819869",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:benefícios da conectividade das colmeias para o bem estar das abelhas",
+   "doi": null,
+   "baslik": "Benefícios da conectividade das colmeias para o bem-estar das abelhas",
+   "yil": 2024,
+   "dil": "pt",
+   "dergi": "Caderno Verde de Agroecologia e Desenvolvimento Sustentável",
+   "url": "https://www.gvaa.com.br/revista/index.php/CVADS/article/view/10967",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:les abeilles au cœur des transitions",
+   "doi": null,
+   "baslik": "Les abeilles au cœur des transitions",
+   "yil": 2024,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.inrae.fr/hal-04635134",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29155/vet.58.217.4",
+   "doi": "10.29155/vet.58.217.4",
+   "baslik": "Situación sanitaria de las abejas melíferas en Uruguay",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Veterinaria (Montevideo)",
+   "url": "https://doi.org/10.29155/vet.58.217.4",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "UY"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31510/infa.v19i1.1369",
+   "doi": "10.31510/infa.v19i1.1369",
+   "baslik": "AS ABELHAS E SUA RELEVANTE IMPORTÂNCIA NO PROCESSO DE POLINIZAÇÃO",
+   "yil": 2022,
+   "dil": "pt",
+   "dergi": "Revista Interface Tecnológica",
+   "url": "https://doi.org/10.31510/infa.v19i1.1369",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.38137/vftd.1075708",
+   "doi": "10.38137/vftd.1075708",
+   "baslik": "PESTİSİTLERİN ARI YETİŞTİRİCİLİĞİNE ETKİSİ",
+   "yil": 2022,
+   "dil": "tr",
+   "dergi": "Veteriner Farmakoloji ve Toksikoloji Derneği Bülteni",
+   "url": "https://doi.org/10.38137/vftd.1075708",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "baslik:eri k ağaçlarinda prunus sp bal arisi i le gerçekleşen tozlaşmanin meyve ve tohum veri mi ne etki si",
+   "doi": null,
+   "baslik": "ERİK AĞAÇLARINDA (PRUNUS SP.) BAL ARISI İLE GERÇEKLEŞEN TOZLAŞMANIN MEYVE VE TOHUM VERİMİNE ETKİSİ",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "DergiPark",
+   "url": "https://dergipark.org.tr/tr/pub/adyutayam/issue/67355/1016026",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.3917/pour.234.0117",
+   "doi": "10.3917/pour.234.0117",
+   "baslik": "Les abeilles-robots peuvent-elles sauver notre agriculture ?",
+   "yil": 2019,
+   "dil": "fr",
+   "dergi": "Pour",
+   "url": "https://doi.org/10.3917/pour.234.0117",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BE"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1603/ice.2016.115310",
+   "doi": "10.1603/ice.2016.115310",
+   "baslik": "Prioritizing spatial investment in pollinator conservation practices in farmland to support crop pollination and honey bee health",
+   "yil": 2016,
+   "dil": "en",
+   "dergi": "2016 International Congress of Entomology",
+   "url": "https://doi.org/10.1603/ice.2016.115310",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": false,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.1016/j.agee.2021.107556",
+   "doi": "10.1016/j.agee.2021.107556",
+   "pmcid": null,
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S0167880921002607/pdf",
+   "lisans": "cc-by",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-020-59995-0",
+   "doi": "10.1038/s41598-020-59995-0",
+   "pmcid": null,
+   "pdf": "https://www.nature.com/articles/s41598-020-59995-0.pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 5161,
+   "yontem": [
+    "Each treatment (isolation, open, control) was replicated",
+    "We used an ANOVA model to estimate the effect of pollination treatment (isolation, open, and control) on",
+    "acid content, and oleic to linoleic ratio at tree level by means of an ANOVA model."
+   ],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "Fruit set was 60% higher in bee-pollinated than bee-isolated trees,",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "which translated into a 20% increase in kernel yield.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "the average rental rate for single honey bee colony has increased from ~$70 in 1995 to an average of ~$180 in",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "After accounting for inflation, costs of renting colonies are now ~60% higher than two decades ago7,10,15.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "20295) was developed, becoming increasingly popular among Californian growers16.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "tivated with self-fertile Independence increased exponentially since its release in 200816.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "asama": "saha"
+  },
+  {
+   "anahtar": "doi:10.1201/b11318-19",
+   "doi": "10.1201/b11318-19",
+   "pmcid": null,
+   "pdf": "https://api.taylorfrancis.com/content/chapters/oa-edit/download?identifierName=doi&identifierValue=10.1201/b11318-19&type=chapterpdf",
+   "lisans": "http://creativecommons.org/licenses/by-nc-nd/4.0",
+   "durum": "okundu",
+   "sozcuk": 3338,
+   "yontem": [],
+   "orneklem": [],
+   "sonuclar": [
+    {
+     "cumle": "been dedicated to the matter (Journal of Apicultural Research, January, suggests that honey bee disorders",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Honey bees elicit a range of human responses, and at the private level however, hypotheses should be",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Although the limited evidence suggests that honey bee disorders",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Hypotheses should be framed and tested with different model bee",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [
+    "average pollination efficacy is unaffected."
+   ],
+   "asama": "belirsiz"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=honey%20bee%20health%20pollination%20crop%20yield%20pollinator",
+   "tr": "https://search.scielo.org/?q=bal%20ar%C4%B1s%C4%B1%20sa%C4%9Fl%C4%B1%C4%9F%C4%B1%20tozla%C5%9Fma%20verim",
+   "de": "https://search.scielo.org/?q=Bienengesundheit%20Best%C3%A4ubung%20Ertrag",
+   "fr": "https://search.scielo.org/?q=sant%C3%A9%20des%20abeilles%20pollinisation%20rendement",
+   "es": "https://search.scielo.org/?q=salud%20de%20las%20abejas%20polinizaci%C3%B3n%20rendimiento",
+   "pt": "https://search.scielo.org/?q=sa%C3%BAde%20das%20abelhas%20poliniza%C3%A7%C3%A3o%20produtividade",
+   "ja": "https://search.scielo.org/?q=%E3%83%9F%E3%83%84%E3%83%90%E3%83%81%20%E5%8F%97%E7%B2%89%20%E5%81%A5%E5%BA%B7",
+   "zh": "https://search.scielo.org/?q=%E8%9C%9C%E8%9C%82%20%E6%8E%88%E7%B2%89%20%E5%81%A5%E5%BA%B7"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=honey%20bee%20health%20pollination%20crop%20yield%20pollinator",
+   "tr": "https://dergipark.org.tr/tr/search?q=bal%20ar%C4%B1s%C4%B1%20sa%C4%9Fl%C4%B1%C4%9F%C4%B1%20tozla%C5%9Fma%20verim",
+   "de": "https://dergipark.org.tr/tr/search?q=Bienengesundheit%20Best%C3%A4ubung%20Ertrag",
+   "fr": "https://dergipark.org.tr/tr/search?q=sant%C3%A9%20des%20abeilles%20pollinisation%20rendement",
+   "es": "https://dergipark.org.tr/tr/search?q=salud%20de%20las%20abejas%20polinizaci%C3%B3n%20rendimiento",
+   "pt": "https://dergipark.org.tr/tr/search?q=sa%C3%BAde%20das%20abelhas%20poliniza%C3%A7%C3%A3o%20produtividade",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E3%83%9F%E3%83%84%E3%83%90%E3%83%81%20%E5%8F%97%E7%B2%89%20%E5%81%A5%E5%BA%B7",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E8%9C%9C%E8%9C%82%20%E6%8E%88%E7%B2%89%20%E5%81%A5%E5%BA%B7"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=honey%20bee%20health%20pollination%20crop%20yield%20pollinator",
+   "tr": "https://hal.science/search/index/?q=bal%20ar%C4%B1s%C4%B1%20sa%C4%9Fl%C4%B1%C4%9F%C4%B1%20tozla%C5%9Fma%20verim",
+   "de": "https://hal.science/search/index/?q=Bienengesundheit%20Best%C3%A4ubung%20Ertrag",
+   "fr": "https://hal.science/search/index/?q=sant%C3%A9%20des%20abeilles%20pollinisation%20rendement",
+   "es": "https://hal.science/search/index/?q=salud%20de%20las%20abejas%20polinizaci%C3%B3n%20rendimiento",
+   "pt": "https://hal.science/search/index/?q=sa%C3%BAde%20das%20abelhas%20poliniza%C3%A7%C3%A3o%20produtividade",
+   "ja": "https://hal.science/search/index/?q=%E3%83%9F%E3%83%84%E3%83%90%E3%83%81%20%E5%8F%97%E7%B2%89%20%E5%81%A5%E5%BA%B7",
+   "zh": "https://hal.science/search/index/?q=%E8%9C%9C%E8%9C%82%20%E6%8E%88%E7%B2%89%20%E5%81%A5%E5%BA%B7"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=honey%20bee%20health%20pollination%20crop%20yield%20pollinator",
+   "tr": "https://agris.fao.org/search/en?query=bal%20ar%C4%B1s%C4%B1%20sa%C4%9Fl%C4%B1%C4%9F%C4%B1%20tozla%C5%9Fma%20verim",
+   "de": "https://agris.fao.org/search/en?query=Bienengesundheit%20Best%C3%A4ubung%20Ertrag",
+   "fr": "https://agris.fao.org/search/en?query=sant%C3%A9%20des%20abeilles%20pollinisation%20rendement",
+   "es": "https://agris.fao.org/search/en?query=salud%20de%20las%20abejas%20polinizaci%C3%B3n%20rendimiento",
+   "pt": "https://agris.fao.org/search/en?query=sa%C3%BAde%20das%20abelhas%20poliniza%C3%A7%C3%A3o%20produtividade",
+   "ja": "https://agris.fao.org/search/en?query=%E3%83%9F%E3%83%84%E3%83%90%E3%83%81%20%E5%8F%97%E7%B2%89%20%E5%81%A5%E5%BA%B7",
+   "zh": "https://agris.fao.org/search/en?query=%E8%9C%9C%E8%9C%82%20%E6%8E%88%E7%B2%89%20%E5%81%A5%E5%BA%B7"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 56.4,
+ "ram_mb_tepe": 185.1,
+ "ts": "2026-12-13T20:41:03Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 17.8
+}

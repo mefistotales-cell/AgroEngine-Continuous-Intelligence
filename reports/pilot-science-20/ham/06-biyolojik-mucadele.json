@@ -1,0 +1,1594 @@
+{
+ "no": 6,
+ "ad": "biyolojik-mucadele",
+ "baslik": "Biyolojik zararlı mücadelesi",
+ "soru": "Faydalı böcekler ve doğal düşmanlar zararlıları sahada ne ölçüde baskılar?",
+ "diller": [
+  "en",
+  "tr",
+  "de",
+  "fr",
+  "es",
+  "pt",
+  "ja",
+  "zh"
+ ],
+ "sorgular": [
+  [
+   "en",
+   "biological control natural enemies predator parasitoid crop pest"
+  ],
+  [
+   "tr",
+   "biyolojik mücadele doğal düşman predatör parazitoit"
+  ],
+  [
+   "de",
+   "biologische Schädlingsbekämpfung natürliche Gegenspieler Nützlinge"
+  ],
+  [
+   "fr",
+   "lutte biologique ennemis naturels parasitoïdes ravageurs"
+  ],
+  [
+   "es",
+   "control biológico enemigos naturales parasitoides plagas"
+  ],
+  [
+   "pt",
+   "controle biológico inimigos naturais parasitoides pragas"
+  ],
+  [
+   "ja",
+   "生物的防除 天敵 害虫"
+  ],
+  [
+   "zh",
+   "生物防治 天敌 害虫"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "biological control natural enemies predator parasitoid crop pest",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "biological control natural enemies predator parasitoid crop pest",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "biological control natural enemies predator parasitoid crop pest",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "biological control natural enemies predator parasitoid crop pest",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "biyolojik mücadele doğal düşman predatör parazitoit",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "biyolojik mücadele doğal düşman predatör parazitoit",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "biyolojik mücadele doğal düşman predatör parazitoit",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "biologische Schädlingsbekämpfung natürliche Gegenspieler Nützlinge",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "biologische Schädlingsbekämpfung natürliche Gegenspieler Nützlinge",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "biologische Schädlingsbekämpfung natürliche Gegenspieler Nützlinge",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "lutte biologique ennemis naturels parasitoïdes ravageurs",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "lutte biologique ennemis naturels parasitoïdes ravageurs",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "lutte biologique ennemis naturels parasitoïdes ravageurs",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "control biológico enemigos naturales parasitoides plagas",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "control biológico enemigos naturales parasitoides plagas",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "control biológico enemigos naturales parasitoides plagas",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "controle biológico inimigos naturais parasitoides pragas",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "controle biológico inimigos naturais parasitoides pragas",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "controle biológico inimigos naturais parasitoides pragas",
+   "durum": "sonuc_var",
+   "sayi": 7,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "生物的防除 天敵 害虫",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "生物的防除 天敵 害虫",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "生物的防除 天敵 害虫",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "生物防治 天敌 害虫",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "生物防治 天敌 害虫",
+   "durum": "sonuc_var",
+   "sayi": 10,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "生物防治 天敌 害虫",
+   "durum": "sonuc_var",
+   "sayi": 2,
+   "neden": null,
+   "ilgili": 2
+  }
+ ],
+ "ozet": {
+  "deneme": 25,
+  "erisilemedi": 1,
+  "ham_sonuc": 178,
+  "ilgili_yayin": 102,
+  "cozum_cumlesi_olan": 25,
+  "olculmus_etki_olan": 8,
+  "dil_basina": {
+   "en": 27,
+   "es": 15,
+   "bilinmiyor": 14,
+   "fr": 11,
+   "pt": 11,
+   "tr": 11,
+   "de": 9,
+   "ja": 3,
+   "zh": 1
+  },
+  "acik_erisim": 67,
+  "turkiye_adresli": 9,
+  "ozet_tamamlanan": 5,
+  "ozetsiz": 14,
+  "acik_metin": {
+   "denenen": 2,
+   "metin": 0,
+   "cozum": 0,
+   "erisilemedi": 0,
+   "metin_yok": 2,
+   "pmc_api": 0,
+   "meta_ozet": 0
+  }
+ },
+ "adaylar": [
+  {
+   "anahtar": "baslik:le pommier en agroforesterie dynamique des ravageurs et de leurs ennemis naturels",
+   "doi": null,
+   "baslik": "Le pommier en agroforesterie : Dynamique des ravageurs et de leurs ennemis naturels",
+   "yil": 2020,
+   "dil": "fr",
+   "dergi": "Organic Eprints (International Centre for Research in Organic Food Systems, and Research Institute of Organic Agriculture)",
+   "url": "https://orgprints.org/id/eprint/40447/",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "3/ La compétition des noyers (racinaire et aérienne) diminue le nombre de fruits des pommiers proches, réduisant leur attractivité pour la ponte des femelles adultes.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Les hypothèses explicatives sont : 1/ Les fourmis, favorisées par l’agroforesterie, diminuent la régulation biologique, en protégeant les pucerons.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1890/07-1265.1",
+   "doi": "10.1890/07-1265.1",
+   "baslik": "Landscape diversity enhances biological control of an introduced crop pest in the north‐central USA",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Ecological Applications",
+   "url": "https://doi.org/10.1890/07-1265.1",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "glycines increased significantly, with 5.3-fold higher aphid populations on plants in exclusion cages vs.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Furthermore, it suggests that management to maintain or enhance landscape diversity has the potential to stabilize or increase biocontrol services.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "We found that BSI values increased with landscape diversity, measured as Simpson's D.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:innovative maßnahmen zur förderung der funktionellen biodiversität im ökologischen kernobstanbau",
+   "doi": null,
+   "baslik": "Innovative Maßnahmen zur Förderung der funktionellen Biodiversität im ökologischen Kernobstanbau",
+   "yil": 2019,
+   "dil": "de",
+   "dergi": "Organic Eprints (International Centre for Research in Organic Food Systems, and Research Institute of Organic Agriculture)",
+   "url": "https://orgprints.org/id/eprint/35423/",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Im Durchschnitt kombinierten Landwirte seit 13 Jahren mehr als vier Techniken und erwarteten mehrere Ökosystemleistungen, die über die Schädlingsbekämpfung hinausgehen (wirtschaftliche, ökologische, agronomische Verbesserungen).",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "Die verwendete Saatgutmischung sollte nicht nur regional angepasst, sondern auch „maßgeschneidert“ für die angebaute Kultur sein, um die dort wichtigen Nützlinge anzusprechen, nicht aber die Hauptschädlinge.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Erfahrungen aus den Freilandversuchen des EcoOrchard-Projektes und die daraus abgeleiteten Empfehlungen für die Anlage von Blühstreifen in Obstanlagen wurden in einem Ratgeber zusammengefasst, der in mehreren Sprachen über EBIO-Network verfügbar ist.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "saha",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4025/actasciagron.v28i2.1101",
+   "doi": "10.4025/actasciagron.v28i2.1101",
+   "baslik": "Interação entre inimigos naturais: Trichogramma e Bacillus thuringiensis no controle biológico de pragas agrícolas",
+   "yil": 2006,
+   "dil": "pt",
+   "dergi": "Acta Scientiarum Agronomy",
+   "url": "https://doi.org/10.4025/actasciagron.v28i2.1101",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR",
+    "ES"
+   ],
+   "bulan": [
+    "openalex:pt",
+    "crossref:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "pretiosum decreased the time necessary to reach 80% of parasitism.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The lack of deleterious effects of Bt on these parasitoids suggests that these natural enemies can be used together in IPM programs.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1111/epp.12013",
+   "doi": "10.1111/epp.12013",
+   "baslik": "Richesse spécifique des ennemis naturels associés aux vergers d'agrumes au M aroc: Intérêt et implication pour la lutte biologique",
+   "yil": 2013,
+   "dil": "fr",
+   "dergi": "EPPO Bulletin",
+   "url": "https://doi.org/10.1111/epp.12013",
+   "acik_erisim": null,
+   "lisans": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+   "ulkeler": [
+    "MA"
+   ],
+   "bulan": [
+    "openalex:fr",
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Certaines de ces espèces utiles inventoriées, en particulier celles introduites et reconnues comme efficaces en lutte biologique sur agrumes au Maroc, devraient êtres inscrites dans la Norme PM 6/3 de l'OEPP (Organisation Européenne et Méditerranéenne pour la Protection des Plantes).",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:control biológico como herramienta sustentable en el manejo de plagas y su uso en el estado de nayarit méxico",
+   "doi": null,
+   "baslik": "Control biológico como herramienta sustentable en el manejo de plagas y su uso en el estado de Nayarit, México",
+   "yil": 2013,
+   "dil": "es",
+   "dergi": "Revista Bio Ciencias",
+   "url": "http://aramara.uan.mx:8080/handle/123456789/747",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es",
+    "doaj:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Se concluye que para el estado de Nayarit México, se tienen reportadas 36 especies de parasitoides que se encuentran de forma natural o fueron introducidos por el ser humano con el objetivo de disminuir la población de alguna plaga.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.29312/remexca.v13i27.3251",
+   "doi": "10.29312/remexca.v13i27.3251",
+   "baslik": "Control biológico de plagas en la agricultura mexicana",
+   "yil": 2022,
+   "dil": "es",
+   "dergi": "Revista Mexicana de Ciencias Agrícolas",
+   "url": "https://doi.org/10.29312/remexca.v13i27.3251",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [
+    "MX"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Debido al continuo aumento de la población humana, la demanda de producción de alimentos deberá aumentar 70-100% en los siguientes años.",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.5073/jka.2012.436.007",
+   "doi": "10.5073/jka.2012.436.007",
+   "baslik": "1000 Arten für den Pflanzenschutz – die Vielfalt der Nützlinge schützen, fördern und nutzen!",
+   "yil": 2013,
+   "dil": "de",
+   "dergi": "OpenAgrar",
+   "url": "https://www.openagrar.de/receive/openagrar_mods_00009610",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "1000 Arten für den Pflanzenschutz -die Vielfalt der Nützlinge schützen, fördern und nutzen!",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:seletividade de diferentes agrotóxicos usados na cultura da soja ao parasitoide de ovos telenomus remus selectivity of different pesticides used in soybean to the eggs parasitoid telenomus remus",
+   "doi": null,
+   "baslik": "Seletividade de diferentes agrotóxicos usados na cultura da soja ao parasitoide de ovos Telenomus remus Selectivity of different pesticides used in soybean to the eggs parasitoid Telenomus remus",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Ciência Rural",
+   "url": "http://www.scielo.br/scielo.php?script=sci_arttext&pid=S0103-84782009000800004",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "doaj:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Nesse contexto, a seletividade dos agrotóxicos aos inimigos naturais deve ser sempre considerada na escolha do melhor produto.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "A viabilidade do parasitismo foi avaliada, e a redução na emergência dos parasitoides foi classificada segundo as normas da International Organization for Biological Control (IOBC).",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The viability of parasitism was evaluated and the reduction in the emergence of the parasitoids classified according to the rules of the International Organization for Biological Control (IOBC).",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3785/j.issn.1008-9209.2025.08.061",
+   "doi": "10.3785/j.issn.1008-9209.2025.08.061",
+   "baslik": "Comparative fitness and predatory capacity of Orius sauteri against Phthorimaea operculella and Phthorimaea absoluta(东亚小花蝽对马铃薯块茎蛾和番茄潜叶蛾的适合度及捕食能力比较)",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "浙江大学学报. 农业与生命科学版",
+   "url": "https://www.academax.com/doi/10.3785/j.issn.1008-9209.2025.08.061",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CN"
+   ],
+   "bulan": [
+    "doaj:zh"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "operculella eggs, whereas its predation on neonate larvae was significantly higher for P.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "The search effect of all predator stages decreased with increasing prey density and was influenced by both the predator’s developmental stages and prey species.",
+     "tur": "nitel_etki"
+    },
+    {
+     "cumle": "operculella eggs: its development time was significantly shortened, its adult longevity was extended, and its fecundity (eggs per single female) was significantly increased.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:resiliente ökologische beerenobstproduktion durch verbesserte artenvielfalt und innovative bewirtschaftungsstrategien verbundvorhaben",
+   "doi": null,
+   "baslik": "Resiliente ökologische Beerenobstproduktion durch verbesserte Artenvielfalt und innovative Bewirtschaftungsstrategien (Verbundvorhaben)",
+   "yil": 2025,
+   "dil": "de",
+   "dergi": "Organic Eprints (International Centre for Research in Organic Food Systems, and Research Institute of Organic Agriculture)",
+   "url": "https://orgprints.org/id/eprint/56064/",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "ResBerry liefert damit praxisorientierte Handlungsempfehlungen und wissenschaftliche Grundlagen, um die ökologische Beerenproduktion in Europa nachhaltig und resilient weiterzuentwickeln.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "Die durchgeführten mikrobiologischen Analysen zeigten, dass die im Projekt ResBerry erprobten Maßnahmen die Zusammensetzung der Bodenmikrobiome beeinflussen und Anteile förderlicher Mikroorganismen steigern können.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.36846/cjafs.2021.35",
+   "doi": "10.36846/cjafs.2021.35",
+   "baslik": "Ricania japonica (Hemiptera: Ricaniidae) nın Biyolojik Mücadelesinde Kullanılabilecek Potansiyel Doğal Düşmanların Belirlenmesi",
+   "yil": 2021,
+   "dil": "tr",
+   "dergi": "Çukurova Üniversitesi Ziraat Fakültesi dergisi/Çukurova tarım ve gıda bilimleri dergisi :/Çukurova tarım ve gıda bilimleri dergisi",
+   "url": "https://doi.org/10.36846/cjafs.2021.35",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Due to the tea production, alternative management methods such as biological control should be used instead of chemical control in the region.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.3389/fevo.2022.893787",
+   "doi": "10.3389/fevo.2022.893787",
+   "baslik": "Effect of Conservation Agriculture on Aphid Biocontrol by Generalist (Carabid Beetle) and Specialist (Parasitoids Wasp) Natural Enemy Communities in Winter Wheat",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Frontiers in Ecology and Evolution",
+   "url": "https://www.frontiersin.org/articles/10.3389/fevo.2022.893787/full",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Our results suggest that ground-dwelling natural enemies are more impacted by soil management than foliage-dwelling natural enemies, which is partly reflected in aphid biocontrol.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4236/ae.2022.104021",
+   "doi": "10.4236/ae.2022.104021",
+   "baslik": "Natural Enemies and Pest Control in Field-Grown Crop in Southern Senegal",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Advances in Entomology",
+   "url": "https://doi.org/10.4236/ae.2022.104021",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "SN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Several control methods are recommended for their control, including biological control.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [
+    "144 fields"
+   ],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.25518/2295-8010.1881",
+   "doi": "10.25518/2295-8010.1881",
+   "baslik": "Natural enemies of the fall armyworm Spodoptera frugiperda (Smith) (Lepidoptera: Noctuidae) in Burkina Faso",
+   "yil": 2021,
+   "dil": "fr",
+   "dergi": "Tropicultura",
+   "url": "https://doi.org/10.25518/2295-8010.1881",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BE",
+    "BF",
+    "BJ"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Nous préconisons le développement de la lutte biologique de conservation, car cette approche peut être simple et rentable pour contrôler ce ravageur.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-017-08316-z",
+   "doi": "10.1038/s41598-017-08316-z",
+   "baslik": "Complementarity among natural enemies enhances pest suppression",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Scientific Reports",
+   "url": "https://doi.org/10.1038/s41598-017-08316-z",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "DE"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "In a field exclusion experiment in oilseed rape (OSR), we found that parasitoids and ground-dwelling predators acted in a complementary way to suppress pollen beetles, suggesting that pest control by multiple enemies attacking a pest during different periods of its occurrence in the field improves…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:生物的防除のパラドックス 複数種の天敵導入は効果的か 第10回生物数学の理論とその応用",
+   "doi": null,
+   "baslik": "生物的防除のパラドックス : 複数種の天敵導入は効果的か? (第10回生物数学の理論とその応用)",
+   "yil": 2014,
+   "dil": "ja",
+   "dergi": "数理解析研究所講究録",
+   "url": "http://ci.nii.ac.jp/naid/110009846111",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:ja"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Many empirical studies suggest that introduction of multiple natural enemies is often more desirable than that of sole one, while often not so.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:potencial das flores na otimização do controle biológico de pragas para uma agricultura sustentável",
+   "doi": null,
+   "baslik": "Potencial das flores na otimização do controle biológico de pragas para uma agricultura sustentável.",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Organic Eprints (International Centre for Research in Organic Food Systems, and Research Institute of Organic Agriculture)",
+   "url": "http://orgprints.org/23074/1/Barbosa_Potencial.pdf",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt",
+    "doaj:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "A atratividade das flores para os inimigos naturais é uma característica importante a ser considerada na seleção de plantas que devem compor as paisagens agrícolas, visto que a disponibilidade de néctar e pólen para predadores e parasitóides é um dos pré-requisitos para potencializar sua eficácia c…",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56469/rae.v2i1.103",
+   "doi": "10.56469/rae.v2i1.103",
+   "baslik": "Registro de nuevos taxones de avispas parasitoides (Hymenoptera) como enemigos naturales para el control de plagas en los cultivos de maní y ají",
+   "yil": 2018,
+   "dil": null,
+   "dergi": "AGRO - ECOLÓGICA",
+   "url": "https://doi.org/10.56469/rae.v2i1.103",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "The revision of specimens of parasitoid wasps was carried out following the investigation of insects associated with crops in two communities of the protected area, Serranía del Inão, having as a base, a scientific collection of wasps using standard methods of preparation and conservation of insect…",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.53591/cna.v9i1.234",
+   "doi": "10.53591/cna.v9i1.234",
+   "baslik": "Estudios de control biológico de la polilla del tomate, plaga reciente en España",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Revista Científica de Ciencias Naturales y Ambientales",
+   "url": "https://revistas.ug.edu.ec/index.php/cna/article/view/234",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "EC"
+   ],
+   "bulan": [
+    "doaj:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Además, se debe continuar analizando la toxicidad",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "laboratuvar",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.38141/10779/0492",
+   "doi": "10.38141/10779/0492",
+   "baslik": "Enemigos naturales del minador de la hoja del café",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Avances Técnicos Cenicafé",
+   "url": "https://doi.org/10.38141/10779/0492",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Bajo enfoque de manejo integrado de plagas, se recomienda la conservación de biodiversidad, reducción de insecticidas y uso de arvenses para mantener el equilibrio del agroecosistema cafetero.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.21930/rcta.vol9_num2_art:117",
+   "doi": "10.21930/rcta.vol9_num2_art:117",
+   "baslik": "Incidencia de los márgenes sobre el control biológico natural de Spodoptera frugiperda (J. E. Smith) (Lepidoptera: Noctuidae) en cultivos de arroz",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Ciencia y Tecnología Agropecuaria",
+   "url": "https://revistacta.agrosavia.co/index.php/revista/article/view/117",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "doaj:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Esto se debe principalmente a que la presencia de hábitats naturales favorece factores bióticos y abióticos que pueden afectar negativamente las plagas.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.31019/tbmd.525220",
+   "doi": "10.31019/tbmd.525220",
+   "baslik": "Türkiye’de meyve ağaçlarında ekonomik zarar meydana getiren Pseudococcid’ler (Hemiptera) ve doğal düşmanları",
+   "yil": 2019,
+   "dil": null,
+   "dergi": "Türkiye Biyolojik Mücadele Dergisi",
+   "url": "https://doi.org/10.31019/tbmd.525220",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "girişimlerde bulunulmalı, karınca mücadelesi yapılmalı, yaşama ortamlarının",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.4126/98-005497274",
+   "doi": "10.4126/98-005497274",
+   "baslik": "Entwicklung eines Nützlingsmanagements für den ökologischen Topfkräuteranbau",
+   "yil": 2013,
+   "dil": "de",
+   "dergi": "bonndoc (University of Bonn)",
+   "url": "http://hdl.handle.net/20.500.11811/1268",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:de"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Die Nützlinge haben meist höhere Ansprüche an das Klima als die Schädlinge, so dass hier optimierend eingegriffen werden sollte.",
+     "tur": "oneri"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3917/edagri.suty.2010.01",
+   "doi": "10.3917/edagri.suty.2010.01",
+   "baslik": "La lutte biologique",
+   "yil": 2010,
+   "dil": "fr",
+   "dergi": null,
+   "url": "https://doi.org/10.3917/edagri.suty.2010.01",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "FR"
+   ],
+   "bulan": [
+    "crossref:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": "özet",
+   "cozumler": [
+    {
+     "cumle": "Évaluation, évolutions et améliorations possibles des méthodes de lutte biologique concluent cet ouvrage de synthèse innovant.",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12741/ebrasilis.v3i1.52",
+   "doi": "10.12741/ebrasilis.v3i1.52",
+   "baslik": "Impact and Selectivity of Insecticides to Predators and Parasitoids",
+   "yil": 2010,
+   "dil": "en",
+   "dergi": "EntomoBrasilis",
+   "url": "https://doi.org/10.12741/ebrasilis.v3i1.52",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:en",
+    "doaj:pt",
+    "doaj:pt",
+    "doaj:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.1525/elementa.326",
+   "doi": "10.1525/elementa.326",
+   "baslik": "The role of biological control in the sustainability of the Cuban agri-food system",
+   "yil": 2018,
+   "dil": "en",
+   "dergi": "Elementa: Science of the Anthropocene",
+   "url": "https://www.elementascience.org/articles/326",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "US"
+   ],
+   "bulan": [
+    "doaj:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "prototip",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.67465/mindradix.063.10",
+   "doi": "10.67465/mindradix.063.10",
+   "baslik": "Biological control agents: Predators and Parasitoids",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://doi.org/10.67465/mindradix.063.10",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.64252/vyy6bn25",
+   "doi": "10.64252/vyy6bn25",
+   "baslik": "Review On Multi Class Classification Of Coconut Pests And The Corresponding Natural Enemies (Predators And Parasitoids)",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "International Journal of Environmental Sciences",
+   "url": "https://doi.org/10.64252/vyy6bn25",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "ulkeler": [
+    "IN"
+   ],
+   "bulan": [
+    "openalex:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.3390/insects13070606",
+   "doi": "10.3390/insects13070606",
+   "baslik": "Parasitoids and Predators of the Invasive Aphid <i>Melanaphis sorghi</i> Found in Sorghum and Non-Crop Vegetation of the Sorghum Agroecosystem",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Insects",
+   "url": "https://www.mdpi.com/2075-4450/13/7/606",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CH"
+   ],
+   "bulan": [
+    "doaj:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:controle biológico de pragas em armazenamento uma alternativa para reduzir o uso de agrotóxicos no brasil",
+   "doi": null,
+   "baslik": "Controle biológico de pragas em armazenamento: uma alternativa para reduzir o uso de agrotóxicos no Brasil?",
+   "yil": 2011,
+   "dil": "pt",
+   "dergi": "Unimontes Científica",
+   "url": "http://www.ruc.unimontes.br/index.php/unicientifica/article/download/101/93",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.12741/2675-9276.v7.e117",
+   "doi": "10.12741/2675-9276.v7.e117",
+   "baslik": "Índices faunísticos de predadores e parasitoides coletados por meio de placas adesivas amarelas em feijoeiro Phaseolus vulgaris L.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Entomology Beginners",
+   "url": "https://www.entomologybeginners.org/index.php/eb/article/view/117",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "doaj:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.37885/251220920",
+   "doi": "10.37885/251220920",
+   "baslik": "CONTROLE BIOLÓGICO DE INSETOS-PRAGA DA CITRICULTURA BRASILEIRA",
+   "yil": 2026,
+   "dil": "pt",
+   "dergi": "Editora Científica Digital eBooks",
+   "url": "https://doi.org/10.37885/251220920",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "ulkeler": [
+    "BR"
+   ],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.52305/pzqd0721",
+   "doi": "10.52305/pzqd0721",
+   "baslik": "Biological Control: Integrating Natural Enemies into Pest Management",
+   "yil": 2026,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.52305/pzqd0721",
+   "acik_erisim": null,
+   "lisans": null,
+   "ulkeler": [],
+   "bulan": [
+    "crossref:en"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.55905/revconv.18n.6-068",
+   "doi": "10.55905/revconv.18n.6-068",
+   "baslik": "Agentes biológicos no controle de pragas e doenças na soja",
+   "yil": 2025,
+   "dil": "pt",
+   "dergi": "Contribuciones a las Ciencias Sociales",
+   "url": "https://doi.org/10.55905/revconv.18n.6-068",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "ulkeler": [],
+   "bulan": [
+    "openalex:pt"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "baslik:drosophila suzukii et lutte biologique par acclimatation",
+   "doi": null,
+   "baslik": "Drosophila suzukii et lutte biologique par acclimatation",
+   "yil": 2021,
+   "dil": "fr",
+   "dergi": "HAL",
+   "url": "https://hal.inrae.fr/hal-03121351",
+   "acik_erisim": false,
+   "lisans": null,
+   "ulkeler": [
+    "CA",
+    "CH",
+    "FR",
+    "GB"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.38141/10791/0001_4",
+   "doi": "10.38141/10791/0001_4",
+   "baslik": "Control biológico en las plagas de café de Colombia",
+   "yil": 2020,
+   "dil": "es",
+   "dergi": "Cenicafé eBooks",
+   "url": "https://doi.org/10.38141/10791/0001_4",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "CO"
+   ],
+   "bulan": [
+    "openalex:es"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.56027/joasd.022020",
+   "doi": "10.56027/joasd.022020",
+   "baslik": "Étude du potentiel biotique du parasitoïde Encarsia sophia dans des conditions contrôlées",
+   "yil": 2020,
+   "dil": "fr",
+   "dergi": "JOURNAL OF OASIS AGRICULTURE AND SUSTAINABLE DEVELOPMENT",
+   "url": "https://doi.org/10.56027/joasd.022020",
+   "acik_erisim": true,
+   "lisans": "cc-by-sa",
+   "ulkeler": [
+    "TN"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  },
+  {
+   "anahtar": "doi:10.16955/bitkorb.548013",
+   "doi": "10.16955/bitkorb.548013",
+   "baslik": "Çanakkale ve Balıkesir illeri yonca alanlarında belirlenen yaprakbiti (Hemiptera: Aphididae) türleri ile parazitoit ve predatörleri",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Bitki Koruma Bülteni",
+   "url": "https://doi.org/10.16955/bitkorb.548013",
+   "acik_erisim": true,
+   "lisans": null,
+   "ulkeler": [
+    "TR"
+   ],
+   "bulan": [
+    "openalex:tr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": true
+  },
+  {
+   "anahtar": "doi:10.4314/ijbcs.v12i1.31",
+   "doi": "10.4314/ijbcs.v12i1.31",
+   "baslik": "Dynamique des parasitoïdes larvaires de Helicoverpa armigera (Lepidoptera : Noctuidae) dans la zone des Niayes au Sénégail",
+   "yil": 2018,
+   "dil": "fr",
+   "dergi": "International Journal of Biological and Chemical Sciences",
+   "url": "https://doi.org/10.4314/ijbcs.v12i1.31",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "ulkeler": [
+    "FR",
+    "SN"
+   ],
+   "bulan": [
+    "openalex:fr"
+   ],
+   "ozet_var": true,
+   "metin_kaynagi": null,
+   "cozumler": [],
+   "sifir_bulgu": [],
+   "orneklem": [],
+   "asama": "belirsiz",
+   "turkiye": false
+  }
+ ],
+ "tam_metin": [
+  {
+   "anahtar": "doi:10.4236/ae.2022.104021",
+   "doi": "10.4236/ae.2022.104021",
+   "pmcid": null,
+   "pdf": "https://content.scirp.org/pdf/ae_2022082913421101.pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 4977,
+   "yontem": [],
+   "orneklem": [
+    "144 fields",
+    "48 fields"
+   ],
+   "sonuclar": [
+    {
+     "cumle": "1UCAD, Integrated Production and Protection Laboratory in Agroecosystems (L2PIA), Faculty of Science and Technology,",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The low values of the Dominance_D index in Bignona (0.7966) and the lower",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "and Diarra, K. (2022) Natural Enemies and methods are recommended for their control, including biological control.",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "more economically viable and environmentally safer than currently recommended",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "chor, suggesting that this locality has a significantly larger number of species",
+     "tur": "oneri"
+    },
+    {
+     "cumle": "The results show a significantly higher abundance of",
+     "tur": "nitel_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "(Histograms with the same letters are not significantly different, Chi2 test p < 0.05)"
+   ],
+   "asama": "laboratuvar"
+  },
+  {
+   "anahtar": "doi:10.25518/2295-8010.1881",
+   "doi": "10.25518/2295-8010.1881",
+   "pmcid": null,
+   "pdf": "https://popups.uliege.be/2295-8010/pdf.php?id=1881",
+   "lisans": "cc-by",
+   "durum": "ayrıştırılamadı: ValueError"
+  },
+  {
+   "anahtar": "doi:10.1038/s41598-017-08316-z",
+   "doi": "10.1038/s41598-017-08316-z",
+   "pmcid": null,
+   "pdf": "https://www.nature.com/articles/s41598-017-08316-z.pdf",
+   "lisans": "cc-by",
+   "durum": "okundu",
+   "sozcuk": 6035,
+   "yontem": [
+    "Fitted lines are back-transformed linear mixed model estimates from the model described in Table 1",
+    "back-transformed linear mixed model estimates from the model described in Table 1 (Supplementary Fig."
+   ],
+   "orneklem": [
+    "126 samples",
+    "18 sites"
+   ],
+   "sonuclar": [
+    {
+     "cumle": "beetle adults was reduced by 44% in the open compared to the exclosure treatment (Fig.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "number of emerged OSR pest weevils (Ceutorhynchus sp.) was reduced by 38% in the open treatment compared",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "The observed reductions in pollen beetle adults (44%) and weevils (38%) due to ground-dwelling predators",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "were agriculturally significant given that a reduction of 30% has been identified as a threshold for effective bio-",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "an important factor reducing pest pressure12, 21.",
+     "tur": "olculmus_etki"
+    },
+    {
+     "cumle": "reduction of pollen beetle pressure12, 21 and a significant increase in pest pressure40, 41 with an increasing propor-",
+     "tur": "olculmus_etki"
+    }
+   ],
+   "sifir_bulgu": [
+    "Conversely, no significant effect of the proportion of non-crop habitats in the landscape was found for",
+    "The interaction with treatment was not significant (P > 0.05) in both",
+    "one-by-one the non-significant fixed terms, while respecting marginality."
+   ],
+   "asama": "saha"
+  }
+ ],
+ "editor_bakabilir": {
+  "SciELO": {
+   "en": "https://search.scielo.org/?q=biological%20control%20natural%20enemies%20predator%20parasitoid%20crop%20pest",
+   "tr": "https://search.scielo.org/?q=biyolojik%20m%C3%BCcadele%20do%C4%9Fal%20d%C3%BC%C5%9Fman%20predat%C3%B6r%20parazitoit",
+   "de": "https://search.scielo.org/?q=biologische%20Sch%C3%A4dlingsbek%C3%A4mpfung%20nat%C3%BCrliche%20Gegenspieler%20N%C3%BCtzlinge",
+   "fr": "https://search.scielo.org/?q=lutte%20biologique%20ennemis%20naturels%20parasito%C3%AFdes%20ravageurs",
+   "es": "https://search.scielo.org/?q=control%20biol%C3%B3gico%20enemigos%20naturales%20parasitoides%20plagas",
+   "pt": "https://search.scielo.org/?q=controle%20biol%C3%B3gico%20inimigos%20naturais%20parasitoides%20pragas",
+   "ja": "https://search.scielo.org/?q=%E7%94%9F%E7%89%A9%E7%9A%84%E9%98%B2%E9%99%A4%20%E5%A4%A9%E6%95%B5%20%E5%AE%B3%E8%99%AB",
+   "zh": "https://search.scielo.org/?q=%E7%94%9F%E7%89%A9%E9%98%B2%E6%B2%BB%20%E5%A4%A9%E6%95%8C%20%E5%AE%B3%E8%99%AB"
+  },
+  "DergiPark": {
+   "en": "https://dergipark.org.tr/tr/search?q=biological%20control%20natural%20enemies%20predator%20parasitoid%20crop%20pest",
+   "tr": "https://dergipark.org.tr/tr/search?q=biyolojik%20m%C3%BCcadele%20do%C4%9Fal%20d%C3%BC%C5%9Fman%20predat%C3%B6r%20parazitoit",
+   "de": "https://dergipark.org.tr/tr/search?q=biologische%20Sch%C3%A4dlingsbek%C3%A4mpfung%20nat%C3%BCrliche%20Gegenspieler%20N%C3%BCtzlinge",
+   "fr": "https://dergipark.org.tr/tr/search?q=lutte%20biologique%20ennemis%20naturels%20parasito%C3%AFdes%20ravageurs",
+   "es": "https://dergipark.org.tr/tr/search?q=control%20biol%C3%B3gico%20enemigos%20naturales%20parasitoides%20plagas",
+   "pt": "https://dergipark.org.tr/tr/search?q=controle%20biol%C3%B3gico%20inimigos%20naturais%20parasitoides%20pragas",
+   "ja": "https://dergipark.org.tr/tr/search?q=%E7%94%9F%E7%89%A9%E7%9A%84%E9%98%B2%E9%99%A4%20%E5%A4%A9%E6%95%B5%20%E5%AE%B3%E8%99%AB",
+   "zh": "https://dergipark.org.tr/tr/search?q=%E7%94%9F%E7%89%A9%E9%98%B2%E6%B2%BB%20%E5%A4%A9%E6%95%8C%20%E5%AE%B3%E8%99%AB"
+  },
+  "HAL": {
+   "en": "https://hal.science/search/index/?q=biological%20control%20natural%20enemies%20predator%20parasitoid%20crop%20pest",
+   "tr": "https://hal.science/search/index/?q=biyolojik%20m%C3%BCcadele%20do%C4%9Fal%20d%C3%BC%C5%9Fman%20predat%C3%B6r%20parazitoit",
+   "de": "https://hal.science/search/index/?q=biologische%20Sch%C3%A4dlingsbek%C3%A4mpfung%20nat%C3%BCrliche%20Gegenspieler%20N%C3%BCtzlinge",
+   "fr": "https://hal.science/search/index/?q=lutte%20biologique%20ennemis%20naturels%20parasito%C3%AFdes%20ravageurs",
+   "es": "https://hal.science/search/index/?q=control%20biol%C3%B3gico%20enemigos%20naturales%20parasitoides%20plagas",
+   "pt": "https://hal.science/search/index/?q=controle%20biol%C3%B3gico%20inimigos%20naturais%20parasitoides%20pragas",
+   "ja": "https://hal.science/search/index/?q=%E7%94%9F%E7%89%A9%E7%9A%84%E9%98%B2%E9%99%A4%20%E5%A4%A9%E6%95%B5%20%E5%AE%B3%E8%99%AB",
+   "zh": "https://hal.science/search/index/?q=%E7%94%9F%E7%89%A9%E9%98%B2%E6%B2%BB%20%E5%A4%A9%E6%95%8C%20%E5%AE%B3%E8%99%AB"
+  },
+  "AGRIS": {
+   "en": "https://agris.fao.org/search/en?query=biological%20control%20natural%20enemies%20predator%20parasitoid%20crop%20pest",
+   "tr": "https://agris.fao.org/search/en?query=biyolojik%20m%C3%BCcadele%20do%C4%9Fal%20d%C3%BC%C5%9Fman%20predat%C3%B6r%20parazitoit",
+   "de": "https://agris.fao.org/search/en?query=biologische%20Sch%C3%A4dlingsbek%C3%A4mpfung%20nat%C3%BCrliche%20Gegenspieler%20N%C3%BCtzlinge",
+   "fr": "https://agris.fao.org/search/en?query=lutte%20biologique%20ennemis%20naturels%20parasito%C3%AFdes%20ravageurs",
+   "es": "https://agris.fao.org/search/en?query=control%20biol%C3%B3gico%20enemigos%20naturales%20parasitoides%20plagas",
+   "pt": "https://agris.fao.org/search/en?query=controle%20biol%C3%B3gico%20inimigos%20naturais%20parasitoides%20pragas",
+   "ja": "https://agris.fao.org/search/en?query=%E7%94%9F%E7%89%A9%E7%9A%84%E9%98%B2%E9%99%A4%20%E5%A4%A9%E6%95%B5%20%E5%AE%B3%E8%99%AB",
+   "zh": "https://agris.fao.org/search/en?query=%E7%94%9F%E7%89%A9%E9%98%B2%E6%B2%BB%20%E5%A4%A9%E6%95%8C%20%E5%AE%B3%E8%99%AB"
+  }
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 55.0,
+ "ram_mb_tepe": 165.7,
+ "ts": "2026-12-13T20:37:10Z",
+ "publish_enabled": false,
+ "uyari": "Alıntılar yayın özetinden ya da CC lisanslı tam metinden otomatik seçildi; aşama sınıfı sözcük kalıbına dayalı ön sınıftır. Doğrulanmış bilgi değildir; hazineye yazılmadı.",
+ "tam_metin_sn": 21.8
+}

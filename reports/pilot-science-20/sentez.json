@@ -1,0 +1,474 @@
+{
+ "gorevler": {
+  "1": {
+   "temel": "Bitki gelişimini teşvik eden rizobakteriler (PGPR) azot fiksasyonu, fosfat çözündürme, fitohormon (IAA) üretimi, siderofor ve ACC deaminaz yoluyla kök gelişimini ve besin alımını etkiler; kök mikrobiyomunun bileşimini bitki türü belirler. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Özet düzeyinde ölçülmüş etkiler olumlu yönde: Brezilya'da PGPR ile %26–44 verim artışı (10.52755/sas.v2iedesp1.126), Embrapa izolatlarıyla kök uzunluğunda ortalama %25,7 artış (10.5747/ca.2019.v15.n1.a293), Meksika'da Bacillus + azaltılmış gübre ile yaprak alanında artış (10.32854/agrop.v11i8.1096). Türkiye'den Bacillus megaterium KBA-10 uygulamasıyla meyve çatlaması ve hastalık şiddetinde azalma bildirildi (10.31019/tbmd.872061); Ege Üniversitesi'nde 117 endofit izolatı in vitro tarandı (10.53471/bahce.1557498).",
+   "turkiye": "Türkiye'de izolat koleksiyonları ve in vitro tarama var; çok lokasyonlu tarla doğrulaması az. Yerel izolatların kayıtlı biyogübre ürününe dönüşmesi için tarla ve raf ömrü çalışmaları gerekli.",
+   "bosluklar": [
+    "Türkiye'de PGPR için çok yıllı, çok lokasyonlu tarla denemesi kanıtı taramada bulunamadı.",
+    "Kök mikrobiyomu bileşimi ile verim etkisini birlikte ölçen Türkiye çalışması bulunamadı."
+   ],
+   "hipotezler": [
+    "Çukurova ve İç Anadolu topraklarından izole edilen yerel PGPR'ler, ticari yabancı suşlara göre kendi bölge topraklarında daha kalıcı kolonizasyon gösterir."
+   ],
+   "projeler": [
+    "Yerel PGPR izolatlarının 3 ekolojide (Çukurova, İç Anadolu, Trakya) tarla doğrulaması ve kök mikrobiyomu izleme."
+   ],
+   "olgunluk": "",
+   "celiskiler": "Etkinliğin uç koşullarda tutarsız olduğu bildiriliyor (10.1007/s44372-026-00998-y); besin girdisi ve ekim sıklığı kök mikrobiyom bileşimini anlamlı değiştirmedi (10.3389/fmicb.2018.01188).",
+   "guvenilirlik": ""
+  },
+  "2": {
+   "temel": "Biyogübreler canlı mikroorganizma (Rhizobium, Bradyrhizobium, Azospirillum, Bacillus) içerir; biyostimülanlar bitki fizyolojisini uyaran madde ya da mikroorganizmalardır; biyolojik azot fiksasyonu baklagil–rizobium ortaklığına dayanır. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Soya aşılamasıyla tane veriminde %33,2 ve kök biyokütlesinde %40,1 artış (aşılanmamış kontrole göre; 10.3390/agriculture16161783); iki biyoklimatik bölgede suş UD5 ile bitki boyunda %16,8–20,7 artış (10.3390/nitrogen5010006). Azot dozu arttıkça biyolojik fiksasyon payının %81,5'ten %55,6'ya düştüğü bildirildi (10.1590/s0006-87052011000100027).",
+   "turkiye": "Türkiye'den soyada Bradyrhizobium aşılama yöntemleri çalışması var (10.1501/tarimbil_0000001107). Azot gübresi ile fiksasyon arasındaki ters ilişki, Türkiye'deki yüksek azot kullanımında aşılamanın etkisini düşürebilir; doz ayarlı denemeler gerekir.",
+   "bosluklar": [
+    "Biyogübre + azaltılmış mineral azot kombinasyonlarının Türkiye tarla denemesi sayısı düşük.",
+    "Ticari biyogübre ürünlerinin canlı hücre sayısı ve raf ömrü bağımsız denetimi bulunamadı."
+   ],
+   "hipotezler": [
+    "Yerli soya ve nohut üretiminde suşa özgü aşılama, mineral azot %50 azaltıldığında verimi korur."
+   ],
+   "projeler": [
+    "Baklagil aşılamasında mineral azot dozu × suş faktöriyel tarla denemesi ağı."
+   ],
+   "olgunluk": "",
+   "celiskiler": "Kombine biyostimülan uygulamaları çoğu durumda tek Bradyrhizobium uygulamasından farklı çıkmadı (10.3390/agriculture16161783).",
+   "guvenilirlik": ""
+  },
+  "3": {
+   "temel": "Kuraklığa dayanıklılık; kök derinliği ve dallanması, stoma kontrolü, ozmotik düzenleme ve çiçeklenme zamanlamasının birleşimidir. Islahta kök mimarisi genleri ve gen düzenleme kullanılıyor. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Transgenik hatlarda ana kök uzaması ve kök biyokütlesinde %60'a varan artış (10.1105/tpc.109.072694); OsWRKY5 düzenlemesiyle kuraklıkta pirinç veriminde %36,42 artış bildirildi (10.70577/qwqpty62, ikincil kaynak). Kuraklıkta taze biyokütle −%69, kök uzunluğu −%49 (10.3390/plants12193396). Araştırmaların çoğunun mısıra odaklandığı belirtiliyor (10.1093/jxb/err105).",
+   "turkiye": "Türkiye adresli kuraklık ıslahı yayını bu taramada üst sıralara çıkmadı (dil filtresi ve terim seçimi nedeniyle); TAGEM ve üniversite ıslah programları ayrıca taranmalı.",
+   "bosluklar": [
+    "Türkiye buğday ve arpa çeşitlerinde kök mimarisi fenotipleme verisi bulunamadı.",
+    "UPOV DUS sınavında kuraklık toleransının ele alınmadığı bildiriliyor (10.31009/indret.2021.i1.04) — Türkiye tescil sistemi için de açık konu."
+   ],
+   "hipotezler": [
+    "Derin köklü yerel buğday çeşitleri, sınırlı sulamada modern çeşitlere göre daha istikrarlı verim verir."
+   ],
+   "projeler": [
+    "Yerel buğday genotiplerinde rizotron + tarla kök fenotiplemesi (görev 8 ile ortak)."
+   ],
+   "olgunluk": "",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "4": {
+   "temel": "Tuzluluk ozmotik stres ve iyon toksisitesi yaratır; iyileştirme yıkama, jips/organik madde, halofit bitkilerle fitoremediasyon ve mikroorganizma uygulamalarıyla yapılır. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Halofit dikimi ile toprak EC'sinde %82,9–88,3 azalma (10.3389/fmicb.2025.1565399); biyokömür ile EC 3,20 dS/m ve ESP %2,56 (10.33448/rsd-v13i12.47723); Harran Ovası'nda deniz börülcesi tuzlu-sodik toprağın ECe'sini 8,07'den 1,87 dS/m'ye düşürdü (Türkiye, DOI yok; başlık: Deniz Börülcesinin... Harran Ovası).",
+   "turkiye": "Türkiye'de Harran, Burdur ve Orta Anadolu'da doğrudan çalışma var (10.36846/cjafs.2021.56, 10.54370/ordubtd.1292439, tuza tolerant kabak anacı 10.29133/yyutbd.282762). Uygulanabilirlik yüksek: Salicornia ile fitoremediasyon ve tuza dayanıklı anaçlar.",
+   "bosluklar": [
+    "Halofit fitoremediasyonunun Türkiye'de çok yıllı saha ölçeğinde tekrarlanması bulunamadı.",
+    "Tuzlu toprakta mikroorganizma (AMF) uygulamasının Türkiye tarla sonucu bulunamadı."
+   ],
+   "hipotezler": [
+    "Harran'da Salicornia + jips kombinasyonu, tek başına yıkamaya göre ECe'yi daha az suyla düşürür."
+   ],
+   "projeler": [
+    "Harran ve Konya kapalı havzasında halofit + biyokömür + AMF fitoremediasyon pilot parselleri."
+   ],
+   "olgunluk": "",
+   "celiskiler": "Malçlı damla sulama stratejileri arasında 0–15 cm'de tuzluluk farkı çıkmadı (10.15302/j-fase-2026679); organik düzenleyiciler pH'yı değiştirmedi (10.24215/16699513e163).",
+   "guvenilirlik": ""
+  },
+  "5": {
+   "temel": "Stres hafızası (priming): ilk stresin ardından kromatin, DNA metilasyonu ve transkripsiyon hafızasıyla sonraki strese daha hızlı yanıt. Kalıtımı genellikle bir-iki kuşakla sınırlı. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Ölçülmüş tarımsal sonuç az: 50 °C priming'in deniz çamında sıcak stresine dayanıklılığı artırabileceği (10.3390/plants10030446); bir ön uygulama ile büyümede %193 artış bildirimi (10.56027/joasd.302023). Konu ağırlıkla derleme düzeyinde.",
+   "turkiye": "Türkiye'den 2025 tarihli bir epigenetik kitap bölümleri dizisi var (10.58830/ozgur.pub928.c3905, .c3909, .c3911) — derleme; deneysel Türkiye çalışması bulunamadı.",
+   "bosluklar": [
+    "Tarla bitkilerinde stres hafızasının sahada (laboratuvar dışı) verime yansıdığını gösteren deney bulunamadı.",
+    "Tohum priming'inin kuşaklar arası etkisi Türkiye çeşitlerinde çalışılmamış."
+   ],
+   "hipotezler": [
+    "Kuraklıkla 'öğretilmiş' anaç bitkilerden alınan buğday tohumu, ilk yıl kuraklığında kontrol tohumuna göre daha az verim kaybeder."
+   ],
+   "projeler": [
+    "Tohum ve fide priming'inin (kuraklık, sıcak) tarla etkisi ve metilasyon izleme."
+   ],
+   "olgunluk": "Laboratuvar aşaması; tarımsal uygulama prototip öncesinde.",
+   "celiskiler": "",
+   "guvenilirlik": "Kanıt zayıf: ölçülmüş etki cümleli 3 yayın; çoğu derleme."
+  },
+  "6": {
+   "temel": "Biyolojik mücadele: doğal düşmanların (predatör, parazitoit, patojen) korunması, salımı ve habitat yönetimiyle zararlının baskılanması. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Doğal düşman dışlama kafeslerinde yaprakbiti popülasyonu 5,3 kat yüksek bulundu (10.1890/07-1265.1); Trichogramma pretiosum ile %80 parazitlenmeye ulaşma süresi kısaldı (10.4025/actasciagron.v28i2.1101).",
+   "turkiye": "Türkiye'den Ricania japonica için potansiyel doğal düşmanlar (10.36846/cjafs.2021.35) ve yonca alanlarında parazitoit/predatör envanteri (10.16955/bitkorb.548013). Sera sebzeciliğinde (Antalya) biyolojik mücadele yaygınlaştırılabilir.",
+   "bosluklar": [
+    "Yonca alanlarındaki doğal düşman envanterinin bitişik ürünlerde zararlı baskısına etkisi ölçülmemiş.",
+    "İstilacı zararlılar (Ricania japonica) için Türkiye'de salım denemesi bulunamadı."
+   ],
+   "hipotezler": [
+    "Yonca şeritleri, bitişik pamuk/mısır parsellerinde yaprakbiti yoğunluğunu doğal düşman göçüyle düşürür."
+   ],
+   "projeler": [
+    "İstilacı zararlılara karşı yerli doğal düşman tarama ve salım protokolü."
+   ],
+   "olgunluk": "",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "7": {
+   "temel": "Gen düzenleme (CRISPR/Cas, baz ve prime düzenleme) hedef geni yabancı DNA bırakmadan değiştirebilir; hastalık duyarlılık genlerinin (S-genler) kapatılması dayanıklılık sağlar. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Taramada ölçülmüş deney sonucu az (4 yayın); en çok derleme ve kitap bölümü. Patojenlerin ana ürünlerde %20–40 verim kaybına yol açtığı aktarılıyor (10.5281/zenodo.21869834, ikincil).",
+   "turkiye": "Türkiye'den CRISPR derlemeleri var (10.53471/bahce.1481956, 10.31590/ejosat.765369). Türkiye'de genetiği değiştirilmiş organizma mevzuatı gen düzenlemeli ürünleri ayırmıyor; araştırma laboratuvar düzeyinde kalıyor.",
+   "bosluklar": [
+    "Türkiye'de gen düzenlemeli hattın sera ya da tarla denemesi bulunamadı.",
+    "Gen düzenlemenin mevzuattaki yeri (yabancı DNA içermeyen hatlar) için bilimsel değerlendirme raporu yok."
+   ],
+   "hipotezler": [
+    "Yerel domates ve biber çeşitlerinde tek S-gen düzenlemesi, verimi düşürmeden külleme duyarlılığını azaltır."
+   ],
+   "projeler": [
+    "Yerel sebze çeşitlerinde S-gen düzenlemesi ve kapalı sera değerlendirmesi."
+   ],
+   "olgunluk": "Dünyada saha ve sınırlı ticari aşama; Türkiye'de laboratuvar.",
+   "celiskiler": "",
+   "guvenilirlik": "Ölçülmüş sonuç zayıf; sorgu derlemeleri öne çıkardı."
+  },
+  "8": {
+   "temel": "Kök görüntüleme: minirizotron, rizotron kutuları, X-ışını BT, MRI, yer radarı ve derin öğrenmeyle kök segmentasyonu. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Minirizotron + derin öğrenme ile kök ölçümünün geleneksel yöntemle karşılaştırıldığı tarla çalışması (10.1080/1343943x.2026.2656510); ince kök tespiti için CBAM dikkat modüllü model (10.3390/s25164956); Raspberry Pi tabanlı düşük maliyetli rizotron prototipi (10.5194/egusphere-egu22-11150). Çok türlü modelde %8 göreli iyileşme bildirildi (10.64898/2026.07.07.737053, ön baskı).",
+   "turkiye": "Türkiye adresli kök görüntüleme yayını bulunamadı. Açık kaynak yazılım ve Raspberry Pi kameralı minirizotronlar düşük donanımla kurulabilir.",
+   "bosluklar": [
+    "Türkiye'de kök fenotipleme altyapısı ve açık veri seti yok.",
+    "Ağır killi Türkiye topraklarında minirizotron görüntü segmentasyonunun doğruluğu bilinmiyor."
+   ],
+   "hipotezler": [
+    "Açık kaynak minirizotron + transfer öğrenme, killi topraklarda elle sayım ile yüksek uyum verir."
+   ],
+   "projeler": [
+    "Açık kaynak minirizotron ağı ve Türkçe etiketli kök görüntü veri seti."
+   ],
+   "olgunluk": "Prototip ve saha denemesi aşaması; ticari ürünler sınırlı.",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "9": {
+   "temel": "Rumen mikrobiyomu (bakteri, arkeler, protozoa, mantar, virüs) yem fermantasyonunu ve uçucu yağ asidi profilini belirler; yem verimliliği ve metan üretimi ile ilişkili. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Tahıl ağırlıklı rasyon bakteri ve mantar sayılarını kaba yem rasyonuna göre azalttı (10.3390/microorganisms13020310); 18 bakteri filotipi fermantasyon parametreleriyle ilişkili (10.1186/s40168-018-0447-y); rumen virüslerinin yem verimini etkileyebileceği ileri sürüldü (10.1186/s40168-024-02019-0). Asparagopsis'te %70'in üzerinde metan azalması bildirildi (10.55813/gaea/ccri/v7/n1/1492).",
+   "turkiye": "Türkiye adresli rumen mikrobiyom yayını üst sıralarda yok. Yerli ırklar (Boz ırk, Doğu Anadolu Kırmızısı) ile Holstein'ın mikrobiyom karşılaştırması özgün katkı olabilir.",
+   "bosluklar": [
+    "Türkiye yerli sığır ırklarının rumen mikrobiyom profili bulunamadı.",
+    "Mikrobiyom ile yem verimi ilişkisinin Türkiye rasyonlarında (saman ağırlıklı) test edilmesi yok."
+   ],
+   "hipotezler": [
+    "Yerli ırkların rumen mikrobiyomu, saman ağırlıklı rasyonda Holstein'a göre daha yüksek lif sindirimi sağlar."
+   ],
+   "projeler": [
+    "Yerli ve kültür ırklarında rumen metagenom karşılaştırması."
+   ],
+   "olgunluk": "",
+   "celiskiler": "Metan azaltıcı katkılar %30–80 azaltma sağlarken yem verimindeki kazancın tutarsız olduğu bildiriliyor (10.3168/jds.2024-26063).",
+   "guvenilirlik": ""
+  },
+  "10": {
+   "temel": "Enterik metan rumendeki metanojen arkelerin metil-koenzim M redüktaz yoluyla H2 ve CO2'den ürettiği gazdır; 3-NOP bu enzimi, bromoform (Asparagopsis) aynı yolu inhibe eder. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Penn State meta-analizinde 3-NOP ile günlük metanda tutarlı %28–32 azalma (10.3168/jds.2021-21398); 3-NOP'un yaklaşık %30 azalttığı (10.61978/sativa.v2i1.1437); bir ticari katkıyla ortalama %21 azalma (Fransa, DOI yok); makroalg florotanin/bromoform ile %95'e varan azalma (10.29393/chjaas40-38smla90038, laboratuvar). ABD'de besi sığırı metanının yaklaşık %87'sinin besi yeri dışındaki hayvanlardan geldiği (10.1093/jas/skae019.047).",
+   "turkiye": "Türkiye'den öneri derlemesi var (10.24925/turjaf.v11i5.987-993.6022, 10.35229/jaes.1180444). Türkiye'deki mera ağırlıklı küçükbaş ve sığır sistemleri için katkı maddesinin otlayan hayvana verilmesi ayrı bir sorun.",
+   "bosluklar": [
+    "Türkiye'de enterik metanın ölçüldüğü (solunum odası, GreenFeed, SF6) hayvan denemesi bulunamadı.",
+    "Otlayan hayvanda katkı maddesi sunumu için yöntem çalışması bulunamadı."
+   ],
+   "hipotezler": [
+    "Yerel yem kaynakları (tanen içeren baklagiller, örn. korunga) 3-NOP'a göre daha düşük ama sürdürülebilir metan azaltımı sağlar."
+   ],
+   "projeler": [
+    "Türkiye'de ilk enterik metan ölçüm altyapısı ve yerel yem katkısı denemesi."
+   ],
+   "olgunluk": "3-NOP ticari (AB onaylı), Asparagopsis prototip/saha, aşı laboratuvar.",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "11": {
+   "temel": "Erken teşhis: vücut ısısı (termal kamera, rumen bolusu), öksürük sesi, hareket/geviş sensörleri ve makine öğrenmesiyle anomali tespiti. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Taramanın bu görevde isabeti düşük: sonuçların bir kısmı yangın ve insan tıbbı konuluydu (çekirdek terim 'detect' geniş kaldı). 180'den fazla sığırda sıcaklık, öksürük sıklığı ilişkisi (10.67079/bbc.0123, doğrulanmamış kaynak); domuzda sensör ve algoritma derlemesi (10.3390/ani9040133).",
+   "turkiye": "Türkiye'de hayvancılıkta İHA seçimi için karar modeli var (10.51534/tiha.1899356); hayvan hastalık erken uyarı sahası çalışması bulunamadı.",
+   "bosluklar": [
+    "Sorgu terimleri daraltılmalı (mastitis, BRD, topallık + sensör); Türkiye saha verisi yok.",
+    "Termal kamera ile mastitis tespitinin Türkiye işletmelerinde doğrulanması yok."
+   ],
+   "hipotezler": [
+    "Süt sığırında geviş + aktivite sensörü verisi, klinik mastitisi klinik bulgudan en az 2 gün önce işaret eder (test edilecek)."
+   ],
+   "projeler": [
+    "Sensör tabanlı mastitis ve topallık erken uyarı pilotu."
+   ],
+   "olgunluk": "",
+   "celiskiler": "",
+   "guvenilirlik": "Düşük: sorgu isabeti zayıf, yeniden taranmalı."
+  },
+  "12": {
+   "temel": "Irkların ısı toleransı terleme, solunum, deri/kıl yapısı ve ısı şok proteinleri gibi fizyolojik ve genetik farklarla açıklanır; genomik seçimle dayanıklılık geliştirilebilir. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Saanen ve Alpin keçilerde rektal sıcaklık ve solunum sayısı, Anglo-Nubian ve Boer'a göre yüksek (P<0,05; 10.37885/210203065); intron 3'teki bir SNP aleli ısı toleransını iyileştirdi (10.1007/s11250-011-9989-8); işlevsel varyantların 50K panele eklenmesi tahmin doğruluğunu artırdı (10.3389/fgene.2022.894067).",
+   "turkiye": "Türkiye'nin yerli ırkları (Boz ırk, Yerli Kara, Kilis keçisi, Akkaraman) için ısı toleransı genomik çalışması taramada üst sıralara çıkmadı; TAGEM ve üniversite çalışmaları ayrıca aranmalı.",
+   "bosluklar": [
+    "Türkiye yerli ırklarında ısı toleransı genomik ilişkilendirme çalışması bulunamadı.",
+    "Yerli ırk × Holstein melezlerinde sıcak stres performansı karşılaştırması yok."
+   ],
+   "hipotezler": [
+    "Kilis keçisi ve Boz ırk, sıcak stres altında süt verimini kültür ırklarına göre oransal olarak daha az kaybeder ve bu farkın genomik işaretleri bulunabilir."
+   ],
+   "projeler": [
+    "Yerli ırklarda ısı toleransı genomik seçimi."
+   ],
+   "olgunluk": "",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "13": {
+   "temel": "Hayvan davranışı (yeme, geviş, yürüme, yatma) video ve giyilebilir sensörlerle derin öğrenme modelleriyle sınıflandırılır; refah ve hastalık göstergesidir. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Davranış sınıflandırmasında %97,24 doğruluk bildirildi (10.1002/vms3.70827); işletmede toplanan videoyla ince ayarlı YOLOv8n modeli (10.1016/j.atech.2025.101304, saha). Sağımhanede olumsuz muamelenin süt verimini düşürdüğü (10.4321/s0004-05922010000300011).",
+   "turkiye": "Türkiye'den hayvan refahı ve yapay zekâ derlemesi (10.24925/turjaf.v13i12.4308-4314.8142). Türkçe sonuçların bir kısmı tarım dışı (turizm, pazarlama) — süzgeç daraltılmalı.",
+   "bosluklar": [
+    "Türkiye işletmelerinden etiketli davranış video veri seti yok.",
+    "Laboratuvar doğruluklarının işletme koşulunda (ışık, kalabalık) korunduğu bilinmiyor."
+   ],
+   "hipotezler": [
+    "Türkiye işletmelerinde çekilen videoyla ince ayar, hazır modelin doğruluğundaki saha kaybını yarıya indirir."
+   ],
+   "projeler": [
+    "Açık davranış veri seti + işletme pilotu."
+   ],
+   "olgunluk": "",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "14": {
+   "temel": "Sera teknolojileri: spektral LED, kuantum nokta ve dalga boyu dönüştüren camlar, soğutan örtüler, model tabanlı iklim kontrolü. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Eksik dalga boylarını gerçek zamanlı tamamlayan aydınlatmayla günlük enerji tüketiminde %42 azalma (3,3'ten 1,9 kWh/gün; 10.1117/12.3093736); soğutan örtünün yaz döneminde fan enerjisini 0,9–1,1 kWh/m² azalttığı benzetim (10.1002/aesr.202500217); yeşil ışık payı %24'ün üzerine çıkınca fotosentezde azalma (10.3390/agriculture16151649); kırmızı-mavi spektrumda bitki boyunda +%20 (10.1371/journal.pone.0266777).",
+   "turkiye": "Antalya-Mersin seracılığında yaz soğutma ve kış aydınlatma iki ayrı sorun; soğutan örtüler ve dalga boyu dönüştüren camlar Akdeniz iklimine uygun. Türkiye adresli sonuç bulunamadı.",
+   "bosluklar": [
+    "Spektral dönüştürücü örtülerin Akdeniz serasında verim ve iç sıcaklık etkisi ölçülmemiş.",
+    "Türkiye seralarında LED ara aydınlatmanın kış verimine etkisi için tarla denemesi bulunamadı."
+   ],
+   "hipotezler": [
+    "Kuantum noktalı/dönüştürücü örtü, Antalya kış domatesinde ek aydınlatmasız verimi artırır."
+   ],
+   "projeler": [
+    "Akdeniz serası için dönüştürücü ve soğutan örtü saha karşılaştırması."
+   ],
+   "olgunluk": "Kuantum noktalı cam laboratuvar/prototip; LED ticari.",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "15": {
+   "temel": "Dijital ikiz: fiziksel sistemin (tarla, sera, ahır) sensör verisiyle sürekli güncellenen benzetim modeli; ürün modelleri (DSSAT, APSIM), sera enerji modelleri ve hayvan modelleri temel alınır. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Ölçülmüş sonuçların çoğu hesaplama verimliliği (ör. hesaplama süresinde %95,2 azalma, 10.3390/app16010019) — tarımsal sonuç değil. Uydu indeksleriyle (Sentinel-2/Landsat) kurulan ikiz örneği (10.5281/zenodo.23811916).",
+   "turkiye": "Türkiye'den kavramsal kitap bölümü (10.37609/akya.1414.c20674). Uygulama: TARBİL ve TİGEM işletmeleri pilot olabilir.",
+   "bosluklar": [
+    "Tarımsal dijital ikizlerin tahmin doğruluğunu sahada ölçen çalışma az.",
+    "Türkiye'de ürün modeli ile sensör verisini birleştiren işletme ölçeğinde ikiz yok."
+   ],
+   "hipotezler": [
+    "Sera dijital ikizi, iklim kontrolünde kural tabanlı yönetime göre enerji tüketimini düşürür (ölçülerek test edilecek)."
+   ],
+   "projeler": [
+    "TİGEM işletmesinde tarla + ahır dijital ikizi pilotu."
+   ],
+   "olgunluk": "Çoğunlukla laboratuvar/prototip.",
+   "celiskiler": "",
+   "guvenilirlik": "Orta-düşük: kavramsal yayın ağırlıklı."
+  },
+  "16": {
+   "temel": "Sensör ağları: toprak nemi, yaprak ıslaklığı, mikroiklim ve hayvan sensörlerinin LoRaWAN/NB-IoT ile birleşmesi; enerji ve veri güvenliği temel kısıtlar. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Sensör düğümlerinde enerji kullanımında yaklaşık %31 azalma (benzetim, 10.3390/s23218839); şifreleme algoritmalarının gecikme karşılaştırması (10.37815/rte.v38n2.1527); her 50–100 m'de enerji bağımsız sensör çifti (10.5162/sensoren2019/2.3.3).",
+   "turkiye": "Türkiye'den sera IoT izleme sistemi (10.24925/turjaf.v5i11.1279-1289.1282) ve hassas tarım WSN derlemesi (10.14569/ijacsa.2018.090614).",
+   "bosluklar": [
+    "Sahada uzun dönem (≥1 sezon) sensör güvenilirliği ve kalibrasyon kayması ölçümü az.",
+    "Toprak, bitki ve hayvan sensörlerini birlikte işleten Türkiye işletmesi bulunamadı."
+   ],
+   "hipotezler": [
+    "LoRaWAN toprak nemi ağı, sulama kararlarında elle ölçüme göre suyu azaltır (ölçülerek test edilecek)."
+   ],
+   "projeler": [
+    "Çok kaynaklı sensör ağı ve kalibrasyon kayması izleme."
+   ],
+   "olgunluk": "",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "17": {
+   "temel": "Tarımsal atıklar anaerobik çürütme (biyogaz), kompostlama, biyokömür ve enzimatik dönüşümle değerlendirilir; azot kaybı ve sera gazı çevresel sonuçlardır. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Vinas ve tavuk gübresi 3:1 karışımıyla özgül metan üretiminde %55 artış (10.15446/rev.colomb.biote.v18n2.53853); kompostlamada C/N'nin 7,5–8,9'a inmesi olgunluk göstergesi (10.5151/9788580392371-05); inek gübresine ortak substrat eklenmesiyle biyogaz verimi %65,51 artış (Türkiye, 10.24925/turjaf.v10i7.1264-1269.5245).",
+   "turkiye": "Türkiye'den biyokütle enerji potansiyeli (10.21657/topraksu.692275) ve anaerobik birlikte çürütme derlemesi (10.37609/akya.2865.c9881). Uygulanabilirlik yüksek: hayvancılık yoğun bölgelerde birlikte çürütme.",
+   "bosluklar": [
+    "Türkiye'de pamuk sapı, fındık zürufu gibi bölgesel atıkların birlikte çürütme verimi saha ölçeğinde az.",
+    "Digestatın tarla gübresi olarak azot ve ağır metal etkisi için Türkiye denemesi bulunamadı."
+   ],
+   "hipotezler": [
+    "Fındık zürufu ve sığır gübresi birlikte çürütmesi, tek substrata göre metan verimini artırır."
+   ],
+   "projeler": [
+    "Bölgesel atık karışımları için birlikte çürütme ve digestat tarla denemesi."
+   ],
+   "olgunluk": "",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "18": {
+   "temel": "Bal arısı sağlığı; Varroa, virüsler, pestisitler ve beslenme ile belirlenir. Tozlaşma meyve tutumu ve kaliteyi artırır; robotik/mekanik tozlaşma prototip aşamasında. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Arı tozlaşmalı ağaçlarda meyve tutumu %60 yüksek, tane veriminde %20 artış (10.1038/s41598-020-59995-0); açık tozlaşmada bakla oluşumunda %97,9 artış (10.1038/s41598-025-20265-6); örtülerin tozlayıcılara etkisini inceleyen 290 çalışmalık sistematik derleme (10.1016/j.agee.2021.107556).",
+   "turkiye": "Türkiye'den erikte bal arısı tozlaşması (DOI yok), pestisitlerin arıcılığa etkisi (10.38137/vftd.1075708), Kastamonu arıcılığı (10.24925/turjaf.v14i2.556-568.8541). Robotik tozlaşma için Türkiye çalışması bulunamadı.",
+   "bosluklar": [
+    "Türkiye'de sera ve meyve bahçelerinde tozlaşma eksikliğinin verime etkisi sayısal olarak az ölçülmüş.",
+    "Robotik ya da mekanik tozlaşmanın Türkiye ürünlerinde denenmesi yok."
+   ],
+   "hipotezler": [
+    "Kayısı ve kirazda kovan yoğunluğu artışı, düşük tozlayıcı yıllarında meyve tutumundaki düşüşü telafi eder."
+   ],
+   "projeler": [
+    "Meyve bahçelerinde tozlaşma açığı ölçümü + dron/robot destekli tozlaşma prototipi."
+   ],
+   "olgunluk": "Robotik tozlaşma prototip; arı yönetimi ticari.",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "19": {
+   "temel": "Yerel çeşitler ve yabani akrabalar, iklim uyumu ve hastalık dayanıklılığı için gen kaynağıdır; ex situ (gen bankası) ve in situ koruma yöntemleri vardır. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Yabani ayçiçeği türlerinin kültür ayçiçeğine yıllık ekonomik katkısının hesaplandığı çalışma (10.2135/cropsci2016.10.0856); İspanya'da yabani akraba listesinin 578 türe indirildiği önceliklendirme (10.33732/td-34); yerel buğdayların iklime uyum ıslahında kullanımı (10.1093/jxb/erv122).",
+   "turkiye": "Türkiye, buğday, nohut, mercimek gibi ürünlerin gen merkezidir; Türkiye ayçiçeği genetik kaynakları (10.2298/hel1155039t), yerel domates genotiplerinin akrabalığı (10.29133/yyutbd.236388). Türkiye Tohum Gen Bankası'nın verisi bu taramada doğrudan okunmadı.",
+   "bosluklar": [
+    "Türkiye yabani akrabaları için ulusal önceliklendirme listesi (İspanya örneği gibi) bulunamadı.",
+    "Gen bankası aksesyonlarının iklim stresine fenotiplenmesi verisi açık değil."
+   ],
+   "hipotezler": [
+    "Güneydoğu Anadolu'daki yabani buğday akrabaları, sıcak stresine dayanıklılık alelleri taşır."
+   ],
+   "projeler": [
+    "Yabani akraba önceliklendirme ve iklim fenotiplemesi."
+   ],
+   "olgunluk": "",
+   "celiskiler": "",
+   "guvenilirlik": ""
+  },
+  "20": {
+   "temel": "Henüz yaygınlaşmamış teknolojiler: nanogübre ve nanosensör, biyosensör, tarım robotları, hücresel tarım, fotonik. Sentez metni AgroEngine/Claude yorumudur; sayılar yalnız bağlantısı verilen alıntıdan aktarılmıştır.",
+   "karsilastirma": "Bu görevde isabet düşük: sonuçların bir kısmı sağlık (Healthcare 5.0) ve eğitimdi. Türkiye'den etanol için amperometrik biyosensör çalışması (10.16984/saufenbilder.271304, tarım dışı uygulama).",
+   "turkiye": "Sorgu çok genel kaldı; görev 8, 14, 15, 16 ve 18'deki prototipler bu görevin asıl çıktısıdır (YENI_TEKNOLOJILER.md).",
+   "bosluklar": [
+    "'Gelişmekte olan teknoloji' sorgusu tek başına isabetli değil; teknoloji başına ayrı sorgu gerekli."
+   ],
+   "hipotezler": [
+    "Bitki özsuyu ya da toprak çözeltisinde nitrat ölçen biyosensör, laboratuvar analizine yakın doğrulukta tarla içi ölçüm verir."
+   ],
+   "projeler": [
+    "Tarla içi nitrat biyosensörü prototipi."
+   ],
+   "olgunluk": "Çoğunlukla laboratuvar/prototip.",
+   "celiskiler": "",
+   "guvenilirlik": "Düşük: konu dışı sonuçlar fazla."
+  }
+ },
+ "projeler": [
+  {
+   "ad": "Yerel PGPR izolatlarının üç ekolojide tarla doğrulaması",
+   "metin": "Ege, Çukurova ve İç Anadolu izolat koleksiyonlarından seçilecek suşların buğday ve mısırda 3 yıl, çok lokasyonlu tarla denemesi; kök mikrobiyomu (16S/ITS) ve kolonizasyon kalıcılığı ölçümü. Çıktı: tescil dosyasına uygun etkinlik verisi.",
+   "dayanak": [
+    "10.53471/bahce.1557498",
+    "10.31019/tbmd.872061",
+    "10.52755/sas.v2iedesp1.126"
+   ]
+  },
+  {
+   "ad": "Baklagil aşılaması × mineral azot dozu ağı",
+   "metin": "Soya, nohut ve mercimekte suş × azot dozu faktöriyel denemesi; biyolojik fiksasyon payı (15N) ve verim. Amaç: mineral azotu azaltırken verimi koruyan suş-doz eşleşmesi.",
+   "dayanak": [
+    "10.3390/agriculture16161783",
+    "10.1590/s0006-87052011000100027",
+    "10.1501/tarimbil_0000001107"
+   ]
+  },
+  {
+   "ad": "Harran ve Konya'da halofit + biyokömür + AMF fitoremediasyonu",
+   "metin": "Salicornia ve diğer halofitlerle biyokömür ve AMF kombinasyonları; ECe, ESP ve sonraki ürün verimi 3 yıl izlenir.",
+   "dayanak": [
+    "10.3389/fmicb.2025.1565399",
+    "10.33448/rsd-v13i12.47723",
+    "10.36846/cjafs.2021.56"
+   ]
+  },
+  {
+   "ad": "Türkiye'nin ilk enterik metan ölçüm altyapısı ve yerel yem katkıları",
+   "metin": "GreenFeed ya da solunum odası ile Holstein ve yerli ırkta ölçüm; tanenli yerel baklagiller (korunga) ve onaylı katkılarla karşılaştırmalı deneme; otlayan hayvanda sunum yöntemi.",
+   "dayanak": [
+    "10.3168/jds.2021-21398",
+    "10.29393/chjaas40-38smla90038",
+    "10.1093/jas/skae019.047"
+   ]
+  },
+  {
+   "ad": "Yerli ve kültür ırklarında rumen metagenomu",
+   "metin": "Boz ırk, Doğu Anadolu Kırmızısı ve Holstein'da saman ağırlıklı rasyonda rumen metagenomu, uçucu yağ asitleri ve yem verimi ilişkisi.",
+   "dayanak": [
+    "10.1186/s40168-018-0447-y",
+    "10.3390/microorganisms13020310",
+    "10.1186/s40168-024-02019-0"
+   ]
+  },
+  {
+   "ad": "Yerli ırklarda ısı toleransı genomik seçimi",
+   "metin": "Kilis keçisi, Akkaraman ve Boz ırkta fizyolojik ısı stresi ölçümleri (rektal sıcaklık, solunum) ile SNP genotiplemesi; işlevsel varyantlarla genomik tahmin.",
+   "dayanak": [
+    "10.37885/210203065",
+    "10.1007/s11250-011-9989-8",
+    "10.3389/fgene.2022.894067"
+   ]
+  },
+  {
+   "ad": "Açık kaynak minirizotron ağı ve Türkçe kök görüntü veri seti",
+   "metin": "Raspberry Pi kameralı düşük donanımlı minirizotronlar, killi topraklarda kök görüntüsü, derin öğrenme segmentasyonu ve açık veri seti; yerel buğday genotiplerinde kuraklık kök fenotiplemesi.",
+   "dayanak": [
+    "10.5194/egusphere-egu22-11150",
+    "10.3390/s25164956",
+    "10.1105/tpc.109.072694"
+   ]
+  },
+  {
+   "ad": "Akdeniz serası için dalga boyu dönüştüren ve soğutan örtüler",
+   "metin": "Antalya ve Mersin seralarında kuantum noktalı/dönüştürücü örtü, soğutan örtü ve standart örtünün verim, iç sıcaklık ve enerji karşılaştırması.",
+   "dayanak": [
+    "10.1016/j.mtsust.2025.101221",
+    "10.1002/aesr.202500217",
+    "10.1117/12.3093736"
+   ]
+  },
+  {
+   "ad": "Sensör tabanlı mastitis ve topallık erken uyarı pilotu",
+   "metin": "Süt sığırı işletmelerinde aktivite, geviş ve termal kamera verisi; klinik kayıtlarla karşılaştırılıp önceden uyarı süresi ve yanlış alarm oranı ölçülür; video tabanlı davranış modeli (YOLO) işletme verisiyle ince ayarlanır.",
+   "dayanak": [
+    "10.1016/j.atech.2025.101304",
+    "10.1002/vms3.70827",
+    "10.3390/ani9040133"
+   ]
+  },
+  {
+   "ad": "Bölgesel tarımsal atıkların birlikte çürütmesi ve digestat tarla denemesi",
+   "metin": "Fındık zürufu, pamuk sapı ve hayvan gübresi karışımlarında biyogaz verimi; digestatın tarla gübresi olarak azot verimi ve ağır metal izlemesi.",
+   "dayanak": [
+    "10.24925/turjaf.v10i7.1264-1269.5245",
+    "10.15446/rev.colomb.biote.v18n2.53853",
+    "10.21657/topraksu.692275"
+   ]
+  },
+  {
+   "ad": "Meyve bahçelerinde tozlaşma açığı ölçümü ve destekli tozlaşma",
+   "metin": "Kayısı, kiraz ve badem bahçelerinde arıdan yalıtılmış ve açık dallarda meyve tutumu; kovan yoğunluğu denemesi; dron/robot destekli tozlaşma prototipinin karşılaştırılması.",
+   "dayanak": [
+    "10.1038/s41598-020-59995-0",
+    "10.1016/j.agee.2021.107556"
+   ]
+  },
+  {
+   "ad": "Türkiye yabani akraba önceliklendirmesi ve iklim fenotiplemesi",
+   "metin": "Gen merkezi ürünlerin yabani akrabaları için önceliklendirme listesi; gen bankası aksesyonlarında sıcak ve kuraklık fenotiplemesi; verilerin açık yayımlanması.",
+   "dayanak": [
+    "10.33732/td-34",
+    "10.1093/jxb/erv122",
+    "10.2298/hel1155039t"
+   ]
+  }
+ ],
+ "nihai": "13 Aralık 2026, 20:28–21:28 UTC arasındaki 60 dakikalık çalışma. Maliyet ve fiyat hesabı yapılmadı.\n\n## Ne yapıldı\n- 20 görevin her biri 8 dilde (tr, en, de, fr, es, pt, ja, zh) OpenAlex, Crossref, DOAJ ve Semantic Scholar'da (yalnız İngilizce) arandı. Aynı yayının farklı kaynaklarda ve dillerde tekrarları DOI ve başlıkla ayıklandı.\n- Özetlerden ölçülmüş etki, öneri ve etkisiz bulgu cümleleri otomatik seçildi. CC lisanslı açık PDF'ler pdfplumber ile okundu.\n- Bilgi hazinesi (data dalı, archive/research.duckdb, knowledge_entries 10.502 kayıt) salt okunur kontrol edildi. Görev terimleriyle kaba eşleşme sayıları MOTOR_PERFORMANSI.json'da. Hazineye hiçbir şey yazılmadı.\n\n## Önemli sınırlar\n- Europe PMC/PubMed araması zaman aşımına düştü, tam metin API'si HTTP 406 döndü; bu çalıştırmada kullanılmadı.\n- Docling bu makinede kurulu değil; PDF'ler pdfplumber ile okundu.\n- FAO/AGRIS, CGIAR, DergiPark, TR Dizin, TAGEM, TÜBİTAK, CORDIS, USDA ARS, WUR, INRAE, CSIRO, Rothamsted ve patent veri tabanları doğrudan sorgulanmadı. DergiPark ve AGRIS aramaları robots/bot doğrulaması nedeniyle zaten kapalı. Bunların yayınlarının bir kısmı OpenAlex ve Crossref üzerinden dolaylı geldi.\n- Japonca ve Çince sorgular sonuç verdi, ancak çekirdek terim süzgeci bitişik yazımda zayıf kaldı; az sayıda ilgili yayın sayıldı.\n- Ölçülmüş etki cümlelerinin bir kısmı arka plan bilgisi (ör. nüfus artışı, emisyon payı); otomatik seçim bulgu ile girişi her zaman ayıramıyor. 11, 13, 15, 16 ve 20. görevlerde konu dışı (tıp, turizm, yangın) sonuçlar karıştı.\n- Puanlar kural tabanlı otomatik puandır. \"Özgün katkı\" puanı yalnız sentez yazılıp yazılmadığına bakar.\n\n## Öne çıkan kanıtlar (alıntı ve DOI görev raporlarında)\n- Metan: 3-NOP ile tutarlı %28–32 azalma (meta-analiz, 10.3168/jds.2021-21398).\n- Tuzluluk: halofitlerle EC'de %82,9–88,3 azalma (10.3389/fmicb.2025.1565399). Harran'da deniz börülcesi çalışması var.\n- Biyogübre: soya aşılamasıyla tane veriminde %33,2 artış (10.3390/agriculture16161783).\n- Tozlaşma: arı tozlaşmasıyla meyve tutumu %60, tane verimi %20 yüksek (10.1038/s41598-020-59995-0).\n- Sera: spektral tamamlayıcı aydınlatmayla günlük enerji tüketiminde %42 azalma (10.1117/12.3093736).\n\n## Sonraki adım\n- Europe PMC erişim sorunu ayrı PR ile incelenmeli: Accept başlığı (406) ve zaman aşımı.\n- Görev 11 ve 20 daha dar terimlerle yeniden taranmalı.\n- Adaylar editör onayıyla doğrulanmalı; CLC aday kuyruğuna ancak yetkili toplayıcı yazar.\n\n## Tam metin geçişi\nCC lisanslı DOI'ler için OpenAlex'ten açık PDF adresi alındı; 54 deneme yapıldı. Sonuçlar: erişilemedi: HTTP 403 21; okundu 19; ayrıştırılamadı: ValueError 5; erişilemedi: robots.txt doğrulanamadı, temk 4; erişilemedi: robots.txt izin vermiyor 4; erişilemedi: HTTP 302 1. Yayıncı retleri (HTTP 403, robots) aşılmadı. Bazı PDF'ler ön baskı kopyasıdır (bioRxiv); satır numaralı ön baskılarda pdfplumber cümleleri bölüyor, bu yüzden tam metin alıntılarının bir kısmı eksik cümle. Docling ile yeniden okunmalı.\n\n## Sonuç\n20 raporun 10'u tamamlandı, 10'u kısmi. Kısmi olanlarda izinli tam metin okunamadı ya da ölçülmüş kanıt zayıf. Hedeflerden izinli tam metin 19/20 ile hedefin altında kaldı. Diğer sayısal hedefler aşıldı, ancak bulgu ve aday sayıları elle ayıklanmamış otomatik alıntılardır; editör denetimi gerekir.",
+ "teknoloji_notu": "Ön sınıf yalnız başlık ve özetteki ifadeye dayanır. Örnek prototipler: Raspberry Pi minirizotron (10.5194/egusphere-egu22-11150), dalga boyu dönüştüren kuantum noktalı sera camı (10.1016/j.mtsust.2025.101221), eksik dalga boyunu tamamlayan aydınlatma (10.1117/12.3093736)."
+}
