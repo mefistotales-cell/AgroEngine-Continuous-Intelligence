@@ -145,7 +145,7 @@
    "robots_durumu": "robots.txt yok (403)",
    "son_basarili_erisim": "2026-12-14",
    "hata": "grdc.com.au HTTP 403 (kapalı kalır, aşılmaz). OFT trial_data_explorer.php 403 verir ve robots'ta bingbot/msnbot için yasaktır: çağrılmaz. /*export.php robots ile yasak: çağrılmaz.",
-   "alternatif": "Online Farm Trials (farmtrials.com.au, GRDC destekli): Advanced-Search GET ile robots izinli, HTTP 200, wheat 3.809 / canola 1.754 sonuç. NVT (nvtonline 522), data.gov.au (GRDC sorgusu 0 sonuç), CSIRO DAP (betik kabuğu), research.data.gov.au API (400) çalışmadı.",
+   "alternatif": "Online Farm Trials (farmtrials.com.au, GRDC destekli): Advanced-Search GET ile robots izinli, HTTP 200, wheat 3.809 / canola 1.754 sonuç. NVT (nvtonline 522), data.gov.au (GRDC sorgusu 0 sonuç), CSIRO DAP (arayüz betikle yüklenir; ama belgelenmiş REST ucu /dap/ws/v2/collections robots ile izinli ve JSON döner: app/csiro_dap.py, 14 Aralık 2026), research.data.gov.au API (400) çalışmadı.",
    "guncelleme_sikligi": "bilinmiyor",
    "veri_katkisi": "Tahıl saha deneyleri",
    "durum": "okunmuş",
