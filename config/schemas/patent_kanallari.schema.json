@@ -43,6 +43,7 @@
        "epo_ops",
        "lens",
        "epo_acik",
+       "uspto_odp",
        null
       ]
      },
@@ -75,6 +76,13 @@
      },
      "not": {
       "type": "string"
+     },
+     "anahtar_ortam": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[A-Z][A-Z0-9_]+$"
      }
     },
     "if": {

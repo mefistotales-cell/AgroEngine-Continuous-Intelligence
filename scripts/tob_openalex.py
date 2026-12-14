@@ -64,7 +64,8 @@ class Istemci:
             try:
                 if self.opener:
                     return self.opener(url)
-                req = urllib.request.Request(url, headers={"User-Agent": AJAN, "Accept": "application/json"})
+                from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY yalnız api.openalex.org'a
+                req = urllib.request.Request(openalex_url(url), headers={"User-Agent": AJAN, "Accept": "application/json"})
                 with urllib.request.urlopen(req, timeout=60) as r:
                     return json.loads(r.read())
             except urllib.error.HTTPError as e:

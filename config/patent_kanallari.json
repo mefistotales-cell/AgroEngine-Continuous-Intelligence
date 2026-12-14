@@ -32,18 +32,20 @@
    "anahtar_dosyasi": "/etc/agroengine/lens-token",
    "etkin": false,
    "lisans_dogrulandi": false,
-   "not": "Erişim belirteci gerekir; ticari olmayan kullanım koşulları doğrulanacak."
+   "not": "Ücretsiz (ticari olmayan) erişim belirteci lens.org hesabıyla istenir. Kod önce LENS_API_TOKEN ortam değişkenini, yoksa anahtar dosyasını okur; ikisi de yoksa kanal temiz atlanır. Belirteçsiz istek 401 veriyor (14 Aralık 2026). Kullanım koşulları editörce doğrulanınca lisans_dogrulandi açılır.",
+   "anahtar_ortam": "LENS_API_TOKEN"
   },
   {
    "ad": "USPTO Open Data Portal",
    "kuresel_ad": "USPTO Open Data Portal",
-   "bicim": null,
-   "api_adresi": null,
-   "kosullar_adresi": "https://data.uspto.gov/",
+   "bicim": "uspto_odp",
+   "api_adresi": "https://api.uspto.gov/api/v1/patent/applications/search",
+   "kosullar_adresi": "https://data.uspto.gov/apis/getting-started",
    "anahtar_dosyasi": "/etc/agroengine/uspto-odp-key",
    "etkin": false,
    "lisans_dogrulandi": false,
-   "not": "API adresi ve yanıt biçimi koşul sayfasından doğrulanınca ayrıştırıcı eklenir."
+   "not": "PatentsView arama API'si USPTO Open Data Portal'a taşındı (search.patentsview.org 14 Aralık 2026'da DNS'te çözülmedi). ODP API ücretsiz; anahtar USPTO.gov hesabı + ID.me doğrulamasıyla alınır, X-API-KEY başlığıyla gider. Anahtarsız istek 401. Kod USPTO_ODP_API_KEY ortam değişkenini, yoksa anahtar dosyasını okur. Ayrıştırıcı belgelerden yazıldı, gerçek yanıtla doğrulanmadı.",
+   "anahtar_ortam": "USPTO_ODP_API_KEY"
   },
   {
    "ad": "WIPO PATENTSCOPE",
@@ -54,7 +56,7 @@
    "anahtar_dosyasi": null,
    "etkin": false,
    "lisans_dogrulandi": false,
-   "not": "Toplu veri ve web hizmeti koşulları (ücretli olabilir) doğrulanmadan bağlanmaz; ücretli hizmet açılmaz."
+   "not": "Ücretsiz PATENTSCOPE API'si bulunmadı; toplu veri ve web hizmeti koşulları doğrulanmadan bağlanmaz, ücretli hizmet açılmaz. Ücretsiz yol: PATENTSCOPE web araması ve ücretsiz WIPO hesabıyla 10.000 sonuca kadar tarayıcıdan dışa aktarma (config/dis_kaynak_erisim.json tarayıcı listesi). EP yayınları anahtarsız EPO açık kanalında."
   }
  ],
  "sorgu": {

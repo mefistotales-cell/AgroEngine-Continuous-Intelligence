@@ -39,6 +39,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from app import liste_okuyucu as lo
+from app import robots_gate
 
 V2_KATMAN = "Kaynak keşfi"
 VARSAYILAN = ("TÜİK", "TMO", "TCMB", "Tarım ve Orman Bakanlığı", "TAGEM", "DSİ")
@@ -130,6 +131,8 @@ def kesfet(source, fetch, robots_for, accept, agent):
     home = source["homepage"]
     host = urllib.parse.urlsplit(home).hostname
     hosts = {host, host.removeprefix("www."), "www." + host.removeprefix("www.")}
+    # Kalıcı taşınmış eş ad (data.tuik.gov.tr → veriportali.tuik.gov.tr) onaylı yayıncı sayılır; robots kuralı hedef addan
+    hosts = set(robots_gate.hosts_with_aliases(sorted(hosts)))
     out = {"name": source["name"], "homepage": home, "sayfalar": [], "gruplar": [], "ornekler": []}
     try:
         rp = robots_for("https://" + host + "/robots.txt")

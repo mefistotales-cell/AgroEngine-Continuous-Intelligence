@@ -40,6 +40,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from app import tob_envanter as te
+from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
 
 V2_KATMAN = "Kaynak keşfi"
 ARALIK_SAAT = 1  # sürekli döngü (#425): saatte bir küçük parti; kurum başına bekleme süreleri ayrıca geçerli
@@ -1044,7 +1045,7 @@ def openalex_ozetleri(kimlikler, getir=None, uyku=time.sleep, durum=None):
     durum.setdefault("sorulan", [])
     if getir is None:
         def getir(url):
-            req = urllib.request.Request(url, headers={"User-Agent": AJAN, "Accept": "application/json"})
+            req = urllib.request.Request(openalex_url(url), headers={"User-Agent": AJAN, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read())
     out = {}

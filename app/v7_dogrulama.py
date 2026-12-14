@@ -20,6 +20,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
 
 V2_KATMAN = "Ortak orchestrator"
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +42,7 @@ def _agrovoc_build():
 
 
 def _getir(url):
-    req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
+    req = urllib.request.Request(openalex_url(url), headers={"User-Agent": AGENT, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read(5_000_000))
 

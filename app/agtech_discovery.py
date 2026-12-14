@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from app import robots_gate
+from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENT = "AgroEngine-Technology/1.0"
@@ -45,7 +46,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def fetch(url):
-    request = Request(url, headers={"User-Agent": AGENT})
+    request = Request(openalex_url(url), headers={"User-Agent": AGENT})
     try:
         with build_opener(NoRedirect()).open(request, timeout=30) as response:
             return response.read()

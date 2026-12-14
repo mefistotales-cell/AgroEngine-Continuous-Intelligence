@@ -22,6 +22,7 @@ import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
 
 AGENT = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 MAX_BYTES = 40_000_000
@@ -140,7 +141,7 @@ def _get_once(url, hosts, opener=None):
         raise ValueError("İzinli olmayan adres")
     if opener:
         return opener(url)
-    req = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    req = urllib.request.Request(openalex_url(url), headers={"User-Agent": AGENT})
     from app import tls
     from app.robots_gate import hosts_with_aliases
     with tls.urlopen(req, timeout=60) as r:

@@ -1,0 +1,150 @@
+{
+ "aciklama": "Dış kaynak erişimi (14 Aralık 2026): sekiz kaynağın erişim sorununun kök nedeni, ücretsiz ve yasal yolu, gereken ortam değişkeni adları (değer değil) ve tarayıcıyla indirilecek sayfalar. Anahtarlar yalnız sunucu ortamında ya da /etc/agroengine altında durur, depoya konmaz. Ücretli hizmet açılmaz, robots.txt ve engeller aşılmaz, yayın yok.",
+ "publish_enabled": false,
+ "aralik_sn": {
+  "api.openalex.org": 0.2,
+  "www.feedipedia.org": 10,
+  "api.unpaywall.org": 1,
+  "www.ebi.ac.uk": 1,
+  "api.core.ac.uk": 6,
+  "api.springernature.com": 1
+ },
+ "feedipedia": {
+  "dugumler": [
+   556
+  ],
+  "not": "Düğüm 556 (Maize grain) gerçek istekle okundu. Liste editörce genişletilir; robots.txt Crawl-delay 10 sn uygulanır."
+ },
+ "kaynaklar": [
+  {
+   "ad": "TÜİK",
+   "kok_neden": "Kaynak keşfi data.tuik.gov.tr adresinin veriportali.tuik.gov.tr'ye kalıcı yönlendirmesini 'onaylı yayıncı dışı' sayıyordu (app/kaynak_kesfi.py eş ad listesini kullanmıyordu; sunucu raporu kaynak_kesfi 13 Aralık 2026). İki alan adının robots.txt'si 'Allow: /'. SDMX servisi (nsiws.tuik.gov.tr) anahtarsız isteğe 401 veriyor; sunucu döngüsü /etc/agroengine/tuik-api-key yoksa adımı atlıyor. biruni.tuik.gov.tr 14 Aralık 2026'da 503 verdi. Bitkisel üretim tabloları SDMX'te yok.",
+   "ucretsiz_yol": "Kaynak keşfine eş ad düzeltmesi; SDMX için TÜİK hesabıyla alınan ücretsiz API anahtarı; bitkisel üretim tabloları veri portalından tarayıcıyla.",
+   "otomatik": "anahtarla",
+   "ortam_degiskenleri": [
+    {
+     "ad": "TUIK_API_KEY",
+     "dosya": "/etc/agroengine/tuik-api-key",
+     "zorunlu": true,
+     "nasil": "giris.tuik.gov.tr üzerinden ücretsiz TÜİK hesabı ve veri servisi API anahtarı; anahtar sunucuda /etc/agroengine/tuik-api-key dosyasına konur."
+    }
+   ],
+   "tarayici_listesi": [
+    "https://veriportali.tuik.gov.tr/tr/statistical-themes"
+   ]
+  },
+  {
+   "ad": "Lens.org",
+   "kok_neden": "Lens patent API'si (api.lens.org) belirteçsiz isteğe 401 'Missing/Incorrect Authorization Header' veriyor (14 Aralık 2026). Kanal config/patent_kanallari.json'da kapalı, belirteç yok.",
+   "ucretsiz_yol": "lens.org hesabıyla ücretsiz (ticari olmayan) Scholarly/Patent API erişim belirteci başvurusu; kod LENS_API_TOKEN ortam değişkenini okur.",
+   "otomatik": "anahtarla",
+   "ortam_degiskenleri": [
+    {
+     "ad": "LENS_API_TOKEN",
+     "dosya": "/etc/agroengine/lens-token",
+     "zorunlu": true,
+     "nasil": "lens.org'da hesap aç, Kullanıcı menüsü > Subscriptions > Patent API için ücretsiz erişim iste; onaylanınca belirteç güvenli kartla verilir."
+    }
+   ],
+   "tarayici_listesi": []
+  },
+  {
+   "ad": "WIPO PATENTSCOPE",
+   "kok_neden": "Ücretsiz bir PATENTSCOPE API'si bulunmadı; toplu veri ve web hizmeti koşulları doğrulanmadı. patentscope.wipo.int robots.txt yalnız site haritası veriyor.",
+   "ucretsiz_yol": "PATENTSCOPE web araması ücretsiz; ücretsiz WIPO hesabıyla aramadan 10.000 sonuca kadar indirme (WIPO SSS). PCT başvuruları için tarayıcıyla dışa aktarma; EP yayınları zaten anahtarsız EPO açık kanalında.",
+   "otomatik": "yok",
+   "ortam_degiskenleri": [],
+   "tarayici_listesi": [
+    "https://patentscope.wipo.int/search/en/search.jsf"
+   ]
+  },
+  {
+   "ad": "USPTO",
+   "kok_neden": "PatentsView arama API'si (search.patentsview.org) 14 Aralık 2026'da DNS'te çözülmedi; patentsview.org USPTO Open Data Portal geçiş sayfasına yönleniyor. ODP API'si (api.uspto.gov) anahtarsız isteğe 401 veriyor.",
+   "ucretsiz_yol": "ODP API ücretsiz; anahtar USPTO.gov hesabı ve ID.me kimlik doğrulamasıyla alınır (data.uspto.gov Getting started). Anahtarsız yol: ODP veri ürünleri sayfasından toplu dosya indirme.",
+   "otomatik": "anahtarla",
+   "ortam_degiskenleri": [
+    {
+     "ad": "USPTO_ODP_API_KEY",
+     "dosya": "/etc/agroengine/uspto-odp-key",
+     "zorunlu": true,
+     "nasil": "account.uspto.gov hesabı + ID.me doğrulaması (ABD dışı için görüntülü görüşme), sonra data.uspto.gov > Manage API Key."
+    }
+   ],
+   "tarayici_listesi": [
+    "https://data.uspto.gov/bulkdata/datasets"
+   ]
+  },
+  {
+   "ad": "OpenAlex",
+   "kok_neden": "Anahtarsız istekler sunucu IP'sinin ortak günlük bütçesine sayılıyor; bütçe bitince 429 'Insufficient budget ... daily_budget' dönüyor (14 Aralık 2026 gerçek yanıt). mailto parametresi kodda yoktu, 429'da Retry-After'a göre geri çekilme yoktu.",
+   "ucretsiz_yol": "Ücretsiz OpenAlex API anahtarı (api_key parametresi; bütçeyi 10 kat artırır ve imleçli sayfalamayı açar), isteğe bağlı mailto, ana bilgisayar başına hız sınırı, Retry-After'a uyan geri çekilme, sürdürülebilir imleç.",
+   "otomatik": "evet",
+   "ortam_degiskenleri": [
+    {
+     "ad": "OPENALEX_API_KEY",
+     "dosya": null,
+     "zorunlu": false,
+     "nasil": "openalex.org hesabı > Settings > API key (ücretsiz)."
+    },
+    {
+     "ad": "OPENALEX_MAILTO",
+     "dosya": null,
+     "zorunlu": false,
+     "nasil": "İsteğe bağlı iletişim e-postası."
+    }
+   ],
+   "tarayici_listesi": []
+  },
+  {
+   "ad": "Springer (açık erişim)",
+   "kok_neden": "Springer tam metinlerinin çoğu ücretli; Springer Nature OpenAccess API anahtarsız isteğe 401 veriyor.",
+   "ucretsiz_yol": "Yalnız açık erişim: Springer Nature OpenAccess API (ücretsiz anahtar), Unpaywall (e-posta), CORE (ücretsiz anahtar), Europe PMC (anahtarsız, gerçek istekle doğrulandı). Ücretli tam metin istenmez.",
+   "otomatik": "evet",
+   "ortam_degiskenleri": [
+    {
+     "ad": "SPRINGER_OA_API_KEY",
+     "dosya": null,
+     "zorunlu": false,
+     "nasil": "dev.springernature.com ücretsiz hesap, Open Access API anahtarı."
+    },
+    {
+     "ad": "UNPAYWALL_EMAIL",
+     "dosya": null,
+     "zorunlu": false,
+     "nasil": "Unpaywall yalnız e-posta parametresi ister (anahtar yok)."
+    },
+    {
+     "ad": "CORE_API_KEY",
+     "dosya": null,
+     "zorunlu": false,
+     "nasil": "core.ac.uk/services/api ücretsiz kayıt; anahtarsız istek 429 veriyor."
+    }
+   ],
+   "tarayici_listesi": []
+  },
+  {
+   "ad": "INRAE / Feedipedia",
+   "kok_neden": "Yem tabloları (data/yem_dis_tablolar.csv) lisans gereği git dışında ve sunucuda yok; otomatik okuyucu yoktu. robots.txt /node/ sayfalarına izin veriyor, Crawl-delay 10. Telif sayfası araştırma ve ticari olmayan sınırlı kullanıma, kaynak gösterilerek izin veriyor.",
+   "ucretsiz_yol": "Yem sayfalarındaki tablolar 10 sn aralıkla okunur, git dışındaki data/ klasörüne yazılır; yayın yok, yeniden yayın AFZ iznine bağlı.",
+   "otomatik": "evet",
+   "ortam_degiskenleri": [],
+   "tarayici_listesi": []
+  },
+  {
+   "ad": "MGM",
+   "kok_neden": "Ham istasyon verisi ücretli/başvurulu; editör kuralı gereği mgm.gov.tr taranmaz (app/mgm_istasyon.py). robots.txt '*' için /index.aspx/ dışını serbest bırakıyor.",
+   "ucretsiz_yol": "Depodaki ücretsiz karşılıklar: ERA5-Land, AgERA5, CHIRPS, NASA POWER (iklim katmanı). MGM'nin herkese açık sayfaları (il istatistikleri, zirai rapor, don uyarısı, iklim raporları) yalnız tarayıcıyla, kaynak gösterilerek.",
+   "otomatik": "yok",
+   "ortam_degiskenleri": [],
+   "tarayici_listesi": [
+    "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx",
+    "https://www.mgm.gov.tr/tarim/zirai-rapor.aspx",
+    "https://www.mgm.gov.tr/tarim/zirai-don-uyari-sistemi-harita.aspx",
+    "https://www.mgm.gov.tr/iklim/iklim-raporlari.aspx",
+    "https://www.mgm.gov.tr/veridegerlendirme/kuraklik-analizi.aspx",
+    "https://www.mgm.gov.tr/veridegerlendirme/gun-derece.aspx"
+   ]
+  }
+ ]
+}

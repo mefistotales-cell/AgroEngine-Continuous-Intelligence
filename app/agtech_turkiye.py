@@ -29,6 +29,7 @@ from pathlib import Path
 from app import robots_gate
 from app.agtech_discovery import QUERIES
 from app.agtech_records import MEASURES, UNKNOWN, pilot_records
+from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/teknoloji_eksik.json"
@@ -149,7 +150,7 @@ def _openalex_get(url, wait=time.sleep, retries=1):
 def _robots_get(url):
     import urllib.request
     from app import tls
-    with tls.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=30) as r:
+    with tls.urlopen(urllib.request.Request(openalex_url(url), headers={"User-Agent": AGENT}), timeout=30) as r:
         return r.read(500_000)
 
 
