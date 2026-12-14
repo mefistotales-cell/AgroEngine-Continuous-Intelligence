@@ -33,9 +33,10 @@ SIFIR = re.compile(r"\b(no significant|not significant\w*|did not (affect|differ
                    r"no (effect|difference|benefit)|non-?significant|unaffected|failed to|ineffective|not effective|"
                    r"anlamlı (bir )?(fark|etki) (bulunmadı|yok|görülmedi)|etkisiz|sin efecto|sin diferencias|sem efeito|"
                    r"keine signifikant|pas d'effet|aucun effet)\b", re.I)
-BIRIM = re.compile(r"\d+(?:[.,]\d+)?\s*(?:%|°C|℃|t\s?ha[- ]?1|t/ha|kg\s?ha[- ]?1|kg/ha|kg/da|mg\s?(?:kg|L|l)[- ]?1|mg/(?:kg|L|l)|"
-                   r"g\s?(?:kg|d|L)[- ]?1|g/(?:d|day|kg|L)|dS\s?m[- ]?1|dS/m|mm\b|m3|m³|L\b|kWh|kg\b|days?\b|d\b|h\b|"
-                   r"cows|animals|plants|plots|farms|trees|calves|ha\b|da\b|ppm|μmol|µmol|cells/mL|×\s?10)", re.I)
+# Birim tanıma (14 Aralık 2026, benchmark-100 görev 26): Unicode eksi (−, –, ⁻), önde yüzde (%12,5), ppb ve µg.
+BIRIM = re.compile(r"%\s?\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*(?:%|°C|℃|t\s?ha[-−–⁻ ]?1|t/ha|kg\s?ha[-−–⁻ ]?1|kg/ha|kg/da|mg\s?(?:kg|L|l)[-−–⁻ ]?1|mg/(?:kg|L|l)|"
+                   r"g\s?(?:kg|d|L)[-−–⁻ ]?1|g/(?:d|day|kg|L)|dS\s?m[-−–⁻ ]?1|dS/m|mm\b|m3|m³|L\b|kWh|kg\b|days?\b|d\b|h\b|"
+                   r"cows|animals|plants|plots|farms|trees|calves|ha\b|da\b|ppm|ppb|µg|μg|μmol|µmol|cells/mL|×\s?10)", re.I)
 # Ders kaydı öncesi en dar arka plan kalıbı (ölçümde karşılaştırma tabanı olarak kullanılır).
 TEMEL_ARKA_PLAN = r"\b(worldwide|globally|by 20[3-9]0|population (?:growth|will))"
 EPOSTA = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")
