@@ -2,7 +2,7 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 19677, künye 186, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 19813, künye 186, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -21,19 +21,19 @@ TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 2; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 580953, tekil kayıt 580285, mükerrer 668 (oran %0.11; eski ölçü %0.22); çelişkili anahtar 321 (iki satır da saklanır, tek kayıt sayılır)
-- mükerrer, knowledge_entries: 94 / 10485 (%0.9), çelişkili anahtar 0
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 581057, tekil kayıt 580388, mükerrer 669 (oran %0.12; eski ölçü %0.23); çelişkili anahtar 321 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 95 / 10589 (%0.9), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 567 / 12739 (%4.45), çelişkili anahtar 321
-- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | yield → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | domestic consumption → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | feed dom. consumption → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | cotton | 2026/27 | exports → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | wheat | 2026/27 | ending stocks → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | production → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | sunflower | 2026/27 | domestic consumption → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | wheat | 2026/27 | imports → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-10 | en_yuksek → değerler (tabloda)
+- çelişki örneği (open_data_records): gaziantep ticaret borsası | gaziantep | antep fis.boz.kavlak | 2026-12-11 | en_dusuk → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 31, teknoloji 0; nedenler {'research': {'atıf': 31}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19350
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
@@ -54,10 +54,10 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 2 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 2 | geride |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 2 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 88.0 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 88.5 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
-| Mükerrer bilgi oranı | 0.11 | 0.99 (2027-01-07) | — | yolunda |
+| Mükerrer bilgi oranı | 0.12 | 0.99 (2027-01-07) | — | yolunda |
 | Örneklem denetiminde doğruluk (editör kararı) | 100.0 | 98 (2027-01-07) | — | yolunda |
 | Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler) | 1 | 25 (2027-06-07) | 1 | yolunda |
 
