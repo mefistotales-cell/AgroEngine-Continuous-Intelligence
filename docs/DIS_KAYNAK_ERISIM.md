@@ -26,3 +26,11 @@ OpenAlex anahtarı GitHub Actions gizlisi OPENALEX_API_KEY olarak durur; Server 
 anahtarlarıyla aynı yoldan sunucudaki /etc/agroengine/ai.env dosyasına yazar (scripts/server/ai_env.py, DIS_KAYNAK).
 Mevcut OpenAlex istemcileri (bilim motoru, çok dilli pilot, AgTech, TOB, maliyet keşfi, V7 doğrulama) isteği atarken
 app.dis_kaynak_erisim.openalex_url ile anahtarı ekler; anahtar yoksa adres değişmez.
+
+## OSF üstverisi: DataCite (14 Aralık 2026)
+
+api.osf.io robots.txt ile tümü yasak olduğu için OSF kayıtları DataCite REST API'sinden (OSF DOI öneki 10.17605) okunur. DataCite üstverisi CC0'dır ve toplu okumaya açıktır (support.datacite.org, "Harvesting DataCite DOI Metadata"). Kod: app/datacite_osf.py. Yalnız üstveri (DOI, başlık, tür, yıl, yayıncı, konu etiketleri, lisans etiketi, adres); yazar adı ve dosya alınmaz. Hız: ana bilgisayar başına en az 1 sn (config/dis_kaynak_erisim.json aralik_sn), robots.txt ve Retry-After uyulur, anahtar gerekmez. Çıktı aday üstveridir; hazineye ya da siteye yazılmaz.
+
+    python -m app.datacite_osf "agriculture" --sayfa 2
+
+Online Farm Trials (farmtrials.com.au) için adaptör yazılmadı: kullanım koşulları (14 Aralık 2026) içeriğin telif korumalı olduğunu ve katkıcı koşullarının öncelikli olduğunu söylüyor, otomatik toplu okuma için açık izin ya da üstveri lisansı yok, belgelenmiş API yok. Bkz. config/kaynak_envanteri_v7.json (grdc).
