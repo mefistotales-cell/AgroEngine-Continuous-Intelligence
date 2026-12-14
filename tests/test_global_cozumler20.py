@@ -112,3 +112,24 @@ def test_eposta_kisisel_veri_maskelenir():
 def test_metrik_eposta_sanilmaz():
     s = "YOLO achieved an mAP@0.5 of 97.6% and mAP@0.5:0.95 of 70.3%."
     assert gc.kisisel_temizle(s) == s
+
+
+def test_D06_gorev_ust_suresi_kayittan_uygulanir():
+    assert "D06" in CFG["uygulanan_dersler"] and CFG["gorev_ust_sn"] == 300
+
+
+def test_D06_sure_asilinca_pahali_adimlar_atlanir(monkeypatch):
+    cagri = []
+    monkeypatch.setattr(gc.ck, "kesfet", lambda *a, **k: {"adaylar": [], "sorgular": [], "denemeler": [], "ozet": {"ham_sonuc": 0},
+                                                          "robots_reddi": []})
+    for ad in ("epmc_ekle", "kurumlar"):
+        monkeypatch.setattr(gc, ad, lambda *a, _ad=ad, **k: cagri.append(_ad) or {})
+    r = gc.tara(SICAK, {**CFG, "gorev_ust_sn": 1e-9}, ist=None)
+    assert cagri == [] and r["sure_siniri"]["atlanan"] == ["europepmc", "kurum_ulke"]
+    assert r["kurum_ulke"] == {"atlandi": "D06 süre sınırı"}
+
+
+def test_D06_tam_metin_bitis_gecince_belge_istemez():
+    a = {"denetim": {"karar": "ilgili"}, "lisans": "cc-by", "doi": "10.1/x", "acik_kopyalar": []}
+    out = gc.tam_metin(None, [a], {}, SICAK, bitis=0)
+    assert out == [{"doi": None, "durum": "atlandı: D06 süre sınırı"}]
