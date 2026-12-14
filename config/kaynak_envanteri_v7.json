@@ -243,12 +243,12 @@
      "sonuc": "istek yok (robots okunamadı)"
     },
     {
-     "url": "https://data.gov.au/data/api/3/action/package_search?q=GRDC&rows=2",
+     "url": "https://data.gov.au/data/api/3/action/package_search?q=Grains+Research+and+Development+Corporation&rows=2",
      "tarih": "2026-12-14",
      "robots": "robots.txt okundu",
      "robots_izin": true,
      "http": 200,
-     "sonuc": "CKAN JSON, count 0"
+     "sonuc": "Tam adla 1 sonuç (14 Aralık 2026), ama ilgisiz (Çevre Durumu Raporu deniz bölümü): GRDC verisi data.gov.au'da yok sayılır (varsayım). Kısaltma ('GRDC') eşleşmez, 0 sonuç verir; sorgu hatası bizdendi. Ara sıra zaman aşımı ve 502 var."
     },
     {
      "url": "https://researchdata.edu.au/api/registry/activities?query=GRDC",
