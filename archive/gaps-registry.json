@@ -1434,6 +1434,99 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "4d56ae5b38a0f378",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.jece.2024.115005",
+        "https://www.researchsquare.com/article/rs-11929186/latest"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "researchsquare.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.researchsquare.com/article/rs-11929186/latest",
+      "development_title": "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261214T052105Z"
+        },
+        {
+          "url": "https://www.galistr.com.tr/urunler/soya-fasulyesi",
+          "domain": "galistr.com.tr",
+          "title": "Soya Fasülyesi | Galisapl Tarım",
+          "turkish_domain": true,
+          "last_seen": "20261214T052105Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261214T052105Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.jece.2024.115005",
+          "url": "https://doi.org/10.1016/j.jece.2024.115005",
+          "title": "Nitrogen-doped porous carbon supported nickel catalysts for efficient hydrodeoxygenation of lignin-derived vanillin to 2-methoxy-4-methylphenol in ethanol",
+          "year": 2024,
+          "venue": "Journal of Environmental Chemical Engineering",
+          "authors": [
+            "Wei, Jinye",
+            "Ma, Dachao",
+            "Ling, Mengxue",
+            "Hu, Hongchang",
+            "Zhong, Qisong",
+            "Liu, Guozi",
+            "Liu, Zheng",
+            "Wang, Dongbo",
+            "Han, Biao",
+            "Feng, Qingge"
+          ],
+          "cited_by": 15,
+          "term_overlap": 8,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4404919432"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "5a0a8f1cfe4b4e26",
       "agrovoc": [
         "c_12332"
@@ -5545,99 +5638,6 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
-    },
-    {
-      "id": "4d56ae5b38a0f378",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.jece.2024.115005",
-        "https://www.researchsquare.com/article/rs-11929186/latest"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "researchsquare.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.researchsquare.com/article/rs-11929186/latest",
-      "development_title": "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin",
-      "development_region": "Dünya",
-      "development_published": "2026-12-11",
-      "world_titles": [
-        "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
-          "turkish_domain": true,
-          "last_seen": "20261214T052105Z"
-        },
-        {
-          "url": "https://www.galistr.com.tr/urunler/soya-fasulyesi",
-          "domain": "galistr.com.tr",
-          "title": "Soya Fasülyesi | Galisapl Tarım",
-          "turkish_domain": true,
-          "last_seen": "20261214T052105Z"
-        },
-        {
-          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
-          "domain": "secertarim.com.tr",
-          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
-          "turkish_domain": true,
-          "last_seen": "20261214T052105Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1016/j.jece.2024.115005",
-          "url": "https://doi.org/10.1016/j.jece.2024.115005",
-          "title": "Nitrogen-doped porous carbon supported nickel catalysts for efficient hydrodeoxygenation of lignin-derived vanillin to 2-methoxy-4-methylphenol in ethanol",
-          "year": 2024,
-          "venue": "Journal of Environmental Chemical Engineering",
-          "authors": [
-            "Wei, Jinye",
-            "Ma, Dachao",
-            "Ling, Mengxue",
-            "Hu, Hongchang",
-            "Zhong, Qisong",
-            "Liu, Guozi",
-            "Liu, Zheng",
-            "Wang, Dongbo",
-            "Han, Biao",
-            "Feng, Qingge"
-          ],
-          "cited_by": 15,
-          "term_overlap": 8,
-          "open_access": null,
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4404919432"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4d91a6c6327b3d65",
