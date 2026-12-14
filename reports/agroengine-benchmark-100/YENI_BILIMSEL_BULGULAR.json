@@ -1,0 +1,761 @@
+{
+ "not": "Sınav 100, görev 41–60 birinci çalıştırmasında global_cozumler20 kurallarının 'bulgu' sınıfına koyduğu cümleler. Hepsi ADAYDIR: bilgi hazinesine yazılmadı. Etiketler yapay zekâ değerlendirmesidir, bağımsız uzman doğrulaması değildir. Cümleler özetten kısa alıntıdır (lisans alanı kayıtta).",
+ "sayim": {
+  "bulgu_adayi": 32,
+  "konuyla_ilgili_olculmus": 24,
+  "soruyu_tam_yanitliyor": 16,
+  "kesinlik_gevsek": 0.75,
+  "kesinlik_kati": 0.5,
+  "tekrar_cumle": 2,
+  "doi_yok": 3,
+  "on_baski_ya_da_hakemsiz": 4
+ },
+ "hedef": {
+  "kaynak_bagli_bulgu_adayi": 150,
+  "durum": "karşılanmadı (32)"
+ },
+ "bulgular": [
+  {
+   "gorev": 43,
+   "doi": "10.22271/tpi.2026.v15.i11a.26697",
+   "url": "https://doi.org/10.22271/tpi.2026.v15.i11a.26697",
+   "yil": 2026,
+   "lisans": null,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "ONB 100% irrigation increased plant height by 34.6% (52.1 vs 38.7 cm; p < 0.001), fresh herb weight by 41.3% (287.4 vs 203.5 g/plant; p < 0.001) and essential oil yield by 69.0% (0.71 vs 0.42% v/w; p < 0.001) relative to the control.",
+   "birimler": [
+    "0.42%",
+    "100%",
+    "34.6%",
+    "41.3%",
+    "69.0%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 1,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 43,
+   "doi": "10.1038/s41598-019-41617-z",
+   "url": "https://doi.org/10.1038/s41598-019-41617-z",
+   "yil": 2019,
+   "lisans": "cc-by",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "The highest yield was obtained in O20A (MNBO at 20 mg/L DO during the growth period), with an increase of 11.66% relative to CK.",
+   "birimler": [
+    "11.66%",
+    "20 mg/L"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 2,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 43,
+   "doi": "10.1016/j.agwat.2026.110727",
+   "url": "https://doi.org/10.1016/j.agwat.2026.110727",
+   "yil": 2026,
+   "lisans": "cc-by-nc",
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "Oxygen nanobubble irrigation increased yield by 8.36%-23.65% and improved single-fruit weight and fruit quality relative to CK, but the optimum treatment differed among target traits.",
+   "birimler": [
+    "23.65%",
+    "8.36%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 3,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 43,
+   "doi": "10.1016/j.agwat.2026.110727",
+   "url": "https://doi.org/10.1016/j.agwat.2026.110727",
+   "yil": 2026,
+   "lisans": "cc-by-nc",
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "OB 1 produced the highest yield and single-fruit weight; in the autumn crop cycle, it also produced the highest ascorbic acid content, 188.71% higher than CK and 14.15%-83.99% higher than the other oxygen treatments.",
+   "birimler": [
+    "14.15%",
+    "188.71%",
+    "83.99%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 4,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 43,
+   "doi": "10.3389/fpls.2024.1497952",
+   "url": "https://doi.org/10.3389/fpls.2024.1497952",
+   "yil": 2024,
+   "lisans": "cc by",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "cumle": "Therefore, we established two irrigation methods, conventional irrigation (CF) and micro-/nanobubble oxygenation irrigation (MB), to investigate the combined effects on enzyme activity, microbial communities, and soil phosphorus availability in the rhizosphere soil of maize.The results showed that…",
+   "birimler": [
+    "15.4%",
+    "21.3%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 5,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": false,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "yöntem cümlesi, sonuç değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 43,
+   "doi": "10.3389/fpls.2025.1605834",
+   "url": "https://doi.org/10.3389/fpls.2025.1605834",
+   "yil": 2025,
+   "lisans": "cc by",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "Results showed: MA-MNBs significantly reduced soil salt by 26.08% vs CK (P MA > MNBs); increased bacterial Chao1 index, enriched Proteobacteria/Actinobacteriota, and boosted Alternaria/Fusarium abundance; promoted cotton root growth, leaf area index, and dry matter accumulation (P - ² (44.53% highe…",
+   "birimler": [
+    "26.08%",
+    "44.53%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 6,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 43,
+   "doi": "10.1093/hr/uhae111",
+   "url": "https://doi.org/10.1093/hr/uhae111",
+   "yil": 2024,
+   "lisans": "cc-by",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "Antioxidant concentrations of lycopene, ascorbic acid, flavonoids, and resveratrol in hydrogen nanobubble water drip-irrigated tomato fruits increased by 16.3-264.8% and 2.2-19.8%, respectively, compared to underground water and oxygen nanobubble water.",
+   "birimler": [
+    "19.8%",
+    "264.8%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 7,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 44,
+   "doi": "10.1021/acssynbio.1c00049",
+   "url": "https://doi.org/10.1021/acssynbio.1c00049",
+   "yil": 2021,
+   "lisans": "cc-by",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "Corn Belt, fields grown with Kv137-1036 exhibited both higher yields (0.35 ± 0.092 t/ha ± SE or 5.2 ± 1.4 bushels/acre ± SE) and reduced within-field yield variance by 25% in 2018 and 8% in 2019 compared to fields fertilized with synthetic nitrogen fertilizers alone.",
+   "birimler": [
+    "0.092 t/ha",
+    "25%",
+    "8%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 8,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 44,
+   "doi": null,
+   "url": "http://www.scielo.org.ar/scielo.php?script=sci_arttext&pid=S1668-298X2006000200002",
+   "yil": 2006,
+   "lisans": null,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "However, a relative higher contribution of biological nitrogen fixation was observed in low nitrogen (~58% contribution) than in high nitrogen soil content (~27% contribution).",
+   "birimler": [
+    "27%",
+    "58%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 9,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "DOI yok"
+  },
+  {
+   "gorev": 44,
+   "doi": "10.5433/1679-0359.2012v33n4p1333",
+   "url": "http://www.uel.br/revistas/uel/index.php/semagrarias/article/view/7107",
+   "yil": 2012,
+   "lisans": null,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "At a dose of 10 t ha-1 sludge compost inoculated seeds showed higher for foliar concentrations of N and number of nodules compared with uninoculated seeds.",
+   "birimler": [
+    "10 t ha-1"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 10,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": false,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "etki büyüklüğü yok (sayı yalnız doz)",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 44,
+   "doi": "10.5433/1679-0359.2012v33n4p1333",
+   "url": "http://www.uel.br/revistas/uel/index.php/semagrarias/article/view/7107",
+   "yil": 2012,
+   "lisans": null,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "At a dose of 30 t ha-1 inoculated seeds were higher compared to uninoculated in all parameters.<p><p>A utilização de lodo de esgoto é uma prática altamente promissora para o desenvolvimento de sistemas agrícolas sustentáveis.",
+   "birimler": [
+    "30 t ha-1"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 11,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": false,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "etki büyüklüğü yok (sayı yalnız doz)",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 48,
+   "doi": "10.15316/sjafs.2021.237",
+   "url": "https://doi.org/10.15316/sjafs.2021.237",
+   "yil": 2021,
+   "lisans": "cc-by-nc-nd",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "According to California Mastitis Test CMT by using CART analysis in this study, 64.9% of cows with udder surface temperature lower than 38.85 were healthy, and 73.3% of cows higher than 38.85 were determined as unhealthy.",
+   "birimler": [
+    "64.9%",
+    "73.3%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 12,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 49,
+   "doi": "10.1016/j.psj.2026.108159",
+   "url": "https://doi.org/10.1016/j.psj.2026.108159",
+   "yil": 2026,
+   "lisans": "cc by",
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "cumle": "Over the entire experimental period, compared with the control group, the low‑dose probiotic group showed a 4.90% increase in total weight gain, a 2.33% increase in average daily gain, a 2.52% decrease in feed conversion ratio, and a 3.12% increase in survival rate.",
+   "birimler": [
+    "2.33%",
+    "2.52%",
+    "3.12%",
+    "4.90%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 13,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 50,
+   "doi": null,
+   "url": "https://iajavs.org/index.php/iajavs/article/view/56",
+   "yil": 2025,
+   "lisans": "cc-by",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "Compared to conventional twice-daily visual observation, the platform reduced disease event detection latency by 73% and increased oestrus detection rate by 31%.",
+   "birimler": [
+    "31%",
+    "73%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 14,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "DOI yok"
+  },
+  {
+   "gorev": 51,
+   "doi": "10.2750/arp.29.215",
+   "url": "https://doi.org/10.2750/arp.29.215",
+   "yil": 2010,
+   "lisans": null,
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "cumle": "GPS guidance systems are cost efficient for the Japanese farms if they can reduce less than 1% of factor input and labor cost, which is likely to be low enough to adopt them.",
+   "birimler": [
+    "1%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 15,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": false,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "koşullu maliyet eşiği; hedef ülke (NL) değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 53,
+   "doi": "10.2139/ssrn.5102360",
+   "url": "https://doi.org/10.2139/ssrn.5102360",
+   "yil": 2025,
+   "lisans": null,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "The application of 4, 3, and&amp;nbsp;2 mm/day irrigation with poly-mulching significantly reduced the weed biomass by 5% compared to&amp;nbsp;the same irrigation conditions on bare ridges.",
+   "birimler": [
+    "2 mm",
+    "5%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 16,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "İsrail kökenli değil",
+    "tekrar": "10.3390/w16233458 ile aynı çalışma (ön baskı)"
+   },
+   "kaynak_turu": "ön baskı"
+  },
+  {
+   "gorev": 53,
+   "doi": "10.2139/ssrn.5102360",
+   "url": "https://doi.org/10.2139/ssrn.5102360",
+   "yil": 2025,
+   "lisans": null,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "Similarly, 4 and 3 mm/day irrigation conditions with&amp;nbsp;poly-mulching significantly increased the tomato yield by 5% compared to 2 mm/day on bare ridges.",
+   "birimler": [
+    "2 mm",
+    "3 mm",
+    "5%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 17,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "İsrail kökenli değil",
+    "tekrar": "10.3390/w16233458 ile aynı çalışma (ön baskı)"
+   },
+   "kaynak_turu": "ön baskı"
+  },
+  {
+   "gorev": 53,
+   "doi": "10.3390/w16233458",
+   "url": "https://doi.org/10.3390/w16233458",
+   "yil": 2024,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "The application of 4, 3, and 2 mm/day irrigation with poly-mulching significantly reduced the weed biomass by 5% compared to the same irrigation conditions on bare ridges.",
+   "birimler": [
+    "2 mm",
+    "5%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 18,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "İsrail kökenli değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 53,
+   "doi": "10.3390/w16233458",
+   "url": "https://doi.org/10.3390/w16233458",
+   "yil": 2024,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "Similarly, 4 and 3 mm/day irrigation conditions with poly-mulching significantly increased the tomato yield by 5% compared to 2 mm/day on bare ridges.",
+   "birimler": [
+    "2 mm",
+    "3 mm",
+    "5%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 19,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "İsrail kökenli değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 53,
+   "doi": "10.29133/yyutbd.236253",
+   "url": "https://doi.org/10.29133/yyutbd.236253",
+   "yil": 2014,
+   "lisans": "cc-by",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "Water saving was obtained from black textile treatments compared to control as 21-32 %.",
+   "birimler": [
+    "32 %"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 20,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "Türkiye (Van) kökenli; İsrail sorusuna yanıt değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 53,
+   "doi": "10.29133/yyutbd.236253",
+   "url": "https://doi.org/10.29133/yyutbd.236253",
+   "yil": 2014,
+   "lisans": "cc-by",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "Water saving was obtained from mulch treatments compared to control as 22-40 %, 20-35 % and 16-26 % in 2009, 2010 and 2011, respectively.",
+   "birimler": [
+    "26 %",
+    "35 %",
+    "40 %"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 21,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "Türkiye (Van) kökenli; İsrail sorusuna yanıt değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 54,
+   "doi": "10.3390/agronomy13051390",
+   "url": "https://doi.org/10.3390/agronomy13051390",
+   "yil": 2023,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "Compared with the EFI, averaged across years and TN patterns, the AFI technique increased the soil water storage at booting and anthesis stages and significantly improved the Pn at early milk (4.9%) and early dough (7.5%) stages, POA (40.6%) and its contribution to grain (CRPOA, 27.6%), the grain y…",
+   "birimler": [
+    "10.2%",
+    "27.6%",
+    "4.9%",
+    "40.6%",
+    "7.5%",
+    "9.1%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 22,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "Çin kökenli; Avustralya sorusuna yanıt değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 54,
+   "doi": "10.3390/agronomy13051390",
+   "url": "https://doi.org/10.3390/agronomy13051390",
+   "yil": 2023,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "In addition, compared with the NTN, the TN pattern significantly increased the water computation by wheat from booting to maturity, enhanced leaf Pn after anthesis and POA, and finally resulted in the increase in grain yield (14.7–21.9%) and WUE (9.6–21.1%).",
+   "birimler": [
+    "21.1%",
+    "21.9%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 23,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "Çin kökenli; Avustralya sorusuna yanıt değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 55,
+   "doi": "10.3390/atmos13020254",
+   "url": "https://doi.org/10.3390/atmos13020254",
+   "yil": 2022,
+   "lisans": "cc-by",
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "cumle": "The emission factor for poultry (0.232 ouE·s−1·kg−1) was 22% higher than that for dairy cows (0.190 ouE·s−1·kg−1).",
+   "birimler": [
+    "22%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 24,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": false,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "betimsel emisyon karşılaştırması, teknoloji etkisi değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 55,
+   "doi": "10.3390/atmos13020254",
+   "url": "https://doi.org/10.3390/atmos13020254",
+   "yil": 2022,
+   "lisans": "cc-by",
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "cumle": "Conversely, the mean concentration in the hen house (281 ouE·m3) was 18% lower than that in the dairy cow barn (342 ouE·m3).",
+   "birimler": [
+    "18%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 25,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": false,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "betimsel konsantrasyon karşılaştırması",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 56,
+   "doi": "10.17523/bia.v71n1p94",
+   "url": "https://doi.org/10.17523/bia.v71n1p94",
+   "yil": 2014,
+   "lisans": null,
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "cumle": "Productivity and profitability are three times higher for beef cattle and 10-30% for grain crops relative to traditional production systems.",
+   "birimler": [
+    "30%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 26,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 56,
+   "doi": "10.1590/0034-737x202067030002",
+   "url": "https://doi.org/10.1590/0034-737x202067030002",
+   "yil": 2020,
+   "lisans": "cc-by",
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "Considering that only 66% of the area was used for agriculture, maize yield was higher than when it is planted in total area.",
+   "birimler": [
+    "66%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 27,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": false,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "belirsiz alan oranı; karşılaştırma yok",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 58,
+   "doi": null,
+   "url": "http://www.pjn.com.pk/files/vol%2032%20no.%202/4.pdf",
+   "yil": 2014,
+   "lisans": null,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "Compared to the control trea tment, in naturally infected treatment cultivars Halilbey, Ed irne, Gala and Tunca exhibited 26.7%, 15.8%, 15.6% and 8.1% yield decrease, respectively.",
+   "birimler": [
+    "15.6%",
+    "15.8%",
+    "26.7%",
+    "8.1%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 28,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "DOI yok"
+  },
+  {
+   "gorev": 59,
+   "doi": "10.3390/agriculture11080711",
+   "url": "https://doi.org/10.3390/agriculture11080711",
+   "yil": 2021,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "Tillage systems had a significant effect on the average yield of the 2 years, with NT being 28% and 35% higher than CT and MT, respectively—a trend even more evident in the second year under observation.",
+   "birimler": [
+    "28%",
+    "35%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 29,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 59,
+   "doi": "10.3390/agriculture11080711",
+   "url": "https://doi.org/10.3390/agriculture11080711",
+   "yil": 2021,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumle": "A decrease of 51% is noted regardless of the tillage treatment, which negatively affected the grain yield in that year (1.9 vs.",
+   "birimler": [
+    "51%"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 30,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": false,
+    "soruyu_tam_yanitliyor": false,
+    "gerekce": "hava (kurak yıl) etkisi, uygulama etkisi değil",
+    "tekrar": null
+   },
+   "kaynak_turu": "dergi"
+  },
+  {
+   "gorev": 59,
+   "doi": "10.5194/egusphere-egu24-20791",
+   "url": "https://doi.org/10.5194/egusphere-egu24-20791",
+   "yil": 2025,
+   "lisans": null,
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "For yields lower than 2 t ha-1, more water was needed in AC than in CV to produce the same amount of grain; Whereas for yields greater than 2 t ha-1, the opposite was revealed.",
+   "birimler": [
+    "2 t ha-1"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 31,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "kongre özeti/hakemsiz"
+  },
+  {
+   "gorev": 59,
+   "doi": "10.5194/egusphere-egu24-20791",
+   "url": "https://doi.org/10.5194/egusphere-egu24-20791",
+   "yil": 2025,
+   "lisans": null,
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "cumle": "On the other hand, grain yield and above-ground biomass were higher under CA compared to CV (+806 and +2468 kg ha&amp;#8722;1 for YLD and AGB respectively) in the dry growing season (year2), while in the favorable growing season (year1), the opposite was observed (-315 and -604 kg ha&amp;#8722;1 fo…",
+   "birimler": [
+    "2468 kg",
+    "604 kg"
+   ],
+   "durum": "aday — doğrulanmadı",
+   "sira": 32,
+   "yapay_zeka_etiketi": {
+    "konuyla_ilgili_olculmus_bulgu": true,
+    "soruyu_tam_yanitliyor": true,
+    "gerekce": "",
+    "tekrar": null
+   },
+   "kaynak_turu": "kongre özeti/hakemsiz"
+  }
+ ]
+}

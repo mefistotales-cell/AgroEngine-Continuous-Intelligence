@@ -320,7 +320,7 @@ def convert(pdf_bytes, cfg):
 
 def blocks_from_docling(doc):
     """Docling belgesi → (bloklar, tablolar). Blok: {"kind": "heading"|"text", "text", "page"}.
-    Tablo: {"index", "page", "rows"} (hücre metni; hazineye yazılmaz, yalnız eşleştirmede kullanılır)."""
+    Tablo: {"index", "page", "rows", "caption"} (hücre metni; hazineye yazılmaz, yalnız eşleştirmede kullanılır)."""
     blocks, tables = [], []
     for item, _level in doc.iterate_items():
         label = getattr(getattr(item, "label", None), "value", str(getattr(item, "label", "")))
@@ -332,7 +332,11 @@ def blocks_from_docling(doc):
             except TypeError:
                 df = item.export_to_dataframe()
             rows = [[str(c) for c in df.columns]] + [[str(c) for c in r] for r in df.astype(str).values.tolist()]
-            tables.append({"index": len(tables) + 1, "page": page, "rows": rows})
+            try:
+                caption = " ".join(str(item.caption_text(doc) or "").split())
+            except Exception:  # noqa: BLE001 — eski Docling sürümü ya da başlıksız tablo
+                caption = ""
+            tables.append({"index": len(tables) + 1, "page": page, "rows": rows, "caption": caption})
             continue
         if label in SKIP_LABELS:
             continue

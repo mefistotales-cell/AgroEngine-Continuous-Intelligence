@@ -428,3 +428,195 @@ def test_kuyruk_ayni_oncelikte_alan_adlarini_karistirir(tmp_path):
     db = tb.baglan(hazir(tmp_path, adresler))
     secilen = [r[0].split("/")[2] for r in tb.bekleyenler(db, SIMDI, 4)]
     assert secilen == ["a.org", "b.org", "a.org", "b.org"]
+
+
+# ---------- doğrulama kuyruğu: çıkarma düzeltmeleri ve ön tarama ----------
+def _t(rows, caption="", index=1, page=3):
+    return {"index": index, "page": page, "rows": rows, "caption": caption}
+
+
+def test_genotip_kodlu_ilk_sutun_satir_etiketi_olur():
+    kay, dog = tb.sayisal_kayitlar([_t([["GN", "Fruit Weight (g)", "Yield (kg/da)"], ["15", "212,4", "5.120"],
+                                        ["1105-W", "198,0", "4.870"], ["Geleneksel", "5", "6"]])], "k", 100)
+    assert [k["etiket"] for k in kay[:4]] == ["GN 15", "GN 15", "GN 1105-W", "GN 1105-W"]
+    assert kay[4]["etiket"] == "Geleneksel"  # metin etiketin önüne başlık eklenmez
+    assert [k["birim"] for k in kay[:2]] == ["g", "kg/da"] and all(k["birim_kaynagi"] == "sutun_basligi" for k in kay)
+    assert dog == []
+
+
+def test_tanimlayici_olmayan_sayisal_ilk_sutun_hala_etiketsiz():
+    kay, dog = tb.sayisal_kayitlar([_t([["Değer", "Verim (kg/da)"], ["15", "212"], ["16", "230"]])], "k", 100)
+    assert all(k["etiket"] is None for k in kay) and {d["neden"] for d in dog} == {"satır etiketi yok"}
+
+
+def test_cok_katli_baslik_ve_birim_mirasi_soldan_doldurma():
+    rows = [["GN", "Control", "", "50% Irrigation", ""],
+            ["", "Fruit Weight (g)", "", "Fruit Weight (g)", ""],
+            ["", "1st Harv", "2nd Harv", "1st Harv", "2nd Harv"],
+            ["15", "210", "190", "150", "140"],
+            ["32", "220", "200", "160", "150"]]
+    kay, dog = tb.sayisal_kayitlar([_t(rows)], "k", 100)
+    assert len(kay) == 8 and dog == []
+    assert kay[1]["sutun_basligi"] == "Control / Fruit Weight (g) / 2nd Harv"
+    assert kay[3]["sutun_basligi"] == "50% Irrigation / Fruit Weight (g) / 2nd Harv"
+    assert all(k["birim"] == "g" for k in kay) and kay[0]["satir"] == 3
+
+
+def test_docling_sira_numarali_sutun_adlari_baslik_sayilmaz():
+    rows = [["0", "1", "2"], ["Çeşit", "Verim (kg/da)", "Protein (%)"], ["Ceyhan 99", "612,5", "12,1"]]
+    kay, dog = tb.sayisal_kayitlar([_t(rows)], "k", 100)
+    assert [(k["sutun_basligi"], k["birim"]) for k in kay] == [("Verim (kg/da)", "kg/da"), ("Protein (%)", "%")]
+    assert kay[0]["etiket"] == "Ceyhan 99" and dog == []
+
+
+def test_istatistik_satiri_isaretlenir_silinmez():
+    rows = [["Çeşit", "Verim (kg/da)"], ["Ceyhan 99", "612"], ["LSD (0.05)", "35,2"], ["CV (%)", "8,4"], ["Mean", "580"]]
+    kay, _ = tb.sayisal_kayitlar([_t(rows)], "k", 100)
+    assert [k["tur"] for k in kay] == ["bulgu", "istatistik", "istatistik", "istatistik"]
+    assert kay[1]["etiket"] == "LSD (0.05)"
+
+
+def test_yil_sutununda_birim_uydurulmaz_ve_parantez_ici_yil_birim_degil():
+    kay, dog = tb.sayisal_kayitlar([_t([["İl", "2023", "Üretim (2024)"], ["Adana", "1.234", "1.300"]],
+                                       caption="Tablo 1. İllere göre üretim (ton)")], "k", 100)
+    assert all(k["birim"] is None for k in kay) and {d["neden"] for d in dog} == {"birim yok"}
+    # D21 aday: yalnız açıkça açılırsa ve başlıkta tek açık birim varsa tablo başlığından alınır
+    kay2, dog2 = tb.sayisal_kayitlar([_t([["İl", "2023"], ["Adana", "1.234"]], caption="Üretim (ton)")], "k", 100, baslik_birimi=True)
+    assert kay2[0]["birim"] == "ton" and kay2[0]["birim_kaynagi"] == "tablo_basligi" and dog2 == []
+    kay3, _ = tb.sayisal_kayitlar([_t([["İl", "2023"], ["Adana", "1.234"]], caption="Üretim (ton) ve verim (kg/da)")], "k", 100,
+                                  baslik_birimi=True)
+    assert kay3[0]["birim"] is None
+
+
+def test_on_tarama_siniflari_incelenecek_tablo_ve_not(tmp_path):
+    db = tb.baglan(tmp_path / "d.sqlite3")
+    tablolar = [_t([["Değer", "A", "B"], ["1", "5", "6"], ["2", "7", "8"], ["3", "9", "10"]], index=1),   # etiket yok ×6
+                _t([["İl", "2023", "Verim (kg/da)"], ["Adana", "5", "6"]], index=2),                    # 2023: birim yok
+                _t([["Çeşit", "Verim (kg/da)"], ["LSD", "3"]], index=3),                                # istatistik ama birimli
+                _t([["Çeşit", "Ağırlık"], ["LSD", "3"], ["A", "4"]], index=4),                          # istatistik, birim yok
+                _t([["x"]], index=5)]                                                                   # okunamadı
+    kay, dog = tb.sayisal_kayitlar(tablolar, "kk", 100)
+    for k in kay:
+        db.execute("INSERT INTO sayisal VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                   (k["anahtar"], "kk", None, None, "[]", None, k["tablo"], k["sayfa"], k["satir"], k["sutun"], k["etiket"],
+                    k["sutun_basligi"], k["ham"], k["deger"], k["birim"], "https://x.org/a.pdf"))
+    for d in dog:
+        db.execute("INSERT INTO dogrulama VALUES (?,?,?,?,?,?,?)", ("kk", "https://x.org/a.pdf", d["neden"], d.get("tablo"),
+                                                                   d.get("sayfa"), d.get("anahtar"), "t"))
+    ot = tb.on_tarama(db)
+    assert ot["kuyruk_satiri"] == len(dog) == 10
+    assert ot["incelenecek_tablo"] == 4
+    assert ot["siniflar"] == {"tablo_okunamadi": 1, "istatistik_satiri": 1, "etiket_yok_tanimlayici_olabilir": 6,
+                              "birim_ust_baslikta_olabilir": 1, "birim_belgede_yok": 1, "insan_incelemesi": 0}
+    assert ot["en_buyuk_tablolar"][0] == {"url": "https://x.org/a.pdf", "tablo": 1, "sayfa": 3, "satir": 6}
+    assert "doğrulama değildir" in ot["not"]
+    c = te.yapilandirma()
+    r = tb.rapor(db, c, {})
+    assert r["dogrulama_on_tarama"]["not"] == tb.ON_TARAMA_NOTU and r["kayit"]["dogrulama_kuyrugu"] == 10
+    assert r["ayristirici"]["yeniden_isleme_parti"] == 0 and r["ayristirici"]["tablo_basligi_birimi"] is False
+
+
+def test_eski_surumlu_belge_yalniz_acikca_acilirsa_kosulsuz_yeniden_islenir(tmp_path):
+    c = te.yapilandirma()
+    url = "https://adana.tarimorman.gov.tr/Belgeler/a.pdf"
+    durum = hazir(tmp_path, [(url, "il-01", "Adana")])
+    istekler = []
+
+    def indir(url_, meta):
+        istekler.append(dict(meta or {}))
+        if meta and meta.get("etag"):
+            return {"status": "değişmedi", "data": None, "meta": {**meta, "status": "değişmedi"}}
+        return {"status": "yeni", "data": PDF, "meta": {"sha256": "x", "etag": "e1", "status": "yeni"}}
+
+    k = dict(indir=indir, donustur=lambda d, cfg: ornek_belge(), robots_for=lambda u: Kural(), iller=["Adana"])
+    tb.calistir(tmp_path / "o", durum, simdi=SIMDI, c=c, **k)
+    db = tb.baglan(durum)  # eski sürümü taklit et: sürüm alanı yok, kayıtlar eski
+    al = json.loads(db.execute("SELECT alanlar FROM islenen").fetchone()[0])
+    al.pop("ayristirici_surumu")
+    db.execute("UPDATE islenen SET alanlar=?", (json.dumps(al),))
+    db.execute("INSERT INTO dogrulama VALUES (?,?,?,?,?,?,?)", (db.execute("SELECT sha256 FROM islenen").fetchone()[0], url,
+                                                               "satır etiketi yok", 1, 3, "eski", "t"))
+    db.commit()
+    db.close()
+    out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI + timedelta(days=8), c=c, **k)
+    assert out["calisma"]["yeniden_isleme_secilen"] == 0 and out["ayristirici"]["eski_surumlu_belge"] == 1  # varsayılan kapalı
+    c2 = json.loads(json.dumps(c))
+    c2["belge_isleme"]["yeniden_isleme_parti"] = 1
+    out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI + timedelta(days=9), c=c2, **k)
+    assert out["calisma"]["yeniden_isleme_secilen"] == 1
+    assert out["calisma"]["sonuclar"][-1]["durum"] == "yeniden_islendi" and istekler[-1].get("etag") is None
+    assert out["ayristirici"]["eski_surumlu_belge"] == 0 and out["belge"]["islenen_benzersiz"] == 1
+    # eski "satır etiketi yok" satırı silindi, mükerrer yok; kalan tek satır örnekteki okunamayan tablo
+    assert out["kayit"]["sayisal"] == 4 and out["dogrulama_nedenleri"] == {"tablo okunamadı (satır ya da hücre yok)": 1}
+    out = tb.calistir(tmp_path / "o", durum, simdi=SIMDI + timedelta(days=10), c=c2, **k)
+    assert out["calisma"]["yeniden_isleme_secilen"] == 0
+
+
+def test_birim_kabi_koseli_parantez_ve_birim_olmayan_parantez():
+    assert tb._birim("Content [g · kg -1 ]") == "g · kg -1"
+    assert tb._birim("Initial weight (g)") == "g" and tb._birim("Temperature (°C)") == "°C"
+    assert tb._birim("Tank 1 (large fish)") is None and tb._birim("Örnek (n=3)") is None and tb._birim("Üretim (2024)") is None
+    assert tb._birim("Yield kg ha-1") is None  # üs gösterimi kap dışında: "kg" tek başına yanlış birim olur
+    assert tb._birim("Polymorphism %") == "%" and tb._birim("Çukurova'da verim") is None and tb._birim("50% Irrigation") is None
+
+
+def test_ara_baslik_birimi_degistirir_celiskide_birim_secilmez():
+    rows = [["Ingredient", "FO", "SO"],
+            ["", "Content [g · kg -1 ]", "Content [g · kg -1 ]"],
+            ["Fish meal", "300", "300"],
+            ["", "Proximate composition [%]", "Proximate composition [%]"],
+            ["Crude protein", "45.54", "45.62"],
+            ["Gross energy [kJ · g -1 ]", "22.28", "22.28"]]
+    kay, dog = tb.sayisal_kayitlar([_t(rows)], "k", 100)
+    birim = {(k["etiket"], k["sutun_basligi"]): (k["birim"], k["birim_kaynagi"]) for k in kay}
+    assert birim[("Fish meal", "FO")] == ("g · kg -1", "ara_baslik")
+    assert birim[("Crude protein", "SO")] == ("%", "ara_baslik")
+    assert birim[("Gross energy [kJ · g -1 ]", "FO")] == (None, None)
+    assert [d["neden"] for d in dog] == ["birim çelişkili (başlık ve satır)"] * 2
+
+
+def test_sira_sutunu_ve_tanimlayici_ikinci_sutun():
+    rows = [["N", "GN", "Verim (kg/da)"], ["1", "405-A", "612"], ["2", "15", "580"]]
+    kay, dog = tb.sayisal_kayitlar([_t(rows)], "k", 100)
+    assert [(k["etiket"], k["sutun"], k["birim"]) for k in kay] == [("GN 405-A", 2, "kg/da"), ("GN 15", 2, "kg/da")] and dog == []
+
+
+def test_birlesik_hucreli_tabloda_birim_atanmaz():
+    rows = [["GN", "Verim (g)", "Ağırlık (g)"], ["15", "212 190", "30"], ["32", "14.7 22.7", "31"], ["36", "5 6", "32"],
+            ["74", "11", "33"]]
+    kay, dog = tb.sayisal_kayitlar([_t(rows)], "k", 100)
+    assert kay and all(k["birim"] is None for k in kay)
+    assert {d["neden"] for d in dog} == {"tablo yapısı şüpheli (birleşik hücre)"}
+    # ± ile yazılan değerler birleşik hücre sayılmaz
+    kay2, dog2 = tb.sayisal_kayitlar([_t([["GN", "Verim (g)", "A (g)"], ["15", "212 ± 3", "30"], ["32", "1 ± 2", "31"],
+                                          ["36", "5 ± 6", "32"]])], "k", 100)
+    assert all(k["birim"] == "g" for k in kay2) and dog2 == []
+
+
+def test_bosluklu_birlesik_hucre_sayi_sayilmaz_olcu_yuksekligi_birim_degil():
+    assert tb.hucre_sayisi("1 2 3 4 5") is None and tb.hucre_sayisi("14.7 22.7") is None
+    assert tb.hucre_sayisi("1 234") == "1234" and tb.hucre_sayisi("812 356", supheli=True) is None
+    assert tb.hucre_sayisi("612,5") == "612.5"
+    assert tb._birim("Rüzgar hızı (2 m)") is None and tb._birim("Derinlik (0-20 cm)") is None
+    assert tb._birim("Sıcaklık ( o C)") == "o C"
+
+
+def test_ortalama_hata_ve_onemlilik_harfi_okunur_birim_ve_kelime_okunmaz():
+    assert tb.hucre_ayristir("30.20 ± 0.48") == {"deger": "30.2", "sapma": "0.48", "onem": None}
+    assert tb.hucre_ayristir("39 ± 0.24 a,b") == {"deger": "39", "sapma": "0.24", "onem": "a,b"}
+    assert tb.hucre_ayristir("10.67 ± 0.57a")["onem"] == "a" and tb.hucre_ayristir("1.2 +/- 0.3")["sapma"] == "0.3"
+    assert tb.hucre_ayristir("612,5 bc") == {"deger": "612.5", "sapma": None, "onem": "bc"}
+    assert tb.hucre_ayristir("7.1**")["onem"] == "**"
+    for h in ("5 kg", "1 2 3", "p < 0.05", "NS", "+12.29"):
+        assert tb.hucre_ayristir(h) is None, h
+
+
+def test_ortalama_hatali_satir_baslik_sayilmaz():
+    rows = [["Parameter", "FO", "SO"], ["Initial weight [g]", "30.20 ± 0.48", "30.21 ± 0.44"],
+            ["Weight gain [%]", "166.95 ± 9.07 a", "164.70 ± 10.8 b"], ["SGR", "1.10 ± 0.04", "1.11 ± 0.03"]]
+    kay, dog = tb.sayisal_kayitlar([_t(rows)], "k", 100)
+    assert [k["sutun_basligi"] for k in kay[:2]] == ["FO", "SO"]  # veri satırı başlığa karışmaz
+    assert [(k["etiket"], k["deger"], k["sapma"], k["onem"], k["birim"]) for k in kay[:4]] == [
+        ("Initial weight [g]", "30.2", "0.48", None, "g"), ("Initial weight [g]", "30.21", "0.44", None, "g"),
+        ("Weight gain [%]", "166.95", "9.07", "a", "%"), ("Weight gain [%]", "164.7", "10.8", "b", "%")]
+    assert [d["neden"] for d in dog] == ["birim yok", "birim yok"]  # SGR: birim yazmıyor
