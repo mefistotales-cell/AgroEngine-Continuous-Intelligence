@@ -7,7 +7,7 @@ Makine-okunur kaynak: `config/bilgi_hazinesi_eksikleri.json` (şema `config/sche
 ## 1. Özet
 
 - İncelenen: 25 dal (main, data, 23 görev dalı), PR #198–#283 (açık: #260), `data` dalı `archive/TARGET_PROGRESS.md`.
-- 10 bilgi hazinesi, **92 eksik**: başlanmadı 63, kısmi 28, devam ediyor 1; ayrıca 7 saha kanıt talebi. (İlk sürüm 88; denetimde eklenen 4: ikl-10, ikl-11, ikl-12, bil-10.)
+- 10 bilgi hazinesi, **93 eksik**: başlanmadı 64, kısmi 28, devam ediyor 1; ayrıca 7 saha kanıt talebi. (İlk sürüm 88; denetimde eklenen 4: ikl-10, ikl-11, ikl-12, bil-10; hay-11 (il bazında hayvan sayıları) #287 ile sonradan eklendi. Düzeltme 14 Aralık 2026: önceki özet 92 diyordu, hay-11 sayılmamıştı; hazine tablosu da eski kalmıştı.)
 - Yeni motor, yeni veritabanı, yeni iş akışı yok. İş akışı dosyalarına dokunulmadı (dondurma 14 Aralık 2026 13.50 TSİ).
 - Bu çalışmada **yeni veri kaydı eklenmedi** (eklenen benzersiz kayıt 0, Türkiye'ye özgü kayıt 0, doğrulanan bilimsel kanıt 0). Neden: bu oturumun ağ ayarı 57 kaynaktan 51'ini engelledi (bölüm 5). Kaynaksız sayı girilmez.
 
@@ -16,13 +16,13 @@ Makine-okunur kaynak: `config/bilgi_hazinesi_eksikleri.json` (şema `config/sche
 | Hazine | Öncelik | Eksik | Başlanmadı | Kısmi | Devam |
 |---|---|---|---|---|---|
 | Tarımsal ekonomi ve Türkiye üretim maliyetleri | P0 | 9 | 5 | 4 | 0 |
-| Hayvancılık | P1 | 10 | 7 | 3 | 0 |
+| Hayvancılık | P1 | 11 | 8 | 3 | 0 |
 | Yem | P1 | 9 | 6 | 3 | 0 |
 | Toprak | P2 | 6 | 5 | 1 | 0 |
 | Su ve sulama | P2 | 10 | 6 | 4 | 0 |
-| İklim | P2 | 9 | 5 | 3 | 1 |
+| İklim | P2 | 12 | 5 | 6 | 1 |
 | Tarımsal teknoloji | P2 | 7 | 7 | 0 | 0 |
-| Bilimsel kanıt | P1 | 9 | 5 | 4 | 0 |
+| Bilimsel kanıt | P1 | 10 | 5 | 5 | 0 |
 | Pazar, ticaret ve lojistik | P3 | 10 | 8 | 2 | 0 |
 | Tarımsal destek ve politika | P3 | 9 | 9 | 0 | 0 |
 
@@ -361,7 +361,7 @@ Açık: ilçe alanı çoğu tabloda yok; ölçüm/model/tahmin sınıfının ad�
 |---|---|
 | İncelenen mevcut dallar | 25 (bölüm 2) |
 | Tekrar olduğu için atlanan | #260, #283, #281 genel tarama, Yem V3 9.519 denetimi, maliyet keşif hattı, 18 yerine geçilmiş dal |
-| Tespit edilen bilgi açıkları | 92 eksik + 7 saha talebi |
+| Tespit edilen bilgi açıkları | 93 eksik + 7 saha talebi (ilk teslimde 92 yazılmıştı; hay-11 sonradan eklendi) |
 | Araştırılan kaynak sayısı | 57 (erişim sınaması) |
 | Erişilen / erişilemeyen | 6 / 51 (oturum ağ ayarı) |
 | Eklenen benzersiz kayıt | 0 |
@@ -372,7 +372,7 @@ Açık: ilçe alanı çoğu tabloda yok; ölçüm/model/tahmin sınıfının ad�
 | Otomatik test | Yerel: 1243 passed (main 1233 + 10 yeni), ruff temiz; CI: PR kontrolleri |
 | Gerçek veri pilotu | Yapılmadı (yeni veri yok) |
 | Bellek, işlemci, depolama | Çalışma zamanı ek yükü yok; depoya ~60 KB metin |
-| Kapatılan / açık eksik | 0 / 92 |
+| Kapatılan / açık eksik | 0 / 93 |
 
 ## 9. Sonraki dilimler (her biri ayrı `ai/claude/...` dalı, gerçek veri pilotu ve regresyon geçmeden birleşmez)
 
@@ -428,3 +428,8 @@ Ayrı motor yok. Mevcut bilim motoru (`science_seed` → `science_fulltext`) mer
   - Kapanan eksik 0. `kapandi` ve `kismi` yalnız editör ya da uzman doğrulamasıyla yazılır.
 - B2 ve üstü "tam metni incelendi" demektir. Sonucun doğrulandığı anlamına gelmez. Raporda üç sayı ayrı tutulur:
   `yeni_tam_metin_incelenen_kayit`, `on_elemede_uygun`, `editor_onayli_kayit`.
+
+## 10. Düzeltme ve güncel durum (14 Aralık 2026)
+
+- Bu belgedeki durumlar 10 Aralık tarihlidir (`config/bilgi_hazinesi_eksikleri.json`). 14 Aralık 2026'da kanıtla yeniden değerlendirilen durumlar `docs/KAPSAM_RAPORU_2026-12-14.md` ve `docs/eksik_93_durum_2026-12-14.csv` içindedir. JSON'daki `durum` alanı değiştirilmedi.
+- Sayı düzeltmesi: eksik sayısı 93'tür (başlanmadı 64, kısmi 28, devam ediyor 1). Hay-11 (il bazında hayvan sayıları) #287 ile eklenmişti, özet 92'de kalmıştı.
