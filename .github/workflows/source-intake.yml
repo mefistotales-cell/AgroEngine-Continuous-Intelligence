@@ -303,6 +303,18 @@ jobs:
                   from app.comparison.indicators import DDL as INDICATOR_DDL
                   c.execute(INDICATOR_DDL)
                   c.execute("INSERT OR IGNORE INTO indicator_observations SELECT * FROM incoming.indicator_observations")
+              # Kaynak erişim hafızası (Aşama 4.1): onarım zincirinin öğrendiği yol ve ardışık sonuç; yalnız GitHub
+              # okuması yazar, en son çalışmanın satırı geçerlidir.
+              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='erisim_hafizasi'").fetchone()[0]:
+                  from app.erisim_onarim import DDL as HAFIZA_DDL
+                  c.execute(HAFIZA_DDL)
+                  c.execute("INSERT OR REPLACE INTO erisim_hafizasi SELECT * FROM incoming.erisim_hafizasi")
+              # Ortam başarı hafızası (V7 §25): yalnız ortam='github' satırları; sunucu satırları server-sync.yml ile
+              # yazılır ve gelen (eski) kopya onları ezmez.
+              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='kaynak_ortam_basari'").fetchone()[0]:
+                  from app.toplama_paketi import ORTAM_DDL
+                  c.execute(ORTAM_DDL)
+                  c.execute("INSERT OR REPLACE INTO kaynak_ortam_basari SELECT * FROM incoming.kaynak_ortam_basari WHERE ortam = 'github'")
               # Bekleyen analiz kuyruğu: görev durumu değişir (bekliyor → tamamlandı), bu yüzden en son çalışmanın
               # satırı geçerlidir (INSERT OR REPLACE). Gelen arşiv data dalından geri yüklenip güncellendiği için eskisini içerir.
               # Sunucu tabloları (server_runs, turkey_candidates) yalnızca server-sync.yml ile yazılır; burada dokunulmaz.
