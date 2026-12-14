@@ -620,6 +620,33 @@ def _anahtar_kelimeler(es):
 
 # TOB/TAGEM işlenmiş belgeleri (app.tob_belge; sunucuda DURUM/tob-erisim.sqlite3). Verilmezse okunmaz.
 TOB_DURUM = None
+# Ortak hazinedeki tam metin incelemesi (app.comparison.science_fulltext.bulgular, B2 ve üstü). arastir() koşu süresince
+# verir; verilmezse künyeler "okunmadı" kalır. Salt okunur.
+KANIT_ARSIVI = ()
+
+
+def _hazine_kanitlari(arsivler):
+    """DOI (küçük harf) → hazinedeki en son tam metin incelemesi."""
+    from app.comparison import science_fulltext as sf
+    out = {}
+    for a in arsivler or ():
+        for f in sf.bulgular(str(a), min_level="B2"):
+            if f.get("doi"):
+                out.setdefault(f["doi"].lower(), f)
+    return out
+
+
+def _kanit_ozeti(f):
+    """Hazine incelemesi → motor kaydı: yöntem ve sonuç alıntıları (ortak ders kaydıyla sınıflı), konum, lisans notu."""
+    al = lambda xs, n: [{"metin": x.get("text"), "konum": x.get("anchor") or x.get("page"), **({"etiket": x["label"]} if  # noqa: E731
+                                                                                                    x.get("label") else {})}
+                        for x in xs[:n]]
+    sonuc = [{**_dersli_alinti({"metin": r.get("text") or ""}), "konum": r.get("anchor") or r.get("page"),
+              "tablo": r.get("match")} for r in f["results"][:5]]
+    return {"duzey": f["science_level"], "gerekce": f.get("level_reason"), "tasarim": al(f["design"], 2),
+            "orneklem": al(f["sample"], 2), "kontrol": al(f["control"], 2), "sonuclar": sonuc,
+            "sinirliliklar": al(f["limitations"], 2), "b4_adayi": f.get("b4_candidate", False),
+            "lisans": f.get("license"), "alinti_yok": f.get("quotes_withheld"), "kaynak": f.get("source_url")}
 
 # Ortak ders kaydının (config/arastirma_dersleri.json, app.arastirma_dersleri) bu yürütücüde uygulanan kural türleri.
 # Yalnız `etkin` dersler uygulanır; `aday` dersler editör onayı bekler ve yalnız listelenir.
@@ -656,6 +683,7 @@ def motor_bilim(es, data=DATA):
     from app import arastirma_dersleri as ad
     kel = _anahtar_kelimeler(es)
     kayit, dislanan = [], []
+    hazine = _hazine_kanitlari(KANIT_ARSIVI)
     for e in json.loads(yol.read_text(encoding="utf-8"))["entries"]:
         p = e["payload"]
         metin = (p.get("title") or "").lower()  # arama sorgusu değil, yalnız yayının başlığı
@@ -664,11 +692,24 @@ def motor_bilim(es, data=DATA):
             if terim:  # ortak ders kaydı (dışlama): konu dışı; silinmez, gerekçesiyle ayrılır
                 dislanan.append({"baslik": p.get("title"), "doi": p.get("doi"), "terim": terim, "kaynak": "eksik_arastirma"})
                 continue
-            kayit.append({"baslik": p.get("title"), "doi": p.get("doi"), "yil": p.get("year"),
-                          "duzey": p.get("science_level"), "dogrulama": p.get("verification"),
-                          "bulgu": p.get("finding"), "konum": p.get("location")})
+            r = {"baslik": p.get("title"), "doi": p.get("doi"), "yil": p.get("year"),
+                 "duzey": p.get("science_level"), "dogrulama": p.get("verification"),
+                 "bulgu": p.get("finding"), "konum": p.get("location")}
+            f = hazine.get((p.get("doi") or "").lower())
+            if f:  # künye hazinede tam metinle incelenmiş: incelemenin sonucu kullanılır
+                k = _kanit_ozeti(f)
+                bulgu = next((x["metin"] for x in k["sonuclar"] if x["sinif"] == "bulgu"), None)
+                r.update(duzey=k["duzey"], kanit=k,
+                         dogrulama="tam metin incelendi (kural tabanlı otomatik çıkarım; editör doğrulaması değil)",
+                         bulgu=bulgu or (f"tam metin incelendi; lisans alıntıya kapalı ({k['lisans']}): bulgu kaynağında "
+                                         f"okunur" if k["alinti_yok"] else "tam metin incelendi; bulgu sınıfı sonuç cümlesi "
+                                         "bulunamadı"))
+            kayit.append(r)
     bulgu = {"kayitlar": kayit, "dislanan": dislanan}
     kaynaklar = [_kaynak("Eksik araştırma kayıtları (#289, Europe PMC künye)", yol, tur="bilimsel_kunye")]
+    if any(x.get("kanit") for x in kayit):
+        kaynaklar += [_kaynak("Ortak hazine: tam metin incelemesi (science_fulltext; Europe PMC JATS / yayıncı PDF)", a,
+                              tur="bilimsel_tam_metin") for a in KANIT_ARSIVI]
     uyari = ["DOI ve künye bulunması bulgunun doğrulandığı anlamına gelmez."]
     if TOB_DURUM:
         from app import tob_belge
@@ -954,6 +995,14 @@ def adim_bilim(ctx):
     for x in k:
         duzey[x["duzey"] or "belirsiz"] = duzey.get(x["duzey"] or "belirsiz", 0) + 1
     okunmamis = sum(1 for x in k if "okunmadı" in (x.get("bulgu") or ""))
+    incelenen = [x for x in k if x.get("kanit")]
+    tam_metin = {"incelenen": len(incelenen),
+                 "duzey": {d: sum(1 for x in incelenen if x["kanit"]["duzey"] == d) for d in ("B2", "B3")},
+                 "bulgu_cumlesi_olan": sum(1 for x in incelenen if any(s["sinif"] == "bulgu" for s in x["kanit"]["sonuclar"])),
+                 "alinti_lisansla_kapali": sum(1 for x in incelenen if x["kanit"]["alinti_yok"]),
+                 "tabloyla_eslesen_sonuc": sum(1 for x in incelenen for s in x["kanit"]["sonuclar"]
+                                               if s.get("tablo") == "tabloyla eşleşti"),
+                 "not": "Tam metin incelemesi kural tabanlı otomatik çıkarımdır; bulgu editör doğrulaması bekler."}
     siniflar = {}
     for belge in (b["bulgu"].get("tob_tagem") or {}).get("belgeler", []):
         for x in belge.get("verim", []) + belge.get("ekonomik", []):
@@ -962,7 +1011,7 @@ def adim_bilim(ctx):
             "kanit_sayilan_alinti": siniflar.get("bulgu", 0),
             "not": "Ortak ders kaydı uygulandı: yalnız 'bulgu' sınıfı alıntı kanıt sayılır (D03, D08); konu dışı başlık "
                    "dışlandı (D01). Sınıf otomatik çıkarımdır, editör doğrulaması değildir."}
-    return {"kayit": len(k), "duzey": duzey, "bulgu_metni_okunmamis": okunmamis, "ders": ders,
+    return {"kayit": len(k), "duzey": duzey, "bulgu_metni_okunmamis": okunmamis, "ders": ders, "tam_metin": tam_metin,
             "bagimsizlik": "denetlenmedi (aynı deney verisini kullanan çalışmalar ayıklanmadı)",
             "sonuc": "kanıt değerlendirmesi yapılamaz: bulgu metni okunmamış" if okunmamis == len(k) and k else
                      ("eşleşen kayıt yok" if not k else "kısmi")}
@@ -1353,7 +1402,7 @@ def gorev_kimligi(soru, simdi):
     return f"{soru.get('id', 'soru')}-{simdi.strftime('%Y%m%dT%H%M%SZ')}-{h}"
 
 
-def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None, kuyruk=None):
+def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None, kuyruk=None, kanit_arsivi=()):
     """13 adımı çalıştırır. Bir adım düşerse ona bağlı adımlar 'atlandi' olur, diğerleri sürer. Dönüş: kayıt sözlüğü.
     `kuyruk` (arastirma_kuyrugu SQLite) verilirse kalıcı öğrenme: önce önceki koşuların deneyimi okunur
     (`deneyim`: eksik başına kaçınılacak kaynaklar), sonra bu koşu deneyime yazılır (`deneyim_kaydi`)."""
@@ -1362,6 +1411,17 @@ def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None, kuyruk=None):
            "sonuc": {}, "gunluk": {}, "gorev_id": gorev_kimligi(soru, simdi),
            "baslangic": simdi.strftime("%Y-%m-%dT%H:%M:%SZ")}
     t_bas = time.monotonic()
+    global KANIT_ARSIVI
+    eski_kanit = KANIT_ARSIVI
+    KANIT_ARSIVI = tuple(str(a) for a in (list(hazine) + list(kanit_arsivi or ())) if Path(a).exists())
+    try:
+        _adimlari_calistir(ctx)
+    finally:
+        KANIT_ARSIVI = eski_kanit
+    return _kayit(ctx, t_bas, simdi, kuyruk)
+
+
+def _adimlari_calistir(ctx):
     for a in CALISMA_SIRASI:
         t0 = time.monotonic()
         # kısmi motor sonucu bağımlı adımları durdurmaz; yalnız başarısız/atlanan ön koşul durdurur
@@ -1381,6 +1441,9 @@ def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None, kuyruk=None):
                  "iz": traceback.format_exc(limit=3)[-600:]}
         g["sure_ms"] = round((time.monotonic() - t0) * 1000)
         ctx["gunluk"][a] = g
+
+
+def _kayit(ctx, t_bas, simdi, kuyruk):
     mo = ctx["sonuc"].get("motorlar") or {}
     adimlar = []
     for i, a in enumerate(ADIMLAR, 1):
@@ -1389,7 +1452,7 @@ def arastir(soru, data=DATA, hazine=(), motor=None, simdi=None, kuyruk=None):
         kaynak = [k.get("url") or k.get("dosya") for k in (ctx["sonuc"].get("kaynaklar") or {}).get("kaynaklar", [])
                   if a in ("kaynaklar", "rapor")]
         adimlar.append({"no": i, "adim": a, "ad": ADIM_ADI[a], **g, "motorlar": motorlar, "kaynaklar": kaynak})
-    kayit = {"gorev_id": ctx["gorev_id"], "baslangic": ctx["baslangic"], "soru": soru,
+    kayit = {"gorev_id": ctx["gorev_id"], "baslangic": ctx["baslangic"], "soru": ctx["soru"],
             "sure_ms": round((time.monotonic() - t_bas) * 1000), "adimlar": adimlar,
             "motor_gunlugu": {m: {"durum": x["durum"], "sure_ms": x["sure_ms"], "hata": x.get("hata"),
                                   "kaynak_sayisi": len(x.get("kaynaklar", [])), "eksik_sayisi": len(x.get("eksik", []))}

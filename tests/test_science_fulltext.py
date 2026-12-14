@@ -457,3 +457,16 @@ def test_lisans_kurali_cc_once_yalniz_bilgi_sonra(tmp_path):
 def test_alintida_yazar_epostasi_maskelenir():
     q = f.quote("Corresponding author: ayse.yilmaz@ornek.edu.tr; yield rose by 12% (mAP@0.5 = 0.9).", 200)
     assert "@ornek" not in q and "[e-posta silindi]" in q and "mAP@0.5" in q
+
+
+def test_bulgular_lisansla_alintisi_saklanmayan_kayitta_cokmez(tmp_path):
+    """CC BY-ND kayıtlarında alıntılar hazineye yazılmaz ve alanlar boş metin olarak saklanır (gerçek arşiv: 25 kayıt).
+    bulgular() bu kayıtları atlamadan ve çökmeden verir; inceleme düzeyi ve kaynak adresi korunur."""
+    nd = payload("10.1/nd", science_level="B2", evidence={
+        "status": "incelendi", "methods": "", "results": [], "limitations": [], "tables": "", "abstract": "",
+        "license": "cc by-nd", "alinti_cikarildi": "lisans 'cc by-nd' yeniden dağıtıma kapalı; metin kaynağında okunur",
+        "level_reason": "özet okundu", "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1/fullTextXML"})
+    db = archive(tmp_path, [nd])
+    found = f.bulgular(db, min_level="B2")
+    assert len(found) == 1 and found[0]["design"] == [] and found[0]["results"] == []
+    assert found[0]["quotes_withheld"].startswith("lisans") and found[0]["source_url"].endswith("fullTextXML")

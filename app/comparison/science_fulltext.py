@@ -670,11 +670,16 @@ def bulgular(archive, subject=None, min_level="B2"):
             continue
         if subject and subject not in (p.get("subjects") or []):
             continue
-        m = ev.get("methods", {})
+        # Lisansı türev esere kapalı (ND) kayıtta alıntılar saklanmaz: alanlar boş metin olarak yazılmıştır; kayıt yine
+        # incelenmiştir (düzey ve gerekçe geçerli), bulgu kaynağında okunur.
+        m = ev.get("methods") if isinstance(ev.get("methods"), dict) else {}
+        liste = lambda v: v if isinstance(v, list) else []  # noqa: E731
         out.append({"key": key, "title": p.get("title"), "doi": p.get("doi"), "year": p.get("year"),
                     "subjects": p.get("subjects", []), "science_level": lvl, "b4_candidate": ev.get("b4_candidate", False),
-                    "design": m.get("design", []), "sample": m.get("sample", []), "control": m.get("control", []),
-                    "results": ev.get("results", []), "limitations": ev.get("limitations", []),
+                    "design": liste(m.get("design")), "sample": liste(m.get("sample")), "control": liste(m.get("control")),
+                    "results": liste(ev.get("results")), "limitations": liste(ev.get("limitations")),
+                    "level_reason": ev.get("level_reason", ""), "quotes_withheld": ev.get("alinti_cikarildi"),
+                    "source_url": ev.get("source_url") or ev.get("pdf_url") or "",
                     "license": ev.get("license", ""), "sources": json.loads(sources) if isinstance(sources, str) else sources})
     return out
 

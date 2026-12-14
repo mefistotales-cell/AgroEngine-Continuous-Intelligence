@@ -81,7 +81,9 @@ def calistir(out, gun: str, arsiv: str | None = None, simdi: datetime | None = N
             elif g not in sorular:
                 satir.update(durum="basarisiz", hata="soru tanımlı değil")
             else:
-                k = yurutucu.arastir(sorular[g], simdi=simdi, **({"kuyruk": kuyruk} if kuyruk else {}))
+                # Hazine yalnız bilim motoruna tam metin incelemesi için verilir (hazine taraması adımı değişmez).
+                ek = {**({"kuyruk": kuyruk} if kuyruk else {}), **({"kanit_arsivi": [arsiv]} if arsiv else {})}
+                k = yurutucu.arastir(sorular[g], simdi=simdi, **ek)
                 yurutucu.yaz(k, out / "derin-arastirma" / g)
                 adim = {a["adim"]: a["durum"] for a in k["adimlar"]}
                 eksik = ((k.get("sonuc") or {}).get("eksikler") or {}).get("eksikler") or []
