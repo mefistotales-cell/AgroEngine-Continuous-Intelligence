@@ -1,5 +1,5 @@
 {
- "note": "Merkezi bilgi hazinesi eksik envanteri. Kaynak: mevcut dallar, PR #198–#283, data dalı hedef raporu (10 Aralık 2026). Bu dosya veri değil, eksik listesidir; sayı içermez, kayıt sayımına girmez.",
+ "note": "Merkezi bilgi hazinesi eksik envanteri. Kaynak: mevcut dallar, PR #198–#283, data dalı hedef raporu (10 Aralık 2026). Bu dosya veri değil, eksik listesidir; sayı içermez, kayıt sayımına girmez. 14 Aralık 2026: patent (pat-01..03), çeşit (ces-01..02) ve tek-08 tanımlı maddeler eklendi; tanımlı maddelerde tanim, gundem_alani, beklenen_veri, kapanis_olcutu ve kuyruk_konusu zorunludur.",
  "tarih": "2026-12-10",
  "main_commit": "47f0164",
  "publish_enabled": false,
@@ -20,6 +20,8 @@
   ],
   "P2": [
    "teknoloji",
+   "patent",
+   "cesit",
    "toprak",
    "su",
    "iklim"
@@ -1598,7 +1600,8 @@
       "Espacenet",
       "WIPO PATENTSCOPE"
      ],
-     "sonraki_adim": "app/agtech_ip.py mevcut; yeni motor yok, yalnız sorgu kayıtları."
+     "sonraki_adim": "app/agtech_ip.py mevcut; yeni motor yok, yalnız sorgu kayıtları.",
+     "not": "Teknoloji kartındaki patent alanıdır. Kaynak patent ofisi kayıtları pat-01..03 içindedir; tek-03 onlara bağlanır, ikisi çoğaltılmaz."
     },
     {
      "id": "tek-04",
@@ -1670,6 +1673,180 @@
       ],
       "baslangic_yili": 2005
      }
+    },
+    {
+     "id": "tek-08",
+     "konu": "Başarısız ve etkisiz tarım teknolojisi kayıtları, koşullarıyla (iklim, ölçek, bakım, maliyet, yöntem)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "Europe PMC (olumsuz sonuç sorguları)",
+      "DergiPark",
+      "CORDIS proje sonuç raporları",
+      "FAO ve üniversite saha raporları"
+     ],
+     "sonraki_adim": "Mevcut basarisiz_teknoloji_arsivi programı ve 20 teknoloji kartı üzerinden; yeni motor yok. Etiket yalnız kaynağın kendisi olumsuz sonucu yazıyorsa konur.",
+     "tanim": "Sahada denenmiş ve kaynağında yetersiz, etkisiz ya da vazgeçilmiş olarak bildirilen tarım teknolojilerinin kaydı, hangi koşulda başarısız olduğuyla birlikte. Olumsuz sonuç gizlenmez; çalışmayan teknoloji 'başarısız' diye tahminle işaretlenmez.",
+     "gundem_alani": "tarim_teknolojisi",
+     "beklenen_veri": "teknoloji adı; ülke ve il; işletme ölçeği (da ya da baş); koşullar (iklim, toprak, su); olumsuz sonuç değeri ve birimi ya da kaynağın ifadesi; nedeni (maliyet, bakım, verim farkı yok, benimsenmedi); kaynak adresi ya da DOI.",
+     "kapanis_olcutu": "20 teknoloji kartının her birinde 'olumsuz sonuç' alanı ya kaynaklı bir bulgu ya da kayıtlı sorguyla 'bulunamadı' içeriyor; 'bilinmiyor' kalan kart yok; editör doğrulaması.",
+     "program": "basarisiz_teknoloji_arsivi",
+     "kuyruk_konusu": "teknoloji",
+     "erisim": "acik",
+     "erisim_notu": "Önerilen kaynaklar açık erişimli; lisans her kayıtta ayrıca yazılır."
+    }
+   ]
+  },
+  {
+   "id": "patent",
+   "ad": "Patent ve Ar-Ge kayıtları",
+   "oncelik": "P2",
+   "mevcut": [
+    {
+     "ne": "Patent kanalları: EPO açık veri (anahtarsız, gerçek erişim doğrulandı), EPO OPS, Lens, USPTO ODP istemcileri; anahtar gerektirenler kapalı",
+     "yer": "app/patent_kanallari.py, config/patent_kanallari.json",
+     "pr": [
+      455
+     ]
+    },
+    {
+     "ne": "Teknoloji kartlarında patent durumu alanı (20/20 'bilinmiyor')",
+     "yer": "app/agtech_ip.py",
+     "pr": [
+      271
+     ]
+    },
+    {
+     "ne": "Ar-Ge adayları için bilimsel önceki çalışma ön taraması (patent taraması değildir)",
+     "yer": "app/agtech_records.py",
+     "pr": [
+      452
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "EPO/Lens/USPTO istemcileri ve kanal ayarı yeniden yazılmadı (#455).",
+    "tek-03 teknoloji kartlarındaki patent alanıdır; bu hazine kaynak patent ofisi kayıtlarını tutar, ikisi birbirini çoğaltmaz (tek-03 pat-01'e bağlanır)."
+   ],
+   "eksikler": [
+    {
+     "id": "pat-01",
+     "konu": "Tarım patentlerinin kimlik ve sınıf kaydı: yayın numarası, patent ailesi, başvuru tarihi, ülke, başvuru sahibi, IPC/CPC",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "EPO açık veri (anahtarsız, #455)",
+      "EPO Open Patent Services (anahtar bekliyor)",
+      "The Lens (ücretsiz belirteç bekliyor)",
+      "USPTO ODP (ücretsiz anahtar bekliyor)",
+      "TÜRKPATENT",
+      "WIPO PATENTSCOPE (ücretsiz API yok; yalnız tarayıcı)"
+     ],
+     "sonraki_adim": "Yeni motor yok: app/patent_kanallari.py ile sunucuda EPO açık kanalı sorgusu; kayıt türü ve tekil anahtar (ofis + numara + tür kodu) ayrı bir PR'da tanımlanır, o zamana dek hazineye patent kaydı yazılmaz.",
+     "tanim": "Her patent için patent ofisi kaydından okunmuş kimlik satırı: yayın numarası, patent ailesi kimliği, başvuru tarihi, başvuru ülkesi veya ofisi, başvuru sahibi, IPC/CPC sınıfları. Patent kaydı teknolojinin çalıştığını, satıldığını ya da Türkiye'de serbestçe kullanılabildiğini göstermez; çalışan teknoloji veya ticari başarı kanıtı sayılmaz. Makale ve teknoloji kartıyla karıştırılmaz.",
+     "gundem_alani": "patent_arge",
+     "beklenen_veri": "yayın numarası (metin: ofis kodu + numara + tür kodu); aile kimliği (metin); başvuru tarihi (YYYY-MM-DD); ülke/ofis (iki harfli kod); başvuru sahibi (kaynakta yazdığı gibi, metin); IPC/CPC (sınıf kodu listesi). Her alan için kaynak adresi ve edinme tarihi. Kaynakta yoksa alan boş bırakılır, tahmin edilmez.",
+     "kapanis_olcutu": "Belirlenen sorgu kapsamındaki her kayıtta altı alanın her biri kaynaktan dolu ya da açıkça 'kaynakta yok'; kayıtlar ofis + numara ile tekil; en az bir kanalda gerçek sorgu kaydı; örnek denetimini (büyüklüğünü editör belirler) editör ya da uzman onaylar. Motor tek başına 'kapandi' yazamaz.",
+     "kuyruk_konusu": "patent",
+     "erisim": "acik",
+     "erisim_notu": "Yalnız EPO açık kanalı şu an açık. Lens, OPS ve USPTO anahtar bekliyor; WIPO'nun ücretsiz API'si yok."
+    },
+    {
+     "id": "pat-02",
+     "konu": "Patentlerin yasal durumu ve durum tarihi (başvuru, verildi, düştü, süresi doldu)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "resmi_istatistik",
+     "aday_kaynaklar": [
+      "EPO Open Patent Services yasal durum (anahtar bekliyor)",
+      "The Lens (belirteç bekliyor)",
+      "TÜRKPATENT"
+     ],
+     "sonraki_adim": "EPO açık kanalında yasal durum alanı var mı örnek yanıtla denetlenir; yoksa pat-01 kayıtlarına durum alanı boş kalır. Yeni motor yok.",
+     "tanim": "pat-01'deki her patent için patent ofisinin bildirdiği yasal durum ve bu durumun tarihi. Yasal durum bilgi amaçlıdır: patentin Türkiye'de ya da başka yerde serbestçe kullanılıp kullanılamayacağı (özgür işletim) hakkında hukuki iddia üretmez.",
+     "gundem_alani": "patent_arge",
+     "beklenen_veri": "yasal durum (kaynaktaki ifade olduğu gibi + şu sabit listeden eşleme: başvuru, verildi, geri çekildi, düştü, süresi doldu, itiraz, bilinmiyor); durum tarihi (YYYY-MM-DD); kaynak adresi ve edinme tarihi.",
+     "kapanis_olcutu": "pat-01 kayıtlarının her birinde durum ya kaynaktan dolu ya da 'bilinmiyor'; durum tarihi olan her kayıtta tarih kaynaktan; durumu 'bilinmiyor' olan kayıt oranı raporlanır; editör örnek denetimi.",
+     "kuyruk_konusu": "patent",
+     "erisim": "anahtar_bekleniyor",
+     "erisim_notu": "Yasal durum için OPS veya Lens anahtarı gerekiyor; EPO açık kanalında bu alan doğrulanmadı."
+    },
+    {
+     "id": "pat-03",
+     "konu": "Patentler ile ilgili bilimsel çalışmalar arasındaki bağ (patent atıfları, aynı buluş, konu eşleşmesi)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "karma",
+     "aday_kaynaklar": [
+      "EPO açık veri (belge atıfları)",
+      "The Lens (patent-makale atıf bağı; belirteç bekliyor)",
+      "OpenAlex",
+      "Crossref",
+      "Europe PMC"
+     ],
+     "sonraki_adim": "Mevcut bilim kayıtlarıyla (DOI) pat-01 kayıtlarını eşleme; yeni motor yok. Konu eşleşmesi yalnız 'aday' olarak yazılır.",
+     "tanim": "Bir patent kaydıyla bilimsel makale arasındaki bağ ve bağın türü. Bağ, patentin atıf yaptığı makale ya da aynı buluşa ait yayın gibi bir kayda dayanıyorsa 'kanıtlı', yalnız konu benzerliğiyse 'aday' sayılır. Makale patenti, patent makaleyi kanıtlamaz.",
+     "gundem_alani": "patent_arge",
+     "beklenen_veri": "patent kaydı kimliği (pat-01 anahtarı); makale DOI'si; bağ türü (atıf, aynı buluş, konu eşleşmesi); bağ kanıtı (adres ve alıntı); durum (kanıtlı, aday).",
+     "kapanis_olcutu": "Her bağ kaydında tür ve kanıt adresi dolu; 'kanıtlı' etiketi yalnız atıf ya da aile kaydıyla desteklenmiş bağlarda; konu eşleşmesi 'aday' kalır; çift kayıt yok (aynı patent-DOI çifti bir kez).",
+     "kuyruk_konusu": "patent",
+     "erisim": "acik",
+     "erisim_notu": "OpenAlex, Crossref ve Europe PMC anahtarsız ve açık; patent tarafı pat-01'e bağlı."
+    }
+   ]
+  },
+  {
+   "id": "cesit",
+   "ad": "Bitki genetiği ve çeşit performansı",
+   "oncelik": "P2",
+   "mevcut": [
+    {
+     "ne": "NVT envanterde 'izin gerekli'; NVT/KTBL/Interbull için alternatif kaynak adayları not olarak kayıtlı (doğrulanmamış)",
+     "yer": "config/kaynak_envanteri_v7.json",
+     "pr": [
+      481,
+      482
+     ]
+    }
+   ],
+   "atlanan_tekrarlar": [
+    "NVT, KTBL ve Interbull'un otomatik çekime kapalı durumu yeniden araştırılmadı (#481, #482); ces-02 yalnız adayları madde olarak tanımlar."
+   ],
+   "eksikler": [
+    {
+     "id": "ces-01",
+     "konu": "TTSM çeşit tescil raporları: çok yıllı, çok lokasyonlu verim ve kalite sonuçları",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "TTSM tescil raporları (www.tarimorman.gov.tr/BUGEM/TTSM)"
+     ],
+     "sonraki_adim": "Otomatik çekim yok. Rapor PDF'lerinin elle indirilmesi ya da TTSM'nin yanıtı beklenir; indirilen dosya bu depoya konmaz, yalnız tablo değerleri sayfa referansıyla kaynak kaydına girer.",
+     "tanim": "Tarım ve Orman Bakanlığı TTSM'nin yayımladığı tescil raporlarındaki aday ve standart çeşitlerin verim, kalite ve hastalık sonuçları. Türkiye ölçümüdür; yabancı ülke denemeleriyle karıştırılmaz.",
+     "gundem_alani": "diger",
+     "beklenen_veri": "çeşit adı; tür; bölge; deneme yılları; verim (kg/da); standart çeşide göre fark (%); kalite ve hastalık notu (kaynaktaki birimiyle); rapor adı, tablo ve sayfa numarası.",
+     "kapanis_olcutu": "Seçilen tür ve bölge için rapordaki tüm çeşitlerin verimi sayfa referansıyla kayıtlı; her değerin birimi kaynaktaki gibi; el ile girilen değerler ikinci kişi ya da ikinci okumayla karşılaştırılmış; editör doğrulaması.",
+     "kuyruk_konusu": "cesit",
+     "erisim": "izin_bekleniyor",
+     "erisim_notu": "robots.txt tüm botları kapatıyor; PDF'ler bot makinesinden 401 verdi. TTSM'ye izin yazısı gönderildi (14 Aralık 2026), yanıt bekleniyor. Yanıt ya da elle indirme olmadan veri çekilmez."
+    },
+    {
+     "id": "ces-02",
+     "konu": "TTSM dışında kullanımına izin verilen çeşit performansı kaynakları (çok yıllı çeşit verim denemeleri)",
+     "durum": "baslanmadi",
+     "gereken_kanit_sinifi": "olcum",
+     "aday_kaynaklar": [
+      "NSW çeşit ekim kılavuzu 2026",
+      "Geçit Kuşağı Tarımsal Araştırma Enstitüsü çeşit kataloğu",
+      "Bundessortenamt tanımlayıcı çeşit listesi",
+      "DergiPark çeşit verim makaleleri"
+     ],
+     "sonraki_adim": "Her adayın lisansı ve robots durumu tek tek doğrulanır, sonra izinli olanlar okunur. NVT ve KTBL izin gelene kadar çekime kapalı kalır. Adaylar doğrulanmış sayılmaz.",
+     "tanim": "TTSM dışındaki kaynaklardan, lisansı ve robots kuralı okumaya izin veren çeşit verim denemesi kayıtları. Yabancı ülke sonucu Türkiye verisi olarak yazılmaz; ülke alanı zorunludur.",
+     "gundem_alani": "diger",
+     "beklenen_veri": "çeşit adı; tür; ülke ve bölge; deneme yılları; verim (kaynaktaki birimiyle); lisans metni ve adresi; robots durumu; kaynak adresi ve edinme tarihi.",
+     "kapanis_olcutu": "Aday kaynakların her biri için lisans ve robots sonucu kayıtlı; izinli olanlardan okunan kayıtlarda ülke ve birim dolu; Türkiye dışı kayıt 'dünya' olarak ayrı etiketli; editör doğrulaması.",
+     "kuyruk_konusu": "cesit",
+     "erisim": "izin_bekleniyor",
+     "erisim_notu": "Lisans ve robots durumu kaynak kaynak doğrulanana kadar otomatik çekim yok."
     }
    ]
   },

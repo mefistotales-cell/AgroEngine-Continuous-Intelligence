@@ -433,3 +433,19 @@ Ayrı motor yok. Mevcut bilim motoru (`science_seed` → `science_fulltext`) mer
 
 - Bu belgedeki durumlar 10 Aralık tarihlidir (`config/bilgi_hazinesi_eksikleri.json`). 14 Aralık 2026'da kanıtla yeniden değerlendirilen durumlar `docs/KAPSAM_RAPORU_2026-12-14.md` ve `docs/eksik_93_durum_2026-12-14.csv` içindedir. JSON'daki `durum` alanı değiştirilmedi.
 - Sayı düzeltmesi: eksik sayısı 93'tür (başlanmadı 64, kısmi 28, devam ediyor 1). Hay-11 (il bazında hayvan sayıları) #287 ile eklenmişti, özet 92'de kalmıştı.
+
+## 11. Tanımlı yeni maddeler (14 Aralık 2026)
+
+Her yeni madde şu alanlarla gelir: **tanım** (sade), **gündem alanı** (sabit liste: tarim_teknolojisi, hayvancilik_yem, uretim_maliyetleri, patent_arge, iklim_su_toprak, diger), **beklenen veri** (birim ve alanlar), **kapanış ölçütü**, **kuyruk konusu** (ve varsa program) ile **erişim** durumu (acik, izin_bekleniyor, anahtar_bekleniyor, erisim_engelli). Alanı eksik madde şemadan geçmez (`dependentRequired`). Kuyrukta görev `eks-<id>` olur; kapanış ölçütü görevin başarı ölçütü, tanım ve beklenen veri gerekçesidir.
+
+| Madde | Konu | Alan | Kuyruk | Erişim |
+|---|---|---|---|---|
+| pat-01 | Patent kimlik ve sınıf kaydı: yayın no, aile, başvuru tarihi, ülke, başvuru sahibi, IPC/CPC | patent_arge | patent | acik (yalnız EPO açık kanalı) |
+| pat-02 | Patent yasal durumu ve tarihi | patent_arge | patent | anahtar_bekleniyor |
+| pat-03 | Patent ile bilimsel çalışma bağı (atıf, aynı buluş, konu eşleşmesi = aday) | patent_arge | patent | acik |
+| ces-01 | TTSM tescil raporları (çeşit verimi) | diger | cesit | izin_bekleniyor (robots kapalı, PDF 401) |
+| ces-02 | TTSM dışı izinli çeşit denemesi kaynakları | diger | cesit | izin_bekleniyor |
+| tek-08 | Başarısız ve etkisiz teknoloji kayıtları | tarim_teknolojisi | teknoloji, program basarisiz_teknoloji_arsivi | acik |
+
+Kurallar: patent kaydı çalışan teknoloji ya da ticari başarı kanıtı sayılmaz; yasal durum bilgi amaçlıdır, özgür işletim (kullanım serbestisi) iddiası üretmez. Çeşit raporları için otomatik çekim yoktur. Yeni hazineler: `patent` (P2, kuyruk konusu `patent`, böylece patent_arge alanının %15 ağırlığı görev alır) ve `cesit` (P2, ağırlıksız alan 'diger'). tek-03 teknoloji kartındaki patent alanıdır; kaynak kayıtlar pat-01..03'tedir, çoğaltma yoktur.
+
