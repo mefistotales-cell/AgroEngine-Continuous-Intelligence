@@ -17,6 +17,7 @@ Yapay zekâ kullanılmaz, çeviri ya da yorum eklenmez, yayın yapılmaz, ortak 
     python -m app.cozum_kesfi --kuyruk KUYRUK.sqlite --en-cok 2 --sahip kesif-1 --out CIKTI
 """
 import argparse
+import html
 import json
 import re
 import sys
@@ -98,9 +99,21 @@ def ilgi(kayit, urun_kok, sorun_kok, cekirdek=None):
     return {"urun": u, "cekirdek": c, "sorun_terimi": s, "ilgili": u and c and s >= 1}
 
 
+ETIKET = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s[^<>]*)?/?>")
+
+
+def duz_metin(metin):
+    """Özet metnindeki HTML/JATS kalıntısı: varlıklar (iki kez kodlanmış `&amp;nbsp;`, `&#8722;` dahil) çözülür,
+    etiketler satır sonu olur. `p < 0.05` gibi karşılaştırmalar etiket sayılmaz (sınav 100: 32 bulgunun 4'ünde kalıntı)."""
+    m = metin or ""
+    for _ in range(2):
+        m = html.unescape(m)
+    return ETIKET.sub("\n", m).replace("\xa0", " ")
+
+
 def cumleler(metin):
     """Cümleler; paragraf/başlık satır sonları da sınırdır (\"Figure 1\" gibi başlık bir sonraki cümleye yapışmaz)."""
-    parcalar = re.split(r"(?<=[.!?])\s+(?=[^\W\d_]|\d)|\s*\n\s*", metin or "")
+    parcalar = re.split(r"(?<=[.!?])\s+(?=[^\W\d_]|\d)|\s*\n\s*", duz_metin(metin))
     return [c.strip() for c in parcalar if c and len(c.strip()) > 25]
 
 
