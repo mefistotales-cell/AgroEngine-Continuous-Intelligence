@@ -15,7 +15,7 @@ def _host(u):
 
 
 def test_17_aday_ve_yayin_kapali():
-    assert len(K) == 17
+    assert len(K) == 38  # 17 aday + 21 saha verisi kaynağı (14 Aralık 2026)
     assert CFG["publish_enabled"] is False
 
 
@@ -69,7 +69,36 @@ def test_source_inventory_kayitlari_cogaltilmaz():
 def test_korunan_kurumlar_eklenmez():
     yasak = ("cgiar", "cimmyt", "ilri", "wur.nl", "inrae", "embrapa", "usda.gov", "teagasc", "ahdb")
     for k in K:
+        if k.get("saha_kaynagi"):
+            continue  # saha verisi kaynakları aşağıda ayrıca denetlenir
         assert not any(y in k["url"].lower() for y in yasak), k["id"]
+
+
+SAHA_MEVCUT_11 = {
+    "fsdn", "usda_arms", "cimmyt_dataverse", "agri_benchmark", "teagasc_nfs", "dairynz_economic_survey",
+    "abares_farm_surveys", "usda_nass_quickstats", "agroscope_za_bh", "embrapa_redape", "ifcn_dairy",
+}
+
+
+def test_saha_kaynaklari_21_ve_mevcut_kayit_cogaltilmaz():
+    saha = [k for k in K if k.get("saha_kaynagi")]
+    assert len(saha) == 21
+    assert {k["id"] for k in saha if k["mevcut_kayit"] == "mevcut"} >= SAHA_MEVCUT_11
+    for k in saha:
+        assert k["durum"] == "aday", k["id"]  # içerik doğrulanmadı
+        if k["mevcut_kayit"] in ("mevcut", "kismen"):
+            assert k["mevcut_kayitlar"], k["id"]
+        if k["lisans"].startswith("lisans_belirsiz") or "belirsiz" in k["lisans"]:
+            assert k["durum"] != "doğrulanmış", k["id"]
+
+
+def test_saha_engelli_kaynaklar_elle():
+    by = {k["id"]: k for k in K}
+    for kid in ("rothamsted_era", "cimmyt_dataverse", "embrapa_redape", "usda_nass_quickstats", "abares_farm_surveys", "usda_ag_data_commons"):
+        assert by[kid]["otomatik_cekim"] == "elle", kid
+    # robots tümü kapalı olanlara istek yok
+    for kid in ("cimmyt_dataverse", "embrapa_redape", "usda_nass_quickstats"):
+        assert all(x["http"] is None for x in by[kid]["denemeler"] if not x["url"].endswith("/robots.txt")), kid
 
 
 def test_grdc_osf_alternatif_yollar():

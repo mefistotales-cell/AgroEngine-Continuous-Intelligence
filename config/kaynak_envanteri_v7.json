@@ -1,5 +1,5 @@
 {
- "aciklama": "V7 Geliştirme talimatı 1 §4 ve §7: 17 yeni kaynak adayının erişim envanteri. Kayıt değil, değerlendirmedir: config/kuresel_1000.json, config/source_inventory.json ve config/source_candidates.json'daki kayıtlar çoğaltılmaz, mevcut_kayitlar alanında anılır. Denemeler kutudan, 14 Aralık 2026, kimliğini açıkça söyleyen ajanla (AgroEngine-SourceInventory/1.0), robots.txt RFC 9309 kapısından geçerek yapıldı; 403, 429, robots yasağı ve TLS hatası olduğu gibi yazıldı, aşılmadı. Lisans yalnız okunmuş kaynaktan yazılır, gerisi 'doğrulanmadı'. Durumlar: aday (henüz okunmadı ya da yalnız ana sayfa), okunmuş (izinli bir uç nokta içerik döndü), doğrulanmış (lisansı okunmuş ve verisi depoda), reddedilmiş (izinli otomatik yol yok). 14 Aralık 2026 ek deneme: GRDC ve OSF için izinli alternatif yollar (Online Farm Trials, DataCite) denendi.",
+ "aciklama": "V7 Geliştirme talimatı 1 §4 ve §7: 17 yeni kaynak adayının erişim envanteri. Kayıt değil, değerlendirmedir: config/kuresel_1000.json, config/source_inventory.json ve config/source_candidates.json'daki kayıtlar çoğaltılmaz, mevcut_kayitlar alanında anılır. Denemeler kutudan, 14 Aralık 2026, kimliğini açıkça söyleyen ajanla (AgroEngine-SourceInventory/1.0), robots.txt RFC 9309 kapısından geçerek yapıldı; 403, 429, robots yasağı ve TLS hatası olduğu gibi yazıldı, aşılmadı. Lisans yalnız okunmuş kaynaktan yazılır, gerisi 'doğrulanmadı'. Durumlar: aday (henüz okunmadı ya da yalnız ana sayfa), okunmuş (izinli bir uç nokta içerik döndü), doğrulanmış (lisansı okunmuş ve verisi depoda), reddedilmiş (izinli otomatik yol yok). 14 Aralık 2026 ek deneme: GRDC ve OSF için izinli alternatif yollar (Online Farm Trials, DataCite) denendi. 14 Aralık 2026: küresel saha verisi araştırmasındaki 21 kaynak eklendi (saha_kaynagi=true); başka envanterde kayıtlı olanlar için yeni kayıt açılmadı, mevcut_kayit alanında 'mevcut' yazıldı. Lisansı bilinmeyenler lisans_belirsiz; robots engelli, robots okunamayan ya da robots nedeniyle elle indirilecekler otomatik_cekim='elle'.",
  "publish_enabled": false,
  "kontrol_tarihi": "2026-12-14",
  "durumlar": [
@@ -893,6 +893,1086 @@
     }
    ],
    "not": "Belgeye göre REST v2.0 beta duraklatılmış, ama 14 Ara denemesi 200 verdi; mevcut çekim WCS/WebDAV ile, yeni adaptör yok."
+  },
+  {
+   "id": "fsdn",
+   "ad": "FSDN (eski FADN) kamu veritabanı",
+   "url": "https://agriculture.ec.europa.eu/data-and-analysis/farm-structures-and-economics/fsdn_en",
+   "kalici_kimlik": null,
+   "kurum": "Avrupa Komisyonu, DG AGRI",
+   "ulke": "AB-27",
+   "dil": "en",
+   "konu": [
+    "uretim_maliyeti",
+    "isletme_muhasebesi"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "CC BY 4.0 (Komisyon genel yasal uyarısı, commission.europa.eu/legal-notice_en: \"content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence\"); FSDN veritabanına özel lisans görülmedi.",
+   "robots_durumu": "agriculture.ec.europa.eu robots.txt okundu: yalnız yönetim yolları kapalı (/core/, /admin/ vb.)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "İşletme muhasebesi toplu istatistiği: gelir, maliyet, destek (yıllık ~75.000 örnek işletme)",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "config/cost_sources.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://agriculture.ec.europa.eu/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "yalnız yönetim yolları kapalı"
+    },
+    {
+     "url": "https://agriculture.ec.europa.eu/data-and-analysis/farm-structures-and-economics/fsdn_en",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Tanıtım sayfası okundu: 'annual sample of around 75 000 farms'"
+    },
+    {
+     "url": "https://agridata.ec.europa.eu/extensions/FSDNPublicDatabase/FSDNPublicDatabase.html",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Sayfa JavaScript istediği için içerik okunamadı; yıl aralığı bilinmiyor"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt (kuresel_1000, cost_sources): yeni kayıt açılmadı, yalnız erişim yolu, lisans alıntısı ve robots durumu eklendi. Karşıladığı eksikler (karşılaştırma): eko-01, eko-03, eko-04, eko-07, eko-08, pol-07.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "usda_arms",
+   "ad": "USDA ARMS (Tarım Kaynak Yönetimi Anketi)",
+   "url": "https://www.ers.usda.gov/data-products/arms-farm-financial-and-crop-production-practices",
+   "kalici_kimlik": null,
+   "kurum": "USDA ERS + NASS",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "uretim_maliyeti",
+    "isletme_anketi"
+   ],
+   "erisim_yolu": "toplu_indirme",
+   "ucretsiz_api": "var (ARMS Data API, anahtar gerekli)",
+   "anahtar_gerekir": true,
+   "lisans": "Kamu malı (re3data kaydı: \"Data license Public Domain\"; ERS'in kendi lisans sayfası 404 verdi).",
+   "robots_durumu": "www.ers.usda.gov robots.txt okundu: yalnız /core/, /profiles/ vb. kapalı",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "API için hesap gerekli; 2024 ulusal toplu dosya anahtarsız.",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı anketi, yayımlanan hâli toplu istatistik: üretim uygulamaları, kaynak kullanımı, mali durum",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json",
+    "config/cost_sources.json",
+    "config/knowledge_entries.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.ers.usda.gov/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "yalnız /core/, /profiles/ kapalı"
+    },
+    {
+     "url": "https://www.ers.usda.gov/developer/data-apis/arms-data-api",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "API belgesi okundu: anahtar gerekli"
+    },
+    {
+     "url": "https://www.ers.usda.gov/data-products/arms-farm-financial-and-crop-production-practices",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "2024 ulusal toplu dosya; diğer yıllar 'upon request'"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans alıntısı ve robots durumu eklendi. Hesap açılmadı. Karşıladığı eksikler (karşılaştırma): eko-02, eko-03, eko-04, eko-06, eko-07, tek-06.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "rothamsted_era",
+   "ad": "Rothamsted e-RA (uzun dönem deneyler arşivi)",
+   "url": "https://www.era.rothamsted.ac.uk/",
+   "kalici_kimlik": null,
+   "kurum": "Rothamsted Research",
+   "ulke": "Birleşik Krallık",
+   "dil": "en",
+   "konu": [
+    "bilimsel_deney",
+    "toprak"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "Açık setler: \"Creative Commons Attribution (CC-BY-4.0)\"; yeni veriler \"Rothamsted Non-commercial Use licence\" (yeniden dağıtım yasak) (era.rothamsted.ac.uk/info/howtoaccessdata).",
+   "robots_durumu": "era.rothamsted.ac.uk robots.txt okundu: deney veri yolları kapalı (/Broadbalk/*/, /Hoosfield/*/, /Met/*/ vb.) → otomatik çekim yok, elle",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Bilimsel deney: uzun dönem gübre denemeleri, parsel düzeyi verim ve toprak",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/source_candidates.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://era.rothamsted.ac.uk/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "deney veri yolları kapalı"
+    },
+    {
+     "url": "https://www.era.rothamsted.ac.uk/info/howtoaccessdata",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Lisans ve erişim sayfası okundu"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Rothamsted kurumu kayıtlı, e-RA veri arşivi ayrıca kayıtlı değildi; veri arşivi olarak değerlendirildi. robots nedeniyle ELLE. Karşıladığı eksikler (karşılaştırma): top-02, top-04, bil-05, bil-07.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "kismen",
+   "otomatik_cekim": "elle"
+  },
+  {
+   "id": "lsms_isa",
+   "ad": "World Bank LSMS-ISA (tarıma odaklı hane anketleri)",
+   "url": "https://microdata.worldbank.org/index.php/collections/lsms",
+   "kalici_kimlik": null,
+   "kurum": "Dünya Bankası + ulusal istatistik kurumları",
+   "ulke": "8 Sahra-altı Afrika ülkesi",
+   "dil": "en",
+   "konu": [
+    "isletme_anketi",
+    "uretim_maliyeti"
+   ],
+   "erisim_yolu": "toplu_indirme",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": true,
+   "lisans": "Microdata Library kullanım koşulları (microdata.worldbank.org/index.php/terms-of-use): Public Use Files için \"users are asked to register\"; Licensed files başvuru ve sözleşme ister.",
+   "robots_durumu": "microdata.worldbank.org: robots.txt yok (404)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "Kayıt gerekli; hesap açılmadı.",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı, hane/parsel düzeyi tarım anketi",
+   "durum": "aday",
+   "mevcut_kayitlar": [],
+   "denemeler": [
+    {
+     "url": "https://microdata.worldbank.org/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 404,
+     "sonuc": "robots.txt yok"
+    },
+    {
+     "url": "https://microdata.worldbank.org/index.php/collections/lsms",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "LSMS koleksiyon sayfası okundu"
+    },
+    {
+     "url": "https://www.worldbank.org/en/programs/lsms/initiatives/lsms-ISA",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Ülke ve dalga bilgisi okundu"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Yeni kayıt. Karşıladığı eksikler (karşılaştırma): eko-02, eko-07.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "yeni",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "cgiar_gardian",
+   "ad": "CGIAR GARDIAN (veri arama portalı)",
+   "url": "https://gardian.cgiar.org/",
+   "kalici_kimlik": null,
+   "kurum": "CGIAR",
+   "ulke": "çok ülkeli",
+   "dil": "en",
+   "konu": [
+    "bilimsel_deney",
+    "veri_deposu"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "portalda API belgesi bağlantısı var; ayrıntı okunamadı",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz: set başına; genel lisans doğrulanmadı.",
+   "robots_durumu": "gardian.cgiar.org: robots.txt yerine HTML döndü (dosya yok sayıldı)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "CGIAR merkezlerinin deney ve anket setlerine dizin",
+   "durum": "aday",
+   "mevcut_kayitlar": [],
+   "denemeler": [
+    {
+     "url": "https://gardian.cgiar.org/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yerine HTML döndü",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "robots dosyası yok sayıldı"
+    },
+    {
+     "url": "https://gardian.cgiar.org/",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Sayfa JavaScript; içerik az"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Yeni kayıt. Karşıladığı eksik: bil-09.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "yeni",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "cimmyt_dataverse",
+   "ad": "CIMMYT Research Data (Dataverse)",
+   "url": "https://data.cimmyt.org/dataverse/cimmytdatadvn",
+   "kalici_kimlik": null,
+   "kurum": "CIMMYT",
+   "ulke": "çok ülkeli",
+   "dil": "en",
+   "konu": [
+    "bilimsel_deney",
+    "veri_deposu"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "Dataverse native API (re3data kaydı)",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz: re3data \"Type of access to data open\"; set lisansı tek tek bakılmalı.",
+   "robots_durumu": "data.cimmyt.org robots.txt: 'Disallow: /' (tümü kapalı) → otomatik çekim yok, elle",
+   "son_basarili_erisim": null,
+   "hata": "robots tüm siteyi kapatıyor; sayfa isteği de reddedildi",
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Bilimsel deney: mısır ve buğday denemeleri",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/source_candidates.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://data.cimmyt.org/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu: Disallow: /",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "istek yok (robots tümü kapalı)"
+    },
+    {
+     "url": "https://data.cimmyt.org/dataverse/cimmytdatadvn",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu: Disallow: /",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "istek yok (robots tümü kapalı); arama aracının sayfa isteği reddedildi"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt (CIMMYT): yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. ELLE. Karşıladığı eksikler: bil-09, bil-05.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "elle"
+  },
+  {
+   "id": "agri_benchmark",
+   "ad": "agri benchmark (tipik çiftlik ağı)",
+   "url": "https://agribenchmark.org/",
+   "kalici_kimlik": null,
+   "kurum": "Thünen Enstitüsü + global networks",
+   "ulke": "çok ülkeli",
+   "dil": "en",
+   "konu": [
+    "uretim_maliyeti",
+    "hayvancilik"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "yok görüldü",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz: sayfada yalnız \"Copyright © 2026 agri benchmark\".",
+   "robots_durumu": "www.agribenchmark.org robots.txt okundu: yalnız /wp-content/uploads/wpforms/ kapalı",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "Veritabanı erişim koşulları bilinmiyor.",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı + model: tipik çiftlik üretim maliyeti ve kârlılık",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.agribenchmark.org/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "yalnız wpforms yolu kapalı"
+    },
+    {
+     "url": "https://agribenchmark.org/concept-and-methods/",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Yöntem: 'focus groups with producers and experts', 'production and accounting models'"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. Karşıladığı eksikler (karşılaştırma): eko-01, eko-07, hay-08, hay-10.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "teagasc_nfs",
+   "ad": "Teagasc National Farm Survey (NFS)",
+   "url": "https://teagasc.ie/rural-economy/rural-economy/national-farm-survey/",
+   "kalici_kimlik": null,
+   "kurum": "Teagasc",
+   "ulke": "İrlanda",
+   "dil": "en",
+   "konu": [
+    "uretim_maliyeti",
+    "hayvancilik"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "yok görüldü",
+   "anahtar_gerekir": false,
+   "lisans": "lisans_belirsiz: data.gov.ie kaydı \"Licence Not Specified\".",
+   "robots_durumu": "www.teagasc.ie robots.txt okundu: kural yok (açık)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı (muhasebe), yayımlanan hâli toplu istatistik: çıktı, maliyet, destek, gelir, işgücü",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.teagasc.ie/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "kural yok"
+    },
+    {
+     "url": "https://teagasc.ie/rural-economy/rural-economy/national-farm-survey/",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "1972'den her yıl; FSDN'nin İrlanda kolu"
+    },
+    {
+     "url": "https://teagasc.ie/publications/national-farm-survey-2024/",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "2024: 863 işletme, 88.000 işletmeyi temsil"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. Karşıladığı eksikler (karşılaştırma): hay-01, eko-01, eko-03, eko-07.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "dairynz_economic_survey",
+   "ad": "DairyNZ Economic Survey + DairyBase",
+   "url": "https://www.dairynz.co.nz/resources/resource-list/dairynz-economic-survey-2024-25/",
+   "kalici_kimlik": null,
+   "kurum": "DairyNZ",
+   "ulke": "Yeni Zelanda",
+   "dil": "en",
+   "konu": [
+    "hayvancilik",
+    "uretim_maliyeti"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "yok",
+   "anahtar_gerekir": false,
+   "lisans": "\"All rights reserved\" (sayfa altı) → yeniden kullanım için izin gerekli.",
+   "robots_durumu": "www.dairynz.co.nz robots.txt okundu: yalnız /search kapalı",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "Aktarım için izin gerekli.",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı (süt işletmesi muhasebesi), toplu istatistik",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.dairynz.co.nz/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "yalnız /search kapalı"
+    },
+    {
+     "url": "https://www.dairynz.co.nz/resources/resource-list/dairynz-economic-survey-2024-25/",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Excel tablolar indirilebilir"
+    },
+    {
+     "url": "https://dairynz.co.nz/business/dairybase/dairybase-data-requests/",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Özel veri istekleri en az 20 işletmelik toplu set"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. Karşıladığı eksikler (karşılaştırma): hay-01, hay-08, yem-08, eko-07.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "abares_farm_surveys",
+   "ad": "ABARES çiftlik anketleri (Farm Data Portal)",
+   "url": "https://www.agriculture.gov.au/abares/data/farm-data-portal",
+   "kalici_kimlik": null,
+   "kurum": "ABARES, Avustralya Tarım Bakanlığı",
+   "ulke": "Avustralya",
+   "dil": "en",
+   "konu": [
+    "uretim_maliyeti",
+    "isletme_anketi"
+   ],
+   "erisim_yolu": "toplu_indirme",
+   "ucretsiz_api": "yok görüldü",
+   "anahtar_gerekir": false,
+   "lisans": "ABARES yayınları: \"All material in this publication is licensed under a Creative Commons Attribution 4.0 International Licence except content supplied by third parties, logos and the Commonwealth Coat of Arms.\"; portal CSV'lerine özel ifade görülmedi.",
+   "robots_durumu": "bilinmiyor (robots.txt zaman aşımı) → okunana kadar otomatik çekim yok, elle",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "robots.txt yeniden okunmalı.",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı anketi, toplu istatistik: ulusal, eyalet, bölge ve büyüklük grubuna göre",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.agriculture.gov.au/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "erişilemez (zaman aşımı)",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "istek yok (robots okunamadı)"
+    },
+    {
+     "url": "https://www.agriculture.gov.au/abares/data/farm-data-portal",
+     "tarih": "2026-12-14",
+     "robots": "erişilemez (zaman aşımı)",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "robots okunamadığı için otomatik istek yapılmadı; sayfa yalnız arama aracıyla okundu: toplu CSV listesi (ulusal, eyalet, bölge, büyüklüğe göre)"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. robots okunana kadar ELLE. Karşıladığı eksikler (karşılaştırma): eko-01, eko-07, pol-08, su-10.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "elle"
+  },
+  {
+   "id": "rica_fransa",
+   "ad": "RICA Fransa (Agreste)",
+   "url": "https://www.data.gouv.fr/datasets/53699f0fa3a729239d206035/",
+   "kalici_kimlik": null,
+   "kurum": "Fransa Tarım Bakanlığı",
+   "ulke": "Fransa",
+   "dil": "fr",
+   "konu": [
+    "uretim_maliyeti",
+    "isletme_muhasebesi"
+   ],
+   "erisim_yolu": "toplu_indirme",
+   "ucretsiz_api": "data.gouv.fr API (doğrulanmadı)",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz: lisans sayfadan okunamadı.",
+   "robots_durumu": "agreste.agriculture.gouv.fr robots.txt okundu: kural yok",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı (muhasebe), toplu istatistik; FSDN'nin Fransa kolu",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/source_candidates.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://agreste.agriculture.gouv.fr/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "kural yok"
+    },
+    {
+     "url": "https://www.data.gouv.fr/datasets/53699f0fa3a729239d206035/",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Veri kaydı okundu: 1968'den"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Agreste kurum olarak source_candidates'ta kayıtlı; FSDN'nin ulusal ayrıntısı olarak değerlendirildi, ayrı saha kaynağı sayılmaz (ust_kaynak fsdn). Karşıladığı eksikler (karşılaştırma): eko-01, eko-07, pol-07.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "kismen",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "statcan_farm_32100136",
+   "ad": "Statistics Canada çiftlik gelir-gider tablosu (32-10-0136)",
+   "url": "https://open.canada.ca/data/en/dataset/bbee5132-bc2e-413f-8460-de37dead8b17",
+   "kalici_kimlik": null,
+   "kurum": "Statistics Canada",
+   "ulke": "Kanada",
+   "dil": "en",
+   "konu": [
+    "uretim_maliyeti"
+   ],
+   "erisim_yolu": "toplu_indirme",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "Statistics Canada Open Licence (statcan.gc.ca/en/reference/licence: \"worldwide, royalty-free, non-exclusive licence\"); open.canada.ca: \"Licence: Open Government Licence - Canada\".",
+   "robots_durumu": "www150.statcan.gc.ca robots.txt okundu: 59 kapalı yol; tablo yolu (/t1/) durumu tam kontrol edilmedi",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Toplu istatistik: çiftlik gelir ve giderleri",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www150.statcan.gc.ca/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "59 kapalı yol"
+    },
+    {
+     "url": "https://open.canada.ca/data/en/dataset/bbee5132-bc2e-413f-8460-de37dead8b17",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Lisans alanı okundu"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/en/catalogue/32100101",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": null,
+     "sonuc": "Zaman aşımı"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Statistics Canada kurum olarak global_sources'ta kayıtlı; tablo ayrıca kayıtlı değildi. Karşıladığı eksikler (karşılaştırma): eko-03, eko-04, pol-08.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "kismen",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "usda_nass_quickstats",
+   "ad": "USDA NASS Quick Stats",
+   "url": "https://quickstats.nass.usda.gov/",
+   "kalici_kimlik": null,
+   "kurum": "USDA NASS",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "pazar",
+    "uretim"
+   ],
+   "erisim_yolu": "api",
+   "ucretsiz_api": "var (Quick Stats API, anahtar gerekli)",
+   "anahtar_gerekir": true,
+   "lisans": "lisans_belirsiz: NASS hizmet koşulları var; ayrı lisans adı okunmadı.",
+   "robots_durumu": "quickstats.nass.usda.gov robots.txt: 'Disallow: /' (tümü kapalı) → otomatik çekim yok, elle",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "Hesap gerekli; hesap açılmadı.",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Toplu istatistik: fiyat, verim, alan",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/source_inventory.json#usda-nass"
+   ],
+   "denemeler": [
+    {
+     "url": "https://quickstats.nass.usda.gov/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu: Disallow: /",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "tümü kapalı"
+    },
+    {
+     "url": "https://quickstats.nass.usda.gov/api",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu: Disallow: /",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "istek yok (robots tümü kapalı); arama aracının sayfa isteği API belgesini okudu: anahtar gerekli"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt (source_inventory usda-nass): yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. ELLE. Karşıladığı eksikler (karşılaştırma): eko-06, paz-10.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "elle"
+  },
+  {
+   "id": "fao_rulis",
+   "ad": "FAO RuLIS (kırsal geçim göstergeleri)",
+   "url": "https://www.fao.org/in-action/rural-livelihoods-dataset-rulis/en",
+   "kalici_kimlik": null,
+   "kurum": "FAO",
+   "ulke": "çok ülkeli",
+   "dil": "en",
+   "konu": [
+    "isletme_anketi",
+    "kirsal_gecim"
+   ],
+   "erisim_yolu": "toplu_indirme",
+   "ucretsiz_api": "FAOSTAT (doğrulanmadı)",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "CC BY 4.0 (FAO veritabanı koşulları: \"The CC BY 4.0 licence specifies that you must give appropriate attribution\").",
+   "robots_durumu": "www.fao.org robots.txt okundu: yalnız /index.php, /typo3/ vb. kapalı",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Toplu istatistik: hane anketinden gelir, tarım payı, işletme büyüklüğü",
+   "durum": "aday",
+   "mevcut_kayitlar": [],
+   "denemeler": [
+    {
+     "url": "https://www.fao.org/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "yalnız /index.php, /typo3/ vb. kapalı"
+    },
+    {
+     "url": "https://www.fao.org/in-action/rural-livelihoods-dataset-rulis/en",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "Tanıtım okundu"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Yeni kayıt. Türkiye kapsamda mı doğrulanmadı. Karşıladığı eksik: eko-07.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "yeni",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "wur_bin_agrimatie",
+   "ad": "Wageningen BIN / Agrimatie",
+   "url": "https://www.wur.nl/nl/over-wur/ons-onderzoek/wageningen-social-economic-research/bedrijveninformatienet",
+   "kalici_kimlik": null,
+   "kurum": "Wageningen Social & Economic Research",
+   "ulke": "Hollanda",
+   "dil": "nl",
+   "konu": [
+    "uretim_maliyeti",
+    "isletme_muhasebesi"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz.",
+   "robots_durumu": "www.agrimatie.nl: robots.txt yok (404)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı (muhasebe), toplu istatistik: ~1.500 tarım ve bahçe işletmesi",
+   "durum": "aday",
+   "mevcut_kayitlar": [],
+   "denemeler": [
+    {
+     "url": "https://www.agrimatie.nl/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yok (404)",
+     "robots_izin": true,
+     "http": 404,
+     "sonuc": "robots.txt yok"
+    },
+    {
+     "url": "https://www.wur.nl/nl/over-wur/ons-onderzoek/wageningen-social-economic-research/bedrijveninformatienet",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "BIN açıklaması okundu"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Yeni kayıt. Karşıladığı eksikler (karşılaştırma): eko-01, eko-07, yem-08.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "yeni",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "agroscope_za_bh",
+   "ad": "Agroscope ZA-BH (İsviçre muhasebe verisi merkezi değerlendirmesi)",
+   "url": "https://www.agroscope.admin.ch/de/zentrale-auswertung",
+   "kalici_kimlik": null,
+   "kurum": "Agroscope",
+   "ulke": "İsviçre",
+   "dil": "de",
+   "konu": [
+    "uretim_maliyeti",
+    "isletme_muhasebesi"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "yok görüldü",
+   "anahtar_gerekir": false,
+   "lisans": "lisans_belirsiz.",
+   "robots_durumu": "www.agroscope.admin.ch robots.txt okundu: kural yok (açık)",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Üretici beyanı (muhasebe), toplu istatistik: yılda ~4.000 işletme",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.agroscope.admin.ch/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "kural yok"
+    },
+    {
+     "url": "https://www.agroscope.admin.ch/de/zentrale-auswertung",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "~4.000 işletme"
+    },
+    {
+     "url": "https://www.agroscope.admin.ch/de/stichprobe-einkommenssituation",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "~2.000 rastgele işletme, 2015'ten"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. Karşıladığı eksikler (karşılaştırma): eko-07, pol-08.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "embrapa_redape",
+   "ad": "Embrapa Redape (araştırma veri deposu)",
+   "url": "https://www.redape.dados.embrapa.br/",
+   "kalici_kimlik": null,
+   "kurum": "Embrapa",
+   "ulke": "Brezilya",
+   "dil": "pt",
+   "konu": [
+    "bilimsel_deney",
+    "veri_deposu"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz: \"Licença de uso de dados da Embrapa\" (ayrıntı okunmadı).",
+   "robots_durumu": "redape robots.txt: 'Disallow: /' (tümü kapalı) → otomatik çekim yok, elle",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Bilimsel deney veri setleri (çoğunlukla; doğrulanmadı)",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/source_inventory.json#embrapa",
+    "config/global_sources.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.redape.dados.embrapa.br/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu: Disallow: /",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "tümü kapalı"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. ELLE. Karşıladığı eksik: bil-09.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "elle"
+  },
+  {
+   "id": "usda_ag_data_commons",
+   "ad": "USDA Ag Data Commons",
+   "url": "https://agdatacommons.nal.usda.gov/",
+   "kalici_kimlik": null,
+   "kurum": "USDA NAL",
+   "ulke": "ABD",
+   "dil": "en",
+   "konu": [
+    "bilimsel_deney",
+    "veri_deposu"
+   ],
+   "erisim_yolu": "api",
+   "ucretsiz_api": "'openly documented API' (Figshare)",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz: set başına.",
+   "robots_durumu": "robots.txt isteğine 202 döndü (okunamadı) → otomatik çekim yok, elle",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": "robots.txt yeniden okunmalı.",
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Araştırma veri setleri (set başına)",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://agdatacommons.nal.usda.gov/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "erişilemez (HTTP 202, okunamadı)",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "istek yok (robots okunamadı)"
+    },
+    {
+     "url": "https://agdatacommons.nal.usda.gov/about",
+     "tarih": "2026-12-14",
+     "robots": "erişilemez (HTTP 202)",
+     "robots_izin": false,
+     "http": null,
+     "sonuc": "robots okunamadığı için otomatik istek yapılmadı; hakkında sayfası yalnız arama aracıyla okundu"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Kurum kuresel_1000'de kayıtlı; robots okunana kadar ELLE. Karşıladığı eksik: bil-09.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "elle"
+  },
+  {
+   "id": "ifcn_dairy",
+   "ad": "IFCN Dairy Research Network",
+   "url": "https://ifcndairy.org/",
+   "kalici_kimlik": null,
+   "kurum": "IFCN",
+   "ulke": "çok ülkeli",
+   "dil": "en",
+   "konu": [
+    "hayvancilik",
+    "uretim_maliyeti"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz.",
+   "robots_durumu": "ifcndairy.org robots.txt okundu: kural yok; sayfa isteği yanıtsız kaldı",
+   "son_basarili_erisim": null,
+   "hata": "Site yanıt vermedi",
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Süt ekonomisi (içerik doğrulanmadı)",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://ifcndairy.org/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "kural yok"
+    },
+    {
+     "url": "https://ifcndairy.org/data-services/ifcn-dairy-platform/",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": null,
+     "sonuc": "Site yanıt vermedi"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. Karşıladığı eksikler (doğrulanmadı): hay-01, hay-08.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "glten",
+   "ad": "GLTEN (uzun dönem deneyler ağı)",
+   "url": "https://www.glten.org/",
+   "kalici_kimlik": null,
+   "kurum": "GLTEN",
+   "ulke": "çok ülkeli",
+   "dil": "en",
+   "konu": [
+    "bilimsel_deney"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "bilinmiyor",
+   "anahtar_gerekir": "bilinmiyor",
+   "lisans": "lisans_belirsiz.",
+   "robots_durumu": "www.glten.org: robots.txt yerine HTML döndü",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Uzun dönem deney dizini (veri değil, keşif)",
+   "durum": "aday",
+   "mevcut_kayitlar": [],
+   "denemeler": [
+    {
+     "url": "https://www.glten.org/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt yerine HTML döndü",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "robots dosyası yok sayıldı"
+    },
+    {
+     "url": "https://www.glten.org/",
+     "tarih": "2026-12-14",
+     "robots": null,
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "İçerik JavaScript, okunamadı"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Yeni kayıt. Karşıladığı eksik (yalnız keşif): bil-07.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "yeni",
+   "otomatik_cekim": "robots okununca ve izinliyse"
+  },
+  {
+   "id": "icar",
+   "ad": "ICAR (hayvan performans kayıt standartları)",
+   "url": "https://www.icar.org/",
+   "kalici_kimlik": null,
+   "kurum": "ICAR",
+   "ulke": "uluslararası",
+   "dil": "en",
+   "konu": [
+    "hayvancilik",
+    "yontem"
+   ],
+   "erisim_yolu": "html",
+   "ucretsiz_api": "yok",
+   "anahtar_gerekir": false,
+   "lisans": "lisans_belirsiz.",
+   "robots_durumu": "www.icar.org robots.txt okundu: yalnız /wp-admin/ kapalı",
+   "son_basarili_erisim": "2026-12-14",
+   "hata": null,
+   "alternatif": null,
+   "guncelleme_sikligi": "bilinmiyor",
+   "veri_katkisi": "Yöntem standardı (veri değil): süt, et, döl kayıt tanımları",
+   "durum": "aday",
+   "mevcut_kayitlar": [
+    "config/global_sources.json",
+    "config/kuresel_1000.json"
+   ],
+   "denemeler": [
+    {
+     "url": "https://www.icar.org/robots.txt",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 200,
+     "sonuc": "yalnız /wp-admin/ kapalı"
+    },
+    {
+     "url": "https://www.icar.org/index.php/icar-recording-guidelines/",
+     "tarih": "2026-12-14",
+     "robots": "robots.txt okundu",
+     "robots_izin": true,
+     "http": 404,
+     "sonuc": "Rehber sayfası 404"
+    }
+   ],
+   "not": "Saha verisi kaynağı (küresel saha verisi araştırması, 14 Aralık 2026). Yabancı ülke verisi Türkiye verisi değildir; yalnız karşılaştırma. Durum 'aday': içerik doğrulanmadı. Mevcut kayıt: yeni kayıt açılmadı, yalnız erişim yolu, lisans ve robots durumu eklendi. Yalnız yöntem kaynağı. Karşıladığı eksikler (yalnız tanım/birim): hay-01, hay-03.",
+   "saha_kaynagi": true,
+   "mevcut_kayit": "mevcut",
+   "otomatik_cekim": "robots okununca ve izinliyse"
   }
  ]
 }
