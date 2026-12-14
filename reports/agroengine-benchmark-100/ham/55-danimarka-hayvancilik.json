@@ -1,0 +1,1715 @@
+{
+ "no": 55,
+ "ad": "danimarka-hayvancilik",
+ "baslik": "Danimarka'nın hayvancılık teknolojileri",
+ "soru": "Danimarka'da domuz ve süt sığırı teknolojileri (emisyon azaltma, otomatik izleme, ıslah) hangi ölçülmüş sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "Denmark livestock technology pig dairy emission sensor"
+  ],
+  [
+   "tr",
+   "Danimarka hayvancılık teknolojisi domuz süt"
+  ],
+  [
+   "de",
+   "Dänemark Tierhaltung Technologie Schwein Milchvieh"
+  ],
+  [
+   "fr",
+   "Danemark élevage technologie porc laitier"
+  ],
+  [
+   "es",
+   "Dinamarca ganadería tecnología cerdo lechero"
+  ],
+  [
+   "pt",
+   "Dinamarca pecuária tecnologia suínos leite"
+  ],
+  [
+   "ja",
+   "デンマーク 畜産 技術 豚 乳牛"
+  ],
+  [
+   "zh",
+   "丹麦 畜牧 技术 猪 奶牛"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Denmark livestock technology pig dairy emission sensor",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Denmark livestock technology pig dairy emission sensor",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 11
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Denmark livestock technology pig dairy emission sensor",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Denmark livestock technology pig dairy emission sensor",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Danimarka hayvancılık teknolojisi domuz süt",
+   "durum": "sonuc_var",
+   "sayi": 9,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Danimarka hayvancılık teknolojisi domuz süt",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Danimarka hayvancılık teknolojisi domuz süt",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Dänemark Tierhaltung Technologie Schwein Milchvieh",
+   "durum": "sonuc_var",
+   "sayi": 3,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Dänemark Tierhaltung Technologie Schwein Milchvieh",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Dänemark Tierhaltung Technologie Schwein Milchvieh",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Danemark élevage technologie porc laitier",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 7
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Danemark élevage technologie porc laitier",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 12
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Danemark élevage technologie porc laitier",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Dinamarca ganadería tecnología cerdo lechero",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 5
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Dinamarca ganadería tecnología cerdo lechero",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Dinamarca ganadería tecnología cerdo lechero",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Dinamarca pecuária tecnologia suínos leite",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 10
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Dinamarca pecuária tecnologia suínos leite",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Dinamarca pecuária tecnologia suínos leite",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "デンマーク 畜産 技術 豚 乳牛",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "デンマーク 畜産 技術 豚 乳牛",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "デンマーク 畜産 技術 豚 乳牛",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "丹麦 畜牧 技术 猪 奶牛",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "丹麦 畜牧 技术 猪 奶牛",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "丹麦 畜牧 技术 猪 奶牛",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 195,
+ "tekil_aday": 104,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3389/fvets.2021.634338",
+   "doi": "10.3389/fvets.2021.634338",
+   "baslik": "A Systematic Review on Commercially Available and Validated Sensor Technologies for Welfare Assessment of Dairy Cattle",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "Frontiers in Veterinary Science",
+   "url": "https://doi.org/10.3389/fvets.2021.634338",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The highest validation rate was found for systems based on accelerometers (30% of tools available on the market have validation records), while the lower rates were obtained for cameras (10%), load cells (8%), miscellaneous milk sensors (8%), and boluses (7%).",
+     "sinif": "arka plan",
+     "birimler": [
+      "10%",
+      "30%",
+      "7%",
+      "8%"
+     ]
+    },
+    {
+     "cumle": "Regarding active behavior (e.g., walking), lower performance of tools was reported.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Also, tools used for physical condition (e.g., body condition scoring) and health evaluation (e.g., mastitis detection) were classified in lower performance group.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES",
+     "FI",
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.2903/j.efsa.2025.9518",
+   "doi": "10.2903/j.efsa.2025.9518",
+   "baslik": "Welfare of beef cattle.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "EFSA journal. European Food Safety Authority",
+   "url": "https://doi.org/10.2903/j.efsa.2025.9518",
+   "acik_erisim": true,
+   "lisans": "cc by-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Recommendations to improve the welfare of housed fattening cattle include increasing space allowance and feeding more roughage in relation to current practice, and promoting the use of well-managed bedded solid floors.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Provision of enrichment such as brushes and roughage and an outdoor loafing area for housed cattle are recommended.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Water should be provided ad libitum via large open water surfaces, and the use of nipple drinkers should be avoided.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.animal.2022.100650",
+   "doi": "10.1016/j.animal.2022.100650",
+   "baslik": "Diffusion of precision livestock farming technologies in dairy cattle farms",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "animal",
+   "url": "https://doi.org/10.1016/j.animal.2022.100650",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": [
+     "40 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.animal.2021.100429",
+   "doi": "10.1016/j.animal.2021.100429",
+   "baslik": "Review: Precision Livestock Farming technologies in pasture-based livestock systems",
+   "yil": 2021,
+   "dil": "en",
+   "dergi": "animal",
+   "url": "https://doi.org/10.1016/j.animal.2021.100429",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Battery lifespan, transmission range, service coverage, storage capacity, and economic affordability were the main factors.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "IT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/atmos13020254",
+   "doi": "10.3390/atmos13020254",
+   "baslik": "Odour Emissions from Livestock Buildings",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Atmosphere",
+   "url": "https://doi.org/10.3390/atmos13020254",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The emission factor for poultry (0.232 ouE·s−1·kg−1) was 22% higher than that for dairy cows (0.190 ouE·s−1·kg−1).",
+     "sinif": "bulgu",
+     "birimler": [
+      "22%"
+     ]
+    },
+    {
+     "cumle": "Conversely, the mean concentration in the hen house (281 ouE·m3) was 18% lower than that in the dairy cow barn (342 ouE·m3).",
+     "sinif": "bulgu",
+     "birimler": [
+      "18%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s12866-026-05399-5",
+   "doi": "10.1186/s12866-026-05399-5",
+   "baslik": "Challenges in redirecting rumen hydrogen flow in vitro: insights from new hydrogenotrophic isolates.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "BMC microbiology",
+   "url": "https://doi.org/10.1186/s12866-026-05399-5",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Background Reducing methane (CH 4 ) released from the rumen of cattle is essential for lowering greenhouse gas emissions from livestock.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Hydrogen is a by-product of normal rumen fermentation, and increased H 2 levels, resulting from inhibiting methanogenesis, may have negative effects on certain rumen fermentation processes.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "However, increased H 2 levels may also open the possibility for H 2 to be redirected into alternative pathways, harbored by H 2 -utilizing (hydrogenotrophic) bacteria that would normally not be competitive with methanogens.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Conclusions Although many newly isolated bacteria were capable of utilizing H 2 under controlled pure-culture conditions, they did not reduce H 2 accumulation in an in vitro rumen system with inhibited methanogenesis under the conditions tested."
+   ],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1093/jas/skaf428",
+   "doi": "10.1093/jas/skaf428",
+   "baslik": "Sustainable swine production: reducing environmental impacts through cropping systems and manure management.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Journal of animal science",
+   "url": "https://doi.org/10.1093/jas/skaf428",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani14030435",
+   "doi": "10.3390/ani14030435",
+   "baslik": "Advances in Methane Emission Estimation in Livestock: A Review of Data Collection Methods, Model Development and the Role of AI Technologies",
+   "yil": 2024,
+   "dil": "en",
+   "dergi": "Animals",
+   "url": "https://doi.org/10.3390/ani14030435",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "JP",
+     "KR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s150511239",
+   "doi": "10.3390/s150511239",
+   "baslik": "NDIR Gas Sensor for Spatial Monitoring of Carbon Dioxide Concentrations in Naturally Ventilated Livestock Buildings",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Sensors",
+   "url": "http://dx.doi.org/10.3390/s150511239",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "laboratuvar",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The tracer gas ratio method, using CO2 as natural tracer, has been suggested as a pragmatic option to measure emissions from naturally ventilated (NV) barns without the need to directly estimate the ventilation rate.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "BR",
+     "FR",
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.52138/citec.v17i01.409",
+   "doi": "10.52138/citec.v17i01.409",
+   "baslik": "VISÃO COMPUTACIONAL E MONITORAMENTO DO COMPORTAMENTO DE SUÍNOS",
+   "yil": 2025,
+   "dil": null,
+   "dergi": "Ciência &amp; Tecnologia",
+   "url": "https://doi.org/10.52138/citec.v17i01.409",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani16010101",
+   "doi": "10.3390/ani16010101",
+   "baslik": "Artificial Neural Networks for Predicting Emissions from the Livestock Sector: A Review.",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani16010101",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.20944/preprints202307.0473.v1",
+   "doi": "10.20944/preprints202307.0473.v1",
+   "baslik": "Artificial Intelligence and Sensor Technologies in Dairy Livestock Export: Charting a Digital Transformation",
+   "yil": 2023,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.20944/preprints202307.0473.v1",
+   "acik_erisim": null,
+   "lisans": "http://creativecommons.org/licenses/by/4.0",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ijerph192416440",
+   "doi": "10.3390/ijerph192416440",
+   "baslik": "Occupational Safety and Health with Technological Developments in Livestock Farms: A Literature Review.",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "International journal of environmental research and public health",
+   "url": "https://doi.org/10.3390/ijerph192416440",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "anket/gözlem",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The main objective of this review was to survey the scientific literature to identify the uses of these new technologies in agricultural practices focusing on new or reduced occupational safety risks affecting agriculture workers.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1038/s41467-017-01016-2",
+   "doi": "10.1038/s41467-017-01016-2",
+   "baslik": "Contribution of livestock H2S to total sulfur emissions in a region with intensive animal production",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": "Nature Communications",
+   "url": "https://doi.org/10.1038/s41467-017-01016-2",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN",
+     "DK"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15244/pjoes/29944",
+   "doi": "10.15244/pjoes/29944",
+   "baslik": "Odor Emission Factors from Livestock Production",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Polish Journal of Environmental Studies",
+   "url": "https://doi.org/10.15244/pjoes/29944",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "PL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "baslik:environmental evaluation of three alternative futures for organic dairy in denmark",
+   "doi": null,
+   "baslik": "Environmental evaluation of three alternative futures for organic dairy in Denmark.",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Agronomy Research",
+   "url": "https://agronomy.emu.ee/vol07Spec2/p7sII19.pdf",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This resulted in three vision-based scenarios, one animal welfare (ANW), one environmental (ENV) and one using all possible new technologies to enhance productivity and efficiency (business as usual, BAU).",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "DOI'siz kayıt"
+  },
+  {
+   "anahtar": "doi:10.3390/vetsci13090960",
+   "doi": "10.3390/vetsci13090960",
+   "baslik": "Transformation and Sustainable Development of China's Pig Industry in the Post-African Swine Fever Era: A One Health Perspective.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Veterinary sciences",
+   "url": "https://doi.org/10.3390/vetsci13090960",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The findings indicate the following: (1) Policy, investment, biosecurity, and digital tech enabled rapid production recovery, yet the growth rate of production has significantly outpaced that of consumption, raising periodic overcapacity risks. (2) The shift from farrow-to-finish to specialised, la…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/s20216223",
+   "doi": "10.3390/s20216223",
+   "baslik": "Direct Measurements of the Volume Flow Rate and Emissions in a Large Naturally Ventilated Building.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Sensors (Basel, Switzerland)",
+   "url": "https://doi.org/10.3390/s20216223",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "This error could be lowered under 5%, when the concentrations were measured as a vertical composite sample.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "5%"
+     ]
+    },
+    {
+     "cumle": "This dataset was used as a reference to assess the accuracy while systematically reducing the number of sensors and varying the positions of them.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/ani10040724",
+   "doi": "10.3390/ani10040724",
+   "baslik": "Dynamics of Different Buffer Systems in Slurries Based on Time and Temperature of Storage and Their Visualization by a New Mathematical Tool.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Animals : an open access journal from MDPI",
+   "url": "https://doi.org/10.3390/ani10040724",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Furthermore, a drop in the pH value caused by enhanced microbial production of VFAs can be mitigated by the presence of the NH 3 buffer.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36198/9783838542430",
+   "doi": "10.36198/9783838542430",
+   "baslik": "Technik Tierhaltung",
+   "yil": 2017,
+   "dil": null,
+   "dergi": null,
+   "url": "https://doi.org/10.36198/9783838542430",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:de"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.livsci.2014.10.013",
+   "doi": "10.1016/j.livsci.2014.10.013",
+   "baslik": "Simultaneous analysis of activity and rumination time, based on collar-mounted sensor technology, of dairy cows over the peri-estrus period",
+   "yil": 2014,
+   "dil": "en",
+   "dergi": "Livestock Science",
+   "url": "https://doi.org/10.1016/j.livsci.2014.10.013",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "DE"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12816/0008899",
+   "doi": "10.12816/0008899",
+   "baslik": "Paramètres d’élevage et de Traite Associés aux Élévations Cellulaires Individuelles en Élevage Bovin Laitier Hors Sol ( Tunisie )",
+   "yil": 2013,
+   "dil": "fr",
+   "dergi": "Algerian Journal of Arid Environment",
+   "url": "https://doi.org/10.12816/0008899",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:fr"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3724/sp.j.1005.2012.00545",
+   "doi": "10.3724/sp.j.1005.2012.00545",
+   "baslik": "Advances on genome-wide association study for economically im-portant traits in dairy cattle",
+   "yil": 2012,
+   "dil": "zh",
+   "dergi": "Hereditas (Beijing)",
+   "url": "https://doi.org/10.3724/sp.j.1005.2012.00545",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:zh"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.36151/dalps.026",
+   "doi": "10.36151/dalps.026",
+   "baslik": "Los sistemas de etiquetado de bienestar animal en España y en la Unión Europea. Etiquetas aplicables a la especie porcina",
+   "yil": 2024,
+   "dil": "es",
+   "dergi": "DALPS (Derecho Animal-Animal Legal and Policy Studies)",
+   "url": "https://doi.org/10.36151/dalps.026",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1186/s42523-025-00487-9",
+   "doi": "10.1186/s42523-025-00487-9",
+   "baslik": "Impact of 1,2-α-L-fucosidase on pig enteric methane production and growth performance.",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Animal microbiome",
+   "url": "https://doi.org/10.1186/s42523-025-00487-9",
+   "acik_erisim": true,
+   "lisans": "cc by-nc-nd",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Addition of a Bifidobacterium bifidum 1,2-α-L-fucosidase exoglycosidase to pig feed to cleave and release fucose from intestinal mucins into the gut lumen has previously been shown to promote specific beneficial gut bacteria and reduce methanogens.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "RESULTS: When comparing all three groups fed with fucosidase together against the CON, a higher ADFI (p = 0.05) was observed in the fucosidase groups during the first two weeks.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "On day 106, the in vivo methane emission was lower in all three fucosidase groups compared to the CON (p 0.05).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/vetsci9070352",
+   "doi": "10.3390/vetsci9070352",
+   "baslik": "Alterations in Essential Fatty Acids, Immunoglobulins (IgA, IgG, and IgM), and Enteric Methane Emission in Primiparous Sows Fed Hemp Seed Oil and Their Offspring Response.",
+   "yil": 2022,
+   "dil": "en",
+   "dergi": "Veterinary sciences",
+   "url": "https://doi.org/10.3390/vetsci9070352",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The value of the rate of diarrhoea was 6.2% lower in the PHO group.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "6.2%"
+     ]
+    },
+    {
+     "cumle": "The Ig concentration was higher in colostrum than in milk.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In conclusion, sow dietary hemp seed oil increased lean meat %, milk EFA, and milk IgM.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.livsci.2008.06.021",
+   "doi": "10.1016/j.livsci.2008.06.021",
+   "baslik": "Odour and ammonia emission from pig manure as affected by dietary crude protein level",
+   "yil": 2009,
+   "dil": "en",
+   "dergi": "Livestock Science",
+   "url": "https://doi.org/10.1016/j.livsci.2008.06.021",
+   "acik_erisim": false,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "belirsiz",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": false
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "NL",
+     "VN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 77,
+  "ornek": [
+   {
+    "baslik": "VOCALIZAÇÃO EM SUÍNOS",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Quand la mesure devient un outil agroenvironnemental : le cas des prairies en élevage laitier au Québec",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Safety and Productivity of Livestock and Livestock Products After Introduction of Farm HACCP on Dairy, Beef and Pig Farms",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Viabilidade econômica e ambiental do uso de resíduos suínos para a produção de biogás e hidrogênio: uma revisão sistemática da literatura",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Leveraging artificial intelligence for livestock genetics and breeding.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Süt Sığırcılığı Yapan İşletmecilerin Hayvancılık Desteklerinden Faydalanma ve Memnuniyet Düzeyinin Belirlenmesi: Çanakkale İli Çan İlçesi Ö…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Comportement social du porc domestique et son importance pour le bien-être animal en élevage",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Estudos sobre economia em suínos e aves.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Reproduktion – Schwein",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Diagnóstico sistema produção de leite no assentamento palmeira",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Süt Yağı Esaslı Ürünler Teknolojisi",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "BİTKİSEL SÜT ÜRÜNLERİ: ÜRETİM TEKNOLOJİSİ, FONKSİYONEL ÖZELLİKLERİ VE GELECEK PERSPEKTİFLERİ",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3389/fvets.2021.634338",
+   "lisans": "cc-by",
+   "yol": "açık PDF https://www.frontiersin.org/articles/10.3389/fvets.2021.634338/pdf",
+   "durum": "okundu",
+   "sozcuk": 7766,
+   "calisma_turu": "meta-analiz",
+   "kanit_duzeyi": 1,
+   "cumleler": [
+    {
+     "cumle": "used for research (feeding experiments), and due to the high times while mastitis can reduce it (72).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "for rumen pH monitoring, but still, relatively little is known CowManager sensor was evaluated for high (17, 39) and lower",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "short functional life of the pH boluses [around 40 days due lower performance for grazing cattle.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "40 days"
+     ]
+    },
+    {
+     "cumle": "RFID technologies [e.g., (46)], but available technologies have and cleanliness of upper and lower legs are other animal-",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "the number of cows with increased SCC, brings knowledge emotionsaskeyelementstoensuringgoodanimalwelfare(80).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "highsamplingfrequency(43).Therefore,thepracticalrelevance could increase transparency of the sector and could result in a",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Most dairy welfare labeling schemes in Europe have labeling schemes or welfare support payments should be based",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "labeling scheme or welfare subsidies should be based on",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "For good health, animals should be free from physical injuries experts, it can be concluded that PLF technologies currently",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Therefore, there should be more emphasis",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": [
+    "10 animals",
+    "N = 1",
+    "N = 10",
+    "N = 14",
+    "N = 3",
+    "N = 5",
+    "N = 6",
+    "N =14"
+   ]
+  },
+  {
+   "doi": "10.2903/j.efsa.2025.9518",
+   "lisans": "cc by-nd",
+   "yol": "Europe PMC tam metin PMC12290492",
+   "durum": "okundu",
+   "sozcuk": 106906,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "A further recommendation is to ensure a gradual transition from forage‐based diets to the more concentrate‐based fattening diet in the first 4 weeks after arrival at the fattening farm to prevent digestive disorders.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The risk of heat stress increases when temperatures reach the upper critical temperature (UCT) threshold (~ 24–26°C).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "26°C"
+     ]
+    },
+    {
+     "cumle": "For adult cattle in inclement weather, cold stress may occur at temperatures below 0°C, but in still, dry conditions, cold stress will likely not occur until temperatures are lower.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "0°C"
+     ]
+    },
+    {
+     "cumle": "Dust exposure can be reduced by harrowing and moistening the soil using sprinklers or water trucks, with a target moisture content of 25%–30%.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "25%",
+      "30%"
+     ]
+    },
+    {
+     "cumle": "at 3 days of age) should also be avoided because of the potential increase of long‐term pain sensitivity, although more research should be carried out on this issue.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "3 days"
+     ]
+    },
+    {
+     "cumle": "To minimise the risk of dystocia, elective C‐sections are highly prevalent in DM cows (in ~90% of calvings in DM Belgian Blue cows) but, inferring from literature available on humans, repeated C‐sections increase the likelihood of health‐related issues such as bleeding, infection, adhesions, proble…",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "90%"
+     ]
+    },
+    {
+     "cumle": "This includes the following acts: Council Directive 98/58/EC of 20 July 1998 concerning the protection of animals kept for farming purposes 1 ;Council Directive 1999/74/EC of 19 July 1999 laying down minimum standards for the protection of laying hens 2 ;Council Directive 2008/119/EC of 18 December…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Council Directive 98/58/EC of 20 July 1998 concerning the protection of animals kept for farming purposes 1 ;",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Council Directive 1999/74/EC of 19 July 1999 laying down minimum standards for the protection of laying hens 2 ;",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Council Directive 2008/119/EC of 18 December 2008 laying down minimum standards for the protection of calves 3 ;",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "However, other studies showed no difference in water intake when increasing sodium sulfate concentration up to 5000 mg/L (Digesti and Weeth (1976) for 2500 mg/L for heifers, Patterson, Johnson, Ward, and Gates (2004) for 2608 mg/L for lactating suckler cows, Evans et al. (2024) of 5000 mg/L for bee…",
+    "Floor type did not affect social, stereotypic or self‐grooming behaviour of cattle (Lowe et al., 1999; Smits et al., 1995), nor were differences on the frequency of grooming observed in cattle housed at 3 m2 per animal in either deep littered floor (straw) or CSFs (Gottardo et al., 2003).",
+    "For visual stimulation, Haskell et al. (2013) found no effect on outdoor yard use when free view on the surroundings was available compared to a view blocked by fabric screens."
+   ],
+   "orneklem": [
+    "000 animals",
+    "10 animals",
+    "10 cows",
+    "10 farms",
+    "10 heifers",
+    "13 calves",
+    "13 cows",
+    "14 animals"
+   ]
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Aarhus University",
+    "sayi": 146
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 66
+   },
+   {
+    "ad": "Wageningen University & Research",
+    "sayi": 61
+   },
+   {
+    "ad": "Leibniz Association",
+    "sayi": 47
+   },
+   {
+    "ad": "Ministère de l'Agriculture et de la Souveraineté alimentaire",
+    "sayi": 35
+   },
+   {
+    "ad": "University of Copenhagen",
+    "sayi": 34
+   },
+   {
+    "ad": "L'Institut Agro",
+    "sayi": 33
+   },
+   {
+    "ad": "Ghent University",
+    "sayi": 28
+   },
+   {
+    "ad": "University of Milan",
+    "sayi": 27
+   },
+   {
+    "ad": "Swedish University of Agricultural Sciences",
+    "sayi": 25
+   },
+   {
+    "ad": "Westlake University",
+    "sayi": 22
+   },
+   {
+    "ad": "Weierstrass Institute for Applied Analysis and Stochastics",
+    "sayi": 22
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "Denmark",
+    "sayi": 187
+   },
+   {
+    "ad": "United States",
+    "sayi": 137
+   },
+   {
+    "ad": "Germany",
+    "sayi": 125
+   },
+   {
+    "ad": "Italy",
+    "sayi": 118
+   },
+   {
+    "ad": "France",
+    "sayi": 93
+   },
+   {
+    "ad": "China",
+    "sayi": 92
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 86
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 86
+   },
+   {
+    "ad": "Spain",
+    "sayi": 80
+   },
+   {
+    "ad": "Belgium",
+    "sayi": 56
+   },
+   {
+    "ad": "Canada",
+    "sayi": 48
+   },
+   {
+    "ad": "Sweden",
+    "sayi": 46
+   }
+  ],
+  "turkiye": 14
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 93.2,
+ "ram_mb_tepe": 204.7,
+ "ts": "2026-12-14T06:25:21Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 16,
+  "bugunku_kurallarla_bulgu": 1,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.3390/ani16203248",
+    "baslik": "Greenhouse Gas Emissions from Large-Scale Dairy Farms: Interannual Dynamics, Farm-Level Heterogeneity, and Key Determinants.",
+    "kaynak": "agroengine-benchmark-100/47-hassas-besleme",
+    "bulgu": [
+     "Incorporating upstream emissions associated with feed production contributed an additional 0.427 kg CO 2 -eq kg -1 FPCM, yielding a total emission intensity of 1.287 kg CO 2 -eq kg -1 FPCM under the expanded system boundary, representing a 49.7% increase relative to the operational inventory."
+    ]
+   },
+   {
+    "doi": "10.3920/9789086866045_006",
+    "baslik": "Automatic individual feeding systems for dairy cows: observations of facility utilization",
+    "kaynak": "agroengine-benchmark-100/47-hassas-besleme",
+    "bulgu": []
+   },
+   {
+    "doi": "10.5187/jast.2500286",
+    "baslik": "CowPainCheck: AI-based facial expression analysis for dairy cow welfare.",
+    "kaynak": "agroengine-benchmark-100/48-termal-goruntu-hayvan",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/ani15152313",
+    "baslik": "The Role of Sensor Technologies in Estrus Detection in Beef Cattle: A Review of Current Applications.",
+    "kaynak": "agroengine-benchmark-100/50-biyosensor-hayvancilik",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/ani16162516",
+    "baslik": "Heat Stress Detection in Dairy Cattle Using Intraruminal Bolus Sensors.",
+    "kaynak": "agroengine-benchmark-100/50-biyosensor-hayvancilik",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/ani14213071",
+    "baslik": "Internet of Things (IoT): Sensors Application in Dairy Cattle Farming.",
+    "kaynak": "pilot-global-solutions-20/07-sut-sigiri-sicak-stres",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/ani14172586",
+    "baslik": "An Automated Sprinkler Cooling System Effectively Alleviates Heat Stress in Dairy Cows",
+    "kaynak": "pilot-global-solutions-20/07-sut-sigiri-sicak-stres",
+    "bulgu": []
+   },
+   {
+    "doi": "10.12968/live.2023.28.2.58",
+    "baslik": "Newborn calf welfare: effects of birth assistance, colostrum feeding and cow–calf separation",
+    "kaynak": "pilot-global-solutions-20/08-buzagi-sagligi",
+    "bulgu": []
+   },
+   {
+    "doi": "10.3390/ani12162131",
+    "baslik": "Sensitivity and Specificity for the Detection of Clinical Mastitis by Automatic Milking Systems in Bavarian Dairy Herds",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1071/an18644",
+    "baslik": "The relationships between udder-quarter somatic-cell counts and milk and milking parameters in cows managed with an automatic milking system",
+    "kaynak": "pilot-global-solutions-20/09-sut-kalitesi-sensor",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

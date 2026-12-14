@@ -1,0 +1,1570 @@
+{
+ "no": 54,
+ "ad": "avustralya-kuraklik",
+ "baslik": "Avustralya'nın kuraklıkla mücadele yöntemleri",
+ "soru": "Avustralya'da kuraklığa karşı tarımsal uygulamalar (no-till, anız, ekim zamanı, çeşit, mera) verim ve su kullanımında hangi ölçülmüş sonuçları verdi?",
+ "sorgular": [
+  [
+   "en",
+   "Australia drought farming no-till stubble retention wheat yield water use"
+  ],
+  [
+   "tr",
+   "Avustralya kuraklık tarım anız verim"
+  ],
+  [
+   "de",
+   "Australien Dürre Landwirtschaft Direktsaat"
+  ],
+  [
+   "fr",
+   "Australie sécheresse agriculture semis direct"
+  ],
+  [
+   "es",
+   "Australia sequía agricultura siembra directa"
+  ],
+  [
+   "pt",
+   "Austrália seca agricultura plantio direto"
+  ],
+  [
+   "ja",
+   "オーストラリア 干ばつ 農業 不耕起"
+  ],
+  [
+   "zh",
+   "澳大利亚 干旱 农业 免耕"
+  ]
+ ],
+ "denemeler": [
+  {
+   "saglayici": "openalex",
+   "dil": "en",
+   "sorgu": "Australia drought farming no-till stubble retention wheat yield water use",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "en",
+   "sorgu": "Australia drought farming no-till stubble retention wheat yield water use",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 6
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "en",
+   "sorgu": "Australia drought farming no-till stubble retention wheat yield water use",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "semanticscholar",
+   "dil": "en",
+   "sorgu": "Australia drought farming no-till stubble retention wheat yield water use",
+   "durum": "erisilemedi",
+   "sayi": 0,
+   "neden": "HTTP 429: 2 yeniden denemeden sonra sürdü",
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "tr",
+   "sorgu": "Avustralya kuraklık tarım anız verim",
+   "durum": "sonuc_var",
+   "sayi": 11,
+   "neden": null,
+   "ilgili": 4
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "tr",
+   "sorgu": "Avustralya kuraklık tarım anız verim",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "tr",
+   "sorgu": "Avustralya kuraklık tarım anız verim",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "de",
+   "sorgu": "Australien Dürre Landwirtschaft Direktsaat",
+   "durum": "sonuc_var",
+   "sayi": 1,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "de",
+   "sorgu": "Australien Dürre Landwirtschaft Direktsaat",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "de",
+   "sorgu": "Australien Dürre Landwirtschaft Direktsaat",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "fr",
+   "sorgu": "Australie sécheresse agriculture semis direct",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "fr",
+   "sorgu": "Australie sécheresse agriculture semis direct",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "fr",
+   "sorgu": "Australie sécheresse agriculture semis direct",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "es",
+   "sorgu": "Australia sequía agricultura siembra directa",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 8
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "es",
+   "sorgu": "Australia sequía agricultura siembra directa",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 3
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "es",
+   "sorgu": "Australia sequía agricultura siembra directa",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "pt",
+   "sorgu": "Austrália seca agricultura plantio direto",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 1
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "pt",
+   "sorgu": "Austrália seca agricultura plantio direto",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 2
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "pt",
+   "sorgu": "Austrália seca agricultura plantio direto",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "ja",
+   "sorgu": "オーストラリア 干ばつ 農業 不耕起",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "ja",
+   "sorgu": "オーストラリア 干ばつ 農業 不耕起",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "ja",
+   "sorgu": "オーストラリア 干ばつ 農業 不耕起",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "openalex",
+   "dil": "zh",
+   "sorgu": "澳大利亚 干旱 农业 免耕",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "crossref",
+   "dil": "zh",
+   "sorgu": "澳大利亚 干旱 农业 免耕",
+   "durum": "sonuc_var",
+   "sayi": 12,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "doaj",
+   "dil": "zh",
+   "sorgu": "澳大利亚 干旱 农业 免耕",
+   "durum": "sonuc_yok",
+   "sayi": 0,
+   "neden": null,
+   "ilgili": 0
+  },
+  {
+   "saglayici": "europepmc",
+   "dil": "en",
+   "durum": "sonuc_var",
+   "sayi": 15,
+   "yeni": 15,
+   "neden": null
+  }
+ ],
+ "ham_sonuc": 195,
+ "tekil_aday": 52,
+ "adaylar": [
+  {
+   "anahtar": "doi:10.3390/agronomy13051390",
+   "doi": "10.3390/agronomy13051390",
+   "baslik": "Alternative Furrow Irrigation Combined with Topdressing Nitrogen at Jointing Help Yield Formation and Water Use of Winter Wheat under No-Till Ridge Furrow Planting System in Semi-Humid Drought-Prone Areas of China",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Agronomy",
+   "url": "https://doi.org/10.3390/agronomy13051390",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Compared with the EFI, averaged across years and TN patterns, the AFI technique increased the soil water storage at booting and anthesis stages and significantly improved the Pn at early milk (4.9%) and early dough (7.5%) stages, POA (40.6%) and its contribution to grain (CRPOA, 27.6%), the grain y…",
+     "sinif": "bulgu",
+     "birimler": [
+      "10.2%",
+      "27.6%",
+      "4.9%",
+      "40.6%",
+      "7.5%",
+      "9.1%"
+     ]
+    },
+    {
+     "cumle": "In addition, compared with the NTN, the TN pattern significantly increased the water computation by wheat from booting to maturity, enhanced leaf Pn after anthesis and POA, and finally resulted in the increase in grain yield (14.7–21.9%) and WUE (9.6–21.1%).",
+     "sinif": "bulgu",
+     "birimler": [
+      "21.1%",
+      "21.9%"
+     ]
+    },
+    {
+     "cumle": "In 2018–2020, a field experiment was carried out to investigate the effects on soil water, leaf chlorophyll relative content (SPAD) and net photosynthetic rate (Pn), aboveground dry matter assimilates, grain yield, water use efficiency (WUE) and economic benefit.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1371/journal.pone.0286748",
+   "doi": "10.1371/journal.pone.0286748",
+   "baslik": "Cover cropping impacts on soil water and carbon in dryland cropping system.",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "PloS one",
+   "url": "https://doi.org/10.1371/journal.pone.0286748",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "An increase in water use efficiency, yield and grain protein by 10%, 12% and 5% was observed under early termination.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10%",
+      "12%",
+      "5%"
+     ]
+    },
+    {
+     "cumle": "The findings suggest that summer cover cropping with timely termination can have implications in managing soil water at sowing time and enhancing soil water storage during the season, soil carbon, and facilitating microbial activities while enhancing productivity in the dryland cropping system.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "Summer cover crop incorporation resulted in a rapid gain in labile organic carbon, which constituted hotspots for arbuscular mycorrhizal fungi growth, conversely, fungal activities increased labile organic carbon availability.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33462/jotaf.517003",
+   "doi": "10.33462/jotaf.517003",
+   "baslik": "Mısır Varyetelerinde Kuraklık Stresi ve Tohumlarına Cycocel Uygulamasının Verim ve Verim Componentleri Üzerine Etkisi",
+   "yil": 2019,
+   "dil": "tr",
+   "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.33462/jotaf.517003",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Apart from enhancing 1000-grain weight, the use of Cycocel pretreatment affected the test results slightly and comparison of these findings with similar studies, which applied Cycocel as foliar, indicates the higher ability of foliar than the pretreatment.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "In order to study the effects of drought stress and seed pretreatment of two maize varieties with Cycocel an experiment was carried out with the aim to reduce the stress on the yield of this crop during their critical growth stages.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [
+    "Eliminating one stage of irrigation in stalking and tasseling stages affected the ear length, ear diameter, grain number per ear, grain number per row and ultimately the grain yield, while the drought stress at dough stage had no significant difference in the results of the experiment compared to t…"
+   ],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.15517/ma.v29i1.27618",
+   "doi": "10.15517/ma.v29i1.27618",
+   "baslik": "Caracterización fenotípica por resistencia a sequía terminal de germoplasma de frijol común",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Agronomía Mesoamericana",
+   "url": "https://doi.org/10.15517/ma.v29i1.27618",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Terminal drought reduced mean grain yield by 68%.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "68%"
+     ]
+    },
+    {
+     "cumle": "The most resistant lines showed lower drought susceptibility index (0,88 - 1,00), earlier maturity (56 - 60 dds), superior geometric mean (1931 - 2311 kg/ha), and higher number of grains/m2, (673 - 1250).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "2311 kg/ha"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "CO",
+     "CR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.29050/harranziraat.1241691",
+   "doi": "10.29050/harranziraat.1241691",
+   "baslik": "Kuraklık stresinin Triticum spelta genotiplerinin verim ve verim bileşenleri üzerine olan etkileri",
+   "yil": 2023,
+   "dil": null,
+   "dergi": "Harran Tarım ve Gıda Bilimleri Dergisi",
+   "url": "https://doi.org/10.29050/harranziraat.1241691",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "sera/saksı",
+   "kanit_duzeyi": 3,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "olarak (p&amp;lt;0.05) önemli oranlarda azalmaların olduğu görülmüştür.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "konsantrasyonlarının da önemli oranda (p&amp;lt;0.05) arttığı ortaya çıkmıştır.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3390/w12051318",
+   "doi": "10.3390/w12051318",
+   "baslik": "Effects of Waterlogging, Drought and Their Combination on Yield and Water-Use Efficiency of Five Hungarian Winter Wheat Varieties",
+   "yil": 2020,
+   "dil": null,
+   "dergi": "Water",
+   "url": "https://doi.org/10.3390/w12051318",
+   "acik_erisim": null,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "model/benzetim",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The best water-use efficiency was observed for MAM; therefore, this genotype could be recommended for cultivation at stress prone areas.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "The waterlogging treatment resulted in a significant decrease in plant biomass (BKT, TOB), number of spikes (TOB), grain yield (BKT, TOB), water use (BTK) and water-use efficiency (TOB, MAM, PAL) compared to the controls.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1007/s13593-015-0283-4",
+   "doi": "10.1007/s13593-015-0283-4",
+   "baslik": "Management of crop water under drought: a review",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Agronomy for Sustainable Development",
+   "url": "https://doi.org/10.1007/s13593-015-0283-4",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "derleme",
+   "kanit_duzeyi": 4,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Major findings from literature analysis are as follows. (1) Unproductive water losses such as evaporation and runoff increase from continental in-season rainfall climates to storage-dependent winter rainfall climates.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "Highest losses occur under tropical residual moisture regimes with short intense rainy season. (2) Sites with a climatic dry season require adaptation via phenology and water saving to ensure stable yields.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "At long term, soil hydraulic and plant physiological constraints can be overcome by changing tillage systems and breeding new varieties with higher stress resistance. (4) Interactions between plant and soil, particularly in the rhizosphere, are a way towards better crop water supply.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AT"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agwat.2025.110092",
+   "doi": "10.1016/j.agwat.2025.110092",
+   "baslik": "Assessing the performance of multi-timescale drought indices for monitoring agricultural drought impacts on wheat yield",
+   "yil": 2026,
+   "dil": "en",
+   "dergi": "Agricultural Water Management",
+   "url": "https://doi.org/10.1016/j.agwat.2025.110092",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "These results highlight the value of integrating remotely sensed ET c act with ERA5 reanalysis for region-specific drought monitoring, offering significant potential for advancing operational agricultural water management strategies under increasing drought frequency and climate change.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "ES"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.33462/jotaf.1952003",
+   "doi": "10.33462/jotaf.1952003",
+   "baslik": "Vetiver (Vetiveria zizanioides (L.) Nash)’in Bornova Koşullarına Adaptasyonunun Araştırılması",
+   "yil": 2026,
+   "dil": "tr",
+   "dergi": "Tekirdağ Ziraat Fakültesi Dergisi",
+   "url": "https://doi.org/10.33462/jotaf.1952003",
+   "acik_erisim": true,
+   "lisans": null,
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1002/agg2.70214",
+   "doi": "10.1002/agg2.70214",
+   "baslik": "Impacts of long‐fallow wheat stubble management on soil water, microclimate, and wheat yield in a Mediterranean climate",
+   "yil": 2025,
+   "dil": "en",
+   "dergi": "Agrosystems Geosciences & Environment",
+   "url": "https://doi.org/10.1002/agg2.70214",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "The results of this study suggest that while residue management can have effects on microclimate, it did not lead to differences in soil water storage or wheat yield in a climate where little precipitation is received for the last 3 months of the fallow season.",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "Higher soil temperatures were observed where residue was removed, but higher air temperatures were observed in high stubble.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.agwat.2023.108359",
+   "doi": "10.1016/j.agwat.2023.108359",
+   "baslik": "Probabilistic assessment of drought impacts on wheat yield in south-eastern Australia",
+   "yil": 2023,
+   "dil": "en",
+   "dergi": "Agricultural Water Management",
+   "url": "https://doi.org/10.1016/j.agwat.2023.108359",
+   "acik_erisim": true,
+   "lisans": "https://www.elsevier.com/tdm/userlicense/1.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Our results show that as the severity of drought increased, the wheat yield loss probability also increased.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU",
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.30910/turkjans.999046",
+   "doi": "10.30910/turkjans.999046",
+   "baslik": "Farklı Ülkelere Ait Yerel ve Modern Buğdaylarda Dönemsel Kuraklık Uygulamalarının Verim ve Bazı Agronomik Özellikler Üzerine Etkisi",
+   "yil": 2022,
+   "dil": null,
+   "dergi": "Türk Tarım ve Doğa Bilimleri Dergisi",
+   "url": "https://doi.org/10.30910/turkjans.999046",
+   "acik_erisim": null,
+   "lisans": null,
+   "bulan": [
+    "crossref:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Çalışma 2018-2019 ve 2019-2020 yılları arasında iki yıl süre ile Bahri Dağdaş Uluslararası Tarımsal Araştırma Enstitüsü Kuraklık Test Merkezi yağmur korunaklarında göre 4 uygulamada (K1: ilkbahar erken dönem kuraklığı, K2: Generatif ve tane doldurma dönem kuraklığı, K3: Uzun yıllar yağışa dayalı ko…",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.25260/ea.21.31.3.0.1446",
+   "doi": "10.25260/ea.21.31.3.0.1446",
+   "baslik": "La cobertura de semillas y los períodos de sequía en la temporada de lluvias interfieren con el éxito de la siembra directa en la restauración de áreas mineras en las sabanas tropicales",
+   "yil": 2021,
+   "dil": "es",
+   "dergi": "Ecología Austral",
+   "url": "https://doi.org/10.25260/ea.21.31.3.0.1446",
+   "acik_erisim": true,
+   "lisans": "cc-by",
+   "bulan": [
+    "crossref:es",
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "In general, species with smaller seeds showed higher establishment percentages in treatments in which seeds were deposited on the substrate.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.3389/fpls.2020.00568",
+   "doi": "10.3389/fpls.2020.00568",
+   "baslik": "Agroecological Advantages of Early-Sown Winter Wheat in Semi-Arid Environments: A Comparative Case Study From Southern Australia and Pacific Northwest United States.",
+   "yil": 2020,
+   "dil": "en",
+   "dergi": "Frontiers in plant science",
+   "url": "https://doi.org/10.3389/fpls.2020.00568",
+   "acik_erisim": true,
+   "lisans": "cc by",
+   "bulan": [
+    "europepmc:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "It has recently been shown that early-sown winter wheat cultivars can increase water-limited potential yield in semi-arid southern Australia, in the face of decreasing autumn rainfall.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [],
+    "sure": [
+     "120 years"
+    ]
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.19136/era.a5n15.1558",
+   "doi": "10.19136/era.a5n15.1558",
+   "baslik": "Tolerancia a sequía y calor en arroz (Oryza sativa)",
+   "yil": 2018,
+   "dil": "es",
+   "dergi": "Ecosistemas y Recursos Agropecuarios",
+   "url": "https://doi.org/10.19136/era.a5n15.1558",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-sa",
+   "bulan": [
+    "openalex:es"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "La Tc redujo el RG, biomasa, panículas m2, granos m2, granos/panícula y peso de mil granos en un 25, 12, 13, 15, 9.6 y 7% por cada 1 ◦C de incremento en la Tc en R y S.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "7%"
+     ]
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "MX"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.7490/f1000research.1113758.1",
+   "doi": "10.7490/f1000research.1113758.1",
+   "baslik": "Stabilising wheat flowering time and yield under drought in Australia",
+   "yil": 2017,
+   "dil": "en",
+   "dergi": null,
+   "url": "https://doi.org/10.7490/f1000research.1113758.1",
+   "acik_erisim": true,
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "bulan": [
+    "crossref:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.21566/tarbitderg.280508",
+   "doi": "10.21566/tarbitderg.280508",
+   "baslik": "Kara Nadas-Buğday/Arpa Üretim Sistemi Yerine Sürdürülebilir Sistemler İkame Edilmelidir",
+   "yil": 2016,
+   "dil": "tr",
+   "dergi": "Tarla Bitkileri Merkez Araştırma Enstitüsü Dergisi",
+   "url": "https://doi.org/10.21566/tarbitderg.280508",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:tr"
+   ],
+   "turkce_ya_da_tr": true,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "Therefore, fallow-wheat/barley production system and conventional tillage should be replaced by legumes-cereal production system and minimum tillage or no-till systems in dry farming.",
+     "sinif": "nitel",
+     "birimler": []
+    },
+    {
+     "cumle": "The crop management systems based on sustainable soil quality, and to be adapted to different ecological conditions of Turkey and to economic power of farmers, should be determined and widely practiced.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "TR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1071/sr14330",
+   "doi": "10.1071/sr14330",
+   "baslik": "Management options for water-repellent soils in Australian dryland agriculture",
+   "yil": 2015,
+   "dil": "en",
+   "dergi": "Soil Research",
+   "url": "https://doi.org/10.1071/sr14330",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc-nd",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "For any given farm, economic analysis suggests that small patches of water repellency might best be ameliorated, but large areas should be treated initially with mitigation strategies.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "AU"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.12702/i-sgea-a26",
+   "doi": "10.12702/i-sgea-a26",
+   "baslik": "Produtividade da Massa Seca da Consorciação de Forragens em Função de Atributos de Um Latossolo sob Plantio Direto",
+   "yil": 2009,
+   "dil": "pt",
+   "dergi": "Anais do I Simpósio de Geoestatística Aplicada em Ciências Agrárias",
+   "url": "https://doi.org/10.12702/i-sgea-a26",
+   "acik_erisim": false,
+   "lisans": null,
+   "bulan": [
+    "crossref:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [
+    {
+     "cumle": "A descriptive and geostatistic analysis of the attributes was made, aiming evidences of conditions that increase yield.",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1590/s0006-87052009000400003",
+   "doi": "10.1590/s0006-87052009000400003",
+   "baslik": "Análise de crescimento e trocas gasosas na cultura de milho em plantio direto e convencional",
+   "yil": 2009,
+   "dil": "pt",
+   "dergi": "Bragantia",
+   "url": "https://doi.org/10.1590/s0006-87052009000400003",
+   "acik_erisim": true,
+   "lisans": "cc-by-nc",
+   "bulan": [
+    "openalex:pt"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": true,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BR",
+     "US"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  },
+  {
+   "anahtar": "doi:10.1016/j.still.2007.05.002",
+   "doi": "10.1016/j.still.2007.05.002",
+   "baslik": "Effects of different management practices on the soil–water balance and crop yield for improved dryland farming in the Chinese Loess Plateau",
+   "yil": 2007,
+   "dil": "en",
+   "dergi": "Soil and Tillage Research",
+   "url": "https://doi.org/10.1016/j.still.2007.05.002",
+   "acik_erisim": true,
+   "lisans": "other-oa",
+   "bulan": [
+    "openalex:en"
+   ],
+   "turkce_ya_da_tr": false,
+   "karar": "ilgili",
+   "eslesme": {
+    "konu": true,
+    "cozum": true,
+    "tarim": true
+   },
+   "calisma_turu": "belirsiz",
+   "kanit_duzeyi": 5,
+   "ozet_var": false,
+   "cumleler": [],
+   "basarisiz": [],
+   "kosul": {
+    "ulkeler": [
+     "BE",
+     "CN"
+    ],
+    "sure": []
+   },
+   "kaynak_turu": "hakemli yayın varsayılmaz; DOI'li yayın"
+  }
+ ],
+ "dislanan": {
+  "sayi": 31,
+  "ornek": [
+   {
+    "baslik": "Early evidence for the benefits of biochar in organic regenerative agriculture.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Disease control in oilseed rape: Current insights and perspectives for next-generation integrated pest management.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "National Evidence of Depth-Dependent Stabilization and Controls of Soil Organic Carbon in Dryland Croplands.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "El papel de la hidrogeología en la prevención de desastres naturales: Inundaciones y sequías",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Boosting soil water retention in drought-affected farming: role of beneficial microbes and earthworms",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Descubrimiento de fármacos para incrementar la tolerancia a la sequía en agricultura",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Optimizing water-efficient agriculture: evaluating the sustainability of soil management and irrigation synergies using fuzzy extent analys…",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Acciones climáticas frente a la sequía severa: el caso de comunidades rurales costeras del Chile central",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Biopreparations for the decomposition of crop residues.",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "What are the 100 most cited fungal genera?",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "KÜRESEL ISINMA, KÜRESEL ISINMANIN NEDENLERİ VE SONUÇLARI DÜNYA VE TÜRKİYE ÜZERİNE OLASI ETKİLERİ",
+    "neden": "konu ya da çözüm terimi yok"
+   },
+   {
+    "baslik": "Aufbäumen gegen die Dürre; Wie uns die Natur helfen kann, den Wassernotstand zu beenden. Alles über regenerative Landwirtschaft, Schwammstä…",
+    "neden": "konu ya da çözüm terimi yok"
+   }
+  ]
+ },
+ "tam_metin": [
+  {
+   "doi": "10.3390/agronomy13051390",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yol": "açık PDF https://www.mdpi.com/2073-4395/13/5/1390/pdf?version=1684372632",
+   "durum": "erişilemedi: HTTP 403: kaynak isteği reddetti"
+  },
+  {
+   "doi": "10.1371/journal.pone.0286748",
+   "lisans": "cc by",
+   "yol": "Europe PMC tam metin PMC10241367",
+   "durum": "okundu",
+   "sozcuk": 8713,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "An increase in water use efficiency, yield and grain protein by 10%, 12% and 5% was observed under early termination.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "10%",
+      "12%",
+      "5%"
+     ]
+    },
+    {
+     "cumle": "Meanwhile, GRSP consists of 30–40% carbon and its related compounds were found to be beneficial in improving soil water holding capacity and hydraulic conductivity, and subsequently positively correlated with plant available water content [59, 60].",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "40%"
+     ]
+    },
+    {
+     "cumle": "Our trials were conducted in 2021 with extended summer rainfall (Jan–May) 2% below the 1990–2020 average, which rainfall distribution over three months was greater than average only at the start of summer (sowing time of summer cover crop) but became significantly lower than average three months be…",
+     "sinif": "bulgu",
+     "birimler": [
+      "2%"
+     ]
+    },
+    {
+     "cumle": "At the trial site, soil total organic carbon (TOC), POC and POXC contents in topsoils (0–10cm) increased at each termination time of the summer cover crop.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "While a 1% decrease in whole profile soil water was observed for early termination, soil water increased by 2% in 15cm, 4% in 25cm and 1% in 35cm, compared to the control (Table 4).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1%",
+      "2%",
+      "4%"
+     ]
+    },
+    {
+     "cumle": "Mid terminated plots had lower soil water at 15cm, 35cm and across profile by 8%, 10%, and 3%, compared to the control plots, but no difference was observed at 25cm (Table 4).",
+     "sinif": "etkisiz/başarısız",
+     "birimler": [
+      "10%",
+      "3%",
+      "8%"
+     ]
+    },
+    {
+     "cumle": "Soil water at 15cm, 25cm, and 35cm and in the whole profile at late terminated plots were lower than the control by 28%, 19%, 18 and 7% (Table 4).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "19%",
+      "28%",
+      "7%"
+     ]
+    },
+    {
+     "cumle": "At the planting time, in the absence of rainfall for 18 days before planting, Early termination had stored higher water in surface soil (0-30cm) while performed same as fallow for all other layers and averaged for the whole profile.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "18 days"
+     ]
+    },
+    {
+     "cumle": "Fallow, early, and mid-terminated plots had almost similar soil water at the grain filling stage across the whole soil profile, but soil water was higher in 15–30cm depth under early termination (Fig 5).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "At the end of grain filling, the whole profile’s water differences were lower than the control by 1.8%, 2.1% and 2.5% in wheat plots following early, mid, and late termination.",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "1.8%",
+      "2.1%",
+      "2.5%"
+     ]
+    }
+   ],
+   "basarisiz": [
+    "Mid terminated plots had lower soil water at 15cm, 35cm and across profile by 8%, 10%, and 3%, compared to the control plots, but no difference was observed at 25cm (Table 4).",
+    "As shown in Fig 5 there was no significant rainfall two months before wheat planting, but early termination was able to store the received rainfall.",
+    "Soil water in the surface layer (0–15 cm), where wheat was planted on early terminated summer cover crop plots, did not differ significantly over the season when compared to those planted in control plots (Fig 5)."
+   ],
+   "orneklem": [
+    "5 replicates"
+   ]
+  },
+  {
+   "doi": "10.15517/ma.v29i1.27618",
+   "lisans": "cc-by-nc-nd",
+   "yol": "açık PDF https://revistas.ucr.ac.cr/index.php/agromeso/article/download/27618/31490",
+   "durum": "okundu",
+   "sozcuk": 10286,
+   "calisma_turu": "saha denemesi",
+   "kanit_duzeyi": 2,
+   "cumleler": [
+    {
+     "cumle": "La sequía terminal redujo, en promedio, un 68% el rendimiento.",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "68%"
+     ]
+    },
+    {
+     "cumle": "higher number of grains/m2, (673 - 1250).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "condición de sequía terminal, con una reducción promedio del 47% (Cuadro 3).",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "47%"
+     ]
+    },
+    {
+     "cumle": "De ellas, NCB 226 y BFS 29 fueron de las líneas con menor porcentaje de reducción",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "contraparte en la condición sin estrés, y se redujo en promedio un 68% (Cuadro 3).",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": [
+      "68%"
+     ]
+    },
+    {
+     "cumle": "por sequía terminal redujo su promedio desde 1482 a 707 (Cuadro 3).",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "contenido de clorofila pasó de 41 a 46 unidades SPAD (LSD =1,4), la conductancia estomática disminuyó de 513",
+     "sinif": "soruyla ilişkisiz",
+     "birimler": []
+    },
+    {
+     "cumle": "29, NCB 226, SEN 56 y SER 16 fueron las mejores líneas (Figura 2), con excelentes rendimientos en ambos",
+     "sinif": "zayıf bulgu",
+     "birimler": []
+    },
+    {
+     "cumle": "pueden ocasionar reducciones del 20-100% en la producción de biomasa, el rendimiento y sus distintos parámetros",
+     "sinif": "zayıf bulgu",
+     "birimler": [
+      "100%"
+     ]
+    },
+    {
+     "cumle": "Para encontrar fuentes de resistencia a sequía en frijol, se debe considerar el origen evolutivo del cultivo y su",
+     "sinif": "nitel",
+     "birimler": []
+    }
+   ],
+   "basarisiz": [],
+   "orneklem": []
+  }
+ ],
+ "kurum_ulke": {
+  "kurumlar": [
+   {
+    "ad": "Indian Council of Agricultural Research",
+    "sayi": 52
+   },
+   {
+    "ad": "CGIAR",
+    "sayi": 45
+   },
+   {
+    "ad": "Australian Government",
+    "sayi": 34
+   },
+   {
+    "ad": "Commonwealth Scientific and Industrial Research Organisation",
+    "sayi": 33
+   },
+   {
+    "ad": "Department of Industry, Science and Resources",
+    "sayi": 33
+   },
+   {
+    "ad": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+    "sayi": 27
+   },
+   {
+    "ad": "The University of Queensland",
+    "sayi": 26
+   },
+   {
+    "ad": "Centro Internacional de Mejoramiento de Maíz Y Trigo",
+    "sayi": 25
+   },
+   {
+    "ad": "The University of Western Australia",
+    "sayi": 22
+   },
+   {
+    "ad": "Stellenbosch University",
+    "sayi": 22
+   },
+   {
+    "ad": "Indian Agricultural Research Institute",
+    "sayi": 22
+   },
+   {
+    "ad": "Agriculture and Food",
+    "sayi": 19
+   }
+  ],
+  "ulkeler": [
+   {
+    "ad": "Australia",
+    "sayi": 131
+   },
+   {
+    "ad": "United States",
+    "sayi": 126
+   },
+   {
+    "ad": "India",
+    "sayi": 108
+   },
+   {
+    "ad": "China",
+    "sayi": 67
+   },
+   {
+    "ad": "Germany",
+    "sayi": 49
+   },
+   {
+    "ad": "Canada",
+    "sayi": 45
+   },
+   {
+    "ad": "United Kingdom",
+    "sayi": 40
+   },
+   {
+    "ad": "South Africa",
+    "sayi": 39
+   },
+   {
+    "ad": "France",
+    "sayi": 36
+   },
+   {
+    "ad": "Spain",
+    "sayi": 26
+   },
+   {
+    "ad": "Mexico",
+    "sayi": 25
+   },
+   {
+    "ad": "Netherlands",
+    "sayi": 22
+   }
+  ],
+  "turkiye": 15
+ },
+ "robots_reddi": {
+  "SciELO arama": "search.scielo.org: robots.txt yasaklıyor",
+  "HAL arama": "api.archives-ouvertes.fr/search: robots.txt yasaklıyor",
+  "Zenodo API": "zenodo.org/api: robots.txt yasaklıyor (OAI yalnız toplu hasat)",
+  "DergiPark arama": "dergipark.org.tr/search: robots.txt yasaklıyor",
+  "AGRIS arama": "agris.fao.org/search: robots izinli, sunucu bot doğrulaması istiyor (HTTP 403)"
+ },
+ "sure_sn": 134.3,
+ "ram_mb_tepe": 277.7,
+ "ts": "2026-12-14T06:20:08Z",
+ "uygulanan_dersler": [
+  "D01",
+  "D02",
+  "D06",
+  "D08",
+  "D09"
+ ],
+ "sure_siniri": {
+  "ust_sn": 300,
+  "atlanan": []
+ },
+ "hafiza": {
+  "onceki_ilgili_yayin": 9,
+  "bugunku_kurallarla_bulgu": 3,
+  "yeniden_indirilmeyen_tam_metin": 0,
+  "ornek": [
+   {
+    "doi": "10.1016/j.stress.2022.100106",
+    "baslik": "Effects of post-flowering heat and drought stresses on physiology, yield, and quality in maize (Zea mays L.)",
+    "kaynak": "pilot-global-solutions-20/04-misir-sicaklik-stresi",
+    "bulgu": [
+     "Averaged over genotypes, decreased stomatal conductance (67.4%) and increased leaf temperature (5.6 °C) under combined stress treatments resulted in a significant yield reduction (78.9%) compared to control."
+    ]
+   },
+   {
+    "doi": "10.1080/14735903.2018.1523828",
+    "baslik": "Effectiveness of agricultural water management technologies on rainfed cereals crop yield and runoff in semi-arid catchment: a meta-analysis",
+    "kaynak": "pilot-global-solutions-20/14-yagmur-suyu-hasadi",
+    "bulgu": [
+     "Subgroup analyses showed greatest yield responses on silty-clay-loam, clay-loam and sandy soils compared to clay and loam-sandy soils, and higher yield increase under low rainfall regime (200–500 mm) than under high rainfall regime (500–800 mm)."
+    ]
+   },
+   {
+    "doi": "10.1016/j.agwat.2026.110302",
+    "baslik": "Integrating drought indices and machine learning approaches to predict rainfed potato yield in North China",
+    "kaynak": "pilot-global-solutions-20/19-erken-uyari-platformlari",
+    "bulgu": [
+     "Under climate change emission scenarios SSP245/SSP585, future potato yield reduction rates in northern China remain relatively stable compared to current climate condition except a 20% decrease in yield reduction rate in the northern agro-pastoral ecotone under the SSP585 scenario during 20712100."
+    ]
+   },
+   {
+    "doi": "10.3389/fpls.2015.00990",
+    "baslik": "Yield and Production Gaps in Rainfed Wheat, Barley, and Canola in Alberta",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   },
+   {
+    "doi": "10.2134/agronj14.0011",
+    "baslik": "Yield Gap and Production Gap of Rainfed Winter Wheat in the Southern Great Plains",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1016/j.fcr.2009.11.016",
+    "baslik": "Closing the gap between actual and potential yield of rainfed wheat. The impacts of environment, management and cultivar",
+    "kaynak": "pilot-global-solutions-20/03-bugday-verim-siniri",
+    "bulgu": []
+   },
+   {
+    "doi": "10.1002/tpg2.70355",
+    "baslik": "Multi-model GWAS identifies recurrent genomic associations for grain yield and related traits in West African maize landraces under drought, heat, and combined drought-heat stress.",
+    "kaynak": "pilot-global-solutions-20/04-misir-sicaklik-stresi",
+    "bulgu": []
+   },
+   {
+    "doi": "10.34188/bjaerv9n3-061",
+    "baslik": "Influência de eventos chuvosos e de secas na produtividade de milho e da soja em Chapecó e Campos Novos, Santa Catarina",
+    "kaynak": "pilot-global-solutions-20/04-misir-sicaklik-stresi",
+    "bulgu": []
+   },
+   {
+    "doi": null,
+    "baslik": "In-situ rainwater harvesting strategies on soil properties, growth and yield of sunflower (Helianthus Annuus L.) in rainfed sodic soils of Northern Karnataka",
+    "kaynak": "pilot-global-solutions-20/14-yagmur-suyu-hasadi",
+    "bulgu": []
+   }
+  ]
+ },
+ "publish_enabled": false
+}

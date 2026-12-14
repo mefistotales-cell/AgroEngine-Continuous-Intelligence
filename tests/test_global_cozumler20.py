@@ -44,6 +44,15 @@ def test_cumle_siniflari_arka_plan_bulgu_degildir():
     assert d["basarisiz"] == ["Milk yield did not differ between groups."]
 
 
+def test_basligi_derleme_olan_yayin_saha_denemesi_sayilmaz():
+    ozet = "We reviewed field trials on 3 commercial farms and greenhouse experiments."
+    assert gc.calisma_turu("Thermography for disease detection in livestock: A scoping review " + ozet,
+                           "Thermography for disease detection in livestock: A scoping review") == ("derleme", 4)
+    assert gc.calisma_turu("Heat stress in dairy cows: a meta-analysis " + ozet, "Heat stress in dairy cows: a meta-analysis")[0] == "meta-analiz"
+    assert gc.calisma_turu("Sprinkler cooling of cows " + ozet, "Sprinkler cooling of cows") == ("saha denemesi", 2)
+    assert gc.calisma_turu(ozet) == ("saha denemesi", 2)  # başlık verilmezse eski davranış
+
+
 def test_doi_tek_basina_kanit_degil_ve_uretici_iddiasi():
     d = gc.denetle({"baslik": "Cooling fans for dairy cow heat stress", "ozet": "Our patented product® by Acme Ltd lowers heat load.",
                     "cozumler": []}, SICAK, CFG)
@@ -194,3 +203,29 @@ def test_tam_metin_kalici_hatayi_ve_engelli_hostu_yeniden_istemez(tmp_path):
     assert [x["durum"].split(" (")[0] for x in out] == ["atlandı: hafızada kalıcı erişim hatası"] * 5 + \
         ["atlandı: hafızada izin reddeden host"] * 2  # hafıza atlaması deneme hakkı tüketmez; f ve g yine denenir
     assert len(ist.istenen) == 2
+
+
+def test_basliginda_konu_olan_tarim_yayini_cozum_terimi_olmadan_dislanmaz():
+    # Aşırı filtreleme (sınav 100): görevin dar çözüm listesi derleme ve genel yayınları eliyordu.
+    d = gc.denetle({"baslik": "Dairy cow welfare on pasture-based farms", "ozet": "We surveyed 40 farms."}, SICAK, CFG)
+    assert d["karar"] == "ilgili" and d["eslesme"]["baslikta_konu"] is True
+    d = gc.denetle({"baslik": "Farm survey in Europe", "ozet": "Dairy herds were surveyed on 40 farms."}, SICAK, CFG)
+    assert d["karar"] == "dışlandı"  # konu yalnız özette: çözüm terimi yine gerekir
+
+
+def test_nicel_degisim_bulgudur_ikincil_etkisizlik_bulguyu_silmez():
+    a = {"baslik": "Sprinkler cooling and heat stress in dairy cows", "doi": "10.1/x", "ozet": "A field trial.",
+         "cozumler": [{"cumle": "Cooling increased milk yield of cows by around 12% in both years.", "tur": "olculmus_etki"},
+                      {"cumle": "Cooling reduced cow water use by up to 18% with no significant effect on milk yield.", "tur": "olculmus_etki"},
+                      {"cumle": "Cooling of cows did not affect milk fat (3.9%).", "tur": "olculmus_etki"}]}
+    assert [c["sinif"] for c in gc.denetle(a, SICAK, CFG)["cumleler"]] == ["bulgu", "bulgu", "etkisiz/başarısız"]
+
+
+def test_D10_cumle_ilgisi_yalniz_ders_etkinse_yayindan_devralinir(monkeypatch):
+    a = {"baslik": "Sprinkler cooling and heat stress in dairy cows", "ozet": "A field trial on 3 farms.",
+         "cozumler": [{"cumle": "Respiration rate decreased by 20% compared with the control group.", "tur": "olculmus_etki"}]}
+    assert gc.denetle(a, SICAK, CFG)["cumleler"][0]["sinif"] == "soruyla ilişkisiz"  # D10 aday: uygulanmaz
+    monkeypatch.setattr(gc.ad, "cumle_ilgisi_devralinir", lambda path=None: True)
+    assert gc.denetle(a, SICAK, CFG)["cumleler"][0]["sinif"] == "bulgu"
+    b = {**a, "baslik": "Dairy cow welfare on pasture farms"}  # karar ilgili ama yalnız başlıkta konu: devralır
+    assert gc.denetle(b, SICAK, CFG)["cumleler"][0]["sinif"] == "bulgu"
