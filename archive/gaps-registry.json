@@ -52,6 +52,74 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "a9611375304eaaec",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "La production de pommes de terre chute de 20 % en 2026 — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.agri-mutuel.com/politique-economie/la-production-de-pommes-de-terre-chute-de-20-en-2026/",
+        "https://www.lafranceagricole.fr/conjoncture-cultures/article/907323/la-production-de-pommes-de-terre-chute-de-20",
+        "https://www.terre-net.fr/pommes-de-terre/article/907230/la-production-de-pommes-de-terre-chute-de-20-en-2026"
+      ],
+      "evidence_publishers": [
+        "agri-mutuel.com",
+        "lafranceagricole.fr",
+        "terre-net.fr"
+      ],
+      "evidence_domains": 3,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "orta",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agri-mutuel.com/politique-economie/la-production-de-pommes-de-terre-chute-de-20-en-2026/",
+      "development_title": "La production de pommes de terre chute de 20 % en 2026",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "La production de pommes de terre chute de 20 % en 2026",
+        "La production de pommes de terre chute de 20 % en 2026"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-14",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/patates/BelgelerArsiv/Belgeler/e%C4%9Fitim-yay%C4%B1m/Kongre%20Kitab%C4%B1.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "PDF Türk İyede Patates Üret İmi̇, Sorunlari Ve Çözüm Öner",
+          "turkish_domain": true,
+          "last_seen": "20261213T131516Z"
+        },
+        {
+          "url": "https://avesis.atauni.edu.tr/advisingtheses/showdocument/1de4ee72-d2b7-493b-9497-9459398a2d14",
+          "domain": "avesis.atauni.edu.tr",
+          "title": "Türki̇ye'De Patates Üreti̇mi̇,",
+          "turkish_domain": true,
+          "last_seen": "20261213T131516Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/sduzfd/issue/62754/762335",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Patates Üretimi, İhracatı ve Destekleme Politikalarının ...",
+          "turkish_domain": true,
+          "last_seen": "20261213T131516Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "eb074ed9c67a8cb8",
       "type": "practice_absent",
       "title": "Dünyada crops konusunda maize gelişmesi; Türkiye karşılığı bulunamadı",
@@ -525,25 +593,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/2025%20%C3%9Cr%C3%BCn%20Raporu/Patates%20%C3%9Cr%C3%BCn%20Raporu%202025-415%20TEPGE.pdf",
+          "url": "https://arastirma.tarimorman.gov.tr/tepge/Belgeler/PDF%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/2026%20%C3%9Cr%C3%BCn%20Raporlar%C4%B1/Patates%20%C3%9Cr%C3%BCn%20Raporu%202026-433%20TEPGE.pdf",
           "domain": "arastirma.tarimorman.gov.tr",
-          "title": "PATATES ÜRÜN RAPORU 2025 - Tarım ve Orman Bakanlığı",
+          "title": "PDF Patates Ürün Raporu 2026",
           "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
+          "last_seen": "20261213T235024Z"
         },
         {
-          "url": "https://dergipark.org.tr/tr/pub/jeh/article/1686408",
+          "url": "https://dergipark.org.tr/tr/pub/sarad/issue/76086/1270733",
           "domain": "dergipark.org.tr",
-          "title": "Farklı Olgunlaşma Sürelerine Sahip Patates Çeşitlerinin Büyüme ...",
+          "title": "Türki̇ye'De Patates Üreti̇m Kararinin Beli̇rleyi̇ci̇leri̇: Ardl Sinir Testi̇ ...",
           "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
+          "last_seen": "20261213T235024Z"
         },
         {
-          "url": "https://www.atakey.com.tr/",
-          "domain": "atakey.com.tr",
-          "title": "Atakey - Kendi Çiftçimiz Kendi Tohumumuz",
+          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
+          "domain": "konyaseker.com.tr",
+          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
           "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
+          "last_seen": "20261213T235024Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -803,25 +871,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://ihracat.com.tr/misira-ihracat-yaparken-dikkat-edilecek-kurallar/",
-          "domain": "ihracat.com.tr",
-          "title": "Mısır'a İhracat Yaparken Dikkat Edilecek Kurallar",
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
           "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
+          "last_seen": "20261213T235024Z"
         },
         {
-          "url": "https://ticaret.gov.tr/data/5f0d69cc13b8769ff05749b4/MISIR%20%C3%BClke%20profili%202026.pdf",
-          "domain": "ticaret.gov.tr",
-          "title": "Mısır ülke profili - Ticaret Bakanlığı",
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
+          "last_seen": "20261213T235024Z"
         },
         {
-          "url": "https://www.aa.com.tr/tr/dunya/misir-turkiye-ile-ticaret-hacmi-2025te-6-8-milyar-dolara-yukseldi/4129655",
-          "domain": "aa.com.tr",
-          "title": "Mısır: Türkiye ile ticaret hacmi 2025'te 6,8 milyar dolara yükseldi",
+          "url": "https://piyasa.stb.org.tr/belge.php?slug=urun-raporu-soya-2026-07",
+          "domain": "piyasa.stb.org.tr",
+          "title": "2026 - Temmuz - STB Tarım Piyasaları · Sakarya Ticaret Borsası",
           "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
+          "last_seen": "20261213T235024Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -975,25 +1043,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
+          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
+          "domain": "abholding.com.tr",
+          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "turkish_domain": true,
+          "last_seen": "20261213T235024Z"
+        },
+        {
           "url": "https://hektas.com.tr/blog/turkiye-de-patates-hangi-bolgede-yetisir",
           "domain": "hektas.com.tr",
           "title": "Türkiye'de Patates Hangi Bölgede Yetişir? - Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
+          "last_seen": "20261213T235024Z"
         },
         {
-          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
-          "domain": "konyaseker.com.tr",
-          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
+          "url": "https://www.cumhuriyet.com.tr/yasam/bu-koy-gecimini-patatesten-sagliyor-800-nufuslu-koyde-yilda-10-bin-ton-2136473",
+          "domain": "cumhuriyet.com.tr",
+          "title": "Bu köy geçimini patatesten sağlıyor: 800 nüfuslu köyde yılda 10 bin ...",
           "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
-        },
-        {
-          "url": "https://www.milliyet.com.tr/egitim/haritalar/turkiye-patates-uretim-haritasi-patates-nerelerde-yetisir-il-il-en-cok-patates-yetistirilen-bolgeler-6309230",
-          "domain": "milliyet.com.tr",
-          "title": "Patates Nerelerde Yetişir? İl İl En Çok Patates Yetiştirilen Bölgeler",
-          "turkish_domain": true,
-          "last_seen": "20261210T212045Z"
+          "last_seen": "20261213T235024Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -3430,72 +3498,6 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
-      "id": "a9611375304eaaec",
-      "agrovoc": [
-        "c_13551"
-      ],
-      "type": "practice_absent",
-      "title": "La production de pommes de terre chute de 20 % en 2026 — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "potato"
-      ],
-      "evidence": [
-        "https://www.agri-mutuel.com/politique-economie/la-production-de-pommes-de-terre-chute-de-20-en-2026/",
-        "https://www.terre-net.fr/pommes-de-terre/article/907230/la-production-de-pommes-de-terre-chute-de-20-en-2026"
-      ],
-      "evidence_publishers": [
-        "agri-mutuel.com",
-        "terre-net.fr"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "orta",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agri-mutuel.com/politique-economie/la-production-de-pommes-de-terre-chute-de-20-en-2026/",
-      "development_title": "La production de pommes de terre chute de 20 % en 2026",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-10",
-      "world_titles": [
-        "La production de pommes de terre chute de 20 % en 2026",
-        "La production de pommes de terre chute de 20 % en 2026"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-11",
-      "last_seen": "2026-12-14",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/patates/BelgelerArsiv/Belgeler/e%C4%9Fitim-yay%C4%B1m/Kongre%20Kitab%C4%B1.pdf",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "PDF Türk İyede Patates Üret İmi̇, Sorunlari Ve Çözüm Öner",
-          "turkish_domain": true,
-          "last_seen": "20261213T131516Z"
-        },
-        {
-          "url": "https://avesis.atauni.edu.tr/advisingtheses/showdocument/1de4ee72-d2b7-493b-9497-9459398a2d14",
-          "domain": "avesis.atauni.edu.tr",
-          "title": "Türki̇ye'De Patates Üreti̇mi̇,",
-          "turkish_domain": true,
-          "last_seen": "20261213T131516Z"
-        },
-        {
-          "url": "https://dergipark.org.tr/tr/pub/sduzfd/issue/62754/762335",
-          "domain": "dergipark.org.tr",
-          "title": "Türkiye'de Patates Üretimi, İhracatı ve Destekleme Politikalarının ...",
-          "turkish_domain": true,
-          "last_seen": "20261213T131516Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
-    },
-    {
       "id": "b01d42ffc07cce05",
       "agrovoc": [
         "c_14477"
@@ -5543,6 +5545,99 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "4d56ae5b38a0f378",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.jece.2024.115005",
+        "https://www.researchsquare.com/article/rs-11929186/latest"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "researchsquare.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.researchsquare.com/article/rs-11929186/latest",
+      "development_title": "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Soybean-Residue-Derived Self-N-Doped Porous Carbon-Supported Ni Catalyst for Ethanol-Mediated Hydrodeoxygenation of Vanillin"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261214T052105Z"
+        },
+        {
+          "url": "https://www.galistr.com.tr/urunler/soya-fasulyesi",
+          "domain": "galistr.com.tr",
+          "title": "Soya Fasülyesi | Galisapl Tarım",
+          "turkish_domain": true,
+          "last_seen": "20261214T052105Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261214T052105Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.jece.2024.115005",
+          "url": "https://doi.org/10.1016/j.jece.2024.115005",
+          "title": "Nitrogen-doped porous carbon supported nickel catalysts for efficient hydrodeoxygenation of lignin-derived vanillin to 2-methoxy-4-methylphenol in ethanol",
+          "year": 2024,
+          "venue": "Journal of Environmental Chemical Engineering",
+          "authors": [
+            "Wei, Jinye",
+            "Ma, Dachao",
+            "Ling, Mengxue",
+            "Hu, Hongchang",
+            "Zhong, Qisong",
+            "Liu, Guozi",
+            "Liu, Zheng",
+            "Wang, Dongbo",
+            "Han, Biao",
+            "Feng, Qingge"
+          ],
+          "cited_by": 15,
+          "term_overlap": 8,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4404919432"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4d91a6c6327b3d65",
@@ -10175,6 +10270,69 @@
       "last_seen": "2026-12-14"
     },
     {
+      "id": "6dc709348a4ed682",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Scaling a Rice Straw-Based Circular Economy in Vietnam and Cambodia — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://www.cgiar.org/news-events/news/scaling-rice-straw-based-circular-economy-vietnam-and-cambodia"
+      ],
+      "evidence_publishers": [
+        "cgiar.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.cgiar.org/news-events/news/scaling-rice-straw-based-circular-economy-vietnam-and-cambodia",
+      "development_title": "Scaling a Rice Straw-Based Circular Economy in Vietnam and Cambodia",
+      "development_region": "Dünya",
+      "development_published": "2026-12-14",
+      "world_titles": [
+        "Scaling a Rice Straw-Based Circular Economy in Vietnam and Cambodia"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://acikders.ankara.edu.tr/pluginfile.php/128944/mod_resource/content/0/Ders%2012-%20AB%20Turkiye%20Tar%C4%B1m%20Politikas%C4%B1.pdf",
+          "domain": "acikders.ankara.edu.tr",
+          "title": "TÜRKİYE'de TARIM POLİTİKASI 1923-2017 - Ankara Üniversitesi",
+          "turkish_domain": true,
+          "last_seen": "20261214T093212Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=309",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Çelti̇k Çaliştayi 2026",
+          "turkish_domain": true,
+          "last_seen": "20261214T093212Z"
+        },
+        {
+          "url": "https://repository.bilkent.edu.tr/items/0f4d5457-3d08-4208-8231-a774b74180a8",
+          "domain": "repository.bilkent.edu.tr",
+          "title": "1960-1980 arasında Türkiye'deki tarımsal politikalar ve çeltik üretimi",
+          "turkish_domain": true,
+          "last_seen": "20261214T093212Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "754e1401c16ef613",
       "agrovoc": [],
       "type": "practice_absent",
@@ -12343,7 +12501,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 110,
+    "practice_absent": 112,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
