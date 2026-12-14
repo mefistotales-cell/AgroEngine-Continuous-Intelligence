@@ -229,6 +229,14 @@ deploy() {
     chown agroengine:agroengine /var/lib/agroengine/service-start
   fi
   systemctl start --no-block agroengine-cycle.service
+  # 24 saatlik test isteği (depodaki deploy/server/stres-istegi; docling-enabled deseni). Aynı istek kimliği bir kez başlatılır.
+  if [ -f /opt/agroengine/app/deploy/server/stres-istegi ]; then
+    istek=$(head -n 1 /opt/agroengine/app/deploy/server/stres-istegi | tr -dc 'A-Za-z0-9_.:-')
+    if [ -n "$istek" ] && [ "$(cat /var/lib/agroengine/stres-istek-son 2>/dev/null)" != "$istek" ]; then
+      echo "$istek" > /var/lib/agroengine/stres-istek-son
+      stres_baslat
+    fi
+  fi
   status
 }
 
@@ -301,6 +309,7 @@ status() {
   systemctl list-timers agroengine-cycle.timer agroengine-watch.timer --no-pager || true
   say "GitHub zamanlayıcı bekçisi (anahtarın kendisi yazdırılmaz; yalnızca var/yok)"
   ai_durum
+  if [ -f /etc/systemd/system/agroengine-stres.service ]; then stres_durum; fi
   if [ -s /etc/agroengine/github-dispatch.token ]; then echo "tetikleme anahtarı: var"; else echo "tetikleme anahtarı: yok (yalnızca izleniyor)"; fi
   journalctl -u agroengine-watch.service --no-pager -n 40 -o cat 2>/dev/null | grep '^GITHUB_WATCH' | tail -n 3 || echo "bekçi kaydı yok"
   cat /var/lib/agroengine/github-kick.json 2>/dev/null && echo || echo "henüz tetikleme yapılmadı"
