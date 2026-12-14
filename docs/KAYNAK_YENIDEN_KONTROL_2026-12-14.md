@@ -15,13 +15,13 @@ Neden sütunu: **doğrulandı** = bu çalışmada ölçüldü ya da sayfadan oku
 | ASABE | Üstveri Crossref'ten | asabe.org TLS el sıkışmasında kopuyor (doğrulandı, neden varsayım); elibrary ücretli/girişli; www.asabe.org zaman aşımı (tarayıcı gözlemi) | `app/crossref_oneki.py`, PR 480 |
 | NVT (GRDC) | KAPALI | Kullanım koşulları: 'GRDC expressly prohibits scraping or any other unauthorised access' (sayfadan okundu). Veri için nvt@grdc.com.au ile sözleşme; izin isteği dış mesajdır, onay gerekir. nvtonline 522 geçici ya da yönlendirme (varsayım) | Yok |
 | GRDC genel site | Betikle KAPALI | robots.txt 403 (bot engeli); UA'ya iletişim adresi eklenince de 403 (doğrulandı). Koşullar otomatik erişimi yasaklamıyor, telif GRDC'de (sayfadan okundu) | Tarayıcı insan hızında aday; GRDC deneme verisi OFT'den |
-| KTBL | KAPALI | daten.ktbl.de 403, www.ktbl.de bot kontrolü; UA değişikliği etkisiz (doğrulandı). Crossref üyesi yok (ölçüldü). Koşullar okunmadı | Tarayıcı aday, koşullar okunmalı |
-| Interbull | KAPALI | robots.txt 400 (doğrulandı); koşullar Code of Practice'e atıf yapıyor (okunmadı); Data Exchange üye servisleri, açık API yok (sayfadan okundu) | Tarayıcı aday, Code of Practice okunmalı |
+| KTBL | KAPALI | Koşullar (AGB § 18): 'Es ist daher nicht gestattet, die Webseite ganz oder teilweise herunterzuladen, zu vervielfältigen und zu verbreiten.' İndirme açıkça yasak (sayfadan okundu). Ayrıca daten.ktbl.de 403 | Yok; tarayıcı adayı değil |
+| Interbull | KAPALI | robots.txt 400 (doğrulandı); Code of Practice okundu: otomatik erişim ya da yeniden kullanım hakkında madde yok, gizlilik maddeleri katılımcı değerlendirme sonuçlarıyla ilgili. Açık yasak da açık izin de yok | Tarayıcı aday |
 | TÜİK SDMX | KAPALI (anahtar yok) | Anahtarsız 401 (doğrulandı); kutuda anahtar yok | Anahtar güvenli kartla verilirse |
 | EPPO data, Zenodo REST, SHARE, AGRIS, OGIMET | KAPALI | robots yasağı (envanterde) | Zenodo için OAI-PMH izinli |
 
 ## Tarayıcı çekimi adayları (haftalık, insan hızında)
-GRDC genel site, KTBL, Interbull. NVT hariç: scraping koşulda açıkça yasak. Aday olmak, bot engelinin aşılabileceği anlamına gelmez; çekimi insan yapar.
+GRDC genel site ve Interbull. NVT ve KTBL hariç: scraping koşulda açıkça yasak. Aday olmak, bot engelinin aşılabileceği anlamına gelmez; çekimi insan yapar.
 
 ## Açık işler
 - Betik kullanımı için OFT, GRDC, NVT, KTBL, Interbull ekiplerine izin istemek dış mesajdır; Mustafa'nın onayı olmadan gönderilmez.

@@ -320,14 +320,13 @@
      "sonuc": "Forbidden"
     }
    ],
-   "not": "Yeniden kontrol 14 Aralık 2026: daten.ktbl.de 403, www.ktbl.de bot kontrolü (tarayıcı gözlemi); depo UA'sına iletişim adresi eklenince de 403 değişmedi (doğrulandı), yani UA eksikliği değil bot engeli (varsayım). Crossref üyeleri arasında KTBL yok (ölçüldü). DataCite yayıncı sorgusu kapı hatasıyla ölçülemedi. Belgelenmiş API ya da toplu döküm bulunamadı.",
+   "not": "Yeniden kontrol 14 Aralık 2026: daten.ktbl.de 403, www.ktbl.de bot kontrolü (tarayıcı gözlemi); depo UA'sına iletişim adresi eklenince de 403 değişmedi (doğrulandı), yani UA eksikliği değil bot engeli (varsayım). Crossref üyeleri arasında KTBL yok (ölçüldü). DataCite yayıncı sorgusu kapı hatasıyla ölçülemedi. Belgelenmiş API ya da toplu döküm bulunamadı. Kullanım koşulları okundu (www.ktbl.de/service/agb, 'AGB und Data Policy', § 18 Urheberrecht, 14 Aralık 2026): 'Es ist daher nicht gestattet, die Webseite ganz oder teilweise herunterzuladen, zu vervielfältigen und zu verbreiten.' Yalnız çapraz başvuru amaçlı bağlantı vermeye izin var. Bu, sitenin tamamen ya da kısmen indirilmesini açıkça yasaklıyor; otomatik okuma da indirme sayılır (yorum). KTBL KAPALI kalır; tarayıcı çekimi adayı da kaldırıldı. robots.txt bu sayfalara izin veriyor (proje kapısı), ama sayfa betikle 404/403 döndü. Durum 'aday' bırakıldı: 'reddedilmiş' durumu şemada son başarılı erişim tarihinin boş olmasını ister, o tarih kayıtta duruyor.",
    "tarayici_insan_hizinda": {
-    "aday": true,
+    "aday": false,
     "sayfalar": [
-     "https://www.ktbl.de/",
-     "https://daten.ktbl.de/"
+     "https://www.ktbl.de/service/agb"
     ],
-    "not": "Koşullar okunmadı; aday olması koşulların uygun çıkmasına bağlı. Bot kontrolü aşılmaz; yalnız insan hızında elle çekim."
+    "not": "Koşullar indirmeyi yasaklıyor; aday değil."
    }
   },
   {
@@ -442,7 +441,7 @@
      "sonuc": ""
     }
    ],
-   "not": "Yeniden kontrol 14 Aralık 2026: ana sayfa kutudan 200, robots.txt 400 (kapı 'izin yok' sayar). Tarayıcıda açılıyor. Koşullar sayfası Interbull Code of Practice'e atıf yapıyor (bu belge okunmadı). Data Exchange sayfası (GenoEx, Genetic Traits, Pedigree on request) üye kuruluşlara dönük servisleri anlatıyor; açık API ya da toplu döküm yok. Crossref üyeleri arasında Interbull bulunamadı. Durum aday.",
+   "not": "Yeniden kontrol 14 Aralık 2026: ana sayfa kutudan 200, robots.txt 400 (kapı 'izin yok' sayar). Tarayıcıda açılıyor. Koşullar sayfası Interbull Code of Practice'e atıf yapıyor (bu belge okunmadı). Data Exchange sayfası (GenoEx, Genetic Traits, Pedigree on request) üye kuruluşlara dönük servisleri anlatıyor; açık API ya da toplu döküm yok. Crossref üyeleri arasında Interbull bulunamadı. Durum aday. Code of Practice okundu (interbull.org/ib/whole_cop, son düzenleme sayfada 2025-03-27, 14 Aralık 2026). Belge katılımcı kuruluşlar arasındaki uluslararası genetik değerlendirme servisini ve veri gizliliğini düzenliyor: test değerlendirme sonuçlarının ve sonuçların ön yayınının gizliliği (4.1.12, 4.1.13). Otomatik erişim, scraping ya da web sitesi içeriğinin yeniden kullanımı hakkında bir madde bulunamadı. Yani açık yasak yok ama açık izin de yok (doğrulandı: metin tarandı). robots.txt 400 verdiği için betikle okuma kapalı kalır; tarayıcı adayı sürer, karar Mustafa'da.",
    "tarayici_insan_hizinda": {
     "aday": true,
     "sayfalar": [
