@@ -3,8 +3,10 @@
 `config/arastirma_dersleri.json` hata defteridir: her ders bir çalışmada görülen hatadan çıkar. Yalnız `durum: etkin`
 dersler uygulanır; `aday` dersler editör onayı bekler, `emekli` dersler uygulanmaz. Bu modül ağ ya da dosya yazımı yapmaz.
 
-Kullanan motorlar: app.cozum_kesfi (yayın dışlama, cümle sınıfı, kişisel veri maskesi), app.comparison.science
-(yayın dışlama), app.comparison.science_fulltext (alıntıda kişisel veri maskesi), scripts/global_cozumler20.py.
+Kullanan motorlar: app.cozum_kesfi (ortak dışlama, D01), app.comparison.science (başlıkta ortak dışlama),
+app.comparison.science_fulltext (alıntıda e-posta maskesi), scripts/global_cozumler20.py (dışlama, arka plan, D08 cümle
+sınıfı, e-posta maskesi). D08 bulgu tanımı yalnız global_cozumler20'de: öğrenme sınavı 50'de yeni konularda doğru
+bulguları eledi, başka motora bağlanmadı.
 
 Kural türleri:
 - dislama            : yayın başlık+özetinde terim geçerse konu dışıdır (`gorev` verilirse yalnız o göreve).

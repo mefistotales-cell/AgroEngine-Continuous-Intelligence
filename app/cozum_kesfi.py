@@ -25,6 +25,7 @@ import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app import arastirma_dersleri as dersler
 from app import multilingual_pilot as mp
 
 V2_KATMAN = "Uzman araştırma motorları"  # motor envanteri (V2 §12) katmanı
@@ -269,8 +270,11 @@ def acik_metinden(ist, adaylar, t, en_cok=10):
     return say
 
 
-def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8, t=None, il=None, metin_ust=10):
-    """Sorun için çok dilli keşif. Ağa yalnız `istemci` (multilingual_pilot.Istemci) üzerinden çıkar."""
+def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8, t=None, il=None, metin_ust=10, ders_dislama=True):
+    """Sorun için çok dilli keşif. Ağa yalnız `istemci` (multilingual_pilot.Istemci) üzerinden çıkar.
+
+    `ders_dislama`: ders kaydının etkin ortak dışlama dersleri (D01) başlık + özete uygulanır; elenen yayın sayısı
+    denemede `ders_dislanan` olarak yazılır. Ham adayları kendi denetimiyle süzen ölçüm betikleri False geçer."""
     t = t or terimler()
     ist = istemci or mp.Istemci()
     saglayicilar = saglayicilar or list(mp.SAGLAYICILAR)
@@ -305,6 +309,9 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
                 basliklar.setdefault(bkey, anahtar)
                 g = ilgi(k, urun_kok, sorun_kok, cekirdek)
                 if not g["ilgili"]:
+                    continue
+                if ders_dislama and dersler.dislama_eslesmesi(k["baslik"] + " " + (k.get("ozet") or "")):
+                    d["ders_dislanan"] = d.get("ders_dislanan", 0) + 1
                     continue
                 ilgili += 1
                 var = adaylar.get(anahtar)
