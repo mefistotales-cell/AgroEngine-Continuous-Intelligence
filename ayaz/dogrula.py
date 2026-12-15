@@ -25,7 +25,7 @@ def sorunlar(b, bugun):
     if sorted(i.get("il") for i in iller) != ["Adana", "Hatay", "Mersin"]:
         s.append("Adana, Mersin ve Hatay eksiksiz değil")
     noktalar = [n for i in iller for n in i.get("noktalar", [])]
-    if len(noktalar) < 19:
+    if len(noktalar) < 20:
         s.append(f"nokta sayısı eksik: {len(noktalar)}")
     if len(b.get("hatalar", [])) > 8:
         s.append(f"hatalı nokta çok: {len(b['hatalar'])}")

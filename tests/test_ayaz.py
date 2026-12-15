@@ -127,14 +127,14 @@ def test_bulten_ag_olmadan_hatalari_kaydeder(monkeypatch, tmp_path):
     monkeypatch.setattr(kuraklik, "power_getir", patla)
     b = calistir.bulten(simdi=datetime(2026, 12, 15, 6, tzinfo=TR), veri_dizini=str(tmp_path))
     assert {i["il"] for i in b["iller"]} == {"Adana", "Mersin", "Hatay"}
-    assert len(b["hatalar"]) == 38
+    assert len(b["hatalar"]) == 40
     assert all(i["don_seviye"] == "veri_yok" for i in b["iller"])
     assert b["kaynaklar"] and b["uyari_notu"]
 
 
 def test_nokta_listesi_uc_il_ve_koordinatlar_bolgede():
     noktalar = ayar("istasyonlar.json")["noktalar"]
-    assert len({n["id"] for n in noktalar}) == len(noktalar) == 19
+    assert len({n["id"] for n in noktalar}) == len(noktalar) == 20
     for n in noktalar:
         assert 35.8 < n["enlem"] < 37.6 and 32.5 < n["boylam"] < 36.5
         assert n["il"] in ("Adana", "Mersin", "Hatay")
