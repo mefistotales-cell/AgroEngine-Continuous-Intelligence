@@ -12,6 +12,8 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+CONFIGS.append("motor_sozlesmesi")
+
 @pytest.mark.parametrize("name", CONFIGS)
 def test_config_matches_schema(name):
     schema = load(ROOT / "config" / "schemas" / f"{name}.schema.json")
