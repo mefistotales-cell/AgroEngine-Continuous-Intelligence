@@ -171,47 +171,119 @@ def _openverse(sorgu, canli):
                "cagri": True, "code": yanit["code"], "publishable": False})
 
 
+def _ab_ulkeler():
+    """Toplayıcının üye listesi. İlk deneme İtalya; portal 500 verirse aynı açık adres diğer üyeyle çağrılır."""
+    from app.open_data import AB_ULKELER
+    ulkeler, gorulen = [], set()
+    for kod in ("IT", *[p.strip() for p in AB_ULKELER.split(",")]):
+        if kod and kod not in gorulen:
+            gorulen.add(kod)
+            ulkeler.append(kod)
+    return ulkeler
+
+
+def _ab_gecici(yanit):
+    """HTTP 500/502/503/504 ve zaman aşımı portalın anlık hatası. 401/403/404 erişimdir, yeniden denenmez."""
+    kod = yanit.get("code")
+    if kod in (401, 403, 404):
+        return False
+    if kod in (500, 502, 503, 504):
+        return True
+    return kod is None
+
+
 def _ab_fiyat(urun, canli):
     if not canli:
         return _atla("birim testi canlı fiyatı kapattı")
-    from app.open_data import AB_API
-    url = AB_API + urun + "/prices?" + urllib.parse.urlencode(
-        {"memberStateCodes": "IT", "beginDate": "01/11/2026", "endDate": "15/12/2026"})
-    yanit = _get(url, timeout=25)
-    dur = _engel_ya_da(yanit, {"urun": urun, "kaynak": "api.tech.ec.europa.eu"})
-    if dur:
-        return dur
-    try:
-        body = json.loads(yanit["raw"])
-    except json.JSONDecodeError:
-        return {"durum": "basarisiz", "hata": "AB fiyat JSON değil", "kanit": {"urun": urun, "cagri": True}}
-    satir = body if isinstance(body, list) else []
-    dolu = [r for r in satir if isinstance(r, dict) and r.get("price") not in (None, "") and r.get("unit")]
-    if not dolu:
-        return {"durum": "basarisiz", "hata": "AB fiyat satırı yok", "kanit": {"urun": urun, "satir": len(satir), "cagri": True, "code": yanit["code"]}}
-    ornek = dolu[0]
-    return _b({"urun": urun, "satir": len(dolu), "deger": str(ornek.get("price")), "birim": str(ornek.get("unit")),
-               "donem": ornek.get("beginDate"), "kaynak": url, "cagri": True, "code": yanit["code"]})
+    from datetime import datetime, timedelta, timezone
+    from app.open_data import AB_API, AB_GUN
+    now = datetime.now(timezone.utc)
+    bas = (now - timedelta(days=AB_GUN)).strftime("%d/%m/%Y")
+    son = now.strftime("%d/%m/%Y")
+    nedenler = []
+    for ulke in _ab_ulkeler():
+        url = AB_API + urun + "/prices?" + urllib.parse.urlencode(
+            {"memberStateCodes": ulke, "beginDate": bas, "endDate": son})
+        yanit = None
+        for _ in range(2):
+            yanit = _get(url, timeout=25)
+            if not yanit.get("engel"):
+                break
+            nedenler.append(f"{ulke}: {yanit['neden']}")
+            if not _ab_gecici(yanit):
+                return _e("; ".join(nedenler)[:500], {"urun": urun, "kaynak": url, "cagri": True, "code": yanit.get("code")})
+        if yanit.get("engel"):
+            continue
+        try:
+            body = json.loads(yanit["raw"])
+        except json.JSONDecodeError:
+            return {"durum": "basarisiz", "hata": "AB fiyat JSON değil", "kanit": {"urun": urun, "kaynak": url, "cagri": True}}
+        satir = body if isinstance(body, list) else []
+        dolu = [r for r in satir if isinstance(r, dict) and r.get("price") not in (None, "") and r.get("unit")]
+        if not dolu:
+            nedenler.append(f"{ulke}: satır yok")
+            continue
+        ornek = dolu[0]
+        kanit = {"urun": urun, "satir": len(dolu), "deger": str(ornek.get("price")), "birim": str(ornek.get("unit")),
+                 "donem": ornek.get("beginDate"), "uye": ornek.get("memberStateCode"),
+                 "ad": ornek.get("productName") or ornek.get("category"),
+                 "kaynak": url, "cagri": True, "code": yanit["code"]}
+        if nedenler:
+            kanit["onceki"] = nedenler
+        return _b(kanit)
+    if any("satır yok" in n for n in nedenler) and not any("HTTP" in n or "Timeout" in n or "Error" in n for n in nedenler):
+        return {"durum": "basarisiz", "hata": "AB fiyat satırı yok", "kanit": {"urun": urun, "cagri": True, "onceki": nedenler}}
+    return _e("; ".join(nedenler)[:500], {"urun": urun, "kaynak": "api.tech.ec.europa.eu", "cagri": True})
+
+
+def _fiyat_kanit(gozlem, yol, istek, code, nedenler):
+    ornek = gozlem[0]
+    kanit = {"satir": len(gozlem), "etiket": ornek.get("label"), "deger": ornek.get("value"), "birim": ornek.get("unit"),
+             "bolge": ornek.get("region"), "urun": ornek.get("subject"), "donem": ornek.get("period"),
+             "kaynak": ornek.get("source"), "istek": istek, "yol": yol, "cagri": True}
+    if code:
+        kanit["code"] = code
+    if nedenler:
+        kanit["onceki"] = nedenler
+    if ornek.get("label") != "fiyat":
+        return {"durum": "basarisiz", "hata": "fiyat etiketi yok", "kanit": kanit}
+    return _b(kanit)
 
 
 def _faostat_fiyat(canli):
     if not canli:
         return _atla("birim testi canlı FAOSTAT'ı kapattı")
-    from app.comparison.faostat import PP_API
+    from datetime import date
+    from app.comparison.faostat import PP_API, PP_BULK, PP_RELEASE, fetch_price_bulk, fetch_price_release, parse_prices
+    yillar = (2022, 2023)
+    nedenler = []
     url = PP_API + "?" + urllib.parse.urlencode(
         {"area": "223", "item": "15", "year": "2023", "element": "5532", "show_codes": "true", "output_type": "objects"})
     yanit = _get(url, timeout=20)
-    dur = _engel_ya_da(yanit, {"kaynak": "fenixservices.fao.org", "kume": "PP"})
-    if dur:
-        return dur
-    try:
-        body = json.loads(yanit["raw"])
-    except json.JSONDecodeError:
-        return {"durum": "basarisiz", "hata": "FAOSTAT JSON değil", "kanit": {"cagri": True, "code": yanit["code"]}}
-    veri = body.get("data") if isinstance(body, dict) else None
-    if not isinstance(veri, list) or not veri:
-        return {"durum": "basarisiz", "hata": "FAOSTAT fiyat satırı yok", "kanit": {"cagri": True, "code": yanit["code"]}}
-    return _b({"satir": len(veri), "kaynak": "https://www.fao.org/faostat/en/#data/PP", "cagri": True, "code": yanit["code"]})
+    if not yanit.get("engel"):
+        try:
+            body = json.loads(yanit["raw"])
+        except json.JSONDecodeError:
+            nedenler.append("api: JSON değil")
+            body = None
+        if isinstance(body, dict):
+            gozlem = parse_prices(body, yillar, date.today().isoformat())
+            if gozlem:
+                return _fiyat_kanit(gozlem, "api", url, yanit.get("code"), nedenler)
+            nedenler.append("api: yıllık USD fiyat satırı yok")
+    else:
+        nedenler.append("api: " + yanit["neden"])
+    accessed = date.today().isoformat()
+    for ad, fn, kaynak in (("release", fetch_price_release, PP_RELEASE), ("bulk", fetch_price_bulk, PP_BULK)):
+        try:
+            gozlem = parse_prices(fn(yillar), yillar, accessed)
+        except Exception as e:
+            nedenler.append(f"{ad}: {type(e).__name__}: {e}"[:180])
+            continue
+        if gozlem:
+            return _fiyat_kanit(gozlem, ad, kaynak, None, nedenler)
+        nedenler.append(f"{ad}: yıllık USD fiyat satırı yok")
+    return _e("; ".join(nedenler)[:500], {"kaynak": "fenixservices.fao.org", "kume": "PP", "cagri": True})
 
 
 def gorev_listesi(canli=True):
