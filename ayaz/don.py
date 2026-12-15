@@ -6,12 +6,15 @@ from datetime import datetime, timedelta
 
 from .ortak import TR, json_getir
 
-MET_URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={lat:.4f}&lon={lon:.4f}&altitude={alt}"
+MET_URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={lat:.4f}&lon={lon:.4f}"
 
 
 def met_getir(ist):
     # MET koordinatları 4 ondalıkla ister; daha fazlası 403 döndürür.
-    return json_getir(MET_URL.format(lat=ist["enlem"], lon=ist["boylam"], alt=int(ist.get("rakim_m") or 0)))
+    url = MET_URL.format(lat=ist["enlem"], lon=ist["boylam"])
+    if ist.get("rakim_m") is not None:  # rakım yoksa MET kendi yükseklik modelini kullanır
+        url += f"&altitude={int(ist['rakim_m'])}"
+    return json_getir(url)
 
 
 def _satirlar(met):
