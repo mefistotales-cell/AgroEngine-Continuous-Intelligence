@@ -21,6 +21,5 @@ ReadWritePaths=/var/lib/agroengine
 ProtectKernelTunables=yes
 ProtectControlGroups=yes
 RestrictSUIDSGID=yes
-# 3 GB (editör kararı, 14 Aralık 2026): tek belgenin Docling dönüşümü 2,1-2,4 GB ölçüldü (TURJAF 2.432 MB, alt süreçte).
-# Sunucu 4 GB; izleyici servisi 256 MB ve sistem için ~0,7 GB kalır, 2 GB takas ayrıca var.
-MemoryMax=3G
+# 20 GB (editör kararı, 15 Aralık 2026). Önceki sınır 3 GB. Kurulum, sürmekte olan döngü bitince.
+MemoryMax=20G

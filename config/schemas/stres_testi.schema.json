@@ -94,10 +94,12 @@
         },
         "hafif_max": {
           "type": "integer",
-          "maximum": 16
+          "maximum": 32
         },
         "agir_max": {
-          "const": 1
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
         },
         "cpu_bos_artir_pct": {
           "type": "number"

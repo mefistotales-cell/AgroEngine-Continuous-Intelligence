@@ -109,7 +109,8 @@ def test_yapilandirma_motorlari_kapsar():
     cfg = sy.yukle()
     motorlar = {m for g in cfg["gorevler"] for m in g["motorlar"]}
     assert motorlar == set(sy.MOTORLAR)
-    assert cfg["publish_enabled"] is False and cfg["eszamanlilik"]["agir_max"] == 1
+    assert cfg["publish_enabled"] is False and cfg["eszamanlilik"]["agir_max"] == 4
+    assert cfg["eszamanlilik"]["hafif_max"] == 20
     for g in cfg["gorevler"]:
         if g["tur"] == "agir":
             assert "docling" in g["kilitler"]

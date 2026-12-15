@@ -99,14 +99,14 @@ else
   echo "skip turkey_search (SearXNG kurulu değil)" >>"$RUN/steps.txt"
 fi
 step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckdb"
-# Tam metin incelemesi (14 Aralık 2026): bekleyen bilim künyelerinden en çok 5'i Europe PMC JATS'ten, yoksa izinli yayıncı
+# Tam metin incelemesi (14 Aralık 2026; belge sayısı 15 Aralık 2026'da 20): bekleyen bilim künyelerinden en çok 20'si Europe PMC JATS'ten, yoksa izinli yayıncı
 # PDF'inden okunur (PDF'te Docling ayrı süreçte; tek belge en çok 300 sn). Çıktı science-fulltext.json → knowledge adımı
 # aynı anahtarın yeni sürümü olarak hazineye yazar (tek yazar). Bu adım eksikti: künyeler hiç okunmuyordu (94 bekliyordu).
 if [ -d "$STATE/docling-modeller" ]; then
   step science_fulltext timeout 420 env DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1 \
-    "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 5
+    "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 20
 else
-  step science_fulltext timeout 420 "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 5
+  step science_fulltext timeout 420 "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 20
 fi
 # AGRIS pilotu (config/agris_pilot.json): seçilmiş sağlayıcıların yeni/güncellenen künyeleri → agris-seed.json →
 # knowledge adımı bilim kuyruğuna (origin=science) yazar. Haftalık zamanlama kapalıyken yalnız ilk koşu yapılır.
@@ -166,12 +166,12 @@ step patent_kanallari "$PY" -m app.patent_kanallari "$OUT" --son "$STATE/patent-
 # erişim ölçümü, belge bağlantısı keşfi ve erişim hafızası (DURUM/tob-erisim.sqlite3; yarıda kalan iş sonraki döngüde sürer).
 # Belge indirmez; PDF bağlantıları tob_belge adımına bırakılır. Engel aşılmaz.
 step tob_erisim timeout 420 "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob-erisim.sqlite3" --parti 10 --butce-sn 300 --son "$STATE/tob-erisim-son.json"
-# TOB/TAGEM belge işleme (aşama 2, saatte bir): kuyruktaki PDF'ler sıralı, en çok 8 belge ve 600 sn (OpenAlex künyeleri dahil); Docling + Türkçe kural
+# TOB/TAGEM belge işleme (aşama 2, saatte bir): kuyruktaki PDF'ler sıralı, en çok 8 belge ve 1800 sn (OpenAlex künyeleri dahil); Docling + Türkçe kural
 # tabanlı alan çıkarımı, tablolardan sayısal kayıt, okunamayan tablo doğrulama kuyruğuna. Docling sunucuda isteğe bağlıdır
-# (bootstrap: /etc/agroengine/docling-enabled); kurulu değilse adım istek göndermeden atlanır. Servis bellek sınırı 3 GB; Docling her belgede ayrı süreçte.
+# (bootstrap: /etc/agroengine/docling-enabled); kurulu değilse adım istek göndermeden atlanır. Servis bellek sınırı 20 GB; Docling her belgede ayrı süreçte.
 # Docling modelleri kurulumda indirildi (bootstrap); döngü yeniden indirmez, yalnız bu klasörü kullanır.
 [ -d "$STATE/docling-modeller" ] && export DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1
-step tob_belge timeout 900 "$PY" -m app.tob_belge "$OUT" --durum "$STATE/tob-erisim.sqlite3" --son "$STATE/tob-belge-son.json"
+step tob_belge timeout 1800 "$PY" -m app.tob_belge "$OUT" --durum "$STATE/tob-erisim.sqlite3" --son "$STATE/tob-belge-son.json"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"
