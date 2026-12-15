@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | ai-anahtar | stres-baslat | stres-durdur | stres-durum'
+        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | ai-anahtar | stres-baslat | stres-durdur | stres-durum | ayaz-kur | ayaz-durum'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum]
+        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum, ayaz-kur, ayaz-durum]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false

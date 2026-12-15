@@ -1,0 +1,30 @@
+# Ayaz: Don ve Kuraklık Bülteni
+
+Adana, Mersin ve Hatay'daki 16 nokta için günde iki kez (05:40 ve 17:40 TSİ) üretilen erken uyarı bülteni.
+AgroEngine motorundan bağımsızdır: yalnız Python standart kütüphanesini kullanır, ayrı kullanıcı (`ayaz`), ayrı klasör
+(`/opt/ayaz`, `/var/lib/ayaz`) ve 512 MB bellek sınırıyla çalışır. Siteye yazmaz.
+
+## Ne hesaplar
+
+| Gösterge | Kaynak | Yöntem |
+|---|---|---|
+| Gece donu (önümüzdeki 5 gece) | MET Norway Locationforecast 2.0 (CC BY 4.0) | 18:00–09:00 arası 2 m en düşük sıcaklık. ≤0 °C yüksek, 0–2 °C orta, >2 °C düşük. Bulut ≤%30 ve rüzgâr ≤2 m/s ise "açık ve sakin gece" işareti. |
+| 7 günlük yağış tahmini | MET Norway | Saatlik ve 6 saatlik adımlar çift sayılmadan toplanır. |
+| Kuraklık (son 30 gün) | NASA POWER günlük (T2M_MAX, T2M_MIN, PRECTOTCORR) | FAO-56 Hargreaves ET0 eksi yağış = su açığı; 2001–2025 aynı dönemin dağılımına göre yüzdelik. ≥90 yüksek, 75–90 orta (modelleme seçimi). |
+
+NASA POWER verisi yaklaşık 2–3 gün geriden gelir; bülten son geçerli günü (`son_veri_gunu`) yazar. -999 eksik değerleri
+atlanır, 30 günün 27'sinden azı geçerliyse hesap yapılmaz.
+
+## Sınırlar
+
+Model tahmini ve yeniden analiz verisidir; tarladaki ölçümün yerini tutmaz. 2 m sıcaklık bitki seviyesinden genellikle
+yüksektir. Kuraklık seviyesi resmî kuraklık ilanı değildir. Ürüne özgü eşikler kaynaklı değer bulununca
+`config/esikler.json` → `urun_esikleri` altına eklenir.
+
+## Akış
+
+1. Sunucu: `ayaz.timer` → `python3 -E -s -B -m ayaz.calistir --veri /var/lib/ayaz` → `/var/lib/ayaz/cikti/gunluk.json`
+2. GitHub: `Ayaz sync` iş akışı bülteni okur, `ayaz.dogrula` ile denetler, `data` dalına `ayaz/gunluk.json` yazar.
+3. Site: cukurovadefteri.com bülteni `data` dalından kendi iş akışıyla çeker (AgroEngine siteye yazmaz).
+
+Kurulum: Server bootstrap → `ayaz-kur`; durum: `ayaz-durum`. Test: `python -m pytest tests/test_ayaz.py`.

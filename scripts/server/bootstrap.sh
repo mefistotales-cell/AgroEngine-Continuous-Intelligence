@@ -8,6 +8,8 @@
 #   deploy           — AgroEngine'i DEPLOY_REF (commit) ile /opt/agroengine'e kurar, 4 saatlik systemd zamanlayıcısını açar
 #   services         — V10-C: SearXNG (Docker, yalnızca 127.0.0.1:8888) ve Scrapy; deploy'dan sonra çalışır, doğrular
 #   status           — servis, zamanlayıcı, son kalp atışı ve kesintisiz çalışma kaydı
+#   ayaz-kur         — Ayaz don/kuraklık bültenini DEPLOY_REF ile /opt/ayaz'a kurar (AgroEngine'e dokunmaz)
+#   ayaz-durum       — Ayaz zamanlayıcısı, son çalışma ve bülten özeti
 # Her adım tekrar çalıştırılabilir (idempotent). SSH portu SSH_PORT ile verilir (varsayılan 22666).
 set -euo pipefail
 
@@ -337,6 +339,47 @@ status() {
   fi
 }
 
+# Ayaz: AgroEngine'den bağımsız don ve kuraklık bülteni. Ayrı kullanıcı (ayaz), ayrı klasörler, yalnız Python
+# standart kütüphanesi; AgroEngine servislerini durdurmaz, yeniden başlatmaz, veritabanına dokunmaz.
+ayaz_kur() {
+  REF="${DEPLOY_REF:?DEPLOY_REF gerekli (commit)}"
+  say "Ayaz kullanıcısı ve klasörler"
+  id ayaz >/dev/null 2>&1 || useradd --system --home-dir /var/lib/ayaz --shell /usr/sbin/nologin ayaz
+  install -d -o ayaz -g ayaz -m 750 /var/lib/ayaz
+  install -d -m 755 /opt/ayaz
+  say "Ayaz kodu: $REF (yalnız ayaz/ ve deploy/systemd)"
+  if [ ! -d /opt/ayaz/app/.git ]; then
+    git clone --quiet --filter=blob:none --no-checkout "$REPO_URL" /opt/ayaz/app
+  fi
+  git -C /opt/ayaz/app sparse-checkout set ayaz deploy/systemd
+  git -C /opt/ayaz/app fetch --quiet --filter=blob:none origin "$REF"
+  git -C /opt/ayaz/app checkout --quiet --force FETCH_HEAD
+  git -C /opt/ayaz/app log -1 --format='%h %s'
+  python3 -c 'import sys; assert sys.version_info >= (3, 9)'
+  say "Ayaz systemd"
+  install -m 644 /opt/ayaz/app/deploy/systemd/ayaz.service /opt/ayaz/app/deploy/systemd/ayaz.timer /etc/systemd/system/
+  systemctl daemon-reload
+  systemctl enable ayaz.timer && systemctl restart ayaz.timer
+  # İlk bülten hemen üretilir (iklim verisi ilk çalışmada bir kez indirilir, birkaç dakika sürebilir).
+  systemctl start --no-block ayaz.service
+  ayaz_durum
+}
+
+ayaz_durum() {
+  say "Ayaz zamanlayıcısı"
+  systemctl list-timers ayaz.timer --no-pager 2>/dev/null || echo "kurulu değil (ayaz-kur)"
+  say "Ayaz son çalışma"
+  systemctl show ayaz.service -p ActiveState -p Result -p ExecMainStatus -p MemoryPeak --no-pager 2>/dev/null || true
+  journalctl -u ayaz.service -n 8 --no-pager 2>/dev/null || true
+  say "Ayaz bülteni"
+  F=/var/lib/ayaz/cikti/gunluk.json
+  if [ -f "$F" ]; then
+    python3 -I -c 'import json,sys; b=json.load(open(sys.argv[1])); print(b["uretildi"]); print(b["ozet"]["don"]); print(b["ozet"]["kuraklik"]); print("hata:", len(b["hatalar"]))' "$F"
+  else
+    echo "henüz bülten yok"
+  fi
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;
@@ -349,5 +392,7 @@ case "$STEP" in
   stres-baslat) stres_baslat ;;
   stres-durdur) stres_durdur ;;
   stres-durum) stres_durum ;;
+  ayaz-kur) ayaz_kur ;;
+  ayaz-durum) ayaz_durum ;;
   *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status)" >&2; exit 2 ;;
 esac

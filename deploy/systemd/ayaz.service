@@ -1,0 +1,24 @@
+# Ayaz: don ve kuraklık bülteni. AgroEngine'den ayrı kullanıcı, klasör ve bellek sınırıyla çalışır.
+# Kod /opt/ayaz/app/ayaz (Server bootstrap → ayaz-kur), çıktı /var/lib/ayaz/cikti/gunluk.json.
+[Unit]
+Description=Ayaz don ve kuraklik bulteni
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ayaz
+Group=ayaz
+WorkingDirectory=/opt/ayaz/app
+Environment=AYAZ_VERI=/var/lib/ayaz
+ExecStart=/usr/bin/python3 -E -s -B -m ayaz.calistir --veri /var/lib/ayaz
+TimeoutStartSec=45min
+MemoryMax=512M
+CPUQuota=50%
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ayaz

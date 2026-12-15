@@ -1,0 +1,12 @@
+# Günde iki bülten: 05:40 ve 17:40 (Türkiye saati). Sunucu UTC ise 02:40 ve 14:40 UTC.
+[Unit]
+Description=Ayaz bulteni zamanlayicisi
+
+[Timer]
+OnCalendar=*-*-* 05:40:00 Europe/Istanbul
+OnCalendar=*-*-* 17:40:00 Europe/Istanbul
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
