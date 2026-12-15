@@ -2,6 +2,7 @@
 import json
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from app import stres_yurutucu as sy
 
@@ -49,6 +50,11 @@ def test_hata_sinifi():
     assert sy.hata_sinifi("bilinmeyen", 1) == "diger"
 
 
+def test_hata_ozeti_anahtari_silmez_gosterir():
+    assert sy.hata_ozeti("satir\nHTTP 429 erişim veya kota engeli api_key=GIZLI123") == "HTTP 429 erişim veya kota engeli api_key=***"
+    assert "GIZLI123" not in sy.hata_ozeti("api_key=GIZLI123")
+
+
 def test_istatistik_ve_yer_tutucu():
     st = sy.ozet_istatistik(["10", "20", "30", "", "x"])
     assert st == {"ort": 20.0, "min": 10.0, "max": 30.0, "p95": 30.0, "n": 3}
@@ -75,6 +81,7 @@ def kisa_cfg():
 def test_kisa_gercek_kosu_ve_raporlar(tmp_path):
     y = sy.Yurutucu(kisa_cfg(), tmp_path)
     assert y.kos() == 0
+    assert (tmp_path / "stres" / "reports" / "HOURLY_REPORTS" / "saat-01.md").exists()
     gor = sy.csv_oku(tmp_path / "stres" / "gorevler.csv")
     durum = {(r["gorev"], r["durum"]) for r in gor}
     assert ("iyi", "ok") in durum
@@ -96,6 +103,28 @@ def test_kisa_gercek_kosu_ve_raporlar(tmp_path):
     for i in range(1, 12):
         assert f"{i}. **" in md
     assert "Başarısız ve ölçülemeyen hiçbir şey başarılı sayılmadı" in (rap / "FINAL_REPORT.md").read_text()
+    assert "HTTP 429" in (rap / "ERROR_REPORT.md").read_text()
+
+
+def test_bilim_gaps_dosyasi_yokken_baslamaz(tmp_path):
+    y = sy.Yurutucu(sy.yukle(), tmp_path)
+    bilim = next(g for g in y.gorevler if g["ad"] == "bilim")
+    assert bilim["kosul_dosya"].endswith("gaps-report.json") and "{OUT}" not in bilim["kosul_dosya"]
+    durum = {bilim["ad"]: {"calisiyor": False, "askida": False, "sonraki": 0.0}}
+    assert sy.adaylar([bilim], durum, set(), 10, []) == []
+    Path(bilim["kosul_dosya"]).parent.mkdir(parents=True, exist_ok=True)
+    Path(bilim["kosul_dosya"]).write_text("{}", encoding="utf-8")
+    assert sy.adaylar([bilim], durum, set(), 10, []) == ["bilim"]
+    tam = next(g for g in y.gorevler if g["ad"] == "tam_metin")
+    assert tam["zaman_asimi_sn"] == 900
+    assert y.cfg["eszamanlilik"]["hafif_max"] == 12 and y.cfg["eszamanlilik"]["agir_max"] == 1
+
+
+def test_cikti_ozeti_hata_metnini_gosterir(tmp_path):
+    p = tmp_path / "discovery.json"
+    p.write_text(json.dumps({"errors": [[1, "HTTP 429 erişim veya kota engeli"]], "records": []}), encoding="utf-8")
+    metin = sy.cikti_ozeti(p)
+    assert "errors: 1" in metin and "HTTP 429" in metin and "records: 0" in metin
 
 
 def test_yeniden_baslamada_ayni_pencere(tmp_path):

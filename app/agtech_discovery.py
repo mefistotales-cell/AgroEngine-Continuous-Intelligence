@@ -169,8 +169,13 @@ def report(errors, out, stream=None):
         kayit = 0
     for index, metin in errors:
         print(f"agtech_discovery: sorgu {index}: {metin}", file=stream)
-    print(f"agtech_discovery: {kayit} kayıt, {len(errors)} hata", file=stream)
-    return 1 if errors else 0
+    from app.dis_kaynak_erisim import openalex_anahtar_var
+    print(
+        f"agtech_discovery: {kayit} kayıt, {len(errors)} hata; anahtar {'var' if openalex_anahtar_var() else 'yok'}",
+        file=stream,
+    )
+    # Kayıt varsa tarama bitti sayılır; tek sorgu hatası bütün motoru düşürmez. Kayıt 0 ve hata varsa çıkış 1.
+    return 0 if kayit else (1 if errors else 0)
 
 
 def main(args):

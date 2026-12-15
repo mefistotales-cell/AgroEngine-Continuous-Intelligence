@@ -229,7 +229,7 @@ deploy() {
     chown agroengine:agroengine /var/lib/agroengine/service-start
   fi
   systemctl start --no-block agroengine-cycle.service
-  # 24 saatlik test isteği (depodaki deploy/server/stres-istegi; docling-enabled deseni). Aynı istek kimliği bir kez başlatılır.
+  # 24 saatlik test isteği, dosya varsa (deploy/server/stres-istegi). 2026-12-14a 15 Aralık 2026'da kaldırıldı; dosya yoksa yeni test başlamaz.
   if [ -f /opt/agroengine/app/deploy/server/stres-istegi ]; then
     istek=$(head -n 1 /opt/agroengine/app/deploy/server/stres-istegi | tr -dc 'A-Za-z0-9_.:-')
     if [ -n "$istek" ] && [ "$(cat /var/lib/agroengine/stres-istek-son 2>/dev/null)" != "$istek" ]; then

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "100 görev sınav koşucusu",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["aciklama", "publish_enabled", "cekme_ilk", "cekme_son", "katalog"],
+  "properties": {
+    "aciklama": {"type": "string"},
+    "publish_enabled": {"const": false},
+    "cekme_ilk": {"type": "integer", "minimum": 1, "maximum": 100},
+    "cekme_son": {"type": "integer", "minimum": 1, "maximum": 100},
+    "katalog": {"type": "string"}
+  }
+}

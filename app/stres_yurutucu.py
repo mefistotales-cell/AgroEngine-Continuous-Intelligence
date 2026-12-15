@@ -155,6 +155,17 @@ def hata_sinifi(metin, cikis):
     return "zaman_asimi" if cikis == 124 else ("sinyal" if cikis is not None and cikis < 0 else "diger")
 
 
+def hata_ozeti(metin, sinir=180):
+    """Günlüğün son satırı, anahtar değeri silinmiş. Rapor bu satırı saklar; ham günlük GitHub'a gitmez."""
+    from app.dis_kaynak_erisim import anahtar, gizle
+    satirlar = [s.strip() for s in (metin or "").splitlines() if s.strip() and not s.startswith("===")]
+    if not satirlar:
+        return ""
+    gizli = [anahtar(ad) for ad in ("OPENALEX_API_KEY", "OPENALEX_MAILTO")]
+    t = " ".join(gizle(satirlar[-1], [g for g in gizli if g]).split())
+    return t if len(t) <= sinir else t[: sinir - 1] + "…"
+
+
 # ---------------------------------------------------------------- yapılandırma
 
 def yer_tut(deger, y):
@@ -207,7 +218,14 @@ class Yurutucu:
         self.db = self.cal / "research.duckdb"
         self.y = {"PY": PY, "OUT": str(self.cal), "S": str(self.s), "STATE": str(self.state), "DUR": str(self.dur),
                   "DB": str(self.db), "APP": str(ROOT)}
-        self.gorevler = [g for g in cfg["gorevler"] if g.get("etkin", True)]
+        self.gorevler = []
+        for g in cfg["gorevler"]:
+            if not g.get("etkin", True):
+                continue
+            g = dict(g)
+            if g.get("kosul_dosya"):
+                g["kosul_dosya"] = yer_tut(g["kosul_dosya"], self.y)
+            self.gorevler.append(g)
         self.durum = {g["ad"]: {"calisiyor": False, "askida": False, "sonraki": 0.0, "hata_ard": 0} for g in self.gorevler}
         self.calisan = {}  # pid -> kayıt
         self.sinir = cfg["eszamanlilik"]["hafif_bas"]
@@ -271,6 +289,7 @@ class Yurutucu:
             kuyruk = ""
         ok = cikis == 0 and neden is None
         sinif = "" if ok else (neden or hata_sinifi(kuyruk, cikis))
+        ozet = "" if ok else hata_ozeti(kuyruk)
         sure = round(time.time() - k["bas"], 1)
         an = time.time()
         if ok:
@@ -289,7 +308,7 @@ class Yurutucu:
                 self.olay(f"{g['ad']} {d['hata_ard']} kez üst üste başarısız ({sinif}); bu aşama boyunca askıda")
         satir = {"bitis": iso(simdi()), "gorev": g["ad"], "motorlar": "|".join(g["motorlar"]), "tur": g.get("tur", "ag"),
                  "sure_sn": sure, "cikis": cikis, "durum": "ok" if ok else ("durduruldu" if neden else "hata"),
-                 "hata_sinifi": sinif, "tepe_rss_mb": round(ru.ru_maxrss / 1024, 1),
+                 "hata_sinifi": sinif, "hata_ozeti": ozet, "tepe_rss_mb": round(ru.ru_maxrss / 1024, 1),
                  "cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "gundem_alani": gundem_etiketi(g)}
         csv_ekle(self.s / "gorevler.csv", satir)
 
@@ -386,8 +405,22 @@ class Yurutucu:
                 pass
         time.sleep(5)
         self.topla()
+        self.saatleri_kapat(bas, raporlanan)
         nihai_rapor(self, o, erken=simdi() < bit)
         return 0
+
+    def saatleri_kapat(self, bas, raporlanan):
+        """Döngü tam saatte çıktığı için yazılmayan son saati de yazar (24 saatlik testte 24. saat kalmıştı)."""
+        gecen = max(0.0, (simdi() - bas).total_seconds() / 3600)
+        tam = int(self.cfg["sure_saat"])
+        if self.cfg["sure_saat"] > tam:
+            tam += 1
+        son_saat = int(gecen) if gecen == int(gecen) and gecen > 0 else int(gecen) + 1
+        for h in range(1, min(tam, son_saat) + 1):
+            if h not in raporlanan:
+                saatlik_rapor(self, bas, h)
+                raporlanan.add(h)
+        (self.dur / "raporlanan.json").write_text(json.dumps(sorted(raporlanan)))
 
 
 def _q(x):
@@ -725,7 +758,10 @@ def hata_raporu(y):
     gor = [r for r in csv_oku(y.s / "gorevler.csv") if r["durum"] != "ok"]
     md = ["# Hata raporu", "", f"Toplam başarısız/durdurulan görev: {len(gor)}", "", "## Sınıfa göre", "",
           sayim([r["hata_sinifi"] for r in gor]) or "yok", "", "## Göreve göre", "",
-          sayim([r["gorev"] for r in gor]) or "yok", "", "## Olaylar", ""]
+          sayim([r["gorev"] for r in gor]) or "yok", "", "## Hata özeti", ""]
+    ozetler = [r for r in gor if r["durum"] == "hata" and r.get("hata_ozeti")]
+    md += [f"- {r['gorev']} ({r['hata_sinifi']}): {r['hata_ozeti']}" for r in ozetler] or ["yok"]
+    md += ["", "## Olaylar", ""]
     md += [f"- {o['zaman']} {o['olay']}" for o in csv_oku(y.s / "olaylar.csv")]
     (y.rap / "ERROR_REPORT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
@@ -768,8 +804,18 @@ def cikti_ozeti(p):
         except (OSError, ValueError):
             return f"{p.stat().st_size} bayt (okunamadı)"
         if isinstance(d, dict):
-            return ", ".join(f"{k}: {len(v) if isinstance(v, (list, dict)) else v}" for k, v in list(d.items())[:8]
-                             if isinstance(v, (list, dict, int, float, str)) and len(str(v)) < 80 or isinstance(v, (list, dict)))
+            parca = []
+            for k, v in list(d.items())[:8]:
+                if isinstance(v, list):
+                    ek = ""
+                    if k == "errors" and v:
+                        ek = " (" + hata_ozeti(v[0][-1] if isinstance(v[0], (list, tuple)) and v[0] else v[0], 120) + ")"
+                    parca.append(f"{k}: {len(v)}{ek}")
+                elif isinstance(v, dict):
+                    parca.append(f"{k}: {len(v)}")
+                elif isinstance(v, (int, float, str)) and len(str(v)) < 80:
+                    parca.append(f"{k}: {v}")
+            return ", ".join(parca)
         if isinstance(d, list):
             return f"{len(d)} kayıt"
     return f"{p.stat().st_size} bayt"
@@ -920,15 +966,9 @@ SARMALAYICILAR = {
 # ---------------------------------------------------------------- sınav
 
 def sinav(out, butce_sn=5400, paralel=2):
-    """100 görev sınavının otomatik koşulabilen bölümü (41-60): eski çekme betiği, çıktı test klasörüne.
-    Diğer 80 görevin eski değerlendirmesi kanıt incelemesiyle yapılmıştı; otomatik koşucusu yok, 'ölçülemedi' yazılır."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("global_cozumler20", ROOT / "scripts" / "global_cozumler20.py")
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    m.GOREV, m.CIKTI = ROOT / "config" / "agroengine_benchmark100.json", Path(out)
-    m.main(["tara", "--paralel", str(paralel), "--butce-sn", str(butce_sn)])
-    return sinav_raporu(out)
+    """100 görev. 41–60 mevcut çekme betiği. Diğer 80 ölçülemedi. Puan yazılmaz."""
+    from app.sinav_100 import kos
+    return kos(out, cekme=True, butce_sn=butce_sn, paralel=paralel)
 
 
 def _gorev_olcusu(r):

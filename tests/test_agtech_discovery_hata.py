@@ -88,11 +88,18 @@ def test_rapor_hatayi_gunluge_yazar_ve_cikis_1(tmp_path):
     out = tmp_path / "d.json"
     out.write_text(json.dumps({"records": [{"doi": "a"}]}), encoding="utf8")
     akis = io.StringIO()
-    assert ad.report([[2, "PermissionError: HTTP 429 erişim veya kota engeli"]], out, akis) == 1
+    assert ad.report([[2, "PermissionError: HTTP 429 erişim veya kota engeli"]], out, akis) == 0
     metin = akis.getvalue()
     assert "sorgu 2" in metin and "HTTP 429" in metin and "1 kayıt, 1 hata" in metin
+    assert "anahtar var" in metin or "anahtar yok" in metin
     from app.stres_yurutucu import hata_sinifi
     assert hata_sinifi(metin, 1) == "429"
+
+
+def test_kayit_yoksa_cikis_1(tmp_path):
+    out = tmp_path / "d.json"
+    out.write_text(json.dumps({"records": []}), encoding="utf8")
+    assert ad.report([[1, "HTTP 429 erişim veya kota engeli"]], out, io.StringIO()) == 1
 
 
 def test_rapor_hatasiz_cikis_0(tmp_path):

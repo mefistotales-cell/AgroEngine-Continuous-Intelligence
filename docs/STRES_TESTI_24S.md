@@ -57,7 +57,7 @@ Başarı ölçüsü, motorun en az bir görevi başarıyla bitirmesidir. Yalnız
 
 ## 100 görev sınavı
 
-22. saatte başlar. Otomatik koşabilen bölüm, eski sınavın 41–60 numaralı görevleridir: aynı betik ve aynı görev yapılandırması kullanılır, ilgili yayın, bulgu ve tam metin sayıları eski ham sonuçlarla yan yana yazılır. Öteki 80 görevin eski değerlendirmesi kanıt incelemesiyle yapılmıştı ve otomatik koşucusu yoktur. Bu görevler "ölçülemedi" sayılır, başarılı sayılmaz. Eski yöntemle 100 üzerinden puan, ölçümlerin kanıt incelemesinden sonra verilir; yürütücü puan uydurmaz.
+22. saatte başlar. `app/sinav_100.py` 100 görevin hepsini yazar. 41–60 mevcut çekme betiğidir; çıktı varsa ilgili, bulgu ve tam metin sayılır, durum üretilmez. Diğer 80 görev "ölçülemedi" kalır. Eski 52/100 kanıt incelemesiyle verilmişti. Hedef 80. Koşucu puan yazmaz.
 
 ## Sınırlar
 
