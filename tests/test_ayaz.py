@@ -115,7 +115,7 @@ def test_ozet_kaynaksiz_sayi_uretmez():
          {"ad": "Mersin", "don": {"en_kotu": {"gece": "2026-12-17", "en_dusuk_c": 6.0, "seviye": "dusuk"}},
           "kuraklik": {"seviye": "orta"}}]
     o = calistir.ozet(n)
-    assert "Kozan -0.4 °C" in o["don"] and "Mersin" not in o["don"]
+    assert "Kozan −0,4 °C" in o["don"] and "Mersin" not in o["don"]
     assert "Mersin (orta)" in o["kuraklik"]
     assert calistir.ozet([])["don"] == "Don tahmini bu çalışmada alınamadı."
 
@@ -158,7 +158,7 @@ def test_ozet_ayni_ilcenin_koylerini_tek_satirda_toplar():
         return {"ad": ad, "ilce": ilce, "tur": tur, "il": "Mersin",
                 "don": {"en_kotu": {"gece": "2026-12-17", "en_dusuk_c": c, "seviye": "yuksek" if c <= 0 else "orta"}}}
     o = calistir.ozet([n("Tarsus", "Tarsus", "ilce", 0.5), n("Kulak", "Tarsus", "koy", -1.0), n("Egemen", "Tarsus", "koy", -0.2)])
-    assert o["don"].count("Tarsus") == 1 and "Tarsus (Kulak) -1.0 °C" in o["don"]
+    assert o["don"].count("Tarsus") == 1 and "Tarsus (Kulak) −1,0 °C" in o["don"]
 
 
 def test_ciy_noktasi_ve_gunluk_ozet():

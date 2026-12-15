@@ -50,6 +50,11 @@ def nokta_hesapla(ist, esikler, simdi, iklim_dizini, hatalar):
     return sonuc
 
 
+def _c(v):
+    """Türkçe ondalık: -1.3 → −1,3"""
+    return f"{v:.1f}".replace(".", ",").replace("-", "−")
+
+
 def _gun_adi(iso):
     gunler = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
     aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -78,9 +83,9 @@ def ozet(noktalar):
         en_soguk = min(donlu, key=lambda n: n["don"]["en_kotu"]["en_dusuk_c"])
         k = en_soguk["don"]["en_kotu"]
         don_cumle = (f"Önümüzdeki 5 gecede bölgede don beklenmiyor. En soğuk gece {etiket(en_soguk)}: "
-                     f"{_gun_adi(k['gece'])} gecesi {k['en_dusuk_c']:.1f} °C.")
+                     f"{_gun_adi(k['gece'])} gecesi {_c(k['en_dusuk_c'])} °C.")
     else:
-        parcalar = [f"{etiket(n)} {n['don']['en_kotu']['en_dusuk_c']:.1f} °C ({_gun_adi(n['don']['en_kotu']['gece'])} gecesi)"
+        parcalar = [f"{etiket(n)} {_c(n['don']['en_kotu']['en_dusuk_c'])} °C ({_gun_adi(n['don']['en_kotu']['gece'])} gecesi)"
                     for n in riskli[:5]]
         don_cumle = "Don riski olan yerler: " + ", ".join(parcalar) + "."
     kur = [n for n in noktalar if n.get("kuraklik") and n["kuraklik"].get("seviye") not in (None, "veri_yok")]
