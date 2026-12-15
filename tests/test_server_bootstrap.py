@@ -136,3 +136,15 @@ def test_archive_refresh_gives_up_and_stops_on_size_limit(tmp_path):
     other.mkdir()
     rc, log = _run_refresh(other, [63, 0])  # boyut sınırı: yeniden denenmez
     assert rc == 1 and "curl çıkış 63" in log and "deneme 2" not in log
+
+def test_key_normalization_rejects_unicode_instead_of_silently_mutating():
+    import importlib.util
+    import pytest
+    spec = importlib.util.spec_from_file_location("nk_strict", ROOT / "scripts/server/normalize_key.py")
+    nk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(nk)
+    body = "QUJD" * 40
+    for injected in ("\u200b", "\u00e7", "\ufeff"):
+        raw = f"{nk.BEGIN}\\n{body[:20]}{injected}{body[20:]}\\n{nk.END}\\n"
+        with pytest.raises(ValueError, match="U\\+"):
+            nk.normalize(raw)
