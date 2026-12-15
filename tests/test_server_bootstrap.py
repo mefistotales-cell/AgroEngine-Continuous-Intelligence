@@ -145,6 +145,6 @@ def test_key_normalization_rejects_unicode_instead_of_silently_mutating():
     spec.loader.exec_module(nk)
     body = "QUJD" * 40
     for injected in ("\u200b", "\u00e7", "\ufeff"):
-        raw = f"{nk.BEGIN}\\n{body[:20]}{injected}{body[20:]}\\n{nk.END}\\n"
-        with pytest.raises(ValueError, match="U\\+"):
+        raw = f"{nk.BEGIN}\n{body[:20]}{injected}{body[20:]}\n{nk.END}\n"
+        with pytest.raises(ValueError, match="U\+"):
             nk.normalize(raw)
