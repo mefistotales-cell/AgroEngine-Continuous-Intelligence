@@ -1,20 +1,19 @@
 {
- "guncelleme": "2026-12-15T13:27:16Z",
- "baslangic": "2026-12-14T13:27:19Z",
- "bitis": "2026-12-15T13:27:19Z",
- "gecen_saat": 24.0,
- "asama": "sinav",
- "code_version": "9239269796ccc904981da7fb0027f9ce1b2935c0",
+ "guncelleme": "2026-12-15T17:55:47Z",
+ "baslangic": "2026-12-15T17:44:56Z",
+ "bitis": "2026-12-16T17:44:56Z",
+ "gecen_saat": 0.18,
+ "asama": "baslangic",
+ "code_version": "10a5a5a2b1b4e2ae73f3f47732d0900e9b27caea",
  "calisan": [
-  "haber_zinciri"
+  "agris",
+  "tuik_sdmx"
  ],
- "eszamanlilik_siniri": 12,
+ "eszamanlilik_siniri": 14,
  "baski": 0,
- "ram_pct": 19.9,
- "swap_mb": 190,
- "disk_pct": 27.2,
- "askida": [
-  "agtech"
- ],
+ "ram_pct": 4.9,
+ "swap_mb": 0,
+ "disk_pct": 8.8,
+ "askida": [],
  "publish_enabled": false
 }
