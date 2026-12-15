@@ -924,12 +924,14 @@ def sinav(out, butce_sn=5400, paralel=2):
     Çekme çıktısı yoksa görev ölçülemedi kalır; puan üretilmez."""
     import importlib.util
     from app.sinav_100 import kos
+    from app.sinav_kabul import kos as kabul_kos
     spec = importlib.util.spec_from_file_location("global_cozumler20", ROOT / "scripts" / "global_cozumler20.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     m.GOREV, m.CIKTI = ROOT / "config" / "agroengine_benchmark100.json", Path(out)
     m.main(["tara", "--paralel", str(paralel), "--butce-sn", str(butce_sn)])
     kos(out, cekme=True)
+    kabul_kos(out)
     return sinav_raporu(out)
 
 
