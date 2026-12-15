@@ -10,7 +10,10 @@ Group=agroengine
 # Yapay zekâ anahtarları (editör kararı 14 Aralık 2026: yapay zekâ dahil her şey sunucuda); dosya yoksa model adımları yedek yola düşer.
 EnvironmentFile=-/etc/agroengine/ai.env
 ExecStart=/opt/agroengine/app/scripts/server/cycle.sh
-TimeoutStartSec=45min
+# 4 saat (editör, 15 Aralık 2026). İlk döngü 15:02:45 UTC başladı, kaynak keşfi 15:37:52 UTC'de
+# bitti, 15:47:45 UTC'de 45 dk sınırında kesildi; agtech ve TOB başlamadı. 4 saat, zamanlayıcının
+# 4 saatlik takvimiyle aynı (OnCalendar 00/4). Bellek sınırı 20 GB aynı kalır.
+TimeoutStartSec=4h
 Nice=10
 # Sertleştirme: yalnızca kendi durum klasörüne yazabilir.
 NoNewPrivileges=yes
