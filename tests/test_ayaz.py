@@ -14,7 +14,7 @@ def _met(baslangic, sicakliklar, adim_saat=1, bulut=10.0, ruzgar=1.0, yagis=0.0)
         z = baslangic + timedelta(hours=i * adim_saat)
         anahtar = "next_1_hours" if adim_saat == 1 else "next_6_hours"
         ts.append({"time": z.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                   "data": {"instant": {"details": {"air_temperature": t, "cloud_area_fraction": bulut, "wind_speed": ruzgar}},
+                   "data": {"instant": {"details": {"air_temperature": t, "cloud_area_fraction": bulut, "wind_speed": ruzgar, "relative_humidity": 80.0}},
                             anahtar: {"details": {"precipitation_amount": yagis}}}})
     return {"properties": {"timeseries": ts}}
 
@@ -127,14 +127,14 @@ def test_bulten_ag_olmadan_hatalari_kaydeder(monkeypatch, tmp_path):
     monkeypatch.setattr(kuraklik, "power_getir", patla)
     b = calistir.bulten(simdi=datetime(2026, 12, 15, 6, tzinfo=TR), veri_dizini=str(tmp_path))
     assert {i["il"] for i in b["iller"]} == {"Adana", "Mersin", "Hatay"}
-    assert len(b["hatalar"]) == 40
+    assert len(b["hatalar"]) == 64
     assert all(i["don_seviye"] == "veri_yok" for i in b["iller"])
     assert b["kaynaklar"] and b["uyari_notu"]
 
 
 def test_nokta_listesi_uc_il_ve_koordinatlar_bolgede():
     noktalar = ayar("istasyonlar.json")["noktalar"]
-    assert len({n["id"] for n in noktalar}) == len(noktalar) == 20
+    assert len({n["id"] for n in noktalar}) == len(noktalar) == 32
     for n in noktalar:
         assert 35.8 < n["enlem"] < 37.6 and 32.5 < n["boylam"] < 36.5
         assert n["il"] in ("Adana", "Mersin", "Hatay")
@@ -145,9 +145,28 @@ def test_dogrulama_gercek_bicimde_bulteni_kabul_eder_bozugu_reddeder():
     nokta = {"id": "x", "don": {"geceler": [{"en_dusuk_c": 1.0, "seviye": "orta"}]},
              "kuraklik": {"seviye": "dusuk", "et0_mm": 40.0}}
     b = {"ad": "Ayaz: Don ve Kuraklık Bülteni", "surum": 1, "tarih": "2026-12-15", "uretildi": "x",
-         "iller": [{"il": il, "noktalar": [dict(nokta) for _ in range(7)]} for il in ("Adana", "Mersin", "Hatay")],
+         "iller": [{"il": il, "noktalar": [dict(nokta) for _ in range(11)]} for il in ("Adana", "Mersin", "Hatay")],
          "hatalar": [], "kaynaklar": [1], "uyari_notu": "n", "ozet": {"don": "a", "kuraklik": "b"}}
     assert dogrula.sorunlar(b, date(2026, 12, 15)) == []
     assert any("eski" in x for x in dogrula.sorunlar(b, date(2026, 12, 20)))
     b["iller"][0]["noktalar"][0] = {"id": "y", "don": {"geceler": [{"en_dusuk_c": 80, "seviye": "orta"}]}}
     assert any("aralık dışı" in x for x in dogrula.sorunlar(b, date(2026, 12, 15)))
+
+
+def test_ozet_ayni_ilcenin_koylerini_tek_satirda_toplar():
+    def n(ad, ilce, tur, c):
+        return {"ad": ad, "ilce": ilce, "tur": tur, "il": "Mersin",
+                "don": {"en_kotu": {"gece": "2026-12-17", "en_dusuk_c": c, "seviye": "yuksek" if c <= 0 else "orta"}}}
+    o = calistir.ozet([n("Tarsus", "Tarsus", "ilce", 0.5), n("Kulak", "Tarsus", "koy", -1.0), n("Egemen", "Tarsus", "koy", -0.2)])
+    assert o["don"].count("Tarsus") == 1 and "Tarsus (Kulak) -1.0 °C" in o["don"]
+
+
+def test_ciy_noktasi_ve_gunluk_ozet():
+    assert don.ciy_noktasi(20.0, 100) == 20.0
+    assert don.ciy_noktasi(20.0, 50) == pytest.approx(9.3, abs=0.1)
+    assert don.ciy_noktasi(5.0, None) is None
+    bas = datetime(2026, 12, 15, 0, tzinfo=TR)
+    met = _met(bas, [float(h % 24) for h in range(48)])
+    g = don.gunler(met)
+    assert g[0]["gun"] == "2026-12-15" and g[0]["en_yuksek_c"] == 23.0 and g[0]["en_dusuk_c"] == 0.0
+    assert don.anlik(met)["sicaklik_c"] == 0.0

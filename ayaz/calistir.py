@@ -13,7 +13,7 @@ from .ortak import TR, ayar, yaz_json
 SEVIYE_SIRA = {"yuksek": 3, "orta": 2, "dusuk": 1, "veri_yok": 0}
 KAYNAKLAR = [
     {"ad": "MET Norway Locationforecast 2.0", "url": "https://api.met.no/", "lisans": "CC BY 4.0",
-     "kullanim": "gece en düşük sıcaklık, bulut, rüzgâr, 7 günlük yağış tahmini"},
+     "kullanim": "sıcaklık, bağıl nem, bulut, rüzgâr ve 7 günlük yağış tahmini"},
     {"ad": "NASA LaRC POWER Project (günlük, AG topluluğu)", "url": "https://power.larc.nasa.gov/",
      "lisans": "kamuya açık, atıf ile", "kullanim": "günlük en yüksek/en düşük sıcaklık ve yağış, 2001–2025 iklim dağılımı"},
     {"ad": "FAO-56 (Allen ve ark. 1998), Hargreaves denklemi", "url": "https://www.fao.org/4/x0490e/x0490e00.htm",
@@ -27,13 +27,15 @@ UYARI_NOTU = ("Bu bülten model tahminine ve uydu/yeniden analiz verisine dayan�
 
 
 def nokta_hesapla(ist, esikler, simdi, iklim_dizini, hatalar):
-    sonuc = {k: ist[k] for k in ("id", "ad", "il", "enlem", "boylam")}
+    sonuc = {k: ist.get(k) for k in ("id", "ad", "il", "ilce", "tur", "enlem", "boylam")}
     try:
         met = don.met_getir(ist)
         geceler = don.geceler(met, esikler, simdi=simdi)
         sonuc["don"] = {"geceler": geceler,
                         "en_kotu": min(geceler, key=lambda g: g["en_dusuk_c"]) if geceler else None}
         sonuc["yagis_7g_mm"] = don.yagis_toplami(met)
+        sonuc["anlik"] = don.anlik(met)
+        sonuc["gunler"] = don.gunler(met)
     except Exception as e:  # bir noktanın hatası bülteni durdurmaz
         hatalar.append({"nokta": ist["id"], "modul": "don", "hata": f"{type(e).__name__}: {e}"[:300]})
         sonuc["don"] = None
@@ -58,25 +60,35 @@ def _gun_adi(iso):
 def ozet(noktalar):
     """Yalnız hesaplanmış değerlerden kısa özet cümleleri kurar."""
     donlu = [n for n in noktalar if n.get("don") and n["don"]["en_kotu"]]
-    riskli = sorted((n for n in donlu if n["don"]["en_kotu"]["seviye"] != "dusuk"),
+    # Aynı ilçedeki köyler tek satırda: ilçenin en soğuk noktası yazılır.
+    ilce_en = {}
+    for n in donlu:
+        anahtar = (n.get("il"), n.get("ilce") or n["ad"])
+        if anahtar not in ilce_en or n["don"]["en_kotu"]["en_dusuk_c"] < ilce_en[anahtar]["don"]["en_kotu"]["en_dusuk_c"]:
+            ilce_en[anahtar] = n
+
+    def etiket(n):
+        return f"{n['ilce']} ({n['ad']})" if n.get("tur") == "koy" and n.get("ilce") else n["ad"]
+
+    riskli = sorted((n for n in ilce_en.values() if n["don"]["en_kotu"]["seviye"] != "dusuk"),
                     key=lambda n: n["don"]["en_kotu"]["en_dusuk_c"])
     if not donlu:
         don_cumle = "Don tahmini bu çalışmada alınamadı."
     elif not riskli:
         en_soguk = min(donlu, key=lambda n: n["don"]["en_kotu"]["en_dusuk_c"])
         k = en_soguk["don"]["en_kotu"]
-        don_cumle = (f"Önümüzdeki 5 gecede bölgede don beklenmiyor. En soğuk gece {en_soguk['ad']}'de "
+        don_cumle = (f"Önümüzdeki 5 gecede bölgede don beklenmiyor. En soğuk gece {etiket(en_soguk)}: "
                      f"{_gun_adi(k['gece'])} gecesi {k['en_dusuk_c']:.1f} °C.")
     else:
-        parcalar = [f"{n['ad']} {n['don']['en_kotu']['en_dusuk_c']:.1f} °C ({_gun_adi(n['don']['en_kotu']['gece'])} gecesi)"
-                    for n in riskli[:4]]
-        don_cumle = "Don riski olan noktalar: " + ", ".join(parcalar) + "."
+        parcalar = [f"{etiket(n)} {n['don']['en_kotu']['en_dusuk_c']:.1f} °C ({_gun_adi(n['don']['en_kotu']['gece'])} gecesi)"
+                    for n in riskli[:5]]
+        don_cumle = "Don riski olan yerler: " + ", ".join(parcalar) + "."
     kur = [n for n in noktalar if n.get("kuraklik") and n["kuraklik"].get("seviye") not in (None, "veri_yok")]
     if not kur:
         kur_cumle = "Kuraklık göstergesi bu çalışmada hesaplanamadı."
     else:
-        yuksek = [n["ad"] for n in kur if n["kuraklik"]["seviye"] == "yuksek"]
-        orta = [n["ad"] for n in kur if n["kuraklik"]["seviye"] == "orta"]
+        yuksek = list(dict.fromkeys(n.get("ilce") or n["ad"] for n in kur if n["kuraklik"]["seviye"] == "yuksek"))
+        orta = [a for a in dict.fromkeys(n.get("ilce") or n["ad"] for n in kur if n["kuraklik"]["seviye"] == "orta") if a not in yuksek]
         if not yuksek and not orta:
             kur_cumle = "Son 30 günün su açığı bütün noktalarda 2001–2025 aynı dönemin olağan aralığında."
         else:
