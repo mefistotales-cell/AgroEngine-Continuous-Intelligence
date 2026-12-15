@@ -970,14 +970,18 @@ SARMALAYICILAR = {
 # ---------------------------------------------------------------- sınav
 
 def sinav(out, butce_sn=5400, paralel=2):
-    """100 görev sınavının otomatik koşulabilen bölümü (41-60): eski çekme betiği, çıktı test klasörüne.
-    Diğer 80 görevin eski değerlendirmesi kanıt incelemesiyle yapılmıştı; otomatik koşucusu yok, 'ölçülemedi' yazılır."""
+    """Görev 41–60 eski çekme betiği. 100 satır app.sinav_100 ile yazılır.
+    Çekme çıktısı yoksa görev ölçülemedi kalır; puan üretilmez."""
     import importlib.util
+    from app.sinav_100 import kos
+    from app.sinav_kabul import kos as kabul_kos
     spec = importlib.util.spec_from_file_location("global_cozumler20", ROOT / "scripts" / "global_cozumler20.py")
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     m.GOREV, m.CIKTI = ROOT / "config" / "agroengine_benchmark100.json", Path(out)
     m.main(["tara", "--paralel", str(paralel), "--butce-sn", str(butce_sn)])
+    kos(out, cekme=True)
+    kabul_kos(out)
     return sinav_raporu(out)
 
 
