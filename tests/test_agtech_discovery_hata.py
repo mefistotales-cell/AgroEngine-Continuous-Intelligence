@@ -91,6 +91,7 @@ def test_rapor_hatayi_gunluge_yazar_ve_cikis_1(tmp_path):
     assert ad.report([[2, "PermissionError: HTTP 429 erişim veya kota engeli"]], out, akis) == 1
     metin = akis.getvalue()
     assert "sorgu 2" in metin and "HTTP 429" in metin and "1 kayıt, 1 hata" in metin
+    assert "anahtar var" in metin or "anahtar yok" in metin
     from app.stres_yurutucu import hata_sinifi
     assert hata_sinifi(metin, 1) == "429"
 

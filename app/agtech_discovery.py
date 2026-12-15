@@ -169,7 +169,12 @@ def report(errors, out, stream=None):
         kayit = 0
     for index, metin in errors:
         print(f"agtech_discovery: sorgu {index}: {metin}", file=stream)
-    print(f"agtech_discovery: {kayit} kayıt, {len(errors)} hata", file=stream)
+    from app.dis_kaynak_erisim import openalex_anahtar_var
+    print(
+        f"agtech_discovery: {kayit} kayıt, {len(errors)} hata; anahtar {'var' if openalex_anahtar_var() else 'yok'}",
+        file=stream,
+    )
+    # Hata varken çıkış 1 kalır. Kayıt olsa bile hata gizlenmez.
     return 1 if errors else 0
 
 
