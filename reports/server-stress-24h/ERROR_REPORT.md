@@ -1,14 +1,14 @@
 # Hata raporu
 
-Toplam başarısız/durdurulan görev: 149
+Toplam başarısız/durdurulan görev: 152
 
 ## Sınıfa göre
 
-bellek 123, diger 22, zaman_asimi 4
+bellek 123, diger 25, zaman_asimi 4
 
 ## Göreve göre
 
-tob_belge 42, tuik_sdmx 34, kuyruk_kesfi 31, agtech 21, haber_zinciri 11, bilim 4, tam_metin 4, maliyet_kesif 1, turkiye_arama 1
+tob_belge 42, tuik_sdmx 34, kuyruk_kesfi 31, agtech 24, haber_zinciri 11, bilim 4, tam_metin 4, maliyet_kesif 1, turkiye_arama 1
 
 ## Olaylar
 
@@ -150,3 +150,4 @@ tob_belge 42, tuik_sdmx 34, kuyruk_kesfi 31, agtech 21, haber_zinciri 11, bilim 
 - 2026-12-15T09:27:21Z aşama: dayaniklilik
 - 2026-12-15T09:42:37Z agtech 3 kez üst üste başarısız (diger); bu aşama boyunca askıda
 - 2026-12-15T11:27:19Z aşama: sinav
+- 2026-12-15T11:42:35Z agtech 3 kez üst üste başarısız (diger); bu aşama boyunca askıda
