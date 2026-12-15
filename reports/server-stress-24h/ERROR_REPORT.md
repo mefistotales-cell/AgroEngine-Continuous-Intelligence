@@ -1,14 +1,14 @@
 # Hata raporu
 
-Toplam başarısız/durdurulan görev: 122
+Toplam başarısız/durdurulan görev: 146
 
 ## Sınıfa göre
 
-bellek 102, diger 16, zaman_asimi 4
+bellek 123, diger 19, zaman_asimi 4
 
 ## Göreve göre
 
-tuik_sdmx 34, tob_belge 33, kuyruk_kesfi 22, agtech 15, haber_zinciri 11, tam_metin 4, bilim 2, maliyet_kesif 1
+tob_belge 42, tuik_sdmx 34, kuyruk_kesfi 31, agtech 18, haber_zinciri 11, bilim 4, tam_metin 4, maliyet_kesif 1, turkiye_arama 1
 
 ## Olaylar
 
@@ -125,3 +125,25 @@ tuik_sdmx 34, tob_belge 33, kuyruk_kesfi 22, agtech 15, haber_zinciri 11, tam_me
 - 2026-12-15T05:00:22Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
 - 2026-12-15T05:00:27Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
 - 2026-12-15T05:27:19Z aşama: yogun_arastirma_ogrenme
+- 2026-12-15T05:42:36Z agtech 3 kez üst üste başarısız (diger); bu aşama boyunca askıda
+- 2026-12-15T06:22:03Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T06:22:08Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T06:30:14Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T06:30:19Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T06:39:55Z bellek baskısı: bilim durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T06:41:05Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T06:41:10Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T06:52:35Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T06:52:45Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:02:41Z bellek baskısı: bilim durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:02:51Z bellek baskısı: turkiye_arama durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:02:56Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:03:01Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:12:02Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:12:07Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:22:57Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:23:02Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:31:53Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:31:58Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:43:19Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T07:43:24Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
