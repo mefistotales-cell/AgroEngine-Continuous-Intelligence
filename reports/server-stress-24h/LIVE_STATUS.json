@@ -1,20 +1,18 @@
 {
- "guncelleme": "2026-12-15T10:58:28Z",
+ "guncelleme": "2026-12-15T11:37:50Z",
  "baslangic": "2026-12-14T13:27:19Z",
  "bitis": "2026-12-15T13:27:19Z",
- "gecen_saat": 21.52,
- "asama": "dayaniklilik",
+ "gecen_saat": 22.18,
+ "asama": "sinav",
  "code_version": "9239269796ccc904981da7fb0027f9ce1b2935c0",
  "calisan": [
-  "kuyruk_kesfi"
+  "sinav"
  ],
  "eszamanlilik_siniri": 12,
  "baski": 0,
- "ram_pct": 18.9,
+ "ram_pct": 18.6,
  "swap_mb": 193,
  "disk_pct": 27.1,
- "askida": [
-  "agtech"
- ],
+ "askida": [],
  "publish_enabled": false
 }

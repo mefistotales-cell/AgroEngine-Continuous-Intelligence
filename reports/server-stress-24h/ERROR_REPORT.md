@@ -149,3 +149,4 @@ tob_belge 42, tuik_sdmx 34, kuyruk_kesfi 31, agtech 21, haber_zinciri 11, bilim 
 - 2026-12-15T07:43:24Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
 - 2026-12-15T09:27:21Z aşama: dayaniklilik
 - 2026-12-15T09:42:37Z agtech 3 kez üst üste başarısız (diger); bu aşama boyunca askıda
+- 2026-12-15T11:27:19Z aşama: sinav
