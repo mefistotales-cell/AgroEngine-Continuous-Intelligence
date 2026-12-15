@@ -1,16 +1,37 @@
-# Saat 03 (2026-12-14T15:27:19Z – 2026-12-14T16:27:19Z UTC)
+# Saat 03 (2026-12-15T19:44:56Z – 2026-12-15T20:44:56Z UTC)
 
-1. **Kapasite:** CPU ort. %14.8 (en çok %71.8, p95 %69.2); RAM ort. %25.6 (en çok %78.2); ölçüm 60 dakika.
+1. **Kapasite:** CPU ort. %6.0 (en çok %40.3, p95 %24.8); RAM ort. %4.6 (en çok %9.7); ölçüm 60 dakika.
 2. **Çalışan motorlar (17/23, en az bir görevi başarıyla bitiren):** arge_proje, arsivleme, bilgi_dogrulama, bilim_tablo, bilimsel, cok_dilli, dunya_kaynak, ekonomik_hesap, gorev_yonetimi, grafik_veri, iklim, kalici_hafiza, ortak_ogrenme, pdf_belge, tarim_istatistik, turkiye_kaynak, turkiye_uyarlama
-3. **Tamamlanan görev:** 44 başarılı, 0 hatalı, 0 durdurulan.
-4. **Yeni doğrulanmış bilgi:** ölçülmedi. Test veritabanı satır artışı (doğrulama durumu ayrı): 533.
+3. **Tamamlanan görev:** 36 başarılı, 0 hatalı, 0 durdurulan.
+4. **Yeni doğrulanmış bilgi:** ölçülmedi. Test veritabanı satır artışı (doğrulama durumu ayrı): 272.
 5. **Hata:** 0; sınıflar: yok
 6. **Başarısız kaynak/görev:** yok
-7. **Yapay zekâ:** sıra deepseek → groq → openrouter; deepseek 6 çağrı (6 başarılı), groq 0 çağrı (0 başarılı), openrouter 0 çağrı (0 başarılı); DeepSeek bakiyesi: 11.98 USD; test biriminde DeepSeek günlük sınır ve 2 USD tabanı kaldırıldı (editör 16.03), otomatik yükleme yok
-8. **Bilgi hazinesi büyümesi (test veritabanı):** {"analysis_queue": 4, "intake_sightings": 170, "intake_versions": 170, "knowledge_entries": 187, "source_yield": 2}
-9. **Öğrenme:** öğrenme motoruna bağlı 9 görev (9 başarılı); deneyim belleği kuyrukta (görev günlüğü).
-10. **Darboğaz:** bellek baskısı 4 dakika; ortalama 1.8 görev kilit/kapasite bekledi; en uzun görevler: tob_belge 540.5 sn, kuyruk_kesfi 405.3 sn, haber_zinciri 395.8 sn
-11. **Sonraki saat:** aşama 'kaynak_taramasi'; askıdaki görevler: agtech
+7. **Yapay zekâ:** sıra deepseek → groq → openrouter; deepseek 4 çağrı (4 başarılı), groq 0 çağrı (0 başarılı), openrouter 0 çağrı (0 başarılı); DeepSeek bakiyesi: 11.96 USD; test biriminde DeepSeek günlük sınır ve 2 USD tabanı kaldırıldı (editör 16.03), otomatik yükleme yok
+8. **Bilgi hazinesi büyümesi (test veritabanı):** {"analysis_queue": 14, "intake_sightings": 53, "intake_versions": 53, "knowledge_entries": 150, "source_yield": 2}
+9. **Öğrenme:** öğrenme motoruna bağlı 8 görev (8 başarılı); deneyim belleği kuyrukta (görev günlüğü).
+10. **Darboğaz:** ortalama 2.7 görev kilit/kapasite bekledi; en uzun görevler: tam_metin 800.4 sn, haber_zinciri 740.4 sn, tam_metin 510.3 sn
+11. **Sonraki saat:** aşama 'kaynak_taramasi'; askıdaki görevler: yok
+
+## Gündem alanı dağılımı
+
+Ölçü 'gorev': sunucu görev çalışmaları (görev adına bağlı etiket); 'kuyruk': araştırma kuyruğundan o saat alınan görevler. 'belirsiz': alan belirlenemedi (ayrı sayılır); 'diger': konusu gündemde ağırlıksız olarak bildirilmiş.
+
+| Ölçü | Alan | Sayı | Süre (sn) | Pay % | Hedef % |
+|---|---|---|---|---|---|
+| gorev | tarim_teknolojisi | 0 | 0.0 | 0.0 | 25 |
+| gorev | hayvancilik_yem | 0 | 0.0 | 0.0 | 25 |
+| gorev | uretim_maliyetleri | 0 | 0.0 | 0.0 | 25 |
+| gorev | patent_arge | 0 | 0.0 | 0.0 | 15 |
+| gorev | iklim_su_toprak | 1 | 5.0 | 2.8 | 10 |
+| gorev | diger | 4 | 20.0 | 11.1 |  |
+| gorev | belirsiz | 31 | 4332.7 | 86.1 |  |
+| kuyruk | tarim_teknolojisi | 0 |  | 0.0 | 25 |
+| kuyruk | hayvancilik_yem | 0 |  | 0.0 | 25 |
+| kuyruk | uretim_maliyetleri | 4 |  | 100.0 | 25 |
+| kuyruk | patent_arge | 0 |  | 0.0 | 15 |
+| kuyruk | iklim_su_toprak | 0 |  | 0.0 | 10 |
+| kuyruk | diger | 0 |  | 0.0 |  |
+| kuyruk | belirsiz | 0 |  | 0.0 |  |
 
 ## Olaylar
 
@@ -19,47 +40,39 @@
 
 | Görev | Durum | Süre (sn) | Tepe RSS (MB) | Hata |
 |---|---|---|---|---|
-| grafik | ok | 5.0 | 100.6 |  |
-| kuresel_kesif | ok | 5.0 | 100.6 |  |
-| onarim_adaylari | ok | 5.0 | 100.6 |  |
-| haber_zinciri | ok | 395.8 | 206.5 |  |
-| kaynak_kesfi | ok | 5.0 | 100.6 |  |
-| turkiye_arama | ok | 15.0 | 109.4 |  |
-| uyari | ok | 5.0 | 120.3 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| tam_metin | ok | 185.1 | 100.6 |  |
-| tob_belge | ok | 5.0 | 100.6 |  |
-| bilim | ok | 10.0 | 133.2 |  |
-| tam_metin | ok | 80.1 | 100.6 |  |
-| borsa | ok | 5.0 | 100.6 |  |
-| agris | ok | 5.0 | 100.6 |  |
-| arsiv | ok | 5.0 | 100.6 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| tob_belge | ok | 5.0 | 100.6 |  |
-| bilim | ok | 10.0 | 133.2 |  |
-| tam_metin | ok | 75.0 | 100.6 |  |
-| kuyruk_kesfi | ok | 405.3 | 100.6 |  |
-| derin_arastirma | ok | 5.0 | 100.6 |  |
-| kuyruk_uret | ok | 5.0 | 100.6 |  |
-| tam_metin | ok | 40.0 | 100.6 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| bilim | ok | 10.0 | 131.9 |  |
-| grafik | ok | 5.0 | 100.6 |  |
-| turkiye_arama | ok | 15.0 | 109.2 |  |
-| tob_belge | ok | 540.5 | 2687.9 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| tam_metin | ok | 25.0 | 100.6 |  |
-| bilim | ok | 10.0 | 132.0 |  |
-| kuyruk_kesfi | ok | 340.3 | 100.6 |  |
-| tam_metin | ok | 75.0 | 100.6 |  |
-| tob_belge | ok | 5.0 | 100.6 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| bilim | ok | 10.0 | 132.5 |  |
-| kuyruk_uret | ok | 5.0 | 100.6 |  |
-| tam_metin | ok | 170.1 | 100.6 |  |
-| tob_belge | ok | 5.0 | 100.6 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| haber_zinciri | ok | 390.3 | 199.8 |  |
-| onarim_kesfi | ok | 5.0 | 100.6 |  |
-| tam_metin | ok | 80.1 | 100.6 |  |
-| bilim | ok | 10.0 | 133.7 |  |
+| tob_erisim | ok | 5.0 | 117.8 |  |
+| kuyruk_kesfi | ok | 435.8 | 113.2 |  |
+| bilim | ok | 70.0 | 149.7 |  |
+| onarim_adaylari | ok | 5.0 | 117.8 |  |
+| tob_erisim | ok | 5.0 | 117.8 |  |
+| kuresel_kesif | ok | 5.0 | 117.8 |  |
+| grafik | ok | 5.0 | 117.8 |  |
+| kaynak_kesfi | ok | 5.0 | 117.8 |  |
+| tam_metin | ok | 800.4 | 1894.0 |  |
+| uyari | ok | 5.0 | 126.8 |  |
+| bilim | ok | 5.0 | 117.8 |  |
+| turkiye_arama | ok | 20.0 | 117.8 |  |
+| tob_belge | ok | 390.2 | 2365.5 |  |
+| tob_erisim | ok | 45.0 | 117.8 |  |
+| kuyruk_kesfi | ok | 430.2 | 117.8 |  |
+| kuyruk_uret | ok | 5.0 | 117.8 |  |
+| tam_metin | ok | 510.3 | 1901.8 |  |
+| tob_belge | ok | 5.0 | 117.8 |  |
+| tob_erisim | ok | 5.0 | 117.8 |  |
+| haber_zinciri | ok | 740.4 | 261.0 |  |
+| borsa | ok | 5.0 | 117.8 |  |
+| bilim | ok | 70.0 | 145.4 |  |
+| agris | ok | 5.0 | 117.8 |  |
+| tob_erisim | ok | 5.0 | 117.8 |  |
+| tam_metin | ok | 185.1 | 117.8 |  |
+| arsiv | ok | 5.0 | 117.8 |  |
+| tob_belge | ok | 5.0 | 117.8 |  |
+| grafik | ok | 5.0 | 117.8 |  |
+| turkiye_arama | ok | 20.0 | 117.8 |  |
+| kuyruk_kesfi | ok | 375.2 | 117.8 |  |
+| derin_arastirma | ok | 5.0 | 117.8 |  |
+| tam_metin | ok | 155.1 | 117.8 |  |
+| bilim | ok | 5.0 | 117.8 |  |
+| tob_erisim | ok | 5.0 | 117.8 |  |
+| kuyruk_uret | ok | 5.0 | 117.8 |  |
+| tob_belge | ok | 5.0 | 117.8 |  |
