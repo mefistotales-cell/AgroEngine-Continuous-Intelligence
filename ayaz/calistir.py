@@ -22,7 +22,8 @@ KAYNAKLAR = [
 UYARI_NOTU = ("Bu bülten model tahminine ve uydu/yeniden analiz verisine dayanır; tarladaki ölçümün yerini tutmaz. "
               "Don seviyesi 2 metredeki hava sıcaklığına göredir, bitki seviyesi daha soğuk olabilir. "
               "Kuraklık seviyesi son 30 günün su açığının 2001–2025 aynı dönemine göre yüzdeliğidir (75 ve 90 sınırları "
-              "modelleme seçimidir); resmî kuraklık ilanı değildir.")
+              "modelleme seçimidir); resmî kuraklık ilanı değildir. NASA POWER yaklaşık 50 km'lik ızgara kullanır; "
+              "yakın ilçeler (örneğin Adana ile Ceyhan) aynı kuraklık değerini alabilir.")
 
 
 def nokta_hesapla(ist, esikler, simdi, iklim_dizini, hatalar):

@@ -13,7 +13,9 @@ AgroEngine motorundan bağımsızdır: yalnız Python standart kütüphanesini k
 | Kuraklık (son 30 gün) | NASA POWER günlük (T2M_MAX, T2M_MIN, PRECTOTCORR) | FAO-56 Hargreaves ET0 eksi yağış = su açığı; 2001–2025 aynı dönemin dağılımına göre yüzdelik. ≥90 yüksek, 75–90 orta (modelleme seçimi). |
 
 NASA POWER verisi yaklaşık 2–3 gün geriden gelir; bülten son geçerli günü (`son_veri_gunu`) yazar. -999 eksik değerleri
-atlanır, 30 günün 27'sinden azı geçerliyse hesap yapılmaz.
+atlanır, 30 günün 27'sinden azı geçerliyse hesap yapılmaz. POWER ızgarası yaklaşık 0,5° × 0,625° (≈50 km) olduğu için
+yakın ilçeler aynı hücreye düşüp aynı kuraklık değerini alabilir (ör. Adana–Ceyhan, Antakya–Samandağ); don tahmini ise
+noktaya özeldir.
 
 ## Sınırlar
 
