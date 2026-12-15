@@ -1,6 +1,7 @@
 """24 saatlik sunucu testi yürütücüsü: karar işlevleri, kısa gerçek koşu ve raporlar (ağ yok)."""
 import json
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 from app import stres_yurutucu as sy
@@ -96,6 +97,16 @@ def test_kisa_gercek_kosu_ve_raporlar(tmp_path):
     for i in range(1, 12):
         assert f"{i}. **" in md
     assert "Başarısız ve ölçülemeyen hiçbir şey başarılı sayılmadı" in (rap / "FINAL_REPORT.md").read_text()
+
+
+def test_kalici_gorev_hemen_tekrarlanmaz(tmp_path):
+    y = sy.Yurutucu(kisa_cfg(), tmp_path)
+    assert y.kos() == 0
+    y2 = sy.Yurutucu(kisa_cfg(), tmp_path)
+    assert y2.durum["iyi"]["sonraki"] > time.time()
+    assert "iyi" not in sy.adaylar(y2.gorevler, y2.durum, set(), time.time(), [])
+    assert all(r.get("tekrar") and r.get("sonraki") for r in sy.csv_oku(tmp_path / "stres" / "gorevler.csv"))
+    assert json.loads((tmp_path / "stres" / "durum" / "oturum.json").read_text())["asama"] == "tek"
 
 
 def test_yeniden_baslamada_ayni_pencere(tmp_path):
