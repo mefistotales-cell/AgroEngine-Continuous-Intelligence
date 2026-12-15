@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sunucu ölçümü",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["aciklama", "publish_enabled", "olcum_zamani", "vcpu", "ram_toplam_mb", "ram_kullanilan_mb", "ram_available_mb", "disk_toplam_g", "disk_kullanilan_g", "disk_yuzde", "isletim_sistemi", "python", "code_version", "bellek_tavan", "dongu", "dongu_baslangic", "dongu_adim", "dongu_adim_sure", "son_ok_adim", "agtech", "timer", "stres"],
+  "properties": {
+    "aciklama": {"type": "string"},
+    "publish_enabled": {"const": false},
+    "olcum_zamani": {"type": "string"},
+    "vcpu": {"type": "integer", "minimum": 1},
+    "ram_toplam_mb": {"type": "integer"},
+    "ram_kullanilan_mb": {"type": "integer"},
+    "ram_available_mb": {"type": "integer"},
+    "disk_toplam_g": {"type": "integer"},
+    "disk_kullanilan_g": {"type": "integer"},
+    "disk_yuzde": {"type": "number", "maximum": 100},
+    "isletim_sistemi": {"type": "string"},
+    "python": {"type": "string"},
+    "code_version": {"type": "string"},
+    "bellek_tavan": {"const": "20G"},
+    "dongu": {"type": "string"},
+    "dongu_baslangic": {"type": "string"},
+    "dongu_adim": {"type": "string"},
+    "dongu_adim_sure": {"type": "string"},
+    "son_ok_adim": {"type": "string"},
+    "agtech": {"type": "string"},
+    "timer": {"type": "string"},
+    "stres": {"type": "string"}
+  }
+}

@@ -11,6 +11,8 @@ CONFIGS = ["global_sources", "research", "engine_candidates", "visual_engine_can
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+CONFIGS.append("sunucu_olcum")
+
 
 CONFIGS.append("motor_sozlesmesi")
 
