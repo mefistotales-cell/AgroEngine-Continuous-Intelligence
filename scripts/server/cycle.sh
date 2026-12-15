@@ -102,11 +102,13 @@ step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckd
 # Tam metin incelemesi (14 Aralık 2026): bekleyen bilim künyelerinden en çok 5'i Europe PMC JATS'ten, yoksa izinli yayıncı
 # PDF'inden okunur (PDF'te Docling ayrı süreçte; tek belge en çok 300 sn). Çıktı science-fulltext.json → knowledge adımı
 # aynı anahtarın yeni sürümü olarak hazineye yazar (tek yazar). Bu adım eksikti: künyeler hiç okunmuyordu (94 bekliyordu).
+# Süre 900 sn (15 Aralık 2026): 24 saatlik testte 4 çalışma tam 450 sn'de kesildi, tepe bellek 1956-2162 MB (Docling
+# sürüyordu). 420 sn, tek belgenin 300 sn sınırından kısaydı.
 if [ -d "$STATE/docling-modeller" ]; then
-  step science_fulltext timeout 420 env DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1 \
+  step science_fulltext timeout 900 env DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1 \
     "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 5
 else
-  step science_fulltext timeout 420 "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 5
+  step science_fulltext timeout 900 "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 5
 fi
 # AGRIS pilotu (config/agris_pilot.json): seçilmiş sağlayıcıların yeni/güncellenen künyeleri → agris-seed.json →
 # knowledge adımı bilim kuyruğuna (origin=science) yazar. Haftalık zamanlama kapalıyken yalnız ilk koşu yapılır.

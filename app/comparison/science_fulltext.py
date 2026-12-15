@@ -326,8 +326,8 @@ def _docling_child(pdf_bytes, cfg):
 
 
 def docling_isolated(pdf_bytes, cfg, timeout_s):
-    """Docling'i ayrı süreçte çalıştırır: modeller ve sayfa görüntüleri her belgeden sonra bırakılır (sunucu 4 GB, servis
-    sınırı 2 GB). Süre dolarsa alt süreç sonlandırılır ve TimeoutError fırlar. → (bloklar, tablolar, tepe MB)."""
+    """Docling'i ayrı süreçte çalıştırır: modeller ve sayfa görüntüleri her belgeden sonra bırakılır.
+    Süre dolarsa alt süreç sonlandırılır ve TimeoutError fırlar. → (bloklar, tablolar, tepe MB)."""
     import multiprocessing
     from app.comparison import science_fulltext as modul  # -m ile çalışınca da işlev adıyla taşınabilir olsun
     pool = multiprocessing.get_context("spawn").Pool(1, maxtasksperchild=1)

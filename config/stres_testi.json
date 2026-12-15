@@ -243,6 +243,7 @@
     "db",
     "yz"
    ],
+   "kosul_dosya": "{OUT}/gaps-report.json",
    "aralik_dk": 10,
    "zaman_asimi_sn": 900,
    "komut": [
@@ -268,7 +269,7 @@
     "docling"
    ],
    "aralik_dk": 5,
-   "zaman_asimi_sn": 450,
+   "zaman_asimi_sn": 900,
    "ciktilar": [
     "{OUT}/science-fulltext.json"
    ],

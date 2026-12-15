@@ -21,6 +21,9 @@ ReadWritePaths=/var/lib/agroengine
 ProtectKernelTunables=yes
 ProtectControlGroups=yes
 RestrictSUIDSGID=yes
-# 3 GB (editör kararı, 14 Aralık 2026): tek belgenin Docling dönüşümü 2,1-2,4 GB ölçüldü (TURJAF 2.432 MB, alt süreçte).
-# Sunucu 4 GB; izleyici servisi 256 MB ve sistem için ~0,7 GB kalır, 2 GB takas ayrıca var.
-MemoryMax=3G
+# 20 GB (editör kararı, 15 Aralık 2026). 14-15 Aralık testinde sınır 3 GB idi: 1438 dakikanın 286'sında
+# baskı vardı, cgroup kullanımı 2373-2923 MB (boş yer 700 MB eşiğinin altı). Sunucu belleği 3915 MB iken
+# boş bellek %15'in altına inmedi (en az 853 MB); PSI ve takas eşiği tetiklenmedi. Aynı kullanım 20 GB
+# sınırda 700 MB boş eşiğini aşmaz. Eşikler (cgroup_bos_min_mb 700, hafif_max 12) bu yüzden duruyor;
+# 700→450 ve 12→6 önerisi 3 GB sınıra göreydi. Yeni ölçüm olmadan bellek durması bitti denmez.
+MemoryMax=20G

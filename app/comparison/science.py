@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -461,6 +462,11 @@ def main(argv=None):
     a.add_argument("output", nargs="?", default="pilot-output")
     a.add_argument("--queue", help="Bekleyen analiz kuyruğu (research.duckdb); verilmezse kalıcı değildir")
     args = a.parse_args(argv)
+    rapor = Path(args.output) / "gaps-report.json"
+    if not rapor.is_file():
+        # gaps adımı bu dosyayı yazar. Dosya yokken başlamak (testte haber zincirinden önce) iz bırakmadan çıkış 1 veriyordu.
+        print(f"science: gaps-report.json yok, bu tur atlandı ({rapor})", file=sys.stderr)
+        raise SystemExit(1)
     from app.analysis_queue import Queue
     queue = Queue.load(args.queue)
     summary = run(args.output, queue=queue, archive=args.queue)

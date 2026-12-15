@@ -6,14 +6,14 @@ Editör talimatı: 14 Aralık 2026 15.01 TSİ. Araştırma, veri toplama, belge 
 
 - `app/stres_yurutucu.py`: yürütücü. Görev komutları `scripts/server/cycle.sh` ile aynıdır, yeni araştırma mantığı yoktur.
 - `config/stres_testi.json` (+ şema): görevler, motor eşlemesi, eşikler, aşamalar.
-- `deploy/systemd/agroengine-stres.service`: deploy ile kurulur, başlatılmaz. Bellek sınırı olağan döngüyle aynı: 3 GB.
+- `deploy/systemd/agroengine-stres.service`: deploy ile kurulur, başlatılmaz. Bellek sınırı olağan döngüyle aynı: 20 GB (editör kararı, 15 Aralık 2026). 14-15 Aralık testi 3 GB sınırla koştu.
 - `scripts/server/ai_env.py` (Server bootstrap iş akışı adımı): GitHub Secrets'taki Groq, OpenRouter, DeepSeek ve Gemini anahtarlarını sunucuda `/etc/agroengine/ai.env` dosyasına yazar (640 root:agroengine). Değerler loga düşmez. Anthropic, Mistral, SambaNova ve Ollama taşınmaz. DeepSeek sınırları kodda kalır: günde 60 çağrı, 2 USD bakiye tabanı.
 - `.github/workflows/stres-rapor.yml`: saatlik raporları sunucudan yalnız okur, `test/server-stress-24h` dalına `reports/server-stress-24h/` altında yazar.
 
 ## Çalıştırma
 
 1. Server bootstrap → `deploy` (kod ve birim; iş akışı adımı eklendiğinde yapay zekâ ortam dosyası da).
-2. Başlatma: depoya `deploy/server/stres-istegi` eklenir (ilk satır istek kimliği, ör. `2026-12-14a`), birleşir, ardından `deploy` çalışır. Aynı kimlik bir kez başlatılır. İş akışına `stres-baslat` seçeneği eklenince o da kullanılabilir. Olağan döngü durur, test 24 saat sürer, sonra olağan döngü kendiliğinden geri açılır.
+2. Başlatma: depoya `deploy/server/stres-istegi` eklenir (ilk satır istek kimliği), birleşir, ardından `deploy` çalışır. Aynı kimlik bir kez başlatılır. `2026-12-14a` isteği 15 Aralık 2026'da kaldırıldı; dosya yokken deploy yeni test başlatmaz. İş akışına `stres-baslat` seçeneği eklenince o da kullanılabilir. Olağan döngü durur, test 24 saat sürer, sonra olağan döngü kendiliğinden geri açılır.
 3. Durum: `status` adımı canlı durumu da yazar. Erken durdurma: `stres-durdur` (nihai rapor "erken durduruldu" notuyla yazılır).
 
 Servis yeniden başlarsa aynı 24 saatlik pencereden sürer (`stres/durum/oturum.json`). Biten testin klasörü yeni testten önce `stres-<zaman>` adıyla kenara alınır.

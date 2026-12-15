@@ -35,5 +35,7 @@ ReadWritePaths=/var/lib/agroengine
 ProtectKernelTunables=yes
 ProtectControlGroups=yes
 RestrictSUIDSGID=yes
-# Olağan döngüyle aynı 3 GB sınırı (editör kararı, 14 Aralık 2026): tek Docling belgesi 2,1-2,4 GB; aynı anda tek ağır iş.
-MemoryMax=3G
+# Olağan döngüyle aynı 20 GB sınırı (editör kararı, 15 Aralık 2026). Test 3 GB sınırda 123 görevi bellek
+# baskısıyla durdurdu; ölçülen kullanım (en çok 2923 MB) 20 GB sınırda 700 MB boş eşiğinin üstünde kalır.
+# Eşikler değiştirilmedi. Yeni ölçüm olmadan bellek durması bitti denmez.
+MemoryMax=20G

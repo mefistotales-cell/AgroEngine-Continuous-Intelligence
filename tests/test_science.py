@@ -10,6 +10,13 @@ GAP = {"id": "g1", "type": "practice_absent", "status": "open", "development_url
        "confidence": "düşük", "cukurova_priority": True}
 
 
+def test_gaps_raporu_yoksa_acik_mesajla_cikar(tmp_path, capsys):
+    with pytest.raises(SystemExit) as e:
+        sc.main([str(tmp_path)])
+    assert e.value.code == 1
+    assert "gaps-report.json yok" in capsys.readouterr().err
+
+
 def fetcher(pages):
     def f(url):
         for key, value in pages.items():
