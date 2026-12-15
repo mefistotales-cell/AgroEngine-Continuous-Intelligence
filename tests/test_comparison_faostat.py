@@ -189,3 +189,48 @@ def test_release_copy_is_read_before_fao_bulk(tmp_path):
     assert report["status"] == "ok" and report["method"] == "release"
     assert faostat.RELEASE_BULK in asked and faostat.BULK not in asked
     assert faostat.RELEASE_BULK.startswith("https://github.com/") and faostat.RELEASE_BULK.endswith("Production_Crops_Livestock_E_All_Data_.Normalized.zip")
+
+
+def test_price_uses_release_when_api_is_down(tmp_path):
+    """API 521 iken üretici fiyatı Release ekinden okunur. Aylık satır ve yerel para alınmaz."""
+    import zipfile
+    from app.comparison import faostat
+    qcl = ("Area Code,Item Code,Element Code,Element,Year,Unit,Value,Flag\n"
+           "223,15,5412,Yield,2023,kg/ha,3000,A\n")
+    pp = ("Area Code,Item Code,Element Code,Element,Year,Months Code,Months,Unit,Value,Flag\n"
+          "223,15,5532,Producer Price (USD/tonne),2023,7021,Annual value,USD,291.2,A\n"
+          "223,15,5532,Producer Price (USD/tonne),2023,7022,January,USD,10,A\n"
+          "223,15,5530,Producer Price (LCU/tonne),2023,7021,Annual value,LCU,7000,A\n")
+    qpath, ppath = tmp_path / "q.zip", tmp_path / "p.zip"
+    with zipfile.ZipFile(qpath, "w") as z:
+        z.writestr("Production_Crops_Livestock_E_All_Data_(Normalized).csv", qcl)
+    with zipfile.ZipFile(ppath, "w") as z:
+        z.writestr("Prices_E_All_Data_(Normalized).csv", pp)
+    files = {faostat.RELEASE_BULK: qpath.read_bytes(), faostat.PP_RELEASE: ppath.read_bytes()}
+    asked = []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+
+    def opener(req, timeout=0):
+        asked.append(req.full_url)
+        if "fenixservices" in req.full_url:
+            raise OSError("HTTP Error 521: <none>")
+        if req.full_url not in files:
+            raise OSError("istenmeyen adres")
+        return Resp(files[req.full_url])
+
+    report = faostat.run(tmp_path, [2023], opener=opener)
+    fiyat = report["producer_prices"]
+    assert fiyat["status"] == "ok" and fiyat["method"] == "release" and fiyat["label"] == "fiyat (maliyet değil)"
+    assert fiyat["error"] is None
+    assert [a["method"] for a in fiyat["attempts"]] == ["api", "release"]
+    assert fiyat["attempts"][0]["status"] == "unavailable" and "521" in fiyat["attempts"][0]["error"]
+    assert len(fiyat["observations"]) == 1
+    row = fiyat["observations"][0]
+    assert row["label"] == "fiyat" and row["metric"] == "producer_price" and row["value"] == "291.2"
+    assert row["unit"] == "USD" and row["subject"] == "wheat" and row["region"] == "Türkiye"
+    assert faostat.PP_BULK not in asked and faostat.BULK not in asked

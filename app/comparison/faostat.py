@@ -22,6 +22,10 @@ BULK = "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Al
 # FAO toplu sunucusuna ancak o da okunamazsa gidilir (aynı dosya iki yoldan indirilmesin).
 RELEASE_BULK = ("https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-faostat/"
                 "Production_Crops_Livestock_E_All_Data_.Normalized.zip")
+# Üretici fiyatı (PP). API kapalıyken QCL ile aynı sıra: önce Release eki, sonra FAO toplu dosyası.
+PP_BULK = "https://bulks-faostat.fao.org/production/Prices_E_All_Data_(Normalized).zip"
+PP_RELEASE = ("https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/releases/download/veri-faostat/"
+              "Prices_E_All_Data_.Normalized.zip")
 BULK_LIMIT = 400_000_000
 # Çukurova ile iklimce kıyaslanabilir Akdeniz ülkeleri + büyük üreticiler.
 AREAS = {223: "Türkiye", 203: "İspanya", 106: "İtalya", 84: "Yunanistan", 68: "Fransa", 231: "ABD", 59: "Mısır"}
@@ -96,8 +100,18 @@ def pp_url(years):
     return PP_API + "?" + urllib.parse.urlencode(query)
 
 
+def _yillik_fiyat(row):
+    """Aylık satır yıllık fiyat değildir. Ay alanı yoksa (API) satır kalır. 7021 FAOSTAT yıllık ay kodudur."""
+    months = row.get("Months")
+    if months in (None, ""):
+        code = str(row.get("Months Code") or "").strip()
+        return code in ("", "7021")
+    text = str(months).strip().lower()
+    return text in ("annual value", "7021")
+
+
 def parse_prices(payload, years, accessed):
-    """FAOSTAT PP → çiftçi satış fiyatı gözlemleri (yalnız USD/ton serisi). Etiket 'fiyat'; maliyet değil."""
+    """FAOSTAT PP → çiftçi satış fiyatı gözlemleri (yalnız yıllık USD/ton). Etiket 'fiyat'; maliyet değil."""
     out = []
     for row in payload.get("data", []):
         try:
@@ -106,6 +120,8 @@ def parse_prices(payload, years, accessed):
             continue
         element, unit, value, year = str(row.get("Element") or ""), str(row.get("Unit") or "").strip(), row.get("Value"), str(row.get("Year"))
         if area not in AREAS or item not in ITEMS or year not in {str(y) for y in years}:
+            continue
+        if not _yillik_fiyat(row):
             continue
         if "producer price" not in element.lower() or "usd" not in (element + unit).lower() or not _valid_value(value) or not unit:
             continue
@@ -190,6 +206,52 @@ def fetch_release(years, opener=urllib.request.urlopen):
     return fetch_bulk(years, opener, source=RELEASE_BULK)
 
 
+def _price_keep(years):
+    wanted = {str(y) for y in years}
+
+    def keep(row):
+        if str(row.get("Year")) not in wanted:
+            return False
+        element = str(row.get("Element") or "").lower()
+        if "producer price" not in element or "usd" not in element:
+            return False
+        try:
+            area, item = int(row.get("Area Code") or 0), int(row.get("Item Code") or 0)
+        except ValueError:
+            return False
+        return area in AREAS and item in ITEMS
+
+    return keep
+
+
+def fetch_price_zip(years, opener=urllib.request.urlopen, source=PP_RELEASE):
+    """PP toplu ZIP. Aylık satır parse_prices'ta elenir."""
+    req = urllib.request.Request(source, headers={"User-Agent": "AgroEngineResearch"})
+    keep = _price_keep(years)
+    with tempfile.NamedTemporaryFile(suffix=".zip") as tmp:
+        with opener(req, timeout=300) as r:
+            size = 0
+            while chunk := r.read(1 << 20):
+                size += len(chunk)
+                if size > BULK_LIMIT:
+                    raise ValueError("FAOSTAT toplu dosyası beklenenden büyük")
+                tmp.write(chunk)
+        tmp.flush()
+        with zipfile.ZipFile(tmp.name) as z:
+            name = next(n for n in z.namelist() if n.lower().endswith(".csv") and "all_data" in n.lower())
+            with z.open(name) as raw:
+                reader = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="replace"))
+                return {"data": [row for row in reader if keep(row)]}
+
+
+def fetch_price_release(years, opener=urllib.request.urlopen):
+    return fetch_price_zip(years, opener, source=PP_RELEASE)
+
+
+def fetch_price_bulk(years, opener=urllib.request.urlopen):
+    return fetch_price_zip(years, opener, source=PP_BULK)
+
+
 def run(output, years, opener=urllib.request.urlopen):
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
@@ -207,24 +269,37 @@ def run(output, years, opener=urllib.request.urlopen):
                 break
         except Exception as e:  # ağ hatası raporlanır; boşmuş gibi davranılmaz
             attempts.append({"method": name, "status": "unavailable", "error": str(e)[:300]})
-    # Çiftçi satış fiyatı (PP) ayrı anahtarda: verim gözlemlerine ve maliyete karışmaz; okunamazsa boş kalır
+    # Çiftçi satış fiyatı (PP) ayrı anahtarda: verim gözlemlerine ve maliyete karışmaz.
+    # API kapalıyken QCL ile aynı yedek: Release eki, olmazsa FAO toplu dosyası.
     from datetime import date
-    prices, price_status, price_error = [], "unavailable", None
-    try:
-        prices = parse_prices(fetch_prices(years, opener), years, date.today().isoformat())
-        price_status = "ok" if prices else "empty"
-    except Exception as e:
-        price_error = str(e)[:300]
+    accessed = date.today().isoformat()
+    prices, price_status, price_method, price_error = [], "unavailable", None, None
+    price_attempts = []
+    for name, getter in (("api", fetch_prices), ("release", fetch_price_release), ("bulk", fetch_price_bulk)):
+        try:
+            got = parse_prices(getter(years, opener), years, accessed)
+            st = "ok" if got else "empty"
+            price_attempts.append({"method": name, "status": st})
+            prices, price_status, price_method, price_error = got, st, name, None
+            if got:
+                break
+        except Exception as e:  # ağ hatası raporlanır; boş fiyat uydurulmaz
+            price_error = str(e)[:300]
+            price_attempts.append({"method": name, "status": "unavailable", "error": price_error})
     report = {"source": "FAOSTAT QCL", "years": list(years), "status": status, "method": method,
               "attempts": attempts, "observations": observations, "publish_enabled": False,
-              "producer_prices": {"status": price_status, "error": price_error, "label": "fiyat (maliyet değil)",
+              "producer_prices": {"status": price_status, "method": price_method, "error": price_error,
+                                  "attempts": price_attempts, "label": "fiyat (maliyet değil)",
                                   "observations": prices}}
     (p / "faostat-observations.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     # Üretim miktarı ayrı dosyada: yalnız gösterge hazinesine (çapraz doğrulama) girer, eksik motoruna verilmez.
     (p / "faostat-production.json").write_text(json.dumps({"source": "FAOSTAT QCL", "observations": production},
                                                           ensure_ascii=False, indent=2))
     print(json.dumps({"faostat": status, "method": method, "observations": len(observations),
-                      "attempts": attempts}, ensure_ascii=False))
+                      "attempts": attempts,
+                      "producer_prices": {"status": price_status, "method": price_method,
+                                          "observations": len(prices), "attempts": price_attempts}},
+                     ensure_ascii=False))
     return report
 
 
