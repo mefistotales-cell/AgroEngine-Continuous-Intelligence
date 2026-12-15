@@ -1,14 +1,14 @@
 # Hata raporu
 
-Toplam başarısız/durdurulan görev: 104
+Toplam başarısız/durdurulan görev: 122
 
 ## Sınıfa göre
 
-bellek 86, diger 16, zaman_asimi 2
+bellek 102, diger 16, zaman_asimi 4
 
 ## Göreve göre
 
-tuik_sdmx 30, tob_belge 28, kuyruk_kesfi 20, agtech 15, haber_zinciri 6, bilim 2, tam_metin 2, maliyet_kesif 1
+tuik_sdmx 34, tob_belge 33, kuyruk_kesfi 22, agtech 15, haber_zinciri 11, tam_metin 4, bilim 2, maliyet_kesif 1
 
 ## Olaylar
 
@@ -108,3 +108,20 @@ tuik_sdmx 30, tob_belge 28, kuyruk_kesfi 20, agtech 15, haber_zinciri 6, bilim 2
 - 2026-12-15T03:02:29Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
 - 2026-12-15T03:18:35Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
 - 2026-12-15T03:20:35Z bellek baskısı: maliyet_kesif durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T03:32:46Z bellek baskısı: haber_zinciri durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T03:32:51Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T03:33:11Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T03:38:32Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T03:44:37Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T03:53:02Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T04:21:39Z bellek baskısı: haber_zinciri durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T04:21:44Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T04:36:51Z bellek baskısı: haber_zinciri durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T04:36:56Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T04:48:42Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T04:48:47Z bellek baskısı: haber_zinciri durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T04:48:52Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T05:00:17Z bellek baskısı: haber_zinciri durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T05:00:22Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T05:00:27Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
+- 2026-12-15T05:27:19Z aşama: yogun_arastirma_ogrenme

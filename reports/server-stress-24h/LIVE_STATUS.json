@@ -1,21 +1,20 @@
 {
- "guncelleme": "2026-12-15T04:22:59Z",
+ "guncelleme": "2026-12-15T05:31:00Z",
  "baslangic": "2026-12-14T13:27:19Z",
  "bitis": "2026-12-15T13:27:19Z",
- "gecen_saat": 14.93,
- "asama": "butunlesik",
+ "gecen_saat": 16.06,
+ "asama": "yogun_arastirma_ogrenme",
  "code_version": "9239269796ccc904981da7fb0027f9ce1b2935c0",
  "calisan": [
+  "grafik",
   "kuyruk_kesfi",
   "tam_metin"
  ],
- "eszamanlilik_siniri": 11,
+ "eszamanlilik_siniri": 12,
  "baski": 0,
- "ram_pct": 21.0,
+ "ram_pct": 56.9,
  "swap_mb": 196,
- "disk_pct": 26.7,
- "askida": [
-  "agtech"
- ],
+ "disk_pct": 26.9,
+ "askida": [],
  "publish_enabled": false
 }
