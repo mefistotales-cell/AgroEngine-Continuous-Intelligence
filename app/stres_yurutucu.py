@@ -26,6 +26,7 @@ import csv
 import hashlib
 import json
 import os
+import random
 import re
 import shutil
 import signal
@@ -155,6 +156,29 @@ def hata_sinifi(metin, cikis):
     return "zaman_asimi" if cikis == 124 else ("sinyal" if cikis is not None and cikis < 0 else "diger")
 
 
+def _jitter(saniye):
+    """Aynı anda dönen işler birbirinin üstüne binmesin. Bekleme en çok %20 uzar."""
+    if saniye <= 0:
+        return 0
+    return saniye * (1 + random.random() * 0.2)
+
+
+def tekrar_anahtari(g):
+    """Görev kimliği komutla birlikte. Komut değişince eski kayıt yeni işi tutmaz."""
+    govde = json.dumps({"ad": g["ad"], "komut": g.get("komut"), "komutlar": g.get("komutlar")},
+                       ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(govde.encode("utf-8")).hexdigest()[:16]
+
+
+def _iso_an(metin):
+    if not metin:
+        return None
+    try:
+        return datetime.strptime(metin, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+    except ValueError:
+        return None
+
+
 # ---------------------------------------------------------------- yapılandırma
 
 def yer_tut(deger, y):
@@ -212,6 +236,28 @@ class Yurutucu:
         self.calisan = {}  # pid -> kayıt
         self.sinir = cfg["eszamanlilik"]["hafif_bas"]
         self.olaylar = []
+        self.durumu_geri_yukle()
+
+    def durumu_geri_yukle(self):
+        """Aynı oturumun görev satırları süreci yeniden başlatınca durur. Başarılı görev aralığı dolmadan tekrar koşmaz."""
+        anahtar = {g["ad"]: tekrar_anahtari(g) for g in self.gorevler}
+        for r in csv_oku(self.s / "gorevler.csv"):
+            ad = r.get("gorev")
+            if ad not in self.durum:
+                continue
+            if r.get("tekrar") and r["tekrar"] != anahtar[ad]:
+                continue
+            d = self.durum[ad]
+            if r.get("durum") == "ok":
+                d["hata_ard"] = 0
+                d["askida"] = False
+            elif r.get("durum") == "hata":
+                d["hata_ard"] += 1
+                if d["hata_ard"] >= self.cfg["deneme_max"]:
+                    d["askida"] = True
+            ts = _iso_an(r.get("sonraki"))
+            if ts is not None:
+                d["sonraki"] = ts
 
     # -- oturum
     def oturum(self):
@@ -275,14 +321,15 @@ class Yurutucu:
         an = time.time()
         if ok:
             d["hata_ard"] = 0
-            d["sonraki"] = an + g["aralik_dk"] * 60
+            d["sonraki"] = an + _jitter(g["aralik_dk"] * 60)
         elif neden == "bellek":
-            d["sonraki"] = an + 300  # bellek baskısıyla durduruldu: hata sayılmaz, 5 dk sonra yeniden
+            d["sonraki"] = an + _jitter(300)  # bellek baskısıyla durduruldu: hata sayılmaz, 5 dk sonra yeniden
         else:
             d["hata_ard"] += 1
             bekle = min(g["aralik_dk"] * 60, 300 * 2 ** (d["hata_ard"] - 1))
             if sinif == "429":
                 bekle = max(bekle, 900)
+            bekle = _jitter(bekle)
             d["sonraki"] = an + bekle
             if d["hata_ard"] >= self.cfg["deneme_max"]:
                 d["askida"] = True
@@ -290,7 +337,8 @@ class Yurutucu:
         satir = {"bitis": iso(simdi()), "gorev": g["ad"], "motorlar": "|".join(g["motorlar"]), "tur": g.get("tur", "ag"),
                  "sure_sn": sure, "cikis": cikis, "durum": "ok" if ok else ("durduruldu" if neden else "hata"),
                  "hata_sinifi": sinif, "tepe_rss_mb": round(ru.ru_maxrss / 1024, 1),
-                 "cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "gundem_alani": gundem_etiketi(g)}
+                 "cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "gundem_alani": gundem_etiketi(g),
+                 "tekrar": tekrar_anahtari(g), "sonraki": iso(datetime.fromtimestamp(d["sonraki"], timezone.utc))}
         csv_ekle(self.s / "gorevler.csv", satir)
 
     def topla(self):
@@ -329,7 +377,7 @@ class Yurutucu:
         signal.signal(signal.SIGTERM, lambda *_: dur_isareti.update(dur=True))
         dakika_cpu, son_dakika = cpu_ornek(), time.time()
         raporlanan = set(json.loads((self.dur / "raporlanan.json").read_text())) if (self.dur / "raporlanan.json").exists() else set()
-        son_asama = None
+        son_asama = o.get("asama")
         while not dur_isareti["dur"] and simdi() < bit:
             self.topla()
             saat = (simdi() - bas).total_seconds() / 3600
@@ -339,6 +387,8 @@ class Yurutucu:
                     d["askida"], d["hata_ard"] = False, 0
                 self.olay(f"aşama: {a['ad']}")
                 son_asama = a["ad"]
+                o["asama"] = a["ad"]
+                (self.dur / "oturum.json").write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
             yeni_cpu = cpu_ornek()
             olcum = {**bellek(), "disk_pct": disk_pct(str(self.state)), "psi": psi(), "cgroup": cgroup_bellek()}
             b = baski(olcum, esik)
