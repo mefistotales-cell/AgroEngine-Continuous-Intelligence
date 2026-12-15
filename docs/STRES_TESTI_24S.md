@@ -6,7 +6,7 @@ Editör talimatı: 14 Aralık 2026 15.01 TSİ. Araştırma, veri toplama, belge 
 
 - `app/stres_yurutucu.py`: yürütücü. Görev komutları `scripts/server/cycle.sh` ile aynıdır, yeni araştırma mantığı yoktur.
 - `config/stres_testi.json` (+ şema): görevler, motor eşlemesi, eşikler, aşamalar.
-- `deploy/systemd/agroengine-stres.service`: deploy ile kurulur, başlatılmaz. Bellek sınırı olağan döngüyle aynı: 3 GB.
+- `deploy/systemd/agroengine-stres.service`: deploy ile kurulur, başlatılmaz. Bellek sınırı olağan döngüyle aynı: 20 GB (editör kararı, 15 Aralık 2026).
 - `scripts/server/ai_env.py` (Server bootstrap iş akışı adımı): GitHub Secrets'taki Groq, OpenRouter, DeepSeek ve Gemini anahtarlarını sunucuda `/etc/agroengine/ai.env` dosyasına yazar (640 root:agroengine). Değerler loga düşmez. Anthropic, Mistral, SambaNova ve Ollama taşınmaz. DeepSeek sınırları kodda kalır: günde 60 çağrı, 2 USD bakiye tabanı.
 - `.github/workflows/stres-rapor.yml`: saatlik raporları sunucudan yalnız okur, `test/server-stress-24h` dalına `reports/server-stress-24h/` altında yazar.
 
@@ -21,12 +21,12 @@ Servis yeniden başlarsa aynı 24 saatlik pencereden sürer (`stres/durum/oturum
 ## Kurallar
 
 - **Ayrı veritabanı:** test verisi `/var/lib/agroengine/stres/calisma/research.duckdb` dosyasında. Başta sunucudaki hazinenin kopyasıdır. data dalına, sunucunun kendi hazinesine ve sunucu paketine yazılmaz. Doğrulanmamış bulgu kalıcı hazineye girmez. Hazineye aktarım test sonrası editör kararıdır.
-- **Kilitler:** aynı kilidi isteyen iki görev aynı anda çalışmaz (`db`: DuckDB tek yazar, `yz`: model kullanım sayacı, `tob` ve `kuyruk`: sqlite durumları, `docling`). Ağır görev aynı anda en çok bir tanedir.
+- **Kilitler:** aynı kilidi isteyen iki görev aynı anda çalışmaz (`db`: DuckDB tek yazar, `yz`: model kullanım sayacı, `tob` ve `kuyruk`: sqlite durumları, `docling`). Ağır görev aynı anda en çok 4 (`agir_max`).
 - **Dinamik yük:** her 5 saniyede `/proc` ve cgroup ölçülür.
   - Boş bellek %15'in altına inerse ya da PSI avg10 20'yi aşarsa yeni ağır görev başlamaz ve hafif görev sınırı bir düşer.
   - Disk %85'i ya da takas 1 GB'ı aşarsa yeni görev başlamaz.
   - Boş bellek %6'nın altına inerse ya da cgroup sınırına 200 MB'tan az kalırsa en yeni hafif görev durdurulur ve 5 dakika sonra yeniden sıraya girer.
-  - İşlemci %15'ten fazla boştaysa eşzamanlılık bir artar (en çok 12).
+  - İşlemci %15'ten fazla boştaysa eşzamanlılık bir artar (en çok 20, `hafif_max`). Başlangıç 4 (`hafif_bas`).
   - Yapay yük üretilmez. Boş kalan kapasite raporda olduğu gibi yazılır.
 - **Hata:** her hata sınıflanır (429, robots, ağ, erişim, zaman aşımı, bellek, veritabanı). Görev artan beklemeyle yeniden denenir, 429'da en az 15 dakika beklenir. Üst üste 3 hatadan sonra görev o aşama boyunca askıya alınır. Sonsuz deneme yoktur.
 - **Kaynak kuralları:** robots.txt, hız sınırları ve modüllerin kendi periyot damgaları aynen geçerlidir (günlük ya da haftalık adımlar test içinde de bir kez çalışır).

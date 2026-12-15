@@ -16,8 +16,8 @@
  "eszamanlilik": {
   "hafif_bas": 4,
   "hafif_min": 2,
-  "hafif_max": 12,
-  "agir_max": 1,
+  "hafif_max": 20,
+  "agir_max": 4,
   "cpu_bos_artir_pct": 15
  },
  "kopyalanacak_durum": [
@@ -280,7 +280,7 @@
     "--archive",
     "{DB}",
     "--limit",
-    "5"
+    "20"
    ]
   },
   {
@@ -751,7 +751,7 @@
     "docling"
    ],
    "aralik_dk": 10,
-   "zaman_asimi_sn": 900,
+   "zaman_asimi_sn": 1800,
    "komut": [
     "{PY}",
     "-m",
