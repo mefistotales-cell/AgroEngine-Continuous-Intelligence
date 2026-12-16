@@ -604,11 +604,28 @@ def gorev_listesi(canli=True):
     return out
 
 
-def kos(out, canli=True):
+def kos(out, canli=True, butce_sn=None, saat=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    saat = saat or time.monotonic
+    bas = saat()
+    yol = out / "sinav-kabul.json"
+    once = {}
+    if yol.exists():
+        try:
+            once = {s["no"]: s for s in json.loads(yol.read_text(encoding="utf-8")).get("satirlar") or [] if "no" in s}
+        except (OSError, ValueError):
+            once = {}
     satirlar = []
-    for g in gorev_listesi(canli=canli):
+    devam = False
+    gorevler = gorev_listesi(canli=canli)
+    for g in gorevler:
+        if g["no"] in once:
+            satirlar.append(once[g["no"]])
+            continue
+        if butce_sn is not None and saat() - bas >= butce_sn:
+            devam = True
+            break
         t0 = time.perf_counter()
         try:
             sonuc = g["calistir"]()
@@ -629,14 +646,26 @@ def kos(out, canli=True):
             "sure_ms": sure, "kanit": sonuc.get("kanit"), "neden": sonuc.get("neden"),
             "hata": hata or sonuc.get("hata"),
         })
+        say = {d: sum(s["durum"] == d for s in satirlar) for d in DURUMLAR}
+        paket = {
+            "publish_enabled": False,
+            "puan": None,
+            "gorev": len(gorevler),
+            "kostu": sum(s["kostu"] for s in satirlar),
+            "sayim": say,
+            "satirlar": satirlar,
+            "devam": devam,
+        }
+        yol.write_text(json.dumps(paket, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     say = {d: sum(s["durum"] == d for s in satirlar) for d in DURUMLAR}
     paket = {
         "publish_enabled": False,
         "puan": None,
-        "gorev": len(satirlar),
+        "gorev": len(gorevler),
         "kostu": sum(s["kostu"] for s in satirlar),
         "sayim": say,
         "satirlar": satirlar,
+        "devam": devam,
     }
-    (out / "sinav-kabul.json").write_text(json.dumps(paket, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    yol.write_text(json.dumps(paket, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return paket

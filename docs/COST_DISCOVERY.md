@@ -17,7 +17,9 @@
 
 **Sonraki adım:** FAOSTAT üretici fiyatları (PP) ile dünya satış fiyatları, mevcut `faostat` motoruna eklenebilir.
 
-**Hız ve süre:** Docling tek kez yüklenir; metinli resmi PDF'lerde OCR kapalıdır. Keşif adımı 50 dakikalık süre bütçesiyle çalışır (`COST_TIME_BUDGET_S`); bütçe dolarsa kalan belgeler raporda "süre bütçesi" olarak görünür ve sonraki çalışmada (3 gün sonra) işlenir. TEPGE piyasa raporları yalnızca destek tutarı ve girdi paritesi içerdiği için maliyet keşfinden çıkarıldı (ilk denemede 70 dakikayı aştı); bu raporlar `pdf_sources` ile izlenmeye devam eder.
+**Keşif ve çıkarım ayrı çağrılır** (`--asama kesif` / `--asama belge`, 16 Aralık 2026). Keşif en çok `--butce-sn` sürer, gördüğü kaynağı `kesif-kuyruk.json` içine yazar ve sonraki keşifte onu yeniden taramaz. Belge aşaması bu kuyruktan en çok `--belge-ust` yeni belge okur; tamamlanan belge ilerlemesi arşivdeki `cost_doc_progress` ile durur. Aşama verilmezse eski tek koşu (iş akışı) değişmez. Sunucu stres görevi keşif ve belgeyi ayrı çalıştırır; belge Docling kilidini, keşif yalnız okuma kilidini ister.
+
+**Hız ve süre:** Docling tek kez yüklenir; metinli resmi PDF'lerde OCR kapalıdır. Keşif adımı 50 dakikalık süre bütçesiyle çalışır (`COST_TIME_BUDGET_S`); bütçe dolarsa kalan belgeler raporda "süre bütçesi" olarak görünür ve sonraki çalışmada işlenir. TEPGE piyasa raporları yalnızca destek tutarı ve girdi paritesi içerdiği için maliyet keşfinden çıkarıldı (ilk denemede 70 dakikayı aştı); bu raporlar `pdf_sources` ile izlenmeye devam eder.
 
 ## Kaynak havuzu genişletmesi
 

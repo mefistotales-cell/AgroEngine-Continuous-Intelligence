@@ -1,4 +1,9 @@
 name: Server sync
+# Yayın kapısı (editör, 16 Aralık 2026): main birleştirmesi ve sunucu kurulumu ancak GitHub yayını
+# çıktıktan, editör bilgilendirilip onayladıktan sonra o yayın etiketine yapılır. Yayından önce yok.
+# Kayıt atlanmaz: tarama, sınıflama, motor ataması ve motor devrinde her kayıt tek tek işlenir.
+# Atlanan olursa raporda Atlananlar (neden, sayı); yoksa yok, 0. İşlenen + atlanan = giren.
+# Bu yorum iş akışının adımlarını değiştirmez.
 # Sunucu paketini (son çalışmalar, Türkiye karşılığı adayları, kaynak ölçüsü) SSH ile YALNIZCA OKUR ve ortak bilgi
 # hazinesine (data dalı) birleştirir. Sunucu GitHub'a yazmaz (tek yazar kuralı). Yayın yok.
 on:

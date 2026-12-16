@@ -58,8 +58,14 @@ def _retry_after(exc):
 
 def fetch(url, sleep=time.sleep):
     """api.openalex.org isteği. 429'da Retry-After'a uyup bir kez yeniden dener; 401/403/429 PermissionError olur
-    ve mesajda HTTP kodu bulunur (stres günlüğü hata sınıfını buradan çıkarır). Anahtar mesaja yazılmaz."""
-    request = Request(openalex_url(url), headers={"User-Agent": AGENT})
+    ve mesajda HTTP kodu bulunur (stres günlüğü hata sınıfını buradan çıkarır). Anahtar mesaja yazılmaz.
+    OPENALEX_MAILTO varsa User-Agent'a eklenir (kibar havuz). Adres günlüğe yazılmaz."""
+    from app.dis_kaynak_erisim import anahtar
+    ua = AGENT
+    mail = anahtar("OPENALEX_MAILTO")
+    if mail:
+        ua = f"{AGENT} (mailto:{mail})"
+    request = Request(openalex_url(url), headers={"User-Agent": ua})
     for deneme in (1, 2):
         try:
             with build_opener(NoRedirect()).open(request, timeout=30) as response:
@@ -109,7 +115,25 @@ def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
             errors.append([index, "robots erişimi doğrulanamadı" + (f" ({neden})" if neden else "")])
             break
         try:
-            works = json.loads(fetch(url))["results"]
+            ham = fetch(url)
+            try:
+                payload = json.loads(ham)
+            except (ValueError, TypeError) as exc:
+                errors.append([index, f"{type(exc).__name__}: openalex_yanit_json_degil"])
+                break
+            if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
+                msg = ""
+                if isinstance(payload, dict):
+                    msg = str(payload.get("message") or payload.get("error") or "sonuc_alani_yok")[:160]
+                kod = ""
+                dusuk = msg.lower()
+                if any(k in dusuk for k in ("429", "rate", "quota", "too many")):
+                    kod = "HTTP 429 "
+                elif any(k in dusuk for k in ("401", "403", "unauthor", "forbidden", "api key")):
+                    kod = "HTTP 403 "
+                errors.append([index, f"{kod}openalex_yanit: {msg or type(payload).__name__}"])
+                break
+            works = payload["results"]
         except PermissionError as exc:
             errors.append([index, str(exc)])
             break

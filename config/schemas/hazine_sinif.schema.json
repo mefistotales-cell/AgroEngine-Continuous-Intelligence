@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bilgi hazinesi sınıfı ve beş motor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["aciklama", "publish_enabled", "motorlar", "siniflar", "arastirma_kurali", "tuik_tur", "gorev_motor", "dosyalar"],
+  "properties": {
+    "aciklama": {"type": "string", "minLength": 1},
+    "publish_enabled": {"const": false},
+    "es_zamanli": {"type": "integer", "minimum": 1, "maximum": 5},
+    "butce_sn": {"type": "number", "minimum": 1},
+    "motorlar": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ad", "modul"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "ad": {"type": "string", "minLength": 1},
+          "modul": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "siniflar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "motor", "rol", "kural"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "motor": {"type": "string", "minLength": 1},
+          "rol": {"enum": ["cikti", "girdi"]},
+          "kural": {"type": "string", "minLength": 1},
+          "girdi": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "arastirma_kurali": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["motor", "sinif", "tema", "konu"],
+        "properties": {
+          "motor": {"type": "string"},
+          "sinif": {"type": "string"},
+          "tema": {"type": "array", "items": {"type": "string"}},
+          "konu": {"type": "array", "items": {"type": "string"}},
+          "varsayilan": {"type": "boolean"}
+        }
+      }
+    },
+    "tuik_tur": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "gorev_motor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gorev", "motor", "neden"],
+        "properties": {
+          "gorev": {"type": "string", "minLength": 1},
+          "motor": {"type": "string", "minLength": 1},
+          "neden": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "dosyalar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["yol", "listeler", "sinif", "motor"],
+        "properties": {
+          "yol": {"type": "string"},
+          "listeler": {"type": "array", "items": {"type": "string"}},
+          "sinif": {"type": "string"},
+          "motor": {"type": "string"}
+        }
+      }
+    }
+  }
+}

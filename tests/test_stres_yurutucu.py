@@ -29,10 +29,11 @@ def test_baski_seviyeleri():
 
 def test_kapasite_ve_adaylar():
     esz = {"hafif_min": 2, "hafif_max": 12, "cpu_bos_artir_pct": 15}
-    assert sy.kapasite_ayarla(4, 0, 50, esz) == 5
-    assert sy.kapasite_ayarla(4, 1, 50, esz) == 3
-    assert sy.kapasite_ayarla(12, 0, 90, esz) == 12
-    assert sy.kapasite_ayarla(2, 2, 90, esz) == 2
+    assert sy.kapasite_ayarla(4, 0, 50, esz) == (5, "is_bekliyor")
+    assert sy.kapasite_ayarla(4, 1, 50, esz) == (3, "baski")
+    assert sy.kapasite_ayarla(12, 0, 90, esz) == (12, "tavanda")
+    assert sy.kapasite_ayarla(2, 2, 90, esz) == (2, "baski")
+    assert sy.kapasite_ayarla(6, 0, 90, esz, hazir=0) == (5, "is_yok")
     gorevler = [{"ad": "a", "motorlar": ["bilimsel"], "kilitler": ["db"]},
                 {"ad": "b", "motorlar": ["iklim"], "kilitler": []},
                 {"ad": "c", "motorlar": ["patent"], "kilitler": [], "kosul_dosya": "/yok/boyle/dosya"}]
@@ -154,7 +155,16 @@ def test_yapilandirma_motorlari_kapsar():
     assert ad["agris"]["aralik_dk"] == 7 * 24 * 60
     assert ad["tob_erisim"]["aralik_dk"] == 60 and ad["tob_belge"]["aralik_dk"] == 60
     assert ad["tam_metin"]["atlandi_dk"] == 30 and ad["grafik"]["atlandi_dk"] == 120
+    assert ad["tam_metin"]["kilitler"] == ["db_oku", "docling"]
+    assert ad["tam_metin"]["zaman_asimi_sn"] == 900
+    assert ad["tam_metin"]["komut"][ad["tam_metin"]["komut"].index("--limit") + 1] == "4"
+    assert ad["maliyet_kesif"]["tur"] == "ag" and "--asama" in ad["maliyet_kesif"]["komut"]
+    assert ad["maliyet_belge"]["tur"] == "agir" and "docling" in ad["maliyet_belge"]["kilitler"]
     assert ad["kuyruk_kesfi"]["kilitler"] == ["kuyruk_kesif"]
+    assert ad["kuyruk_kesfi"]["komut"][ad["kuyruk_kesfi"]["komut"].index("--butce-sn") + 1] == "240"
+    for g in cfg["gorevler"]:
+        for alan in ("gundem_alani", "gundem_neden", "kaynak", "kapsam", "il_kapsami"):
+            assert str(g.get(alan) or "").strip(), (g["ad"], alan)
     assert ad["haber_zinciri"]["kilitler"] == []
     assert ad["haber_db"]["kilitler"] == ["db", "yz"]
     assert ad["haber_db"]["kosul_dosya"].endswith("gaps-registry.json")
@@ -195,8 +205,10 @@ def test_gorev_sonucu_atlandi_ve_cikti():
 
 
 def test_docling_kilidi_sayilir_ve_bekleyen_yazilir():
-    assert sy.dolu_kilitler({"docling": 3, "db": 1}, 4) == {"db"}
+    assert sy.dolu_kilitler({"docling": 3, "db": 1}, 4) == {"db", "db_oku"}
     assert "docling" in sy.dolu_kilitler({"docling": 4}, 4)
+    assert sy.dolu_kilitler({"db_oku": 3}, 4) == {"db"}
+    assert "db_oku" not in sy.dolu_kilitler({"db_oku": 3}, 4)
     gorevler = [
         {"ad": "a", "motorlar": ["pdf_belge"], "kilitler": ["docling"]},
         {"ad": "b", "motorlar": ["bilimsel"], "kilitler": ["db"]},
@@ -237,3 +249,46 @@ def test_motor_sarmalayicilari_agsiz(tmp_path):
     assert (tmp_path / "m" / "iklim.json").exists()
     g = sy.motor_grafik(tmp_path / "m", state=tmp_path)
     assert g["durum"] == "girdi_yok"
+
+
+def test_tanimli_alan_bos_kalmaz(tmp_path):
+    y = sy.Yurutucu(kisa_cfg(), tmp_path)
+    assert y.kos() == 0
+    gor = sy.csv_oku(tmp_path / "stres" / "reports" / "gorevler.csv")
+    assert gor
+    for r in gor:
+        assert sy.stres_olcu.bos_alanlar(r) == [], r
+    mp = sy.csv_oku(tmp_path / "stres" / "reports" / "MOTOR_PERFORMANCE.csv")
+    assert len(mp) == 23
+    for r in mp:
+        assert sy.stres_olcu.bos_alanlar(r, sy.stres_olcu.MOTOR_ALANLARI) == [], r
+    assert sy.stres_olcu.bos_alanlar({"gorev": "", "bitis": "x"}, ("gorev", "bitis")) == ["gorev"]
+
+
+def test_zaman_asimi_ayri_sinif_ve_olculemeyen_sifir_degil():
+    assert sy.stres_olcu.sonuc_durumu(124, None, None, "", False) == ("zaman_asimi", "zaman_asimi")
+    assert sy.stres_olcu.sonuc_durumu(1, None, None, "429", False) == ("hata", "")
+    assert sy.stres_olcu.olcum_hucre(None) == ("olculemedi", "olculemedi")
+    assert sy.stres_olcu.olcum_hucre(0) == (0, "olculdu")
+    olcum = sy.gorev_olcum('{"dogrulanan": 2, "processed": 1, "devam": true}')
+    assert olcum["dogrulama"] == 2 and olcum["devam"] is True and olcum["cikti"] == 1
+    satirlar = sy.stres_olcu.motor_olculeri(
+        [{"motorlar": "bilimsel|pdf_belge", "durum": "ok", "cikti_sayisi": "3", "cikti_olcum": "olculdu",
+          "dogrulama": "olculemedi", "dogrulama_olcum": "olculemedi", "sure_sn": "4", "tepe_rss_mb": "10", "cpu_sn": "1"}],
+        ["bilimsel"], sy.ozet_istatistik)
+    assert satirlar[0]["cikti"] == 3 and satirlar[0]["dogrulama"] == "olculemedi" and satirlar[0]["paylasilan"] == "evet"
+
+
+def test_bellek_kurbani_en_yuksek_rss(tmp_path):
+    def gorev(ad, tur, pid, bas):
+        class P:
+            pass
+        p = P()
+        p.pid = pid
+        return {"g": {"ad": ad, "tur": tur}, "p": p, "bas": bas}
+    hafif = gorev("tuik", "ag", 1, 10)
+    agir = gorev("tam_metin", "agir", 2, 1)
+    sec = sy.stres_olcu.kurban_sec([hafif, agir], lambda pid: 100 if pid == 2 else 5)
+    assert sec["g"]["ad"] == "tam_metin"
+    assert sy.stres_olcu.bellek_durdur_gerekli(0, 10, 60) is False
+    assert sy.stres_olcu.bellek_durdur_gerekli(0, 61, 60) is True

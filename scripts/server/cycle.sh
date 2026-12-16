@@ -99,16 +99,13 @@ else
   echo "skip turkey_search (SearXNG kurulu değil)" >>"$RUN/steps.txt"
 fi
 step science "$PY" -m app.comparison.science "$OUT" --queue "$OUT/research.duckdb"
-# Tam metin incelemesi (14 Aralık 2026; belge sayısı 15 Aralık 2026'da 20): bekleyen bilim künyelerinden en çok 20'si Europe PMC JATS'ten, yoksa izinli yayıncı
-# PDF'inden okunur (PDF'te Docling ayrı süreçte; tek belge en çok 300 sn). 20 belge × 300 sn = 6000 sn.
-# 24 saatlik testte 5 belge 450 sn'de kesildi; 20 belge aynı oranda 1800 sn. Kabuk 7200 sn:
-# belge sınırı ve indirme sığsın, 4 saatlik döngünün içinde kalsın.
-# Çıktı science-fulltext.json → knowledge adımı aynı anahtarın yeni sürümü olarak hazineye yazar (tek yazar).
+# Tam metin (16 Aralık 2026): 14 Aralık koşusunda 4 görev 7200 sn kabukta zaman aşımına düştü; ara kayıt yazılmadığı için parti kayboldu.
+# Koşu başına 4 belge ve 480 sn iç bütçe. Dosya her belgeden sonra yazılır. Kalan künye sonraki döngüde sürer.
 if [ -d "$STATE/docling-modeller" ]; then
-  step science_fulltext timeout 7200 env DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1 \
-    "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 20
+  step science_fulltext timeout 900 env DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1 \
+    "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 4 --butce-sn 480
 else
-  step science_fulltext timeout 7200 "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 20
+  step science_fulltext timeout 900 "$PY" -m app.comparison.science_fulltext "$OUT" --archive "$OUT/research.duckdb" --limit 4 --butce-sn 480
 fi
 # AGRIS pilotu (config/agris_pilot.json): seçilmiş sağlayıcıların yeni/güncellenen künyeleri → agris-seed.json →
 # knowledge adımı bilim kuyruğuna (origin=science) yazar. Haftalık zamanlama kapalıyken yalnız ilk koşu yapılır.
@@ -149,7 +146,7 @@ step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-ara
 # Scholar; robots kapısı, hız sınırı) aranır. Sonuç doğrulanacak aday çözümdür: hazineye ve siteye yazılmaz; denenen
 # kaynak × dil deneyim belleğine yazılır, boş dönen kaynak sonraki denemelerde geri sıraya düşer. Süre bütçesi 600 sn.
 step kuyruk_uret bash -c 'shopt -s nullglob; exec "$0" -m app.arastirma_kuyrugu uret --db "$1" --kayit "$2"/derin-arastirma/*/kayit.json' "$PY" "$STATE/arastirma-kuyrugu.sqlite3" "$OUT"
-step kuyruk_kesfi timeout 900 "$PY" -m app.cozum_kesfi --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --sahip sunucu --en-cok 6 --butce-sn 600 -n 5 --metin-ust 3 --out "$OUT/kuyruk-kesfi"
+step kuyruk_kesfi timeout 400 "$PY" -m app.cozum_kesfi --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --sahip sunucu --en-cok 3 --butce-sn 240 -n 5 --metin-ust 3 --out "$OUT/kuyruk-kesfi"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
 step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
@@ -176,7 +173,10 @@ step tob_erisim timeout 420 "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob
 # Docling modelleri kurulumda indirildi (bootstrap); döngü yeniden indirmez, yalnız bu klasörü kullanır.
 [ -d "$STATE/docling-modeller" ] && export DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1
 step tob_belge timeout 1800 "$PY" -m app.tob_belge "$OUT" --durum "$STATE/tob-erisim.sqlite3" --son "$STATE/tob-belge-son.json"
+step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" --kosu "$TS"
+step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator kos --cikti "$OUT" --indeks "$OUT/hazine-duzen.json" --kosu "$TS" --butce-sn 120 --es-zamanli 3
 step run_ledger "$PY" -m app.run_ledger "$OUT"
+step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"
 # TÜİK resmî SDMX servisi (kullanıcının API anahtarıyla, salt okur; değişmeyen akış yeniden ayrıştırılmaz).

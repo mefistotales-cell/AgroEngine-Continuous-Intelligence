@@ -21,14 +21,14 @@ Servis yeniden başlarsa aynı 24 saatlik pencereden sürer (`stres/durum/oturum
 ## Kurallar
 
 - **Ayrı veritabanı:** test verisi `/var/lib/agroengine/stres/calisma/research.duckdb` dosyasında. Başta sunucudaki hazinenin kopyasıdır. data dalına, sunucunun kendi hazinesine ve sunucu paketine yazılmaz. Doğrulanmamış bulgu kalıcı hazineye girmez. Hazineye aktarım test sonrası editör kararıdır.
-- **Kilitler:** aynı kilidi isteyen iki görev aynı anda çalışmaz (`db`: DuckDB tek yazar, `yz`: model kullanım sayacı, `tob` ve `kuyruk`: sqlite durumları). `docling` kilidi ağır görev sayısı kadar (`agir_max`, en çok 4) birlikte tutulur; bellek baskısı ayrıca yeni ağır görevi keser. Dolu kilit yüzünden başlayamayan görev ölçüm satırına ve olay günlüğüne yazılır. Haber toplama (okuma, FAOSTAT, açıklar) kilit tutmaz; puanlama modeli çağırmaz. Veritabanına yazan adımlar ayrı görevdir (`haber_db`, `db` ve `yz`) ve ancak `gaps-registry.json` oluşunca başlar. Kuyruk araması (`kuyruk_kesfi`) kuyruk üretimini kilitlemez.
+- **Kilitler:** yazıcı kilitleri tektir (`db`, `yz`, `tob`, `kuyruk`, `kuyruk_kesif`). `db_oku` birden çok okuyucu taşır; yazıcı varken okuyucu, okuyucu varken yazıcı başlamaz. `docling` aynı anda en çok `agir_max` (4) görev taşır. Dolu kilit ölçüm satırına ve olay günlüğüne yazılır. Haber toplama kilit tutmaz. Veritabanına yazan adımlar `haber_db` (`db` ve `yz`) olarak `gaps-registry.json` oluşunca başlar. Tam metin ve maliyet keşfi arşivi yalnız okur (`db_oku`).
 - **Dinamik yük:** her 5 saniyede `/proc` ve cgroup ölçülür.
   - Boş bellek %15'in altına inerse ya da PSI avg10 20'yi aşarsa yeni ağır görev başlamaz ve hafif görev sınırı bir düşer.
   - Disk %85'i ya da takas 1 GB'ı aşarsa yeni görev başlamaz.
-  - Boş bellek %6'nın altına inerse ya da cgroup sınırına 200 MB'tan az kalırsa en yeni hafif görev durdurulur ve 5 dakika sonra yeniden sıraya girer.
-  - İşlemci %15'ten fazla boştaysa eşzamanlılık bir artar (en çok 20, `hafif_max`). Başlangıç 4 (`hafif_bas`).
+  - Boş bellek %6'nın altına inerse ya da cgroup sınırına 200 MB'tan az kalırsa en yüksek bellekli görev durur. 14 Aralık koşusunda en yeni hafif görev her 5 saniyede öldürülmüştü (123 durdurma). Aynı dakikada ikinci kurban seçilmez; duran görev 15 dakika sonra yeniden sıraya girer.
+  - İşlemci %15'ten fazla boştaysa ve başlayabilecek iş varsa eşzamanlılık bir artar (en çok 20). İş yoksa sınır yükselmez. Başlangıç 4 (`hafif_bas`). Neden `eszaman_neden` sütunundadır.
   - Yapay yük üretilmez. Boş kalan kapasite raporda olduğu gibi yazılır.
-- **Hata:** her hata sınıflanır (429, robots, ağ, erişim, zaman aşımı, bellek, veritabanı). Görev artan beklemeyle yeniden denenir, 429'da en az 15 dakika beklenir. Üst üste 3 hatadan sonra görev o aşama boyunca askıya alınır. Sonsuz deneme yoktur.
+- **Hata:** her hata sınıflanır (429, robots, ağ, erişim, zaman aşımı, bellek, veritabanı, diğer). Zaman aşımı ayrı durumdur. Görev artan beklemeyle yeniden denenir, 429'da en az 15 dakika beklenir. Üst üste 3 hatadan sonra görev o aşama boyunca askıya alınır. Sonsuz deneme yoktur. Çıkış kodu 0 olsa bile çıktı `hata_sinifi` taşıyorsa ve pozitif çıktı yoksa bu bir hatadır.
 - **Kaynak kuralları:** robots.txt, hız sınırları ve modüllerin kendi periyot damgaları aynen geçerlidir (günlük ya da haftalık adımlar test içinde de bir kez çalışır). Yürütücünün `aralik_dk` değeri bu periyottan kısa değildir. İç periyot yüzünden çıkan koşu `atlandi` yazılır, `ok` sayılmaz. Çıktı sayısı ölçülebildiyse günlük satırına geçer; ölçülen sıfır çıktı da başarılı sayılmaz.
 - **Yayın yok:** `publish_enabled` false. Çukurova Defteri sitesine dokunulmaz.
 
@@ -40,13 +40,17 @@ Servis yeniden başlarsa aynı 24 saatlik pencereden sürer (`stres/durum/oturum
 |---|---|
 | Hayvancılık | kayıt raporları ve test veritabanına hayvancılık kayıtları |
 | Yem | USDA FDC (CC0) kıyası; INRAE/Feedipedia tablosu yoksa o kıyas yapılmaz |
-| Üretim maliyeti | `cost_discovery` (ağır) ve `agroengine_hesap` eksik raporu |
+| Üretim maliyeti | `cost_discovery` iki aşama (`kesif`, `belge`) ve `agroengine_hesap` eksik raporu |
 | İklim | SPI/SPEI arşivinin CHIRPS ve AgERA5 il serilerinden yeniden üretimi |
 | Toprak ve sulama | `su_toprak` denetimi |
 | Grafik veri | sunucudaki PDF'lerde vektörel grafik okuma; işlenen dosya tekrar işlenmez |
 | Ekonomik hesap | `feasibility` (NBD, İVO, Monte Carlo) test veritabanında |
 
-Başarı ölçüsü, motorun en az bir görevi başarıyla bitirmesidir. Yalnız başlatılmış görev başarı sayılmaz.
+Başarı, görevin gerçekten bitmesidir. Atlanan koşu ve zaman aşımı başarılı sayılmaz. Çıktı ya da doğrulama sayısı okunamazsa `olculemedi` yazılır, sıfır uydurulmaz. Bir görev birden çok motora yazılıysa ölçüm her motor satırında ayrı durur; motor toplamları birbirine eklenip tekil görev sayısı yapılmaz. Her motor satırında koşu, hata, zaman aşımı, çıktı ve doğrulama ayrıdır (`MOTOR_PERFORMANCE.csv`, saatlik madde 2b, nihai rapor). Olağan döngü aynı sayımı `motor-sayim.json` olarak yazar (`app.motor_sayim`).
+
+Zaman aşımı kendi durumudur (`zaman_asimi`), `diger` değildir. Uzun iş kendi bütçesinde durur ve `devam` derse kısa aralıkla sürer: tam metin 4 belge / 480 sn, maliyet keşfi ayrı `kesif` ve `belge` aşaması, kuyruk keşfi 240 sn, sınav 600 sn tarama bütçesi ve kabulde ara kayıt. 14 Aralık'ta tam metin kabuğu 7200 sn'de kesilmiş, ara dosya yazılmadığı için parti kaybolmuştu.
+
+Görev satırında gündem alanı, gündem nedeni, kaynak, kapsam ve il kapsamı boş kalmaz. Alan tek gündeme bağlanamıyorsa etiket `belirsiz` ve neden kodu yazılır (`haber_kaynagi_konuya_bagli`, `kurum_belgesi_konuya_bagli` gibi). Bilim altyapısı görevleri `diger_konulari:bilim` ile `diger`dir.
 
 ## Raporlar
 
@@ -55,7 +59,7 @@ Başarı ölçüsü, motorun en az bir görevi başarıyla bitirmesidir. Yalnız
 Yeni koşu bu klasörü temizler. Henüz dolmayan saat ve henüz yazılmayan nihai rapor, koşu başlangıcını taşıyan kısa bir dosyayla yer tutar; böylece çekilen kopyada önceki koşunun saati ya da nihai raporu kalmaz. `BU_KOSU.md` hangi saatlerin yazıldığını söyler. `gorevler.csv` ve `olaylar.csv` her satırda `kosu` sütununda başlangıç zamanını taşır.
 
 - Ham görev günlükleri (`stres/log/`), anahtarlar ve test veritabanı GitHub'a taşınmaz. Görev ve olay özetleri (CSV) rapor klasöründedir.
-- "Doğrulanmış bilgi" sayısı otomatik ölçülmez. Rapor test veritabanının satır artışını ayrıca yazar; doğrulama editör işidir.
+- "Doğrulanmış bilgi" ayrı sayılır. Görev çıktısında `dogrulanan` ya da `dogrulama` tam sayısı yoksa alan `olculemedi` kalır; sıfır yazılmaz. Test veritabanının satır artışı doğrulama sayısı değildir.
 
 ## 100 görev sınavı
 

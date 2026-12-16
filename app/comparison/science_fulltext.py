@@ -549,7 +549,7 @@ def _pdf_method():
 
 
 def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None, opener=None, extract=None, pause=2.0,
-        today=None, epmc_get=None):
+        today=None, epmc_get=None, budget_s=None, clock=None):
     """Seçilen kayıtları işler ve `science-fulltext.json` yazar (knowledge aynı anahtarın yeni sürümü olarak saklar).
 
     Kanal sırası: Europe PMC açık erişim JATS XML → izinli yayıncı PDF'i → yok. fetch: robots.txt okuyucu; opener: PDF
@@ -557,12 +557,22 @@ def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None
     PDF ayrıştırıcı. Hepsi testler içindir; verilmezse gerçek ağ ve Docling kullanılır."""
     cfg = config(cfg_path)
     today = today or time.strftime("%Y-%m-%d", time.gmtime())
+    clock = clock or time.monotonic
+    started = clock()
     todo, other_host = candidates(archive, cfg, today=today)
     limit = limit or cfg["per_run"]
     chosen = todo[:limit]
     out = {"entries": [], "selected": len(chosen), "waiting": max(0, len(todo) - limit), "pdf_other_host": other_host,
            "channels": {}, "processed": 0, "blocked": 0, "failed": 0, "levels": {}, "b4_candidates": 0,
-           "table_matched_results": 0, "epmc_error": "", "errors": [], "publish_enabled": False}
+           "table_matched_results": 0, "epmc_error": "", "errors": [], "butce_doldu": False, "devam": False,
+           "publish_enabled": False}
+
+    def _yaz():
+        """Her belgeden sonra dosya iner. Kabuk zaman aşımı önceki belgeleri silmesin."""
+        Path(output).mkdir(parents=True, exist_ok=True)
+        (Path(output) / "science-fulltext.json").write_text(json.dumps(out, ensure_ascii=False, indent=2))
+
+    _yaz()
     robots = fetch or (lambda u: _http_get(u, timeout=30, max_bytes=500_000))
     epmc = Polite(epmc_get or (lambda u: _http_get(u, timeout=150, max_bytes=cfg["max_pdf_bytes"])),
                   cfg["europe_pmc"]["delay_seconds"])
@@ -579,6 +589,11 @@ def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None
     pdf_extract = extract or (lambda data, c: docling_isolated(data, c, c.get("pdf_timeout_s", 300))[:2])
     pdf_seen = 0
     for key, p, sources in chosen:
+        if budget_s is not None and clock() - started >= budget_s:
+            out["butce_doldu"] = True
+            out["devam"] = True
+            out["errors"].append(f"süre bütçesi doldu ({budget_s} sn); kalan belge sonraki çalışmada")
+            break
         ft = p["fulltext"]
         rec = (records or {}).get(p["doi"].lower())
         base = {"pdf_url": ft.get("pdf_url", ""), "license": ft.get("license", ""), "reuse": ft.get("reuse", ""),
@@ -633,8 +648,13 @@ def run(output, archive, cfg_path=CONFIG, limit=None, cache_dir=None, fetch=None
         out["b4_candidates"] += ev["b4_candidate"]
         out["table_matched_results"] += sum(bool(r["table_match"]) for r in ev["results"])
         out["entries"].append(_entry(key, p, sources, evidence, lvl))
-    Path(output).mkdir(parents=True, exist_ok=True)
-    (Path(output) / "science-fulltext.json").write_text(json.dumps(out, ensure_ascii=False, indent=2))
+        _yaz()
+    if out["waiting"] or out["butce_doldu"] or (out["selected"] > out["processed"] + out["blocked"] + out["failed"]):
+        if out["selected"] or out["waiting"]:
+            out["devam"] = True
+    if not chosen:
+        out["devam"] = False
+    _yaz()
     print("SCIENCE_EVIDENCE " + json.dumps({k: v for k, v in out.items() if k != "entries"}, ensure_ascii=False))
     return out
 
@@ -781,8 +801,9 @@ def main(argv=None):
     a.add_argument("--config", default=CONFIG)
     a.add_argument("--limit", type=int, help="çalışma başına en çok belge (varsayılan: yapılandırmadaki per_run)")
     a.add_argument("--cache", help="ham PDF için yerel önbellek klasörü (depoya girmez)")
+    a.add_argument("--butce-sn", type=float, help="bu kadar saniye dolunca kalan belge sonraki çalışmaya kalır")
     args = a.parse_args(argv)
-    return run(args.output, args.archive, args.config, args.limit, args.cache)
+    return run(args.output, args.archive, args.config, args.limit, args.cache, budget_s=args.butce_sn)
 
 
 if __name__ == "__main__":

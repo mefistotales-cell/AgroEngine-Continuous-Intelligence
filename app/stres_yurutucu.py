@@ -38,6 +38,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from app import stres_olcu
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "stres_testi.json"
 PY = sys.executable
@@ -184,6 +186,15 @@ def _json_yorum(d, durum):
         return
     if not isinstance(d, dict):
         return
+    for k in ("dogrulanan", "dogrulama"):
+        v = d.get(k)
+        if isinstance(v, int) and v >= 0:
+            durum["dogrulama"] = v
+    if d.get("devam") is True:
+        durum["devam"] = True
+    sinif = d.get("hata_sinifi")
+    if isinstance(sinif, str) and sinif.strip() and sinif.strip() not in ("yok", "olculemedi"):
+        durum["sinif"] = sinif.strip()
     if "atlandi" in d or d.get("durum") in ("girdi_yok", "atlandi") or d.get("calisti") is False:
         durum["atlandi"] = True
         if durum["sayi"] is None:
@@ -228,13 +239,10 @@ def _json_yorum(d, durum):
             durum["sayi"] = 0
 
 
-def gorev_sonucu(kuyruk):
-    """(durum, cikti_sayisi). Durum 'atlandi' ya da None. Sayı ölçülemediyse None.
-
-    Açık atlama, boş kuyruk ya da ölçülen sıfır çıktı başarılı sayılmaz. Çıktı sayısı
-    okunamayan ve atlama demeyen çıkış 0 koşu burada 'ok' adayıdır (None)."""
+def _coz(kuyruk):
+    """Görev çıktısının çözümü. sayi/dogrulama None ise ölçülemedi."""
     metin = kuyruk or ""
-    durum = {"atlandi": False, "pozitif": False, "sayi": None}
+    durum = {"atlandi": False, "pozitif": False, "sayi": None, "dogrulama": None, "devam": False, "sinif": ""}
     butun = _json_yukle(metin)
     if butun is not None:
         _json_yorum(butun, durum)
@@ -251,11 +259,34 @@ def gorev_sonucu(kuyruk):
             parca = _json_yukle(s[i:]) if i >= 0 else None
             if parca is not None:
                 _json_yorum(parca, durum)
+    return durum
+
+
+def _override_sayi(durum):
     if durum["atlandi"] and not durum["pozitif"]:
         return "atlandi", 0 if durum["sayi"] is None else durum["sayi"]
+    # Sınıflı hata, ölçülen sıfırdan önce gelir: hata atlanmış gibi görünmez.
+    if durum.get("sinif") and not durum["pozitif"]:
+        return None, durum["sayi"]
     if durum["sayi"] == 0 and not durum["pozitif"]:
         return "atlandi", 0
     return None, durum["sayi"]
+
+
+def gorev_sonucu(kuyruk):
+    """(durum, cikti_sayisi). Durum 'atlandi' ya da None. Sayı ölçülemediyse None.
+
+    Açık atlama, boş kuyruk ya da ölçülen sıfır çıktı başarılı sayılmaz. Çıktı sayısı
+    okunamayan ve atlama demeyen çıkış 0 koşu burada 'ok' adayıdır (None)."""
+    return _override_sayi(_coz(kuyruk))
+
+
+def gorev_olcum(kuyruk):
+    """Çıktı, doğrulama, devam ve JSON hata sınıfı. Doğrulama anahtarı yoksa None."""
+    durum = _coz(kuyruk)
+    override, sayi = _override_sayi(durum)
+    return {"override": override, "cikti": sayi, "dogrulama": durum.get("dogrulama"),
+            "devam": bool(durum.get("devam")), "sinif": durum.get("sinif") or ""}
 
 
 def kilit_sayaci(calisan):
@@ -267,8 +298,25 @@ def kilit_sayaci(calisan):
 
 
 def dolu_kilitler(sayac, agir_max):
-    """Yeni görev alamayacak kilitler. Docling `agir_max` kadar görev taşır; diğer kilitler tektir."""
-    return {ad for ad, n in sayac.items() if n >= (agir_max if ad == "docling" else 1)}
+    """Yeni görev alamayacak kilitler.
+
+    Docling `agir_max` kadar görev taşır. `db` yazıcı tektir ve `db_oku` okuyucularını da keser.
+    Okuyucular birbirini kesmez; bir okuyucu varken yeni yazıcı başlamaz. `db_oku` kendisi dolmaz.
+    """
+    dolu = set()
+    for ad, n in sayac.items():
+        if ad == "db_oku" or n <= 0:
+            continue
+        if ad == "docling":
+            if n >= agir_max:
+                dolu.add(ad)
+        else:
+            dolu.add(ad)
+    if sayac.get("db", 0) > 0:
+        dolu.add("db_oku")
+    if sayac.get("db_oku", 0) > 0:
+        dolu.add("db")
+    return dolu
 
 
 def kilit_bekleyen(gorevler, durum, sayac, an, agir_max):
@@ -342,12 +390,22 @@ def adaylar(gorevler, durum, kilitli, an, oncelik, kosul_var=None):
     return [x[2] for x in out]
 
 
-def kapasite_ayarla(sinir, b, cpu_bos, esz):
+def kapasite_ayarla(sinir, b, cpu_bos, esz, hazir=1):
+    """(yeni sınır, neden). Sınır yalnız bekleyen iş varken ve işlemci boşken bir artar.
+
+    `hazir` 0 ise boşta kapasite sınırı yükseltmez; `hafif_bas` (yoksa `hafif_min`) altına da
+    iş yok diye inmez. Bellek baskısı eski gibi sınırı bir düşürür.
+    """
     if b >= 1:
-        return max(esz["hafif_min"], sinir - 1)
-    if cpu_bos > esz["cpu_bos_artir_pct"] and sinir < esz["hafif_max"]:
-        return sinir + 1
-    return sinir
+        return max(esz["hafif_min"], sinir - 1), "baski"
+    taban = esz.get("hafif_bas", esz["hafif_min"])
+    if hazir and cpu_bos > esz["cpu_bos_artir_pct"] and sinir < esz["hafif_max"]:
+        return sinir + 1, "is_bekliyor"
+    if not hazir and sinir > taban:
+        return sinir - 1, "is_yok"
+    if sinir >= esz["hafif_max"]:
+        return sinir, "tavanda"
+    return sinir, "yerinde"
 
 
 # ---------------------------------------------------------------- yürütücü
@@ -369,6 +427,9 @@ class Yurutucu:
         self.olaylar = []
         self.kosu = ""
         self.kilit_bekleyen = []
+        self.hazir = 0
+        self.esz_neden = "baslangic"
+        self.son_bellek_durdur = 0.0
         self.durumu_geri_yukle()
 
     def durumu_geri_yukle(self):
@@ -453,24 +514,26 @@ class Yurutucu:
                 kuyruk = f.read()[-4000:].decode("utf-8", "replace")
         except OSError:
             kuyruk = ""
-        override, sayi = gorev_sonucu(kuyruk)
-        if neden:
-            durum_ad = "durduruldu"
-        elif cikis != 0:
-            durum_ad = "hata"
-        elif override == "atlandi":
-            durum_ad = "atlandi"
-        else:
-            durum_ad = "ok"
-        sinif = "" if durum_ad in ("ok", "atlandi") else (neden or hata_sinifi(kuyruk, cikis))
+        olcum = gorev_olcum(kuyruk)
+        override, sayi = olcum["override"], olcum["cikti"]
+        metin_sinif = hata_sinifi(kuyruk, cikis) if cikis not in (0, None) else ""
+        pozitif = isinstance(sayi, int) and sayi > 0 and override != "atlandi"
+        json_sinif = metin_sinif if cikis not in (0, None) else (olcum["sinif"] or "")
+        durum_ad, sinif_aday = stres_olcu.sonuc_durumu(0 if cikis is None else cikis, neden, override, json_sinif, pozitif)
+        if durum_ad == "hata" and not sinif_aday:
+            sinif_aday = metin_sinif or olcum["sinif"] or "diger"
+        sinif = stres_olcu.hata_yazisi(durum_ad, sinif_aday)
         sure = round(time.time() - k["bas"], 1)
         an = time.time()
         if durum_ad in ("ok", "atlandi"):
             d["hata_ard"] = 0
-            dk = (g.get("atlandi_dk") or g["aralik_dk"]) if durum_ad == "atlandi" else g["aralik_dk"]
+            if durum_ad == "ok" and olcum["devam"]:
+                dk = g.get("kismi_dk") or min(g["aralik_dk"], 15)
+            else:
+                dk = (g.get("atlandi_dk") or g["aralik_dk"]) if durum_ad == "atlandi" else g["aralik_dk"]
             d["sonraki"] = an + _jitter(dk * 60)
         elif neden == "bellek":
-            d["sonraki"] = an + _jitter(300)  # bellek baskısıyla durduruldu: hata sayılmaz, 5 dk sonra yeniden
+            d["sonraki"] = an + _jitter(900)  # baskı düşünce yeniden; 15 dk, öldürme döngüsü yok
         else:
             d["hata_ard"] += 1
             bekle = min(g["aralik_dk"] * 60, 300 * 2 ** (d["hata_ard"] - 1))
@@ -481,12 +544,20 @@ class Yurutucu:
             if d["hata_ard"] >= self.cfg["deneme_max"]:
                 d["askida"] = True
                 self.olay(f"{g['ad']} {d['hata_ard']} kez üst üste başarısız ({sinif}); bu aşama boyunca askıda")
+        cikti_yazi, cikti_olcum = stres_olcu.olcum_hucre(sayi)
+        dogr_yazi, dogr_olcum = stres_olcu.olcum_hucre(olcum["dogrulama"])
+        kim = stres_olcu.kimlik(g, gundem_etiketi(g))
         deger = {"bitis": iso(simdi()), "gorev": g["ad"], "motorlar": "|".join(g["motorlar"]), "tur": g.get("tur", "ag"),
-                 "sure_sn": sure, "cikis": cikis, "durum": durum_ad,
+                 "sure_sn": sure, "cikis": cikis, "durum": durum_ad, "durum_sinifi": stres_olcu.durum_sinifi(durum_ad, neden),
                  "hata_sinifi": sinif, "tepe_rss_mb": round(ru.ru_maxrss / 1024, 1),
-                 "cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "gundem_alani": gundem_etiketi(g),
+                 "cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), **kim,
                  "tekrar": tekrar_anahtari(g), "sonraki": iso(datetime.fromtimestamp(d["sonraki"], timezone.utc)),
-                 "cikti_sayisi": "" if sayi is None else sayi, "kosu": self.kosu or ""}
+                 "cikti_sayisi": cikti_yazi, "cikti_olcum": cikti_olcum,
+                 "dogrulama": dogr_yazi, "dogrulama_olcum": dogr_olcum,
+                 "kosu": self.kosu or "kosu_yok"}
+        eksik = stres_olcu.bos_alanlar(deger)
+        if eksik:
+            raise RuntimeError("görev satırında boş alan: " + ",".join(eksik))
         csv_ekle(self.rap / "gorevler.csv", {k: deger[k] for k in GOREV_ALANLAR})
 
     def topla(self):
@@ -499,17 +570,34 @@ class Yurutucu:
                 self.calisan[pid]["p"].returncode = os.waitstatus_to_exitcode(status)
                 self.bitir(pid, status, ru, self.calisan[pid].get("neden"))
 
-    def durdur_en_yeni(self):
-        hafif = [k for k in self.calisan.values() if k["g"].get("tur") != "agir"] or list(self.calisan.values())
-        if not hafif:
+    def durdur_baski(self):
+        """Baskıda en yüksek RSS'li görev durur. Aynı dakikada ikinci kurban seçilmez.
+
+        14 Aralık koşusunda her 5 saniyede en yeni hafif görev öldürülüyordu (123 durdurma);
+        Docling baskısı yerinde kalıyor, tuik_sdmx / kuyruk_kesfi / tob_belge sırayla düşüyordu.
+        """
+        if not stres_olcu.bellek_durdur_gerekli(self.son_bellek_durdur, time.time()):
             return
-        k = max(hafif, key=lambda x: x["bas"])
+
+        def rss(pid):
+            try:
+                for satir in Path(f"/proc/{pid}/status").read_text().splitlines():
+                    if satir.startswith("VmRSS:"):
+                        return int(satir.split()[1]) / 1024
+            except (OSError, ValueError, IndexError):
+                return 0
+            return 0
+
+        k = stres_olcu.kurban_sec(list(self.calisan.values()), rss)
+        if not k:
+            return
         k["neden"] = "bellek"
+        self.son_bellek_durdur = time.time()
         try:
             os.killpg(k["p"].pid, signal.SIGTERM)
         except ProcessLookupError:
             pass
-        self.olay(f"bellek baskısı: {k['g']['ad']} durduruldu, 5 dk sonra yeniden denenecek")
+        self.olay(f"bellek baskısı: {k['g']['ad']} durduruldu (en yüksek bellek), 15 dk sonra yeniden denenecek")
 
     def olay(self, metin):
         satir = {"zaman": iso(simdi()), "olay": metin, "kosu": self.kosu or ""}
@@ -542,13 +630,17 @@ class Yurutucu:
             olcum = {**bellek(), "disk_pct": disk_pct(str(self.state)), "psi": psi(), "cgroup": cgroup_bellek()}
             b = baski(olcum, esik)
             if b == 3:
-                self.durdur_en_yeni()
+                self.durdur_baski()
             sayac = kilit_sayaci(self.calisan)
             self.kilit_bekleyen = kilit_bekleyen(self.gorevler, self.durum, sayac, time.time(), esz["agir_max"])
             if time.time() - son_dakika >= 60:
                 dk = cpu_yuzde(dakika_cpu, yeni_cpu)
                 dakika_cpu, son_dakika = yeni_cpu, time.time()
-                self.sinir = kapasite_ayarla(self.sinir, b, 100 - dk.get("cpu", 0), esz)
+                hazir_n = len(adaylar(
+                    self.gorevler, self.durum, dolu_kilitler(sayac, esz["agir_max"]), time.time(), a.get("oncelik", []),
+                    lambda g: Path(yer_tut(g["kosul_dosya"], self.y)).exists()))
+                self.hazir = hazir_n
+                self.sinir, self.esz_neden = kapasite_ayarla(self.sinir, b, 100 - dk.get("cpu", 0), esz, hazir_n)
                 metrik_yaz(self, dk, olcum, b, a["ad"])
                 imza = tuple((x["gorev"], x["kilit"]) for x in self.kilit_bekleyen)
                 if imza != getattr(self, "_kilit_imza", ()):
@@ -644,7 +736,10 @@ class Yurutucu:
             (self.rap / ad).write_text(f"# {ad}\n\nKoşu başlangıcı: {o['baslangic']}\n\n{not_}", encoding="utf-8")
         csv_baslik(self.rap / "gorevler.csv", GOREV_ALANLAR)
         csv_baslik(self.rap / "olaylar.csv", OLAY_ALANLAR)
-        csv_baslik(self.rap / "SOURCE_REPORT.csv", ("saat", "gorev", "durum", "hata_sinifi", "sure_sn", "cikti_sayisi"))
+        csv_baslik(self.rap / "SOURCE_REPORT.csv", (
+            "saat", "gorev", "durum", "durum_sinifi", "hata_sinifi", "sure_sn", "cikti_sayisi", "cikti_olcum",
+            "dogrulama", "dogrulama_olcum", "motorlar", "gundem_alani", "gundem_neden", "kaynak", "kapsam",
+            "il_kapsami", "kosu"))
         csv_baslik(self.rap / "AI_PROVIDER_REPORT.csv", ("saat", "saglayici", "model", "cagri", "basarili"))
         csv_baslik(self.rap / "KNOWLEDGE_GROWTH.csv", ("saat", "zaman", "toplam_satir", "artis", "tablo_sayisi"))
         csv_baslik(self.rap / "GUNDEM_ALANI.csv", ("saat", "olcu", "alan", "sayi", "sure_sn", "pay_yuzde", "hedef_yuzde"))
@@ -673,8 +768,9 @@ def kod_surumu():
         return ""
 
 
-GOREV_ALANLAR = ("bitis", "gorev", "motorlar", "tur", "sure_sn", "cikis", "durum", "hata_sinifi", "tepe_rss_mb",
-                 "cpu_sn", "gundem_alani", "tekrar", "sonraki", "cikti_sayisi", "kosu")
+GOREV_ALANLAR = ("bitis", "gorev", "motorlar", "tur", "sure_sn", "cikis", "durum", "durum_sinifi",
+                 "hata_sinifi", "tepe_rss_mb", "cpu_sn", "gundem_alani", "gundem_neden", "kaynak", "kapsam",
+                 "il_kapsami", "tekrar", "sonraki", "cikti_sayisi", "cikti_olcum", "dogrulama", "dogrulama_olcum", "kosu")
 OLAY_ALANLAR = ("zaman", "olay", "kosu")
 STUB_SAAT = "henüz dolmadı"
 
@@ -737,9 +833,10 @@ def gundem_dagilimi(gor, kuyruk_say=None):
     for olcu, sy_, sr in olcular:
         toplam = sum(sy_.values())
         for e in ag.etiketler():
-            satirlar.append({"olcu": olcu, "alan": e, "sayi": sy_[e], "sure_sn": round(sr[e], 1) if sr else "",
-                             "pay_yuzde": round(100 * sy_[e] / toplam, 1) if toplam else "",
-                             "hedef_yuzde": hedef.get(e, "")})
+            satirlar.append({"olcu": olcu, "alan": e, "sayi": sy_[e],
+                             "sure_sn": round(sr[e], 1) if sr else "olculemedi",
+                             "pay_yuzde": round(100 * sy_[e] / toplam, 1) if toplam else "olculemedi",
+                             "hedef_yuzde": hedef[e] if e in hedef else "hedef_yok"})
     return satirlar
 
 
@@ -802,13 +899,15 @@ def bu_kosu_yaz(y, o):
 def metrik_satir(y, cpu, olcum, b, asama_ad):
     cg = olcum.get("cgroup") or {}
     return {"zaman": iso(simdi()), "asama": asama_ad, "cpu_pct": cpu.get("cpu", 0),
-            **{f"cpu{i}_pct": cpu.get(f"cpu{i}", "") for i in range(4)},
+            **{f"cpu{i}_pct": cpu.get(f"cpu{i}", "olculemedi") for i in range(4)},
             "ram_pct": olcum["kullanim_pct"], "ram_bos_mb": olcum["bos_mb"], "swap_mb": olcum["swap_mb"],
-            "disk_pct": olcum["disk_pct"], "psi_avg10": olcum.get("psi") if olcum.get("psi") is not None else "",
-            "cgroup_mb": cg.get("kullanim_mb", ""), "yuk1": round(os.getloadavg()[0], 2),
+            "disk_pct": olcum["disk_pct"], "psi_avg10": olcum.get("psi") if olcum.get("psi") is not None else "olculemedi",
+            "cgroup_mb": cg.get("kullanim_mb", "olculemedi"), "yuk1": round(os.getloadavg()[0], 2),
             "calisan_gorev": len(y.calisan), "agir_gorev": sum(k["g"].get("tur") == "agir" for k in y.calisan.values()),
-            "eszamanlilik_siniri": y.sinir, "baski": b,
+            "eszamanlilik_siniri": y.sinir, "eszaman_neden": getattr(y, "esz_neden", ""),
+            "baski": b,
             "bekleyen_gorev": sum(1 for d in y.durum.values() if not d["calisiyor"] and not d["askida"] and d["sonraki"] <= time.time()),
+            "hazir_gorev": getattr(y, "hazir", 0),
             "kilit_bekleyen": len(getattr(y, "kilit_bekleyen", []) or [])}
 
 
@@ -939,6 +1038,7 @@ def saatlik_rapor(y, bas, h):
     cpu, ram = ozet_istatistik([r["cpu_pct"] for r in met]), ozet_istatistik([r["ram_pct"] for r in met])
     ok = [r for r in gor if r["durum"] == "ok"]
     hata = [r for r in gor if r["durum"] == "hata"]
+    zaman = [r for r in gor if r["durum"] == "zaman_asimi"]
     at = [r for r in gor if r["durum"] == "atlandi"]
     durd = [r for r in gor if r["durum"] == "durduruldu"]
     motor_ok = sorted({m for r in ok for m in r["motorlar"].split("|")})
@@ -956,8 +1056,16 @@ def saatlik_rapor(y, bas, h):
     for r in yz or []:
         csv_ekle(y.rap / "AI_PROVIDER_REPORT.csv", {"saat": h, **r})
     for r in gor:
-        csv_ekle(y.rap / "SOURCE_REPORT.csv", {"saat": h, "gorev": r["gorev"], "durum": r["durum"], "hata_sinifi": r["hata_sinifi"],
-                                               "sure_sn": r["sure_sn"], "cikti_sayisi": r.get("cikti_sayisi", "")})
+        csv_ekle(y.rap / "SOURCE_REPORT.csv", {
+            "saat": h, "gorev": r["gorev"], "durum": r["durum"],
+            "durum_sinifi": r.get("durum_sinifi") or stres_olcu.durum_sinifi(r["durum"], r.get("hata_sinifi")),
+            "hata_sinifi": r.get("hata_sinifi") or "yok", "sure_sn": r["sure_sn"],
+            "cikti_sayisi": r.get("cikti_sayisi") or "olculemedi", "cikti_olcum": r.get("cikti_olcum") or "olculemedi",
+            "dogrulama": r.get("dogrulama") or "olculemedi", "dogrulama_olcum": r.get("dogrulama_olcum") or "olculemedi",
+            "motorlar": r.get("motorlar") or "motor_yok", "gundem_alani": r.get("gundem_alani") or "belirsiz",
+            "gundem_neden": r.get("gundem_neden") or "satirdan_okunamadi", "kaynak": r.get("kaynak") or "satirdan_okunamadi",
+            "kapsam": r.get("kapsam") or "satirdan_okunamadi", "il_kapsami": r.get("il_kapsami") or "satirdan_okunamadi",
+            "kosu": r.get("kosu") or "kosu_yok"})
     darbogaz = darbogaz_tespit(met, gor)
     if yz is None:
         yz_metin = "kullanım kaydı okunamadı (anahtar yoksa model adımları yedek yola düşer)"
@@ -979,9 +1087,10 @@ def saatlik_rapor(y, bas, h):
     md = [f"# Saat {h:02d} ({p_bas} – {p_bit} UTC)", "",
           f"1. **Kapasite:** CPU ort. %{cpu['ort']} (en çok %{cpu['max']}, p95 %{cpu['p95']}); RAM ort. %{ram['ort']} (en çok %{ram['max']}); ölçüm {cpu['n']} dakika.",
           f"2. **Çalışan motorlar ({len(motor_ok)}/23, en az bir görevi başarıyla bitiren):** {', '.join(motor_ok) or 'yok'}",
-          f"3. **Tamamlanan görev:** {len(ok)} başarılı (çıktısı olan), {len(at)} atlandı, {len(hata)} hatalı, {len(durd)} durdurulan.",
+          f"2b. **Motor sayımı (bu saat, görev birden çok motora yazılıysa aynı ölçüm her motorda görünür; toplamlar eklenmez):** {motor_saat_metni(gor)}",
+          f"3. **Tamamlanan görev:** {len(ok)} başarılı (çıktısı olan ya da çıktısı ölçülemeden biten), {len(at)} atlandı, {len(hata)} hatalı, {len(zaman)} zaman aşımı, {len(durd)} durdurulan.",
           f"4. **Yeni doğrulanmış bilgi:** ölçülmedi. Test veritabanı satır artışı (doğrulama durumu ayrı): {sum(artis.values()) if artis else ('ölçülemedi' if say is None else 0)}.",
-          f"5. **Hata:** {len(hata)}; sınıflar: {sayim([r['hata_sinifi'] for r in hata]) or 'yok'}",
+          f"5. **Hata:** {len(hata)}; zaman aşımı: {len(zaman)}; sınıflar: {sayim([r['hata_sinifi'] for r in hata + zaman]) or 'yok'}",
           f"6. **Başarısız kaynak/görev:** {', '.join(sorted({r['gorev'] for r in hata})) or 'yok'}",
           f"7. **Yapay zekâ:** {yz_metin}",
           f"8. **Bilgi hazinesi büyümesi (test veritabanı):** {json.dumps(artis, ensure_ascii=False) if artis else ('ölçülemedi (veritabanı görevde)' if say is None else 'değişim yok')}",
@@ -1033,36 +1142,32 @@ def darbogaz_tespit(met, gor):
     return "; ".join(parca) or "belirgin darboğaz yok"
 
 
-def _motor_durumu(r, ok):
-    if ok:
-        return "gercek_gorev"
-    if r and all(x["durum"] == "atlandi" for x in r):
-        return "atlandi"
-    return "baslatildi_basarisiz" if r else "gorev_yok"
+def motor_saat_metni(gor):
+    satirlar = stres_olcu.motor_olculeri(gor, MOTORLAR, ozet_istatistik)
+    dolu = [m for m in satirlar if m["kosu"] or m["atlandi"]]
+    if not dolu:
+        return "bu saatte motor görevi bitmedi"
+    return "; ".join(
+        f"{m['motor']}: koşu {m['kosu']}, çıktı {m['cikti']} ({m['cikti_olcum']}), hata {m['hatali']}, "
+        f"zaman aşımı {m['zaman_asimi']}, doğrulama {m['dogrulama']} ({m['dogrulama_olcum']})"
+        for m in dolu)
 
 
 def motor_performansi(y):
-    gor = gorev_satirlari(y)
-    satirlar = []
-    for m in MOTORLAR:
-        r = [x for x in gor if m in x["motorlar"].split("|")]
-        ok = [x for x in r if x["durum"] == "ok"]
-        satirlar.append({"motor": m, "gorev": len(r), "basarili": len(ok), "hatali": sum(x["durum"] == "hata" for x in r),
-                         "atlandi": sum(x["durum"] == "atlandi" for x in r),
-                         "ort_sure_sn": ozet_istatistik([x["sure_sn"] for x in ok])["ort"] or "",
-                         "tepe_rss_mb": ozet_istatistik([x["tepe_rss_mb"] for x in r])["max"] or "",
-                         "cpu_sn": round(sum(_f(x["cpu_sn"]) or 0 for x in r), 1),
-                         "durum": _motor_durumu(r, ok)})
+    satirlar = stres_olcu.motor_olculeri(gorev_satirlari(y), MOTORLAR, ozet_istatistik)
     yol = y.rap / "MOTOR_PERFORMANCE.csv"
     with open(yol, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(satirlar[0]))
+        w = csv.DictWriter(f, fieldnames=list(stres_olcu.MOTOR_ALANLARI))
         w.writeheader()
-        w.writerows(satirlar)
+        for s in satirlar:
+            if stres_olcu.bos_alanlar(s, stres_olcu.MOTOR_ALANLARI):
+                raise RuntimeError("motor satırında boş alan: " + s["motor"])
+            w.writerow({k: s[k] for k in stres_olcu.MOTOR_ALANLARI})
     return satirlar
 
 
 def hata_raporu(y):
-    gor = [r for r in gorev_satirlari(y) if r["durum"] in ("hata", "durduruldu")]
+    gor = [r for r in gorev_satirlari(y) if r["durum"] in ("hata", "durduruldu", "zaman_asimi")]
     md = ["# Hata raporu", "", f"Toplam başarısız/durdurulan görev: {len(gor)}", "",
           "Atlanan koşu hata değildir ve bu sayının dışındadır.", "", "## Sınıfa göre", "",
           sayim([r["hata_sinifi"] for r in gor]) or "yok", "", "## Göreve göre", "",
@@ -1125,6 +1230,7 @@ def nihai_rapor(y, o, erken=False):
     ok = [r for r in gor if r["durum"] == "ok"]
     at = [r for r in gor if r["durum"] == "atlandi"]
     hata = [r for r in gor if r["durum"] == "hata"]
+    zaman = [r for r in gor if r["durum"] == "zaman_asimi"]
     denenen = len(gor) - len(at)
     sure_saat = max(1e-9, (datetime.strptime(o["bitis"], "%Y-%m-%dT%H:%M:%SZ") - datetime.strptime(o["baslangic"], "%Y-%m-%dT%H:%M:%SZ")).total_seconds() / 3600)
     st = {k: ozet_istatistik([r[k] for r in met]) for k in ("cpu_pct", "ram_pct", "swap_mb", "disk_pct", "calisan_gorev")}
@@ -1136,20 +1242,25 @@ def nihai_rapor(y, o, erken=False):
     sinav = (y.rap / "EXAM_100.md").exists()
     md = ["# 24 saatlik sunucu testi: nihai rapor", "",
           f"- Pencere (UTC): {o['baslangic']} – {o['bitis']}; kod {o.get('code_version')}" + (f"; test erken durduruldu ({iso(simdi())})" if erken else ""),
-          f"- Toplam görev: {len(gor)}; başarılı {len(ok)} (çıktısı olan); atlandı {len(at)}; hata {len(hata)}; hata oranı %{round(100 * len(hata) / denenen, 1) if denenen else 0} (atlanan payda dışı)",
+          f"- Toplam görev: {len(gor)}; başarılı {len(ok)}; atlandı {len(at)}; hata {len(hata)}; zaman aşımı {len(zaman)}; hata oranı %{round(100 * (len(hata) + len(zaman)) / denenen, 1) if denenen else 0} (payda atlanan hariç; pay hata ve zaman aşımı)",
           f"- Saat başına başarılı görev: {round(len(ok) / sure_saat, 1)}; çekirdek başına: {round(len(ok) / sure_saat / (os.cpu_count() or 4), 2)}",
           f"- Ortalama görev süresi: {ozet_istatistik([r['sure_sn'] for r in ok])['ort']} sn",
           f"- CPU: ort %{st['cpu_pct']['ort']}, en çok %{st['cpu_pct']['max']}, en az %{st['cpu_pct']['min']}, p95 %{st['cpu_pct']['p95']}",
           f"- RAM: ort %{st['ram_pct']['ort']}, en çok %{st['ram_pct']['max']}, p95 %{st['ram_pct']['p95']}; takas en çok {st['swap_mb']['max']} MB; disk en çok %{st['disk_pct']['max']}",
           f"- Eşzamanlı görev: ort {st['calisan_gorev']['ort']}, en çok {st['calisan_gorev']['max']}",
+          f"- Hazır iş (başlayabilecek görev, dakikalık): ort {ozet_istatistik([r['hazir_gorev'] for r in met if r.get('hazir_gorev') not in (None, '')])['ort'] if any(r.get('hazir_gorev') not in (None, '') for r in met) else 'olculemedi'}; sınır nedeni: {getattr(y, 'esz_neden', 'olculemedi')}",
           f"- Gerçek görev bitiren motor: {len(gercek)}/23; görev almayan: {', '.join(m['motor'] for m in mp if m['durum'] == 'gorev_yok') or 'yok'}",
           f"- Test veritabanı büyümesi (satır): {buyume if buyume is not None else 'ölçülemedi'}; doğrulanmış bilimsel bilgi: ölçülmedi (doğrulama editör işidir)",
           f"- Yapay zekâ çağrıları: {json.dumps(yz, ensure_ascii=False) if yz else 'kayıt yok ya da okunamadı'}",
           "- Gerçek API maliyeti: DeepSeek bakiyesi bu raporda okunmaz; çağrı sayısı yukarıda (günlük 60 sınırı ve 2 USD tabanı değişmedi).",
           f"- Bellek nedeniyle durdurulan görev: {sum(r['durum'] == 'durduruldu' for r in gor)}; veri kaybı: test veritabanı {'var' if y.db.exists() else 'yok'}, saatlik arşiv kopyaları s/arsiv",
           f"- 100 görev sınavı: {'EXAM_100.md' if sinav else 'koşulmadı'}",
-          "", "## Motorlar", "", "| Motor | Görev | Başarılı | Durum |", "|---|---|---|---|"] + [
-          f"| {m['motor']} | {m['gorev']} | {m['basarili']} | {m['durum']} |" for m in mp] + [
+          "", "## Motorlar", "",
+          "Çıktı ve doğrulama `olculemedi` ise sayı uydurulmadı. Paylaşılan görev her motorunda ayrı sayılır; sütunlar toplanıp tekil görev yapılmaz.",
+          "", "| Motor | Koşu | Başarılı | Hata | Zaman aşımı | Çıktı | Doğrulama | Durum |",
+          "|---|---|---|---|---|---|---|---|"] + [
+          f"| {m['motor']} | {m['kosu']} | {m['basarili']} | {m['hatali']} | {m['zaman_asimi']} | {m['cikti']} ({m['cikti_olcum']}) | {m['dogrulama']} ({m['dogrulama_olcum']}) | {m['durum']} |"
+          for m in mp] + [
           "", "Bu rapor ölçümden otomatik üretilir. Başarısız ve ölçülemeyen hiçbir şey başarılı sayılmadı."]
     kdb = y.dur / "arastirma-kuyrugu.sqlite3"
     kuyruk_say = None
@@ -1157,6 +1268,25 @@ def nihai_rapor(y, o, erken=False):
         from app import arastirma_kuyrugu
         kuyruk_say = arastirma_kuyrugu.alan_dagilimi(kdb, o["baslangic"], o["bitis"])
     md += gundem_metni(gundem_dagilimi(gor, kuyruk_say))
+    from app.motor_hatti import bes_sayim
+    bes = bes_sayim(gor)
+    md += ["", "## Beş motor", "",
+           "Koşu, çıktı, hata ve doğrulama motor başına ayrıdır. Eşlenmeyen görev ortak muhakemeye yazılır, atlanmaz.", ""]
+    for ad, hucre in bes["motorlar"].items():
+        md.append(f"- {ad}: koşu {hucre['kosu']}, çıktı {hucre['cikti']}, hata {hucre['hata']}, "
+                  f"zaman aşımı {hucre['zaman_asimi']}, doğrulama {hucre['dogrulama']}, atlandı {hucre['atlandi']}")
+    grup = {}
+    for r in at:
+        grup[r["gorev"]] = grup.get(r["gorev"], 0) + 1
+    md += ["", "## Atlananlar", ""]
+    if not grup and not bes["eslesmeyen"]:
+        md.append("yok, 0")
+    else:
+        for ad, n in sorted(grup.items()):
+            md.append(f"- {ad}: cikti_yok_veya_girdi_yok ({n})")
+        for e in bes["eslesmeyen"]:
+            md.append(f"- {e['gorev']}: {e['neden']} ({e['sayi']})")
+    md.append(f"- Tutar: giren {len(gor)} = işlenen {len(gor) - len(at)} + atlanan {len(at)}")
     (y.rap / "FINAL_REPORT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     plan = ["# Geliştirme planı (ölçümden)", ""]
     for m in mp:
@@ -1275,7 +1405,9 @@ def sinav(out, butce_sn=5400, paralel=2):
     m.GOREV, m.CIKTI = ROOT / "config" / "agroengine_benchmark100.json", Path(out)
     m.main(["tara", "--paralel", str(paralel), "--butce-sn", str(butce_sn)])
     kos(out, cekme=True)
-    kabul_kos(out)
+    kabul = kabul_kos(out, butce_sn=min(400.0, float(butce_sn)))
+    print(json.dumps({"asama": "sinav", "devam": bool((kabul or {}).get("devam")), "publish_enabled": False},
+                     ensure_ascii=False))
     return sinav_raporu(out)
 
 
