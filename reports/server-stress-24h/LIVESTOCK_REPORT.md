@@ -4,7 +4,7 @@ Görev: 12; başarılı 12; hatalı 0.
 
 | Görev | Çalışma | Başarılı | Ort. süre (sn) |
 |---|---|---|---|
-| hayvancilik | 6 | 6 | 10.0 |
+| hayvancilik | 6 | 6 | 11.7 |
 | yem | 6 | 6 | 5.0 |
 
 ## Çıktı dosyaları (sunucuda, test çalışma klasörü)

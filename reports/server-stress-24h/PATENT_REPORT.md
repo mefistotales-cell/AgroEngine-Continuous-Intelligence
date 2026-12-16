@@ -4,7 +4,7 @@ Görev: 1; başarılı 1; hatalı 0.
 
 | Görev | Çalışma | Başarılı | Ort. süre (sn) |
 |---|---|---|---|
-| patent | 1 | 1 | 110.1 |
+| patent | 1 | 1 | 90.1 |
 
 ## Çıktı dosyaları (sunucuda, test çalışma klasörü)
 

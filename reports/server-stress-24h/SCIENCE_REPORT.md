@@ -1,18 +1,18 @@
 # Bilimsel araştırma
 
-Görev: 581; başarılı 530; hatalı 5.
+Görev: 557; başarılı 556; hatalı 1.
 
 | Görev | Çalışma | Başarılı | Ort. süre (sn) |
 |---|---|---|---|
-| agris | 12 | 12 | 68.0 |
-| bilim | 115 | 111 | 10.1 |
-| derin_arastirma | 12 | 12 | 10.4 |
-| grafik | 48 | 48 | 5.0 |
-| maliyet_kesif | 5 | 4 | 1867.1 |
-| sinav | 1 | 1 | 3243.4 |
-| tam_metin | 145 | 141 | 100.3 |
-| tob_belge | 112 | 70 | 197.0 |
-| tob_erisim | 131 | 131 | 6.6 |
+| agris | 11 | 11 | 74.1 |
+| bilim | 103 | 102 | 12.3 |
+| derin_arastirma | 10 | 10 | 14.0 |
+| grafik | 42 | 42 | 5.0 |
+| maliyet_kesif | 4 | 4 | 1592.3 |
+| sinav | 1 | 1 | 2302.0 |
+| tam_metin | 164 | 164 | 52.5 |
+| tob_belge | 104 | 104 | 76.4 |
+| tob_erisim | 118 | 118 | 14.1 |
 
 ## Çıktı dosyaları (sunucuda, test çalışma klasörü)
 

@@ -1,15 +1,15 @@
 # Tarım teknolojisi ve Ar-Ge
 
-Görev: 116; başarılı 61; hatalı 24.
+Görev: 71; başarılı 71; hatalı 0.
 
 | Görev | Çalışma | Başarılı | Ort. süre (sn) |
 |---|---|---|---|
-| agtech | 24 | 0 | 5.2 |
-| derin_arastirma | 12 | 12 | 10.4 |
-| kuyruk_kesfi | 80 | 49 | 418.1 |
+| agtech | 4 | 4 | 53.8 |
+| derin_arastirma | 10 | 10 | 14.0 |
+| kuyruk_kesfi | 57 | 57 | 462.2 |
 
 ## Çıktı dosyaları (sunucuda, test çalışma klasörü)
 
-- agtech: discovery.json — date: 2026-12-15, api: https://api.openalex.org/works, metadata_license: CC0, errors: 1, records: 0
+- agtech: discovery.json — date: 2026-12-16, api: https://api.openalex.org/works, metadata_license: CC0, errors: 0, records: 245
 
 Not: Bu sayılar görev çıktılarından otomatik okunur. Bulgular doğrulanmamıştır; kalıcı hazineye yazılmadı.
