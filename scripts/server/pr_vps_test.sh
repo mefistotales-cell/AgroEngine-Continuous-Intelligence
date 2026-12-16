@@ -26,16 +26,18 @@ fi
 chown agroengine-test:agroengine-test "$STATE" "$STATE/runs"
 
 SRC="$APP/src"
+# Kaynak dizini agroengine-test kullanıcısına aittir; root git için yalnız bu dizine güven verilir.
+GIT=(git -c "safe.directory=$SRC")
 if [ ! -d "$SRC/.git" ]; then
-  git clone --quiet "$REPO_URL" "$SRC"
+  "${GIT[@]}" clone --quiet "$REPO_URL" "$SRC"
 fi
-git -C "$SRC" remote set-url origin "$REPO_URL"
-git -C "$SRC" fetch --quiet origin "$REF"
-git -C "$SRC" checkout --quiet --force FETCH_HEAD
-TEST_SHA="$(git -C "$SRC" rev-parse HEAD)"
-SHA7="$(git -C "$SRC" rev-parse --short=7 HEAD)"
+"${GIT[@]}" -C "$SRC" remote set-url origin "$REPO_URL"
+"${GIT[@]}" -C "$SRC" fetch --quiet origin "$REF"
+"${GIT[@]}" -C "$SRC" checkout --quiet --force FETCH_HEAD
+TEST_SHA="$("${GIT[@]}" -C "$SRC" rev-parse HEAD)"
+SHA7="$("${GIT[@]}" -C "$SRC" rev-parse --short=7 HEAD)"
 if [ -d "$PROD_APP/.git" ]; then
-  PROD_SHA="$(git -C "$PROD_APP" rev-parse HEAD)"
+  PROD_SHA="$(git -c "safe.directory=$PROD_APP" -C "$PROD_APP" rev-parse HEAD)"
 else
   PROD_SHA="olculemedi"
 fi
