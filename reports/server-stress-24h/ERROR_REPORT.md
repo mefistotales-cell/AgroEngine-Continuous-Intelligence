@@ -14,3 +14,5 @@ bilim 1
 
 - 2026-12-15T17:44:56Z aşama: baslangic
 - 2026-12-15T18:44:58Z aşama: kaynak_taramasi
+- 2026-12-15T21:44:57Z aşama: bilim_patent_teknoloji
+- 2026-12-16T01:44:56Z aşama: hayvancilik_yem_maliyet

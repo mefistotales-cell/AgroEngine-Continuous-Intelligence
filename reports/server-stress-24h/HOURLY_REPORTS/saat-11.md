@@ -1,87 +1,77 @@
-# Saat 11 (2026-12-14T23:27:19Z – 2026-12-15T00:27:19Z UTC)
+# Saat 11 (2026-12-16T03:44:56Z – 2026-12-16T04:44:56Z UTC)
 
-1. **Kapasite:** CPU ort. %38.9 (en çok %84.0, p95 %79.8); RAM ort. %40.5 (en çok %71.0); ölçüm 60 dakika.
-2. **Çalışan motorlar (17/23, en az bir görevi başarıyla bitiren):** arge_proje, arsivleme, bilgi_dogrulama, bilim_tablo, bilimsel, cok_dilli, dunya_kaynak, ekonomik_hesap, gorev_yonetimi, grafik_veri, iklim, kalici_hafiza, ortak_ogrenme, pdf_belge, tarim_istatistik, turkiye_kaynak, turkiye_uyarlama
-3. **Tamamlanan görev:** 34 başarılı, 0 hatalı, 16 durdurulan.
-4. **Yeni doğrulanmış bilgi:** ölçülmedi. Test veritabanı satır artışı (doğrulama durumu ayrı): 49.
+1. **Kapasite:** CPU ort. %3.6 (en çok %24.8, p95 %17.2); RAM ort. %4.5 (en çok %9.0); ölçüm 60 dakika.
+2. **Çalışan motorlar (15/23, en az bir görevi başarıyla bitiren):** arge_proje, arsivleme, bilgi_dogrulama, bilim_tablo, bilimsel, cok_dilli, dunya_kaynak, gorev_yonetimi, grafik_veri, kalici_hafiza, ortak_ogrenme, pdf_belge, tarim_istatistik, turkiye_kaynak, turkiye_uyarlama
+3. **Tamamlanan görev:** 35 başarılı, 0 hatalı, 0 durdurulan.
+4. **Yeni doğrulanmış bilgi:** ölçülmedi. Test veritabanı satır artışı (doğrulama durumu ayrı): 797.
 5. **Hata:** 0; sınıflar: yok
 6. **Başarısız kaynak/görev:** yok
-7. **Yapay zekâ:** sıra deepseek → groq → openrouter; deepseek 8 çağrı (8 başarılı), groq 0 çağrı (0 başarılı), openrouter 0 çağrı (0 başarılı); DeepSeek bakiyesi: 11.97 USD; test biriminde DeepSeek günlük sınır ve 2 USD tabanı kaldırıldı (editör 16.03), otomatik yükleme yok
-8. **Bilgi hazinesi büyümesi (test veritabanı):** {"intake_sightings": 14, "intake_versions": 14, "knowledge_entries": 19, "source_yield": 2}
-9. **Öğrenme:** öğrenme motoruna bağlı 12 görev (8 başarılı); deneyim belleği kuyrukta (görev günlüğü).
-10. **Darboğaz:** bellek baskısı 27 dakika; ortalama 1.7 görev kilit/kapasite bekledi; en uzun görevler: haber_zinciri 385.3 sn, kuyruk_kesfi 380.3 sn, tuik_sdmx 375.3 sn
-11. **Sonraki saat:** aşama 'hayvancilik_yem_maliyet'; askıdaki görevler: agtech
+7. **Yapay zekâ:** sıra deepseek → groq → openrouter; deepseek 2 çağrı (2 başarılı), groq 0 çağrı (0 başarılı), openrouter 0 çağrı (0 başarılı); DeepSeek bakiyesi: 11.95 USD; test biriminde DeepSeek günlük sınır ve 2 USD tabanı kaldırıldı (editör 16.03), otomatik yükleme yok
+8. **Bilgi hazinesi büyümesi (test veritabanı):** {"analysis_queue": 11, "intake_sightings": 317, "intake_versions": 231, "knowledge_entries": 238}
+9. **Öğrenme:** öğrenme motoruna bağlı 8 görev (8 başarılı); deneyim belleği kuyrukta (görev günlüğü).
+10. **Darboğaz:** ortalama 1.4 görev kilit/kapasite bekledi; en uzun görevler: haber_zinciri 610.3 sn, kuyruk_kesfi 540.3 sn, kuyruk_kesfi 430.2 sn
+11. **Sonraki saat:** aşama 'hayvancilik_yem_maliyet'; askıdaki görevler: yok
+
+## Gündem alanı dağılımı
+
+Ölçü 'gorev': sunucu görev çalışmaları (görev adına bağlı etiket); 'kuyruk': araştırma kuyruğundan o saat alınan görevler. 'belirsiz': alan belirlenemedi (ayrı sayılır); 'diger': konusu gündemde ağırlıksız olarak bildirilmiş.
+
+| Ölçü | Alan | Sayı | Süre (sn) | Pay % | Hedef % |
+|---|---|---|---|---|---|
+| gorev | tarim_teknolojisi | 0 | 0.0 | 0.0 | 25 |
+| gorev | hayvancilik_yem | 0 | 0.0 | 0.0 | 25 |
+| gorev | uretim_maliyetleri | 0 | 0.0 | 0.0 | 25 |
+| gorev | patent_arge | 0 | 0.0 | 0.0 | 15 |
+| gorev | iklim_su_toprak | 0 | 0.0 | 0.0 | 10 |
+| gorev | diger | 3 | 15.0 | 8.6 |  |
+| gorev | belirsiz | 32 | 2581.3 | 91.4 |  |
+| kuyruk | tarim_teknolojisi | 0 |  | 0.0 | 25 |
+| kuyruk | hayvancilik_yem | 0 |  | 0.0 | 25 |
+| kuyruk | uretim_maliyetleri | 6 |  | 100.0 | 25 |
+| kuyruk | patent_arge | 0 |  | 0.0 | 15 |
+| kuyruk | iklim_su_toprak | 0 |  | 0.0 | 10 |
+| kuyruk | diger | 0 |  | 0.0 |  |
+| kuyruk | belirsiz | 0 |  | 0.0 |  |
 
 ## Olaylar
 
-- 2026-12-14T23:33:10Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-14T23:33:45Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-14T23:43:36Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-14T23:44:21Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-14T23:54:11Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-14T23:54:41Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-14T23:54:46Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:04:07Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:04:17Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:04:42Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:14:07Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:14:37Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:14:42Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:25:18Z bellek baskısı: kuyruk_kesfi durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:25:23Z bellek baskısı: tuik_sdmx durduruldu, 5 dk sonra yeniden denenecek
-- 2026-12-15T00:25:58Z bellek baskısı: tob_belge durduruldu, 5 dk sonra yeniden denenecek
 
 ## Görevler
 
 | Görev | Durum | Süre (sn) | Tepe RSS (MB) | Hata |
 |---|---|---|---|---|
-| turkiye_arama | ok | 15.0 | 109.6 |  |
-| grafik | ok | 5.0 | 100.6 |  |
-| onarim_adaylari | ok | 5.0 | 100.6 |  |
-| kuresel_kesif | ok | 5.0 | 100.6 |  |
-| kaynak_kesfi | ok | 5.0 | 100.6 |  |
-| tuik_sdmx | durduruldu | 310.3 | 592.4 | bellek |
-| kuyruk_kesfi | ok | 325.3 | 100.6 |  |
-| bilim | ok | 10.0 | 134.5 |  |
-| tob_belge | durduruldu | 310.3 | 100.6 | bellek |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| tam_metin | ok | 35.0 | 100.6 |  |
-| tuik_sdmx | durduruldu | 325.3 | 592.5 | bellek |
-| haber_zinciri | ok | 385.3 | 211.1 |  |
-| borsa | ok | 5.0 | 100.6 |  |
-| agris | ok | 5.0 | 100.6 |  |
-| bilim | ok | 10.0 | 133.4 |  |
-| tob_belge | durduruldu | 335.3 | 100.6 | bellek |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| tam_metin | ok | 20.0 | 100.6 |  |
-| tuik_sdmx | durduruldu | 335.3 | 592.3 | bellek |
-| bilim | ok | 10.0 | 134.2 |  |
-| kuyruk_kesfi | durduruldu | 380.3 | 100.6 | bellek |
-| tob_belge | durduruldu | 325.3 | 100.6 | bellek |
-| kuyruk_uret | ok | 5.0 | 100.6 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| tam_metin | ok | 25.0 | 100.6 |  |
-| uyari | ok | 5.0 | 120.2 |  |
-| turkiye_arama | ok | 15.0 | 109.7 |  |
-| grafik | ok | 5.0 | 100.6 |  |
-| arsiv | ok | 5.0 | 100.6 |  |
-| kuyruk_kesfi | durduruldu | 265.3 | 100.6 | bellek |
-| tuik_sdmx | durduruldu | 305.3 | 592.3 | bellek |
-| bilim | ok | 10.0 | 133.4 |  |
-| tob_belge | durduruldu | 295.3 | 100.6 | bellek |
-| tam_metin | ok | 25.0 | 100.6 |  |
-| tob_erisim | ok | 25.0 | 100.6 |  |
-| tuik_sdmx | durduruldu | 290.3 | 592.4 | bellek |
-| kuyruk_kesfi | durduruldu | 330.3 | 100.6 | bellek |
-| tob_belge | durduruldu | 300.3 | 100.6 | bellek |
-| tam_metin | ok | 15.0 | 100.6 |  |
-| derin_arastirma | ok | 5.0 | 100.6 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| bilim | ok | 55.0 | 134.7 |  |
-| kuyruk_kesfi | durduruldu | 340.3 | 100.6 | bellek |
-| tuik_sdmx | durduruldu | 375.3 | 592.4 | bellek |
-| kuyruk_uret | ok | 5.0 | 100.6 |  |
-| tob_belge | durduruldu | 375.3 | 100.6 | bellek |
-| tam_metin | ok | 5.0 | 100.6 |  |
-| tob_erisim | ok | 5.0 | 100.6 |  |
-| bilim | ok | 45.0 | 134.8 |  |
+| kaynak_kesfi | ok | 5.0 | 119.9 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
+| tob_belge | ok | 5.0 | 119.9 |  |
+| kuyruk_kesfi | ok | 385.2 | 119.9 |  |
+| tob_erisim | ok | 5.0 | 119.9 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
+| bilim | ok | 5.0 | 119.9 |  |
+| piyasa | ok | 5.0 | 119.9 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
+| tob_belge | ok | 5.0 | 119.9 |  |
+| tob_erisim | ok | 5.0 | 119.9 |  |
+| bilim | ok | 5.0 | 119.9 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
+| grafik | ok | 5.0 | 119.9 |  |
+| tob_belge | ok | 5.0 | 119.9 |  |
+| turkiye_arama | ok | 15.0 | 119.9 |  |
+| tob_erisim | ok | 105.1 | 119.9 |  |
+| bilim | ok | 5.0 | 119.9 |  |
+| kuyruk_kesfi | ok | 430.2 | 119.9 |  |
+| kuyruk_uret | ok | 5.0 | 119.9 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
+| tob_belge | ok | 5.0 | 119.9 |  |
+| tob_erisim | ok | 5.0 | 119.9 |  |
+| haber_zinciri | ok | 610.3 | 266.6 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
+| arsiv | ok | 5.0 | 119.9 |  |
+| bilim | ok | 65.0 | 146.9 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
+| kuresel_kesif | ok | 5.0 | 119.9 |  |
+| bilim | ok | 5.0 | 119.9 |  |
+| kuyruk_kesfi | ok | 540.3 | 119.9 |  |
+| tob_belge | ok | 310.2 | 1864.5 |  |
+| tob_erisim | ok | 5.0 | 119.9 |  |
+| tam_metin | ok | 5.0 | 119.9 |  |
