@@ -174,7 +174,7 @@ step tob_erisim timeout 420 "$PY" -m app.tob_envanter "$OUT" --durum "$STATE/tob
 [ -d "$STATE/docling-modeller" ] && export DOCLING_ARTIFACTS_PATH="$STATE/docling-modeller" HF_HUB_OFFLINE=1
 step tob_belge timeout 1800 "$PY" -m app.tob_belge "$OUT" --durum "$STATE/tob-erisim.sqlite3" --son "$STATE/tob-belge-son.json"
 step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" --kosu "$TS"
-step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator kos --cikti "$OUT" --indeks "$OUT/hazine-duzen.json" --kosu "$TS" --butce-sn 120 --es-zamanli 3
+step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator devir --cikti "$OUT" --kosu "$TS" --es-zamanli 5 --bellek "$STATE/ortak-bellek.sqlite" --kok "$APP"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.

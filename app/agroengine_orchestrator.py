@@ -241,13 +241,24 @@ def kos_dosyadan(cikti, indeks_yol, kosu="", es_zamanli=3, butce_sn=30):
 def main(argv=None):
     import argparse
     p = argparse.ArgumentParser(description="AgroEngine Orchestrator (yayın yok)")
-    p.add_argument("komut", choices=["kos"])
+    p.add_argument("komut", choices=["kos", "devir"])
     p.add_argument("--cikti", required=True)
     p.add_argument("--indeks")
     p.add_argument("--kosu", default="")
     p.add_argument("--butce-sn", type=float, default=30)
-    p.add_argument("--es-zamanli", type=int, default=3)
+    p.add_argument("--es-zamanli", type=int, default=5)
+    p.add_argument("--bellek")
+    p.add_argument("--kok")
     a = p.parse_args(argv)
+    if a.komut == "devir":
+        from app.motor_devir import kos as devir_kos
+        rapor = devir_kos(a.kok or ROOT, a.cikti, kosu=a.kosu, es_zamanli=a.es_zamanli, bellek=a.bellek)
+        print("DEVIR " + json.dumps({
+            "giren": rapor["giren"], "islenen": rapor["islenen"], "atlanan": rapor["atlanan_sayi"],
+            "tutar": rapor["tutar"], "kilit_hata": rapor["kilit"]["kilit_hata"],
+            "calisan_ort": rapor["eszaman"].get("calisan_ort"),
+        }, ensure_ascii=False))
+        return 0 if rapor["tutar"] and rapor["kilit"]["kilit_hata"] == 0 else 1
     sonuc = kos_dosyadan(a.cikti, a.indeks, a.kosu, a.es_zamanli, a.butce_sn)
     print("ORCHESTRATOR " + json.dumps({"giren": sonuc["giren"], "islenen": sonuc["islenen"],
                                          "atlanan": sonuc["atlanan_sayi"], "tutar": sonuc["tutar"]}, ensure_ascii=False))

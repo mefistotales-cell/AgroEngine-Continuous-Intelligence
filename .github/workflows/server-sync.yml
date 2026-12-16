@@ -4,6 +4,7 @@ name: Server sync
 # Kayıt atlanmaz: tarama, sınıflama, motor ataması ve motor devrinde her kayıt tek tek işlenir.
 # Atlanan olursa raporda Atlananlar (neden, sayı); yoksa yok, 0. İşlenen + atlanan = giren.
 # Bu yorum iş akışının adımlarını değiştirmez.
+# Döngünün devir-matrisi.json dosyası sunucu paketinin devir_matrisi alanına gelir; adımlar aynıdır.
 # Sunucu paketini (son çalışmalar, Türkiye karşılığı adayları, kaynak ölçüsü) SSH ile YALNIZCA OKUR ve ortak bilgi
 # hazinesine (data dalı) birleştirir. Sunucu GitHub'a yazmaz (tek yazar kuralı). Yayın yok.
 on:

@@ -240,6 +240,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["patent_kanallari"] = son_kesif(state, beats, "patent-kanallari.json")
     bundle["tob_erisim"] = son_kesif(state, beats, "tob-erisim.json")
     bundle["tob_belge"] = son_kesif(state, beats, "tob-belge.json")
+    bundle["devir_matrisi"] = son_kesif(state, beats, "devir-matrisi.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)

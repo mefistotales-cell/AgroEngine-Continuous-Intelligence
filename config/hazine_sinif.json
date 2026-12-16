@@ -124,7 +124,8 @@
    "rol": "cikti",
    "kural": "knowledge.kind=market_price",
    "girdi": [
-    "ortak_muhakeme"
+    "ortak_muhakeme",
+    "agtech_arastirma"
    ]
   },
   {
@@ -168,6 +169,7 @@
    "kural": "dosya.ekim",
    "girdi": [
     "ortak_muhakeme",
+    "hayvancilik_arastirmasi",
     "ekonomik_veri"
    ]
   },
@@ -485,6 +487,36 @@
    "gorev": "sinav",
    "motor": "ortak_muhakeme",
    "neden": "ortak_motor_girdisi"
+  }
+ ],
+ "devir_kaynaklari": [
+  {
+   "id": "girdi_fiyat",
+   "motor": "ekonomik_veri",
+   "sinif": "uretim_maliyeti",
+   "yol": "config/agroengine_girdi_fiyatlari.json",
+   "tur": "fiyat_json"
+  },
+  {
+   "id": "borsa",
+   "motor": "ekonomik_veri",
+   "sinif": "borsa_fiyat",
+   "yol": "datasets/pazar/borsa_fiyatlari.csv",
+   "tur": "borsa_csv"
+  },
+  {
+   "id": "ekim",
+   "motor": "bolgesel_urun_takvimleri",
+   "sinif": "ekim_takvimi",
+   "yol": "config/ekim_dikim_takvimi.json",
+   "tur": "ekim_json"
+  },
+  {
+   "id": "yem",
+   "motor": "hayvancilik_arastirmasi",
+   "sinif": "yem_besin",
+   "yol": "datasets/hayvancilik/yem_besin_degerleri.csv",
+   "tur": "yem_csv"
   }
  ],
  "dosyalar": [

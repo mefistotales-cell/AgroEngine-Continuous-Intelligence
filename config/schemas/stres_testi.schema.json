@@ -103,6 +103,16 @@
         },
         "cpu_bos_artir_pct": {
           "type": "number"
+        },
+        "artir_adim": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "motor_tavan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
         }
       }
     },

@@ -257,8 +257,9 @@ def tara(db_yol=None, cfg=None, kosu="", kok=None):
     indeks, karantina, atlanan = [], [], []
     gelen = 0
     if db_yol and Path(db_yol).is_file():
-        import duckdb
-        with duckdb.connect(str(db_yol), read_only=True) as db:
+        from app.db_kilit import duckdb_ac
+        db, _olcu = duckdb_ac(db_yol, read_only=True, motor="hazine_duzen", islem="oku")
+        try:
             for ham in _tablo_satirlari(db):
                 gelen += 1
                 if ham.get("_hata"):
@@ -269,6 +270,8 @@ def tara(db_yol=None, cfg=None, kosu="", kok=None):
                     atlanan.append({"kayit": str(ham.get("_depo")), "neden": "satir_ayristirilamadi", "sayi": 1})
                     continue
                 _isle(kayit, cfg, iller, geri, kosu, indeks, karantina)
+        finally:
+            db.close()
     elif db_yol:
         atlanan.append({"kayit": str(db_yol), "neden": "veritabani_yok", "sayi": 1})
         gelen += 1
@@ -310,8 +313,10 @@ def yaz(db_yol, rapor, cikti):
     cikti = Path(cikti)
     cikti.mkdir(parents=True, exist_ok=True)
     if db_yol and Path(db_yol).is_file():
-        import duckdb
-        with duckdb.connect(str(db_yol)) as db:
+        from app.db_kilit import duckdb_ac
+        db, kilit_olcu = duckdb_ac(db_yol, read_only=False, motor="hazine_duzen", islem="yaz")
+        try:
+            db.execute("BEGIN TRANSACTION")
             db.execute("CREATE TABLE IF NOT EXISTS hazine_indeks (depo VARCHAR, anahtar VARCHAR, sinif VARCHAR, motor VARCHAR, "
                        "modul VARCHAR, rol VARCHAR, neden VARCHAR, kaynak VARCHAR, il_kapsami VARCHAR, dogrulama VARCHAR, "
                        "durum VARCHAR, kosu VARCHAR, PRIMARY KEY(depo, anahtar))")
@@ -323,7 +328,16 @@ def yaz(db_yol, rapor, cikti):
                 db.execute(f"INSERT INTO hazine_indeks VALUES ({','.join('?' * len(INDEKS))})", [s[k] for k in INDEKS])
             for s in rapor["karantina"]:
                 db.execute(f"INSERT INTO hazine_karantina VALUES ({','.join('?' * len(KARANTINA))})", [s[k] for k in KARANTINA])
+            db.execute("COMMIT")
+        except Exception:
+            db.execute("ROLLBACK")
+            raise
+        finally:
+            db.close()
+        rapor["kilit"] = kilit_olcu.ozet()
     ozet = ozetle(rapor)
+    if rapor.get("kilit"):
+        ozet["kilit"] = rapor["kilit"]
     ozet["indeks"] = rapor["indeks"]
     (cikti / "hazine-duzen.json").write_text(json.dumps(ozet, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (cikti / "hazine-duzen.md").write_text(metin(ozet), encoding="utf-8")
