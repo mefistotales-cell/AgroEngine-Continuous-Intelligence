@@ -55,9 +55,10 @@ def test_arsiv_birlestirme_erisim_ve_ortam_hafizasini_tasir(tmp_path):
     from app.toplama_paketi import ORTAM_DDL
     root = Path(__file__).resolve().parents[1]
     wf = (root / ".github/workflows/source-intake.yml").read_text(encoding="utf-8")
-    i = wf.index("incoming=Path('incoming/research.duckdb')")
-    blok = wf[wf.rfind("python - <<'PY'", 0, i):]
-    blok = blok[blok.index("\n") + 1:blok.index("\n          PY")]
+    # persist-memory ve kuru çalışma aynı birleştirme betiğini çağırır (kopya mantık yok).
+    assert wf.count("scripts/hafiza_birlestir.py incoming/research.duckdb memory-data/archive/research.duckdb") == 1
+    for betik in ("kuru_hafiza.sh", "hafiza_yazim_testi.sh"):
+        assert "hafiza_birlestir.py" in (root / "scripts" / betik).read_text(encoding="utf-8")
     (tmp_path / "incoming").mkdir()
     (tmp_path / "memory-data/archive").mkdir(parents=True)
     iv = "CREATE TABLE intake_versions (identity VARCHAR, digest VARCHAR, payload JSON, first_seen DATE, PRIMARY KEY(identity,digest))"
@@ -75,8 +76,7 @@ def test_arsiv_birlestirme_erisim_ve_ortam_hafizasini_tasir(tmp_path):
         for s in (iv, isg, ORTAM_DDL, DDL, *satirlar):
             c.execute(s)
         c.close()
-    (tmp_path / "merge.py").write_text(textwrap.dedent(blok))
-    r = subprocess.run([sys.executable, "merge.py"], cwd=tmp_path, capture_output=True, text=True,
+    r = subprocess.run([sys.executable, str(root / "scripts/hafiza_birlestir.py")], cwd=tmp_path, capture_output=True, text=True,
                        env={**__import__("os").environ, "PYTHONPATH": str(root)})
     assert r.returncode == 0, r.stderr
     c = duckdb.connect(str(tmp_path / "memory-data/archive/research.duckdb"), read_only=True)
@@ -95,3 +95,18 @@ def test_kuru_calisma_model_anahtari_vermez_ve_yazmaz():
     assert all("!inputs.kuru_calisma" in v for v in anahtarlar.values())
     assert "!inputs.kuru_calisma" in WF["jobs"]["persist-memory"]["if"]
     assert WF["jobs"]["intake"]["permissions"]["contents"] == "read"
+
+
+def test_yazim_testi_yalniz_test_dalina_yazar():
+    """Kontrollü yazım testi: push hedefi sabit test dalı; data ve main'e push yok; main'de çalışmaz."""
+    root = Path(__file__).resolve().parents[1]
+    betik = (root / "scripts/hafiza_yazim_testi.sh").read_text(encoding="utf-8")
+    assert "HEDEF=refs/heads/test/hafiza-yazim" in betik
+    pushlar = [l for l in betik.splitlines() if "git push" in l and not l.lstrip().startswith("#")]
+    assert pushlar and all("$HEDEF" in l for l in pushlar)
+    assert "refs/heads/data" not in " ".join(pushlar) and "refs/heads/main" not in " ".join(pushlar)
+    job = WF["jobs"]["hafiza-yazim-testi"]
+    assert "github.ref != 'refs/heads/main'" in job["if"] and "inputs.yazim_testi_kosu != ''" in job["if"]
+    kuru = WF["jobs"]["persist-memory-kuru"]
+    assert kuru["permissions"]["contents"] == "read"
+    assert all(s.get("with", {}).get("persist-credentials") is False for s in kuru["steps"] if "checkout" in s.get("uses", ""))
