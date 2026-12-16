@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: Denenecek dal veya commit
+        description: Denenecek dal veya commit (varsayılan main)
         required: true
-        default: cursor/motor-devir-olcu-870b
+        default: main
         type: string
       senaryo:
         description: hepsi / motor-tek / motor-ortak / senaryolar / sinav-80 / durum / temizle-degil
