@@ -8,7 +8,7 @@ Editör talimatı: 14 Aralık 2026 15.01 TSİ. Araştırma, veri toplama, belge 
 - `config/stres_testi.json` (+ şema): görevler, motor eşlemesi, eşikler, aşamalar.
 - `deploy/systemd/agroengine-stres.service`: deploy ile kurulur, başlatılmaz. Bellek sınırı olağan döngüyle aynı: 20 GB (editör kararı, 15 Aralık 2026).
 - `scripts/server/ai_env.py` (Server bootstrap iş akışı adımı): GitHub Secrets'taki Groq, OpenRouter, DeepSeek ve Gemini anahtarlarını sunucuda `/etc/agroengine/ai.env` dosyasına yazar (640 root:agroengine). Değerler loga düşmez. Anthropic, Mistral, SambaNova ve Ollama taşınmaz. DeepSeek sınırları kodda kalır: günde 60 çağrı, 2 USD bakiye tabanı.
-- `.github/workflows/stres-rapor.yml`: saatlik raporları sunucudan yalnız okur, `test/server-stress-24h` dalına `reports/server-stress-24h/` altında yazar.
+- `.github/workflows/stres-rapor.yml`: saatlik raporları sunucudan yalnız okur, `test/server-stress-24h` dalına `reports/server-stress-24h/` altında yazar. Paket boş değilse hedef klasörü silip yeniden açar; sunucunun göndermediği dosya daldan da düşer. 20 MB paket sınırı, 5 MB dosya sınırı ve anahtar benzeri dize denetimi durur.
 
 ## Çalıştırma
 

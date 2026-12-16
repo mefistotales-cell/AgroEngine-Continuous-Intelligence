@@ -43,7 +43,9 @@ jobs:
               | head -c 20000001 > r.tgz
           test "$(stat -c%s r.tgz)" -le 20000000 || { echo "::error::rapor paketi 20 MB'ı aşıyor"; exit 1; }
           if [ ! -s r.tgz ]; then echo "rapor yok"; exit 0; fi
-          mkdir -p reports/server-stress-24h && tar -xzf r.tgz -C reports/server-stress-24h --no-same-owner
+          rm -rf reports/server-stress-24h
+          mkdir -p reports/server-stress-24h
+          tar -xzf r.tgz -C reports/server-stress-24h --no-same-owner
           rm -f r.tgz
           # Güvenlik: anahtar benzeri dize ya da 5 MB'ı aşan dosya varsa yazılmaz.
           if grep -rIlE '(gsk_|sk-or-|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|_API_KEY=)' reports/server-stress-24h; then
@@ -54,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/server-stress-24h
+          git add -A reports/server-stress-24h
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Stres testi raporları $(date -u +%Y-%m-%dT%H:%MZ)"
           git push origin HEAD:test/server-stress-24h
