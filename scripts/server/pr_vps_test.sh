@@ -59,8 +59,11 @@ if [ ! -x "$VENV/bin/python" ]; then
   runuser -u agroengine-test -- "$VENV/bin/pip" install -q -r "$SRC/requirements.txt"
 fi
 
-if ! runuser -u agroengine-test -- "$VENV/bin/python" -c 'import app.vps_pr_test' >/dev/null 2>&1; then
-  printf '%s\n' '{"durum":"olculemedi","neden":"bu ref icinde app.vps_pr_test yok","publish_enabled":false}' >"$RUN/vps-test.json"
+# Ön denetim kaynak dizininde ve PYTHONPATH ile yapılır; asıl koşuyla aynı koşul.
+IMPORT_HATA="$RUN/import-hatasi.txt"
+if ! (cd "$SRC" && runuser -u agroengine-test -- env PYTHONPATH="$SRC" "$VENV/bin/python" -c 'import app.vps_pr_test') >/dev/null 2>"$IMPORT_HATA"; then
+  if [ -f "$SRC/app/vps_pr_test.py" ]; then NEDEN="app.vps_pr_test ice aktarilamadi; ayrinti import-hatasi.txt"; else NEDEN="bu ref icinde app.vps_pr_test yok"; fi
+  printf '{"durum":"olculemedi","neden":"%s","publish_enabled":false}\n' "$NEDEN" >"$RUN/vps-test.json"
   printf 'kosu=%s\n' "$RUN"
   printf 'silinen=0\n'
   exit 0
