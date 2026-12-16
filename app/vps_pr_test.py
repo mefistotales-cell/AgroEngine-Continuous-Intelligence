@@ -363,6 +363,16 @@ def siniflandirma(cikti):
             "dogruluk": k["dogruluk"], "rapor": "siniflandirma/RAPOR.md"}
 
 
+def kaynak_olc(bas):
+    """Sürecin kendi ölçümü: motor görevleri bu süreçte (iş parçacığı) koşar, tepe RSS onların toplamıdır.
+    Linux'ta ru_maxrss KiB'dir. Alt süreçler ayrı sayılır."""
+    import resource
+    oz, cocuk = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
+    return {"tepe_rss_mb": round(oz.ru_maxrss / 1024, 1), "cocuk_tepe_rss_mb": round(cocuk.ru_maxrss / 1024, 1),
+            "cpu_kullanici_sn": round(oz.ru_utime + cocuk.ru_utime, 1), "cpu_sistem_sn": round(oz.ru_stime + cocuk.ru_stime, 1),
+            "duvar_sn": round(time.time() - bas, 1), "kaynak": "resource.getrusage"}
+
+
 def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     if senaryo not in SENARYOLAR:
         raise ValueError(f"bilinmeyen senaryo: {senaryo}")
@@ -417,6 +427,7 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     govde["damga"] = iso()
     # Sınav bu süreçte gerçekten koştu; ölçülemeyen görevler ayrıca sayılır ve geçmiş sayılmaz.
     govde["durum"] = "olculdu"
+    govde["kaynak"] = kaynak_olc(bas)
     rapor_yaz(cikti, run_id, govde)
     return govde
 

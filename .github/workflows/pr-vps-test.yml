@@ -157,6 +157,7 @@ jobs:
               p = k / ad
               print(f"--- {ad}")
               print(p.read_text(encoding="utf-8") if p.exists() else "yok")
+          print("surec_olcumu:", json.dumps(d.get("kaynak"), ensure_ascii=False))
           durum = d.get("durum")
           print("durum:", durum, "| neden:", d.get("neden", "-"), "| tutar:", d.get("tutar"), "| sinav:", d.get("sinav"))
           if durum != "olculdu":
