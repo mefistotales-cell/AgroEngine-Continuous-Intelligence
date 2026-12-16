@@ -14,14 +14,14 @@ Editör talimatı: 14 Aralık 2026 15.01 TSİ. Araştırma, veri toplama, belge 
 
 1. Server bootstrap → `deploy` (kod ve birim; iş akışı adımı eklendiğinde yapay zekâ ortam dosyası da).
 2. Başlatma: depoya `deploy/server/stres-istegi` eklenir (ilk satır istek kimliği, ör. `2026-12-14a`), birleşir, ardından `deploy` çalışır. Aynı kimlik bir kez başlatılır. İş akışına `stres-baslat` seçeneği eklenince o da kullanılabilir. Olağan döngü durur, test 24 saat sürer, sonra olağan döngü kendiliğinden geri açılır.
-3. Durum: `status` adımı canlı durumu da yazar. Erken durdurma: `stres-durdur` (nihai rapor "erken durduruldu" notuyla yazılır).
+3. Durum: `status` adımı canlı durumu da yazar. Erken durdurma: `stres-durdur`. Süreç önce nihai raporu `reports/` altına yazar ("erken durduruldu"); süreç sinyalden önce ölürse aynı komut raporu durdurma adımında yeniden yazar. Yeni çekim iş akışı bu klasörü alır; durdurma ayrı bir çekim başlatmaz.
 
 Servis yeniden başlarsa aynı 24 saatlik pencereden sürer (`stres/durum/oturum.json`). Biten testin klasörü yeni testten önce `stres-<zaman>` adıyla kenara alınır.
 
 ## Kurallar
 
 - **Ayrı veritabanı:** test verisi `/var/lib/agroengine/stres/calisma/research.duckdb` dosyasında. Başta sunucudaki hazinenin kopyasıdır. data dalına, sunucunun kendi hazinesine ve sunucu paketine yazılmaz. Doğrulanmamış bulgu kalıcı hazineye girmez. Hazineye aktarım test sonrası editör kararıdır.
-- **Kilitler:** aynı kilidi isteyen iki görev aynı anda çalışmaz (`db`: DuckDB tek yazar, `yz`: model kullanım sayacı, `tob` ve `kuyruk`: sqlite durumları, `docling`). Ağır görev aynı anda en çok 4 (`agir_max`).
+- **Kilitler:** aynı kilidi isteyen iki görev aynı anda çalışmaz (`db`: DuckDB tek yazar, `yz`: model kullanım sayacı, `tob` ve `kuyruk`: sqlite durumları). `docling` kilidi ağır görev sayısı kadar (`agir_max`, en çok 4) birlikte tutulur; bellek baskısı ayrıca yeni ağır görevi keser. Dolu kilit yüzünden başlayamayan görev ölçüm satırına ve olay günlüğüne yazılır. Haber toplama (okuma, FAOSTAT, açıklar) kilit tutmaz; puanlama modeli çağırmaz. Veritabanına yazan adımlar ayrı görevdir (`haber_db`, `db` ve `yz`) ve ancak `gaps-registry.json` oluşunca başlar. Kuyruk araması (`kuyruk_kesfi`) kuyruk üretimini kilitlemez.
 - **Dinamik yük:** her 5 saniyede `/proc` ve cgroup ölçülür.
   - Boş bellek %15'in altına inerse ya da PSI avg10 20'yi aşarsa yeni ağır görev başlamaz ve hafif görev sınırı bir düşer.
   - Disk %85'i ya da takas 1 GB'ı aşarsa yeni görev başlamaz.
@@ -29,7 +29,7 @@ Servis yeniden başlarsa aynı 24 saatlik pencereden sürer (`stres/durum/oturum
   - İşlemci %15'ten fazla boştaysa eşzamanlılık bir artar (en çok 20, `hafif_max`). Başlangıç 4 (`hafif_bas`).
   - Yapay yük üretilmez. Boş kalan kapasite raporda olduğu gibi yazılır.
 - **Hata:** her hata sınıflanır (429, robots, ağ, erişim, zaman aşımı, bellek, veritabanı). Görev artan beklemeyle yeniden denenir, 429'da en az 15 dakika beklenir. Üst üste 3 hatadan sonra görev o aşama boyunca askıya alınır. Sonsuz deneme yoktur.
-- **Kaynak kuralları:** robots.txt, hız sınırları ve modüllerin kendi periyot damgaları aynen geçerlidir (günlük ya da haftalık adımlar test içinde de bir kez çalışır).
+- **Kaynak kuralları:** robots.txt, hız sınırları ve modüllerin kendi periyot damgaları aynen geçerlidir (günlük ya da haftalık adımlar test içinde de bir kez çalışır). Yürütücünün `aralik_dk` değeri bu periyottan kısa değildir. İç periyot yüzünden çıkan koşu `atlandi` yazılır, `ok` sayılmaz. Çıktı sayısı ölçülebildiyse günlük satırına geçer; ölçülen sıfır çıktı da başarılı sayılmaz.
 - **Yayın yok:** `publish_enabled` false. Çukurova Defteri sitesine dokunulmaz.
 
 ## Motorlar
@@ -50,14 +50,16 @@ Başarı ölçüsü, motorun en az bir görevi başarıyla bitirmesidir. Yalnız
 
 ## Raporlar
 
-`/var/lib/agroengine/stres/reports/`: BASELINE.md, LIVE_STATUS.json, HOURLY_REPORTS/saat-NN.md (talimattaki 11 soru), SERVER_METRICS.csv (dakikalık), MOTOR_PERFORMANCE.csv, AI_PROVIDER_REPORT.csv, SOURCE_REPORT.csv, alan raporları (SCIENCE, PATENT, LIVESTOCK, COST, TECHNOLOGY, LEARNING), ERROR_REPORT.md, KNOWLEDGE_GROWTH.csv, EXAM_100.md, FINAL_REPORT.md, IMPROVEMENT_PLAN.md.
+`/var/lib/agroengine/stres/reports/`: KOSU.json, BU_KOSU.md, BASELINE.md, LIVE_STATUS.json, HOURLY_REPORTS/saat-NN.md (talimattaki 11 soru), SERVER_METRICS.csv (dakikalık), MOTOR_PERFORMANCE.csv, AI_PROVIDER_REPORT.csv, SOURCE_REPORT.csv, alan raporları (SCIENCE, PATENT, LIVESTOCK, COST, TECHNOLOGY, LEARNING), ERROR_REPORT.md, KNOWLEDGE_GROWTH.csv, GUNDEM_ALANI.csv, gorevler.csv, olaylar.csv, EXAM_100.md, sinav-100.json, sinav-kabul.json, FINAL_REPORT.md, IMPROVEMENT_PLAN.md.
 
-- Ham veri, görev günlükleri, anahtarlar ve test veritabanı GitHub'a taşınmaz.
+Yeni koşu bu klasörü temizler. Henüz dolmayan saat ve henüz yazılmayan nihai rapor, koşu başlangıcını taşıyan kısa bir dosyayla yer tutar; böylece çekilen kopyada önceki koşunun saati ya da nihai raporu kalmaz. `BU_KOSU.md` hangi saatlerin yazıldığını söyler. `gorevler.csv` ve `olaylar.csv` her satırda `kosu` sütununda başlangıç zamanını taşır.
+
+- Ham görev günlükleri (`stres/log/`), anahtarlar ve test veritabanı GitHub'a taşınmaz. Görev ve olay özetleri (CSV) rapor klasöründedir.
 - "Doğrulanmış bilgi" sayısı otomatik ölçülmez. Rapor test veritabanının satır artışını ayrıca yazar; doğrulama editör işidir.
 
 ## 100 görev sınavı
 
-22. saatte başlar. Otomatik koşabilen bölüm, eski sınavın 41–60 numaralı görevleridir: aynı betik ve aynı görev yapılandırması kullanılır, ilgili yayın, bulgu ve tam metin sayıları eski ham sonuçlarla yan yana yazılır. Öteki 80 görevin eski değerlendirmesi kanıt incelemesiyle yapılmıştı ve otomatik koşucusu yoktur. Bu görevler "ölçülemedi" sayılır, başarılı sayılmaz. Eski yöntemle 100 üzerinden puan, ölçümlerin kanıt incelemesinden sonra verilir; yürütücü puan uydurmaz.
+22. saatte başlar. Görev 41–60 eski çekme betiğidir: ilgili yayın, bulgu ve tam metin sayıları eski ham sonuçlarla yan yana yazılır. Dört görev (3, 8, 36, 82) depodaki kod ve yapılandırmadan yeniden ölçülür; ölçüm puana yazılmaz. Geri kalan görevlerin otomatik ölçümü yoktur: "ölçülemedi" kalır ve notu "puan editör incelemesi gerekir" der. Eski tamamlandı/kısmi hükmü kopyalanmaz. Kabul koşusu (`sinav-kabul.json`) ayrı 100 çağrıdır; sayımı EXAM_100.md'de durur ve katalog puanı değildir. Yürütücü puan uydurmaz. Çıktılar rapor klasörüne de kopyalanır.
 
 ## Sınırlar
 

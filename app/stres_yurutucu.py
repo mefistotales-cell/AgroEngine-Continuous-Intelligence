@@ -6,12 +6,13 @@ Mevcut motorların komutlarını (scripts/server/cycle.sh ile aynı çağrılar)
 - Test verisi ayrı veritabanındadır: <state>/stres/calisma/research.duckdb (başta sunucudaki hazine kopyasından).
   data dalına, sunucunun kendi hazinesine (<state>/research.duckdb) ve sunucu paketine yazılmaz.
 - Görevler kilit adlarıyla ayrılır: aynı kilidi isteyen iki görev aynı anda çalışmaz (DuckDB tek yazar, sqlite
-  kuyrukları, yapay zekâ kullanım sayacı). Ağır (Docling) görev aynı anda en çok bir tane.
+  kuyrukları, yapay zekâ kullanım sayacı). Docling kilidi `agir_max` kadar ağır görev taşır; dolu kilit beklemeye yazılır.
 - Yük, /proc ve cgroup ölçümüne göre ayarlanır: bellek baskısında yeni görev başlatılmaz, kritik baskıda en yeni
   hafif görev durdurulur ve yeniden sıraya alınır. Yapay yük üretilmez; boşta kapasite raporda olduğu gibi yazılır.
 - Başarısız görev neden sınıfıyla kaydedilir, artan beklemeyle en çok deneme_max kez yeniden denenir, sonra o
   aşama boyunca askıya alınır (sonsuz deneme yok).
-- Saatlik ve nihai raporlar <state>/stres/reports altına yazılır; GitHub'a stres-rapor iş akışı taşır.
+- Saatlik ve nihai raporlar, görev ve olay günlükleri <state>/stres/reports altına yazılır; GitHub'a stres-rapor
+  iş akışı bu klasörü taşır. Yeni koşu eski rapor dosyalarını siler ve her dosyayı koşu başlangıcıyla damgalar.
 
 Komutlar:
   python -m app.stres_yurutucu kos --config config/stres_testi.json --state /var/lib/agroengine
@@ -156,6 +157,134 @@ def hata_sinifi(metin, cikis):
     return "zaman_asimi" if cikis == 124 else ("sinyal" if cikis is not None and cikis < 0 else "diger")
 
 
+_ATLA_SATIR = re.compile(r"^(skip\b|DERIN_ARASTIRMA atland|V7_DOGRULAMA atland|PATENT_KANALLARI atland)", re.I)
+_POZITIF_ANAHTAR = ("yeni", "islenen", "processed", "eklenen", "olculen", "yeni_belge")
+
+
+def _json_yukle(metin):
+    s = (metin or "").strip()
+    if not s or s[0] not in "{[":
+        return None
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
+        return None
+
+
+def _json_yorum(d, durum):
+    """Çıktı sözlüğünden atlandı / gerçek çıktı. `durum` yerinde güncellenir."""
+    if isinstance(d, list):
+        if d:
+            durum["pozitif"] = True
+            durum["sayi"] = len(d)
+        else:
+            durum["atlandi"] = True
+            if durum["sayi"] is None:
+                durum["sayi"] = 0
+        return
+    if not isinstance(d, dict):
+        return
+    if "atlandi" in d or d.get("durum") in ("girdi_yok", "atlandi") or d.get("calisti") is False:
+        durum["atlandi"] = True
+        if durum["sayi"] is None:
+            durum["sayi"] = 0
+    if d.get("selected") == 0 and d.get("processed") == 0:
+        durum["atlandi"] = True
+        durum["sayi"] = 0
+    for k in _POZITIF_ANAHTAR:
+        v = d.get(k)
+        if isinstance(v, int) and v > 0:
+            durum["pozitif"] = True
+            durum["sayi"] = v
+    if isinstance(d.get("talep_artti"), int) and d["talep_artti"] > 0:
+        durum["pozitif"] = True
+        durum["sayi"] = d["talep_artti"]
+    if isinstance(d.get("yeni_kosu"), int) and d["yeni_kosu"] > 0:
+        durum["pozitif"] = True
+        durum["sayi"] = d["yeni_kosu"]
+    if "yeni" in d and "talep_artti" in d and not durum["pozitif"]:
+        durum["atlandi"] = True
+        durum["sayi"] = 0
+    alt = [v for v in d.values() if isinstance(v, dict) and "durum" in v]
+    if alt and all(v.get("durum") == "atlandi" for v in alt) and not any(
+            isinstance(v.get("kayit"), int) and v["kayit"] > 0 for v in alt):
+        durum["atlandi"] = True
+        if not durum["pozitif"] and durum["sayi"] is None:
+            durum["sayi"] = 0
+    elif alt:
+        kayit = sum(v["kayit"] for v in alt if isinstance(v.get("kayit"), int) and v["kayit"] > 0)
+        if kayit:
+            durum["pozitif"] = True
+            durum["sayi"] = kayit
+    cal = d.get("calisma")
+    if isinstance(cal, dict):
+        for k in ("islenen", "olculen", "yeni_belge"):
+            v = cal.get(k)
+            if isinstance(v, int) and v > 0:
+                durum["pozitif"] = True
+                durum["sayi"] = v
+        if not durum["pozitif"] and cal.get("secilen") == 0 and cal.get("islenen", 0) == 0 and cal.get("olculen", 0) == 0:
+            durum["atlandi"] = True
+            durum["sayi"] = 0
+
+
+def gorev_sonucu(kuyruk):
+    """(durum, cikti_sayisi). Durum 'atlandi' ya da None. Sayı ölçülemediyse None.
+
+    Açık atlama, boş kuyruk ya da ölçülen sıfır çıktı başarılı sayılmaz. Çıktı sayısı
+    okunamayan ve atlama demeyen çıkış 0 koşu burada 'ok' adayıdır (None)."""
+    metin = kuyruk or ""
+    durum = {"atlandi": False, "pozitif": False, "sayi": None}
+    butun = _json_yukle(metin)
+    if butun is not None:
+        _json_yorum(butun, durum)
+    else:
+        for satir in metin.splitlines():
+            s = satir.strip()
+            if not s:
+                continue
+            if _ATLA_SATIR.search(s):
+                durum["atlandi"] = True
+                if durum["sayi"] is None:
+                    durum["sayi"] = 0
+            i = min((n for n in (s.find("{"), s.find("[")) if n >= 0), default=-1)
+            parca = _json_yukle(s[i:]) if i >= 0 else None
+            if parca is not None:
+                _json_yorum(parca, durum)
+    if durum["atlandi"] and not durum["pozitif"]:
+        return "atlandi", 0 if durum["sayi"] is None else durum["sayi"]
+    if durum["sayi"] == 0 and not durum["pozitif"]:
+        return "atlandi", 0
+    return None, durum["sayi"]
+
+
+def kilit_sayaci(calisan):
+    say = {}
+    for k in calisan.values():
+        for ad in k["g"].get("kilitler", []):
+            say[ad] = say.get(ad, 0) + 1
+    return say
+
+
+def dolu_kilitler(sayac, agir_max):
+    """Yeni görev alamayacak kilitler. Docling `agir_max` kadar görev taşır; diğer kilitler tektir."""
+    return {ad for ad, n in sayac.items() if n >= (agir_max if ad == "docling" else 1)}
+
+
+def kilit_bekleyen(gorevler, durum, sayac, an, agir_max):
+    """Zamanı gelmiş ama dolu kilit yüzünden başlamayan görevler."""
+    dolu = dolu_kilitler(sayac, agir_max)
+    out = []
+    for g in gorevler:
+        d = durum[g["ad"]]
+        if d["calisiyor"] or d["askida"] or d["sonraki"] > an:
+            continue
+        ortusen = set(g.get("kilitler", [])) & dolu
+        if ortusen:
+            out.append({"gorev": g["ad"], "kilit": sorted(ortusen)[0]})
+    return out
+
+
 def _jitter(saniye):
     """Aynı anda dönen işler birbirinin üstüne binmesin. Bekleme en çok %20 uzar."""
     if saniye <= 0:
@@ -194,7 +323,7 @@ def asama(cfg, saat):
     return cfg["asamalar"][-1]
 
 
-def adaylar(gorevler, durum, kilitli, an, oncelik):
+def adaylar(gorevler, durum, kilitli, an, oncelik, kosul_var=None):
     """Zamanı gelmiş, kilidi boş, askıda olmayan görevler; aşama önceliği önce, sonra en çok geciken."""
     out = []
     for g in gorevler:
@@ -203,8 +332,10 @@ def adaylar(gorevler, durum, kilitli, an, oncelik):
             continue
         if set(g.get("kilitler", [])) & kilitli:
             continue
-        if g.get("kosul_dosya") and not Path(g["kosul_dosya"]).exists():
-            continue
+        if g.get("kosul_dosya"):
+            var = kosul_var(g) if kosul_var else Path(g["kosul_dosya"]).exists()
+            if not var:
+                continue
         on = 0 if set(g["motorlar"]) & set(oncelik) else 1
         out.append((on, d["sonraki"], g["ad"]))
     out.sort()
@@ -236,12 +367,14 @@ class Yurutucu:
         self.calisan = {}  # pid -> kayıt
         self.sinir = cfg["eszamanlilik"]["hafif_bas"]
         self.olaylar = []
+        self.kosu = ""
+        self.kilit_bekleyen = []
         self.durumu_geri_yukle()
 
     def durumu_geri_yukle(self):
         """Aynı oturumun görev satırları süreci yeniden başlatınca durur. Başarılı görev aralığı dolmadan tekrar koşmaz."""
         anahtar = {g["ad"]: tekrar_anahtari(g) for g in self.gorevler}
-        for r in csv_oku(self.s / "gorevler.csv"):
+        for r in gorev_satirlari(self):
             ad = r.get("gorev")
             if ad not in self.durum:
                 continue
@@ -263,11 +396,16 @@ class Yurutucu:
     def oturum(self):
         yol = self.dur / "oturum.json"
         if yol.exists():
-            return json.loads(yol.read_text())
+            o = json.loads(yol.read_text())
+            self.kosu = o["baslangic"]
+            return o
         bas = simdi()
         o = {"baslangic": iso(bas), "bitis": iso(bas + timedelta(hours=self.cfg["sure_saat"])),
              "code_version": kod_surumu(), "publish_enabled": False}
+        self.kosu = o["baslangic"]
+        self.rapor_temizle()
         self.hazirla()
+        self.rapor_isaretle(o)
         yol.write_text(json.dumps(o, ensure_ascii=False, indent=1))
         return o
 
@@ -315,13 +453,22 @@ class Yurutucu:
                 kuyruk = f.read()[-4000:].decode("utf-8", "replace")
         except OSError:
             kuyruk = ""
-        ok = cikis == 0 and neden is None
-        sinif = "" if ok else (neden or hata_sinifi(kuyruk, cikis))
+        override, sayi = gorev_sonucu(kuyruk)
+        if neden:
+            durum_ad = "durduruldu"
+        elif cikis != 0:
+            durum_ad = "hata"
+        elif override == "atlandi":
+            durum_ad = "atlandi"
+        else:
+            durum_ad = "ok"
+        sinif = "" if durum_ad in ("ok", "atlandi") else (neden or hata_sinifi(kuyruk, cikis))
         sure = round(time.time() - k["bas"], 1)
         an = time.time()
-        if ok:
+        if durum_ad in ("ok", "atlandi"):
             d["hata_ard"] = 0
-            d["sonraki"] = an + _jitter(g["aralik_dk"] * 60)
+            dk = (g.get("atlandi_dk") or g["aralik_dk"]) if durum_ad == "atlandi" else g["aralik_dk"]
+            d["sonraki"] = an + _jitter(dk * 60)
         elif neden == "bellek":
             d["sonraki"] = an + _jitter(300)  # bellek baskısıyla durduruldu: hata sayılmaz, 5 dk sonra yeniden
         else:
@@ -334,12 +481,13 @@ class Yurutucu:
             if d["hata_ard"] >= self.cfg["deneme_max"]:
                 d["askida"] = True
                 self.olay(f"{g['ad']} {d['hata_ard']} kez üst üste başarısız ({sinif}); bu aşama boyunca askıda")
-        satir = {"bitis": iso(simdi()), "gorev": g["ad"], "motorlar": "|".join(g["motorlar"]), "tur": g.get("tur", "ag"),
-                 "sure_sn": sure, "cikis": cikis, "durum": "ok" if ok else ("durduruldu" if neden else "hata"),
+        deger = {"bitis": iso(simdi()), "gorev": g["ad"], "motorlar": "|".join(g["motorlar"]), "tur": g.get("tur", "ag"),
+                 "sure_sn": sure, "cikis": cikis, "durum": durum_ad,
                  "hata_sinifi": sinif, "tepe_rss_mb": round(ru.ru_maxrss / 1024, 1),
                  "cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "gundem_alani": gundem_etiketi(g),
-                 "tekrar": tekrar_anahtari(g), "sonraki": iso(datetime.fromtimestamp(d["sonraki"], timezone.utc))}
-        csv_ekle(self.s / "gorevler.csv", satir)
+                 "tekrar": tekrar_anahtari(g), "sonraki": iso(datetime.fromtimestamp(d["sonraki"], timezone.utc)),
+                 "cikti_sayisi": "" if sayi is None else sayi, "kosu": self.kosu or ""}
+        csv_ekle(self.rap / "gorevler.csv", {k: deger[k] for k in GOREV_ALANLAR})
 
     def topla(self):
         for pid in list(self.calisan):
@@ -364,8 +512,9 @@ class Yurutucu:
         self.olay(f"bellek baskısı: {k['g']['ad']} durduruldu, 5 dk sonra yeniden denenecek")
 
     def olay(self, metin):
-        self.olaylar.append({"zaman": iso(simdi()), "olay": metin})
-        csv_ekle(self.s / "olaylar.csv", self.olaylar[-1])
+        satir = {"zaman": iso(simdi()), "olay": metin, "kosu": self.kosu or ""}
+        self.olaylar.append(satir)
+        csv_ekle(self.rap / "olaylar.csv", {k: satir[k] for k in OLAY_ALANLAR})
 
     # -- ana döngü
     def kos(self):
@@ -394,15 +543,26 @@ class Yurutucu:
             b = baski(olcum, esik)
             if b == 3:
                 self.durdur_en_yeni()
+            sayac = kilit_sayaci(self.calisan)
+            self.kilit_bekleyen = kilit_bekleyen(self.gorevler, self.durum, sayac, time.time(), esz["agir_max"])
             if time.time() - son_dakika >= 60:
                 dk = cpu_yuzde(dakika_cpu, yeni_cpu)
                 dakika_cpu, son_dakika = yeni_cpu, time.time()
                 self.sinir = kapasite_ayarla(self.sinir, b, 100 - dk.get("cpu", 0), esz)
                 metrik_yaz(self, dk, olcum, b, a["ad"])
+                imza = tuple((x["gorev"], x["kilit"]) for x in self.kilit_bekleyen)
+                if imza != getattr(self, "_kilit_imza", ()):
+                    self._kilit_imza = imza
+                    if imza:
+                        self.olay("kilit bekliyor: " + ", ".join(f"{g} ({k})" for g, k in imza[:8]))
             if b <= 1:
-                kilitli = {x for k in self.calisan.values() for x in k["g"].get("kilitler", [])}
+                kilitli = dolu_kilitler(sayac, esz["agir_max"])
                 agir = sum(k["g"].get("tur") == "agir" for k in self.calisan.values())
-                for ad in adaylar(self.gorevler, self.durum, kilitli, time.time(), a.get("oncelik", [])):
+
+                def kosul_var(g):
+                    return Path(yer_tut(g["kosul_dosya"], self.y)).exists()
+
+                for ad in adaylar(self.gorevler, self.durum, kilitli, time.time(), a.get("oncelik", []), kosul_var):
                     g = next(x for x in self.gorevler if x["ad"] == ad)
                     if len(self.calisan) >= self.sinir:
                         break
@@ -413,7 +573,8 @@ class Yurutucu:
                     if g.get("bas_saat", 0) > saat:
                         continue
                     self.baslat(g)
-                    kilitli |= set(g.get("kilitler", []))
+                    sayac = kilit_sayaci(self.calisan)
+                    kilitli = dolu_kilitler(sayac, esz["agir_max"])
                     agir += g.get("tur") == "agir"
             tam = int(saat)
             for h in range(1, tam + 1):
@@ -423,8 +584,13 @@ class Yurutucu:
                     (self.dur / "raporlanan.json").write_text(json.dumps(sorted(raporlanan)))
             canli_durum(self, o, saat, a["ad"], olcum, b)
             time.sleep(self.cfg["ornekleme_sn"])
-        # bitiş: çalışanlara süre tanı, sonra durdur
-        son = time.time() + 120
+        # Nihai rapor, süreç öldürülmeden önce diske iner. Durdurma (SIGTERM) bunu sonraki çekimin alacağı yere yazar.
+        erken = bool(dur_isareti["dur"]) or simdi() < bit
+        try:
+            self.nihai_yaz(o, erken)
+        except Exception:  # noqa: BLE001 — kapanış yine de ikinci yazımı dener
+            pass
+        son = time.time() + 45
         while self.calisan and time.time() < son:
             self.topla()
             time.sleep(2)
@@ -434,10 +600,61 @@ class Yurutucu:
                 os.killpg(k["p"].pid, signal.SIGTERM)
             except ProcessLookupError:
                 pass
-        time.sleep(5)
+        time.sleep(2)
         self.topla()
-        nihai_rapor(self, o, erken=simdi() < bit)
+        self.nihai_yaz(o, erken or simdi() < bit)
         return 0
+
+    def nihai_yaz(self, o, erken):
+        nihai_rapor(self, o, erken=erken)
+        bu_kosu_yaz(self, o)
+
+    def rapor_temizle(self):
+        """Yeni koşu: bu klasördeki eski raporlar sonraki çekimde önceki koşu diye görünmesin."""
+        if not self.rap.exists():
+            return
+        for p in sorted(self.rap.rglob("*"), reverse=True):
+            if p.is_file():
+                p.unlink()
+            elif p.is_dir() and p != self.rap:
+                try:
+                    p.rmdir()
+                except OSError:
+                    pass
+        for ad in ("gorevler.csv", "olaylar.csv"):
+            eski = self.s / ad
+            if eski.exists():
+                eski.unlink()
+
+    def rapor_isaretle(self, o):
+        """Her bilinen rapor adı bu koşuya aittir. Henüz dolmayan saat ve bitiş dosyası da damgalıdır."""
+        (self.rap / "HOURLY_REPORTS").mkdir(parents=True, exist_ok=True)
+        (self.rap / "KOSU.json").write_text(json.dumps({
+            "baslangic": o["baslangic"], "bitis": o["bitis"], "code_version": o.get("code_version") or "",
+            "publish_enabled": False,
+        }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        not_ = (f"Bu dosya {o['baslangic']} koşusuna aittir. İçerik henüz yazılmadı; "
+                "önceki koşunun metni burada durmaz.\n")
+        for h in range(1, 25):
+            (self.rap / "HOURLY_REPORTS" / f"saat-{h:02d}.md").write_text(
+                f"# Saat {h:02d}\n\nKoşu başlangıcı: {o['baslangic']}\n\nBu saat henüz dolmadı.\n{not_}", encoding="utf-8")
+        for ad in ("FINAL_REPORT.md", "IMPROVEMENT_PLAN.md", "EXAM_100.md", "ERROR_REPORT.md",
+                   "SCIENCE_REPORT.md", "PATENT_REPORT.md", "LIVESTOCK_REPORT.md", "COST_REPORT.md",
+                   "TECHNOLOGY_REPORT.md", "LEARNING_REPORT.md", "MOTOR_PERFORMANCE.csv"):
+            (self.rap / ad).write_text(f"# {ad}\n\nKoşu başlangıcı: {o['baslangic']}\n\n{not_}", encoding="utf-8")
+        csv_baslik(self.rap / "gorevler.csv", GOREV_ALANLAR)
+        csv_baslik(self.rap / "olaylar.csv", OLAY_ALANLAR)
+        csv_baslik(self.rap / "SOURCE_REPORT.csv", ("saat", "gorev", "durum", "hata_sinifi", "sure_sn", "cikti_sayisi"))
+        csv_baslik(self.rap / "AI_PROVIDER_REPORT.csv", ("saat", "saglayici", "model", "cagri", "basarili"))
+        csv_baslik(self.rap / "KNOWLEDGE_GROWTH.csv", ("saat", "zaman", "toplam_satir", "artis", "tablo_sayisi"))
+        csv_baslik(self.rap / "GUNDEM_ALANI.csv", ("saat", "olcu", "alan", "sayi", "sure_sn", "pay_yuzde", "hedef_yuzde"))
+        baslik_olcum = metrik_satir(self, {}, {"kullanim_pct": 0, "bos_mb": 0, "swap_mb": 0, "disk_pct": 0}, 0, "baslangic")
+        csv_baslik(self.rap / "SERVER_METRICS.csv", list(baslik_olcum))
+        (self.rap / "LIVE_STATUS.json").write_text(json.dumps({
+            "guncelleme": o["baslangic"], "baslangic": o["baslangic"], "bitis": o["bitis"],
+            "not": "koşu başladı; ilk ölçüm henüz yazılmadı", "publish_enabled": False,
+        }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        bu_kosu_yaz(self, o)
 
 
 def _q(x):
@@ -454,6 +671,21 @@ def kod_surumu():
         return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=10).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return ""
+
+
+GOREV_ALANLAR = ("bitis", "gorev", "motorlar", "tur", "sure_sn", "cikis", "durum", "hata_sinifi", "tepe_rss_mb",
+                 "cpu_sn", "gundem_alani", "tekrar", "sonraki", "cikti_sayisi", "kosu")
+OLAY_ALANLAR = ("zaman", "olay", "kosu")
+STUB_SAAT = "henüz dolmadı"
+
+
+def csv_baslik(yol, alanlar):
+    yol = Path(yol)
+    if yol.exists():
+        return
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    with open(yol, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerow(list(alanlar))
 
 
 def csv_ekle(yol, satir):
@@ -493,6 +725,8 @@ def gundem_dagilimi(gor, kuyruk_say=None):
     say = dict.fromkeys(ag.etiketler(), 0)
     sure = dict.fromkeys(ag.etiketler(), 0.0)
     for r in gor:
+        if r.get("durum") == "atlandi":
+            continue
         e = r.get("gundem_alani") or ag.ETIKET_BELIRSIZ
         e = e if e in say else ag.ETIKET_BELIRSIZ
         say[e] += 1
@@ -512,7 +746,7 @@ def gundem_dagilimi(gor, kuyruk_say=None):
 def gundem_metni(satirlar):
     """Saatlik rapor için okunur bölüm (Markdown)."""
     md = ["", "## Gündem alanı dağılımı", "",
-          "Ölçü 'gorev': sunucu görev çalışmaları (görev adına bağlı etiket); 'kuyruk': araştırma kuyruğundan o saat alınan görevler. "
+          "Ölçü 'gorev': sunucu görev çalışmaları (görev adına bağlı etiket; atlanan koşu girmez); 'kuyruk': araştırma kuyruğundan o saat alınan görevler. "
           "'belirsiz': alan belirlenemedi (ayrı sayılır); 'diger': konusu gündemde ağırlıksız olarak bildirilmiş.", "",
           "| Ölçü | Alan | Sayı | Süre (sn) | Pay % | Hedef % |", "|---|---|---|---|---|---|"]
     md += [f"| {r['olcu']} | {r['alan']} | {r['sayi']} | {r['sure_sn']} | {r['pay_yuzde']} | {r['hedef_yuzde']} |" for r in satirlar]
@@ -529,17 +763,57 @@ def csv_oku(yol):
         return []
 
 
-def metrik_yaz(y, cpu, olcum, b, asama_ad):
+def _birlestir(eski_yol, yeni_yol):
+    """Eski sürüm günlükleri reports dışında duruyordu. İkisi de okunur; yeni satırlar reports'a yazılır."""
+    eski, yeni = csv_oku(eski_yol), csv_oku(yeni_yol)
+    return (eski + yeni) if eski and yeni else (yeni or eski)
+
+
+def gorev_satirlari(y):
+    return _birlestir(y.s / "gorevler.csv", y.rap / "gorevler.csv")
+
+
+def olay_satirlari(y):
+    return _birlestir(y.s / "olaylar.csv", y.rap / "olaylar.csv")
+
+
+def bu_kosu_yaz(y, o):
+    yazilan = []
+    d = y.rap / "HOURLY_REPORTS"
+    if d.is_dir():
+        for p in sorted(d.glob("saat-*.md")):
+            if STUB_SAAT not in p.read_text(encoding="utf-8"):
+                yazilan.append(p.stem.replace("saat-", ""))
+    md = [
+        "# Bu koşunun raporları", "",
+        f"- Test başlangıcı: {o['baslangic']}",
+        f"- Planlanan bitiş: {o['bitis']}",
+        f"- Kod: {o.get('code_version') or 'okunamadı'}",
+        "- Bu klasördeki her dosya bu başlangıca aittir (`KOSU.json`). Görev satırındaki `kosu` sütunu aynı damgadır.",
+        "- `gorevler.csv` görev günlüğüdür, `olaylar.csv` olay günlüğüdür. İkisi de bu klasördedir.",
+        "- Saatlik dosya, saati dolunca yazılır. Dolmayan saat dosyası bu koşuya aittir ve saatin henüz dolmadığını söyler.",
+        "- Nihai rapor koşu bitince ya da durdurulunca yazılır. Durdurmadan sonraki rapor çekimi bu klasörü alır.",
+        f"- Yazılmış saatler: {', '.join(yazilan) if yazilan else 'henüz yok'}",
+        "- publish_enabled: false",
+    ]
+    (y.rap / "BU_KOSU.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+
+def metrik_satir(y, cpu, olcum, b, asama_ad):
     cg = olcum.get("cgroup") or {}
-    satir = {"zaman": iso(simdi()), "asama": asama_ad, "cpu_pct": cpu.get("cpu", 0),
-             **{f"cpu{i}_pct": cpu.get(f"cpu{i}", "") for i in range(4)},
-             "ram_pct": olcum["kullanim_pct"], "ram_bos_mb": olcum["bos_mb"], "swap_mb": olcum["swap_mb"],
-             "disk_pct": olcum["disk_pct"], "psi_avg10": olcum.get("psi") if olcum.get("psi") is not None else "",
-             "cgroup_mb": cg.get("kullanim_mb", ""), "yuk1": round(os.getloadavg()[0], 2),
-             "calisan_gorev": len(y.calisan), "agir_gorev": sum(k["g"].get("tur") == "agir" for k in y.calisan.values()),
-             "eszamanlilik_siniri": y.sinir, "baski": b,
-             "bekleyen_gorev": sum(1 for d in y.durum.values() if not d["calisiyor"] and not d["askida"] and d["sonraki"] <= time.time())}
-    csv_ekle(y.rap / "SERVER_METRICS.csv", satir)
+    return {"zaman": iso(simdi()), "asama": asama_ad, "cpu_pct": cpu.get("cpu", 0),
+            **{f"cpu{i}_pct": cpu.get(f"cpu{i}", "") for i in range(4)},
+            "ram_pct": olcum["kullanim_pct"], "ram_bos_mb": olcum["bos_mb"], "swap_mb": olcum["swap_mb"],
+            "disk_pct": olcum["disk_pct"], "psi_avg10": olcum.get("psi") if olcum.get("psi") is not None else "",
+            "cgroup_mb": cg.get("kullanim_mb", ""), "yuk1": round(os.getloadavg()[0], 2),
+            "calisan_gorev": len(y.calisan), "agir_gorev": sum(k["g"].get("tur") == "agir" for k in y.calisan.values()),
+            "eszamanlilik_siniri": y.sinir, "baski": b,
+            "bekleyen_gorev": sum(1 for d in y.durum.values() if not d["calisiyor"] and not d["askida"] and d["sonraki"] <= time.time()),
+            "kilit_bekleyen": len(getattr(y, "kilit_bekleyen", []) or [])}
+
+
+def metrik_yaz(y, cpu, olcum, b, asama_ad):
+    csv_ekle(y.rap / "SERVER_METRICS.csv", metrik_satir(y, cpu, olcum, b, asama_ad))
 
 
 def canli_durum(y, o, saat, asama_ad, olcum, b):
@@ -660,11 +934,13 @@ def saglayici_adlari():
 def saatlik_rapor(y, bas, h):
     p_bas, p_bit = iso(bas + timedelta(hours=h - 1)), iso(bas + timedelta(hours=h))
     met = pencere(csv_oku(y.rap / "SERVER_METRICS.csv"), p_bas, p_bit, "zaman")
-    gor = pencere(csv_oku(y.s / "gorevler.csv"), p_bas, p_bit, "bitis")
-    ola = pencere(csv_oku(y.s / "olaylar.csv"), p_bas, p_bit, "zaman")
+    gor = pencere(gorev_satirlari(y), p_bas, p_bit, "bitis")
+    ola = pencere(olay_satirlari(y), p_bas, p_bit, "zaman")
     cpu, ram = ozet_istatistik([r["cpu_pct"] for r in met]), ozet_istatistik([r["ram_pct"] for r in met])
     ok = [r for r in gor if r["durum"] == "ok"]
     hata = [r for r in gor if r["durum"] == "hata"]
+    at = [r for r in gor if r["durum"] == "atlandi"]
+    durd = [r for r in gor if r["durum"] == "durduruldu"]
     motor_ok = sorted({m for r in ok for m in r["motorlar"].split("|")})
     say = tablo_sayimlari(y.db, db_kilit_bos(y))
     onceki = json.loads((y.dur / "son_sayim.json").read_text()) if (y.dur / "son_sayim.json").exists() else (
@@ -680,7 +956,8 @@ def saatlik_rapor(y, bas, h):
     for r in yz or []:
         csv_ekle(y.rap / "AI_PROVIDER_REPORT.csv", {"saat": h, **r})
     for r in gor:
-        csv_ekle(y.rap / "SOURCE_REPORT.csv", {"saat": h, "gorev": r["gorev"], "durum": r["durum"], "hata_sinifi": r["hata_sinifi"], "sure_sn": r["sure_sn"]})
+        csv_ekle(y.rap / "SOURCE_REPORT.csv", {"saat": h, "gorev": r["gorev"], "durum": r["durum"], "hata_sinifi": r["hata_sinifi"],
+                                               "sure_sn": r["sure_sn"], "cikti_sayisi": r.get("cikti_sayisi", "")})
     darbogaz = darbogaz_tespit(met, gor)
     if yz is None:
         yz_metin = "kullanım kaydı okunamadı (anahtar yoksa model adımları yedek yola düşer)"
@@ -702,7 +979,7 @@ def saatlik_rapor(y, bas, h):
     md = [f"# Saat {h:02d} ({p_bas} – {p_bit} UTC)", "",
           f"1. **Kapasite:** CPU ort. %{cpu['ort']} (en çok %{cpu['max']}, p95 %{cpu['p95']}); RAM ort. %{ram['ort']} (en çok %{ram['max']}); ölçüm {cpu['n']} dakika.",
           f"2. **Çalışan motorlar ({len(motor_ok)}/23, en az bir görevi başarıyla bitiren):** {', '.join(motor_ok) or 'yok'}",
-          f"3. **Tamamlanan görev:** {len(ok)} başarılı, {len(hata)} hatalı, {len(gor) - len(ok) - len(hata)} durdurulan.",
+          f"3. **Tamamlanan görev:** {len(ok)} başarılı (çıktısı olan), {len(at)} atlandı, {len(hata)} hatalı, {len(durd)} durdurulan.",
           f"4. **Yeni doğrulanmış bilgi:** ölçülmedi. Test veritabanı satır artışı (doğrulama durumu ayrı): {sum(artis.values()) if artis else ('ölçülemedi' if say is None else 0)}.",
           f"5. **Hata:** {len(hata)}; sınıflar: {sayim([r['hata_sinifi'] for r in hata]) or 'yok'}",
           f"6. **Başarısız kaynak/görev:** {', '.join(sorted({r['gorev'] for r in hata})) or 'yok'}",
@@ -714,7 +991,11 @@ def saatlik_rapor(y, bas, h):
           ] + gundem_metni(gd) + ["", "## Olaylar", ""] + [f"- {o['zaman']} {o['olay']}" for o in ola] + ["", "## Görevler", "",
           "| Görev | Durum | Süre (sn) | Tepe RSS (MB) | Hata |", "|---|---|---|---|---|"] + [
           f"| {r['gorev']} | {r['durum']} | {r['sure_sn']} | {r['tepe_rss_mb']} | {r['hata_sinifi']} |" for r in gor]
+    md.insert(1, f"Koşu başlangıcı: {iso(bas)}")
     (y.rap / "HOURLY_REPORTS" / f"saat-{h:02d}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    kosu_yol = y.rap / "KOSU.json"
+    if kosu_yol.exists():
+        bu_kosu_yaz(y, json.loads(kosu_yol.read_text(encoding="utf-8")))
     motor_performansi(y)
     hata_raporu(y)
 
@@ -752,17 +1033,26 @@ def darbogaz_tespit(met, gor):
     return "; ".join(parca) or "belirgin darboğaz yok"
 
 
+def _motor_durumu(r, ok):
+    if ok:
+        return "gercek_gorev"
+    if r and all(x["durum"] == "atlandi" for x in r):
+        return "atlandi"
+    return "baslatildi_basarisiz" if r else "gorev_yok"
+
+
 def motor_performansi(y):
-    gor = csv_oku(y.s / "gorevler.csv")
+    gor = gorev_satirlari(y)
     satirlar = []
     for m in MOTORLAR:
         r = [x for x in gor if m in x["motorlar"].split("|")]
         ok = [x for x in r if x["durum"] == "ok"]
         satirlar.append({"motor": m, "gorev": len(r), "basarili": len(ok), "hatali": sum(x["durum"] == "hata" for x in r),
+                         "atlandi": sum(x["durum"] == "atlandi" for x in r),
                          "ort_sure_sn": ozet_istatistik([x["sure_sn"] for x in ok])["ort"] or "",
                          "tepe_rss_mb": ozet_istatistik([x["tepe_rss_mb"] for x in r])["max"] or "",
                          "cpu_sn": round(sum(_f(x["cpu_sn"]) or 0 for x in r), 1),
-                         "durum": "gercek_gorev" if ok else ("baslatildi_basarisiz" if r else "gorev_yok")})
+                         "durum": _motor_durumu(r, ok)})
     yol = y.rap / "MOTOR_PERFORMANCE.csv"
     with open(yol, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(satirlar[0]))
@@ -772,11 +1062,12 @@ def motor_performansi(y):
 
 
 def hata_raporu(y):
-    gor = [r for r in csv_oku(y.s / "gorevler.csv") if r["durum"] != "ok"]
-    md = ["# Hata raporu", "", f"Toplam başarısız/durdurulan görev: {len(gor)}", "", "## Sınıfa göre", "",
+    gor = [r for r in gorev_satirlari(y) if r["durum"] in ("hata", "durduruldu")]
+    md = ["# Hata raporu", "", f"Toplam başarısız/durdurulan görev: {len(gor)}", "",
+          "Atlanan koşu hata değildir ve bu sayının dışındadır.", "", "## Sınıfa göre", "",
           sayim([r["hata_sinifi"] for r in gor]) or "yok", "", "## Göreve göre", "",
           sayim([r["gorev"] for r in gor]) or "yok", "", "## Olaylar", ""]
-    md += [f"- {o['zaman']} {o['olay']}" for o in csv_oku(y.s / "olaylar.csv")]
+    md += [f"- {o['zaman']} {o['olay']}" for o in olay_satirlari(y)]
     (y.rap / "ERROR_REPORT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
@@ -791,7 +1082,7 @@ ALAN_RAPORLARI = {
 
 
 def alan_raporlari(y):
-    gor = csv_oku(y.s / "gorevler.csv")
+    gor = gorev_satirlari(y)
     for dosya, (baslik, motorlar) in ALAN_RAPORLARI.items():
         r = [x for x in gor if set(x["motorlar"].split("|")) & set(motorlar)]
         md = [f"# {baslik}", "", f"Görev: {len(r)}; başarılı {sum(x['durum'] == 'ok' for x in r)}; hatalı {sum(x['durum'] == 'hata' for x in r)}.", "",
@@ -827,11 +1118,14 @@ def cikti_ozeti(p):
 
 def nihai_rapor(y, o, erken=False):
     met = csv_oku(y.rap / "SERVER_METRICS.csv")
-    gor = csv_oku(y.s / "gorevler.csv")
+    gor = [r for r in gorev_satirlari(y) if not r.get("kosu") or r.get("kosu") == o.get("baslangic")]
     alan_raporlari(y)
     mp = motor_performansi(y)
     hata_raporu(y)
     ok = [r for r in gor if r["durum"] == "ok"]
+    at = [r for r in gor if r["durum"] == "atlandi"]
+    hata = [r for r in gor if r["durum"] == "hata"]
+    denenen = len(gor) - len(at)
     sure_saat = max(1e-9, (datetime.strptime(o["bitis"], "%Y-%m-%dT%H:%M:%SZ") - datetime.strptime(o["baslangic"], "%Y-%m-%dT%H:%M:%SZ")).total_seconds() / 3600)
     st = {k: ozet_istatistik([r[k] for r in met]) for k in ("cpu_pct", "ram_pct", "swap_mb", "disk_pct", "calisan_gorev")}
     say_bas = json.loads((y.dur / "baslangic_sayim.json").read_text()) if (y.dur / "baslangic_sayim.json").exists() else None
@@ -842,7 +1136,7 @@ def nihai_rapor(y, o, erken=False):
     sinav = (y.rap / "EXAM_100.md").exists()
     md = ["# 24 saatlik sunucu testi: nihai rapor", "",
           f"- Pencere (UTC): {o['baslangic']} – {o['bitis']}; kod {o.get('code_version')}" + (f"; test erken durduruldu ({iso(simdi())})" if erken else ""),
-          f"- Toplam görev: {len(gor)}; başarılı {len(ok)}; hata oranı %{round(100 * (len(gor) - len(ok)) / len(gor), 1) if gor else 0}",
+          f"- Toplam görev: {len(gor)}; başarılı {len(ok)} (çıktısı olan); atlandı {len(at)}; hata {len(hata)}; hata oranı %{round(100 * len(hata) / denenen, 1) if denenen else 0} (atlanan payda dışı)",
           f"- Saat başına başarılı görev: {round(len(ok) / sure_saat, 1)}; çekirdek başına: {round(len(ok) / sure_saat / (os.cpu_count() or 4), 2)}",
           f"- Ortalama görev süresi: {ozet_istatistik([r['sure_sn'] for r in ok])['ort']} sn",
           f"- CPU: ort %{st['cpu_pct']['ort']}, en çok %{st['cpu_pct']['max']}, en az %{st['cpu_pct']['min']}, p95 %{st['cpu_pct']['p95']}",
@@ -992,6 +1286,51 @@ def _gorev_olcusu(r):
             "tam_metin": sum(x.get("durum") == "okundu" for x in r.get("tam_metin") or []), "hata": r.get("hata")}
 
 
+def _kabul_metni(out):
+    yol = Path(out) / "sinav-kabul.json"
+    if not yol.exists():
+        return ["## Kabul koşusu", "", "sinav-kabul.json yok. Ölçülemedi; başarılı sayılmadı. Puan yok.", ""]
+    try:
+        paket = json.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ["## Kabul koşusu", "", "sinav-kabul.json okunamadı. Ölçülemedi; başarılı sayılmadı.", ""]
+    say = paket.get("sayim") or {}
+    satir = ["## Kabul koşusu", "",
+             "Bu 100 çağrı, katalogdaki görev numaralarının puanı değildir. Puan üretilmedi.",
+             "basarili bir çağrı, 100 üzerinden sınav puanı sayılmaz.", ""]
+    for d in ("basarili", "basarisiz", "atlandi", "engel"):
+        satir.append(f"- {d}: {say.get(d, 'ölçülemedi')}")
+    satir += ["", "Ayrıntı: sinav-kabul.json (rapor klasörüne kopyalanır).", ""]
+    return satir
+
+
+def _katalog_metni(out):
+    yol = Path(out) / "sinav-100.json"
+    if not yol.exists():
+        return ["## Katalog", "",
+                "Katalog koşusu yok. 41–60 dışında çekmesi olmayan görevler ölçülemedi.",
+                "Puan editör incelemesi gerekir. Başarılı sayılmadı.", ""]
+    try:
+        paket = json.loads(yol.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ["## Katalog", "", "sinav-100.json okunamadı. Ölçülemedi; başarılı sayılmadı.", ""]
+    puan = paket.get("puan")
+    satir = ["## Katalog", "",
+             f"Ölçülen: {paket.get('olculdu')}. Ölçülemedi: {paket.get('olculemedi')}. Puan: {'yok' if puan is None else puan}.",
+             "Ölçülen satır puan değildir. Ölçülemeyen satır editör incelemesi bekler ve başarılı sayılmaz.",
+             "", "| No | Koşucu | Durum | Not |", "|---|---|---|---|"]
+    for s in paket.get("satirlar") or []:
+        if s.get("durum") == "olculdu":
+            notu = json.dumps(s.get("olcum"), ensure_ascii=False)
+            if s.get("neden"):
+                notu = s["neden"] + " " + notu
+        else:
+            notu = s.get("neden") or "ölçülemedi"
+        satir.append(f"| {s.get('no')} | {s.get('kosucu')} | {s.get('durum')} | {notu} |")
+    satir.append("")
+    return satir
+
+
 def sinav_raporu(out, rapor_yol=None):
     eski_dir = ROOT / "reports" / "agroengine-benchmark-100" / "ham"
     eski_durum = {}
@@ -1002,9 +1341,8 @@ def sinav_raporu(out, rapor_yol=None):
         pass
     satir = ["# 100 görev sınavı (24 saatlik test, 22–24. saat)", "",
              "Eski sınav: 52/100 (48 tamamlandı, 44 kısmi, 4 başarısız, 4 ölçülemedi). Eski puan on alanda kanıt incelemesiyle verilmişti.",
-             "Bu testte otomatik koşabilen bölüm görev 41–60'tır (aynı betik, aynı görev yapılandırması). Diğer 80 görevin otomatik",
-             "koşucusu yok: 'ölçülemedi' sayılır, başarılı sayılmaz. Eski yöntemle 100 üzerinden puan, aşağıdaki ölçümlerin",
-             "kanıt incelemesinden sonra verilir; bu dosya puan uydurmaz.", "",
+             "Görev 41–60 aynı betikle ölçülür. Yerel kanıtı olan görevler yeniden ölçülür; bu ölçüm puan değildir.",
+             "Ölçülemeyen görev 'ölçülemedi' kalır ve puan editör incelemesi ister. Bu dosya puan uydurmaz.", "",
              "## Görev 41–60: eski ve yeni ölçüm", "",
              "| No | Eski durum | Eski ilgili | Yeni ilgili | Eski bulgu | Yeni bulgu | Eski tam metin | Yeni tam metin | Yeni hata |",
              "|---|---|---|---|---|---|---|---|---|"]
@@ -1023,9 +1361,11 @@ def sinav_raporu(out, rapor_yol=None):
         satir.append(f"| {no} | {eski_durum.get(no, '—')} | {eo['ilgili']} | {yo['ilgili'] if yo else 'ölçülemedi'} | {eo['bulgu']} | "
                      f"{yo['bulgu'] if yo else 'ölçülemedi'} | {eo['tam_metin']} | {yo['tam_metin'] if yo else 'ölçülemedi'} | {(yo or {}).get('hata') or ''} |")
     satir += ["", f"Toplam (eski / yeni): ilgili {top['eski']['ilgili']} / {top['yeni']['ilgili']}, bulgu {top['eski']['bulgu']} / {top['yeni']['bulgu']}, "
-              f"tam metin {top['eski']['tam_metin']} / {top['yeni']['tam_metin']}. Yeni ölçülen görev: {yeni_say}/20.",
-              "", "## Diğer 80 görev", "", "Ölçülemedi (otomatik koşucu yok). Başarılı sayılmadı.",
-              "", "## Puan", "", "Eski yöntemle puan: kanıt incelemesi bekliyor. Hedef 80/100. Başarısız ya da ölçülemeyen görev başarılı sayılmaz."]
+              f"tam metin {top['eski']['tam_metin']} / {top['yeni']['tam_metin']}. Yeni ölçülen görev: {yeni_say}/20.", ""]
+    satir += _kabul_metni(out)
+    satir += _katalog_metni(out)
+    satir += ["", "## Puan", "", "Eski yöntemle puan: kanıt incelemesi bekliyor. Hedef 80/100. Başarısız ya da ölçülemeyen görev başarılı sayılmaz.",
+              "Kabul koşusunun ve yerel kanıtın sayıları bu puanın yerine geçmez."]
     if rapor_yol:
         Path(rapor_yol).write_text("\n".join(satir) + "\n", encoding="utf-8")
     return "\n".join(satir) + "\n"
@@ -1046,6 +1386,7 @@ def main(argv=None):
     r = alt.add_parser("rapor")
     r.add_argument("--config", default=str(CONFIG))
     r.add_argument("--state", default="/var/lib/agroengine")
+    r.add_argument("--nihai", action="store_true", help="nihai raporu da yazar (durdurma sonrası)")
     m = alt.add_parser("motor")
     m.add_argument("ad", choices=sorted(SARMALAYICILAR))
     m.add_argument("--out", required=True)
@@ -1067,15 +1408,30 @@ def main(argv=None):
         for h in range(1, saat + 1):
             saatlik_rapor(y, bas, h)
         alan_raporlari(y)
+        if a.nihai:
+            bitis = datetime.strptime(o["bitis"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            y.nihai_yaz(o, erken=simdi() < bitis)
         return 0
     if a.komut == "motor":
         r = SARMALAYICILAR[a.ad](a.out, a.db, a.state)
-        print(json.dumps({"motor": a.ad, "anahtarlar": sorted(r) if isinstance(r, dict) else None}, ensure_ascii=False))
+        ozet = {"motor": a.ad, "anahtarlar": sorted(r) if isinstance(r, dict) else None}
+        if isinstance(r, dict):
+            if r.get("durum"):
+                ozet["durum"] = r["durum"]
+            if isinstance(r.get("islenen"), list):
+                ozet["islenen"] = len(r["islenen"])
+        print(json.dumps(ozet, ensure_ascii=False))
         return 0
     if a.komut == "sinav":
         metin = sinav(a.out, a.butce_sn, a.paralel)
         if a.rapor:
-            Path(a.rapor).write_text(metin, encoding="utf-8")
+            rp = Path(a.rapor)
+            rp.parent.mkdir(parents=True, exist_ok=True)
+            rp.write_text(metin, encoding="utf-8")
+            for ad in ("sinav-kabul.json", "sinav-100.json"):
+                src = Path(a.out) / ad
+                if src.exists():
+                    shutil.copyfile(src, rp.parent / ad)
         return 0
     return 2
 
