@@ -1,0 +1,23 @@
+kaynak,birim,giren,islenen,atlanan,not_
+PC Downloads (dosya envanteri),dosya,1525,1525,0,kopyalandi=211; kopyalanmadi=34; haric=1280
+PC diğer klasörler (dosya envanteri),dosya,94,94,0,kopyalandi=77; kopyalanmadi=17; haric=0
+PC Belgeler klasörü,dosya,48,48,0,"tamamı kişisel/şirket/finansal/hukuki, bilinçli hariç (yalnız sayı)"
+Tarayıcı indirmeleri,konum,3,3,0,"Chrome/Edge varsayılanı İndirilenler, Chrome Profil 8 ve 10 Masaüstü, Firefox özel klasör yok; hepsi taranan klasörler"
+Kutuya kopyalanan + arşivden çıkan dosyalar,dosya,1087,1087,0,json=174; fao_kod_listesi=168; csv_satir=129; kopya_icerik_asilda_islendi=108; pivot=91; arsiv_kapsayici_icerigi_cikarilip_islendi=69; metin_satir=52; fao_veri=52; kopya_bayraksiz_surum_ayni_veri=47; izgara=46; belge=42; arsiv_bkst_demo_kod=37; kod=25; pmc_meta=18; pmc_parca=16; sdmx=12; durum=1
+"PC diğer klasörler (AgroEngine-maliyet/openaire/saha, ana dizin)",kayit,13330,13330,0,dosya içi kayıtlar
+PC Masaüstü,kayit,40703,40703,0,dosya içi kayıtlar
+PC Downloads (tarayıcı indirmeleri dahil),kayit,11641197,11641197,0,dosya içi kayıtlar
+GitHub actions_gunluk_ozeti,kayit,37,37,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub actions_kosusu,kayit,1153,1153,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub dosya,kayit,4060,4060,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub dosya_ici_kayit,kayit,4114,4114,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub is_akisi,kayit,52,52,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub issue,kayit,49,49,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub issue_yorumu,kayit,327,327,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub pr,kayit,507,507,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub pr_yorumu,kayit,31,31,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub surum,kayit,27,27,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub surum_varligi,kayit,192,192,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+GitHub wiki,kayit,16,16,0,16 depo; gemini-Api-key kimlik deposu klonlanmadı (bilinçli hariç)
+"Depo hazinesi (main 23c939f, hazine_duzen.tara dosya listeleri)",kayit,563,563,0,"indeks=553 karantina=10; research.duckdb kutuda yok, tablo kayıtları sunucuda (ZEY-106)"
+Diğer sunucu,kaynak,0,0,0,"beklemede, adres bilinmiyor"
