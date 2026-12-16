@@ -12,7 +12,7 @@ on:
         default: main
         type: string
       senaryo:
-        description: hepsi / motor-tek / motor-ortak / senaryolar / sinav-80 / durum / temizle-degil / siniflandirma
+        description: hepsi / motor-tek / motor-ortak / senaryolar / sinav-80 / durum / temizle-degil / siniflandirma / eksik
         required: true
         default: hepsi
         type: choice
@@ -25,6 +25,7 @@ on:
           - durum
           - temizle-degil
           - siniflandirma
+          - eksik
   pull_request:
     paths:
       - .github/workflows/pr-vps-test.yml
@@ -168,6 +169,12 @@ jobs:
               print("siniflandirma:", json.dumps(sf, ensure_ascii=False)[:3000])
               if sf.get("durum") != "olculdu" or sf.get("tutar") is not True:
                   print(f"::error::Sınıflandırma ölçülmedi: {sf.get('durum')} {sf.get('neden')}")
+                  sys.exit(1)
+          ek = d.get("eksik")
+          if ek is not None:
+              print("eksik:", json.dumps(ek, ensure_ascii=False)[:3000])
+              if ek.get("durum") != "olculdu" or ek.get("tutar") is not True or ek.get("teknik_hata"):
+                  print(f"::error::Eksik dedektörü ölçülmedi: {ek.get('durum')} {ek.get('neden')}")
                   sys.exit(1)
           if d.get("tutar") is not True:
               print("::error::giren = işlenen + atlanan tutmadı")

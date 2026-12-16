@@ -140,7 +140,7 @@ echo "import=tamam" >>"$RUN/python-import.log"
 
 # Sınıflandırma senaryosu: üretim hazinesi yalnız kopyalanır (açılmaz, kilitlenmez); kopya koşu dizininde kalır.
 EK_ORTAM=()
-if [ "$SENARYO" = "siniflandirma" ]; then
+if [ "$SENARYO" = "siniflandirma" ] || [ "$SENARYO" = "eksik" ]; then
   if [ -f "$PROD_STATE/research.duckdb" ]; then
     cp "$PROD_STATE/research.duckdb" "$RUN/hazine_kopya.duckdb"
     [ -f "$PROD_STATE/research.duckdb.wal" ] && cp "$PROD_STATE/research.duckdb.wal" "$RUN/hazine_kopya.duckdb.wal"

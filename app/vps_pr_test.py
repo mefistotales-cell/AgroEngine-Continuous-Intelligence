@@ -20,7 +20,7 @@ V2_KATMAN = "Ortak orchestrator"
 ROOT = Path(__file__).resolve().parents[1]
 URETIM_APP = Path("/opt/agroengine/app")
 URETIM_STATE = Path("/var/lib/agroengine")
-SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil", "siniflandirma")
+SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil", "siniflandirma", "eksik")
 
 
 def iso(an=None):
@@ -363,6 +363,28 @@ def siniflandirma(cikti):
             "dogruluk": k["dogruluk"], "rapor": "siniflandirma/RAPOR.md"}
 
 
+def eksik(cikti):
+    """KRO alan bazlı eksik dedektörü, üretim hazinesinin bu koşu için alınmış kopyası üzerinde.
+    Araştırma kuyruğu koşu dizinindeki ayrı SQLite dosyasıdır (üretim kuyruğuna yazılmaz)."""
+    kopya = os.environ.get("HAZINE_KOPYA") or ""
+    if not kopya or not Path(kopya).is_file():
+        return {"durum": "olculemedi", "neden": "hazine kopyası yok"}
+    from app import eksik_dedektoru as ed
+    hedef = Path(cikti) / "eksik"
+    bas = time.time()
+    try:
+        kod = ed.main(["tara", "--db", kopya, "--cikti", str(hedef), "--kuyruk", str(hedef / "kuyruk.sqlite"), "--en-cok", "500"])
+        r = json.loads((hedef / "eksik_raporu.json").read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001 — hata raporda görünür, gizlenmez
+        return {"durum": "basarisiz", "neden": f"{type(e).__name__}: {str(e)[:200]}"}
+    return {"durum": "olculdu" if kod == 0 else "basarisiz", "sure_sn": round(time.time() - bas, 1),
+            **{k: r[k] for k in ("kayit", "teknik_hata", "eksik_bilgili_kayit", "tekil_kimlik", "tekrar_surumu",
+                                 "veri_kumesinde_toplanan_satir", "kayit_turu", "gorev_adayi", "gorev_adayi_alan",
+                                 "kuyruga_verilecek", "sonraki_kosuya_kalan", "yonlendirilen", "uzmanlik_dagilimi",
+                                 "tutar", "kuyruk")},
+            "neden_ilk": dict(list(r["neden"].items())[:20]), "rapor": "eksik/eksik_raporu.json"}
+
+
 def kaynak_olc(bas):
     """Sürecin kendi ölçümü: motor görevleri bu süreçte (iş parçacığı) koşar, tepe RSS onların toplamıdır.
     Linux'ta ru_maxrss KiB'dir. Alt süreçler ayrı sayılır."""
@@ -408,6 +430,11 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
             "olculemedi": sum(s["durum"] == "olculemedi" for s in sinav),
             "giren": len(sinav),
         }
+    if senaryo == "eksik":
+        govde["eksik"] = eksik(cikti)
+        if govde["eksik"].get("durum") != "olculdu":
+            govde["atlanan"].append({"kayit": "eksik", "neden": govde["eksik"].get("neden") or govde["eksik"].get("durum"),
+                                     "sayi": 1})
     if senaryo == "siniflandirma":
         govde["siniflandirma"] = siniflandirma(cikti)
         if govde["siniflandirma"].get("durum") != "olculdu":

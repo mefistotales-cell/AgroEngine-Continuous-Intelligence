@@ -70,3 +70,23 @@ def test_temizle_silmez(tmp_path):
     assert govde["temizle"]["silinen"] == 0
     assert (bir / "FINAL_REPORT.md").read_text(encoding="utf-8") == "eski\n"
     assert iki.is_dir()
+
+
+def test_eksik_ve_siniflandirma_kopya_yoksa_olculemedi(tmp_path, monkeypatch):
+    monkeypatch.delenv("HAZINE_KOPYA", raising=False)
+    assert v.eksik(tmp_path)["durum"] == "olculemedi"
+    assert v.siniflandirma(tmp_path)["durum"] == "olculemedi"
+
+
+def test_eksik_kopya_uzerinde_olculur(tmp_path, monkeypatch):
+    duckdb = pytest.importorskip("duckdb")
+    db = tmp_path / "kopya.duckdb"
+    c = duckdb.connect(str(db))
+    c.execute("CREATE TABLE intake_versions(identity VARCHAR, digest VARCHAR, payload VARCHAR, first_seen VARCHAR)")
+    c.execute("INSERT INTO intake_versions VALUES ('h1','d1',?, '2026-12-01')",
+              [json.dumps({"title": "Buğday pası Adana'da fungisit", "url": "https://n.example/1", "status": "unverified"})])
+    c.close()
+    monkeypatch.setenv("HAZINE_KOPYA", str(db))
+    r = v.eksik(tmp_path)
+    assert r["durum"] == "olculdu" and r["tutar"] is True and r["teknik_hata"] == 0
+    assert r["kayit"] >= 1 and (tmp_path / "eksik" / "kuyruk.sqlite").exists()
