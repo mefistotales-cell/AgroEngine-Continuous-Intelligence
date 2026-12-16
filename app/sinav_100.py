@@ -24,7 +24,7 @@ def katalog(yol=None):
     """Eski sınavdaki görev numarası ve bölüm. Eski durum yeni sonuç sayılmaz."""
     cfg = ayar()
     data = json.loads((ROOT / (yol or cfg["katalog"])).read_text(encoding="utf-8"))
-    out = [{"no": int(g["no"]), "bolum": g.get("bolum") or ""} for g in data["gorevler"]]
+    out = [{"no": int(g["no"]), "bolum": g.get("bolum") or "", "kanit": g.get("kanit") or ""} for g in data["gorevler"]]
     if len(out) != 100 or [g["no"] for g in out] != list(range(1, 101)):
         raise ValueError("sınav kataloğu 1–100 değil")
     say = Counter(g["bolum"] for g in out)
@@ -60,6 +60,7 @@ def kos(out, cekme=False, rapor_yol=None, cfg_yol=None):
         raise ValueError("publish_enabled false olmalı")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    from app.sinav_kanit import inceleme_nedeni, olc
     ilk, son = int(cfg["cekme_ilk"]), int(cfg["cekme_son"])
     satirlar = []
     for g in katalog():
@@ -72,10 +73,15 @@ def kos(out, cekme=False, rapor_yol=None, cfg_yol=None):
             else:
                 satirlar.append({**g, "kosucu": "cekme", "durum": "olculdu", "olcum": _olcu(ham)})
         else:
-            satirlar.append({
-                **g, "kosucu": "yok", "durum": "olculemedi",
-                "neden": "bu bölümün otomatik çekmesi yok; kanıt incelemesi gerekir",
-            })
+            sonuc = olc(no)
+            if sonuc and sonuc.get("durum") == "olculdu":
+                satirlar.append({
+                    **g, "kosucu": "kanit", "durum": "olculdu", "olcum": sonuc["olcum"],
+                    "neden": "yerel ölçüm; puan değildir",
+                })
+            else:
+                neden = (sonuc or {}).get("neden") or inceleme_nedeni(g.get("kanit") or "")
+                satirlar.append({**g, "kosucu": "yok", "durum": "olculemedi", "neden": neden})
     bolum = {}
     for s in satirlar:
         b = bolum.setdefault(s["bolum"], {"gorev": 0, "olculdu": 0, "olculemedi": 0})
@@ -120,11 +126,13 @@ def rapor(paket):
         "|---|---|---|---|---|",
     ]
     for s in paket["satirlar"]:
-        if s["durum"] == "olculdu":
+        if s["durum"] == "olculdu" and "ilgili" in s.get("olcum", {}):
             o = s["olcum"]
             notu = f"ilgili {o['ilgili']}, bulgu {o['bulgu']}, tam metin {o['tam_metin']}"
             if o.get("hata"):
                 notu += f"; hata: {o['hata']}"
+        elif s["durum"] == "olculdu":
+            notu = (s.get("neden") or "yerel ölçüm; puan değildir") + " " + json.dumps(s.get("olcum"), ensure_ascii=False)
         else:
             notu = s.get("neden") or "ölçülemedi"
         satir.append(f"| {s['no']} | {s['bolum']} | {s['kosucu']} | {s['durum']} | {notu} |")

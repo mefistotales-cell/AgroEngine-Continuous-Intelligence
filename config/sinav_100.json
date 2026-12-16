@@ -1,5 +1,5 @@
 {
-  "aciklama": "100 görev sınav kaydı (15 Aralık 2026). Katalog 10 bölüm ve bölüm başına 10 görevdir. Görev 41–60 çekme çıktısı varsa ölçülür. Diğer görevlerin otomatik çekmesi yoktur; ölçülemedi yazılır ve başarılı sayılmaz. Bu dosya puan üretmez. Eski 52/100 kanıt incelemesiyle verilmişti. Hedef 80, kanıt incelemesinden sonra.",
+  "aciklama": "100 görev sınav kaydı (16 Aralık 2026). Katalog 10 bölüm ve bölüm başına 10 görevdir. Görev 41–60 çekme çıktısı varsa ölçülür. Yerel kanıtı olan görevler yeniden ölçülür; ölçüm puan değildir. Geri kalan görevler ölçülemedi kalır ve puan editör incelemesi ister. Bu dosya puan üretmez. Eski 52/100 kanıt incelemesiyle verilmişti. Hedef 80, kanıt incelemesinden sonra.",
   "publish_enabled": false,
   "cekme_ilk": 41,
   "cekme_son": 60,

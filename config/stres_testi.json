@@ -115,17 +115,12 @@
    "motorlar": [
     "turkiye_kaynak",
     "dunya_kaynak",
-    "kalici_hafiza",
     "bilgi_dogrulama",
-    "turkiye_uyarlama",
     "tarim_istatistik"
    ],
    "tur": "ag",
    "gundem_alani": "belirsiz",
-   "kilitler": [
-    "db",
-    "yz"
-   ],
+   "kilitler": [],
    "aralik_dk": 45,
    "zaman_asimi_sn": 2400,
    "ciktilar": [
@@ -160,6 +155,46 @@
     [
      "{PY}",
      "-m",
+     "app.comparison.faostat",
+     "{OUT}",
+     "--years",
+     "2022,2023"
+    ],
+    [
+     "{PY}",
+     "-m",
+     "app.comparison.gaps",
+     "{OUT}",
+     "--observations",
+     "config/indicator_observations.json",
+     "{OUT}/faostat-observations.json",
+     "--registry",
+     "{OUT}/gaps-registry.json",
+     "--status",
+     "config/gap_status.json"
+    ]
+   ]
+  },
+  {
+   "ad": "haber_db",
+   "motorlar": [
+    "kalici_hafiza",
+    "turkiye_uyarlama",
+    "tarim_istatistik"
+   ],
+   "tur": "ag",
+   "gundem_alani": "belirsiz",
+   "kilitler": [
+    "db",
+    "yz"
+   ],
+   "aralik_dk": 45,
+   "zaman_asimi_sn": 1200,
+   "kosul_dosya": "{OUT}/gaps-registry.json",
+   "komutlar": [
+    [
+     "{PY}",
+     "-m",
      "app.research_memory",
      "{OUT}"
     ],
@@ -178,27 +213,6 @@
      "{OUT}",
      "--queue",
      "{DB}"
-    ],
-    [
-     "{PY}",
-     "-m",
-     "app.comparison.faostat",
-     "{OUT}",
-     "--years",
-     "2022,2023"
-    ],
-    [
-     "{PY}",
-     "-m",
-     "app.comparison.gaps",
-     "{OUT}",
-     "--observations",
-     "config/indicator_observations.json",
-     "{OUT}/faostat-observations.json",
-     "--registry",
-     "{OUT}/gaps-registry.json",
-     "--status",
-     "config/gap_status.json"
     ],
     [
      "{PY}",
@@ -281,7 +295,8 @@
     "{DB}",
     "--limit",
     "20"
-   ]
+   ],
+   "atlandi_dk": 30
   },
   {
    "ad": "turkiye_arama",
@@ -319,7 +334,7 @@
    "kilitler": [
     "db"
    ],
-   "aralik_dk": 120,
+   "aralik_dk": 10080,
    "zaman_asimi_sn": 900,
    "komut": [
     "{PY}",
@@ -343,7 +358,7 @@
    "tur": "ag",
    "gundem_alani": "belirsiz",
    "kilitler": [],
-   "aralik_dk": 60,
+   "aralik_dk": 1440,
    "zaman_asimi_sn": 900,
    "komut": [
     "{PY}",
@@ -363,7 +378,7 @@
    "tur": "ag",
    "gundem_alani": "belirsiz",
    "kilitler": [],
-   "aralik_dk": 60,
+   "aralik_dk": 1440,
    "zaman_asimi_sn": 1200,
    "komut": [
     "{PY}",
@@ -389,7 +404,7 @@
    "kilitler": [
     "db"
    ],
-   "aralik_dk": 120,
+   "aralik_dk": 1440,
    "zaman_asimi_sn": 1200,
    "komut": [
     "{PY}",
@@ -413,7 +428,7 @@
    "tur": "ag",
    "gundem_alani": "belirsiz",
    "kilitler": [],
-   "aralik_dk": 120,
+   "aralik_dk": 1440,
    "zaman_asimi_sn": 1200,
    "komut": [
     "{PY}",
@@ -440,7 +455,7 @@
    "kilitler": [
     "db"
    ],
-   "aralik_dk": 120,
+   "aralik_dk": 1440,
    "zaman_asimi_sn": 900,
    "komut": [
     "{PY}",
@@ -488,7 +503,7 @@
    "kilitler": [
     "db"
    ],
-   "aralik_dk": 240,
+   "aralik_dk": 10080,
    "zaman_asimi_sn": 900,
    "komut": [
     "{PY}",
@@ -513,7 +528,7 @@
    "kilitler": [
     "db"
    ],
-   "aralik_dk": 240,
+   "aralik_dk": 1440,
    "zaman_asimi_sn": 1800,
    "komut": [
     "{PY}",
@@ -536,7 +551,7 @@
    "tur": "ag",
    "gundem_alani": "belirsiz",
    "kilitler": [],
-   "aralik_dk": 1440,
+   "aralik_dk": 10080,
    "zaman_asimi_sn": 900,
    "komut": [
     "{PY}",
@@ -556,12 +571,8 @@
    ],
    "tur": "ag",
    "gundem_alani": "belirsiz",
-   "kilitler": [
-    "db",
-    "kuyruk",
-    "tob"
-   ],
-   "aralik_dk": 120,
+   "kilitler": [],
+   "aralik_dk": 1440,
    "zaman_asimi_sn": 1800,
    "komut": [
     "{PY}",
@@ -610,7 +621,7 @@
    "tur": "ag",
    "gundem_alani": "belirsiz",
    "kilitler": [
-    "kuyruk"
+    "kuyruk_kesif"
    ],
    "aralik_dk": 15,
    "zaman_asimi_sn": 900,
@@ -632,7 +643,8 @@
     "3",
     "--out",
     "{OUT}/kuyruk-kesfi"
-   ]
+   ],
+   "atlandi_dk": 30
   },
   {
    "ad": "agtech",
@@ -642,7 +654,7 @@
    "tur": "ag",
    "gundem_alani": "tarim_teknolojisi",
    "kilitler": [],
-   "aralik_dk": 360,
+   "aralik_dk": 1440,
    "zaman_asimi_sn": 1800,
    "ciktilar": [
     "{OUT}/agtech/discovery.json"
@@ -663,7 +675,7 @@
    "tur": "ag",
    "gundem_alani": "belirsiz",
    "kilitler": [],
-   "aralik_dk": 100000,
+   "aralik_dk": 10080,
    "zaman_asimi_sn": 1800,
    "komut": [
     "{PY}",
@@ -680,7 +692,7 @@
    "tur": "ag",
    "gundem_alani": "belirsiz",
    "kilitler": [],
-   "aralik_dk": 1440,
+   "aralik_dk": 10080,
    "zaman_asimi_sn": 1200,
    "komut": [
     "{PY}",
@@ -699,7 +711,7 @@
    "tur": "ag",
    "gundem_alani": "patent_arge",
    "kilitler": [],
-   "aralik_dk": 1440,
+   "aralik_dk": 10080,
    "zaman_asimi_sn": 1200,
    "komut": [
     "{PY}",
@@ -721,8 +733,8 @@
    "kilitler": [
     "tob"
    ],
-   "aralik_dk": 10,
-   "zaman_asimi_sn": 450,
+   "aralik_dk": 60,
+   "zaman_asimi_sn": 900,
    "komut": [
     "{PY}",
     "-m",
@@ -731,9 +743,9 @@
     "--durum",
     "{DUR}/tob-erisim.sqlite3",
     "--parti",
-    "10",
+    "30",
     "--butce-sn",
-    "300",
+    "600",
     "--son",
     "{DUR}/tob-erisim-son.json"
    ]
@@ -750,7 +762,7 @@
     "tob",
     "docling"
    ],
-   "aralik_dk": 10,
+   "aralik_dk": 60,
    "zaman_asimi_sn": 1800,
    "komut": [
     "{PY}",
@@ -946,7 +958,8 @@
     "{OUT}/motor",
     "--state",
     "{STATE}"
-   ]
+   ],
+   "atlandi_dk": 120
   },
   {
    "ad": "ekonomi",

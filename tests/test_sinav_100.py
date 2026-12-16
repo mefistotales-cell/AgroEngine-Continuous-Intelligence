@@ -20,14 +20,17 @@ def test_cekmesiz_puan_yok(tmp_path):
     paket = json.loads((tmp_path / "sinav-100.json").read_text(encoding="utf-8"))
     assert paket["publish_enabled"] is False
     assert paket["puan"] is None
+    assert "basarili" not in paket
     assert paket["gorev"] == 100
-    assert paket["olculemedi"] == 100
-    assert paket["olculdu"] == 0
+    assert paket["olculdu"] + paket["olculemedi"] == 100
+    olculen = [s for s in paket["satirlar"] if s["durum"] == "olculdu"]
+    assert {s["no"] for s in olculen} >= {3, 8, 36, 82}
+    assert all(s["kosucu"] == "kanit" and s["olcum"] and "puan" not in s["olcum"] for s in olculen)
+    edilmedi = [s for s in paket["satirlar"] if s["durum"] == "olculemedi"]
+    assert edilmedi and all("editör" in s["neden"] or "çekme" in s["neden"] for s in edilmedi)
     assert "Puan verilmedi" in md
     assert "52/100" in md and "80" in md
     assert "kanıt incelemesi" in md
-    assert all(s["durum"] == "olculemedi" for s in paket["satirlar"])
-    assert all(b["gorev"] == 10 and b["olculdu"] == 0 for b in paket["bolum"].values())
 
 
 def test_ham_dosyasi_sayilir_puan_olmaz(tmp_path):
@@ -41,8 +44,8 @@ def test_ham_dosyasi_sayilir_puan_olmaz(tmp_path):
     kos(tmp_path, cekme=False)
     paket = json.loads((tmp_path / "sinav-100.json").read_text(encoding="utf-8"))
     assert paket["puan"] is None
-    assert paket["olculdu"] == 1
     satir = next(s for s in paket["satirlar"] if s["no"] == 41)
-    assert satir["durum"] == "olculdu"
+    assert satir["durum"] == "olculdu" and satir["kosucu"] == "cekme"
     assert satir["olcum"] == {"ilgili": 1, "bulgu": 1, "tam_metin": 1, "hata": ""}
-    assert paket["olculemedi"] == 99
+    assert paket["olculdu"] == 1 + sum(s["kosucu"] == "kanit" and s["durum"] == "olculdu" for s in paket["satirlar"])
+    assert all(s["no"] == 41 or s["kosucu"] != "cekme" or s["durum"] == "olculemedi" for s in paket["satirlar"])

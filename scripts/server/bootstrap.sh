@@ -158,6 +158,10 @@ stres_baslat() {
 
 stres_durdur() {
   systemctl stop agroengine-stres.service || true
+  # Süreç sinyalden önce ölürse nihai rapor yine yazılır. Sonraki stres-rapor çekimi reports klasörünü alır.
+  if [ -x /opt/agroengine/venv/bin/python ] && [ -f /var/lib/agroengine/stres/durum/oturum.json ]; then
+    runuser -u agroengine -- bash -c 'cd /opt/agroengine/app && exec /opt/agroengine/venv/bin/python -m app.stres_yurutucu rapor --state /var/lib/agroengine --nihai' || true
+  fi
   systemctl start agroengine-cycle.timer
   stres_durum
 }

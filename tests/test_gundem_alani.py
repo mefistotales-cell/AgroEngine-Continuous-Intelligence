@@ -116,7 +116,7 @@ def test_saatlik_rapor_gundem_bolumu_ve_csv(tmp_path):
         gorev["gundem_alani"] = e
     y = sy.Yurutucu(cfg, tmp_path)
     assert y.kos() == 0
-    gor = sy.csv_oku(tmp_path / "stres" / "gorevler.csv")
+    gor = sy.csv_oku(tmp_path / "stres" / "reports" / "gorevler.csv")
     assert {r["gundem_alani"] for r in gor} <= set(BEKLENEN) and all(r["gundem_alani"] for r in gor)
     bas = datetime.now(timezone.utc) - timedelta(hours=1)
     sy.saatlik_rapor(y, bas, 1)

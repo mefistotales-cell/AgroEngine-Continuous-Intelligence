@@ -212,6 +212,11 @@
             "type": "number",
             "minimum": 1
           },
+          "atlandi_dk": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Atlanan ya da çıktısız koşudan sonra beklenecek dakika. Yoksa aralik_dk kullanılır."
+          },
           "zaman_asimi_sn": {
             "type": "integer",
             "minimum": 10,

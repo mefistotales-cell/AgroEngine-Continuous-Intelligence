@@ -76,7 +76,7 @@ def kisa_cfg():
 def test_kisa_gercek_kosu_ve_raporlar(tmp_path):
     y = sy.Yurutucu(kisa_cfg(), tmp_path)
     assert y.kos() == 0
-    gor = sy.csv_oku(tmp_path / "stres" / "gorevler.csv")
+    gor = sy.csv_oku(tmp_path / "stres" / "reports" / "gorevler.csv")
     durum = {(r["gorev"], r["durum"]) for r in gor}
     assert ("iyi", "ok") in durum
     assert ("zincir", "hata") in durum          # zincirde bir adım başarısızsa zincir başarısız
@@ -105,15 +105,38 @@ def test_kalici_gorev_hemen_tekrarlanmaz(tmp_path):
     y2 = sy.Yurutucu(kisa_cfg(), tmp_path)
     assert y2.durum["iyi"]["sonraki"] > time.time()
     assert "iyi" not in sy.adaylar(y2.gorevler, y2.durum, set(), time.time(), [])
-    assert all(r.get("tekrar") and r.get("sonraki") for r in sy.csv_oku(tmp_path / "stres" / "gorevler.csv"))
+    assert all(r.get("tekrar") and r.get("sonraki") for r in sy.csv_oku(tmp_path / "stres" / "reports" / "gorevler.csv"))
     assert json.loads((tmp_path / "stres" / "durum" / "oturum.json").read_text())["asama"] == "tek"
 
 
 def test_yeniden_baslamada_ayni_pencere(tmp_path):
     y = sy.Yurutucu(kisa_cfg(), tmp_path)
     o1 = y.oturum()
+    (y.rap / "FINAL_REPORT.md").write_text("bu kosu", encoding="utf-8")
     o2 = sy.Yurutucu(kisa_cfg(), tmp_path).oturum()
     assert o1["baslangic"] == o2["baslangic"] and o1["publish_enabled"] is False
+    assert (y.rap / "FINAL_REPORT.md").read_text(encoding="utf-8") == "bu kosu"
+
+
+def test_yeni_kosu_rapor_klasoru_bu_kosuya_ait(tmp_path):
+    y = sy.Yurutucu(kisa_cfg(), tmp_path)
+    o1 = y.oturum()
+    (y.rap / "FINAL_REPORT.md").write_text("eski kosu", encoding="utf-8")
+    (y.s / "gorevler.csv").write_text("bitis,gorev\n", encoding="utf-8")
+    (y.dur / "oturum.json").unlink()
+    time.sleep(1.1)
+    y2 = sy.Yurutucu(kisa_cfg(), tmp_path)
+    o2 = y2.oturum()
+    assert o2["baslangic"] != o1["baslangic"]
+    final = (y2.rap / "FINAL_REPORT.md").read_text(encoding="utf-8")
+    assert "eski kosu" not in final and o2["baslangic"] in final
+    saat = (y2.rap / "HOURLY_REPORTS" / "saat-23.md").read_text(encoding="utf-8")
+    assert o2["baslangic"] in saat and "henüz dolmadı" in saat
+    bu = (y2.rap / "BU_KOSU.md").read_text(encoding="utf-8")
+    assert "önceki testten" not in bu and "gorevler.csv" in bu
+    assert (y2.rap / "gorevler.csv").exists() and not (y2.s / "gorevler.csv").exists()
+    kosu = json.loads((y2.rap / "KOSU.json").read_text(encoding="utf-8"))
+    assert kosu["baslangic"] == o2["baslangic"] and kosu["publish_enabled"] is False
 
 
 def test_yapilandirma_motorlari_kapsar():
@@ -122,6 +145,20 @@ def test_yapilandirma_motorlari_kapsar():
     assert motorlar == set(sy.MOTORLAR)
     assert cfg["publish_enabled"] is False and cfg["eszamanlilik"]["agir_max"] == 4
     assert cfg["eszamanlilik"]["hafif_max"] == 20
+    ad = {g["ad"]: g for g in cfg["gorevler"]}
+    assert ad["kaynak_kesfi"]["aralik_dk"] == 24 * 60
+    assert ad["kuresel_kesif"]["aralik_dk"] == 24 * 60
+    assert ad["borsa"]["aralik_dk"] == 24 * 60
+    assert ad["piyasa"]["aralik_dk"] == 7 * 24 * 60
+    assert ad["derin_arastirma"]["aralik_dk"] == 24 * 60 and ad["derin_arastirma"]["kilitler"] == []
+    assert ad["agris"]["aralik_dk"] == 7 * 24 * 60
+    assert ad["tob_erisim"]["aralik_dk"] == 60 and ad["tob_belge"]["aralik_dk"] == 60
+    assert ad["tam_metin"]["atlandi_dk"] == 30 and ad["grafik"]["atlandi_dk"] == 120
+    assert ad["kuyruk_kesfi"]["kilitler"] == ["kuyruk_kesif"]
+    assert ad["haber_zinciri"]["kilitler"] == []
+    assert ad["haber_db"]["kilitler"] == ["db", "yz"]
+    assert ad["haber_db"]["kosul_dosya"].endswith("gaps-registry.json")
+    assert ad["tob_erisim"]["komut"][ad["tob_erisim"]["komut"].index("--parti") + 1] == "30"
     for g in cfg["gorevler"]:
         if g["tur"] == "agir":
             assert "docling" in g["kilitler"]
@@ -132,6 +169,65 @@ def test_yapilandirma_motorlari_kapsar():
 def test_sinav_raporu_puan_uydurmaz(tmp_path):
     md = sy.sinav_raporu(tmp_path)
     assert "ölçülemedi" in md and "kanıt incelemesi bekliyor" in md
+    assert "puan uydurmaz" in md
+    (tmp_path / "sinav-kabul.json").write_text(json.dumps({
+        "publish_enabled": False, "puan": None,
+        "sayim": {"basarili": 3, "basarisiz": 1, "atlandi": 2, "engel": 4},
+    }), encoding="utf-8")
+    md = sy.sinav_raporu(tmp_path)
+    assert "basarili: 3" in md and "engel: 4" in md
+    assert "katalog puanı değildir" in md or "puanı değildir" in md
+
+
+def test_gorev_sonucu_atlandi_ve_cikti():
+    assert sy.gorev_sonucu('{"atlandi": "saat dolmadi"}') == ("atlandi", 0)
+    assert sy.gorev_sonucu("DERIN_ARASTIRMA atlandı: bugün çalıştı") == ("atlandi", 0)
+    assert sy.gorev_sonucu("[]") == ("atlandi", 0)
+    assert sy.gorev_sonucu('SCIENCE_EVIDENCE {"selected": 0, "processed": 0}') == ("atlandi", 0)
+    assert sy.gorev_sonucu('{"durum": "girdi_yok", "islenen": 0}') == ("atlandi", 0)
+    assert sy.gorev_sonucu('{"calisti": false}') == ("atlandi", 0)
+    assert sy.gorev_sonucu('KUYRUK {"yeni": 0, "talep_artti": 0, "ayni": 4}') == ("atlandi", 0)
+    assert sy.gorev_sonucu('KURESEL_ACIK_VERI {"psd": {"durum": "atlandi"}, "fao": {"durum": "atlandi"}}') == ("atlandi", 0)
+    durum, sayi = sy.gorev_sonucu('{"selected": 2, "processed": 1}')
+    assert durum is None and sayi == 1
+    assert sy.gorev_sonucu("tamam") == (None, None)
+    assert sy.gorev_sonucu('KUYRUK {"yeni": 0, "talep_artti": 0}\nDENEYIM {"yeni_kosu": 2, "veri_yok": 0, "hata": 0}')[0] is None
+
+
+def test_docling_kilidi_sayilir_ve_bekleyen_yazilir():
+    assert sy.dolu_kilitler({"docling": 3, "db": 1}, 4) == {"db"}
+    assert "docling" in sy.dolu_kilitler({"docling": 4}, 4)
+    gorevler = [
+        {"ad": "a", "motorlar": ["pdf_belge"], "kilitler": ["docling"]},
+        {"ad": "b", "motorlar": ["bilimsel"], "kilitler": ["db"]},
+    ]
+    durum = {g["ad"]: {"calisiyor": False, "askida": False, "sonraki": 0.0} for g in gorevler}
+    assert sy.kilit_bekleyen(gorevler, durum, {"db": 1}, 10, 4) == [{"gorev": "b", "kilit": "db"}]
+    assert sy.adaylar(gorevler, durum, sy.dolu_kilitler({"db": 1}, 4), 10, []) == ["a"]
+
+
+def test_atlandi_basari_sayilmaz(tmp_path):
+    cfg = kisa_cfg()
+    cfg["gorevler"] = [{
+        "ad": "bos", "motorlar": ["iklim"], "tur": "cpu", "kilitler": [], "gundem_alani": "diger",
+        "aralik_dk": 1, "atlandi_dk": 50, "zaman_asimi_sn": 30,
+        "komut": [sys.executable, "-c", "print('{{\"atlandi\": \"saat dolmadi\"}}')"],
+    }]
+    cfg["sure_saat"] = 0.003
+    y = sy.Yurutucu(cfg, tmp_path)
+    assert y.kos() == 0
+    gor = sy.csv_oku(tmp_path / "stres" / "reports" / "gorevler.csv")
+    assert gor and all(r["durum"] == "atlandi" and r["cikti_sayisi"] == "0" for r in gor)
+    assert gor[0]["kosu"]
+    mp = {r["motor"]: r for r in sy.csv_oku(tmp_path / "stres" / "reports" / "MOTOR_PERFORMANCE.csv")}
+    assert mp["iklim"]["durum"] == "atlandi" and mp["iklim"]["basarili"] == "0"
+    metin = (tmp_path / "stres" / "reports" / "FINAL_REPORT.md").read_text(encoding="utf-8")
+    assert "atlandı" in metin
+    o = json.loads((tmp_path / "stres" / "durum" / "oturum.json").read_text(encoding="utf-8"))
+    sy.nihai_rapor(y, o, erken=True)
+    assert "erken durduruldu" in (tmp_path / "stres" / "reports" / "FINAL_REPORT.md").read_text(encoding="utf-8")
+    sonraki = datetime.strptime(gor[-1]["sonraki"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    assert sonraki > datetime.now(timezone.utc) + timedelta(minutes=40)
 
 
 def test_motor_sarmalayicilari_agsiz(tmp_path):
