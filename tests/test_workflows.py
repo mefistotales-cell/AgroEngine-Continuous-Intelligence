@@ -104,9 +104,12 @@ def test_yazim_testi_yalniz_test_dalina_yazar():
     assert "HEDEF=refs/heads/test/hafiza-yazim" in betik
     pushlar = [l for l in betik.splitlines() if "git push" in l and not l.lstrip().startswith("#")]
     assert pushlar and all("$HEDEF" in l for l in pushlar)
+    # Eşzamanlı ya da sunucuda geç tamamlanan push ezilmez: her push kiralıdır, kör zorlama (+HEAD) yoktur.
+    assert all("--force-with-lease=" in l for l in pushlar) and not any("+HEAD" in l for l in pushlar)
     assert "refs/heads/data" not in " ".join(pushlar) and "refs/heads/main" not in " ".join(pushlar)
     job = WF["jobs"]["hafiza-yazim-testi"]
     assert "github.ref != 'refs/heads/main'" in job["if"] and "inputs.yazim_testi_kosu != ''" in job["if"]
+    assert job["concurrency"]["group"] == "hafiza-yazim-testi" and job["concurrency"]["cancel-in-progress"] is False
     kuru = WF["jobs"]["persist-memory-kuru"]
     assert kuru["permissions"]["contents"] == "read"
     assert all(s.get("with", {}).get("persist-credentials") is False for s in kuru["steps"] if "checkout" in s.get("uses", ""))

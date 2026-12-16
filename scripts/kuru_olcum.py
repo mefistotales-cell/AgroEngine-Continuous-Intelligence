@@ -136,7 +136,7 @@ def rapor(d):
             p = l.rstrip("\n").split("\t")
             bel.append((float(p[0]), int(p[1]), int(p[2]), int(p[3]), int(p[4]), p[5]))
     ihlal = []
-    print(f"| aşama | toplam satır | yeni konu | yeni sürüm | güncellenen | silinen | anahtar tekrarı | anlamsal tekrar | sistem tepe MB | cgroup tepe MB | en büyük python RSS MB (süreç) |")
+    print("| aşama | toplam satır | yeni konu | yeni sürüm | güncellenen | silinen | anahtar tekrarı | anlamsal tekrar | sistem tepe MB | cgroup tepe MB | en büyük python RSS MB (süreç) |")
     print("|---|---|---|---|---|---|---|---|---|---|---|")
     once = None
     for a in an:
@@ -182,7 +182,7 @@ def rapor(d):
 def zaman(cikti, komut):
     """Komutu çalıştırır; süre ve çocuk süreç tepe RSS'ini /usr/bin/time -v biçiminde yazar (her ortamda aynı ölçü)."""
     import resource, subprocess
-    t = time.time(); r = subprocess.run(komut).returncode
+    t = time.time(); r = subprocess.run(komut).returncode  # negatif: sinyalle öldü (-9 = SIGKILL)
     ru = resource.getrusage(resource.RUSAGE_CHILDREN)
     with open(cikti, "w") as f:
         f.write(f"\tElapsed (wall clock) time (h:mm:ss or m:ss): {time.time() - t:.2f}s\n\tMaximum resident set size (kbytes): {ru.ru_maxrss}\n\tExit status: {r}\n")

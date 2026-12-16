@@ -37,7 +37,9 @@ yaz() {  # $1 etiket: birleştir, commit, push, uzak doğrula
   if git diff --cached --quiet; then echo "commit_yok"; return; fi
   git commit -q -m "Hafıza yazım testi ($1) ${GITHUB_RUN_ID:-yerel}"
   [ "$HEDEF" = refs/heads/test/hafiza-yazim ] || { echo "hedef dal değişmiş: $HEDEF" >&2; exit 2; }
-  timeout 120s git push -q origin "+HEAD:$HEDEF"
+  # Kiralı push: yalnız son okunan uzak SHA hâlâ geçerliyse yazılır (eşzamanlı ya da geç tamamlanan push ezilmez).
+  KIRA=$(uzak_sha $HEDEF)
+  timeout 120s git push -q --force-with-lease="$HEDEF:$KIRA" origin "HEAD:$HEDEF"
   echo "commit=$(git rev-parse HEAD)"
 }
 dogrula() {  # uzak dosyayı indir, SHA ve satırlar
@@ -71,8 +73,10 @@ satir() { $PY -c "import duckdb,sys; c=duckdb.connect(sys.argv[1],read_only=True
 UZAK_C_ONCE=$(uzak_sha $HEDEF)
 for nokta in baslangic yazma commit_oncesi sikistirma; do
   cp "$O/data_kopya.duckdb" "$DEPO/$ARS"; rm -f "$DEPO/$ARS.wal" "$DEPO/$ARS.shrink"
-  set +e; $PY "$K/kesme_kosucu.py" $nokta "$GELEN" "$DEPO/$ARS" > "$O/kesme-$nokta.log" 2>&1; kod=$?; set -e
-  KES=$([ $kod -eq 137 ] && echo "SIGKILL" || echo "ULAŞILMADI (çıkış $kod)")
+  # Kesme bu koşucunun kendi SIGKILL'idir (OOM değil): çocuğun çıkış kodu -9 ve tepe RSS'i ölçülür.
+  set +e; $PY "$K/kuru_olcum.py" zaman "$O/kesme-$nokta.zaman" -- $PY "$K/kesme_kosucu.py" $nokta "$GELEN" "$DEPO/$ARS" > "$O/kesme-$nokta.log" 2>&1; set -e
+  kod=$(awk -F': ' '/Exit status/{print $2}' "$O/kesme-$nokta.zaman"); RSS=$(awk -F': ' '/Maximum resident/{print int($2/1024)}' "$O/kesme-$nokta.zaman")
+  KES=$([ "$kod" = "-9" ] && echo "SIGKILL (kendi, tepe RSS ${RSS} MB)" || echo "ULAŞILMADI (çıkış $kod)")
   n=$(satir "$DEPO/$ARS")
   case "$n" in "$ONCE_SATIR") DURUM="önce ($n satır)";; "$TAM_SATIR") DURUM="tam ($n satır)";; *[!0-9]*|"") DURUM="BOZUK: $n";; *) DURUM="YARIM ($n satır)";; esac
   ACIK=$(echo "$n" | grep -qE '^[0-9]+$' && echo evet || echo HAYIR)
@@ -93,7 +97,7 @@ for gecikme in 0.01 0.05 0.2 0.5 1.0; do
   echo "push kesinti testi ${GITHUB_RUN_ID:-yerel} $gecikme $(date -u +%FT%T.%NZ)" > "$DEPO/archive/yazim-testi.txt"
   git add archive/yazim-testi.txt; git commit -q -m "Hafıza yazım testi: push kesintisi ($gecikme sn)"
   YEREL=$(git rev-parse HEAD); ESKI=$(uzak_sha $HEDEF)
-  set +e; timeout -s KILL $gecikme git push -q origin "HEAD:$HEDEF" 2>/dev/null; pk=$?; set -e
+  set +e; timeout -s KILL $gecikme git push -q --force-with-lease="$HEDEF:$ESKI" origin "HEAD:$HEDEF" 2>/dev/null; pk=$?; set -e
   # Kesilen push sunucuda sonradan tamamlanabilir (16 Aralık GitHub koşusunda görüldü: ilk ls-remote eski SHA'yı
   # gösterdi, ardından ref bizim commit'e geçti). Bu yüzden: uzak SHA birkaç kez okunur; yalnız uzak eski commit'te
   # kalmaya devam ediyorsa push yeniden denenir; push reddedilirse uzak yeniden okunur (kör tekrar yok).
@@ -104,7 +108,7 @@ for gecikme in 0.01 0.05 0.2 0.5 1.0; do
     elif [ "$OKUNAN" = "$ESKI" ]; then
       [ $deneme -lt 3 ] && continue      # sunucu hâlâ işliyor olabilir; önce bekle
       D="uzak eski commit'te (${OKUMA}. okuma)"
-      if timeout 120s git push -q origin "HEAD:$HEDEF" 2>> "$O/push-yeniden.log"; then T="push yeniden yapıldı"
+      if timeout 120s git push -q --force-with-lease="$HEDEF:$ESKI" origin "HEAD:$HEDEF" 2>> "$O/push-yeniden.log"; then T="push yeniden yapıldı (kiralı)"
       else T="yeniden push reddedildi → uzak yeniden okundu"; fi
     else D="BEKLENMEYEN uzak SHA $OKUNAN"; T="-"; PUSH_HATA=1; break; fi
   done
@@ -114,7 +118,7 @@ for gecikme in 0.01 0.05 0.2 0.5 1.0; do
   git fetch -q origin "$HEDEF"; KEZ=$(git log --format=%H FETCH_HEAD | grep -c "^$YEREL$" || true)
   [ "$SON" = "$YEREL" ] && [ "$KEZ" = 1 ] || PUSH_HATA=1
   KS=$(kaynak_sha); [ "$KS" = değişmedi ] || PUSH_HATA=1
-  PUSH_SATIR="$PUSH_SATIR\n| $gecikme sn | $([ $pk -eq 137 ] && echo "SIGKILL" || echo "kesilmeden bitti ($pk)") | $D | $T | $([ "$SON" = "$YEREL" ] && echo "eşit" || echo "FARKLI") | $KEZ | $KS |"
+  PUSH_SATIR="$PUSH_SATIR\n| $gecikme sn | $( { [ $pk -eq 137 ] || [ $pk -eq 124 ]; } && echo "SIGKILL (timeout çıkışı $pk)" || echo "kesilmeden bitti ($pk)") | $D | $T | $([ "$SON" = "$YEREL" ] && echo "eşit" || echo "FARKLI") | $KEZ | $KS |"
 done
 git show FETCH_HEAD:$ARS > "$O/uzak-push.duckdb"
 $PY "$K/kuru_olcum.py" anlik "$O/uzak-push.duckdb" uzak_push "$O/k" > /dev/null
@@ -164,10 +168,10 @@ kabul "Uzak doğrulama: uzaktan okunan arşiv SHA-256 = yerel (yazım 1 ve 2)" '
 kabul "Uzak içerik = kuru çalışma tahmini (satır satır)" '[ "$(grep "^| yazim_" "$RAPOR" | grep -c "| ayni |$")" = 2 ]'
 kabul "Tekrar çalıştırma: aynı girdiyle ikinci yazım yeni satır üretmedi" 'grep -q "yazım 1 → yazım 2 satır farkı: .ayni." "$RAPOR"'
 for n in baslangic yazma commit_oncesi sikistirma; do
-  kabul "Kesinti '$n': SIGKILL, arşiv açılır, yarım durum yok, toparlanma = temiz sonuç, tekrar 0"     'grep "^| $n |" "$RAPOR" | grep -q "| SIGKILL | evet | \(önce\|tam\) (.*| ayni | 0 |"'
+  kabul "Kesinti '$n': SIGKILL, arşiv açılır, yarım durum yok, toparlanma = temiz sonuç, tekrar 0"     'grep "^| $n |" "$RAPOR" | grep -q "| SIGKILL (kendi, tepe RSS [0-9]* MB) | evet | \(önce\|tam\) (.*| ayni | 0 |"'
 done
 kabul "Kesinti 'push': her denemede uzak SHA yeniden okundu, uzak = yerel HEAD, commit tam bir kez, uzak arşiv = son yazım" '[ $PUSH_HATA -eq 0 ] && grep "^| push |" "$RAPOR" | grep -q "ayni (uzak arşiv SHA eşit) | 0 | (yerel HEAD ile eşit)"'
-kabul "Kesinti 'push': en az bir denemede push gerçekten kesildi (SIGKILL)" 'grep -A7 "^| kesme | push |" "$RAPOR" | grep -q "| SIGKILL |"'
+kabul "Kesinti 'push': en az bir denemede push gerçekten kesildi (SIGKILL)" 'grep -A8 "^| kesme | push |" "$RAPOR" | grep -q "| SIGKILL (timeout çıkışı"'
 kabul "Her senaryoda kaynak arşiv (data kopyası ve gelen) SHA-256 değişmedi" '! grep -A7 "^| kesinti noktası" "$RAPOR" | grep "^| [a-z]" | grep -v "^| kesinti noktası" | grep -qv "| değişmedi |$" && ! grep -A8 "^| kesme | push |" "$RAPOR" | grep "^| [0-9]" | grep -qv "| değişmedi |$"'
 kabul "Yazım 1 commit'i uzak geçmişte tam bir kez" 'grep -q "yazım 1 commit.i uzak test dalı geçmişinde: 1 kez" "$RAPOR"'
 kabul "Test sonunda geçici dosya ve kilit kalmadı" 'grep -q "geçici dosya / kilit kalıntısı: yok" "$RAPOR"'
