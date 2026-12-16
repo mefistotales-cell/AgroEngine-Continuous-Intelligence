@@ -43,7 +43,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SOZLUK = ROOT / "config" / "sinif_sozlugu.json"
 MOTORLAR = ("ortak_muhakeme", "agtech_arastirma", "hayvancilik_arastirmasi", "ekonomik_veri", "bolgesel_urun_takvimleri")
 NEDEN_KODLARI = ("bilinmeyen_kavram", "eksik_baslik", "eksik_aciklama", "yetersiz_baglam", "celiskili_kategoriler",
-                 "kaynak_bilgisi_eksik", "ai_degerlendirmesi_bekliyor", "insan_incelemesi_gerekli", "teknik_isleme_hatasi")
+                 "kaynak_bilgisi_eksik", "ai_degerlendirmesi_bekliyor", "insan_incelemesi_gerekli", "teknik_isleme_hatasi",
+                 # okuma ve veri nedenleri: okunamayan metin, sınıflandırılamayan metinden ayrı tutulur
+                 "metin_alani_yok", "metin_bos", "json_cozumleme_hatasi", "desteklenmeyen_veri_tipi", "kaynak_bilgisi_yok",
+                 "sinif_kurali_yok", "dusuk_guven", "yapay_zeka_degerlendirmesi_basarisiz", "veri_bozuk", "teknik_okuma_hatasi")
+METIN_ALANLARI = ("baslik", "title", "name", "ad", "aciklama", "description", "summary", "finding", "body", "ozet",
+                  "icerik", "content", "text", "body_text", "metin", "govde")
 ALANLAR = ("baslik", "etiket", "kaynak_konu", "aciklama", "yol", "icerik")
 URETIM_YASAK = (Path("/var/lib/agroengine"), Path("/opt/agroengine/app"))
 
@@ -78,6 +83,7 @@ class Sozluk:
         self.kapsam = veri["kapsam"]
         self.tablolar = veri.get("tablolar") or {}
         self.kesin = set(veri.get("kesin_eski_siniflar") or [])
+        self.motor_modul = {k["motor"]: k["alt_modul"] for k in self.konular.values()}
 
     @classmethod
     def yukle(cls, yol=None):
@@ -110,17 +116,50 @@ def _ilk(d, *adlar):
     return None
 
 
+def _json_veya(v):
+    """Değer JSON metniyse çözülür; değilse olduğu gibi döner. (deger, durum)."""
+    if isinstance(v, str):
+        try:
+            return json.loads(v), "tamam"
+        except ValueError as e:
+            return None, f"hata:{type(e).__name__}: {str(e)[:80]}"
+    return v, "nesne"
+
+
+def payload_coz(ham):
+    """Tek normalizasyon katmanı: payload sözlük, JSON metni, iç içe metadata (sözlük ya da JSON metni) aynı
+    sonucu verir. Kaynak kayıt değiştirilmez; yeni sözlük döner. (birlesik, okuma)."""
+    ham_p = ham.get("payload")
+    okuma = {"json": "yok", "hata": None}
+    if ham_p is None:
+        ic = {}
+    else:
+        deger, durum = _json_veya(ham_p)
+        if durum.startswith("hata"):
+            ic, okuma = {}, {"json": "hata", "hata": durum[5:]}
+        elif isinstance(deger, dict):
+            ic, okuma = dict(deger), {"json": "tamam" if isinstance(ham_p, str) else "nesne", "hata": None}
+        else:
+            ic, okuma = {}, {"json": "desteklenmeyen", "hata": type(deger).__name__}
+    meta = ic.get("metadata")
+    if meta is not None:
+        m, durum = _json_veya(meta)
+        if isinstance(m, dict):
+            ic = {**m, **{k: v for k, v in ic.items() if k != "metadata"}}
+            okuma["metadata"] = "tamam"
+        else:
+            okuma["metadata"] = "hata" if durum.startswith("hata") else "desteklenmeyen"
+    d = {**ic, **{k: v for k, v in ham.items() if k != "payload"}}
+    if okuma["json"] in ("hata", "desteklenmeyen") and isinstance(ham_p, str):
+        d.setdefault("_ham", ham_p[:2000])  # hatalı kayıt sessizce atlanmaz; ham metin içerik olarak korunur
+    okuma["metin_anahtari"] = sorted(a for a in METIN_ALANLARI if a in d)
+    okuma["dolu_metin"] = sorted(a for a in okuma["metin_anahtari"] if str(d.get(a) or "").strip())
+    return d, okuma
+
+
 def kayit_hazirla(ham):
     """Esnek girdiyi (hazine payload'ı, GitHub kaydı, JSONL satırı) ortak biçime çevirir. Girdiyi değiştirmez."""
-    p = ham.get("payload") if isinstance(ham.get("payload"), dict) else {}
-    d = {**p, **{k: v for k, v in ham.items() if k != "payload"}}
-    if isinstance(ham.get("payload"), str):  # tablo sütunu olarak JSON metni (intake_versions, livestock_records…)
-        try:
-            ic = json.loads(ham["payload"])
-            if isinstance(ic, dict):
-                d = {**ic, **{k: v for k, v in d.items() if k != "payload"}}
-        except ValueError:
-            pass
+    d, okuma = payload_coz(ham)
     konu = _liste(d.get("themes")) + _liste(d.get("subjects")) + _liste(d.get("kaynak_konu"))
     if d.get("topic"):
         konu.append(str(d["topic"]))
@@ -143,6 +182,14 @@ def kayit_hazirla(ham):
         "url": str(_ilk(d, "url", "source_url", "html_url", "link") or ""),
         "doi": str(_ilk(d, "doi") or ""),
         "tarih": str(_ilk(d, "tarih", "date", "published", "created_at") or ""),
+        "okuma": okuma,
+        "ozet_metni": str(_ilk(d, "summary", "ozet", "description", "aciklama") or ""),
+        "haber_kimligi": str(_ilk(d, "identity", "kayit_id", "logical_key") or ""),
+        "surum_ozeti": str(_ilk(d, "digest", "sha256") or ""),
+        "gorulme": str(_ilk(d, "first_seen", "seen_at", "observed", "recorded") or ""),
+        "alan_ozeti": {k: ozet(json.dumps(v, sort_keys=True, default=str)) for k, v in d.items()
+                       if k not in ("digest", "sha256", "first_seen", "seen_at", "_metin_alanlari", "eski", "anahtar")},
+        "dogrulama": str(_ilk(d, "verification", "dogrulama", "science_level", "status", "durum") or "dogrulama_yok"),
         "tablo_metni": " ; ".join(str(d.get(a) or "") for a in (ham.get("_metin_alanlari") or []) if d.get(a)),
         "eski": {"sinif": eski.get("sinif") or "eski_yok", "motor": eski.get("motor") or "eski_yok",
                  "neden": eski.get("neden") or "eski_yok"},
@@ -274,12 +321,65 @@ def _sozlesme_karari(kayit, sozluk, motor, sinif, varsayilan, yontem, ek_metin):
 
 
 def siniflandir(ham, sozluk=None):
+    """Tek kayıt, yalnız deterministik aşama. Sonuç motorun alt modülünü de taşır."""
+    sozluk = sozluk or Sozluk.yukle()
+    k = _siniflandir(ham, sozluk)
+    k["modul"] = sozluk.motor_modul.get(k.get("motor")) or "modul_yok"
+    kayit = k.get("_kayit") or kayit_hazirla(ham)
+    kayip = kayip_alanlar(ham, kayit)
+    durum_alanlari(k, kayit, kayip, sozluk)
+    if kayit.get("haber_kimligi"):
+        k["haber_kimligi"], k["surum_ozeti"], k["gorulme"] = kayit["haber_kimligi"], kayit["surum_ozeti"], kayit["gorulme"]
+        k["_alan_ozeti"] = kayit["alan_ozeti"]
+        k["yayin_tarihi"] = kayit["tarih"]
+    return k
+
+
+def durum_alanlari(k, kayit, kayip, sozluk):
+    """Okuma ve sınıflandırma durumları ayrı alanlardır; bir kayıtta birden fazla neden olabilir.
+    Özetin olmaması okuma hatası değildir: başlık varsa sınıflandırma başlıkla denenir."""
+    ok = kayit["okuma"]
+    json_ok = None if ok["json"] == "yok" else ok["json"] in ("tamam", "nesne")
+    k["okuma_durumu"] = {
+        "json_ok": json_ok, "baslik_ok": bool(kayit["baslik"].strip()), "ozet_var": bool(kayit["ozet_metni"].strip()),
+        "icerik_var": bool(kayit["icerik"].strip()), "kaynak_ok": bool(kayit["kaynak"] or kayit["url"]),
+        "payload_ok": not kayip, "okuma_tamamlandi": json_ok is not False and not kayip and ok.get("metadata") != "hata",
+        "siniflandirma_tamamlandi": k["durum"] in ("atandi", "kapsam_disi"),
+    }
+    n = []
+    if json_ok is False:
+        n.append("json_gecersiz" if ok["json"] == "hata" else "okuma_hatasi")
+    if ok.get("metadata") in ("hata", "desteklenmeyen"):
+        n.append("okuma_hatasi")
+    if kayip:
+        n.append("payload_kaybi")
+    if k["durum"] != "kapsam_disi":
+        if not k["okuma_durumu"]["baslik_ok"]:
+            n.append("baslik_yok")
+        if not k["okuma_durumu"]["ozet_var"]:
+            n.append("ozet_yok")
+        if not k["okuma_durumu"]["icerik_var"]:
+            n.append("icerik_yok")
+        if not k["okuma_durumu"]["kaynak_ok"]:
+            n.append("kaynak_yok")
+        if not k.get("motor"):
+            n.append("sinif_kurali_yok")
+        elif k["durum"] == "inceleme":
+            n.append("dusuk_guven")
+    k["nedenler"] = sorted(set(n))
+    k["kayip_alanlar"] = kayip
+    return k
+
+
+def _siniflandir(ham, sozluk=None):
     """Tek kayıt, yalnız deterministik aşama. Ağ yok, bekleme yok. `ai_gerekli` yapay zekâ kuyruğu içindir."""
     sozluk = sozluk or Sozluk.yukle()
     kayit = ham if "eski" in ham and "kaynak_konu" in ham else kayit_hazirla(ham)
     taban = {"anahtar": kayit["anahtar"], "depo": kayit["depo"], "tur": kayit["tur"], "eski": kayit["eski"],
              "dil": sn.dil(" ".join((kayit["baslik"], kayit["aciklama"][:1000]))), "nitelik": kaynak_niteligi(kayit),
-             "sozluk_surumu": sozluk.surum, "icerik_ozeti": icerik_ozeti(kayit, sozluk)}
+             "sozluk_surumu": sozluk.surum, "icerik_ozeti": icerik_ozeti(kayit, sozluk),
+             "okuma": kayit["okuma"], "dogrulama": kayit["dogrulama"],
+             "cikarilan_alanlar": [a for a in ALANLAR if kayit[a]]}
     tablo = sozluk.tablolar.get(kayit["depo"].split(":")[0])
     if tablo and tablo["kapsam"] in ("operasyonel", "gozlem_kaydi", "surum_kaydi"):
         return {**taban, "durum": "kapsam_disi", "sinif": tablo["kapsam"], "motor": None, "birincil_konu": None,
@@ -299,14 +399,28 @@ def siniflandir(ham, sozluk=None):
                 "kanit": [], "ai_gerekli": False, "kanit_sayisi": 0, "motor_puan": {}}
     metin_var = any(kayit[a] for a in ("baslik", "aciklama", "icerik")) or kayit["etiket"] or kayit["kaynak_konu"]
     if not metin_var:
-        neden = "kaynak_bilgisi_eksik" if not (kayit["kaynak"] or kayit["url"]) else "eksik_baslik"
+        ok = kayit["okuma"]
+        if ok["json"] == "hata":
+            neden = "json_cozumleme_hatasi"
+        elif ok["json"] == "desteklenmeyen":
+            neden = "desteklenmeyen_veri_tipi"
+        elif ok["metin_anahtari"]:
+            neden = "metin_bos"
+        elif not (kayit["kaynak"] or kayit["url"]):
+            neden = "kaynak_bilgisi_yok"
+        else:
+            neden = "metin_alani_yok"
         return {**taban, "durum": "siniflanamadi", "sinif": "siniflanamadi", "motor": None, "birincil_konu": None,
                 "ikincil_konular": [], "ikincil_motorlar": [], "cografya": [], "guven": 0.0, "yontem": "kural",
                 "neden": neden, "kanit": [], "ai_gerekli": False, "kanit_sayisi": 0, "motor_puan": {}}
     puan, kanit = kural_degerlendir(kayit, sozluk)
     k = _karar_kur(puan, kanit, sozluk)
     e = sozluk.esik
-    if k["motor"] is None:
+    if k["motor"] is None and kayit["okuma"]["json"] == "hata":
+        neden, durum = "json_cozumleme_hatasi", "inceleme"
+    elif k["motor"] is None and kayit["okuma"]["json"] == "desteklenmeyen":
+        neden, durum = "desteklenmeyen_veri_tipi", "inceleme"
+    elif k["motor"] is None:
         neden = "eksik_baslik" if not kayit["baslik"] else "eksik_aciklama" if not kayit["aciklama"] else "bilinmeyen_kavram"
         durum = "inceleme"
     elif k["guven"] >= e["atama"]:
@@ -321,6 +435,8 @@ def siniflandir(ham, sozluk=None):
     ai_gerekli = not (durum == "atandi" and k["guven"] >= e["yuksek"] and not k["ikincil_motorlar"])
     sinif = sozluk.konular[k["birincil_konu"]]["hazine_sinif"] if (durum == "atandi" and k["birincil_konu"]) else (
         "siniflanamadi" if durum != "atandi" else "siniflanamadi")
+    if durum == "inceleme" and neden == "insan_incelemesi_gerekli":
+        neden = "dusuk_guven"
     return {**taban, **k, "durum": durum, "sinif": sinif, "yontem": "kural", "neden": neden,
             "kanit": kanit[:40], "ai_gerekli": bool(ai_gerekli and sozluk.ai["acik"]),
             "_kayit": kayit}
@@ -536,7 +652,12 @@ class Depo:
                     continue
                 onceki_s, onceki_m = (son[2], son[3]) if son else (k["eski"]["sinif"], k["eski"]["motor"])
                 gerekce = {"kanit": k.get("kanit") or [], "motor_puan": k.get("motor_puan") or {},
-                           "ai": k.get("ai"), "ai_kanitli_kavramlar": k.get("ai_kanitli_kavramlar")}
+                           "ai": k.get("ai"), "ai_kanitli_kavramlar": k.get("ai_kanitli_kavramlar"),
+                           "nedenler": k.get("nedenler"), "okuma_durumu": k.get("okuma_durumu"),
+                           "kayip_alanlar": k.get("kayip_alanlar"), "modul": k.get("modul"),
+                           "surum": {a: k.get(a) for a in ("ana_haber", "surum_no", "surum_sayisi", "surum_rolu",
+                                                           "degisen_alanlar", "gorulme", "ilk_gorulme", "yayin_tarihi")
+                                     if k.get(a) is not None}}
                 con.execute("INSERT INTO sinif_gecmisi VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
                     k["anahtar"], (son[0] + 1) if son else 1, kosu, simdi(), k["icerik_ozeti"], kozet, onceki_s, onceki_m,
                     k.get("sinif"), k.get("motor"), k.get("birincil_konu"), json.dumps(k.get("ikincil_konular") or [], ensure_ascii=False),
@@ -791,6 +912,167 @@ def yonlendir(karar, sozluk=None):
     return gorev
 
 
+# ---------------------------------------------------------------- payload bütünlüğü
+
+BUTUNLUK_ALANLARI = {
+    "baslik": ("baslik", "title", "name", "ad"),
+    "aciklama": ("aciklama", "description", "summary", "finding", "body", "ozet"),
+    "icerik": ("icerik", "content", "text", "body_text"),
+    "url": ("url", "source_url", "html_url", "link"),
+    "kaynak": ("kaynak", "source", "publisher", "kaynak_adi"),
+}
+
+
+def _bagimsiz_cozum(ham):
+    """kayit_hazirla'dan bağımsız çözüm: denetim aynı kodu kendine karşı sınamasın diye ayrı yazılmıştır."""
+    ust = {k: v for k, v in ham.items() if k != "payload"}
+    ic, durum = {}, "payload_yok"
+    p = ham.get("payload")
+    if isinstance(p, dict):
+        ic, durum = p, "nesne"
+    elif isinstance(p, str):
+        try:
+            j = json.loads(p)
+            ic, durum = (j, "json_metni") if isinstance(j, dict) else ({}, "desteklenmeyen")
+        except ValueError:
+            durum = "json_hatasi"
+    meta = ic.get("metadata")
+    if isinstance(meta, str):
+        try:
+            meta = json.loads(meta)
+        except ValueError:
+            meta = None
+    if isinstance(meta, dict):
+        ic = {**meta, **{k: v for k, v in ic.items() if k != "metadata"}}
+    return ust, ic, durum
+
+
+def kayip_alanlar(ham, hazir):
+    """Kaynakta dolu olup hazırlanan kayıtta boş kalan alanlar (bağımsız çözümle)."""
+    ust, ic, _ = _bagimsiz_cozum(ham)
+    kaynak = {**ic, **ust}
+    kayip = []
+    for alan, adlar in BUTUNLUK_ALANLARI.items():
+        ad = next((a for a in adlar if a in kaynak), None)
+        if ad is None:
+            continue
+        v = kaynak[ad]
+        if v in (None, "") or (isinstance(v, str) and not v.strip()):
+            continue
+        if not hazir[alan]:
+            kayip.append(alan)
+    return kayip
+
+
+def butunluk_denetimi(hamlar):
+    """Kaynak kayıt ile hazırlanan kayıt alan alan karşılaştırılır. Boş alan ile silinmiş alan ayrı sayılır.
+
+    'onceki_hata_kaybi': payload JSON metni çözülmeseydi (düzeltme öncesi davranış) kaybolacak alan sayısı."""
+    sayac = Counter()
+    ornek = defaultdict(list)
+    for ham in hamlar:
+        sayac["kayit"] += 1
+        ust, ic, durum = _bagimsiz_cozum(ham)
+        sayac[f"payload:{durum}"] += 1
+        h = kayit_hazirla(ham)
+        for alan, adlar in BUTUNLUK_ALANLARI.items():
+            kaynak = {**ic, **ust}
+            ad = next((a for a in adlar if a in kaynak), None)
+            if ad is None:
+                sayac[f"{alan}:kaynakta_yok"] += 1
+                continue
+            deger = kaynak[ad]
+            if deger in (None, "") or (isinstance(deger, str) and not deger.strip()):
+                sayac[f"{alan}:kaynakta_bos"] += 1
+                continue
+            hazir = h[alan]
+            if not hazir:
+                sayac[f"{alan}:kayip"] += 1
+                if len(ornek[alan]) < 5:
+                    ornek[alan].append(h["anahtar"])
+            elif str(deger) != hazir:
+                sayac[f"{alan}:farkli"] += 1
+            else:
+                sayac[f"{alan}:korundu"] += 1
+            if ad not in ust and durum == "json_metni":
+                sayac[f"{alan}:onceki_hata_kaybi"] += 1
+    kayip = sum(v for k, v in sayac.items() if k.endswith(":kayip"))
+    return {"sayac": dict(sorted(sayac.items())), "payload_kaybi": kayip, "kayip_ornek": dict(ornek),
+            "json_hatasi": sayac["payload:json_hatasi"],
+            "sonuc": "basarili" if kayip == 0 else "basarisiz"}
+
+
+# ---------------------------------------------------------------- sürüm ve tekrar
+
+def surum_iliskilendir(kararlar):
+    """Aynı haber kimliğinin sürümleri tek ana haber altında ilişkilendirilir; hiçbir sürüm silinmez.
+
+    Birleştirme yalnız aynı tablo + aynı kimlik ile yapılır. Aynı (normalize) başlıklı ama farklı kimlikli
+    kayıtlar birleştirilmez; yalnız 'benzer_baslik_farkli_kimlik' olarak sayılır."""
+    grup = defaultdict(list)
+    for k in kararlar:
+        if k.get("haber_kimligi"):
+            grup[(k["depo"].split(":")[0], k["haber_kimligi"])].append(k)
+    surumlu = tekrar = 0
+    for (depo, kimlik), liste in grup.items():
+        liste.sort(key=lambda x: (x.get("gorulme") or "", x.get("surum_ozeti") or "", x["anahtar"]))
+        n = len(liste)
+        onceki = None
+        for i, k in enumerate(liste):
+            k["ana_haber"] = f"{depo}|{kimlik}"
+            k["surum_no"], k["surum_sayisi"] = i + 1, n
+            k["surum_rolu"] = "tek" if n == 1 else ("ilk" if i == 0 else "son" if i == n - 1 else "ara")
+            ao = k.pop("_alan_ozeti", {}) or {}
+            if onceki is not None:
+                k["degisen_alanlar"] = sorted(a for a in set(ao) | set(onceki) if ao.get(a) != onceki.get(a))
+            onceki = ao
+            if n > 1 and i < n - 1:
+                k["nedenler"] = sorted(set(k.get("nedenler") or []) | {"tekrar_surumu"})
+                tekrar += 1
+        if n > 1:
+            surumlu += 1
+            liste[-1]["ilk_gorulme"] = liste[0].get("gorulme")
+    baslik = defaultdict(set)
+    for k in kararlar:
+        if k.get("haber_kimligi") and k.get("surum_rolu") in ("tek", "son") and k.get("_baslik_n"):
+            baslik[(k["depo"], k["_baslik_n"])].add(k["haber_kimligi"])
+    for k in kararlar:
+        k.pop("_baslik_n", None)
+    return {"surumlu_haber": surumlu, "tekrar_surumu": tekrar, "benzersiz_haber": len(grup),
+            "benzer_baslik_farkli_kimlik": sum(len(v) for v in baslik.values() if len(v) > 1),
+            "not": "Benzer başlıklı farklı kimlikler birleştirilmedi; yalnız sayıldı."}
+
+
+def okuma_mutabakati(kararlar):
+    """Tablo bazında okuma ve sınıflandırma sayımı. Neden sayıları çoklu olduğu için toplamdan fazla olabilir."""
+    t = defaultdict(Counter)
+    for k in kararlar:
+        d = t[k["depo"].split(":")[0]]
+        o = k.get("okuma_durumu") or {}
+        d["fiziksel_satir"] += 1
+        d["gecerli_json"] += o.get("json_ok") is True
+        d["json_yok"] += o.get("json_ok") is None
+        d["basligi_bulunan"] += bool(o.get("baslik_ok"))
+        d["ozeti_bulunan"] += bool(o.get("ozet_var"))
+        d["icerigi_bulunan"] += bool(o.get("icerik_var"))
+        d["okumasi_tamamlanan"] += bool(o.get("okuma_tamamlandi"))
+        d["siniflandirilan"] += k["durum"] == "atandi"
+        d["kapsam_disi"] += k["durum"] == "kapsam_disi"
+        d["siniflandirilamayan"] += k["durum"] in ("inceleme", "siniflanamadi")
+        d["inceleme_kuyrugu"] += k["durum"] == "inceleme"
+        d["tekrar_surumu"] += "tekrar_surumu" in (k.get("nedenler") or [])
+        d["benzersiz_haber"] += k.get("surum_rolu") in ("tek", "son") if k.get("haber_kimligi") else 0
+        d["payload_kaybi"] += bool(k.get("kayip_alanlar"))
+        for n in k.get("nedenler") or []:
+            d[f"neden:{n}"] += 1
+    cikti = {}
+    for depo, c in sorted(t.items(), key=lambda x: -x[1]["fiziksel_satir"]):
+        c = dict(c)
+        c["tutar"] = c["fiziksel_satir"] == c.get("siniflandirilan", 0) + c.get("kapsam_disi", 0) + c.get("siniflandirilamayan", 0)
+        cikti[depo] = c
+    return cikti
+
+
 # ---------------------------------------------------------------- eksik haritası
 
 def eksik_haritasi(kararlar, sozluk, az_esik=10, en_cok_terim=60):
@@ -864,6 +1146,10 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
         except Exception as e:  # noqa: BLE001 — kayıt kaybolmaz; teknik hata nedeniyle sayılır
             atlanan.append({"anahtar": str((ham or {}).get("anahtar") or (ham or {}).get("key") or "anahtar_yok"),
                             "neden": "teknik_isleme_hatasi", "ayrinti": f"{type(e).__name__}: {str(e)[:120]}"})
+    for k in kararlar:
+        if k.get("haber_kimligi") and k.get("_kayit"):
+            k["_baslik_n"] = sn.normalize(k["_kayit"]["baslik"])
+    surum = surum_iliskilendir(kararlar)
     iliskilendir(kararlar)
     t_kural = time.monotonic() - t0
     yaz1 = depo.kararlari_yaz(kosu, kararlar)
@@ -888,10 +1174,20 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
             "ai": kuyruk.olcum(), "sure_sn": {"kural": round(t_kural, 3), "ai": round(t_ai, 3),
                                               "toplam": round(time.monotonic() - t0, 3)},
             "kayit_basi_ms": round(1000 * t_kural / max(1, len(kararlar)), 3), "sozluk_surumu": sozluk.surum,
-            "eksikler": eksik}
+            "eksikler": eksik, "surum": surum, "okuma_mutabakati": okuma_mutabakati(son)}
 
 
 # ---------------------------------------------------------------- girdi
+
+def _kararli_anahtar(kayit):
+    """Satır sırasından bağımsız kimlik (identity/kayit_id + digest/sha256). Yoksa hazine_duzen anahtarı."""
+    p = kayit.get("payload") or {}
+    kimlik = next((str(p[a]) for a in ("identity", "kayit_id", "gap_id", "task_id", "id") if p.get(a)), None)
+    surum = next((str(p[a]) for a in ("digest", "sha256") if p.get(a)), "")
+    if kimlik and str(kayit["depo"]) != "knowledge_entries":
+        return f'{kayit["depo"]}|{kimlik}:{surum}'
+    return f'{kayit["depo"]}|{kayit["key"]}'
+
 
 def hazine_kayitlari(db_yol, kok=None, sozluk=None):
     """Bilgi hazinesi (DuckDB) yalnız okunur. Eski karar hazine_duzen ile aynı yoldan hesaplanır."""
@@ -917,7 +1213,7 @@ def hazine_kayitlari(db_yol, kok=None, sozluk=None):
         tablo = sozluk_tablolar.get(str(kayit["depo"]).split(":")[0]) or {}
         return {**{k: (v if isinstance(v, (str, int, float, list, dict, type(None))) else str(v)) for k, v in p.items()
                    if not isinstance(v, (bytes, bytearray))}, "_metin_alanlari": tablo.get("metin_alanlari") or [],
-                "anahtar": f'{kayit["depo"]}|{kayit["key"]}', "depo": kayit["depo"], "tur": kayit.get("kind") or "",
+                "anahtar": _kararli_anahtar(kayit), "depo": kayit["depo"], "tur": kayit.get("kind") or "",
                 "kaynak": (kayit.get("sources") or [""])[0], "eski": eski_karar(kayit)}
 
     if db_yol and Path(db_yol).is_file():
@@ -1114,6 +1410,13 @@ def rapor_md(r):
          f"- Eski 'siniflanamadi' kayıtların yeni durumu: {json.dumps(k['eski_siniflanamadi_yeni_durum'], ensure_ascii=False)}",
          f"- Eskiden sınıflanmış olup motoru değişen: {k['eski_siniflanmis_motor_degisen']}",
          f"- Çoklu kategori: {k['yeni']['coklu_kategori']}; çoklu motor: {k['yeni']['coklu_motor']}", "",
+         "## Payload bütünlüğü", "", f"- Sonuç: {r['butunluk']['sonuc']}; payload kaybı {r['butunluk']['payload_kaybi']}; "
+         f"JSON hatası {r['butunluk']['json_hatasi']}", f"- {json.dumps(r['butunluk']['sayac'], ensure_ascii=False)}",
+         f"- Mutabakat: {json.dumps(r['mutabakat'], ensure_ascii=False)}", "",
+         "## Okuma mutabakatı (tablo bazında)", "",
+         "Bir kayıtta birden fazla neden kodu olabilir; neden sayılarının toplamı kayıt sayısını aşabilir.", ""] + [
+         f"- {d}: {json.dumps(v, ensure_ascii=False)}" for d, v in list(r["okuma_mutabakati"].items())[:12]] + [
+         "", f"- Sürüm: {json.dumps(r['surum'], ensure_ascii=False)}", "",
          "## Eksik haritası", "", f"- {json.dumps(r['eksikler']['ozet'], ensure_ascii=False)}"] + [
          f"- {a}: {json.dumps(v, ensure_ascii=False)}" for a, v in r["eksikler"]["alan"].items()] + [
          f"- Boş kategoriler: {', '.join(r['eksikler']['bos_kategoriler']) or 'yok'}",
@@ -1144,7 +1447,15 @@ def karsilastir(cikti, db=None, jsonl=(), cagir=None, ai_butce=None, ai_sure_sn=
     for kaynak in kaynaklar:
         for ham in kaynak:
             kayitlar.append(ham)
+    butunluk = butunluk_denetimi(kayitlar)
     r = calistir(kayitlar, test_db, sozluk=sozluk, cagir=cagir, ai_butce=ai_butce, ai_sure_sn=ai_sure_sn, kosu=kosu)
+    r["butunluk"] = butunluk
+    sonuc_sayisi = test_db.exists() and Depo(test_db).oku("SELECT COUNT(DISTINCT anahtar) FROM sinif_gecmisi WHERE kosu=?", (r["kosu"],))[0][0]
+    anahtarlar = Counter(kayit_hazirla(h)["anahtar"] for h in kayitlar)
+    r["mutabakat"] = {"girdi": len(kayitlar), "islenen": len(r["kararlar"]), "atlanan": len(r["atlanan"]),
+                      "farkli_anahtar": len(anahtarlar), "yinelenen_anahtar": sum(v - 1 for v in anahtarlar.values() if v > 1),
+                      "test_db_bu_kosuda_yazilan_anahtar": sonuc_sayisi,
+                      "icerik_tekrari": sum(v - 1 for v in Counter(k["icerik_ozeti"] for k in r["kararlar"]).values() if v > 1)}
     for ham in kayitlar:
         h = kayit_hazirla(ham)
         metin[h["anahtar"]] = {"baslik": h["baslik"], "aciklama": h["aciklama"]}

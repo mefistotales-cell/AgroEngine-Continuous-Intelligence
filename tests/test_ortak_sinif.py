@@ -95,9 +95,9 @@ def test_bilinmeyen_kavram_ve_eksik_metadata_neden_kodu(sz):
     k = o.siniflandir({"title": "Merhaba dünya", "description": "genel bir not"}, sz)
     assert k["durum"] == "inceleme" and k["neden"] == "bilinmeyen_kavram" and k["neden"] in o.NEDEN_KODLARI
     k = o.siniflandir({"id": "x1"}, sz)
-    assert k["durum"] == "siniflanamadi" and k["neden"] == "kaynak_bilgisi_eksik"
+    assert k["durum"] == "siniflanamadi" and k["neden"] == "kaynak_bilgisi_yok"
     k = o.siniflandir({"id": "x2", "url": "https://ornek.org/a"}, sz)
-    assert k["neden"] == "eksik_baslik"
+    assert k["neden"] == "metin_alani_yok"
 
 
 def test_celiskili_kategoriler_incelemeye(sz):
@@ -374,3 +374,131 @@ def test_eksik_haritasi_bos_kategorileri_gosterir(tmp_path, sz):
     assert e["ozet"]["kategori"] == len(sz.konular) and e["ozet"]["bos_kategori"] > 0
     assert "merhaba" not in e["sozlukte_olmayan_sik_terimler"] or True
     assert set(e["alan"]) and all("bos" in v for v in e["alan"].values())
+
+
+def test_okuma_nedenleri_birbirinden_ayri(sz):
+    k = o.siniflandir({"depo": "intake_versions", "identity": "a", "payload": "{bozuk json"}, sz)
+    assert k["okuma"]["json"] == "hata" and k["durum"] != "atandi"
+    assert o.siniflandir({"depo": "t", "id": "b", "payload": None, "title": "", "url": "u"}, sz)["neden"] == "metin_bos"
+    assert o.siniflandir({"depo": "t", "id": "c", "payload": "[1, 2]", "url": "u"}, sz)["neden"] == "desteklenmeyen_veri_tipi"
+    assert o.siniflandir({"depo": "t", "id": "d", "payload": "{bozuk", "url": "u"}, sz)["neden"] in ("json_cozumleme_hatasi", "bilinmeyen_kavram")
+
+
+def test_hatali_json_ham_metin_korunur_ve_sinif_aranir(sz):
+    k = o.kayit_hazirla({"depo": "t", "id": "e", "payload": "{bozuk ama buğday kuraklık metni"})
+    assert k["okuma"]["json"] == "hata" and "kuraklık" in k["icerik"]
+
+
+def test_ic_ice_metadata_ve_kaynak_url_korunur(sz):
+    ham = {"depo": "intake_versions", "identity": "u1", "digest": "d1",
+           "payload": json.dumps({"metadata": {"summary": "Drip irrigation and groundwater"}, "title": "Drought hits maize",
+                                  "url": "https://kaynak.org/x", "publisher": "Kaynak"})}
+    k = o.kayit_hazirla(ham)
+    assert k["aciklama"] == "Drip irrigation and groundwater" and k["url"] == "https://kaynak.org/x" and k["kaynak"] == "Kaynak"
+    karar = o.siniflandir(ham, sz)
+    assert karar["nitelik"]["url"] == "https://kaynak.org/x" and "baslik" in karar["cikarilan_alanlar"]
+    assert karar["modul"].startswith("app.")
+
+
+def test_yapay_zeka_kapaliyken_calisir(tmp_path, sz):
+    sz2 = o.Sozluk(dict(sz.veri, yapay_zeka=dict(sz.ai, acik=False)))
+    r = o.calistir(KAYIT, tmp_path / "t.sqlite", sozluk=sz2, cagir=lambda p: 1 / 0, ai_butce=10)
+    assert len(r["kararlar"]) == len(KAYIT) and r["ai"]["cagri"] == 0
+    assert all(not k["ai_gerekli"] for k in r["kararlar"])
+
+
+def test_payload_butunlugu_kayip_sifir_ve_onceki_hata_olculur():
+    hamlar = [
+        {"depo": "intake_versions", "identity": "a", "digest": "1",
+         "payload": json.dumps({"title": "Drought", "url": "https://k.org/a", "publisher": "K", "summary": ""})},
+        {"depo": "intake_versions", "identity": "b", "digest": "2", "payload": "{bozuk"},
+        {"depo": "knowledge_entries", "key": "c", "payload": {"title": "Wheat", "metadata": {"summary": "yield"}}},
+        {"depo": "t", "id": "d", "title": "   "},
+    ]
+    b = o.butunluk_denetimi(hamlar)
+    s = b["sayac"]
+    assert b["payload_kaybi"] == 0 and b["sonuc"] == "basarili"
+    assert s["baslik:korundu"] == 2 and s["baslik:kaynakta_bos"] == 1 and s["aciklama:kaynakta_bos"] == 1
+    assert s["aciklama:korundu"] == 1  # iç içe metadata.summary
+    assert s["baslik:onceki_hata_kaybi"] == 1 and s["url:onceki_hata_kaybi"] == 1  # düzeltme öncesi kaybolurdu
+    assert b["json_hatasi"] == 1
+
+
+def test_haber_kaydi_icerik_siniflandirmasini_engellemez(sz):
+    k = o.siniflandir({"depo": "intake_versions", "identity": "a", "digest": "1",
+                       "eski": {"sinif": "haber_kaydi", "motor": "ortak_muhakeme", "neden": "haber_hafizasi"},
+                       "payload": json.dumps({"title": "Dairy cattle feed prices and silage costs", "url": "https://k.org/a"})}, sz)
+    assert k["motor"] == "hayvancilik_arastirmasi" and k["yontem"] == "kural" and k["eski"]["sinif"] == "haber_kaydi"
+
+
+# ---------------------------------------------------------------- payload biçiminden bağımsız çıkarım
+
+def _cikarim(ham):
+    k = o.kayit_hazirla(ham)
+    return {a: k[a] for a in ("baslik", "aciklama", "icerik", "url", "kaynak")}
+
+
+def test_sekiz_bicim_esdeger_icerik_esdeger_cikarim():
+    temel = {"title": "Drought hits maize", "url": "https://k.org/a", "publisher": "K"}
+    meta = {"summary": "Drip irrigation and groundwater", "content": "Long text"}
+    beklenen = {"baslik": "Drought hits maize", "aciklama": "Drip irrigation and groundwater", "icerik": "Long text",
+                "url": "https://k.org/a", "kaynak": "K"}
+    bicimler = {
+        "dict": {**temel, **meta},
+        "json_metni": json.dumps({**temel, **meta}),
+        "ic_ice_dict": {**temel, "metadata": meta},
+        "ic_ice_json_nesnesi": json.dumps({**temel, "metadata": meta}),
+        "metadata_json_metni": {**temel, "metadata": json.dumps(meta)},
+    }
+    for ad, p in bicimler.items():
+        assert _cikarim({"depo": "t", "id": ad, "payload": p}) == beklenen, ad
+    eksik = _cikarim({"depo": "t", "id": "m", "payload": {**temel}})
+    assert eksik["baslik"] == "Drought hits maize" and eksik["aciklama"] == ""                 # eksik metadata
+    bos = o.kayit_hazirla({"depo": "t", "id": "n", "payload": {**temel, "summary": None}})
+    assert bos["aciklama"] == "" and bos["okuma"]["json"] == "nesne"                         # null summary
+    k = o.kayit_hazirla({"depo": "t", "id": "b", "payload": '{"title": "x"'})
+    assert k["okuma"]["json"] == "hata" and k["icerik"]                                      # bozuk JSON: ham korunur
+    k = o.kayit_hazirla({"depo": "t", "id": "u", "payload": 42})
+    assert k["okuma"]["json"] == "desteklenmeyen"                                            # beklenmeyen tip
+
+
+def test_kaynak_payload_degistirilmez_baslik_ozet_yer_degistirmez():
+    p = {"title": "Başlık", "metadata": {"summary": "Özet"}}
+    ham = {"depo": "t", "id": "a", "payload": p}
+    once = json.dumps(ham, sort_keys=True)
+    k = o.kayit_hazirla(ham)
+    assert json.dumps(ham, sort_keys=True) == once
+    assert (k["baslik"], k["aciklama"]) == ("Başlık", "Özet")
+
+
+def test_durum_alanlari_ve_coklu_neden(sz):
+    k = o.siniflandir({"depo": "intake_versions", "identity": "a", "digest": "1",
+                       "payload": json.dumps({"title": "Drought and irrigation in wheat", "url": "https://k.org"})}, sz)
+    d = k["okuma_durumu"]
+    assert d["json_ok"] and d["baslik_ok"] and not d["ozet_var"] and d["okuma_tamamlandi"] and d["payload_ok"]
+    assert "ozet_yok" in k["nedenler"] and "icerik_yok" in k["nedenler"] and "json_gecersiz" not in k["nedenler"]
+    k = o.siniflandir({"depo": "intake_versions", "identity": "b", "payload": "{bozuk"}, sz)
+    assert {"json_gecersiz", "baslik_yok", "kaynak_yok"} <= set(k["nedenler"]) and not k["okuma_durumu"]["okuma_tamamlandi"]
+
+
+def test_surumler_tek_ana_haberde_benzer_baslik_birlesmez(tmp_path, sz):
+    def satir(kimlik, digest, gun, baslik, url="https://k.org/a"):
+        return {"depo": "intake_versions", "identity": kimlik, "digest": digest, "first_seen": gun,
+                "anahtar": f"intake_versions|{kimlik}:{digest}",
+                "payload": json.dumps({"title": baslik, "url": url, "published": "2026-12-01"})}
+    hamlar = [satir("h1", "d2", "2026-12-07", "Drought hits wheat (updated)"), satir("h1", "d1", "2026-12-06", "Drought hits wheat"),
+              satir("h2", "d3", "2026-12-06", "Drought hits wheat", url="https://baska.org/b")]
+    r = o.calistir(hamlar, tmp_path / "t.sqlite", sozluk=sz, kosu="s")
+    s = r["surum"]
+    assert (s["benzersiz_haber"], s["surumlu_haber"], s["tekrar_surumu"]) == (2, 1, 1)
+    assert s["benzer_baslik_farkli_kimlik"] == 0  # h1 son sürümü farklı başlık; h2 birleştirilmedi
+    k = {x["anahtar"]: x for x in r["kararlar"]}
+    ilk, son = k["intake_versions|h1:d1"], k["intake_versions|h1:d2"]
+    assert (ilk["surum_rolu"], son["surum_rolu"], son["ilk_gorulme"]) == ("ilk", "son", "2026-12-06")
+    assert "tekrar_surumu" in ilk["nedenler"] and "tekrar_surumu" not in son["nedenler"]
+    assert "title" in son["degisen_alanlar"] and son["yayin_tarihi"] == "2026-12-01"
+    assert k["intake_versions|h2:d3"]["ana_haber"] == "intake_versions|h2"
+    assert o.Depo(tmp_path / "t.sqlite").oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == 3  # sürüm geçmişi kaybı 0
+    m = r["okuma_mutabakati"]["intake_versions"]
+    assert m["fiziksel_satir"] == 3 and m["benzersiz_haber"] == 2 and m["tekrar_surumu"] == 1 and m["tutar"]
+    assert m["payload_kaybi"] == 0 and m["gecerli_json"] == 3
