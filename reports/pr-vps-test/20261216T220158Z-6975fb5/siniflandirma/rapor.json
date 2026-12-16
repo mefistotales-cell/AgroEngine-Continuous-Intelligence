@@ -1,0 +1,1927 @@
+{
+ "kosu": "20261216T220158Z-6975fb5",
+ "atlanan": [],
+ "yazim": {
+  "kural": {
+   "yeni_surum": 193741,
+   "ayni": 7473
+  },
+  "son": {
+   "yeni_surum": 1506,
+   "ayni": 199708
+  }
+ },
+ "ai": {
+  "butce": 0,
+  "cagri": 0,
+  "basarili": 0,
+  "hata": 0,
+  "zaman_asimi": 0,
+  "kota": 0,
+  "api_hatasi": 0,
+  "gecersiz_yanit": 0,
+  "onbellek_isabet": 0,
+  "tekillestirilen": 1851,
+  "devre_kesici": 0,
+  "son_tarihte_birakilan": 0,
+  "bekleyen_is": 22796,
+  "basari_orani": "olculmedi",
+  "hata_orani": "olculmedi",
+  "sure_ms_ort": "olculmedi",
+  "sure_ms_p95": "olculmedi",
+  "maliyet_usd": "olculmedi",
+  "maliyet_notu": "Sağlayıcı fiyatı bu hizmette ölçülmez; token sayısı karakter/4 tahminidir. Harcama sınırı app.model_router (ZERO_SPEND, günlük kota) ile uygulanır."
+ },
+ "sure_sn": {
+  "kural": 417.201,
+  "ai": 83.663,
+  "toplam": 518.083
+ },
+ "kayit_basi_ms": 2.073,
+ "sozluk_surumu": "2026-12-16a",
+ "eksikler": {
+  "ozet": {
+   "kategori": 81,
+   "bos_kategori": 0,
+   "zayif_kategori": 3,
+   "motor_kaydi_olmayan": [],
+   "konusuz_atanan": 6783,
+   "inceleme_ve_siniflanamadi": 21183
+  },
+  "alan": {
+   "A Bitkisel üretim": {
+    "kategori": 19,
+    "bos": 0,
+    "zayif": 0,
+    "kayit": 34148
+   },
+   "B Hayvancılık": {
+    "kategori": 13,
+    "bos": 0,
+    "zayif": 0,
+    "kayit": 71863
+   },
+   "C Tarımsal ekonomi ve finans": {
+    "kategori": 10,
+    "bos": 0,
+    "zayif": 2,
+    "kayit": 40256
+   },
+   "D Gıda ve sanayi": {
+    "kategori": 6,
+    "bos": 0,
+    "zayif": 0,
+    "kayit": 528
+   },
+   "E İklim, su ve çevre": {
+    "kategori": 10,
+    "bos": 0,
+    "zayif": 0,
+    "kayit": 7052
+   },
+   "F Teknoloji ve dijital tarım": {
+    "kategori": 8,
+    "bos": 0,
+    "zayif": 1,
+    "kayit": 1118
+   },
+   "G Tarım politikası ve kurumlar": {
+    "kategori": 6,
+    "bos": 0,
+    "zayif": 0,
+    "kayit": 29292
+   },
+   "H Bölgesel ve küresel araştırmalar": {
+    "kategori": 9,
+    "bos": 0,
+    "zayif": 0,
+    "kayit": 11286
+   }
+  },
+  "bos_kategoriler": [],
+  "zayif_kategoriler": {
+   "kooperatif (Kooperatif ve üretici örgütleri)": 6,
+   "erken_uyari (Erken uyarı sistemleri)": 7,
+   "istihdam (Tarımsal istihdam)": 9
+  },
+  "kategori": {
+   "tahillar": {
+    "alan": "A",
+    "ad": "Tahıllar",
+    "motor": "ortak_muhakeme",
+    "birincil": 574,
+    "ikincil": 8858,
+    "cografya": null
+   },
+   "baklagiller": {
+    "alan": "A",
+    "ad": "Baklagiller",
+    "motor": "ortak_muhakeme",
+    "birincil": 40,
+    "ikincil": 266,
+    "cografya": null
+   },
+   "yagli_tohumlar": {
+    "alan": "A",
+    "ad": "Yağlı tohumlar",
+    "motor": "ortak_muhakeme",
+    "birincil": 211,
+    "ikincil": 4523,
+    "cografya": null
+   },
+   "sebzecilik": {
+    "alan": "A",
+    "ad": "Sebzecilik",
+    "motor": "ortak_muhakeme",
+    "birincil": 250,
+    "ikincil": 898,
+    "cografya": null
+   },
+   "meyvecilik": {
+    "alan": "A",
+    "ad": "Meyvecilik",
+    "motor": "ortak_muhakeme",
+    "birincil": 225,
+    "ikincil": 726,
+    "cografya": null
+   },
+   "bagcilik": {
+    "alan": "A",
+    "ad": "Bağcılık",
+    "motor": "ortak_muhakeme",
+    "birincil": 86,
+    "ikincil": 127,
+    "cografya": null
+   },
+   "seracilik": {
+    "alan": "A",
+    "ad": "Seracılık ve örtü altı",
+    "motor": "ortak_muhakeme",
+    "birincil": 83,
+    "ikincil": 84,
+    "cografya": null
+   },
+   "organik_iyi_tarim": {
+    "alan": "A",
+    "ad": "Organik ve iyi tarım",
+    "motor": "ortak_muhakeme",
+    "birincil": 11,
+    "ikincil": 17,
+    "cografya": null
+   },
+   "tohum_fide": {
+    "alan": "A",
+    "ad": "Tohum ve fide",
+    "motor": "ortak_muhakeme",
+    "birincil": 183,
+    "ikincil": 705,
+    "cografya": null
+   },
+   "bitki_besleme": {
+    "alan": "A",
+    "ad": "Bitki besleme ve gübreleme",
+    "motor": "ortak_muhakeme",
+    "birincil": 483,
+    "ikincil": 250,
+    "cografya": null
+   },
+   "toprak": {
+    "alan": "A",
+    "ad": "Toprak verimliliği",
+    "motor": "ortak_muhakeme",
+    "birincil": 248,
+    "ikincil": 914,
+    "cografya": null
+   },
+   "sulama": {
+    "alan": "A",
+    "ad": "Sulama",
+    "motor": "ortak_muhakeme",
+    "birincil": 65,
+    "ikincil": 191,
+    "cografya": null
+   },
+   "bitki_hastaliklari": {
+    "alan": "A",
+    "ad": "Bitki hastalıkları",
+    "motor": "ortak_muhakeme",
+    "birincil": 426,
+    "ikincil": 107,
+    "cografya": null
+   },
+   "bitki_zararlilari": {
+    "alan": "A",
+    "ad": "Bitki zararlıları",
+    "motor": "ortak_muhakeme",
+    "birincil": 155,
+    "ikincil": 135,
+    "cografya": null
+   },
+   "yabanci_ot": {
+    "alan": "A",
+    "ad": "Yabancı otlar",
+    "motor": "ortak_muhakeme",
+    "birincil": 46,
+    "ikincil": 22,
+    "cografya": null
+   },
+   "bitki_sagligi": {
+    "alan": "A",
+    "ad": "Bitki sağlığı ve koruma",
+    "motor": "ortak_muhakeme",
+    "birincil": 122,
+    "ikincil": 46,
+    "cografya": null
+   },
+   "hasat_sonrasi": {
+    "alan": "A",
+    "ad": "Hasat ve hasat sonrası",
+    "motor": "ortak_muhakeme",
+    "birincil": 100,
+    "ikincil": 616,
+    "cografya": null
+   },
+   "verim": {
+    "alan": "A",
+    "ad": "Verim ve üretim",
+    "motor": "ortak_muhakeme",
+    "birincil": 233,
+    "ikincil": 12056,
+    "cografya": null
+   },
+   "ekim_takvimi": {
+    "alan": "A",
+    "ad": "Ekim ve ürün takvimi",
+    "motor": "bolgesel_urun_takvimleri",
+    "birincil": 6,
+    "ikincil": 60,
+    "cografya": null
+   },
+   "buyukbas": {
+    "alan": "B",
+    "ad": "Büyükbaş hayvancılık",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 7320,
+    "ikincil": 371,
+    "cografya": null
+   },
+   "kucukbas": {
+    "alan": "B",
+    "ad": "Küçükbaş hayvancılık",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 3533,
+    "ikincil": 4274,
+    "cografya": null
+   },
+   "kanatli": {
+    "alan": "B",
+    "ad": "Kanatlı hayvancılığı",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 1339,
+    "ikincil": 2398,
+    "cografya": null
+   },
+   "aricilik": {
+    "alan": "B",
+    "ad": "Arıcılık",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 1325,
+    "ikincil": 42,
+    "cografya": null
+   },
+   "su_urunleri": {
+    "alan": "B",
+    "ad": "Su ürünleri",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 4,
+    "ikincil": 31,
+    "cografya": null
+   },
+   "hayvan_besleme": {
+    "alan": "B",
+    "ad": "Hayvan besleme ve yem",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 1364,
+    "ikincil": 748,
+    "cografya": null
+   },
+   "hayvan_sagligi": {
+    "alan": "B",
+    "ad": "Hayvan sağlığı ve refahı",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 28,
+    "ikincil": 17,
+    "cografya": null
+   },
+   "hayvan_islah": {
+    "alan": "B",
+    "ad": "Hayvan ıslahı ve genetik",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 2,
+    "ikincil": 12,
+    "cografya": null
+   },
+   "sut_uretimi": {
+    "alan": "B",
+    "ad": "Süt üretimi",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 334,
+    "ikincil": 5825,
+    "cografya": null
+   },
+   "et_uretimi": {
+    "alan": "B",
+    "ad": "Et üretimi",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 6239,
+    "ikincil": 2616,
+    "cografya": null
+   },
+   "yumurta": {
+    "alan": "B",
+    "ad": "Yumurta üretimi",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 197,
+    "ikincil": 2390,
+    "cografya": null
+   },
+   "hayvansal_isleme": {
+    "alan": "B",
+    "ad": "Hayvansal ürün işleme",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 4,
+    "ikincil": 55,
+    "cografya": null
+   },
+   "mera": {
+    "alan": "B",
+    "ad": "Mera ve hayvancılık genel",
+    "motor": "hayvancilik_arastirmasi",
+    "birincil": 10576,
+    "ikincil": 20819,
+    "cografya": null
+   },
+   "maliyet": {
+    "alan": "C",
+    "ad": "Tarımsal maliyetler",
+    "motor": "ekonomik_veri",
+    "birincil": 2419,
+    "ikincil": 201,
+    "cografya": null
+   },
+   "gelir_karlilik": {
+    "alan": "C",
+    "ad": "Üretici geliri ve kârlılık",
+    "motor": "ekonomik_veri",
+    "birincil": 5,
+    "ikincil": 132,
+    "cografya": null
+   },
+   "kredi_finans": {
+    "alan": "C",
+    "ad": "Tarımsal kredi ve finansman",
+    "motor": "ekonomik_veri",
+    "birincil": 104,
+    "ikincil": 120,
+    "cografya": null
+   },
+   "destekler": {
+    "alan": "C",
+    "ad": "Destekler ve sübvansiyonlar",
+    "motor": "ekonomik_veri",
+    "birincil": 22,
+    "ikincil": 13,
+    "cografya": null
+   },
+   "sigorta": {
+    "alan": "C",
+    "ad": "Tarım sigortası",
+    "motor": "ekonomik_veri",
+    "birincil": 6,
+    "ikincil": 32,
+    "cografya": null
+   },
+   "kooperatif": {
+    "alan": "C",
+    "ad": "Kooperatif ve üretici örgütleri",
+    "motor": "ekonomik_veri",
+    "birincil": 1,
+    "ikincil": 5,
+    "cografya": null
+   },
+   "yatirim": {
+    "alan": "C",
+    "ad": "Tarımsal yatırım",
+    "motor": "ekonomik_veri",
+    "birincil": 24,
+    "ikincil": 55,
+    "cografya": null
+   },
+   "fiyat_piyasa": {
+    "alan": "C",
+    "ad": "Ürün fiyatları ve piyasa",
+    "motor": "ekonomik_veri",
+    "birincil": 17197,
+    "ikincil": 6904,
+    "cografya": null
+   },
+   "dis_ticaret": {
+    "alan": "C",
+    "ad": "Dış ticaret",
+    "motor": "ekonomik_veri",
+    "birincil": 1107,
+    "ikincil": 11900,
+    "cografya": null
+   },
+   "istihdam": {
+    "alan": "C",
+    "ad": "Tarımsal istihdam",
+    "motor": "ekonomik_veri",
+    "birincil": 1,
+    "ikincil": 8,
+    "cografya": null
+   },
+   "gida_isleme": {
+    "alan": "D",
+    "ad": "Gıda işleme ve sanayi",
+    "motor": "ekonomik_veri",
+    "birincil": 8,
+    "ikincil": 15,
+    "cografya": null
+   },
+   "gida_guvenligi": {
+    "alan": "D",
+    "ad": "Gıda güvenliği ve kalite",
+    "motor": "ortak_muhakeme",
+    "birincil": 42,
+    "ikincil": 36,
+    "cografya": null
+   },
+   "gida_teknolojisi": {
+    "alan": "D",
+    "ad": "Gıda teknolojisi",
+    "motor": "agtech_arastirma",
+    "birincil": 3,
+    "ikincil": 8,
+    "cografya": null
+   },
+   "soguk_zincir_depolama": {
+    "alan": "D",
+    "ad": "Soğuk zincir, depolama ve lojistik",
+    "motor": "ekonomik_veri",
+    "birincil": 4,
+    "ikincil": 20,
+    "cografya": null
+   },
+   "gida_kayip": {
+    "alan": "D",
+    "ad": "Gıda kaybı ve israfı",
+    "motor": "ortak_muhakeme",
+    "birincil": 4,
+    "ikincil": 7,
+    "cografya": null
+   },
+   "izlenebilirlik": {
+    "alan": "D",
+    "ad": "İzlenebilirlik",
+    "motor": "agtech_arastirma",
+    "birincil": 4,
+    "ikincil": 377,
+    "cografya": null
+   },
+   "iklim_degisikligi": {
+    "alan": "E",
+    "ad": "İklim değişikliği ve uyum",
+    "motor": "ortak_muhakeme",
+    "birincil": 181,
+    "ikincil": 73,
+    "cografya": null
+   },
+   "kuraklik": {
+    "alan": "E",
+    "ad": "Kuraklık",
+    "motor": "ortak_muhakeme",
+    "birincil": 170,
+    "ikincil": 97,
+    "cografya": null
+   },
+   "asiri_yagis": {
+    "alan": "E",
+    "ad": "Aşırı yağış, sel ve dolu",
+    "motor": "ortak_muhakeme",
+    "birincil": 41,
+    "ikincil": 10,
+    "cografya": null
+   },
+   "don": {
+    "alan": "E",
+    "ad": "Don ve ayaz",
+    "motor": "ortak_muhakeme",
+    "birincil": 34,
+    "ikincil": 5,
+    "cografya": null
+   },
+   "sicaklik_stresi": {
+    "alan": "E",
+    "ad": "Sıcaklık stresi",
+    "motor": "ortak_muhakeme",
+    "birincil": 75,
+    "ikincil": 118,
+    "cografya": null
+   },
+   "su_kaynaklari": {
+    "alan": "E",
+    "ad": "Su kaynakları ve yönetimi",
+    "motor": "ortak_muhakeme",
+    "birincil": 20,
+    "ikincil": 44,
+    "cografya": null
+   },
+   "erozyon_colleme": {
+    "alan": "E",
+    "ad": "Erozyon ve çölleşme",
+    "motor": "ortak_muhakeme",
+    "birincil": 82,
+    "ikincil": 24,
+    "cografya": null
+   },
+   "biyocesitlilik": {
+    "alan": "E",
+    "ad": "Biyoçeşitlilik",
+    "motor": "ortak_muhakeme",
+    "birincil": 25,
+    "ikincil": 17,
+    "cografya": null
+   },
+   "karbon_surdurulebilir": {
+    "alan": "E",
+    "ad": "Karbon ve sürdürülebilir tarım",
+    "motor": "ortak_muhakeme",
+    "birincil": 263,
+    "ikincil": 5599,
+    "cografya": null
+   },
+   "meteoroloji": {
+    "alan": "E",
+    "ad": "Meteoroloji ve hava",
+    "motor": "ortak_muhakeme",
+    "birincil": 36,
+    "ikincil": 138,
+    "cografya": null
+   },
+   "yapay_zeka": {
+    "alan": "F",
+    "ad": "Yapay zekâ ve veri analitiği",
+    "motor": "agtech_arastirma",
+    "birincil": 28,
+    "ikincil": 141,
+    "cografya": null
+   },
+   "hassas_akilli": {
+    "alan": "F",
+    "ad": "Hassas ve akıllı tarım",
+    "motor": "agtech_arastirma",
+    "birincil": 10,
+    "ikincil": 14,
+    "cografya": null
+   },
+   "robotik_makine": {
+    "alan": "F",
+    "ad": "Tarım makineleri ve robotik",
+    "motor": "agtech_arastirma",
+    "birincil": 97,
+    "ikincil": 61,
+    "cografya": null
+   },
+   "sensor_istasyon": {
+    "alan": "F",
+    "ad": "Sensörler ve meteoroloji istasyonları",
+    "motor": "agtech_arastirma",
+    "birincil": 38,
+    "ikincil": 56,
+    "cografya": null
+   },
+   "uzaktan_algilama": {
+    "alan": "F",
+    "ad": "Uydu, uzaktan algılama ve CBS",
+    "motor": "agtech_arastirma",
+    "birincil": 39,
+    "ikincil": 61,
+    "cografya": null
+   },
+   "otomasyon_yazilim": {
+    "alan": "F",
+    "ad": "Otomasyon ve tarım yazılımları",
+    "motor": "agtech_arastirma",
+    "birincil": 8,
+    "ikincil": 12,
+    "cografya": null
+   },
+   "erken_uyari": {
+    "alan": "F",
+    "ad": "Erken uyarı sistemleri",
+    "motor": "agtech_arastirma",
+    "birincil": 4,
+    "ikincil": 3,
+    "cografya": null
+   },
+   "agtech_genel": {
+    "alan": "F",
+    "ad": "Tarım teknolojisi genel",
+    "motor": "agtech_arastirma",
+    "birincil": 22,
+    "ikincil": 524,
+    "cografya": null
+   },
+   "politika": {
+    "alan": "G",
+    "ad": "Tarım politikaları ve mevzuat",
+    "motor": "ortak_muhakeme",
+    "birincil": 139,
+    "ikincil": 100,
+    "cografya": null
+   },
+   "kamu_kurum": {
+    "alan": "G",
+    "ad": "Bakanlık ve kamu kurumları",
+    "motor": "ortak_muhakeme",
+    "birincil": 159,
+    "ikincil": 64,
+    "cografya": null
+   },
+   "arastirma_kurum": {
+    "alan": "G",
+    "ad": "Tarımsal araştırma ve kurumlar",
+    "motor": "ortak_muhakeme",
+    "birincil": 31,
+    "ikincil": 25,
+    "cografya": null
+   },
+   "meslek_kurum": {
+    "alan": "G",
+    "ad": "Ziraat odaları, borsalar ve birlikler",
+    "motor": "ortak_muhakeme",
+    "birincil": 127,
+    "ikincil": 98,
+    "cografya": null
+   },
+   "uluslararasi": {
+    "alan": "G",
+    "ad": "Uluslararası kuruluşlar",
+    "motor": "ortak_muhakeme",
+    "birincil": 37,
+    "ikincil": 28388,
+    "cografya": null
+   },
+   "kirsal_kalkinma": {
+    "alan": "G",
+    "ad": "Kırsal kalkınma",
+    "motor": "ortak_muhakeme",
+    "birincil": 64,
+    "ikincil": 60,
+    "cografya": null
+   },
+   "turkiye": {
+    "alan": "H",
+    "ad": "Türkiye tarımı",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 2875
+   },
+   "avrupa": {
+    "alan": "H",
+    "ad": "Avrupa tarımı",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 4945
+   },
+   "abd": {
+    "alan": "H",
+    "ad": "ABD tarımı",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 481
+   },
+   "guney_amerika": {
+    "alan": "H",
+    "ad": "Güney Amerika tarımı",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 357
+   },
+   "afrika": {
+    "alan": "H",
+    "ad": "Afrika tarımı",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 547
+   },
+   "asya": {
+    "alan": "H",
+    "ad": "Asya tarımı",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 1206
+   },
+   "kanada": {
+    "alan": "H",
+    "ad": "Kanada tarımı",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 114
+   },
+   "okyanusya": {
+    "alan": "H",
+    "ad": "Okyanusya tarımı",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 141
+   },
+   "kuresel": {
+    "alan": "H",
+    "ad": "Küresel gıda piyasaları ve karşılaştırma",
+    "motor": "ortak_muhakeme",
+    "birincil": 0,
+    "ikincil": 0,
+    "cografya": 620
+   }
+  },
+  "motor": {
+   "ortak_muhakeme": 11235,
+   "agtech_arastirma": 273,
+   "hayvancilik_arastirmasi": 32265,
+   "ekonomik_veri": 20944,
+   "bolgesel_urun_takvimleri": 559
+  },
+  "inceleme_nedeni_tablo": {
+   "comparisons": {
+    "ai_degerlendirmesi_bekliyor": 65
+   },
+   "defect_log": {
+    "ai_degerlendirmesi_bekliyor": 22
+   },
+   "intake_versions": {
+    "ai_degerlendirmesi_bekliyor": 9963
+   },
+   "knowledge_entries": {
+    "ai_degerlendirmesi_bekliyor": 10041
+   },
+   "turkey_candidates": {
+    "ai_degerlendirmesi_bekliyor": 671
+   },
+   "world_candidates": {
+    "ai_degerlendirmesi_bekliyor": 421
+   }
+  },
+  "sozlukte_olmayan_sik_terimler": {},
+  "not": "Boş kategori, hazinede o konuda kayıt olmadığını gösterir; eksik araştırma alanıdır. Terim listesi yalnız öneridir."
+ },
+ "surum": {
+  "surumlu_haber": 3861,
+  "tekrar_surumu": 8359,
+  "benzersiz_haber": 119345,
+  "benzer_baslik_farkli_kimlik": 434,
+  "not": "Benzer başlıklı farklı kimlikler birleştirilmedi; yalnız sayıldı."
+ },
+ "okuma_mutabakati": {
+  "livestock_identity": {
+   "fiziksel_satir": 30460,
+   "gecerli_json": 0,
+   "json_yok": 30460,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 30460,
+   "siniflandirilan": 0,
+   "kapsam_disi": 30460,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 30460,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "livestock_records": {
+   "fiziksel_satir": 30460,
+   "gecerli_json": 30460,
+   "json_yok": 0,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 1319,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 30460,
+   "siniflandirilan": 30460,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 30460,
+   "payload_kaybi": 0,
+   "neden:baslik_yok": 30460,
+   "neden:icerik_yok": 30460,
+   "neden:kaynak_yok": 30460,
+   "neden:ozet_yok": 29141,
+   "tutar": true
+  },
+  "livestock_versions": {
+   "fiziksel_satir": 30460,
+   "gecerli_json": 30460,
+   "json_yok": 0,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 1319,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 30460,
+   "siniflandirilan": 0,
+   "kapsam_disi": 30460,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 30460,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "server_source_status": {
+   "fiziksel_satir": 27768,
+   "gecerli_json": 0,
+   "json_yok": 27768,
+   "basligi_bulunan": 27768,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 27768,
+   "siniflandirilan": 0,
+   "kapsam_disi": 27768,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "knowledge_entries": {
+   "fiziksel_satir": 20958,
+   "gecerli_json": 0,
+   "json_yok": 20958,
+   "basligi_bulunan": 14935,
+   "ozeti_bulunan": 57,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 20958,
+   "siniflandirilan": 10917,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 10041,
+   "inceleme_kuyrugu": 10041,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:icerik_yok": 20958,
+   "neden:ozet_yok": 20901,
+   "neden:kaynak_yok": 398,
+   "neden:baslik_yok": 6023,
+   "neden:dusuk_guven": 4234,
+   "neden:sinif_kurali_yok": 5807,
+   "tutar": true
+  },
+  "intake_sightings": {
+   "fiziksel_satir": 20284,
+   "gecerli_json": 0,
+   "json_yok": 20284,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 20284,
+   "siniflandirilan": 0,
+   "kapsam_disi": 20284,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 7914,
+   "benzersiz_haber": 12370,
+   "payload_kaybi": 0,
+   "neden:tekrar_surumu": 7914,
+   "tutar": true
+  },
+  "open_data_records": {
+   "fiziksel_satir": 13996,
+   "gecerli_json": 0,
+   "json_yok": 13996,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 13996,
+   "siniflandirilan": 13996,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:baslik_yok": 13996,
+   "neden:icerik_yok": 13996,
+   "neden:ozet_yok": 13996,
+   "tutar": true
+  },
+  "intake_versions": {
+   "fiziksel_satir": 12815,
+   "gecerli_json": 12815,
+   "json_yok": 0,
+   "basligi_bulunan": 12815,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 12815,
+   "siniflandirilan": 2852,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 9963,
+   "inceleme_kuyrugu": 9963,
+   "tekrar_surumu": 445,
+   "benzersiz_haber": 12370,
+   "payload_kaybi": 0,
+   "neden:icerik_yok": 12815,
+   "neden:ozet_yok": 12815,
+   "neden:dusuk_guven": 7980,
+   "neden:sinif_kurali_yok": 1983,
+   "neden:tekrar_surumu": 445,
+   "tutar": true
+  },
+  "indicator_observations": {
+   "fiziksel_satir": 2716,
+   "gecerli_json": 2716,
+   "json_yok": 0,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 2716,
+   "siniflandirilan": 2716,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 2716,
+   "payload_kaybi": 0,
+   "neden:baslik_yok": 2716,
+   "neden:icerik_yok": 2716,
+   "neden:ozet_yok": 2716,
+   "tutar": true
+  },
+  "kaynak_ortam_basari": {
+   "fiziksel_satir": 2715,
+   "gecerli_json": 0,
+   "json_yok": 2715,
+   "basligi_bulunan": 2715,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 2715,
+   "siniflandirilan": 0,
+   "kapsam_disi": 2715,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "cost_observations": {
+   "fiziksel_satir": 2565,
+   "gecerli_json": 0,
+   "json_yok": 2565,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 2565,
+   "siniflandirilan": 2565,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:baslik_yok": 2565,
+   "neden:icerik_yok": 2565,
+   "neden:ozet_yok": 2565,
+   "tutar": true
+  },
+  "model_usage": {
+   "fiziksel_satir": 1012,
+   "gecerli_json": 0,
+   "json_yok": 1012,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 1012,
+   "siniflandirilan": 0,
+   "kapsam_disi": 1012,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "turkey_candidates": {
+   "fiziksel_satir": 948,
+   "gecerli_json": 0,
+   "json_yok": 948,
+   "basligi_bulunan": 948,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 948,
+   "siniflandirilan": 277,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 671,
+   "inceleme_kuyrugu": 671,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:dusuk_guven": 577,
+   "neden:icerik_yok": 948,
+   "neden:ozet_yok": 948,
+   "neden:sinif_kurali_yok": 94,
+   "tutar": true
+  },
+  "erisim_hafizasi": {
+   "fiziksel_satir": 905,
+   "gecerli_json": 0,
+   "json_yok": 905,
+   "basligi_bulunan": 905,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 905,
+   "siniflandirilan": 0,
+   "kapsam_disi": 905,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "cross_verifications": {
+   "fiziksel_satir": 703,
+   "gecerli_json": 0,
+   "json_yok": 703,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 703,
+   "siniflandirilan": 703,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:baslik_yok": 703,
+   "neden:icerik_yok": 703,
+   "neden:kaynak_yok": 703,
+   "neden:ozet_yok": 703,
+   "tutar": true
+  },
+  "world_candidates": {
+   "fiziksel_satir": 563,
+   "gecerli_json": 0,
+   "json_yok": 563,
+   "basligi_bulunan": 563,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 563,
+   "siniflandirilan": 142,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 421,
+   "inceleme_kuyrugu": 421,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:dusuk_guven": 249,
+   "neden:icerik_yok": 563,
+   "neden:ozet_yok": 563,
+   "neden:sinif_kurali_yok": 172,
+   "tutar": true
+  },
+  "dosya": {
+   "fiziksel_satir": 553,
+   "gecerli_json": 0,
+   "json_yok": 553,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 553,
+   "siniflandirilan": 553,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:baslik_yok": 553,
+   "neden:icerik_yok": 553,
+   "neden:ozet_yok": 553,
+   "tutar": true
+  },
+  "review_queue_listings": {
+   "fiziksel_satir": 509,
+   "gecerli_json": 0,
+   "json_yok": 509,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 509,
+   "siniflandirilan": 0,
+   "kapsam_disi": 509,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 509,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "server_packages": {
+   "fiziksel_satir": 164,
+   "gecerli_json": 0,
+   "json_yok": 164,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 164,
+   "siniflandirilan": 0,
+   "kapsam_disi": 164,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "comparisons": {
+   "fiziksel_satir": 154,
+   "gecerli_json": 154,
+   "json_yok": 0,
+   "basligi_bulunan": 154,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 154,
+   "siniflandirilan": 89,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 65,
+   "inceleme_kuyrugu": 65,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:dusuk_guven": 65,
+   "neden:icerik_yok": 154,
+   "neden:kaynak_yok": 154,
+   "neden:ozet_yok": 154,
+   "tutar": true
+  },
+  "analysis_queue": {
+   "fiziksel_satir": 147,
+   "gecerli_json": 0,
+   "json_yok": 147,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 147,
+   "siniflandirilan": 0,
+   "kapsam_disi": 147,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "server_runs": {
+   "fiziksel_satir": 86,
+   "gecerli_json": 0,
+   "json_yok": 86,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 86,
+   "siniflandirilan": 0,
+   "kapsam_disi": 86,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "run_ledger": {
+   "fiziksel_satir": 85,
+   "gecerli_json": 0,
+   "json_yok": 85,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 85,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 85,
+   "siniflandirilan": 0,
+   "kapsam_disi": 85,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "search_engine_runs": {
+   "fiziksel_satir": 73,
+   "gecerli_json": 0,
+   "json_yok": 73,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 73,
+   "siniflandirilan": 0,
+   "kapsam_disi": 73,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "cost_doc_progress": {
+   "fiziksel_satir": 22,
+   "gecerli_json": 0,
+   "json_yok": 22,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 22,
+   "siniflandirilan": 0,
+   "kapsam_disi": 22,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "defect_log": {
+   "fiziksel_satir": 22,
+   "gecerli_json": 0,
+   "json_yok": 22,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 22,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 22,
+   "siniflandirilan": 0,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 22,
+   "inceleme_kuyrugu": 22,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:baslik_yok": 22,
+   "neden:icerik_yok": 22,
+   "neden:kaynak_yok": 22,
+   "neden:sinif_kurali_yok": 22,
+   "tutar": true
+  },
+  "audit_results": {
+   "fiziksel_satir": 20,
+   "gecerli_json": 0,
+   "json_yok": 20,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 20,
+   "siniflandirilan": 0,
+   "kapsam_disi": 20,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "decisions": {
+   "fiziksel_satir": 15,
+   "gecerli_json": 0,
+   "json_yok": 15,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 15,
+   "siniflandirilan": 0,
+   "kapsam_disi": 15,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "source_files": {
+   "fiziksel_satir": 13,
+   "gecerli_json": 0,
+   "json_yok": 13,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 13,
+   "siniflandirilan": 0,
+   "kapsam_disi": 13,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "target_progress": {
+   "fiziksel_satir": 9,
+   "gecerli_json": 0,
+   "json_yok": 9,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 9,
+   "siniflandirilan": 0,
+   "kapsam_disi": 9,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "source_yield": {
+   "fiziksel_satir": 8,
+   "gecerli_json": 0,
+   "json_yok": 8,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 8,
+   "siniflandirilan": 0,
+   "kapsam_disi": 8,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "tutar": true
+  },
+  "indicator_verifications": {
+   "fiziksel_satir": 5,
+   "gecerli_json": 0,
+   "json_yok": 5,
+   "basligi_bulunan": 0,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 5,
+   "siniflandirilan": 5,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:baslik_yok": 5,
+   "neden:icerik_yok": 5,
+   "neden:ozet_yok": 5,
+   "tutar": true
+  },
+  "feasibility_studies": {
+   "fiziksel_satir": 1,
+   "gecerli_json": 0,
+   "json_yok": 1,
+   "basligi_bulunan": 1,
+   "ozeti_bulunan": 0,
+   "icerigi_bulunan": 0,
+   "okumasi_tamamlanan": 1,
+   "siniflandirilan": 1,
+   "kapsam_disi": 0,
+   "siniflandirilamayan": 0,
+   "inceleme_kuyrugu": 0,
+   "tekrar_surumu": 0,
+   "benzersiz_haber": 0,
+   "payload_kaybi": 0,
+   "neden:icerik_yok": 1,
+   "neden:kaynak_yok": 1,
+   "neden:ozet_yok": 1,
+   "tutar": true
+  }
+ },
+ "butunluk": {
+  "sayac": {
+   "aciklama:kaynakta_bos": 58282,
+   "aciklama:kaynakta_yok": 139559,
+   "aciklama:korundu": 3373,
+   "aciklama:onceki_hata_kaybi": 2638,
+   "baslik:kaynakta_yok": 140410,
+   "baslik:korundu": 60804,
+   "baslik:onceki_hata_kaybi": 12815,
+   "icerik:kaynakta_yok": 201214,
+   "kayit": 201214,
+   "kaynak:kaynakta_bos": 170502,
+   "kaynak:korundu": 30712,
+   "payload:json_metni": 76605,
+   "payload:payload_yok": 124609,
+   "url:kaynakta_yok": 172857,
+   "url:korundu": 28357,
+   "url:onceki_hata_kaybi": 12815
+  },
+  "payload_kaybi": 0,
+  "kayip_ornek": {},
+  "json_hatasi": 0,
+  "sonuc": "basarili"
+ },
+ "mutabakat": {
+  "girdi": 201214,
+  "islenen": 201214,
+  "atlanan": 0,
+  "farkli_anahtar": 192444,
+  "yinelenen_anahtar": 8770,
+  "test_db_bu_kosuda_yazilan_anahtar": 192444,
+  "icerik_tekrari": 173299
+ },
+ "giren": 201214,
+ "islenen": 201214,
+ "atlanan_sayi": 0,
+ "tutar": true,
+ "hazine_okuma": {
+  "karantina:konu_disi": 89,
+  "karantina:geri_cekildi": 4,
+  "karantina:takvim_dislandi": 10,
+  "dosya_atlanan": 0
+ },
+ "karsilastirma": {
+  "toplam": 201214,
+  "kapsam_disi": 114755,
+  "arastirma_kapsami": 86459,
+  "eski": {
+   "siniflanamadi": 150327,
+   "siniflanmis": 50887,
+   "motor": {
+    "ortak_muhakeme": 183328,
+    "ekonomik_veri": 16567,
+    "hayvancilik_arastirmasi": 726,
+    "bolgesel_urun_takvimleri": 553,
+    "agtech_arastirma": 40
+   }
+  },
+  "yeni": {
+   "durum": {
+    "kapsam_disi": 114755,
+    "atandi": 65276,
+    "inceleme": 21183
+   },
+   "atama_orani_arastirma": 0.755,
+   "motor": {
+    "hayvancilik_arastirmasi": 32265,
+    "ekonomik_veri": 20944,
+    "ortak_muhakeme": 11235,
+    "bolgesel_urun_takvimleri": 559,
+    "agtech_arastirma": 273
+   },
+   "yontem": {
+    "tablo_kapsami": 114755,
+    "tablo_sozlesmesi": 50445,
+    "kural": 27749,
+    "sozlesme_kurali": 8265
+   },
+   "neden": {
+    "kimlik satırı; içerik livestock_records'tadır": 30460,
+    "sürüm satırı; içerik livestock_records'tadır": 30460,
+    "kaynak erişim durumu": 27768,
+    "ai_degerlendirmesi_bekliyor": 21183,
+    "haber görülme kaydı; içerik intake_versions'tadır": 20284,
+    "kaynak başarı sayacı": 2715,
+    "model çağrı sayacı": 1012,
+    "erişim hafızası": 905,
+    "inceleme listesi görünümü": 509,
+    "sunucu paket günlüğü": 164,
+    "analiz kuyruğu durumu": 147,
+    "sunucu koşu günlüğü": 86,
+    "koşu defteri": 85,
+    "arama motoru koşusu": 73,
+    "belge indirme ilerlemesi": 22,
+    "editör denetim sonucu": 20,
+    "editör kararı": 15,
+    "kaynak dosya önbelleği": 13,
+    "hedef ilerleme raporu": 9,
+    "kaynak verim sayacı": 8
+   },
+   "coklu_kategori": 47173,
+   "coklu_motor": 33783,
+   "birincil_konu": {
+    "fiyat_piyasa": 17197,
+    "mera": 10576,
+    "buyukbas": 7320,
+    "null": 6783,
+    "et_uretimi": 6239,
+    "kucukbas": 3533,
+    "maliyet": 2419,
+    "hayvan_besleme": 1364,
+    "kanatli": 1339,
+    "aricilik": 1325,
+    "dis_ticaret": 1107,
+    "tahillar": 574,
+    "bitki_besleme": 483,
+    "bitki_hastaliklari": 426,
+    "sut_uretimi": 334,
+    "karbon_surdurulebilir": 263,
+    "sebzecilik": 250,
+    "toprak": 248,
+    "verim": 233,
+    "meyvecilik": 225,
+    "yagli_tohumlar": 211,
+    "yumurta": 197,
+    "tohum_fide": 183,
+    "iklim_degisikligi": 181,
+    "kuraklik": 170,
+    "kamu_kurum": 159,
+    "bitki_zararlilari": 155,
+    "politika": 139,
+    "meslek_kurum": 127,
+    "bitki_sagligi": 122,
+    "kredi_finans": 104,
+    "hasat_sonrasi": 100,
+    "robotik_makine": 97,
+    "bagcilik": 86,
+    "seracilik": 83,
+    "erozyon_colleme": 82,
+    "sicaklik_stresi": 75,
+    "sulama": 65,
+    "kirsal_kalkinma": 64,
+    "yabanci_ot": 46
+   }
+  },
+  "eski_siniflanamadi_yeni_durum": {
+   "kapsam_disi": 114755,
+   "inceleme": 1179,
+   "atandi": 34393
+  },
+  "eski_siniflanmis_motor_degisen": 2214,
+  "gecis_eski_motor_yeni": {
+   "ortak_muhakeme -> kapsam_disi": 114755,
+   "ortak_muhakeme -> hayvancilik_arastirmasi": 33338,
+   "ortak_muhakeme -> ortak_muhakeme": 18943,
+   "ekonomik_veri -> ekonomik_veri": 16567,
+   "ortak_muhakeme -> inceleme": 8078,
+   "ortak_muhakeme -> ekonomik_veri": 7012,
+   "ortak_muhakeme -> agtech_arastirma": 1167,
+   "hayvancilik_arastirmasi -> hayvancilik_arastirmasi": 686,
+   "bolgesel_urun_takvimleri -> bolgesel_urun_takvimleri": 553,
+   "agtech_arastirma -> agtech_arastirma": 40,
+   "hayvancilik_arastirmasi -> ekonomik_veri": 40,
+   "ortak_muhakeme -> bolgesel_urun_takvimleri": 35
+  },
+  "kaynak_bazinda": {
+   "livestock_identity": {
+    "kapsam_disi": 30460,
+    "atama_orani": "olculmedi"
+   },
+   "livestock_records": {
+    "atandi": 30460,
+    "atama_orani": 1.0
+   },
+   "livestock_versions": {
+    "kapsam_disi": 30460,
+    "atama_orani": "olculmedi"
+   },
+   "server_source_status": {
+    "kapsam_disi": 27768,
+    "atama_orani": "olculmedi"
+   },
+   "knowledge_entries": {
+    "atandi": 10917,
+    "inceleme": 10041,
+    "atama_orani": 0.5209
+   },
+   "intake_sightings": {
+    "kapsam_disi": 20284,
+    "atama_orani": "olculmedi"
+   },
+   "open_data_records": {
+    "atandi": 13996,
+    "atama_orani": 1.0
+   },
+   "intake_versions": {
+    "atandi": 2852,
+    "inceleme": 9963,
+    "atama_orani": 0.2226
+   },
+   "indicator_observations": {
+    "atandi": 2716,
+    "atama_orani": 1.0
+   },
+   "kaynak_ortam_basari": {
+    "kapsam_disi": 2715,
+    "atama_orani": "olculmedi"
+   },
+   "cost_observations": {
+    "atandi": 2565,
+    "atama_orani": 1.0
+   },
+   "model_usage": {
+    "kapsam_disi": 1012,
+    "atama_orani": "olculmedi"
+   },
+   "turkey_candidates": {
+    "inceleme": 671,
+    "atandi": 277,
+    "atama_orani": 0.2922
+   },
+   "erisim_hafizasi": {
+    "kapsam_disi": 905,
+    "atama_orani": "olculmedi"
+   },
+   "cross_verifications": {
+    "atandi": 703,
+    "atama_orani": 1.0
+   },
+   "world_candidates": {
+    "inceleme": 421,
+    "atandi": 142,
+    "atama_orani": 0.2522
+   },
+   "dosya:config/ekim_dikim_takvimi.json": {
+    "atandi": 553,
+    "atama_orani": 1.0
+   },
+   "review_queue_listings": {
+    "kapsam_disi": 509,
+    "atama_orani": "olculmedi"
+   },
+   "server_packages": {
+    "kapsam_disi": 164,
+    "atama_orani": "olculmedi"
+   },
+   "comparisons": {
+    "inceleme": 65,
+    "atandi": 89,
+    "atama_orani": 0.5779
+   },
+   "analysis_queue": {
+    "kapsam_disi": 147,
+    "atama_orani": "olculmedi"
+   },
+   "server_runs": {
+    "kapsam_disi": 86,
+    "atama_orani": "olculmedi"
+   },
+   "run_ledger": {
+    "kapsam_disi": 85,
+    "atama_orani": "olculmedi"
+   },
+   "search_engine_runs": {
+    "kapsam_disi": 73,
+    "atama_orani": "olculmedi"
+   },
+   "cost_doc_progress": {
+    "kapsam_disi": 22,
+    "atama_orani": "olculmedi"
+   },
+   "defect_log": {
+    "inceleme": 22,
+    "atama_orani": 0.0
+   },
+   "audit_results": {
+    "kapsam_disi": 20,
+    "atama_orani": "olculmedi"
+   },
+   "decisions": {
+    "kapsam_disi": 15,
+    "atama_orani": "olculmedi"
+   },
+   "source_files": {
+    "kapsam_disi": 13,
+    "atama_orani": "olculmedi"
+   },
+   "target_progress": {
+    "kapsam_disi": 9,
+    "atama_orani": "olculmedi"
+   },
+   "source_yield": {
+    "kapsam_disi": 8,
+    "atama_orani": "olculmedi"
+   },
+   "indicator_verifications": {
+    "atandi": 5,
+    "atama_orani": 1.0
+   },
+   "feasibility_studies": {
+    "atandi": 1,
+    "atama_orani": 1.0
+   }
+  },
+  "dil_bazinda": {
+   "bilinmiyor": {
+    "kapsam_disi": 110021,
+    "atandi": 58572,
+    "inceleme": 9959,
+    "atama_orani": 0.8547
+   },
+   "en": {
+    "atandi": 3997,
+    "kapsam_disi": 1627,
+    "inceleme": 8451,
+    "atama_orani": 0.3211
+   },
+   "tr": {
+    "inceleme": 2548,
+    "atandi": 1983,
+    "kapsam_disi": 3074,
+    "atama_orani": 0.4377
+   },
+   "karma": {
+    "atandi": 724,
+    "inceleme": 225,
+    "kapsam_disi": 33,
+    "atama_orani": 0.7629
+   }
+  },
+  "tur_bazinda": {
+   "livestock_identity": {
+    "kapsam_disi": 30460,
+    "atama_orani": "olculmedi"
+   },
+   "livestock_records": {
+    "atandi": 30460,
+    "atama_orani": 1.0
+   },
+   "livestock_versions": {
+    "kapsam_disi": 30460,
+    "atama_orani": "olculmedi"
+   },
+   "server_source_status": {
+    "kapsam_disi": 27768,
+    "atama_orani": "olculmedi"
+   },
+   "intake_sightings": {
+    "kapsam_disi": 20284,
+    "atama_orani": "olculmedi"
+   },
+   "open_data_records": {
+    "atandi": 13996,
+    "atama_orani": 1.0
+   },
+   "intake_versions": {
+    "atandi": 2852,
+    "inceleme": 9963,
+    "atama_orani": 0.2226
+   },
+   "development": {
+    "atandi": 2967,
+    "inceleme": 9791,
+    "atama_orani": 0.2326
+   },
+   "source_reliability": {
+    "atandi": 5943,
+    "atama_orani": 1.0
+   },
+   "indicator_observations": {
+    "atandi": 2716,
+    "atama_orani": 1.0
+   },
+   "kaynak_ortam_basari": {
+    "kapsam_disi": 2715,
+    "atama_orani": "olculmedi"
+   },
+   "cost_observations": {
+    "atandi": 2565,
+    "atama_orani": 1.0
+   },
+   "model_usage": {
+    "kapsam_disi": 1012,
+    "atama_orani": "olculmedi"
+   },
+   "turkey_candidates": {
+    "inceleme": 671,
+    "atandi": 277,
+    "atama_orani": 0.2922
+   },
+   "erisim_hafizasi": {
+    "kapsam_disi": 905,
+    "atama_orani": "olculmedi"
+   },
+   "cross_verifications": {
+    "atandi": 703,
+    "atama_orani": 1.0
+   },
+   "feed_nutrient": {
+    "atandi": 603,
+    "atama_orani": 1.0
+   },
+   "institutional_gap": {
+    "atandi": 573,
+    "atama_orani": 1.0
+   },
+   "research": {
+    "atandi": 321,
+    "inceleme": 250,
+    "atama_orani": 0.5622
+   },
+   "world_candidates": {
+    "inceleme": 421,
+    "atandi": 142,
+    "atama_orani": 0.2522
+   },
+   "ekim_takvimi": {
+    "atandi": 553,
+    "atama_orani": 1.0
+   },
+   "review_queue_listings": {
+    "kapsam_disi": 509,
+    "atama_orani": "olculmedi"
+   },
+   "recommendation_outcome": {
+    "atandi": 397,
+    "atama_orani": 1.0
+   },
+   "server_packages": {
+    "kapsam_disi": 164,
+    "atama_orani": "olculmedi"
+   },
+   "comparisons": {
+    "inceleme": 65,
+    "atandi": 89,
+    "atama_orani": 0.5779
+   },
+   "analysis_queue": {
+    "kapsam_disi": 147,
+    "atama_orani": "olculmedi"
+   },
+   "server_runs": {
+    "kapsam_disi": 86,
+    "atama_orani": "olculmedi"
+   },
+   "run_ledger": {
+    "kapsam_disi": 85,
+    "atama_orani": "olculmedi"
+   },
+   "search_engine_runs": {
+    "kapsam_disi": 73,
+    "atama_orani": "olculmedi"
+   },
+   "market_price": {
+    "atandi": 46,
+    "atama_orani": 1.0
+   },
+   "technology": {
+    "atandi": 40,
+    "atama_orani": 1.0
+   },
+   "cost_doc_progress": {
+    "kapsam_disi": 22,
+    "atama_orani": "olculmedi"
+   },
+   "defect_log": {
+    "inceleme": 22,
+    "atama_orani": 0.0
+   },
+   "audit_results": {
+    "kapsam_disi": 20,
+    "atama_orani": "olculmedi"
+   },
+   "gap_closure": {
+    "atandi": 17,
+    "atama_orani": 1.0
+   },
+   "decisions": {
+    "kapsam_disi": 15,
+    "atama_orani": "olculmedi"
+   },
+   "source_files": {
+    "kapsam_disi": 13,
+    "atama_orani": "olculmedi"
+   },
+   "editor_correction": {
+    "atandi": 10,
+    "atama_orani": 1.0
+   },
+   "target_progress": {
+    "kapsam_disi": 9,
+    "atama_orani": "olculmedi"
+   },
+   "source_yield": {
+    "kapsam_disi": 8,
+    "atama_orani": "olculmedi"
+   },
+   "indicator_verifications": {
+    "atandi": 5,
+    "atama_orani": 1.0
+   },
+   "feasibility_studies": {
+    "atandi": 1,
+    "atama_orani": 1.0
+   }
+  },
+  "dogruluk": "olculmedi",
+  "dogruluk_notu": "Bağımsız etiketli örneklem gelmeden doğruluk, yanlış sınıflandırma, precision/recall/F1 yazılmaz."
+ },
+ "ornek": {
+  "sayi": 314,
+  "tohum": 20261216,
+  "dosya": "ornek_etiketleme.csv",
+  "anahtar": "ornek_anahtar.csv"
+ },
+ "publish_enabled": false
+}
