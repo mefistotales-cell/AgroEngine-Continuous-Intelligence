@@ -387,24 +387,44 @@ def adaylar(gorevler, durum, kilitli, an, oncelik, kosul_var=None):
         on = 0 if set(g["motorlar"]) & set(oncelik) else 1
         out.append((on, d["sonraki"], g["ad"]))
     out.sort()
-    return [x[2] for x in out]
+    return _motor_sirasi([x[2] for x in out], gorevler)
+
+
+def _motor_sirasi(adlar, gorevler):
+    """Aynı öncelikte motorlar sırayla başlar. Bir motor kuyruğu tek başına doldurmaz."""
+    motor = {g["ad"]: (g.get("motorlar") or ["yok"])[0] for g in gorevler}
+    kova, sira = {}, []
+    for ad in adlar:
+        m = motor.get(ad, "yok")
+        if m not in kova:
+            kova[m] = []
+            sira.append(m)
+        kova[m].append(ad)
+    sonuc = []
+    while any(kova.values()):
+        for m in sira:
+            if kova[m]:
+                sonuc.append(kova[m].pop(0))
+    return sonuc
 
 
 def kapasite_ayarla(sinir, b, cpu_bos, esz, hazir=1):
-    """(yeni sınır, neden). Sınır yalnız bekleyen iş varken ve işlemci boşken bir artar.
+    """(yeni sınır, neden). Bellek baskısı sınırı bir düşürür. İş yoksa tabana iner.
 
-    `hazir` 0 ise boşta kapasite sınırı yükseltmez; `hafif_bas` (yoksa `hafif_min`) altına da
-    iş yok diye inmez. Bellek baskısı eski gibi sınırı bir düşürür.
+    İş ve boş işlemci varken adım `artir_adim` (yoksa 1) kadardır, hazır iş sayısını geçmez.
     """
     if b >= 1:
         return max(esz["hafif_min"], sinir - 1), "baski"
     taban = esz.get("hafif_bas", esz["hafif_min"])
-    if hazir and cpu_bos > esz["cpu_bos_artir_pct"] and sinir < esz["hafif_max"]:
-        return sinir + 1, "is_bekliyor"
     if not hazir and sinir > taban:
         return sinir - 1, "is_yok"
     if sinir >= esz["hafif_max"]:
         return sinir, "tavanda"
+    if hazir and cpu_bos > esz["cpu_bos_artir_pct"]:
+        adim = max(1, int(esz.get("artir_adim") or 1))
+        yeni = min(esz["hafif_max"], sinir + min(adim, int(hazir)))
+        if yeni != sinir:
+            return yeni, "is_bekliyor"
     return sinir, "yerinde"
 
 
@@ -430,6 +450,8 @@ class Yurutucu:
         self.hazir = 0
         self.esz_neden = "baslangic"
         self.son_bellek_durdur = 0.0
+        self.cpu_bos = 100.0
+        self._ez = []
         self.durumu_geri_yukle()
 
     def durumu_geri_yukle(self):
@@ -633,14 +655,19 @@ class Yurutucu:
                 self.durdur_baski()
             sayac = kilit_sayaci(self.calisan)
             self.kilit_bekleyen = kilit_bekleyen(self.gorevler, self.durum, sayac, time.time(), esz["agir_max"])
+            hazir_n = len(adaylar(
+                self.gorevler, self.durum, dolu_kilitler(sayac, esz["agir_max"]), time.time(), a.get("oncelik", []),
+                lambda g: Path(yer_tut(g["kosul_dosya"], self.y)).exists()))
+            self.hazir = hazir_n
+            if b <= 1:
+                self.sinir, self.esz_neden = kapasite_ayarla(self.sinir, b, self.cpu_bos, esz, hazir_n)
+            else:
+                self.sinir, self.esz_neden = kapasite_ayarla(self.sinir, b, self.cpu_bos, esz, hazir_n)
+            self._ez.append((time.time(), len(self.calisan), self.sinir, len(self.kilit_bekleyen)))
             if time.time() - son_dakika >= 60:
                 dk = cpu_yuzde(dakika_cpu, yeni_cpu)
                 dakika_cpu, son_dakika = yeni_cpu, time.time()
-                hazir_n = len(adaylar(
-                    self.gorevler, self.durum, dolu_kilitler(sayac, esz["agir_max"]), time.time(), a.get("oncelik", []),
-                    lambda g: Path(yer_tut(g["kosul_dosya"], self.y)).exists()))
-                self.hazir = hazir_n
-                self.sinir, self.esz_neden = kapasite_ayarla(self.sinir, b, 100 - dk.get("cpu", 0), esz, hazir_n)
+                self.cpu_bos = 100 - dk.get("cpu", 0)
                 metrik_yaz(self, dk, olcum, b, a["ad"])
                 imza = tuple((x["gorev"], x["kilit"]) for x in self.kilit_bekleyen)
                 if imza != getattr(self, "_kilit_imza", ()):
@@ -654,10 +681,18 @@ class Yurutucu:
                 def kosul_var(g):
                     return Path(yer_tut(g["kosul_dosya"], self.y)).exists()
 
+                tavan = esz.get("motor_tavan") or esz["hafif_max"]
+                motor_say = {}
+                for k in self.calisan.values():
+                    m0 = (k["g"].get("motorlar") or ["yok"])[0]
+                    motor_say[m0] = motor_say.get(m0, 0) + 1
                 for ad in adaylar(self.gorevler, self.durum, kilitli, time.time(), a.get("oncelik", []), kosul_var):
                     g = next(x for x in self.gorevler if x["ad"] == ad)
                     if len(self.calisan) >= self.sinir:
                         break
+                    m0 = (g.get("motorlar") or ["yok"])[0]
+                    if motor_say.get(m0, 0) >= tavan:
+                        continue
                     if g.get("tur") == "agir" and (agir >= esz["agir_max"] or b >= 1):
                         continue
                     if set(g.get("kilitler", [])) & kilitli:
@@ -665,6 +700,7 @@ class Yurutucu:
                     if g.get("bas_saat", 0) > saat:
                         continue
                     self.baslat(g)
+                    motor_say[m0] = motor_say.get(m0, 0) + 1
                     sayac = kilit_sayaci(self.calisan)
                     kilitli = dolu_kilitler(sayac, esz["agir_max"])
                     agir += g.get("tur") == "agir"
@@ -675,7 +711,10 @@ class Yurutucu:
                     raporlanan.add(h)
                     (self.dur / "raporlanan.json").write_text(json.dumps(sorted(raporlanan)))
             canli_durum(self, o, saat, a["ad"], olcum, b)
-            time.sleep(self.cfg["ornekleme_sn"])
+            bek = self.cfg["ornekleme_sn"]
+            if b <= 1 and self.hazir > len(self.calisan):
+                bek = min(bek, 0.5)
+            time.sleep(bek)
         # Nihai rapor, süreç öldürülmeden önce diske iner. Durdurma (SIGTERM) bunu sonraki çekimin alacağı yere yazar.
         erken = bool(dur_isareti["dur"]) or simdi() < bit
         try:
@@ -896,6 +935,19 @@ def bu_kosu_yaz(y, o):
     (y.rap / "BU_KOSU.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
+def _ez_alan(y):
+    from app.eszaman_olcu import agirlikli
+    ornek = list(getattr(y, "_ez", []) or [])
+    y._ez = []
+    ozet = agirlikli(ornek)
+    return {
+        "calisan_ort": ozet["calisan_ort"],
+        "calisan_tepe": ozet["calisan_tepe"],
+        "bos_slot_yuzde": ozet["bos_slot_yuzde"],
+        "kuyruk_bekleme_sn": ozet["kuyruk_bekleme_sn"],
+    }
+
+
 def metrik_satir(y, cpu, olcum, b, asama_ad):
     cg = olcum.get("cgroup") or {}
     return {"zaman": iso(simdi()), "asama": asama_ad, "cpu_pct": cpu.get("cpu", 0),
@@ -908,7 +960,8 @@ def metrik_satir(y, cpu, olcum, b, asama_ad):
             "baski": b,
             "bekleyen_gorev": sum(1 for d in y.durum.values() if not d["calisiyor"] and not d["askida"] and d["sonraki"] <= time.time()),
             "hazir_gorev": getattr(y, "hazir", 0),
-            "kilit_bekleyen": len(getattr(y, "kilit_bekleyen", []) or [])}
+            "kilit_bekleyen": len(getattr(y, "kilit_bekleyen", []) or []),
+            **_ez_alan(y)}
 
 
 def metrik_yaz(y, cpu, olcum, b, asama_ad):
@@ -1248,6 +1301,7 @@ def nihai_rapor(y, o, erken=False):
           f"- CPU: ort %{st['cpu_pct']['ort']}, en çok %{st['cpu_pct']['max']}, en az %{st['cpu_pct']['min']}, p95 %{st['cpu_pct']['p95']}",
           f"- RAM: ort %{st['ram_pct']['ort']}, en çok %{st['ram_pct']['max']}, p95 %{st['ram_pct']['p95']}; takas en çok {st['swap_mb']['max']} MB; disk en çok %{st['disk_pct']['max']}",
           f"- Eşzamanlı görev: ort {st['calisan_gorev']['ort']}, en çok {st['calisan_gorev']['max']}",
+          f"- Zaman ağırlıklı çalışan: {ozet_istatistik([r.get('calisan_ort') for r in met])['ort'] if any(r.get('calisan_ort') not in (None, '', 'olculemedi') for r in met) else 'olculemedi'}",
           f"- Hazır iş (başlayabilecek görev, dakikalık): ort {ozet_istatistik([r['hazir_gorev'] for r in met if r.get('hazir_gorev') not in (None, '')])['ort'] if any(r.get('hazir_gorev') not in (None, '') for r in met) else 'olculemedi'}; sınır nedeni: {getattr(y, 'esz_neden', 'olculemedi')}",
           f"- Gerçek görev bitiren motor: {len(gercek)}/23; görev almayan: {', '.join(m['motor'] for m in mp if m['durum'] == 'gorev_yok') or 'yok'}",
           f"- Test veritabanı büyümesi (satır): {buyume if buyume is not None else 'ölçülemedi'}; doğrulanmış bilimsel bilgi: ölçülmedi (doğrulama editör işidir)",

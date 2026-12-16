@@ -34,6 +34,9 @@ def test_kapasite_ve_adaylar():
     assert sy.kapasite_ayarla(12, 0, 90, esz) == (12, "tavanda")
     assert sy.kapasite_ayarla(2, 2, 90, esz) == (2, "baski")
     assert sy.kapasite_ayarla(6, 0, 90, esz, hazir=0) == (5, "is_yok")
+    hizli = {**esz, "artir_adim": 4}
+    assert sy.kapasite_ayarla(4, 0, 50, hizli, hazir=10) == (8, "is_bekliyor")
+    assert sy.kapasite_ayarla(10, 1, 50, hizli, hazir=10) == (9, "baski")
     gorevler = [{"ad": "a", "motorlar": ["bilimsel"], "kilitler": ["db"]},
                 {"ad": "b", "motorlar": ["iklim"], "kilitler": []},
                 {"ad": "c", "motorlar": ["patent"], "kilitler": [], "kosul_dosya": "/yok/boyle/dosya"}]

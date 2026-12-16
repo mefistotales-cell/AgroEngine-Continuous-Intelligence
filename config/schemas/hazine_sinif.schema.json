@@ -3,7 +3,7 @@
   "title": "Bilgi hazinesi sınıfı ve beş motor",
   "type": "object",
   "additionalProperties": false,
-  "required": ["aciklama", "publish_enabled", "motorlar", "siniflar", "arastirma_kurali", "tuik_tur", "gorev_motor", "dosyalar"],
+    "required": ["aciklama", "publish_enabled", "motorlar", "siniflar", "arastirma_kurali", "tuik_tur", "gorev_motor", "devir_kaynaklari", "dosyalar"],
   "properties": {
     "aciklama": {"type": "string", "minLength": 1},
     "publish_enabled": {"const": false},
@@ -69,6 +69,22 @@
           "gorev": {"type": "string", "minLength": 1},
           "motor": {"type": "string", "minLength": 1},
           "neden": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "devir_kaynaklari": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "motor", "sinif", "yol", "tur"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "motor": {"type": "string", "minLength": 1},
+          "sinif": {"type": "string", "minLength": 1},
+          "yol": {"type": "string", "minLength": 1},
+          "tur": {"type": "string", "minLength": 1}
         }
       }
     },

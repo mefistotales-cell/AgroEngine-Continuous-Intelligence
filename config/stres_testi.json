@@ -18,7 +18,9 @@
   "hafif_min": 2,
   "hafif_max": 20,
   "agir_max": 4,
-  "cpu_bos_artir_pct": 15
+  "cpu_bos_artir_pct": 15,
+  "artir_adim": 4,
+  "motor_tavan": 4
  },
  "kopyalanacak_durum": [
   "tob-erisim.sqlite3",

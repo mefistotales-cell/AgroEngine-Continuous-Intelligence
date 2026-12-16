@@ -44,6 +44,14 @@ Kapsam `config/il_merkezleri.json` içindeki il adlarıdır. Sayı 81 ise kapsam
 
 Tarama, sınıflama, motor ataması ve devirde her kayıt tek tek işlenir. Atlanan varsa **Atlananlar** bölümünde neden ve sayı yazılır. Yoksa `yok, 0`. İşlenen + atlanan = giren. Sayım tutmazsa çalışma başarılı sayılmaz.
 
+Döngü artık indeks kuyruğunu boşuna işaretlemez. `devir` depodaki kayıtları sözleşmeye göre tüketir:
+
+- Ekonomik veri: `config/agroengine_girdi_fiyatlari.json` ve `datasets/pazar/borsa_fiyatlari.csv` fiyatı ortak muhakeme ve agtech'e gider.
+- Bölgesel takvim: `config/ekim_dikim_takvimi.json` ekim penceresi ortak muhakeme, hayvancılık ve ekonomik veriye gider. Hayvancılık yalnız yem dosyasındaki adla eşleşen ürünü kullanır.
+- Hayvancılık: `datasets/hayvancilik/yem_besin_degerleri.csv` ölçülmüş besin değeri ekonomik veriye gider. Talep miktarı bu dosyada yoktur; `olculemedi` yazılır.
+
+Her kayıt tüketilir ya da neden koduyla reddedilir. Ortak bellek tek yazıcı kuyruğundadır (WAL, busy_timeout). Kilit beklemesi ve 5x5 matris `devir-matrisi.json` içindedir. Sunucu paketi bu dosyayı `devir_matrisi` alanıyla taşır.
+
 ```
-python -m app.agroengine_orchestrator kos --cikti KLASOR --indeks hazine-duzen.json --butce-sn 120 --es-zamanli 3
+python -m app.agroengine_orchestrator devir --cikti KLASOR --es-zamanli 5 --bellek ortak-bellek.sqlite
 ```
