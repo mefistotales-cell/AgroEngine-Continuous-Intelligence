@@ -1,0 +1,149 @@
+name: PR VPS test
+# Yayın kapısı kapalı. Bu iş akışı üretimi kurmaz, agroengine-cycle ve stres servisini durdurmaz.
+# Deneme /opt/agroengine-test ve /var/lib/agroengine-test altındadır. main ve data dallarına yazmaz.
+# Eski deneme dizinleri silinmez.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Denenecek dal veya commit (varsayılan main)
+        required: true
+        default: main
+        type: string
+      senaryo:
+        description: hepsi / motor-tek / motor-ortak / senaryolar / sinav-80 / durum / temizle-degil
+        required: true
+        default: hepsi
+        type: choice
+        options:
+          - hepsi
+          - motor-tek
+          - motor-ortak
+          - senaryolar
+          - sinav-80
+          - durum
+          - temizle-degil
+  pull_request:
+    paths:
+      - .github/workflows/pr-vps-test.yml
+      - scripts/server/pr_vps_test.sh
+permissions:
+  contents: read
+concurrency:
+  group: pr-vps-test
+  cancel-in-progress: false
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Betik sözdizimi
+        run: |
+          bash -n scripts/server/pr_vps_test.sh
+          shellcheck -S warning scripts/server/pr_vps_test.sh
+          grep -q '/opt/agroengine-test' scripts/server/pr_vps_test.sh
+          grep -q '/var/lib/agroengine-test' scripts/server/pr_vps_test.sh
+          if grep -E 'systemctl (stop|restart).*agroengine-(cycle|stres|watch)' scripts/server/pr_vps_test.sh; then
+            echo "uretim servisi durdurulamaz"
+            exit 1
+          fi
+  run:
+    if: github.event_name == 'workflow_dispatch'
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      HOST: ${{ secrets.SERVER_HOST }}
+      PORT: ${{ secrets.SERVER_PORT }}
+      USER_NAME: ${{ secrets.SERVER_USER }}
+      FINGERPRINT: ${{ secrets.SERVER_HOST_FINGERPRINT }}
+      REF: ${{ inputs.ref }}
+      SENARYO: ${{ inputs.senaryo }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Sırları denetle
+        run: |
+          for v in HOST PORT USER_NAME; do
+            if [ -z "${!v}" ]; then echo "::error::GitHub Secrets eksik: SERVER_${v/USER_NAME/USER}"; exit 1; fi
+          done
+      - name: Anahtarı ve sunucu kimliğini hazırla
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then echo "::error::GitHub Secrets eksik: SERVER_SSH_KEY"; exit 1; fi
+          install -m 700 -d ~/.ssh
+          python3 scripts/server/normalize_key.py > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keygen -y -f ~/.ssh/id_deploy > /dev/null && echo "Özel anahtar okunabildi"
+          ssh-keyscan -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts
+          seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
+          echo "Sunucu ed25519 parmak izi: $seen"
+          if [ -n "$FINGERPRINT" ] && [ "$seen" != "$FINGERPRINT" ]; then
+            echo "::error::Sunucu parmak izi beklenenle uyuşmuyor; bağlanılmadı."
+            exit 1
+          fi
+          if [ -z "$FINGERPRINT" ]; then
+            echo "::warning::SERVER_HOST_FINGERPRINT girilmedi; parmak izini PowerShell'de görülenle karşılaştırın."
+          fi
+      - name: Yalıtılmış denemeyi çalıştır
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}.git
+        run: |
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$USER_NAME@$HOST" \
+              "REF=$(printf '%q' "$REF") SENARYO=$(printf '%q' "$SENARYO") REPO_URL=$(printf '%q' "$REPO_URL") bash -s" \
+              < scripts/server/pr_vps_test.sh | tee vps.log
+          kosu=$(sed -n 's/^kosu=//p' vps.log | tail -1)
+          test -n "$kosu"
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              "tar -C $(printf '%q' "$kosu") -czf - ." > rapor.tgz
+          mkdir -p cikti
+          tar -xzf rapor.tgz -C cikti
+          echo "test_sha=$(sed -n 's/^test_sha=//p' vps.log | tail -1)"
+          echo "uretim_sha=$(sed -n 's/^uretim_sha=//p' vps.log | tail -1)"
+      - name: Yapıt
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
+        with:
+          name: pr-vps-test
+          path: cikti
+          if-no-files-found: error
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: rapor-dal
+          persist-credentials: true
+          fetch-depth: 1
+      - name: test/pr-vps-test dalına yaz
+        run: |
+          cd rapor-dal
+          git fetch origin test/pr-vps-test || true
+          if git rev-parse --verify --quiet refs/remotes/origin/test/pr-vps-test >/dev/null; then
+            git checkout -B test/pr-vps-test origin/test/pr-vps-test
+          else
+            git checkout --orphan test/pr-vps-test
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          kosu=$(sed -n 's/^kosu=//p' ../vps.log | tail -1)
+          ad=$(basename "$kosu")
+          mkdir -p "reports/pr-vps-test/$ad"
+          cp -a ../cikti/. "reports/pr-vps-test/$ad/"
+          if grep -rIlE '(gsk_|sk-or-|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|_API_KEY=)' "reports/pr-vps-test/$ad"; then
+            echo "::error::anahtar benzeri dize bulundu; yazılmadı"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "reports/pr-vps-test/$ad"
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "PR VPS denemesi $ad"
+          git push origin HEAD:test/pr-vps-test
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f ~/.ssh/id_deploy
