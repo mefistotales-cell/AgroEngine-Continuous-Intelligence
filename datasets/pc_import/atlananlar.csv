@@ -1,0 +1,11 @@
+kaynak,neden,sayi,aciklama
+PC,bos_dosya,1,0 bayt
+PC,100MiB_kopya_siniri_ustu,5,"kopya aracı 100 MiB sınırı; zip içerik listesi PC üzerinde okundu, kayıtları işlenmedi"
+PC,kopya_ayni_sha256,20,aynı sha256 asıl dosya işlendi
+PC,kod_kopyasi,9,depo kodunun eski kopyası
+PC,gizli_finansal,3,bilinçli hariç (yalnız sayı)
+PC,agroengine_verisi_degil_belirsiz,4,sahibin onayı gerekli
+PC,belirsiz_dilekce,1,"kişisel olabilir, sahibin onayı gerekli"
+PC,belirsiz_icerik,8,"tarımla ilgisi belirsiz, sahibin onayı gerekli"
+PC,kopya_ayni_ad,3,"Ders İçerikleri (1-3).pdf, asıl kopyalandı; sha256 karşılaştırılmadı"
+GitHub,bilincli_haric_depo,120,konkordato-takip ve fis-defteri içerikleri (hukuki/finansal); gemini-Api-key klonlanmadı

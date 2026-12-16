@@ -1,0 +1,149 @@
+{
+ "aciklama": "PC + GitHub + depo hazinesi kayıtlarının motor devirleri. Kaynak: config/hazine_sinif.json (main 23c939f). Kayıt silinmez, atlanmaz.",
+ "devirler": [
+  {
+   "sinif": "teknoloji",
+   "uretici": "agtech_arastirma",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 0
+  },
+  {
+   "sinif": "uretim_maliyeti",
+   "uretici": "ekonomik_veri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 0
+  },
+  {
+   "sinif": "uretim_maliyeti",
+   "uretici": "ekonomik_veri",
+   "tuketici": "agtech_arastirma",
+   "kayit": 0
+  },
+  {
+   "sinif": "yatirim",
+   "uretici": "ekonomik_veri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 41570
+  },
+  {
+   "sinif": "yem_besin",
+   "uretici": "hayvancilik_arastirmasi",
+   "tuketici": "ekonomik_veri",
+   "kayit": 10266
+  },
+  {
+   "sinif": "yem_besin",
+   "uretici": "hayvancilik_arastirmasi",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 10266
+  },
+  {
+   "sinif": "borsa_fiyat",
+   "uretici": "ekonomik_veri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 362
+  },
+  {
+   "sinif": "arastirma_hayvancilik",
+   "uretici": "hayvancilik_arastirmasi",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 3121
+  },
+  {
+   "sinif": "arastirma_agtech",
+   "uretici": "agtech_arastirma",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 2399
+  },
+  {
+   "sinif": "arastirma_ekonomi",
+   "uretici": "ekonomik_veri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 1150
+  },
+  {
+   "sinif": "ekim_takvimi",
+   "uretici": "bolgesel_urun_takvimleri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 4097317
+  },
+  {
+   "sinif": "ekim_takvimi",
+   "uretici": "bolgesel_urun_takvimleri",
+   "tuketici": "ekonomik_veri",
+   "kayit": 4097317
+  },
+  {
+   "sinif": "maliyet_gozlem",
+   "uretici": "ekonomik_veri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 0
+  },
+  {
+   "sinif": "acik_veri",
+   "uretici": "ekonomik_veri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 4478212
+  },
+  {
+   "sinif": "acik_veri_hayvancilik",
+   "uretici": "hayvancilik_arastirmasi",
+   "tuketici": "ekonomik_veri",
+   "kayit": 1831108
+  },
+  {
+   "sinif": "tuik_gozlem",
+   "uretici": "ekonomik_veri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 51939
+  },
+  {
+   "sinif": "tuik_hayvancilik",
+   "uretici": "hayvancilik_arastirmasi",
+   "tuketici": "ekonomik_veri",
+   "kayit": 435450
+  },
+  {
+   "sinif": "bolgesel_istatistik",
+   "uretici": "ekonomik_veri",
+   "tuketici": "bolgesel_urun_takvimleri",
+   "kayit": 736337
+  },
+  {
+   "sinif": "bolgesel_istatistik",
+   "uretici": "ekonomik_veri",
+   "tuketici": "ortak_muhakeme",
+   "kayit": 736337
+  }
+ ],
+ "motor_kayit": {
+  "ekonomik_veri": 5309570,
+  "bolgesel_urun_takvimleri": 4097317,
+  "hayvancilik_arastirmasi": 2279945,
+  "ortak_muhakeme": 17005,
+  "agtech_arastirma": 2399
+ },
+ "sinif_kayit": {
+  "acik_veri": 4478212,
+  "ekim_takvimi": 4097317,
+  "acik_veri_hayvancilik": 1831108,
+  "bolgesel_istatistik": 736337,
+  "tuik_hayvancilik": 435450,
+  "tuik_gozlem": 51939,
+  "yatirim": 41570,
+  "yem_besin": 10266,
+  "arastirma_muhakeme": 7464,
+  "arastirma_hayvancilik": 3121,
+  "arastirma_agtech": 2399,
+  "eksik_kapanis": 1821,
+  "arastirma_ekonomi": 1150,
+  "editor_duzeltme": 715,
+  "politika": 143,
+  "haber_kaydi": 1,
+  "borsa_fiyat": 362,
+  "siniflanamadi": 5679,
+  "kurumsal_eksik": 119,
+  "gelisme": 1063
+ },
+ "dongu_bulgusu": "app.agroengine_orchestrator.dag() main üzerinde dongu=[ortak_muhakeme, agtech_arastirma, ekonomik_veri, bolgesel_urun_takvimleri] dönüyor: ekim_takvimi (bolgesel->ekonomik) ve bolgesel_istatistik (ekonomik->bolgesel) karşılıklı devir; sözleşme değiştirilmedi, karar sahibinde."
+}
