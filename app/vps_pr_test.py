@@ -20,7 +20,7 @@ V2_KATMAN = "Ortak orchestrator"
 ROOT = Path(__file__).resolve().parents[1]
 URETIM_APP = Path("/opt/agroengine/app")
 URETIM_STATE = Path("/var/lib/agroengine")
-SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil")
+SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil", "siniflandirma")
 
 
 def iso(an=None):
@@ -339,6 +339,30 @@ def _metin(run_id, govde):
     return "\n".join(satir)
 
 
+def siniflandirma(cikti):
+    """Ortak sınıflandırma hizmeti, üretim hazinesinin bu koşu için alınmış kopyası üzerinde.
+
+    Kopya betik tarafından koşu dizinine alınır (HAZINE_KOPYA). Üretim veritabanı açılmaz.
+    Kayıt düzeyindeki çıktı (test SQLite, örneklem) koşu dizininde, sunucuda kalır."""
+    kopya = os.environ.get("HAZINE_KOPYA") or ""
+    if not kopya or not Path(kopya).is_file():
+        return {"durum": "olculemedi", "neden": "hazine kopyası yok"}
+    jsonl = sorted(str(p) for p in Path(os.environ.get("HAZINE_JSONL_DIZIN") or "/nonexistent").glob("*.jsonl"))
+    from app import ortak_sinif
+    hedef = Path(cikti) / "siniflandirma"
+    bas = time.time()
+    try:
+        r = ortak_sinif.karsilastir(hedef, db=kopya, jsonl=jsonl, ai_butce=0, kosu=hedef.parent.name)
+    except Exception as e:  # noqa: BLE001 — hata raporda görünür, gizlenmez
+        return {"durum": "basarisiz", "neden": f"{type(e).__name__}: {str(e)[:200]}"}
+    k = r["karsilastirma"]
+    return {"durum": "olculdu", "sure_sn": round(time.time() - bas, 1), "giren": r["giren"], "islenen": r["islenen"],
+            "atlanan_sayi": r["atlanan_sayi"], "tutar": r["tutar"], "jsonl_dosya": len(jsonl),
+            "eski_siniflanamadi": k["eski"]["siniflanamadi"], "yeni_durum": k["yeni"]["durum"],
+            "atama_orani_arastirma": k["yeni"]["atama_orani_arastirma"], "eksikler": r.get("eksikler", {}).get("ozet"),
+            "dogruluk": k["dogruluk"], "rapor": "siniflandirma/RAPOR.md"}
+
+
 def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     if senaryo not in SENARYOLAR:
         raise ValueError(f"bilinmeyen senaryo: {senaryo}")
@@ -374,6 +398,10 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
             "olculemedi": sum(s["durum"] == "olculemedi" for s in sinav),
             "giren": len(sinav),
         }
+    if senaryo == "siniflandirma":
+        govde["siniflandirma"] = siniflandirma(cikti)
+        if govde["siniflandirma"].get("durum") != "olculdu":
+            govde["atlanan"].append({"kayit": "siniflandirma", "neden": govde["siniflandirma"].get("neden"), "sayi": 1})
     if senaryo == "durum":
         govde["durum_neden"] = "ayrı koşu seçilmedi; ölçüm bu çağrının kendi saatidir"
     if senaryo == "temizle-degil":

@@ -1,0 +1,329 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Ortak sınıflandırma sözlüğü (sinif_sozlugu.json)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "aciklama",
+  "surum",
+  "publish_enabled",
+  "alanlar",
+  "alan_agirligi",
+  "esik",
+  "yapay_zeka",
+  "kapsam",
+  "kaynak_ipucu",
+  "konular",
+  "tablolar",
+  "kesin_eski_siniflar"
+ ],
+ "properties": {
+  "aciklama": {
+   "type": "string"
+  },
+  "surum": {
+   "type": "string",
+   "minLength": 4
+  },
+  "publish_enabled": {
+   "const": false
+  },
+  "alanlar": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "alan_agirligi": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number",
+    "minimum": 0
+   }
+  },
+  "esik": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "atama",
+    "inceleme",
+    "yuksek",
+    "ikincil_oran",
+    "doyma_puani",
+    "en_az_kanit",
+    "icerik_karakter"
+   ],
+   "properties": {
+    "atama": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "inceleme": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "yuksek": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "ikincil_oran": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "doyma_puani": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "en_az_kanit": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "icerik_karakter": {
+     "type": "integer",
+     "minimum": 100
+    }
+   }
+  },
+  "yapay_zeka": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "acik",
+    "es_zamanli",
+    "zaman_asimi_sn",
+    "kosu_butcesi",
+    "ardisik_hata_kesici",
+    "en_cok_deneme",
+    "bekleme_sn",
+    "ai_tek_basina_ust_guven",
+    "istem_surumu"
+   ],
+   "properties": {
+    "acik": {
+     "type": "boolean"
+    },
+    "es_zamanli": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 8
+    },
+    "zaman_asimi_sn": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 300
+    },
+    "kosu_butcesi": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "ardisik_hata_kesici": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "en_cok_deneme": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "bekleme_sn": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "ai_tek_basina_ust_guven": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "istem_surumu": {
+     "type": "string"
+    }
+   }
+  },
+  "kapsam": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "operasyonel_turler",
+    "kod_uzantilari",
+    "aciklama"
+   ],
+   "properties": {
+    "operasyonel_turler": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "kod_uzantilari": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^\\."
+     }
+    },
+    "aciklama": {
+     "type": "string"
+    }
+   }
+  },
+  "kaynak_ipucu": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "desen",
+     "konu",
+     "puan",
+     "neden"
+    ],
+    "properties": {
+     "desen": {
+      "type": "string",
+      "minLength": 2
+     },
+     "konu": {
+      "type": "string"
+     },
+     "puan": {
+      "type": "number",
+      "minimum": 0
+     },
+     "neden": {
+      "type": "string",
+      "minLength": 4
+     }
+    }
+   }
+  },
+  "konular": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "alan",
+     "ad",
+     "motor",
+     "hazine_sinif",
+     "alt_modul",
+     "agirlik",
+     "yalniz_yardimci",
+     "tr",
+     "en"
+    ],
+    "properties": {
+     "alan": {
+      "type": "string",
+      "pattern": "^[A-Z]$"
+     },
+     "ad": {
+      "type": "string",
+      "minLength": 2
+     },
+     "motor": {
+      "enum": [
+       "ortak_muhakeme",
+       "agtech_arastirma",
+       "hayvancilik_arastirmasi",
+       "ekonomik_veri",
+       "bolgesel_urun_takvimleri"
+      ]
+     },
+     "hazine_sinif": {
+      "type": "string",
+      "minLength": 2
+     },
+     "alt_modul": {
+      "type": "string",
+      "pattern": "^app\\."
+     },
+     "agirlik": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 2
+     },
+     "yalniz_yardimci": {
+      "type": "boolean"
+     },
+     "tr": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "minLength": 2
+      }
+     },
+     "en": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "minLength": 2
+      }
+     }
+    }
+   }
+  },
+  "tablolar": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "kapsam"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "kapsam": {
+      "enum": [
+       "operasyonel",
+       "gozlem_kaydi",
+       "surum_kaydi",
+       "veri",
+       "metin"
+      ]
+     },
+     "neden": {
+      "type": "string"
+     },
+     "ana_tablo": {
+      "type": "string"
+     },
+     "motor": {
+      "type": "string"
+     },
+     "hazine_sinif": {
+      "type": "string"
+     },
+     "varsayilan_konu": {
+      "type": "string"
+     },
+     "metin_alanlari": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sozlesme_oncelikli": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "kesin_eski_siniflar": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

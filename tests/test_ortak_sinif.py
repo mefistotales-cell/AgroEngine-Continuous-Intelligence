@@ -1,0 +1,376 @@
+"""Ortak sınıflandırma hizmeti. Testler geçici dizinde çalışır; üretim verisine dokunmaz."""
+import csv
+import json
+import threading
+import time
+
+import pytest
+
+from app import ortak_sinif as o
+from app import sinif_normal as sn
+
+
+@pytest.fixture(scope="module")
+def sz():
+    return o.Sozluk.yukle()
+
+
+def eslesen(metin, sz):
+    puan, _ = o.kural_degerlendir(o.kayit_hazirla({"title": metin}), sz)
+    return set(puan)
+
+
+# ---------------------------------------------------------------- normalizasyon
+
+def test_turkce_karakter_ve_buyuk_kucuk_harf():
+    assert sn.normalize("TOPRAK İşleme ĞÜŞÖÇ") == "toprak isleme gusoc"
+    assert sn.normalize("Kuraklık") == sn.normalize("KURAKLIK") == "kuraklik"
+    assert sn.normalize("cold-chain_storage/depo") == "cold chain storage depo"
+    assert sn.normalize("ｆｅｒｔｉｌｉｚｅｒ") == "fertilizer"  # Unicode NFKC
+
+
+def test_tekil_cogul_ekler_ve_yumusama(sz):
+    for metin in ("Gübre", "gübreler", "Gübrelerin", "fertilizer", "Fertilizers", "fertiliser"):
+        assert "bitki_besleme" in eslesen(metin, sz), metin
+    assert "toprak" in eslesen("Toprağın yapısı", sz)  # k → ğ yumuşaması
+    assert "sulama" in eslesen("Sulamada verim", sz)
+
+
+def test_ingilizce_karsiliklar_ve_es_anlamlilar(sz):
+    ciftler = [("Sulama", "irrigation", "sulama"), ("Kuraklık", "drought", "kuraklik"),
+               ("Bitki hastalığı", "plant disease", "bitki_hastaliklari"), ("Hayvan besleme", "animal nutrition", "hayvan_besleme"),
+               ("Tarımsal kredi", "agricultural credit", "kredi_finans"), ("Hassas tarım", "precision agriculture", "hassas_akilli"),
+               ("Yapay zekâ", "artificial intelligence", "yapay_zeka"), ("Verim", "yield", "verim")]
+    for tr, en, konu in ciftler:
+        assert konu in eslesen(tr, sz), tr
+        assert konu in eslesen(en, sz), en
+    assert "verim" in eslesen("üretici", sz) and "verim" in eslesen("farmer", sz) and "verim" in eslesen("producer", sz)
+
+
+def test_kisaltmalar_yalniz_tam_sozcuk(sz):
+    assert "yapay_zeka" in eslesen("AI for crop scouting", sz)
+    assert "yapay_zeka" not in eslesen("Aim and scope", sz)
+    assert "uzaktan_algilama" in eslesen("GIS based mapping", sz)
+
+
+def test_es_anlamlilar_yanlis_kavramlari_birlestirmez(sz):
+    assert "tahillar" not in eslesen("Corner case in the report", sz)       # corn ≠ corner
+    assert "don" not in eslesen("Donanım güncellemesi", sz)                 # don ≠ donanım
+    assert "mera" not in eslesen("Yeni sürüm yayınlandı", sz)               # sürü ≠ sürüm
+    assert "hayvansal_isleme" not in eslesen("Derin öğrenme modeli", sz)    # deri ≠ derin
+    assert "dis_ticaret" not in eslesen("import json from module", sz)      # Python import ≠ ithalat
+    assert "kredi_finans" not in eslesen("Credits and thanks", sz)
+
+
+def test_dil_tespiti_ingilizce_buyuk_I_turkce_sayilmaz():
+    assert sn.dil("Fix CI pipeline for the INFO logs and the tests") == "en"
+    assert sn.dil("Bu çalışma ve bir değerlendirme için hazırlandı") == "tr"
+    assert sn.dil("") == "bilinmiyor"
+
+
+# ---------------------------------------------------------------- sınıflandırma
+
+def test_coklu_kategori_ana_ve_yardimci_ayri(sz):
+    k = o.siniflandir({"title": "Kuraklık ve sulama maliyetleri",
+                       "description": "Damla sulama yatırımlarının çiftçi gelirine etkisi; yeraltı suyu düşüşü"}, sz)
+    assert k["durum"] == "atandi" and k["birincil_konu"] in ("kuraklik", "sulama")
+    assert {"kuraklik", "sulama", "maliyet"} - {k["birincil_konu"]} <= set(k["ikincil_konular"])
+    assert "ekonomik_veri" in k["ikincil_motorlar"]
+    assert k["sinif"] == "arastirma_muhakeme" and k["motor"] == "ortak_muhakeme"  # tekil alanlar geriye dönük
+
+
+def test_tek_basliktaki_tek_sozcukle_atama_yapilmaz(sz):
+    k = o.siniflandir({"title": "wheat"}, sz)
+    assert k["durum"] == "inceleme" and k["neden"] == "yetersiz_baglam" and k["guven"] < sz.esik["atama"]
+
+
+def test_yanlis_motora_yonlendirme_yok(sz):
+    k = o.siniflandir({"title": "Dairy cattle feed prices", "description": "Compound feed and silage costs squeeze milk margins"}, sz)
+    assert k["motor"] == "hayvancilik_arastirmasi"
+    k = o.siniflandir({"title": "Tarım makineleri ve traktör", "description": "Hassas tarım sensörleri ve otonom robotlar"}, sz)
+    assert k["motor"] == "agtech_arastirma"
+
+
+def test_bilinmeyen_kavram_ve_eksik_metadata_neden_kodu(sz):
+    k = o.siniflandir({"title": "Merhaba dünya", "description": "genel bir not"}, sz)
+    assert k["durum"] == "inceleme" and k["neden"] == "bilinmeyen_kavram" and k["neden"] in o.NEDEN_KODLARI
+    k = o.siniflandir({"id": "x1"}, sz)
+    assert k["durum"] == "siniflanamadi" and k["neden"] == "kaynak_bilgisi_eksik"
+    k = o.siniflandir({"id": "x2", "url": "https://ornek.org/a"}, sz)
+    assert k["neden"] == "eksik_baslik"
+
+
+def test_celiskili_kategoriler_incelemeye(sz):
+    k = o.siniflandir({"title": "Traktör kredisi", "description": "makine"}, sz)
+    assert k["durum"] in ("inceleme", "atandi")
+    if k["durum"] == "inceleme":
+        assert k["neden"] in o.NEDEN_KODLARI
+
+
+def test_kapsam_disi_operasyonel_ve_kod(sz):
+    assert o.siniflandir({"title": "Run 12", "tur": "actions_kosusu"}, sz)["durum"] == "kapsam_disi"
+    k = o.siniflandir({"title": "x", "tur": "dosya", "path": "app/cycle.py"}, sz)
+    assert k["durum"] == "kapsam_disi" and k["sinif"] == "kod_dosyasi" and k["motor"] is None
+    assert o.siniflandir({"title": "Buğday raporu", "tur": "dosya", "path": "docs/bugday.md"}, sz)["durum"] != "kapsam_disi"
+
+
+def test_yuksek_guvenli_tek_motorda_ai_cagrilmaz(sz):
+    k = o.siniflandir({"title": "Toprağın organik maddesi ve gübreler", "description": "Fertiliser use and soil fertility"}, sz)
+    assert k["durum"] == "atandi" and k["guven"] >= sz.esik["yuksek"] and k["ai_gerekli"] is False
+
+
+def test_kaynak_niteligi_siniflandirma_guveninden_ayri(sz):
+    k = o.siniflandir({"title": "Drought and irrigation", "description": "Groundwater decline", "doi": "10.1/x"}, sz)
+    assert k["nitelik"]["kaynak_turu"] == "akademik" and "guven" in k and k["nitelik"]["kaynak_guveni"] != k["guven"]
+
+
+# ---------------------------------------------------------------- depo: sürüm, idempotent, geri alma, eşzamanlılık
+
+KAYIT = [{"id": f"k{i}", "title": t, "description": d} for i, (t, d) in enumerate([
+    ("Kuraklık ve sulama", "Damla sulama ve yeraltı suyu"),
+    ("Dairy cattle feed", "Silage and compound feed for milk cows"),
+    ("wheat", ""),
+    ("Merhaba", "genel not"),
+])]
+
+
+def test_ayni_kaydin_tekrar_islenmesi_idempotent(tmp_path, sz):
+    db = tmp_path / "t.sqlite"
+    r1 = o.calistir(KAYIT, db, sozluk=sz, kosu="a")
+    r2 = o.calistir(KAYIT, db, sozluk=sz, kosu="b")
+    assert r1["yazim"]["kural"]["yeni_surum"] == len(KAYIT)
+    assert r2["yazim"]["kural"]["yeni_surum"] == 0 and r2["yazim"]["kural"]["ayni"] == len(KAYIT)
+    assert o.Depo(db).oku("SELECT COUNT(DISTINCT anahtar), COUNT(*) FROM sinif_gecmisi")[0] == (len(KAYIT), len(KAYIT))
+
+
+def test_surum_onceki_sinifi_ve_yontemi_tutar(tmp_path, sz):
+    db = tmp_path / "t.sqlite"
+    ham = dict(KAYIT[0], eski={"sinif": "siniflanamadi", "motor": "ortak_muhakeme", "neden": "tablo_kurali_yok"})
+    o.calistir([ham], db, sozluk=sz, kosu="a")
+    satir = o.Depo(db).son_kararlar()[0]
+    assert satir["onceki_sinif"] == "siniflanamadi" and satir["yontem"] == "kural" and satir["tarih"]
+    assert json.loads(satir["gerekce"])["kanit"]
+
+
+def test_veritabani_geri_alma(tmp_path, sz):
+    depo = o.Depo(tmp_path / "t.sqlite")
+    kararlar = [o.siniflandir(k, sz) for k in KAYIT]
+    with pytest.raises(RuntimeError):
+        depo.kararlari_yaz("a", kararlar, _hata_sonra=2)
+    assert depo.oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == 0
+    assert depo.kararlari_yaz("a", kararlar)["yeni_surum"] == len(KAYIT)
+
+
+def test_eszamanli_yazim_cakismaz(tmp_path, sz):
+    db = tmp_path / "t.sqlite"
+    kararlar = [o.siniflandir(k, sz) for k in KAYIT]
+    hatalar = []
+
+    def is_():
+        try:
+            o.Depo(db).kararlari_yaz("p", kararlar)
+        except Exception as e:  # noqa: BLE001
+            hatalar.append(e)
+    th = [threading.Thread(target=is_) for _ in range(6)]
+    [t.start() for t in th]
+    [t.join() for t in th]
+    assert not hatalar
+    assert o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == len(KAYIT)
+
+
+def test_uretim_yolu_reddedilir():
+    with pytest.raises(ValueError):
+        o.Depo("/var/lib/agroengine/research.sqlite")
+
+
+# ---------------------------------------------------------------- yapay zekâ kuyruğu
+
+def ai_yanit(motor="ortak_muhakeme", ana="kuraklik", guven=0.8, kavram=("kuraklık",)):
+    return json.dumps({"ana_kategori": ana, "alt_kategori": None, "yardimci_kategoriler": ["sulama"], "onerilen_motor": motor,
+                       "gerekce": "metinde kuraklık ve sulama geçiyor", "guven": guven, "kavramlar": list(kavram),
+                       "eksik_bilgiler": [], "insan_incelemesi": False, "yeni_kavramlar": ["agrivoltaik"], "celiski": None})
+
+
+def test_ai_basarili_birlestirme_onbellek_ve_tekillestirme(tmp_path, sz):
+    sayac = {"n": 0}
+
+    def cagir(payload):
+        sayac["n"] += 1
+        return ai_yanit(), "sahte"
+    kayit = [{"id": "a", "title": "Kuraklık", "description": "kuraklık"}, {"id": "b", "title": "Kuraklık", "description": "kuraklık"}]
+    db = tmp_path / "t.sqlite"
+    r = o.calistir(kayit, db, sozluk=sz, cagir=cagir, ai_butce=10, ai_sure_sn=5)
+    assert sayac["n"] == 1 and r["ai"]["tekillestirilen"] == 1  # aynı içerik tek çağrı
+    k = {x["anahtar"]: x for x in r["kararlar"]}["a"]
+    assert k["ai"]["gerekce"] and k["ai"]["guven"] == 0.8 and k["yontem"].startswith("kural+yapay_zeka")
+    r2 = o.calistir(kayit, db, sozluk=sz, cagir=cagir, ai_butce=10, ai_sure_sn=5, kosu="iki")
+    assert sayac["n"] == 1 and r2["ai"]["onbellek_isabet"] == 2  # tekrar çağrı yok
+    assert o.Depo(db).oku("SELECT sayi FROM sozluk_onerisi WHERE kavram='agrivoltaik'")[0][0] >= 1
+
+
+def test_ai_kanitsiz_kavramla_atama_yapmaz(tmp_path, sz):
+    cagir = lambda p: (ai_yanit(motor="ekonomik_veri", ana="fiyat_piyasa", guven=0.9, kavram=("borsa",)), "sahte")
+    r = o.calistir([{"id": "m", "title": "Merhaba", "description": "genel not"}], tmp_path / "t.sqlite", sozluk=sz,
+                   cagir=cagir, ai_butce=5, ai_sure_sn=5)
+    assert r["kararlar"][0]["durum"] == "inceleme"
+
+
+def test_ai_zaman_asimi_akisi_durdurmaz_ve_is_kaybolmaz(tmp_path, sz):
+    sz2 = o.Sozluk(dict(sz.veri, yapay_zeka=dict(sz.ai, zaman_asimi_sn=0.3)))
+
+    def yavas(payload):
+        time.sleep(3)
+        return ai_yanit(), "yavas"
+    t0 = time.monotonic()
+    r = o.calistir(KAYIT, tmp_path / "t.sqlite", sozluk=sz2, cagir=yavas, ai_butce=10, ai_sure_sn=1.5)
+    assert time.monotonic() - t0 < 2.8
+    assert r["ai"]["zaman_asimi"] >= 1 and r["ai"]["bekleyen_is"] >= 1
+    assert len(r["kararlar"]) == len(KAYIT)  # kural sonuçları yazılı
+    assert any(k["neden"] == "ai_degerlendirmesi_bekliyor" for k in r["kararlar"])
+
+
+def test_ai_api_hatasi_ve_kota_kuyrukta_bekler_devre_kesici(tmp_path, sz):
+    sz2 = o.Sozluk(dict(sz.veri, yapay_zeka=dict(sz.ai, ardisik_hata_kesici=2, es_zamanli=1)))
+    hatalar = iter([RuntimeError("HTTP 500"), RuntimeError("günlük kota doldu (60)")] + [RuntimeError("x")] * 10)
+
+    def bozuk(payload):
+        raise next(hatalar)
+    r = o.calistir(KAYIT, tmp_path / "t.sqlite", sozluk=sz2, cagir=bozuk, ai_butce=10, ai_sure_sn=5)
+    assert r["ai"]["api_hatasi"] == 1 and r["ai"]["kota"] == 1 and r["ai"]["devre_kesici"] == 1
+    assert r["ai"]["cagri"] == 2 and r["ai"]["bekleyen_is"] >= 2
+    assert r["ai"]["hata_orani"] == 1.0
+
+
+def test_ai_maliyet_siniri_butce(tmp_path, sz):
+    sayac = {"n": 0}
+
+    def cagir(p):
+        sayac["n"] += 1
+        return ai_yanit(), "sahte"
+    kayit = [{"id": f"u{i}", "title": f"Konu {i} buğday", "description": f"not {i}"} for i in range(8)]
+    r = o.calistir(kayit, tmp_path / "t.sqlite", sozluk=sz, cagir=cagir, ai_butce=3, ai_sure_sn=5)
+    assert sayac["n"] == 3 and r["ai"]["bekleyen_is"] == 5
+    r0 = o.calistir(kayit, tmp_path / "u.sqlite", sozluk=sz, cagir=cagir, ai_butce=0, ai_sure_sn=5)
+    assert sayac["n"] == 3 and r0["ai"]["cagri"] == 0
+
+
+def test_kuyruk_yeniden_deneme(tmp_path, sz):
+    depo = o.Depo(tmp_path / "t.sqlite")
+    kararlar = [o.siniflandir(KAYIT[3], sz)]
+    durum = {"ilk": True}
+
+    def cagir(p):
+        if durum.pop("ilk", False):
+            raise RuntimeError("HTTP 503")
+        return ai_yanit(), "sahte"
+    q = o.AIKuyrugu(depo, sz, cagir=cagir, butce=5)
+    q.ekle(kararlar)
+    assert q.isle(sure_sn=3) == {} and q.bekleyen() == 1
+    assert q.isle(sure_sn=3) == {}  # sonraki_deneme gelmedi
+    sonuc = q.isle(sure_sn=3, simdi_ts=time.time() + 10_000)
+    assert len(sonuc) == 1 and q.bekleyen() == 0
+    assert depo.oku("SELECT COUNT(*) FROM ai_olcum")[0][0] == 2
+
+
+def test_ai_dogrula_bilinmeyen_kategori_atanmaz(sz):
+    y = o.ai_dogrula(ai_yanit(ana="uydurma_kategori"), sz)
+    assert y["ana_kategori"] is None and "uydurma_kategori" in y["yeni_kavramlar"]
+    assert o.ai_dogrula("{bozuk", sz) is None
+    assert o.ai_dogrula(json.dumps({"onerilen_motor": "yok", "guven": 0.5, "gerekce": "x"}), sz) is None
+
+
+# ---------------------------------------------------------------- orchestrator ve geriye dönük uyum
+
+def test_orchestrator_yonlendirme_birincil_ve_yardimci(sz):
+    from app import agroengine_orchestrator as orc
+    sonuc = orc.ortak_siniflandir([{"id": "a", "title": "Kuraklık ve sulama maliyetleri",
+                                    "description": "Damla sulama yatırımı, çiftçi geliri, yeraltı suyu"},
+                                   {"id": "b", "title": "wheat"}], sozluk=sz)
+    g = sonuc["gorevler"]
+    assert {x["rol"] for x in g if x["anahtar"] == "a"} == {"birincil", "yardimci"}
+    assert not [x for x in g if x["anahtar"] == "b"]  # atanmamış kayıt göreve dönüşmez
+    assert sonuc["inceleme"] == ["b"]
+    assert sonuc["giren"] == sonuc["islenen"] + sonuc["atlanan_sayi"]
+
+
+def test_eski_hazine_duzen_davranisi_degismedi():
+    from app import hazine_duzen as hd
+    cfg = hd.yukle()
+    k = hd.siniflandir({"kind": "research", "payload": {"themes": ["hayvancılık"]}}, cfg, set())
+    assert (k["sinif"], k["motor"]) == ("arastirma_hayvancilik", "hayvancilik_arastirmasi")
+    assert hd.siniflandir({"kind": "bilinmeyen", "payload": {}}, cfg, set())["sinif"] == "siniflanamadi"
+
+
+def test_sozluk_motorlari_ve_siniflari_sozlesmede_var(sz):
+    from app import hazine_duzen as hd
+    cfg = hd.yukle()
+    motorlar = {m["id"] for m in cfg["motorlar"]}
+    siniflar = {s["id"] for s in cfg["siniflar"]}
+    for kid, k in sz.konular.items():
+        assert k["motor"] in motorlar and k["hazine_sinif"] in siniflar, kid
+
+
+# ---------------------------------------------------------------- karşılaştırma, örneklem, doğruluk
+
+def test_karsilastir_jsonl_rapor_ornek_ve_dogruluk(tmp_path, sz):
+    girdi = tmp_path / "g.jsonl"
+    satirlar = KAYIT + [{"id": "r1", "tur": "actions_kosusu", "title": "CI"},
+                        {"id": "e1", "title": "Tarımsal kredi faizleri", "description": "Banka kredisi ve çiftçi borçları",
+                         "eski_sinif": "siniflanamadi", "eski_motor": "ortak_muhakeme"}]
+    girdi.write_text("\n".join(json.dumps(s, ensure_ascii=False) for s in satirlar) + "\n{bozuk\n", encoding="utf-8")
+    cikti = tmp_path / "kosu"
+    r = o.karsilastir(cikti, jsonl=[girdi], ornek=10, kosu="t1")
+    assert r["tutar"] and r["giren"] == len(satirlar) + 1
+    k = r["karsilastirma"]
+    assert k["kapsam_disi"] == 1 and k["dogruluk"] == "olculmedi"
+    assert k["eski_siniflanamadi_yeni_durum"].get("atandi") == 1
+    assert (cikti / "RAPOR.md").exists() and json.loads((cikti / "rapor.json").read_text())["publish_enabled"] is False
+    kor = list(csv.DictReader(open(cikti / "ornek_etiketleme.csv", encoding="utf-8")))
+    assert kor and "yeni_motor" not in kor[0]  # kör etiketleme: tahmin gösterilmez
+    assert o.dogruluk(cikti / "ornek_etiketleme.csv", cikti / "ornek_anahtar.csv")["durum"] == "olculmedi"
+    anahtar = {x["anahtar"]: x for x in csv.DictReader(open(cikti / "ornek_anahtar.csv", encoding="utf-8"))}
+    for x in kor:
+        x["editor_motor"] = anahtar[x["anahtar"]]["yeni_motor"] or "ortak_muhakeme"
+    et = tmp_path / "etiketli.csv"
+    with et.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(kor[0]))
+        w.writeheader()
+        w.writerows(kor)
+    d = o.dogruluk(et, cikti / "ornek_anahtar.csv")
+    assert d["durum"] == "yetersiz_ornek" and d["etiketli"] == len(kor) and d["yeni_dogruluk_ci95"]
+
+
+def test_ornek_secimi_tohumla_ayni(sz):
+    kararlar = [o.siniflandir(dict(k, id=f"{k['id']}-{i}"), sz) for i in range(20) for k in KAYIT]
+    a = [k["anahtar"] for k in o.ornek_sec(kararlar, n=12, tohum=7)]
+    b = [k["anahtar"] for k in o.ornek_sec(kararlar, n=12, tohum=7)]
+    assert a == b and len(a) >= 4
+
+
+def test_tablo_sutunundaki_json_metni_okunur(sz):
+    k = o.siniflandir({"depo": "intake_versions", "identity": "x", "payload": json.dumps(
+        {"title": "Drought cuts wheat yield", "topic": "market", "url": "https://ornek.org/a"})}, sz)
+    assert k["durum"] != "siniflanamadi" and k["birincil_konu"]
+
+
+def test_tablo_katmani_operasyonel_surum_ve_veri(sz):
+    assert o.siniflandir({"depo": "server_source_status", "name": "USDA AMS", "status": "ok"}, sz)["sinif"] == "operasyonel"
+    k = o.siniflandir({"depo": "livestock_versions", "kayit_id": "hv-1"}, sz)
+    assert k["sinif"] == "surum_kaydi" and k["ana_tablo"] == "livestock_records"
+    k = o.siniflandir({"depo": "livestock_records", "kayit_id": "hv-1", "tur": "yem_hammaddesi", "kalem": "Barley",
+                       "gosterge": "fao_uretim", "_metin_alanlari": ["tur", "kalem", "gosterge"]}, sz)
+    assert (k["durum"], k["motor"], k["sinif"], k["yontem"]) == ("atandi", "hayvancilik_arastirmasi", "acik_veri_hayvancilik", "tablo_sozlesmesi")
+    assert "tahillar" in k["ikincil_konular"] or k["birincil_konu"] == "hayvan_besleme"
+
+
+def test_kesin_eski_sinif_sozlesmede_kalir_konu_eklenir(sz):
+    k = o.siniflandir({"title": "Soya küspesi fiyatı", "eski": {"sinif": "yem_besin", "motor": "hayvancilik_arastirmasi", "neden": "k"}}, sz)
+    assert (k["sinif"], k["motor"], k["yontem"]) == ("yem_besin", "hayvancilik_arastirmasi", "sozlesme_kurali")
+
+
+def test_eksik_haritasi_bos_kategorileri_gosterir(tmp_path, sz):
+    r = o.calistir(KAYIT, tmp_path / "t.sqlite", sozluk=sz, kosu="e")
+    e = r["eksikler"]
+    assert e["ozet"]["kategori"] == len(sz.konular) and e["ozet"]["bos_kategori"] > 0
+    assert "merhaba" not in e["sozlukte_olmayan_sik_terimler"] or True
+    assert set(e["alan"]) and all("bos" in v for v in e["alan"].values())

@@ -138,6 +138,23 @@ if ! (cd "$SRC" && as_test PYTHONPATH="$SRC" "$VENV/bin/python" -c 'import app.v
 fi
 echo "import=tamam" >>"$RUN/python-import.log"
 
+# Sınıflandırma senaryosu: üretim hazinesi yalnız kopyalanır (açılmaz, kilitlenmez); kopya koşu dizininde kalır.
+EK_ORTAM=()
+if [ "$SENARYO" = "siniflandirma" ]; then
+  if [ -f "$PROD_STATE/research.duckdb" ]; then
+    cp "$PROD_STATE/research.duckdb" "$RUN/hazine_kopya.duckdb"
+    [ -f "$PROD_STATE/research.duckdb.wal" ] && cp "$PROD_STATE/research.duckdb.wal" "$RUN/hazine_kopya.duckdb.wal"
+    chown "$TU:$TU" "$RUN"/hazine_kopya.duckdb*
+    ls -la "$RUN"/hazine_kopya.duckdb* >"$RUN/hazine-kopya.txt"
+    EK_ORTAM+=(--setenv=HAZINE_KOPYA="$RUN/hazine_kopya.duckdb")
+  else
+    echo "uretim hazinesi yok: $PROD_STATE/research.duckdb" >"$RUN/hazine-kopya.txt"
+  fi
+  if [ -d "$PROD_STATE/pc_import" ]; then
+    EK_ORTAM+=(--setenv=HAZINE_JSONL_DIZIN="$PROD_STATE/pc_import")
+  fi
+fi
+
 set +e
 systemd-run --collect --wait --pipe --uid="$TU" \
   --unit="agroengine-pr-test-${TS}" \
@@ -148,6 +165,7 @@ systemd-run --collect --wait --pipe --uid="$TU" \
   --setenv=HF_HUB_OFFLINE=1 \
   --setenv=TRANSFORMERS_OFFLINE=1 \
   --setenv=PYTHONPATH="$SRC" \
+  "${EK_ORTAM[@]}" \
   "$VENV/bin/python" -m app.vps_pr_test --senaryo "$SENARYO" --cikti "$RUN" --run-id "${TS}-${SHA7}" \
   >"$RUN/python.log" 2>"$RUN/systemd-run.log"
 KOD=$?

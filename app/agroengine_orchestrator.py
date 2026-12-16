@@ -84,6 +84,39 @@ def dagit(gorevler, cfg=None):
     return cikti
 
 
+def ortak_siniflandir(kayitlar, sozluk=None, kuyruk=None):
+    """Ortak sınıflandırma hizmeti (app.ortak_sinif): kabul → sınıfla → güven → motor görevleri.
+
+    Yalnız deterministik aşama burada çalışır; ağ ve bekleme yoktur. Yapay zekâ değerlendirmesi isteyen
+    kayıtlar verilen kuyruğa (AIKuyrugu) eklenir ve motorlar bu yanıtı beklemez. Atanmamış kayıt göreve
+    dönüşmez, inceleme listesine gider. İşlenen + atlanan = giren."""
+    from app import ortak_sinif
+    sozluk = sozluk or ortak_sinif.Sozluk.yukle()
+    kararlar, atlanan, gorevler, inceleme = [], [], [], []
+    for ham in kayitlar:
+        try:
+            k = ortak_sinif.siniflandir(ham, sozluk)
+        except Exception as e:  # noqa: BLE001 — bir kaydın hatası diğerlerini durdurmaz
+            atlanan.append({"kayit": str((ham or {}).get("id") or (ham or {}).get("key") or "anahtar_yok"),
+                            "neden": "teknik_isleme_hatasi", "ayrinti": type(e).__name__})
+            continue
+        kararlar.append(k)
+        gorevler.extend(ortak_sinif.yonlendir(k, sozluk))
+        if k["durum"] in ("inceleme", "siniflanamadi"):
+            inceleme.append(k["anahtar"])
+    ai_kuyrukta = 0
+    if kuyruk is not None:
+        try:
+            kuyruk.ekle(kararlar)
+            ai_kuyrukta = sum(1 for k in kararlar if k.get("ai_gerekli"))
+        except Exception:  # noqa: BLE001 — yapay zekâ kuyruğu yazılamazsa kural sonucu geçerli kalır
+            ai_kuyrukta = 0
+    for k in kararlar:
+        k.pop("_kayit", None)
+    return {"kararlar": kararlar, "gorevler": gorevler, "inceleme": inceleme, "ai_kuyrukta": ai_kuyrukta,
+            "giren": len(kayitlar), "islenen": len(kararlar), "atlanan": atlanan, "atlanan_sayi": len(atlanan)}
+
+
 def devret(indeks, cfg=None):
     """Her çıktı kaydı, sözleşmedeki her tüketici için ayrı devir işidir."""
     return devir_kuyrugu(indeks, cfg)

@@ -1,0 +1,2258 @@
+{
+ "aciklama": "Orchestrator ortak sınıflandırma sözlüğü (app.ortak_sinif, app.sinif_normal). Beş motor aynı standardı kullanır. Kapalı liste değildir; yeni kavram önerisi inceleme kuyruğuna düşer, sözlüğe test ve editör onayı olmadan eklenmez. Terimler yüklenirken normalize edilir (küçük harf, Türkçe harf katlama ı→i ş→s ğ→g ü→u ö→o ç→c, Unicode NFKC, noktalama, tire ve alt çizgi). 4 harf ve üstü tek sözcük, sözcük başında önek olarak eşleşir (çoğul ve ekler); k/p/t ile biten Türkçe kök yumuşamış biçimiyle de eşleşir (toprak→toprağı). '=' ile başlayan terim yalnız tam sözcük eşleşir. H alanı (coğrafya) yalnız yardımcı etikettir, birincil sınıf olmaz. Motor eşlemesi tasarım önerisidir; eşik ve ağırlıklar bağımsız örneklem sonucuyla değiştirilir.",
+ "surum": "2026-12-16a",
+ "publish_enabled": false,
+ "alanlar": {
+  "A": "Bitkisel üretim",
+  "B": "Hayvancılık",
+  "C": "Tarımsal ekonomi ve finans",
+  "D": "Gıda ve sanayi",
+  "E": "İklim, su ve çevre",
+  "F": "Teknoloji ve dijital tarım",
+  "G": "Tarım politikası ve kurumlar",
+  "H": "Bölgesel ve küresel araştırmalar"
+ },
+ "alan_agirligi": {
+  "baslik": 3,
+  "etiket": 3,
+  "kaynak_konu": 2,
+  "aciklama": 2,
+  "yol": 1,
+  "icerik": 1
+ },
+ "esik": {
+  "atama": 0.6,
+  "inceleme": 0.3,
+  "yuksek": 0.85,
+  "ikincil_oran": 0.5,
+  "doyma_puani": 6,
+  "en_az_kanit": 2,
+  "icerik_karakter": 4000
+ },
+ "yapay_zeka": {
+  "acik": true,
+  "es_zamanli": 2,
+  "zaman_asimi_sn": 45,
+  "kosu_butcesi": 0,
+  "ardisik_hata_kesici": 5,
+  "en_cok_deneme": 3,
+  "bekleme_sn": [
+   300,
+   1800,
+   7200
+  ],
+  "ai_tek_basina_ust_guven": 0.75,
+  "istem_surumu": "1"
+ },
+ "kapsam": {
+  "operasyonel_turler": [
+   "actions_kosusu",
+   "actions_gunluk_ozeti",
+   "is_akisi",
+   "surum",
+   "surum_varligi"
+  ],
+  "kod_uzantilari": [
+   ".py",
+   ".js",
+   ".mjs",
+   ".cjs",
+   ".ts",
+   ".sh",
+   ".yml",
+   ".yaml",
+   ".toml",
+   ".css",
+   ".lock",
+   ".cfg",
+   ".ini"
+  ],
+  "aciklama": "Operasyonel kayıt ve kod dosyası araştırma motoruna atanmaz; ayrı sayılır. Sınıflandırma oranı araştırma kapsamı için ayrıca verilir."
+ },
+ "kaynak_ipucu": [
+  {
+   "desen": "ayasiz-erken-uyari",
+   "konu": "erken_uyari",
+   "puan": 1,
+   "neden": "depo don/ayaz erken uyarı sistemidir"
+  }
+ ],
+ "konular": {
+  "tahillar": {
+   "alan": "A",
+   "ad": "Tahıllar",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.6,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tahıl",
+    "hububat",
+    "buğday",
+    "arpa",
+    "mısır",
+    "çeltik",
+    "pirinç",
+    "yulaf",
+    "çavdar",
+    "tritikale"
+   ],
+   "en": [
+    "cereal",
+    "grain",
+    "wheat",
+    "barley",
+    "maize",
+    "=corn",
+    "rice",
+    "oats",
+    "rye",
+    "sorghum"
+   ]
+  },
+  "baklagiller": {
+   "alan": "A",
+   "ad": "Baklagiller",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.6,
+   "yalniz_yardimci": false,
+   "tr": [
+    "baklagil",
+    "nohut",
+    "mercimek",
+    "fasulye",
+    "bakla",
+    "bezelye"
+   ],
+   "en": [
+    "pulse",
+    "legume",
+    "chickpea",
+    "lentil",
+    "dry bean",
+    "faba",
+    "pea"
+   ]
+  },
+  "yagli_tohumlar": {
+   "alan": "A",
+   "ad": "Yağlı tohumlar",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.6,
+   "yalniz_yardimci": false,
+   "tr": [
+    "yağlı tohum",
+    "ayçiçeği",
+    "soya",
+    "kanola",
+    "kolza",
+    "yerfıstığı",
+    "susam",
+    "aspir",
+    "pamuk"
+   ],
+   "en": [
+    "oilseed",
+    "sunflower",
+    "soybean",
+    "soy",
+    "canola",
+    "rapeseed",
+    "peanut",
+    "sesame",
+    "cotton"
+   ]
+  },
+  "sebzecilik": {
+   "alan": "A",
+   "ad": "Sebzecilik",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.6,
+   "yalniz_yardimci": false,
+   "tr": [
+    "sebze",
+    "domates",
+    "biber",
+    "patlıcan",
+    "salatalık",
+    "patates",
+    "soğan",
+    "karpuz",
+    "kavun",
+    "marul"
+   ],
+   "en": [
+    "vegetable",
+    "tomato",
+    "pepper",
+    "eggplant",
+    "cucumber",
+    "potato",
+    "onion",
+    "watermelon",
+    "lettuce"
+   ]
+  },
+  "meyvecilik": {
+   "alan": "A",
+   "ad": "Meyvecilik",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.6,
+   "yalniz_yardimci": false,
+   "tr": [
+    "meyve",
+    "narenciye",
+    "turunçgil",
+    "portakal",
+    "limon",
+    "mandalina",
+    "elma",
+    "kayısı",
+    "fındık",
+    "zeytin",
+    "muz",
+    "avokado",
+    "nar",
+    "kiraz"
+   ],
+   "en": [
+    "fruit",
+    "orchard",
+    "citrus",
+    "orange",
+    "lemon",
+    "apple",
+    "apricot",
+    "hazelnut",
+    "olive",
+    "banana",
+    "avocado",
+    "cherry",
+    "pomegranate"
+   ]
+  },
+  "bagcilik": {
+   "alan": "A",
+   "ad": "Bağcılık",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.8,
+   "yalniz_yardimci": false,
+   "tr": [
+    "bağcılık",
+    "=bağ",
+    "üzüm",
+    "asma"
+   ],
+   "en": [
+    "vineyard",
+    "viticulture",
+    "grape",
+    "grapevine"
+   ]
+  },
+  "seracilik": {
+   "alan": "A",
+   "ad": "Seracılık ve örtü altı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "sera",
+    "örtü altı",
+    "alçak tünel",
+    "topraksız tarım",
+    "hidroponik"
+   ],
+   "en": [
+    "greenhouse",
+    "protected cultivation",
+    "polytunnel",
+    "hydroponic",
+    "soilless"
+   ]
+  },
+  "organik_iyi_tarim": {
+   "alan": "A",
+   "ad": "Organik ve iyi tarım",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "organik tarım",
+    "iyi tarım",
+    "sertifikalı üretim"
+   ],
+   "en": [
+    "organic farming",
+    "organic agriculture",
+    "good agricultural practice",
+    "globalgap",
+    "=gap"
+   ]
+  },
+  "tohum_fide": {
+   "alan": "A",
+   "ad": "Tohum ve fide",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.8,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tohum",
+    "fide",
+    "fidan",
+    "çeşit tescili",
+    "=çeşit",
+    "=çeşidi",
+    "bitki ıslahı"
+   ],
+   "en": [
+    "seed",
+    "seedling",
+    "sapling",
+    "cultivar",
+    "plant breeding",
+    "variety registration"
+   ]
+  },
+  "bitki_besleme": {
+   "alan": "A",
+   "ad": "Bitki besleme ve gübreleme",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "gübre",
+    "gübreleme",
+    "bitki besleme",
+    "azot",
+    "fosfor",
+    "potasyum",
+    "çinko",
+    "mikro element",
+    "yaprak gübresi"
+   ],
+   "en": [
+    "fertilizer",
+    "fertiliser",
+    "fertilization",
+    "fertilisation",
+    "plant nutrition",
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "zinc",
+    "micronutrient"
+   ]
+  },
+  "toprak": {
+   "alan": "A",
+   "ad": "Toprak verimliliği",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "toprak",
+    "toprak verimliliği",
+    "organik madde",
+    "toprak analizi",
+    "nadas",
+    "örtü bitkisi",
+    "toprak işleme"
+   ],
+   "en": [
+    "soil",
+    "soil fertility",
+    "organic matter",
+    "soil test",
+    "fallow",
+    "cover crop",
+    "tillage",
+    "no-till"
+   ]
+  },
+  "sulama": {
+   "alan": "A",
+   "ad": "Sulama",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "sulama",
+    "damla sulama",
+    "yağmurlama",
+    "sulama verimliliği",
+    "salma sulama"
+   ],
+   "en": [
+    "irrigation",
+    "drip irrigation",
+    "sprinkler",
+    "irrigation efficiency",
+    "water use efficiency"
+   ]
+  },
+  "bitki_hastaliklari": {
+   "alan": "A",
+   "ad": "Bitki hastalıkları",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "bitki hastalığı",
+    "hastalık",
+    "=pas",
+    "küf",
+    "çürüklük",
+    "virüs",
+    "bakteri",
+    "fungal",
+    "mantar hastalığı",
+    "fungisit"
+   ],
+   "en": [
+    "plant disease",
+    "disease",
+    "wheat rust",
+    "stem rust",
+    "leaf rust",
+    "stripe rust",
+    "blight",
+    "mildew",
+    "=rot",
+    "virus",
+    "pathogen",
+    "fungal",
+    "fungicide"
+   ]
+  },
+  "bitki_zararlilari": {
+   "alan": "A",
+   "ad": "Bitki zararlıları",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "zararlı",
+    "böcek",
+    "insektisit",
+    "=akar",
+    "nematod",
+    "kımıl",
+    "süne"
+   ],
+   "en": [
+    "pest",
+    "insect",
+    "insecticide",
+    "mite",
+    "nematode",
+    "aphid",
+    "locust"
+   ]
+  },
+  "yabanci_ot": {
+   "alan": "A",
+   "ad": "Yabancı otlar",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "yabancı ot",
+    "herbisit",
+    "ot ilacı"
+   ],
+   "en": [
+    "weed",
+    "herbicide",
+    "glyphosate"
+   ]
+  },
+  "bitki_sagligi": {
+   "alan": "A",
+   "ad": "Bitki sağlığı ve koruma",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "bitki sağlığı",
+    "bitki koruma",
+    "pestisit",
+    "ilaçlama",
+    "entegre mücadele",
+    "biyolojik mücadele"
+   ],
+   "en": [
+    "plant health",
+    "crop protection",
+    "pesticide",
+    "integrated pest management",
+    "=ipm",
+    "biocontrol",
+    "biological control"
+   ]
+  },
+  "hasat_sonrasi": {
+   "alan": "A",
+   "ad": "Hasat ve hasat sonrası",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.8,
+   "yalniz_yardimci": false,
+   "tr": [
+    "hasat",
+    "hasat sonrası",
+    "rekolte",
+    "harman"
+   ],
+   "en": [
+    "harvest",
+    "postharvest",
+    "post-harvest"
+   ]
+  },
+  "verim": {
+   "alan": "A",
+   "ad": "Verim ve üretim",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.5,
+   "yalniz_yardimci": false,
+   "tr": [
+    "verim",
+    "rekolte",
+    "bitkisel üretim",
+    "üretim miktarı",
+    "ekim alanı",
+    "tarla",
+    "üretici",
+    "çiftçi"
+   ],
+   "en": [
+    "yield",
+    "crop production",
+    "production",
+    "acreage",
+    "farmer",
+    "producer",
+    "grower",
+    "crop"
+   ]
+  },
+  "ekim_takvimi": {
+   "alan": "A",
+   "ad": "Ekim ve ürün takvimi",
+   "motor": "bolgesel_urun_takvimleri",
+   "hazine_sinif": "ekim_takvimi",
+   "alt_modul": "app.ekim_dikim",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "ekim takvimi",
+    "ekim zamanı",
+    "ekim dikim",
+    "dikim",
+    "ürün takvimi",
+    "ekiliş",
+    "hasat zamanı"
+   ],
+   "en": [
+    "planting",
+    "sowing",
+    "crop calendar",
+    "planting date",
+    "harvest date",
+    "transplanting"
+   ]
+  },
+  "buyukbas": {
+   "alan": "B",
+   "ad": "Büyükbaş hayvancılık",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "büyükbaş",
+    "sığır",
+    "inek",
+    "buzağı",
+    "düve",
+    "manda",
+    "=besi",
+    "besicilik"
+   ],
+   "en": [
+    "cattle",
+    "beef",
+    "cow",
+    "calf",
+    "heifer",
+    "buffalo",
+    "feedlot"
+   ]
+  },
+  "kucukbas": {
+   "alan": "B",
+   "ad": "Küçükbaş hayvancılık",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "küçükbaş",
+    "koyun",
+    "keçi",
+    "kuzu",
+    "oğlak"
+   ],
+   "en": [
+    "sheep",
+    "goat",
+    "lamb",
+    "small ruminant"
+   ]
+  },
+  "kanatli": {
+   "alan": "B",
+   "ad": "Kanatlı hayvancılığı",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "kanatlı",
+    "tavuk",
+    "broiler",
+    "hindi",
+    "kuluçka",
+    "piliç"
+   ],
+   "en": [
+    "poultry",
+    "chicken",
+    "broiler",
+    "turkey",
+    "hatchery",
+    "layer hen"
+   ]
+  },
+  "aricilik": {
+   "alan": "B",
+   "ad": "Arıcılık",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "arıcılık",
+    "=arı",
+    "=bal",
+    "kovan",
+    "propolis"
+   ],
+   "en": [
+    "beekeeping",
+    "honey",
+    "beehive",
+    "apiculture",
+    "pollinator"
+   ]
+  },
+  "su_urunleri": {
+   "alan": "B",
+   "ad": "Su ürünleri",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "su ürünleri",
+    "balıkçılık",
+    "balık",
+    "alabalık",
+    "levrek",
+    "çipura"
+   ],
+   "en": [
+    "aquaculture",
+    "fishery",
+    "fisheries",
+    "fish farming",
+    "trout",
+    "seabass"
+   ]
+  },
+  "hayvan_besleme": {
+   "alan": "B",
+   "ad": "Hayvan besleme ve yem",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "hayvan besleme",
+    "yem",
+    "karma yem",
+    "kaba yem",
+    "silaj",
+    "yem bitkisi",
+    "yonca",
+    "fiğ",
+    "rasyon"
+   ],
+   "en": [
+    "animal nutrition",
+    "feed",
+    "compound feed",
+    "fodder",
+    "silage",
+    "forage",
+    "alfalfa",
+    "=hay",
+    "ration"
+   ]
+  },
+  "hayvan_sagligi": {
+   "alan": "B",
+   "ad": "Hayvan sağlığı ve refahı",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "hayvan sağlığı",
+    "veteriner",
+    "=şap",
+    "aşı",
+    "hayvan refahı",
+    "şarbon",
+    "kuduz"
+   ],
+   "en": [
+    "animal health",
+    "veterinary",
+    "foot-and-mouth",
+    "vaccine",
+    "animal welfare",
+    "avian influenza",
+    "bird flu"
+   ]
+  },
+  "hayvan_islah": {
+   "alan": "B",
+   "ad": "Hayvan ıslahı ve genetik",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "hayvan ıslahı",
+    "suni tohumlama",
+    "damızlık",
+    "genetik ıslah"
+   ],
+   "en": [
+    "animal breeding",
+    "artificial insemination",
+    "breeding stock",
+    "genomic selection"
+   ]
+  },
+  "sut_uretimi": {
+   "alan": "B",
+   "ad": "Süt üretimi",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "süt üretimi",
+    "çiğ süt",
+    "=süt",
+    "=sütü",
+    "mandıra"
+   ],
+   "en": [
+    "dairy",
+    "milk",
+    "raw milk"
+   ]
+  },
+  "et_uretimi": {
+   "alan": "B",
+   "ad": "Et üretimi",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "kırmızı et",
+    "beyaz et",
+    "=et",
+    "et üretimi",
+    "kesimhane",
+    "mezbaha"
+   ],
+   "en": [
+    "meat",
+    "beef production",
+    "slaughterhouse",
+    "pork",
+    "swine"
+   ]
+  },
+  "yumurta": {
+   "alan": "B",
+   "ad": "Yumurta üretimi",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "yumurta"
+   ],
+   "en": [
+    "=egg",
+    "eggs"
+   ]
+  },
+  "hayvansal_isleme": {
+   "alan": "B",
+   "ad": "Hayvansal ürün işleme",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 0.8,
+   "yalniz_yardimci": false,
+   "tr": [
+    "peynir",
+    "yoğurt",
+    "tereyağı",
+    "=deri"
+   ],
+   "en": [
+    "cheese",
+    "yogurt",
+    "butter",
+    "leather"
+   ]
+  },
+  "mera": {
+   "alan": "B",
+   "ad": "Mera ve hayvancılık genel",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "arastirma_hayvancilik",
+   "alt_modul": "app.hayvancilik",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "hayvancılık",
+    "hayvan",
+    "mera",
+    "otlak",
+    "ahır",
+    "=sürü",
+    "sürüsü"
+   ],
+   "en": [
+    "livestock",
+    "pasture",
+    "grazing",
+    "barn",
+    "herd"
+   ]
+  },
+  "maliyet": {
+   "alan": "C",
+   "ad": "Tarımsal maliyetler",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "maliyet",
+    "üretim maliyeti",
+    "girdi maliyeti",
+    "girdi fiyat",
+    "mazot",
+    "akaryakıt",
+    "işçilik"
+   ],
+   "en": [
+    "cost",
+    "production cost",
+    "input cost",
+    "diesel",
+    "fuel price",
+    "labor cost"
+   ]
+  },
+  "gelir_karlilik": {
+   "alan": "C",
+   "ad": "Üretici geliri ve kârlılık",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "üretici geliri",
+    "gelir",
+    "kârlılık",
+    "karlılık",
+    "kâr marjı",
+    "çiftçi geliri"
+   ],
+   "en": [
+    "farm income",
+    "income",
+    "profitability",
+    "profit margin",
+    "gross margin"
+   ]
+  },
+  "kredi_finans": {
+   "alan": "C",
+   "ad": "Tarımsal kredi ve finansman",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tarımsal kredi",
+    "kredi",
+    "finansman",
+    "finans",
+    "faiz",
+    "borç",
+    "borçlanma",
+    "banka"
+   ],
+   "en": [
+    "agricultural credit",
+    "farm credit",
+    "credit access",
+    "=loan",
+    "loans",
+    "finance",
+    "financing",
+    "interest rate",
+    "debt",
+    "bank"
+   ]
+  },
+  "destekler": {
+   "alan": "C",
+   "ad": "Destekler ve sübvansiyonlar",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tarımsal destek",
+    "destekleme",
+    "sübvansiyon",
+    "teşvik",
+    "hibe",
+    "=prim",
+    "fark ödemesi"
+   ],
+   "en": [
+    "subsidy",
+    "subsidies",
+    "incentive",
+    "=grant",
+    "direct payment",
+    "farm support"
+   ]
+  },
+  "sigorta": {
+   "alan": "C",
+   "ad": "Tarım sigortası",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "sigorta",
+    "tarsim"
+   ],
+   "en": [
+    "insurance",
+    "crop insurance"
+   ]
+  },
+  "kooperatif": {
+   "alan": "C",
+   "ad": "Kooperatif ve üretici örgütleri",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "kooperatif",
+    "üretici örgütü",
+    "üretici birliği"
+   ],
+   "en": [
+    "cooperative",
+    "producer organization",
+    "farmer organization"
+   ]
+  },
+  "yatirim": {
+   "alan": "C",
+   "ad": "Tarımsal yatırım",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "yatırım",
+    "yatırım geri dönüşü",
+    "sermaye",
+    "girişim"
+   ],
+   "en": [
+    "investment",
+    "return on investment",
+    "=roi",
+    "capital",
+    "venture"
+   ]
+  },
+  "fiyat_piyasa": {
+   "alan": "C",
+   "ad": "Ürün fiyatları ve piyasa",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "fiyat",
+    "piyasa",
+    "borsa",
+    "hal fiyat",
+    "toptan",
+    "perakende",
+    "arz",
+    "talep",
+    "stok",
+    "enflasyon",
+    "tmo"
+   ],
+   "en": [
+    "price",
+    "market",
+    "commodity",
+    "futures",
+    "wholesale",
+    "retail",
+    "supply",
+    "demand",
+    "stocks",
+    "inflation",
+    "wasde"
+   ]
+  },
+  "dis_ticaret": {
+   "alan": "C",
+   "ad": "Dış ticaret",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "dış ticaret",
+    "ihracat",
+    "ithalat",
+    "gümrük",
+    "kota",
+    "tarife"
+   ],
+   "en": [
+    "trade",
+    "=exports",
+    "exporter",
+    "export ban",
+    "export duty",
+    "=imports",
+    "importer",
+    "import ban",
+    "import duty",
+    "tariff",
+    "customs",
+    "quota"
+   ]
+  },
+  "istihdam": {
+   "alan": "C",
+   "ad": "Tarımsal istihdam",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tarım işçisi",
+    "mevsimlik işçi",
+    "istihdam",
+    "işgücü"
+   ],
+   "en": [
+    "farm labor",
+    "farm labour",
+    "seasonal worker",
+    "employment",
+    "workforce"
+   ]
+  },
+  "gida_isleme": {
+   "alan": "D",
+   "ad": "Gıda işleme ve sanayi",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "gıda işleme",
+    "gıda sanayi",
+    "işleme sanayi",
+    "un sanayi",
+    "yağ sanayi",
+    "şeker fabrikası"
+   ],
+   "en": [
+    "food processing",
+    "food industry",
+    "processing industry",
+    "milling",
+    "sugar mill"
+   ]
+  },
+  "gida_guvenligi": {
+   "alan": "D",
+   "ad": "Gıda güvenliği ve kalite",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "gıda güvenliği",
+    "kalıntı",
+    "gıda denetimi",
+    "kalite standardı",
+    "gıda mevzuatı",
+    "gıda kodeksi"
+   ],
+   "en": [
+    "food safety",
+    "residue",
+    "food inspection",
+    "quality standard",
+    "food regulation",
+    "codex"
+   ]
+  },
+  "gida_teknolojisi": {
+   "alan": "D",
+   "ad": "Gıda teknolojisi",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "gıda teknolojisi",
+    "paketleme",
+    "ambalaj"
+   ],
+   "en": [
+    "food technology",
+    "packaging",
+    "food tech"
+   ]
+  },
+  "soguk_zincir_depolama": {
+   "alan": "D",
+   "ad": "Soğuk zincir, depolama ve lojistik",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "arastirma_ekonomi",
+   "alt_modul": "app.economics",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "soğuk zincir",
+    "soğuk hava deposu",
+    "depolama",
+    "lisanslı depo",
+    "silo",
+    "lojistik",
+    "nakliye"
+   ],
+   "en": [
+    "cold chain",
+    "cold storage",
+    "grain storage",
+    "crop storage",
+    "warehouse",
+    "silo",
+    "logistics",
+    "food transport"
+   ]
+  },
+  "gida_kayip": {
+   "alan": "D",
+   "ad": "Gıda kaybı ve israfı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "gıda kaybı",
+    "gıda israfı",
+    "hasat kaybı"
+   ],
+   "en": [
+    "food loss",
+    "food waste",
+    "postharvest loss"
+   ]
+  },
+  "izlenebilirlik": {
+   "alan": "D",
+   "ad": "İzlenebilirlik",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "izlenebilirlik",
+    "künye",
+    "barkod"
+   ],
+   "en": [
+    "traceability",
+    "blockchain",
+    "food tracking"
+   ]
+  },
+  "iklim_degisikligi": {
+   "alan": "E",
+   "ad": "İklim değişikliği ve uyum",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "iklim değişikliği",
+    "iklim",
+    "küresel ısınma",
+    "iklim uyumu",
+    "sera gazı"
+   ],
+   "en": [
+    "climate change",
+    "climate",
+    "global warming",
+    "climate adaptation",
+    "greenhouse gas"
+   ]
+  },
+  "kuraklik": {
+   "alan": "E",
+   "ad": "Kuraklık",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "kuraklık",
+    "kurak",
+    "yağış açığı"
+   ],
+   "en": [
+    "drought",
+    "dry spell",
+    "rainfall deficit"
+   ]
+  },
+  "asiri_yagis": {
+   "alan": "E",
+   "ad": "Aşırı yağış, sel ve dolu",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "aşırı yağış",
+    "=sel",
+    "sel felaketi",
+    "taşkın",
+    "dolu yağışı",
+    "dolu zararı",
+    "sağanak"
+   ],
+   "en": [
+    "heavy rain",
+    "extreme rainfall",
+    "flood",
+    "flooding",
+    "hail",
+    "storm"
+   ]
+  },
+  "don": {
+   "alan": "E",
+   "ad": "Don ve ayaz",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "=don",
+    "zirai don",
+    "ayaz",
+    "dondurucu",
+    "soğuk hava"
+   ],
+   "en": [
+    "frost",
+    "freeze",
+    "freezing",
+    "cold snap"
+   ]
+  },
+  "sicaklik_stresi": {
+   "alan": "E",
+   "ad": "Sıcaklık stresi",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "sıcaklık stresi",
+    "sıcak hava dalgası",
+    "aşırı sıcak",
+    "sıcaklık"
+   ],
+   "en": [
+    "heat stress",
+    "heatwave",
+    "heat wave",
+    "temperature"
+   ]
+  },
+  "su_kaynaklari": {
+   "alan": "E",
+   "ad": "Su kaynakları ve yönetimi",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "su kaynakları",
+    "su yönetimi",
+    "yeraltı suyu",
+    "baraj",
+    "havza",
+    "su tasarrufu"
+   ],
+   "en": [
+    "water resources",
+    "water management",
+    "groundwater",
+    "aquifer",
+    "reservoir",
+    "watershed"
+   ]
+  },
+  "erozyon_colleme": {
+   "alan": "E",
+   "ad": "Erozyon ve çölleşme",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "erozyon",
+    "çölleşme",
+    "tuzlanma",
+    "tuzluluk",
+    "arazi bozulumu"
+   ],
+   "en": [
+    "erosion",
+    "desertification",
+    "salinity",
+    "salinization",
+    "land degradation"
+   ]
+  },
+  "biyocesitlilik": {
+   "alan": "E",
+   "ad": "Biyoçeşitlilik",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "biyoçeşitlilik",
+    "biyolojik çeşitlilik",
+    "tozlaştırıcı",
+    "yerel çeşit"
+   ],
+   "en": [
+    "biodiversity",
+    "pollinator",
+    "landrace",
+    "genetic resources"
+   ]
+  },
+  "karbon_surdurulebilir": {
+   "alan": "E",
+   "ad": "Karbon ve sürdürülebilir tarım",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "karbon ayak izi",
+    "karbon",
+    "sürdürülebilir tarım",
+    "sürdürülebilirlik",
+    "rejeneratif",
+    "emisyon"
+   ],
+   "en": [
+    "carbon footprint",
+    "carbon",
+    "sustainable agriculture",
+    "sustainability",
+    "regenerative",
+    "emission"
+   ]
+  },
+  "meteoroloji": {
+   "alan": "E",
+   "ad": "Meteoroloji ve hava",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.8,
+   "yalniz_yardimci": false,
+   "tr": [
+    "meteoroloji",
+    "hava durumu",
+    "yağış",
+    "rüzgar",
+    "nem",
+    "hava tahmini"
+   ],
+   "en": [
+    "meteorology",
+    "weather",
+    "precipitation",
+    "rainfall",
+    "=wind",
+    "humidity",
+    "weather forecast"
+   ]
+  },
+  "yapay_zeka": {
+   "alan": "F",
+   "ad": "Yapay zekâ ve veri analitiği",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "yapay zeka",
+    "yapay zekâ",
+    "makine öğrenmesi",
+    "derin öğrenme",
+    "görüntü işleme",
+    "veri analitiği",
+    "büyük veri"
+   ],
+   "en": [
+    "artificial intelligence",
+    "=ai",
+    "machine learning",
+    "deep learning",
+    "computer vision",
+    "data analytics",
+    "big data",
+    "neural network"
+   ]
+  },
+  "hassas_akilli": {
+   "alan": "F",
+   "ad": "Hassas ve akıllı tarım",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "hassas tarım",
+    "akıllı tarım",
+    "dijital tarım",
+    "değişken oranlı"
+   ],
+   "en": [
+    "precision agriculture",
+    "precision farming",
+    "smart farming",
+    "digital agriculture",
+    "variable rate"
+   ]
+  },
+  "robotik_makine": {
+   "alan": "F",
+   "ad": "Tarım makineleri ve robotik",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tarım makinesi",
+    "tarım makineleri",
+    "traktör",
+    "biçerdöver",
+    "mekanizasyon",
+    "robot",
+    "robotik",
+    "otonom"
+   ],
+   "en": [
+    "agricultural machinery",
+    "machinery",
+    "tractor",
+    "combine harvester",
+    "mechanization",
+    "robot",
+    "robotics",
+    "autonomous"
+   ]
+  },
+  "sensor_istasyon": {
+   "alan": "F",
+   "ad": "Sensörler ve meteoroloji istasyonları",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 0.9,
+   "yalniz_yardimci": false,
+   "tr": [
+    "sensör",
+    "istasyon",
+    "meteoroloji istasyonu",
+    "nesnelerin interneti",
+    "veri kaydedici"
+   ],
+   "en": [
+    "sensor",
+    "weather station",
+    "=iot",
+    "internet of things",
+    "data logger"
+   ]
+  },
+  "uzaktan_algilama": {
+   "alan": "F",
+   "ad": "Uydu, uzaktan algılama ve CBS",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "uydu",
+    "uydu görüntüsü",
+    "uzaktan algılama",
+    "coğrafi bilgi sistemi",
+    "=cbs",
+    "drone",
+    "insansız hava aracı",
+    "=iha"
+   ],
+   "en": [
+    "satellite",
+    "satellite imagery",
+    "remote sensing",
+    "=gis",
+    "geographic information system",
+    "drone",
+    "=uav",
+    "=ndvi",
+    "sentinel",
+    "landsat"
+   ]
+  },
+  "otomasyon_yazilim": {
+   "alan": "F",
+   "ad": "Otomasyon ve tarım yazılımları",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "otomasyon",
+    "tarım yazılımı",
+    "mobil uygulama",
+    "karar destek"
+   ],
+   "en": [
+    "farm automation",
+    "greenhouse automation",
+    "farm software",
+    "farm management software",
+    "mobile app",
+    "decision support"
+   ]
+  },
+  "erken_uyari": {
+   "alan": "F",
+   "ad": "Erken uyarı sistemleri",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "erken uyarı",
+    "uyarı sistemi",
+    "don uyarısı"
+   ],
+   "en": [
+    "early warning",
+    "alert system",
+    "frost warning"
+   ]
+  },
+  "agtech_genel": {
+   "alan": "F",
+   "ad": "Tarım teknolojisi genel",
+   "motor": "agtech_arastirma",
+   "hazine_sinif": "arastirma_agtech",
+   "alt_modul": "app.agtech",
+   "agirlik": 0.8,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tarım teknolojisi",
+    "teknoloji",
+    "girişim",
+    "inovasyon",
+    "dikey tarım"
+   ],
+   "en": [
+    "agtech",
+    "agritech",
+    "technology",
+    "startup",
+    "innovation",
+    "vertical farming"
+   ]
+  },
+  "politika": {
+   "alan": "G",
+   "ad": "Tarım politikaları ve mevzuat",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tarım politikası",
+    "politika",
+    "mevzuat",
+    "yönetmelik",
+    "kanun",
+    "tebliğ",
+    "resmi gazete",
+    "genelge"
+   ],
+   "en": [
+    "agricultural policy",
+    "food policy",
+    "farm policy",
+    "public policy",
+    "regulation",
+    "legislation",
+    "law",
+    "decree",
+    "farm bill",
+    "common agricultural policy"
+   ]
+  },
+  "kamu_kurum": {
+   "alan": "G",
+   "ad": "Bakanlık ve kamu kurumları",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "bakanlık",
+    "tarım ve orman bakanlığı",
+    "il müdürlüğü",
+    "kamu kurumu",
+    "tigem",
+    "tagem"
+   ],
+   "en": [
+    "ministry",
+    "usda",
+    "department of agriculture",
+    "government agency",
+    "public agency"
+   ]
+  },
+  "arastirma_kurum": {
+   "alan": "G",
+   "ad": "Tarımsal araştırma ve kurumlar",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 0.8,
+   "yalniz_yardimci": false,
+   "tr": [
+    "tarımsal araştırma",
+    "araştırma enstitüsü",
+    "üniversite",
+    "ziraat fakültesi",
+    "akademik"
+   ],
+   "en": [
+    "agricultural research",
+    "research institute",
+    "university",
+    "faculty of agriculture",
+    "cgiar",
+    "cimmyt"
+   ]
+  },
+  "meslek_kurum": {
+   "alan": "G",
+   "ad": "Ziraat odaları, borsalar ve birlikler",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "ziraat odası",
+    "ticaret borsası",
+    "üretici birliği",
+    "birlik"
+   ],
+   "en": [
+    "chamber of agriculture",
+    "commodity exchange",
+    "farmers union",
+    "association"
+   ]
+  },
+  "uluslararasi": {
+   "alan": "G",
+   "ad": "Uluslararası kuruluşlar",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "uluslararası kuruluş",
+    "birleşmiş milletler",
+    "dünya bankası",
+    "=fao",
+    "=oecd"
+   ],
+   "en": [
+    "united nations",
+    "world bank",
+    "=fao",
+    "=oecd",
+    "=ifad",
+    "=wfp",
+    "international organization"
+   ]
+  },
+  "kirsal_kalkinma": {
+   "alan": "G",
+   "ad": "Kırsal kalkınma",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": false,
+   "tr": [
+    "kırsal kalkınma",
+    "kırsal",
+    "köy",
+    "genç çiftçi"
+   ],
+   "en": [
+    "rural development",
+    "rural",
+    "village",
+    "young farmer"
+   ]
+  },
+  "turkiye": {
+   "alan": "H",
+   "ad": "Türkiye tarımı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "türkiye",
+    "anadolu",
+    "çukurova",
+    "adana",
+    "ege",
+    "trakya",
+    "konya"
+   ],
+   "en": [
+    "turkey",
+    "turkiye",
+    "anatolia"
+   ]
+  },
+  "avrupa": {
+   "alan": "H",
+   "ad": "Avrupa tarımı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "avrupa",
+    "avrupa birliği",
+    "=ab"
+   ],
+   "en": [
+    "europe",
+    "european union",
+    "=eu"
+   ]
+  },
+  "abd": {
+   "alan": "H",
+   "ad": "ABD tarımı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "=abd",
+    "amerika birleşik devletleri"
+   ],
+   "en": [
+    "united states",
+    "=usa",
+    "=u.s.",
+    "american"
+   ]
+  },
+  "guney_amerika": {
+   "alan": "H",
+   "ad": "Güney Amerika tarımı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "güney amerika",
+    "brezilya",
+    "arjantin",
+    "şili"
+   ],
+   "en": [
+    "south america",
+    "brazil",
+    "argentina",
+    "chile",
+    "latin america"
+   ]
+  },
+  "afrika": {
+   "alan": "H",
+   "ad": "Afrika tarımı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "afrika",
+    "kenya",
+    "nijerya",
+    "etiyopya"
+   ],
+   "en": [
+    "africa",
+    "kenya",
+    "nigeria",
+    "ethiopia"
+   ]
+  },
+  "asya": {
+   "alan": "H",
+   "ad": "Asya tarımı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "asya",
+    "çin",
+    "hindistan",
+    "japonya",
+    "nepal",
+    "pakistan",
+    "vietnam"
+   ],
+   "en": [
+    "asia",
+    "china",
+    "india",
+    "japan",
+    "nepal",
+    "pakistan",
+    "vietnam"
+   ]
+  },
+  "kanada": {
+   "alan": "H",
+   "ad": "Kanada tarımı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "kanada"
+   ],
+   "en": [
+    "canada",
+    "canadian"
+   ]
+  },
+  "okyanusya": {
+   "alan": "H",
+   "ad": "Okyanusya tarımı",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "avustralya",
+    "yeni zelanda",
+    "okyanusya"
+   ],
+   "en": [
+    "australia",
+    "new zealand",
+    "oceania"
+   ]
+  },
+  "kuresel": {
+   "alan": "H",
+   "ad": "Küresel gıda piyasaları ve karşılaştırma",
+   "motor": "ortak_muhakeme",
+   "hazine_sinif": "arastirma_muhakeme",
+   "alt_modul": "app.arastirma_yurutucu",
+   "agirlik": 1.0,
+   "yalniz_yardimci": true,
+   "tr": [
+    "küresel",
+    "dünya",
+    "ülkeler arası",
+    "karşılaştırma",
+    "iyi uygulama",
+    "teknoloji transferi"
+   ],
+   "en": [
+    "global",
+    "world",
+    "cross-country",
+    "comparison",
+    "best practice",
+    "technology transfer"
+   ]
+  }
+ },
+ "tablolar": {
+  "server_source_status": {
+   "kapsam": "operasyonel",
+   "neden": "kaynak erişim durumu"
+  },
+  "kaynak_ortam_basari": {
+   "kapsam": "operasyonel",
+   "neden": "kaynak başarı sayacı"
+  },
+  "model_usage": {
+   "kapsam": "operasyonel",
+   "neden": "model çağrı sayacı"
+  },
+  "server_packages": {
+   "kapsam": "operasyonel",
+   "neden": "sunucu paket günlüğü"
+  },
+  "server_runs": {
+   "kapsam": "operasyonel",
+   "neden": "sunucu koşu günlüğü"
+  },
+  "run_ledger": {
+   "kapsam": "operasyonel",
+   "neden": "koşu defteri"
+  },
+  "search_engine_runs": {
+   "kapsam": "operasyonel",
+   "neden": "arama motoru koşusu"
+  },
+  "analysis_queue": {
+   "kapsam": "operasyonel",
+   "neden": "analiz kuyruğu durumu"
+  },
+  "cost_doc_progress": {
+   "kapsam": "operasyonel",
+   "neden": "belge indirme ilerlemesi"
+  },
+  "target_progress": {
+   "kapsam": "operasyonel",
+   "neden": "hedef ilerleme raporu"
+  },
+  "source_yield": {
+   "kapsam": "operasyonel",
+   "neden": "kaynak verim sayacı"
+  },
+  "source_files": {
+   "kapsam": "operasyonel",
+   "neden": "kaynak dosya önbelleği"
+  },
+  "audit_results": {
+   "kapsam": "operasyonel",
+   "neden": "editör denetim sonucu"
+  },
+  "decisions": {
+   "kapsam": "operasyonel",
+   "neden": "editör kararı"
+  },
+  "review_queue_listings": {
+   "kapsam": "operasyonel",
+   "neden": "inceleme listesi görünümü"
+  },
+  "erisim_hafizasi": {
+   "kapsam": "operasyonel",
+   "neden": "erişim hafızası"
+  },
+  "intake_sightings": {
+   "kapsam": "gozlem_kaydi",
+   "neden": "haber görülme kaydı; içerik intake_versions'tadır",
+   "ana_tablo": "intake_versions"
+  },
+  "livestock_identity": {
+   "kapsam": "surum_kaydi",
+   "neden": "kimlik satırı; içerik livestock_records'tadır",
+   "ana_tablo": "livestock_records"
+  },
+  "livestock_versions": {
+   "kapsam": "surum_kaydi",
+   "neden": "sürüm satırı; içerik livestock_records'tadır",
+   "ana_tablo": "livestock_records"
+  },
+  "livestock_records": {
+   "kapsam": "veri",
+   "motor": "hayvancilik_arastirmasi",
+   "hazine_sinif": "acik_veri_hayvancilik",
+   "varsayilan_konu": "mera",
+   "metin_alanlari": [
+    "tur",
+    "kalem",
+    "gosterge",
+    "birim"
+   ]
+  },
+  "indicator_observations": {
+   "kapsam": "veri",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "acik_veri",
+   "varsayilan_konu": "fiyat_piyasa",
+   "metin_alanlari": [
+    "metric",
+    "region",
+    "payload"
+   ]
+  },
+  "indicator_verifications": {
+   "kapsam": "veri",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "acik_veri",
+   "varsayilan_konu": "fiyat_piyasa",
+   "metin_alanlari": [
+    "metric",
+    "subject",
+    "region"
+   ]
+  },
+  "cross_verifications": {
+   "kapsam": "veri",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "acik_veri",
+   "varsayilan_konu": "fiyat_piyasa",
+   "metin_alanlari": [
+    "metric",
+    "subject",
+    "domain"
+   ]
+  },
+  "cost_observations": {
+   "kapsam": "veri",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "maliyet_gozlem",
+   "varsayilan_konu": "maliyet",
+   "metin_alanlari": [
+    "product",
+    "subject",
+    "item",
+    "kalem",
+    "series"
+   ]
+  },
+  "open_data_records": {
+   "kapsam": "veri",
+   "motor": "ekonomik_veri",
+   "hazine_sinif": "acik_veri",
+   "varsayilan_konu": "fiyat_piyasa",
+   "metin_alanlari": [
+    "product",
+    "subject",
+    "series",
+    "metric",
+    "title"
+   ],
+   "sozlesme_oncelikli": true
+  },
+  "turkey_candidates": {
+   "kapsam": "metin"
+  },
+  "world_candidates": {
+   "kapsam": "metin"
+  },
+  "comparisons": {
+   "kapsam": "metin"
+  },
+  "feasibility_studies": {
+   "kapsam": "metin"
+  },
+  "intake_versions": {
+   "kapsam": "metin"
+  },
+  "knowledge_entries": {
+   "kapsam": "metin"
+  }
+ },
+ "kesin_eski_siniflar": [
+  "teknoloji",
+  "politika",
+  "uretim_maliyeti",
+  "yatirim",
+  "kurumsal_eksik",
+  "editor_duzeltme",
+  "oneri_sonucu",
+  "kaynak_guvenilirligi",
+  "yem_besin",
+  "eksik_kapanis",
+  "borsa_fiyat",
+  "ekim_takvimi",
+  "maliyet_gozlem",
+  "acik_veri",
+  "acik_veri_hayvancilik",
+  "tuik_gozlem",
+  "tuik_hayvancilik",
+  "bolgesel_istatistik",
+  "arastirma_hayvancilik",
+  "arastirma_agtech",
+  "arastirma_ekonomi"
+ ]
+}

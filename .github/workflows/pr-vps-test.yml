@@ -2,6 +2,7 @@ name: PR VPS test
 # Yayın kapısı kapalı. Bu iş akışı üretimi kurmaz, agroengine-cycle ve stres servisini durdurmaz.
 # Deneme /opt/agroengine-test ve /var/lib/agroengine-test altındadır. main ve data dallarına yazmaz.
 # Eski deneme dizinleri silinmez.
+# Kayıt düzeyindeki veri (SQLite, DuckDB kopyası, örneklem CSV) sunucuda kalır; yalnız özet dışarı alınır.
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +12,7 @@ on:
         default: main
         type: string
       senaryo:
-        description: hepsi / motor-tek / motor-ortak / senaryolar / sinav-80 / durum / temizle-degil
+        description: hepsi / motor-tek / motor-ortak / senaryolar / sinav-80 / durum / temizle-degil / siniflandirma
         required: true
         default: hepsi
         type: choice
@@ -23,6 +24,7 @@ on:
           - sinav-80
           - durum
           - temizle-degil
+          - siniflandirma
   pull_request:
     paths:
       - .github/workflows/pr-vps-test.yml
@@ -104,7 +106,7 @@ jobs:
           test -n "$kosu"
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
-              "tar -C $(printf '%q' "$kosu") -czf - ." > rapor.tgz
+              "tar -C $(printf '%q' "$kosu") --exclude='*.sqlite*' --exclude='*.duckdb*' --exclude='ornek_*.csv' -czf - ." > rapor.tgz
           mkdir -p cikti
           tar -xzf rapor.tgz -C cikti
           echo "test_sha=$(sed -n 's/^test_sha=//p' vps.log | tail -1)"
@@ -160,6 +162,12 @@ jobs:
           if durum != "olculdu":
               print(f"::error::VPS denemesi ölçülmedi: durum={durum} neden={d.get('neden')}")
               sys.exit(1)
+          sf = d.get("siniflandirma")
+          if sf is not None:
+              print("siniflandirma:", json.dumps(sf, ensure_ascii=False)[:3000])
+              if sf.get("durum") != "olculdu" or sf.get("tutar") is not True:
+                  print(f"::error::Sınıflandırma ölçülmedi: {sf.get('durum')} {sf.get('neden')}")
+                  sys.exit(1)
           if d.get("tutar") is not True:
               print("::error::giren = işlenen + atlanan tutmadı")
               sys.exit(1)
