@@ -138,9 +138,24 @@ if ! (cd "$SRC" && as_test PYTHONPATH="$SRC" "$VENV/bin/python" -c 'import app.v
 fi
 echo "import=tamam" >>"$RUN/python-import.log"
 
+UNIT="agroengine-pr-test-${TS}"
+# Bellek, systemd özetinden bağımsız olarak koşu boyunca örneklenir: MemoryCurrent ve cgroup memory.peak.
+bellek_ornekle() {
+  local cg="/sys/fs/cgroup/system.slice/${UNIT}.service"
+  echo "zaman memory_current_bayt cgroup_memory_peak_bayt" >"$RUN/bellek-ornek.txt"
+  while :; do
+    printf '%s %s %s\n' "$(date -u +%H:%M:%S)" \
+      "$(systemctl show -p MemoryCurrent --value "${UNIT}.service" 2>/dev/null || echo -)" \
+      "$(cat "$cg/memory.peak" 2>/dev/null || echo -)" >>"$RUN/bellek-ornek.txt"
+    sleep 2
+  done
+}
+bellek_ornekle &
+ORNEKLEYICI=$!
+
 set +e
 systemd-run --collect --wait --pipe --uid="$TU" \
-  --unit="agroengine-pr-test-${TS}" \
+  --unit="$UNIT" \
   --property=CPUQuota=50% \
   --property=MemoryMax=4G \
   --property=CPUWeight=20 \
@@ -152,9 +167,16 @@ systemd-run --collect --wait --pipe --uid="$TU" \
   >"$RUN/python.log" 2>"$RUN/systemd-run.log"
 KOD=$?
 set -e
+kill "$ORNEKLEYICI" 2>/dev/null || true
+wait "$ORNEKLEYICI" 2>/dev/null || true
 cat "$RUN/python.log"
 # systemd-run --wait sonunda CPU süresi ve bellek tepesini yazar; ölçüm buradan okunur.
 grep -E 'CPU time consumed|Memory peak|Service runtime|Finished with result' "$RUN/systemd-run.log" >"$RUN/kaynak-olcum.txt" || echo "olculemedi: systemd-run ozeti yok" >"$RUN/kaynak-olcum.txt"
+awk 'NR>1 && $2 ~ /^[0-9]+$/ {if ($2>c) c=$2} NR>1 && $3 ~ /^[0-9]+$/ {if ($3>p) p=$3} NR>1 {n++}
+     END {print "ornek_sayisi=" n+0;
+          print "ornek_memory_current_tepe_mb=" (c ? sprintf("%.1f", c/1048576) : "olculemedi");
+          print "ornek_cgroup_peak_mb=" (p ? sprintf("%.1f", p/1048576) : "olculemedi")}' \
+  "$RUN/bellek-ornek.txt" >>"$RUN/kaynak-olcum.txt"
 uretim_fotograf sonra
 if [ "$KOD" -ne 0 ] && [ ! -s "$RUN/vps-test.json" ]; then
   basarisiz calisma "python cikis kodu $KOD; python.log ve systemd-run.log"
