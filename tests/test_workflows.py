@@ -84,3 +84,14 @@ def test_arsiv_birlestirme_erisim_ve_ortam_hafizasini_tasir(tmp_path):
     assert ortam[("TMO", "sunucu")] == (5, 0)  # sunucu satırı korunur
     assert ortam[("TÜİK", "github")] == (2, 1)  # GitHub satırı güncel haliyle geçer
     assert c.execute("SELECT feed_url, fail_streak FROM erisim_hafizasi").fetchall() == [("u2", 2)]
+
+
+def test_kuru_calisma_model_anahtari_vermez_ve_yazmaz():
+    girdiler = WF[True]["workflow_dispatch"]["inputs"] if True in WF else WF["on"]["workflow_dispatch"]["inputs"]
+    assert girdiler["kuru_calisma"]["default"] is False
+    adimlar = WF["jobs"]["intake"]["steps"]
+    anahtarlar = {k: v for a in adimlar for k, v in (a.get("env") or {}).items() if k.endswith("_API_KEY")}
+    assert len(anahtarlar) == 8
+    assert all("!inputs.kuru_calisma" in v for v in anahtarlar.values())
+    assert "!inputs.kuru_calisma" in WF["jobs"]["persist-memory"]["if"]
+    assert WF["jobs"]["intake"]["permissions"]["contents"] == "read"

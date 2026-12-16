@@ -21,6 +21,10 @@ on:
         description: 'Hafıza taze olsa da okumayı çalıştır (elle)'
         type: boolean
         default: false
+      kuru_calisma:
+        description: 'Kuru çalışma: tam hattı çalıştır, model anahtarı verme, data dalına ve issue''lara yazma'
+        type: boolean
+        default: false
   # GitHub zamanlanmış çalışmaları geciktirebilir ya da atlayabilir (7 Aralık gecesi bir çalışma atlandı).
   # Bu yüzden her saat tetiklenir; "gate" işi araştırma hafızası son 3,5 saatte güncellendiyse okumayı atlar.
   # Böylece atlanan bir tetikleme en geç bir saat sonra telafi edilir, kota ise 4 saatlik düzende kalır.
@@ -141,25 +145,25 @@ jobs:
           # tüketiyordu (7 Aralık: 9 taslak kota bittiği için üretilemedi). Kota main ve sunucu çalışmalarına kalır;
           # sağlayıcılar PR'da ayrı "providers" kontrolüyle küçük çağrılarla denenir. Anahtarsız adımlar güvenli yola düşer.
           # Taslak yalnızca reviewed-evidence/ altında editör onaylı alıntı varsa yazılır; anahtar yoksa "blocked".
-          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.ANTHROPIC_API_KEY || '' }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           # Alternatif: Gemini. Hangi anahtar tanımlıysa o kullanılır; ikisi de varsa MODEL_PROVIDER seçer.
-          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.GEMINI_API_KEY || '' }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          GROQ_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GROQ_API_KEY || '' }}
-          MISTRAL_API_KEY: ${{ github.event_name != 'pull_request' && secrets.MISTRAL_API_KEY || '' }}
+          GROQ_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.GROQ_API_KEY || '' }}
+          MISTRAL_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.MISTRAL_API_KEY || '' }}
           MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
-          SAMBANOVA_API_KEY: ${{ github.event_name != 'pull_request' && secrets.SAMBANOVA_API_KEY || '' }}
+          SAMBANOVA_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.SAMBANOVA_API_KEY || '' }}
           SAMBANOVA_MODEL: ${{ vars.SAMBANOVA_MODEL }}
-          OPENROUTER_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OPENROUTER_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.OPENROUTER_API_KEY || '' }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
-          OLLAMA_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OLLAMA_API_KEY || '' }}
+          OLLAMA_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.OLLAMA_API_KEY || '' }}
           OLLAMA_HOST: ${{ vars.OLLAMA_HOST }}
           OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
           # DeepSeek (ücretli, ön ödemeli; editör 11 Aralık 2026, pilot dönemi): yalnız PAID_PROVIDERS=deepseek ile;
           # bakiye tabanı (DEEPSEEK_MIN_BALANCE_USD, varsayılan 2) altında istek gönderilmez. PR'da anahtar verilmez.
-          DEEPSEEK_API_KEY: ${{ github.event_name != 'pull_request' && (secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_KEY) || '' }}
+          DEEPSEEK_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && (secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_KEY) || '' }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
           DEEPSEEK_MIN_BALANCE_USD: ${{ vars.DEEPSEEK_MIN_BALANCE_USD }}
           PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
@@ -234,7 +238,7 @@ jobs:
             pilot-output/drafts/
   persist-memory:
     needs: intake
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.kuru_calisma
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
