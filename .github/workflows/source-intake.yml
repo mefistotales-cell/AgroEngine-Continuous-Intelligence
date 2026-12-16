@@ -21,6 +21,14 @@ on:
         description: 'Hafıza taze olsa da okumayı çalıştır (elle)'
         type: boolean
         default: false
+      kuru_calisma:
+        description: 'Kuru çalışma: tam hattı çalıştır, model anahtarı verme, data dalına ve issue''lara yazma'
+        type: boolean
+        default: false
+      yazim_testi_kosu:
+        description: 'Kontrollü yazım testi: bu koşunun source-intake yapıtı yalnız test/hafiza-yazim dalına yazılır (boş: kapalı)'
+        type: string
+        default: ''
   # GitHub zamanlanmış çalışmaları geciktirebilir ya da atlayabilir (7 Aralık gecesi bir çalışma atlandı).
   # Bu yüzden her saat tetiklenir; "gate" işi araştırma hafızası son 3,5 saatte güncellendiyse okumayı atlar.
   # Böylece atlanan bir tetikleme en geç bir saat sonra telafi edilir, kota ise 4 saatlik düzende kalır.
@@ -47,7 +55,10 @@ jobs:
           EVENT: ${{ github.event_name }}
           REPO: ${{ github.repository }}
           FORCE: ${{ inputs.force }}
+          YAZIM_TESTI: ${{ inputs.yazim_testi_kosu }}
         run: |
+          # Kontrollü yazım testi okumayı yeniden çalıştırmaz (kota harcanmaz); hazır yapıtı kullanır.
+          if [ -n "$YAZIM_TESTI" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           # Kapı zamanlanmış ve elle/sunucu bekçisiyle başlatılan (workflow_dispatch) çalışmalara uygulanır;
           # elle zorlamak için force=true. PR ve push çalışmaları her zaman çalışır (testler).
           if { [ "$EVENT" != "schedule" ] && [ "$EVENT" != "workflow_dispatch" ]; } || [ "$FORCE" = "true" ]; then
@@ -83,6 +94,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt pytest
+      - if: github.event_name != 'pull_request' && inputs.kuru_calisma
+        name: Kuru çalışma bellek örneklemesi (1 sn; yalnız koşu dizinine)
+        run: nohup python scripts/kuru_olcum.py ornekle kuru-olcum > /dev/null 2>&1 &
       # PR: canlı ağ okuması yok; şema, kategori sınıflandırıcı, kaynak/içerik okuma testleri ve sabit örnekle duman testi.
       # Zorunlu kontrol adı (intake) değişmez; canlı okuma push/schedule/workflow_dispatch'te aynen sürer.
       - name: Hızlı PR denetimi (ağsız)
@@ -132,8 +146,14 @@ jobs:
       - if: github.event_name != 'pull_request'
         name: Report archive restore origin
         run: cat pilot-output/memory-restore.json
+      - if: github.event_name != 'pull_request' && inputs.kuru_calisma
+        name: Kuru ölçüm — başlangıç
+        run: python scripts/kuru_olcum.py anlik pilot-output/research.duckdb 0_baslangic kuru-olcum
       - if: github.event_name != 'pull_request'
         run: python -m app.research_memory pilot-output
+      - if: github.event_name != 'pull_request' && inputs.kuru_calisma
+        name: Kuru ölçüm — araştırma hafızası
+        run: python scripts/kuru_olcum.py anlik pilot-output/research.duckdb 1_arastirma_hafizasi kuru-olcum
       - if: github.event_name != 'pull_request'
         name: Dünya–Türkiye eşleştirme ve eksik tespiti (salt okunur)
         env:
@@ -141,25 +161,25 @@ jobs:
           # tüketiyordu (7 Aralık: 9 taslak kota bittiği için üretilemedi). Kota main ve sunucu çalışmalarına kalır;
           # sağlayıcılar PR'da ayrı "providers" kontrolüyle küçük çağrılarla denenir. Anahtarsız adımlar güvenli yola düşer.
           # Taslak yalnızca reviewed-evidence/ altında editör onaylı alıntı varsa yazılır; anahtar yoksa "blocked".
-          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
+          ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.ANTHROPIC_API_KEY || '' }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           # Alternatif: Gemini. Hangi anahtar tanımlıysa o kullanılır; ikisi de varsa MODEL_PROVIDER seçer.
-          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.GEMINI_API_KEY || '' }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          GROQ_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GROQ_API_KEY || '' }}
-          MISTRAL_API_KEY: ${{ github.event_name != 'pull_request' && secrets.MISTRAL_API_KEY || '' }}
+          GROQ_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.GROQ_API_KEY || '' }}
+          MISTRAL_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.MISTRAL_API_KEY || '' }}
           MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
-          SAMBANOVA_API_KEY: ${{ github.event_name != 'pull_request' && secrets.SAMBANOVA_API_KEY || '' }}
+          SAMBANOVA_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.SAMBANOVA_API_KEY || '' }}
           SAMBANOVA_MODEL: ${{ vars.SAMBANOVA_MODEL }}
-          OPENROUTER_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OPENROUTER_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.OPENROUTER_API_KEY || '' }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
-          OLLAMA_API_KEY: ${{ github.event_name != 'pull_request' && secrets.OLLAMA_API_KEY || '' }}
+          OLLAMA_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && secrets.OLLAMA_API_KEY || '' }}
           OLLAMA_HOST: ${{ vars.OLLAMA_HOST }}
           OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
           # DeepSeek (ücretli, ön ödemeli; editör 11 Aralık 2026, pilot dönemi): yalnız PAID_PROVIDERS=deepseek ile;
           # bakiye tabanı (DEEPSEEK_MIN_BALANCE_USD, varsayılan 2) altında istek gönderilmez. PR'da anahtar verilmez.
-          DEEPSEEK_API_KEY: ${{ github.event_name != 'pull_request' && (secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_KEY) || '' }}
+          DEEPSEEK_API_KEY: ${{ github.event_name != 'pull_request' && !inputs.kuru_calisma && (secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_KEY) || '' }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
           DEEPSEEK_MIN_BALANCE_USD: ${{ vars.DEEPSEEK_MIN_BALANCE_USD }}
           PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
@@ -197,6 +217,9 @@ jobs:
           python -m app.comparison.draft pilot-output --reviewed reviewed-evidence --knowledge pilot-output/research.duckdb --queue pilot-output/research.duckdb
           python -m app.image_check pilot-output || echo "::warning::Görsel adayları denetlenemedi"
           python -m app.run_ledger pilot-output
+      - if: github.event_name != 'pull_request' && inputs.kuru_calisma
+        name: Kuru ölçüm — Dünya–Türkiye eşleştirme
+        run: python scripts/kuru_olcum.py anlik pilot-output/research.duckdb 2_eslestirme kuru-olcum
       - if: github.event_name != 'pull_request'
         name: İnceleme kuyruğu önizlemesi (karar destek sütunlarıyla)
         run: python -m app.review_queue pilot-output
@@ -205,6 +228,24 @@ jobs:
         run: |
           cp pilot-output/gaps-report.json pilot-output/gaps-registry.json
           python -m app.comparison.weekly_gaps pilot-output/gaps-registry.json --cards pilot-output/recommendations.json
+      - if: github.event_name != 'pull_request' && inputs.kuru_calisma
+        name: Kuru ölçüm — inceleme kuyruğu ve haftalık eksikler
+        run: python scripts/kuru_olcum.py anlik pilot-output/research.duckdb 3_inceleme_ve_eksikler kuru-olcum
+      - if: github.event_name != 'pull_request' && inputs.kuru_calisma
+        name: Kuru ölçüm — aynı girdilerle ikinci koşu (ağsız yazıcı adımlar)
+        # Yalnız yerel girdiyle hazineye yazan adımlar yeniden çalışır; ağ ve model isteyen adımlar tekrarlanmaz
+        # (ücretsiz kota ve istek sınırları aşılmasın). Beklenen: yeni sürüm/kayıt 0, anahtar tekrarı 0.
+        run: |
+          python -m app.research_memory pilot-output
+          python -m app.comparison.indicators pilot-output/research.duckdb --observations config/indicator_observations.json pilot-output/faostat-observations.json config/official_tables.json pilot-output/faostat-production.json --output pilot-output
+          python -m app.knowledge pilot-output --curated config/knowledge_entries.json --reviewed reviewed-evidence
+          python -m app.review_queue pilot-output
+          python scripts/kuru_olcum.py anlik pilot-output/research.duckdb 4_ikinci_kosu kuru-olcum
+      - if: always() && github.event_name != 'pull_request' && inputs.kuru_calisma
+        name: Kuru ölçüm raporu
+        run: |
+          sleep 2
+          python scripts/kuru_olcum.py rapor kuru-olcum | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always() && github.event_name != 'pull_request'
         with:
@@ -234,7 +275,7 @@ jobs:
             pilot-output/drafts/
   persist-memory:
     needs: intake
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !inputs.kuru_calisma
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -267,67 +308,7 @@ jobs:
           PYTHONPATH: queue-code
         run: |
           mkdir -p memory-data/archive
-          python - <<'PY'
-          import duckdb
-          from pathlib import Path
-          incoming=Path('incoming/research.duckdb').resolve()
-          dest=Path('memory-data/archive/research.duckdb')
-          if not incoming.is_file():
-              raise RuntimeError('Missing archive')
-          if not dest.exists():
-              import shutil
-              shutil.copyfile(incoming,dest)
-          else:
-              c=duckdb.connect(str(dest))
-              c.execute("ATTACH 'incoming/research.duckdb' AS incoming (READ_ONLY)")
-              c.execute("BEGIN")
-              for table in ('intake_versions','intake_sightings'):
-                  c.execute(f"INSERT OR IGNORE INTO {table} SELECT * FROM incoming.{table}")
-              # Kalıcı bilgi birikimi: sürümler eklenir, hiçbiri silinmez.
-              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='knowledge_entries'").fetchone()[0]:
-                  from app.knowledge import DDL
-                  c.execute(DDL)
-                  c.execute("INSERT OR IGNORE INTO knowledge_entries SELECT * FROM incoming.knowledge_entries")
-              # Model kullanımı (günlük kota sayacı) çalışmalar arasında kalıcı.
-              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='model_usage'").fetchone()[0]:
-                  from app.model_router import DDL as USAGE_DDL
-                  c.execute(USAGE_DDL)
-                  c.execute("INSERT OR IGNORE INTO model_usage SELECT * FROM incoming.model_usage")
-              # Çalışma özeti (run ledger) ve kaynak devre kesici geçmişi.
-              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='run_ledger'").fetchone()[0]:
-                  from app.run_ledger import DDL as LEDGER_DDL
-                  c.execute(LEDGER_DDL)
-                  c.execute("INSERT OR IGNORE INTO run_ledger SELECT * FROM incoming.run_ledger")
-              # V9 B: gösterge gözlemleri (sürümlü; değer değişirse yeni satır, eskisi silinmez).
-              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='indicator_observations'").fetchone()[0]:
-                  from app.comparison.indicators import DDL as INDICATOR_DDL
-                  c.execute(INDICATOR_DDL)
-                  c.execute("INSERT OR IGNORE INTO indicator_observations SELECT * FROM incoming.indicator_observations")
-              # Kaynak erişim hafızası (Aşama 4.1): onarım zincirinin öğrendiği yol ve ardışık sonuç; yalnız GitHub
-              # okuması yazar, en son çalışmanın satırı geçerlidir.
-              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='erisim_hafizasi'").fetchone()[0]:
-                  from app.erisim_onarim import DDL as HAFIZA_DDL
-                  c.execute(HAFIZA_DDL)
-                  c.execute("INSERT OR REPLACE INTO erisim_hafizasi SELECT * FROM incoming.erisim_hafizasi")
-              # Ortam başarı hafızası (V7 §25): yalnız ortam='github' satırları; sunucu satırları server-sync.yml ile
-              # yazılır ve gelen (eski) kopya onları ezmez.
-              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='kaynak_ortam_basari'").fetchone()[0]:
-                  from app.toplama_paketi import ORTAM_DDL
-                  c.execute(ORTAM_DDL)
-                  c.execute("INSERT OR REPLACE INTO kaynak_ortam_basari SELECT * FROM incoming.kaynak_ortam_basari WHERE ortam = 'github'")
-              # Bekleyen analiz kuyruğu: görev durumu değişir (bekliyor → tamamlandı), bu yüzden en son çalışmanın
-              # satırı geçerlidir (INSERT OR REPLACE). Gelen arşiv data dalından geri yüklenip güncellendiği için eskisini içerir.
-              # Sunucu tabloları (server_runs, turkey_candidates) yalnızca server-sync.yml ile yazılır; burada dokunulmaz.
-              if c.execute("SELECT count(*) FROM duckdb_tables() WHERE database_name='incoming' AND table_name='analysis_queue'").fetchone()[0]:
-                  from app.analysis_queue import DDL as QUEUE_DDL, COLUMNS as QUEUE_COLUMNS
-                  c.execute(QUEUE_DDL)
-                  cols = ", ".join(QUEUE_COLUMNS)
-                  c.execute(f"INSERT OR REPLACE INTO analysis_queue ({cols}) SELECT {cols} FROM incoming.analysis_queue")
-              c.execute("COMMIT")
-              c.close()
-          if dest.stat().st_size > 90_000_000:
-              raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
-          PY
+          python queue-code/scripts/hafiza_birlestir.py incoming/research.duckdb memory-data/archive/research.duckdb
           python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries","indicator_observations","analysis_queue") if t in names}); c.close()'
       - name: Bekleyen analiz özeti
         env:
@@ -393,3 +374,91 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: queue-code
         run: python -m app.comparison.draft_issues incoming --apply
+  # Kuru çalışma: kalıcı hafıza birleştirmesi persist-memory ile AYNI betikle (scripts/hafiza_birlestir.py) data dalının
+  # koşu içi kopyasına yapılır; iş yalnız okuma iznine sahiptir, data kimliği saklanmaz (persist-credentials: false),
+  # push ve issue adımı yoktur. İkinci birleştirme aynı girdiyle tekrarlanır: yeni satır ve anahtar tekrarı 0 beklenir.
+  persist-memory-kuru:
+    needs: intake
+    if: github.event_name == 'workflow_dispatch' && inputs.kuru_calisma
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: data
+          path: memory-data
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: queue-code
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: source-intake
+          path: incoming
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: Install archive dependency
+        run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 'duckdb>=1.1,<2'
+      - name: Kalıcı hafıza birleştirmesi (kopyada, iki kez; kesinti ve yeniden başlatma) ve mutabakat
+        env:
+          PYTHONPATH: queue-code
+        run: bash queue-code/scripts/kuru_hafiza.sh incoming/research.duckdb memory-data/archive/research.duckdb kuru-hafiza | tee -a "$GITHUB_STEP_SUMMARY"
+  # Kontrollü gerçek yazım testi (editör onayı 16 Aralık 2026). YALNIZ test/hafiza-yazim dalına yazar; hedef
+  # scripts/hafiza_yazim_testi.sh içinde sabittir. data ve main'e yazım yoktur (başları önce/sonra denetlenir).
+  # Girdi: önceki bir kuru çalışmanın source-intake yapıtı (okuma ve model çağrısı tekrarlanmaz).
+  hafiza-yazim-testi:
+    needs: gate
+    if: github.event_name == 'workflow_dispatch' && inputs.yazim_testi_kosu != '' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: hafiza-yazim-testi
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: data
+          path: memory-data
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: queue-code
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: source-intake
+          path: incoming
+          run-id: ${{ inputs.yazim_testi_kosu }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - name: Install archive dependency
+        run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 'duckdb>=1.1,<2'
+      - name: Kontrollü yazım testi ve kesinti-kurtarma kabul raporu
+        env:
+          PYTHONPATH: ${{ github.workspace }}/queue-code
+        run: |
+          set -o pipefail
+          bash queue-code/scripts/hafiza_yazim_testi.sh incoming/research.duckdb memory-data yazim-testi 2>&1 | tee yazim-testi.log
+      - if: always()
+        name: Kabul raporunu özete yaz
+        run: |
+          cat yazim-testi/KABUL_RAPORU.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "kabul raporu üretilmedi" >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"; cat yazim-testi/RAPOR.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hafiza-yazim-testi
+          path: |
+            yazim-testi/*.md
+            yazim-testi/**/*.md
+            yazim-testi/**/anlik.jsonl
+            yazim-testi.log
