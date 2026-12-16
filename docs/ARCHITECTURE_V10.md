@@ -31,7 +31,7 @@ Aşama: **A** = çalışan sistem (bugün), **B** = güçlü sistem, **C** = öl
 
 | Motor | Bugün (V9) | Teknoloji | Aşama |
 |---|---|---|---|
-| Orchestrator | GitHub Actions iş akışları, `app/master_orchestrator.py`, AGENTS.md | LangGraph (çok motorlu görev yönetimi) | C |
+| Orchestrator | GitHub Actions, `app/master_orchestrator.py` (editoryal çizelge), `app/arastirma_yurutucu.py` (13 adım), `app/agroengine_orchestrator.py` (beş motorun dağıtım, devir, bellek ve çelişki katmanı; `docs/AGROENGINE_ORCHESTRATOR.md`) | LangGraph (çok motorlu görev yönetimi) | C |
 | Kaynak keşif | `app/source_intake.py`, `config/global_sources.json`, `app/fairs.py`; `app/content_intake.py` makale metninde etiket yapısı farklı sayfalar için Trafilatura yedeği (B, 7 Aralık) | Trafilatura (haber metni) — B (bağlandı; kazanç `content-report.json` → `by_extractor` ile ölçülür); SearXNG (çok dilli arama), Crawl4AI (sayfa içeriği), Scrapy (sistematik toplama) — C | B / C |
 | Bilimsel araştırma | `config/knowledge_entries.json` (elle, kaynaklı); `app/comparison/science.py`: OpenAlex keşfi, Crossref DOI ve geri çekme denetimi, model ilgi denetimi (çalışıyor) | Semantic Scholar (makale ilişkileri) — ücretsiz API | B |
 | Veri toplama | `app/comparison/faostat.py`, Eurostat/TEPGE gözlemleri; `app/pdf_tables.py` (Docling, 3 günde bir; elle girilen değerleri doğrular, yeni değerleri editöre sunar) | Docling (PDF ve tablo) — B (bağlandı); PaddleOCR (taranmış belge) | B |

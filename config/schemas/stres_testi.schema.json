@@ -169,7 +169,11 @@
           "kilitler",
           "aralik_dk",
           "zaman_asimi_sn",
-          "gundem_alani"
+          "gundem_alani",
+          "gundem_neden",
+          "kaynak",
+          "kapsam",
+          "il_kapsami"
         ],
         "oneOf": [
           {
@@ -265,6 +269,27 @@
               "diger",
               "belirsiz"
             ]
+          },
+          "gundem_neden": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kaynak": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kapsam": {
+            "type": "string",
+            "minLength": 1
+          },
+          "il_kapsami": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kismi_dk": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Çıktı devam diyorsa sonraki denemeden önce beklenecek dakika."
           }
         }
       }

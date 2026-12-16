@@ -42,7 +42,13 @@ def get_json(url, fetcher=None):
         raise ValueError("İzin verilmeyen bilimsel kaynak adresi")
     if fetcher:
         return fetcher(url)
-    req = urllib.request.Request(openalex_url(url), headers={"User-Agent": AGENT, "Accept": "application/json"})
+    from app.dis_kaynak_erisim import anahtar
+    ua = AGENT
+    if host == "api.openalex.org":
+        mail = anahtar("OPENALEX_MAILTO")
+        if mail:
+            ua = f"{AGENT} (mailto:{mail})"
+    req = urllib.request.Request(openalex_url(url), headers={"User-Agent": ua, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
         raw = r.read(3_000_001)
     if len(raw) > 3_000_000:
@@ -77,11 +83,35 @@ def queries(gaps, router=None):
     return {k: (str(out.get(k) or v)[:120]) for k, v in fallback.items()}, "model sorgusu"
 
 
+def _oa_sinif(msg):
+    """OpenAlex hata metnini stres günlüğünün tanıdığı sınıfa çevirir. Metin uydurulmaz."""
+    m = (msg or "").lower()
+    if any(k in m for k in ("429", "rate limit", "rate-limit", "too many", "quota", "daily")):
+        return "HTTP 429"
+    if any(k in m for k in ("401", "403", "unauthor", "forbidden", "api key", "api_key")):
+        return "HTTP 403"
+    return ""
+
+
+def openalex_sonuc(data, ne):
+    """results listesi. Hata gövdesi sessiz boş liste olmaz: nedeni mesajda kalır."""
+    if not isinstance(data, dict):
+        raise ValueError(f"OpenAlex {ne}: yanit_sozluk_degil")
+    if "results" not in data:
+        msg = str(data.get("message") or data.get("error") or "sonuc_alani_yok")[:160]
+        kod = _oa_sinif(msg)
+        raise ValueError(f"OpenAlex {ne}: {kod} {msg}".strip())
+    res = data.get("results")
+    if not isinstance(res, list):
+        raise ValueError(f"OpenAlex {ne}: sonuc_listesi_degil")
+    return res
+
+
 def openalex(query, year_from, fetcher=None):
     params = {"search": query, "filter": f"from_publication_date:{year_from}-01-01,type:article", "per_page": "8",
               "select": "id,doi,title,publication_year,primary_location,cited_by_count,relevance_score,is_retracted,open_access"}
     data = get_json("https://api.openalex.org/works?" + urllib.parse.urlencode(params), fetcher)
-    return data.get("results", [])
+    return openalex_sonuc(data, "arama")
 
 
 def crossref_authors(work):
@@ -221,8 +251,10 @@ def openalex_by_doi(dois, fetcher=None):
         params = {"filter": "doi:" + "|".join(part), "per_page": "50",
                   "select": "doi,open_access,best_oa_location,language,is_retracted"}
         data = get_json("https://api.openalex.org/works?" + urllib.parse.urlencode(params, safe=":|/"), fetcher)
-        for w in data.get("results", []):
+        for w in openalex_sonuc(data, "doi"):
             out[(w.get("doi") or "").removeprefix("https://doi.org/").lower()] = w
+        if fetcher is None and i + 50 < len(dois):
+            time.sleep(1)  # kibar havuz: anahtarsız ortak bütçeyi art arda tüketme
     return out
 
 
@@ -385,7 +417,14 @@ def run(output, router=None, fetcher=None, year_from=None, queue=None, archive=N
     from app.analysis_queue import Queue
     queue = queue if queue is not None else Queue()
     p = Path(output)
-    report = json.loads((p / "gaps-report.json").read_text())
+    rapor_yol = p / "gaps-report.json"
+    if not rapor_yol.is_file():
+        # Eksik raporu yokken OpenAlex'e gidilmez. Çıkış 0 + girdi_yok: 'diger' hata değildir.
+        summary = {"atlandi": "gaps-report yok", "durum": "girdi_yok", "checked": 0, "papers": 0,
+                   "errors": [], "publish_enabled": False}
+        print(json.dumps(summary, ensure_ascii=False))
+        return summary
+    report = json.loads(rapor_yol.read_text())
     year_from = year_from or (time.gmtime().tm_year - MIN_YEAR_SPAN)
     by_id = {g["id"]: g for g in report["gaps"]}
     # Tamamlanmış analiz: aynı gelişme için saklanan yayınlar kullanılır (OpenAlex, Crossref ve model çağrılmaz).
@@ -401,7 +440,7 @@ def run(output, router=None, fetcher=None, year_from=None, queue=None, archive=N
         try:
             results[g["id"]] = papers_for(g, qs[g["id"]], year_from, fetcher)
         except Exception as e:  # tek eksikteki ağ hatası ötekileri durdurmaz
-            errors.append(f"{g['id']}: {type(e).__name__}")
+            errors.append(f"{g['id']}: {type(e).__name__}: {str(e)[:160]}")
             failed[g["id"]] = f"{type(e).__name__}: {str(e)[:160]}"
             results[g["id"]] = []
     flat = [(by_id[gid], paper) for gid, papers in results.items() for paper in papers]
@@ -433,6 +472,9 @@ def run(output, router=None, fetcher=None, year_from=None, queue=None, archive=N
                "papers": sum(len(v) for v in results.values()), "papers_found_before_relevance": found,
                "query_method": method, "relevance_method": relevance, "errors": errors[:10],
                "publish_enabled": False}
+    if not summary["papers"] and failed:
+        kod = _oa_sinif(" ".join(failed.values()))
+        summary["hata_sinifi"] = "429" if "429" in kod else ("erisim" if kod else "diger")
     (p / "science-report.json").write_text(json.dumps({**summary, "queries": qs, "results": results}, ensure_ascii=False, indent=2))
     print(json.dumps(summary, ensure_ascii=False))
     evidence_lines(report, p)

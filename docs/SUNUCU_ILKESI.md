@@ -12,6 +12,10 @@ sunucudan çalıştır."
 
 Sitede otomatik yayın yine kapalıdır (`publish_enabled: false`). Her içerik editör onayından geçer.
 
+**Yayın kapısı (16 Aralık 2026).** `main`'e birleştirme ve sunucu kurulumu ancak GitHub'da yayın çıktıktan, editör haberdar edilip onayladıktan sonra o etiketle yapılır. Yayından önce birleştirme ve kurulum yoktur.
+
+**Kayıt atlanmaz.** Tarama, sınıflama, motor ataması ve motor devrinde her kayıt tek tek işlenir. Atlanan varsa raporda **Atlananlar** (neden ve sayı); yoksa `yok, 0`. İşlenen + atlanan = giren.
+
 ## Kodda nasıl uygulanır
 
 - `app/toplama_paketi.py` `TOPLAMA_ILKESI = "sunucu"`. Sunucunun son 3 günde denediği her kaynak `sunucu`ya

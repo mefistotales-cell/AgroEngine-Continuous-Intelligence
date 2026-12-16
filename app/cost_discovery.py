@@ -868,10 +868,14 @@ def _turkish_spec(spec):
 
 
 def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, today=None, discovery_budget=None,
-        doc_limit=None, clock=None, progress=None, archive=None):
+        doc_limit=None, clock=None, progress=None, archive=None, asama=None, max_docs=None):
     """1) Erişim: her kaynağın belgeleri bulunur (keşif en çok discovery_budget sn). 2) Çıkarım: Türkiye kaynakları önce,
     kaynaklar arasında sırayla; ağır belge (PDF, XLSX) ayrı süreçte belge başına doc_limit sn. Toplam bütçe (budget) işin
-    başından ölçülür: iş akışının 45 dakikalık sınırı aşılmasın. Bütçe dolduğunda kalanlar raporda."""
+    başından ölçülür: iş akışının 45 dakikalık sınırı aşılmasın. Bütçe dolduğunda kalanlar raporda.
+
+    asama 'kesif': yalnız belge kuyruğu, çıkarım yok (sonraki çağrı kaldığı kaynaktan sürer).
+    asama 'belge': kayıtlı kuyruktan en çok max_docs belge. İkisi de verilmezse eski tek koşu.
+    """
     import time
     clock = clock or time.monotonic
     started, budget = clock(), TIME_BUDGET_S if budget is None else budget
@@ -881,11 +885,39 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
     p.mkdir(parents=True, exist_ok=True)
     # Önceki çalışmaların belge ilerleme kayıtları (arşivdeki cost_doc_progress tablosu); yoksa her şey ilk kez okunur.
     progress = dict(progress) if progress is not None else load_progress(archive)
+    kuyruk_yol = p / "kesif-kuyruk.json"
+    if asama == "belge":
+        if not kuyruk_yol.is_file():
+            bos = {"atlandi": "kesif kuyruğu yok", "durum": "girdi_yok", "asama": "belge", "publish_enabled": False}
+            print("COST_DISCOVERY " + json.dumps(bos, ensure_ascii=False))
+            return bos
+        specs = expand(json.loads(Path(sources_path).read_text(encoding="utf-8"))["sources"], today)
+        eski = json.loads(kuyruk_yol.read_text(encoding="utf-8"))
+        by_id = {s["id"]: s for s in specs}
+        order = []
+        for item in eski.get("kayit") or []:
+            spec = by_id.get(item.get("source_id"))
+            doc = item.get("doc")
+            if spec and isinstance(doc, dict) and doc.get("url"):
+                order.append((spec, doc))
+        status = {s["id"]: {"source_id": s["id"], "institution": s.get("institution"), "seed": s.get("seed"),
+                            "access": {"attempted": 0, "ok": 1, "skipped": "keşif önceki çalışmada"},
+                            "extraction": {"read": 0, "with_values": 0, "values": 0}, "errors": []} for s in specs}
+        discovery_s = 0
+        results = []
+        return _cikar(p, order, status, results, tables_of, opener, started, budget, doc_limit, clock, today,
+                      progress, discovery_s, max_docs, asama="belge")
+    onceki = json.loads(kuyruk_yol.read_text(encoding="utf-8")) if (asama == "kesif" and kuyruk_yol.is_file()) else {}
+    gorulen = set(onceki.get("gorulen") or [])
     specs = expand(json.loads(Path(sources_path).read_text(encoding="utf-8"))["sources"], today)
     status, queues = {}, {}
     for spec in specs:
         entry = {"source_id": spec["id"], "institution": spec["institution"], "seed": spec.get("seed"),
                  "access": {"attempted": 1, "ok": 0}, "extraction": {"read": 0, "with_values": 0, "values": 0}, "errors": []}
+        if spec["id"] in gorulen:
+            entry["access"] = {"attempted": 0, "ok": 1, "skipped": "önceki keşifte görüldü"}
+            status[spec["id"]] = entry
+            continue
         if spec.get("access") == "giriş-gerektirir":  # bilinçli atlama: erişim hatası sayılmaz
             entry["access"] = {"attempted": 0, "ok": 0, "skipped": "giriş gerektiriyor; yetkisiz erişim yapılmaz"}
             status[spec["id"]] = entry
@@ -902,8 +934,10 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
                 entry["errors"].append("erişim: " + spec["_seed_error"])
             entry["documents_found"] = len(docs)
             queues[spec["id"]] = [(spec, d) for d in docs]
+            gorulen.add(spec["id"])
         except Exception as e:  # erişilemeyen kaynak: raporda; tahmin yapılmaz
             entry["errors"].append(f"erişim: {type(e).__name__}: {str(e)[:160]}")
+            gorulen.add(spec["id"])
         status[spec["id"]] = entry
     discovery_s = round(clock() - started, 1)
     print(json.dumps({"discovery_s": discovery_s}, ensure_ascii=False), flush=True)
@@ -917,7 +951,26 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
     # Önceki çalışmada yarım kalan ya da bütçe yüzünden atlanan belgeler her şeyden önce gelir (kaldığı yerden devam).
     order.sort(key=lambda sd: (progress.get(sd[1]["url"], {}).get("status") not in UNFINISHED,
                                not _turkish_spec(sd[0]), sd[1]["format"] in ("pdf", "xlsx")))
+    eski_kayit = onceki.get("kayit") or []
+    yeni_kayit = [{"source_id": spec["id"], "doc": doc} for spec, doc in order]
+    birlesik = eski_kayit + yeni_kayit
+    kuyruk_yol.write_text(json.dumps({"gorulen": sorted(gorulen), "kayit": birlesik, "publish_enabled": False},
+                                     ensure_ascii=False), encoding="utf-8")
+    if asama == "kesif":
+        ozet = {"asama": "kesif", "yeni": len(yeni_kayit), "kuyruk": len(birlesik), "devam": len(gorulen) < len(specs),
+                "publish_enabled": False}
+        if not yeni_kayit and not birlesik:
+            ozet["selected"] = 0
+            ozet["processed"] = 0
+        print("COST_DISCOVERY " + json.dumps(ozet, ensure_ascii=False))
+        return ozet
     results = []
+    return _cikar(p, order, status, results, tables_of, opener, started, budget, doc_limit, clock, today,
+                  progress, discovery_s, max_docs, asama=asama)
+
+
+def _cikar(p, order, status, results, tables_of, opener, started, budget, doc_limit, clock, today,
+           progress, discovery_s, max_docs, asama=None):
     worker = DocWorker() if doc_limit and _picklable(tables_of) else None
     warmup = None
     if worker and tables_of is None and any(d["format"] in ("pdf", "xlsx") for _, d in order):
@@ -927,18 +980,24 @@ def run(output, sources_path=SOURCES, opener=None, tables_of=None, budget=None, 
         print(json.dumps({"docling_warmup": warmup}, ensure_ascii=False), flush=True)
     try:
         touched = _extract_all(p, order, status, results, worker, tables_of, opener, started, budget, doc_limit, clock, today,
-                               progress)
+                               progress, max_docs=max_docs)
     finally:
         if worker:
             worker.close()
     report = _build(status, results, discovery_s, touched)
     report["totals"]["docling_warmup"] = warmup
+    if asama:
+        report["asama"] = asama
+    kalan = max_docs is not None and len(order) > max_docs and len(results) >= max_docs
+    report["devam"] = bool(kalan)
     _write(p, report)
     rows, totals, counts = report["sources"], report["totals"], report["by_item"]
     print("COST_DISCOVERY " + json.dumps({"values": len(results), "totals": totals, "by_item": counts, "by_vintage": report["by_vintage"],
                                            "table_presence": [(t["products"], t["cost_table"]) for t in report["table_presence"]],
                                            "sources": {r["source_id"]: {"access": r["access"], "extraction": r["extraction"],
-                                                                        "errors": r["errors"][:2]} for r in rows}}, ensure_ascii=False))
+                                                                        "errors": r["errors"][:2]} for r in rows},
+                                           "devam": report["devam"], "asama": asama or "tam",
+                                           "yeni": len(results)}, ensure_ascii=False))
     return report
 
 
@@ -952,11 +1011,13 @@ UNFINISHED = (PART, SKIPPED)
 CHUNK_PAGES = int(os.environ.get("COST_CHUNK_PAGES", "10"))
 
 
-def _extract_all(p, order, status, results, worker, tables_of, opener, started, budget, doc_limit, clock, today, progress=None):
+def _extract_all(p, order, status, results, worker, tables_of, opener, started, budget, doc_limit, clock, today, progress=None,
+                 max_docs=None):
     """Belgeleri sırayla çıkarır; ilerleme kayıtlarını (url → kayıt) günceller ve bu çalışmada değişenleri döndürür."""
     import hashlib
     progress = {} if progress is None else progress
     touched = {}
+    yeni = 0
 
     def mark(spec, doc, state, reason=None, sha=None, pages_done=0, page_range=None, full_read=False):
         prior = progress.get(doc["url"]) or {}
@@ -997,6 +1058,9 @@ def _extract_all(p, order, status, results, worker, tables_of, opener, started, 
                                                             "status": "önceki çalışmada tamamlandı (aynı sha256), yeniden okunmadı"})
             print(json.dumps({"document": doc["url"][-90:], "atlandı": "önceki çalışmada tamamlandı (aynı sha256)"}, ensure_ascii=False), flush=True)
             continue
+        if max_docs is not None and yeni >= max_docs:
+            break
+        yeni += 1
         resume_from = None
         if prior.get("status") == PART and prior.get("sha256") == sha and prior.get("pages_done"):
             resume_from = int(prior["pages_done"]) + 1  # kaldığı sayfadan devam
@@ -1442,8 +1506,14 @@ def main(argv=None):
     a.add_argument("--sources", default=str(SOURCES))
     a.add_argument("--apply", action="store_true", help="Aday issue'sunu aç/güncelle (yalnızca main)")
     a.add_argument("--archive", help="Önceki çalışmaların ilerleme kaydını okuyacağı DuckDB (yoksa COST_ARCHIVE / memory-data/archive/research.duckdb)")
+    a.add_argument("--asama", choices=["kesif", "belge"], help="kesif: yalnız kuyruk; belge: kayıtlı kuyruktan sınırlı çıkarım")
+    a.add_argument("--butce-sn", type=float, help="bu çağrının süre bütçesi (saniye)")
+    a.add_argument("--belge-ust", type=int, help="belge aşamasında en çok bu kadar yeni belge")
     x = a.parse_args(argv)
-    report = run(x.output, x.sources, doc_limit=DOC_TIME_LIMIT_S, archive=x.archive)
+    butce = x.butce_sn if x.butce_sn is not None else (300 if x.asama == "kesif" else (480 if x.asama == "belge" else None))
+    report = run(x.output, x.sources, doc_limit=DOC_TIME_LIMIT_S if x.asama != "kesif" else None, archive=x.archive,
+                 asama=x.asama, budget=butce, discovery_budget=butce if x.asama == "kesif" else None,
+                 max_docs=x.belge_ust if x.asama == "belge" else None)
     if x.apply:
         if os.environ.get("GITHUB_REF") != "refs/heads/main" or os.environ.get("GITHUB_EVENT_NAME") not in ("schedule", "workflow_dispatch", "push"):
             raise RuntimeError("Issue yazımı yalnızca main çalışmalarında")

@@ -560,6 +560,15 @@ def main(argv=None):
     for g in cfg["gorevler"]:
         if sec and g["no"] not in sec:
             continue
+        hedef = CIKTI / "ham" / f"{g['no']:02d}-{g['ad']}.json"
+        if hedef.exists():
+            try:
+                eski = json.loads(hedef.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                eski = {}
+            if not eski.get("hata"):
+                print(f"{g['no']:02d} mevcut kayıt, atlandı", flush=True)
+                continue
         if time.monotonic() - bas > a.butce_sn:
             print(f"{g['no']:02d} bütçe doldu, başlatılmadı", flush=True)
             continue
@@ -567,12 +576,20 @@ def main(argv=None):
             r = tara(g, cfg, ist)
         except Exception as e:  # noqa: BLE001 — görev çökmesi kayda geçer, diğerleri sürer
             r = {"no": g["no"], "ad": g["ad"], "baslik": g["baslik"], "hata": f"{type(e).__name__}: {e}"[:300]}
-        (CIKTI / "ham" / f"{g['no']:02d}-{g['ad']}.json").write_text(kisisel_temizle(json.dumps(r, ensure_ascii=False, indent=1)), encoding="utf-8")
+        hedef.write_text(kisisel_temizle(json.dumps(r, ensure_ascii=False, indent=1)), encoding="utf-8")
         ad = r.get("adaylar") or []
         print(f"{g['no']:02d} {g['baslik']}: ham {r.get('ham_sonuc')} tekil {r.get('tekil_aday')} ilgili "
               f"{sum(x['karar'] == 'ilgili' for x in ad)} dışlanan {(r.get('dislanan') or {}).get('sayi')} bulgu "
               f"{sum(c['sinif'] == 'bulgu' for x in ad for c in x['cumleler'])} tam metin "
               f"{sum(x['durum'] == 'okundu' for x in r.get('tam_metin') or [])} {r.get('sure_sn')} sn {r.get('hata') or ''}", flush=True)
+    kalan = 0
+    for g in cfg["gorevler"]:
+        if sec and g["no"] not in sec:
+            continue
+        hedef = CIKTI / "ham" / f"{g['no']:02d}-{g['ad']}.json"
+        if not hedef.exists():
+            kalan += 1
+    print(json.dumps({"asama": "tara", "devam": kalan > 0, "kalan": kalan}, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":

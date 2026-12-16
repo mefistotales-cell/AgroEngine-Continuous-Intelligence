@@ -123,4 +123,4 @@ Ayrıntı `docs/SUNUCU_ILKESI.md`.
 | Derin araştırma haftalık programı | `app.derin_arastirma` sunucu döngüsünde (iş akışı dosyası değil); sunucuya dağıtım editör onayı ve süren döngü bitince |
 | Patent ve Ar-Ge okuyucuları | okuyucu `app.patent_kanallari` hazır ve kapalı; lisans doğrulaması ve anahtar bekliyor |
 | TOB/TAGEM derin erişim | envanter (81 il + kurumlar), sunucu erişim ölçümü, erişim hafızası ve PDF kuyruğu hazır (`app.tob_envanter`); ilk sunucu ölçümü dağıtım sonrası; aşama 2 belge işleme (`app.tob_belge`, Docling + Türkçe alan çıkarımı) hazır, sunucuda Docling kurulumu editör onayı bekliyor |
-| 24 saatlik sunucu testi | raporlar koşu başlangıcıyla damgalı; atlanan görev başarılı sayılmaz; Docling kilidi `agir_max` kadar; sınav puanı üretilmez. Bir sonraki sunucu koşusunda doğrulanır |
+| 24 saatlik sunucu testi | motor başına koşu, çıktı, hata, zaman aşımı ve doğrulama ayrı yazılır; beş motor AgroEngine Orchestrator ile devredilir. Bir sonraki sunucu koşusunda doğrulanır |

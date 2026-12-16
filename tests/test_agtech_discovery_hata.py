@@ -96,6 +96,25 @@ def test_rapor_hatayi_gunluge_yazar_ve_cikis_1(tmp_path):
     assert hata_sinifi(metin, 1) == "429"
 
 
+def test_sonucsuz_govde_kapatilir_ve_sinif_gorunur(tmp_path):
+    robots_gate.clear()
+
+    def fetch(url):
+        if str(url).endswith("/robots.txt"):
+            return b"User-agent: *\nAllow: /\n"
+        return b'{"error":"rate limit","message":"daily quota"}'
+
+    out = tmp_path / "d.json"
+    errors = ad.discover(out, terms=["a", "b"], pause=0, fetch=fetch)
+    assert len(errors) == 1
+    assert "HTTP 429" in errors[0][1]
+    akis = io.StringIO()
+    assert ad.report(errors, out, akis) == 1
+    from app.stres_yurutucu import hata_sinifi
+    assert hata_sinifi(akis.getvalue(), 1) == "429"
+    robots_gate.clear()
+
+
 def test_rapor_hatasiz_cikis_0(tmp_path):
     out = tmp_path / "d.json"
     out.write_text(json.dumps({"records": []}), encoding="utf8")

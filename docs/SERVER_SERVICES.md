@@ -1,5 +1,9 @@
 # Sunucu servisleri (V10-C başlangıcı)
 
+**Yayın kapısı (16 Aralık 2026).** Kurulum (`deploy`) ve sunucunun yayın etiketine çekilmesi ancak GitHub yayını çıktıktan ve editör onayladıktan sonra yapılır. Yayından önce birleştirme ve kurulum yoktur.
+
+**Kayıt atlanmaz.** Tarama, sınıflama, motor ataması ve motor devrinde her kayıt tek tek işlenir. Raporda **Atlananlar**: neden ve sayı, yoksa `yok, 0`. İşlenen + atlanan = giren.
+
 Sürekli çalışan, yapay zekâdan bağımsız servisler sunucuda Docker ile çalışır. GitHub Actions düzeni aynen sürer; sunucu paralel çalışır.
 
 ## SearXNG (çok dilli meta arama)

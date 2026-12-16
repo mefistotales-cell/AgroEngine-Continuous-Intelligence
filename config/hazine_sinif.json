@@ -1,0 +1,503 @@
+{
+ "aciklama": "Beş motor ve sınıf sözleşmesi. Her sınıf tam bir motora bağlıdır. Çıktı başka motorun girdisi olabilir. Kayıt atlanmaz. publish_enabled false.",
+ "publish_enabled": false,
+ "es_zamanli": 3,
+ "butce_sn": 30,
+ "motorlar": [
+  {
+   "id": "ortak_muhakeme",
+   "ad": "Ortak muhakeme motoru",
+   "modul": "app.arastirma_yurutucu"
+  },
+  {
+   "id": "agtech_arastirma",
+   "ad": "Agtech araştırma",
+   "modul": "app.agtech"
+  },
+  {
+   "id": "hayvancilik_arastirmasi",
+   "ad": "Hayvancılık araştırması",
+   "modul": "app.hayvancilik"
+  },
+  {
+   "id": "ekonomik_veri",
+   "ad": "Ekonomik veri",
+   "modul": "app.economics"
+  },
+  {
+   "id": "bolgesel_urun_takvimleri",
+   "ad": "Bölgesel ürün takvimleri",
+   "modul": "app.ekim_dikim"
+  }
+ ],
+ "siniflar": [
+  {
+   "id": "teknoloji",
+   "motor": "agtech_arastirma",
+   "rol": "cikti",
+   "kural": "knowledge.kind=technology",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "politika",
+   "motor": "ortak_muhakeme",
+   "rol": "girdi",
+   "kural": "knowledge.kind=policy",
+   "girdi": []
+  },
+  {
+   "id": "uretim_maliyeti",
+   "motor": "ekonomik_veri",
+   "rol": "cikti",
+   "kural": "knowledge.kind=production_cost",
+   "girdi": [
+    "ortak_muhakeme",
+    "agtech_arastirma"
+   ]
+  },
+  {
+   "id": "yatirim",
+   "motor": "ekonomik_veri",
+   "rol": "cikti",
+   "kural": "knowledge.kind=investment",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "kurumsal_eksik",
+   "motor": "ortak_muhakeme",
+   "rol": "girdi",
+   "kural": "knowledge.kind=institutional_gap",
+   "girdi": []
+  },
+  {
+   "id": "editor_duzeltme",
+   "motor": "ortak_muhakeme",
+   "rol": "girdi",
+   "kural": "knowledge.kind=editor_correction",
+   "girdi": []
+  },
+  {
+   "id": "oneri_sonucu",
+   "motor": "ortak_muhakeme",
+   "rol": "cikti",
+   "kural": "knowledge.kind=recommendation_outcome",
+   "girdi": []
+  },
+  {
+   "id": "kaynak_guvenilirligi",
+   "motor": "ortak_muhakeme",
+   "rol": "girdi",
+   "kural": "knowledge.kind=source_reliability",
+   "girdi": []
+  },
+  {
+   "id": "gelisme",
+   "motor": "ortak_muhakeme",
+   "rol": "girdi",
+   "kural": "knowledge.kind=development",
+   "girdi": []
+  },
+  {
+   "id": "yem_besin",
+   "motor": "hayvancilik_arastirmasi",
+   "rol": "cikti",
+   "kural": "knowledge.kind=feed_nutrient",
+   "girdi": [
+    "ekonomik_veri",
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "eksik_kapanis",
+   "motor": "ortak_muhakeme",
+   "rol": "cikti",
+   "kural": "knowledge.kind=gap_closure",
+   "girdi": []
+  },
+  {
+   "id": "borsa_fiyat",
+   "motor": "ekonomik_veri",
+   "rol": "cikti",
+   "kural": "knowledge.kind=market_price",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "arastirma_hayvancilik",
+   "motor": "hayvancilik_arastirmasi",
+   "rol": "cikti",
+   "kural": "research.tema",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "arastirma_agtech",
+   "motor": "agtech_arastirma",
+   "rol": "cikti",
+   "kural": "research.tema",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "arastirma_ekonomi",
+   "motor": "ekonomik_veri",
+   "rol": "cikti",
+   "kural": "research.tema",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "arastirma_muhakeme",
+   "motor": "ortak_muhakeme",
+   "rol": "girdi",
+   "kural": "research.varsayilan",
+   "girdi": []
+  },
+  {
+   "id": "ekim_takvimi",
+   "motor": "bolgesel_urun_takvimleri",
+   "rol": "cikti",
+   "kural": "dosya.ekim",
+   "girdi": [
+    "ortak_muhakeme",
+    "ekonomik_veri"
+   ]
+  },
+  {
+   "id": "maliyet_gozlem",
+   "motor": "ekonomik_veri",
+   "rol": "cikti",
+   "kural": "tablo.cost_observations",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "acik_veri",
+   "motor": "ekonomik_veri",
+   "rol": "cikti",
+   "kural": "tablo.open_data_records",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "acik_veri_hayvancilik",
+   "motor": "hayvancilik_arastirmasi",
+   "rol": "cikti",
+   "kural": "tablo.open_data_records.hayvan",
+   "girdi": [
+    "ekonomik_veri"
+   ]
+  },
+  {
+   "id": "tuik_gozlem",
+   "motor": "ekonomik_veri",
+   "rol": "cikti",
+   "kural": "tablo.tuik",
+   "girdi": [
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "tuik_hayvancilik",
+   "motor": "hayvancilik_arastirmasi",
+   "rol": "cikti",
+   "kural": "tablo.tuik.dairy",
+   "girdi": [
+    "ekonomik_veri"
+   ]
+  },
+  {
+   "id": "bolgesel_istatistik",
+   "motor": "ekonomik_veri",
+   "rol": "cikti",
+   "kural": "tablo.regional_statistics",
+   "girdi": [
+    "bolgesel_urun_takvimleri",
+    "ortak_muhakeme"
+   ]
+  },
+  {
+   "id": "haber_kaydi",
+   "motor": "ortak_muhakeme",
+   "rol": "girdi",
+   "kural": "tablo.intake_versions",
+   "girdi": []
+  },
+  {
+   "id": "siniflanamadi",
+   "motor": "ortak_muhakeme",
+   "rol": "girdi",
+   "kural": "tablo_kurali_yok",
+   "girdi": []
+  }
+ ],
+ "arastirma_kurali": [
+  {
+   "motor": "hayvancilik_arastirmasi",
+   "sinif": "arastirma_hayvancilik",
+   "tema": [
+    "hayvancılık"
+   ],
+   "konu": [
+    "livestock",
+    "feed",
+    "cattle",
+    "dairy"
+   ]
+  },
+  {
+   "motor": "agtech_arastirma",
+   "sinif": "arastirma_agtech",
+   "tema": [
+    "teknoloji",
+    "makine ve alet"
+   ],
+   "konu": [
+    "technology",
+    "machinery"
+   ]
+  },
+  {
+   "motor": "ekonomik_veri",
+   "sinif": "arastirma_ekonomi",
+   "tema": [
+    "tarım ekonomisi",
+    "piyasa"
+   ],
+   "konu": [
+    "economics",
+    "market",
+    "finance",
+    "trade"
+   ]
+  },
+  {
+   "motor": "ortak_muhakeme",
+   "sinif": "arastirma_muhakeme",
+   "tema": [],
+   "konu": [],
+   "varsayilan": true
+  }
+ ],
+ "tuik_tur": {
+  "input_price_index": "ekonomik_veri",
+  "labor_wage": "ekonomik_veri",
+  "producer_price": "ekonomik_veri",
+  "dairy": "hayvancilik_arastirmasi"
+ },
+ "gorev_motor": [
+  {
+   "gorev": "agtech",
+   "motor": "agtech_arastirma",
+   "neden": "agtech_gorevi"
+  },
+  {
+   "gorev": "hayvancilik",
+   "motor": "hayvancilik_arastirmasi",
+   "neden": "hayvancilik_gorevi"
+  },
+  {
+   "gorev": "yem",
+   "motor": "hayvancilik_arastirmasi",
+   "neden": "yem_gorevi"
+  },
+  {
+   "gorev": "borsa",
+   "motor": "ekonomik_veri",
+   "neden": "borsa_gorevi"
+  },
+  {
+   "gorev": "piyasa",
+   "motor": "ekonomik_veri",
+   "neden": "piyasa_gorevi"
+  },
+  {
+   "gorev": "acik_veri",
+   "motor": "ekonomik_veri",
+   "neden": "acik_veri_gorevi"
+  },
+  {
+   "gorev": "tuik_sdmx",
+   "motor": "ekonomik_veri",
+   "neden": "tuik_gorevi"
+  },
+  {
+   "gorev": "maliyet_kesif",
+   "motor": "ekonomik_veri",
+   "neden": "maliyet_kesif_gorevi"
+  },
+  {
+   "gorev": "maliyet_belge",
+   "motor": "ekonomik_veri",
+   "neden": "maliyet_belge_gorevi"
+  },
+  {
+   "gorev": "maliyet_hesap",
+   "motor": "ekonomik_veri",
+   "neden": "maliyet_hesap_gorevi"
+  },
+  {
+   "gorev": "ekonomi",
+   "motor": "ekonomik_veri",
+   "neden": "fizibilite_gorevi"
+  },
+  {
+   "gorev": "iklim",
+   "motor": "bolgesel_urun_takvimleri",
+   "neden": "iklim_takvim_girdisi"
+  },
+  {
+   "gorev": "toprak_sulama",
+   "motor": "bolgesel_urun_takvimleri",
+   "neden": "su_toprak_takvim_girdisi"
+  },
+  {
+   "gorev": "uyari",
+   "motor": "bolgesel_urun_takvimleri",
+   "neden": "meteoroloji_takvim_girdisi"
+  },
+  {
+   "gorev": "haber_zinciri",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "haber_faostat",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "haber_gaps",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "haber_db",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "bilim",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "tam_metin",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "turkiye_arama",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "agris",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "kaynak_kesfi",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "kuresel_kesif",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "onarim_kesfi",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "onarim_adaylari",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "hedef_tazeleme",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "derin_arastirma",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "kuyruk_uret",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "kuyruk_kesfi",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "kaynak_arama",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "v7_dogrulama",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "patent",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "tob_erisim",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "tob_belge",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "grafik",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "arsiv",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  },
+  {
+   "gorev": "sinav",
+   "motor": "ortak_muhakeme",
+   "neden": "ortak_motor_girdisi"
+  }
+ ],
+ "dosyalar": [
+  {
+   "yol": "config/ekim_dikim_takvimi.json",
+   "listeler": [
+    "tkk",
+    "fao",
+    "akademik",
+    "uzman_beyani"
+   ],
+   "sinif": "ekim_takvimi",
+   "motor": "bolgesel_urun_takvimleri"
+  }
+ ]
+}

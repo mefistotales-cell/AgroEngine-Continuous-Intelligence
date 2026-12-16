@@ -41,6 +41,14 @@ Kurallar `.github/rulesets/` altında JSON olarak tutulur. GitHub'da bir kez iç
 
 Ek ayar: **Settings → General → Pull Requests → "Automatically delete head branches"** açık olmalı.
 
+## Yayın kapısı (editör, 16 Aralık 2026)
+
+`main`'e birleştirme ve sunucuya kurulum ancak bir GitHub yayını (release) çıktıktan sonra yapılır. Sıra: yayın yayımlanır, editör bilgilendirilir, editör onaylar, sunucu o yayın etiketine eşitlenir ve ancak ondan sonra kurulur. Yayından önce birleştirme ve kurulum yoktur. İş akışı dosyalarının çalışma mantığı bu notla değişmez; kapı editör onayındadır.
+
+## Kayıt atlanmaz (editör, 16 Aralık 2026)
+
+Tarama, sınıflama, motor ataması ve motorların birbirine devrinde görev, kayıt ya da adım atlanmaz. Her biri tek tek işlenir. İşlenemeyen olursa raporun **Atlananlar** bölümünde nedeni ve sayısı yazılır; hiç yoksa `yok, 0`. İşlenen + atlanan = giren. Sayım tutmazsa rapor başarılı sayılmaz.
+
 ## Pilot geçmişi
 
 `feature/live-pilot` dalındaki 64 özgün commit'in içeriği `main`'dedir (PR #4 ile; fark yalnızca sabitlenmiş Actions sürümleri). Dal 6 Aralık 2026'da silindi. Commit geçmişi `archive/live-pilot-2026-12-06` etiketinde ("Pilot geçmişi arşivi" sürümü) korunuyor.

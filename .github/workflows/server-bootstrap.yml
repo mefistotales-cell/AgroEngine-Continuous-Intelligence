@@ -1,4 +1,9 @@
 name: Server bootstrap
+# Yayın kapısı (editör, 16 Aralık 2026): main birleştirmesi ve bu kurulum ancak GitHub yayını
+# çıktıktan, editör bilgilendirilip onayladıktan sonra o yayın etiketine yapılır. Yayından önce yok.
+# Kayıt atlanmaz: tarama, sınıflama, motor ataması ve motor devrinde her kayıt tek tek işlenir.
+# Atlanan olursa raporda Atlananlar (neden, sayı); yoksa yok, 0. İşlenen + atlanan = giren.
+# Bu yorum iş akışının adımlarını değiştirmez.
 # Sunucu kurulumu (Ubuntu 24.04). Yalnızca elle çalışır. Gerekli sırlar (GitHub Secrets):
 #   SERVER_HOST, SERVER_PORT, SERVER_USER, SERVER_SSH_KEY  (özel anahtar; sohbete/dosyaya yazılmaz)
 #   SERVER_HOST_FINGERPRINT (isteğe bağlı; "SHA256:..." — verilirse sunucu kimliği doğrulanır)

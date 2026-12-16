@@ -97,7 +97,7 @@ def test_gundem_dagilimi_belirsiz_ayri_ve_hedef_yanda():
     s = {(r["olcu"], r["alan"]): r for r in sy.gundem_dagilimi(gor, {e: 0 for e in BEKLENEN})}
     assert s[("gorev", "patent_arge")]["sayi"] == 1 and s[("gorev", "patent_arge")]["hedef_yuzde"] == 15
     assert s[("gorev", "belirsiz")]["sayi"] == 3 and s[("gorev", "belirsiz")]["pay_yuzde"] == 75.0  # boş ve geçersiz de belirsiz
-    assert s[("gorev", "belirsiz")]["hedef_yuzde"] == ""
+    assert s[("gorev", "belirsiz")]["hedef_yuzde"] == "hedef_yok"
     assert len([r for r in s if r[0] == "kuyruk"]) == 7  # her etiket satırı var, sıfır da yazılır
 
 
