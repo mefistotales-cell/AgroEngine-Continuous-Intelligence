@@ -144,6 +144,26 @@ jobs:
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "PR VPS denemesi $ad"
           git push origin HEAD:test/pr-vps-test
+      - name: Sonucu denetle
+        # olculemedi ya da basarisiz yeşil sayılmaz. Rapor dala yazıldıktan sonra karar verilir.
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          k = pathlib.Path("cikti")
+          d = json.loads((k / "vps-test.json").read_text(encoding="utf-8"))
+          for ad in ("kaynak-olcum.txt", "git-sahiplik.txt", "uretim-once.txt", "uretim-sonra.txt"):
+              p = k / ad
+              print(f"--- {ad}")
+              print(p.read_text(encoding="utf-8") if p.exists() else "yok")
+          durum = d.get("durum")
+          print("durum:", durum, "| neden:", d.get("neden", "-"), "| tutar:", d.get("tutar"), "| sinav:", d.get("sinav"))
+          if durum != "olculdu":
+              print(f"::error::VPS denemesi ölçülmedi: durum={durum} neden={d.get('neden')}")
+              sys.exit(1)
+          if d.get("tutar") is not True:
+              print("::error::giren = işlenen + atlanan tutmadı")
+              sys.exit(1)
+          PY
       - name: Anahtarı sil
         if: always()
         run: rm -f ~/.ssh/id_deploy

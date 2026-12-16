@@ -25,53 +25,121 @@ if ! id agroengine-test >/dev/null 2>&1; then
 fi
 chown agroengine-test:agroengine-test "$STATE" "$STATE/runs"
 
+
 SRC="$APP/src"
-# Kaynak dizini agroengine-test kullanıcısına aittir; root git için yalnız bu dizine güven verilir.
-GIT=(git -c "safe.directory=$SRC")
-if [ ! -d "$SRC/.git" ]; then
-  "${GIT[@]}" clone --quiet "$REPO_URL" "$SRC"
-fi
-"${GIT[@]}" -C "$SRC" remote set-url origin "$REPO_URL"
-"${GIT[@]}" -C "$SRC" fetch --quiet origin "$REF"
-"${GIT[@]}" -C "$SRC" checkout --quiet --force FETCH_HEAD
-TEST_SHA="$("${GIT[@]}" -C "$SRC" rev-parse HEAD)"
-SHA7="$("${GIT[@]}" -C "$SRC" rev-parse --short=7 HEAD)"
-if [ -d "$PROD_APP/.git" ]; then
-  PROD_SHA="$(git -c "safe.directory=$PROD_APP" -C "$PROD_APP" rev-parse HEAD)"
-else
-  PROD_SHA="olculemedi"
-fi
-printf 'test_sha=%s\n' "$TEST_SHA"
-printf 'uretim_sha=%s\n' "$PROD_SHA"
+VENV="$APP/venv"
+TU=agroengine-test
+# Test deposundaki git ve python işleri agroengine-test kullanıcısıyla yürür; root git yalnız
+# üretim SHA'sını okur ve orada safe.directory istisnası kullanılmaz.
+as_test() { runuser -u "$TU" -- env HOME="$STATE" GIT_TERMINAL_PROMPT=0 "$@"; }
 
 TS="$(date -u +%Y%m%dT%H%M%SZ)"
-RUN="$STATE/runs/${TS}-${SHA7}"
+RUN="$STATE/runs/${TS}-hazirlik"
 if [ -e "$RUN" ]; then
   echo "kosu dizini zaten var, silinmedi: $RUN" >&2
   exit 2
 fi
-mkdir -p "$RUN"
-printf '%s\n' "$TEST_SHA" >"$RUN/TEST_SHA"
-printf '%s\n' "$PROD_SHA" >"$RUN/URETIM_SHA"
-chown -R agroengine-test:agroengine-test "$SRC" "$RUN" "$APP"
+install -d -o "$TU" -g "$TU" -m 750 "$RUN"
 
-VENV="$APP/venv"
-if [ ! -x "$VENV/bin/python" ]; then
-  runuser -u agroengine-test -- python3 -m venv "$VENV"
-  runuser -u agroengine-test -- "$VENV/bin/pip" install -q -r "$SRC/requirements.txt"
-fi
-
-# Ön denetim kaynak dizininde ve PYTHONPATH ile yapılır; asıl koşuyla aynı koşul.
-IMPORT_HATA="$RUN/import-hatasi.txt"
-if ! (cd "$SRC" && runuser -u agroengine-test -- env PYTHONPATH="$SRC" "$VENV/bin/python" -c 'import app.vps_pr_test') >/dev/null 2>"$IMPORT_HATA"; then
-  if [ -f "$SRC/app/vps_pr_test.py" ]; then NEDEN="app.vps_pr_test ice aktarilamadi; ayrinti import-hatasi.txt"; else NEDEN="bu ref icinde app.vps_pr_test yok"; fi
-  printf '{"durum":"olculemedi","neden":"%s","publish_enabled":false}\n' "$NEDEN" >"$RUN/vps-test.json"
+# Hata olursa koşu dizini, günlükler ve vps-test.json kalır; iş akışı raporu yine alır.
+basarisiz() {
+  local asama="$1" neden="$2"
+  printf '{"durum":"basarisiz","asama":"%s","neden":"%s","publish_enabled":false}\n' "$asama" "$neden" >"$RUN/vps-test.json"
+  uretim_fotograf sonra
   printf 'kosu=%s\n' "$RUN"
   printf 'silinen=0\n'
-  exit 0
+  exit 1
+}
+
+uretim_sha() {
+  # Üretim deposu yalnız okunur. git başarısızsa .git dosyalarından okunur; sahiplik değiştirilmez.
+  if [ ! -d "$PROD_APP/.git" ]; then echo olculemedi; return; fi
+  if git -C "$PROD_APP" rev-parse HEAD 2>/dev/null; then return; fi
+  local head ref
+  head="$(cat "$PROD_APP/.git/HEAD" 2>/dev/null || true)"
+  case "$head" in
+    "ref: "*)
+      ref="${head#ref: }"
+      if [ -f "$PROD_APP/.git/$ref" ]; then cat "$PROD_APP/.git/$ref"
+      else awk -v r="$ref" '$2==r{print $1}' "$PROD_APP/.git/packed-refs" 2>/dev/null | head -1; fi ;;
+    "") echo olculemedi ;;
+    *) echo "$head" ;;
+  esac
+}
+
+uretim_fotograf() {
+  local ek="$1" f="$RUN/uretim-$1.txt"
+  {
+    echo "zaman=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    echo "uretim_sha=$(uretim_sha)"
+    echo "uretim_kod_sahip=$(stat -c '%U:%G %a' "$PROD_APP" 2>/dev/null || echo yok)"
+    echo "uretim_veri_sahip=$(stat -c '%U:%G %a' "$PROD_STATE" 2>/dev/null || echo yok)"
+    echo "--- servisler"
+    systemctl list-units 'agroengine*' --all --no-legend --plain 2>/dev/null | awk '{print $1, $3, $4}' | sort
+    echo "--- yuk"
+    cat /proc/loadavg
+    free -m | awk 'NR==2{print "ram_kullanilan_mb=" $3, "ram_toplam_mb=" $2}'
+  } >"$f" 2>&1 || true
+  [ "$ek" = once ] || true
+}
+
+uretim_fotograf once
+
+sahiplik() {
+  {
+    echo "--- $1"
+    stat -c '%U:%G %a %n' "$APP" "$SRC" "$SRC/.git" "$VENV" "$STATE" 2>&1 || true
+  } >>"$RUN/git-sahiplik.txt"
+}
+sahiplik "once"
+
+# Önceki koşulardan kalan sahiplik: kaynak dizini test kullanıcısına ait değilse yalnız bu dizin düzeltilir.
+if [ -d "$SRC" ] && [ "$(stat -c %U "$SRC")" != "$TU" ]; then
+  echo "duzeltme: $SRC sahibi $(stat -c %U "$SRC") idi, $TU yapildi" >>"$RUN/git-sahiplik.txt"
+  chown -R "$TU:$TU" "$SRC"
+fi
+if [ ! -d "$SRC/.git" ]; then
+  install -d -o "$TU" -g "$TU" -m 755 "$SRC"
+  as_test git clone --quiet "$REPO_URL" "$SRC" >>"$RUN/git.log" 2>&1 || basarisiz git "clone basarisiz; git.log"
+fi
+{
+  as_test git -C "$SRC" remote set-url origin "$REPO_URL" &&
+  as_test git -C "$SRC" fetch --quiet origin "$REF" &&
+  as_test git -C "$SRC" checkout --quiet --force FETCH_HEAD
+} >>"$RUN/git.log" 2>&1 || basarisiz git "remote/fetch/checkout basarisiz; git.log"
+TEST_SHA="$(as_test git -C "$SRC" rev-parse HEAD 2>>"$RUN/git.log")" || basarisiz git "rev-parse basarisiz; git.log"
+SHA7="${TEST_SHA:0:7}"
+sahiplik "git sonrasi"
+PROD_SHA="$(uretim_sha)"
+printf 'test_sha=%s\n' "$TEST_SHA"
+printf 'uretim_sha=%s\n' "$PROD_SHA"
+
+HEDEF="$STATE/runs/${TS}-${SHA7}"
+if [ -e "$HEDEF" ]; then
+  basarisiz hazirlik "kosu dizini zaten var: $HEDEF"
+fi
+mv "$RUN" "$HEDEF"
+RUN="$HEDEF"
+printf '%s\n' "$TEST_SHA" >"$RUN/TEST_SHA"
+printf '%s\n' "$PROD_SHA" >"$RUN/URETIM_SHA"
+
+if [ ! -x "$VENV/bin/python" ]; then
+  install -d -o "$TU" -g "$TU" -m 755 "$VENV"
+  { as_test python3 -m venv "$VENV" && as_test "$VENV/bin/pip" install -q -r "$SRC/requirements.txt"; } \
+    >>"$RUN/python-kurulum.log" 2>&1 || basarisiz python "venv kurulamadi; python-kurulum.log"
 fi
 
-systemd-run --collect --wait --pipe --uid=agroengine-test \
+# İçe aktarma denetimi asıl koşuyla aynı koşulda: kaynak dizininde, PYTHONPATH ile, test kullanıcısıyla.
+if ! (cd "$SRC" && as_test PYTHONPATH="$SRC" "$VENV/bin/python" -c 'import app.vps_pr_test') >"$RUN/python-import.log" 2>&1; then
+  if [ -f "$SRC/app/vps_pr_test.py" ]; then
+    basarisiz python-import "app.vps_pr_test ice aktarilamadi; python-import.log"
+  fi
+  basarisiz python-import "bu ref icinde app.vps_pr_test yok"
+fi
+echo "import=tamam" >>"$RUN/python-import.log"
+
+set +e
+systemd-run --collect --wait --pipe --uid="$TU" \
   --unit="agroengine-pr-test-${TS}" \
   --property=CPUQuota=50% \
   --property=MemoryMax=4G \
@@ -80,7 +148,17 @@ systemd-run --collect --wait --pipe --uid=agroengine-test \
   --setenv=HF_HUB_OFFLINE=1 \
   --setenv=TRANSFORMERS_OFFLINE=1 \
   --setenv=PYTHONPATH="$SRC" \
-  "$VENV/bin/python" -m app.vps_pr_test --senaryo "$SENARYO" --cikti "$RUN" --run-id "${TS}-${SHA7}"
-
+  "$VENV/bin/python" -m app.vps_pr_test --senaryo "$SENARYO" --cikti "$RUN" --run-id "${TS}-${SHA7}" \
+  >"$RUN/python.log" 2>"$RUN/systemd-run.log"
+KOD=$?
+set -e
+cat "$RUN/python.log"
+# systemd-run --wait sonunda CPU süresi ve bellek tepesini yazar; ölçüm buradan okunur.
+grep -E 'CPU time consumed|Memory peak|Service runtime|Finished with result' "$RUN/systemd-run.log" >"$RUN/kaynak-olcum.txt" || echo "olculemedi: systemd-run ozeti yok" >"$RUN/kaynak-olcum.txt"
+uretim_fotograf sonra
+if [ "$KOD" -ne 0 ] && [ ! -s "$RUN/vps-test.json" ]; then
+  basarisiz calisma "python cikis kodu $KOD; python.log ve systemd-run.log"
+fi
+printf 'cikis_kodu=%s\n' "$KOD"
 printf 'kosu=%s\n' "$RUN"
 printf 'silinen=0\n'

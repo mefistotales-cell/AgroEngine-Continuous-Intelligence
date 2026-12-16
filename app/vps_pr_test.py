@@ -387,6 +387,8 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     govde["giren"] = govde["islenen"] + govde["atlanan_sayi"]
     govde["tutar"] = govde["giren"] == govde["islenen"] + govde["atlanan_sayi"]
     govde["damga"] = iso()
+    # Sınav bu süreçte gerçekten koştu; ölçülemeyen görevler ayrıca sayılır ve geçmiş sayılmaz.
+    govde["durum"] = "olculdu"
     rapor_yaz(cikti, run_id, govde)
     return govde
 
