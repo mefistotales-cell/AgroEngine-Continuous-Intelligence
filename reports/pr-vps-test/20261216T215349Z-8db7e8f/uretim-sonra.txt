@@ -1,0 +1,12 @@
+zaman=2026-12-16T22:01:03Z
+uretim_sha=23c939f3e6f23a35daf926c2ba61713f2661dbd9
+uretim_kod_sahip=root:root 755
+uretim_veri_sahip=agroengine:agroengine 750
+--- servisler
+agroengine-cycle.service activating start
+agroengine-cycle.timer active running
+agroengine-watch.service inactive dead
+agroengine-watch.timer active waiting
+--- yuk
+3.21 2.71 1.56 5/343 132668
+ram_kullanilan_mb=2075 ram_toplam_mb=24030
