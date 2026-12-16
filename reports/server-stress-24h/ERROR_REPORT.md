@@ -19,3 +19,4 @@ bilim 1
 - 2026-12-16T05:44:56Z aşama: butunlesik
 - 2026-12-16T09:44:57Z aşama: yogun_arastirma_ogrenme
 - 2026-12-16T13:44:57Z aşama: dayaniklilik
+- 2026-12-16T15:44:58Z aşama: sinav
