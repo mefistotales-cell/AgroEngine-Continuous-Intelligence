@@ -94,10 +94,21 @@ for gecikme in 0.01 0.05 0.2 0.5 1.0; do
   git add archive/yazim-testi.txt; git commit -q -m "Hafıza yazım testi: push kesintisi ($gecikme sn)"
   YEREL=$(git rev-parse HEAD); ESKI=$(uzak_sha $HEDEF)
   set +e; timeout -s KILL $gecikme git push -q origin "HEAD:$HEDEF" 2>/dev/null; pk=$?; set -e
-  OKUNAN=$(uzak_sha $HEDEF)
-  if [ "$OKUNAN" = "$YEREL" ]; then D="uzakta commit oluşmuş"; T="yeniden push yok"
-  elif [ "$OKUNAN" = "$ESKI" ]; then D="uzak eski commit'te"; timeout 120s git push -q origin "HEAD:$HEDEF"; T="push yeniden yapıldı"
-  else D="BEKLENMEYEN uzak SHA $OKUNAN"; T="-"; PUSH_HATA=1; fi
+  # Kesilen push sunucuda sonradan tamamlanabilir (16 Aralık GitHub koşusunda görüldü: ilk ls-remote eski SHA'yı
+  # gösterdi, ardından ref bizim commit'e geçti). Bu yüzden: uzak SHA birkaç kez okunur; yalnız uzak eski commit'te
+  # kalmaya devam ediyorsa push yeniden denenir; push reddedilirse uzak yeniden okunur (kör tekrar yok).
+  D=""; T=""; OKUMA=0
+  for deneme in 1 2 3 4 5 6; do
+    sleep 2; OKUNAN=$(uzak_sha $HEDEF); OKUMA=$((OKUMA+1))
+    if [ "$OKUNAN" = "$YEREL" ]; then D="${D:-uzakta commit oluşmuş}"; T="${T:-yeniden push yok}"; break
+    elif [ "$OKUNAN" = "$ESKI" ]; then
+      [ $deneme -lt 3 ] && continue      # sunucu hâlâ işliyor olabilir; önce bekle
+      D="uzak eski commit'te (${OKUMA}. okuma)"
+      if timeout 120s git push -q origin "HEAD:$HEDEF" 2>> "$O/push-yeniden.log"; then T="push yeniden yapıldı"
+      else T="yeniden push reddedildi → uzak yeniden okundu"; fi
+    else D="BEKLENMEYEN uzak SHA $OKUNAN"; T="-"; PUSH_HATA=1; break; fi
+  done
+  D="$D; ${OKUMA} ls-remote okuması"
   SON=$(uzak_sha $HEDEF)
   # Mükerrer commit yok: yerel commit uzak geçmişte tam bir kez, uzak baş = yerel HEAD.
   git fetch -q origin "$HEDEF"; KEZ=$(git log --format=%H FETCH_HEAD | grep -c "^$YEREL$" || true)
