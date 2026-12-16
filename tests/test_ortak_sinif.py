@@ -1,5 +1,7 @@
 """Ortak sınıflandırma hizmeti. Testler geçici dizinde çalışır; üretim verisine dokunmaz."""
 import csv
+import os
+from pathlib import Path
 import json
 import threading
 import time
@@ -8,6 +10,8 @@ import pytest
 
 from app import ortak_sinif as o
 from app import sinif_normal as sn
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
@@ -522,3 +526,16 @@ def test_hiz_dizini_kaba_aramayla_ayni_sonucu_verir(sz):
         kacan = {t for t in kaba - bulunan if not any(t[0] == b[0] and sn.normalize(t[1].lstrip("=")) in sn.normalize(b[1].lstrip("="))
                                                        for b in bulunan)}
         assert not kacan, (m, kacan)
+
+
+def test_iliskilendirme_karma_tohumundan_bagimsiz():
+    """Aynı girdi farklı PYTHONHASHSEED ile aynı ilişkili listeyi vermeli."""
+    import subprocess, sys
+    kod = ("import json;from app import ortak_sinif as o;"
+           "k=[o.siniflandir({'anahtar':f'a{i}','baslik':b,'kaynak':'x'}) for i,b in enumerate("
+           "['buğday pası ve sarı pas','buğday pası kuraklık','sarı pas buğday hasat','kuraklık sulama buğday',"
+           "'buğday sarı pas fungisit','süt sığırı besi','buğday kuraklık verim']*3)];"
+           "o.iliskilendir(k);print(json.dumps([x['iliskili'] for x in k]))")
+    cikti = {subprocess.run([sys.executable, "-c", kod], capture_output=True, text=True, check=True, cwd=ROOT,
+                            env={**os.environ, "PYTHONHASHSEED": t, "PYTHONPATH": str(ROOT)}).stdout for t in ("1", "2", "3")}
+    assert len(cikti) == 1 and json.loads(cikti.pop())

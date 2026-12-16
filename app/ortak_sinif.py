@@ -894,7 +894,7 @@ def iliskilendir(kararlar, en_cok=5, en_az_ortak=2):
     dizin = defaultdict(list)
     imza = {}
     for k in kararlar:
-        t = {(x["konu"], sn.normalize(x["terim"])) for x in k.get("kanit") or [] if x["yontem"] != "kaynak_ipucu"}
+        t = sorted({(x["konu"], sn.normalize(x["terim"])) for x in k.get("kanit") or [] if x["yontem"] != "kaynak_ipucu"})
         imza[k["anahtar"]] = t
         for x in t:
             if len(dizin[x]) < 200:
@@ -905,7 +905,8 @@ def iliskilendir(kararlar, en_cok=5, en_az_ortak=2):
             for diger in dizin[x]:
                 if diger != k["anahtar"]:
                     sayim[diger] += 1
-        k["iliskili"] = [a for a, n in sayim.most_common(en_cok) if n >= en_az_ortak]
+        # Eşit sayıda ortak kavramda anahtar sırası belirler: sonuç süreçten sürece aynıdır (karma tohumundan bağımsız).
+        k["iliskili"] = [a for a, n in sorted(sayim.items(), key=lambda x: (-x[1], x[0]))[:en_cok] if n >= en_az_ortak]
     return kararlar
 
 
