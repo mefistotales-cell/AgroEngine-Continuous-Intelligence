@@ -1,0 +1,575 @@
+{
+ "kosu": "20261216T204607Z-6297821",
+ "kapsam": {
+  "sayi": 81,
+  "kapsam": "turkiye_81_il",
+  "publish_enabled": false
+ },
+ "kaynak_dosyalar": [
+  "config/agroengine_girdi_fiyatlari.json",
+  "datasets/pazar/borsa_fiyatlari.csv",
+  "config/ekim_dikim_takvimi.json",
+  "datasets/hayvancilik/yem_besin_degerleri.csv"
+ ],
+ "giren": 3927,
+ "islenen": 3927,
+ "atlanan": [],
+ "atlanan_sayi": 0,
+ "tutar": true,
+ "motorlar": {
+  "ortak_muhakeme": {
+   "gorev": 1682,
+   "uretilen": 0,
+   "tuketilen": 1662,
+   "basarili": 1682,
+   "hata": 0,
+   "kalite_ad": "kaynakli_cikti",
+   "kalite": 1660
+  },
+  "agtech_arastirma": {
+   "gorev": 516,
+   "uretilen": 0,
+   "tuketilen": 513,
+   "basarili": 516,
+   "hata": 0,
+   "kalite_ad": "maliyet_degeri_tasiyan",
+   "kalite": 513
+  },
+  "hayvancilik_arastirmasi": {
+   "gorev": 1166,
+   "uretilen": 603,
+   "tuketilen": 225,
+   "basarili": 1166,
+   "hata": 0,
+   "kalite_ad": "olculu_besin",
+   "kalite": 603
+  },
+  "ekonomik_veri": {
+   "gorev": 1682,
+   "uretilen": 516,
+   "tuketilen": 1149,
+   "basarili": 1682,
+   "hata": 0,
+   "kalite_ad": "kaynakli_fiyat",
+   "kalite": 513
+  },
+  "bolgesel_urun_takvimleri": {
+   "gorev": 563,
+   "uretilen": 563,
+   "tuketilen": 0,
+   "basarili": 563,
+   "hata": 0,
+   "kalite_ad": "penceresi_dolu",
+   "kalite": 546
+  }
+ },
+ "matris": {
+  "ortak_muhakeme": {
+   "ortak_muhakeme": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "agtech_arastirma": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "hayvancilik_arastirmasi": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "ekonomik_veri": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "bolgesel_urun_takvimleri": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   }
+  },
+  "agtech_arastirma": {
+   "ortak_muhakeme": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "agtech_arastirma": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "hayvancilik_arastirmasi": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "ekonomik_veri": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "bolgesel_urun_takvimleri": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   }
+  },
+  "hayvancilik_arastirmasi": {
+   "ortak_muhakeme": {
+    "gonderilen": 603,
+    "tuketilen": 603,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "agtech_arastirma": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "hayvancilik_arastirmasi": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "ekonomik_veri": {
+    "gonderilen": 603,
+    "tuketilen": 603,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "bolgesel_urun_takvimleri": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   }
+  },
+  "ekonomik_veri": {
+   "ortak_muhakeme": {
+    "gonderilen": 516,
+    "tuketilen": 513,
+    "reddedilen": 3,
+    "hata": 0
+   },
+   "agtech_arastirma": {
+    "gonderilen": 516,
+    "tuketilen": 513,
+    "reddedilen": 3,
+    "hata": 0
+   },
+   "hayvancilik_arastirmasi": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "ekonomik_veri": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "bolgesel_urun_takvimleri": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   }
+  },
+  "bolgesel_urun_takvimleri": {
+   "ortak_muhakeme": {
+    "gonderilen": 563,
+    "tuketilen": 546,
+    "reddedilen": 17,
+    "hata": 0
+   },
+   "agtech_arastirma": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   },
+   "hayvancilik_arastirmasi": {
+    "gonderilen": 563,
+    "tuketilen": 225,
+    "reddedilen": 338,
+    "hata": 0
+   },
+   "ekonomik_veri": {
+    "gonderilen": 563,
+    "tuketilen": 546,
+    "reddedilen": 17,
+    "hata": 0
+   },
+   "bolgesel_urun_takvimleri": {
+    "gonderilen": 0,
+    "tuketilen": 0,
+    "reddedilen": 0,
+    "hata": 0
+   }
+  }
+ },
+ "red_nedenleri": [
+  {
+   "neden": "bolgesel_urun_takvimleri->ekonomik_veri:pencere_yok",
+   "sayi": 17
+  },
+  {
+   "neden": "bolgesel_urun_takvimleri->hayvancilik_arastirmasi:pencere_yok",
+   "sayi": 17
+  },
+  {
+   "neden": "bolgesel_urun_takvimleri->hayvancilik_arastirmasi:yem_bitkisi_degil",
+   "sayi": 321
+  },
+  {
+   "neden": "bolgesel_urun_takvimleri->ortak_muhakeme:pencere_yok",
+   "sayi": 17
+  },
+  {
+   "neden": "ekonomik_veri->agtech_arastirma:deger_yok",
+   "sayi": 3
+  },
+  {
+   "neden": "ekonomik_veri->ortak_muhakeme:deger_yok",
+   "sayi": 3
+  }
+ ],
+ "celiski": [],
+ "celiski_sayi": 0,
+ "kilit": {
+  "satirlar": [
+   {
+    "motor": "agtech_arastirma",
+    "islem": "kuyruk",
+    "erisim": 2,
+    "bekleme_sayisi": 2,
+    "toplam_ms": 5.954,
+    "p95_ms": 4.227,
+    "max_ms": 4.227,
+    "zaman_asimi": 0,
+    "kilit_hata": 0
+   },
+   {
+    "motor": "agtech_arastirma",
+    "islem": "yaz",
+    "erisim": 2,
+    "bekleme_sayisi": 2,
+    "toplam_ms": 5.494,
+    "p95_ms": 4.017,
+    "max_ms": 4.017,
+    "zaman_asimi": 0,
+    "kilit_hata": 0
+   },
+   {
+    "motor": "ekonomik_veri",
+    "islem": "kuyruk",
+    "erisim": 3,
+    "bekleme_sayisi": 3,
+    "toplam_ms": 21.224,
+    "p95_ms": 13.416,
+    "max_ms": 13.416,
+    "zaman_asimi": 0,
+    "kilit_hata": 0
+   },
+   {
+    "motor": "ekonomik_veri",
+    "islem": "yaz",
+    "erisim": 3,
+    "bekleme_sayisi": 3,
+    "toplam_ms": 20.237,
+    "p95_ms": 12.883,
+    "max_ms": 12.883,
+    "zaman_asimi": 0,
+    "kilit_hata": 0
+   },
+   {
+    "motor": "hayvancilik_arastirmasi",
+    "islem": "kuyruk",
+    "erisim": 1,
+    "bekleme_sayisi": 1,
+    "toplam_ms": 2.603,
+    "p95_ms": 2.603,
+    "max_ms": 2.603,
+    "zaman_asimi": 0,
+    "kilit_hata": 0
+   },
+   {
+    "motor": "hayvancilik_arastirmasi",
+    "islem": "yaz",
+    "erisim": 1,
+    "bekleme_sayisi": 1,
+    "toplam_ms": 2.382,
+    "p95_ms": 2.382,
+    "max_ms": 2.382,
+    "zaman_asimi": 0,
+    "kilit_hata": 0
+   },
+   {
+    "motor": "ortak_muhakeme",
+    "islem": "kuyruk",
+    "erisim": 5,
+    "bekleme_sayisi": 5,
+    "toplam_ms": 62.165,
+    "p95_ms": 47.038,
+    "max_ms": 47.038,
+    "zaman_asimi": 0,
+    "kilit_hata": 0
+   },
+   {
+    "motor": "ortak_muhakeme",
+    "islem": "yaz",
+    "erisim": 5,
+    "bekleme_sayisi": 5,
+    "toplam_ms": 60.854,
+    "p95_ms": 46.737,
+    "max_ms": 46.737,
+    "zaman_asimi": 0,
+    "kilit_hata": 0
+   }
+  ],
+  "kilit_hata": 0,
+  "zaman_asimi": 0,
+  "bekleme_sayisi": 22,
+  "toplam_ms": 180.913
+ },
+ "kilit_karsilastirma": {
+  "once": {
+   "satirlar": [
+    {
+     "motor": "motor_0",
+     "islem": "yaz_kilitli",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 147.019,
+     "p95_ms": 147.019,
+     "max_ms": 147.019,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_1",
+     "islem": "yaz_kilitli",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 22.257,
+     "p95_ms": 22.257,
+     "max_ms": 22.257,
+     "zaman_asimi": 1,
+     "kilit_hata": 1
+    },
+    {
+     "motor": "motor_2",
+     "islem": "yaz_kilitli",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 21.406,
+     "p95_ms": 21.406,
+     "max_ms": 21.406,
+     "zaman_asimi": 1,
+     "kilit_hata": 1
+    },
+    {
+     "motor": "motor_3",
+     "islem": "yaz_kilitli",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 21.124,
+     "p95_ms": 21.124,
+     "max_ms": 21.124,
+     "zaman_asimi": 1,
+     "kilit_hata": 1
+    },
+    {
+     "motor": "motor_4",
+     "islem": "yaz_kilitli",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 21.141,
+     "p95_ms": 21.141,
+     "max_ms": 21.141,
+     "zaman_asimi": 1,
+     "kilit_hata": 1
+    }
+   ],
+   "kilit_hata": 4,
+   "zaman_asimi": 4,
+   "bekleme_sayisi": 5,
+   "toplam_ms": 232.947,
+   "yol": "wal_yok_kisa_timeout"
+  },
+  "sonra": {
+   "satirlar": [
+    {
+     "motor": "motor_0",
+     "islem": "kuyruk",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 9.63,
+     "p95_ms": 9.63,
+     "max_ms": 9.63,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_0",
+     "islem": "yaz",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 8.008,
+     "p95_ms": 8.008,
+     "max_ms": 8.008,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_1",
+     "islem": "kuyruk",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 9.753,
+     "p95_ms": 9.753,
+     "max_ms": 9.753,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_1",
+     "islem": "yaz",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 0.428,
+     "p95_ms": 0.428,
+     "max_ms": 0.428,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_2",
+     "islem": "kuyruk",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 9.901,
+     "p95_ms": 9.901,
+     "max_ms": 9.901,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_2",
+     "islem": "yaz",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 0.44,
+     "p95_ms": 0.44,
+     "max_ms": 0.44,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_3",
+     "islem": "kuyruk",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 9.83,
+     "p95_ms": 9.83,
+     "max_ms": 9.83,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_3",
+     "islem": "yaz",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 0.41,
+     "p95_ms": 0.41,
+     "max_ms": 0.41,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_4",
+     "islem": "kuyruk",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 9.712,
+     "p95_ms": 9.712,
+     "max_ms": 9.712,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    },
+    {
+     "motor": "motor_4",
+     "islem": "yaz",
+     "erisim": 1,
+     "bekleme_sayisi": 1,
+     "toplam_ms": 0.336,
+     "p95_ms": 0.336,
+     "max_ms": 0.336,
+     "zaman_asimi": 0,
+     "kilit_hata": 0
+    }
+   ],
+   "kilit_hata": 0,
+   "zaman_asimi": 0,
+   "bekleme_sayisi": 10,
+   "toplam_ms": 58.448,
+   "yol": "wal_tek_yazici",
+   "duran_satir": 100,
+   "beklenen_satir": 100,
+   "kayip": 0
+  }
+ },
+ "eszaman": {
+  "once": {
+   "calisan_ort": 0.967,
+   "calisan_tepe": 1,
+   "bos_slot_yuzde": 3.27,
+   "kuyruk_bekleme_sn": 0.0,
+   "sure_sn": 0.175,
+   "ornek": 10,
+   "verim_saat": 80922876.1,
+   "bellek_zirve_kb": 161392,
+   "es_zamanli": 1
+  },
+  "sonra": {
+   "calisan_ort": 1.108,
+   "calisan_tepe": 2,
+   "bos_slot_yuzde": 77.84,
+   "kuyruk_bekleme_sn": 0.0,
+   "sure_sn": 0.12,
+   "ornek": 10,
+   "verim_saat": 118111463.8,
+   "bellek_zirve_kb": 161392,
+   "es_zamanli": 5
+  },
+  "calisan_ort": 1.108,
+  "calisan_tepe": 2,
+  "bos_slot_yuzde": 77.84,
+  "kuyruk_bekleme_sn": 0.0,
+  "sure_sn": 0.12,
+  "ornek": 10,
+  "verim_saat": 118111463.8,
+  "bellek_once_kb": 161392,
+  "bellek_sonra_kb": 161392,
+  "bellek_zirve_kb": 161392
+ },
+ "publish_enabled": false
+}
