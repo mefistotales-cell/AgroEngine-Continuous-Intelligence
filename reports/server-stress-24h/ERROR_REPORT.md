@@ -17,3 +17,4 @@ bilim 1
 - 2026-12-15T21:44:57Z aşama: bilim_patent_teknoloji
 - 2026-12-16T01:44:56Z aşama: hayvancilik_yem_maliyet
 - 2026-12-16T05:44:56Z aşama: butunlesik
+- 2026-12-16T09:44:57Z aşama: yogun_arastirma_ogrenme
