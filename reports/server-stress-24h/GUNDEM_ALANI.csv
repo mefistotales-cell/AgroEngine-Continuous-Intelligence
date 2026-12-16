@@ -181,3 +181,17 @@ saat,olcu,alan,sayi,sure_sn,pay_yuzde,hedef_yuzde
 13,kuyruk,iklim_su_toprak,0,,0.0,10
 13,kuyruk,diger,0,,0.0,
 13,kuyruk,belirsiz,0,,0.0,
+14,gorev,tarim_teknolojisi,1,50.0,2.3,25
+14,gorev,hayvancilik_yem,2,20.0,4.5,25
+14,gorev,uretim_maliyetleri,2,35.0,4.5,25
+14,gorev,patent_arge,0,0.0,0.0,15
+14,gorev,iklim_su_toprak,3,40.0,6.8,10
+14,gorev,diger,1,5.0,2.3,
+14,gorev,belirsiz,35,3031.6,79.5,
+14,kuyruk,tarim_teknolojisi,0,,0.0,25
+14,kuyruk,hayvancilik_yem,0,,0.0,25
+14,kuyruk,uretim_maliyetleri,4,,100.0,25
+14,kuyruk,patent_arge,0,,0.0,15
+14,kuyruk,iklim_su_toprak,0,,0.0,10
+14,kuyruk,diger,0,,0.0,
+14,kuyruk,belirsiz,0,,0.0,
