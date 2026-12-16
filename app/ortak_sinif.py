@@ -79,6 +79,11 @@ class Sozluk:
                 if d and (d[0], d[1]) not in gorulen:
                     gorulen.add((d[0], d[1]))
                     self.terimler.append((kid, d))
+        # Hız dizini: terimin her biçiminin ilk 3 harfi → terim sırası. Eşleşme kuralı değişmez; yalnız aday daralır.
+        self.dizin = defaultdict(set)
+        for i, (_, d) in enumerate(self.terimler):
+            for b in d[1]:
+                self.dizin[b.split()[0][:3]].add(i)
         self.ipuclari = [dict(i, desen_n=sn.normalize(i["desen"])) for i in veri.get("kaynak_ipucu") or []]
         self.kapsam = veri["kapsam"]
         self.tablolar = veri.get("tablolar") or {}
@@ -242,9 +247,15 @@ def kural_degerlendir(kayit, sozluk):
         "yol": sn.AlanMetni(kayit["yol"]), "icerik": sn.AlanMetni(kayit["icerik"][:sinir]),
     }
     aday = defaultdict(list)
-    for kid, d in sozluk.terimler:
+    dolu = {a: m for a, m in alanlar.items() if m.kume}
+    adaylar = set()
+    for m in dolu.values():
+        for sz_ in m.kume:
+            adaylar |= sozluk.dizin.get(sz_[:3], set())
+    for i in sorted(adaylar):
+        kid, d = sozluk.terimler[i]
         en_iyi, alan_adi = 0.0, None
-        for a, m in alanlar.items():
+        for a, m in dolu.items():
             w = agir.get(a, 0)
             if w > en_iyi and m.var_mi(d):
                 en_iyi, alan_adi = w, a
@@ -1158,13 +1169,14 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
     yanit = kuyruk.isle(sure_sn=ai_sure_sn)
     t_ai = time.monotonic() - t0 - t_kural
     son = []
+    bekleyen_var = kuyruk.bekleyen() > 0
     for k in kararlar:
         ai = hemen.get(k["anahtar"]) or yanit.get(k["icerik_ozeti"])
         if ai and k.get("_kayit"):
             son.append(birlestir(k, ai, sozluk))
         else:
             if k.get("ai_gerekli") and k["durum"] != "atandi":
-                k = dict(k, neden="ai_degerlendirmesi_bekliyor" if kuyruk.bekleyen() else k["neden"])
+                k = dict(k, neden="ai_degerlendirmesi_bekliyor" if bekleyen_var else k["neden"])
             son.append(k)
     yaz2 = depo.kararlari_yaz(kosu, son)
     eksik = eksik_haritasi(son, sozluk)

@@ -502,3 +502,23 @@ def test_surumler_tek_ana_haberde_benzer_baslik_birlesmez(tmp_path, sz):
     m = r["okuma_mutabakati"]["intake_versions"]
     assert m["fiziksel_satir"] == 3 and m["benzersiz_haber"] == 2 and m["tekrar_surumu"] == 1 and m["tutar"]
     assert m["payload_kaybi"] == 0 and m["gecerli_json"] == 3
+
+
+def test_hiz_dizini_kaba_aramayla_ayni_sonucu_verir(sz):
+    """Dizin yalnız adayları daraltır; eşleşme kuralı aynı kalmalı."""
+    metinler = ["U.S. drought and wheat yield", "Toprağın organik maddesi, damla sulama", "AI ve IoT sensörleri",
+                "Dairy cattle feed; silage; =et fiyatı", "Merhaba dünya", "Zirai don ve ayaz uyarısı Adana"]
+    for m in metinler:
+        k = o.kayit_hazirla({"title": m, "description": m})
+        alanlar = {"baslik": sn.AlanMetni(k["baslik"]), "aciklama": sn.AlanMetni(k["aciklama"])}
+        kaba = set()
+        for kid, d in sz.terimler:
+            if any(a.var_mi(d) for a in alanlar.values()):
+                kaba.add((kid, d[2]))
+        _, kanit = o.kural_degerlendir(k, sz)
+        bulunan = {(x["konu"], x["terim"]) for x in kanit if x["yontem"] != "kaynak_ipucu"}
+        assert bulunan <= kaba, m
+        # kaba aramada bulunup dizinde kaçırılan terim yok (aynı alanda daha uzun terimin içinde kalanlar hariç)
+        kacan = {t for t in kaba - bulunan if not any(t[0] == b[0] and sn.normalize(t[1].lstrip("=")) in sn.normalize(b[1].lstrip("="))
+                                                       for b in bulunan)}
+        assert not kacan, (m, kacan)
