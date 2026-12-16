@@ -14,6 +14,10 @@ on:
         description: Hayvancılık kayıtlarını ortak arşive aktar
         type: boolean
         default: false
+      kuru_calisma:
+        description: Tam sistem denemesi; data dalına ve issue'lara yazmaz (sunucu yalnız okunur)
+        type: boolean
+        default: false
   schedule:
     - cron: '53 */2 * * *'
   pull_request:
@@ -129,6 +133,7 @@ jobs:
               --status memory-data/archive/server-status.json
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
       - name: editör örneklem denetimi (haftalık issue, kapanan kararlar hazineye)
+        if: ${{ !inputs.kuru_calisma }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m app.sample_audit sync --archive memory-data/archive/research.duckdb || echo "::warning::Örneklem denetimi bu çalışmada yapılamadı"
@@ -156,10 +161,27 @@ jobs:
           test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
           test "$(stat -c%s memory-data/archive/consistency.duckdb)" -le 90000000
       - name: tutarlılık incelemesi (editör issue'su; liste boşsa kapanır)
+        if: ${{ !inputs.kuru_calisma }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m app.consistency issue --archive memory-data/archive/research.duckdb || echo "::warning::Tutarlılık issue'su bu çalışmada güncellenemedi"
+      - name: kuru çalışma özeti (yazım yok)
+        if: ${{ inputs.kuru_calisma }}
+        run: |
+          python3 - <<'PY'
+          import json, os, duckdb
+          for f in ("research.duckdb", "consistency.duckdb", "tuik.duckdb"):
+              p = f"memory-data/archive/{f}"
+              if os.path.exists(p):
+                  print(f, os.path.getsize(p), "bayt", "sınır altı" if os.path.getsize(p) <= 90_000_000 else "SINIR ÜSTÜ")
+          with duckdb.connect("memory-data/archive/research.duckdb", read_only=True) as db:
+              t = sorted(r[0] for r in db.execute("SELECT table_name FROM duckdb_tables()").fetchall())
+              print(json.dumps({x: db.execute(f'SELECT count(*) FROM "{x}"').fetchone()[0] for x in t}, ensure_ascii=False))
+          PY
+          git -C memory-data status --short | head -20
+          echo "Kuru çalışma: data dalına yazılmadı, issue güncellenmedi."
       - name: data dalına yaz ve doğrula
+        if: ${{ !inputs.kuru_calisma }}
         working-directory: memory-data
         run: |
           git config user.name 'agroengine-memory[bot]'
