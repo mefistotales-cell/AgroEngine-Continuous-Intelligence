@@ -29,11 +29,11 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 1117 / 13996 (%7.98), çelişkili anahtar 582
-- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | exports → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | barley | 2026/27 | production → değerler (tabloda)
-- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | imports → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-09 | en_yuksek → değerler (tabloda)
-- çelişki örneği (open_data_records): gaziantep ticaret borsası | gaziantep | wheat | 2026-12-11 | miktar → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | maize | 2026/27 | production → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | sunflower | 2026/27 | domestic consumption → değerler (tabloda)
+- çelişki örneği (open_data_records): usda psd | türkiye | wheat | 2026/27 | imports → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-10 | en_yuksek → değerler (tabloda)
+- çelişki örneği (open_data_records): gaziantep ticaret borsası | gaziantep | antep fis.boz.kavlak | 2026-12-11 | en_dusuk → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 32, teknoloji 0; nedenler {'research': {'atıf': 32}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19365
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
