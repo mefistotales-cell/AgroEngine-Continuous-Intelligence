@@ -92,6 +92,22 @@ da hangi adayın en son okunduğuna bağlıdır.
    - Sınıf 4'te her adayın kendi kararı olur.
    - Eski anahtarla yazılmış test geçmişi silinmez.
 
+## Uygulama ve test planı (karar: 17 Aralık 2026)
+- Bu model `claude/tekrar-anahtar-raporu` dalında **öneri** olarak kalır.
+- Uygulama **ayrı bir geliştirme dalında** yapılır ve **ayrı PR** açılır. Bellek optimizasyonundan (`claude/bellek-akis`) bağımsızdır.
+- **Kod yazımına ve birleştirmeye başlamadan önce kullanıcı onayı beklenir.**
+
+Kabul testleri (her senaryo ayrı test):
+
+| # | Senaryo | Beklenen |
+|---|---|---|
+| T1 | **Aynı haber farklı günlerde gelir** (6.892 gözlem) | **Yeni bilgi kaydı oluşmaz**; **görülme geçmişi kaybolmaz** (her `observed` tarihi kayıtlı ve sayılabilir) |
+| T2 | **Aynı boşluğa bağlı farklı adaylar** (1.301 aday) | Her aday **kendi kimliğini ve kararını** korur; adaylar tek kayda **indirgenmez** |
+| T3 | **Birebir aynı kayıt tekrar gelir** (gerçek mükerrer) | Tek kayıt kalır; **yeni kayıt ya da yeni sürüm oluşmaz**; geliş sayısı izlenir |
+| T4 | **Eski kayıtlarla geriye dönük uyumluluk** | Eski anahtarlı test geçmişi silinmez, değişmez. Eski→yeni eşleme kayıt kayıt doğrulanır: kaynak kayıt kaybı 0, sürüm geçmişi kaybı 0, yanlış birleştirme 0 |
+| T5 | **Aynı veriyle ikinci koşu** | `yeni_surum = 0`, satır sayısı değişmez |
+| T6 | **Gerçek veri kopyası** (`research.duckdb` kopyası, salt okuma) | T1–T5 gerçek verinin kopyası üzerinde de tekrarlanır; arşivin SHA-256 özeti değişmez |
+
 ## Kanıt dosyaları (oturum çalışma alanı)
 - Analiz betiği ve çıktısı: `tekrar/analiz.py`, `tekrar/analiz.json` (salt okuma).
 - İkinci koşu karşılaştırması: `bel2/ikinci/` (eski ve yeni kod: +3.012 satır, aynı).
