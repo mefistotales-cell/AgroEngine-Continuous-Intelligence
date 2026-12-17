@@ -3411,6 +3411,145 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "9521fa134705e973",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "3 farmers say weather rewrote the 2026 cotton season — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agee.2017.06.004",
+        "https://doi.org/10.1016/j.fcr.2021.108202",
+        "https://doi.org/10.1016/j.jafr.2022.100348",
+        "https://www.farmprogress.com/cotton/3-farmers-say-weather-rewrote-the-2026-cotton-season"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/cotton/3-farmers-say-weather-rewrote-the-2026-cotton-season",
+      "development_title": "3 farmers say weather rewrote the 2026 cotton season",
+      "development_region": "ABD",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "3 farmers say weather rewrote the 2026 cotton season"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
+          "turkish_domain": true,
+          "last_seen": "20261217T102804Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/turkiye-de-pamuk-hangi-bolgede-yetisir",
+          "domain": "hektas.com.tr",
+          "title": "Türkiye'de Pamuk Hangi Bölgede Yetişir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T102804Z"
+        },
+        {
+          "url": "https://itb.org.tr/uploads/blog/turkiye-pamuk-durumundaki-gelismeler.pdf",
+          "domain": "itb.org.tr",
+          "title": "TÜRKİYE PAMUK DURUMUNDAKİ GELİŞMELER",
+          "turkish_domain": true,
+          "last_seen": "20261217T102804Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agee.2017.06.004",
+          "url": "https://doi.org/10.1016/j.agee.2017.06.004",
+          "title": "Interactive effects of elevated CO2, temperature and extreme weather events on soil nitrogen and cotton productivity indicate increased variability of cotton production under future climate regimes",
+          "year": 2017,
+          "venue": "Agriculture, Ecosystems &amp; Environment",
+          "authors": [
+            "Osanai, Yui",
+            "Tissue, David T.",
+            "Bange, Michael P.",
+            "Braunack, Michael V.",
+            "Anderson, Ian C.",
+            "Singh, Brajesh K."
+          ],
+          "cited_by": 22,
+          "term_overlap": 4,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2660432066"
+        },
+        {
+          "doi": "10.1016/j.fcr.2021.108202",
+          "url": "https://doi.org/10.1016/j.fcr.2021.108202",
+          "title": "The relative impacts of changes in plant density and weather on cotton yield variability",
+          "year": 2021,
+          "venue": "Field Crops Research",
+          "authors": [
+            "Li, Xiaofei",
+            "Lei, Yaping",
+            "Han, Yingchun",
+            "Wang, Zhanbiao",
+            "Wang, Guoping",
+            "Feng, Lu",
+            "Du, Wenli",
+            "Fan, Zhengyi",
+            "Yang, Beifang",
+            "Xiong, Shiwu",
+            "Xing, Fangfang",
+            "Xin, Minghua",
+            "Li, Yabing"
+          ],
+          "cited_by": 39,
+          "term_overlap": 4,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3172217237"
+        },
+        {
+          "doi": "10.1016/j.jafr.2022.100348",
+          "url": "https://doi.org/10.1016/j.jafr.2022.100348",
+          "title": "Impact of recent climate change on cotton and soybean yields in the southeastern United States",
+          "year": 2022,
+          "venue": "Journal of Agriculture and Food Research",
+          "authors": [
+            "Sharma, Ramandeep Kumar",
+            "Kumar, Sunny",
+            "Vatta, Kamal",
+            "Dhillon, Jagmandeep",
+            "Reddy, Krishna N."
+          ],
+          "cited_by": 52,
+          "term_overlap": 3,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2666154322000813/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4288926106"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "965a4105900de97a",
       "type": "practice_absent",
       "title": "L’excès de soja peut tuer — Türkiye karşılığı bulunamadı",
@@ -6254,6 +6393,109 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "2471918011212ce7",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soja sobe em Chicago com avanço do petróleo — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.25236/ajbm.2026.080810",
+        "https://doi.org/10.3390/su10041199",
+        "https://www.agrolink.com.br/noticias/soja-sobe-em-chicago-com-avanco-do-petroleo_522511.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/soja-sobe-em-chicago-com-avanco-do-petroleo_522511.html",
+      "development_title": "Soja sobe em Chicago com avanço do petróleo",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Soja sobe em Chicago com avanço do petróleo"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.bigjoy.com.tr/blog/soya-nedir",
+          "domain": "bigjoy.com.tr",
+          "title": "Soya Nedir? Soya İçeren Besinler ve Faydaları - bigjoy.com.tr",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.lezzet.com.tr/lezzetten-haberler/soya-nedir-soya-urunleri-nelerdir",
+          "domain": "lezzet.com.tr",
+          "title": "Soya Nedir, Soya Ürünleri Nelerdir? - Lezzet",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/su10041199",
+          "url": "https://doi.org/10.3390/su10041199",
+          "title": "Agricultural Commodities and Crude Oil Prices: An Empirical Investigation of Their Relationship",
+          "year": 2018,
+          "venue": "Sustainability",
+          "authors": [
+            "Zafeiriou, Eleni",
+            "Arabatzis, Garyfallos",
+            "Karanikola, Paraskevi",
+            "Tampakis, Stilianos",
+            "Tsiantikoudis, Stavros"
+          ],
+          "cited_by": 82,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2071-1050/10/4/1199/pdf?version=1525348665",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2799997024"
+        },
+        {
+          "doi": "10.25236/ajbm.2026.080810",
+          "url": "https://doi.org/10.25236/ajbm.2026.080810",
+          "title": "An Empirical Study on the Impacts of Crude Oil Prices and Investor Sentiment on Soybean Futures Returns",
+          "year": 2026,
+          "venue": "Academic Journal of Business &amp; Management",
+          "authors": [],
+          "cited_by": 0,
+          "term_overlap": 4,
+          "open_access": "https://francis-press.com/uploads/papers/1WBvpnFg80DgG3CHlf5zyw0M9GoCN8CHznTQ3qlZ.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7225088842"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "260e73daffa58087",
       "agrovoc": [
         "c_14477"
@@ -6890,13 +7132,14 @@
         "soy"
       ],
       "evidence": [
+        "https://doi.org/10.3390/analytica6030029",
         "https://doi.org/10.5281/zenodo.25055428"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -6938,7 +7181,33 @@
           "last_seen": "20261216T191511Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/analytica6030029",
+          "url": "https://doi.org/10.3390/analytica6030029",
+          "title": "Rapid Spectroscopic Analysis for Food and Feed Quality Control: Prediction of Protein and Nutrient Content in Barley Forage Using LIBS and Chemometrics",
+          "year": 2025,
+          "venue": "Analytica",
+          "authors": [
+            "Sabsabi, Jinan",
+            "Adame, Andressa",
+            "Vanier, Francis",
+            "Patterson, Nii",
+            "Feurtado, Allan",
+            "Harhira, Aïssa",
+            "Sabsabi, Mohamad",
+            "Vidal, François"
+          ],
+          "cited_by": 6,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2673-4532/6/3/29/pdf?version=1756390895",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4413788790"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "3f28d8adb24c390d",
@@ -8795,13 +9064,14 @@
         "soy"
       ],
       "evidence": [
+        "https://doi.org/10.34133/plantphenomics.0163",
         "https://doi.org/10.5281/zenodo.25022019"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -8843,7 +9113,30 @@
           "last_seen": "20261216T230355Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.34133/plantphenomics.0163",
+          "url": "https://doi.org/10.34133/plantphenomics.0163",
+          "title": "DC2Net: An Asian Soybean Rust Detection Model Based on Hyperspectral Imaging and Deep Learning",
+          "year": 2024,
+          "venue": "Plant Phenomics",
+          "authors": [
+            "Feng, Jiarui",
+            "Zhang, Shenghui",
+            "Zhai, Zhaoyu",
+            "Yu, Hongfeng",
+            "Xu, Huanliang"
+          ],
+          "cited_by": 38,
+          "term_overlap": 7,
+          "open_access": "https://doi.org/10.34133/plantphenomics.0163",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4392978901"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6f9f9952d06053f5",
@@ -10208,145 +10501,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "9521fa134705e973",
-      "agrovoc": [
-        "c_1926"
-      ],
-      "type": "practice_absent",
-      "title": "3 farmers say weather rewrote the 2026 cotton season — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "cotton"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.agee.2017.06.004",
-        "https://doi.org/10.1016/j.fcr.2021.108202",
-        "https://doi.org/10.1016/j.jafr.2022.100348",
-        "https://www.farmprogress.com/cotton/3-farmers-say-weather-rewrote-the-2026-cotton-season"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmprogress.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmprogress.com/cotton/3-farmers-say-weather-rewrote-the-2026-cotton-season",
-      "development_title": "3 farmers say weather rewrote the 2026 cotton season",
-      "development_region": "ABD",
-      "development_published": "2026-12-17",
-      "world_titles": [
-        "3 farmers say weather rewrote the 2026 cotton season"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
-          "domain": "dergipark.org.tr",
-          "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
-          "turkish_domain": true,
-          "last_seen": "20261217T102804Z"
-        },
-        {
-          "url": "https://hektas.com.tr/blog/turkiye-de-pamuk-hangi-bolgede-yetisir",
-          "domain": "hektas.com.tr",
-          "title": "Türkiye'de Pamuk Hangi Bölgede Yetişir? - Hektaş",
-          "turkish_domain": true,
-          "last_seen": "20261217T102804Z"
-        },
-        {
-          "url": "https://itb.org.tr/uploads/blog/turkiye-pamuk-durumundaki-gelismeler.pdf",
-          "domain": "itb.org.tr",
-          "title": "TÜRKİYE PAMUK DURUMUNDAKİ GELİŞMELER",
-          "turkish_domain": true,
-          "last_seen": "20261217T102804Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1016/j.agee.2017.06.004",
-          "url": "https://doi.org/10.1016/j.agee.2017.06.004",
-          "title": "Interactive effects of elevated CO2, temperature and extreme weather events on soil nitrogen and cotton productivity indicate increased variability of cotton production under future climate regimes",
-          "year": 2017,
-          "venue": "Agriculture, Ecosystems &amp; Environment",
-          "authors": [
-            "Osanai, Yui",
-            "Tissue, David T.",
-            "Bange, Michael P.",
-            "Braunack, Michael V.",
-            "Anderson, Ian C.",
-            "Singh, Brajesh K."
-          ],
-          "cited_by": 22,
-          "term_overlap": 4,
-          "open_access": null,
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2660432066"
-        },
-        {
-          "doi": "10.1016/j.fcr.2021.108202",
-          "url": "https://doi.org/10.1016/j.fcr.2021.108202",
-          "title": "The relative impacts of changes in plant density and weather on cotton yield variability",
-          "year": 2021,
-          "venue": "Field Crops Research",
-          "authors": [
-            "Li, Xiaofei",
-            "Lei, Yaping",
-            "Han, Yingchun",
-            "Wang, Zhanbiao",
-            "Wang, Guoping",
-            "Feng, Lu",
-            "Du, Wenli",
-            "Fan, Zhengyi",
-            "Yang, Beifang",
-            "Xiong, Shiwu",
-            "Xing, Fangfang",
-            "Xin, Minghua",
-            "Li, Yabing"
-          ],
-          "cited_by": 39,
-          "term_overlap": 4,
-          "open_access": null,
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3172217237"
-        },
-        {
-          "doi": "10.1016/j.jafr.2022.100348",
-          "url": "https://doi.org/10.1016/j.jafr.2022.100348",
-          "title": "Impact of recent climate change on cotton and soybean yields in the southeastern United States",
-          "year": 2022,
-          "venue": "Journal of Agriculture and Food Research",
-          "authors": [
-            "Sharma, Ramandeep Kumar",
-            "Kumar, Sunny",
-            "Vatta, Kamal",
-            "Dhillon, Jagmandeep",
-            "Reddy, Krishna N."
-          ],
-          "cited_by": 52,
-          "term_overlap": 3,
-          "open_access": "https://www.sciencedirect.com/science/article/pii/S2666154322000813/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4288926106"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "97e3f52c000d6247",
       "agrovoc": [
         "c_14477"
@@ -10594,13 +10748,15 @@
         "peanut"
       ],
       "evidence": [
+        "https://doi.org/10.18697/ajfand.121.22280",
+        "https://doi.org/10.3329/bjar.v44i4.45696",
         "https://doi.org/10.3390/agriengineering8120531"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -10618,7 +10774,70 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/agriengineering8120531",
+          "url": "https://doi.org/10.3390/agriengineering8120531",
+          "title": "Comparative Engineering Characterization of Groundnut (Arachis hypogaea L.) Pods: Physical, Frictional, Aerodynamic and Mechanical Properties for Postharvest Machinery Design",
+          "year": 2026,
+          "venue": "AgriEngineering",
+          "authors": [
+            "Praveen, K.",
+            "Biswas, Sunanda",
+            "Reddy, M. S. Likhitha",
+            "Malka, Siva Kumar",
+            "Reddy, G. Venkatasubba",
+            "Bolla, Sri Varsha",
+            "Dubey, Nidhi"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": "https://doi.org/10.3390/agriengineering8120531",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7247770080"
+        },
+        {
+          "doi": "10.18697/ajfand.121.22280",
+          "url": "https://doi.org/10.18697/ajfand.121.22280",
+          "title": "The effect of moisture contents on the physical properties of both bambara groundnut seeds and pods in South Africa",
+          "year": 2023,
+          "venue": "African Journal of Food, Agriculture, Nutrition and Development",
+          "authors": [
+            "University of Kwazulu-Natal",
+            "Nkambule, S",
+            "Workneh, T",
+            "Sibanda, S",
+            "Agricultural Research Council",
+            "Alaika, K",
+            "Lagerwall, G"
+          ],
+          "cited_by": 4,
+          "term_overlap": 4,
+          "open_access": "https://doi.org/10.18697/ajfand.121.22280",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4383376987"
+        },
+        {
+          "doi": "10.3329/bjar.v44i4.45696",
+          "url": "https://doi.org/10.3329/bjar.v44i4.45696",
+          "title": "Physical and engineering properties of BARI released three groundnut varieties",
+          "year": 2020,
+          "venue": "Bangladesh Journal of Agricultural Research",
+          "authors": [
+            "Hoque, MA"
+          ],
+          "cited_by": 5,
+          "term_overlap": 4,
+          "open_access": "https://www.banglajol.info/index.php/BJAR/article/download/45696/33367",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3010112093"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "ab78132ae45d2caa",
@@ -10633,13 +10852,14 @@
         "avocado"
       ],
       "evidence": [
-        "https://doi.org/10.1016/j.heliyon.2026.e45793"
+        "https://doi.org/10.1016/j.heliyon.2026.e45793",
+        "https://doi.org/10.1371/journal.pone.0261976"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -10657,7 +10877,47 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.heliyon.2026.e45793",
+          "url": "https://doi.org/10.1016/j.heliyon.2026.e45793",
+          "title": "Where will avocados grow? Climate-driven shifts in suitability for Hass avocado production in Colombia",
+          "year": 2026,
+          "venue": "Heliyon",
+          "authors": [
+            "Sánchez-Vivas, Diego Fernando",
+            "Díaz-Niño, María Fernanda",
+            "Ramírez-Gil, Joaquín Guillermo"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://doi.org/10.1016/j.heliyon.2026.e45793",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7241598775"
+        },
+        {
+          "doi": "10.1371/journal.pone.0261976",
+          "url": "https://doi.org/10.1371/journal.pone.0261976",
+          "title": "Expected global suitability of coffee, cashew and avocado due to climate change",
+          "year": 2022,
+          "venue": "PLOS ONE",
+          "authors": [
+            "Grüter, Roman",
+            "Trachsel, Tim",
+            "Laube, Patrick",
+            "Jaisli, Isabel"
+          ],
+          "cited_by": 193,
+          "term_overlap": 3,
+          "open_access": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0261976&type=printable",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4210516486"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b5f8a5b42da8261b",
@@ -11270,13 +11530,14 @@
         "maize"
       ],
       "evidence": [
-        "https://doi.org/10.1016/j.fcr.2026.110841"
+        "https://doi.org/10.1016/j.fcr.2026.110841",
+        "https://doi.org/10.1016/j.jia.2026.10.022"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -11294,7 +11555,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.jia.2026.10.022",
+          "url": "https://doi.org/10.1016/j.jia.2026.10.022",
+          "title": "Chitosan oligosaccharide co-applied with urease and nitrification inhibitors improves fertilizer nitrogen allocation in maize: Evidence from a 15N microplot study",
+          "year": 2026,
+          "venue": "Journal of Integrative Agriculture",
+          "authors": [
+            "Xiao, Furong",
+            "Li, Dongpo",
+            "Zhang, Lili",
+            "Zhang, Shiyu",
+            "Gong, Ping",
+            "Wu, Kaikuo",
+            "Xue, Yan",
+            "Song, Yuchao",
+            "Xie, Xueshi",
+            "Wang, Tingting",
+            "Zhang, Mingliang"
+          ],
+          "cited_by": 0,
+          "term_overlap": 6,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2095311926004120/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7223903792"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d38a9d7beb5f8d26",
@@ -13399,7 +13689,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -13417,7 +13707,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.71317/kjard.2.11.2026.1137",
+          "url": "https://doi.org/10.71317/kjard.2.11.2026.1137",
+          "title": "Impact of Plant–Microbe Interactions on The Yield, Quality, and Physiological Parameters of Oat (Avena Sativa L.) Fodder",
+          "year": 2026,
+          "venue": "Kashmir Journal of Academic Research and Development",
+          "authors": [
+            "Ijaz, Fraza",
+            "Hayat, Maryam",
+            "Javed, Hina",
+            "Sheraz, Muhammad",
+            "Shah, Muhammad Jahangir",
+            "Rashid, Muhammad",
+            "Abideen, Zain Ul",
+            "Shehzad, Aamir",
+            "Nadeem, Rabia",
+            "Akhtar, Naveed",
+            "Iqbal, Muhammad Mazhar"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://rjsaonline.org/index.php/KJARD/article/download/1137/1587",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7240244615"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "093f26c2b6902710",
@@ -13959,6 +14278,67 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "4902dbf64d254d4e",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "Hazelnut production on the rise in Belgium — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "hazelnut"
+      ],
+      "evidence": [
+        "https://www.freshplaza.com/article/9903516/hazelnut-production-on-the-rise-in-belgium/"
+      ],
+      "evidence_publishers": [
+        "freshplaza.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9903516/hazelnut-production-on-the-rise-in-belgium/",
+      "development_title": "Hazelnut production on the rise in Belgium",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Hazelnut production on the rise in Belgium"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.lezzet.com.tr/lezzetten-haberler/findik-cesitleri-ozellikleri-ve-kullanim-alanlari",
+          "domain": "lezzet.com.tr",
+          "title": "Fındık Çeşitleri, Özellikleri ve Kullanım Alanları",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/findigin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Fındığın Faydaları Nelerdir? Çiğ, Kavrulmuş Fındık",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.medicana.com.tr/findigin-faydalari-nelerdir-findik-hangi-organlara-iyi-gelir/blog/22988",
+          "domain": "medicana.com.tr",
+          "title": "Fındığın faydaları nelerdir? Fındık hangi organlara iyi gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "4fd2b350035ae65c",
       "type": "practice_absent",
       "title": "Dünyada livestock konusunda poultry gelişmesi; Türkiye karşılığı bulunamadı",
@@ -14011,7 +14391,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -14029,7 +14409,29 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/jgbg1030021",
+          "url": "https://doi.org/10.3390/jgbg1030021",
+          "title": "Metabolome-Wide Association Study Reveals Genetic Loci Associated with Kilning-Stage Malt Metabolite in Ethiopian Barley (Hordeum vulgare L.)",
+          "year": 2026,
+          "venue": "Journal of Genome Biotechnology and Genetics",
+          "authors": [
+            "Babiye, Birhanu",
+            "Teklemariam, Surafel Shibru",
+            "Alemu, Sisay Kidane",
+            "Tadege, Million"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": "https://doi.org/10.3390/jgbg1030021",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7238827270"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "53bd5537354b4ac8",
@@ -14117,18 +14519,20 @@
         "dairy"
       ],
       "evidence": [
+        "https://doi.org/10.3168/jds.2024-25319",
         "https://www.dairyherd.com/news/how-one-dairy-solved-labor-shortage-riverviews-culture-strategy-across-6-states"
       ],
       "evidence_publishers": [
-        "dairyherd.com"
+        "dairyherd.com",
+        "doi.org"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -14165,7 +14569,28 @@
           "last_seen": "20261216T165147Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3168/jds.2024-25319",
+          "url": "https://doi.org/10.3168/jds.2024-25319",
+          "title": "Onboarding dairy farm employees: Improving the new employee experience",
+          "year": 2025,
+          "venue": "Journal of Dairy Science",
+          "authors": [
+            "Stup, R.E.",
+            "MacKenzie, M.K.",
+            "Lutz, K.A."
+          ],
+          "cited_by": 10,
+          "term_overlap": 2,
+          "open_access": "https://www.journalofdairyscience.org/article/S0022-0302(25)00002-5/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4406410709"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "5e915711d98a0598",
@@ -14480,13 +14905,14 @@
         "chickpea"
       ],
       "evidence": [
+        "https://doi.org/10.1016/j.foodchem.2026.151135",
         "https://doi.org/10.1038/s41538-026-01239-y"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -14504,7 +14930,50 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1038/s41538-026-01239-y",
+          "url": "https://doi.org/10.1038/s41538-026-01239-y",
+          "title": "Chickpea variety, growing location and harvest year effects on the bioaccessibility of fat-soluble micronutrients from chickpea-based meals: preliminary data",
+          "year": 2026,
+          "venue": "npj Science of Food",
+          "authors": [
+            "Berthomé, Angélique",
+            "Georgé, Stéphane",
+            "Lambert, Quentin",
+            "Laberdesque, Yan",
+            "Reboul, Emmanuelle"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": "https://www.nature.com/articles/s41538-026-01239-y_reference.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7167814247"
+        },
+        {
+          "doi": "10.1016/j.foodchem.2026.151135",
+          "url": "https://doi.org/10.1016/j.foodchem.2026.151135",
+          "title": "The natural variations in chickpea antinutrient profiles influence the bioaccessibility of fat-soluble micronutrients in a test meal",
+          "year": 2026,
+          "venue": "Food Chemistry",
+          "authors": [
+            "Berthomé, Angélique",
+            "Georgé, Stéphane",
+            "Lambert, Quentin",
+            "Laberdesque, Yan",
+            "Reboul, Emmanuelle"
+          ],
+          "cited_by": 1,
+          "term_overlap": 5,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0308814626032954/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7213429551"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6c2df2452c37de31",
@@ -14955,13 +15424,15 @@
         "chickpea"
       ],
       "evidence": [
+        "https://doi.org/10.1002/leg3.17",
+        "https://doi.org/10.1080/10942912.2022.2087674",
         "https://doi.org/10.1111/1750-3841.71700"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -14979,7 +15450,47 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1080/10942912.2022.2087674",
+          "url": "https://doi.org/10.1080/10942912.2022.2087674",
+          "title": "Nutritional compositions and functional properties of New Ethiopian chickpea varieties: Effects of variety, grown environment and season",
+          "year": 2022,
+          "venue": "International Journal of Food Properties",
+          "authors": [
+            "Yegrem, Lamesgen",
+            "Mengestu, Derbie",
+            "Legesse, Oli",
+            "Abebe, Workenh",
+            "Girma, Negussie"
+          ],
+          "cited_by": 34,
+          "term_overlap": 5,
+          "open_access": "https://www.tandfonline.com/doi/pdf/10.1080/10942912.2022.2087674",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4282830744"
+        },
+        {
+          "doi": "10.1002/leg3.17",
+          "url": "https://doi.org/10.1002/leg3.17",
+          "title": "Extraction, characterization, physicochemical and rheological properties of two different varieties of chickpea starch",
+          "year": 2019,
+          "venue": "Legume Science",
+          "authors": [
+            "Ghoshal, Gargi",
+            "Kaushal, Kartik"
+          ],
+          "cited_by": 39,
+          "term_overlap": 3,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/leg3.17",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2991170883"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "9b4bcf14dd9fe7a9",
@@ -15141,6 +15652,69 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-08"
+    },
+    {
+      "id": "aef4a83859c38aa8",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Le préfet de région visite une exploitation d’engraissement bovin — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://www.reussir.fr/articles/le-prefet-de-region-visite-une-exploitation-dengraissement-bovin"
+      ],
+      "evidence_publishers": [
+        "reussir.fr"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.reussir.fr/articles/le-prefet-de-region-visite-une-exploitation-dengraissement-bovin",
+      "development_title": "Le préfet de région visite une exploitation d’engraissement bovin",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Le préfet de région visite une exploitation d’engraissement bovin"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://sectortarim.com.tr/tr/anasayfa",
+          "domain": "sectortarim.com.tr",
+          "title": "Sector Tarım: Zirai İlaç ve Gübre Üreticisi",
+          "turkish_domain": true,
+          "last_seen": "20261217T172324Z"
+        },
+        {
+          "url": "https://armailac.com.tr/",
+          "domain": "armailac.com.tr",
+          "title": "ARMA İLAÇ",
+          "turkish_domain": true,
+          "last_seen": "20261217T172324Z"
+        },
+        {
+          "url": "https://lidergubre.com.tr/iletisim/",
+          "domain": "lidergubre.com.tr",
+          "title": "İletişim – Lider Gübre",
+          "turkish_domain": true,
+          "last_seen": "20261217T172324Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "b8b903f992b5d23c",
@@ -17056,13 +17630,14 @@
         "barley"
       ],
       "evidence": [
-        "https://doi.org/10.3389/fnut.2026.2026933"
+        "https://doi.org/10.3389/fnut.2026.2026933",
+        "https://doi.org/10.5219/1941"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -17080,7 +17655,134 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.5219/1941",
+          "url": "https://doi.org/10.5219/1941",
+          "title": "Development of wheat composite bread using barley β-glucan rich flour",
+          "year": 2024,
+          "venue": "Potravinarstvo Slovak Journal of Food Sciences",
+          "authors": [
+            "Kovac, Boris",
+            "Bregar, Andreja"
+          ],
+          "cited_by": 2,
+          "term_overlap": 4,
+          "open_access": "https://potravinarstvo.com/journal1/index.php/potravinarstvo/article/download/1941/2316",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4390721459"
+        },
+        {
+          "doi": "10.3389/fnut.2026.2026933",
+          "url": "https://doi.org/10.3389/fnut.2026.2026933",
+          "title": "β-Glucan-enriched composite bread from four Moroccan barley cultivars: nutritional, rheological, and sensory evaluation",
+          "year": 2026,
+          "venue": "Frontiers in Nutrition",
+          "authors": [
+            "Elouadi, Fadwa",
+            "Amri, Ahmed",
+            "El Baouchi, Adil",
+            "Kehel, Zakaria",
+            "Jilal, Abderrazek",
+            "Ibriz, Mohammed"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.2026933/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7251728774"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "f5a0c61b258b7489",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Grain-based ethanol producers seek one-year export ban on broken rice — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.6090/jarq.25j03",
+        "https://www.thehindubusinessline.com/economy/agri-business/grain-based-ethanol-producers-seek-one-year-export-ban-on-broken-rice/article71826938.ece"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "thehindubusinessline.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.thehindubusinessline.com/economy/agri-business/grain-based-ethanol-producers-seek-one-year-export-ban-on-broken-rice/article71826938.ece",
+      "development_title": "Grain-based ethanol producers seek one-year export ban on broken rice",
+      "development_region": "Asya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Grain-based ethanol producers seek one-year export ban on broken rice"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://forum.lowyat.net/topic/5403252/all",
+          "domain": "forum.lowyat.net",
+          "title": "MAE APP multiple accounts - Lowyat.NET",
+          "turkish_domain": false,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡/c431376e-21af-41e6-8cf5-eb47fe618c05",
+          "domain": "answers.microsoft.com",
+          "title": "Microsoft Community",
+          "turkish_domain": false,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.facebook.com/cnnturk/videos/erdo%C4%9Fan-duyurdu-vergi-avantaj%C4%B1-geni%C5%9Fleyecek-a%C3%A7%C4%B1klanan-vergi-indiriminin-detaylar/1519895169475036/",
+          "domain": "facebook.com",
+          "title": "Hükümetten vergi indirimi müjdesi! İşte aranan o şartlar ...",
+          "turkish_domain": false,
+          "last_seen": "20261217T143942Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.6090/jarq.25j03",
+          "url": "https://doi.org/10.6090/jarq.25j03",
+          "title": "Impact of Indian Rice Export Restrictions on Global Indica and Japonica Rice Markets and Food Security",
+          "year": 2026,
+          "venue": "Japan Agricultural Research Quarterly: JARQ",
+          "authors": [
+            "KOIZUMI, Tatsuji",
+            "FURUHASHI, Gen",
+            "KUSANO, Takuji"
+          ],
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://www.jstage.jst.go.jp/article/jarq/60/3/60_25J03/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7160019700"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "f845bd00d60ce3f2",
@@ -17168,13 +17870,14 @@
         "sugar_beet"
       ],
       "evidence": [
-        "https://doi.org/10.1038/s41598-026-82267-2"
+        "https://doi.org/10.1038/s41598-026-82267-2",
+        "https://doi.org/10.1534/g3.119.400126"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -17192,11 +17895,59 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1038/s41598-026-82267-2",
+          "url": "https://doi.org/10.1038/s41598-026-82267-2",
+          "title": "Enhanced Bayesian model for multi-environment selection of sugar beet hybrids: assessing white sugar yield using ‘ProbBreed’",
+          "year": 2026,
+          "venue": "Scientific Reports",
+          "authors": [
+            "Hamze, Hamze",
+            "Mahmoudi, Seyed Bagher",
+            "Bazrafshan, Mohsen",
+            "Rajabi, Abazar",
+            "Hamayati, Saeed Sadeghzadeh",
+            "Hassani, Mehdi",
+            "Mansouri, Hamed",
+            "Nasiri, Jaber"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": "https://www.nature.com/articles/s41598-026-82267-2_reference.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242225124"
+        },
+        {
+          "doi": "10.1534/g3.119.400126",
+          "url": "https://doi.org/10.1534/g3.119.400126",
+          "title": "An R Package for Bayesian Analysis of Multi-environment and Multi-trait Multi-environment Data for Genome-Based Prediction",
+          "year": 2019,
+          "venue": "G3 Genes|Genomes|Genetics",
+          "authors": [
+            "Montesinos-López, Osval A",
+            "Montesinos-López, Abelardo",
+            "Luna-Vázquez, Francisco Javier",
+            "Toledo, Fernando H",
+            "Pérez-Rodríguez, Paulino",
+            "Lillemo, Morten",
+            "Crossa, José"
+          ],
+          "cited_by": 59,
+          "term_overlap": 3,
+          "open_access": "https://www.g3journal.org/content/ggg/9/5/1355.full.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2916756847"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     }
   ],
   "counts": {
-    "practice_absent": 182,
+    "practice_absent": 186,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
