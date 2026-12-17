@@ -124,6 +124,25 @@ Kabul testleri (her senaryo ayrı test):
    - **Mantıksal veri eşitliği:** çalışma kopyasındaki kayıtlar kaynakla kimlik ve içerik bazında karşılaştırılır: her kaynak kaydı aynı içerikle var mı, yeni anahtarla eşleşiyor mu, görülme tarihleri eksiksiz mi.
 6. **Raporlama:** sonuçlar tablo bazında ve kayıt kimliği bazında verilir. Kayıp, yanlış birleştirme veya kaybolan görülme varsa ilgili kimlikler tek tek listelenir.
 
+### Güvenlik ayrıntıları (onaylı test planına ek)
+- **Kaynak SHA-256 test öncesi ve sonrası** ölçülür ve karşılaştırılır. Fark varsa test başarısızdır.
+- **Yazma izni yokluğu doğrulanır.** Test süreci salt okunur kaynağa yazmayı dener (açma, ekleme, yeniden adlandırma) ve bunun **reddedildiği** kaydedilir. Yazma kabul edilirse test durur.
+- **Eski→yeni anahtar eşlemesi kalıcı rapor** olarak saklanır. Raporda her satır için şunlar yer alır: eski anahtar, yeni anahtar(lar), tablo, kaynak birincil anahtarı, eşleme yöntemi, sonuç. Rapor test çıktısıyla birlikte arşivlenir; üzerine yazılmaz.
+- **Birden çok eşleşme otomatik karara bağlanmaz.** Bir eski kayıt birden fazla yeni kayıtla eşleşirse ne birleştirme ne seçim yapılır; kayıt **inceleme** listesine ayrılır.
+- **Tutarsızlıkta durma.** Kayıp kayıt, yanlış birleştirme, kaybolan görülme, beklenmeyen yeni sürüm ya da kaynak SHA farkı görülürse test **durur**. İlgili **kayıt kimlikleri** raporlanır; kısmi sonuç başarı sayılmaz.
+
+### Onay durumu
+- **T1–T6 test planı: onaylandı** (17 Aralık 2026).
+- **Tekrar anahtarı değişikliğinin kodlanması ve birleştirilmesi: henüz onaylanmadı.** Ayrı onay beklenir.
+
+### Dalların ayrılığı
+| Çalışma | Dal | İçerik |
+|---|---|---|
+| Bellek optimizasyonu | `claude/bellek-akis` (`ede860d`) | akış tabanlı okuma, tek hazırlama, seçici `_kayit`, bellek ölçümleri. Kayıt kimliğine dokunmaz |
+| Tekrar anahtarı | ayrı geliştirme dalı (onaydan sonra açılacak) | T1–T6, eski→yeni anahtar eşlemesi, kayıt kimliği düzenlemesi |
+
+İki çalışma birbirinin sonuçlarını etkilemez. Biri diğerinin dalına taşınmaz, ölçümleri ve testleri ayrı yürütülür.
+
 
 ## Kanıt dosyaları (oturum çalışma alanı)
 - Analiz betiği ve çıktısı: `tekrar/analiz.py`, `tekrar/analiz.json` (salt okuma).
