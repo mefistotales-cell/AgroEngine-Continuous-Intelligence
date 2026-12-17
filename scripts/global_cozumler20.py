@@ -480,7 +480,7 @@ def tara(g, ortak, ist, n=12):
             "publish_enabled": False}
 
 
-def ek_tur(g, ortak, ist, hedef, n=15):
+def ek_tur(g, ortak, ist, hedef, n=15, atla=None):
     """İkinci tur: zayıf görevde İngilizce alternatif sorgular (her sağlayıcı + Europe PMC). Yeni yayın denetlenir, DOI/başlıkla
     tekilleştirilerek eklenir; ilgili ve CC lisanslı yeni adaylarda tam metin denenir."""
     r = json.loads(hedef.read_text(encoding="utf-8"))
@@ -495,11 +495,14 @@ def ek_tur(g, ortak, ist, hedef, n=15):
             r["dislanan"]["sayi"] += 1
     anahtarlar = {a.get("doi") for a in r["adaylar"] if a.get("doi")} | {re.sub(r"\W+", " ", (a.get("baslik") or "").lower()).strip() for a in r["adaylar"]}
     yeni_ham, eklenen, yeniler = 0, 0, []
+    # Deneyim hafızası ikinci turda da geçerli: çağıran vermezse tara() ile aynı verim hafızasından hesaplanır.
+    if atla is None:
+        atla = verimsiz(verim())
     for q in g.get("ek_sorgu") or []:
         t2 = copy.deepcopy(t)
         t2["sorunlar"][anahtar] = {"en": q}
         sonuc = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=SAGLAYICI, diller=["en"], n=n, t=t2, metin_ust=0,
-                          ders_dislama=False)
+                          ders_dislama=False, atla=atla)
         adaylar = sonuc["adaylar"]
         epmc = epmc_ekle(ist, {**g, "terim": {"en": q}}, t2, adaylar)
         yeni_ham += sonuc["ozet"]["ham_sonuc"] + epmc.get("sayi", 0)

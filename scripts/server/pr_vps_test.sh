@@ -152,6 +152,18 @@ bellek_ornekle() {
 }
 bellek_ornekle &
 ORNEKLEYICI=$!
+# Betik nasıl biterse bitsin (hata, sinyal) örnekleyici arka planda kalmaz.
+ornekleyici_durdur() {
+  if [ -n "${ORNEKLEYICI:-}" ]; then
+    pkill -P "$ORNEKLEYICI" 2>/dev/null || true
+    kill "$ORNEKLEYICI" 2>/dev/null || true
+    wait "$ORNEKLEYICI" 2>/dev/null || true
+    ORNEKLEYICI=""
+  fi
+}
+trap ornekleyici_durdur EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 set +e
 systemd-run --collect --wait --pipe --uid="$TU" \
@@ -167,8 +179,7 @@ systemd-run --collect --wait --pipe --uid="$TU" \
   >"$RUN/python.log" 2>"$RUN/systemd-run.log"
 KOD=$?
 set -e
-kill "$ORNEKLEYICI" 2>/dev/null || true
-wait "$ORNEKLEYICI" 2>/dev/null || true
+ornekleyici_durdur
 cat "$RUN/python.log"
 # systemd-run --wait sonunda CPU süresi ve bellek tepesini yazar; ölçüm buradan okunur.
 grep -E 'CPU time consumed|Memory peak|Service runtime|Finished with result' "$RUN/systemd-run.log" >"$RUN/kaynak-olcum.txt" || echo "olculemedi: systemd-run ozeti yok" >"$RUN/kaynak-olcum.txt"
