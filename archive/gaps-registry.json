@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -895,6 +895,109 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "2471918011212ce7",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soja sobe em Chicago com avanço do petróleo — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.25236/ajbm.2026.080810",
+        "https://doi.org/10.3390/su10041199",
+        "https://www.agrolink.com.br/noticias/soja-sobe-em-chicago-com-avanco-do-petroleo_522511.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/soja-sobe-em-chicago-com-avanco-do-petroleo_522511.html",
+      "development_title": "Soja sobe em Chicago com avanço do petróleo",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Soja sobe em Chicago com avanço do petróleo"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.bigjoy.com.tr/blog/soya-nedir",
+          "domain": "bigjoy.com.tr",
+          "title": "Soya Nedir? Soya İçeren Besinler ve Faydaları - bigjoy.com.tr",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.lezzet.com.tr/lezzetten-haberler/soya-nedir-soya-urunleri-nelerdir",
+          "domain": "lezzet.com.tr",
+          "title": "Soya Nedir, Soya Ürünleri Nelerdir? - Lezzet",
+          "turkish_domain": true,
+          "last_seen": "20261217T143942Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/su10041199",
+          "url": "https://doi.org/10.3390/su10041199",
+          "title": "Agricultural Commodities and Crude Oil Prices: An Empirical Investigation of Their Relationship",
+          "year": 2018,
+          "venue": "Sustainability",
+          "authors": [
+            "Zafeiriou, Eleni",
+            "Arabatzis, Garyfallos",
+            "Karanikola, Paraskevi",
+            "Tampakis, Stilianos",
+            "Tsiantikoudis, Stavros"
+          ],
+          "cited_by": 82,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2071-1050/10/4/1199/pdf?version=1525348665",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2799997024"
+        },
+        {
+          "doi": "10.25236/ajbm.2026.080810",
+          "url": "https://doi.org/10.25236/ajbm.2026.080810",
+          "title": "An Empirical Study on the Impacts of Crude Oil Prices and Investor Sentiment on Soybean Futures Returns",
+          "year": 2026,
+          "venue": "Academic Journal of Business &amp; Management",
+          "authors": [],
+          "cited_by": 0,
+          "term_overlap": 4,
+          "open_access": "https://francis-press.com/uploads/papers/1WBvpnFg80DgG3CHlf5zyw0M9GoCN8CHznTQ3qlZ.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7225088842"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "2672a0c0d0e40dc8",
       "type": "practice_absent",
       "title": "Senado aprova crédito de R$ 925 milhões para enfrentar impactos do El Niño — Türkiye karşılığı bulunamadı",
@@ -1011,7 +1114,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "scientific_evidence": [
         {
           "doi": "10.3389/fspas.2021.747821",
@@ -2162,7 +2265,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "turkey_pdf_check": "doğrulandı"
     },
     {
@@ -2623,7 +2726,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -3212,7 +3315,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "http://www.adtarim.com.tr/uretim",
@@ -3451,7 +3554,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
@@ -5454,7 +5557,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://acikerisim.uludag.edu.tr/server/api/core/bitstreams/6c0d69a8-030c-43f4-b7a8-8098fa42a856/content",
@@ -6289,7 +6392,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "2379bd368076790d",
@@ -6393,109 +6496,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "2471918011212ce7",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "Soja sobe em Chicago com avanço do petróleo — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.25236/ajbm.2026.080810",
-        "https://doi.org/10.3390/su10041199",
-        "https://www.agrolink.com.br/noticias/soja-sobe-em-chicago-com-avanco-do-petroleo_522511.html"
-      ],
-      "evidence_publishers": [
-        "agrolink.com.br",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.agrolink.com.br/noticias/soja-sobe-em-chicago-com-avanco-do-petroleo_522511.html",
-      "development_title": "Soja sobe em Chicago com avanço do petróleo",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-17",
-      "world_titles": [
-        "Soja sobe em Chicago com avanço do petróleo"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
-          "turkish_domain": true,
-          "last_seen": "20261217T143942Z"
-        },
-        {
-          "url": "https://www.bigjoy.com.tr/blog/soya-nedir",
-          "domain": "bigjoy.com.tr",
-          "title": "Soya Nedir? Soya İçeren Besinler ve Faydaları - bigjoy.com.tr",
-          "turkish_domain": true,
-          "last_seen": "20261217T143942Z"
-        },
-        {
-          "url": "https://www.lezzet.com.tr/lezzetten-haberler/soya-nedir-soya-urunleri-nelerdir",
-          "domain": "lezzet.com.tr",
-          "title": "Soya Nedir, Soya Ürünleri Nelerdir? - Lezzet",
-          "turkish_domain": true,
-          "last_seen": "20261217T143942Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.3390/su10041199",
-          "url": "https://doi.org/10.3390/su10041199",
-          "title": "Agricultural Commodities and Crude Oil Prices: An Empirical Investigation of Their Relationship",
-          "year": 2018,
-          "venue": "Sustainability",
-          "authors": [
-            "Zafeiriou, Eleni",
-            "Arabatzis, Garyfallos",
-            "Karanikola, Paraskevi",
-            "Tampakis, Stilianos",
-            "Tsiantikoudis, Stavros"
-          ],
-          "cited_by": 82,
-          "term_overlap": 3,
-          "open_access": "https://www.mdpi.com/2071-1050/10/4/1199/pdf?version=1525348665",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2799997024"
-        },
-        {
-          "doi": "10.25236/ajbm.2026.080810",
-          "url": "https://doi.org/10.25236/ajbm.2026.080810",
-          "title": "An Empirical Study on the Impacts of Crude Oil Prices and Investor Sentiment on Soybean Futures Returns",
-          "year": 2026,
-          "venue": "Academic Journal of Business &amp; Management",
-          "authors": [],
-          "cited_by": 0,
-          "term_overlap": 4,
-          "open_access": "https://francis-press.com/uploads/papers/1WBvpnFg80DgG3CHlf5zyw0M9GoCN8CHznTQ3qlZ.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7225088842"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "260e73daffa58087",
       "agrovoc": [
         "c_14477"
@@ -6532,7 +6532,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -6737,7 +6737,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "32b202e975f30e14",
@@ -7957,7 +7957,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://abp.com.tr/sektorler/kuruyemis-uretimi-ve-isleme/",
@@ -8868,7 +8868,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "69b56ca2056fc726",
@@ -10462,7 +10462,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "94c93ad5e968a188",
@@ -10647,7 +10647,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -10956,7 +10956,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/118775",
@@ -11291,7 +11291,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "beca22ef33038aa3",
@@ -11687,7 +11687,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -11709,6 +11709,69 @@
           "title": "ERZURUM İLİ DONDURULMUŞ PARMAK PATATES ÜRETİM VE ...",
           "turkish_domain": true,
           "last_seen": "20261217T115508Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "d7812e5e03a18230",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Custo do milho 2ª safra sobe mais de 4% em três regiões — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/custo-do-milho-2--safra-sobe-mais-de-4--em-tres-regioes_522544.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/custo-do-milho-2--safra-sobe-mais-de-4--em-tres-regioes_522544.html",
+      "development_title": "Custo do milho 2ª safra sobe mais de 4% em três regiões",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Custo do milho 2ª safra sobe mais de 4% em três regiões"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://hektas.com.tr/blog/misirda-bitki-besleme-nasil-olmali",
+          "domain": "hektas.com.tr",
+          "title": "Mısırda Bitki Besleme Nasıl Olmalı? Gübreleme Rehberi | Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T201815Z"
+        },
+        {
+          "url": "https://www.cropscience.bayer.com.tr/turkiye/tarim-haberleri/misir-hastaliklari-mucadele.html",
+          "domain": "cropscience.bayer.com.tr",
+          "title": "Mısır Hastalıklarıyla Mücadele - Bayer Tarım Ürünleri",
+          "turkish_domain": true,
+          "last_seen": "20261217T201815Z"
+        },
+        {
+          "url": "https://www.dekalb.com.tr/tarim-kutuphanesi/misir-yetistiriciligi/misir-gubreleme",
+          "domain": "dekalb.com.tr",
+          "title": "Mısır Gübreleme Yöntemleri ve Mısırın Gübre İhtiyacı | DEKALB ®",
+          "turkish_domain": true,
+          "last_seen": "20261217T201815Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -11857,7 +11920,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-13",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://artorganik.com.tr/uzum-cekirdegi-yagi-250-ml",
@@ -12018,7 +12081,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "fa045ca4b18fd972",
@@ -12683,6 +12746,92 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7160822521"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "57b07e125fa413cd",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "How One Dairy Solved the Labor Shortage: Riverview's Culture Strategy Across 6 States — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.3168/jds.2024-25319",
+        "https://www.dairyherd.com/news/how-one-dairy-solved-labor-shortage-riverviews-culture-strategy-across-6-states"
+      ],
+      "evidence_publishers": [
+        "dairyherd.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.dairyherd.com/news/how-one-dairy-solved-labor-shortage-riverviews-culture-strategy-across-6-states",
+      "development_title": "How One Dairy Solved the Labor Shortage: Riverview's Culture Strategy Across 6 States",
+      "development_region": "Dünya",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "How One Dairy Solved the Labor Shortage: Riverview's Culture Strategy Across 6 States"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.platoentegre.com.tr/tr/plato-organik-gubre",
+          "domain": "platoentegre.com.tr",
+          "title": "Plato Organik Gübre | Plato Entegre Hayvancılık ve Tarım San. Tic. A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261216T165147Z"
+        },
+        {
+          "url": "https://www.ataholding.com.tr/sektorler/gida/atasancak-acipayam-tarim-isletmesi",
+          "domain": "ataholding.com.tr",
+          "title": "AtaSancak Acıpayam Tarım İşletmesi - Ata Holding",
+          "turkish_domain": true,
+          "last_seen": "20261216T165147Z"
+        },
+        {
+          "url": "https://www.gubretas.com.tr/tr/uctan-uca",
+          "domain": "gubretas.com.tr",
+          "title": "Uçtan Uca - GÜBRETAŞ (Gübre Fabrikaları Türk A. Ş.)",
+          "turkish_domain": true,
+          "last_seen": "20261216T165147Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3168/jds.2024-25319",
+          "url": "https://doi.org/10.3168/jds.2024-25319",
+          "title": "Onboarding dairy farm employees: Improving the new employee experience",
+          "year": 2025,
+          "venue": "Journal of Dairy Science",
+          "authors": [
+            "Stup, R.E.",
+            "MacKenzie, M.K.",
+            "Lutz, K.A."
+          ],
+          "cited_by": 10,
+          "term_overlap": 2,
+          "open_access": "https://www.journalofdairyscience.org/article/S0022-0302(25)00002-5/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4406410709"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -13436,6 +13585,92 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "f5a0c61b258b7489",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Grain-based ethanol producers seek one-year export ban on broken rice — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.6090/jarq.25j03",
+        "https://www.thehindubusinessline.com/economy/agri-business/grain-based-ethanol-producers-seek-one-year-export-ban-on-broken-rice/article71826938.ece"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "thehindubusinessline.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.thehindubusinessline.com/economy/agri-business/grain-based-ethanol-producers-seek-one-year-export-ban-on-broken-rice/article71826938.ece",
+      "development_title": "Grain-based ethanol producers seek one-year export ban on broken rice",
+      "development_region": "Asya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Grain-based ethanol producers seek one-year export ban on broken rice"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://forum.lowyat.net/topic/5403252/all",
+          "domain": "forum.lowyat.net",
+          "title": "MAE APP multiple accounts - Lowyat.NET",
+          "turkish_domain": false,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡/c431376e-21af-41e6-8cf5-eb47fe618c05",
+          "domain": "answers.microsoft.com",
+          "title": "Microsoft Community",
+          "turkish_domain": false,
+          "last_seen": "20261217T143942Z"
+        },
+        {
+          "url": "https://www.facebook.com/cnnturk/videos/erdo%C4%9Fan-duyurdu-vergi-avantaj%C4%B1-geni%C5%9Fleyecek-a%C3%A7%C4%B1klanan-vergi-indiriminin-detaylar/1519895169475036/",
+          "domain": "facebook.com",
+          "title": "Hükümetten vergi indirimi müjdesi! İşte aranan o şartlar ...",
+          "turkish_domain": false,
+          "last_seen": "20261217T143942Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.6090/jarq.25j03",
+          "url": "https://doi.org/10.6090/jarq.25j03",
+          "title": "Impact of Indian Rice Export Restrictions on Global Indica and Japonica Rice Markets and Food Security",
+          "year": 2026,
+          "venue": "Japan Agricultural Research Quarterly: JARQ",
+          "authors": [
+            "KOIZUMI, Tatsuji",
+            "FURUHASHI, Gen",
+            "KUSANO, Takuji"
+          ],
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": "https://www.jstage.jst.go.jp/article/jarq/60/3/60_25J03/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7160019700"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "f825fc5c28ad67cc",
       "agrovoc": [
         "c_7030"
@@ -13818,7 +14053,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -13836,7 +14071,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1186/s12870-026-10361-8",
+          "url": "https://doi.org/10.1186/s12870-026-10361-8",
+          "title": "Foliar 6-benzylaminopurine and nitrogen fertilization interactively improve yield, juice quality, and nitrogen use efficiency of sugar beet in alkaline calcareous soils",
+          "year": 2026,
+          "venue": "BMC Plant Biology",
+          "authors": [
+            "Shaaban, Ahmed",
+            "Azzam, Khaled A. A.",
+            "El-Enin, Moamen M. Abou",
+            "Hemida, Khaulood A.",
+            "Semida, Wael M.",
+            "El‑Mageed, Taia A. Abd"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://link.springer.com/content/pdf/10.1186/s12870-026-10361-8.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252068987"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "106f8013cbc29ca2",
@@ -13873,7 +14132,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/2265412",
@@ -13918,7 +14177,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -13936,7 +14195,30 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/jbg.70089",
+          "url": "https://doi.org/10.1111/jbg.70089",
+          "title": "Genomic and Pedigree Inbreeding Estimates and Their Association With Sheep Production Traits",
+          "year": 2026,
+          "venue": "Journal of Animal Breeding and Genetics",
+          "authors": [
+            "Rahman, Mujibur",
+            "Purfield, Deirdre C.",
+            "Pabiou, Thierry",
+            "Rafter, Pierce",
+            "McHugh, Noirin"
+          ],
+          "cited_by": 0,
+          "term_overlap": 9,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jbg.70089",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7239890314"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "23eb2619d7893eab",
@@ -14241,7 +14523,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "42220418ac9fa894",
@@ -14312,7 +14594,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.lezzet.com.tr/lezzetten-haberler/findik-cesitleri-ozellikleri-ve-kullanim-alanlari",
@@ -14505,92 +14787,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-13",
       "last_seen": "2026-12-13"
-    },
-    {
-      "id": "57b07e125fa413cd",
-      "agrovoc": [
-        "c_4826"
-      ],
-      "type": "practice_absent",
-      "title": "How One Dairy Solved the Labor Shortage: Riverview's Culture Strategy Across 6 States — Türkiye karşılığı bulunamadı",
-      "topic": "inputs",
-      "metric": null,
-      "subjects": [
-        "dairy"
-      ],
-      "evidence": [
-        "https://doi.org/10.3168/jds.2024-25319",
-        "https://www.dairyherd.com/news/how-one-dairy-solved-labor-shortage-riverviews-culture-strategy-across-6-states"
-      ],
-      "evidence_publishers": [
-        "dairyherd.com",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.dairyherd.com/news/how-one-dairy-solved-labor-shortage-riverviews-culture-strategy-across-6-states",
-      "development_title": "How One Dairy Solved the Labor Shortage: Riverview's Culture Strategy Across 6 States",
-      "development_region": "Dünya",
-      "development_published": "2026-12-16",
-      "world_titles": [
-        "How One Dairy Solved the Labor Shortage: Riverview's Culture Strategy Across 6 States"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "possible_turkey_counterparts": [
-        {
-          "url": "http://www.platoentegre.com.tr/tr/plato-organik-gubre",
-          "domain": "platoentegre.com.tr",
-          "title": "Plato Organik Gübre | Plato Entegre Hayvancılık ve Tarım San. Tic. A.Ş",
-          "turkish_domain": true,
-          "last_seen": "20261216T165147Z"
-        },
-        {
-          "url": "https://www.ataholding.com.tr/sektorler/gida/atasancak-acipayam-tarim-isletmesi",
-          "domain": "ataholding.com.tr",
-          "title": "AtaSancak Acıpayam Tarım İşletmesi - Ata Holding",
-          "turkish_domain": true,
-          "last_seen": "20261216T165147Z"
-        },
-        {
-          "url": "https://www.gubretas.com.tr/tr/uctan-uca",
-          "domain": "gubretas.com.tr",
-          "title": "Uçtan Uca - GÜBRETAŞ (Gübre Fabrikaları Türk A. Ş.)",
-          "turkish_domain": true,
-          "last_seen": "20261216T165147Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.3168/jds.2024-25319",
-          "url": "https://doi.org/10.3168/jds.2024-25319",
-          "title": "Onboarding dairy farm employees: Improving the new employee experience",
-          "year": 2025,
-          "venue": "Journal of Dairy Science",
-          "authors": [
-            "Stup, R.E.",
-            "MacKenzie, M.K.",
-            "Lutz, K.A."
-          ],
-          "cited_by": 10,
-          "term_overlap": 2,
-          "open_access": "https://www.journalofdairyscience.org/article/S0022-0302(25)00002-5/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4406410709"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "5e915711d98a0598",
@@ -14892,7 +15088,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "69f00294110d02b9",
@@ -14994,7 +15190,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -15012,7 +15208,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.ecolmodel.2026.111944",
+          "url": "https://doi.org/10.1016/j.ecolmodel.2026.111944",
+          "title": "A process-based model of greenness, crop residues and corridor forage in Gir cattle transhumance: Animal energetics and feed-cost trade-offs",
+          "year": 2026,
+          "venue": "Ecological Modelling",
+          "authors": [
+            "Tomar, Divyanshu Singh",
+            "Devi, Indu",
+            "Verma, Sanjeet Kumar",
+            "Kamboj, Madan Lal",
+            "Meena, Brajendra Singh",
+            "Kumar, Nishant"
+          ],
+          "cited_by": 0,
+          "term_overlap": 17,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250266247"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6dc709348a4ed682",
@@ -15051,7 +15271,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "https://ipsala.gov.tr/pirinc",
@@ -15112,7 +15332,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-13",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "http://www.cookers.com.tr/yulaf--unu",
@@ -15191,7 +15411,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -15209,7 +15429,30 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.5897/ijlp2026.0888",
+          "url": "https://doi.org/10.5897/ijlp2026.0888",
+          "title": "Assessment of reproductive performance and production constraints of indigenous sheep under smallholder systems in South Wollo Zone, Amhara Region, Ethiopia",
+          "year": 2026,
+          "venue": "International Journal of Livestock Production",
+          "authors": [
+            "Tezera, Aderajew",
+            "Mussie, Halemelekot",
+            "Zeleke, Mekuriaw",
+            "Zemenu, Birhan",
+            "Mengistie, Taye"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://academicjournals.org/journal/IJLP/article-full-text-pdf/D3DE01275229",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7241651947"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "7a8c7c6b6e19b631",
@@ -15393,7 +15636,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -15411,7 +15654,37 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/applmicrobiol6120151",
+          "url": "https://doi.org/10.3390/applmicrobiol6120151",
+          "title": "Potential of Bacteria Isolated from Fermented Rumen Content as Fungal Pathogen Antagonists, Phosphate Solubilizers, and Liquid Fertilizer for Rice Plants",
+          "year": 2026,
+          "venue": "Applied Microbiology",
+          "authors": [
+            "Wardani, Nila",
+            "Suharjo, Radix",
+            "Ivayani",
+            "Barus, Junita",
+            "Endriani",
+            "Meithasari, Dian",
+            "Mustikawati, Dewi Rumbaina",
+            "Ernawati",
+            "Slameto",
+            "Ulinuhayani, Muhammad",
+            "Bobihoe, Julistia",
+            "Endrizal"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": "https://www.mdpi.com/2673-8007/6/12/151/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7212989068"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "9afa016ea19ba47b",
@@ -15690,7 +15963,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
           "url": "http://sectortarim.com.tr/tr/anasayfa",
@@ -17306,7 +17579,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-18"
     },
     {
       "id": "c63561296267033e",
@@ -17325,7 +17598,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -17343,7 +17616,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fsufs.2026.1997231",
+          "url": "https://doi.org/10.3389/fsufs.2026.1997231",
+          "title": "Effects of planting density on growth, biomass allocation, and forage productivity of oats (Avena sativa L.) under semi-arid South African smallholder conditions",
+          "year": 2026,
+          "venue": "Frontiers in Sustainable Food Systems",
+          "authors": [
+            "Gasa, Siyabonga",
+            "Miya, Silindile P.",
+            "Sokombela, Asanda",
+            "Mnguni, Sinesipho",
+            "Somthala, Balindile",
+            "Mdani, Lisakhanya",
+            "Bello, Zaid",
+            "Tesfay, Samson"
+          ],
+          "cited_by": 0,
+          "term_overlap": 18,
+          "open_access": "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1997231/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7240211131"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "c7cd6e6f78b0511d",
@@ -17364,7 +17663,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -17382,7 +17681,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.psj.2026.108239",
+          "url": "https://doi.org/10.1016/j.psj.2026.108239",
+          "title": "Research note: Identification of a putative WNT signaling-related lncRNA-mRNA pair (MSTRG.4144-WNT9A) in Ogye chicken breast muscle",
+          "year": 2026,
+          "venue": "Poultry Science",
+          "authors": [
+            "So, Jae Rung",
+            "Bugenyi, Andrew Wange",
+            "Tayara, Hilal",
+            "Choo, Hyojun",
+            "Heo, Kangnyeong",
+            "Song, Ki-Duk"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0032579126018766/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7248852016"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d3606eed44019223",
@@ -17563,7 +17886,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -17581,7 +17904,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.47163/agrociencia.v61i1.3716",
+          "url": "https://doi.org/10.47163/agrociencia.v61i1.3716",
+          "title": "BIOMASS PRODUCTION OF NEW OAT (Avena sativa L.) GENOTYPES AT THREE SOWING DENSITIES IN SOUTHERN SONORA, MEXICO",
+          "year": 2026,
+          "venue": "Agrociencia",
+          "authors": [
+            "Rodríguez-Pérez, Gilberto",
+            "Ochoa-Meza, Alba Rocío",
+            "Ávila-Perches, Miguel Ángel",
+            "Gámez-Vázquez, Alfredo Josué",
+            "Latournierie-Moreno, Luis",
+            "Verduzco-Miramón, Francisco Javie",
+            "Quintana-Camargo, Martin",
+            "Mayek-Pérez, Netzahualcóyotl"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://agrociencia-colpos.org/index.php/agrociencia/article/download/3716/2544",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250719339"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "dfa7098f7a27a149",
@@ -17699,92 +18048,6 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
-      "id": "f5a0c61b258b7489",
-      "agrovoc": [
-        "c_6599"
-      ],
-      "type": "practice_absent",
-      "title": "Grain-based ethanol producers seek one-year export ban on broken rice — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "rice"
-      ],
-      "evidence": [
-        "https://doi.org/10.6090/jarq.25j03",
-        "https://www.thehindubusinessline.com/economy/agri-business/grain-based-ethanol-producers-seek-one-year-export-ban-on-broken-rice/article71826938.ece"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "thehindubusinessline.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.thehindubusinessline.com/economy/agri-business/grain-based-ethanol-producers-seek-one-year-export-ban-on-broken-rice/article71826938.ece",
-      "development_title": "Grain-based ethanol producers seek one-year export ban on broken rice",
-      "development_region": "Asya",
-      "development_published": "2026-12-17",
-      "world_titles": [
-        "Grain-based ethanol producers seek one-year export ban on broken rice"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://forum.lowyat.net/topic/5403252/all",
-          "domain": "forum.lowyat.net",
-          "title": "MAE APP multiple accounts - Lowyat.NET",
-          "turkish_domain": false,
-          "last_seen": "20261217T143942Z"
-        },
-        {
-          "url": "https://www.answers.microsoft.com/ja-jp/windows/forum/all/ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¼ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡/c431376e-21af-41e6-8cf5-eb47fe618c05",
-          "domain": "answers.microsoft.com",
-          "title": "Microsoft Community",
-          "turkish_domain": false,
-          "last_seen": "20261217T143942Z"
-        },
-        {
-          "url": "https://www.facebook.com/cnnturk/videos/erdo%C4%9Fan-duyurdu-vergi-avantaj%C4%B1-geni%C5%9Fleyecek-a%C3%A7%C4%B1klanan-vergi-indiriminin-detaylar/1519895169475036/",
-          "domain": "facebook.com",
-          "title": "Hükümetten vergi indirimi müjdesi! İşte aranan o şartlar ...",
-          "turkish_domain": false,
-          "last_seen": "20261217T143942Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.6090/jarq.25j03",
-          "url": "https://doi.org/10.6090/jarq.25j03",
-          "title": "Impact of Indian Rice Export Restrictions on Global Indica and Japonica Rice Markets and Food Security",
-          "year": 2026,
-          "venue": "Japan Agricultural Research Quarterly: JARQ",
-          "authors": [
-            "KOIZUMI, Tatsuji",
-            "FURUHASHI, Gen",
-            "KUSANO, Takuji"
-          ],
-          "cited_by": 0,
-          "term_overlap": 2,
-          "open_access": "https://www.jstage.jst.go.jp/article/jarq/60/3/60_25J03/_pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7160019700"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "f845bd00d60ce3f2",
       "type": "practice_absent",
       "title": "BioLumic and rice institute field-test technology for climate-smart production — Türkiye karşılığı bulunamadı",
@@ -17839,7 +18102,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -17857,7 +18120,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/frai.2026.1954661",
+          "url": "https://doi.org/10.3389/frai.2026.1954661",
+          "title": "Precision apiculture in practice: performance of robotic hives vs. traditional hives in almond pollination",
+          "year": 2026,
+          "venue": "Frontiers in Artificial Intelligence",
+          "authors": [
+            "Seltzer, Rya",
+            "Goldenberg, Inna",
+            "Nathanson, Judith",
+            "Kahanov, Paz",
+            "Sanderovich, David",
+            "Frankin, Shlomki",
+            "Schreier, Hallel",
+            "Dag, Arnon"
+          ],
+          "cited_by": 0,
+          "term_overlap": 9,
+          "open_access": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1954661/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7239905393"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "fdea5a2366745a8f",
@@ -17947,7 +18236,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 186,
+    "practice_absent": 187,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
