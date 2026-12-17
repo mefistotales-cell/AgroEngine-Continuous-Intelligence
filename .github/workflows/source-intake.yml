@@ -325,6 +325,14 @@ jobs:
                   c.execute(f"INSERT OR REPLACE INTO analysis_queue ({cols}) SELECT {cols} FROM incoming.analysis_queue")
               c.execute("COMMIT")
               c.close()
+          # Birincil anahtarlı tabloya yazım dosyayı büyütür (boş bloklar kalır; 16 Aralık 2026 ölçümü: 130 yeni satır
+          # +12,6 MB). Eşiği aşan hazine, satır sayısı ve kısıtlar aynı kalarak yeniden yazılır; satır silinmez.
+          if dest.exists():
+              from app.consistency import shrink_if_large
+              try:
+                  shrink_if_large(dest)
+              except Exception as e:  # sıkıştırma hatası boyut denetimini atlatmaz
+                  print("::warning::Hazine sıkıştırılamadı:", type(e).__name__, str(e)[:160])
           if dest.stat().st_size > 90_000_000:
               raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
           PY
