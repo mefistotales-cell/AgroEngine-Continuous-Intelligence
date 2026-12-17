@@ -3174,6 +3174,94 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "88a6599dc54f8fac",
+      "agrovoc": [
+        "c_12926"
+      ],
+      "type": "practice_absent",
+      "title": "¿Qué hace único al aceite de oliva del Valle del Huasco? La ciencia busca respuestas — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "olive"
+      ],
+      "evidence": [
+        "https://doi.org/10.4067/s0719-38902018005000402",
+        "https://www.inia.cl/2026/12/16/que-hace-unico-al-aceite-de-oliva-del-valle-del-huasco-la-ciencia-busca-respuestas/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "inia.cl"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.inia.cl/2026/12/16/que-hace-unico-al-aceite-de-oliva-del-valle-del-huasco-la-ciencia-busca-respuestas/",
+      "development_title": "¿Qué hace único al aceite de oliva del Valle del Huasco? La ciencia busca respuestas",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "¿Qué hace único al aceite de oliva del Valle del Huasco? La ciencia busca respuestas"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://www.adtarim.com.tr/uretim",
+          "domain": "adtarim.com.tr",
+          "title": "Sofralık Zeytin Üretim Teknolojisi ve İşleme Prosesi - AD Tarım",
+          "turkish_domain": true,
+          "last_seen": "20261216T165147Z"
+        },
+        {
+          "url": "https://ulusem.uludag.edu.tr/gida-tarim-ve-hayvancilik-egitimleri/zeytin-yetistiriciligi-ve-zeytin-isleme-teknolojisi-egitim-programi",
+          "domain": "ulusem.uludag.edu.tr",
+          "title": "Zeytin Yetiştiriciliği ve Zeytin İşleme Teknolojisi Eğitim Programı",
+          "turkish_domain": true,
+          "last_seen": "20261216T165147Z"
+        },
+        {
+          "url": "https://www.mipeviviani.com.tr/",
+          "domain": "mipeviviani.com.tr",
+          "title": "Mipe Viviani Türkiye - Zeytin Hasat Makinesi ve Ekipmanları",
+          "turkish_domain": true,
+          "last_seen": "20261216T165147Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.4067/s0719-38902018005000402",
+          "url": "https://doi.org/10.4067/s0719-38902018005000402",
+          "title": "GENETIC CHARACTERIZATION OF CENTENNIAL OLIVE TREES FROM NORTHERN CHILE: THE CASE OF EXTRA VIRGIN OLIVE OIL FROM HUASCO IN THE PROCESS OF DESIGNATION OF ORIGIN",
+          "year": 2018,
+          "venue": "Chilean journal of agricultural &amp; animal sciences",
+          "authors": [
+            "Contreras, Roberto",
+            "Aguayo, Fernanda",
+            "Guerra, Alexi",
+            "Tapia, Francisco",
+            "Porcile, Vincenzo"
+          ],
+          "cited_by": 11,
+          "term_overlap": 4,
+          "open_access": "https://scielo.conicyt.cl/pdf/chjaasc/v34n2/0719-3890-chjaasc-00402.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2953787615"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "8fa08e68cdf31426",
       "type": "practice_absent",
       "title": "UK regulator clears two gene-edited tomato trials in England — Türkiye karşılığı bulunamadı",
@@ -4973,7 +5061,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -5015,7 +5103,35 @@
           "last_seen": "20261214T032624Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agee.2026.110863",
+          "url": "https://doi.org/10.1016/j.agee.2026.110863",
+          "title": "Potential and realized nitrogen benefits of soybean under on-farm management in southern Africa",
+          "year": 2026,
+          "venue": "Agriculture, Ecosystems &amp; Environment",
+          "authors": [
+            "Chiduwa, Mazvita Sheila",
+            "Hougni, Deo-Gratias Judrita Mawugnon",
+            "Ngoma, Hambulo",
+            "Schulthess, Urs",
+            "Tauro, Tonny Phirilani",
+            "John, Innocensia Festo",
+            "Lana, Marcos",
+            "Silva, João Vasco",
+            "Chikowo, Regis",
+            "Snapp, Sieglinde"
+          ],
+          "cited_by": 0,
+          "term_overlap": 10,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S016788092600650X/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242522609"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "05d2941290c23ae4",
@@ -5110,6 +5226,69 @@
           "title": "Soya Tohumu - Torunoğlu Tohumculuk",
           "turkish_domain": true,
           "last_seen": "20261216T191511Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "0767e69a03e58d18",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "COMPARATIVE STUDY OF SWEET POTATO CULTIVARS (Ipomea batatas Poir) — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.62792/ut.jasrd.v4.i7-8.p3419"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.62792/ut.jasrd.v4.i7-8.p3419",
+      "development_title": "COMPARATIVE STUDY OF SWEET POTATO CULTIVARS (Ipomea batatas Poir)",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "COMPARATIVE STUDY OF SWEET POTATO CULTIVARS (Ipomea batatas Poir)"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://acikerisim.uludag.edu.tr/server/api/core/bitstreams/6c0d69a8-030c-43f4-b7a8-8098fa42a856/content",
+          "domain": "acikerisim.uludag.edu.tr",
+          "title": "Patates Yetiştiriciliği ve Bunun Dünya Tarımındaki Yeri ve Önemi",
+          "turkish_domain": true,
+          "last_seen": "20261217T085518Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/34238",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiya Ziraatında Patatesin Önemi, Yeri ve Gelişme İmkanları ...",
+          "turkish_domain": true,
+          "last_seen": "20261217T085518Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/turkiye-de-patates-hangi-bolgede-yetisir",
+          "domain": "hektas.com.tr",
+          "title": "Türkiye'de Patates Hangi Bölgede Yetişir? En Çok Üreten İller - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T085518Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -5289,7 +5468,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -5331,7 +5510,36 @@
           "last_seen": "20261216T191511Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/pcp/pcag170",
+          "url": "https://doi.org/10.1093/pcp/pcag170",
+          "title": "Soyasaponin-deficient mutants reveal a key determinant of bacterial assembly in the soybean rhizosphere",
+          "year": 2026,
+          "venue": "Plant and Cell Physiology",
+          "authors": [
+            "Matsumura, Koshiro",
+            "Sato, Tomoaki",
+            "Takagi, Kyoko",
+            "Hiraga, Susumu",
+            "Nakata, Ryu",
+            "Shimamura, Satoshi",
+            "Fujisawa, Yukiko",
+            "Takase, Hisabumi",
+            "Kaga, Akito",
+            "Ishimoto, Masao",
+            "Sugiyama, Akifumi"
+          ],
+          "cited_by": 0,
+          "term_overlap": 10,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7249952243"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "126452410b5aaaea",
@@ -5386,7 +5594,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -5428,7 +5636,28 @@
           "last_seen": "20261216T191511Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.cropd.2026.100175",
+          "url": "https://doi.org/10.1016/j.cropd.2026.100175",
+          "title": "Drivers of differences in phosphorus fertilizer use efficiency in maize production of Sub-Saharan Africa and China: A Meta Analysis",
+          "year": 2026,
+          "venue": "Crop Design",
+          "authors": [
+            "Kabeto Wako, Bilisuma",
+            "Jiao, Xiaoqiang",
+            "Sori Fayisa, Derara"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2772899426000443/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242024276"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "17327a29d696f0f5",
@@ -5512,7 +5741,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -5554,7 +5783,27 @@
           "last_seen": "20261214T032624Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/agg2.70519",
+          "url": "https://doi.org/10.1002/agg2.70519",
+          "title": "Best‐performing soybean varieties identified through multilocation evaluation of nationally released cultivars in southern Ethiopia: Implications for yield potential and regional adaptation",
+          "year": 2026,
+          "venue": "Agrosystems, Geosciences &amp; Environment",
+          "authors": [
+            "Beruk, Haimanot",
+            "Ayalew, Tewodros"
+          ],
+          "cited_by": 0,
+          "term_overlap": 18,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/agg2.70519",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7248804318"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "1ca7b79d4a235dd3",
@@ -6649,13 +6898,14 @@
         "peanut"
       ],
       "evidence": [
-        "https://doi.org/10.1007/s00122-026-05431-2"
+        "https://doi.org/10.1007/s00122-026-05431-2",
+        "https://doi.org/10.3390/plants14081219"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -6697,7 +6947,60 @@
           "last_seen": "20261216T230355Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s00122-026-05431-2",
+          "url": "https://doi.org/10.1007/s00122-026-05431-2",
+          "title": "Candidate gene discovery for rust resistance through multi-locus genome-wide association study in groundnut",
+          "year": 2026,
+          "venue": "Theoretical and Applied Genetics",
+          "authors": [
+            "Bhadragiri, Hima Bindu",
+            "Kar, Jayashree",
+            "Sharma, Madhvi",
+            "Veerendrakumar, H. V.",
+            "Swain, Digbijaya",
+            "Dahl, Arabinda",
+            "Pradhan, Sukanta K.",
+            "Abbai, Ragavendran",
+            "Hoat, Trinh Xuan",
+            "Sudini, Hari K.",
+            "Bhat, Ramesh S.",
+            "Pandey, Manish K."
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "http://oar.icrisat.org/13602/1/preprints.v1.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7155064274"
+        },
+        {
+          "doi": "10.3390/plants14081219",
+          "url": "https://doi.org/10.3390/plants14081219",
+          "title": "Identification of Genomic Regions Associated with Peanut Rust Resistance by Genome-Wide Association Studies",
+          "year": 2025,
+          "venue": "Plants",
+          "authors": [
+            "Shi, Xinlong",
+            "Sun, Ziqi",
+            "Qi, Feiyan",
+            "Han, Suoyi",
+            "Zheng, Yixiong",
+            "Dong, Wenzhao",
+            "Zhang, Maoning",
+            "Zhang, Xinyou"
+          ],
+          "cited_by": 3,
+          "term_overlap": 5,
+          "open_access": "https://www.mdpi.com/2223-7747/14/8/1219/pdf?version=1744774831",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4409482294"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4150fc1f664b291d",
@@ -6718,7 +7021,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -6760,7 +7063,28 @@
           "last_seen": "20261216T230355Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1051/ctv/20264102115",
+          "url": "https://doi.org/10.1051/ctv/20264102115",
+          "title": "Terroir, zoning and future prospects for viticulture and oenology in the Dão region, Portugal: research for sustainability and quality",
+          "year": 2026,
+          "venue": "Ciência e Técnica Vitivinícola",
+          "authors": [
+            "Costa-Silva, Carlos",
+            "Rodrigues, Ana",
+            "Ricardo-da-Silva, Jorge"
+          ],
+          "cited_by": 0,
+          "term_overlap": 11,
+          "open_access": "https://www.ctv-jve-journal.org/10.1051/ctv/20264102115/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7236346363"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "44a1b7988b878cc1",
@@ -6989,7 +7313,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -7031,7 +7355,37 @@
           "last_seen": "20261216T230355Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/ijms272411395",
+          "url": "https://doi.org/10.3390/ijms272411395",
+          "title": "Environmentally Responsive QTLs and Developmental Windows of Environmental Sensitivity Underlying Fiber Yield and Quality Plasticity in Upland Cotton (Gossypium hirsutum L.)",
+          "year": 2026,
+          "venue": "International Journal of Molecular Sciences",
+          "authors": [
+            "Stanislas, Ravelomanana Julio",
+            "Souaibou, Mohamadou",
+            "Zhu, Minghui",
+            "Dai, Panhong",
+            "Pan, Jingtao",
+            "Li, Yang",
+            "Shi, Yuzhen",
+            "Gong, Wankui",
+            "Shang, Haihong",
+            "Gong, Juwu",
+            "Yan, Haoliang",
+            "Yuan, Youlu"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://www.mdpi.com/1422-0067/27/24/11395/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252388382"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4f5a04a2695f8c33",
@@ -8607,7 +8961,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -8649,7 +9003,28 @@
           "last_seen": "20261216T230355Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.22267/rcia.2026433.314",
+          "url": "https://doi.org/10.22267/rcia.2026433.314",
+          "title": "Exploratory analysis of phytosanitary management and techno-economic factors in soybean producers",
+          "year": 2026,
+          "venue": "Revista de Ciencias Agrícolas",
+          "authors": [
+            "Molina-Romero, Adriana Maria",
+            "Arguelles-Cardenas, Jorge Humberto",
+            "López-Cardona, Nathali"
+          ],
+          "cited_by": 0,
+          "term_overlap": 9,
+          "open_access": "https://revistas.udenar.edu.co/index.php/rfacia/article/download/10099/11547",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242145958"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "74e88ca221d9180a",
@@ -9091,94 +9466,6 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
-      "id": "88a6599dc54f8fac",
-      "agrovoc": [
-        "c_12926"
-      ],
-      "type": "practice_absent",
-      "title": "¿Qué hace único al aceite de oliva del Valle del Huasco? La ciencia busca respuestas — Türkiye karşılığı bulunamadı",
-      "topic": "technology",
-      "metric": null,
-      "subjects": [
-        "olive"
-      ],
-      "evidence": [
-        "https://doi.org/10.4067/s0719-38902018005000402",
-        "https://www.inia.cl/2026/12/16/que-hace-unico-al-aceite-de-oliva-del-valle-del-huasco-la-ciencia-busca-respuestas/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "inia.cl"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.inia.cl/2026/12/16/que-hace-unico-al-aceite-de-oliva-del-valle-del-huasco-la-ciencia-busca-respuestas/",
-      "development_title": "¿Qué hace único al aceite de oliva del Valle del Huasco? La ciencia busca respuestas",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-16",
-      "world_titles": [
-        "¿Qué hace único al aceite de oliva del Valle del Huasco? La ciencia busca respuestas"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
-      "possible_turkey_counterparts": [
-        {
-          "url": "http://www.adtarim.com.tr/uretim",
-          "domain": "adtarim.com.tr",
-          "title": "Sofralık Zeytin Üretim Teknolojisi ve İşleme Prosesi - AD Tarım",
-          "turkish_domain": true,
-          "last_seen": "20261216T165147Z"
-        },
-        {
-          "url": "https://ulusem.uludag.edu.tr/gida-tarim-ve-hayvancilik-egitimleri/zeytin-yetistiriciligi-ve-zeytin-isleme-teknolojisi-egitim-programi",
-          "domain": "ulusem.uludag.edu.tr",
-          "title": "Zeytin Yetiştiriciliği ve Zeytin İşleme Teknolojisi Eğitim Programı",
-          "turkish_domain": true,
-          "last_seen": "20261216T165147Z"
-        },
-        {
-          "url": "https://www.mipeviviani.com.tr/",
-          "domain": "mipeviviani.com.tr",
-          "title": "Mipe Viviani Türkiye - Zeytin Hasat Makinesi ve Ekipmanları",
-          "turkish_domain": true,
-          "last_seen": "20261216T165147Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.4067/s0719-38902018005000402",
-          "url": "https://doi.org/10.4067/s0719-38902018005000402",
-          "title": "GENETIC CHARACTERIZATION OF CENTENNIAL OLIVE TREES FROM NORTHERN CHILE: THE CASE OF EXTRA VIRGIN OLIVE OIL FROM HUASCO IN THE PROCESS OF DESIGNATION OF ORIGIN",
-          "year": 2018,
-          "venue": "Chilean journal of agricultural &amp; animal sciences",
-          "authors": [
-            "Contreras, Roberto",
-            "Aguayo, Fernanda",
-            "Guerra, Alexi",
-            "Tapia, Francisco",
-            "Porcile, Vincenzo"
-          ],
-          "cited_by": 11,
-          "term_overlap": 4,
-          "open_access": "https://scielo.conicyt.cl/pdf/chjaasc/v34n2/0719-3890-chjaasc-00402.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2953787615"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "89130a75b336f17b",
       "type": "practice_absent",
       "title": "Dünyada feed konusunda maize gelişmesi; Türkiye karşılığı bulunamadı",
@@ -9231,7 +9518,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -9249,7 +9536,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.14719/pst.16037",
+          "url": "https://doi.org/10.14719/pst.16037",
+          "title": "Yield growth, instability and structural shifts in potato production: A 30-year statistical analysis of Ayodhya division, Eastern Uttar Pradesh, India",
+          "year": 2026,
+          "venue": "Plant Science Today",
+          "authors": [
+            "Neeraj, K S",
+            "Piyush, K S",
+            "Koppu, N",
+            "Jogamaya, M",
+            "Prabhakar, V",
+            "Parwati, C",
+            "Amit, K Y",
+            "Abhishek, P"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://horizonepublishing.com/journals/index.php/PST/article/download/16037/17454",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4417348981"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8b38db3a51aa1999",
@@ -9655,6 +9968,69 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "9521fa134705e973",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "3 farmers say weather rewrote the 2026 cotton season — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/cotton/3-farmers-say-weather-rewrote-the-2026-cotton-season"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/cotton/3-farmers-say-weather-rewrote-the-2026-cotton-season",
+      "development_title": "3 farmers say weather rewrote the 2026 cotton season",
+      "development_region": "ABD",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "3 farmers say weather rewrote the 2026 cotton season"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
+          "turkish_domain": true,
+          "last_seen": "20261217T085518Z"
+        },
+        {
+          "url": "https://itb.org.tr/uploads/blog/turkiye-pamuk-durumundaki-gelismeler.pdf",
+          "domain": "itb.org.tr",
+          "title": "TÜRKİYE PAMUK DURUMUNDAKİ GELİŞMELER",
+          "turkish_domain": true,
+          "last_seen": "20261217T085518Z"
+        },
+        {
+          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/d0e2b9c79234684ad29baf256a0e7dce.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "PAMUK RAPORU - Ticaret Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261217T085518Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "97e3f52c000d6247",
       "agrovoc": [
         "c_14477"
@@ -9673,7 +10049,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -9691,7 +10067,41 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.1942708",
+          "url": "https://doi.org/10.3389/fpls.2026.1942708",
+          "title": "Metabolome genome-wide association study reveals genetic background-dependent and epistatic control of flavonoid metabolism in soybean",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Hatta, Taisei",
+            "Hamazaki, Kosuke",
+            "Fuji, Yushiro",
+            "Toda, Yusuke",
+            "Ichihashi, Yasunori",
+            "Ohmori, Yoshihiro",
+            "Yamasaki, Yuji",
+            "Takahashi, Hirokazu",
+            "Takanashi, Hideki",
+            "Tsuda, Mai",
+            "Tsujimoto, Hisashi",
+            "Kaga, Akito",
+            "Nakazono, Mikio",
+            "Fujiwara, Toru",
+            "Hirai, Masami Yokota",
+            "Iwata, Hiroyoshi"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1942708/pdf",
+          "crossref_verified": true,
+          "correction_notice": true,
+          "openalex": "https://openalex.org/W7170793364"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "99bcb6d3cc50d346",
@@ -10591,7 +11001,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -10609,7 +11019,30 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/agriculture16242729",
+          "url": "https://doi.org/10.3390/agriculture16242729",
+          "title": "Field Evaluation of Soybean-Based Pollen Substitute Diets: Honey Bee Colony Performance and Gene Expression",
+          "year": 2026,
+          "venue": "Agriculture",
+          "authors": [
+            "Kim, Hyunjee",
+            "Frunze, Olga",
+            "Woo, Soon Ok",
+            "Jung, Jewon",
+            "Kwon, Hyung-Wook"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://www.mdpi.com/2077-0472/16/24/2729/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250221133"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d4c42a93ae8199c0",
@@ -10786,28 +11219,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-13",
-      "last_seen": "2026-12-14",
+      "last_seen": "2026-12-17",
       "possible_turkey_counterparts": [
         {
-          "url": "https://magaza.tarisuzum.com.tr/kategori/uzum",
-          "domain": "magaza.tarisuzum.com.tr",
-          "title": "Tariş Kuru Üzüm ''Üreticiden Tüketiciye En Kısa Yol''",
+          "url": "https://www.aa.com.tr/tr/gundem/tas-komurunu-ulke-ekonomisine-kazandiran-isim-uzun-mehmet/2414766",
+          "domain": "aa.com.tr",
+          "title": "Taş kömürünü ülke ekonomisine kazandıran isim: Uzun Mehmet",
           "turkish_domain": true,
-          "last_seen": "20261213T131516Z"
+          "last_seen": "20261217T085518Z"
         },
         {
-          "url": "https://pazargunleri.com.tr/hal-fiyatlari/uzum",
-          "domain": "pazargunleri.com.tr",
-          "title": "Üzüm hal fiyatı bugün: Türkiye, İstanbul, İzmir",
+          "url": "https://www.edirne.gov.tr/dunyanin-en-uzun-tas-koprusu-uzunkopru?sa=X&ved=2ahUKEwjgoKLnnLb-AhVFBRwAHeSvDSsQyK4DegQIAxAj",
+          "domain": "edirne.gov.tr",
+          "title": "Dünyanın En Uzun Taş Köprüsü: Uzunköprü - Edirne Valiliği",
           "turkish_domain": true,
-          "last_seen": "20261213T131516Z"
+          "last_seen": "20261217T085518Z"
         },
         {
-          "url": "https://uzumfidani.com.tr/",
-          "domain": "uzumfidani.com.tr",
-          "title": "Üzüm Fidanı Satışı | Sertifikalı Tüplü ve Açık Köklü Fidan",
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/uzum-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Çeşitleri ve Besin Değerleri",
           "turkish_domain": true,
-          "last_seen": "20261213T131516Z"
+          "last_seen": "20261217T085518Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -10968,7 +11401,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -10986,7 +11419,32 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.1094/pdis-08-26-1653-pdn",
+          "url": "https://doi.org/10.1094/pdis-08-26-1653-pdn",
+          "title": "First Report of Stem Canker Caused by Diaporthe aspalathi on Soybean (Glycine max (L.) Merr.) in Korea",
+          "year": 2026,
+          "venue": "Plant Disease",
+          "authors": [
+            "Choi, Soo Yeon",
+            "Lee, Mirang",
+            "Chung, Hyunjung",
+            "Kim, Eun Young",
+            "Choi, Nak Jung",
+            "Kim, Hye Won",
+            "Kang, In-Jeong"
+          ],
+          "cited_by": 0,
+          "term_overlap": 11,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7236333537"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "fd8cbce79bcf73ac",
@@ -16342,7 +16800,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 180,
+    "practice_absent": 182,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
