@@ -1,15 +1,15 @@
 {
   "day": "2026-12-17",
   "status_counts": {
-    "aday": 25400,
-    "künye": 294,
+    "aday": 25463,
+    "künye": 296,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 18954,
-      "künye": 294,
+      "aday": 19017,
+      "künye": 296,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -39,7 +39,7 @@
     }
   },
   "metrics": {
-    "scientific_publications": 300,
+    "scientific_publications": 302,
     "technology_records": 20,
     "scientific_publications_eksik_kunye": 32,
     "technology_records_eksik_kunye": 0,
@@ -154,8 +154,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 182,
-    "cycle_success_rate": 89.0,
-    "_cycles": 73,
+    "cycle_success_rate": 89.2,
+    "_cycles": 74,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -163,8 +163,8 @@
     "duplicate_rate": 0.21,
     "duplicate_rate_eski_yontem": 0.19,
     "duplicate_detail": {
-      "satır": 585702,
-      "tekil": 584477,
+      "satır": 585767,
+      "tekil": 584542,
       "mükerrer": 1225,
       "çelişkili_anahtar": 582,
       "çelişkiler": [
@@ -411,8 +411,8 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 13971,
-          "tekil": 13870,
+          "satır": 14036,
+          "tekil": 13935,
           "mükerrer": 101,
           "çelişkili anahtar": 0,
           "oran": 0.72
@@ -694,11 +694,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 300,
+      "value": 302,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 111,
-      "percent_of_target": 30.0,
+      "percent_of_target": 30.2,
       "status": "yolunda"
     },
     {
@@ -764,7 +764,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 89.0,
+      "value": 89.2,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -814,7 +814,7 @@
   ],
   "growth_7d": {
     "verified_records": 0,
-    "scientific_publications": 295,
+    "scientific_publications": 297,
     "technology_records": 20,
     "active_sources": 64,
     "cost_products": 0
