@@ -1,0 +1,82 @@
+# Hata raporu ve teknik öneri: ortak sınıflandırmada aynı anahtarı taşıyan kayıtlar
+
+**Durum:** açık, ayrı geliştirme. Bellek optimizasyonuna (`claude/bellek-akis`) dahil **değildir**; o dal
+sınıflandırma davranışını aynen korur ve bu davranışı da değiştirmez.
+**Etki alanı:** yalnız ortak sınıflandırmanın **test** veritabanı (`ortak_sinif_test.sqlite`, `sinif_gecmisi`).
+Araştırma arşivi (`research.duckdb`) salt okunur açılır; ona yazım yoktur ve etkilenmez.
+**Bulunduğu yer:** 17 Aralık 2026 bellek karşılaştırmasının kesinti/yeniden koşu testi.
+
+## Gözlem
+Aynı veri kopyasında (`research.duckdb`, SHA-256 `84b9c2537c6c7a9c…`), aynı test veritabanı üzerinde
+`karsilastir` ikinci kez çalıştırılınca `sinif_gecmisi` 193.728 → 196.740 satıra çıkar (+3.012).
+- 6975fb5 (eski) ve bellek optimizasyonu dalı birebir aynı sonucu verir: bu yeni bir hata değildir.
+- Her koşu: `yeni_surum` 1.506 (kural) + 1.506 (son), `ayni` 197.612.
+- Koşu içinde aynı anahtara 44'e kadar sürüm yazılır (ilk koşuda 210 anahtar, sürüm 2 ve üstü).
+
+## Ölçüm: 8.193 "yinelenen anahtar" ne?
+`mutabakat.yinelenen_anahtar = 8.193`, aynı `anahtar`ı taşıyan **fazla** kayıt sayısıdır. Bu, kayıtların
+mükerrer olduğu anlamına **gelmez**. Analiz salt okuma ile yapıldı; veri kopyasının SHA'sı değişmedi.
+
+| Kayıt | Değer |
+|---|---|
+| Okunan kayıt | 199.118 |
+| Farklı anahtar | 190.925 |
+| Birden çok kaydı olan anahtar | 3.443 |
+| Fazla kayıt (yinelenen_anahtar) | 8.193 |
+
+| Sınıf | Anahtar | Fazla kayıt | Tablo | Açıklama |
+|---|---:|---:|---|---|
+| 1. Birebir aynı kayıt (gerçek mükerrer) | **0** | **0** | — | Tüm alanları aynı iki kayıt yok |
+| 2. Aynı anahtarda farklı sürüm özeti (digest) | 0 | 0 | — | Sürümler anahtara digest ile ayrılıyor |
+| 3. Aynı metin, farklı üst alan | 3.233 | 6.892 | `intake_sightings` | Aynı haber sürümünün **farklı tarihlerdeki görülmeleri** |
+| 4. Farklı içerik, sürüm özeti yok | 210 | 1.301 | `turkey_candidates` 138, `world_candidates` 72 | Aynı boşluğa (`gap_id`) bağlı **farklı URL/başlıklı adaylar** |
+
+Sınıflandırma kararı (durum, sınıf, motor, neden, yöntem) aynı anahtardaki kayıtlar arasında:
+- sınıf 3: 3.233 anahtarın hepsinde aynı. Test veritabanında ek sürüm üretmez (`ayni`).
+- sınıf 4: 199 anahtarda farklı, 11 anahtarda aynı. Ek sürümlerin kaynağı bunlardır.
+
+## Kök neden
+`app/ortak_sinif.py::_kararli_anahtar`, tablonun birincil anahtarının tamamını anahtara katmıyor.
+
+| Tablo | Birincil anahtar | Sınıflandırma anahtarı | Düşen alan |
+|---|---|---|---|
+| `turkey_candidates`, `world_candidates` | `(gap_id, url)` | `depo|gap_id:` | `url` |
+| `intake_sightings` | `(identity, digest, observed)` | `depo|identity:digest` | `observed` |
+
+Sonuç olarak farklı kaynak kayıtları tek sınıflandırma kimliğine düşer. Sınıf 4'te bu kayıtların kararları
+farklı olduğundan `kararlari_yaz` her birini bir önceki sürümden farklı görür ve sırayla yeni sürüm yazar.
+Bu yüzden aynı koşu tekrarlanınca sürüm sayısı artar (idempotent değil). Tek bir anahtarın "son kararı"
+da hangi adayın en son okunduğuna bağlıdır.
+
+## Risk
+- Veri kaybı yok: kaynak kayıtların hepsi okunur ve sınıflandırılır; araştırma arşivine yazım yoktur.
+- Test veritabanında gereksiz sürüm birikmesi (koşu başına +3.012 satır).
+- Sınıf 4'te bir boşluğun 1.301 adayının kararı ayrı kimlikle izlenemiyor; anahtar başına yalnız son
+  okunan adayın kararı "son karar" görünüyor. Bilgi silinmiyor ama ilişki kimliği belirsiz.
+- `yinelenen_anahtar` metriği mükerrer kayıt gibi okunabiliyor; gerçekte 0 mükerrer var.
+
+## Teknik öneri (ayrı dal ve ayrı PR; onay olmadan uygulanmaz)
+1. **Anahtar = tablonun birincil anahtarının tamamı.** `_kararli_anahtar`, `config/sinif_sozlugu.json`
+   içindeki tablo sözleşmesinden PK sütunlarını alsın:
+   - `turkey_candidates|<gap_id>|<url özeti>`
+   - `intake_sightings|<identity>:<digest>@<observed>`
+   Bu, anahtar değişimidir. Mevcut test veritabanındaki geçmiş korunmalı, eski ve yeni anahtar ilişkisi
+   bir eşleme tablosuyla tutulmalı. Silme ya da yeniden yazma yapılmamalı.
+2. **Görülme kayıtları ayrı sınıflandırılmasın.** `intake_sightings`, sınıflandırmada sürümün (`intake_versions`)
+   görülme olayıdır. Karar `identity:digest` başına bir kez verilsin, görülme tarihleri sayı ve tarih listesi
+   olarak eklensin. Sınıflandırma sonucu değişmez; 6.892 fazla kayıt "görülme" olarak raporlanır.
+3. **Metrik ayrımı.** `mutabakat` ayrı ayrı göstersin:
+   - `ayni_anahtar_birebir_ayni` (gerçek mükerrer);
+   - `ayni_anahtar_farkli_gorulme`;
+   - `ayni_anahtar_farkli_icerik`;
+   - `ayni_anahtar_farkli_surum`.
+4. **Kabul ölçütleri.**
+   - Aynı veriyle ikinci koşu: `yeni_surum = 0`.
+   - Kaynak kayıt kaybı 0, sürüm geçmişi kaybı 0, yanlış birleştirme 0.
+   - Sınıf 1–3 kayıtların kararları değişmez.
+   - Sınıf 4'te her adayın kendi kararı olur.
+   - Eski anahtarla yazılmış test geçmişi silinmez.
+
+## Kanıt dosyaları (oturum çalışma alanı)
+- Analiz betiği ve çıktısı: `tekrar/analiz.py`, `tekrar/analiz.json` (salt okuma).
+- İkinci koşu karşılaştırması: `bel2/ikinci/` (eski ve yeni kod: +3.012 satır, aynı).
