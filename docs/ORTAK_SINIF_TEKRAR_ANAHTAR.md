@@ -136,6 +136,22 @@ Kabul testleri (her senaryo ayrı test):
   Testin başında süreç kimliği (`uid`, `gid`) ve `CapEff` / `CapBnd` değerleri rapora yazılır. Uid 0 ya da sıfırdan
   farklı bir yetenek görülürse test başlamaz. Aynı denemede yetkisiz süreç kaynağı okuyabildi; ekleme, yeniden
   adlandırma ve yeni dosya oluşturma reddedildi.
+
+**Yetki denemesinin sonucu (17 Aralık 2026, bu çalışma ortamı):**
+
+| Kontrol | Sonuç |
+|---|---|
+| Test sürecinin kullanıcısı | `nobody` (uid 65534, gid 65534; ek grup yok) |
+| Linux yetenekleri | tümü kaldırıldı (`CapEff=0000000000000000`, `CapBnd=0000000000000000`) |
+| Korunan kaynağı okuma | başarılı |
+| Ekleme (append) | reddedildi (Permission denied) |
+| Yeniden adlandırma | reddedildi (Permission denied) |
+| Kaynak dizinde yeni dosya | reddedildi (Permission denied) |
+| Kaynağa müdahale | yok; içerik deneme öncesiyle aynı |
+
+Karşılaştırma: aynı ortamda root, salt okunur dosyaya yazabildi. Bu yüzden T6'da yetkisiz kullanıcı ve yeteneksiz
+süreç **zorunludur**. Uygulama testinin raporunda kullanıcı kimliği (`uid`, `gid`, gruplar), yeteneklerin kaldırıldığı
+(`CapEff`, `CapBnd`, `CapPrm`) ve her reddedilen yazma denemesinin sonucu (işlem, hedef, hata) **saklanır**.
 - **Eski→yeni anahtar eşlemesi kalıcı rapor** olarak saklanır. Raporda her satır için şunlar yer alır: eski anahtar, yeni anahtar(lar), tablo, kaynak birincil anahtarı, eşleme yöntemi, sonuç. Rapor test çıktısıyla birlikte arşivlenir; üzerine yazılmaz.
 - **Birden çok eşleşme otomatik karara bağlanmaz.** Bir eski kayıt birden fazla yeni kayıtla eşleşirse ne birleştirme ne seçim yapılır; kayıt **inceleme** listesine ayrılır.
 - **Tutarsızlıkta durma.** Kayıp kayıt, yanlış birleştirme, kaybolan görülme, beklenmeyen yeni sürüm ya da kaynak SHA farkı görülürse test **durur**. İlgili **kayıt kimlikleri** raporlanır; kısmi sonuç başarı sayılmaz.
