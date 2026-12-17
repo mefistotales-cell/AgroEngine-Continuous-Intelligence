@@ -10,7 +10,7 @@ Uçlar `GET /v1/status`, `/v1/engines`, `/v1/knowledge`. İstek başlığı `X-M
 
 ## Anlık görüntü
 
-`scripts/server/refresh_mza_snapshot.sh` canlı `/var/lib/agroengine/research.duckdb` dosyasını duckdb ile açmaz. Dosyayı `/var/lib/agroengine/snapshot/` altında geçici bir kopyaya alır, kopyayı doğrular (`knowledge_entries`, `run_ledger`), `0640` yapar ve `research-readonly.duckdb` adına atomik taşır. Kaynakta WAL varsa veya kopya sırasında dosya değişirse önceki anlık görüntü durur. Zamanlayıcı 15 dakikada birdir. Çalışan kullanıcı `agroengine`dir.
+`scripts/server/refresh_mza_snapshot.sh` canlı `/var/lib/agroengine/research.duckdb` dosyasını duckdb ile açmaz. Dosyayı `/var/lib/agroengine/snapshot/` altında geçici bir kopyaya alır, kopyayı doğrular (`knowledge_entries`, `run_ledger`), `0640` yapar ve `research-readonly.duckdb` adına atomik taşır. Kopyadan önce ve sonra kaynak `st_size`, `st_ino`, `st_mtime_ns`, `st_ctime_ns` ve SHA-256 ile karşılaştırılır. Aynı saniye içinde yazılsa, checkpoint olsa veya WAL belirirse önceki anlık görüntü durur ve geçici dosya silinir. Zamanlayıcı 15 dakikada birdir. Çalışan kullanıcı `agroengine`dir.
 
 Okuma servisi `MZA_ARCHIVE_SNAPSHOT` ile bu kopyayı açar. Canlı arşive okuyucu kilit binmez.
 

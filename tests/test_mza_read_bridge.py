@@ -139,6 +139,100 @@ def test_source_change_during_copy_is_rejected(tmp_path):
     assert changed.returncode != 0
     assert "değişti" in changed.stderr
     assert (dest_dir / "research-readonly.duckdb").read_bytes() == original
+    assert not list(dest_dir.glob(".research-readonly.*"))
+
+
+def _fake_cp(bindir, after):
+    fake = bindir / "cp"
+    fake.write_text(
+        "#!/bin/bash\n"
+        "src=; dst=\n"
+        "while [ $# -gt 0 ]; do\n"
+        "  if [ \"$1\" = -- ]; then shift; continue; fi\n"
+        "  if [ -z \"$src\" ]; then src=$1; else dst=$1; fi\n"
+        "  shift\n"
+        "done\n"
+        "/bin/cp -- \"$src\" \"$dst\"\n"
+        f"{sys.executable} {after} \"$src\"\n",
+        encoding="utf-8",
+    )
+    fake.chmod(0o755)
+
+
+def test_same_second_write_keeps_previous_snapshot(tmp_path):
+    """Tam saniye mtime sabit kalsa da aynı saniye içindeki yazma eski görüntüyü bırakır."""
+    source = tmp_path / "research.duckdb"
+    make_archive(source)
+    dest_dir = tmp_path / "snapshot"
+    assert run_refresh(source, dest_dir).returncode == 0
+    dest = dest_dir / "research-readonly.duckdb"
+    original = dest.read_bytes()
+    inode = dest.stat().st_ino
+    stamp = source.stat().st_mtime_ns
+    second = stamp // 1_000_000_000
+    helper = tmp_path / "same_second.py"
+    helper.write_text(
+        "import os, sys\n"
+        f"second = {second}\n"
+        "path = sys.argv[1]\n"
+        "data = bytearray(open(path, 'rb').read())\n"
+        "data[0] ^= 1\n"
+        "open(path, 'wb').write(data)\n"
+        "os.utime(path, ns=(os.stat(path).st_atime_ns, second * 1_000_000_000))\n"
+        "seen = os.stat(path).st_mtime_ns // 1_000_000_000\n"
+        "if seen != second or len(data) != os.path.getsize(path):\n"
+        "    raise SystemExit(2)\n",
+        encoding="utf-8",
+    )
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    _fake_cp(bindir, helper)
+    failed = run_refresh(source, dest_dir, extra_path=bindir)
+    assert failed.returncode != 0, failed.stderr
+    assert "değişti" in failed.stderr
+    assert dest.read_bytes() == original
+    assert dest.stat().st_ino == inode
+    assert source.stat().st_mtime_ns // 1_000_000_000 == second
+    assert source.read_bytes() != original
+    assert not list(dest_dir.glob(".research-readonly.*"))
+
+
+def test_concurrent_duckdb_checkpoint_keeps_previous_snapshot(tmp_path):
+    """Kopya sırasında gerçek DuckDB yazma/checkpoint eski görüntüyü değiştirmez."""
+    source = tmp_path / "research.duckdb"
+    make_archive(source)
+    dest_dir = tmp_path / "snapshot"
+    assert run_refresh(source, dest_dir).returncode == 0
+    dest = dest_dir / "research-readonly.duckdb"
+    original = dest.read_bytes()
+    inode = dest.stat().st_ino
+    helper = tmp_path / "checkpoint.py"
+    helper.write_text(
+        "import duckdb, sys\n"
+        "path = sys.argv[1]\n"
+        "con = duckdb.connect(path)\n"
+        "con.execute(\"INSERT INTO run_ledger VALUES ('race', current_timestamp, '{}', '[]')\")\n"
+        "con.execute('CHECKPOINT')\n"
+        "con.close()\n"
+        "open(path + '.wal', 'ab').write(b'checkpoint-wal')\n",
+        encoding="utf-8",
+    )
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    _fake_cp(bindir, helper)
+    failed = run_refresh(source, dest_dir, extra_path=bindir)
+    assert failed.returncode != 0, failed.stderr
+    assert "değişti" in failed.stderr or "WAL" in failed.stderr
+    assert dest.read_bytes() == original
+    assert dest.stat().st_ino == inode
+    kept = duckdb.connect(str(dest), read_only=True)
+    assert kept.execute("SELECT count(*) FROM run_ledger").fetchone()[0] == 1
+    kept.close()
+    assert not list(dest_dir.glob(".research-readonly.*"))
+    script = SCRIPT.read_text(encoding="utf-8")
+    assert "st_mtime_ns" in script and "st_ctime_ns" in script and "sha256sum" in script
+    assert script.split("<<'PY'", 1)[1].count("duckdb.connect") == 1
+    assert (dest_dir / "research-readonly.duckdb").read_bytes() == original
 
 
 def test_env_writer_hides_token_and_keeps_publish_off(capsys):

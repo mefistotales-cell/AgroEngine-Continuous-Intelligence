@@ -36,11 +36,25 @@ umask 077
 tmp=$(mktemp "${DEST_DIR%/}/.research-readonly.XXXXXXXX")
 trap 'rm -f "$tmp"' EXIT
 
-# Kopya sırasında kaynak değişirse (boyut, zaman, düğüm) yarım dosya yayınlanmaz.
-read -r size1 mtime1 ino1 < <(stat -c '%s %Y %i' "$SOURCE")
+# Canlı dosya duckdb ile açılmaz. Aynı saniye içindeki yazma, saniye mtime'ı değişmeden
+# st_mtime_ns / st_ctime_ns veya SHA-256 ile yakalanır. Farkta önceki görüntü durur.
+file_id() {
+  "$PY" -c 'import os,sys; s=os.stat(sys.argv[1], follow_symlinks=False); print("%d %d %d %d" % (s.st_size, s.st_ino, s.st_mtime_ns, s.st_ctime_ns))' "$1"
+}
+file_sum() {
+  sha256sum -- "$1" | awk 'NR==1 { print $1 }'
+}
+id1=$(file_id "$SOURCE")
+sum1=$(file_sum "$SOURCE")
+if [ -e "${SOURCE}.wal" ]; then
+  echo "HATA: kopya öncesi WAL belirdi" >&2
+  exit 1
+fi
 cp -- "$SOURCE" "$tmp"
-read -r size2 mtime2 ino2 < <(stat -c '%s %Y %i' "$SOURCE")
-if [ "$size1 $mtime1 $ino1" != "$size2 $mtime2 $ino2" ]; then
+id2=$(file_id "$SOURCE")
+sum2=$(file_sum "$SOURCE")
+sumtmp=$(file_sum "$tmp")
+if [ "$id1" != "$id2" ] || [ "$sum1" != "$sum2" ] || [ "$sumtmp" != "$sum2" ]; then
   echo "HATA: kopya sırasında kaynak değişti" >&2
   exit 1
 fi
