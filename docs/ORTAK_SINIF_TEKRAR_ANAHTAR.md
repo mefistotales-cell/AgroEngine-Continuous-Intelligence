@@ -1,6 +1,6 @@
 # Hata raporu ve teknik öneri: ortak sınıflandırmada aynı anahtarı taşıyan kayıtlar
 
-**Durum:** açık, ayrı geliştirme. Bellek optimizasyonuna (`claude/bellek-akis`) dahil **değildir**; o dal
+**Durum:** açık, ayrı geliştirme (issue #511). Bellek optimizasyonuna (`claude/bellek-akis`) dahil **değildir**; o dal
 sınıflandırma davranışını aynen korur ve bu davranışı da değiştirmez.
 **Etki alanı:** yalnız ortak sınıflandırmanın **test** veritabanı (`ortak_sinif_test.sqlite`, `sinif_gecmisi`).
 Araştırma arşivi (`research.duckdb`) salt okunur açılır; ona yazım yoktur ve etkilenmez.
@@ -9,6 +9,9 @@ Araştırma arşivi (`research.duckdb`) salt okunur açılır; ona yazım yoktur
 ## Gözlem
 Aynı veri kopyasında (`research.duckdb`, SHA-256 `84b9c2537c6c7a9c…`), aynı test veritabanı üzerinde
 `karsilastir` ikinci kez çalıştırılınca `sinif_gecmisi` 193.728 → 196.740 satıra çıkar (+3.012).
+
+> **+3.012 satır, 3.012 mükerrer kayıt değildir.** Bunlar aynı anahtara düşen ve kararı farklı olan adaylar için
+> yazılan **ek sürüm satırlarıdır**. Denetime göre gerçek mükerrer (birebir aynı) kayıt sayısı **0**'dır.
 - 6975fb5 (eski) ve bellek optimizasyonu dalı birebir aynı sonucu verir: bu yeni bir hata değildir.
 - Her koşu: `yeni_surum` 1.506 (kural) + 1.506 (son), `ayni` 197.612.
 - Koşu içinde aynı anahtara 44'e kadar sürüm yazılır (ilk koşuda 210 anahtar, sürüm 2 ve üstü).
@@ -50,7 +53,7 @@ da hangi adayın en son okunduğuna bağlıdır.
 
 ## Risk
 - Veri kaybı yok: kaynak kayıtların hepsi okunur ve sınıflandırılır; araştırma arşivine yazım yoktur.
-- Test veritabanında gereksiz sürüm birikmesi (koşu başına +3.012 satır).
+- Test veritabanında gereksiz **sürüm** birikmesi (koşu başına +3.012 sürüm satırı; mükerrer kayıt değil).
 - Sınıf 4'te bir boşluğun 1.301 adayının kararı ayrı kimlikle izlenemiyor; anahtar başına yalnız son
   okunan adayın kararı "son karar" görünüyor. Bilgi silinmiyor ama ilişki kimliği belirsiz.
 - `yinelenen_anahtar` metriği mükerrer kayıt gibi okunabiliyor; gerçekte 0 mükerrer var.
