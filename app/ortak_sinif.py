@@ -1145,13 +1145,19 @@ def eksik_haritasi(kararlar, sozluk, az_esik=10, en_cok_terim=60):
 
 # ---------------------------------------------------------------- toplu koşu
 
-def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure_sn=None, kosu=""):
-    """Kural sonucu önce yazılır; yapay zekâ ardından gelir ve süre dolarsa kalanlar kuyrukta bekler."""
+def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure_sn=None, kosu="", kimlik=None):
+    """Kural sonucu önce yazılır; yapay zekâ ardından gelir ve süre dolarsa kalanlar kuyrukta bekler.
+
+    kimlik: isteğe bağlı geçiş katmanı (app.kayit_kimligi.KimlikKatmani). Verilmezse davranış aynen eskisidir
+    (_kararli_anahtar, mevcut şema). Verilirse anahtarlar katmandan gelir ve görülme/geliş/eşleme olayları ayrı
+    tablolara yazılır."""
     sozluk = sozluk or Sozluk.yukle()
     kosu = kosu or simdi().replace(":", "").replace("-", "")
     depo = Depo(cikti_db)
     t0 = time.monotonic()
     kararlar, atlanan = [], []
+    if kimlik is not None:
+        kayitlar = kimlik.uygula(kayitlar)
     for ham in kayitlar:
         try:
             kararlar.append(siniflandir(ham, sozluk))
@@ -1164,6 +1170,7 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
     surum = surum_iliskilendir(kararlar)
     iliskilendir(kararlar)
     t_kural = time.monotonic() - t0
+    kimlik_ozeti = kimlik.kaydet(depo, kosu, simdi()) if kimlik is not None else None
     yaz1 = depo.kararlari_yaz(kosu, kararlar)
     kuyruk = AIKuyrugu(depo, sozluk, cagir=cagir, butce=ai_butce, kosu=kosu)
     hemen = kuyruk.ekle(kararlar)
@@ -1187,7 +1194,8 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
             "ai": kuyruk.olcum(), "sure_sn": {"kural": round(t_kural, 3), "ai": round(t_ai, 3),
                                               "toplam": round(time.monotonic() - t0, 3)},
             "kayit_basi_ms": round(1000 * t_kural / max(1, len(kararlar)), 3), "sozluk_surumu": sozluk.surum,
-            "eksikler": eksik, "surum": surum, "okuma_mutabakati": okuma_mutabakati(son)}
+            "eksikler": eksik, "surum": surum, "okuma_mutabakati": okuma_mutabakati(son),
+            **({"kimlik": kimlik_ozeti} if kimlik is not None else {})}
 
 
 # ---------------------------------------------------------------- girdi

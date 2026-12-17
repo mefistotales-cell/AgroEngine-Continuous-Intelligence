@@ -129,11 +129,31 @@ def yazma_denemeleri(korunan):
 
 # ---------------------------------------------------------------- kayıt akışı
 
-def yeni_anahtar_fn(belirtec):
-    if not belirtec:
-        return None
+def _yukle(belirtec):
     modul, ad = belirtec.split(":")
     return getattr(importlib.import_module(modul), ad)
+
+
+class YeniKimlik:
+    """Denenen yeni anahtar fonksiyonu ve (varsa) servisin geçiş katmanı. Katman her calistir çağrısı için yeniden
+    kurulur: senaryolar ve koşular arasında durum taşımaz."""
+
+    def __init__(self, fn, katman=None):
+        self.fn, self.katman = fn, katman
+
+    def __call__(self, depo, ham):
+        return self.fn(depo, ham)
+
+
+def yeni_anahtar_fn(belirtec, katman_belirtec=""):
+    if not belirtec:
+        return None
+    return YeniKimlik(_yukle(belirtec), _yukle(katman_belirtec) if katman_belirtec else None)
+
+
+def _katman(yeni):
+    k = getattr(yeni, "katman", None)
+    return k() if k else None
 
 
 def kayitlar(db_yol, tablolar=None, yeni=None):
@@ -159,7 +179,8 @@ def bilgi_kimligi(ham):
 
 
 def cikti_kayitlari(sqlite_yol):
-    """Test veritabanından anahtar → sürüm sayısı ve kayıtlı görülme tarihleri."""
+    """Test veritabanından anahtar → sürüm sayısı, kayıtlı görülme tarihleri ve (varsa) anahtar → geliş sayısı.
+    Geliş sayacı yoksa üçüncü değer None: ölçülemedi."""
     import sqlite3
     con = sqlite3.connect(sqlite_yol)
     try:
@@ -169,11 +190,15 @@ def cikti_kayitlari(sqlite_yol):
             g = (json.loads(gerekce or "{}").get("surum") or {}).get("gorulme")
             if g:
                 gorulme[anahtar].add(str(g))
-        tablolar = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        tablolar = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type IN ('table', 'view')")}
         if "gorulme_gecmisi" in tablolar:  # yeni tasarım görülmeleri ayrı tabloda tutarsa o da sayılır
             for anahtar, g in con.execute("SELECT anahtar, gorulme FROM gorulme_gecmisi"):
                 gorulme[anahtar].add(str(g))
-        gelis = "gelis_sayaci" in tablolar
+        gelis = None
+        if "gelis_sayaci" in tablolar:
+            gelis = defaultdict(int)
+            for anahtar, n in con.execute("SELECT anahtar, gelis FROM gelis_sayaci"):
+                gelis[anahtar] += n
         return surum, gorulme, gelis
     finally:
         con.close()
@@ -193,16 +218,18 @@ def _ortak_kontroller(kaynak, surum):
                           f"{len(yanlis)} anahtarda birleşmiş")
 
 
-def _kosu(calisma, kaynak, adi, sozluk):
+def _kosu(calisma, kaynak, adi, sozluk, yeni=None):
     from app import ortak_sinif as o
-    return o.calistir(iter(kaynak), calisma / f"{adi}.sqlite", sozluk=sozluk, kosu=adi)
+    katman = _katman(yeni)
+    return o.calistir(iter(kaynak), calisma / f"{adi}.sqlite", sozluk=sozluk, kosu=adi,
+                      **({"kimlik": katman} if katman is not None else {}))
 
 
 # ---------------------------------------------------------------- senaryolar
 
 def t1_haber_gorulmesi(db, calisma, yeni, sozluk):
     kaynak = _bos_degil(list(kayitlar(db, SENARYO_TABLO["T1"], yeni)), "T1")
-    _kosu(calisma, kaynak, "t1", sozluk)
+    _kosu(calisma, kaynak, "t1", sozluk, yeni)
     surum, gorulme, _ = cikti_kayitlari(calisma / "t1.sqlite")
     _ortak_kontroller(kaynak, surum)
     bk_anahtar = defaultdict(set)
@@ -222,7 +249,7 @@ def t1_haber_gorulmesi(db, calisma, yeni, sozluk):
 
 def t2_farkli_aday(db, calisma, yeni, sozluk):
     kaynak = _bos_degil(list(kayitlar(db, SENARYO_TABLO["T2"], yeni)), "T2")
-    _kosu(calisma, kaynak, "t2", sozluk)
+    _kosu(calisma, kaynak, "t2", sozluk, yeni)
     surum, _, _ = cikti_kayitlari(calisma / "t2.sqlite")
     _ortak_kontroller(kaynak, surum)
     aday = {bilgi_kimligi(h) for h in kaynak}
@@ -234,15 +261,23 @@ def t2_farkli_aday(db, calisma, yeni, sozluk):
 def t3_birebir_tekrar(db, calisma, yeni, sozluk):
     kaynak = _bos_degil(list(kayitlar(db, SENARYO_TABLO["T3"], yeni)), "T3")
     iki_kez = [h for h in kaynak for _ in (0, 1)]  # her kayıt birebir aynı ikinci kez gelir
-    _kosu(calisma, iki_kez, "t3", sozluk)
+    _kosu(calisma, iki_kez, "t3", sozluk, yeni)
     surum, _, gelis = cikti_kayitlari(calisma / "t3.sqlite")
     _ortak_kontroller(kaynak, surum)
     fazla = {a for a, n in surum.items() if n > 1}
     if fazla:
         raise Tutarsizlik("tekrar_yeni_surum_olusturdu", fazla)
-    if not gelis:
+    if gelis is None:
         raise Tutarsizlik("gelis_sayisi_izlenmiyor", [], "test veritabanında geliş sayacı yok (ölçülemedi; başarı sayılmaz)")
-    return {"kayit": len(kaynak), "gelis": len(iki_kez)}
+    beklenen = defaultdict(int)
+    for h in iki_kez:
+        beklenen[h["anahtar"]] += 1
+    yanlis = {f"{a}:beklenen={n}:kayitli={gelis.get(a, 0)}" for a, n in beklenen.items() if gelis.get(a, 0) != n}
+    yanlis |= {f"{a}:beklenen=0:kayitli={n}" for a, n in gelis.items() if a not in beklenen}
+    if yanlis:
+        raise Tutarsizlik("gelis_sayisi_yanlis", yanlis, f"{len(yanlis)} anahtarda geliş sayısı tutmuyor")
+    return {"kayit": len(kaynak), "gelis": len(iki_kez), "gelis_sayisi_dogru_anahtar": len(beklenen),
+            "yeni_surum_tekrar_nedeniyle": 0}
 
 
 def t4_eslesme(db, calisma, yeni, sozluk, rapor_dizin):
@@ -251,17 +286,34 @@ def t4_eslesme(db, calisma, yeni, sozluk, rapor_dizin):
     yol = Path(rapor_dizin) / "eslesme.csv"
     if yol.exists():
         raise Tutarsizlik("eslesme_raporu_zaten_var", [str(yol)], "kalıcı rapor üzerine yazılmaz")
-    coklu, satir = defaultdict(set), 0
-    with yol.open("x", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh)
-        w.writerow(["tablo", "olay", "bilgi_kimligi", "eski_anahtar", "yeni_anahtar", "yontem"])
+    coklu, satir, bos = defaultdict(set), 0, []
+    tablo = defaultdict(lambda: {"kayit": 0, "eski": set(), "yeni": set(), "degisen_kayit": 0})
+    degisen_yol = Path(rapor_dizin) / "anahtar_degisen.csv"
+    with yol.open("x", encoding="utf-8", newline="") as fh, degisen_yol.open("x", encoding="utf-8", newline="") as dh:
+        w, dw = csv.writer(fh), csv.writer(dh)
+        w.writerow(["tablo", "olay", "bilgi_kimligi", "eski_anahtar", "yeni_anahtar", "yontem", "degisti"])
+        dw.writerow(["tablo", "olay", "bilgi_kimligi", "eski_anahtar", "yeni_anahtar"])
         for h in kayitlar(db, None, yeni):
             depo = str(h.get("depo")).split(":")[0]
             yeni_a = h["anahtar"] if yeni is not None else ""
-            w.writerow([depo, OLAY.get(depo, {}).get("olay", "kayit"), bilgi_kimligi(h), h["_eski_anahtar"], yeni_a,
-                        "yeni_fonksiyon" if yeni is not None else "yeni_anahtar_yok"])
+            olay = OLAY.get(depo, {}).get("olay", "kayit")
+            degisti = bool(yeni_a) and yeni_a != h["_eski_anahtar"]
+            w.writerow([depo, olay, bilgi_kimligi(h), h["_eski_anahtar"], yeni_a,
+                        "yeni_fonksiyon" if yeni is not None else "yeni_anahtar_yok", int(degisti)])
+            if degisti:
+                dw.writerow([depo, olay, bilgi_kimligi(h), h["_eski_anahtar"], yeni_a])
+            if yeni is not None and not yeni_a:
+                bos.append(bilgi_kimligi(h))
             coklu[h["_eski_anahtar"]].add(yeni_a)
+            tt = tablo[depo]
+            tt["kayit"] += 1
+            tt["eski"].add(h["_eski_anahtar"])
+            tt["yeni"].add(yeni_a)
+            tt["degisen_kayit"] += degisti
             satir += 1
+    karsilastirma = {t: {"kayit": v["kayit"], "eski_farkli_anahtar": len(v["eski"]),
+                         "yeni_farkli_anahtar": len(v["yeni"]) if yeni is not None else None,
+                         "degisen_kayit": v["degisen_kayit"]} for t, v in sorted(tablo.items())}
     inceleme = {a for a, y in coklu.items() if len(y) > 1}
     if inceleme:
         with (Path(rapor_dizin) / "eslesme_inceleme.csv").open("x", encoding="utf-8", newline="") as fh:
@@ -279,7 +331,33 @@ def t4_eslesme(db, calisma, yeni, sozluk, rapor_dizin):
     if yeni is None:
         raise Tutarsizlik("yeni_anahtar_yok", [], "yeni anahtar tasarımı kodlanmadı (ayrı onay); eşleme yalnız eski "
                           f"anahtarla kaydedildi ({satir} satır)")
-    return {"eslesme_satiri": satir, "inceleme": len(inceleme)}
+    if bos:
+        raise Tutarsizlik("eslesme_eksik", bos, f"{len(bos)} kayıt yeni anahtarsız")
+    beklenen = sum(1 for _ in kayitlar(db, None, None))
+    if satir != beklenen:
+        raise Tutarsizlik("eslesme_eksik", [f"eslesme={satir}", f"kaynak={beklenen}"], "eşleme satırı kaynak kayıt sayısını tutmuyor")
+    servis = None
+    katman = _katman(yeni)
+    if katman is not None:  # servisin kalıcı eşleme tablosu bağımsız CSV ile çift çift aynı olmalı
+        import sqlite3
+        for _ in katman.uygula(kayitlar(db, None, None)):
+            pass
+        servis_yol = calisma / "t4_eslesme.sqlite"
+        katman.kaydet(o.Depo(servis_yol), "t4", "t4")
+        con = sqlite3.connect(servis_yol)
+        try:
+            db_cift = set(con.execute("SELECT eski_anahtar, yeni_anahtar FROM anahtar_eslesme").fetchall())
+            db_inceleme = {r[0] for r in con.execute("SELECT eski_anahtar FROM eslesme_inceleme")}
+        finally:
+            con.close()
+        csv_cift = {(e, y) for e, ys in coklu.items() for y in ys}
+        fark = {f"{e}->{y}" for e, y in db_cift ^ csv_cift}
+        if fark or db_inceleme != inceleme:
+            raise Tutarsizlik("servis_eslemesi_tutmuyor", fark | {f"inceleme:{a}" for a in db_inceleme ^ inceleme})
+        servis = {"cift": len(db_cift), "inceleme": len(db_inceleme)}
+    return {"servis_eslesme_tablosu": servis,"eslesme_satiri": satir, "kaynak_kayit": beklenen, "kayip_kayit": 0, "inceleme": len(inceleme),
+            "degisen_kayit": sum(v["degisen_kayit"] for v in karsilastirma.values()), "tablo_karsilastirma": karsilastirma,
+            "degisen_dosyasi": degisen_yol.name, "inceleme_dosyasi": "eslesme_inceleme.csv" if inceleme else None}
 
 
 def _tablo_ozeti(sqlite_yol):
@@ -296,11 +374,11 @@ def _eslesme_tablosu_yaz(sqlite_yol, csv_yol):
     con = sqlite3.connect(sqlite_yol)
     try:
         con.execute("CREATE TABLE IF NOT EXISTS anahtar_eslesme (tablo TEXT, olay TEXT, bilgi_kimligi TEXT, eski_anahtar TEXT, "
-                    "yeni_anahtar TEXT, yontem TEXT)")
+                    "yeni_anahtar TEXT, yontem TEXT, degisti INTEGER)")
         with open(csv_yol, encoding="utf-8") as fh:
             r = csv.reader(fh)
             next(r)
-            con.executemany("INSERT INTO anahtar_eslesme VALUES (?,?,?,?,?,?)", r)
+            con.executemany("INSERT INTO anahtar_eslesme VALUES (?,?,?,?,?,?,?)", r)
         con.commit()
     finally:
         con.close()
@@ -339,7 +417,11 @@ def _kosu_gecmisi_ozeti(yol, kosu):
 
 
 T5_KARAR_ALANI = ("durum", "sinif", "motor", "neden", "guven", "yontem", "birincil_konu")
-T5_ARTISI_BEKLENEN = {"kosu": "her koşu bir koşu kaydı ekler (koşu günlüğü; sınıflandırma sürümü değildir)"}
+T5_ARTISI_BEKLENEN = {
+    "kosu": "her koşu bir koşu kaydı ekler (koşu günlüğü; sınıflandırma sürümü değildir)",
+    "gelis_gecmisi": "ikinci koşu bir geliş olayıdır: her (anahtar, kayıt özeti) için koşu başına tek satır; artış katmanın "
+                     "bildirdiği geliş çifti sayısına birebir eşit olmalı (yeni kayıt/sürüm değildir)",
+}
 
 
 def _kararlar_anahtara_gore(r):
@@ -357,11 +439,14 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
     from app import ortak_sinif as o
     yol = calisma / "t5.sqlite"
     env = {"kosu_1_baslangic": sqlite_envanteri(yol)}
-    r1 = o.calistir(kayitlar(db, None, yeni), yol, sozluk=sozluk, kosu="t5_1")
+    def kim():
+        k = _katman(yeni)
+        return {"kimlik": k} if k is not None else {}
+    r1 = o.calistir(kayitlar(db, None, yeni), yol, sozluk=sozluk, kosu="t5_1", **kim())
     env["kosu_1_bitis"] = sqlite_envanteri(yol)
     gecmis1_once = _kosu_gecmisi_ozeti(yol, "t5_1")
     env["kosu_2_baslangic"] = sqlite_envanteri(yol)
-    r2 = o.calistir(kayitlar(db, None, yeni), yol, sozluk=sozluk, kosu="t5_2")
+    r2 = o.calistir(kayitlar(db, None, yeni), yol, sozluk=sozluk, kosu="t5_2", **kim())
     env["kosu_2_bitis"] = sqlite_envanteri(yol)
     gecmis1_sonra = _kosu_gecmisi_ozeti(yol, "t5_1")
     with (Path(rapor_dizin) / "T5_envanter.json").open("x", encoding="utf-8") as fh:
@@ -379,7 +464,9 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
     o2 = ozet(r2, env["kosu_2_baslangic"], env["kosu_2_bitis"], "t5_2")
     b2, s2 = env["kosu_2_baslangic"]["tablo"], env["kosu_2_bitis"]["tablo"]
     artis = {t: s2[t]["satir"] - b2.get(t, {}).get("satir", 0) for t in s2 if s2[t]["satir"] != b2.get(t, {}).get("satir", 0)}
-    beklenmeyen_artis = {t: n for t, n in artis.items() if t not in T5_ARTISI_BEKLENEN}
+    beklenen_n = {"gelis_gecmisi": (r2.get("kimlik") or {}).get("gelis_cifti")}
+    beklenmeyen_artis = {t: n for t, n in artis.items()
+                         if t not in T5_ARTISI_BEKLENEN or (t in beklenen_n and n != beklenen_n[t])}
     yeni_surum_tablo = sum(env["kosu_2_bitis"]["sinif_gecmisi_kosu_depo"].get("t5_2", {}).values())
     yeni_surum_yazim = o2["yazim_kural"]["yeni_surum"] + o2["yazim_son"]["yeni_surum"]
     k1, k2 = _kararlar_anahtara_gore(r1), _kararlar_anahtara_gore(r2)
@@ -395,6 +482,8 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
           "ikinci_kosu_yeni_surum": {"sinif_gecmisi_tablosuna_gore": yeni_surum_tablo, "yazim_sayacina_gore": yeni_surum_yazim},
           "ikinci_kosu_tablo_artisi": artis, "beklenen_artis_gerekcesi": {t: T5_ARTISI_BEKLENEN[t] for t in artis
                                                                           if t in T5_ARTISI_BEKLENEN},
+          "beklenen_artis_sayisi": {t: n for t, n in beklenen_n.items() if t in artis},
+          "kimlik_katmani": {"kosu_1": r1.get("kimlik"), "kosu_2": r2.get("kimlik")},
           "karar_karsilastirma": {"alanlar": list(T5_KARAR_ALANI), "kosu_1_anahtar": len(k1), "kosu_2_anahtar": len(k2),
                                   "farkli_anahtar": len(farkli), "ornek": farkli[:20],
                                   "dosya": "T5_karar_farklari.csv" if farkli else None},
@@ -446,7 +535,7 @@ def senaryo_kos(ad, korunan, calisma_kok, rapor_dizin, yeni, sozluk):
                 "kimlik_ornek": t.kimlikler[:20], "kimlik_dosyasi": dosya.name, **({"ek": t.ek} if t.ek else {})}
 
 
-def isci(korunan, calisma_kok, rapor_dizin, yeni_belirtec, senaryolar):
+def isci(korunan, calisma_kok, rapor_dizin, yeni_belirtec, senaryolar, katman_belirtec=""):
     """Yetkisiz süreç. Yetki ya da yazma denemesi başarısızsa hiçbir senaryo başlamaz."""
     from app import ortak_sinif as o
     kimlik = surec_kimligi()
@@ -456,7 +545,7 @@ def isci(korunan, calisma_kok, rapor_dizin, yeni_belirtec, senaryolar):
         return dict(sonuc, durum="durduruldu", neden="surec_yetkili (uid 0 ya da Linux yeteneği var)")
     if any(d["sonuc"] != "reddedildi" for d in denemeler):
         return dict(sonuc, durum="durduruldu", neden="korunan_kaynaga_yazma_kabul_edildi")
-    yeni, sozluk = yeni_anahtar_fn(yeni_belirtec), o.Sozluk.yukle()
+    yeni, sozluk = yeni_anahtar_fn(yeni_belirtec, katman_belirtec), o.Sozluk.yukle()
     sonuc["senaryolar"] = {ad: senaryo_kos(ad, korunan, calisma_kok, rapor_dizin, yeni, sozluk) for ad in senaryolar}
     return sonuc
 
@@ -679,12 +768,14 @@ def ana(argv=None):
     p.add_argument("--kaynak", required=True, help="data arşivinin KOPYASI (research.duckdb); okunur, değişmez")
     p.add_argument("--cikti", required=True, help="yeni, boş dizin (rapor, korunan kopya, çalışma kopyaları)")
     p.add_argument("--yeni-anahtar", default="", help="modul:fonksiyon (fonksiyon(tablo, ham) -> anahtar)")
+    p.add_argument("--kimlik-katmani", default="", help="modul:sinif — servisin geçiş katmanı (calistir(kimlik=...))")
     p.add_argument("--senaryo", nargs="*", default=list(SENARYOLAR))
     p.add_argument("--isci", action="store_true", help=argparse.SUPPRESS)
     a = p.parse_args(argv)
     cikti = Path(a.cikti)
     if a.isci:
-        r = isci(cikti / "korunan" / "research.duckdb", cikti / "calisma", cikti / "rapor", a.yeni_anahtar, a.senaryo)
+        r = isci(cikti / "korunan" / "research.duckdb", cikti / "calisma", cikti / "rapor", a.yeni_anahtar, a.senaryo,
+                 a.kimlik_katmani)
         (cikti / "rapor" / "isci.json").write_text(json.dumps(r, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
         return 0
     cikti.mkdir(parents=True)  # var olan dizin kabul edilmez: eski raporlarla karışmaz
@@ -695,7 +786,8 @@ def ana(argv=None):
     for d in ("calisma", "rapor"):
         (cikti / d).mkdir()
     komut = [sys.executable, "-I", str(Path(__file__).resolve()), "--kaynak", str(a.kaynak), "--cikti", str(cikti),
-             "--isci", "--senaryo", *a.senaryo] + (["--yeni-anahtar", a.yeni_anahtar] if a.yeni_anahtar else [])
+             "--isci", "--senaryo", *a.senaryo] + (["--yeni-anahtar", a.yeni_anahtar] if a.yeni_anahtar else []) \
+        + (["--kimlik-katmani", a.kimlik_katmani] if a.kimlik_katmani else [])
     if os.getuid() == 0:
         for d in ("calisma", "rapor"):
             os.chown(cikti / d, UID_YETKISIZ, UID_YETKISIZ)
@@ -734,7 +826,8 @@ def ana(argv=None):
         isci_durumu = "senaryolar_kostu"    # senaryolar koştu; sonuçları ayrıca değerlendirilir
     genel, basarisiz, atlanan = genel_sonuc(isci_durumu, sen, t6)
     rapor = {"genel_sonuc": genel, "isci_durumu": isci_durumu, "basarisiz": basarisiz, "atlanan": atlanan,
-             "kural": KURAL, "yeni_anahtar": a.yeni_anahtar or None, "isci": isci_r, "T6": t6, "isci_cikis": k.returncode}
+             "kural": KURAL, "yeni_anahtar": a.yeni_anahtar or None,
+             "kimlik_katmani": a.kimlik_katmani or None, "isci": isci_r, "T6": t6, "isci_cikis": k.returncode}
     (cikti / "rapor" / "rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({"genel_sonuc": genel, "basarisiz": basarisiz, "atlanan": atlanan, "T6": t6["durum"],
                       "senaryolar": {s: (v["durum"], v.get("durdu")) for s, v in sen.items()},
