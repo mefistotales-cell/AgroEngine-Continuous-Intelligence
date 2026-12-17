@@ -5180,13 +5180,14 @@
         "soy"
       ],
       "evidence": [
+        "https://doi.org/10.3390/agriculture11100966",
         "https://doi.org/10.9734/jabb/2026/v29i124795"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -5228,7 +5229,54 @@
           "last_seen": "20261216T191511Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.9734/jabb/2026/v29i124795",
+          "url": "https://doi.org/10.9734/jabb/2026/v29i124795",
+          "title": "Antioxidant Priming Mitigates Natural Ageing-Induced Deterioration in Soybean Seeds of Contrasting Seed Coat Colours",
+          "year": 2026,
+          "venue": "Journal of Advances in Biology &amp; Biotechnology",
+          "authors": [
+            "Priyanka, M.",
+            "Praveen, H. G.",
+            "Chitrashree, R.",
+            "Mounika, D.",
+            "Mohanty, Ankita",
+            "Mishra, Ritesh",
+            "Naik, Islavath Suresh",
+            "Kiran, B. O."
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://doi.org/10.9734/jabb/2026/v29i124795",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250742921"
+        },
+        {
+          "doi": "10.3390/agriculture11100966",
+          "url": "https://doi.org/10.3390/agriculture11100966",
+          "title": "Priming with Humic Acid to Reverse Ageing Damage in Soybean [Glycine max (L.) Merrill.] Seeds",
+          "year": 2021,
+          "venue": "Agriculture",
+          "authors": [
+            "Weerasekara, Indika",
+            "Sinniah, Uma Rani",
+            "Namasivayam, Parameswari",
+            "Nazli, Muhamad Hazim",
+            "Abdurahman, Sharif Azmi",
+            "Ghazali, Mohd Norsazwan"
+          ],
+          "cited_by": 23,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2077-0472/11/10/966/pdf?version=1633943577",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3203509827"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "0767e69a03e58d18",
@@ -5274,21 +5322,21 @@
           "domain": "acikerisim.uludag.edu.tr",
           "title": "Patates Yetiştiriciliği ve Bunun Dünya Tarımındaki Yeri ve Önemi",
           "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
+          "last_seen": "20261217T102804Z"
         },
         {
           "url": "https://dergipark.org.tr/en/download/article-file/34238",
           "domain": "dergipark.org.tr",
           "title": "Türkiya Ziraatında Patatesin Önemi, Yeri ve Gelişme İmkanları ...",
           "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
+          "last_seen": "20261217T102804Z"
         },
         {
           "url": "https://hektas.com.tr/blog/turkiye-de-patates-hangi-bolgede-yetisir",
           "domain": "hektas.com.tr",
           "title": "Türkiye'de Patates Hangi Bölgede Yetişir? En Çok Üreten İller - Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
+          "last_seen": "20261217T102804Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -5678,7 +5726,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -5720,7 +5768,30 @@
           "last_seen": "20261216T191511Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s11540-026-10184-y",
+          "url": "https://doi.org/10.1007/s11540-026-10184-y",
+          "title": "Modeling Climate Change Impacts and Planting-Date Adaptation in Iranian Potato Production Using the DSSAT Model",
+          "year": 2026,
+          "venue": "Potato Research",
+          "authors": [
+            "Dadrasi, Amir",
+            "Khoshghadam-Pireyousefan, Vali",
+            "Salmani, Fatemeh",
+            "Seyedi, Seyed Mohsen",
+            "Torabi, Benjamin"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242184730"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "1a85223cbbc402ba",
@@ -5861,7 +5932,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -5903,7 +5974,31 @@
           "last_seen": "20261216T191511Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s42729-026-03736-1",
+          "url": "https://doi.org/10.1007/s42729-026-03736-1",
+          "title": "Interrelated Responses of Stress Biomarkers, Plant Pigments and Antioxidants and Their Relationships to Yield Attributes Resulting from Silicon Supply in Drought-Stressed Peanut Plants",
+          "year": 2026,
+          "venue": "Journal of Soil Science and Plant Nutrition",
+          "authors": [
+            "Ramadan, Khaled M. A.",
+            "Saudy, Hani S.",
+            "Al-Hashedi, Sallah A.",
+            "Sattar, Muhammad N.",
+            "Shahin, Mostafa G.",
+            "El-Metwally, Ibrahim M."
+          ],
+          "cited_by": 0,
+          "term_overlap": 18,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242447082"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "216e089bb5995a2f",
@@ -5924,7 +6019,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -5966,7 +6061,30 @@
           "last_seen": "20261216T191511Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.33545/2618060x.2026.v9.i12c.93545",
+          "url": "https://doi.org/10.33545/2618060x.2026.v9.i12c.93545",
+          "title": "Effect of spacing and sulphur on growth and yield of groundnut (Arachis hypogaea L.)",
+          "year": 2026,
+          "venue": "International Journal of Research in Agronomy",
+          "authors": [
+            "Charan, Anurag",
+            "Pradhan, Akankhya",
+            "Singh, Rajesh",
+            "Kumar, Pankaj",
+            "Raj, Kumar"
+          ],
+          "cited_by": 0,
+          "term_overlap": 8,
+          "open_access": "https://www.agronomyjournals.com/archives/2026/vol9issue12/PartC/9-12-23-432.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7244756649"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "236edaba7bcb8ff8",
@@ -8599,7 +8717,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -8641,7 +8759,28 @@
           "last_seen": "20261216T230355Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.36710/ioc-2026-41-02",
+          "url": "https://doi.org/10.36710/ioc-2026-41-02",
+          "title": "New approaches to digital phenotyping of sunflower leaves in breeding research",
+          "year": 2026,
+          "venue": "Scientific and Technical Bulletin of the Institute of Oilseed Crops NAAS",
+          "authors": [
+            "Vedmedeva, K. V.",
+            "Vedmedev, S. R.",
+            "Makhova, T. V."
+          ],
+          "cited_by": 0,
+          "term_overlap": 6,
+          "open_access": "https://doi.org/10.36710/ioc-2026-41-02",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7251818656"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6c635af198fcdf23",
@@ -9045,7 +9184,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -9087,7 +9226,33 @@
           "last_seen": "20261216T201743Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.1940378",
+          "url": "https://doi.org/10.3389/fpls.2026.1940378",
+          "title": "Radiation source–associated transcriptomic responses to gamma ray and electron beam irradiation in soybean roots",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Lee, Jeong Woo",
+            "Kim, Jung Min",
+            "Kim, Dae June",
+            "Eom, Seok Hyun",
+            "Ryu, Jaihyuk",
+            "Kim, Jae Hoon",
+            "Ha, Bo-Keun",
+            "Kwon, Soon-Jae"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1940378/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242209168"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "7a3f654c69be9c2e",
@@ -9108,7 +9273,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -9126,7 +9291,34 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.33865/ijcrt.008.01.1623",
+          "url": "https://doi.org/10.33865/ijcrt.008.01.1623",
+          "title": "Cotton-mungbean intercropping; a climate smart strategy for sustainable cotton production in South Punjab, Pakistan",
+          "year": 2026,
+          "venue": "International Journal of Cotton Research and Technology",
+          "authors": [
+            "Ullah, Asmat",
+            "Ahmed, Siraj",
+            "Ullah, Sana",
+            "Wajeeh Ur Rehman, Wajeeh Ur Rehman",
+            "Iqbal, Saba",
+            "Hussain, Fiaz",
+            "Shafiq, Muhammad",
+            "Iqbal, Muhammad",
+            "Akhtar, Naveed"
+          ],
+          "cited_by": 0,
+          "term_overlap": 11,
+          "open_access": "https://journals.sciplatform.com/index.php/ijcrt/article/download/180/200",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252482529"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "812055060466eec5",
@@ -9147,7 +9339,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -9165,7 +9357,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/jof12120944",
+          "url": "https://doi.org/10.3390/jof12120944",
+          "title": "Morphological Diversity, Fungicide Sensitivity and Virulence of Phytophthora cinnamomi Populations from Avocado Production Areas in Michoacán, Mexico",
+          "year": 2026,
+          "venue": "Journal of Fungi",
+          "authors": [
+            "Mondragón-Flores, Alejandra",
+            "Rodríguez-Alvarado, Gerardo",
+            "Ochoa-Ascencio, Salvador",
+            "Soto-Plancarte, Alejandro",
+            "Manosalva, Patricia",
+            "Díaz-Celaya, Marlene",
+            "Gómez-Dorantes, Nuria",
+            "Fernández-Pavía, Sylvia Patricia"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://www.mdpi.com/2309-608X/12/12/944/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252416025"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "818b2dd6f9650017",
@@ -9254,7 +9472,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -9272,7 +9490,29 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.59122/ejwst908",
+          "url": "https://doi.org/10.59122/ejwst908",
+          "title": "Participatory on-Farm Verification and Demonstration of the Effect of Fertilizer Rate and Irrigation Level on Soybean (Glycine max L.) at Jimma Zone, Southwest Ethiopia",
+          "year": 2026,
+          "venue": "Ethiopian Journal of Water Science and Technology",
+          "authors": [
+            "Etefa Tilahun",
+            "Minda Tadesse Bedane",
+            "Hewan Tadesse Kebede",
+            "Addisu Assefa Mengesha"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://journals.amu.edu.et/EJWST/article/download/908/361",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7240932336"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "857e67798358c5bd",
@@ -9980,18 +10220,22 @@
         "cotton"
       ],
       "evidence": [
+        "https://doi.org/10.1016/j.agee.2017.06.004",
+        "https://doi.org/10.1016/j.fcr.2021.108202",
+        "https://doi.org/10.1016/j.jafr.2022.100348",
         "https://www.farmprogress.com/cotton/3-farmers-say-weather-rewrote-the-2026-cotton-season"
       ],
       "evidence_publishers": [
+        "doi.org",
         "farmprogress.com"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": true,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -10011,24 +10255,96 @@
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
           "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
+          "last_seen": "20261217T102804Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/turkiye-de-pamuk-hangi-bolgede-yetisir",
+          "domain": "hektas.com.tr",
+          "title": "Türkiye'de Pamuk Hangi Bölgede Yetişir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T102804Z"
         },
         {
           "url": "https://itb.org.tr/uploads/blog/turkiye-pamuk-durumundaki-gelismeler.pdf",
           "domain": "itb.org.tr",
           "title": "TÜRKİYE PAMUK DURUMUNDAKİ GELİŞMELER",
           "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
-        },
-        {
-          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/d0e2b9c79234684ad29baf256a0e7dce.pdf",
-          "domain": "ticaret.gov.tr",
-          "title": "PAMUK RAPORU - Ticaret Bakanlığı",
-          "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
+          "last_seen": "20261217T102804Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agee.2017.06.004",
+          "url": "https://doi.org/10.1016/j.agee.2017.06.004",
+          "title": "Interactive effects of elevated CO2, temperature and extreme weather events on soil nitrogen and cotton productivity indicate increased variability of cotton production under future climate regimes",
+          "year": 2017,
+          "venue": "Agriculture, Ecosystems &amp; Environment",
+          "authors": [
+            "Osanai, Yui",
+            "Tissue, David T.",
+            "Bange, Michael P.",
+            "Braunack, Michael V.",
+            "Anderson, Ian C.",
+            "Singh, Brajesh K."
+          ],
+          "cited_by": 22,
+          "term_overlap": 4,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2660432066"
+        },
+        {
+          "doi": "10.1016/j.fcr.2021.108202",
+          "url": "https://doi.org/10.1016/j.fcr.2021.108202",
+          "title": "The relative impacts of changes in plant density and weather on cotton yield variability",
+          "year": 2021,
+          "venue": "Field Crops Research",
+          "authors": [
+            "Li, Xiaofei",
+            "Lei, Yaping",
+            "Han, Yingchun",
+            "Wang, Zhanbiao",
+            "Wang, Guoping",
+            "Feng, Lu",
+            "Du, Wenli",
+            "Fan, Zhengyi",
+            "Yang, Beifang",
+            "Xiong, Shiwu",
+            "Xing, Fangfang",
+            "Xin, Minghua",
+            "Li, Yabing"
+          ],
+          "cited_by": 39,
+          "term_overlap": 4,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3172217237"
+        },
+        {
+          "doi": "10.1016/j.jafr.2022.100348",
+          "url": "https://doi.org/10.1016/j.jafr.2022.100348",
+          "title": "Impact of recent climate change on cotton and soybean yields in the southeastern United States",
+          "year": 2022,
+          "venue": "Journal of Agriculture and Food Research",
+          "authors": [
+            "Sharma, Ramandeep Kumar",
+            "Kumar, Sunny",
+            "Vatta, Kamal",
+            "Dhillon, Jagmandeep",
+            "Reddy, Krishna N."
+          ],
+          "cited_by": 52,
+          "term_overlap": 3,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2666154322000813/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4288926106"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "97e3f52c000d6247",
@@ -11088,21 +11404,21 @@
           "domain": "abholding.com.tr",
           "title": "Patates Yetiştirme - Anadolu Birlik Holding",
           "turkish_domain": true,
-          "last_seen": "20261214T093212Z"
+          "last_seen": "20261217T115508Z"
         },
         {
           "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
           "domain": "hektas.com.tr",
           "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? | Hektaş",
           "turkish_domain": true,
-          "last_seen": "20261214T093212Z"
+          "last_seen": "20261217T115508Z"
         },
         {
           "url": "https://kudaka.gov.tr/assets/upload/dosyalar/erzurum-ili-dondurulmus-parmak-patates-uretim-ve-paketlemetesisi-fizibilite-raporu.pdf",
           "domain": "kudaka.gov.tr",
           "title": "ERZURUM İLİ DONDURULMUŞ PARMAK PATATES ÜRETİM VE ...",
           "turkish_domain": true,
-          "last_seen": "20261214T093212Z"
+          "last_seen": "20261217T115508Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -11120,13 +11436,14 @@
         "soy"
       ],
       "evidence": [
-        "https://doi.org/10.1016/j.atech.2026.102766"
+        "https://doi.org/10.1016/j.atech.2026.102766",
+        "https://doi.org/10.3390/rs17091490"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -11144,7 +11461,38 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/rs17091490",
+          "url": "https://doi.org/10.3390/rs17091490",
+          "title": "Soybean Lodging Classification and Yield Prediction Using Multimodal UAV Data Fusion and Deep Learning",
+          "year": 2025,
+          "venue": "Remote Sensing",
+          "authors": [
+            "Xu, Xingmei",
+            "Fang, Yushi",
+            "Sun, Guangyao",
+            "Zhang, Yong",
+            "Wang, Lei",
+            "Chen, Chen",
+            "Ren, Lisuo",
+            "Meng, Lei",
+            "Li, Yinghui",
+            "Qiu, Lijuan",
+            "Guo, Yan",
+            "Yu, Helong",
+            "Ma, Yuntao"
+          ],
+          "cited_by": 8,
+          "term_overlap": 7,
+          "open_access": "https://www.mdpi.com/2072-4292/17/9/1490/pdf?version=1745391549",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4409706957"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "dccc18e6297b2a41",
@@ -11222,25 +11570,25 @@
       "last_seen": "2026-12-17",
       "possible_turkey_counterparts": [
         {
+          "url": "https://artorganik.com.tr/uzum-cekirdegi-yagi-250-ml",
+          "domain": "artorganik.com.tr",
+          "title": "Üzüm Çekirdeği Yağı",
+          "turkish_domain": true,
+          "last_seen": "20261217T102804Z"
+        },
+        {
           "url": "https://www.aa.com.tr/tr/gundem/tas-komurunu-ulke-ekonomisine-kazandiran-isim-uzun-mehmet/2414766",
           "domain": "aa.com.tr",
           "title": "Taş kömürünü ülke ekonomisine kazandıran isim: Uzun Mehmet",
           "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
+          "last_seen": "20261217T102804Z"
         },
         {
           "url": "https://www.edirne.gov.tr/dunyanin-en-uzun-tas-koprusu-uzunkopru?sa=X&ved=2ahUKEwjgoKLnnLb-AhVFBRwAHeSvDSsQyK4DegQIAxAj",
           "domain": "edirne.gov.tr",
           "title": "Dünyanın En Uzun Taş Köprüsü: Uzunköprü - Edirne Valiliği",
           "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
-        },
-        {
-          "url": "https://www.medicalpark.com.tr/saglik-rehberi/uzum-faydalari",
-          "domain": "medicalpark.com.tr",
-          "title": "Üzümün Faydaları Nelerdir? Çeşitleri ve Besin Değerleri",
-          "turkish_domain": true,
-          "last_seen": "20261217T085518Z"
+          "last_seen": "20261217T102804Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -11495,13 +11843,14 @@
         "potato"
       ],
       "evidence": [
+        "https://doi.org/10.1002/csc2.70261",
         "https://doi.org/10.3389/fpls.2026.1988795"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -11519,7 +11868,54 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.1988795",
+          "url": "https://doi.org/10.3389/fpls.2026.1988795",
+          "title": "UAV-assisted GWAS identifies candidate loci associated with tuber yield and maximum canopy area in autotetraploid potato",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Bosanquet, Jack L.",
+            "Colwell, Filipe de Jesus",
+            "Tweddle, Michael",
+            "Waiphara, Phatchareeya",
+            "Smith, Hannah",
+            "Bryan, Glenn",
+            "Prashar, Ankush",
+            "Compton, Lindsey"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1988795/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7236746043"
+        },
+        {
+          "doi": "10.1002/csc2.70261",
+          "url": "https://doi.org/10.1002/csc2.70261",
+          "title": "Drone‐imaging assisted genome‐wide association studies reveal key quantitative trait loci for emergence and late blight resistance in tetraploid potato",
+          "year": 2026,
+          "venue": "Crop Science",
+          "authors": [
+            "Aalborg, Trine",
+            "Christiansen, Mathias Timmermann",
+            "Romé, Hélène",
+            "Chawade, Aakash",
+            "Bagge, Merethe",
+            "Nielsen, Kåre Lehmann"
+          ],
+          "cited_by": 3,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.1002/csc2.70261",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7130860122"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "f5c0ebcad6c492c7",
@@ -14189,25 +14585,25 @@
       "last_seen": "2026-12-17",
       "possible_turkey_counterparts": [
         {
-          "url": "https://acikders.ankara.edu.tr/pluginfile.php/128944/mod_resource/content/0/Ders%2012-%20AB%20Turkiye%20Tar%C4%B1m%20Politikas%C4%B1.pdf",
-          "domain": "acikders.ankara.edu.tr",
-          "title": "TÜRKİYE'de TARIM POLİTİKASI 1923-2017 - Ankara Üniversitesi",
+          "url": "https://ipsala.gov.tr/pirinc",
+          "domain": "ipsala.gov.tr",
+          "title": "Çeltik - T.C. İpsala Kaymakamlığı",
           "turkish_domain": true,
-          "last_seen": "20261214T093212Z"
-        },
-        {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=309",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Çelti̇k Çaliştayi 2026",
-          "turkish_domain": true,
-          "last_seen": "20261214T093212Z"
+          "last_seen": "20261217T115508Z"
         },
         {
           "url": "https://repository.bilkent.edu.tr/items/0f4d5457-3d08-4208-8231-a774b74180a8",
           "domain": "repository.bilkent.edu.tr",
           "title": "1960-1980 arasında Türkiye'deki tarımsal politikalar ve çeltik üretimi",
           "turkish_domain": true,
-          "last_seen": "20261214T093212Z"
+          "last_seen": "20261217T115508Z"
+        },
+        {
+          "url": "https://tzd.org.tr/2020/12/08/tarim-politikamizin-temel-ilkeleri/",
+          "domain": "tzd.org.tr",
+          "title": "Tarım Politikamızın Temel İlkeleri - Türkiye Ziraatçılar Derneği",
+          "turkish_domain": true,
+          "last_seen": "20261217T115508Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
