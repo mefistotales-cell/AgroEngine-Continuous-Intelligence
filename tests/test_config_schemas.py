@@ -12,6 +12,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 CONFIGS.append("sunucu_olcum")
+CONFIGS.append("mza_read_bridge")
 
 
 CONFIGS.append("motor_sozlesmesi")
