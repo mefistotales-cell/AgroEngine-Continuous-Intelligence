@@ -35,6 +35,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   lint:
+    # Görünen kontrol adı zorunlu kontrollerle (lint, tests, intake, gate) çakışmasın (denetim B11).
+    name: bootstrap-betik-denetimi
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -46,6 +48,8 @@ jobs:
           bash -n scripts/server/bootstrap.sh
           shellcheck -S warning scripts/server/bootstrap.sh
   run:
+    # Görünen kontrol adı zorunlu kontrollerle (lint, tests, intake, gate) çakışmasın (denetim B11).
+    name: bootstrap-adim
     if: github.event_name == 'workflow_dispatch'
     needs: lint
     runs-on: ubuntu-latest

@@ -1,21 +1,29 @@
-"""main/data koruma uyarısı (ücretsiz plan için yumuşak koruma).
+"""main/data koruma uyarısı (ikinci savunma hattı).
 
-GitHub ücretsiz planında özel depoda ruleset açılamadığı için bu betik engellemez, uyarır:
+Depo herkese açıktır ve GitHub ruleset'leri bu depoda açılabilir: `data` için ruleset 16 Aralık 2026'dan beri
+etkindir; `main` için `.github/rulesets/main-protection.json` yetkili editör tarafından depo ayarlarından açılır.
+Eski "ücretsiz planda ruleset açılamaz" varsayımı geçersizdir (güvenilirlik denetimi B02, 17 Aralık 2026).
+Ruleset asıl engeldir; bu betik engellemez, olaydan sonra uyarır ve ruleset devre dışı kalırsa ya da atlanırsa
+iz bırakır:
   - main'e PR dışı doğrudan yükleme
-  - Zorunlu kontrolleri (lint, tests, intake) başarısız veya eksik bir PR'ın birleştirilmesi
+  - Zorunlu kontrolleri (lint, tests, intake, gate) başarısız, eksik ya da bitmemiş bir PR'ın birleştirilmesi
   - main ya da data dalına force push
   - main ya da data dalının silinmesi
+Aynı adlı kontroller (B11): her ad, ait olduğu iş akışı koşusuna göre ayrı değerlendirilir. Aynı koşunun yeniden
+denemelerinde en son deneme geçerlidir; bir adın geçmesi için o adı taşıyan BÜTÜN koşuların son denemesi başarılı
+olmalıdır. Başka bir iş akışındaki aynı adlı başarılı kontrol, başarısız olanı örtemez.
 Her uyarı türü için tek açık issue tutulur; yeni olay o issue'ya yorum olarak eklenir.
 """
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
 
 REPO = "mefistotales-cell/AgroEngine-Continuous-Intelligence"
 LABEL = "koruma-uyarisi"
-REQUIRED = ("lint", "tests", "intake")
+REQUIRED = ("lint", "tests", "intake", "gate")
 PROTECTED = ("main", "data")
 TITLES = {
     "direct_push": "Koruma uyarısı: main'e PR dışı değişiklik",
@@ -25,12 +33,35 @@ TITLES = {
 }
 
 
+_RUN_ID = re.compile(r"/actions/runs/(\d+)")
+
+
+def _run_key(run):
+    """Kontrolün ait olduğu iş akışı koşusu: details_url içindeki koşu kimliği, yoksa check suite kimliği.
+    Yeniden denemeler aynı koşu kimliğini taşır; farklı iş akışları ya da olaylar (push/pull_request) ayrı koşudur."""
+    m = _RUN_ID.search(run.get("details_url") or run.get("html_url") or "")
+    if m:
+        return "run:" + m.group(1)
+    suite = (run.get("check_suite") or {}).get("id")
+    return f"suite:{suite}" if suite is not None else ""
+
+
 def check_status(check_runs):
-    """Zorunlu kontrollerin son durumları; eksik olan 'missing'."""
+    """Zorunlu kontrollerin durumu; eksik olan 'missing'.
+
+    Her (ad, koşu) grubunda en son deneme alınır. Bir ad yalnız bütün gruplarının son denemesi 'success' ise
+    'success' olur; değilse ilk başarısız grubun sonucu (ya da bitmemişse durumu) döner (fail-closed)."""
     latest = {}
     for run in sorted(check_runs, key=lambda r: r.get("completed_at") or r.get("started_at") or ""):
-        latest[run["name"]] = run.get("conclusion") or run.get("status")
-    return {name: latest.get(name, "missing") for name in REQUIRED}
+        latest[(run["name"], _run_key(run))] = run.get("conclusion") or run.get("status")
+    status = {}
+    for name in REQUIRED:
+        results = [v for (n, _), v in sorted(latest.items()) if n == name]
+        if not results:
+            status[name] = "missing"
+        else:
+            status[name] = next((v for v in results if v != "success"), "success")
+    return status
 
 
 def evaluate(event_name, event, prs=(), checks_by_sha=None):

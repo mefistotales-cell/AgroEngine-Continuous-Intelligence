@@ -17,17 +17,18 @@ Kurallar:
 4. Birleştirilmiş bir dal yanlışlıkla kalırsa silinir; içeriği PR geçmişinde durur ve PR sayfasından **Restore branch** ile geri getirilebilir.
 5. Eski bir daldan yeni iş başlatılmaz; her zaman güncel `main` temel alınır.
 
-## Yumuşak koruma (ücretsiz plan)
+## Yumuşak koruma (ikinci savunma hattı)
 
-GitHub ücretsiz planında özel depoda ruleset ve dal koruması açılamaz. Bu yüzden `.github/workflows/main-guard.yml` (`scripts/main_guard.py`) engellemez ama uyarır. `koruma-uyarisi` etiketli bir issue açar ya da açık olana yorum ekler. Uyarı durumları:
+Depo herkese açıktır; GitHub ruleset'leri açılabilir. `data` için ruleset 16 Aralık 2026'dan beri etkindir; `main` için `main-protection.json` yetkili editör tarafından açılır (güvenilirlik denetimi B02, 17 Aralık 2026). Eski "ücretsiz planda açılamaz" varsayımı geçersizdir. Asıl engel ruleset'tir. `.github/workflows/main-guard.yml` (`scripts/main_guard.py`) engellemez; olaydan sonra uyarır ve ruleset kapanır ya da atlanırsa iz bırakır. `koruma-uyarisi` etiketli bir issue açar ya da açık olana yorum ekler. Uyarı durumları:
 - `main` dalına PR olmadan değişiklik yüklenmesi
-- `lint`, `tests` veya `intake` kontrolü başarısız ya da eksikken PR birleştirilmesi
+- `lint`, `tests`, `intake` veya `gate` kontrolü başarısız, eksik ya da bitmemişken PR birleştirilmesi
+  - Aynı adlı kontroller (B11): her ad, ait olduğu iş akışı koşusuna göre ayrı değerlendirilir; aynı koşunun yeniden denemesinde son deneme geçerlidir, ama başka bir koşudaki başarılı kontrol başarısızı örtemez. Bir ad, o adı taşıyan bütün koşular başarılıysa geçer.
 - `main` veya `data` dalına force push yapılması
 - `main` veya `data` dalının silinmesi
 
 **Koruma denetimi: iptal olmaz; her push ve korunan dal silme ayrı denetlenir.** Her olay ve commit kendi eşzamanlılık grubunda çalışır (`main-guard-<olay>-<sha>`); PR dallarının silinmesi denetimi tetiklemez, yalnız `main` veya `data` silinirse denetlenir. Aynı türden uyarı için issue açılmadan hemen önce etiketle yeniden aranır; iki paralel denetim çift issue açmaz.
 
-Depo GitHub Pro'ya geçerse ya da herkese açık yapılırsa aşağıdaki ruleset'ler içe aktarılarak gerçek engelleme açılır.
+Depo herkese açık olduğu için aşağıdaki ruleset'ler içe aktarılarak gerçek engelleme açılır (`data` açık; `main` editörün işlemini bekliyor).
 
 ## Depo koruma kuralları (GitHub ruleset)
 
@@ -36,8 +37,10 @@ Kurallar `.github/rulesets/` altında JSON olarak tutulur. GitHub'da bir kez iç
 
 | Dosya | Kural |
 |---|---|
-| `main-protection.json` | `main`'e doğrudan yükleme yok (PR zorunlu, yalnızca squash); `lint`, `tests` ve `intake` kontrolleri geçmeden birleştirme yok; force push ve silme engelli |
+| `main-protection.json` | `main`'e doğrudan yükleme yok (PR zorunlu, yalnızca squash); `lint`, `tests`, `intake` ve `gate` kontrolleri geçmeden birleştirme yok (her biri yalnız GitHub Actions'tan, `integration_id` 15368); force push ve silme engelli |
 | `data-protection.json` | `data` dalında force push ve silme engelli; `source-intake` iş akışının normal yazması serbest |
+
+Zorunlu kontrol adları (`lint`, `tests`, `intake`, `gate`) bütün iş akışlarında yalnız bir işe aittir; başka iş akışındaki işler farklı `name:` taşır (`pr-vps-test.yml`: `vps-betik-denetimi`, `vps-deneme`; `server-bootstrap.yml`: `bootstrap-betik-denetimi`, `bootstrap-adim`). `tests/test_repo_rules.py` bunu denetler.
 
 Ek ayar: **Settings → General → Pull Requests → "Automatically delete head branches"** açık olmalı.
 
