@@ -43,7 +43,7 @@ Bu belge iki şeyi kaydeder: (1) PR kontrollerinde `sync` ve `persist-memory` i�
 +    name: persist-memory (yalnız main; PR'da atlanır)
      needs: intake
 ```
-   Dikkat: iş adı değişince kontrol adı da değişir. Depoda zorunlu kontrol tanımı yok (ücretsiz plan, `docs/BRANCHING.md`), ama bir yerde ada bağlı bir betik varsa (`scripts/main_guard.py` `lint`, `tests`, `intake` adlarına bakar; `sync`e bakmaz) önce orada arama yapılmalı.
+   Dikkat: iş adı değişince kontrol adı da değişir. Zorunlu kontroller `main` ruleset'inde tanımlıdır (`.github/rulesets/main-protection.json`, `docs/BRANCHING.md`); ada bağlı betik de vardır (`scripts/main_guard.py` `lint`, `tests`, `intake`, `gate` adlarına bakar; `sync`e bakmaz). İş adı değiştirilmeden önce ikisinde de arama yapılmalı.
 2. Zamanlama gecikmesi için kod değişikliği gerekmiyor; bekçi zaten tetikliyor. Bekçiyi (`server-status.json: github_schedule`) pilot raporunda "gecikme sayısı" olarak raporlamak yeterli.
 
 ## 2. Geri yükleme sınaması

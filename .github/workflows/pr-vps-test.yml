@@ -34,6 +34,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   lint:
+    # Görünen kontrol adı zorunlu kontrollerle (lint, tests, intake, gate) çakışmasın (denetim B11).
+    name: vps-betik-denetimi
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -51,6 +53,8 @@ jobs:
             exit 1
           fi
   run:
+    # Görünen kontrol adı zorunlu kontrollerle (lint, tests, intake, gate) çakışmasın (denetim B11).
+    name: vps-deneme
     if: github.event_name == 'workflow_dispatch'
     needs: lint
     runs-on: ubuntu-latest

@@ -1,5 +1,6 @@
 name: Main guard
-# Ücretsiz planda ruleset açılamadığı için yumuşak koruma: engellemez, issue ile uyarır.
+# İkinci savunma hattı: asıl engel GitHub ruleset'idir (.github/rulesets/; data için etkin, main için editör açar).
+# Bu iş engellemez; olaydan sonra issue ile uyarır (scripts/main_guard.py, güvenilirlik denetimi B02/B11).
 on:
   push:
     branches: [main, data]
