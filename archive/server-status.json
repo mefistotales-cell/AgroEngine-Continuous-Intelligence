@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261217T012230Z",
+  "exported_at": "20261217T024645Z",
   "code_version": "23c939f3e6f23a35daf926c2ba61713f2661dbd9",
   "resources": {
     "mem_total_mb": 24030,
-    "mem_available_mb": 22946,
-    "disk_free_gb": 219.7,
-    "load1": 0.09
+    "mem_available_mb": 22854,
+    "disk_free_gb": 219.5,
+    "load1": 0.08
   },
   "latest_run": {
-    "ts": "20261217T001857Z",
+    "ts": "20261217T014140Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1521
+    "news_items": 1514
   },
   "recent_statuses": [
     "ok",
@@ -22,28 +22,31 @@
     "status": "gecikme",
     "stale": [
       "Source intake and category validation",
-      "Server sync"
+      "Server sync",
+      "Health check"
     ],
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-14T12:10:18Z",
-        "age_h": 61.5,
+        "age_h": 63.5,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-16T23:20:50Z",
-        "age_h": 2.3,
+        "last": "2026-12-17T01:53:22Z",
+        "age_h": 1.8,
         "limit_h": 1.5
       },
       "Health check": {
         "last": "2026-12-17T01:21:46Z",
-        "age_h": 0.3,
+        "age_h": 2.3,
         "limit_h": 2
       }
     },
-    "checked_at": "20261217T014140Z",
+    "checked_at": "20261217T034221Z",
     "kicked": [
-      "Server sync"
+      "Source intake and category validation",
+      "Server sync",
+      "Health check"
     ]
   },
   "search_engines": {
@@ -62,11 +65,740 @@
       "nedenler": {}
     }
   },
-  "synced_at": "20261217T014932Z",
-  "server_sources": null,
+  "synced_at": "20261217T034305Z",
+  "server_sources": {
+    "total": 906,
+    "ok": 845,
+    "failed": [
+      "AGRA",
+      "AMIS",
+      "AgFunderNews",
+      "AgWeb",
+      "Agbiz South Africa",
+      "Agriculture and Agri-Food Canada",
+      "Agronews Castilla y León",
+      "Agronotizie",
+      "Brownfield Ag News",
+      "CEMA",
+      "CIP",
+      "CSIRO",
+      "Copernicus",
+      "DSİ",
+      "Dairy Australia",
+      "DairyNZ",
+      "DroneLife",
+      "EU Agri-food Data",
+      "Embrapa",
+      "EurAgEng",
+      "European Research Council",
+      "FARA",
+      "Farmers Weekly",
+      "Farmers Weekly NZ",
+      "Fruitnet",
+      "Güney Ege Kalkınma Ajansı",
+      "Güney Marmara Kalkınma Ajansı",
+      "Hortgro",
+      "IBGE",
+      "ICRAF",
+      "IEEE RAS",
+      "IFPRI",
+      "INIA Uruguay",
+      "INRAE",
+      "IWMI",
+      "Kayseri Ticaret Borsası",
+      "Meat & Livestock Australia",
+      "Morning Ag Clips",
+      "Notícias Agrícolas",
+      "OGC",
+      "RealAgriculture",
+      "Sivas Ticaret Borsası",
+      "Successful Farming",
+      "TAGEM",
+      "TARMAKBİR",
+      "TRT Haber",
+      "Tarım ve Orman Bakanlığı",
+      "TÜBİTAK",
+      "TÜRİB",
+      "TÜSEDAD",
+      "TÜİK",
+      "TİGEM",
+      "USDA FAS",
+      "Urban Ag News",
+      "Valencia Fruits",
+      "WPSA",
+      "Western Producer",
+      "YÖK",
+      "Çin Tarım Bakanlığı",
+      "Çin İstatistik Bürosu",
+      "Çukurova Kalkınma Ajansı"
+    ]
+  },
   "kaynak_yonlendirme": {
-    "uretildi": "20261217T014932Z",
+    "uretildi": "20261217T034305Z",
     "kaynaklar": {
+      "USDA AMS": "sunucu",
+      "Farm Progress": "sunucu",
+      "Statistics Canada": "sunucu",
+      "IBGE": "sunucu",
+      "INTA": "sunucu",
+      "INIA Uruguay": "sunucu",
+      "Teagasc": "sunucu",
+      "Future Farming": "sunucu",
+      "Agrodigital": "sunucu",
+      "Tarım ve Orman Bakanlığı": "sunucu",
+      "TMO": "sunucu",
+      "TAGEM": "sunucu",
+      "TKDK": "sunucu",
+      "ILRI": "sunucu",
+      "ABARES": "sunucu",
+      "CSIRO": "sunucu",
+      "OpenAlex": "sunucu",
+      "TarımTürk – Ekonomi": "sunucu",
+      "Ekonomi Gazetesi – Tarım süzgeci": "sunucu",
+      "IPCC": "sunucu",
+      "Copernicus": "sunucu",
+      "ICARDA": "sunucu",
+      "WorldFish": "sunucu",
+      "EIT Food": "sunucu",
+      "The Robot Report": "sunucu",
+      "Vertical Farm Daily": "sunucu",
+      "Urban Ag News": "sunucu",
+      "FreshPlaza": "sunucu",
+      "WPSA": "sunucu",
+      "UF IFAS": "sunucu",
+      "agrarzeitung": "sunucu",
+      "Agri Mutuel": "sunucu",
+      "Agropopular": "sunucu",
+      "Ruminantia": "sunucu",
+      "Top Agrar Polska": "sunucu",
+      "INIA Chile": "sunucu",
+      "NAMC": "sunucu",
+      "AGRA": "sunucu",
+      "JIRCAS": "sunucu",
+      "Beef Central": "sunucu",
+      "Bloomberg HT Tarım": "sunucu",
+      "MTA": "sunucu",
+      "Türkiye Arı Yetiştiricileri Merkez Birliği": "sunucu",
+      "CNBC-e": "sunucu",
+      "Ziraat Mühendisleri Odası": "sunucu",
+      "Turkish Journal of Veterinary and Animal Sciences": "sunucu",
+      "Anadolu Tarım Bilimleri Dergisi": "sunucu",
+      "Tarım Bilimleri Dergisi": "sunucu",
+      "Çukurova Tarım ve Gıda Bilimleri Dergisi": "sunucu",
+      "Akademik Gıda": "sunucu",
+      "Journal of Agricultural Faculty of Gaziosmanpasa University": "sunucu",
+      "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi": "sunucu",
+      "Selcuk Journal of Agricultural and Food Sciences": "sunucu",
+      "Turkish Journal of Agriculture - Food Science and Technology": "sunucu",
+      "Çukurova Üniversitesi": "sunucu",
+      "Ege Üniversitesi": "sunucu",
+      "Selçuk Üniversitesi": "sunucu",
+      "Bursa Uludağ Üniversitesi": "sunucu",
+      "Harran Üniversitesi": "sunucu",
+      "Tekirdağ Namık Kemal Üniversitesi": "sunucu",
+      "Isparta Uygulamalı Bilimler Üniversitesi": "sunucu",
+      "Niğde Ömer Halisdemir Üniversitesi": "sunucu",
+      "Van Yüzüncü Yıl Üniversitesi": "sunucu",
+      "Bingöl Üniversitesi": "sunucu",
+      "Yozgat Bozok Üniversitesi": "sunucu",
+      "Burdur Mehmet Akif Ersoy Üniversitesi": "sunucu",
+      "Batı Akdeniz Kalkınma Ajansı": "sunucu",
+      "Diyarbakır Ticaret Borsası": "sunucu",
+      "CABI": "sunucu",
+      "CIRAD": "sunucu",
+      "ICIMOD": "sunucu",
+      "IIASA": "sunucu",
+      "Texas A&M University": "sunucu",
+      "Kansas State University": "sunucu",
+      "Ohio State University": "sunucu",
+      "Oklahoma State University": "sunucu",
+      "Auburn University": "sunucu",
+      "Clemson University": "sunucu",
+      "Washington State University": "sunucu",
+      "University of Göttingen": "sunucu",
+      "University of Edinburgh": "sunucu",
+      "University of Turin": "sunucu",
+      "Warsaw University of Life Sciences": "sunucu",
+      "Thünen Institute": "sunucu",
+      "CREA": "sunucu",
+      "University of Tokyo": "sunucu",
+      "Universiti Putra Malaysia": "sunucu",
+      "Philippine Rice Research Institute": "sunucu",
+      "BRIN": "sunucu",
+      "University of Queensland": "sunucu",
+      "University of Adelaide": "sunucu",
+      "Massey University": "sunucu",
+      "KALRO": "sunucu",
+      "Agricultural Research Council South Africa": "sunucu",
+      "Sultan Qaboos University": "sunucu",
+      "Stellenbosch University": "sunucu",
+      "Federal University of Viçosa": "sunucu",
+      "Universidad Nacional Agraria La Molina": "sunucu",
+      "Universidad Nacional de Colombia": "sunucu",
+      "Universidad Autónoma Chapingo": "sunucu",
+      "Crop Science": "sunucu",
+      "Scientia Horticulturae": "sunucu",
+      "Plant Physiology": "sunucu",
+      "Crop Protection": "sunucu",
+      "Pest Management Science": "sunucu",
+      "Animal": "sunucu",
+      "Journal of Animal Science": "sunucu",
+      "British Poultry Science": "sunucu",
+      "Veterinary Research": "sunucu",
+      "Agricultural Economics": "sunucu",
+      "Global Food Security": "sunucu",
+      "Agricultural Finance Review": "sunucu",
+      "Potato News Today": "sunucu",
+      "IFCN Dairy Research Network": "sunucu",
+      "FEFAC": "sunucu",
+      "AgStack": "sunucu",
+      "Irish Farmers' Association": "sunucu",
+      "YUM-BİR": "sunucu",
+      "TÜBİTAK MAM": "sunucu",
+      "Foods": "sunucu",
+      "Agronomy": "sunucu",
+      "Agriculture": "sunucu",
+      "BMC Plant Biology": "sunucu",
+      "Horticulturae": "sunucu",
+      "Forests": "sunucu",
+      "Ecology and Evolution": "sunucu",
+      "Plant Physiology and Biochemistry": "sunucu",
+      "Food Hydrocolloids": "sunucu",
+      "Journal of soil science and plant nutrition": "sunucu",
+      "Plant Cell & Environment": "sunucu",
+      "Physiologia Plantarum": "sunucu",
+      "Agriculture Ecosystems & Environment": "sunucu",
+      "Soil and Tillage Research": "sunucu",
+      "International Journal of Food Science & Technology": "sunucu",
+      "Plant Science": "sunucu",
+      "Global Change Biology": "sunucu",
+      "Food and Bioprocess Technology": "sunucu",
+      "Genetic Resources and Crop Evolution": "sunucu",
+      "Biocatalysis and Agricultural Biotechnology": "sunucu",
+      "Plant Health Progress": "sunucu",
+      "Agrosystems Geosciences & Environment": "sunucu",
+      "Journal of Food Process Engineering": "sunucu",
+      "Journal of Plant Nutrition": "sunucu",
+      "Journal of Plant Ecology": "sunucu",
+      "Universitat Autònoma de Barcelona": "sunucu",
+      "Universitat de Barcelona": "sunucu",
+      "Université de Montpellier": "sunucu",
+      "Sorbonne Université": "sunucu",
+      "University of Coimbra": "sunucu",
+      "Laboratório Associado TERRA": "sunucu",
+      "Hebrew University of Jerusalem": "sunucu",
+      "Tel Aviv University": "sunucu",
+      "Mohammed V University": "sunucu",
+      "Tunis El Manar University": "sunucu",
+      "Center of Biotechnogy of Borj Cédria": "sunucu",
+      "University Frères Mentouri Constantine 1": "sunucu",
+      "American University of Beirut": "sunucu",
+      "Lebanese Agricultural Research Institute": "sunucu",
+      "University of Osijek": "sunucu",
+      "Institute of Agriculture and Tourism": "sunucu",
+      "Universidade Estadual Paulista (Unesp)": "sunucu",
+      "Embrapa (BR)": "sunucu",
+      "Universidad Nacional de La Plata": "sunucu",
+      "University of Alberta": "sunucu",
+      "Agriculture and Agri-Food Canada (CA)": "sunucu",
+      "Fisheries and Oceans Canada": "sunucu",
+      "Australian National University": "sunucu",
+      "University of Otago": "sunucu",
+      "Freie Universität Berlin": "sunucu",
+      "National University of Life and Environmental Sciences of Ukraine": "sunucu",
+      "National Academy of Agrarian Sciences of Ukraine": "sunucu",
+      "Sam Higginbottom Institute of Agriculture": "sunucu",
+      "Ministry of Agriculture and Rural Affairs": "sunucu",
+      "Northwest A&F University": "sunucu",
+      "Chinese Academy of Fishery Sciences": "sunucu",
+      "Chiang Mai University": "sunucu",
+      "National Center for Genetic Engineering and Biotechnology": "sunucu",
+      "Can Tho University": "sunucu",
+      "Vietnam National University Ho Chi Minh City": "sunucu",
+      "Vietnam National University of Agriculture": "sunucu",
+      "IPB University": "sunucu",
+      "Kazakh National Agrarian Research University": "sunucu",
+      "National Center for Biotechnology": "sunucu",
+      "Tashkent State Agrarian University": "sunucu",
+      "National University of Uzbekistan": "sunucu",
+      "AREEO Iran": "sunucu",
+      "Research Institute of Food Science and Technology": "sunucu",
+      "University of Jordan": "sunucu",
+      "Jordan University of Science and Technology": "sunucu",
+      "National Agricultural Research Center Jordan": "sunucu",
+      "Centro Internacional de Mejoramiento de Maíz Y Trigo": "sunucu",
+      "Universidad de Concepción": "sunucu",
+      "Instituto de Investigaciones Agropecuarias": "sunucu",
+      "Ghent University": "sunucu",
+      "University of Silesia in Katowice": "sunucu",
+      "Instytut Ogrodnictwa – Państwowy Instytut Badawczy": "sunucu",
+      "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca": "sunucu",
+      "University of Vienna": "sunucu",
+      "University of Veterinary Medicine Vienna": "sunucu",
+      "Universität Innsbruck": "sunucu",
+      "Rothamsted Research (GB)": "sunucu",
+      "Oromia Agricultural Research Institute": "sunucu",
+      "Tohoku University": "sunucu",
+      "Kagoshima University": "sunucu",
+      "Rural Development Administration Korea": "sunucu",
+      "Kansas State AgManager": "sunucu",
+      "Climate Hazards Center (CHIRPS)": "sunucu",
+      "DOAJ": "sunucu",
+      "ECMWF": "sunucu",
+      "Senegal ISRA": "sunucu",
+      "SAG Chile": "sunucu",
+      "American Soybean Association": "sunucu",
+      "Global Environment Facility": "sunucu",
+      "World Vegetable Center": "sunucu",
+      "Institute of Food Technologists": "sunucu",
+      "Innovate UK Business Connect": "sunucu",
+      "IDRC": "sunucu",
+      "DroneLife": "sunucu",
+      "National Pork Producers Council": "sunucu",
+      "Climate Policy Initiative": "sunucu",
+      "CIHEAM": "sunucu",
+      "UNCCD": "sunucu",
+      "ECOWAS": "sunucu",
+      "Commonwealth Secretariat": "sunucu",
+      "USPTO": "sunucu",
+      "USDA NASS": "sunucu",
+      "AgWeb": "sunucu",
+      "The Packer": "sunucu",
+      "Globo Rural": "sunucu",
+      "Notícias Agrícolas": "sunucu",
+      "Infocampo": "sunucu",
+      "EU Agri-food Data": "sunucu",
+      "Wageningen": "sunucu",
+      "Agriland": "sunucu",
+      "All About Feed": "sunucu",
+      "DLG": "sunucu",
+      "INRAE": "sunucu",
+      "Terre-net": "sunucu",
+      "Nieuwe Oogst": "sunucu",
+      "TÜİK": "sunucu",
+      "Çin Tarım Bakanlığı": "sunucu",
+      "Farmers Weekly South Africa": "sunucu",
+      "Meat & Livestock Australia": "sunucu",
+      "FAOSTAT": "sunucu",
+      "World Bank": "sunucu",
+      "TarımTürk – Hayvancılık": "sunucu",
+      "CIMMYT": "sunucu",
+      "IWMI": "sunucu",
+      "ICBA": "sunucu",
+      "Fruitnet": "sunucu",
+      "USDA ARS": "sunucu",
+      "UNL CropWatch": "sunucu",
+      "Brownfield Ag News": "sunucu",
+      "GOV.UK DEFRA": "sunucu",
+      "John Innes Centre": "sunucu",
+      "LandbrugsAvisen": "sunucu",
+      "Agropolska": "sunucu",
+      "BeefPoint": "sunucu",
+      "FARA": "sunucu",
+      "NDDB": "sunucu",
+      "MPOB": "sunucu",
+      "TÜBİTAK": "sunucu",
+      "TARMAKBİR": "sunucu",
+      "Ticaret Bakanlığı": "sunucu",
+      "SBB": "sunucu",
+      "TÜRKPATENT": "sunucu",
+      "YÖK": "sunucu",
+      "SGK": "sunucu",
+      "OpenAlex Türkiye tarım makaleleri": "sunucu",
+      "Atatürk Üniversitesi": "sunucu",
+      "NTV": "sunucu",
+      "Demirören Haber Ajansı": "sunucu",
+      "Güney Marmara Kalkınma Ajansı": "sunucu",
+      "İzmir Ticaret Borsası": "sunucu",
+      "Turkish Journal of Agriculture and Forestry": "sunucu",
+      "Ege Üniversitesi Ziraat Fakültesi Dergisi": "sunucu",
+      "Harran Tarım ve Gıda Bilimleri Dergisi": "sunucu",
+      "Mediterranean Agricultural Sciences": "sunucu",
+      "Tarım Ekonomisi Dergisi": "sunucu",
+      "Aydın Adnan Menderes Üniversitesi": "sunucu",
+      "Dicle Üniversitesi": "sunucu",
+      "Hatay Mustafa Kemal Üniversitesi": "sunucu",
+      "Eskişehir Osmangazi Üniversitesi": "sunucu",
+      "Siirt Üniversitesi": "sunucu",
+      "Aksaray Üniversitesi": "sunucu",
+      "Recep Tayyip Erdoğan Üniversitesi": "sunucu",
+      "Türkiye Ziraat Odaları Birliği": "sunucu",
+      "İpekyolu Kalkınma Ajansı": "sunucu",
+      "icipe": "sunucu",
+      "North Dakota State University": "sunucu",
+      "Louisiana State University": "sunucu",
+      "Oregon State University": "sunucu",
+      "University of Missouri": "sunucu",
+      "Technical University of Munich": "sunucu",
+      "University of Nottingham": "sunucu",
+      "University of Córdoba": "sunucu",
+      "Czech University of Life Sciences Prague": "sunucu",
+      "BOKU University Vienna": "sunucu",
+      "FiBL": "sunucu",
+      "SRUC": "sunucu",
+      "James Hutton Institute": "sunucu",
+      "Chinese Academy of Agricultural Sciences": "sunucu",
+      "China Agricultural University": "sunucu",
+      "Indian Agricultural Research Institute": "sunucu",
+      "National Dairy Research Institute": "sunucu",
+      "Bangladesh Agricultural Research Institute": "sunucu",
+      "University of Agriculture Faisalabad": "sunucu",
+      "University of Melbourne": "sunucu",
+      "University of Sydney": "sunucu",
+      "Lincoln University": "sunucu",
+      "United Arab Emirates University": "sunucu",
+      "University of Campinas": "sunucu",
+      "Federal University of Lavras": "sunucu",
+      "Universidad de Buenos Aires": "sunucu",
+      "Universidad Nacional de Córdoba": "sunucu",
+      "Universidad de Chile": "sunucu",
+      "Field Crops Research": "sunucu",
+      "Agronomy Journal": "sunucu",
+      "Agricultural Systems": "sunucu",
+      "Computers and Electronics in Agriculture": "sunucu",
+      "Biosystems Engineering": "sunucu",
+      "Poultry Science": "sunucu",
+      "Small Ruminant Research": "sunucu",
+      "American Journal of Agricultural Economics": "sunucu",
+      "European Review of Agricultural Economics": "sunucu",
+      "Resources, Conservation and Recycling": "sunucu",
+      "The Poultry Site": "sunucu",
+      "The Cattle Site": "sunucu",
+      "Crop Trust": "sunucu",
+      "ASAJA": "sunucu",
+      "The Fertilizer Institute": "sunucu",
+      "EurAgEng": "sunucu",
+      "British Geological Survey": "sunucu",
+      "CILSS": "sunucu",
+      "agri benchmark": "sunucu",
+      "Global Cold Chain Alliance": "sunucu",
+      "Dairy Cattle Reproduction Council": "sunucu",
+      "National Mastitis Council": "sunucu",
+      "European Biogas Association": "sunucu",
+      "Akdeniz İhracatçı Birlikleri": "sunucu",
+      "Food Bioscience": "sunucu",
+      "Journal of Agricultural and Food Chemistry": "sunucu",
+      "Food Chemistry X": "sunucu",
+      "CATENA": "sunucu",
+      "New Phytologist": "sunucu",
+      "Veterinary Sciences": "sunucu",
+      "Journal of Food Science": "sunucu",
+      "Postharvest Biology and Technology": "sunucu",
+      "Journal of the Science of Food and Agriculture": "sunucu",
+      "Plant Biotechnology Journal": "sunucu",
+      "Fishes": "sunucu",
+      "Plant Stress": "sunucu",
+      "Physiological and Molecular Plant Pathology": "sunucu",
+      "Veterinary Medicine and Science": "sunucu",
+      "Veterinary Microbiology": "sunucu",
+      "Journal of Plant Diseases and Protection": "sunucu",
+      "Future Foods": "sunucu",
+      "Journal of Food Science and Technology": "sunucu",
+      "Food Chemistry Advances": "sunucu",
+      "International Dairy Journal": "sunucu",
+      "Planta": "sunucu",
+      "Molecular Plant": "sunucu",
+      "Plant Communications": "sunucu",
+      "Food Microbiology": "sunucu",
+      "Journal of Phytopathology": "sunucu",
+      "Consejo Superior de Investigaciones Científicas": "sunucu",
+      "Universidad Complutense de Madrid": "sunucu",
+      "University of Naples Federico II": "sunucu",
+      "University of Palermo": "sunucu",
+      "Sapienza University of Rome": "sunucu",
+      "Aristotle University of Thessaloniki": "sunucu",
+      "University of Thessaly": "sunucu",
+      "University of Lisbon": "sunucu",
+      "Universidade do Porto": "sunucu",
+      "Agricultural Research Organization": "sunucu",
+      "Migal - Galilee Technology Center": "sunucu",
+      "Université Mohammed VI Polytechnique": "sunucu",
+      "INRA Maroc": "sunucu",
+      "University of Sfax": "sunucu",
+      "Cyprus University of Technology": "sunucu",
+      "Ministry of Agriculture, Natural Resources and Environment": "sunucu",
+      "Agricultural Research Institute": "sunucu",
+      "University of Zagreb": "sunucu",
+      "University of Florida": "sunucu",
+      "United States Department of Agriculture": "sunucu",
+      "Universidade Federal do Paraná": "sunucu",
+      "Commonwealth Scientific and Industrial Research Organisation": "sunucu",
+      "University of Tasmania": "sunucu",
+      "NSW Department of Primary Industries and Regional Development": "sunucu",
+      "University of Groningen": "sunucu",
+      "National Academy of Sciences of Ukraine": "sunucu",
+      "Vinnytsia National Agrarian University": "sunucu",
+      "Poltava State Agrarian University": "sunucu",
+      "Russian Academy of Sciences": "sunucu",
+      "Peoples' Friendship University of Russia": "sunucu",
+      "Banaras Hindu University": "sunucu",
+      "South China Agricultural University": "sunucu",
+      "University of Mataram": "sunucu",
+      "Academy of Sciences Republic of Uzbekistan": "sunucu",
+      "Yunusov Institute of the Chemistry of Plant Substances": "sunucu",
+      "University of Tehran": "sunucu",
+      "Islamia University of Bahawalpur": "sunucu",
+      "University of the Punjab": "sunucu",
+      "Universidad Nacional Autónoma de México": "sunucu",
+      "Universidad Austral de Chile": "sunucu",
+      "University of KwaZulu-Natal": "sunucu",
+      "KU Leuven": "sunucu",
+      "Polish Academy of Sciences": "sunucu",
+      "University of Agriculture in Krakow": "sunucu",
+      "National Institute of Research and Development for Biological Sciences": "sunucu",
+      "Austrian Academy of Sciences": "sunucu",
+      "Technical University of Denmark": "sunucu",
+      "Uppsala University": "sunucu",
+      "Egerton University": "sunucu",
+      "Kenyatta University": "sunucu",
+      "Addis Ababa University": "sunucu",
+      "Ethiopian Institute of Agricultural Research": "sunucu",
+      "Bahir Dar University": "sunucu",
+      "University of Ibadan": "sunucu",
+      "Japan Fisheries Research and Education Agency": "sunucu",
+      "Kyungpook National University": "sunucu",
+      "Gyeongsang National University": "sunucu",
+      "National Institute of Crop Science": "sunucu",
+      "Center for Farm Financial Management": "sunucu",
+      "Copernicus İklim Değişikliği Servisi (C3S)": "sunucu",
+      "CORDEX": "sunucu",
+      "Avrupa Patent Ofisi (EPO)": "sunucu",
+      "Feed Strategy": "sunucu",
+      "Grain Central": "sunucu",
+      "International Trade Centre": "sunucu",
+      "NOAA NCEI": "sunucu",
+      "Global Dairy Trade": "sunucu",
+      "WFP": "sunucu",
+      "Agriculture Victoria": "sunucu",
+      "IFDC": "sunucu",
+      "UKRI haberleri": "sunucu",
+      "Gates Foundation": "sunucu",
+      "Wine Australia": "sunucu",
+      "Robohub": "sunucu",
+      "CropLife Europe": "sunucu",
+      "National Milk Producers Federation": "sunucu",
+      "Coninagro": "sunucu",
+      "SIWI": "sunucu",
+      "Water Footprint Network": "sunucu",
+      "4 per 1000 Initiative": "sunucu",
+      "APAARI": "sunucu",
+      "Union for the Mediterranean": "sunucu",
+      "ReliefWeb": "sunucu",
+      "Drought.gov": "sunucu",
+      "U.S. Cattlemen's Association": "sunucu",
+      "Farmdoc": "sunucu",
+      "Successful Farming": "sunucu",
+      "Agri-Pulse": "sunucu",
+      "Feedstuffs": "sunucu",
+      "Agriculture and Agri-Food Canada": "sunucu",
+      "RealAgriculture": "sunucu",
+      "CONAB": "sunucu",
+      "Eurostat": "sunucu",
+      "AHDB": "sunucu",
+      "Farmers Weekly": "sunucu",
+      "Réussir": "sunucu",
+      "Agronotizie": "sunucu",
+      "TÜSEDAD": "sunucu",
+      "TÜRİB": "sunucu",
+      "Çin İstatistik Bürosu": "sunucu",
+      "MAFF Japan": "sunucu",
+      "Dairy Australia": "sunucu",
+      "Farmonline": "sunucu",
+      "AMIS": "sunucu",
+      "IFA": "sunucu",
+      "AgriBusiness Global": "sunucu",
+      "Crossref": "sunucu",
+      "Tarımdan Haber": "sunucu",
+      "Gıda Tarım": "sunucu",
+      "IFPRI": "sunucu",
+      "CIP": "sunucu",
+      "Greenhouse Grower": "sunucu",
+      "HortiDaily": "sunucu",
+      "Hortgro": "sunucu",
+      "Dairy Herd": "sunucu",
+      "NOAA Climate": "sunucu",
+      "High Plains Journal": "sunucu",
+      "La France Agricole": "sunucu",
+      "DEFRA Farming Blog": "sunucu",
+      "Valencia Fruits": "sunucu",
+      "Terra e Vita": "sunucu",
+      "Vida Rural": "sunucu",
+      "Agrolink": "sunucu",
+      "Clarín Rural": "sunucu",
+      "Volcani Institute": "sunucu",
+      "Agroinvestor": "sunucu",
+      "Agro TV": "sunucu",
+      "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)": "sunucu",
+      "Samsun Ticaret Borsası": "sunucu",
+      "Ondokuz Mayıs Üniversitesi": "sunucu",
+      "Karacadağ Kalkınma Ajansı": "sunucu",
+      "Çukurova Kalkınma Ajansı": "sunucu",
+      "Güney Ege Kalkınma Ajansı": "sunucu",
+      "Zafer Kalkınma Ajansı": "sunucu",
+      "Ankara Üniversitesi Veteriner Fakültesi Dergisi": "sunucu",
+      "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi": "sunucu",
+      "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi": "sunucu",
+      "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi": "sunucu",
+      "Ege Journal of Fisheries and Aquatic Sciences": "sunucu",
+      "Uludağ Arıcılık Dergisi": "sunucu",
+      "Ankara Üniversitesi": "sunucu",
+      "Akdeniz Üniversitesi": "sunucu",
+      "Kırşehir Ahi Evran Üniversitesi": "sunucu",
+      "Çanakkale Onsekiz Mart Üniversitesi": "sunucu",
+      "Uşak Üniversitesi": "sunucu",
+      "Giresun Üniversitesi": "sunucu",
+      "Türk Veteriner Hekimleri Birliği": "sunucu",
+      "Doğu Akdeniz Kalkınma Ajansı": "sunucu",
+      "IRRI": "sunucu",
+      "IITA": "sunucu",
+      "AfricaRice": "sunucu",
+      "University of California, Davis": "sunucu",
+      "South Dakota State University": "sunucu",
+      "Colorado State University": "sunucu",
+      "Pennsylvania State University": "sunucu",
+      "University of Arkansas": "sunucu",
+      "Mississippi State University": "sunucu",
+      "University of Helsinki": "sunucu",
+      "University of Reading": "sunucu",
+      "Harper Adams University": "sunucu",
+      "University of Bologna": "sunucu",
+      "University of Padua": "sunucu",
+      "Hungarian University of Agriculture and Life Sciences": "sunucu",
+      "ETH Zürich": "sunucu",
+      "Agroscope": "sunucu",
+      "Chinese Academy of Sciences": "sunucu",
+      "Nanjing Agricultural University": "sunucu",
+      "Zhejiang University": "sunucu",
+      "NARO": "sunucu",
+      "Kyoto University": "sunucu",
+      "Tamil Nadu Agricultural University": "sunucu",
+      "Kasetsart University": "sunucu",
+      "INIFAP": "sunucu",
+      "AGROSAVIA": "sunucu",
+      "European Journal of Agronomy": "sunucu",
+      "Agricultural and Forest Meteorology": "sunucu",
+      "Agricultural Water Management": "sunucu",
+      "Precision Agriculture": "sunucu",
+      "Frontiers in Plant Science": "sunucu",
+      "Plant Disease": "sunucu",
+      "Animal Feed Science and Technology": "sunucu",
+      "Livestock Science": "sunucu",
+      "Animal Nutrition": "sunucu",
+      "Food Policy": "sunucu",
+      "Food Security": "sunucu",
+      "Journal of Rural Studies": "sunucu",
+      "Journal of Cleaner Production": "sunucu",
+      "Food Tank": "sunucu",
+      "Milling and Grain": "sunucu",
+      "CATIE": "sunucu",
+      "IITA haberleri": "sunucu",
+      "National Farmers' Federation Australia": "sunucu",
+      "International Olive Council": "sunucu",
+      "EAAP": "sunucu",
+      "IGRAC": "sunucu",
+      "ICAR": "sunucu",
+      "FoodDrinkEurope": "sunucu",
+      "International Coffee Organization": "sunucu",
+      "IPIFF": "sunucu",
+      "CEMA": "sunucu",
+      "İTÜ ARI Teknokent": "sunucu",
+      "EPİAŞ": "sunucu",
+      "Resmî Gazete": "sunucu",
+      "LWT": "sunucu",
+      "Industrial Crops and Products": "sunucu",
+      "Insects": "sunucu",
+      "Smart Agricultural Technology": "sunucu",
+      "Journal of Agriculture and Food Research": "sunucu",
+      "Food Science & Nutrition": "sunucu",
+      "Forest Ecology and Management": "sunucu",
+      "Diversity": "sunucu",
+      "Journal of Fungi": "sunucu",
+      "Aquaculture International": "sunucu",
+      "Tropical Animal Health and Production": "sunucu",
+      "South African Journal of Botany": "sunucu",
+      "Pesticide Biochemistry and Physiology": "sunucu",
+      "EFSA Journal": "sunucu",
+      "Vegetos": "sunucu",
+      "International Journal of Food Microbiology": "sunucu",
+      "Journal of Experimental Botany": "sunucu",
+      "Journal of Stored Products Research": "sunucu",
+      "Theriogenology": "sunucu",
+      "Journal of Food Engineering": "sunucu",
+      "Plant Cell Reports": "sunucu",
+      "Fisheries Research": "sunucu",
+      "The Plant Cell": "sunucu",
+      "Current Research in Food Science": "sunucu",
+      "Journal of Integrative Plant Biology": "sunucu",
+      "Journal of Cereal Science": "sunucu",
+      "Food and Agriculture Organization of the United Nations": "sunucu",
+      "Centre National de la Recherche Scientifique": "sunucu",
+      "Agricultural University of Athens": "sunucu",
+      "Hellenic Agricultural Organization - DIMITRA": "sunucu",
+      "Egypt Agricultural Research Center": "sunucu",
+      "Cairo University": "sunucu",
+      "National Research Centre": "sunucu",
+      "Centre National pour la Recherche Scientifique et Technique (CNRST)": "sunucu",
+      "University of Carthage": "sunucu",
+      "Centre of Biotechnology of Sfax": "sunucu",
+      "University Ferhat Abbas of Setif": "sunucu",
+      "CRSTRA": "sunucu",
+      "International Center for Agricultural Research in the Dry Areas": "sunucu",
+      "Beirut Arab University": "sunucu",
+      "University of Nicosia": "sunucu",
+      "University of Split": "sunucu",
+      "Harvard University": "sunucu",
+      "North Carolina State University": "sunucu",
+      "Consejo Nacional de Investigaciones Científicas y Técnicas": "sunucu",
+      "National Agricultural Technology Institute": "sunucu",
+      "Universidad Nacional del Litoral": "sunucu",
+      "UNSW Sydney": "sunucu",
+      "University of Auckland": "sunucu",
+      "AgResearch": "sunucu",
+      "Plant & Food Research": "sunucu",
+      "Justus-Liebig-Universität Gießen": "sunucu",
+      "Leibniz Centre for Agricultural Landscape Research": "sunucu",
+      "Siberian Branch of the Russian Academy of Sciences": "sunucu",
+      "Russian State Agrarian University - Moscow Timiryazev Agricultural Academy": "sunucu",
+      "Indian Council of Agricultural Research": "sunucu",
+      "University of Chinese Academy of Sciences": "sunucu",
+      "Chulalongkorn University": "sunucu",
+      "Islamic Azad University": "sunucu",
+      "Tarbiat Modares University": "sunucu",
+      "Applied Science Private University": "sunucu",
+      "Government College University, Faisalabad": "sunucu",
+      "University of Liège": "sunucu",
+      "Instituut voor Landbouw en Visserijonderzoek": "sunucu",
+      "University of Agronomic Sciences and Veterinary Medicine of Bucharest": "sunucu",
+      "University of Debrecen": "sunucu",
+      "HUN-REN Centre for Agricultural Research": "sunucu",
+      "University of Veterinary Medicine": "sunucu",
+      "University of Oxford": "sunucu",
+      "University of Exeter": "sunucu",
+      "Aalborg University": "sunucu",
+      "Lund University": "sunucu",
+      "University of Gothenburg": "sunucu",
+      "Swedish Veterinary Agency": "sunucu",
+      "Teagasc - The Irish Agriculture and Food Development Authority": "sunucu",
+      "Moorepark Food Research Centre": "sunucu",
+      "University of Nigeria": "sunucu",
+      "Kyushu University": "sunucu",
+      "Civil Eats": "sunucu",
+      "Digital Earth Africa": "sunucu",
+      "ESDAC": "sunucu",
+      "Growing Produce": "sunucu",
+      "International Institute of Refrigeration": "sunucu",
+      "Research Square": "sunucu",
+      "SARE": "sunucu",
+      "Vegetable Growers News": "sunucu",
+      "NOAA Fisheries": "sunucu",
+      "UNCTAD": "sunucu",
+      "Green Climate Fund": "sunucu",
+      "Geospatial World": "sunucu",
+      "Commercial UAV News": "sunucu",
+      "Grain Farmers of Ontario": "sunucu",
+      "National Association of Wheat Growers": "sunucu",
+      "ASEAN": "sunucu",
+      "European Dairy Association": "sunucu",
       "USDA ERS": "sunucu",
       "USDA FAS": "sunucu",
       "Iowa State Extension": "sunucu",
@@ -309,676 +1041,13 @@
       "USDA Climate Hubs": "sunucu",
       "EUMETSAT": "sunucu",
       "GAFSP": "sunucu",
-      "National Farmers Union (ABD)": "sunucu",
-      "USDA AMS": "sunucu",
-      "Farm Progress": "sunucu",
-      "Statistics Canada": "sunucu",
-      "IBGE": "sunucu",
-      "INTA": "sunucu",
-      "INIA Uruguay": "sunucu",
-      "Teagasc": "sunucu",
-      "Future Farming": "sunucu",
-      "Agrodigital": "sunucu",
-      "Tarım ve Orman Bakanlığı": "sunucu",
-      "TMO": "sunucu",
-      "TAGEM": "sunucu",
-      "TKDK": "sunucu",
-      "ILRI": "sunucu",
-      "ABARES": "sunucu",
-      "CSIRO": "sunucu",
-      "OpenAlex": "sunucu",
-      "TarımTürk – Ekonomi": "sunucu",
-      "Ekonomi Gazetesi – Tarım süzgeci": "sunucu",
-      "IPCC": "sunucu",
-      "Copernicus": "sunucu",
-      "ICARDA": "sunucu",
-      "WorldFish": "sunucu",
-      "EIT Food": "sunucu",
-      "The Robot Report": "sunucu",
-      "Vertical Farm Daily": "sunucu",
-      "Urban Ag News": "sunucu",
-      "FreshPlaza": "sunucu",
-      "WPSA": "sunucu",
-      "UF IFAS": "sunucu",
-      "agrarzeitung": "sunucu",
-      "Agri Mutuel": "sunucu",
-      "Agropopular": "sunucu",
-      "Ruminantia": "sunucu",
-      "Top Agrar Polska": "sunucu",
-      "INIA Chile": "sunucu",
-      "NAMC": "sunucu",
-      "AGRA": "sunucu",
-      "JIRCAS": "sunucu",
-      "Beef Central": "sunucu",
-      "Bloomberg HT Tarım": "sunucu",
-      "MTA": "sunucu",
-      "Türkiye Arı Yetiştiricileri Merkez Birliği": "sunucu",
-      "CNBC-e": "sunucu",
-      "Ziraat Mühendisleri Odası": "sunucu",
-      "Turkish Journal of Veterinary and Animal Sciences": "sunucu",
-      "Anadolu Tarım Bilimleri Dergisi": "sunucu",
-      "Tarım Bilimleri Dergisi": "sunucu",
-      "Çukurova Tarım ve Gıda Bilimleri Dergisi": "sunucu",
-      "Akademik Gıda": "sunucu",
-      "Journal of Agricultural Faculty of Gaziosmanpasa University": "sunucu",
-      "Mustafa Kemal Üniversitesi Tarım Bilimleri Dergisi": "sunucu",
-      "Selcuk Journal of Agricultural and Food Sciences": "sunucu",
-      "Turkish Journal of Agriculture - Food Science and Technology": "sunucu",
-      "Çukurova Üniversitesi": "sunucu",
-      "Ege Üniversitesi": "sunucu",
-      "Selçuk Üniversitesi": "sunucu",
-      "Bursa Uludağ Üniversitesi": "sunucu",
-      "Harran Üniversitesi": "sunucu",
-      "Tekirdağ Namık Kemal Üniversitesi": "sunucu",
-      "Isparta Uygulamalı Bilimler Üniversitesi": "sunucu",
-      "Niğde Ömer Halisdemir Üniversitesi": "sunucu",
-      "Van Yüzüncü Yıl Üniversitesi": "sunucu",
-      "Bingöl Üniversitesi": "sunucu",
-      "Yozgat Bozok Üniversitesi": "sunucu",
-      "Burdur Mehmet Akif Ersoy Üniversitesi": "sunucu",
-      "Batı Akdeniz Kalkınma Ajansı": "sunucu",
-      "Diyarbakır Ticaret Borsası": "sunucu",
-      "CABI": "sunucu",
-      "CIRAD": "sunucu",
-      "ICIMOD": "sunucu",
-      "IIASA": "sunucu",
-      "Texas A&M University": "sunucu",
-      "Kansas State University": "sunucu",
-      "Ohio State University": "sunucu",
-      "Oklahoma State University": "sunucu",
-      "Auburn University": "sunucu",
-      "Clemson University": "sunucu",
-      "Washington State University": "sunucu",
-      "University of Göttingen": "sunucu",
-      "University of Edinburgh": "sunucu",
-      "University of Turin": "sunucu",
-      "Warsaw University of Life Sciences": "sunucu",
-      "Thünen Institute": "sunucu",
-      "CREA": "sunucu",
-      "University of Tokyo": "sunucu",
-      "Universiti Putra Malaysia": "sunucu",
-      "Philippine Rice Research Institute": "sunucu",
-      "BRIN": "sunucu",
-      "University of Queensland": "sunucu",
-      "University of Adelaide": "sunucu",
-      "Massey University": "sunucu",
-      "KALRO": "sunucu",
-      "Agricultural Research Council South Africa": "sunucu",
-      "Sultan Qaboos University": "sunucu",
-      "Stellenbosch University": "sunucu",
-      "Federal University of Viçosa": "sunucu",
-      "Universidad Nacional Agraria La Molina": "sunucu",
-      "Universidad Nacional de Colombia": "sunucu",
-      "Universidad Autónoma Chapingo": "sunucu",
-      "Crop Science": "sunucu",
-      "Scientia Horticulturae": "sunucu",
-      "Plant Physiology": "sunucu",
-      "Crop Protection": "sunucu",
-      "Pest Management Science": "sunucu",
-      "Animal": "sunucu",
-      "Journal of Animal Science": "sunucu",
-      "British Poultry Science": "sunucu",
-      "Veterinary Research": "sunucu",
-      "Agricultural Economics": "sunucu",
-      "Global Food Security": "sunucu",
-      "Agricultural Finance Review": "sunucu",
-      "Potato News Today": "sunucu",
-      "IFCN Dairy Research Network": "sunucu",
-      "FEFAC": "sunucu",
-      "AgStack": "sunucu",
-      "Irish Farmers' Association": "sunucu",
-      "YUM-BİR": "sunucu",
-      "TÜBİTAK MAM": "sunucu",
-      "Foods": "sunucu",
-      "Agronomy": "sunucu",
-      "Agriculture": "sunucu",
-      "BMC Plant Biology": "sunucu",
-      "Horticulturae": "sunucu",
-      "Forests": "sunucu",
-      "Ecology and Evolution": "sunucu",
-      "Plant Physiology and Biochemistry": "sunucu",
-      "Food Hydrocolloids": "sunucu",
-      "Journal of soil science and plant nutrition": "sunucu",
-      "Plant Cell & Environment": "sunucu",
-      "Physiologia Plantarum": "sunucu",
-      "Agriculture Ecosystems & Environment": "sunucu",
-      "Soil and Tillage Research": "sunucu",
-      "International Journal of Food Science & Technology": "sunucu",
-      "Plant Science": "sunucu",
-      "Global Change Biology": "sunucu",
-      "Food and Bioprocess Technology": "sunucu",
-      "Genetic Resources and Crop Evolution": "sunucu",
-      "Biocatalysis and Agricultural Biotechnology": "sunucu",
-      "Plant Health Progress": "sunucu",
-      "Agrosystems Geosciences & Environment": "sunucu",
-      "Journal of Food Process Engineering": "sunucu",
-      "Journal of Plant Nutrition": "sunucu",
-      "Journal of Plant Ecology": "sunucu",
-      "Universitat Autònoma de Barcelona": "sunucu",
-      "Universitat de Barcelona": "sunucu",
-      "Université de Montpellier": "sunucu",
-      "Sorbonne Université": "sunucu",
-      "University of Coimbra": "sunucu",
-      "Laboratório Associado TERRA": "sunucu",
-      "Hebrew University of Jerusalem": "sunucu",
-      "Tel Aviv University": "sunucu",
-      "Mohammed V University": "sunucu",
-      "Tunis El Manar University": "sunucu",
-      "Center of Biotechnogy of Borj Cédria": "sunucu",
-      "University Frères Mentouri Constantine 1": "sunucu",
-      "American University of Beirut": "sunucu",
-      "Lebanese Agricultural Research Institute": "sunucu",
-      "University of Osijek": "sunucu",
-      "Institute of Agriculture and Tourism": "sunucu",
-      "Universidade Estadual Paulista (Unesp)": "sunucu",
-      "Embrapa (BR)": "sunucu",
-      "Universidad Nacional de La Plata": "sunucu",
-      "University of Alberta": "sunucu",
-      "Agriculture and Agri-Food Canada (CA)": "sunucu",
-      "Fisheries and Oceans Canada": "sunucu",
-      "Australian National University": "sunucu",
-      "University of Otago": "sunucu",
-      "Freie Universität Berlin": "sunucu",
-      "National University of Life and Environmental Sciences of Ukraine": "sunucu",
-      "National Academy of Agrarian Sciences of Ukraine": "sunucu",
-      "Sam Higginbottom Institute of Agriculture": "sunucu",
-      "Ministry of Agriculture and Rural Affairs": "sunucu",
-      "Northwest A&F University": "sunucu",
-      "Chinese Academy of Fishery Sciences": "sunucu",
-      "Chiang Mai University": "sunucu",
-      "National Center for Genetic Engineering and Biotechnology": "sunucu",
-      "Can Tho University": "sunucu",
-      "Vietnam National University Ho Chi Minh City": "sunucu",
-      "Vietnam National University of Agriculture": "sunucu",
-      "IPB University": "sunucu",
-      "Kazakh National Agrarian Research University": "sunucu",
-      "National Center for Biotechnology": "sunucu",
-      "Tashkent State Agrarian University": "sunucu",
-      "National University of Uzbekistan": "sunucu",
-      "AREEO Iran": "sunucu",
-      "Research Institute of Food Science and Technology": "sunucu",
-      "University of Jordan": "sunucu",
-      "Jordan University of Science and Technology": "sunucu",
-      "National Agricultural Research Center Jordan": "sunucu",
-      "Centro Internacional de Mejoramiento de Maíz Y Trigo": "sunucu",
-      "Universidad de Concepción": "sunucu",
-      "Instituto de Investigaciones Agropecuarias": "sunucu",
-      "Ghent University": "sunucu",
-      "University of Silesia in Katowice": "sunucu",
-      "Instytut Ogrodnictwa – Państwowy Instytut Badawczy": "sunucu",
-      "University of Agricultural Sciences and Veterinary Medicine of Cluj-Napoca": "sunucu",
-      "University of Vienna": "sunucu",
-      "University of Veterinary Medicine Vienna": "sunucu",
-      "Universität Innsbruck": "sunucu",
-      "Rothamsted Research (GB)": "sunucu",
-      "Oromia Agricultural Research Institute": "sunucu",
-      "Tohoku University": "sunucu",
-      "Kagoshima University": "sunucu",
-      "Rural Development Administration Korea": "sunucu",
-      "Kansas State AgManager": "sunucu",
-      "Climate Hazards Center (CHIRPS)": "sunucu",
-      "DOAJ": "sunucu",
-      "ECMWF": "sunucu",
-      "Senegal ISRA": "sunucu",
-      "SAG Chile": "sunucu",
-      "American Soybean Association": "sunucu",
-      "Global Environment Facility": "sunucu",
-      "World Vegetable Center": "sunucu",
-      "Institute of Food Technologists": "sunucu",
-      "Innovate UK Business Connect": "sunucu",
-      "IDRC": "sunucu",
-      "DroneLife": "sunucu",
-      "National Pork Producers Council": "sunucu",
-      "Climate Policy Initiative": "sunucu",
-      "CIHEAM": "sunucu",
-      "UNCCD": "sunucu",
-      "ECOWAS": "sunucu",
-      "Commonwealth Secretariat": "sunucu",
-      "USPTO": "sunucu",
-      "Farmdoc": "sunucu",
-      "Successful Farming": "sunucu",
-      "Agri-Pulse": "sunucu",
-      "Feedstuffs": "sunucu",
-      "Agriculture and Agri-Food Canada": "sunucu",
-      "RealAgriculture": "sunucu",
-      "CONAB": "sunucu",
-      "Eurostat": "sunucu",
-      "AHDB": "sunucu",
-      "Farmers Weekly": "sunucu",
-      "Réussir": "sunucu",
-      "Agronotizie": "sunucu",
-      "TÜSEDAD": "sunucu",
-      "TÜRİB": "sunucu",
-      "Çin İstatistik Bürosu": "sunucu",
-      "MAFF Japan": "sunucu",
-      "Dairy Australia": "sunucu",
-      "Farmonline": "sunucu",
-      "AMIS": "sunucu",
-      "IFA": "sunucu",
-      "AgriBusiness Global": "sunucu",
-      "Crossref": "sunucu",
-      "Tarımdan Haber": "sunucu",
-      "Gıda Tarım": "sunucu",
-      "IFPRI": "sunucu",
-      "CIP": "sunucu",
-      "Greenhouse Grower": "sunucu",
-      "HortiDaily": "sunucu",
-      "Hortgro": "sunucu",
-      "Dairy Herd": "sunucu",
-      "NOAA Climate": "sunucu",
-      "High Plains Journal": "sunucu",
-      "La France Agricole": "sunucu",
-      "DEFRA Farming Blog": "sunucu",
-      "Valencia Fruits": "sunucu",
-      "Terra e Vita": "sunucu",
-      "Vida Rural": "sunucu",
-      "Agrolink": "sunucu",
-      "Clarín Rural": "sunucu",
-      "Volcani Institute": "sunucu",
-      "Agroinvestor": "sunucu",
-      "Agro TV": "sunucu",
-      "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)": "sunucu",
-      "Samsun Ticaret Borsası": "sunucu",
-      "Ondokuz Mayıs Üniversitesi": "sunucu",
-      "Karacadağ Kalkınma Ajansı": "sunucu",
-      "Çukurova Kalkınma Ajansı": "sunucu",
-      "Güney Ege Kalkınma Ajansı": "sunucu",
-      "Zafer Kalkınma Ajansı": "sunucu",
-      "Ankara Üniversitesi Veteriner Fakültesi Dergisi": "sunucu",
-      "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi": "sunucu",
-      "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi": "sunucu",
-      "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi": "sunucu",
-      "Ege Journal of Fisheries and Aquatic Sciences": "sunucu",
-      "Uludağ Arıcılık Dergisi": "sunucu",
-      "Ankara Üniversitesi": "sunucu",
-      "Akdeniz Üniversitesi": "sunucu",
-      "Kırşehir Ahi Evran Üniversitesi": "sunucu",
-      "Çanakkale Onsekiz Mart Üniversitesi": "sunucu",
-      "Uşak Üniversitesi": "sunucu",
-      "Giresun Üniversitesi": "sunucu",
-      "Türk Veteriner Hekimleri Birliği": "sunucu",
-      "Doğu Akdeniz Kalkınma Ajansı": "sunucu",
-      "IRRI": "sunucu",
-      "IITA": "sunucu",
-      "AfricaRice": "sunucu",
-      "University of California, Davis": "sunucu",
-      "South Dakota State University": "sunucu",
-      "Colorado State University": "sunucu",
-      "Pennsylvania State University": "sunucu",
-      "University of Arkansas": "sunucu",
-      "Mississippi State University": "sunucu",
-      "University of Helsinki": "sunucu",
-      "University of Reading": "sunucu",
-      "Harper Adams University": "sunucu",
-      "University of Bologna": "sunucu",
-      "University of Padua": "sunucu",
-      "Hungarian University of Agriculture and Life Sciences": "sunucu",
-      "ETH Zürich": "sunucu",
-      "Agroscope": "sunucu",
-      "Chinese Academy of Sciences": "sunucu",
-      "Nanjing Agricultural University": "sunucu",
-      "Zhejiang University": "sunucu",
-      "NARO": "sunucu",
-      "Kyoto University": "sunucu",
-      "Tamil Nadu Agricultural University": "sunucu",
-      "Kasetsart University": "sunucu",
-      "INIFAP": "sunucu",
-      "AGROSAVIA": "sunucu",
-      "European Journal of Agronomy": "sunucu",
-      "Agricultural and Forest Meteorology": "sunucu",
-      "Agricultural Water Management": "sunucu",
-      "Precision Agriculture": "sunucu",
-      "Frontiers in Plant Science": "sunucu",
-      "Plant Disease": "sunucu",
-      "Animal Feed Science and Technology": "sunucu",
-      "Livestock Science": "sunucu",
-      "Animal Nutrition": "sunucu",
-      "Food Policy": "sunucu",
-      "Food Security": "sunucu",
-      "Journal of Rural Studies": "sunucu",
-      "Journal of Cleaner Production": "sunucu",
-      "Food Tank": "sunucu",
-      "Milling and Grain": "sunucu",
-      "CATIE": "sunucu",
-      "IITA haberleri": "sunucu",
-      "National Farmers' Federation Australia": "sunucu",
-      "International Olive Council": "sunucu",
-      "EAAP": "sunucu",
-      "IGRAC": "sunucu",
-      "ICAR": "sunucu",
-      "FoodDrinkEurope": "sunucu",
-      "International Coffee Organization": "sunucu",
-      "IPIFF": "sunucu",
-      "CEMA": "sunucu",
-      "İTÜ ARI Teknokent": "sunucu",
-      "EPİAŞ": "sunucu",
-      "Resmî Gazete": "sunucu",
-      "LWT": "sunucu",
-      "Industrial Crops and Products": "sunucu",
-      "Insects": "sunucu",
-      "Smart Agricultural Technology": "sunucu",
-      "Journal of Agriculture and Food Research": "sunucu",
-      "Food Science & Nutrition": "sunucu",
-      "Forest Ecology and Management": "sunucu",
-      "Diversity": "sunucu",
-      "Journal of Fungi": "sunucu",
-      "Aquaculture International": "sunucu",
-      "Tropical Animal Health and Production": "sunucu",
-      "South African Journal of Botany": "sunucu",
-      "Pesticide Biochemistry and Physiology": "sunucu",
-      "EFSA Journal": "sunucu",
-      "Vegetos": "sunucu",
-      "International Journal of Food Microbiology": "sunucu",
-      "Journal of Experimental Botany": "sunucu",
-      "Journal of Stored Products Research": "sunucu",
-      "Theriogenology": "sunucu",
-      "Journal of Food Engineering": "sunucu",
-      "Plant Cell Reports": "sunucu",
-      "Fisheries Research": "sunucu",
-      "The Plant Cell": "sunucu",
-      "Current Research in Food Science": "sunucu",
-      "Journal of Integrative Plant Biology": "sunucu",
-      "Journal of Cereal Science": "sunucu",
-      "Food and Agriculture Organization of the United Nations": "sunucu",
-      "Centre National de la Recherche Scientifique": "sunucu",
-      "Agricultural University of Athens": "sunucu",
-      "Hellenic Agricultural Organization - DIMITRA": "sunucu",
-      "Egypt Agricultural Research Center": "sunucu",
-      "Cairo University": "sunucu",
-      "National Research Centre": "sunucu",
-      "Centre National pour la Recherche Scientifique et Technique (CNRST)": "sunucu",
-      "University of Carthage": "sunucu",
-      "Centre of Biotechnology of Sfax": "sunucu",
-      "University Ferhat Abbas of Setif": "sunucu",
-      "CRSTRA": "sunucu",
-      "International Center for Agricultural Research in the Dry Areas": "sunucu",
-      "Beirut Arab University": "sunucu",
-      "University of Nicosia": "sunucu",
-      "University of Split": "sunucu",
-      "Harvard University": "sunucu",
-      "North Carolina State University": "sunucu",
-      "Consejo Nacional de Investigaciones Científicas y Técnicas": "sunucu",
-      "National Agricultural Technology Institute": "sunucu",
-      "Universidad Nacional del Litoral": "sunucu",
-      "UNSW Sydney": "sunucu",
-      "University of Auckland": "sunucu",
-      "AgResearch": "sunucu",
-      "Plant & Food Research": "sunucu",
-      "Justus-Liebig-Universität Gießen": "sunucu",
-      "Leibniz Centre for Agricultural Landscape Research": "sunucu",
-      "Siberian Branch of the Russian Academy of Sciences": "sunucu",
-      "Russian State Agrarian University - Moscow Timiryazev Agricultural Academy": "sunucu",
-      "Indian Council of Agricultural Research": "sunucu",
-      "University of Chinese Academy of Sciences": "sunucu",
-      "Chulalongkorn University": "sunucu",
-      "Islamic Azad University": "sunucu",
-      "Tarbiat Modares University": "sunucu",
-      "Applied Science Private University": "sunucu",
-      "Government College University, Faisalabad": "sunucu",
-      "University of Liège": "sunucu",
-      "Instituut voor Landbouw en Visserijonderzoek": "sunucu",
-      "University of Agronomic Sciences and Veterinary Medicine of Bucharest": "sunucu",
-      "University of Debrecen": "sunucu",
-      "HUN-REN Centre for Agricultural Research": "sunucu",
-      "University of Veterinary Medicine": "sunucu",
-      "University of Oxford": "sunucu",
-      "University of Exeter": "sunucu",
-      "Aalborg University": "sunucu",
-      "Lund University": "sunucu",
-      "University of Gothenburg": "sunucu",
-      "Swedish Veterinary Agency": "sunucu",
-      "Teagasc - The Irish Agriculture and Food Development Authority": "sunucu",
-      "Moorepark Food Research Centre": "sunucu",
-      "University of Nigeria": "sunucu",
-      "Kyushu University": "sunucu",
-      "Civil Eats": "sunucu",
-      "Digital Earth Africa": "sunucu",
-      "ESDAC": "sunucu",
-      "Growing Produce": "sunucu",
-      "International Institute of Refrigeration": "sunucu",
-      "Research Square": "sunucu",
-      "SARE": "sunucu",
-      "Vegetable Growers News": "sunucu",
-      "NOAA Fisheries": "sunucu",
-      "UNCTAD": "sunucu",
-      "Green Climate Fund": "sunucu",
-      "Geospatial World": "sunucu",
-      "Commercial UAV News": "sunucu",
-      "Grain Farmers of Ontario": "sunucu",
-      "National Association of Wheat Growers": "sunucu",
-      "ASEAN": "sunucu",
-      "European Dairy Association": "sunucu",
-      "USDA NASS": "sunucu",
-      "AgWeb": "sunucu",
-      "The Packer": "sunucu",
-      "Globo Rural": "sunucu",
-      "Notícias Agrícolas": "sunucu",
-      "Infocampo": "sunucu",
-      "EU Agri-food Data": "sunucu",
-      "Wageningen": "sunucu",
-      "Agriland": "sunucu",
-      "All About Feed": "sunucu",
-      "DLG": "sunucu",
-      "INRAE": "sunucu",
-      "Terre-net": "sunucu",
-      "Nieuwe Oogst": "sunucu",
-      "TÜİK": "sunucu",
-      "Çin Tarım Bakanlığı": "sunucu",
-      "Farmers Weekly South Africa": "sunucu",
-      "Meat & Livestock Australia": "sunucu",
-      "FAOSTAT": "sunucu",
-      "World Bank": "sunucu",
-      "TarımTürk – Hayvancılık": "sunucu",
-      "CIMMYT": "sunucu",
-      "IWMI": "sunucu",
-      "ICBA": "sunucu",
-      "Fruitnet": "sunucu",
-      "USDA ARS": "sunucu",
-      "UNL CropWatch": "sunucu",
-      "Brownfield Ag News": "sunucu",
-      "GOV.UK DEFRA": "sunucu",
-      "John Innes Centre": "sunucu",
-      "LandbrugsAvisen": "sunucu",
-      "Agropolska": "sunucu",
-      "BeefPoint": "sunucu",
-      "FARA": "sunucu",
-      "NDDB": "sunucu",
-      "MPOB": "sunucu",
-      "TÜBİTAK": "sunucu",
-      "TARMAKBİR": "sunucu",
-      "Ticaret Bakanlığı": "sunucu",
-      "SBB": "sunucu",
-      "TÜRKPATENT": "sunucu",
-      "YÖK": "sunucu",
-      "SGK": "sunucu",
-      "OpenAlex Türkiye tarım makaleleri": "sunucu",
-      "Atatürk Üniversitesi": "sunucu",
-      "NTV": "sunucu",
-      "Demirören Haber Ajansı": "sunucu",
-      "Güney Marmara Kalkınma Ajansı": "sunucu",
-      "İzmir Ticaret Borsası": "sunucu",
-      "Turkish Journal of Agriculture and Forestry": "sunucu",
-      "Ege Üniversitesi Ziraat Fakültesi Dergisi": "sunucu",
-      "Harran Tarım ve Gıda Bilimleri Dergisi": "sunucu",
-      "Mediterranean Agricultural Sciences": "sunucu",
-      "Tarım Ekonomisi Dergisi": "sunucu",
-      "Aydın Adnan Menderes Üniversitesi": "sunucu",
-      "Dicle Üniversitesi": "sunucu",
-      "Hatay Mustafa Kemal Üniversitesi": "sunucu",
-      "Eskişehir Osmangazi Üniversitesi": "sunucu",
-      "Siirt Üniversitesi": "sunucu",
-      "Aksaray Üniversitesi": "sunucu",
-      "Recep Tayyip Erdoğan Üniversitesi": "sunucu",
-      "Türkiye Ziraat Odaları Birliği": "sunucu",
-      "İpekyolu Kalkınma Ajansı": "sunucu",
-      "icipe": "sunucu",
-      "North Dakota State University": "sunucu",
-      "Louisiana State University": "sunucu",
-      "Oregon State University": "sunucu",
-      "University of Missouri": "sunucu",
-      "Technical University of Munich": "sunucu",
-      "University of Nottingham": "sunucu",
-      "University of Córdoba": "sunucu",
-      "Czech University of Life Sciences Prague": "sunucu",
-      "BOKU University Vienna": "sunucu",
-      "FiBL": "sunucu",
-      "SRUC": "sunucu",
-      "James Hutton Institute": "sunucu",
-      "Chinese Academy of Agricultural Sciences": "sunucu",
-      "China Agricultural University": "sunucu",
-      "Indian Agricultural Research Institute": "sunucu",
-      "National Dairy Research Institute": "sunucu",
-      "Bangladesh Agricultural Research Institute": "sunucu",
-      "University of Agriculture Faisalabad": "sunucu",
-      "University of Melbourne": "sunucu",
-      "University of Sydney": "sunucu",
-      "Lincoln University": "sunucu",
-      "United Arab Emirates University": "sunucu",
-      "University of Campinas": "sunucu",
-      "Federal University of Lavras": "sunucu",
-      "Universidad de Buenos Aires": "sunucu",
-      "Universidad Nacional de Córdoba": "sunucu",
-      "Universidad de Chile": "sunucu",
-      "Field Crops Research": "sunucu",
-      "Agronomy Journal": "sunucu",
-      "Agricultural Systems": "sunucu",
-      "Computers and Electronics in Agriculture": "sunucu",
-      "Biosystems Engineering": "sunucu",
-      "Poultry Science": "sunucu",
-      "Small Ruminant Research": "sunucu",
-      "American Journal of Agricultural Economics": "sunucu",
-      "European Review of Agricultural Economics": "sunucu",
-      "Resources, Conservation and Recycling": "sunucu",
-      "The Poultry Site": "sunucu",
-      "The Cattle Site": "sunucu",
-      "Crop Trust": "sunucu",
-      "ASAJA": "sunucu",
-      "The Fertilizer Institute": "sunucu",
-      "EurAgEng": "sunucu",
-      "British Geological Survey": "sunucu",
-      "CILSS": "sunucu",
-      "agri benchmark": "sunucu",
-      "Global Cold Chain Alliance": "sunucu",
-      "Dairy Cattle Reproduction Council": "sunucu",
-      "National Mastitis Council": "sunucu",
-      "European Biogas Association": "sunucu",
-      "Akdeniz İhracatçı Birlikleri": "sunucu",
-      "Food Bioscience": "sunucu",
-      "Journal of Agricultural and Food Chemistry": "sunucu",
-      "Food Chemistry X": "sunucu",
-      "CATENA": "sunucu",
-      "New Phytologist": "sunucu",
-      "Veterinary Sciences": "sunucu",
-      "Journal of Food Science": "sunucu",
-      "Postharvest Biology and Technology": "sunucu",
-      "Journal of the Science of Food and Agriculture": "sunucu",
-      "Plant Biotechnology Journal": "sunucu",
-      "Fishes": "sunucu",
-      "Plant Stress": "sunucu",
-      "Physiological and Molecular Plant Pathology": "sunucu",
-      "Veterinary Medicine and Science": "sunucu",
-      "Veterinary Microbiology": "sunucu",
-      "Journal of Plant Diseases and Protection": "sunucu",
-      "Future Foods": "sunucu",
-      "Journal of Food Science and Technology": "sunucu",
-      "Food Chemistry Advances": "sunucu",
-      "International Dairy Journal": "sunucu",
-      "Planta": "sunucu",
-      "Molecular Plant": "sunucu",
-      "Plant Communications": "sunucu",
-      "Food Microbiology": "sunucu",
-      "Journal of Phytopathology": "sunucu",
-      "Consejo Superior de Investigaciones Científicas": "sunucu",
-      "Universidad Complutense de Madrid": "sunucu",
-      "University of Naples Federico II": "sunucu",
-      "University of Palermo": "sunucu",
-      "Sapienza University of Rome": "sunucu",
-      "Aristotle University of Thessaloniki": "sunucu",
-      "University of Thessaly": "sunucu",
-      "University of Lisbon": "sunucu",
-      "Universidade do Porto": "sunucu",
-      "Agricultural Research Organization": "sunucu",
-      "Migal - Galilee Technology Center": "sunucu",
-      "Université Mohammed VI Polytechnique": "sunucu",
-      "INRA Maroc": "sunucu",
-      "University of Sfax": "sunucu",
-      "Cyprus University of Technology": "sunucu",
-      "Ministry of Agriculture, Natural Resources and Environment": "sunucu",
-      "Agricultural Research Institute": "sunucu",
-      "University of Zagreb": "sunucu",
-      "University of Florida": "sunucu",
-      "United States Department of Agriculture": "sunucu",
-      "Universidade Federal do Paraná": "sunucu",
-      "Commonwealth Scientific and Industrial Research Organisation": "sunucu",
-      "University of Tasmania": "sunucu",
-      "NSW Department of Primary Industries and Regional Development": "sunucu",
-      "University of Groningen": "sunucu",
-      "National Academy of Sciences of Ukraine": "sunucu",
-      "Vinnytsia National Agrarian University": "sunucu",
-      "Poltava State Agrarian University": "sunucu",
-      "Russian Academy of Sciences": "sunucu",
-      "Peoples' Friendship University of Russia": "sunucu",
-      "Banaras Hindu University": "sunucu",
-      "South China Agricultural University": "sunucu",
-      "University of Mataram": "sunucu",
-      "Academy of Sciences Republic of Uzbekistan": "sunucu",
-      "Yunusov Institute of the Chemistry of Plant Substances": "sunucu",
-      "University of Tehran": "sunucu",
-      "Islamia University of Bahawalpur": "sunucu",
-      "University of the Punjab": "sunucu",
-      "Universidad Nacional Autónoma de México": "sunucu",
-      "Universidad Austral de Chile": "sunucu",
-      "University of KwaZulu-Natal": "sunucu",
-      "KU Leuven": "sunucu",
-      "Polish Academy of Sciences": "sunucu",
-      "University of Agriculture in Krakow": "sunucu",
-      "National Institute of Research and Development for Biological Sciences": "sunucu",
-      "Austrian Academy of Sciences": "sunucu",
-      "Technical University of Denmark": "sunucu",
-      "Uppsala University": "sunucu",
-      "Egerton University": "sunucu",
-      "Kenyatta University": "sunucu",
-      "Addis Ababa University": "sunucu",
-      "Ethiopian Institute of Agricultural Research": "sunucu",
-      "Bahir Dar University": "sunucu",
-      "University of Ibadan": "sunucu",
-      "Japan Fisheries Research and Education Agency": "sunucu",
-      "Kyungpook National University": "sunucu",
-      "Gyeongsang National University": "sunucu",
-      "National Institute of Crop Science": "sunucu",
-      "Center for Farm Financial Management": "sunucu",
-      "Copernicus İklim Değişikliği Servisi (C3S)": "sunucu",
-      "CORDEX": "sunucu",
-      "Avrupa Patent Ofisi (EPO)": "sunucu",
-      "Feed Strategy": "sunucu",
-      "Grain Central": "sunucu",
-      "International Trade Centre": "sunucu",
-      "NOAA NCEI": "sunucu",
-      "Global Dairy Trade": "sunucu",
-      "WFP": "sunucu",
-      "Agriculture Victoria": "sunucu",
-      "IFDC": "sunucu",
-      "UKRI haberleri": "sunucu",
-      "Gates Foundation": "sunucu",
-      "Wine Australia": "sunucu",
-      "Robohub": "sunucu",
-      "CropLife Europe": "sunucu",
-      "National Milk Producers Federation": "sunucu",
-      "Coninagro": "sunucu",
-      "SIWI": "sunucu",
-      "Water Footprint Network": "sunucu",
-      "4 per 1000 Initiative": "sunucu",
-      "APAARI": "sunucu",
-      "Union for the Mediterranean": "sunucu",
-      "ReliefWeb": "sunucu",
-      "Drought.gov": "sunucu",
-      "U.S. Cattlemen's Association": "sunucu"
+      "National Farmers Union (ABD)": "sunucu"
     },
     "ilke": "sunucu",
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261217T014932Z",
+    "uretildi": "20261217T034305Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/services/%E2%80%A2-assessing-impact-usda%E2%80%99s-local-food-promotion-program-lfpp-facilitating-producer-scale",
@@ -12051,7 +12120,7 @@
         "url": "https://www.thehindubusinessline.com/news/national/west-bengal-coal-mine-explosion-death-toll-rises-to-18-recovery-operations-continue/article71823955.ece",
         "publisher": "The Hindu BusinessLine",
         "title": "West Bengal coal mine explosion: Death toll rises to 18, recovery operations continue",
-        "published": "2026-12-16",
+        "published": "2026-12-17",
         "region": "Asya",
         "topic": "market",
         "language": "en",
@@ -64589,7 +64658,7 @@
       {
         "url": "https://globorural.globo.com/negocios/noticia/2026/12/plano-de-recuperacao-extrajudicial-da-belagricola-e-homologado.ghtml",
         "publisher": "Globo Rural",
-        "title": "Plano de recuperação extrajudicial da Belagrícola é homologado",
+        "title": "Plano de recuperação judicial da Belagrícola é homologado",
         "published": "2026-12-16",
         "region": "Güney Amerika",
         "topic": "crops",
@@ -65833,24 +65902,440 @@
           "don"
         ],
         "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/agricultura/el-nino-deve-manter-chuva-acima-da-media-no-rio-grande-do-sul-ate-o-inicio-de-2027/",
+        "publisher": "Canal Rural",
+        "title": "El Niño deve manter chuva acima da média no Rio Grande do Sul até o início de 2027",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/economia/colombia-conclui-negociacao-de-acordo-comercial-com-os-estados-unidos/",
+        "publisher": "Canal Rural",
+        "title": "Colômbia conclui negociação de acordo comercial com os Estados Unidos",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "trade",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "export"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agrarheute.com/pflanze/getreide/hecke-stock-so-pflegen-landwirte-feldgehoelze-saftigen-foerdergeldern-644481",
+        "publisher": "Agrarheute",
+        "title": "Hecke auf den Stock: So pflegen Landwirte Feldgehölze - mit saftigen Fördergeldern #naturschutz #hecke",
+        "published": "2026-12-17",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "de",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agrarheute.com/politik/grossbetriebe-gap-bodenmarkt-sagt-sachsen-anhalts-agrarminister-beleites-644578",
+        "publisher": "Agrarheute",
+        "title": "Großbetriebe, GAP und Bodenmarkt: Das sagt Sachsen-Anhalts Agrarminister Beleites #sachsen-anhalt #agrarstruktur",
+        "published": "2026-12-17",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "de",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agrarheute.com/politik/5000-euro-audit-kosten-fuer-stallumbau-abriss-neuer-buerokratie-irrsinn-eu-644574",
+        "publisher": "Agrarheute",
+        "title": "5.000 Euro Audit-Kosten für Stallumbau oder Abriss – neuer Bürokratie-Irrsinn der EU #stallbau #recycling",
+        "published": "2026-12-17",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "de",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-17-december-2026/article71825402.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Sensex today | Stock Market Live Updates: Stock to buy today: BHEL (₹447.45) – BUY",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "price",
+          "market"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/opinion/what-the-repo-rate-hike-means-for-india-inc/article71818980.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "What the repo rate hike means for India Inc",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "economics",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "cost"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/markets/incred-holdings-veritas-finance-make-subdued-stock-market-debut/article71821002.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "InCred Holdings end with 8.5% listing gain, Veritas Finance falls 11%",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/agri-business/milma-to-seek-urgent-government-support-including-milk-price-hike/article71821182.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Milma seeks Kerala government nod for milk price hike amid rising production costs",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "livestock",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "dairy"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/info-tech/meta-launches-muse-in-india/article71821131.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Meta launches Muse in India; paid plans start at ₹1,799 per month",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/kauvery-hospital-launches-wireless-network-for-emergency-medical-care/article71821616.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Kauvery Hospital launches wireless network for emergency medical care",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/from-iphones-and-gold-to-lpg-cylinders-instamarts-2026-carts-had-it-all/article71821866.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "From iPhones and gold to LPG cylinders, Instamart’s 2026 carts had it all",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/agri-business/airia-sees-export-opportunities-for-non-tyre-rubber-sector-under-india-us-trade-pact/article71821976.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "AIRIA sees export opportunities for non-tyre rubber sector under India-US trade pact",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "trade",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "export"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/money-and-banking/karur-vysya-bank-secures-commitment-of-125-million-under-ofcb-programme/article71822178.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Karur Vysya Bank secures commitment of $125 million under OFCB programme",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/tata-motors-to-invest-4000-crore-in-new-sanand-manufacturing-unit/article71822093.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Tata Motors to invest ₹4,000 crore in new Sanand manufacturing unit",
+        "published": "2026-12-17",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/markets/europe/europes-shrinking-crop-protection-toolbox-raises-concerns-about-resistance-management/",
+        "publisher": "AgriBusiness Global",
+        "title": "Europe’s Shrinking Crop Protection Toolbox Raises Concerns About Resistance Management",
+        "published": "2026-12-16",
+        "region": "Dünya",
+        "topic": "inputs",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/agrochemicals/belchim-crop-protection-expands-portfolio-with-belthos-xb-insecticide-fungicide/",
+        "publisher": "AgriBusiness Global",
+        "title": "Belchim Crop Protection Expands Portfolio with BELTHOS XB Insecticide",
+        "published": "2026-12-15",
+        "region": "Dünya",
+        "topic": "inputs",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://bichosdecampo.com/pauny-cada-vez-mas-complicada-allanaron-la-fabrica-en-busca-de-12-tractores-vendidos-y-cobrados-que-nunca-fueron-entregados/",
+        "publisher": "Bichos de Campo",
+        "title": "Pauny, cada vez más complicada: Allanaron la fábrica en busca de 12 tractores vendidos y cobrados que nunca fueron entregados",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "machinery",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "tractor"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.ruralnewsgroup.co.nz/rural-news/rural-general-news/gordon-morris-morrifield-greenhouses-founder-dies",
+        "publisher": "Rural News NZ",
+        "title": "Morrifield Greenhouses Founder Gordon Morris Dies",
+        "published": "2026-12-17",
+        "region": "Okyanusya",
+        "topic": "policy",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
       }
     ]
   },
   "server_outbox": {
-    "bekleyen": 8,
+    "bekleyen": 12,
     "bozuk": 0,
-    "gonderilen": 8,
+    "gonderilen": 12,
     "ertelenen": 0
   },
   "server_package_summary": {
-    "received": 8,
-    "processed": 0,
+    "received": 12,
+    "processed": 4,
     "duplicate": 8,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 0,
-    "new_by_publisher": {}
+    "new_articles": 17,
+    "new_by_publisher": {
+      "Agrarheute": 3,
+      "Bichos de Campo": 1,
+      "Canal Rural": 2,
+      "Rural News NZ": 1,
+      "The Hindu BusinessLine": 10
+    },
+    "tables": {
+      "knowledge_entries": {
+        "gelen": 1022,
+        "yeni": 27
+      },
+      "source_files": {
+        "gelen": 2,
+        "yeni": 0
+      }
+    }
   },
   "kaynak_kesfi": {
     "ts": "20261213T112356Z",
@@ -84311,23 +84796,23 @@
     ]
   },
   "tob_erisim": {
-    "ts": "20261217T001857Z",
+    "ts": "20261217T014140Z",
     "calisma": {
-      "ts": "2026-12-17T00:33:45+00:00",
+      "ts": "2026-12-17T01:58:21+00:00",
       "secilen": 10,
       "olculen": 10,
       "yarida_kalan": 0,
-      "yeni_belge": 258,
+      "yeni_belge": 144,
       "dogrudan_belge_eklenen": 0,
-      "derin_sayfa": 35,
-      "sure_sn": 90.9,
+      "derin_sayfa": 49,
+      "sure_sn": 106.7,
       "kuyruk": 5000
     },
     "kurum": {
       "envanter": 118,
-      "denenen": 60,
-      "en_az_bir_kez_okunan": 50,
-      "son_denemede_okunan": 50,
+      "denenen": 70,
+      "en_az_bir_kez_okunan": 60,
+      "son_denemede_okunan": 60,
       "robots_yasagi": 8,
       "ortam_ag_kisitlamasi": 0
     },
@@ -84352,7 +84837,7 @@
         "vetkontrol-konya",
         "vetkontrol-pendik"
       ],
-      "alt_alan_adi_okunan": 32,
+      "alt_alan_adi_okunan": 42,
       "alt_alan_adlari": [
         "adana.tarimorman.gov.tr",
         "adiyaman.tarimorman.gov.tr",
@@ -84396,19 +84881,20 @@
     },
     "il_kapsami": {
       "envanter": 81,
-      "denenen": 29,
-      "okunan": 28,
-      "belgesi_bulunan_il": 27
+      "denenen": 39,
+      "okunan": 38,
+      "belgesi_bulunan_il": 35
     },
     "belge": {
-      "kesfedilen_benzersiz": 5949,
+      "kesfedilen_benzersiz": 6093,
       "uzanti": {
-        "pdf": 5850,
-        "docx": 46,
+        "pdf": 5918,
+        "docx": 71,
+        "pub": 40,
+        "jpg": 16,
         "rar": 13,
-        "doc": 12,
-        "pptx": 10,
-        "jpg": 7,
+        "doc": 13,
+        "pptx": 11,
         "zip": 4,
         "xls": 3,
         "xlsx": 1,
@@ -84488,14 +84974,14 @@
         "alan": "İzinli ve erişilebilir kurumsal kaynakların okuma başarısı",
         "hedef": 95,
         "birim": "yüzde",
-        "olculen": 96.2,
+        "olculen": 96.8,
         "durum": "geliştirme hedefi"
       },
       {
         "alan": "Bilimsel belge keşfi",
         "hedef": 5000,
         "birim": "belge",
-        "olculen": 5949,
+        "olculen": 6093,
         "durum": "geliştirme hedefi"
       },
       {
@@ -84604,7 +85090,7 @@
         "id": "cukurova-misir",
         "ad": "Çukurova mısır sulama ve gübreleme",
         "arastirma_sorusu": "prototip-a-cukurova-misir",
-        "aday_belge": 43,
+        "aday_belge": 44,
         "ornekler": [
           {
             "url": "https://arastirma.tarimorman.gov.tr/etae/BelgelerArsiv/Belgeler/EgitimBrosur/99-ciftcibro.pdf",
@@ -84892,7 +85378,7 @@
         "id": "su-tasarrufu",
         "ad": "Su tasarrufu sağlayan uygulamalar",
         "arastirma_sorusu": null,
-        "aday_belge": 55,
+        "aday_belge": 60,
         "ornekler": [
           {
             "url": "https://arastirma.tarimorman.gov.tr/alata/BelgelerArsiv/Belgeler/brosurler/brosur2022/Bağ%20Sulaması-YeşimBOZKURTÇOLAK.pdf",
@@ -85036,7 +85522,7 @@
         "id": "alternatif-yem",
         "ad": "Alternatif yem kaynakları",
         "arastirma_sorusu": "v7-yerli-yem",
-        "aday_belge": 37,
+        "aday_belge": 38,
         "ornekler": [
           {
             "url": "https://arastirma.tarimorman.gov.tr/etae/BelgelerArsiv/Belgeler/EgitimBrosur/133-ciftcibro.pdf",
@@ -85107,242 +85593,46 @@
     ],
     "kaynaklar": [
       {
-        "id": "il-20",
-        "ad": "Denizli İl Tarım ve Orman Müdürlüğü",
-        "il": "Denizli",
+        "id": "il-30",
+        "ad": "Hakkari İl Tarım ve Orman Müdürlüğü",
+        "il": "Hakkari",
         "basarili": true,
         "neden": null,
         "ayrinti": null,
-        "sn": 11.86,
-        "belge": 127,
-        "ilce": 1,
+        "sn": 10.91,
+        "belge": 3,
+        "ilce": 2,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://denizli.tarim.gov.tr:80/sitemap.xml"
+          "http://hakkari.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": [
           {
             "onek": "/Menu/",
-            "baglanti": 151
-          },
-          {
-            "onek": "/BelgelerArsiv/Download/",
-            "baglanti": 114
+            "baglanti": 318
           },
           {
             "onek": "/Haber/",
-            "baglanti": 25
-          },
-          {
-            "onek": "/Belgeler/Download/",
-            "baglanti": 15
-          },
-          {
-            "onek": "/Duyuru/",
-            "baglanti": 11
+            "baglanti": 32
           },
           {
             "onek": "/Sayfalar/",
-            "baglanti": 8
-          },
-          {
-            "onek": "/_vti_bin/",
-            "baglanti": 7
-          },
-          {
-            "onek": "/Iletisim/",
-            "baglanti": 7
-          }
-        ]
-      },
-      {
-        "id": "il-21",
-        "ad": "Diyarbakır İl Tarım ve Orman Müdürlüğü",
-        "il": "Diyarbakır",
-        "basarili": true,
-        "neden": null,
-        "ayrinti": null,
-        "sn": 7.09,
-        "belge": 0,
-        "ilce": 4,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://diyarbakir.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": [
-          {
-            "onek": "/Menu/",
-            "baglanti": 117
-          },
-          {
-            "onek": "/Haber/",
-            "baglanti": 25
-          },
-          {
-            "onek": "/Duyuru/",
-            "baglanti": 10
-          },
-          {
-            "onek": "/Sayfalar/",
-            "baglanti": 6
-          },
-          {
-            "onek": "/_vti_bin/",
-            "baglanti": 4
-          },
-          {
-            "onek": "/Iletisim/",
-            "baglanti": 4
-          },
-          {
-            "onek": "/HaberArsivi/",
-            "baglanti": 3
-          },
-          {
-            "onek": "/Link/",
-            "baglanti": 3
-          }
-        ]
-      },
-      {
-        "id": "il-22",
-        "ad": "Edirne İl Tarım ve Orman Müdürlüğü",
-        "il": "Edirne",
-        "basarili": true,
-        "neden": null,
-        "ayrinti": null,
-        "sn": 8.29,
-        "belge": 1,
-        "ilce": 1,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://edirne.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": [
-          {
-            "onek": "/Menu/",
-            "baglanti": 168
-          },
-          {
-            "onek": "/Haber/",
-            "baglanti": 25
-          },
-          {
-            "onek": "/Duyuru/",
-            "baglanti": 10
-          },
-          {
-            "onek": "/_vti_bin/",
-            "baglanti": 5
-          },
-          {
-            "onek": "/Iletisim/",
-            "baglanti": 5
-          },
-          {
-            "onek": "/Sayfalar/",
-            "baglanti": 5
-          },
-          {
-            "onek": "/Link/",
-            "baglanti": 5
-          },
-          {
-            "onek": "/HaberArsivi/",
-            "baglanti": 3
-          }
-        ]
-      },
-      {
-        "id": "il-23",
-        "ad": "Elazığ İl Tarım ve Orman Müdürlüğü",
-        "il": "Elazığ",
-        "basarili": true,
-        "neden": null,
-        "ayrinti": null,
-        "sn": 7.3,
-        "belge": 19,
-        "ilce": 1,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://elazig.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": [
-          {
-            "onek": "/Menu/",
-            "baglanti": 113
-          },
-          {
-            "onek": "/BelgelerArsiv/",
-            "baglanti": 17
-          },
-          {
-            "onek": "/Duyuru/",
-            "baglanti": 10
-          },
-          {
-            "onek": "/Link/",
             "baglanti": 9
           },
           {
             "onek": "/_vti_bin/",
-            "baglanti": 4
+            "baglanti": 7
           },
           {
             "onek": "/Iletisim/",
-            "baglanti": 4
-          },
-          {
-            "onek": "/Sayfalar/",
-            "baglanti": 4
+            "baglanti": 7
           },
           {
             "onek": "/HaberArsivi/",
             "baglanti": 3
-          }
-        ]
-      },
-      {
-        "id": "il-24",
-        "ad": "Erzincan İl Tarım ve Orman Müdürlüğü",
-        "il": "Erzincan",
-        "basarili": true,
-        "neden": null,
-        "ayrinti": null,
-        "sn": 10.3,
-        "belge": 8,
-        "ilce": 3,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://erzincan.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": [
-          {
-            "onek": "/Menu/",
-            "baglanti": 271
           },
           {
-            "onek": "/Haber/",
-            "baglanti": 25
-          },
-          {
-            "onek": "/Duyuru/",
-            "baglanti": 10
-          },
-          {
-            "onek": "/_vti_bin/",
-            "baglanti": 7
-          },
-          {
-            "onek": "/Iletisim/",
-            "baglanti": 7
-          },
-          {
-            "onek": "/Sayfalar/",
-            "baglanti": 7
-          },
-          {
-            "onek": "/HaberArsivi/",
+            "onek": "/Link/",
             "baglanti": 3
           },
           {
@@ -85352,170 +85642,121 @@
         ]
       },
       {
-        "id": "il-25",
-        "ad": "Erzurum İl Tarım ve Orman Müdürlüğü",
-        "il": "Erzurum",
+        "id": "il-31",
+        "ad": "Hatay İl Tarım ve Orman Müdürlüğü",
+        "il": "Hatay",
         "basarili": true,
         "neden": null,
         "ayrinti": null,
-        "sn": 8.29,
-        "belge": 55,
-        "ilce": 4,
+        "sn": 12.67,
+        "belge": 22,
+        "ilce": 3,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://erzurum.tarim.gov.tr:80/sitemap.xml"
+          "http://hatay.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": [
           {
             "onek": "/Menu/",
-            "baglanti": 128
-          },
-          {
-            "onek": "/BelgelerArsiv/Yetiştiricilik%20Bilgileri/",
-            "baglanti": 32
+            "baglanti": 332
           },
           {
             "onek": "/Haber/",
-            "baglanti": 25
+            "baglanti": 45
           },
           {
-            "onek": "/BelgelerArsiv/Yayınlar/",
+            "onek": "/BelgelerArsiv/Kutu%20Menüsü/",
             "baglanti": 14
           },
           {
-            "onek": "/Duyuru/",
-            "baglanti": 8
+            "onek": "/Sayfalar/",
+            "baglanti": 11
           },
           {
-            "onek": "/BelgelerArsiv/Stratejik-Eylem%20Planları/",
-            "baglanti": 6
+            "onek": "/BelgelerArsiv/Sol%20Menü/",
+            "baglanti": 10
           },
           {
             "onek": "/_vti_bin/",
-            "baglanti": 5
+            "baglanti": 8
           },
           {
-            "onek": "/BelgelerArsiv/Brifing%20Raporları/",
-            "baglanti": 5
+            "onek": "/Iletisim/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/Link/",
+            "baglanti": 6
           }
         ]
       },
       {
-        "id": "il-26",
-        "ad": "Eskişehir İl Tarım ve Orman Müdürlüğü",
-        "il": "Eskişehir",
+        "id": "il-32",
+        "ad": "Isparta İl Tarım ve Orman Müdürlüğü",
+        "il": "Isparta",
         "basarili": true,
         "neden": null,
         "ayrinti": null,
-        "sn": 9.29,
-        "belge": 16,
+        "sn": 10.29,
+        "belge": 10,
         "ilce": 1,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://eskisehir.tarim.gov.tr:80/sitemap.xml"
+          "http://isparta.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": [
           {
             "onek": "/Menu/",
-            "baglanti": 280
+            "baglanti": 297
           },
           {
             "onek": "/Haber/",
             "baglanti": 25
           },
           {
-            "onek": "/BelgelerArsiv/Lifletler/",
-            "baglanti": 14
+            "onek": "/Sayfalar/",
+            "baglanti": 20
           },
           {
             "onek": "/Duyuru/",
             "baglanti": 10
           },
           {
+            "onek": "/Link/",
+            "baglanti": 8
+          },
+          {
             "onek": "/_vti_bin/",
-            "baglanti": 6
+            "baglanti": 7
           },
           {
             "onek": "/Iletisim/",
-            "baglanti": 6
+            "baglanti": 7
           },
           {
-            "onek": "/Sayfalar/",
-            "baglanti": 6
-          },
-          {
-            "onek": "/Link/",
+            "onek": "/BelgelerArsiv/Koordinasyon%20ve%20Tarımsal%20Veriler/",
             "baglanti": 4
           }
         ]
       },
       {
-        "id": "il-27",
-        "ad": "Gaziantep İl Tarım ve Orman Müdürlüğü",
-        "il": "Gaziantep",
+        "id": "il-33",
+        "ad": "Mersin İl Tarım ve Orman Müdürlüğü",
+        "il": "Mersin",
         "basarili": true,
         "neden": null,
         "ayrinti": null,
-        "sn": 10.11,
-        "belge": 14,
-        "ilce": 2,
+        "sn": 8.06,
+        "belge": 1,
+        "ilce": 5,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://gaziantep.tarim.gov.tr:80/sitemap.xml"
+          "http://mersin.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": [
           {
             "onek": "/Menu/",
-            "baglanti": 182
-          },
-          {
-            "onek": "/Duyuru/",
-            "baglanti": 12
-          },
-          {
-            "onek": "/Link/",
-            "baglanti": 9
-          },
-          {
-            "onek": "/Sayfalar/",
-            "baglanti": 8
-          },
-          {
-            "onek": "/_vti_bin/",
-            "baglanti": 6
-          },
-          {
-            "onek": "/Iletisim/",
-            "baglanti": 6
-          },
-          {
-            "onek": "/Haber/",
-            "baglanti": 5
-          },
-          {
-            "onek": "/BelgelerArsiv/solmenu/",
-            "baglanti": 5
-          }
-        ]
-      },
-      {
-        "id": "il-28",
-        "ad": "Giresun İl Tarım ve Orman Müdürlüğü",
-        "il": "Giresun",
-        "basarili": true,
-        "neden": null,
-        "ayrinti": null,
-        "sn": 8.3,
-        "belge": 9,
-        "ilce": 2,
-        "alt_birimler": [],
-        "site_haritalari": [
-          "http://giresun.tarim.gov.tr:80/sitemap.xml"
-        ],
-        "gruplar": [
-          {
-            "onek": "/Menu/",
-            "baglanti": 117
+            "baglanti": 146
           },
           {
             "onek": "/Haber/",
@@ -85523,11 +85764,60 @@
           },
           {
             "onek": "/Duyuru/",
-            "baglanti": 10
+            "baglanti": 14
           },
           {
             "onek": "/Link/",
-            "baglanti": 8
+            "baglanti": 12
+          },
+          {
+            "onek": "/_vti_bin/",
+            "baglanti": 4
+          },
+          {
+            "onek": "/Iletisim/",
+            "baglanti": 4
+          },
+          {
+            "onek": "/Sayfalar/",
+            "baglanti": 4
+          },
+          {
+            "onek": "/HaberArsivi/",
+            "baglanti": 3
+          }
+        ]
+      },
+      {
+        "id": "il-34",
+        "ad": "İstanbul İl Tarım ve Orman Müdürlüğü",
+        "il": "İstanbul",
+        "basarili": true,
+        "neden": null,
+        "ayrinti": null,
+        "sn": 8.3,
+        "belge": 0,
+        "ilce": 3,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://istanbul.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": [
+          {
+            "onek": "/Menu/",
+            "baglanti": 143
+          },
+          {
+            "onek": "/Haber/",
+            "baglanti": 25
+          },
+          {
+            "onek": "/Sayfalar/",
+            "baglanti": 11
+          },
+          {
+            "onek": "/Duyuru/",
+            "baglanti": 10
           },
           {
             "onek": "/_vti_bin/",
@@ -85538,7 +85828,7 @@
             "baglanti": 5
           },
           {
-            "onek": "/Sayfalar/",
+            "onek": "/Link/",
             "baglanti": 5
           },
           {
@@ -85548,43 +85838,227 @@
         ]
       },
       {
-        "id": "il-29",
-        "ad": "Gümüşhane İl Tarım ve Orman Müdürlüğü",
-        "il": "Gümüşhane",
+        "id": "il-35",
+        "ad": "İzmir İl Tarım ve Orman Müdürlüğü",
+        "il": "İzmir",
         "basarili": true,
         "neden": null,
         "ayrinti": null,
-        "sn": 9.76,
-        "belge": 12,
-        "ilce": 1,
+        "sn": 11.73,
+        "belge": 7,
+        "ilce": 2,
         "alt_birimler": [],
         "site_haritalari": [
-          "http://gumushane.tarim.gov.tr:80/sitemap.xml"
+          "http://izmir.tarim.gov.tr:80/sitemap.xml"
         ],
         "gruplar": [
           {
             "onek": "/Menu/",
-            "baglanti": 160
-          },
-          {
-            "onek": "/BelgelerArsiv/2025/",
-            "baglanti": 28
+            "baglanti": 277
           },
           {
             "onek": "/Haber/",
             "baglanti": 25
           },
           {
+            "onek": "/Duyuru/",
+            "baglanti": 11
+          },
+          {
             "onek": "/Sayfalar/",
-            "baglanti": 18
+            "baglanti": 9
+          },
+          {
+            "onek": "/Link/",
+            "baglanti": 9
+          },
+          {
+            "onek": "/_vti_bin/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/Iletisim/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/BelgelerArsiv/",
+            "baglanti": 4
+          }
+        ]
+      },
+      {
+        "id": "il-36",
+        "ad": "Kars İl Tarım ve Orman Müdürlüğü",
+        "il": "Kars",
+        "basarili": true,
+        "neden": null,
+        "ayrinti": null,
+        "sn": 11.3,
+        "belge": 36,
+        "ilce": 3,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://kars.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": [
+          {
+            "onek": "/Menu/",
+            "baglanti": 308
+          },
+          {
+            "onek": "/Haber/",
+            "baglanti": 25
+          },
+          {
+            "onek": "/Belgeler/tarımsal%20yayım%20ve%20danışmanlık/",
+            "baglanti": 24
           },
           {
             "onek": "/Duyuru/",
+            "baglanti": 13
+          },
+          {
+            "onek": "/Sayfalar/",
             "baglanti": 10
           },
           {
-            "onek": "/Belgeler/2025/",
+            "onek": "/_vti_bin/",
             "baglanti": 8
+          },
+          {
+            "onek": "/Personel/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/Iletisim/",
+            "baglanti": 8
+          }
+        ]
+      },
+      {
+        "id": "il-37",
+        "ad": "Kastamonu İl Tarım ve Orman Müdürlüğü",
+        "il": "Kastamonu",
+        "basarili": true,
+        "neden": null,
+        "ayrinti": null,
+        "sn": 11.83,
+        "belge": 62,
+        "ilce": 1,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://kastamonu.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": [
+          {
+            "onek": "/Menu/",
+            "baglanti": 485
+          },
+          {
+            "onek": "/BelgelerArsiv/",
+            "baglanti": 46
+          },
+          {
+            "onek": "/Sayfalar/",
+            "baglanti": 9
+          },
+          {
+            "onek": "/_vti_bin/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/Belgeler/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/Iletisim/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/Duyuru/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/BelgelerArsiv/Calisma_Raporu/",
+            "baglanti": 8
+          }
+        ]
+      },
+      {
+        "id": "il-38",
+        "ad": "Kayseri İl Tarım ve Orman Müdürlüğü",
+        "il": "Kayseri",
+        "basarili": true,
+        "neden": null,
+        "ayrinti": null,
+        "sn": 11.3,
+        "belge": 0,
+        "ilce": 2,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://kayseri.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": [
+          {
+            "onek": "/Menu/",
+            "baglanti": 478
+          },
+          {
+            "onek": "/Haber/",
+            "baglanti": 25
+          },
+          {
+            "onek": "/_vti_bin/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/Iletisim/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/Sayfalar/",
+            "baglanti": 8
+          },
+          {
+            "onek": "/HaberArsivi/",
+            "baglanti": 3
+          },
+          {
+            "onek": "/Duyuru/",
+            "baglanti": 3
+          },
+          {
+            "onek": "/Link/",
+            "baglanti": 3
+          }
+        ]
+      },
+      {
+        "id": "il-39",
+        "ad": "Kırklareli İl Tarım ve Orman Müdürlüğü",
+        "il": "Kırklareli",
+        "basarili": true,
+        "neden": null,
+        "ayrinti": null,
+        "sn": 10.08,
+        "belge": 3,
+        "ilce": 8,
+        "alt_birimler": [],
+        "site_haritalari": [
+          "http://kirklareli.tarim.gov.tr:80/sitemap.xml"
+        ],
+        "gruplar": [
+          {
+            "onek": "/Menu/",
+            "baglanti": 321
+          },
+          {
+            "onek": "/Haber/",
+            "baglanti": 21
+          },
+          {
+            "onek": "/Sayfalar/",
+            "baglanti": 7
           },
           {
             "onek": "/_vti_bin/",
@@ -85593,6 +86067,18 @@
           {
             "onek": "/Iletisim/",
             "baglanti": 6
+          },
+          {
+            "onek": "/Duyuru/",
+            "baglanti": 6
+          },
+          {
+            "onek": "/Link/",
+            "baglanti": 5
+          },
+          {
+            "onek": "/HaberArsivi/",
+            "baglanti": 3
           }
         ]
       }
@@ -86191,6 +86677,166 @@
         "sonraki_deneme": "2026-12-24T00:33:45+00:00"
       },
       {
+        "id": "il-30",
+        "tur": "il_mudurlugu",
+        "il": "Hakkari",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 3,
+        "benzersiz_kayit": 0,
+        "ort_sn": 10.91,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-31",
+        "tur": "il_mudurlugu",
+        "il": "Hatay",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 22,
+        "benzersiz_kayit": 0,
+        "ort_sn": 12.67,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-32",
+        "tur": "il_mudurlugu",
+        "il": "Isparta",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 10,
+        "benzersiz_kayit": 0,
+        "ort_sn": 10.29,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-33",
+        "tur": "il_mudurlugu",
+        "il": "Mersin",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 1,
+        "benzersiz_kayit": 0,
+        "ort_sn": 8.06,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-34",
+        "tur": "il_mudurlugu",
+        "il": "İstanbul",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 8.3,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-35",
+        "tur": "il_mudurlugu",
+        "il": "İzmir",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 7,
+        "benzersiz_kayit": 0,
+        "ort_sn": 11.73,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-36",
+        "tur": "il_mudurlugu",
+        "il": "Kars",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 36,
+        "benzersiz_kayit": 0,
+        "ort_sn": 11.3,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-37",
+        "tur": "il_mudurlugu",
+        "il": "Kastamonu",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 62,
+        "benzersiz_kayit": 0,
+        "ort_sn": 11.83,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-38",
+        "tur": "il_mudurlugu",
+        "il": "Kayseri",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 0,
+        "benzersiz_kayit": 0,
+        "ort_sn": 11.3,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
+        "id": "il-39",
+        "tur": "il_mudurlugu",
+        "il": "Kırklareli",
+        "deneme": 1,
+        "basari": 1,
+        "basari_orani": 1.0,
+        "yontem": "html_sayfa",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "son_hata": null,
+        "hata_nedeni": null,
+        "belge": 3,
+        "benzersiz_kayit": 0,
+        "ort_sn": 10.08,
+        "sonraki_deneme": "2026-12-24T01:58:21+00:00"
+      },
+      {
         "id": "tagem-alata",
         "tur": "enstitu",
         "il": null,
@@ -86560,9 +87206,9 @@
       }
     ],
     "kaynak_tuketimi": {
-      "cpu_sn": 2.5,
-      "tepe_bellek_mb": 34.5,
-      "durum_dosyasi_kb": 6380.0
+      "cpu_sn": 3.4,
+      "tepe_bellek_mb": 34.9,
+      "durum_dosyasi_kb": 7776.0
     },
     "il_envanteri": [
       {
@@ -87033,110 +87679,166 @@
         "il": "Hakkari",
         "adres": "https://hakkari.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
-        "son_basari": null,
-        "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "belge": 3,
+        "ilce_baglantisi": 2,
+        "yerel_bilgi": {
+          "tarimsal_destek": 8,
+          "uretici_egitimi": 9,
+          "yerel_proje": 13
+        }
       },
       {
         "plaka": 31,
         "il": "Hatay",
         "adres": "https://hatay.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
-        "son_basari": null,
-        "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "belge": 22,
+        "ilce_baglantisi": 3,
+        "yerel_bilgi": {
+          "demonstrasyon": 1,
+          "tarimsal_destek": 8,
+          "uretici_egitimi": 1,
+          "yatirim_firsati": 1,
+          "yerel_proje": 1
+        }
       },
       {
         "plaka": 32,
         "il": "Isparta",
         "adres": "https://isparta.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
-        "son_basari": null,
-        "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "belge": 10,
+        "ilce_baglantisi": 1,
+        "yerel_bilgi": {
+          "tarimsal_destek": 9,
+          "uretici_egitimi": 1,
+          "yatirim_firsati": 1,
+          "yerel_proje": 2,
+          "zirai_don_kuraklik": 1
+        }
       },
       {
         "plaka": 33,
         "il": "Mersin",
         "adres": "https://mersin.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
-        "son_basari": null,
-        "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "belge": 1,
+        "ilce_baglantisi": 5,
+        "yerel_bilgi": {
+          "hayvancilik_istatistik": 1,
+          "tarimsal_destek": 7,
+          "yerel_proje": 5,
+          "zirai_don_kuraklik": 1
+        }
       },
       {
         "plaka": 34,
         "il": "İstanbul",
         "adres": "https://istanbul.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
-        "son_basari": null,
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
         "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "ilce_baglantisi": 3,
+        "yerel_bilgi": {
+          "tarimsal_destek": 9,
+          "uretici_egitimi": 3,
+          "yatirim_firsati": 1,
+          "yerel_proje": 1,
+          "zirai_don_kuraklik": 2
+        }
       },
       {
         "plaka": 35,
         "il": "İzmir",
         "adres": "https://izmir.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
-        "son_basari": null,
-        "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "belge": 7,
+        "ilce_baglantisi": 2,
+        "yerel_bilgi": {
+          "hayvancilik_istatistik": 1,
+          "tarimsal_destek": 5,
+          "yatirim_firsati": 1,
+          "yerel_proje": 2,
+          "zirai_don_kuraklik": 1
+        }
       },
       {
         "plaka": 36,
         "il": "Kars",
         "adres": "https://kars.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
-        "son_basari": null,
-        "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "belge": 36,
+        "ilce_baglantisi": 3,
+        "yerel_bilgi": {
+          "hayvancilik_istatistik": 1,
+          "tarimsal_destek": 4,
+          "yatirim_firsati": 1,
+          "yerel_proje": 2
+        }
       },
       {
         "plaka": 37,
         "il": "Kastamonu",
         "adres": "https://kastamonu.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
-        "son_basari": null,
-        "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "belge": 62,
+        "ilce_baglantisi": 1,
+        "yerel_bilgi": {
+          "tarimsal_destek": 11,
+          "uretici_egitimi": 2,
+          "yatirim_firsati": 2,
+          "yerel_proje": 2,
+          "zirai_don_kuraklik": 1
+        }
       },
       {
         "plaka": 38,
         "il": "Kayseri",
         "adres": "https://kayseri.tarimorman.gov.tr/",
         "adres_dogrulandi": true,
-        "durum": "olculmedi",
-        "son_basari": null,
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
         "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "ilce_baglantisi": 2,
+        "yerel_bilgi": {
+          "hayvancilik_istatistik": 1,
+          "tarimsal_destek": 9,
+          "uretici_egitimi": 1,
+          "yerel_proje": 4
+        }
       },
       {
         "plaka": 39,
         "il": "Kırklareli",
         "adres": "https://kirklareli.tarimorman.gov.tr/",
         "adres_dogrulandi": false,
-        "durum": "olculmedi",
-        "son_basari": null,
-        "belge": 0,
-        "ilce_baglantisi": 0,
-        "yerel_bilgi": {}
+        "durum": "okundu",
+        "son_basari": "2026-12-17T01:58:21+00:00",
+        "belge": 3,
+        "ilce_baglantisi": 8,
+        "yerel_bilgi": {
+          "hayvancilik_istatistik": 1,
+          "tarimsal_destek": 5,
+          "uretici_egitimi": 3,
+          "yatirim_firsati": 2,
+          "yerel_proje": 4,
+          "zirai_don_kuraklik": 1
+        }
       },
       {
         "plaka": 40,
@@ -87602,15 +88304,15 @@
       }
     ],
     "yerel_bilgi": {
-      "tarimsal_destek": 282,
-      "yerel_proje": 149,
-      "uretici_egitimi": 92,
-      "zirai_don_kuraklik": 13,
-      "yatirim_firsati": 11,
+      "tarimsal_destek": 357,
+      "yerel_proje": 185,
+      "uretici_egitimi": 112,
+      "zirai_don_kuraklik": 20,
+      "yatirim_firsati": 20,
+      "hayvancilik_istatistik": 10,
       "sulama": 7,
-      "demonstrasyon": 6,
+      "demonstrasyon": 7,
       "uretim_miktari": 5,
-      "hayvancilik_istatistik": 5,
       "hastalik_zararli_uyarisi": 3,
       "urun_deseni": 1
     },
@@ -87634,7 +88336,7 @@
           "neden_onemli": "Rakamlarla DSİ özet tabloları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/1916",
@@ -87643,7 +88345,7 @@
           "neden_onemli": "Yıllara göre faaliyet raporları; eski yıllar burada",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/2186",
@@ -87652,7 +88354,7 @@
           "neden_onemli": "İl bazında sulama alanı ve su kaynakları tabloları; su ve toprak katmanının sulama girdisi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/720",
@@ -87661,7 +88363,7 @@
           "neden_onemli": "Sulama ve baraj istatistiklerinin bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/784",
@@ -87670,7 +88372,7 @@
           "neden_onemli": "Faaliyet ve istatistik belgelerinin listesi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM",
@@ -87679,7 +88381,7 @@
           "neden_onemli": "Yayınlar, proje listeleri ve enstitü bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2023%20TAGEM%20Faaliyet%20Raporu.docx",
@@ -87688,7 +88390,7 @@
           "neden_onemli": "Önceki yıl karşılaştırması",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2024%20Y%C4%B1l%C4%B1%20TAGEM%20Birim%20Faaliyet%20Raporu.pdf",
@@ -87697,7 +88399,7 @@
           "neden_onemli": "TAGEM proje, enstitü ve çıktı sayıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2184",
@@ -87706,7 +88408,7 @@
           "neden_onemli": "Bakanlık resmî tarım istatistikleri",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         },
         {
           "url": "https://kutuphane.tarimorman.gov.tr/",
@@ -87715,20 +88417,20 @@
           "neden_onemli": "TAGEM proje sonuç raporları ve enstitü yayınlarının katalog kayıtları",
           "engel": "ssl",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-17T00:33:45+00:00"
+          "son_gorulme": "2026-12-17T01:58:21+00:00"
         }
       ]
     }
   },
   "tob_belge": {
-    "ts": "20261217T001857Z",
+    "ts": "20261217T014140Z",
     "calisma": {
-      "ts": "2026-12-17T00:35:17+00:00",
+      "ts": "2026-12-17T02:00:09+00:00",
       "kunye_kuyruga_eklenen": 0,
       "ozet_bilgisi": {
         "secilen": 200,
         "sorulan": 200,
-        "ozetli": 90,
+        "ozetli": 97,
         "hata": null
       },
       "docling_modelleri": {
@@ -87742,100 +88444,100 @@
       "yeniden_isleme_secilen": 0,
       "islenen": 8,
       "yarida_kalan": 0,
-      "sure_sn": 347.2,
+      "sure_sn": 233.4,
       "sonuclar": [
         {
-          "url": "https://aab.copernicus.org/articles/68/357/2025/aab-68-357-2025.pdf",
+          "url": "https://aab.copernicus.org/articles/68/497/2025/aab-68-497-2025.pdf",
           "durum": "islendi",
-          "koken": "64ee367430b8a303d97b8ef3ce99544a1c6c19f6a5611d4c6cecdfb1b918211e",
-          "tablo": 2,
-          "sayisal": 28,
-          "dogrulama": 26,
-          "sn": 32.9,
-          "bellek_mb": 1746.6
+          "koken": "31dbdd98bc3a2e64d376bb885c42437e4019bb4b1ead22809dc6531136ff5e48",
+          "tablo": 5,
+          "sayisal": 112,
+          "dogrulama": 114,
+          "sn": 49.48,
+          "bellek_mb": 1745.1
         },
         {
-          "url": "https://academic.oup.com/ijfst/advance-article-pdf/doi/10.1093/ijfood/vvaf126/63645565/vvaf126.pdf",
+          "url": "https://academic.oup.com/treephys/advance-article-pdf/doi/10.1093/treephys/tpag179/74365062/tpag179.pdf",
           "durum": "hata",
           "neden": "http_403"
         },
         {
-          "url": "https://academicjournals.org/journal/AJB/article-full-text-pdf/597D5E256424.pdf",
+          "url": "https://academicjournals.org/journal/AJB/article-full-text-pdf/6CA8E2127584.pdf",
           "durum": "islendi",
-          "koken": "4475f4f61b0620a6bea54a0cea0dbad22626d6ccb7abee3468e6443f00f0b8eb",
-          "tablo": 3,
-          "sayisal": 96,
-          "dogrulama": 97,
-          "sn": 35.44,
-          "bellek_mb": 1768.0
+          "koken": "6a4d09831d15fc52b4542219c92dc075531483c28a69f49da365ee80aa57ad71",
+          "tablo": 7,
+          "sayisal": 27,
+          "dogrulama": 16,
+          "sn": 55.08,
+          "bellek_mb": 1836.1
         },
         {
-          "url": "https://actavet.vfu.cz/media/pdf/avb_2013082040357.pdf",
-          "durum": "islendi",
-          "koken": "ac2f784a10993de4422f99d31ea661e39e99bb5289768b5cb4f86b34814a93bc",
-          "tablo": 3,
-          "sayisal": 91,
-          "dogrulama": 58,
-          "sn": 39.02,
-          "bellek_mb": 1708.3
-        },
-        {
-          "url": "https://agriacad.eu/ojs/index.php/bjas/article/download/5268/4423",
+          "url": "https://agriacad.eu/ojs/index.php/bjas/article/download/5301/4457",
           "durum": "pdf_degil"
         },
         {
-          "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/1808/1109",
+          "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/1877/1110",
           "durum": "islendi",
-          "koken": "3b597ccf4483f97052699e6cc9ae4792fef25d17a016d9676c4eef8a23833b27",
-          "tablo": 3,
-          "sayisal": 1333,
-          "dogrulama": 1333,
-          "sn": 157.25,
-          "bellek_mb": 2126.5
+          "koken": "61babc947cdac14296089bf92aab2b638303f61b39a3767329e67bb33c0ca466",
+          "tablo": 8,
+          "sayisal": 203,
+          "dogrulama": 102,
+          "sn": 52.46,
+          "bellek_mb": 1879.1
         },
         {
-          "url": "https://agrolifejournal.usamv.ro/index.php/agrolife/article/download/49/49",
+          "url": "https://agrolifejournal.usamv.ro/index.php/agrolife/article/download/641/633",
           "durum": "pdf_degil"
         },
         {
-          "url": "https://aiep.pensoft.net/article/205677/download/pdf/",
+          "url": "https://aiep.pensoft.net/article/26419/download/pdf/",
           "durum": "islendi",
-          "koken": "855514bd6900075c199619bea22ae36e903b0e3fd8491a046973409d7dc8e5bb",
-          "tablo": 6,
-          "sayisal": 467,
-          "dogrulama": 342,
-          "sn": 81.63,
-          "bellek_mb": 2153.8
+          "koken": "b17240d5a939f5f2b34ee0a8a6b8dfc64a21b87970a6d10e0f1ca127ce697bb2",
+          "tablo": 1,
+          "sayisal": 149,
+          "dogrulama": 144,
+          "sn": 37.18,
+          "bellek_mb": 1814.1
+        },
+        {
+          "url": "https://ajer.scione.com/cms/pdf.php?artid=226",
+          "durum": "islendi",
+          "koken": "d993ea15165671b4eab4cb0e00151e146d77582a4838e4126c4e97d77f92f420",
+          "tablo": 5,
+          "sayisal": 22,
+          "dogrulama": 10,
+          "sn": 38.2,
+          "bellek_mb": 1823.0
         }
       ]
     },
     "yontem": "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)",
     "belge": {
-      "kesfedilen_pdf": 5850,
-      "islenen_benzersiz": 24,
-      "islenen_adres": 24,
+      "kesfedilen_pdf": 5918,
+      "islenen_benzersiz": 29,
+      "islenen_adres": 29,
       "mukerrer_adres": 0,
       "mukerrer_orani_yuzde": 0.0,
       "durum": {
-        "hata": 6,
-        "islendi": 24,
-        "pdf_degil": 7,
+        "hata": 7,
+        "islendi": 29,
+        "pdf_degil": 9,
         "robots_yasagi": 3
       }
     },
     "kayit": {
-      "sayisal": 5427,
-      "etiket_ve_birimli": 982,
-      "dogrulama_kuyrugu": 4456,
+      "sayisal": 5940,
+      "etiket_ve_birimli": 1119,
+      "dogrulama_kuyrugu": 4842,
       "kaynak_baglantili_yuzde": 100.0,
       "il_kapsami": 0,
-      "urunlu": 5158,
-      "bilimsel_arastirma": 24,
+      "urunlu": 5649,
+      "bilimsel_arastirma": 29,
       "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"
     },
     "kapsam": {
-      "il": 32,
-      "ilce": 24,
+      "il": 36,
+      "ilce": 34,
       "konular": {
         "yem_bitkileri": 8,
         "hastalik_zararli": 3,
@@ -87850,22 +88552,22 @@
       }
     },
     "dogrulama_nedenleri": {
-      "birim yok": 2265,
-      "tablo yapısı şüpheli (birleşik hücre)": 1530,
-      "satır etiketi yok": 643,
-      "tabloda sayısal hücre yok": 11,
+      "birim yok": 2427,
+      "tablo yapısı şüpheli (birleşik hücre)": 1590,
+      "satır etiketi yok": 797,
+      "tabloda sayısal hücre yok": 21,
       "birim çelişkili (başlık ve satır)": 7
     },
     "dogrulama_on_tarama": {
-      "kuyruk_satiri": 4456,
-      "incelenecek_tablo": 86,
+      "kuyruk_satiri": 4842,
+      "incelenecek_tablo": 110,
       "siniflar": {
-        "tablo_okunamadi": 1530,
+        "tablo_okunamadi": 1590,
         "istatistik_satiri": 134,
-        "etiket_yok_tanimlayici_olabilir": 640,
-        "birim_ust_baslikta_olabilir": 612,
-        "birim_belgede_yok": 1519,
-        "insan_incelemesi": 21
+        "etiket_yok_tanimlayici_olabilir": 782,
+        "birim_ust_baslikta_olabilir": 677,
+        "birim_belgede_yok": 1616,
+        "insan_incelemesi": 43
       },
       "en_buyuk_tablolar": [
         {
@@ -87905,6 +88607,12 @@
           "satir": 146
         },
         {
+          "url": "https://aiep.pensoft.net/article/26419/download/pdf/",
+          "tablo": 1,
+          "sayfa": 3,
+          "satir": 144
+        },
+        {
           "url": "https://actavet.vfu.cz/media/pdf/actavet_2025094040261.pdf",
           "tablo": 3,
           "sayfa": 5,
@@ -87921,12 +88629,6 @@
           "tablo": 3,
           "sayfa": 4,
           "satir": 108
-        },
-        {
-          "url": "https://aiep.pensoft.net/article/205677/download/pdf/",
-          "tablo": 5,
-          "sayfa": 8,
-          "satir": 104
         }
       ],
       "not": "Ön tarama doğrulama değildir; hiçbir kayıt doğrulanmış sayılmaz ve ana hazineye yazılmaz."
@@ -88051,23 +88753,23 @@
         "cc": 2398,
         "yalniz_bilgi": 2009
       },
-      "islenen_pdf": 24,
-      "sayisal_veri_cikan_belge": 22,
+      "islenen_pdf": 29,
+      "sayisal_veri_cikan_belge": 27,
       "ozet_bilgisi": {
-        "yayin": 1000,
-        "ozetli": 336,
-        "sayili_bulgu": 24,
+        "yayin": 1200,
+        "ozetli": 433,
+        "sayili_bulgu": 36,
         "kullanim": {
-          "kapalı erişim: yalnız künye ve özet bilgisi": 1000
+          "kapalı erişim: yalnız künye ve özet bilgisi": 1200
         }
       },
       "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır."
     },
     "kaynak_tuketimi": {
-      "cpu_sn": 9.3,
-      "tepe_bellek_mb": 52.3,
-      "alt_surec_tepe_mb": 2153.8,
-      "durum_dosyasi_kb": 7644.0
+      "cpu_sn": 8.5,
+      "tepe_bellek_mb": 51.6,
+      "alt_surec_tepe_mb": 1879.1,
+      "durum_dosyasi_kb": 8192.0
     },
     "publish_enabled": false
   }

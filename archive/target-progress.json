@@ -1,15 +1,15 @@
 {
   "day": "2026-12-17",
   "status_counts": {
-    "aday": 24740,
-    "künye": 266,
+    "aday": 24762,
+    "künye": 268,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 18371,
-      "künye": 266,
+      "aday": 18388,
+      "künye": 268,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,11 +35,11 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 1102
+      "aday": 1107
     }
   },
   "metrics": {
-    "scientific_publications": 272,
+    "scientific_publications": 274,
     "technology_records": 20,
     "scientific_publications_eksik_kunye": 32,
     "technology_records_eksik_kunye": 0,
@@ -154,8 +154,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 177,
-    "cycle_success_rate": 87.9,
-    "_cycles": 66,
+    "cycle_success_rate": 88.1,
+    "_cycles": 67,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -163,8 +163,8 @@
     "duplicate_rate": 0.21,
     "duplicate_rate_eski_yontem": 0.19,
     "duplicate_detail": {
-      "satır": 585095,
-      "tekil": 583871,
+      "satır": 585114,
+      "tekil": 583890,
       "mükerrer": 1224,
       "çelişkili_anahtar": 582,
       "çelişkiler": [
@@ -411,8 +411,8 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 13370,
-          "tekil": 13270,
+          "satır": 13389,
+          "tekil": 13289,
           "mükerrer": 100,
           "çelişkili anahtar": 0,
           "oran": 0.75
@@ -694,11 +694,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 272,
+      "value": 274,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 111,
-      "percent_of_target": 27.2,
+      "percent_of_target": 27.4,
       "status": "yolunda"
     },
     {
@@ -764,7 +764,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 87.9,
+      "value": 88.1,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -814,7 +814,7 @@
   ],
   "growth_7d": {
     "verified_records": 0,
-    "scientific_publications": 267,
+    "scientific_publications": 269,
     "technology_records": 20,
     "active_sources": 59,
     "cost_products": 0
