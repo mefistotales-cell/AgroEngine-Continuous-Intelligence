@@ -6,7 +6,7 @@ name: Server bootstrap
 # Bu yorum iş akışının adımlarını değiştirmez.
 # Sunucu kurulumu (Ubuntu 24.04). Yalnızca elle çalışır. Gerekli sırlar (GitHub Secrets):
 #   SERVER_HOST, SERVER_PORT, SERVER_USER, SERVER_SSH_KEY  (özel anahtar; sohbete/dosyaya yazılmaz)
-#   SERVER_HOST_FINGERPRINT (isteğe bağlı; "SHA256:..." — verilirse sunucu kimliği doğrulanır)
+#   SERVER_HOST_FINGERPRINT (zorunlu; "SHA256:..." — boşsa veya ssh-keyscan ile eşleşmezse bağlanılmaz)
 # Sıra: check → harden → check → disable-password (onay: EVET). Şifre kapatma ancak bu iş akışının
 # anahtarla bağlanabildiği doğrulandıktan sonra çalışır; böylece sunucunun dışında kalınmaz.
 on:
@@ -68,6 +68,9 @@ jobs:
           for v in HOST PORT USER_NAME; do
             if [ -z "${!v}" ]; then echo "::error::GitHub Secrets eksik: SERVER_${v/USER_NAME/USER}"; exit 1; fi
           done
+          if [ -z "$FINGERPRINT" ]; then
+            echo "::error::GitHub Secrets eksik: SERVER_HOST_FINGERPRINT"; exit 1
+          fi
           if [ "$STEP" = "disable-password" ] && [ "$CONFIRM" != "EVET" ]; then
             echo "::error::Şifre kapatma için confirm alanına EVET yazın."; exit 1
           fi
@@ -82,14 +85,9 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keygen -y -f ~/.ssh/id_deploy > /dev/null && echo "Özel anahtar okunabildi"
           ssh-keyscan -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts
-          seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
+          seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}' || true)
           echo "Sunucu ed25519 parmak izi: $seen"
-          if [ -n "$FINGERPRINT" ] && [ "$seen" != "$FINGERPRINT" ]; then
-            echo "::error::Sunucu parmak izi beklenenle uyuşmuyor; bağlanılmadı."; exit 1
-          fi
-          if [ -z "$FINGERPRINT" ]; then
-            echo "::warning::SERVER_HOST_FINGERPRINT girilmedi; parmak izini PowerShell'de görülenle karşılaştırın."
-          fi
+          SEEN="$seen" python3 scripts/server/check_host_fingerprint.py || exit 1
       - name: Anahtarla bağlantı (şifre denenmez)
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
@@ -159,6 +157,9 @@ jobs:
         env:
           MZA_READ_TOKEN: ${{ secrets.MZA_READ_TOKEN }}
           CF_TUNNEL_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_TUNNEL_ID: ${{ secrets.CF_TUNNEL_ID }}
         run: |
           set -euo pipefail
           umask 077
@@ -172,6 +173,14 @@ jobs:
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
               'umask 077 && cat > /etc/agroengine/cloudflared.env.new && chmod 600 /etc/agroengine/cloudflared.env.new && mv -f /etc/agroengine/cloudflared.env.new /etc/agroengine/cloudflared.env && echo tunel-ortami-kuruldu' < "$tmp"
+          python3 scripts/server/mza_tunnel_ingress.py ortam > "$tmp"
+          if [ -s "$tmp" ]; then
+            ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+                -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+                'umask 077 && cat > /etc/agroengine/cloudflare-ingress.env.new && chmod 600 /etc/agroengine/cloudflare-ingress.env.new && mv -f /etc/agroengine/cloudflare-ingress.env.new /etc/agroengine/cloudflare-ingress.env && echo uzak-ingress-ortami-kuruldu' < "$tmp"
+          else
+            echo "uzak tünel doğrulama bilgisi sağlanmadı"
+          fi
       - name: Adımı çalıştır
         if: inputs.step != 'dispatch-token'
         run: |

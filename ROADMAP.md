@@ -127,4 +127,4 @@ Ayrıntı `docs/SUNUCU_ILKESI.md`.
 
 # Salt okunur MZA köprüsü (17 Aralık 2026)
 
-Haber odası canlı arşivi kilitlemeden okur. Anlık görüntü, `127.0.0.1:8788` üzerindeki salt okunur API ve editörün açtığı Cloudflare tüneli ayrıdır. API kodu `MZA-Research-Core` içindedir. `8765` ve `8888` tünele açılmaz. `publish_enabled` false, `PUBLISH_BRIDGE` off. Ayrıntı `docs/MZA_SALT_OKUMA_KOPRUSU.md`. Sunucuya kurulum bu sürüm deploy edildikten ve editör onayından sonra `bridge-setup` ile yapılır.
+Haber odası canlı arşivi kilitlemeden okur. Anlık görüntü, `127.0.0.1:8788` üzerindeki salt okunur API ve editörün açtığı Cloudflare tüneli ayrıdır. API kodu `MZA-Research-Core` içindedir. Tünel girişi doğrulanmadan kurulum bitmez; izinli hedef yalnız `http://127.0.0.1:8788` ve `http_status:404`. `8765` ve `8888` tünele açılmaz. Sunucu parmak izi sırrı yoksa veya uyuşmazsa bootstrap durur. `publish_enabled` false, `PUBLISH_BRIDGE` off. Ayrıntı `docs/MZA_SALT_OKUMA_KOPRUSU.md`. Sunucuya kurulum bu sürüm deploy edildikten ve editör onayından sonra `bridge-setup` ile yapılır.

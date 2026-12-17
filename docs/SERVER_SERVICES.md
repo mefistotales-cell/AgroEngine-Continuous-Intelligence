@@ -108,6 +108,7 @@ Aşama 5. Yayın köprüsü değildir (`docs/PUBLISH_BRIDGE.md`). Ayrıntı `doc
 
 - Anlık görüntü zamanlayıcısı canlı DuckDB dosyasını açmaz; doğrulanmış kopyayı `/var/lib/agroengine/snapshot/research-readonly.duckdb` yapar.
 - Okuma API'si `MZA-Research-Core` `app/mza_read_api.py` üzerinden yalnız `127.0.0.1:8788` dinler. `8765` ve `8888` aynı kalır, tünele verilmez.
-- Kurulum elle: Server bootstrap → `bridge-setup`. Durum elle ve yalnız okuma: `bridge-status`. Döngü, stres, bekçi ve SearXNG bu adımda yeniden başlatılmaz.
+- Kurulum elle: Server bootstrap → `bridge-setup`. `SERVER_HOST_FINGERPRINT` boşsa veya sunucu anahtarıyla uyuşmazsa iş akışı bağlanmadan durur. Durum elle ve yalnız okuma: `bridge-status`. Döngü, stres, bekçi ve SearXNG bu adımda yeniden başlatılmaz.
+- Tünel girişi kurulumu bitirmeden doğrulanır. Yerel `/etc/cloudflared/config.yml` yoksa uzak tünel okunur. İzinli tek servis `http://127.0.0.1:8788`, sonda `http_status:404`. Başka rota veya eksik bilgi kurulumu durdurur.
 - Sırlar `/etc/agroengine/mza-read.env` ve `/etc/agroengine/cloudflared.env` (ikisi de `0600`). Günlük ve birim dosyası değeri taşımaz.
 

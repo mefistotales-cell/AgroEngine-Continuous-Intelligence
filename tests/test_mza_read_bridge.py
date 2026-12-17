@@ -238,3 +238,120 @@ def test_bootstrap_actions_are_additive_and_secret_safe():
     assert "chmod 600" in WORKFLOW
     assert "schedule:" not in WORKFLOW
     assert set(re.findall(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", BOOT + WORKFLOW)) <= {"127.0.0.1"}
+    assert "[ -f /etc/cloudflared/config.yml ] && grep" not in BOOT
+    assert "mza_tunnel_ingress.py" in bridge_fn("bridge_setup")
+
+
+class _Yanit:
+    def __init__(self, payload):
+        self._payload = json.dumps(payload).encode()
+
+    def read(self):
+        return self._payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+class _Ac:
+    def __init__(self, payload):
+        self.payload = payload
+        self.url = ""
+        self.auth = ""
+        self.method = ""
+        self.cagri = 0
+
+    def __call__(self, istek, timeout=20):
+        self.cagri += 1
+        self.url = istek.full_url
+        self.auth = istek.get_header("Authorization")
+        self.method = istek.get_method()
+        return _Yanit(self.payload)
+
+
+def _ingress_mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("mza_tunnel_ingress", ROOT / "scripts/server/mza_tunnel_ingress.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_HESAP = "ab" * 16
+_TUNEL = "12345678-1234-1234-1234-123456789abc"
+_JETON = "T" * 40
+
+
+def _uzak(servisler):
+    return {"success": True, "result": {"config": {"ingress": [{"service": s} for s in servisler]}}}
+
+
+def _uzak_ortam():
+    return {"CLOUDFLARE_API_TOKEN": _JETON, "CF_ACCOUNT_ID": _HESAP, "CF_TUNNEL_ID": _TUNEL}
+
+
+def test_local_ingress_accepts_only_loopback_8788(tmp_path):
+    mod = _ingress_mod()
+    yol = tmp_path / "config.yml"
+    yol.write_text(
+        "ingress:\n  - hostname: kopru.example\n    service: http://127.0.0.1:8788\n  - service: http_status:404\n",
+        encoding="utf-8",
+    )
+    ac = _Ac(_uzak(["http://127.0.0.1:8788", "http_status:404"]))
+    mod.denetle(yol, {}, ac, ortam_yolu=tmp_path / "yok.env")
+    assert ac.cagri == 0
+    for servis in ("http://127.0.0.1:8765", "http://127.0.0.1:8888", "https://127.0.0.1:8788"):
+        yol.write_text(f"ingress:\n  - service: {servis}\n  - service: http_status:404\n", encoding="utf-8")
+        with pytest.raises(SystemExit) as exc:
+            mod.denetle(yol, {}, ac, ortam_yolu=tmp_path / "yok.env")
+        assert exc.value.code != 0
+        assert _JETON not in str(exc.value)
+
+
+def test_remote_ingress_json_fail_closed(tmp_path):
+    mod = _ingress_mod()
+    yol = tmp_path / "yok.yml"
+    gecerli = _Ac(_uzak(["http://127.0.0.1:8788", "http_status:404"]))
+    mod.denetle(yol, _uzak_ortam(), gecerli, ortam_yolu=yol)
+    assert gecerli.method == "GET"
+    assert gecerli.url == (
+        "https://api.cloudflare.com/client/v4/accounts/" + _HESAP + "/cfd_tunnel/" + _TUNEL + "/configurations"
+    )
+    assert gecerli.auth == "Bearer " + _JETON
+    assert _JETON not in gecerli.url
+    for servisler in (
+        ["http://127.0.0.1:8765", "http_status:404"],
+        ["http://127.0.0.1:8888", "http_status:404"],
+        ["http://127.0.0.1:8788", "http_status:404", "http://127.0.0.1:80"],
+        ["https://127.0.0.1:8788", "http_status:404"],
+    ):
+        with pytest.raises(SystemExit) as exc:
+            mod.denetle(yol, _uzak_ortam(), _Ac(_uzak(servisler)), ortam_yolu=yol)
+        assert exc.value.code != 0
+        assert _JETON not in str(exc.value)
+
+
+def test_missing_local_and_remote_ingress_fails_closed(tmp_path):
+    mod = _ingress_mod()
+    yol = tmp_path / "yok.yml"
+    with pytest.raises(SystemExit) as exc:
+        mod.denetle(yol, {}, _Ac({}), ortam_yolu=tmp_path / "yok.env")
+    mesaj = str(exc.value)
+    assert yol.name in mesaj
+    for ad in ("CLOUDFLARE_API_TOKEN", "CF_ACCOUNT_ID", "CF_TUNNEL_ID"):
+        assert ad in mesaj
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/server/mza_tunnel_ingress.py")],
+        env={
+            "PATH": "/usr/bin:/bin",
+            "MZA_CLOUDFLARED_CONFIG": str(yol),
+            "MZA_INGRESS_ENV": str(tmp_path / "yok.env"),
+        },
+        capture_output=True, text=True, check=False,
+    )
+    assert proc.returncode != 0
+    assert "CLOUDFLARE_API_TOKEN" in proc.stderr
+    assert "değer" not in proc.stdout

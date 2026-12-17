@@ -1,6 +1,6 @@
 # Salt okunur MZA köprüsü (Aşama 5)
 
-Bu, `docs/PUBLISH_BRIDGE.md` içindeki yayın köprüsü değildir. Site deposuna, Cloudflare API'sine ve canlı siteye yazılmaz. `publish_enabled` false kalır. `PUBLISH_BRIDGE` birimde `off` sabitlenir; ortam dosyası bunu açamaz.
+Bu, `docs/PUBLISH_BRIDGE.md` içindeki yayın köprüsü değildir. Site deposuna ve canlı siteye yazılmaz. Cloudflare'a yazılmaz; `bridge-setup` tünel girişini yalnız okur (GET). `publish_enabled` false kalır. `PUBLISH_BRIDGE` birimde `off` sabitlenir; ortam dosyası bunu açamaz.
 
 ## API nerede
 
@@ -20,7 +20,7 @@ Sıra: bu sürüm sunucuya deploy edilir, `MZA-Research-Core` `/opt/mza-research
 
 `bridge-setup` resmi `cloudflared` paketini kurar, `/etc/agroengine/mza-read.env` ve `/etc/agroengine/cloudflared.env` dosyalarını `0600` bekler, anlık görüntü zamanlayıcısını ve `agroengine-mza-read.service` birimini açar, `http://127.0.0.1:8788/v1/status` adresini yerelde doğrular. `agroengine-cycle`, `agroengine-stres`, `agroengine-watch` ve SearXNG durdurulmaz.
 
-`MZA_READ_TOKEN` (en az 40 karakter) ve `CF_TUNNEL_TOKEN` GitHub sırlarıdır. İş akışı bunları ssh standart girdisiyle yazar. Betikler, birim dosyaları ve günlük değeri yazdırmaz. Tünel jetonu `cloudflared` komut satırında değildir; süreç `TUNNEL_TOKEN` ortam değişkenini okur. Uzak tünel girişi editörün Cloudflare kaydındadır ve yalnız `http://127.0.0.1:8788` olmalıdır. Yerel `cloudflared` yapılandırmasında `8765` veya `8888` varsa kurulum durur.
+`MZA_READ_TOKEN` (en az 40 karakter) ve `CF_TUNNEL_TOKEN` GitHub sırlarıdır. İş akışı bunları ssh standart girdisiyle yazar. Betikler, birim dosyaları ve günlük değeri yazdırmaz. Tünel jetonu `cloudflared` komut satırında değildir; süreç `TUNNEL_TOKEN` ortam değişkenini okur. Giriş kuralları kurulumu bitirmeden doğrulanır. İzinli tek servis `http://127.0.0.1:8788`, sonda `http_status:404`. `https://127.0.0.1:8788`, `8765`, `8888` veya başka bir rota kurulumu durdurur. Yerel `/etc/cloudflared/config.yml` yoksa `CLOUDFLARE_API_TOKEN`, `CF_ACCOUNT_ID` ve `CF_TUNNEL_ID` ile uzak kayıt okunur. İkisi de yoksa kurulum, eksik olanı yazarak durur.
 
 `bridge-status` yalnız okur: anlık görüntünün yaşı, `agroengine-mza-read.service`, `cloudflared` ve ortam dosyasının varlığı. Sır dosyasının içeriği yazdırılmaz.
 

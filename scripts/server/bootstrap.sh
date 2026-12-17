@@ -415,8 +415,12 @@ bridge_setup() {
     echo "HATA: birim dosyası yasak port veya jeton anahtarı içeriyor" >&2
     exit 1
   fi
-  if [ -f /etc/cloudflared/config.yml ] && grep -E '8765|8888' /etc/cloudflared/config.yml >/dev/null; then
-    echo "HATA: cloudflared yapılandırması 8765 veya 8888 içeriyor" >&2
+  py=/opt/agroengine/venv/bin/python
+  [ -x "$py" ] || py=python3
+  # Yerel config yoksa uzak ingress okunur. İkisi de yoksa veya kural fazla/yasaksa durur.
+  if ! "$py" /opt/agroengine/app/scripts/server/mza_tunnel_ingress.py; then
+    systemctl stop cloudflared.service >/dev/null 2>&1 || true
+    echo "HATA: tünel girişi doğrulanamadı; cloudflared başlatılmadı" >&2
     exit 1
   fi
   systemctl daemon-reload
