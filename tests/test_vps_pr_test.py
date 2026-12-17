@@ -280,3 +280,59 @@ def test_temizle_silmez(tmp_path):
     assert govde["temizle"]["silinen"] == 0
     assert (bir / "FINAL_REPORT.md").read_text(encoding="utf-8") == "eski\n"
     assert iki.is_dir()
+
+
+@pytest.mark.parametrize("ad,boz", [
+    ("siniflandirma_olculemedi", lambda d: d.update({"senaryo": "siniflandirma", "siniflandirma": {"durum": "olculemedi", "neden": "hazine kopyası yok"}})),
+    ("siniflandirma_basarisiz", lambda d: d.update({"senaryo": "siniflandirma", "siniflandirma": {"durum": "basarisiz", "neden": "hata", "tutar": False}})),
+    ("siniflandirma_tutar_false", lambda d: d.update({"senaryo": "siniflandirma", "siniflandirma": {"durum": "olculdu", "tutar": False, "giren": 5, "islenen": 4, "atlanan_sayi": 0}})),
+    ("siniflandirma_eksik", lambda d: d.update({"senaryo": "siniflandirma"})),
+])
+def test_kapi_siniflandirma_negatif_kirmizi(tmp_path, ad, boz):
+    d = _temiz()
+    boz(d)
+    r = _kapi(_yaz(tmp_path / ad, d))
+    assert r.returncode != 0, (ad, r.stdout, r.stderr)
+    assert "::error::" in r.stdout
+
+
+def test_kapi_siniflandirma_basarili_yesil(tmp_path):
+    d = _temiz()
+    d["senaryo"] = "siniflandirma"
+    d["siniflandirma"] = {"durum": "olculdu", "tutar": True, "giren": 10, "islenen": 10, "atlanan_sayi": 0}
+    r = _kapi(_yaz(tmp_path / "sf_ok", d))
+    assert r.returncode == 0 and "kapi=yesil" in r.stdout
+
+
+def test_siniflandirma_hazine_yoksa_sessiz_yesil_olmaz(tmp_path, monkeypatch):
+    monkeypatch.delenv("HAZINE_KOPYA", raising=False)
+    monkeypatch.delenv("HAZINE_JSONL_DIZIN", raising=False)
+    monkeypatch.delenv("HAZINE_JSONL_HATA", raising=False)
+    kod = v.main(["--cikti", str(tmp_path / "s"), "--senaryo", "siniflandirma", "--run-id", "sf-yok"])
+    assert kod == 1
+    d = json.loads((tmp_path / "s" / "vps-test.json").read_text(encoding="utf-8"))
+    assert d["durum"] == "olculemedi"
+    assert d["siniflandirma"]["durum"] == "olculemedi"
+    assert d["giren"] == 1 and d["islenen"] == 0 and d["atlanan_sayi"] == 1
+    r = _kapi(tmp_path / "s")
+    assert r.returncode == 1 and "::error::" in r.stdout
+
+
+def test_siniflandirma_pc_import_hatasi_sessiz_sifir_olmaz(tmp_path, monkeypatch):
+    sahte_db = tmp_path / "h.duckdb"
+    sahte_db.write_bytes(b"")
+    monkeypatch.setenv("HAZINE_KOPYA", str(sahte_db))
+    monkeypatch.setenv("HAZINE_JSONL_HATA", "pc_import kopyalanamadi")
+    r1 = v.siniflandirma(tmp_path / "c1")
+    assert r1["durum"] == "olculemedi" and "pc_import" in r1["neden"]
+    monkeypatch.delenv("HAZINE_JSONL_HATA", raising=False)
+    monkeypatch.setenv("HAZINE_JSONL_DIZIN", str(tmp_path / "yok_dizin"))
+    r2 = v.siniflandirma(tmp_path / "c2")
+    assert r2["durum"] == "olculemedi" and "pc_import" in r2["neden"]
+
+
+def test_kabuk_hazine_tutarli_ve_pc_import_kopyadan():
+    sh = (KOK / "scripts" / "server" / "pr_vps_test.sh").read_text(encoding="utf-8")
+    assert "hazine_tutarli_kopyala" in sh
+    assert 'HAZINE_JSONL_DIZIN="$PROD_STATE/pc_import"' not in sh
+    assert 'PC_KOPYA="$RUN/pc_import_kopya"' in sh

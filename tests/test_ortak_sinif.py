@@ -539,3 +539,53 @@ def test_iliskilendirme_karma_tohumundan_bagimsiz():
     cikti = {subprocess.run([sys.executable, "-c", kod], capture_output=True, text=True, check=True, cwd=ROOT,
                             env={**os.environ, "PYTHONHASHSEED": t, "PYTHONPATH": str(ROOT)}).stdout for t in ("1", "2", "3")}
     assert len(cikti) == 1 and json.loads(cikti.pop())
+
+
+def test_varsayilan_cagir_eszamanli_saglayici_yarismaz(monkeypatch):
+    """Paralel iki iş parçacığı farklı sağlayıcı kullandığında LAST_PROVIDER yarışmamalı."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    from app import model_router
+
+    bariyer = threading.Barrier(2, timeout=5)
+
+    def sahte_route(payload, system=None, validate=None):
+        ad = payload["beklenen"]
+        model_router.LAST_PROVIDER["name"] = ad
+        model_router._LAST_PROVIDER_LOCAL.name = ad
+        # İki iş parçacığı birbirinin global LAST_PROVIDER değerini ezsin; thread-local etkilenmemeli.
+        bariyer.wait()
+        return json.dumps({"onerilen_motor": "ortak_muhakeme", "guven": 0.9})
+
+    monkeypatch.setattr(model_router, "route", sahte_route)
+    cagir = o.varsayilan_cagir()
+    with ThreadPoolExecutor(max_workers=2) as havuz:
+        f1 = havuz.submit(cagir, {"beklenen": "groq"})
+        f2 = havuz.submit(cagir, {"beklenen": "gemini"})
+        _, p1 = f1.result(timeout=5)
+        _, p2 = f2.result(timeout=5)
+    assert (p1, p2) == ("groq", "gemini")
+
+
+def test_karsilastir_akis_ve_ai_butce_0_gereksiz_ikinci_yazim_atlar(tmp_path, sz):
+    """Akış tabanlı karsilastir bütünlük/sürüm/örneklem eşitliğini korur; değişmeyen kayıtlarda 2. yazım atlanır."""
+    jsonl = tmp_path / "veri.jsonl"
+    satirlar = [
+        {"anahtar": "intake_versions|n1:d1", "depo": "intake_versions", "tur": "haber",
+         "payload": json.dumps({"identity": "n1", "digest": "d1", "first_seen": "2026-12-01",
+                                "title": "Buğday kuraklık ve sulama raporu", "description": "Verim analizi", "url": "https://fao.org/1"})},
+        {"anahtar": "intake_versions|n1:d2", "depo": "intake_versions", "tur": "haber",
+         "payload": json.dumps({"identity": "n1", "digest": "d2", "first_seen": "2026-12-02",
+                                "title": "Buğday kuraklık ve sulama raporu güncel", "description": "Verim analizi", "url": "https://fao.org/1"})},
+        {"anahtar": "knowledge_entries|k1", "depo": "knowledge_entries", "tur": "arastirma",
+         "title": "Süt sığırcılığı yem rasyonu ve verim", "description": "Hayvancılık maliyeti ve üretim analizi",
+         "content": "Detaylı hayvancılık araştırması " * 5, "source": "tarim.gov.tr", "url": "https://tarim.gov.tr/a"},
+    ]
+    jsonl.write_text("\n".join(json.dumps(s, ensure_ascii=False) for s in satirlar) + "\n", encoding="utf-8")
+    r = o.karsilastir(tmp_path / "out", jsonl=[str(jsonl)], ai_butce=0, ornek=10, tohum=7, kosu="akis1")
+    assert r["tutar"] is True and r["giren"] == 3 and r["islenen"] == 3 and r["atlanan_sayi"] == 0
+    assert r["butunluk"]["payload_kaybi"] == 0 and r["butunluk"]["sonuc"] == "basarili"
+    assert r["surum"]["surumlu_haber"] == 1 and r["surum"]["tekrar_surumu"] == 1
+    assert r["yazim"]["son"]["yeni_surum"] == 0
+    assert (tmp_path / "out" / "ornek_etiketleme.csv").is_file()
+    assert (tmp_path / "out" / "ornek_anahtar.csv").is_file()
