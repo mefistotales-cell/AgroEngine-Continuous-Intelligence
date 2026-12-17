@@ -12,6 +12,9 @@ Eski satırı değiştiren ya da silen bir komut YOKTUR: günlük ve referans do
 
 Kurallar:
   * Yalnız tamamlanmış (status=completed) işler yazılır; süren koşu atlanır, sonra eklenir.
+  * İptal nedeni yalnız GitHub'ın iş açıklamasından okunur: "zaman_asimi;test_adimi_kesildi",
+    "zaman_asimi;test_adimi_tamamlandi" (test adımı bitti, iş sonraki adımlarda süreyi aştı), "iptal" ya da
+    "iptal_nedeni_bilinmiyor". Süreden çıkarım yapılmaz. Eski satırlardaki yalın "zaman_asimi" = test adımı kesildi.
   * Anahtar run_id + deneme; aynı anahtar ikinci kez yazılmaz.
   * Her satır `zincir` = SHA-256(önceki zincir | satır alanları) taşır. Eski bir satır değiştirilir, silinir ya da
     araya satır eklenirse `dogrula` başarısız olur ve `ekle` hiçbir şey yazmaz.
@@ -199,8 +202,20 @@ def ekle(shalar):
                         suren.append(f"{sha[:7]} {kosu['event']} run={kosu['id']} deneme={deneme}")
                         continue
                     adim = next((s for s in j["steps"] if s["name"].startswith(ADIM)), {})
-                    zaman_asimi = j["conclusion"] == "cancelled" and adim.get("conclusion") == "cancelled" \
-                        and to != BILINMIYOR and int(saniye(j["started_at"], j["completed_at"]) or 0) >= int(to) * 60 - 5
+                    not_ = ""
+                    if j["conclusion"] == "cancelled":
+                        # Zaman aşımı yalnız GitHub'ın kendi açıklamasıyla kabul edilir (süreden çıkarım yapılmaz).
+                        try:
+                            ack = [a.get("message", "") for a in api(f"repos/{DEPO}/check-runs/{j['id']}/annotations")]
+                        except RuntimeError:
+                            ack = None
+                        if ack is None:
+                            not_ = "iptal_nedeni_bilinmiyor"
+                        elif any("exceeded the maximum execution time" in a for a in ack):
+                            not_ = "zaman_asimi;" + ("test_adimi_tamamlandi" if adim.get("conclusion") == "success"
+                                                    else "test_adimi_kesildi")
+                        else:
+                            not_ = "iptal"
                     s = {"commit_sha": sha, "dal": kosu["head_branch"], "olay": kosu["event"], "run_id": str(kosu["id"]),
                          "deneme": str(deneme), "runner_adi": j.get("runner_name") or BILINMIYOR,
                          "runner_etiketleri": ";".join(j.get("labels") or []) or BILINMIYOR,
@@ -209,7 +224,7 @@ def ekle(shalar):
                          "test_adimi_bitis": adim.get("completed_at") or "",
                          "test_adimi_sn": saniye(adim.get("started_at"), adim.get("completed_at")),
                          "is_sn": saniye(j.get("started_at"), j.get("completed_at")), "sonuc": j["conclusion"],
-                         "not": "zaman_asimi" if zaman_asimi else ""}
+                         "not": not_}
                     g = gizli_bilgi(s)
                     if g:
                         raise SystemExit(f"gizli bilgi/URL kalıbı ({g}) — hiçbir şey eklenmedi")
@@ -238,9 +253,20 @@ def ekle(shalar):
         print("  süren:", s)
 
 
+def _tamamlandi(s):
+    """Test adımı sonuna kadar koştu mu? 'zaman_asimi' (eski biçim) ve '...test_adimi_kesildi' hayır;
+    'zaman_asimi;test_adimi_tamamlandi' evet: adım bitti, iş sonraki adımlarda süreyi aştı."""
+    return bool(s["test_adimi_sn"]) and s["not"] not in ("zaman_asimi", "iptal", "iptal_nedeni_bilinmiyor") \
+        and "test_adimi_kesildi" not in s["not"]
+
+
+def _zaman_asimi(s):
+    return s["not"].startswith("zaman_asimi")
+
+
 def _ozet(ss):
-    sure = sorted(int(s["test_adimi_sn"]) for s in ss if s["test_adimi_sn"] and s["not"] != "zaman_asimi")
-    zs = sum(s["not"] == "zaman_asimi" for s in ss)
+    sure = sorted(int(s["test_adimi_sn"]) for s in ss if _tamamlandi(s))
+    zs = sum(_zaman_asimi(s) for s in ss)
     if not sure:
         return f"n={len(ss)} tamamlanan süre yok, zaman_aşımı={zs}"
     return (f"n={len(ss)} tamamlanan={len(sure)} en_az={sure[0]} ortanca={statistics.median(sure)} en_çok={sure[-1]} sn"
@@ -254,7 +280,7 @@ def analiz(satirlar):
     for s in satirlar:
         gruplar.setdefault(s["timeout_dk"], []).append(s)
     for to, ss in sorted(gruplar.items()):
-        sure = [int(s["test_adimi_sn"]) for s in ss if s["test_adimi_sn"] and s["not"] != "zaman_asimi"]
+        sure = [int(s["test_adimi_sn"]) for s in ss if _tamamlandi(s)]
         oran = f"; en uzun tamamlanan süre / sınır = %{round(100 * max(sure) / (int(to) * 60))}" \
             if sure and to.isdigit() else ""
         print(f"\n== timeout {to} dk: {_ozet(ss)}{oran}")

@@ -21,8 +21,10 @@ def modul(dizin):
     return m
 
 
-def sahte_api(m, isler):
-    """isler: [(run_id, deneme, status, conclusion, adim_sn, runner_gunlugu)]"""
+def sahte_api(m, isler, aciklama=None, adim_sonucu=None):
+    """isler: [(run_id, deneme, status, conclusion, adim_sn, runner_gunlugu)];
+    aciklama: is_id → GitHub açıklama mesajları (None = okunamaz); adim_sonucu: is_id → test adımı sonucu."""
+    aciklama, adim_sonucu = aciklama or {}, adim_sonucu or {}
     def api(yol, ham=False):
         if "/commits/" in yol:
             return {"sha": "a" * 40}
@@ -42,9 +44,15 @@ def sahte_api(m, isler):
                                 "runner_name": "GitHub Actions 1", "labels": ["ubuntu-latest"],
                                 "runner_group_name": "GitHub Actions", "started_at": "2026-01-01T00:00:00Z",
                                 "completed_at": f"2026-01-01T00:{sn // 60:02d}:{sn % 60:02d}Z",
-                                "steps": [{"name": "Testler", "conclusion": sonuc, "started_at": "2026-01-01T00:00:00Z",
+                                "steps": [{"name": "Testler", "conclusion": adim_sonucu.get(r * 10 + d, sonuc),
+                                           "started_at": "2026-01-01T00:00:00Z",
                                            "completed_at": f"2026-01-01T00:{sn // 60:02d}:{sn % 60:02d}Z"}]})
             return {"jobs": out}
+        if "/check-runs/" in yol and yol.endswith("/annotations"):
+            jid = int(yol.split("/check-runs/")[1].split("/")[0])
+            if aciklama.get(jid, []) is None:
+                raise RuntimeError("açıklama okunamadı")
+            return [{"message": x} for x in aciklama.get(jid, [])]
         if yol.endswith("/logs"):
             jid = int(yol.split("/jobs/")[1].split("/")[0])
             g = next(x[5] for x in isler if x[0] * 10 + x[1] == jid)
@@ -157,6 +165,29 @@ with tempfile.TemporaryDirectory() as t:
     kontrol("analiz 10 ve 20 dk koşularını ayrı gruplar", "== timeout 10 dk" in cikti and "== timeout 20 dk" in cikti)
     kontrol("analiz runner imajı, grubu, olay ve commit kırılımı verir",
             all(k in cikti for k in ("runner imajı:", "runner grubu:", "olay:", "commit:")))
+
+with tempfile.TemporaryDirectory() as t:
+    d = Path(t)
+    m = modul(d)
+    asim = "The job has exceeded the maximum execution time of 10m0s"
+    sahte_api(m, [(11, 1, "completed", "cancelled", 590, GUNLUK_METNI), (12, 1, "completed", "cancelled", 582, GUNLUK_METNI),
+                  (13, 1, "completed", "cancelled", 100, GUNLUK_METNI), (14, 1, "completed", "cancelled", 100, GUNLUK_METNI),
+                  (15, 1, "completed", "success", 300, GUNLUK_METNI)],
+              aciklama={111: [asim], 121: [asim], 131: ["The operation was canceled."], 141: None},
+              adim_sonucu={111: "cancelled", 121: "success", 131: "cancelled", 141: "cancelled"})
+    m.ekle(["x"])
+    n = {r["run_id"]: r["not"] for r in m.oku()}
+    kontrol("zaman aşımında test adımı kesildiyse 'zaman_asimi;test_adimi_kesildi'", n["11"] == "zaman_asimi;test_adimi_kesildi")
+    kontrol("test adımı bitip iş sonra süreyi aştıysa 'zaman_asimi;test_adimi_tamamlandi'",
+            n["12"] == "zaman_asimi;test_adimi_tamamlandi")
+    kontrol("zaman aşımı olmayan iptal 'iptal' (süreden çıkarım yok)", n["13"] == "iptal")
+    kontrol("açıklama okunamazsa 'iptal_nedeni_bilinmiyor'", n["14"] == "iptal_nedeni_bilinmiyor")
+    sat = {r["run_id"]: r for r in m.oku()}
+    kontrol("tamamlanan test adımı süresi analizde sayılır, kesilen sayılmaz",
+            m._tamamlandi(sat["12"]) and m._tamamlandi(sat["15"]) and not m._tamamlandi(sat["11"])
+            and not m._tamamlandi(sat["13"]) and not m._tamamlandi(dict(sat["11"], **{"not": "zaman_asimi"})))
+    kontrol("zaman aşımı sayımı iki biçimi de kapsar", m._zaman_asimi(sat["11"]) and m._zaman_asimi(sat["12"])
+            and m._zaman_asimi({"not": "zaman_asimi"}) and not m._zaman_asimi(sat["13"]))
 
 kalan = [a for a, ok in sonuc if not ok]
 print(f"\n{len(sonuc) - len(kalan)}/{len(sonuc)} geçti")
