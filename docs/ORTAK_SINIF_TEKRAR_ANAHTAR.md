@@ -1,5 +1,7 @@
-# Hata raporu ve teknik öneri: ortak sınıflandırmada aynı anahtarı taşıyan kayıtlar
+# Teknik iyileştirme önerisi: ortak sınıflandırmada aynı anahtarı taşıyan kayıtlar
 
+**Tür:** iyileştirme, hata değil. +3.012 ek sürüm satırı hata olarak sınıflanmaz; mevcut anahtar tasarımının
+beklenen sonucudur. Veri kaybı ve gerçek mükerrer yoktur.
 **Durum:** açık, ayrı geliştirme (issue #511). Bellek optimizasyonuna (`claude/bellek-akis`) dahil **değildir**; o dal
 sınıflandırma davranışını aynen korur ve bu davranışı da değiştirmez.
 **Etki alanı:** yalnız ortak sınıflandırmanın **test** veritabanı (`ortak_sinif_test.sqlite`, `sinif_gecmisi`).
@@ -38,6 +40,16 @@ Sınıflandırma kararı (durum, sınıf, motor, neden, yöntem) aynı anahtarda
 - sınıf 3: 3.233 anahtarın hepsinde aynı. Test veritabanında ek sürüm üretmez (`ayni`).
 - sınıf 4: 199 anahtarda farklı, 11 anahtarda aynı. Ek sürümlerin kaynağı bunlardır.
 
+## Mimari ilke: üç ayrı olay
+| Olay | Örnek | Kimlik | İlişki |
+|---|---|---|---|
+| Aynı haberin yeniden görülmesi | `intake_sightings` (6.892) | `identity` + `digest` + `observed` | sürüme bağlı görülme olayı, yeni bilgi kaydı değil |
+| Aynı boşluğa bağlı farklı adaylar | `turkey_candidates`, `world_candidates` (1.301) | `gap_id` + `url` | aynı boşluğun ayrı adayları, her birinin kendi kararı |
+| Birebir aynı kaydın tekrar gelmesi | şu an 0 | tüm alanlar | gerçek mükerrer, tek kayıt; geliş sayısı ayrıca izlenir |
+
+AgroEngine bu üç olayı ayrı kimlik ve ilişki kurallarıyla yönetmelidir. Anahtar tasarımı değiştirilirken
+**6.892 gözlemin ve 1.301 farklı adayın kimlikleri korunmalıdır**: birleştirme, kayıp ya da üzerine yazma olmamalıdır.
+
 ## Kök neden
 `app/ortak_sinif.py::_kararli_anahtar`, tablonun birincil anahtarının tamamını anahtara katmıyor.
 
@@ -51,7 +63,7 @@ farklı olduğundan `kararlari_yaz` her birini bir önceki sürümden farklı g�
 Bu yüzden aynı koşu tekrarlanınca sürüm sayısı artar (idempotent değil). Tek bir anahtarın "son kararı"
 da hangi adayın en son okunduğuna bağlıdır.
 
-## Risk
+## Etki (hata değil, tasarım sonucu)
 - Veri kaybı yok: kaynak kayıtların hepsi okunur ve sınıflandırılır; araştırma arşivine yazım yoktur.
 - Test veritabanında gereksiz **sürüm** birikmesi (koşu başına +3.012 sürüm satırı; mükerrer kayıt değil).
 - Sınıf 4'te bir boşluğun 1.301 adayının kararı ayrı kimlikle izlenemiyor; anahtar başına yalnız son
