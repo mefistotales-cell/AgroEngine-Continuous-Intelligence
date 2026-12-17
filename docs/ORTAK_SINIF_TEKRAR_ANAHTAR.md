@@ -127,6 +127,15 @@ Kabul testleri (her senaryo ayrı test):
 ### Güvenlik ayrıntıları (onaylı test planına ek)
 - **Kaynak SHA-256 test öncesi ve sonrası** ölçülür ve karşılaştırılır. Fark varsa test başarısızdır.
 - **Yazma izni yokluğu doğrulanır.** Test süreci salt okunur kaynağa yazmayı dener (açma, ekleme, yeniden adlandırma) ve bunun **reddedildiği** kaydedilir. Yazma kabul edilirse test durur.
+- **Süreç yetkisi de doğrulanır; dosya izni tek başına yeterli değildir.** 17 Aralık 2026'da bu çalışma ortamında
+  denendi: süreç **root (uid 0)** olarak çalışıyor ve root, salt okunur (`a-w`) dosyaya **yazabildi**. Bu yüzden
+  kaynağa erişen test süreci:
+  - **yetkisiz bir kullanıcıyla** çalışır (`setpriv --reuid=65534 --regid=65534 --clear-groups`);
+  - **tüm yetenekleri (capabilities) kaldırılmış** olarak çalışır (`--inh-caps=-all --bounding-set=-all`).
+
+  Testin başında süreç kimliği (`uid`, `gid`) ve `CapEff` / `CapBnd` değerleri rapora yazılır. Uid 0 ya da sıfırdan
+  farklı bir yetenek görülürse test başlamaz. Aynı denemede yetkisiz süreç kaynağı okuyabildi; ekleme, yeniden
+  adlandırma ve yeni dosya oluşturma reddedildi.
 - **Eski→yeni anahtar eşlemesi kalıcı rapor** olarak saklanır. Raporda her satır için şunlar yer alır: eski anahtar, yeni anahtar(lar), tablo, kaynak birincil anahtarı, eşleme yöntemi, sonuç. Rapor test çıktısıyla birlikte arşivlenir; üzerine yazılmaz.
 - **Birden çok eşleşme otomatik karara bağlanmaz.** Bir eski kayıt birden fazla yeni kayıtla eşleşirse ne birleştirme ne seçim yapılır; kayıt **inceleme** listesine ayrılır.
 - **Tutarsızlıkta durma.** Kayıp kayıt, yanlış birleştirme, kaybolan görülme, beklenmeyen yeni sürüm ya da kaynak SHA farkı görülürse test **durur**. İlgili **kayıt kimlikleri** raporlanır; kısmi sonuç başarı sayılmaz.
