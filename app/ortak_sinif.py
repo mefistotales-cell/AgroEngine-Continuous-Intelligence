@@ -331,12 +331,15 @@ def _sozlesme_karari(kayit, sozluk, motor, sinif, varsayilan, yontem, ek_metin):
             "konu_durumu": "metinden" if ayni else ("varsayilan" if birincil else "konu_yok"), "_kayit": kayit}
 
 
-def siniflandir(ham, sozluk=None):
-    """Tek kayıt, yalnız deterministik aşama. Sonuç motorun alt modülünü de taşır."""
+def siniflandir(ham, sozluk=None, hazir=None):
+    """Tek kayıt, yalnız deterministik aşama. Sonuç motorun alt modülünü de taşır.
+
+    `hazir`: aynı ham kaydın kayit_hazirla çıktısı (toplu koşu kaydı bir kez hazırlar). Verilmezse burada hazırlanır;
+    sonuç iki yolda aynıdır."""
     sozluk = sozluk or Sozluk.yukle()
-    k = _siniflandir(ham, sozluk)
+    k = _siniflandir(ham if hazir is None else hazir, sozluk)
     k["modul"] = sozluk.motor_modul.get(k.get("motor")) or "modul_yok"
-    kayit = k.get("_kayit") or kayit_hazirla(ham)
+    kayit = k.get("_kayit") or hazir or kayit_hazirla(ham)
     kayip = kayip_alanlar(ham, kayit)
     durum_alanlari(k, kayit, kayip, sozluk)
     if kayit.get("haber_kimligi"):
@@ -976,17 +979,23 @@ def kayip_alanlar(ham, hazir):
     return kayip
 
 
-def butunluk_denetimi(hamlar):
+class ButunlukSayaci:
     """Kaynak kayıt ile hazırlanan kayıt alan alan karşılaştırılır. Boş alan ile silinmiş alan ayrı sayılır.
 
+    Akış biçimindedir: kayıtlar tek tek eklenir, liste tutulmaz. Kaynak tarafı kayit_hazirla'dan bağımsız
+    çözülür (_bagimsiz_cozum); hazırlanan kayıt dışarıdan verilebilir (toplu koşuda kayıt bir kez hazırlanır).
     'onceki_hata_kaybi': payload JSON metni çözülmeseydi (düzeltme öncesi davranış) kaybolacak alan sayısı."""
-    sayac = Counter()
-    ornek = defaultdict(list)
-    for ham in hamlar:
+
+    def __init__(self):
+        self.sayac = Counter()
+        self.ornek = defaultdict(list)
+
+    def ekle(self, ham, h=None):
+        sayac, ornek = self.sayac, self.ornek
         sayac["kayit"] += 1
         ust, ic, durum = _bagimsiz_cozum(ham)
         sayac[f"payload:{durum}"] += 1
-        h = kayit_hazirla(ham)
+        h = kayit_hazirla(ham) if h is None else h
         for alan, adlar in BUTUNLUK_ALANLARI.items():
             kaynak = {**ic, **ust}
             ad = next((a for a in adlar if a in kaynak), None)
@@ -1008,10 +1017,21 @@ def butunluk_denetimi(hamlar):
                 sayac[f"{alan}:korundu"] += 1
             if ad not in ust and durum == "json_metni":
                 sayac[f"{alan}:onceki_hata_kaybi"] += 1
-    kayip = sum(v for k, v in sayac.items() if k.endswith(":kayip"))
-    return {"sayac": dict(sorted(sayac.items())), "payload_kaybi": kayip, "kayip_ornek": dict(ornek),
-            "json_hatasi": sayac["payload:json_hatasi"],
-            "sonuc": "basarili" if kayip == 0 else "basarisiz"}
+
+    def sonuc(self):
+        sayac = self.sayac
+        kayip = sum(v for k, v in sayac.items() if k.endswith(":kayip"))
+        return {"sayac": dict(sorted(sayac.items())), "payload_kaybi": kayip, "kayip_ornek": dict(self.ornek),
+                "json_hatasi": sayac["payload:json_hatasi"],
+                "sonuc": "basarili" if kayip == 0 else "basarisiz"}
+
+
+def butunluk_denetimi(hamlar):
+    """Liste ya da akış üzerinde bütünlük denetimi (ButunlukSayaci)."""
+    b = ButunlukSayaci()
+    for ham in hamlar:
+        b.ekle(ham)
+    return b.sonuc()
 
 
 # ---------------------------------------------------------------- sürüm ve tekrar
@@ -1145,8 +1165,18 @@ def eksik_haritasi(kararlar, sozluk, az_esik=10, en_cok_terim=60):
 
 # ---------------------------------------------------------------- toplu koşu
 
-def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure_sn=None, kosu=""):
-    """Kural sonucu önce yazılır; yapay zekâ ardından gelir ve süre dolarsa kalanlar kuyrukta bekler."""
+def _kayit_gerekli(k):
+    """Hazırlanmış kaydın (_kayit) karar sınıflandırıldıktan sonra kimde gerektiği: yapay zekâ istemi ve
+    birleştirmesi (ai_gerekli) ile eksik haritasının terim taraması (bilinmeyen_kavram / yetersiz_baglam).
+    Diğer kararlarda kayıt çıktının hiçbir alanına girmez (veritabanına yazılmaz, rapora girmez)."""
+    return bool(k.get("ai_gerekli")) or (k["durum"] == "inceleme" and k.get("neden") in ("bilinmeyen_kavram", "yetersiz_baglam"))
+
+
+def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure_sn=None, kosu="", gozlemci=None):
+    """Kural sonucu önce yazılır; yapay zekâ ardından gelir ve süre dolarsa kalanlar kuyrukta bekler.
+
+    `kayitlar` liste ya da akış (üreteç) olabilir; tek geçişte okunur, ham kayıt tutulmaz. Her kayıt bir kez
+    hazırlanır. `gozlemci(ham, hazir, karar)` aynı geçişte bütünlük/sayım gibi yan hesaplar içindir."""
     sozluk = sozluk or Sozluk.yukle()
     kosu = kosu or simdi().replace(":", "").replace("-", "")
     depo = Depo(cikti_db)
@@ -1154,13 +1184,21 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
     kararlar, atlanan = [], []
     for ham in kayitlar:
         try:
-            kararlar.append(siniflandir(ham, sozluk))
+            hazir = kayit_hazirla(ham)
+            k = siniflandir(ham, sozluk, hazir=hazir)
         except Exception as e:  # noqa: BLE001 — kayıt kaybolmaz; teknik hata nedeniyle sayılır
             atlanan.append({"anahtar": str((ham or {}).get("anahtar") or (ham or {}).get("key") or "anahtar_yok"),
                             "neden": "teknik_isleme_hatasi", "ayrinti": f"{type(e).__name__}: {str(e)[:120]}"})
-    for k in kararlar:
-        if k.get("haber_kimligi") and k.get("_kayit"):
-            k["_baslik_n"] = sn.normalize(k["_kayit"]["baslik"])
+            continue
+        if gozlemci is not None:
+            gozlemci(ham, hazir, k)
+        kk = k.get("_kayit")
+        if kk:
+            if k.get("haber_kimligi"):
+                k["_baslik_n"] = sn.normalize(kk["baslik"])
+            if not _kayit_gerekli(k):
+                del k["_kayit"]
+        kararlar.append(k)
     surum = surum_iliskilendir(kararlar)
     iliskilendir(kararlar)
     t_kural = time.monotonic() - t0
@@ -1451,35 +1489,48 @@ def karsilastir(cikti, db=None, jsonl=(), cagir=None, ai_butce=None, ai_sure_sn=
     cikti.mkdir(parents=True, exist_ok=True)
     test_db = cikti / "ortak_sinif_test.sqlite"
     sozluk = Sozluk.yukle(sozluk_yolu)
-    kayitlar, metin = [], {}
     kaynaklar = []
     if db:
         kaynaklar.append(hazine_kayitlari(db, sozluk=sozluk))
     if jsonl:
         kaynaklar.append(jsonl_kayitlari(jsonl))
-    for kaynak in kaynaklar:
-        for ham in kaynak:
-            kayitlar.append(ham)
-    butunluk = butunluk_denetimi(kayitlar)
-    r = calistir(kayitlar, test_db, sozluk=sozluk, cagir=cagir, ai_butce=ai_butce, ai_sure_sn=ai_sure_sn, kosu=kosu)
-    r["butunluk"] = butunluk
+    # Akış: ham kayıtlar listede tutulmaz; bütünlük, anahtar sayımı ve örnek metni aynı geçişte toplanır.
+    butunluk, anahtarlar, metin, giren = ButunlukSayaci(), Counter(), {}, [0]
+
+    def akis():
+        for kaynak in kaynaklar:
+            for ham in kaynak:
+                giren[0] += 1
+                yield ham
+
+    def gozle(ham, h, karar):
+        butunluk.ekle(ham, h)
+        anahtarlar[h["anahtar"]] += 1
+        # Örnek yalnız kapsam dışı olmayan kararlardan seçilir; metin yalnız onlar için (ve aynı anahtarın son
+        # kaydı kazanır kuralı korunarak) tutulur. Kesme ornek_yaz'daki ile aynıdır.
+        if karar["durum"] != "kapsam_disi" or h["anahtar"] in metin:
+            metin[h["anahtar"]] = (h["baslik"][:200], h["aciklama"][:400])
+
+    r = calistir(akis(), test_db, sozluk=sozluk, cagir=cagir, ai_butce=ai_butce, ai_sure_sn=ai_sure_sn, kosu=kosu,
+                 gozlemci=gozle)
+    for a in r["atlanan"]:  # teknik hatayla atlanan kayıt bütünlükte de görünür (eskiden tüm koşu dururdu)
+        butunluk.sayac["hazirlama_veya_siniflandirma_hatasi"] += 1
+    r["butunluk"] = butunluk.sonuc()
     sonuc_sayisi = test_db.exists() and Depo(test_db).oku("SELECT COUNT(DISTINCT anahtar) FROM sinif_gecmisi WHERE kosu=?", (r["kosu"],))[0][0]
-    anahtarlar = Counter(kayit_hazirla(h)["anahtar"] for h in kayitlar)
-    r["mutabakat"] = {"girdi": len(kayitlar), "islenen": len(r["kararlar"]), "atlanan": len(r["atlanan"]),
+    r["mutabakat"] = {"girdi": giren[0], "islenen": len(r["kararlar"]), "atlanan": len(r["atlanan"]),
                       "farkli_anahtar": len(anahtarlar), "yinelenen_anahtar": sum(v - 1 for v in anahtarlar.values() if v > 1),
                       "test_db_bu_kosuda_yazilan_anahtar": sonuc_sayisi,
                       "icerik_tekrari": sum(v - 1 for v in Counter(k["icerik_ozeti"] for k in r["kararlar"]).values() if v > 1)}
-    for ham in kayitlar:
-        h = kayit_hazirla(ham)
-        metin[h["anahtar"]] = {"baslik": h["baslik"], "aciklama": h["aciklama"]}
-    r["giren"] = len(kayitlar)
+    r["giren"] = giren[0]
     r["islenen"] = len(r["kararlar"])
     r["atlanan_sayi"] = len(r["atlanan"])
     r["tutar"] = r["giren"] == r["islenen"] + r["atlanan_sayi"]
     r["hazine_okuma"] = getattr(hazine_kayitlari, "sayac", None) if db else None
     r["karsilastirma"] = karsilastirma(r["kararlar"])
     secim = ornek_sec(r["kararlar"], n=ornek, tohum=tohum)
-    ornek_yaz(cikti, secim, metin)
+    ornek_yaz(cikti, secim, {k["anahtar"]: dict(zip(("baslik", "aciklama"), metin.get(k["anahtar"], ("", ""))))
+                             for k in secim})
+    metin.clear()
     r["ornek"] = {"sayi": len(secim), "tohum": tohum, "dosya": "ornek_etiketleme.csv", "anahtar": "ornek_anahtar.csv"}
     govde = {k: v for k, v in r.items() if k != "kararlar"}
     govde["publish_enabled"] = False

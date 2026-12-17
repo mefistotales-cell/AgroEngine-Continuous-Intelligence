@@ -539,3 +539,102 @@ def test_iliskilendirme_karma_tohumundan_bagimsiz():
     cikti = {subprocess.run([sys.executable, "-c", kod], capture_output=True, text=True, check=True, cwd=ROOT,
                             env={**os.environ, "PYTHONHASHSEED": t, "PYTHONPATH": str(ROOT)}).stdout for t in ("1", "2", "3")}
     assert len(cikti) == 1 and json.loads(cikti.pop())
+
+
+# ---------------------------------------------------------------- bellek: akış, tek hazırlama, seçici _kayit
+
+KARMA = KAYIT + [
+    {"id": "r1", "tur": "actions_kosusu", "title": "CI"},  # kapsam dışı: _kayit hiç oluşmaz
+    {"id": "b1", "payload": "{bozuk json"},
+    {"id": "e1", "title": "Tarımsal kredi faizleri", "description": "Banka kredisi ve çiftçi borçları",
+     "eski_sinif": "siniflanamadi", "eski_motor": "ortak_muhakeme"},
+    {"depo": "intake_versions", "identity": "h1", "digest": "d1", "first_seen": "2026-12-06", "anahtar": "intake_versions|h1:d1",
+     "payload": json.dumps({"title": "Drought hits wheat", "url": "https://k.org/a"})},
+    {"depo": "intake_versions", "identity": "h1", "digest": "d2", "first_seen": "2026-12-07", "anahtar": "intake_versions|h1:d2",
+     "payload": json.dumps({"title": "Drought hits wheat (updated)", "url": "https://k.org/a"})},
+]
+
+
+def _db_satirlari(db):
+    d = o.Depo(db)
+    out = {}
+    for t in ("sinif_gecmisi", "inceleme_kuyrugu", "ai_is"):
+        kol = [r[1] for r in d.oku(f"PRAGMA table_info({t})") if r[1] not in ("tarih", "guncelleme", "zaman")]
+        out[t] = sorted(d.oku(f"SELECT {','.join(kol)} FROM {t}"), key=repr)
+    return out
+
+
+def test_hazir_kayit_verilince_karar_ayni(sz):
+    for ham in KARMA:
+        assert o.siniflandir(ham, sz, hazir=o.kayit_hazirla(ham)) == o.siniflandir(ham, sz), ham.get("id") or ham.get("anahtar")
+
+
+def test_akis_ve_liste_ayni_karar_ve_kayit(tmp_path, sz):
+    r1 = o.calistir(list(KARMA), tmp_path / "a.sqlite", sozluk=sz, kosu="k")
+    r2 = o.calistir(iter(KARMA), tmp_path / "b.sqlite", sozluk=sz, kosu="k")
+    assert r1["kararlar"] == r2["kararlar"] and r1["surum"] == r2["surum"] and r1["eksikler"] == r2["eksikler"]
+    assert _db_satirlari(tmp_path / "a.sqlite") == _db_satirlari(tmp_path / "b.sqlite")
+
+
+def test_toplu_kosuda_her_kayit_bir_kez_hazirlanir(tmp_path, monkeypatch):
+    girdi = tmp_path / "g.jsonl"
+    girdi.write_text("\n".join(json.dumps(s, ensure_ascii=False) for s in KARMA) + "\n", encoding="utf-8")
+    gercek, sayac = o.kayit_hazirla, [0]
+
+    def sayan(ham):
+        sayac[0] += 1
+        return gercek(ham)
+
+    monkeypatch.setattr(o, "kayit_hazirla", sayan)
+    r = o.karsilastir(tmp_path / "k", jsonl=[girdi], ornek=10, kosu="t")
+    assert r["giren"] == len(KARMA) and sayac[0] == len(KARMA)  # eskiden kayıt başına 4–5 kez
+    assert r["butunluk"] == o.butunluk_denetimi(KARMA)  # bütünlük denetimi aynı sonucu verir (kaynak tarafı bağımsız)
+
+
+def test_ham_kayit_listede_tutulmaz(tmp_path, sz):
+    import gc
+    import weakref
+
+    class Ham(dict):
+        pass
+
+    izler = []
+
+    def uret():
+        for s in KARMA:
+            h = Ham(s)
+            izler.append(weakref.ref(h))
+            yield h
+
+    r = o.calistir(uret(), tmp_path / "t.sqlite", sozluk=sz, kosu="w")
+    gc.collect()
+    assert len(r["kararlar"]) == len(KARMA)
+    assert all(w() is None for w in izler)  # hiçbir ham kayıt koşu sonunda bellekte değil
+
+
+def test_kayit_yalniz_gereken_kararlarda_tutulur(tmp_path, sz, monkeypatch):
+    gorulen = []
+    gercek = o.surum_iliskilendir
+
+    def yakala(kararlar):
+        gorulen.extend({"gerekli": o._kayit_gerekli(k), "var": "_kayit" in k, "haber": bool(k.get("haber_kimligi")),
+                        "baslik_n": k.get("_baslik_n"), "yontem": k["yontem"]} for k in kararlar)
+        return gercek(kararlar)
+
+    monkeypatch.setattr(o, "surum_iliskilendir", yakala)
+    o.calistir(KARMA, tmp_path / "t.sqlite", sozluk=sz, kosu="s")
+    assert len(gorulen) == len(KARMA)
+    assert not any(g["var"] and not g["gerekli"] for g in gorulen)  # gereksiz _kayit kopyası kalmaz
+    assert any(g["gerekli"] and g["var"] for g in gorulen)  # yapay zekâ/eksik haritası için gereken kalır
+    assert all(g["baslik_n"] for g in gorulen if g["haber"])  # sürüm/benzer başlık bağlantısı korunur
+
+
+def test_ornek_metni_ayni_anahtarda_son_kayit_kazanir(tmp_path):
+    """Eski davranış: aynı anahtarlı kayıtlarda örnek dosyasına son kaydın başlığı yazılır."""
+    girdi = tmp_path / "g.jsonl"
+    satirlar = [{"id": "x1", "title": "Kuraklık ve sulama", "description": "Damla sulama ve yeraltı suyu"},
+                {"id": "x1", "tur": "actions_kosusu", "title": "CI kaydı"}]
+    girdi.write_text("\n".join(json.dumps(s, ensure_ascii=False) for s in satirlar) + "\n", encoding="utf-8")
+    o.karsilastir(tmp_path / "k", jsonl=[girdi], ornek=10, kosu="t")
+    kor = list(csv.DictReader(open(tmp_path / "k" / "ornek_etiketleme.csv", encoding="utf-8")))
+    assert [x["baslik"] for x in kor if x["anahtar"] == "x1"] == ["CI kaydı"]
