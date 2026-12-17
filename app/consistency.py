@@ -638,11 +638,13 @@ SHRINK_AT = 80_000_000  # bayt; iş akışlarının sınırı 90 MB. Bu eşiği 
 
 
 def _fingerprint(path):
-    """Tablo başına satır sayısı ve kısıt listesi: yeniden yazımın içeriği bozmadığını denetlemek için."""
+    """Tablo başına satır sayısı + sıradan bağımsız içerik özeti ve kısıt listesi: yeniden yazımın satırları
+    kaybetmediğini, değiştirmediğini ve kısıtları düşürmediğini denetlemek için (yalnız sayı yetmez)."""
     import duckdb
     with duckdb.connect(str(path), read_only=True) as db:
         tables = sorted(r[0] for r in db.execute("SELECT table_name FROM duckdb_tables()").fetchall())
-        rows = {t: db.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for t in tables}
+        rows = {t: tuple(db.execute(f'SELECT count(*), sum(hash(t)::HUGEINT) FROM "{t}" t').fetchone())
+                for t in tables}
         cons = sorted(db.execute("SELECT table_name, constraint_type, constraint_text FROM duckdb_constraints() "
                                  "WHERE constraint_type IN ('PRIMARY KEY', 'UNIQUE')").fetchall())
     return rows, cons
@@ -663,24 +665,28 @@ def shrink_if_large(archive, limit=SHRINK_AT):
     for p in (dest, Path(str(dest) + ".wal")):
         if p.exists():
             p.unlink()
-    with duckdb.connect(str(path)) as src:
-        src.execute("CHECKPOINT")
-        name = src.execute("SELECT current_database()").fetchone()[0]
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name or ""):
-            raise RuntimeError("beklenmeyen veritabanı adı")
-        src.execute(f"ATTACH '{dest.as_posix()}' AS rebuilt")
-        src.execute(f'COPY FROM DATABASE "{name}" TO rebuilt')
-        src.execute("DETACH rebuilt")
-    _drop_wal(path)
-    _drop_wal(dest)
-    after = dest.stat().st_size
-    same = _fingerprint(path) == _fingerprint(dest)
-    if same and after < before:
-        os.replace(dest, path)
-        result = {"before": before, "after": after, "replaced": True}
-    else:
-        dest.unlink()
-        result = {"before": before, "after": after, "replaced": False, "same_content": same}
+    try:
+        with duckdb.connect(str(path)) as src:
+            src.execute("CHECKPOINT")
+            name = src.execute("SELECT current_database()").fetchone()[0]
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name or ""):
+                raise RuntimeError("beklenmeyen veritabanı adı")
+            src.execute(f"ATTACH '{dest.as_posix()}' AS rebuilt")
+            src.execute(f'COPY FROM DATABASE "{name}" TO rebuilt')
+            src.execute("DETACH rebuilt")
+        _drop_wal(path)
+        _drop_wal(dest)
+        after = dest.stat().st_size
+        same = _fingerprint(path) == _fingerprint(dest)
+        if same and after < before:
+            os.replace(dest, path)
+            result = {"before": before, "after": after, "replaced": True}
+        else:
+            result = {"before": before, "after": after, "replaced": False, "same_content": same}
+    finally:  # hata ya da ret: yarım kopya kalmaz; özgün dosyaya yalnız başarılı os.replace dokunur
+        for p in (dest, Path(str(dest) + ".wal")):
+            if p.exists():
+                p.unlink()
     print("ARCHIVE_SHRINK", json.dumps(result))
     return result
 

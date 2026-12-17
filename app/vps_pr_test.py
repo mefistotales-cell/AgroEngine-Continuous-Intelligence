@@ -246,10 +246,53 @@ def sinav_80():
         if sonuc is None:
             satirlar.append({**g, "durum": "olculemedi", "neden": inceleme_nedeni(g.get("kanit"))})
         elif sonuc.get("durum") == "olculdu":
-            satirlar.append({**g, "durum": "gecti", "neden": "yerel koşucunun denetimi tuttu; puan değil", "olcum": sonuc.get("olcum")})
+            durum, neden = sinav_hukmu(no, sonuc.get("olcum") or {})
+            satirlar.append({**g, "durum": durum, "neden": neden, "olcum": sonuc.get("olcum")})
         else:
             satirlar.append({**g, "durum": "olculemedi", "neden": sonuc.get("neden") or "ölçülemedi"})
     return satirlar
+
+
+SINAV_DURUMLARI = ("gecti", "kaldi", "olculdu", "olculemedi")
+
+
+def sinav_hukmu(no, olcum):
+    """Yerel koşucu olculdu döndü: ölçüm yapıldı, başarı değil. Hüküm görevin kendi ölçütünden çıkar.
+
+    gecti: ölçüm görevin başarı ölçütünü karşılıyor.
+    kaldi: ölçüm görevin başarısız olduğunu gösteriyor.
+    olculdu: ölçüm var ama başarı ya da başarısızlık hükmü vermiyor.
+    Tanımsız görev hiçbir koşulda gecti olmaz; olculdu kalır.
+    """
+    no = int(no)
+    if no == 8:
+        # Görev 8: kaynak/dil seçiminde hafıza. Hüküm 7 davranış koşulunun tamamına bağlıdır.
+        kosul = olcum.get("kosullar")
+        if not isinstance(kosul, dict) or len(kosul) != 7:
+            return "olculemedi", "7 davranış koşulu ölçülemedi; hüküm yok"
+        kalan = sorted(k for k, v in kosul.items() if v is not True)
+        ozet = (f"hafızasız çağrı {olcum.get('bos', {}).get('cagri')}, hafızalı çağrı {olcum.get('yeterli', {}).get('cagri')}, "
+                f"atlanan {olcum.get('yeterli', {}).get('atlandi')}, ek_tur çağrı "
+                f"{olcum.get('ek_tur_bos', {}).get('cagri')}→{olcum.get('ek_tur_atla', {}).get('cagri')}")
+        if kalan:
+            return "kaldi", f"davranış koşulu başarısız: {', '.join(kalan)}; {ozet}"
+        return "gecti", f"7/7 davranış koşulu geçti; {ozet}; puan değil"
+    if no == 36:
+        # Görev 36: şekilden veri çıkarma. Şekil bloğu alınmıyorsa yetenek yok, sınanamaz.
+        if olcum.get("sekil_blogu") is False:
+            return "olculemedi", "şekil bloğu alınmıyor, şekilden veri çıkarma yeteneği yok; sınanamaz"
+        if olcum.get("sekil_blogu") is True:
+            return "olculdu", "şekil bloğu alınıyor; şekil verisi doğruluğu bu koşuda hüküm almadı"
+        return "olculdu", "şekil bloğu ölçümü yok; hüküm yok"
+    if no == 82:
+        # Görev 82: Retry-After ve devre kesici. Koşucu ancak bütün denetimler tutunca olculdu döner.
+        if olcum.get("kesici") is True and olcum.get("saniye") == 7 and olcum.get("bozuk") == 2:
+            return "gecti", "Retry-After ve devre kesici denetimleri tuttu; puan değil"
+        return "kaldi", "Retry-After ya da devre kesici denetimi tutmadı"
+    if no == 3:
+        # Görev 3: ders kaydı sayımı. Sayım, derslerin uygulandığını tek başına göstermez.
+        return "olculdu", "ders kaydı sayıldı; uygulanma hükmü bu ölçümden çıkmaz"
+    return "olculdu", "ölçüm var; bu görev için başarı ölçütü tanımlı değil, gecti sayılmaz"
 
 
 def _ozet_motor(gorevler):
@@ -326,7 +369,8 @@ def _metin(run_id, govde):
     if govde.get("sinav"):
         s = govde["sinav"]
         satir += ["## Sınav 80", "",
-                  f"- geçti {s['gecti']}, kaldı {s['kaldi']}, ölçülemedi {s['olculemedi']}",
+                  f"- geçti {s['gecti']}, kaldı {s['kaldi']}, ölçüldü (hüküm yok) {s.get('olculdu', 0)}, "
+                  f"ölçülemedi {s['olculemedi']}",
                   "Ölçülemedi geçmiş sayılmaz.", ""]
     satir += ["## Atlananlar", ""]
     if not govde.get("atlanan"):
@@ -403,10 +447,10 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
         sinav = sinav_80()
         govde["sinav_satirlari"] = sinav
         govde["sinav"] = {
-            "gecti": sum(s["durum"] == "gecti" for s in sinav),
-            "kaldi": sum(s["durum"] == "kaldi" for s in sinav),
-            "olculemedi": sum(s["durum"] == "olculemedi" for s in sinav),
-            "giren": len(sinav),
+            **{d: sum(s["durum"] == d for s in sinav) for d in SINAV_DURUMLARI},
+            # Katalogdan beklenen sayı: 100 görev eksi çekme aralığı (41–60). Satır sayısı ayrı tutulur.
+            "giren": sinav_beklenen(),
+            "satir": len(sinav),
         }
     if senaryo == "siniflandirma":
         govde["siniflandirma"] = siniflandirma(cikti)
@@ -420,16 +464,109 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
         govde["temizle"] = {"silinen": 0, "gorulen": once, "neden": "bu koşturucu dizin silmez"}
     govde["motorlar"] = _ozet_motor(govde["gorevler"])
     govde["eszaman"] = eszaman_olc(govde["gorevler"])
+    # Üç sayı birbirinden bağımsız kaynaklardan gelir:
+    # giren = planlanan görev (seçilen il sayısı x 5 motor + katalogdan beklenen sınav görevi),
+    # islenen = gerçekten kaydedilen motor görevi + sınav satırı,
+    # atlanan_sayi = atlanan kayıt listesi.
     govde["atlanan_sayi"] = sum(a.get("sayi", 1) for a in govde["atlanan"])
-    govde["islenen"] = len(govde["gorevler"]) + (govde.get("sinav") or {}).get("giren", 0)
-    govde["giren"] = govde["islenen"] + govde["atlanan_sayi"]
+    govde["islenen"] = len(govde["gorevler"]) + len(govde.get("sinav_satirlari") or [])
+    govde["giren"] = beklenen_giren(senaryo, secilen)
     govde["tutar"] = govde["giren"] == govde["islenen"] + govde["atlanan_sayi"]
+    if "devir" in govde and govde["devir"].get("tutar") is not True:
+        govde["tutar"] = False
     govde["damga"] = iso()
     # Sınav bu süreçte gerçekten koştu; ölçülemeyen görevler ayrıca sayılır ve geçmiş sayılmaz.
     govde["durum"] = "olculdu"
     govde["kaynak"] = kaynak_olc(bas)
     rapor_yaz(cikti, run_id, govde)
     return govde
+
+
+MOTOR_SAYISI = 5
+
+
+def sinav_beklenen():
+    """Sınav 80 için beklenen görev sayısı katalogdan: 1–100 eksi çekme aralığı."""
+    from app.sinav_100 import ayar, katalog
+    cfg = ayar()
+    ilk, son = int(cfg["cekme_ilk"]), int(cfg["cekme_son"])
+    return sum(1 for g in katalog() if not (ilk <= g["no"] <= son))
+
+
+def beklenen_giren(senaryo, secilen):
+    """Planlanan görev sayısı. Üretilen sonuç listelerinden değil, il listesi ve katalogdan hesaplanır."""
+    n = 0
+    if senaryo in ("hepsi", "motor-tek"):
+        n += len(secilen) * MOTOR_SAYISI
+    if senaryo in ("hepsi", "sinav-80"):
+        n += sinav_beklenen()
+    return n
+
+
+def kapi_nedenleri(d):
+    """CI kapısı: kırmızı nedenlerin listesi. Boş liste yeşil. Sınavdaki olculemedi tek başına kırmızı değildir."""
+    nedenler = []
+    if not isinstance(d, dict):
+        return ["vps-test.json nesne değil"]
+    if d.get("durum") != "olculdu":
+        nedenler.append(f"durum={d.get('durum')} neden={d.get('neden', '-')}")
+    if d.get("tutar") is not True:
+        nedenler.append(
+            f"tutar={d.get('tutar')} (giren {d.get('giren')}, işlenen {d.get('islenen')}, atlanan {d.get('atlanan_sayi')})")
+    for motor, h in (d.get("motorlar") or {}).items():
+        if not isinstance(h, dict):
+            nedenler.append(f"motor {motor}: özet okunamadı")
+            continue
+        if (h.get("hata") or 0) > 0:
+            nedenler.append(f"motor {motor}: hata {h.get('hata')}")
+        if (h.get("zaman_asimi") or 0) > 0:
+            nedenler.append(f"motor {motor}: zaman aşımı {h.get('zaman_asimi')}")
+    for ad in ("kilit", "yeniden", "karisim"):
+        sn = d.get(ad)
+        if isinstance(sn, dict) and sn.get("durum") != "gecti":
+            nedenler.append(f"senaryo {ad}: {sn.get('durum')}")
+    devir = d.get("devir")
+    if isinstance(devir, dict):
+        if devir.get("tutar") is not True:
+            nedenler.append("devir tutmadı")
+        if (devir.get("kilit_hata") or 0) > 0:
+            nedenler.append(f"devir kilit hatası {devir.get('kilit_hata')}")
+    atlanan = d.get("atlanan_sayi")
+    if not isinstance(atlanan, int) or atlanan > 0:
+        nedenler.append(f"atlanan_sayi={atlanan}")
+    sinav = d.get("sinav")
+    if isinstance(sinav, dict) and (sinav.get("kaldi") or 0) > 0:
+        nedenler.append(f"sınav kaldı {sinav.get('kaldi')}")
+    for s in d.get("sinav_satirlari") or []:
+        if s.get("durum") not in SINAV_DURUMLARI:
+            nedenler.append(f"sınav #{s.get('no')}: bilinmeyen durum {s.get('durum')}")
+    return nedenler
+
+
+def kapi_main(argv=None):
+    import argparse
+    p = argparse.ArgumentParser(description="VPS denemesi sonuç kapısı")
+    p.add_argument("dizin", help="vps-test.json bulunan çıktı dizini")
+    a = p.parse_args(argv)
+    k = Path(a.dizin)
+    try:
+        d = json.loads((k / "vps-test.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"::error::vps-test.json okunamadı: {type(e).__name__}: {e}")
+        return 1
+    for ad in ("kaynak-olcum.txt", "git-sahiplik.txt", "uretim-once.txt", "uretim-sonra.txt"):
+        f = k / ad
+        print(f"--- {ad}")
+        print(f.read_text(encoding="utf-8") if f.exists() else "yok")
+    print("surec_olcumu:", json.dumps(d.get("kaynak"), ensure_ascii=False))
+    print("durum:", d.get("durum"), "| neden:", d.get("neden", "-"), "| tutar:", d.get("tutar"), "| sinav:", d.get("sinav"))
+    nedenler = kapi_nedenleri(d)
+    for n in nedenler:
+        print(f"::error::VPS denemesi kapısı: {n}")
+    if nedenler:
+        return 1
+    print("kapi=yesil")
+    return 0
 
 
 def main(argv=None):
@@ -440,9 +577,12 @@ def main(argv=None):
     p.add_argument("--butce-sn", type=float, default=30)
     p.add_argument("--run-id", default="")
     p.add_argument("--ic-kes")
+    p.add_argument("--kapi", help="çıktı dizinindeki vps-test.json için CI kapısı; kırmızıysa çıkış 1")
     a = p.parse_args(argv)
     if a.ic_kes:
         return ic_kes(a.ic_kes)
+    if a.kapi:
+        return kapi_main([a.kapi])
     if not a.cikti:
         p.error("--cikti gerekli")
     govde = kos(a.cikti, a.senaryo, butce_sn=a.butce_sn, run_id=a.run_id or None)

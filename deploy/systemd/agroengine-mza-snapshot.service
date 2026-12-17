@@ -1,0 +1,22 @@
+[Unit]
+Description=MZA salt okunur DuckDB anlık görüntüsü (canlı arşive kilit almaz; yayın yok)
+
+[Service]
+Type=oneshot
+User=agroengine
+Group=agroengine
+# Betik depoda scripts/server/refresh_mza_snapshot.sh; deploy sonrası bu yoldan çalışır.
+ExecStart=/opt/agroengine/app/scripts/server/refresh_mza_snapshot.sh
+Nice=10
+TimeoutStartSec=5min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+# Canlı arşiv yalnız okunur. Yazma yalnız anlık görüntü klasörüne (bridge-setup oluşturur).
+ReadOnlyPaths=-/var/lib/agroengine/research.duckdb
+ReadWritePaths=/var/lib/agroengine/snapshot
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryMax=512M

@@ -84,3 +84,80 @@ def test_arsiv_birlestirme_erisim_ve_ortam_hafizasini_tasir(tmp_path):
     assert ortam[("TMO", "sunucu")] == (5, 0)  # sunucu satırı korunur
     assert ortam[("TÜİK", "github")] == (2, 1)  # GitHub satırı güncel haliyle geçer
     assert c.execute("SELECT feed_url, fail_streak FROM erisim_hafizasi").fetchall() == [("u2", 2)]
+
+
+def test_birlestirme_boyut_denetiminden_once_sikistirir():
+    """persist-memory: eşiği aşan hazine 90 MB denetiminden ÖNCE sıkıştırılır; hata denetimi atlatmaz."""
+    wf = (Path(__file__).resolve().parents[1] / ".github/workflows/source-intake.yml").read_text(encoding="utf-8")
+    i_sik = wf.index("shrink_if_large(dest)")
+    i_den = wf.index("if dest.stat().st_size > 90_000_000:")
+    assert i_sik < i_den
+    assert "Archive exceeds Git data branch limit" in wf[i_den:i_den + 200]
+
+
+def test_birlestirme_sikistirma_kayit_korur_ve_tekrar_calismada_degismez(tmp_path):
+    """persist-memory birleştirmesi (iş akışındaki kodun kendisi), sıkıştırma eşiği 0'a indirilerek çalıştırılır:
+    mevcut kayıtlar kaybolmaz ve içerikleri değişmez (aynı anahtarlı çelişen kayıt eskiyi ezmez), yeni kayıt eklenir,
+    sıkıştırılan arşiv yeniden açılır, kısıtlar ve satır sayıları korunur; ikinci çalıştırma içeriği birebir aynı bırakır."""
+    import subprocess
+    import sys
+    import textwrap
+
+    import duckdb
+
+    root = Path(__file__).resolve().parents[1]
+    wf = (root / ".github/workflows/source-intake.yml").read_text(encoding="utf-8")
+    i = wf.index("incoming=Path('incoming/research.duckdb')")
+    blok = wf[wf.rfind("python - <<'PY'", 0, i):]
+    blok = textwrap.dedent(blok[blok.index("\n") + 1:blok.index("\n          PY")])
+    # Yalnız eşik değişir (küçük deneme dosyası da sıkıştırılsın); birleştirme ve denetim kodu iş akışındakiyle aynı.
+    on = "import functools\nfrom app import consistency\nconsistency.shrink_if_large = functools.partial(consistency.shrink_if_large, limit=0)\n"
+    (tmp_path / "merge.py").write_text(on + blok)
+    (tmp_path / "incoming").mkdir()
+    (tmp_path / "memory-data/archive").mkdir(parents=True)
+    iv = "CREATE TABLE intake_versions (identity VARCHAR, digest VARCHAR, payload JSON, first_seen DATE, PRIMARY KEY(identity,digest))"
+    isg = "CREATE TABLE intake_sightings (identity VARCHAR, digest VARCHAR, observed DATE, PRIMARY KEY(identity,digest,observed))"
+    hedef = tmp_path / "memory-data/archive/research.duckdb"
+    c = duckdb.connect(str(hedef))
+    c.execute(iv); c.execute(isg)
+    for n in range(300):  # sıkıştırmanın gerçekten bir şey yeniden yazması için yeterli satır
+        c.execute("INSERT INTO intake_versions VALUES (?, 'd1', ?, '2026-12-01')", [f"k{n}", '{"title": "eski"}'])
+        c.execute("INSERT INTO intake_sightings VALUES (?, 'd1', '2026-12-01')", [f"k{n}"])
+    c.close()
+    c = duckdb.connect(str(tmp_path / "incoming/research.duckdb"))
+    c.execute(iv); c.execute(isg)
+    c.execute("INSERT INTO intake_versions VALUES ('k0', 'd1', '{\"title\": \"CELISKILI\"}', '2026-12-16')")  # aynı anahtar
+    c.execute("INSERT INTO intake_versions VALUES ('k0', 'd2', '{\"title\": \"yeni surum\"}', '2026-12-16')")  # yeni sürüm
+    c.execute("INSERT INTO intake_versions VALUES ('yeni', 'd1', '{\"title\": \"yeni konu\"}', '2026-12-16')")
+    c.execute("INSERT INTO intake_sightings VALUES ('k0', 'd2', '2026-12-16')")
+    c.close()
+
+    def oku():
+        d = duckdb.connect(str(hedef), read_only=True)
+        try:
+            return ({t: sorted(d.execute(f"SELECT * FROM {t}").fetchall(), key=str) for t in ("intake_versions", "intake_sightings")},
+                    sorted(d.execute("SELECT table_name, constraint_type, constraint_column_names FROM duckdb_constraints() "
+                                     "WHERE constraint_type IN ('PRIMARY KEY','UNIQUE')").fetchall(), key=str))
+        finally:
+            d.close()
+
+    once, kisit_once = oku()
+    calis = lambda: subprocess.run([sys.executable, "merge.py"], cwd=tmp_path, capture_output=True, text=True,  # noqa: E731
+                                   env={**__import__("os").environ, "PYTHONPATH": str(root)})
+    r1 = calis()
+    assert r1.returncode == 0, r1.stderr
+    assert '"replaced": true' in r1.stdout  # sıkıştırma gerçekten yerine kondu
+    bir, kisit_bir = oku()  # yeniden açılır ve okunur
+    assert kisit_bir == kisit_once  # birincil anahtar kısıtları korunur
+    for t in once:  # mevcut her satır aynı içerikle duruyor
+        assert set(once[t]) <= set(bir[t]), t
+    eski_k0 = [s for s in bir["intake_versions"] if s[0] == "k0" and s[1] == "d1"]
+    assert len(eski_k0) == 1 and "eski" in eski_k0[0][2]  # çelişen kayıt eskiyi ezmedi
+    assert len(bir["intake_versions"]) == 302 and len(bir["intake_sightings"]) == 301  # +1 sürüm, +1 konu, +1 görülme
+    d = duckdb.connect(str(hedef), read_only=True)
+    assert d.execute("SELECT COUNT(*) FROM (SELECT identity, digest FROM intake_versions GROUP BY 1, 2 HAVING COUNT(*) > 1)").fetchone()[0] == 0
+    d.close()
+    r2 = calis()
+    assert r2.returncode == 0, r2.stderr
+    iki, kisit_iki = oku()
+    assert iki == bir and kisit_iki == kisit_bir  # idempotent: yeni kayıt ya da sürüm yok, içerik birebir aynı
