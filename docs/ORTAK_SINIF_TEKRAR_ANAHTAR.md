@@ -106,7 +106,24 @@ Kabul testleri (her senaryo ayrı test):
 | T3 | **Birebir aynı kayıt tekrar gelir** (gerçek mükerrer) | Tek kayıt kalır; **yeni kayıt ya da yeni sürüm oluşmaz**; geliş sayısı izlenir |
 | T4 | **Eski kayıtlarla geriye dönük uyumluluk** | Eski anahtarlı test geçmişi silinmez, değişmez. Eski→yeni eşleme kayıt kayıt doğrulanır: kaynak kayıt kaybı 0, sürüm geçmişi kaybı 0, yanlış birleştirme 0 |
 | T5 | **Aynı veriyle ikinci koşu** | `yeni_surum = 0`, satır sayısı değişmez |
-| T6 | **Gerçek veri kopyası** (`research.duckdb` kopyası, salt okuma) | T1–T5 gerçek verinin kopyası üzerinde de tekrarlanır; arşivin SHA-256 özeti değişmez |
+| T6 | **Gerçek veri kopyası** | Korunan kaynak arşivin SHA-256 özeti değişmez; çalışma kopyalarında mantıksal veri eşitliği ayrıca doğrulanır (ayrıntı aşağıda) |
+
+### T6 ayrıntısı: gerçek veri kopyasıyla doğrulama
+1. **Korunan kaynak:** gerçek data arşivinin değişmez bir kopyası alınır. Dosya salt okunur yapılır (`chmod a-w`), testler ona hiç yazmaz.
+2. **Başlangıç kaydı:**
+   - korunan kaynağın SHA-256 özeti;
+   - **tablo bazında kayıt envanteri** (tablo → satır sayısı, birincil anahtar listesi özeti, içerik özeti).
+3. **İzole test kopyaları:** T1–T5 yalnızca korunan kaynaktan türetilen ayrı çalışma kopyalarında koşar. Her senaryonun kendi kopyası olur; kopyalar birbirini etkilemez.
+4. **Sıfır olması gerekenler:**
+   - kayıp kayıt;
+   - yanlış birleştirme;
+   - kaybolan görülme geçmişi;
+   - aynı veriyle ikinci koşuda yeni sürüm.
+5. **İki ayrı doğrulama (karıştırılmaz):**
+   - **SHA-256:** yalnız **korunan kaynak arşivin** değişmediğini kanıtlar. Testlerin koştuğu çalışma kopyasının özeti değişebilir; bu beklenir ve başarısızlık sayılmaz.
+   - **Mantıksal veri eşitliği:** çalışma kopyasındaki kayıtlar kaynakla kimlik ve içerik bazında karşılaştırılır: her kaynak kaydı aynı içerikle var mı, yeni anahtarla eşleşiyor mu, görülme tarihleri eksiksiz mi.
+6. **Raporlama:** sonuçlar tablo bazında ve kayıt kimliği bazında verilir. Kayıp, yanlış birleştirme veya kaybolan görülme varsa ilgili kimlikler tek tek listelenir.
+
 
 ## Kanıt dosyaları (oturum çalışma alanı)
 - Analiz betiği ve çıktısı: `tekrar/analiz.py`, `tekrar/analiz.json` (salt okuma).
