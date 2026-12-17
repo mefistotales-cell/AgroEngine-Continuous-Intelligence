@@ -243,8 +243,9 @@ def test_bootstrap_actions_are_additive_and_secret_safe():
 
 
 class _Yanit:
-    def __init__(self, payload):
-        self._payload = json.dumps(payload).encode()
+    def __init__(self, payload, status=None, ham=None):
+        self.status = status
+        self._payload = ham if ham is not None else json.dumps(payload).encode()
 
     def read(self):
         return self._payload
@@ -355,3 +356,180 @@ def test_missing_local_and_remote_ingress_fails_closed(tmp_path):
     assert proc.returncode != 0
     assert "CLOUDFLARE_API_TOKEN" in proc.stderr
     assert "değer" not in proc.stdout
+
+
+def _gizli_yok(gizli, *metinler):
+    """Başarısız olursa gizli değeri test çıktısına yazmaz."""
+    for metin in metinler:
+        if gizli and gizli in (metin or ""):
+            raise AssertionError("hata metni gizli değer içeriyor")
+
+
+def test_remote_allowed_pair_passes(tmp_path):
+    mod = _ingress_mod()
+    ac = _Ac(_uzak(["http://127.0.0.1:8788", "http_status:404"]))
+    mod.denetle(tmp_path / "yok.yml", _uzak_ortam(), ac, ortam_yolu=tmp_path / "yok.env")
+    assert ac.cagri == 1
+
+
+def test_remote_forbidden_routes_fail_closed(tmp_path):
+    mod = _ingress_mod()
+    yol = tmp_path / "yok.yml"
+    ortam = tmp_path / "yok.env"
+    yasaklar = (
+        ["http://127.0.0.1:8765", "http_status:404"],
+        ["http://127.0.0.1:8888", "http_status:404"],
+        ["https://127.0.0.1:8788", "http_status:404"],
+        ["http://127.0.0.1:8788", "http_status:404", "http://127.0.0.1:80"],
+    )
+    for servisler in yasaklar:
+        with pytest.raises(SystemExit) as exc:
+            mod.denetle(yol, _uzak_ortam(), _Ac(_uzak(servisler)), ortam_yolu=ortam)
+        _gizli_yok(_JETON, str(exc.value))
+        assert exc.value.code != 0
+
+
+def test_remote_api_failures_fail_closed(tmp_path):
+    """401/403/500, ağ hatası, timeout, bozuk JSON ve success:false fail-closed."""
+    import urllib.error
+    mod = _ingress_mod()
+    yol = tmp_path / "yok.yml"
+    jeton = "CfApiLeakMarker0123456789abcd"
+    ortam = {"CLOUDFLARE_API_TOKEN": jeton, "CF_ACCOUNT_ID": _HESAP, "CF_TUNNEL_ID": _TUNEL}
+
+    def bekle(ac):
+        with pytest.raises(SystemExit) as exc:
+            mod.uzak_oku(_HESAP, _TUNEL, jeton, ac)
+        _gizli_yok(jeton, str(exc.value))
+        assert exc.value.code != 0
+
+    for kod in (401, 403, 500):
+        def ac_durum(istek, timeout=20, kod=kod):
+            return _Yanit({}, status=kod, ham=jeton.encode())
+        bekle(ac_durum)
+
+        def ac_hata(istek, timeout=20, kod=kod):
+            raise urllib.error.HTTPError(istek.full_url, kod, "denied " + jeton, {}, None)
+        bekle(ac_hata)
+
+    def ac_ag(istek, timeout=20):
+        raise urllib.error.URLError(jeton)
+    bekle(ac_ag)
+
+    def ac_zaman(istek, timeout=20):
+        raise TimeoutError("timeout " + jeton)
+    bekle(ac_zaman)
+
+    def ac_json(istek, timeout=20):
+        return _Yanit({}, status=200, ham=jeton.encode())
+    bekle(ac_json)
+
+    def ac_basarisiz(istek, timeout=20):
+        return _Yanit({"success": False, "errors": [{"message": jeton}]})
+    bekle(ac_basarisiz)
+    with pytest.raises(SystemExit) as dis:
+        mod.denetle(yol, ortam, ac_basarisiz, ortam_yolu=tmp_path / "yok.env")
+    _gizli_yok(jeton, str(dis.value))
+
+
+def test_ingress_evaluates_every_rule_including_later_pages(tmp_path):
+    """Son kural yasaksa yakalanır. Çok sayfalı yanıtın tamamı okunur; kesik liste durur."""
+    mod = _ingress_mod()
+    uzun = ["http://127.0.0.1:8788"] * 40 + ["http://127.0.0.1:8765"]
+    with pytest.raises(SystemExit) as exc:
+        mod.kurallari_denetle([{"service": s} for s in uzun])
+    assert "8765" in str(exc.value)
+
+    sayfa1 = {
+        "success": True,
+        "result_info": {"page": 1, "count": 2, "total_count": 3, "total_pages": 2},
+        "result": {"config": {"ingress": [
+            {"service": "http://127.0.0.1:8788"},
+            {"service": "http_status:404"},
+        ]}},
+    }
+    sayfa2 = {
+        "success": True,
+        "result_info": {"page": 2, "count": 1, "total_count": 3, "total_pages": 2},
+        "result": {"config": {"ingress": [{"service": "http://127.0.0.1:8765"}]}},
+    }
+    adresler = []
+
+    def ac(istek, timeout=20):
+        adresler.append(istek.full_url)
+        govde = sayfa1 if "page=" not in istek.full_url else sayfa2
+        return _Yanit(govde)
+
+    with pytest.raises(SystemExit) as sayfa_exc:
+        mod.denetle(tmp_path / "yok.yml", _uzak_ortam(), ac, ortam_yolu=tmp_path / "yok.env")
+    assert "8765" in str(sayfa_exc.value)
+    assert any("page=2" in adres for adres in adresler)
+    assert _JETON not in " ".join(adresler)
+
+    def ac_kesik(istek, timeout=20):
+        return _Yanit({
+            "success": True,
+            "result_info": {"page": 1, "count": 2, "total_count": 5, "total_pages": 1},
+            "result": {"config": {"ingress": [
+                {"service": "http://127.0.0.1:8788"},
+                {"service": "http_status:404"},
+            ]}},
+        })
+
+    with pytest.raises(SystemExit, match="eksik"):
+        mod.denetle(tmp_path / "yok.yml", _uzak_ortam(), ac_kesik, ortam_yolu=tmp_path / "yok.env")
+
+    def ac_imlec(istek, timeout=20):
+        return _Yanit({
+            "success": True,
+            "result_info": {"cursors": {"after": "sonraki-sayfa"}},
+            "result": {"config": {"ingress": [
+                {"service": "http://127.0.0.1:8788"},
+                {"service": "http_status:404"},
+            ]}},
+        })
+
+    with pytest.raises(SystemExit, match="eksik"):
+        mod.denetle(tmp_path / "yok.yml", _uzak_ortam(), ac_imlec, ortam_yolu=tmp_path / "yok.env")
+
+
+def test_tokens_do_not_leak_on_error(tmp_path):
+    """Hata metni, stdout ve stderr jeton taşımaz."""
+    import urllib.error
+    oku = _ingress_mod()
+    kopru_spec = __import__("importlib.util", fromlist=["spec_from_file_location"])
+    spec = kopru_spec.spec_from_file_location("mza_bridge_env_sizinti", ROOT / "scripts/server/mza_bridge_env.py")
+    kopru = kopru_spec.module_from_spec(spec)
+    spec.loader.exec_module(kopru)
+    cf = "CfLeakMarker0123456789abcdef"
+    mza = "MzaReadLeakMarker0123456789abcdefEXTRA"
+    tunel = "CfTunnelLeakMarker0123456789abcd"
+
+    with pytest.raises(SystemExit) as cf_exc:
+        oku.uzak_oku(_HESAP, _TUNEL, cf, lambda istek, timeout=20: (_ for _ in ()).throw(
+            urllib.error.HTTPError(istek.full_url, 401, "denied " + cf, {}, None)))
+    _gizli_yok(cf, str(cf_exc.value))
+
+    with pytest.raises(SystemExit) as mza_exc:
+        kopru.okuma_satirlari(mza + " bozuldu", "/tmp/../etc")
+    _gizli_yok(mza, str(mza_exc.value))
+    with pytest.raises(SystemExit) as tunel_exc:
+        kopru.tunel_satirlari(tunel + "\n" + cf)
+    _gizli_yok(tunel, cf, str(tunel_exc.value))
+
+    ortam = {
+        "PATH": "/usr/bin:/bin",
+        "CLOUDFLARE_API_TOKEN": cf,
+        "CF_ACCOUNT_ID": "kisa",
+        "CF_TUNNEL_ID": _TUNEL,
+        "MZA_READ_TOKEN": mza + " bozuldu",
+        "CF_TUNNEL_TOKEN": tunel + " ek",
+    }
+    for komut in (
+        [sys.executable, str(ROOT / "scripts/server/mza_tunnel_ingress.py"), "ortam"],
+        [sys.executable, str(ROOT / "scripts/server/mza_bridge_env.py"), "read"],
+        [sys.executable, str(ROOT / "scripts/server/mza_bridge_env.py"), "tunnel"],
+    ):
+        proc = subprocess.run(komut, env=ortam, capture_output=True, text=True, check=False)
+        assert proc.returncode != 0
+        _gizli_yok(cf, mza, tunel, proc.stdout, proc.stderr)

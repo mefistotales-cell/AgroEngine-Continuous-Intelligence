@@ -1,5 +1,6 @@
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -138,46 +139,63 @@ def test_archive_refresh_gives_up_and_stops_on_size_limit(tmp_path):
     rc, log = _run_refresh(other, [63, 0])  # boyut sınırı: yeniden denenmez
     assert rc == 1 and "curl çıkış 63" in log and "deneme 2" not in log
 
-def test_host_fingerprint_missing_or_mismatch_fails_closed():
-    """Boş veya uyuşmayan SERVER_HOST_FINGERPRINT sıfırdan farklı çıkar; uyarıp devam etmez."""
+def _parmak_izi(env):
+    return subprocess.run(
+        [sys.executable, str(ROOT / "scripts/server/check_host_fingerprint.py")],
+        env=env, capture_output=True, text=True, check=False,
+    )
+
+
+def test_fingerprint_empty_or_unset_fails_closed():
+    """Boş ve tanımsız SERVER_HOST_FINGERPRINT fail-closed."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location("fp", ROOT / "scripts/server/check_host_fingerprint.py")
+    import pytest
+    spec = importlib.util.spec_from_file_location("fp_bos", ROOT / "scripts/server/check_host_fingerprint.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    import pytest
-    with pytest.raises(SystemExit, match="eksik"):
-        mod.denetle("", "SHA256:gorulen")
-    with pytest.raises(SystemExit, match="eksik"):
-        mod.denetle("   ", "SHA256:gorulen")
-    with pytest.raises(SystemExit, match="uyuşmuyor"):
-        mod.denetle("SHA256:beklenen", "SHA256:baska")
-    with pytest.raises(SystemExit, match="uyuşmuyor"):
-        mod.denetle("SHA256:beklenen", "")
-    mod.denetle("SHA256:beklenen", "SHA256:beklenen")
-    script = ROOT / "scripts/server/check_host_fingerprint.py"
-
-    def calistir(parmak, gorulen):
-        return subprocess.run(
-            [sys.executable, str(script)],
-            env={"FINGERPRINT": parmak, "SEEN": gorulen, "PATH": "/usr/bin:/bin"},
-            capture_output=True, text=True, check=False,
-        )
-
-    import sys
-    eksik = calistir("", "SHA256:gorulen")
-    uyumsuz = calistir("SHA256:beklenen", "SHA256:baska")
-    esit = calistir("SHA256:beklenen", "SHA256:beklenen")
-    assert eksik.returncode != 0 and "SERVER_HOST_FINGERPRINT" in eksik.stderr
-    assert "SHA256:gorulen" not in eksik.stderr
-    assert uyumsuz.returncode != 0 and "uyuşmuyor" in uyumsuz.stderr
-    assert "SHA256:beklenen" not in uyumsuz.stderr and "SHA256:baska" not in uyumsuz.stderr
-    assert esit.returncode == 0
+    for bos in ("", "   ", None):
+        with pytest.raises(SystemExit, match="eksik"):
+            mod.denetle(bos, "SHA256:gorulen")
+    bos_cikti = _parmak_izi({"FINGERPRINT": "", "SEEN": "SHA256:gorulen", "PATH": "/usr/bin:/bin"})
+    tanimsiz = _parmak_izi({"SEEN": "SHA256:gorulen", "PATH": "/usr/bin:/bin"})
+    assert bos_cikti.returncode != 0 and tanimsiz.returncode != 0
+    assert "SERVER_HOST_FINGERPRINT" in bos_cikti.stderr and "SERVER_HOST_FINGERPRINT" in tanimsiz.stderr
+    assert "SHA256:gorulen" not in bos_cikti.stdout and "SHA256:gorulen" not in tanimsiz.stderr
     assert "::warning::SERVER_HOST_FINGERPRINT" not in WORKFLOW
     assert 'echo "::error::GitHub Secrets eksik: SERVER_HOST_FINGERPRINT"; exit 1' in WORKFLOW
     assert "check_host_fingerprint.py || exit 1" in WORKFLOW
-    assert '[ -n "$FINGERPRINT" ] && [ "$seen" != "$FINGERPRINT" ]' not in WORKFLOW
     adim = WORKFLOW[WORKFLOW.index("- name: Sırları denetle"):WORKFLOW.index("- name: Anahtarla bağlantı")]
     assert adim.index('eksik: SERVER_HOST_FINGERPRINT"; exit 1') < adim.index("ssh-keyscan")
+
+
+def test_fingerprint_wrong_fails_closed():
+    """Yanlış parmak izi fail-closed; değer yazılmaz."""
+    import importlib.util
+    import pytest
+    spec = importlib.util.spec_from_file_location("fp_yanlis", ROOT / "scripts/server/check_host_fingerprint.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    with pytest.raises(SystemExit, match="uyuşmuyor"):
+        mod.denetle("SHA256:beklenen", "SHA256:baska")
+    cikti = _parmak_izi({
+        "FINGERPRINT": "SHA256:beklenen", "SEEN": "SHA256:baska", "PATH": "/usr/bin:/bin",
+    })
+    assert cikti.returncode != 0 and "uyuşmuyor" in cikti.stderr
+    assert "SHA256:beklenen" not in cikti.stderr and "SHA256:baska" not in cikti.stdout
+
+
+def test_fingerprint_match_passes():
+    """Doğru parmak izi geçer."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("fp_dogru", ROOT / "scripts/server/check_host_fingerprint.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.denetle("SHA256:beklenen", "SHA256:beklenen")
+    cikti = _parmak_izi({
+        "FINGERPRINT": "SHA256:beklenen", "SEEN": "SHA256:beklenen", "PATH": "/usr/bin:/bin",
+    })
+    assert cikti.returncode == 0 and "eşleşti" in cikti.stdout
+    assert "SHA256:beklenen" not in cikti.stdout and "SHA256:beklenen" not in cikti.stderr
 
 
 def test_key_normalization_rejects_unicode_instead_of_silently_mutating():

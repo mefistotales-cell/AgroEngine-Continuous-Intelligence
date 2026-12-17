@@ -69,6 +69,28 @@ def uzak_url(hesap, tunel):
     return f"https://api.cloudflare.com/client/v4/accounts/{hesap}/cfd_tunnel/{tunel}/configurations"
 
 
+def _tam_sayi(deger):
+    if isinstance(deger, bool):
+        return None
+    if isinstance(deger, int):
+        return deger
+    if isinstance(deger, str) and deger.isdigit():
+        return int(deger)
+    return None
+
+
+def _result_info(payload):
+    if not isinstance(payload, dict):
+        return None
+    bilgi = payload.get("result_info")
+    if isinstance(bilgi, dict):
+        return bilgi
+    sonuc = payload.get("result")
+    if isinstance(sonuc, dict) and isinstance(sonuc.get("result_info"), dict):
+        return sonuc["result_info"]
+    return None
+
+
 def ingress_govdeden(payload):
     if not isinstance(payload, dict) or payload.get("success") is not True:
         raise SystemExit("HATA: Cloudflare ingress yanıtı geçersiz")
@@ -80,28 +102,70 @@ def ingress_govdeden(payload):
     return giris
 
 
+def _sonraki_sayfa(payload, sayfa, elde):
+    """Sonraki sayfa numarası. Kesik liste şüphesinde durur. Sayfalama yoksa None."""
+    bilgi = _result_info(payload)
+    if bilgi is None:
+        return None
+    sayfalar = _tam_sayi(bilgi.get("total_pages"))
+    toplam = _tam_sayi(bilgi.get("total_count"))
+    imlec = bilgi.get("cursors") if isinstance(bilgi.get("cursors"), dict) else {}
+    if isinstance(sayfalar, int) and sayfalar > sayfa:
+        return sayfa + 1
+    if imlec.get("after") or imlec.get("next"):
+        raise SystemExit("HATA: ingress listesi eksik; kurulum durdu")
+    if isinstance(toplam, int) and elde < toplam:
+        raise SystemExit("HATA: ingress listesi eksik; kurulum durdu")
+    if sayfalar is None and toplam is None:
+        raise SystemExit("HATA: ingress listesi eksik; kurulum durdu")
+    return None
+
+
 def varsayilan_ac(istek, timeout=20):
     return urllib.request.build_opener(_YonlendirmeYok).open(istek, timeout=timeout)
 
 
-def uzak_oku(hesap, tunel, jeton, ac=None):
-    if JETON_RE.fullmatch(jeton or "") is None:
-        raise SystemExit("HATA: CLOUDFLARE_API_TOKEN geçersiz")
+def _govde_oku(hesap, tunel, jeton, sayfa, ac):
+    adres = uzak_url(hesap, tunel)
+    if sayfa > 1:
+        adres = adres + "?page=" + str(sayfa)
     istek = urllib.request.Request(
-        uzak_url(hesap, tunel),
+        adres,
         method="GET",
         headers={"Authorization": "Bearer " + jeton, "Accept": "application/json"},
     )
     try:
         with (ac or varsayilan_ac)(istek, timeout=20) as yanit:
+            durum = getattr(yanit, "status", None)
+            if durum is None:
+                durum = getattr(yanit, "code", None)
+            if durum is not None and int(durum) != 200:
+                raise SystemExit("HATA: Cloudflare ingress okunamadı")
             ham = yanit.read()
-    except (urllib.error.URLError, TimeoutError, OSError):
+    except SystemExit:
+        raise
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError):
         raise SystemExit("HATA: Cloudflare ingress okunamadı") from None
     try:
-        govde = json.loads(ham.decode())
-    except (UnicodeError, json.JSONDecodeError):
+        return json.loads(ham.decode())
+    except (UnicodeError, json.JSONDecodeError, AttributeError):
         raise SystemExit("HATA: Cloudflare ingress yanıtı geçersiz") from None
-    return ingress_govdeden(govde)
+
+
+def uzak_oku(hesap, tunel, jeton, ac=None):
+    """result.config.ingress dizisinin tamamı. Sayfa varsa hepsi okunur; kesikse durulur."""
+    if JETON_RE.fullmatch(jeton or "") is None:
+        raise SystemExit("HATA: CLOUDFLARE_API_TOKEN geçersiz")
+    kurallar = []
+    sayfa = 1
+    while sayfa <= 20:
+        govde = _govde_oku(hesap, tunel, jeton, sayfa, ac)
+        kurallar.extend(ingress_govdeden(govde))
+        sonraki = _sonraki_sayfa(govde, sayfa, len(kurallar))
+        if sonraki is None:
+            return kurallar
+        sayfa = sonraki
+    raise SystemExit("HATA: ingress listesi eksik; kurulum durdu")
 
 
 def _ortam_dosyasi(yol):
