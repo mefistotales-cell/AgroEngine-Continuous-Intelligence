@@ -1,0 +1,11 @@
+[Unit]
+Description=MZA salt okunur DuckDB anlık görüntüsü — 15 dakikada bir
+
+[Timer]
+OnBootSec=3min
+OnCalendar=*-*-* *:0/15:00
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -124,3 +124,7 @@ Ayrıntı `docs/SUNUCU_ILKESI.md`.
 | Patent ve Ar-Ge okuyucuları | okuyucu `app.patent_kanallari` hazır ve kapalı; lisans doğrulaması ve anahtar bekliyor |
 | TOB/TAGEM derin erişim | envanter (81 il + kurumlar), sunucu erişim ölçümü, erişim hafızası ve PDF kuyruğu hazır (`app.tob_envanter`); ilk sunucu ölçümü dağıtım sonrası; aşama 2 belge işleme (`app.tob_belge`, Docling + Türkçe alan çıkarımı) hazır, sunucuda Docling kurulumu editör onayı bekliyor |
 | 24 saatlik sunucu testi | beş motor depodaki fiyat, ekim ve yem kaydını birbirine devreder; kilit ve eşzamanlılık ölçülür. Sunucu koşusu bu PR birleşmeden başlamaz |
+
+# Salt okunur MZA köprüsü (17 Aralık 2026)
+
+Haber odası canlı arşivi kilitlemeden okur. Anlık görüntü, `127.0.0.1:8788` üzerindeki salt okunur API ve editörün açtığı Cloudflare tüneli ayrıdır. API kodu `MZA-Research-Core` içindedir. `8765` ve `8888` tünele açılmaz. `publish_enabled` false, `PUBLISH_BRIDGE` off. Ayrıntı `docs/MZA_SALT_OKUMA_KOPRUSU.md`. Sunucuya kurulum bu sürüm deploy edildikten ve editör onayından sonra `bridge-setup` ile yapılır.

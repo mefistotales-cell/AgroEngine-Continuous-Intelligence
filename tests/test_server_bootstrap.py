@@ -9,6 +9,7 @@ WORKFLOW = (ROOT / ".github/workflows/server-bootstrap.yml").read_text(encoding=
 
 def test_script_syntax():
     subprocess.run(["bash", "-n", str(ROOT / "scripts/server/bootstrap.sh")], check=True)
+    subprocess.run(["bash", "-n", str(ROOT / "scripts/server/refresh_mza_snapshot.sh")], check=True)
 
 
 def test_ssh_port_opened_before_firewall_enabled():

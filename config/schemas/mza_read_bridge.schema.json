@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MZA salt okunur köprü",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aciklama", "publish_enabled", "publish_bridge", "bind_host", "port", "workers",
+    "forbidden_ports", "snapshot_dir", "snapshot_name", "snapshot_mode", "env_file",
+    "env_mode", "tunnel_env_file", "archive_source", "api_module", "api_repo", "api_path",
+    "api_root", "token_env", "token_min_length", "status_path"
+  ],
+  "properties": {
+    "aciklama": {"type": "string", "minLength": 20},
+    "publish_enabled": {"const": false},
+    "publish_bridge": {"const": "off"},
+    "bind_host": {"const": "127.0.0.1"},
+    "port": {"const": 8788},
+    "workers": {"const": 1},
+    "forbidden_ports": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [{"const": 8765}, {"const": 8888}],
+      "items": {"type": "integer"}
+    },
+    "snapshot_dir": {"const": "/var/lib/agroengine/snapshot"},
+    "snapshot_name": {"const": "research-readonly.duckdb"},
+    "snapshot_mode": {"const": "0640"},
+    "env_file": {"const": "/etc/agroengine/mza-read.env"},
+    "env_mode": {"const": "0600"},
+    "tunnel_env_file": {"const": "/etc/agroengine/cloudflared.env"},
+    "archive_source": {"const": "/var/lib/agroengine/research.duckdb"},
+    "api_module": {"const": "app.mza_read_api:app"},
+    "api_repo": {"const": "MZA-Research-Core"},
+    "api_path": {"const": "app/mza_read_api.py"},
+    "api_root": {"const": "/opt/mza-research-core"},
+    "token_env": {"const": "MZA_READ_TOKEN"},
+    "token_min_length": {"const": 40},
+    "status_path": {"const": "/v1/status"}
+  }
+}

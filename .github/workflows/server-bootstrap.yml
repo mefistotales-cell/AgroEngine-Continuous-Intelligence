@@ -13,11 +13,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | ai-anahtar | stres-baslat | stres-durdur | stres-durum'
+        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | ai-anahtar | stres-baslat | stres-durdur | stres-durum | bridge-setup | bridge-status'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum]
+        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum, bridge-setup, bridge-status]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false
@@ -44,7 +44,9 @@ jobs:
       - name: Betik sözdizimi
         run: |
           bash -n scripts/server/bootstrap.sh
+          bash -n scripts/server/refresh_mza_snapshot.sh
           shellcheck -S warning scripts/server/bootstrap.sh
+          shellcheck -S warning scripts/server/refresh_mza_snapshot.sh
   run:
     if: github.event_name == 'workflow_dispatch'
     needs: lint
@@ -150,6 +152,26 @@ jobs:
                chgrp agroengine /etc/agroengine/github-dispatch.token.new && chmod 640 /etc/agroengine/github-dispatch.token.new && \
                mv /etc/agroengine/github-dispatch.token.new /etc/agroengine/github-dispatch.token && \
                systemctl start --no-block agroengine-watch.service 2>/dev/null; echo anahtar-kuruldu'
+      - name: Salt okunur köprü sırlarını sunucuya yaz (bridge-setup)
+        # MZA_READ_TOKEN ve CF_TUNNEL_TOKEN ssh standart girdisinden gider. Komut satırına, loga ve birim dosyasına yazılmaz.
+        # Değer üretilmez; uzunluk betikte denetlenir, standart hataya yalnız "değer yazılmadı" düşer.
+        if: inputs.step == 'bridge-setup'
+        env:
+          MZA_READ_TOKEN: ${{ secrets.MZA_READ_TOKEN }}
+          CF_TUNNEL_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          python3 scripts/server/mza_bridge_env.py read > "$tmp"
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/mza-read.env.new && chmod 600 /etc/agroengine/mza-read.env.new && mv -f /etc/agroengine/mza-read.env.new /etc/agroengine/mza-read.env && echo mza-okuma-ortami-kuruldu' < "$tmp"
+          python3 scripts/server/mza_bridge_env.py tunnel > "$tmp"
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'umask 077 && cat > /etc/agroengine/cloudflared.env.new && chmod 600 /etc/agroengine/cloudflared.env.new && mv -f /etc/agroengine/cloudflared.env.new /etc/agroengine/cloudflared.env && echo tunel-ortami-kuruldu' < "$tmp"
       - name: Adımı çalıştır
         if: inputs.step != 'dispatch-token'
         run: |

@@ -1,0 +1,27 @@
+# Salt okunur MZA köprüsü (Aşama 5)
+
+Bu, `docs/PUBLISH_BRIDGE.md` içindeki yayın köprüsü değildir. Site deposuna, Cloudflare API'sine ve canlı siteye yazılmaz. `publish_enabled` false kalır. `PUBLISH_BRIDGE` birimde `off` sabitlenir; ortam dosyası bunu açamaz.
+
+## API nerede
+
+`app/mza_read_api.py` bu depoda yoktur. Modül `MZA-Research-Core` deposundadır (`app/mza_read_api.py`, uvicorn hedefi `app.mza_read_api:app`). Sunucuda ayrı kurulur; varsayılan kök `/opt/mza-research-core`. Kök `MZA_APP_ROOT` ile değişir. Bu depo modülü kopyalamaz.
+
+Uçlar `GET /v1/status`, `/v1/engines`, `/v1/knowledge`. İstek başlığı `X-MZA-Token`. Dinleme yalnız `127.0.0.1:8788`, tek worker. `8765` (mevcut panel) ve `8888` (SearXNG) bu köprüye ve tünele bağlanmaz.
+
+## Anlık görüntü
+
+`scripts/server/refresh_mza_snapshot.sh` canlı `/var/lib/agroengine/research.duckdb` dosyasını duckdb ile açmaz. Dosyayı `/var/lib/agroengine/snapshot/` altında geçici bir kopyaya alır, kopyayı doğrular (`knowledge_entries`, `run_ledger`), `0640` yapar ve `research-readonly.duckdb` adına atomik taşır. Kaynakta WAL varsa veya kopya sırasında dosya değişirse önceki anlık görüntü durur. Zamanlayıcı 15 dakikada birdir. Çalışan kullanıcı `agroengine`dir.
+
+Okuma servisi `MZA_ARCHIVE_SNAPSHOT` ile bu kopyayı açar. Canlı arşive okuyucu kilit binmez.
+
+## Kurulum
+
+Sıra: bu sürüm sunucuya deploy edilir, `MZA-Research-Core` `/opt/mza-research-core` altına konur, sonra Server bootstrap elle `bridge-setup` çalışır.
+
+`bridge-setup` resmi `cloudflared` paketini kurar, `/etc/agroengine/mza-read.env` ve `/etc/agroengine/cloudflared.env` dosyalarını `0600` bekler, anlık görüntü zamanlayıcısını ve `agroengine-mza-read.service` birimini açar, `http://127.0.0.1:8788/v1/status` adresini yerelde doğrular. `agroengine-cycle`, `agroengine-stres`, `agroengine-watch` ve SearXNG durdurulmaz.
+
+`MZA_READ_TOKEN` (en az 40 karakter) ve `CF_TUNNEL_TOKEN` GitHub sırlarıdır. İş akışı bunları ssh standart girdisiyle yazar. Betikler, birim dosyaları ve günlük değeri yazdırmaz. Tünel jetonu `cloudflared` komut satırında değildir; süreç `TUNNEL_TOKEN` ortam değişkenini okur. Uzak tünel girişi editörün Cloudflare kaydındadır ve yalnız `http://127.0.0.1:8788` olmalıdır. Yerel `cloudflared` yapılandırmasında `8765` veya `8888` varsa kurulum durur.
+
+`bridge-status` yalnız okur: anlık görüntünün yaşı, `agroengine-mza-read.service`, `cloudflared` ve ortam dosyasının varlığı. Sır dosyasının içeriği yazdırılmaz.
+
+Yapılandırma sözleşmesi `config/mza_read_bridge.json`.
