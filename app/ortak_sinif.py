@@ -1216,13 +1216,54 @@ def _kayit_daralt(k):
         k.pop("_kayit", None)
 
 
-def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure_sn=None, kosu=""):
+def kimlik_katmani_sec(kimlik_surumu):
+    """--kimlik-surumu: 1 (varsayılan) → None, eski davranış birebir; 2 → açıkça seçilen KimlikKatmani (opt-in)."""
+    surum = int(kimlik_surumu or 1)
+    if surum == 1:
+        return None
+    if surum == 2:
+        from app.kayit_kimligi import KimlikKatmani
+        return KimlikKatmani()
+    raise ValueError(f"bilinmeyen kimlik sürümü: {kimlik_surumu}")
+
+
+def mutabakat_ayrimi(gruplar):
+    """yinelenen_anahtar (aynı v1 anahtarını taşıyan fazla kayıt) dört ayrı sayıya bölünür (issue #511):
+      birebir_ayni       — aynı anahtarda daha önce görülmüş içerikle birebir aynı kayıt (gerçek mükerrer)
+      farkli_gorulme     — intake_sightings: aynı haber sürümünün farklı görülmesi
+      farkli_aday_icerik — turkey_candidates / world_candidates: aynı gap_id'ye bağlı farklı aday içeriği
+      farkli_surum       — diğer tablolarda aynı anahtarda farklı içerik/sürüm
+    gruplar: v1 anahtarı → [(kayit_ozeti, tablo), ...]. Her fazla kayıt tam bir sınıfa düşer."""
+    from app.kayit_kimligi import KURAL
+    say = Counter({"birebir_ayni": 0, "farkli_gorulme": 0, "farkli_aday_icerik": 0, "farkli_surum": 0})
+    for kayitlar in gruplar.values():
+        if len(kayitlar) < 2:
+            continue
+        gorulen = set()
+        for i, (oz, tablo) in enumerate(kayitlar):
+            if i:
+                olay = (KURAL.get(tablo) or {}).get("olay")
+                if oz in gorulen:
+                    say["birebir_ayni"] += 1
+                elif olay == "haber_gorulmesi":
+                    say["farkli_gorulme"] += 1
+                elif olay == "farkli_aday":
+                    say["farkli_aday_icerik"] += 1
+                else:
+                    say["farkli_surum"] += 1
+            gorulen.add(oz)
+    return dict(say)
+
+
+def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure_sn=None, kosu="", kimlik=None):
     """Kural sonucu önce yazılır; yapay zekâ ardından gelir ve süre dolarsa kalanlar kuyrukta bekler."""
     sozluk = sozluk or Sozluk.yukle()
     kosu = kosu or simdi().replace(":", "").replace("-", "")
     depo = Depo(cikti_db)
     t0 = time.monotonic()
     kararlar, atlanan = [], []
+    if kimlik is not None:
+        kayitlar = kimlik.uygula(kayitlar)
     for ham in kayitlar:
         try:
             k = siniflandir(ham, sozluk)
@@ -1234,6 +1275,7 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
     surum = surum_iliskilendir(kararlar)
     iliskilendir(kararlar)
     t_kural = time.monotonic() - t0
+    kimlik_ozeti = kimlik.kaydet(depo, kosu, simdi()) if kimlik is not None else None
     yaz1 = depo.kararlari_yaz(kosu, kararlar)
     kuyruk = AIKuyrugu(depo, sozluk, cagir=cagir, butce=ai_butce, kosu=kosu)
     hemen = kuyruk.ekle(kararlar)
@@ -1255,6 +1297,9 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
         yaz2 = {"yeni_surum": w2["yeni_surum"], "ayni": (len(kararlar) - len(degisen)) + w2["ayni"]}
     else:
         yaz2 = {"yeni_surum": 0, "ayni": len(kararlar)}
+    if kimlik is not None:  # inceleme satırları yazıldıktan sonra yalnız ilişki eklenir; karar aktarılmaz
+        from app import kayit_kimligi as kk
+        kimlik_ozeti["inceleme_eslesme"] = kk.inceleme_eslesmelerini_yaz(depo, kosu)
     eksik = eksik_haritasi(kararlar, sozluk)
     for k in kararlar:
         k.pop("_kayit", None)
@@ -1262,7 +1307,8 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
             "ai": kuyruk.olcum(), "sure_sn": {"kural": round(t_kural, 3), "ai": round(t_ai, 3),
                                               "toplam": round(time.monotonic() - t0, 3)},
             "kayit_basi_ms": round(1000 * t_kural / max(1, len(kararlar)), 3), "sozluk_surumu": sozluk.surum,
-            "eksikler": eksik, "surum": surum, "okuma_mutabakati": okuma_mutabakati(kararlar)}
+            "eksikler": eksik, "surum": surum, "okuma_mutabakati": okuma_mutabakati(kararlar),
+            **({"kimlik": kimlik_ozeti} if kimlik is not None else {})}
 
 
 # ---------------------------------------------------------------- girdi
@@ -1521,7 +1567,7 @@ def rapor_md(r):
 
 
 def karsilastir(cikti, db=None, jsonl=(), cagir=None, ai_butce=None, ai_sure_sn=None, ornek=300, tohum=20261216,
-                kosu="", sozluk_yolu=None):
+                kosu="", sozluk_yolu=None, kimlik_surumu=1):
     cikti = yol_guvenli(cikti)
     cikti.mkdir(parents=True, exist_ok=True)
     test_db = cikti / "ortak_sinif_test.sqlite"
@@ -1533,6 +1579,7 @@ def karsilastir(cikti, db=None, jsonl=(), cagir=None, ai_butce=None, ai_sure_sn=
         kaynaklar.append(jsonl_kayitlari(jsonl))
     b_acc = _butunluk_baslat()
     anahtarlar = Counter()
+    gruplar = defaultdict(list)
     giren = 0
     with tempfile.TemporaryDirectory(prefix="ortak_sinif_metin_") as td:
         metin_db = sqlite3.connect(Path(td) / "metin.sqlite")
@@ -1549,6 +1596,8 @@ def karsilastir(cikti, db=None, jsonl=(), cagir=None, ai_butce=None, ai_sure_sn=
                     h = kayit_hazirla(ham)
                     _butunluk_ekle(b_acc, ham, h=h)
                     anahtarlar[h["anahtar"]] += 1
+                    from app.kayit_kimligi import kayit_ozeti as _kimlik_ozeti
+                    gruplar[h["anahtar"]].append((_kimlik_ozeti(ham), str(h["depo"]).split(":")[0]))
                     tampon.append((h["anahtar"], h["baslik"][:200], h["aciklama"][:400]))
                     if len(tampon) >= 2000:
                         metin_db.executemany("INSERT OR REPLACE INTO m VALUES (?,?,?)", tampon)
@@ -1560,7 +1609,8 @@ def karsilastir(cikti, db=None, jsonl=(), cagir=None, ai_butce=None, ai_sure_sn=
             metin_db.commit()
 
         try:
-            r = calistir(_akis(), test_db, sozluk=sozluk, cagir=cagir, ai_butce=ai_butce, ai_sure_sn=ai_sure_sn, kosu=kosu)
+            r = calistir(_akis(), test_db, sozluk=sozluk, cagir=cagir, ai_butce=ai_butce, ai_sure_sn=ai_sure_sn, kosu=kosu,
+                         kimlik=kimlik_katmani_sec(kimlik_surumu))
             r["butunluk"] = _butunluk_bitir(b_acc)
             sonuc_sayisi = test_db.exists() and Depo(test_db).oku(
                 "SELECT COUNT(DISTINCT anahtar) FROM sinif_gecmisi WHERE kosu=?", (r["kosu"],))[0][0]
@@ -1570,6 +1620,10 @@ def karsilastir(cikti, db=None, jsonl=(), cagir=None, ai_butce=None, ai_sure_sn=
                 "test_db_bu_kosuda_yazilan_anahtar": sonuc_sayisi,
                 "icerik_tekrari": sum(v - 1 for v in Counter(k["icerik_ozeti"] for k in r["kararlar"]).values() if v > 1),
             }
+            ayrim = mutabakat_ayrimi(gruplar)
+            r["mutabakat"].update(ayrim)
+            r["mutabakat"]["mutabakat_tutar"] = sum(ayrim.values()) == r["mutabakat"]["yinelenen_anahtar"]
+            r["kimlik_surumu"] = int(kimlik_surumu or 1)
             r["giren"] = giren
             r["islenen"] = len(r["kararlar"])
             r["atlanan_sayi"] = len(r["atlanan"])
@@ -1608,6 +1662,8 @@ def main(argv=None):
     k.add_argument("--ornek", type=int, default=300)
     k.add_argument("--tohum", type=int, default=20261216)
     k.add_argument("--kosu", default="")
+    k.add_argument("--kimlik-surumu", type=int, choices=(1, 2), default=1,
+                   help="1 (varsayılan): mevcut kimlik davranışı; 2: kayıt kimliği v2 katmanı (açıkça seçilir)")
     d = alt.add_parser("dogruluk")
     d.add_argument("--etiketli", required=True)
     d.add_argument("--anahtar", required=True)
@@ -1618,7 +1674,7 @@ def main(argv=None):
     butce = a.ai_butce
     cagir = varsayilan_cagir() if (butce or 0) > 0 else None
     r = karsilastir(a.cikti, db=a.db, jsonl=a.jsonl, cagir=cagir, ai_butce=butce, ai_sure_sn=a.ai_sure_sn,
-                    ornek=a.ornek, tohum=a.tohum, kosu=a.kosu)
+                    ornek=a.ornek, tohum=a.tohum, kosu=a.kosu, kimlik_surumu=a.kimlik_surumu)
     print(json.dumps({"kosu": r["kosu"], "giren": r["giren"], "islenen": r["islenen"], "atlanan": r["atlanan_sayi"],
                       "tutar": r["tutar"], "yeni_durum": r["karsilastirma"]["yeni"]["durum"], "ai": {k: r["ai"][k] for k in ("cagri", "basarili", "hata", "bekleyen_is")},
                       "publish_enabled": False}, ensure_ascii=False))

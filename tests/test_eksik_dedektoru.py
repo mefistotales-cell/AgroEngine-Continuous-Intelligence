@@ -377,3 +377,91 @@ def test_karantina_sayaci_dogrudan_rapora_gecer(soz):
     assert r["tutar"] is True and r["mutabakat"]["okunan"] == 4
     r2, _ = ed.rapor(son, say, None, hazine_okuma={"tablo_okunamadi": 1})
     assert r2["okuma_hatasi"] == {"tablo_okunamadi": 1} and r2["tutar"] is False
+
+
+# ---------------------------------------------------------------- kimlik v2 geçişi: görev eşlemesi kapıları
+
+def _t_aday(gap, url, **ek):
+    return {"depo": "turkey_candidates", "anahtar": f"turkey_candidates|{gap}:", "gap_id": gap, "url": url,
+            "title": "Kuraklık ve sulama", "eski": {"sinif": "eski_yok", "motor": "eski_yok"}, **ek}
+
+
+def test_tara_kimlik_surumu_1_varsayilan_ayni(soz):
+    kayit = [_t_aday("g1", "https://a.org/1"), _t_aday("g1", "https://b.org/2"), dict(TAM)]
+    a = ed.tara(iter(kayit), soz)
+    b = ed.tara(iter(kayit), soz, kimlik_surumu=1)
+    assert a == b
+    with pytest.raises(ValueError):
+        ed.tara(iter(kayit), soz, kimlik_surumu=3)
+
+
+def test_tara_v2_adaylari_ayirir_ve_eslesme_toplar(soz):
+    kayit = [_t_aday("g1", "https://a.org/1"), _t_aday("g1", "https://b.org/2")]
+    v1, _ = ed.tara(iter(kayit), soz)
+    es = {}
+    v2, _ = ed.tara(iter(kayit), soz, kimlik_surumu=2, eslesme=es)
+    assert set(v1) == {"turkey_candidates|g1:"}
+    assert set(v2) == {"turkey_candidates|g1|https://a.org/1", "turkey_candidates|g1|https://b.org/2"}
+    assert set(es) == {("turkey_candidates|g1:", "turkey_candidates|g1|https://a.org/1"),
+                       ("turkey_candidates|g1:", "turkey_candidates|g1|https://b.org/2")}
+
+
+def _plan_ornegi():
+    v1 = {"e1": {"kimlik": "e1", "arastirilacak": ["ozet", "icerik"]},
+          "e2": {"kimlik": "e2", "arastirilacak": ["ozet"]},
+          "sabit": {"kimlik": "sabit", "arastirilacak": ["ozet"]}}
+    v2 = {"n1": {"kimlik": "n1", "arastirilacak": ["ozet", "icerik"]},
+          "n2": {"kimlik": "n2", "arastirilacak": ["ozet", "yayin_tarihi"]},
+          "m1": {"kimlik": "m1", "arastirilacak": ["ozet"]},
+          "sabit": {"kimlik": "sabit", "arastirilacak": ["ozet"]}}
+    es = {("e1", "n1"): "t", ("e1", "n2"): "t", ("e2", "m1"): "t", ("sabit", "sabit"): "t"}
+    return v1, v2, es
+
+
+def test_gorev_eslesme_birebir_bolundu_ve_yeni_eksik():
+    v1, v2, es = _plan_ornegi()
+    p = ed.gorev_eslesme_planla(v1, v2, es)
+    # e1/ozet → n1,n2 (bolundu); e1/icerik → n1 (birebir); e2/ozet → m1 (birebir)
+    assert (p["eski_gorev"], p["bag"], p["birebir_eski_gorev"], p["bolundu_eski_gorev"]) == (3, 4, 2, 1)
+    assert p["dagilim"] == {"1": 2, "2": 1}
+    assert p["devir_adayi"] == 2 and p["otomatik_devir"] == 0
+    assert p["yeni_eksik"] == 1 and p["yeni_eksik_gorevler"][0]["alan"] == "yayin_tarihi"
+    assert p["eslenemeyen_eski_gorev"] == 0 and p["gecis_izinli"] is True
+    assert all(r["iliski"] in ("birebir", "bolundu") for r in p["satirlar"])
+
+
+def test_gorev_eslesme_eslenemeyen_kapisi_gecisi_durdurur(tmp_path):
+    v1, v2, es = _plan_ornegi()
+    v2 = {k: v for k, v in v2.items() if k != "m1"}  # e2'nin yeni karşılığı yok
+    p = ed.gorev_eslesme_planla(v1, v2, es)
+    assert p["eslenemeyen_eski_gorev"] == 1 and p["gecis_izinli"] is False
+    db = tmp_path / "kuyruk.sqlite"
+    r = ed.gorev_eslesme_yaz(db, p, "g1", kuru=False)
+    assert r["gecis"] == "reddedildi" and r["yazilan"] == 0 and not db.exists()
+
+
+def test_gorev_eslesme_tamamlanmis_gorev_otomatik_devredilmez_ve_kuru_yazmaz(tmp_path):
+    import sqlite3
+    v1, v2, es = _plan_ornegi()
+    db = tmp_path / "kuyruk.sqlite"
+    aq.uret(str(db), [])
+    eski_birebir = ed._gorev_id("e2", "ozet")
+    con = sqlite3.connect(db)
+    kolonlar = [r[1] for r in con.execute("PRAGMA table_info(gorevler)")]
+    con.close()
+    assert "durum" in kolonlar
+    p = ed.gorev_eslesme_planla(v1, v2, es)
+    kuru = ed.gorev_eslesme_yaz(db, p, "g1")
+    assert kuru["kuru"] is True and kuru["yazilan"] == 0
+    con = sqlite3.connect(db)
+    assert not con.execute("SELECT 1 FROM sqlite_master WHERE name='gorev_eslesme'").fetchone()
+    con.close()
+    r = ed.gorev_eslesme_yaz(db, p, "g1", kuru=False)
+    assert r["yazilan"] == 4 and r["otomatik_devir"] == 0
+    r2 = ed.gorev_eslesme_yaz(db, p, "g2", kuru=False)
+    assert r2["yazilan"] == 0 and r2["gorev_eslesme"] == 4  # tekrar yazım çoğaltmaz
+    con = sqlite3.connect(db)
+    assert con.execute("SELECT COUNT(*) FROM gorevler WHERE gorev_id LIKE 'kro-%' AND kaynak_kimligi IN ('n1','n2','m1')"
+                       ).fetchone()[0] == 0  # yeni görevlere sonuç/görev aktarılmadı
+    con.close()
+    assert eski_birebir
