@@ -1,0 +1,269 @@
+{
+ "kayit": 240641,
+ "teknik_hata": 0,
+ "teknik_hata_turu": {},
+ "karantina": 136,
+ "karantina_neden": {
+  "geri_cekildi": 4,
+  "konu_disi": 122,
+  "takvim_dislandi": 10
+ },
+ "okuma_hatasi": {},
+ "mutabakat": {
+  "okunan": 240777,
+  "degerlendirilen": 240641,
+  "teknik_hata": 0,
+  "karantina": 136,
+  "okuma_hatasi": 0,
+  "alan_sayimi_tutar": true,
+  "kural": "tutar = alan_sayimi_tutar ve teknik_hata = 0 ve okuma_hatasi = 0; karantina bilinçli dışlamadır",
+  "tutar": true
+ },
+ "eksik_bilgili_kayit": 88314,
+ "tekil_kimlik": 174106,
+ "tekrar_surumu": 14232,
+ "veri_kumesinde_toplanan_satir": 52303,
+ "kayit_turu": {
+  "kapsam_disi": 143200,
+  "metin": 32644,
+  "veri": 54317,
+  "yapisal": 1353,
+  "islem": 9127
+ },
+ "alan": {
+  "baslik": {
+   "var": 33359,
+   "yok": 638,
+   "uygulanmaz": 206644
+  },
+  "ozet": {
+   "var": 928,
+   "yok": 31716,
+   "uygulanmaz": 207997
+  },
+  "icerik": {
+   "var": 0,
+   "yok": 32644,
+   "uygulanmaz": 207997
+  },
+  "kaynak_adi": {
+   "var": 82952,
+   "yok": 5362,
+   "uygulanmaz": 152327
+  },
+  "kaynak_adresi": {
+   "var": 87953,
+   "yok": 361,
+   "uygulanmaz": 152327
+  },
+  "yayin_tarihi": {
+   "var": 57998,
+   "yok": 30316,
+   "uygulanmaz": 152327
+  },
+  "cografi_kapsam": {
+   "var": 87283,
+   "yok": 1031,
+   "uygulanmaz": 152327
+  },
+  "urun_sektor": {
+   "var": 78924,
+   "yok": 9390,
+   "uygulanmaz": 152327
+  },
+  "bilimsel_dayanak": {
+   "var": 1856,
+   "yok": 4907,
+   "uygulanmaz": 233878
+  },
+  "ekonomik_veri": {
+   "var": 37103,
+   "yok": 4733,
+   "uygulanmaz": 198805
+  },
+  "teknik_veri": {
+   "var": 7,
+   "yok": 2022,
+   "uygulanmaz": 238612
+  },
+  "siniflandirma": {
+   "var": 63863,
+   "yok": 24451,
+   "uygulanmaz": 152327
+  },
+  "motor_atamasi": {
+   "var": 63863,
+   "yok": 24451,
+   "uygulanmaz": 152327
+  },
+  "kaynak_dogrulama": {
+   "var": 144,
+   "yok": 88170,
+   "uygulanmaz": 152327
+  }
+ },
+ "tutar": true,
+ "neden": {
+  "kaynak_dogrulama_yok": 87902,
+  "icerik_yok": 32644,
+  "ozet_yok": 31716,
+  "tarih_yok": 30316,
+  "motor_atamasi_yok": 24451,
+  "siniflandirma_guvensiz": 15199,
+  "urun_yok": 9390,
+  "sinif_kurali_yok": 9252,
+  "kaynak_yok": 5362,
+  "bilimsel_kanit_yok": 4907,
+  "ekonomik_veri_yok": 4733,
+  "teknik_bilgi_yok": 2022,
+  "cografya_yok": 1031,
+  "baslik_yok": 638,
+  "kaynak_adresi_yok": 361,
+  "kaynak_dogrulanamadi": 268
+ },
+ "tablo_neden": {
+  "livestock_records:kaynak_dogrulama_yok": 30460,
+  "open_data_records:tarih_yok": 17868,
+  "open_data_records:kaynak_dogrulama_yok": 17868,
+  "knowledge_entries:kaynak_dogrulama_yok": 16551,
+  "knowledge_entries:icerik_yok": 15274,
+  "intake_versions:ozet_yok": 14423,
+  "intake_versions:icerik_yok": 14423,
+  "intake_versions:kaynak_dogrulama_yok": 14423,
+  "knowledge_entries:ozet_yok": 14368,
+  "knowledge_entries:motor_atamasi_yok": 11473,
+  "intake_versions:motor_atamasi_yok": 11293,
+  "intake_versions:siniflandirma_guvensiz": 9130,
+  "knowledge_entries:urun_yok": 6753,
+  "knowledge_entries:sinif_kurali_yok": 6615,
+  "knowledge_entries:siniflandirma_guvensiz": 4858,
+  "intake_versions:ekonomik_veri_yok": 2750,
+  "indicator_observations:tarih_yok": 2716,
+  "indicator_observations:kaynak_dogrulama_yok": 2716,
+  "knowledge_entries:bilimsel_kanit_yok": 2711,
+  "cost_observations:tarih_yok": 2565,
+  "cost_observations:kaynak_dogrulama_yok": 2565,
+  "knowledge_entries:tarih_yok": 2213,
+  "intake_versions:urun_yok": 2163,
+  "intake_versions:sinif_kurali_yok": 2163,
+  "indicator_observations:kaynak_yok": 2147,
+  "intake_versions:bilimsel_kanit_yok": 1879,
+  "knowledge_entries:ekonomik_veri_yok": 1726,
+  "livestock_records:tarih_yok": 1299,
+  "turkey_candidates:ozet_yok": 1227,
+  "turkey_candidates:icerik_yok": 1227,
+  "turkey_candidates:kaynak_yok": 1227,
+  "turkey_candidates:tarih_yok": 1227,
+  "turkey_candidates:kaynak_dogrulama_yok": 1227,
+  "knowledge_entries:teknik_bilgi_yok": 1040,
+  "turkey_candidates:cografya_yok": 973,
+  "intake_versions:teknik_bilgi_yok": 927,
+  "turkey_candidates:motor_atamasi_yok": 870,
+  "world_candidates:ozet_yok": 870,
+  "world_candidates:icerik_yok": 870,
+  "world_candidates:kaynak_yok": 870,
+  "world_candidates:tarih_yok": 870,
+  "world_candidates:kaynak_dogrulama_yok": 870,
+  "knowledge_entries:kaynak_yok": 816,
+  "turkey_candidates:siniflandirma_guvensiz": 710,
+  "cross_verifications:tarih_yok": 703,
+  "world_candidates:motor_atamasi_yok": 679,
+  "dosya:baslik_yok": 553,
+  "dosya:ozet_yok": 553,
+  "dosya:icerik_yok": 553,
+  "dosya:tarih_yok": 553,
+  "dosya:kaynak_dogrulama_yok": 553,
+  "world_candidates:siniflandirma_guvensiz": 387,
+  "cross_verifications:kaynak_dogrulama_yok": 369,
+  "world_candidates:urun_yok": 292,
+  "world_candidates:sinif_kurali_yok": 292,
+  "comparisons:ozet_yok": 274,
+  "comparisons:icerik_yok": 274,
+  "comparisons:kaynak_yok": 274,
+  "comparisons:kaynak_adresi_yok": 274,
+  "comparisons:tarih_yok": 274,
+  "comparisons:kaynak_dogrulama_yok": 274,
+  "cross_verifications:kaynak_dogrulanamadi": 268,
+  "turkey_candidates:ekonomik_veri_yok": 185,
+  "turkey_candidates:urun_yok": 160,
+  "turkey_candidates:sinif_kurali_yok": 160,
+  "turkey_candidates:bilimsel_kanit_yok": 158,
+  "comparisons:siniflandirma_guvensiz": 114,
+  "comparisons:motor_atamasi_yok": 114,
+  "comparisons:bilimsel_kanit_yok": 90,
+  "world_candidates:bilimsel_kanit_yok": 69,
+  "dosya:kaynak_adresi_yok": 64,
+  "knowledge_entries:baslik_yok": 63,
+  "world_candidates:ekonomik_veri_yok": 53,
+  "knowledge_entries:cografya_yok": 35,
+  "defect_log:baslik_yok": 22,
+  "defect_log:icerik_yok": 22,
+  "defect_log:kaynak_yok": 22,
+  "defect_log:kaynak_adresi_yok": 22,
+  "defect_log:tarih_yok": 22,
+  "defect_log:cografya_yok": 22,
+  "defect_log:urun_yok": 22,
+  "defect_log:sinif_kurali_yok": 22,
+  "defect_log:motor_atamasi_yok": 22,
+  "defect_log:kaynak_dogrulama_yok": 22,
+  "comparisons:teknik_bilgi_yok": 21,
+  "turkey_candidates:teknik_bilgi_yok": 20,
+  "comparisons:ekonomik_veri_yok": 19,
+  "world_candidates:teknik_bilgi_yok": 14,
+  "indicator_verifications:kaynak_yok": 5,
+  "indicator_verifications:tarih_yok": 5,
+  "indicator_verifications:kaynak_dogrulama_yok": 3,
+  "comparisons:cografya_yok": 1,
+  "feasibility_studies:ozet_yok": 1,
+  "feasibility_studies:icerik_yok": 1,
+  "feasibility_studies:kaynak_yok": 1,
+  "feasibility_studies:kaynak_adresi_yok": 1,
+  "feasibility_studies:tarih_yok": 1,
+  "feasibility_studies:kaynak_dogrulama_yok": 1
+ },
+ "yonlendirilen": {
+  "ortak_sinif_ai_ve_inceleme_kuyrugu": 48902,
+  "cross_verify": 54249,
+  "editor_incelemesi": 638
+ },
+ "gorev_adayi": 120353,
+ "gorev_adayi_alan": {
+  "ozet": 29356,
+  "icerik": 30284,
+  "kaynak_adi": 3331,
+  "ekonomik_veri": 4396,
+  "kaynak_adresi": 361,
+  "kaynak_dogrulama": 31561,
+  "bilimsel_dayanak": 4652,
+  "yayin_tarihi": 5326,
+  "teknik_veri": 1967,
+  "urun_sektor": 8932,
+  "cografi_kapsam": 187
+ },
+ "kuyrukta_mevcut": 0,
+ "yeni_aday": 120353,
+ "kuyruga_verilecek": 500,
+ "sonraki_kosuya_kalan": 119853,
+ "uzmanlik_dagilimi": {
+  "bilim": 64292,
+  "ekonomi": 24289,
+  "hayvancilik": 18399,
+  "tarim": 55507,
+  "teknoloji": 9594,
+  "kaynak_dogrulama": 31561
+ },
+ "not": "Eksik alan doldurulmadı; yalnız işaretlendi. Ekonomik/teknik/bilimsel alan yalnız ilgili motorda arandı.",
+ "hazine_okuma": {
+  "karantina:konu_disi": 122,
+  "karantina:geri_cekildi": 4,
+  "karantina:takvim_dislandi": 10,
+  "dosya_atlanan": 0
+ },
+ "kuyruk": {
+  "yeni": 500,
+  "talep_artti": 0,
+  "ayni": 0,
+  "envanter_talebi": 0
+ },
+ "sure_sn": 379.1
+}

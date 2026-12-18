@@ -1,0 +1,12 @@
+--- once
+agroengine-test:agroengine-test 755 /opt/agroengine-test
+agroengine-test:agroengine-test 755 /opt/agroengine-test/src
+agroengine-test:agroengine-test 755 /opt/agroengine-test/src/.git
+agroengine-test:agroengine-test 755 /opt/agroengine-test/venv
+agroengine-test:agroengine-test 750 /var/lib/agroengine-test
+--- git sonrasi
+agroengine-test:agroengine-test 755 /opt/agroengine-test
+agroengine-test:agroengine-test 755 /opt/agroengine-test/src
+agroengine-test:agroengine-test 755 /opt/agroengine-test/src/.git
+agroengine-test:agroengine-test 755 /opt/agroengine-test/venv
+agroengine-test:agroengine-test 750 /var/lib/agroengine-test
