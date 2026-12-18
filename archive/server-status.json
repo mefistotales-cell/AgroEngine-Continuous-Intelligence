@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261218T152005Z",
+  "exported_at": "20261218T164618Z",
   "code_version": "23c939f3e6f23a35daf926c2ba61713f2661dbd9",
   "resources": {
     "mem_total_mb": 24030,
-    "mem_available_mb": 22903,
-    "disk_free_gb": 214.1,
-    "load1": 0.13
+    "mem_available_mb": 22907,
+    "disk_free_gb": 214.0,
+    "load1": 0.08
   },
   "latest_run": {
-    "ts": "20261218T135836Z",
+    "ts": "20261218T153521Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1564
+    "news_items": 1586
   },
   "recent_statuses": [
     "ok",
@@ -21,54 +21,112 @@
   "github_schedule": {
     "status": "gecikme",
     "stale": [
-      "Server sync",
-      "Health check"
+      "Server sync"
     ],
     "workflows": {
       "Source intake and category validation": {
-        "last": "2026-12-18T10:52:48Z",
-        "age_h": 4.8,
+        "last": "2026-12-18T16:52:32Z",
+        "age_h": 0.8,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-18T13:32:41Z",
-        "age_h": 2.1,
+        "last": "2026-12-18T15:53:13Z",
+        "age_h": 1.8,
         "limit_h": 1.5
       },
       "Health check": {
-        "last": "2026-12-18T13:24:57Z",
-        "age_h": 2.3,
+        "last": "2026-12-18T16:54:36Z",
+        "age_h": 0.8,
         "limit_h": 2
       }
     },
-    "checked_at": "20261218T154132Z",
-    "kicked": [
-      "Server sync",
-      "Health check"
-    ]
+    "checked_at": "20261218T174119Z",
+    "kicked": []
   },
   "search_engines": {
     "duckduckgo": {
-      "sorgu": 4,
+      "sorgu": 6,
       "sorgu_yaniti": 0,
       "sonuc": 0,
-      "cevapsiz": 4,
+      "cevapsiz": 6,
       "nedenler": {
-        "CAPTCHA": 4
+        "CAPTCHA": 6
       }
     },
     "google cse": {
-      "sorgu": 4,
-      "sorgu_yaniti": 4,
-      "sonuc": 80,
+      "sorgu": 6,
+      "sorgu_yaniti": 6,
+      "sonuc": 120,
       "cevapsiz": 0,
       "nedenler": {}
     }
   },
-  "synced_at": "20261218T154932Z",
-  "server_sources": null,
+  "synced_at": "20261218T174343Z",
+  "server_sources": {
+    "total": 906,
+    "ok": 849,
+    "failed": [
+      "AGRA",
+      "AMIS",
+      "AgFunderNews",
+      "AgWeb",
+      "Agbiz South Africa",
+      "Agriculture and Agri-Food Canada",
+      "Agronews Castilla y León",
+      "Agronotizie",
+      "Brownfield Ag News",
+      "CIP",
+      "CSIRO",
+      "Center for Farm Financial Management",
+      "Copernicus",
+      "DSİ",
+      "Dairy Australia",
+      "DairyNZ",
+      "EU Agri-food Data",
+      "Embrapa",
+      "Farmers Weekly",
+      "Farmers Weekly NZ",
+      "Fruitnet",
+      "Global Cold Chain Alliance",
+      "Güney Ege Kalkınma Ajansı",
+      "Güney Marmara Kalkınma Ajansı",
+      "Hortgro",
+      "IBGE",
+      "ICRAF",
+      "IFCN Dairy Research Network",
+      "IFPRI",
+      "INIA Uruguay",
+      "INRAE",
+      "IWMI",
+      "Iowa State Extension",
+      "Meat & Livestock Australia",
+      "Morning Ag Clips",
+      "Notícias Agrícolas",
+      "RealAgriculture",
+      "Successful Farming",
+      "TAGEM",
+      "TARMAKBİR",
+      "Tarım ve Orman Bakanlığı",
+      "The Robot Report",
+      "TÜBİTAK",
+      "TÜRİB",
+      "TÜSEDAD",
+      "TÜİK",
+      "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği",
+      "TİGEM",
+      "USDA FAS",
+      "Urban Ag News",
+      "Valencia Fruits",
+      "WPSA",
+      "Western Producer",
+      "YÖK",
+      "Çin Tarım Bakanlığı",
+      "Çin İstatistik Bürosu",
+      "Çukurova Kalkınma Ajansı"
+    ]
+  },
   "kaynak_yonlendirme": {
-    "uretildi": "20261218T154932Z",
+    "uretildi": "20261218T174343Z",
     "kaynaklar": {
       "USDA AMS": "sunucu",
       "Farm Progress": "sunucu",
@@ -295,219 +353,6 @@
       "ECOWAS": "sunucu",
       "Commonwealth Secretariat": "sunucu",
       "USPTO": "sunucu",
-      "Farmdoc": "sunucu",
-      "Successful Farming": "sunucu",
-      "Agri-Pulse": "sunucu",
-      "Feedstuffs": "sunucu",
-      "Agriculture and Agri-Food Canada": "sunucu",
-      "RealAgriculture": "sunucu",
-      "CONAB": "sunucu",
-      "Eurostat": "sunucu",
-      "AHDB": "sunucu",
-      "Farmers Weekly": "sunucu",
-      "Réussir": "sunucu",
-      "Agronotizie": "sunucu",
-      "TÜSEDAD": "sunucu",
-      "TÜRİB": "sunucu",
-      "Çin İstatistik Bürosu": "sunucu",
-      "MAFF Japan": "sunucu",
-      "Dairy Australia": "sunucu",
-      "Farmonline": "sunucu",
-      "AMIS": "sunucu",
-      "IFA": "sunucu",
-      "AgriBusiness Global": "sunucu",
-      "Crossref": "sunucu",
-      "Tarımdan Haber": "sunucu",
-      "Gıda Tarım": "sunucu",
-      "IFPRI": "sunucu",
-      "CIP": "sunucu",
-      "Greenhouse Grower": "sunucu",
-      "HortiDaily": "sunucu",
-      "Hortgro": "sunucu",
-      "Dairy Herd": "sunucu",
-      "NOAA Climate": "sunucu",
-      "High Plains Journal": "sunucu",
-      "La France Agricole": "sunucu",
-      "DEFRA Farming Blog": "sunucu",
-      "Valencia Fruits": "sunucu",
-      "Terra e Vita": "sunucu",
-      "Vida Rural": "sunucu",
-      "Agrolink": "sunucu",
-      "Clarín Rural": "sunucu",
-      "Volcani Institute": "sunucu",
-      "Agroinvestor": "sunucu",
-      "Agro TV": "sunucu",
-      "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)": "sunucu",
-      "Samsun Ticaret Borsası": "sunucu",
-      "Ondokuz Mayıs Üniversitesi": "sunucu",
-      "Karacadağ Kalkınma Ajansı": "sunucu",
-      "Çukurova Kalkınma Ajansı": "sunucu",
-      "Güney Ege Kalkınma Ajansı": "sunucu",
-      "Zafer Kalkınma Ajansı": "sunucu",
-      "Ankara Üniversitesi Veteriner Fakültesi Dergisi": "sunucu",
-      "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi": "sunucu",
-      "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi": "sunucu",
-      "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi": "sunucu",
-      "Ege Journal of Fisheries and Aquatic Sciences": "sunucu",
-      "Uludağ Arıcılık Dergisi": "sunucu",
-      "Ankara Üniversitesi": "sunucu",
-      "Akdeniz Üniversitesi": "sunucu",
-      "Kırşehir Ahi Evran Üniversitesi": "sunucu",
-      "Çanakkale Onsekiz Mart Üniversitesi": "sunucu",
-      "Uşak Üniversitesi": "sunucu",
-      "Giresun Üniversitesi": "sunucu",
-      "Türk Veteriner Hekimleri Birliği": "sunucu",
-      "Doğu Akdeniz Kalkınma Ajansı": "sunucu",
-      "IRRI": "sunucu",
-      "IITA": "sunucu",
-      "AfricaRice": "sunucu",
-      "University of California, Davis": "sunucu",
-      "South Dakota State University": "sunucu",
-      "Colorado State University": "sunucu",
-      "Pennsylvania State University": "sunucu",
-      "University of Arkansas": "sunucu",
-      "Mississippi State University": "sunucu",
-      "University of Helsinki": "sunucu",
-      "University of Reading": "sunucu",
-      "Harper Adams University": "sunucu",
-      "University of Bologna": "sunucu",
-      "University of Padua": "sunucu",
-      "Hungarian University of Agriculture and Life Sciences": "sunucu",
-      "ETH Zürich": "sunucu",
-      "Agroscope": "sunucu",
-      "Chinese Academy of Sciences": "sunucu",
-      "Nanjing Agricultural University": "sunucu",
-      "Zhejiang University": "sunucu",
-      "NARO": "sunucu",
-      "Kyoto University": "sunucu",
-      "Tamil Nadu Agricultural University": "sunucu",
-      "Kasetsart University": "sunucu",
-      "INIFAP": "sunucu",
-      "AGROSAVIA": "sunucu",
-      "European Journal of Agronomy": "sunucu",
-      "Agricultural and Forest Meteorology": "sunucu",
-      "Agricultural Water Management": "sunucu",
-      "Precision Agriculture": "sunucu",
-      "Frontiers in Plant Science": "sunucu",
-      "Plant Disease": "sunucu",
-      "Animal Feed Science and Technology": "sunucu",
-      "Livestock Science": "sunucu",
-      "Animal Nutrition": "sunucu",
-      "Food Policy": "sunucu",
-      "Food Security": "sunucu",
-      "Journal of Rural Studies": "sunucu",
-      "Journal of Cleaner Production": "sunucu",
-      "Food Tank": "sunucu",
-      "Milling and Grain": "sunucu",
-      "CATIE": "sunucu",
-      "IITA haberleri": "sunucu",
-      "National Farmers' Federation Australia": "sunucu",
-      "International Olive Council": "sunucu",
-      "EAAP": "sunucu",
-      "IGRAC": "sunucu",
-      "ICAR": "sunucu",
-      "FoodDrinkEurope": "sunucu",
-      "International Coffee Organization": "sunucu",
-      "IPIFF": "sunucu",
-      "CEMA": "sunucu",
-      "İTÜ ARI Teknokent": "sunucu",
-      "EPİAŞ": "sunucu",
-      "Resmî Gazete": "sunucu",
-      "LWT": "sunucu",
-      "Industrial Crops and Products": "sunucu",
-      "Insects": "sunucu",
-      "Smart Agricultural Technology": "sunucu",
-      "Journal of Agriculture and Food Research": "sunucu",
-      "Food Science & Nutrition": "sunucu",
-      "Forest Ecology and Management": "sunucu",
-      "Diversity": "sunucu",
-      "Journal of Fungi": "sunucu",
-      "Aquaculture International": "sunucu",
-      "Tropical Animal Health and Production": "sunucu",
-      "South African Journal of Botany": "sunucu",
-      "Pesticide Biochemistry and Physiology": "sunucu",
-      "EFSA Journal": "sunucu",
-      "Vegetos": "sunucu",
-      "International Journal of Food Microbiology": "sunucu",
-      "Journal of Experimental Botany": "sunucu",
-      "Journal of Stored Products Research": "sunucu",
-      "Theriogenology": "sunucu",
-      "Journal of Food Engineering": "sunucu",
-      "Plant Cell Reports": "sunucu",
-      "Fisheries Research": "sunucu",
-      "The Plant Cell": "sunucu",
-      "Current Research in Food Science": "sunucu",
-      "Journal of Integrative Plant Biology": "sunucu",
-      "Journal of Cereal Science": "sunucu",
-      "Food and Agriculture Organization of the United Nations": "sunucu",
-      "Centre National de la Recherche Scientifique": "sunucu",
-      "Agricultural University of Athens": "sunucu",
-      "Hellenic Agricultural Organization - DIMITRA": "sunucu",
-      "Egypt Agricultural Research Center": "sunucu",
-      "Cairo University": "sunucu",
-      "National Research Centre": "sunucu",
-      "Centre National pour la Recherche Scientifique et Technique (CNRST)": "sunucu",
-      "University of Carthage": "sunucu",
-      "Centre of Biotechnology of Sfax": "sunucu",
-      "University Ferhat Abbas of Setif": "sunucu",
-      "CRSTRA": "sunucu",
-      "International Center for Agricultural Research in the Dry Areas": "sunucu",
-      "Beirut Arab University": "sunucu",
-      "University of Nicosia": "sunucu",
-      "University of Split": "sunucu",
-      "Harvard University": "sunucu",
-      "North Carolina State University": "sunucu",
-      "Consejo Nacional de Investigaciones Científicas y Técnicas": "sunucu",
-      "National Agricultural Technology Institute": "sunucu",
-      "Universidad Nacional del Litoral": "sunucu",
-      "UNSW Sydney": "sunucu",
-      "University of Auckland": "sunucu",
-      "AgResearch": "sunucu",
-      "Plant & Food Research": "sunucu",
-      "Justus-Liebig-Universität Gießen": "sunucu",
-      "Leibniz Centre for Agricultural Landscape Research": "sunucu",
-      "Siberian Branch of the Russian Academy of Sciences": "sunucu",
-      "Russian State Agrarian University - Moscow Timiryazev Agricultural Academy": "sunucu",
-      "Indian Council of Agricultural Research": "sunucu",
-      "University of Chinese Academy of Sciences": "sunucu",
-      "Chulalongkorn University": "sunucu",
-      "Islamic Azad University": "sunucu",
-      "Tarbiat Modares University": "sunucu",
-      "Applied Science Private University": "sunucu",
-      "Government College University, Faisalabad": "sunucu",
-      "University of Liège": "sunucu",
-      "Instituut voor Landbouw en Visserijonderzoek": "sunucu",
-      "University of Agronomic Sciences and Veterinary Medicine of Bucharest": "sunucu",
-      "University of Debrecen": "sunucu",
-      "HUN-REN Centre for Agricultural Research": "sunucu",
-      "University of Veterinary Medicine": "sunucu",
-      "University of Oxford": "sunucu",
-      "University of Exeter": "sunucu",
-      "Aalborg University": "sunucu",
-      "Lund University": "sunucu",
-      "University of Gothenburg": "sunucu",
-      "Swedish Veterinary Agency": "sunucu",
-      "Teagasc - The Irish Agriculture and Food Development Authority": "sunucu",
-      "Moorepark Food Research Centre": "sunucu",
-      "University of Nigeria": "sunucu",
-      "Kyushu University": "sunucu",
-      "Civil Eats": "sunucu",
-      "Digital Earth Africa": "sunucu",
-      "ESDAC": "sunucu",
-      "Growing Produce": "sunucu",
-      "International Institute of Refrigeration": "sunucu",
-      "Research Square": "sunucu",
-      "SARE": "sunucu",
-      "Vegetable Growers News": "sunucu",
-      "NOAA Fisheries": "sunucu",
-      "UNCTAD": "sunucu",
-      "Green Climate Fund": "sunucu",
-      "Geospatial World": "sunucu",
-      "Commercial UAV News": "sunucu",
-      "Grain Farmers of Ontario": "sunucu",
-      "National Association of Wheat Growers": "sunucu",
-      "ASEAN": "sunucu",
-      "European Dairy Association": "sunucu",
       "USDA ERS": "sunucu",
       "USDA FAS": "sunucu",
       "Iowa State Extension": "sunucu",
@@ -751,6 +596,219 @@
       "EUMETSAT": "sunucu",
       "GAFSP": "sunucu",
       "National Farmers Union (ABD)": "sunucu",
+      "Farmdoc": "sunucu",
+      "Successful Farming": "sunucu",
+      "Agri-Pulse": "sunucu",
+      "Feedstuffs": "sunucu",
+      "Agriculture and Agri-Food Canada": "sunucu",
+      "RealAgriculture": "sunucu",
+      "CONAB": "sunucu",
+      "Eurostat": "sunucu",
+      "AHDB": "sunucu",
+      "Farmers Weekly": "sunucu",
+      "Réussir": "sunucu",
+      "Agronotizie": "sunucu",
+      "TÜSEDAD": "sunucu",
+      "TÜRİB": "sunucu",
+      "Çin İstatistik Bürosu": "sunucu",
+      "MAFF Japan": "sunucu",
+      "Dairy Australia": "sunucu",
+      "Farmonline": "sunucu",
+      "AMIS": "sunucu",
+      "IFA": "sunucu",
+      "AgriBusiness Global": "sunucu",
+      "Crossref": "sunucu",
+      "Tarımdan Haber": "sunucu",
+      "Gıda Tarım": "sunucu",
+      "IFPRI": "sunucu",
+      "CIP": "sunucu",
+      "Greenhouse Grower": "sunucu",
+      "HortiDaily": "sunucu",
+      "Hortgro": "sunucu",
+      "Dairy Herd": "sunucu",
+      "NOAA Climate": "sunucu",
+      "High Plains Journal": "sunucu",
+      "La France Agricole": "sunucu",
+      "DEFRA Farming Blog": "sunucu",
+      "Valencia Fruits": "sunucu",
+      "Terra e Vita": "sunucu",
+      "Vida Rural": "sunucu",
+      "Agrolink": "sunucu",
+      "Clarín Rural": "sunucu",
+      "Volcani Institute": "sunucu",
+      "Agroinvestor": "sunucu",
+      "Agro TV": "sunucu",
+      "DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)": "sunucu",
+      "Samsun Ticaret Borsası": "sunucu",
+      "Ondokuz Mayıs Üniversitesi": "sunucu",
+      "Karacadağ Kalkınma Ajansı": "sunucu",
+      "Çukurova Kalkınma Ajansı": "sunucu",
+      "Güney Ege Kalkınma Ajansı": "sunucu",
+      "Zafer Kalkınma Ajansı": "sunucu",
+      "Ankara Üniversitesi Veteriner Fakültesi Dergisi": "sunucu",
+      "Yüzüncü Yıl Üniversitesi Tarım Bilimleri Dergisi": "sunucu",
+      "Bursa Uludağ Üniversitesi Ziraat Fakültesi Dergisi": "sunucu",
+      "Kahramanmaraş Sütçü İmam Üniversitesi Tarım ve Doğa Dergisi": "sunucu",
+      "Ege Journal of Fisheries and Aquatic Sciences": "sunucu",
+      "Uludağ Arıcılık Dergisi": "sunucu",
+      "Ankara Üniversitesi": "sunucu",
+      "Akdeniz Üniversitesi": "sunucu",
+      "Kırşehir Ahi Evran Üniversitesi": "sunucu",
+      "Çanakkale Onsekiz Mart Üniversitesi": "sunucu",
+      "Uşak Üniversitesi": "sunucu",
+      "Giresun Üniversitesi": "sunucu",
+      "Türk Veteriner Hekimleri Birliği": "sunucu",
+      "Doğu Akdeniz Kalkınma Ajansı": "sunucu",
+      "IRRI": "sunucu",
+      "IITA": "sunucu",
+      "AfricaRice": "sunucu",
+      "University of California, Davis": "sunucu",
+      "South Dakota State University": "sunucu",
+      "Colorado State University": "sunucu",
+      "Pennsylvania State University": "sunucu",
+      "University of Arkansas": "sunucu",
+      "Mississippi State University": "sunucu",
+      "University of Helsinki": "sunucu",
+      "University of Reading": "sunucu",
+      "Harper Adams University": "sunucu",
+      "University of Bologna": "sunucu",
+      "University of Padua": "sunucu",
+      "Hungarian University of Agriculture and Life Sciences": "sunucu",
+      "ETH Zürich": "sunucu",
+      "Agroscope": "sunucu",
+      "Chinese Academy of Sciences": "sunucu",
+      "Nanjing Agricultural University": "sunucu",
+      "Zhejiang University": "sunucu",
+      "NARO": "sunucu",
+      "Kyoto University": "sunucu",
+      "Tamil Nadu Agricultural University": "sunucu",
+      "Kasetsart University": "sunucu",
+      "INIFAP": "sunucu",
+      "AGROSAVIA": "sunucu",
+      "European Journal of Agronomy": "sunucu",
+      "Agricultural and Forest Meteorology": "sunucu",
+      "Agricultural Water Management": "sunucu",
+      "Precision Agriculture": "sunucu",
+      "Frontiers in Plant Science": "sunucu",
+      "Plant Disease": "sunucu",
+      "Animal Feed Science and Technology": "sunucu",
+      "Livestock Science": "sunucu",
+      "Animal Nutrition": "sunucu",
+      "Food Policy": "sunucu",
+      "Food Security": "sunucu",
+      "Journal of Rural Studies": "sunucu",
+      "Journal of Cleaner Production": "sunucu",
+      "Food Tank": "sunucu",
+      "Milling and Grain": "sunucu",
+      "CATIE": "sunucu",
+      "IITA haberleri": "sunucu",
+      "National Farmers' Federation Australia": "sunucu",
+      "International Olive Council": "sunucu",
+      "EAAP": "sunucu",
+      "IGRAC": "sunucu",
+      "ICAR": "sunucu",
+      "FoodDrinkEurope": "sunucu",
+      "International Coffee Organization": "sunucu",
+      "IPIFF": "sunucu",
+      "CEMA": "sunucu",
+      "İTÜ ARI Teknokent": "sunucu",
+      "EPİAŞ": "sunucu",
+      "Resmî Gazete": "sunucu",
+      "LWT": "sunucu",
+      "Industrial Crops and Products": "sunucu",
+      "Insects": "sunucu",
+      "Smart Agricultural Technology": "sunucu",
+      "Journal of Agriculture and Food Research": "sunucu",
+      "Food Science & Nutrition": "sunucu",
+      "Forest Ecology and Management": "sunucu",
+      "Diversity": "sunucu",
+      "Journal of Fungi": "sunucu",
+      "Aquaculture International": "sunucu",
+      "Tropical Animal Health and Production": "sunucu",
+      "South African Journal of Botany": "sunucu",
+      "Pesticide Biochemistry and Physiology": "sunucu",
+      "EFSA Journal": "sunucu",
+      "Vegetos": "sunucu",
+      "International Journal of Food Microbiology": "sunucu",
+      "Journal of Experimental Botany": "sunucu",
+      "Journal of Stored Products Research": "sunucu",
+      "Theriogenology": "sunucu",
+      "Journal of Food Engineering": "sunucu",
+      "Plant Cell Reports": "sunucu",
+      "Fisheries Research": "sunucu",
+      "The Plant Cell": "sunucu",
+      "Current Research in Food Science": "sunucu",
+      "Journal of Integrative Plant Biology": "sunucu",
+      "Journal of Cereal Science": "sunucu",
+      "Food and Agriculture Organization of the United Nations": "sunucu",
+      "Centre National de la Recherche Scientifique": "sunucu",
+      "Agricultural University of Athens": "sunucu",
+      "Hellenic Agricultural Organization - DIMITRA": "sunucu",
+      "Egypt Agricultural Research Center": "sunucu",
+      "Cairo University": "sunucu",
+      "National Research Centre": "sunucu",
+      "Centre National pour la Recherche Scientifique et Technique (CNRST)": "sunucu",
+      "University of Carthage": "sunucu",
+      "Centre of Biotechnology of Sfax": "sunucu",
+      "University Ferhat Abbas of Setif": "sunucu",
+      "CRSTRA": "sunucu",
+      "International Center for Agricultural Research in the Dry Areas": "sunucu",
+      "Beirut Arab University": "sunucu",
+      "University of Nicosia": "sunucu",
+      "University of Split": "sunucu",
+      "Harvard University": "sunucu",
+      "North Carolina State University": "sunucu",
+      "Consejo Nacional de Investigaciones Científicas y Técnicas": "sunucu",
+      "National Agricultural Technology Institute": "sunucu",
+      "Universidad Nacional del Litoral": "sunucu",
+      "UNSW Sydney": "sunucu",
+      "University of Auckland": "sunucu",
+      "AgResearch": "sunucu",
+      "Plant & Food Research": "sunucu",
+      "Justus-Liebig-Universität Gießen": "sunucu",
+      "Leibniz Centre for Agricultural Landscape Research": "sunucu",
+      "Siberian Branch of the Russian Academy of Sciences": "sunucu",
+      "Russian State Agrarian University - Moscow Timiryazev Agricultural Academy": "sunucu",
+      "Indian Council of Agricultural Research": "sunucu",
+      "University of Chinese Academy of Sciences": "sunucu",
+      "Chulalongkorn University": "sunucu",
+      "Islamic Azad University": "sunucu",
+      "Tarbiat Modares University": "sunucu",
+      "Applied Science Private University": "sunucu",
+      "Government College University, Faisalabad": "sunucu",
+      "University of Liège": "sunucu",
+      "Instituut voor Landbouw en Visserijonderzoek": "sunucu",
+      "University of Agronomic Sciences and Veterinary Medicine of Bucharest": "sunucu",
+      "University of Debrecen": "sunucu",
+      "HUN-REN Centre for Agricultural Research": "sunucu",
+      "University of Veterinary Medicine": "sunucu",
+      "University of Oxford": "sunucu",
+      "University of Exeter": "sunucu",
+      "Aalborg University": "sunucu",
+      "Lund University": "sunucu",
+      "University of Gothenburg": "sunucu",
+      "Swedish Veterinary Agency": "sunucu",
+      "Teagasc - The Irish Agriculture and Food Development Authority": "sunucu",
+      "Moorepark Food Research Centre": "sunucu",
+      "University of Nigeria": "sunucu",
+      "Kyushu University": "sunucu",
+      "Civil Eats": "sunucu",
+      "Digital Earth Africa": "sunucu",
+      "ESDAC": "sunucu",
+      "Growing Produce": "sunucu",
+      "International Institute of Refrigeration": "sunucu",
+      "Research Square": "sunucu",
+      "SARE": "sunucu",
+      "Vegetable Growers News": "sunucu",
+      "NOAA Fisheries": "sunucu",
+      "UNCTAD": "sunucu",
+      "Green Climate Fund": "sunucu",
+      "Geospatial World": "sunucu",
+      "Commercial UAV News": "sunucu",
+      "Grain Farmers of Ontario": "sunucu",
+      "National Association of Wheat Growers": "sunucu",
+      "ASEAN": "sunucu",
+      "European Dairy Association": "sunucu",
       "USDA NASS": "sunucu",
       "AgWeb": "sunucu",
       "The Packer": "sunucu",
@@ -981,7 +1039,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261218T154932Z",
+    "uretildi": "20261218T174343Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/services/%E2%80%A2-assessing-impact-usda%E2%80%99s-local-food-promotion-program-lfpp-facilitating-producer-scale",
@@ -7036,7 +7094,7 @@
       {
         "url": "https://www.agriland.ie/farming-news/candler-retires-as-auctioneer-for-limousin-society/",
         "publisher": "Agriland",
-        "title": "Candler retires as auctioneer for Limousin society",
+        "title": "George Candler marks 46 years of selling pedigree Limousins",
         "published": "2026-12-17",
         "region": "Avrupa",
         "topic": "livestock",
@@ -36463,24 +36521,3133 @@
         "category_review_required": true,
         "category_editor_choice": true,
         "discovery_method": "liste"
+      },
+      {
+        "url": "https://www.ams.usda.gov/content/usda-announces-changes-producer-and-packer-sold-swine-reporting-increasing-transparency",
+        "publisher": "USDA AMS",
+        "title": "USDA Announces Changes to Producer and Packer Sold Swine Reporting, Increasing Transparency",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "price",
+          "market"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.ams.usda.gov/services/shell-egg-export-requirements-cayman-islands",
+        "publisher": "USDA AMS",
+        "title": "Shell Egg Export Requirements for Cayman Islands",
+        "published": "2026-12-17",
+        "region": "ABD",
+        "topic": "trade",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "export",
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://farmdocdaily.illinois.edu/2026/12/when-creating-2027-crop-budgets-keep-in-mind-family-living-costs.html",
+        "publisher": "Farmdoc",
+        "title": "When Creating 2027 Crop Budgets, Keep In Mind Family Living Costs",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "economics",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "cost"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.feedstuffs.com/dairy/5-considerations-for-using-ai-on-dairy-farms",
+        "publisher": "Feedstuffs",
+        "title": "5 considerations for using AI on dairy farms",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "livestock",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "dairy"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.feedstuffs.com/agribusiness-news/danbred-bhzp-scale-up-boar-semen-production",
+        "publisher": "Feedstuffs",
+        "title": "DanBred, BHZP scale up boar semen production",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "economics",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "cost"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/trigo-recua-em-chicago-com-aumento-da-oferta-na-australia-e-argentina.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Trigo recua em Chicago com aumento da oferta na Austrália e Argentina",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "trigo"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/agricultura/hortifruti/noticia/2026/12/preco-do-tomate-subiu-468percent-em-novembro-nas-ceasas.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Preço do tomate subiu 46,8% em novembro nas Ceasas",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "preço"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/cafe-e-cacau-operam-em-forte-alta-na-bolsa-de-nova-york.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Café e cacau operam em forte alta na bolsa de Nova York",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/biocombustiveis/noticia/2026/12/setor-de-etanol-da-india-pede-isencao-para-importar-ate-2-milhoes-de-toneladas-de-milho.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Setor de etanol da Índia pede isenção para importar até 2 milhões de toneladas de milho",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "trade",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/conteudo-de-marca/inpasa/noticia/2026/12/caroco-de-acai-capim-e-eucalipto-abastecem-usinas-de-etanol-de-graos.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Caroço de açaí, capim e eucalipto abastecem usinas de etanol de grãos",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/negocios/noticia/2026/12/justica-aceita-pedido-de-recuperacao-judicial-da-superbac-passivo-total-soma-r-863-milhoes.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Justiça aceita pedido de recuperação judicial da Superbac; passivo total soma R$ 863 milhões",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/conteudo-de-marca/pressworks/noticia/2026/12/apos-primavera-chuvosa-modernizacao-de-sistemas-de-energia-solar-pode-reduzir-impactos-dos-apagoes-no-verao-1.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Após primavera chuvosa, modernização de sistemas de energia solar pode reduzir impactos dos apagões no verão",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "finance",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "credit",
+          "crédito"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/agricultura/laranja/noticia/2026/12/exportacoes-de-limoes-recuam-em-volume-mas-receita-aumenta.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Exportações de limões recuam em volume, mas receita aumenta",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "trade",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "export",
+          "exportação"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/conteudo-de-marca/pressworks/noticia/2026/12/credito-rural-mais-restrito-como-os-empresarios-do-agro-podem-preparar-seus-negocios-para-2027-1.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "finance",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "credit",
+          "crédito"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/conteudo-de-marca/pulse-brand/noticia/2026/12/vinicolas-familiares-da-serra-gaucha-vendem-a-safra-antes-de-engarrafar-1.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Vinícolas familiares da Serra Gaúcha vendem a safra antes de engarrafar",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/pecuaria/boi/noticia/2026/12/preco-da-arroba-do-boi-china-cai-em-sao-paulo-depois-se-manter-a-r-400-por-14-dias.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Preço da arroba do 'boi China' cai em São Paulo depois se manter a R$ 400 por 14 dias",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "preço"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/preco-da-soja-cai-na-maior-parte-do-brasil-acompanhando-recuo-do-dolar.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Preço da soja cai na maior parte do Brasil, acompanhando recuo do dólar",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "preço"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/economia/noticia/2026/12/agroindustria-voltou-a-ter-queda-em-outubro.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Agroindústria voltou a ter queda em outubro",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/pecuaria/noticia/2026/12/cota-chinesa-para-carne-bovina-podera-ter-componente-ambiental-diz-especialista.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Cota chinesa para carne bovina poderá ter componente ambiental, diz especialista",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "preço"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/pecuaria/noticia/2026/12/china-fica-mais-perto-de-comprar-carne-brasileira-certificada.ghtml",
+        "publisher": "Globo Rural",
+        "title": "China fica mais perto de comprar carne  brasileira certificada",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/agricultura-familiar/noticia/2026/12/aprovado-reajuste-dos-precos-de-garantia-da-agricultura-familiar.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Aprovado reajuste dos preços de garantia da agricultura familiar",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "preço"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/economia/noticia/2026/12/cmn-regulamenta-novas-regras-para-renegociao-de-dvidas-rurais.ghtml",
+        "publisher": "Globo Rural",
+        "title": "CMN regulamenta novas regras para renegociação de dívidas rurais",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/previsao-do-tempo/noticia/2026/12/chuva-forte-atinge-tres-regioes-do-pais-nesta-sexta-feira-veja-a-previsao.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Chuva forte atinge três regiões do país nesta sexta-feira; veja a previsão",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/negocios/noticia/2026/12/produo-de-empanados-da-mbrf-no-oriente-mdio-cresceu-16-pontos-percentuais-de-janeiro-a-outubro.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Produção de empanados da MBRF no Oriente Médio cresceu 16% de janeiro a outubro",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "production",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "produção"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/cafe-sobe-na-bolsa-de-nova-york-com-desvalorizacao-do-dolar.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Café sobe na bolsa de Nova York com desvalorização do dólar",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/soja-sobe-na-bolsa-de-chicago-com-a-alta-do-oleo.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Soja sobe na bolsa de Chicago com a alta do óleo",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/agricultura/noticia/2026/12/area-plantada-de-mandioca-deve-cair-8percent-no-parana-na-safra-202627.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Área plantada de mandioca deve cair 8% no Paraná na safra 2026/27",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "preço"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/conteudo-de-marca/pulse-brand/noticia/2026/12/cleabedais-mantovani-analisa-imoveis-e-competitividade-no-agronegocio-nacional-1.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Cleabedais Mantovani analisa imóveis e competitividade no agronegócio nacional",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/negocios/noticia/2026/12/bp-bioenergy-marcus-schlsser-ceo.ghtml",
+        "publisher": "Globo Rural",
+        "title": "BP Bioenergy anuncia Marcus Miranda Schlösser como CEO",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/conteudo-de-marca/pulse-brand/noticia/2026/12/o-que-vai-mudar-no-agronegocio-em-2027-menos-margem-para-improviso-mais-exigencia-fiscal-e-nova-rota-de-mercado-1.ghtml",
+        "publisher": "Globo Rural",
+        "title": "O que vai mudar no agronegócio em 2027: menos margem para improviso, mais exigência fiscal e nova rota de mercado",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/economia/noticia/2026/12/senado-aprova-adiamento-de-cobranca-de-impostos-em-vendas-agropecuarias.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Senado aprova adiamento de cobrança de impostos em vendas agropecuárias",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "preço"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/podcasts/cbn-agro/noticia/2026/12/estoque-global-cafe-perdas-clima-brasil.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Estoque global de café deve mitigar perdas com clima no Brasil; ouça o comentário",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/cotacoes/noticia/2026/12/cacau-opera-em-alta-na-bolsa-de-nova-york-com-seca-na-africa-ocidental.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Cacau opera em alta na bolsa de Nova York com seca na África Ocidental",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/tecnologia-e-inovacao/noticia/2026/12/inovacao-agropecuaria-enfrenta-desafios-para-crescer-no-brasil.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Inovação agropecuária enfrenta desafios para crescer no Brasil",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://globorural.globo.com/insumos/noticia/2026/12/anvisa-detecta-menor-nivel-de-residuos-de-agrotoxicos-em-alimentos-desde-2013.ghtml",
+        "publisher": "Globo Rural",
+        "title": "Anvisa detecta menor nível de resíduos de agrotóxicos em alimentos desde 2013",
+        "published": "2026-12-17",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/diversos/mbrf-registra-recorde-de-producao-de-empanados-em-abu-dabi/",
+        "publisher": "Canal Rural",
+        "title": "MBRF registra recorde de produção de empanados em Abu Dabi",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "production",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "produção"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/economia/cna-debate-responsabilidade-fiscal-em-encontro-nacional-de-economia/",
+        "publisher": "Canal Rural",
+        "title": "CNA debate responsabilidade fiscal em encontro nacional de economia",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/ante-otra-gran-cosecha-la-duda-del-trigo-es-la-calidad-los-primeros-datos-muestran-una-mejora-en-la-proteina/",
+        "publisher": "Infocampo",
+        "title": "Ante otra gran cosecha, la duda del trigo es la calidad: los primeros datos muestran una mejora en la proteína",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "trigo"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/el-impuesto-al-cheque-cuesta-lo-mismo-que-un-empleado-el-campo-clama-por-una-reforma-tributaria/",
+        "publisher": "Infocampo",
+        "title": "“El impuesto al cheque cuesta lo mismo que un empleado”: el campo clama por una reforma tributaria",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "science",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "estudio"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/cordoba-abre-la-inscripcion-para-su-seguro-multirriesgo-agricola-cubrira-casi-1-millon-de-hectareas/",
+        "publisher": "Infocampo",
+        "title": "Córdoba abre la inscripción para su Seguro Multirriesgo Agrícola: cubrirá casi 1 millón de hectáreas",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/siembra-a-medida-la-sembradora-modular-de-26-metros-que-une-autonomia-y-simpleza/",
+        "publisher": "Infocampo",
+        "title": "Siembra a medida: la sembradora modular de 26 metros que une autonomía y simpleza",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/impulso-al-ecosistema-emprendedor-la-bolsa-de-rosario-lanzo-un-hub-de-innovacion/",
+        "publisher": "Infocampo",
+        "title": "Impulso al ecosistema emprendedor: la Bolsa de Rosario lanzó un Hub de Innovación",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/euro-blue-euro-hoy-euro-oficial-18-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Euro BLUE HOY: precio y cotización de este 18 diciembre 2026",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "precio"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/dolar-blue-dolar-hoy-dolar-mep-en-mendoza-18-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Dólar blue: a cuánto cotizan hoy en Mendoza 18 diciembre 2026",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/no-hay-dos-sin-tres-tambien-un-toro-brangus-argentino-es-campeon-mundial/",
+        "publisher": "Infocampo",
+        "title": "No hay dos sin tres: también un toro Brangus argentino es campeón mundial",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "hava-ve-iklim",
+        "category_reason": [
+          "don"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/acuerdo-con-el-visec-la-soja-traza-un-camino-responsable-para-hacerse-fuerte-en-europa/",
+        "publisher": "Infocampo",
+        "title": "Acuerdo con el VISEC: la soja traza un camino “responsable” para hacerse fuerte en Europa",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/crisis-en-el-valle-de-uco-en-tres-anos-los-costos-se-sextuplicaron-y-los-ingresos-crecieron-solo-40/",
+        "publisher": "Infocampo",
+        "title": "Crisis en el Valle de Uco: en tres años, los costos se sextuplicaron y los ingresos crecieron solo 40%",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "economics",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "cost"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/se-llama-tango-y-es-el-primer-toro-hereford-argentino-de-la-historia-en-ser-campeon-mundial/",
+        "publisher": "Infocampo",
+        "title": "Se llama “Tango” y es el primer toro Hereford argentino de la historia en ser campeón mundial",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "hava-ve-iklim",
+        "category_reason": [
+          "don"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/precio-del-maiz-hoy-18-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Precio del maíz en Rosario hoy 18 diciembre 2026",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "precio"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/precio-del-trigo-hoy-18-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Precio del Trigo en Rosario hoy 18 diciembre 2026",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "trigo"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/precio-del-girasol-hoy-18-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Precio del Girasol en Rosario hoy 18 diciembre 2026",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "precio"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://news.agrofy.com.ar/noticia/217228/cordoba-abrio-preinscripcion-seguro-multirriesgo-soja-maiz-apunta-cubrir-960000-hectareas",
+        "publisher": "Agrofy News",
+        "title": "Córdoba abrió la preinscripción al seguro multirriesgo para soja y maíz: apunta a cubrir 960.000 hectáreas",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "destekler-ve-mevzuat",
+        "category_reason": [
+          "prim"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agriland.ie/farming-news/could-farmers-face-fresh-wave-of-inspections-and-tighter-controls-under-new-water-action-plan/",
+        "publisher": "Agriland",
+        "title": "Could farmers face fresh wave of inspections and tighter controls under new Water Action Plan?",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "livestock",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agriland.ie/farming-news/eu-machinery-standards-aim-to-cut-costs-for-manufacturers-in-2027/",
+        "publisher": "Agriland",
+        "title": "EU machinery standards aim to cut costs for manufacturers in 2027",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "machinery",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "machinery"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.profi.co.uk/test-centre/desical-acero-bedder-even-spread-for-every-bed/",
+        "publisher": "Profi",
+        "title": "Desical Acero bedder: Even spread for every bed",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "livestock",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "dairy",
+          "cattle"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.reussir.fr/articles/la-fusion-de-terrena-et-agrial-confirmee-pour-devenir-orizera-la-premiere-cooperative-de",
+        "publisher": "Réussir",
+        "title": "La fusion de Terrena et Agrial confirmée pour devenir « Orizera », la première coopérative de France",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.reussir.fr/articles/predation-du-loup-deux-nouveaux-arretes-pour-mieux-defendre-les-elevages",
+        "publisher": "Réussir",
+        "title": "Prédation du loup : deux nouveaux arrêtés pour mieux défendre les élevages",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "livestock",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "élevage"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.terre-net.fr/partenaire-lemarketlive/article/907658/les-stocks-europeens-de-cereales-chutent-lourdement",
+        "publisher": "Terre-net",
+        "title": "Les stocks européens de céréales chutent lourdement",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "trade",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.terre-net.fr/cooperatives-agricoles/article/907692/agrial-et-terrena-fusionnent-pour-former-la-premiere-cooperative-agricole-de-france",
+        "publisher": "Terre-net",
+        "title": "Agrial et Terrena fusionnent pour former la première coopérative de France",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.terre-net.fr/semences/article/907680/23-nouvelles-varietes-de-proteagineux-inscrites",
+        "publisher": "Terre-net",
+        "title": "23 nouvelles variétés de protéagineux inscrites",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.nieuweoogst.nl/nieuws/2026/12/18/aanpak-prrs-draagt-bij-aan-verduurzaming-varkenshouderij",
+        "publisher": "Nieuwe Oogst",
+        "title": "Aanpak PRRS draagt bij aan verduurzaming varkenshouderij",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "nl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.nieuweoogst.nl/nieuws/2026/12/18/vooruitgang-in-emissiereductie-maar-innovatie-moet-sneller",
+        "publisher": "Nieuwe Oogst",
+        "title": "Vooruitgang in emissiereductie, maar innovatie moet sneller",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "nl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.nieuweoogst.nl/nieuws/2026/12/18/aan-zoneren-zitten-in-de-praktijk-behoorlijk-wat-haken-en-ogen",
+        "publisher": "Nieuwe Oogst",
+        "title": "Aan zoneren zitten in de praktijk behoorlijk wat haken en ogen",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "nl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.nieuweoogst.nl/nieuws/2026/12/18/haagse-oogst-de-stikstofwet-is-aangenomen-nu-is-de-minister-aan-zet",
+        "publisher": "Nieuwe Oogst",
+        "title": "Haagse Oogst: De stikstofwet is aangenomen, nu is de minister aan zet",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "nl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/markets/abyro-capital-shortlists-4-spacetech-startups-for-investments/article71831712.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Abyro Capital shortlists 4 spacetech startups for investments",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/books/a-shifting-mural-of-a-hill-town/article71831045.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "A shifting mural of a hill town",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/markets/invit-payouts-cross-1-lakh-crore-as-assets-reach-76-lakh-crore/article71831655.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "InvIT payouts cross ₹1 lakh crore as assets reach ₹7.6 lakh crore",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/canada-commits-250-billion-investment-in-india-over-15-years-under-cepa-goyal/article71832036.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Canada commits $250 billion investment in India over 15 years under CEPA: Goyal",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/india-to-offer-calibrated-tariff-cuts-on-farm-goods-already-imported-goyal/article71831879.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "India to offer calibrated tariff cuts on farm goods already imported: Goyal",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "trade",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/no-extension-on-local-sourcing-norms-for-solar-pv-cells-govt/article71832111.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "No extension on local sourcing norms for solar PV cells: Govt",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/info-tech/meity-to-seek-15000-crore-from-union-budget-for-disbursal-under-semicon-10/article71831755.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "MeitY to seek ₹15,000 crore from Union Budget for disbursal under Semicon 1.0",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/adani-group-to-invest-over-50000-crore-in-green-energy-in-west-bengal/article71831682.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Adani Group to invest over ₹50,000 crore in green energy",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/balco-commissions-264-ltpa-of-aluminium-billet-capacity/article71831012.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Balco commissions 2.64 LTPA of aluminium billet capacity",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "production",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "production"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/jupiter-wagons-looks-to-set-up-800-crore-greenfield-passenger-coach-plant/article71832053.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Jupiter Wagons looks to set up ₹800-crore greenfield passenger coach plant",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/opinion/rational-expectations/article71830783.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Editorial. Rational expectations",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/haier-appliances-india-eyeing-strong-double-digit-growth-revenues-of-17000-crore/article71831961.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Haier Appliances India eyeing strong double-digit growth, revenues of ₹17,000 crore",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/opinion/pocket/article71832081.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Pocket",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/7-iphones-in-one-cart-instant-cameras-indians-turn-to-quick-commerce-for-big-ticket-buys/article71832020.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "7 iPhones in one cart, instant cameras: Indians turn to quick commerce for big-ticket buys",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/news/sc-orders-probe-into-vantaras-acquisitions-animal-care-after-september-2025/article71832014.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "SC orders probe into Vantara’s acquisitions, animal care after September 2025",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/news/national/govt-halts-applications-for-pm-surya-ghar/article71831792.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Govt halts applications for PM Surya Ghar",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/logistics/india-launches-first-international-commercial-flight-powered-by-saf/article71831531.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "India launches first international commercial flight powered by SAF",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "trade",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/money-and-banking/irdai-slaps-1-crore-fine-on-india-first-life-insurance/article71831644.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "IRDAI slaps ₹1 crore fine on India First Life Insurance",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/india-uk-working-to-put-scotch-duty-dispute-to-rest/article71831543.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "India, UK working to put Scotch duty dispute to rest",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/info-tech/power-minister-inaugurates-indias-largest-single-site-govt-owned-data-centre/article71831666.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Power Minister inaugurates India’s largest single-site govt-owned data centre",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/agri-business/keralam-bamboo-fest-highlights-potential-of-bamboo-as-alternative-to-plastic/article71831283.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Keralam Bamboo Fest highlights potential of bamboo as alternative to plastic",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/agri-business/bodinayakanur-traders-join-cardamom-auction-boycott/article71830987.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Bodinayakanur traders join cardamom auction boycott",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/markets/commodities/prices-of-agri-commodities-set-to-rise-in-2027-but-energy-and-metals-rates-may-ease/article71831515.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Prices of agri commodities set to rise in 2027, but energy and metals rates may ease",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "price"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/companies/vecv-eyes-6000-crore-investment-over-fy27-fy30-targets-maas-expansion/article71795323.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "VECV eyes ₹6,000 crore investment over FY27-FY30, targets MaaS expansion",
+        "published": "2026-12-18",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.farmersweekly.co.za/agri-news/south-africa/rift-valley-fever-outbreak-raises-human-health-concerns/",
+        "publisher": "Farmers Weekly South Africa",
+        "title": "Rift Valley Fever outbreak raises human health concerns",
+        "published": "2026-12-18",
+        "region": "Afrika",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.cgiar.org/news-events/news/iiita-partners-one-biggest-agricultural-programs-mozambique",
+        "publisher": "CGIAR",
+        "title": "IIITA partners one of the biggest agricultural programs in Mozambique",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.cgiar.org/news-events/news/iita-board-chair-envisions-africa-led-agricultural-research",
+        "publisher": "CGIAR",
+        "title": "IITA board chair envisions Africa-led agricultural research",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.cgiar.org/news-events/news/joint-soils4liberia-and-seeds4liberia-steering-committee-strengthen-collaboration",
+        "publisher": "CGIAR",
+        "title": "Joint Soils4Liberia and Seeds4Liberia Steering Committee to strengthen collaboration in Liberia",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.cgiar.org/news-events/news/iita-announces-60th-anniversary-six-decades-science-partnerships-and-impact",
+        "publisher": "CGIAR",
+        "title": "IITA Announces 60th Anniversary: Six Decades of Science, Partnerships, and Impact for Africa’s Agrifood Systems",
+        "published": "2026-12-11",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/industry-news/jt-crop-announces-acquisition-of-ascenza-from-rovensa-group/",
+        "publisher": "AgriBusiness Global",
+        "title": "JT Crop Announces Acquisition of Ascenza from Rovensa Group",
+        "published": "2026-12-14",
+        "region": "Dünya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "market"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/markets/asia/u-s-india-agricultural-science-partnership-creates-new-opportunities-for-agribusiness-innovation/",
+        "publisher": "AgriBusiness Global",
+        "title": "U.S.-India Agricultural Science Partnership Creates New Opportunities for Agribusiness Innovation",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/markets/law-or-guidance-eight-checks-before-you-submit-a-field-trial-protocol/",
+        "publisher": "AgriBusiness Global",
+        "title": "Law or Guidance? Eight Checks Before You Submit a Field-Trial Protocol",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "trial"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/agrochemicals/seeds-traits/bayer-and-pairwise-advance-more-than-30-genome-edited-crop-traits-toward-commercialization-through-multiyear-collaboration/",
+        "publisher": "AgriBusiness Global",
+        "title": "Bayer and Pairwise Advance More Than 30 Genome-Edited Crop Traits Toward Commercialization Through Multiyear Collaboration",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "inputs",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/agrochemicals/seeds-traits/incotec-joins-india-netherlands-partnership-to-advance-seed-enhancement-in-india/",
+        "publisher": "AgriBusiness Global",
+        "title": "Incotec Joins India-Netherlands Partnership to Advance Seed Enhancement in India",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "inputs",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/agrochemicals/adjuvants/rovensa-next-launches-driffo-adjuvant-in-europe/",
+        "publisher": "AgriBusiness Global",
+        "title": "Rovensa Next Launches Driffo Adjuvant in Europe",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "market"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.tarimdanhaber.com/tarim-bakanliginda-7-ilin-muduru-degisti-kimler-merkeze-cekildi-kimler-nereden-geldi",
+        "publisher": "Tarımdan Haber",
+        "title": "Tarım Bakanlığında 7 ilin müdürü değişti! Kimler merkeze çekildi, kimler nereden geldi?",
+        "published": "2026-12-18",
+        "region": "Türkiye",
+        "topic": "livestock",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "hayvancılık"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://www.aa.com.tr/tr/ekonomi/hasat-2026-buyuk-final-ve-gala-programi-duzenlendi/4164026",
+        "publisher": "Anadolu Ajansı Ekonomi – Tarım süzgeci",
+        "title": "HASAT 2026 Büyük Final ve Gala Programı düzenlendi",
+        "published": "2026-12-18",
+        "region": "Türkiye",
+        "topic": "production",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "hasat"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://www.eitfood.eu/news/naturalness-over-nutrition-new-study-reveals-how-consumers-are-rethinking-ultra-processed-foods",
+        "publisher": "EIT Food",
+        "title": "Naturalness over nutrition? New study reveals how consumers are rethinking ultra-processed foods",
+        "published": "2026-12-15",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "orta",
+        "topic_reason": [
+          "research",
+          "study"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9902940/south-korea-grows-30-centimeter-enoki-mushrooms-three-times-the-usual-length/",
+        "publisher": "Vertical Farm Daily",
+        "title": "South Korea grows 30-centimeter enoki mushrooms, three times the usual length",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9902942/edible-garden-receives-major-fresh-cut-herb-program-award-from-stop-shop/",
+        "publisher": "Vertical Farm Daily",
+        "title": "Edible Garden receives major fresh-cut herb program award from Stop & Shop",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "technology",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9903301/advancing-international-cooperation-and-scientific-initiatives-for-water-sustainability-and-food-security/",
+        "publisher": "Vertical Farm Daily",
+        "title": "Advancing international cooperation and scientific initiatives for water sustainability and food security",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "technology",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9903309/tobrfv-resistance-through-multi-gene-tomato-protection/",
+        "publisher": "Vertical Farm Daily",
+        "title": "ToBRFV resistance through multi-gene tomato protection",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "technology",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9903595/creating-value-out-of-waste-materials-in-mushroom-production/",
+        "publisher": "Vertical Farm Daily",
+        "title": "Creating value out of waste materials in mushroom production",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "production",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "production",
+          "yield"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9904210/morrisons-cuts-prices-on-4-british-festive-veg-favourites-to-just-1p/",
+        "publisher": "Vertical Farm Daily",
+        "title": "Morrisons cuts prices on 4 British festive veg favourites to just 1p",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "price"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9904333/b-b-steel-n-thing-to-develop-robot-automation-model-for-vertical-farms/",
+        "publisher": "Vertical Farm Daily",
+        "title": "B&B Steel, N.thing to develop robot automation model for vertical farms",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "technology",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "robot"
+        ],
+        "suggested_category": "teknoloji",
+        "category_reason": [
+          "robot"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9904368/ottawa-s-funding-for-indoor-farms-can-shape-the-industry-for-years-to-come/",
+        "publisher": "Vertical Farm Daily",
+        "title": "Ottawa's funding for indoor farms can shape the industry for years to come",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "technology",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9904408/affinor-and-elevate-realty-group-plan-a-570-tower-lettuce-facility-in-aruba/",
+        "publisher": "Vertical Farm Daily",
+        "title": "Affinor and Elevate Realty Group plan a 570-tower lettuce facility in Aruba",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "policy",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "grant"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9904422/the-industry-is-going-through-growing-pains-all-part-of-a-rapid-evolutionary-process/",
+        "publisher": "Vertical Farm Daily",
+        "title": "\"The industry is going through growing pains, all part of a rapid evolutionary process\"",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "production",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "harvest"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.verticalfarmdaily.com/article/9904426/we-set-the-climate-and-water-strategy-first-and-only-then-decide-how-densely-to-plant/",
+        "publisher": "Vertical Farm Daily",
+        "title": "\"We set the climate and water strategy first, and only then decide how densely to plant\"",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "technology",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.beefmagazine.com/livestock-management/plc-applauds-long-awaited-update-to-grazing-regulations",
+        "publisher": "Beef Magazine",
+        "title": "PLC applauds long-awaited update to grazing regulations",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "policy",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "regulation"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.beefmagazine.com/policy/investment-supports-agricultural-education-leadership-development",
+        "publisher": "Beef Magazine",
+        "title": "Investment supports agricultural education, leadership development",
+        "published": "2026-12-18",
+        "region": "Dünya",
+        "topic": "policy",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "grant"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://blogs.ifas.ufl.edu/ffgs/2026/12/18/florida-land-steward-update-december-18-2026/",
+        "publisher": "UF IFAS",
+        "title": "Florida Land Steward Update, December 18, 2026",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://blogs.ifas.ufl.edu/seminoleco/2026/12/18/creating-smart-goals/",
+        "publisher": "UF IFAS",
+        "title": "Creating SMART Goals",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://hpj.com/2026/12/18/getting-more-value-from-manure-in-forage-sorghum-production/",
+        "publisher": "High Plains Journal",
+        "title": "Getting more value from manure in forage sorghum production",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "feed",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "forage"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://hpj.com/2026/12/18/distillery-releases-bourbon/",
+        "publisher": "High Plains Journal",
+        "title": "Smithfield and Reservoir Distillery release bacon-infused bourbon",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://hpj.com/2026/12/18/steam-engines-helped-shape-high-plains-agriculture/",
+        "publisher": "High Plains Journal",
+        "title": "Steam engines helped shape High Plains agriculture",
+        "published": "2026-12-18",
+        "region": "ABD",
+        "topic": "crops",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.boerderij.nl/prijzen-eieren",
+        "publisher": "Boerderij",
+        "title": "Prijsbodem voor industrie-eieren nog niet bereikt",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "nl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.boerderij.nl/zelfs-over-de-planning-van-het-debat-is-verdeeldheid",
+        "publisher": "Boerderij",
+        "title": "‘Zelfs over de planning van het debat is verdeeldheid’",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "nl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.boerderij.nl/aangenomen-spoedwet-is-mijlpaal-voor-stikstofaanpak-aldus-van-essen",
+        "publisher": "Boerderij",
+        "title": "Aangenomen spoedwet is mijlpaal voor stikstofaanpak, aldus Van Essen",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "nl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.boerderij.nl/prijs-vleeskalveren",
+        "publisher": "Boerderij",
+        "title": "Kersthandel gedaan, zonder prijspiek voor vleeskalveren",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "nl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agrarzeitung.de/markt/markt-news/maerkteausblick-2027-genuegend-weizen-und-mais-160736?utm_source=rss&utm_medium=referral&utm_campaign=news&utm_term=",
+        "publisher": "agrarzeitung",
+        "title": "Märkteausblick 2027: Genügend Weizen und Mais",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "de",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "weizen"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.lafranceagricole.fr/conjoncture-cultures/article/907686/les-prix-des-cereales-sont-sous-pression-ceux-du-colza-peinent-a-se-redresser",
+        "publisher": "La France Agricole",
+        "title": "Les prix des céréales sont sous pression, ceux du colza peinent à se redresser",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "market",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "prix"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.lafranceagricole.fr/photovoltaique/article/907665/le-point-sur-la-resiliation-des-contrats-photovoltaiques",
+        "publisher": "La France Agricole",
+        "title": "Le point sur la résiliation des contrats photovoltaïques",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.web-agri.fr/viande/article/907695/bigard-a-la-conquete-du-marche-allemand-le-groupe-muller-confirme-des-discussion",
+        "publisher": "Web-agri",
+        "title": "Bigard à la conquête du marché allemand ? Le groupe Müller confirme des « discussions constructives »",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agri-mutuel.com/politique-economie/des-saisonniers-agricoles-marocains-payaient-pour-travailler/",
+        "publisher": "Agri Mutuel",
+        "title": "Des saisonniers agricoles marocains payaient pour travailler",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agri-mutuel.com/actualites/production-de-biocarburants-et-crise-energetique/",
+        "publisher": "Agri Mutuel",
+        "title": "Production de biocarburants et crise énergétique",
+        "published": "2026-12-17",
+        "region": "Avrupa",
+        "topic": "market",
+        "language": "fr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "prix"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agropopular.com/amores-navidad-18122026/",
+        "publisher": "Agropopular",
+        "title": "Juan Ramón Amores: “Compartamos un momento con la gente que está sola, en definitiva, eso es la Navidad”",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://terraevita.edagricole.it/prezzi-grano-duro/grano-duro-in-calo-tenero-stabile-mercati-italiani-verso-la-pausa-natalizia/",
+        "publisher": "Terra e Vita",
+        "title": "Grano duro in calo, tenero stabile: mercati italiani verso la pausa natalizia",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "it",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.vidarural.pt/producao/gripe-aviaria-3/",
+        "publisher": "Vida Rural",
+        "title": "Açores reforçam vigilância da gripe aviária e mantêm-se sem casos detetados",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "science",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "pesquisa"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agronews.gr/winetrails/232577/penida-emvlimatika-ktimata-50-taladouhoi-oinopoioi-stis-selides-tou-the-top-50-by-winetrails/",
+        "publisher": "Agronews GR",
+        "title": "Πενήντα εμβληματικά κτήματα, 50 ταλαντούχοι οινοποιοί στις σελίδες του The Top 50 by WineTrails",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "el",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://landbrugsavisen.dk/minister-kalder-sag-om-rottebefaengt-korn-en-foedevareskandale-355912",
+        "publisher": "LandbrugsAvisen",
+        "title": "Minister kalder sag om rottebefængt korn en fødevareskandale",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "science",
+        "language": "da",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://landbrugsavisen.dk/konkursdekret-mod-selskab-bag-dansk-sproejteproducent-355900",
+        "publisher": "LandbrugsAvisen",
+        "title": "Konkursdekret mod selskab bag dansk sprøjteproducent",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "science",
+        "language": "da",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.topagrar.pl/articles/maszyny-rolnicze/35-letni-ursus-c-360-ma-na-liczniku-2147-motogodzin-gmina-obnizyla-cene-2697462",
+        "publisher": "Top Agrar Polska",
+        "title": "Gmina sprzedaje Ursusa C-360 za 24 tys. zł. Licznik wskazuje 2147 motogodzin",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "pl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agropolska.pl/hodowla/trzoda-chlewna/notowania-swin-w-51-tygodniu-tuczniki-lekko-w-gore-a-prosieta-dalej-drozeja/",
+        "publisher": "Agropolska",
+        "title": "Notowania świń w 51. tygodniu: tuczniki lekko w górę, a prosięta dalej drożeją",
+        "published": "2026-12-18",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "pl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agrolink.com.br/noticias/menos-seguro-e-mais-dividas-pressionam-produtor-rural_522592.html",
+        "publisher": "Agrolink",
+        "title": "Menos seguro e mais dívidas pressionam produtor rural",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agrolink.com.br/noticias/safra-recorde-de-noz-peca-impulsiona-exportacoes-e-reduz-precos-ao-consumidor_522591.html",
+        "publisher": "Agrolink",
+        "title": "Safra recorde de noz-pecã impulsiona exportações e reduz preços ao consumidor",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "preço"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://bichosdecampo.com/problemas-de-montes-dos-importantes-bodegas-de-mendoza-y-san-juan-solicitaron-el-concurso-preventivo-y-encienden-alertas-en-el-sector/",
+        "publisher": "Bichos de Campo",
+        "title": "Problemas de “Montes”: Dos importantes bodegas de Mendoza y San Juan solicitaron el concurso preventivo y encienden alertas en el sector",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "trade",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "import"
+        ],
+        "suggested_category": "hava-ve-iklim",
+        "category_reason": [
+          "don"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://bichosdecampo.com/cronicas-robadas-un-incendio-en-una-granja-porcina-de-santa-fe-provoco-la-muerte-de-mas-de-150-animales-y-dejo-perdidas-por-mas-de-30-millones-de-pesos/",
+        "publisher": "Bichos de Campo",
+        "title": "Crónicas robadas: Un incendio en una granja porcina de Santa Fe provocó la muerte de más de 150 animales y dejó pérdidas por más de 30 millones de pesos",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://bichosdecampo.com/temas-importantes-que-casi-nadie-discute-la-agronoma-de-inta-camila-gomez-explica-por-que-es-tan-dificil-recuperar-los-suelos-del-cinturon-horticola-platense-si-los-productores-no-tienen-posibilidad/",
+        "publisher": "Bichos de Campo",
+        "title": "Temas importantes que casi nadie discute: La agrónoma de INTA Camila Gómez explica por qué es tan difícil recuperar los suelos del cinturón hortícola platense si los productores no tienen posibilidad de acceso a esa tierra",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "trade",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.inia.cl/2026/12/18/agricultores-de-atacama-destacan-resultados-del-trabajo-junto-a-inia-y-proyectan-nuevas-oportunidades-productivas/",
+        "publisher": "INIA Chile",
+        "title": "Agricultores de Atacama destacan resultados del trabajo junto a INIA y proyectan nuevas oportunidades productivas",
+        "published": "2026-12-18",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "cultivos"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.bloomberght.com/market-zincirine-siber-saldiri-ciftciyi-vurdu-3798261",
+        "publisher": "Bloomberg HT Tarım",
+        "title": "Market zincirine siber saldırı çiftçiyi vurdu",
+        "published": "2026-12-18",
+        "region": "Türkiye",
+        "topic": "market",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "market"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
       }
     ]
   },
   "server_outbox": {
-    "bekleyen": 8,
+    "bekleyen": 13,
     "bozuk": 0,
-    "gonderilen": 8,
+    "gonderilen": 13,
     "ertelenen": 0
   },
   "server_package_summary": {
-    "received": 8,
-    "processed": 0,
+    "received": 13,
+    "processed": 5,
     "duplicate": 8,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 0,
-    "new_by_publisher": {}
+    "new_articles": 108,
+    "new_by_publisher": {
+      "Agri Mutuel": 1,
+      "Agriland": 2,
+      "Agrofy News": 1,
+      "Agrolink": 2,
+      "Agronews GR": 1,
+      "Agropolska": 1,
+      "Agropopular": 1,
+      "Anadolu Ajansı Ekonomi – Tarım süzgeci": 1,
+      "Beef Magazine": 2,
+      "Bichos de Campo": 3,
+      "Bloomberg HT Tarım": 1,
+      "Boerderij": 2,
+      "CGIAR": 4,
+      "Canal Rural": 2,
+      "EIT Food": 1,
+      "Farmdoc": 1,
+      "Farmers Weekly South Africa": 1,
+      "Feedstuffs": 2,
+      "Globo Rural": 10,
+      "High Plains Journal": 3,
+      "INIA Chile": 1,
+      "Infocampo": 6,
+      "La France Agricole": 2,
+      "LandbrugsAvisen": 2,
+      "Nieuwe Oogst": 4,
+      "Profi": 1,
+      "Réussir": 2,
+      "Tarımdan Haber": 1,
+      "Terra e Vita": 1,
+      "Terre-net": 3,
+      "The Hindu BusinessLine": 24,
+      "Top Agrar Polska": 1,
+      "UF IFAS": 2,
+      "USDA AMS": 2,
+      "Vertical Farm Daily": 11,
+      "Vida Rural": 1,
+      "Web-agri": 1,
+      "agrarzeitung": 1
+    },
+    "tables": {
+      "knowledge_entries": {
+        "gelen": 317,
+        "yeni": 124
+      },
+      "source_files": {
+        "gelen": 2,
+        "yeni": 0
+      },
+      "open_data_records": {
+        "gelen": 6,
+        "yeni": 6
+      }
+    }
   },
   "kaynak_kesfi": {
     "ts": "20261217T172324Z",
@@ -49932,9 +53099,9 @@
     ]
   },
   "tob_erisim": {
-    "ts": "20261218T135836Z",
+    "ts": "20261218T153521Z",
     "calisma": {
-      "ts": "2026-12-18T14:12:03+00:00",
+      "ts": "2026-12-18T15:50:08+00:00",
       "secilen": 0,
       "olculen": 0,
       "yarida_kalan": 0,
@@ -52624,7 +55791,7 @@
     "kaynak_tuketimi": {
       "cpu_sn": 0.4,
       "tepe_bellek_mb": 27.6,
-      "durum_dosyasi_kb": 28080.0
+      "durum_dosyasi_kb": 29148.0
     },
     "il_envanteri": [
       {
@@ -53947,7 +57114,7 @@
           "neden_onemli": "Rakamlarla DSİ özet tabloları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/1916",
@@ -53956,7 +57123,7 @@
           "neden_onemli": "Yıllara göre faaliyet raporları; eski yıllar burada",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/2186",
@@ -53965,7 +57132,7 @@
           "neden_onemli": "İl bazında sulama alanı ve su kaynakları tabloları; su ve toprak katmanının sulama girdisi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/720",
@@ -53974,7 +57141,7 @@
           "neden_onemli": "Sulama ve baraj istatistiklerinin bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/784",
@@ -53983,7 +57150,7 @@
           "neden_onemli": "Faaliyet ve istatistik belgelerinin listesi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM",
@@ -53992,7 +57159,7 @@
           "neden_onemli": "Yayınlar, proje listeleri ve enstitü bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2023%20TAGEM%20Faaliyet%20Raporu.docx",
@@ -54001,7 +57168,7 @@
           "neden_onemli": "Önceki yıl karşılaştırması",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2024%20Y%C4%B1l%C4%B1%20TAGEM%20Birim%20Faaliyet%20Raporu.pdf",
@@ -54010,7 +57177,7 @@
           "neden_onemli": "TAGEM proje, enstitü ve çıktı sayıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2184",
@@ -54019,7 +57186,7 @@
           "neden_onemli": "Bakanlık resmî tarım istatistikleri",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         },
         {
           "url": "https://kutuphane.tarimorman.gov.tr/",
@@ -54028,20 +57195,20 @@
           "neden_onemli": "TAGEM proje sonuç raporları ve enstitü yayınlarının katalog kayıtları",
           "engel": "ssl",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-18T14:12:03+00:00"
+          "son_gorulme": "2026-12-18T15:50:08+00:00"
         }
       ]
     }
   },
   "tob_belge": {
-    "ts": "20261218T135836Z",
+    "ts": "20261218T153521Z",
     "calisma": {
-      "ts": "2026-12-18T14:12:05+00:00",
+      "ts": "2026-12-18T15:50:09+00:00",
       "kunye_kuyruga_eklenen": 0,
       "ozet_bilgisi": {
         "secilen": 200,
         "sorulan": 200,
-        "ozetli": 192,
+        "ozetli": 183,
         "hata": null
       },
       "docling_modelleri": {
@@ -54055,157 +57222,157 @@
       "yeniden_isleme_secilen": 0,
       "islenen": 8,
       "yarida_kalan": 0,
-      "sure_sn": 706.7,
+      "sure_sn": 472.8,
       "sonuclar": [
         {
-          "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/7561/3693",
+          "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/7681/3709",
           "durum": "islendi",
-          "koken": "090a1b0aa13abb297ff9ffda0c044ce0f6c475f4b5f4d48c22792382f8d2e3b8",
-          "tablo": 5,
-          "sayisal": 256,
-          "dogrulama": 124,
-          "sn": 57.18,
-          "bellek_mb": 1931.6
+          "koken": "85775d12a281691b7d23abcfdc6e62cff6306c2796640b72bced310f2f64445e",
+          "tablo": 3,
+          "sayisal": 34,
+          "dogrulama": 31,
+          "sn": 38.05,
+          "bellek_mb": 1772.2
         },
         {
-          "url": "https://bmcplantbiol.biomedcentral.com/counter/pdf/10.1186/s12870-025-06065-0",
+          "url": "https://bmcplantbiol.biomedcentral.com/counter/pdf/10.1186/s12870-025-06094-9",
           "durum": "islendi",
-          "koken": "9cc2df3ed699564a25a28b671e6e19e0b43321549c9b085003644af5d6608fa6",
-          "tablo": 6,
-          "sayisal": 463,
-          "dogrulama": 383,
-          "sn": 128.94,
-          "bellek_mb": 2087.7
-        },
-        {
-          "url": "https://cdn.istanbul.edu.tr/file/JTA6CLJ8T5/DD35C7B1871340BCAA2E9CA1E0A8BD89",
-          "durum": "islendi",
-          "koken": "f1ad1539869488a2eff91017b18d562825ea7853e90224399965bc93855c3376",
-          "tablo": 1,
-          "sayisal": 4,
-          "dogrulama": 4,
-          "sn": 32.44,
-          "bellek_mb": 1751.7
-        },
-        {
-          "url": "https://chembioagro.springeropen.com/counter/pdf/10.1186/s40538-025-00733-x",
-          "durum": "islendi",
-          "koken": "e86e1ad8c4be5a79bdff94dddd7f7e8487160e6f1f0ca18afa0ef7d2a848906c",
+          "koken": "a01115becf87d9aea8e247d2c08020b1972ce951913d24ac979c6ec992dcf4fa",
           "tablo": 4,
-          "sayisal": 152,
-          "dogrulama": 104,
-          "sn": 211.94,
-          "bellek_mb": 3170.3
+          "sayisal": 519,
+          "dogrulama": 438,
+          "sn": 121.77,
+          "bellek_mb": 2186.7
         },
         {
-          "url": "https://content.sciendo.com/downloadpdf/journals/jas/62/1/article-p79.pdf",
+          "url": "https://cdn.istanbul.edu.tr/file/JTA6CLJ8T5/E798A5A7E3474CDB95FE837644340A00",
           "durum": "islendi",
-          "koken": "965516c863e725cc4692c0448f43417b14f776003d64c12f8ec9793caa756268",
-          "tablo": 1,
-          "sayisal": 250,
-          "dogrulama": 180,
-          "sn": 89.07,
-          "bellek_mb": 2057.3
+          "koken": "08068c076235bb55d012ac5894587a21f99f880c299c723fc2c42e5e671b2ec0",
+          "tablo": 2,
+          "sayisal": 164,
+          "dogrulama": 147,
+          "sn": 54.22,
+          "bellek_mb": 1796.9
         },
         {
-          "url": "https://czasopisma.up.lublin.pl/asphc/article/download/5363/3615",
+          "url": "https://content.sciendo.com/downloadpdf/journals/jvetres/60/3/article-p227.pdf",
           "durum": "islendi",
-          "koken": "78d827736dcbcdc1f519e8aa879ad3f2fa46666a919689977b253909457d38a7",
-          "tablo": 5,
-          "sayisal": 267,
-          "dogrulama": 138,
-          "sn": 68.73,
-          "bellek_mb": 1883.2
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/1029936",
-          "durum": "islendi",
-          "koken": "d4cecdaa7ebe2f206eb6d713ea01cfaaa07f09794ba84c91618de86df8eabff3",
-          "tablo": 0,
+          "koken": "bbb0d7e595d603a8715aa4f99dd68a5933fb6b124173582e9dd67249b2615582",
+          "tablo": 2,
           "sayisal": 0,
-          "dogrulama": 0,
-          "sn": 39.5,
-          "bellek_mb": 1770.9
+          "dogrulama": 2,
+          "sn": 38.38,
+          "bellek_mb": 1760.9
         },
         {
-          "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/7649/3706",
+          "url": "https://czasopisma.up.lublin.pl/asphc/article/download/5390/3677",
           "durum": "islendi",
-          "koken": "51f1a406b1617d659cadaa976db8e113995261c359b25bc0f6fda0bdf63ee6e9",
-          "tablo": 8,
-          "sayisal": 231,
-          "dogrulama": 200,
-          "sn": 78.06,
-          "bellek_mb": 1905.0
+          "koken": "41a398ae57ae9034ac7bf423267d09771e2a8944858f326f10a104ae4749d4df",
+          "tablo": 5,
+          "sayisal": 52,
+          "dogrulama": 11,
+          "sn": 41.08,
+          "bellek_mb": 1924.1
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/1035503",
+          "durum": "islendi",
+          "koken": "1bd9a80dd97bf69ea79b89c6201a0f94141abce9e376221a7e368ef6674325c4",
+          "tablo": 4,
+          "sayisal": 77,
+          "dogrulama": 63,
+          "sn": 43.34,
+          "bellek_mb": 1885.1
+        },
+        {
+          "url": "https://agrifoodscience.com/index.php/TURJAF/article/download/8103/3885",
+          "durum": "islendi",
+          "koken": "86491005e05b85ab9efa2113ae07672f1eb3fec6eb2bc991d4c36443093d3942",
+          "tablo": 10,
+          "sayisal": 413,
+          "dogrulama": 364,
+          "sn": 75.82,
+          "bellek_mb": 1967.1
+        },
+        {
+          "url": "https://bmcplantbiol.biomedcentral.com/counter/pdf/10.1186/s12870-025-06124-6",
+          "durum": "islendi",
+          "koken": "317da18d97d7ac2bda84fdb40388c22459b15ecdabac472c6ff0561cf175ddac",
+          "tablo": 5,
+          "sayisal": 263,
+          "dogrulama": 20,
+          "sn": 59.64,
+          "bellek_mb": 1818.6
         }
       ]
     },
     "yontem": "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)",
     "belge": {
       "kesfedilen_pdf": 6886,
-      "islenen_benzersiz": 199,
-      "islenen_adres": 199,
+      "islenen_benzersiz": 207,
+      "islenen_adres": 207,
       "mukerrer_adres": 0,
       "mukerrer_orani_yuzde": 0.0,
       "durum": {
         "hata": 12,
-        "islendi": 199,
+        "islendi": 207,
         "pdf_degil": 21,
         "robots_yasagi": 8
       }
     },
     "kayit": {
-      "sayisal": 33870,
-      "etiket_ve_birimli": 8015,
-      "dogrulama_kuyrugu": 26022,
+      "sayisal": 35392,
+      "etiket_ve_birimli": 8469,
+      "dogrulama_kuyrugu": 27098,
       "kaynak_baglantili_yuzde": 100.0,
       "il_kapsami": 0,
-      "urunlu": 27897,
-      "bilimsel_arastirma": 177,
+      "urunlu": 28736,
+      "bilimsel_arastirma": 185,
       "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"
     },
     "kapsam": {
       "il": 81,
       "ilce": 278,
       "konular": {
-        "yem_bitkileri": 53,
-        "hastalik_zararli": 51,
-        "hayvan_besleme": 23,
-        "tarim_ekonomisi": 20,
-        "bitki_islahi": 17,
-        "hasat_depolama": 17,
+        "yem_bitkileri": 57,
+        "hastalik_zararli": 55,
+        "hayvan_besleme": 25,
+        "tarim_ekonomisi": 21,
+        "bitki_islahi": 18,
+        "hasat_depolama": 18,
+        "teknik_yayin": 17,
         "gubreleme": 16,
-        "teknik_yayin": 16,
-        "uretim_maliyeti": 15,
+        "uretim_maliyeti": 16,
         "iklim_kuraklik": 13,
         "sulama_su_tuketimi": 11,
         "mekanizasyon": 8,
         "toprak_verimliligi": 7,
+        "hayvan_islahi": 5,
         "tescilli_cesit": 5,
         "tarim_teknolojisi": 4,
-        "hayvan_islahi": 4,
         "arastirma_projesi": 2,
         "biyolojik_mucadele": 2
       }
     },
     "dogrulama_nedenleri": {
-      "birim yok": 14898,
-      "satır etiketi yok": 6247,
-      "tablo yapısı şüpheli (birleşik hücre)": 4509,
-      "birim çelişkili (başlık ve satır)": 201,
-      "tabloda sayısal hücre yok": 139,
+      "birim yok": 15521,
+      "satır etiketi yok": 6636,
+      "tablo yapısı şüpheli (birleşik hücre)": 4562,
+      "birim çelişkili (başlık ve satır)": 204,
+      "tabloda sayısal hücre yok": 147,
       "tablo okunamadı (satır ya da hücre yok)": 26,
       "Docling okuyamadı: ConversionError": 2
     },
     "dogrulama_on_tarama": {
-      "kuyruk_satiri": 26022,
-      "incelenecek_tablo": 672,
+      "kuyruk_satiri": 27098,
+      "incelenecek_tablo": 700,
       "siniflar": {
-        "tablo_okunamadi": 4537,
+        "tablo_okunamadi": 4590,
         "istatistik_satiri": 649,
-        "etiket_yok_tanimlayici_olabilir": 6136,
-        "birim_ust_baslikta_olabilir": 5810,
-        "birim_belgede_yok": 8457,
-        "insan_incelemesi": 433
+        "etiket_yok_tanimlayici_olabilir": 6525,
+        "birim_ust_baslikta_olabilir": 6333,
+        "birim_belgede_yok": 8557,
+        "insan_incelemesi": 444
       },
       "en_buyuk_tablolar": [
         {
@@ -54770,30 +57937,30 @@
         "cc": 2398,
         "yalniz_bilgi": 2009
       },
-      "islenen_pdf": 199,
-      "sayisal_veri_cikan_belge": 154,
+      "islenen_pdf": 207,
+      "sayisal_veri_cikan_belge": 161,
       "ozet_bilgisi": {
-        "yayin": 6000,
-        "ozetli": 4729,
-        "sayili_bulgu": 447,
+        "yayin": 6200,
+        "ozetli": 4912,
+        "sayili_bulgu": 470,
         "kullanim": {
-          "analiz edilebilir; türev ve çeviri yayımlanmaz": 565,
-          "işlenebilir; atıfla alıntı ve türev serbest": 1353,
+          "analiz edilebilir; türev ve çeviri yayımlanmaz": 601,
+          "işlenebilir; atıfla alıntı ve türev serbest": 1390,
           "işlenebilir; atıfla, aynı lisansla": 15,
-          "işlenebilir; kamu malı": 14,
-          "işlenebilir; ticari olmayan kullanım": 611,
+          "işlenebilir; kamu malı": 15,
+          "işlenebilir; ticari olmayan kullanım": 643,
           "kapalı erişim: yalnız künye ve özet bilgisi": 1803,
-          "lisans: belirtilmemiş; kullanım: yalnız bilgi": 1597,
-          "lisans: other-oa; kullanım: yalnız bilgi": 42
+          "lisans: belirtilmemiş; kullanım: yalnız bilgi": 1688,
+          "lisans: other-oa; kullanım: yalnız bilgi": 45
         }
       },
       "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır."
     },
     "kaynak_tuketimi": {
-      "cpu_sn": 18.3,
-      "tepe_bellek_mb": 102.0,
-      "alt_surec_tepe_mb": 3170.3,
-      "durum_dosyasi_kb": 29148.0
+      "cpu_sn": 14.9,
+      "tepe_bellek_mb": 48.8,
+      "alt_surec_tepe_mb": 2186.7,
+      "durum_dosyasi_kb": 30156.0
     },
     "publish_enabled": false
   }
