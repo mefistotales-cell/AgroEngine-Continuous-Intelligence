@@ -8,6 +8,8 @@
 #   deploy           — AgroEngine'i DEPLOY_REF (commit) ile /opt/agroengine'e kurar, 4 saatlik systemd zamanlayıcısını açar
 #   services         — V10-C: SearXNG (Docker, yalnızca 127.0.0.1:8888) ve Scrapy; deploy'dan sonra çalışır, doğrular
 #   status           — servis, zamanlayıcı, son kalp atışı ve kesintisiz çalışma kaydı
+#   bridge-setup     — salt okunur MZA köprüsü (127.0.0.1:8788). 8765 ve 8888 açılmaz; mevcut servisler durmaz
+#   bridge-status    — anlık görüntü yaşı, mza-read ve cloudflared (yalnız okur; sır yazdırılmaz)
 # Her adım tekrar çalıştırılabilir (idempotent). SSH portu SSH_PORT ile verilir (varsayılan 22666).
 set -euo pipefail
 
@@ -341,6 +343,171 @@ status() {
   fi
 }
 
+# Salt okunur köprü. Mevcut döngü, stres, bekçi ve SearXNG birimlerine dokunmaz.
+# Sırlar /etc/agroengine/*.env içindedir; bu işlev değerlerini yazdırmaz.
+bridge_env_denetle() {
+  [ -s /etc/agroengine/mza-read.env ] || { echo "HATA: mza-read.env yok" >&2; exit 1; }
+  [ -s /etc/agroengine/cloudflared.env ] || { echo "HATA: cloudflared.env yok" >&2; exit 1; }
+  [ "$(stat -c %a /etc/agroengine/mza-read.env)" = "600" ] || { echo "HATA: mza-read.env kipi 0600 değil" >&2; exit 1; }
+  [ "$(stat -c %a /etc/agroengine/cloudflared.env)" = "600" ] || { echo "HATA: cloudflared.env kipi 0600 değil" >&2; exit 1; }
+  python3 - <<'PY'
+import sys
+from pathlib import Path
+
+def load(path):
+    out = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        out[key] = value
+    return out
+
+mza = load("/etc/agroengine/mza-read.env")
+if len(mza.get("MZA_READ_TOKEN", "")) < 40:
+    sys.stderr.write("HATA: MZA_READ_TOKEN 40 karakterden kısa\n")
+    raise SystemExit(1)
+if mza.get("PUBLISH_BRIDGE") != "off":
+    sys.stderr.write("HATA: PUBLISH_BRIDGE off olmalı\n")
+    raise SystemExit(1)
+if mza.get("MZA_ARCHIVE_SNAPSHOT") != "/var/lib/agroengine/snapshot/research-readonly.duckdb":
+    sys.stderr.write("HATA: anlık görüntü yolu sabit değil\n")
+    raise SystemExit(1)
+if mza.get("MZA_UVICORN_APP") != "app.mza_read_api:app":
+    sys.stderr.write("HATA: API modülü sabit değil\n")
+    raise SystemExit(1)
+root = mza.get("MZA_APP_ROOT", "")
+api = Path(root) / "app" / "mza_read_api.py"
+if not root.startswith("/") or ".." in root.split("/") or not api.is_file():
+    sys.stderr.write("HATA: MZA-Research-Core app/mza_read_api.py yok (ayrı kurulum; bu depoya kopyalanmaz)\n")
+    raise SystemExit(1)
+tunnel = load("/etc/agroengine/cloudflared.env")
+if len(tunnel.get("TUNNEL_TOKEN", "")) < 40:
+    sys.stderr.write("HATA: TUNNEL_TOKEN geçersiz\n")
+    raise SystemExit(1)
+print("sır uzunluğu uygun; değer yazılmadı")
+PY
+}
+
+bridge_setup() {
+  id agroengine >/dev/null 2>&1 || { echo "HATA: önce deploy" >&2; exit 1; }
+  [ -f /opt/agroengine/app/deploy/systemd/agroengine-mza-read.service ] || { echo "HATA: bu sürüm sunucuda yok; önce deploy" >&2; exit 1; }
+  betik=/opt/agroengine/app/scripts/server/refresh_mza_snapshot.sh
+  [ -f "$betik" ] || { echo "HATA: anlık görüntü betiği yok; önce bu sürümü deploy edin" >&2; exit 1; }
+  chmod 755 "$betik"
+  bridge_env_denetle
+  say "cloudflared (resmi paket)"
+  install -d -m 755 /usr/share/keyrings
+  curl -fsSL -o /usr/share/keyrings/cloudflare-main.gpg https://pkg.cloudflare.com/cloudflare-main.gpg
+  echo 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main' > /etc/apt/sources.list.d/cloudflared.list
+  apt-get update -q
+  apt-get -y -q install cloudflared
+  [ -x /usr/bin/cloudflared ] || { echo "HATA: /usr/bin/cloudflared yok" >&2; exit 1; }
+  say "Birimler (mevcut AgroEngine servisleri yeniden başlatılmaz)"
+  install -d -o agroengine -g agroengine -m 750 /var/lib/agroengine/snapshot
+  install -m 644 \
+    /opt/agroengine/app/deploy/systemd/agroengine-mza-snapshot.service \
+    /opt/agroengine/app/deploy/systemd/agroengine-mza-snapshot.timer \
+    /opt/agroengine/app/deploy/systemd/agroengine-mza-read.service \
+    /opt/agroengine/app/deploy/systemd/cloudflared.service \
+    /etc/systemd/system/
+  if grep -E -- '--token|8765|8888' /etc/systemd/system/cloudflared.service /etc/systemd/system/agroengine-mza-read.service; then
+    echo "HATA: birim dosyası yasak port veya jeton anahtarı içeriyor" >&2
+    exit 1
+  fi
+  py=/opt/agroengine/venv/bin/python
+  [ -x "$py" ] || py=python3
+  # Yerel config yoksa uzak ingress okunur. İkisi de yoksa veya kural fazla/yasaksa durur.
+  if ! "$py" /opt/agroengine/app/scripts/server/mza_tunnel_ingress.py; then
+    systemctl stop cloudflared.service >/dev/null 2>&1 || true
+    echo "HATA: tünel girişi doğrulanamadı; cloudflared başlatılmadı" >&2
+    exit 1
+  fi
+  systemctl daemon-reload
+  if ! runuser -u agroengine -- "$betik"; then
+    echo "HATA: anlık görüntü yenilenemedi; salt okunur servis yeniden başlatılmadı" >&2
+    exit 1
+  fi
+  systemctl enable agroengine-mza-snapshot.timer
+  systemctl restart agroengine-mza-snapshot.timer
+  systemctl enable agroengine-mza-read.service
+  systemctl restart agroengine-mza-read.service
+  systemctl enable cloudflared.service
+  systemctl restart cloudflared.service
+  say "Yerel doğrulama (127.0.0.1:8788)"
+  ok=0
+  for _ in $(seq 1 20); do
+    if python3 - <<'PY'
+import json
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+def load(path):
+    out = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        out[key] = value
+    return out
+
+token = load("/etc/agroengine/mza-read.env").get("MZA_READ_TOKEN", "")
+req = urllib.request.Request("http://127.0.0.1:8788/v1/status", headers={"X-MZA-Token": token})
+try:
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        body = json.loads(resp.read().decode())
+except urllib.error.HTTPError as exc:
+    raise SystemExit(exc.code)
+except urllib.error.URLError:
+    raise SystemExit(1)
+if body.get("mode") != "read_only_snapshot" or body.get("publish_enabled") is not False:
+    raise SystemExit(3)
+print("yerel /v1/status: read_only_snapshot")
+PY
+    then ok=1; break; fi
+    sleep 1
+  done
+  [ "$ok" -eq 1 ] || { echo "HATA: yerel /v1/status doğrulanamadı" >&2; exit 1; }
+  if ss -tlnH 'sport = :8788' | awk '{print $4}' | grep -vqE '^127\.0\.0\.1:8788$'; then
+    echo "HATA: 8788 yalnız 127.0.0.1 olmalı; salt okunur servis durduruldu" >&2
+    systemctl stop agroengine-mza-read.service || true
+    exit 1
+  fi
+  cf=0
+  for _ in $(seq 1 15); do
+    if systemctl is-active -q cloudflared.service; then cf=1; break; fi
+    sleep 1
+  done
+  if [ "$cf" -ne 1 ]; then
+    echo "HATA: cloudflared çalışmıyor" >&2
+    exit 1
+  fi
+  echo "köprü kuruldu: salt okunur, yerel"
+}
+
+bridge_status() {
+  say "Anlık görüntü yaşı"
+  snap=/var/lib/agroengine/snapshot/research-readonly.duckdb
+  if [ -f "$snap" ]; then
+    stat -c 'boyut_bayt=%s zaman=%y' "$snap"
+    python3 -c 'import os,sys,time; print("yas_saniye=%d" % int(time.time()-os.stat(sys.argv[1]).st_mtime))' "$snap"
+  else
+    echo "anlık görüntü yok"
+  fi
+  say "agroengine-mza-read.service"
+  systemctl is-active agroengine-mza-read.service || true
+  systemctl status agroengine-mza-read.service --no-pager -n 0 2>&1 | head -8 || true
+  say "cloudflared.service"
+  systemctl is-active cloudflared.service || true
+  systemctl status cloudflared.service --no-pager -n 0 2>&1 | head -8 || true
+  if [ -s /etc/agroengine/mza-read.env ]; then echo "mza-read.env: var"; else echo "mza-read.env: yok"; fi
+  if [ -s /etc/agroengine/cloudflared.env ]; then echo "cloudflared.env: var"; else echo "cloudflared.env: yok"; fi
+  say "Dinleme (bu adım port açmaz)"
+  ss -tlnH | awk '$4 ~ /:(8788|8765|8888)$/' || true
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;
@@ -353,5 +520,7 @@ case "$STEP" in
   stres-baslat) stres_baslat ;;
   stres-durdur) stres_durdur ;;
   stres-durum) stres_durum ;;
-  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status)" >&2; exit 2 ;;
+  bridge-setup) bridge_setup ;;
+  bridge-status) bridge_status ;;
+  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status | bridge-setup | bridge-status)" >&2; exit 2 ;;
 esac

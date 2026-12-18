@@ -120,8 +120,18 @@ def _metin(kayit):
                      kayit.get("tablo_metni") or ""))
 
 
-def _anahtar_var(kayit, adlar):
-    return any(a in adlar or a.split("_")[0] in adlar for a in (kayit.get("alan_ozeti") or {}))
+# ortak_sinif.kayit_hazirla alan_ozeti'ni kurarken dışarıda bıraktığı anahtarlar (aynı sözleşme).
+ALAN_OZETI_DISI = frozenset({"digest", "sha256", "first_seen", "seen_at", "_metin_alanlari", "eski", "anahtar"})
+
+
+def _anahtar_var(d, adlar):
+    """Ham payload'da (ortak_sinif.payload_coz çıktısı) adlardan biri alan adı olarak var mı?
+
+    Eskiden ortak_sinif'in alan_ozeti'ne bakılırdı; main'de alan_ozeti haber kimliği olmayan kayıtlarda boş ({})
+    bırakıldığı için kimliksiz kayıtlarda coğrafya/ürün/ekonomik alanlar yanlışlıkla "yok" sayılıyordu.
+    Alan kümesi alan_ozeti ile aynıdır: payload_coz birleşik sözlüğü, ALAN_OZETI_DISI hariç; değer boş olsa da
+    alanın kendisi sayılır."""
+    return any(a in adlar or a.split("_")[0] in adlar for a in (d or {}) if a not in ALAN_OZETI_DISI)
 
 
 def kayit_turu(karar):
@@ -169,11 +179,11 @@ def alan_durumlari(karar, kayit, d=None):
     elif tur == "yapisal":
         for a in ("ozet", "icerik"):
             sonuc[a] = ("uygulanmaz", "yapisal_kayit")
-    if karar.get("cografya") or _anahtar_var(kayit, COGRAFYA_ANAHTAR):
+    if karar.get("cografya") or _anahtar_var(d, COGRAFYA_ANAHTAR):
         sonuc["cografi_kapsam"] = ("var", "sozluk" if karar.get("cografya") else "payload_alani")
     else:
         sonuc["cografi_kapsam"] = ("yok", "")
-    if karar.get("birincil_konu") or _anahtar_var(kayit, URUN_ANAHTAR):
+    if karar.get("birincil_konu") or _anahtar_var(d, URUN_ANAHTAR):
         sonuc["urun_sektor"] = ("var", karar.get("birincil_konu") or "payload_alani")
     else:
         sonuc["urun_sektor"] = ("yok", "")
@@ -187,7 +197,7 @@ def alan_durumlari(karar, kayit, d=None):
             ok = bool(kayit.get("doi")) or nit.get("kaynak_turu") in ("akademik", "akademik_kurum")
             sonuc[alan] = ("var", nit.get("kaynak_turu") or "doi") if ok else ("yok", f"kaynak_turu={nit.get('kaynak_turu')}")
         elif alan == "ekonomik_veri":
-            ok = bool(EKONOMIK_DESEN.search(metin)) or _anahtar_var(kayit, EKONOMIK_ANAHTAR) or bool(_dolu(d, EKONOMIK_ANAHTAR))
+            ok = bool(EKONOMIK_DESEN.search(metin)) or _anahtar_var(d, EKONOMIK_ANAHTAR) or bool(_dolu(d, EKONOMIK_ANAHTAR))
             sonuc[alan] = ("var", "") if ok else ("yok", "sayi_birim_deseni_bulunamadi")
         else:
             ok = bool(TEKNIK_DESEN.search(metin))
@@ -326,15 +336,57 @@ def tara(hamlar, sozluk=None):
     return son, say
 
 
-def rapor(son, say, en_cok):
-    """Sayım, mutabakat ve görev adayları. Her kayıtta her alan tek durumda sayılmalı (tutar)."""
+def kuyruktaki_gorevler(kuyruk):
+    """Kuyruk SQLite'ında zaten bulunan görev kimlikleri (salt okunur; dosya yoksa boş küme).
+
+    Dosya varsa ama okunamıyorsa hata yükselir: mevcut görevler bilinmeden seçim yapılmaz."""
+    yol = Path(kuyruk)
+    if not yol.is_file():
+        return set()
+    import sqlite3
+    c = sqlite3.connect(f"{yol.resolve().as_uri()}?mode=ro", uri=True, timeout=20)
+    try:
+        if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='gorevler'").fetchone():
+            return set()
+        return {r[0] for r in c.execute("SELECT gorev_id FROM gorevler")}
+    finally:
+        c.close()
+
+
+def rapor(son, say, en_cok, mevcut=None, hazine_okuma=None):
+    """Sayım, mutabakat ve görev adayları.
+
+    Mutabakat (tutar): her kayıtta her alan tek durumda sayılmış olmalı (alan sayımları = kayit) VE teknik_hata = 0
+    VE hazine okumasında tablo/satır okuma hatası = 0. Karantina bilinçli dışlamadır, kayıp sayılmaz; ayrıca raporlanır.
+    mevcut: kuyrukta zaten bulunan görev kimlikleri. --en-cok sınırı yalnız kuyrukta olmayan (yeni) adaylara uygulanır;
+    böylece ardışık koşular kalan adaylara ilerler."""
+    mevcut = mevcut or set()
     adaylar = [g for s in son.values() if s["arastirilacak"] for g in gorev_tanimlari(s)]
     sira = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
     adaylar.sort(key=lambda g: (sira.get(g["oncelik"], 9), g["gorev_id"]))
     alan = {a: {d: say.get(f"alan:{a}:{d}", 0) for d in DURUMLAR} for a, _ in ALANLAR}
-    tutar = all(sum(v.values()) == say.get("kayit", 0) for v in alan.values())
-    secilen = adaylar if en_cok is None else adaylar[:en_cok]
-    return {"kayit": say.get("kayit", 0), "teknik_hata": say.get("teknik_hata", 0),
+    kayit = say.get("kayit", 0)
+    teknik = say.get("teknik_hata", 0)
+    alan_tutar = all(sum(v.values()) == kayit for v in alan.values())
+    ho = dict(hazine_okuma or {})
+    karantina_neden = {k[len("karantina:"):]: v for k, v in sorted(ho.items()) if k.startswith("karantina:")}
+    karantina = sum(karantina_neden.values())
+    okuma_hatasi = {k: ho[k] for k in ("tablo_okunamadi", "satir_ayristirilamadi") if ho.get(k)}
+    tutar = alan_tutar and teknik == 0 and not okuma_hatasi
+    yeni_adaylar = [g for g in adaylar if g["gorev_id"] not in mevcut]
+    kuyrukta_mevcut = len(adaylar) - len(yeni_adaylar)
+    secilen = yeni_adaylar if en_cok is None else yeni_adaylar[:max(en_cok, 0)]
+    mutabakat = {
+        "okunan": kayit + teknik + karantina + sum(okuma_hatasi.values()),
+        "degerlendirilen": kayit, "teknik_hata": teknik, "karantina": karantina,
+        "okuma_hatasi": sum(okuma_hatasi.values()), "alan_sayimi_tutar": alan_tutar,
+        "kural": "tutar = alan_sayimi_tutar ve teknik_hata = 0 ve okuma_hatasi = 0; karantina bilinçli dışlamadır",
+    }
+    mutabakat["tutar"] = tutar
+    return {"kayit": kayit, "teknik_hata": teknik,
+            "teknik_hata_turu": {k[len("teknik_hata:"):]: v for k, v in sorted(say.items()) if k.startswith("teknik_hata:")},
+            "karantina": karantina, "karantina_neden": karantina_neden, "okuma_hatasi": okuma_hatasi,
+            "mutabakat": mutabakat,
             "eksik_bilgili_kayit": say.get("eksik_bilgili_kayit", 0), "tekil_kimlik": len(son),
             "tekrar_surumu": say.get("tekrar_surumu", 0), "veri_kumesinde_toplanan_satir": say.get("veri_kumesi_satiri", 0),
             "kayit_turu": {k[11:]: v for k, v in say.items() if k.startswith("kayit_turu:")}, "alan": alan, "tutar": tutar,
@@ -343,7 +395,8 @@ def rapor(son, say, en_cok):
             "yonlendirilen": {k[14:]: v for k, v in say.items() if k.startswith("yonlendirilen:")},
             "gorev_adayi": len(adaylar), "gorev_adayi_alan": dict(Counter(json.loads(g["gerekce"].split("; ", 1)[1])["alan"]
                                                                           for g in adaylar)),
-            "kuyruga_verilecek": len(secilen), "sonraki_kosuya_kalan": len(adaylar) - len(secilen),
+            "kuyrukta_mevcut": kuyrukta_mevcut, "yeni_aday": len(yeni_adaylar),
+            "kuyruga_verilecek": len(secilen), "sonraki_kosuya_kalan": len(yeni_adaylar) - len(secilen),
             "uzmanlik_dagilimi": dict(Counter(u for g in adaylar for u in json.loads(g["gerekce"].split("; ", 1)[1])["uzmanlik"])),
             "not": "Eksik alan doldurulmadı; yalnız işaretlendi. Ekonomik/teknik/bilimsel alan yalnız ilgili motorda arandı."}, secilen
 
@@ -355,24 +408,29 @@ def main(argv=None):
     t.add_argument("--db", required=True, help="bilgi hazinesi DuckDB (salt okunur)")
     t.add_argument("--cikti", required=True)
     t.add_argument("--kuyruk", help="araştırma kuyruğu SQLite (verilmezse yalnız rapor)")
-    t.add_argument("--en-cok", type=int, default=500, help="bu koşuda kuyruğa verilecek en çok görev (kalan sayılır)")
+    t.add_argument("--en-cok", type=int, default=500,
+                   help="bu koşuda kuyruğa verilecek en çok YENİ görev; kuyrukta olanlar atlanır, kalan sayılır")
     a = p.parse_args(argv)
     cikti = o.yol_guvenli(a.cikti)
     cikti.mkdir(parents=True, exist_ok=True)
     bas = time.monotonic()
+    kuyruk = o.yol_guvenli(a.kuyruk) if a.kuyruk else None
     son, say = tara(o.hazine_kayitlari(a.db))
-    r, secilen = rapor(son, say, a.en_cok)
-    r["hazine_okuma"] = getattr(o.hazine_kayitlari, "sayac", {})
-    if a.kuyruk:
+    hazine_okuma = dict(getattr(o.hazine_kayitlari, "sayac", {}) or {})
+    mevcut = kuyruktaki_gorevler(kuyruk) if kuyruk else set()
+    r, secilen = rapor(son, say, a.en_cok, mevcut=mevcut, hazine_okuma=hazine_okuma)
+    r["hazine_okuma"] = hazine_okuma
+    if kuyruk:
         from app import arastirma_kuyrugu as aq
-        r["kuyruk"] = aq.uret(str(o.yol_guvenli(a.kuyruk)), secilen)
+        r["kuyruk"] = aq.uret(str(kuyruk), secilen)
     else:
         r["kuyruk"] = "verilmedi"
     r["sure_sn"] = round(time.monotonic() - bas, 1)
     (cikti / "eksik_raporu.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps({k: r[k] for k in ("kayit", "teknik_hata", "eksik_bilgili_kayit", "tekil_kimlik", "tekrar_surumu",
-                                        "gorev_adayi", "kuyruga_verilecek", "tutar", "kuyruk", "sure_sn")}, ensure_ascii=False))
-    return 0 if r["tutar"] and not r["teknik_hata"] else 1
+    print(json.dumps({k: r[k] for k in ("kayit", "teknik_hata", "karantina", "eksik_bilgili_kayit", "tekil_kimlik",
+                                        "tekrar_surumu", "gorev_adayi", "kuyrukta_mevcut", "kuyruga_verilecek",
+                                        "sonraki_kosuya_kalan", "tutar", "kuyruk", "sure_sn")}, ensure_ascii=False))
+    return 0 if r["tutar"] else 1
 
 
 if __name__ == "__main__":

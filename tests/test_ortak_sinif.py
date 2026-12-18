@@ -539,3 +539,142 @@ def test_iliskilendirme_karma_tohumundan_bagimsiz():
     cikti = {subprocess.run([sys.executable, "-c", kod], capture_output=True, text=True, check=True, cwd=ROOT,
                             env={**os.environ, "PYTHONHASHSEED": t, "PYTHONPATH": str(ROOT)}).stdout for t in ("1", "2", "3")}
     assert len(cikti) == 1 and json.loads(cikti.pop())
+
+
+def test_varsayilan_cagir_eszamanli_saglayici_yarismaz(monkeypatch):
+    """Paralel iki iş parçacığı farklı sağlayıcı kullandığında LAST_PROVIDER yarışmamalı."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    from app import model_router
+
+    bariyer = threading.Barrier(2, timeout=5)
+
+    def sahte_route(payload, system=None, validate=None):
+        ad = payload["beklenen"]
+        model_router.LAST_PROVIDER["name"] = ad
+        model_router._LAST_PROVIDER_LOCAL.name = ad
+        # İki iş parçacığı birbirinin global LAST_PROVIDER değerini ezsin; thread-local etkilenmemeli.
+        bariyer.wait()
+        return json.dumps({"onerilen_motor": "ortak_muhakeme", "guven": 0.9})
+
+    monkeypatch.setattr(model_router, "route", sahte_route)
+    cagir = o.varsayilan_cagir()
+    with ThreadPoolExecutor(max_workers=2) as havuz:
+        f1 = havuz.submit(cagir, {"beklenen": "groq"})
+        f2 = havuz.submit(cagir, {"beklenen": "gemini"})
+        _, p1 = f1.result(timeout=5)
+        _, p2 = f2.result(timeout=5)
+    assert (p1, p2) == ("groq", "gemini")
+
+
+def test_karsilastir_akis_ve_ai_butce_0_gereksiz_ikinci_yazim_atlar(tmp_path, sz):
+    """Akış tabanlı karsilastir bütünlük/sürüm/örneklem eşitliğini korur; değişmeyen kayıtlarda 2. yazım atlanır."""
+    jsonl = tmp_path / "veri.jsonl"
+    satirlar = [
+        {"anahtar": "intake_versions|n1:d1", "depo": "intake_versions", "tur": "haber",
+         "payload": json.dumps({"identity": "n1", "digest": "d1", "first_seen": "2026-12-01",
+                                "title": "Buğday kuraklık ve sulama raporu", "description": "Verim analizi", "url": "https://fao.org/1"})},
+        {"anahtar": "intake_versions|n1:d2", "depo": "intake_versions", "tur": "haber",
+         "payload": json.dumps({"identity": "n1", "digest": "d2", "first_seen": "2026-12-02",
+                                "title": "Buğday kuraklık ve sulama raporu güncel", "description": "Verim analizi", "url": "https://fao.org/1"})},
+        {"anahtar": "knowledge_entries|k1", "depo": "knowledge_entries", "tur": "arastirma",
+         "title": "Süt sığırcılığı yem rasyonu ve verim", "description": "Hayvancılık maliyeti ve üretim analizi",
+         "content": "Detaylı hayvancılık araştırması " * 5, "source": "tarim.gov.tr", "url": "https://tarim.gov.tr/a"},
+    ]
+    jsonl.write_text("\n".join(json.dumps(s, ensure_ascii=False) for s in satirlar) + "\n", encoding="utf-8")
+    r = o.karsilastir(tmp_path / "out", jsonl=[str(jsonl)], ai_butce=0, ornek=10, tohum=7, kosu="akis1")
+    assert r["tutar"] is True and r["giren"] == 3 and r["islenen"] == 3 and r["atlanan_sayi"] == 0
+    assert r["butunluk"]["payload_kaybi"] == 0 and r["butunluk"]["sonuc"] == "basarili"
+    assert r["surum"]["surumlu_haber"] == 1 and r["surum"]["tekrar_surumu"] == 1
+    assert r["yazim"]["son"]["yeni_surum"] == 0
+    assert (tmp_path / "out" / "ornek_etiketleme.csv").is_file()
+    assert (tmp_path / "out" / "ornek_anahtar.csv").is_file()
+
+
+def test_eszamanli_soguk_baslatma_ve_yazim_kilitlenmez(tmp_path, sz):
+    """6 iş parçacığı Barrier ile soğuk DB'yi aynı anda açıp yazdığında database is locked oluşmamalı."""
+    kararlar = [o.siniflandir(k, sz) for k in KAYIT]
+    for tur in range(30):
+        db = tmp_path / f"cold_{tur}.sqlite"
+        bariyer = threading.Barrier(6, timeout=5)
+        hatalar = []
+
+        def is_():
+            try:
+                bariyer.wait()
+                o.Depo(db).kararlari_yaz("p", kararlar)
+            except Exception as e:  # noqa: BLE001
+                hatalar.append(e)
+
+        th = [threading.Thread(target=is_) for _ in range(6)]
+        for t in th:
+            t.start()
+        for t in th:
+            t.join()
+        assert not hatalar, (tur, hatalar)
+        assert o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == len(KAYIT)
+
+
+def test_eszamanli_okuma_ve_yazma_yukseltme_kilitlenmez(tmp_path, sz):
+    """Aynı anda okuyan ve yazan iş parçacıkları kilitlenmemeli ve kısmi/bozuk kayıt görünmemeli."""
+    db = tmp_path / "rw.sqlite"
+    o.Depo(db)
+    kararlar = [o.siniflandir(k, sz) for k in KAYIT]
+    bariyer = threading.Barrier(8, timeout=5)
+    hatalar = []
+    okunan_sayilar = []
+
+    def yazici(idx):
+        try:
+            bariyer.wait()
+            for r in range(5):
+                o.Depo(db).kararlari_yaz(f"w{idx}_{r}", kararlar)
+        except Exception as e:  # noqa: BLE001
+            hatalar.append(e)
+
+    def okuyucu():
+        try:
+            bariyer.wait()
+            for _ in range(10):
+                n = o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0]
+                okunan_sayilar.append(n)
+                o.Depo(db).son_kararlar()
+        except Exception as e:  # noqa: BLE001
+            hatalar.append(e)
+
+    th = [threading.Thread(target=yazici, args=(i,)) for i in range(4)] + [threading.Thread(target=okuyucu) for _ in range(4)]
+    for t in th:
+        t.start()
+    for t in th:
+        t.join()
+    assert not hatalar, hatalar
+    assert all(n in (0, len(KAYIT)) for n in okunan_sayilar), okunan_sayilar
+    assert o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == len(KAYIT)
+
+
+def test_coklu_surec_soguk_wal_baslatma_kilitlenmez(tmp_path):
+    """Farklı OS süreçleri aynı soğuk SQLite dosyasını eşzamanlı açıp yazdığında hata oluşmamalı."""
+    import subprocess
+    import sys
+
+    db = tmp_path / "multiproc.sqlite"
+    kod = (
+        "import sys; from app import ortak_sinif as o; "
+        "sz = o.Sozluk.yukle(); "
+        "k = [o.siniflandir({'id': 'k0', 'title': 'Kuraklık ve sulama', 'description': 'Damla sulama'}, sz)]; "
+        "o.Depo(sys.argv[1]).kararlari_yaz('mp', k)"
+    )
+    proclar = [
+        subprocess.Popen(
+            [sys.executable, "-c", kod, str(db)],
+            cwd=ROOT,
+            env={**os.environ, "PYTHONPATH": str(ROOT)},
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        for _ in range(4)
+    ]
+    sonuclar = [(p.wait(timeout=30), p.stderr.read()) for p in proclar]
+    assert all(rc == 0 for rc, _ in sonuclar), sonuclar
+    assert o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == 1

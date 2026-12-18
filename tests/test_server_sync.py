@@ -293,3 +293,36 @@ def test_world_candidates_stored_separately_without_duplicates(tmp_path):
     with pytest.raises(ValueError):
         ss.validate(bundle)
 
+
+
+def test_ingest_esigi_asan_hazineyi_sikistirir(tmp_path, monkeypatch):
+    """16 Aralık 2026 eşitleme hatası: paket birleştirmesi dosyayı büyütür; ingest sonunda eşiği aşan hazine
+    içerik ve kısıtlar korunarak yeniden yazılır, boyut denetimi sıkıştırılmış dosyayı görür."""
+    from app import consistency
+    gercek = consistency.shrink_if_large
+    cagri = []
+
+    def kayitli(archive, limit=consistency.SHRINK_AT):
+        cagri.append(str(archive))
+        return gercek(archive, limit=0)
+    monkeypatch.setattr(consistency, "shrink_if_large", kayitli)
+    archive, status = tmp_path / "research.duckdb", tmp_path / "server-status.json"
+    bundle = ss.export(make_state(tmp_path), tmp_path / "bundle.json", code_version="abc")
+    s = ss.ingest(bundle, archive, status)
+    assert cagri == [str(archive)]
+    assert s["archive_shrink"] and s["archive_shrink"]["after"] <= s["archive_shrink"]["before"]
+    assert s["archive_bytes"] == archive.stat().st_size
+    parmak = consistency._fingerprint(archive)
+    ss.ingest(bundle, archive, status)  # ikinci kez: çoğalma yok, içerik aynı
+    assert consistency._fingerprint(archive) == parmak
+
+
+def test_ingest_sikistirma_hatasi_esitlemeyi_durdurmaz(tmp_path, monkeypatch):
+    from app import consistency
+
+    def bozuk(archive, limit=0):
+        raise RuntimeError("deneme")
+    monkeypatch.setattr(consistency, "shrink_if_large", bozuk)
+    bundle = ss.export(make_state(tmp_path), tmp_path / "bundle.json", code_version="abc")
+    s = ss.ingest(bundle, tmp_path / "research.duckdb", tmp_path / "server-status.json")
+    assert s["archive_shrink"]["hata"].startswith("RuntimeError") and s["server_runs"] == 2

@@ -1,0 +1,26 @@
+[Unit]
+Description=Cloudflare Tunnel (salt okunur MZA köprüsü; jeton birim dosyasında yok)
+After=network-online.target agroengine-mza-read.service
+Wants=network-online.target
+
+[Service]
+TimeoutStartSec=30
+Type=simple
+# TUNNEL_TOKEN yalnız /etc/agroengine/cloudflared.env (0600) içindedir; komut satırına yazılmaz.
+EnvironmentFile=/etc/agroengine/cloudflared.env
+ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+StateDirectory=cloudflared
+Environment=HOME=/var/lib/cloudflared
+ReadWritePaths=/var/lib/cloudflared
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -30,6 +30,7 @@ import json
 import math
 import random
 import sqlite3
+import tempfile
 import threading
 import time
 from collections import Counter, defaultdict
@@ -189,11 +190,12 @@ def kayit_hazirla(ham):
         "tarih": str(_ilk(d, "tarih", "date", "published", "created_at") or ""),
         "okuma": okuma,
         "ozet_metni": str(_ilk(d, "summary", "ozet", "description", "aciklama") or ""),
-        "haber_kimligi": str(_ilk(d, "identity", "kayit_id", "logical_key") or ""),
+        "haber_kimligi": (hk := str(_ilk(d, "identity", "kayit_id", "logical_key") or "")),
         "surum_ozeti": str(_ilk(d, "digest", "sha256") or ""),
         "gorulme": str(_ilk(d, "first_seen", "seen_at", "observed", "recorded") or ""),
-        "alan_ozeti": {k: ozet(json.dumps(v, sort_keys=True, default=str)) for k, v in d.items()
-                       if k not in ("digest", "sha256", "first_seen", "seen_at", "_metin_alanlari", "eski", "anahtar")},
+        "alan_ozeti": ({k: ozet(json.dumps(v, sort_keys=True, default=str)) for k, v in d.items()
+                        if k not in ("digest", "sha256", "first_seen", "seen_at", "_metin_alanlari", "eski", "anahtar")}
+                       if hk else {}),
         "dogrulama": str(_ilk(d, "verification", "dogrulama", "science_level", "status", "durum") or "dogrulama_yok"),
         "tablo_metni": " ; ".join(str(d.get(a) or "") for a in (ham.get("_metin_alanlari") or []) if d.get(a)),
         "eski": {"sinif": eski.get("sinif") or "eski_yok", "motor": eski.get("motor") or "eski_yok",
@@ -558,7 +560,7 @@ def varsayilan_cagir():
     def cagir(payload):
         sozluk_kontrol = lambda t: _gecerli_json(t)
         metin = model_router.route(payload, system=SISTEM, validate=sozluk_kontrol)
-        return metin, model_router.LAST_PROVIDER.get("name") or "bilinmiyor"
+        return metin, model_router.last_provider()
     return cagir
 
 
@@ -608,20 +610,56 @@ def yol_guvenli(yol):
     return p
 
 
+_DEPO_KILIT_KORUMA = threading.Lock()
+_DEPO_KILITLERI: dict[Path, threading.Lock] = {}
+
+
+def _depo_kilidi(yol: Path) -> threading.Lock:
+    """Aynı veritabanı yolunu açan tüm Depo örnekleri süreç içinde tek yazma/kurulum kilidini paylaşır."""
+    with _DEPO_KILIT_KORUMA:
+        kilit = _DEPO_KILITLERI.get(yol)
+        if kilit is None:
+            kilit = threading.Lock()
+            _DEPO_KILITLERI[yol] = kilit
+        return kilit
+
+
 class Depo:
     """Ayrı test veritabanı. Kaynak kayıtlara dokunmaz; sınıflandırma sürümleri eklenir, silinmez."""
 
     def __init__(self, yol):
         self.yol = yol_guvenli(yol)
         self.yol.parent.mkdir(parents=True, exist_ok=True)
-        self._kilit = threading.Lock()
-        con = self._ac()
-        con.executescript(SEMA)
-        con.close()
+        self._kilit = _depo_kilidi(self.yol)
+        self._hazirla()
+
+    def _hazirla(self):
+        """WAL geçişi ve şema kurulumu tek seferde, yol kilidi altında ve atomik BEGIN IMMEDIATE ile yapılır."""
+        komutlar = [s.strip() for s in SEMA.split(";") if s.strip()]
+        with self._kilit:
+            for deneme in range(6):
+                con = self._ac()
+                try:
+                    if (con.execute("PRAGMA journal_mode").fetchone() or ("",))[0].lower() != "wal":
+                        con.execute("PRAGMA journal_mode=WAL")
+                    con.execute("BEGIN IMMEDIATE")
+                    for sql in komutlar:
+                        con.execute(sql)
+                    con.execute("COMMIT")
+                    return
+                except sqlite3.OperationalError as e:
+                    if con.in_transaction:
+                        con.execute("ROLLBACK")
+                    msj = str(e).lower()
+                    if deneme < 5 and ("locked" in msj or "busy" in msj):
+                        time.sleep(0.02 * (deneme + 1) + random.uniform(0.0, 0.02))
+                        continue
+                    raise
+                finally:
+                    con.close()
 
     def _ac(self):
         con = sqlite3.connect(self.yol, timeout=30, isolation_level=None)
-        con.execute("PRAGMA journal_mode=WAL")
         con.execute("PRAGMA busy_timeout=30000")
         return con
 
@@ -635,7 +673,8 @@ class Depo:
                 con.execute("COMMIT")
                 return sonuc
             except BaseException:
-                con.execute("ROLLBACK")
+                if con.in_transaction:
+                    con.execute("ROLLBACK")
                 raise
             finally:
                 con.close()
@@ -976,42 +1015,55 @@ def kayip_alanlar(ham, hazir):
     return kayip
 
 
-def butunluk_denetimi(hamlar):
-    """Kaynak kayıt ile hazırlanan kayıt alan alan karşılaştırılır. Boş alan ile silinmiş alan ayrı sayılır.
+def _butunluk_baslat():
+    return Counter(), defaultdict(list)
 
-    'onceki_hata_kaybi': payload JSON metni çözülmeseydi (düzeltme öncesi davranış) kaybolacak alan sayısı."""
-    sayac = Counter()
-    ornek = defaultdict(list)
-    for ham in hamlar:
-        sayac["kayit"] += 1
-        ust, ic, durum = _bagimsiz_cozum(ham)
-        sayac[f"payload:{durum}"] += 1
-        h = kayit_hazirla(ham)
-        for alan, adlar in BUTUNLUK_ALANLARI.items():
-            kaynak = {**ic, **ust}
-            ad = next((a for a in adlar if a in kaynak), None)
-            if ad is None:
-                sayac[f"{alan}:kaynakta_yok"] += 1
-                continue
-            deger = kaynak[ad]
-            if deger in (None, "") or (isinstance(deger, str) and not deger.strip()):
-                sayac[f"{alan}:kaynakta_bos"] += 1
-                continue
-            hazir = h[alan]
-            if not hazir:
-                sayac[f"{alan}:kayip"] += 1
-                if len(ornek[alan]) < 5:
-                    ornek[alan].append(h["anahtar"])
-            elif str(deger) != hazir:
-                sayac[f"{alan}:farkli"] += 1
-            else:
-                sayac[f"{alan}:korundu"] += 1
-            if ad not in ust and durum == "json_metni":
-                sayac[f"{alan}:onceki_hata_kaybi"] += 1
+
+def _butunluk_ekle(acc, ham, h=None):
+    sayac, ornek = acc
+    sayac["kayit"] += 1
+    ust, ic, durum = _bagimsiz_cozum(ham)
+    sayac[f"payload:{durum}"] += 1
+    h = h if h is not None else kayit_hazirla(ham)
+    kaynak = {**ic, **ust}
+    for alan, adlar in BUTUNLUK_ALANLARI.items():
+        ad = next((a for a in adlar if a in kaynak), None)
+        if ad is None:
+            sayac[f"{alan}:kaynakta_yok"] += 1
+            continue
+        deger = kaynak[ad]
+        if deger in (None, "") or (isinstance(deger, str) and not deger.strip()):
+            sayac[f"{alan}:kaynakta_bos"] += 1
+            continue
+        hazir = h[alan]
+        if not hazir:
+            sayac[f"{alan}:kayip"] += 1
+            if len(ornek[alan]) < 5:
+                ornek[alan].append(h["anahtar"])
+        elif str(deger) != hazir:
+            sayac[f"{alan}:farkli"] += 1
+        else:
+            sayac[f"{alan}:korundu"] += 1
+        if ad not in ust and durum == "json_metni":
+            sayac[f"{alan}:onceki_hata_kaybi"] += 1
+
+
+def _butunluk_bitir(acc):
+    sayac, ornek = acc
     kayip = sum(v for k, v in sayac.items() if k.endswith(":kayip"))
     return {"sayac": dict(sorted(sayac.items())), "payload_kaybi": kayip, "kayip_ornek": dict(ornek),
             "json_hatasi": sayac["payload:json_hatasi"],
             "sonuc": "basarili" if kayip == 0 else "basarisiz"}
+
+
+def butunluk_denetimi(hamlar):
+    """Kaynak kayıt ile hazırlanan kayıt alan alan karşılaştırılır. Boş alan ile silinmiş alan ayrı sayılır.
+
+    'onceki_hata_kaybi': payload JSON metni çözülmeseydi (düzeltme öncesi davranış) kaybolacak alan sayısı."""
+    acc = _butunluk_baslat()
+    for ham in hamlar:
+        _butunluk_ekle(acc, ham)
+    return _butunluk_bitir(acc)
 
 
 # ---------------------------------------------------------------- sürüm ve tekrar
@@ -1145,6 +1197,25 @@ def eksik_haritasi(kararlar, sozluk, az_esik=10, en_cok_terim=60):
 
 # ---------------------------------------------------------------- toplu koşu
 
+def _kayit_daralt(k):
+    """Büyük ham alanları erken bırakır; yalnız AI ve eksik haritası için gereken minimum alanlar tutulur."""
+    kk = k.get("_kayit")
+    if not kk:
+        return
+    if k.get("haber_kimligi"):
+        k["_baslik_n"] = sn.normalize(kk["baslik"])
+    eksik_icin = k["durum"] == "inceleme" and k.get("neden") in ("bilinmeyen_kavram", "yetersiz_baglam")
+    if k.get("ai_gerekli"):
+        k["_kayit"] = {
+            "baslik": kk["baslik"], "aciklama": kk["aciklama"], "etiket": kk["etiket"],
+            "kaynak_konu": kk["kaynak_konu"], "icerik": kk["icerik"], "tur": kk["tur"], "kaynak": kk["kaynak"][:120], "yol": kk["yol"][:200], "eski": kk["eski"],
+        }
+    elif eksik_icin:
+        k["_kayit"] = {"baslik": kk["baslik"], "aciklama": kk["aciklama"]}
+    else:
+        k.pop("_kayit", None)
+
+
 def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure_sn=None, kosu=""):
     """Kural sonucu önce yazılır; yapay zekâ ardından gelir ve süre dolarsa kalanlar kuyrukta bekler."""
     sozluk = sozluk or Sozluk.yukle()
@@ -1154,13 +1225,12 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
     kararlar, atlanan = [], []
     for ham in kayitlar:
         try:
-            kararlar.append(siniflandir(ham, sozluk))
+            k = siniflandir(ham, sozluk)
+            _kayit_daralt(k)
+            kararlar.append(k)
         except Exception as e:  # noqa: BLE001 — kayıt kaybolmaz; teknik hata nedeniyle sayılır
             atlanan.append({"anahtar": str((ham or {}).get("anahtar") or (ham or {}).get("key") or "anahtar_yok"),
                             "neden": "teknik_isleme_hatasi", "ayrinti": f"{type(e).__name__}: {str(e)[:120]}"})
-    for k in kararlar:
-        if k.get("haber_kimligi") and k.get("_kayit"):
-            k["_baslik_n"] = sn.normalize(k["_kayit"]["baslik"])
     surum = surum_iliskilendir(kararlar)
     iliskilendir(kararlar)
     t_kural = time.monotonic() - t0
@@ -1169,25 +1239,30 @@ def calistir(kayitlar, cikti_db, sozluk=None, cagir=None, ai_butce=None, ai_sure
     hemen = kuyruk.ekle(kararlar)
     yanit = kuyruk.isle(sure_sn=ai_sure_sn)
     t_ai = time.monotonic() - t0 - t_kural
-    son = []
     bekleyen_var = kuyruk.bekleyen() > 0
-    for k in kararlar:
+    degisen = []
+    for i, k in enumerate(kararlar):
         ai = hemen.get(k["anahtar"]) or yanit.get(k["icerik_ozeti"])
         if ai and k.get("_kayit"):
-            son.append(birlestir(k, ai, sozluk))
-        else:
-            if k.get("ai_gerekli") and k["durum"] != "atandi":
-                k = dict(k, neden="ai_degerlendirmesi_bekliyor" if bekleyen_var else k["neden"])
-            son.append(k)
-    yaz2 = depo.kararlari_yaz(kosu, son)
-    eksik = eksik_haritasi(son, sozluk)
-    for k in son:
+            yeni_k = birlestir(k, ai, sozluk)
+            kararlar[i] = yeni_k
+            degisen.append(yeni_k)
+        elif k.get("ai_gerekli") and k["durum"] != "atandi" and bekleyen_var and k.get("neden") != "ai_degerlendirmesi_bekliyor":
+            k["neden"] = "ai_degerlendirmesi_bekliyor"
+            degisen.append(k)
+    if degisen:
+        w2 = depo.kararlari_yaz(kosu, degisen)
+        yaz2 = {"yeni_surum": w2["yeni_surum"], "ayni": (len(kararlar) - len(degisen)) + w2["ayni"]}
+    else:
+        yaz2 = {"yeni_surum": 0, "ayni": len(kararlar)}
+    eksik = eksik_haritasi(kararlar, sozluk)
+    for k in kararlar:
         k.pop("_kayit", None)
-    return {"kosu": kosu, "kararlar": son, "atlanan": atlanan, "yazim": {"kural": yaz1, "son": yaz2},
+    return {"kosu": kosu, "kararlar": kararlar, "atlanan": atlanan, "yazim": {"kural": yaz1, "son": yaz2},
             "ai": kuyruk.olcum(), "sure_sn": {"kural": round(t_kural, 3), "ai": round(t_ai, 3),
                                               "toplam": round(time.monotonic() - t0, 3)},
             "kayit_basi_ms": round(1000 * t_kural / max(1, len(kararlar)), 3), "sozluk_surumu": sozluk.surum,
-            "eksikler": eksik, "surum": surum, "okuma_mutabakati": okuma_mutabakati(son)}
+            "eksikler": eksik, "surum": surum, "okuma_mutabakati": okuma_mutabakati(kararlar)}
 
 
 # ---------------------------------------------------------------- girdi
@@ -1451,35 +1526,68 @@ def karsilastir(cikti, db=None, jsonl=(), cagir=None, ai_butce=None, ai_sure_sn=
     cikti.mkdir(parents=True, exist_ok=True)
     test_db = cikti / "ortak_sinif_test.sqlite"
     sozluk = Sozluk.yukle(sozluk_yolu)
-    kayitlar, metin = [], {}
     kaynaklar = []
     if db:
         kaynaklar.append(hazine_kayitlari(db, sozluk=sozluk))
     if jsonl:
         kaynaklar.append(jsonl_kayitlari(jsonl))
-    for kaynak in kaynaklar:
-        for ham in kaynak:
-            kayitlar.append(ham)
-    butunluk = butunluk_denetimi(kayitlar)
-    r = calistir(kayitlar, test_db, sozluk=sozluk, cagir=cagir, ai_butce=ai_butce, ai_sure_sn=ai_sure_sn, kosu=kosu)
-    r["butunluk"] = butunluk
-    sonuc_sayisi = test_db.exists() and Depo(test_db).oku("SELECT COUNT(DISTINCT anahtar) FROM sinif_gecmisi WHERE kosu=?", (r["kosu"],))[0][0]
-    anahtarlar = Counter(kayit_hazirla(h)["anahtar"] for h in kayitlar)
-    r["mutabakat"] = {"girdi": len(kayitlar), "islenen": len(r["kararlar"]), "atlanan": len(r["atlanan"]),
-                      "farkli_anahtar": len(anahtarlar), "yinelenen_anahtar": sum(v - 1 for v in anahtarlar.values() if v > 1),
-                      "test_db_bu_kosuda_yazilan_anahtar": sonuc_sayisi,
-                      "icerik_tekrari": sum(v - 1 for v in Counter(k["icerik_ozeti"] for k in r["kararlar"]).values() if v > 1)}
-    for ham in kayitlar:
-        h = kayit_hazirla(ham)
-        metin[h["anahtar"]] = {"baslik": h["baslik"], "aciklama": h["aciklama"]}
-    r["giren"] = len(kayitlar)
-    r["islenen"] = len(r["kararlar"])
-    r["atlanan_sayi"] = len(r["atlanan"])
-    r["tutar"] = r["giren"] == r["islenen"] + r["atlanan_sayi"]
-    r["hazine_okuma"] = getattr(hazine_kayitlari, "sayac", None) if db else None
-    r["karsilastirma"] = karsilastirma(r["kararlar"])
-    secim = ornek_sec(r["kararlar"], n=ornek, tohum=tohum)
-    ornek_yaz(cikti, secim, metin)
+    b_acc = _butunluk_baslat()
+    anahtarlar = Counter()
+    giren = 0
+    with tempfile.TemporaryDirectory(prefix="ortak_sinif_metin_") as td:
+        metin_db = sqlite3.connect(Path(td) / "metin.sqlite")
+        metin_db.execute("PRAGMA synchronous=OFF")
+        metin_db.execute("PRAGMA journal_mode=OFF")
+        metin_db.execute("CREATE TABLE m (anahtar TEXT PRIMARY KEY, baslik TEXT, aciklama TEXT)")
+        tampon = []
+
+        def _akis():
+            nonlocal giren
+            for kaynak in kaynaklar:
+                for ham in kaynak:
+                    giren += 1
+                    h = kayit_hazirla(ham)
+                    _butunluk_ekle(b_acc, ham, h=h)
+                    anahtarlar[h["anahtar"]] += 1
+                    tampon.append((h["anahtar"], h["baslik"][:200], h["aciklama"][:400]))
+                    if len(tampon) >= 2000:
+                        metin_db.executemany("INSERT OR REPLACE INTO m VALUES (?,?,?)", tampon)
+                        tampon.clear()
+                    yield ham
+            if tampon:
+                metin_db.executemany("INSERT OR REPLACE INTO m VALUES (?,?,?)", tampon)
+                tampon.clear()
+            metin_db.commit()
+
+        try:
+            r = calistir(_akis(), test_db, sozluk=sozluk, cagir=cagir, ai_butce=ai_butce, ai_sure_sn=ai_sure_sn, kosu=kosu)
+            r["butunluk"] = _butunluk_bitir(b_acc)
+            sonuc_sayisi = test_db.exists() and Depo(test_db).oku(
+                "SELECT COUNT(DISTINCT anahtar) FROM sinif_gecmisi WHERE kosu=?", (r["kosu"],))[0][0]
+            r["mutabakat"] = {
+                "girdi": giren, "islenen": len(r["kararlar"]), "atlanan": len(r["atlanan"]),
+                "farkli_anahtar": len(anahtarlar), "yinelenen_anahtar": sum(v - 1 for v in anahtarlar.values() if v > 1),
+                "test_db_bu_kosuda_yazilan_anahtar": sonuc_sayisi,
+                "icerik_tekrari": sum(v - 1 for v in Counter(k["icerik_ozeti"] for k in r["kararlar"]).values() if v > 1),
+            }
+            r["giren"] = giren
+            r["islenen"] = len(r["kararlar"])
+            r["atlanan_sayi"] = len(r["atlanan"])
+            r["tutar"] = r["giren"] == r["islenen"] + r["atlanan_sayi"]
+            r["hazine_okuma"] = getattr(hazine_kayitlari, "sayac", None) if db else None
+            r["karsilastirma"] = karsilastirma(r["kararlar"])
+            secim = ornek_sec(r["kararlar"], n=ornek, tohum=tohum)
+            secim_anahtar = sorted({k["anahtar"] for k in secim})
+            metin = {}
+            for i in range(0, len(secim_anahtar), 500):
+                parca = secim_anahtar[i:i + 500]
+                for a, b, ac in metin_db.execute(
+                    f"SELECT anahtar, baslik, aciklama FROM m WHERE anahtar IN ({','.join('?' * len(parca))})", parca
+                ):
+                    metin[a] = {"baslik": b, "aciklama": ac}
+            ornek_yaz(cikti, secim, metin)
+        finally:
+            metin_db.close()
     r["ornek"] = {"sayi": len(secim), "tohum": tohum, "dosya": "ornek_etiketleme.csv", "anahtar": "ornek_anahtar.csv"}
     govde = {k: v for k, v in r.items() if k != "kararlar"}
     govde["publish_enabled"] = False

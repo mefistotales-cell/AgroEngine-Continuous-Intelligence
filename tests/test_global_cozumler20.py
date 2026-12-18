@@ -251,3 +251,113 @@ def test_D10_cumle_ilgisi_yalniz_ders_etkinse_yayindan_devralinir(monkeypatch):
     assert gc.denetle(a, SICAK, CFG)["cumleler"][0]["sinif"] == "bulgu"
     b = {**a, "baslik": "Dairy cow welfare on pasture farms"}  # karar ilgili ama yalnız başlıkta konu: devralır
     assert gc.denetle(b, SICAK, CFG)["cumleler"][0]["sinif"] == "bulgu"
+
+
+# --- Görev 8: kaynak/dil seçiminde hafıza, 7 davranış koşulu (ağ yok, geçici dizin) ---
+import json as _json
+
+from app import sinav_kanit as sk
+
+
+def _k8():
+    return sk._sabit_secim()
+
+
+def test_g8_1_hafiza_bosken_tam_kombinasyon(tmp_path):
+    o = sk._kesfet_olc(gc, tmp_path)
+    assert o["deneme"] == 25 and o["cagri"] == 25 and o["atlandi"] == []
+    assert _k8()["olcum"]["kosullar"]["1_hafiza_bos_tam_kombinasyon"] is True
+
+
+def _yaz(kok, n, gun_once=1, durum="sonuc_yok"):
+    for i in range(n):
+        sk._kayit_yaz(kok, f"{i:02d}", sk._iso(gun_once), sk._deneme("doaj", "en", durum))
+
+
+def test_g8_2_yeterli_gecmis_verimsiz_atlanir_ve_cagri_azalir(tmp_path):
+    _yaz(tmp_path, 25)
+    o = sk._kesfet_olc(gc, tmp_path)
+    assert o["atlandi"] == [["doaj", "en"]] and o["cagri"] == 24 and o["deneme"] == 25
+    assert _k8()["olcum"]["kosullar"]["2_yeterli_gecmis_verimsiz_atlanir"] is True
+
+
+def test_g8_3_yetersiz_gecmis_atlanmaz(tmp_path):
+    _yaz(tmp_path, gc.VERIM_EN_AZ - 1)
+    o = sk._kesfet_olc(gc, tmp_path)
+    assert o["atlandi"] == [] and o["cagri"] == 25
+    assert _k8()["olcum"]["kosullar"]["3_yetersiz_gecmis_atlanmaz"] is True
+
+
+def test_g8_4_erisim_hatasi_429_verimsizlik_degil(tmp_path):
+    _yaz(tmp_path, 25, durum="erisilemedi")
+    o = sk._kesfet_olc(gc, tmp_path)
+    assert o["atlandi"] == [] and o["cagri"] == 25
+    assert _k8()["olcum"]["kosullar"]["4_erisim_hatasi_verimsizlik_degil"] is True
+
+
+def test_g8_5_60_gun_dolunca_yeniden_deneniyor(tmp_path):
+    _yaz(tmp_path, 25, gun_once=gc.VERIM_GUN + 5)
+    o = sk._kesfet_olc(gc, tmp_path)
+    assert o["atlandi"] == [] and o["cagri"] == 25
+    assert _k8()["olcum"]["kosullar"]["5_60_gun_sonra_yeniden_denen"] is True
+
+
+def test_g8_6_ek_tur_atla_aktarilir():
+    import inspect
+    assert inspect.signature(gc.ek_tur).parameters["atla"].default is None
+    bos = sk._ek_tur_olc(gc, {})
+    atla = sk._ek_tur_olc(gc, {("doaj", "en"): "verim hafızası: test"})
+    assert bos["atlandi"] == [] and atla["atlandi"] and set(map(tuple, atla["atlandi"])) == {("doaj", "en")}
+    assert atla["cagri"] == bos["cagri"] - len(atla["atlandi"])
+    assert _k8()["olcum"]["kosullar"]["6_ek_tur_atla_aktarilir"] is True
+
+
+def test_g8_6b_ek_tur_atla_verilmezse_verim_hafizasindan(monkeypatch, tmp_path):
+    gorulen = {}
+    asil = gc.ck.kesfet
+
+    def izle(*a, **k):
+        gorulen["atla"] = k.get("atla")
+        return asil(*a, **k)
+
+    monkeypatch.setattr(gc.ck, "kesfet", izle)
+    monkeypatch.setattr(gc, "verim", lambda kok=None, simdi=None: {("doaj", "en"): {"deneme": 25, "ilgili": 0, "ozgun": 0, "erisilemedi": 0}})
+    sk._ek_tur_olc_varsayilan = None
+    g = gc.ayar()["gorevler"][0]
+    hedef = tmp_path / "01.json"
+    hedef.write_text(_json.dumps({"adaylar": [], "dislanan": {"sayi": 0, "ornek": []},
+                                  "tam_metin": [{"doi": "10.0/a", "durum": "okundu"}, {"doi": "10.0/b", "durum": "okundu"}],
+                                  "denemeler": [], "sorgular": [], "ham_sonuc": 0, "tekil_aday": 0, "sure_sn": 0.0,
+                                  "ram_mb_tepe": 0.0}), encoding="utf-8")
+    r = gc.ek_tur(g, gc.ayar(), sk._SahteIstemci(), hedef)
+    assert list(gorulen["atla"]) == [("doaj", "en")]
+    assert any(d.get("durum") == "atlandi" and d["saglayici"] == "doaj" for d in r["denemeler"])
+
+
+def test_g8_7_deterministik_tekrar():
+    a, b = sk._sabit_secim_bir_kez(), sk._sabit_secim_bir_kez()
+    assert a == b
+    assert _k8()["olcum"]["kosullar"]["7_deterministik_tekrar"] is True
+
+
+def test_g8_yedi_kosul_gecerse_gecti():
+    from app import vps_pr_test as v
+    s = _k8()
+    assert s["durum"] == "olculdu" and s["olcum"]["gecen"] == 7 and s["olcum"]["toplam"] == 7
+    assert v.sinav_hukmu(8, s["olcum"])[0] == "gecti"
+
+
+def test_g8_hafiza_secime_katilmazsa_kaldi(monkeypatch):
+    from app import vps_pr_test as v
+    monkeypatch.setattr(gc, "verimsiz", lambda *a, **k: {})
+    monkeypatch.setattr(sk, "_gc", lambda: gc)
+    s = _k8()
+    assert s["olcum"]["kosullar"]["2_yeterli_gecmis_verimsiz_atlanir"] is False
+    durum, neden = v.sinav_hukmu(8, s["olcum"])
+    assert durum == "kaldi" and "2_yeterli_gecmis_verimsiz_atlanir" in neden
+
+
+def test_g8_kosul_eksikse_olculemedi():
+    from app import vps_pr_test as v
+    assert v.sinav_hukmu(8, {})[0] == "olculemedi"
+    assert v.sinav_hukmu(8, {"kosullar": {"1": True}})[0] == "olculemedi"

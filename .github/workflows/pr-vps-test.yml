@@ -148,38 +148,15 @@ jobs:
           git commit -q -m "PR VPS denemesi $ad"
           git push origin HEAD:test/pr-vps-test
       - name: Sonucu denetle
-        # olculemedi ya da basarisiz yeşil sayılmaz. Rapor dala yazıldıktan sonra karar verilir.
+        # olculemedi/basarisiz koşu, tutmayan sayım, motor hatası/zaman aşımı, başarısız senaryo,
+        # atlanan görev ve sınavda kalan görev yeşil sayılmaz. Rapor dala yazıldıktan sonra karar verilir.
+        # Kapı kodu ilk checkout'taki iş akışı commit'inden gelir (kökteki app/ değişmez).
         run: |
-          python3 - <<'PY'
-          import json, pathlib, sys
-          k = pathlib.Path("cikti")
-          d = json.loads((k / "vps-test.json").read_text(encoding="utf-8"))
-          for ad in ("kaynak-olcum.txt", "git-sahiplik.txt", "uretim-once.txt", "uretim-sonra.txt"):
-              p = k / ad
-              print(f"--- {ad}")
-              print(p.read_text(encoding="utf-8") if p.exists() else "yok")
-          print("surec_olcumu:", json.dumps(d.get("kaynak"), ensure_ascii=False))
-          durum = d.get("durum")
-          print("durum:", durum, "| neden:", d.get("neden", "-"), "| tutar:", d.get("tutar"), "| sinav:", d.get("sinav"))
-          if durum != "olculdu":
-              print(f"::error::VPS denemesi ölçülmedi: durum={durum} neden={d.get('neden')}")
-              sys.exit(1)
-          sf = d.get("siniflandirma")
-          if sf is not None:
-              print("siniflandirma:", json.dumps(sf, ensure_ascii=False)[:3000])
-              if sf.get("durum") != "olculdu" or sf.get("tutar") is not True:
-                  print(f"::error::Sınıflandırma ölçülmedi: {sf.get('durum')} {sf.get('neden')}")
-                  sys.exit(1)
-          ek = d.get("eksik")
-          if ek is not None:
-              print("eksik:", json.dumps(ek, ensure_ascii=False)[:3000])
-              if ek.get("durum") != "olculdu" or ek.get("tutar") is not True or ek.get("teknik_hata"):
-                  print(f"::error::Eksik dedektörü ölçülmedi: {ek.get('durum')} {ek.get('neden')}")
-                  sys.exit(1)
-          if d.get("tutar") is not True:
-              print("::error::giren = işlenen + atlanan tutmadı")
-              sys.exit(1)
-          PY
+          if ! grep -q -- '--kapi' app/vps_pr_test.py; then
+            echo "::error::bu commit içinde sonuç kapısı (--kapi) yok"
+            exit 1
+          fi
+          python3 -m app.vps_pr_test --kapi cikti
       - name: Anahtarı sil
         if: always()
         run: rm -f ~/.ssh/id_deploy

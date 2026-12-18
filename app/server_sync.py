@@ -375,6 +375,15 @@ def ingest(bundle, archive, status_path=None):
     # TÜİK SDMX ayrı dosyada (archive/tuik.duckdb); eski tablolar hazineden taşınır ve hazine küçülür.
     from app import tuik_sdmx
     tuik = tuik_sdmx.merge_file(archive, bundle.get("tuik"), now.strftime("%Y%m%dT%H%M%SZ"))
+    # Birincil anahtarlı tabloya yazım, yeni satır az olsa da dosyayı büyütür (16 Aralık 2026 ölçümü: 130 yeni
+    # knowledge_entries satırı 74,2 → 86,8 MB; boşalan bloklar dosyada kalır). İş akışı boyutu ingest'ten hemen sonra
+    # denetler; sıkıştırma ancak sonraki tutarlılık adımında çalıştığı için eşitleme orada kırılıyordu. Eşiği aşan hazine
+    # burada, içerik ve kısıtlar aynı kalarak yeniden yazılır (consistency.shrink_if_large; satır silinmez).
+    from app import consistency
+    try:
+        sikistirma = consistency.shrink_if_large(archive)
+    except Exception as e:  # noqa: BLE001 — sıkıştırma hatası eşitlemeyi durdurmaz; boyut denetimi ayrıca yakalar
+        sikistirma = {"hata": f"{type(e).__name__}: {str(e)[:160]}"}
     latest = max(bundle["runs"], key=lambda r: r["ts"]) if bundle["runs"] else None
     status = {"exported_at": bundle.get("exported_at"), "code_version": bundle.get("code_version"),
               "resources": bundle.get("resources"), "latest_run": ({k: latest.get(k) for k in ("ts", "status", "failed", "news_items")}
@@ -411,7 +420,8 @@ def ingest(bundle, archive, status_path=None):
         temp.write_text(json.dumps(status, ensure_ascii=False, indent=2))
         temp.replace(path)
     summary = {"new_runs": new_runs, "new_candidates": new_cands, "new_world_candidates": new_world, **totals, "tuik": tuik,
-               "server_news": news, "latest": status["latest_run"]}
+               "server_news": news, "latest": status["latest_run"], "archive_shrink": sikistirma,
+               "archive_bytes": Path(archive).stat().st_size if Path(archive).exists() else None}
     print("SERVER_SYNC " + json.dumps(summary, ensure_ascii=False))
     return summary
 

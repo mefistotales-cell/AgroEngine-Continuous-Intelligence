@@ -222,3 +222,158 @@ def test_islem_kaydi_denetlenmez_ve_url_kaynak_adresidir(soz):
     assert s["alanlar"]["kaynak_adresi"] == "var" and s["alanlar"]["kaynak_adi"] == "var"
     assert s["alanlar"]["yayin_tarihi"] == "var"
     assert "kaynak_dogrulama_yok" in s["nedenler"] and "kaynak_dogrulanamadi" not in s["nedenler"]
+
+
+# ---------------------------------------------------------------- yerel düzeltme regresyonları
+
+def _duckdb_tek_satir(yol):
+    duckdb = pytest.importorskip("duckdb")
+    c = duckdb.connect(str(yol))
+    c.execute("CREATE TABLE intake_versions(identity VARCHAR, digest VARCHAR, payload VARCHAR, first_seen VARCHAR)")
+    c.execute("INSERT INTO intake_versions VALUES ('h1','d1',?, '2026-12-01')",
+              [json.dumps({"title": "Buğday pası Adana'da fungisit", "url": "https://n.example/1", "status": "unverified"})])
+    c.close()
+    return yol
+
+
+def _rapor_oku(dizin):
+    return json.loads((dizin / "eksik_raporu.json").read_text(encoding="utf-8"))
+
+
+def test_kimliksiz_kayitta_cografya_ve_urun_ham_payloaddan_okunur(soz):
+    """main'de alan_ozeti kimliksiz kayıtta boştur; il/urun ham payload'dan okunmalı."""
+    ham = {"anahtar": "kimliksiz-1", "baslik": "Toplantı notları", "aciklama": "Gündem maddeleri görüşüldü.",
+           "il": "Adana", "urun": "buğday", "kaynak": "X", "url": "https://x.example"}
+    k = o.siniflandir(ham, soz)
+    kayit = k.pop("_kayit", None) or o.kayit_hazirla(ham)
+    assert not kayit.get("haber_kimligi") and not kayit.get("alan_ozeti")
+    s = ed.degerlendir(k, kayit, o.payload_coz(ham)[0])
+    assert s["alanlar"]["cografi_kapsam"] == "var" and s["alanlar"]["urun_sektor"] == "var"
+    assert "cografi_kapsam" not in s["arastirilacak"] and "urun_sektor" not in s["arastirilacak"]
+    # alan gerçekten yoksa yine yok sayılır
+    ham2 = {a: v for a, v in ham.items() if a not in ("il", "urun")}
+    k2 = o.siniflandir(ham2, soz)
+    s2 = ed.degerlendir(k2, k2.pop("_kayit", None) or o.kayit_hazirla(ham2), o.payload_coz(ham2)[0])
+    if not k2.get("cografya"):
+        assert s2["alanlar"]["cografi_kapsam"] == "yok"
+    if not k2.get("birincil_konu"):
+        assert s2["alanlar"]["urun_sektor"] == "yok"
+
+
+def test_kimlikli_ve_kimliksiz_ayni_payload_ayni_alan_sonucu(soz):
+    temel = {"baslik": "Toplantı notları", "aciklama": "Gündem maddeleri görüşüldü.", "il": "Adana",
+             "urun": "buğday", "kaynak": "X", "url": "https://x.example"}
+    sonuc = []
+    for ek in ({}, {"identity": "kimlik-2"}):
+        ham = {**temel, "anahtar": "k" + str(len(sonuc)), **ek}
+        sonuc.append(_deg(ham, soz)["alanlar"])
+    assert sonuc[0]["cografi_kapsam"] == sonuc[1]["cografi_kapsam"] == "var"
+    assert sonuc[0]["urun_sektor"] == sonuc[1]["urun_sektor"] == "var"
+
+
+def test_depo_dosya_kayitlari_kimliksiz_ve_alanlari_var(soz):
+    """Depodaki dosya kayıtları (kimliksiz) üzerinde coğrafya/ürün 'yok' nedeniyle görev açılmamalı."""
+    hamlar = list(o.hazine_kayitlari(None))
+    dosya = [h for h in hamlar if str(h.get("depo", "")).startswith("dosya:")]
+    if not dosya:
+        pytest.skip("depo dosya kaydı yok")
+    kimliksiz = 0
+    for h in dosya:
+        k = o.siniflandir(h, soz)
+        kayit = k.get("_kayit") or o.kayit_hazirla(h)
+        kimliksiz += not kayit.get("haber_kimligi")
+    assert kimliksiz == len(dosya)
+    son, say = ed.tara(dosya, soz)
+    r, secilen = ed.rapor(son, say, None)
+    assert "cografi_kapsam" not in r["gorev_adayi_alan"] and "urun_sektor" not in r["gorev_adayi_alan"]
+
+
+def _kuyruk_sayisi(db):
+    import sqlite3
+    c = sqlite3.connect(str(db))
+    try:
+        return c.execute("SELECT count(*) FROM gorevler").fetchone()[0]
+    finally:
+        c.close()
+
+
+def test_en_cok_ardisik_kosularda_kuyruk_ilerler(tmp_path):
+    db = _duckdb_tek_satir(tmp_path / "h.duckdb")
+    kuyruk = tmp_path / "q.sqlite"
+    cikti = tmp_path / "c"
+
+    def kos(en_cok):
+        kod = ed.main(["tara", "--db", str(db), "--cikti", str(cikti), "--kuyruk", str(kuyruk), "--en-cok", str(en_cok)])
+        assert kod == 0
+        return _rapor_oku(cikti)
+
+    ilk = kos(3)
+    toplam = ilk["gorev_adayi"]
+    assert toplam > 6
+    assert ilk["kuyruk"]["yeni"] == 3 and ilk["kuyrukta_mevcut"] == 0 and ilk["sonraki_kosuya_kalan"] == toplam - 3
+    ikinci = kos(3)
+    assert ikinci["kuyruk"]["yeni"] == 3 and ikinci["kuyruk"]["ayni"] == 0
+    assert ikinci["kuyrukta_mevcut"] == 3 and ikinci["kuyruga_verilecek"] == 3
+    assert ikinci["sonraki_kosuya_kalan"] == toplam - 6
+    assert _kuyruk_sayisi(kuyruk) == 6
+    kalan = kos(toplam)
+    assert kalan["kuyruk"]["yeni"] == toplam - 6 and kalan["sonraki_kosuya_kalan"] == 0
+    bitti = kos(toplam)
+    assert bitti["kuyruk"]["yeni"] == 0 and bitti["kuyruga_verilecek"] == 0
+    assert bitti["kuyrukta_mevcut"] == toplam and bitti["sonraki_kosuya_kalan"] == 0
+    assert _kuyruk_sayisi(kuyruk) == toplam
+
+
+def test_kuyruk_okunamazsa_sessiz_devam_etmez(tmp_path):
+    bozuk = tmp_path / "bozuk.sqlite"
+    bozuk.write_bytes(b"bu sqlite degil" * 10)
+    import sqlite3
+    with pytest.raises(sqlite3.DatabaseError):
+        ed.kuyruktaki_gorevler(bozuk)
+
+
+def test_teknik_hata_tutari_bozar_ve_raporlanir(monkeypatch, soz):
+    gercek = o.siniflandir
+
+    def bozuk(ham, sozluk=None):
+        if ham.get("anahtar") == "bozuk":
+            raise RuntimeError("deneme")
+        return gercek(ham, sozluk)
+    monkeypatch.setattr(o, "siniflandir", bozuk)
+    son, say = ed.tara([TAM, {"anahtar": "bozuk"}], soz)
+    r, _ = ed.rapor(son, say, None)
+    assert r["kayit"] == 1 and r["teknik_hata"] == 1 and r["teknik_hata_turu"] == {"RuntimeError": 1}
+    assert r["mutabakat"]["alan_sayimi_tutar"] is True
+    assert r["tutar"] is False and r["mutabakat"]["tutar"] is False
+    assert r["mutabakat"]["okunan"] == 2 and r["mutabakat"]["degerlendirilen"] == 1
+
+
+def test_teknik_hata_cikis_kodu_kirmizi(tmp_path, monkeypatch):
+    db = _duckdb_tek_satir(tmp_path / "h.duckdb")
+    gercek = o.siniflandir
+    monkeypatch.setattr(o, "siniflandir", lambda ham, sozluk=None: (_ for _ in ()).throw(RuntimeError("x")))
+    kod = ed.main(["tara", "--db", str(db), "--cikti", str(tmp_path / "c")])
+    monkeypatch.setattr(o, "siniflandir", gercek)
+    r = _rapor_oku(tmp_path / "c")
+    assert r["teknik_hata"] > 0 and r["tutar"] is False and kod == 1
+
+
+def test_karantina_raporlanir_ve_kayip_sayilmaz(tmp_path):
+    db = _duckdb_tek_satir(tmp_path / "h.duckdb")
+    assert ed.main(["tara", "--db", str(db), "--cikti", str(tmp_path / "c")]) == 0
+    r = _rapor_oku(tmp_path / "c")
+    ho = r["hazine_okuma"]
+    beklenen = {k.split(":", 1)[1]: v for k, v in ho.items() if k.startswith("karantina:")}
+    assert r["karantina_neden"] == beklenen and r["karantina"] == sum(beklenen.values())
+    m = r["mutabakat"]
+    assert m["okunan"] == m["degerlendirilen"] + m["teknik_hata"] + m["karantina"] + m["okuma_hatasi"]
+    assert m["karantina"] == r["karantina"] and r["tutar"] is True
+
+
+def test_karantina_sayaci_dogrudan_rapora_gecer(soz):
+    son, say = ed.tara([TAM], soz)
+    r, _ = ed.rapor(son, say, None, hazine_okuma={"karantina:konu_disi": 2, "karantina:geri_cekildi": 1})
+    assert r["karantina"] == 3 and r["karantina_neden"] == {"geri_cekildi": 1, "konu_disi": 2}
+    assert r["tutar"] is True and r["mutabakat"]["okunan"] == 4
+    r2, _ = ed.rapor(son, say, None, hazine_okuma={"tablo_okunamadi": 1})
+    assert r2["okuma_hatasi"] == {"tablo_okunamadi": 1} and r2["tutar"] is False
