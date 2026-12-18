@@ -86,70 +86,10 @@
       }
     }
   },
-  "synced_at": "20261218T214218Z",
-  "server_sources": {
-    "total": 906,
-    "ok": 851,
-    "failed": [
-      "AGRA",
-      "AMIS",
-      "AgFunderNews",
-      "AgWeb",
-      "Agbiz South Africa",
-      "Agronews Castilla y León",
-      "Agronotizie",
-      "Brownfield Ag News",
-      "CIP",
-      "CSIRO",
-      "Center for Farm Financial Management",
-      "Copernicus",
-      "DSİ",
-      "Dairy Australia",
-      "DairyNZ",
-      "EU Agri-food Data",
-      "Embrapa",
-      "Farmers Weekly",
-      "Farmers Weekly NZ",
-      "Fruitnet",
-      "Global Cold Chain Alliance",
-      "Güney Ege Kalkınma Ajansı",
-      "Güney Marmara Kalkınma Ajansı",
-      "Hortgro",
-      "IBGE",
-      "ICRAF",
-      "IFCN Dairy Research Network",
-      "IFPRI",
-      "INIA Uruguay",
-      "INRAE",
-      "IWMI",
-      "Meat & Livestock Australia",
-      "Morning Ag Clips",
-      "Notícias Agrícolas",
-      "RealAgriculture",
-      "Successful Farming",
-      "TAGEM",
-      "TARMAKBİR",
-      "Tarım ve Orman Bakanlığı",
-      "The Robot Report",
-      "TÜBİTAK",
-      "TÜRİB",
-      "TÜSEDAD",
-      "TÜİK",
-      "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği",
-      "TİGEM",
-      "USDA FAS",
-      "Urban Ag News",
-      "Valencia Fruits",
-      "WPSA",
-      "Western Producer",
-      "YÖK",
-      "Çin Tarım Bakanlığı",
-      "Çin İstatistik Bürosu",
-      "Çukurova Kalkınma Ajansı"
-    ]
-  },
+  "synced_at": "20261218T214631Z",
+  "server_sources": null,
   "kaynak_yonlendirme": {
-    "uretildi": "20261218T214218Z",
+    "uretildi": "20261218T214631Z",
     "kaynaklar": {
       "USDA AMS": "sunucu",
       "Farm Progress": "sunucu",
@@ -1062,7 +1002,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261218T214218Z",
+    "uretildi": "20261218T214631Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-announces-changes-producer-and-packer-sold-swine-reporting-increasing-transparency",
@@ -35735,55 +35675,13 @@
   },
   "server_package_summary": {
     "received": 9,
-    "processed": 9,
-    "duplicate": 0,
+    "processed": 0,
+    "duplicate": 9,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 68,
-    "new_by_publisher": {
-      "Agri Mutuel": 3,
-      "Agriland": 2,
-      "Agrofy News": 5,
-      "Agrolink": 17,
-      "Agropopular": 2,
-      "Beef Magazine": 2,
-      "Bichos de Campo": 3,
-      "Bloomberg HT Tarım": 1,
-      "CEPEA": 1,
-      "Canal Rural": 7,
-      "Clarín Rural": 4,
-      "Farm Progress": 1,
-      "Farmers Weekly South Africa": 1,
-      "Feedstuffs": 1,
-      "Globo Rural": 3,
-      "Infocampo": 1,
-      "LandbrugsAvisen": 1,
-      "Réussir": 1,
-      "Terre-net": 1,
-      "The Packer": 1,
-      "UF IFAS": 2,
-      "Web-agri": 1,
-      "World Bank": 1,
-      "CGIAR": 1,
-      "Farmonline": 1,
-      "High Plains Journal": 3,
-      "Top Agrar Polska": 1
-    },
-    "tables": {
-      "knowledge_entries": {
-        "gelen": 176,
-        "yeni": 84
-      },
-      "open_data_records": {
-        "gelen": 402,
-        "yeni": 402
-      },
-      "source_files": {
-        "gelen": 9,
-        "yeni": 1
-      }
-    }
+    "new_articles": 0,
+    "new_by_publisher": {}
   },
   "kaynak_kesfi": {
     "ts": "20261218T181634Z",
