@@ -5584,6 +5584,69 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "09856a3f9e247b8b",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Potato wart findings bring 20-year growing bans to five Dutch plots — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatonewstoday.com/2026/12/09/potato-wart-findings-bring-20-year-growing-bans-to-five-dutch-plots/?utm_source=rss&utm_medium=rss&utm_campaign=potato-wart-findings-bring-20-year-growing-bans-to-five-dutch-plots"
+      ],
+      "evidence_publishers": [
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/12/09/potato-wart-findings-bring-20-year-growing-bans-to-five-dutch-plots/?utm_source=rss&utm_medium=rss&utm_campaign=potato-wart-findings-bring-20-year-growing-bans-to-five-dutch-plots",
+      "development_title": "Potato wart findings bring 20-year growing bans to five Dutch plots",
+      "development_region": "Dünya",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Potato wart findings bring 20-year growing bans to five Dutch plots"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/patates/BelgelerArsiv/Belgeler/e%C4%9Fitim-yay%C4%B1m/Kongre%20Kitab%C4%B1.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "PDF Türk İyede Patates Üret İmi̇, Sorunlari Ve Çözüm Öner",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://avesis.atauni.edu.tr/dosya?id=0c2e394b-2c0b-41b4-8f3f-7b338a5c6a91",
+          "domain": "avesis.atauni.edu.tr",
+          "title": "Türki̇ye'De Patates Üreti̇mi̇,",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/sduzfd/issue/62754/762335",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Patates Üretimi, İhracatı ve Destekleme Politikalarının ...",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "0f3f08836a7d40d3",
       "type": "practice_absent",
       "title": "Dünyada science konusunda tomato gelişmesi; Türkiye karşılığı bulunamadı",
@@ -7474,6 +7537,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "4208a74202b3ec1d",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Women in Pig Production: Courtney Pohlen explores untapped potential of soybean meal in swine diets — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.thepigsite.com/articles/women-in-pig-production-courtney-pohlen-explores-untapped-potential-of-soybean-meal-in-swine-diets"
+      ],
+      "evidence_publishers": [
+        "thepigsite.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.thepigsite.com/articles/women-in-pig-production-courtney-pohlen-explores-untapped-potential-of-soybean-meal-in-swine-diets",
+      "development_title": "Women in Pig Production: Courtney Pohlen explores untapped potential of soybean meal in swine diets",
+      "development_region": "Dünya",
+      "development_published": "2026-12-14",
+      "world_titles": [
+        "Women in Pig Production: Courtney Pohlen explores untapped potential of soybean meal in swine diets"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "44a1b7988b878cc1",
       "type": "practice_absent",
       "title": "Tomate : un robot pour la pollinisation par Biobest et Arugga AI Farming — Türkiye karşılığı bulunamadı",
@@ -7529,6 +7655,69 @@
           "title": "Domates tarımında devrim - | Doğruhaber",
           "turkish_domain": true,
           "last_seen": "20261207T212124Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "489badde6e5f6c9b",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Yellow potatoes gain ground as Idaho’s fresh-pack industry takes stock — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatonewstoday.com/2026/12/02/yellow-potatoes-gain-ground-as-idahos-fresh-pack-industry-takes-stock/?utm_source=rss&utm_medium=rss&utm_campaign=yellow-potatoes-gain-ground-as-idahos-fresh-pack-industry-takes-stock"
+      ],
+      "evidence_publishers": [
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/12/02/yellow-potatoes-gain-ground-as-idahos-fresh-pack-industry-takes-stock/?utm_source=rss&utm_medium=rss&utm_campaign=yellow-potatoes-gain-ground-as-idahos-fresh-pack-industry-takes-stock",
+      "development_title": "Yellow potatoes gain ground as Idaho’s fresh-pack industry takes stock",
+      "development_region": "Dünya",
+      "development_published": "2026-12-02",
+      "world_titles": [
+        "Yellow potatoes gain ground as Idaho’s fresh-pack industry takes stock"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
+          "domain": "abholding.com.tr",
+          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://kudaka.gov.tr/assets/upload/dosyalar/erzurum-ili-dondurulmus-parmak-patates-uretim-ve-paketlemetesisi-fizibilite-raporu.pdf",
+          "domain": "kudaka.gov.tr",
+          "title": "ERZURUM İLİ DONDURULMUŞ PARMAK PATATES ÜRETİM VE ...",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -8176,6 +8365,69 @@
           "title": "PDF GID A VE KONT ROL GENEL MÜDÜR L¥ý¥ DOM - tarimorman.gov.tr",
           "turkish_domain": true,
           "last_seen": "20261209T132052Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "603517b61f3fba0b",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "‘Who Will Grow Our Potatoes?’ A future worth taking over — Türkiye karşılığı bulunamadı",
+      "topic": "machinery",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatonewstoday.com/2026/12/10/who-will-grow-our-potatoes-a-future-worth-taking-over/?utm_source=rss&utm_medium=rss&utm_campaign=who-will-grow-our-potatoes-a-future-worth-taking-over"
+      ],
+      "evidence_publishers": [
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/12/10/who-will-grow-our-potatoes-a-future-worth-taking-over/?utm_source=rss&utm_medium=rss&utm_campaign=who-will-grow-our-potatoes-a-future-worth-taking-over",
+      "development_title": "‘Who Will Grow Our Potatoes?’ A future worth taking over",
+      "development_region": "Dünya",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "‘Who Will Grow Our Potatoes?’ A future worth taking over"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://agriline.com.tr/-/patates-tarim-makineleri--c258",
+          "domain": "agriline.com.tr",
+          "title": "Satılık Patates Tarım Makinesi Fiyatları | Agriline Türkiye",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://nevagro.com.tr/tr",
+          "domain": "nevagro.com.tr",
+          "title": "Nevagro Tarım Limited Şirketi | Patates Ekim Makinesi | Patates Söküm ...",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://www.dedetarim.com.tr/category/patates-ekme-makinalari/",
+          "domain": "dedetarim.com.tr",
+          "title": "Patates Ekme Makinaları | Dede Tarım Makinaları İmalatı",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -9031,6 +9283,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "6accffa1ad769df9",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Terras raras: projeto prevê investimento de R$ 10 milhões — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/terras-raras--projeto-preve-investimento-de-r--10-milhoes_522567.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/terras-raras--projeto-preve-investimento-de-r--10-milhoes_522567.html",
+      "development_title": "Terras raras: projeto prevê investimento de R$ 10 milhões",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Terras raras: projeto prevê investimento de R$ 10 milhões"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/misir",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Başlıksız",
+          "turkish_domain": true,
+          "last_seen": "20261218T080959Z"
+        },
+        {
+          "url": "https://avesis.isparta.edu.tr/dosya?id=43d6c76a-0663-499b-bb3f-66805016a5a2",
+          "domain": "avesis.isparta.edu.tr",
+          "title": "çiftçilerin silajlık mısır üretim desteğinden yararlanmasını etkileyen ...",
+          "turkish_domain": true,
+          "last_seen": "20261218T080959Z"
+        },
+        {
+          "url": "https://ticaret.gov.tr/data/684d9fcd13b876b9c40cb60a/Misir_Tarim_ve_Gida_Sanayi_Sektoru_Pazar_Arastirmasi_Raporu.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "MISIR TARIM VE GIDA SANAYİ PAZAR ARAŞTIRMASI RAPORU",
+          "turkish_domain": true,
+          "last_seen": "20261218T080959Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "6c3a90d9cc83a00f",
       "agrovoc": [
         "c_aad037e4"
@@ -9675,6 +9990,134 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "7a726eef4ccf3fd7",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Potato Industry Outlook for India in 2027: Acreage Decline, Climate Risks and Processing Growth — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatopro.com/news/2026/potato-industry-outlook-india-2027-acreage-decline-climate-risks-and-processing-growth"
+      ],
+      "evidence_publishers": [
+        "potatopro.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatopro.com/news/2026/potato-industry-outlook-india-2027-acreage-decline-climate-risks-and-processing-growth",
+      "development_title": "Potato Industry Outlook for India in 2027: Acreage Decline, Climate Risks and Processing Growth",
+      "development_region": "Dünya",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "Potato Industry Outlook for India in 2027: Acreage Decline, Climate Risks and Processing Growth"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
+          "domain": "abholding.com.tr",
+          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/sduzfd/issue/62754/762335",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Patates Üretimi, İhracatı ve Destekleme Politikalarının ...",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "7acc9efafd6c770f",
+      "agrovoc": [
+        "c_14477",
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "USSEC’s CrushCON 2026: Pakistan’s poultry industry eyes further growth with quality U.S. soybean meal — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "poultry",
+        "soy"
+      ],
+      "evidence": [
+        "https://www.thepoultrysite.com/articles/ussecs-crushcon-2026-pakistans-poultry-industry-eyes-further-growth-with-quality-u-s-soybean-meal"
+      ],
+      "evidence_publishers": [
+        "thepoultrysite.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.thepoultrysite.com/articles/ussecs-crushcon-2026-pakistans-poultry-industry-eyes-further-growth-with-quality-u-s-soybean-meal",
+      "development_title": "USSEC’s CrushCON 2026: Pakistan’s poultry industry eyes further growth with quality U.S. soybean meal",
+      "development_region": "Dünya",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "USSEC’s CrushCON 2026: Pakistan’s poultry industry eyes further growth with quality U.S. soybean meal"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.antalyaborsa.org.tr/_fm/221-202205312205471.pdf",
+          "domain": "antalyaborsa.org.tr",
+          "title": "KAZ YETİŞTİRİCİLİĞİ - Antalya Ticaret Borsası",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://www.yem.org.tr/DosyaMerkezi/Dergi/yem%20magazin%20say%C4%B1%20103/103.pdf",
+          "domain": "yem.org.tr",
+          "title": "23-26 NİSAN 2026 - TÜRKİYE YEM SANAYİCİLERİ BİRLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://halktv.com.tr/turkiye/tavuk-vebasi-turkiyeye-sicradi-bir-ilde-tavuk-ve-yumurta-yasaklandi-1064878h",
+          "domain": "halktv.com.tr",
+          "title": "Tavuk vebası Türkiye'ye sıçradı: Bir ilde tavuk ve yumurta yasaklandı",
+          "turkish_domain": true,
+          "last_seen": "20261217T042058Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "812055060466eec5",
@@ -10713,25 +11156,25 @@
       "last_seen": "2026-12-18",
       "possible_turkey_counterparts": [
         {
-          "url": "https://acikerisim.sakarya.edu.tr/yayin/2021542",
+          "url": "https://acikerisim.sakarya.edu.tr/bitstream/handle/20.500.12619/80524/T04588.pdf?sequence=1",
           "domain": "acikerisim.sakarya.edu.tr",
-          "title": "Farklı Mısır(Zea Mays L.) Çeşit Ve Hatlarında Kuraklık Stresi ...",
+          "title": "FARKLI MISIR (Zea mays L.) ÇEŞİT VE HATLARINDA KURAKLIK ...",
           "turkish_domain": true,
-          "last_seen": "20261218T014930Z"
+          "last_seen": "20261218T031543Z"
+        },
+        {
+          "url": "https://avesis.atauni.edu.tr/yonetilen-tez/aa29f1ea-5eb9-4aef-8910-ae694e4127dd/bakir-oksit-nanopestisitine-maruz-kalan-misir-zea-mays-l-fidelerine-uygulanan-tavuk-tuyu-protein-hidrolizatinin-azot-metabolizmasi-antioksidan-sistem-ve-asa-gsh-dongusu-uzerine-etkilerinin-fizyolojik-biyokimyasal-ve-molekuler-analizlerle-belirlenmesi",
+          "domain": "avesis.atauni.edu.tr",
+          "title": "Bakır oksit nanopestisitine maruz kalan mısır (Zea mays L ... - AVESİS",
+          "turkish_domain": true,
+          "last_seen": "20261218T031543Z"
         },
         {
           "url": "https://dergipark.org.tr/en/download/article-file/2712552",
           "domain": "dergipark.org.tr",
           "title": "Bazı Gıda Örneklerinde Gama Spektrometresi İle Doğal 40K Aktivite ...",
           "turkish_domain": true,
-          "last_seen": "20261218T014930Z"
-        },
-        {
-          "url": "https://m.aa.com.tr/tr/pg/foto-galeri/misirda-dunya-kupasindaki-tarihi-son-16-basarisi-coskuyla-kutlandi/164200",
-          "domain": "m.aa.com.tr",
-          "title": "Mısır'da Dünya Kupası'ndaki tarihi son 16 başarısı coşkuyla kutlandı",
-          "turkish_domain": true,
-          "last_seen": "20261218T014930Z"
+          "last_seen": "20261218T031543Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -10795,6 +11238,69 @@
           "title": "Soya Fasulyesi — Yağlı Tohumlar - Çiçek Tarım",
           "turkish_domain": true,
           "last_seen": "20261216T165147Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "a1f6b714cc3c3bb8",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Minas pode produzir mais 4,79 milhões de sacas de café — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/minas-pode-produzir-mais-4-79-milhoes-de-sacas-de-cafe_522566.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/minas-pode-produzir-mais-4-79-milhoes-de-sacas-de-cafe_522566.html",
+      "development_title": "Minas pode produzir mais 4,79 milhões de sacas de café",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Minas pode produzir mais 4,79 milhões de sacas de café"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/misir",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "Başlıksız",
+          "turkish_domain": true,
+          "last_seen": "20261218T080959Z"
+        },
+        {
+          "url": "https://avesis.isparta.edu.tr/dosya?id=43d6c76a-0663-499b-bb3f-66805016a5a2",
+          "domain": "avesis.isparta.edu.tr",
+          "title": "çiftçilerin silajlık mısır üretim desteğinden yararlanmasını etkileyen ...",
+          "turkish_domain": true,
+          "last_seen": "20261218T080959Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/3722049",
+          "domain": "dergipark.org.tr",
+          "title": "1 Mısır Yetiştiriciliğinde Toprak ve Su Kaynaklarının Sürdürülebilirliği ...",
+          "turkish_domain": true,
+          "last_seen": "20261218T080959Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -11044,6 +11550,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "af68dfaf37b04111",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Canada’s potato crop could set a record as U.S. production falls — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatonewstoday.com/2026/11/25/canadas-potato-crop-could-set-a-record-as-u-s-production-falls/?utm_source=rss&utm_medium=rss&utm_campaign=canadas-potato-crop-could-set-a-record-as-u-s-production-falls"
+      ],
+      "evidence_publishers": [
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/11/25/canadas-potato-crop-could-set-a-record-as-u-s-production-falls/?utm_source=rss&utm_medium=rss&utm_campaign=canadas-potato-crop-could-set-a-record-as-u-s-production-falls",
+      "development_title": "Canada’s potato crop could set a record as U.S. production falls",
+      "development_region": "Dünya",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "Canada’s potato crop could set a record as U.S. production falls"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
+          "domain": "abholding.com.tr",
+          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
+          "domain": "konyaseker.com.tr",
+          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "b5f8a5b42da8261b",
@@ -12133,6 +12702,195 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "e745066a60b5e57a",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Canada harvests record potato crop as Eastern yields rebound — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatonewstoday.com/2026/12/09/canada-harvests-record-potato-crop-as-eastern-yields-rebound/?utm_source=rss&utm_medium=rss&utm_campaign=canada-harvests-record-potato-crop-as-eastern-yields-rebound"
+      ],
+      "evidence_publishers": [
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/12/09/canada-harvests-record-potato-crop-as-eastern-yields-rebound/?utm_source=rss&utm_medium=rss&utm_campaign=canada-harvests-record-potato-crop-as-eastern-yields-rebound",
+      "development_title": "Canada harvests record potato crop as Eastern yields rebound",
+      "development_region": "Dünya",
+      "development_published": "2026-12-09",
+      "world_titles": [
+        "Canada harvests record potato crop as Eastern yields rebound"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
+          "domain": "abholding.com.tr",
+          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
+          "domain": "konyaseker.com.tr",
+          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "e844c699d1244f5b",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Great Britain’s ware potato area could hit record low as water concerns grow — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatonewstoday.com/2026/12/08/great-britains-ware-potato-area-could-hit-record-low-as-water-concerns-grow/?utm_source=rss&utm_medium=rss&utm_campaign=great-britains-ware-potato-area-could-hit-record-low-as-water-concerns-grow"
+      ],
+      "evidence_publishers": [
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/12/08/great-britains-ware-potato-area-could-hit-record-low-as-water-concerns-grow/?utm_source=rss&utm_medium=rss&utm_campaign=great-britains-ware-potato-area-could-hit-record-low-as-water-concerns-grow",
+      "development_title": "Great Britain’s ware potato area could hit record low as water concerns grow",
+      "development_region": "Dünya",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Great Britain’s ware potato area could hit record low as water concerns grow"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/34238",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiya Ziraatında Patatesin Önemi, Yeri ve Gelişme İmkanları ...",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://www.patates.net.tr/",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "eca886b15ce19bb7",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Record-strength El Niño is set to linger into 2027. What does it mean for potatoes? — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://www.potatonewstoday.com/2026/12/03/record-strength-el-nino-is-set-to-linger-into-2027-what-does-it-mean-for-potatoes/?utm_source=rss&utm_medium=rss&utm_campaign=record-strength-el-nino-is-set-to-linger-into-2027-what-does-it-mean-for-potatoes"
+      ],
+      "evidence_publishers": [
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/12/03/record-strength-el-nino-is-set-to-linger-into-2027-what-does-it-mean-for-potatoes/?utm_source=rss&utm_medium=rss&utm_campaign=record-strength-el-nino-is-set-to-linger-into-2027-what-does-it-mean-for-potatoes",
+      "development_title": "Record-strength El Niño is set to linger into 2027. What does it mean for potatoes?",
+      "development_region": "Dünya",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Record-strength El Niño is set to linger into 2027. What does it mean for potatoes?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
+          "domain": "abholding.com.tr",
+          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        },
+        {
+          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
+          "domain": "konyaseker.com.tr",
+          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
+          "turkish_domain": true,
+          "last_seen": "20261217T054542Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "f12b68b5b314e51c",
       "agrovoc": [
         "c_14477"
@@ -12269,6 +13027,116 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7236333537"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "fc401f951e83bc37",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Oregon team grows potatoes in simulated Moon soil, with help from worm compost — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.heliyon.2023.e14683",
+        "https://doi.org/10.1038/s41526-026-00668-z",
+        "https://www.potatonewstoday.com/2026/11/25/oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost/?utm_source=rss&utm_medium=rss&utm_campaign=oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/11/25/oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost/?utm_source=rss&utm_medium=rss&utm_campaign=oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost",
+      "development_title": "Oregon team grows potatoes in simulated Moon soil, with help from worm compost",
+      "development_region": "Dünya",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "Oregon team grows potatoes in simulated Moon soil, with help from worm compost"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261218T043020Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "turkish_domain": true,
+          "last_seen": "20261218T043020Z"
+        },
+        {
+          "url": "https://www.patates.net.tr/",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261218T043020Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1038/s41526-026-00668-z",
+          "url": "https://doi.org/10.1038/s41526-026-00668-z",
+          "title": "Growth and molecular responses of potato to lunar regolith simulants",
+          "year": 2026,
+          "venue": "npj Microgravity",
+          "authors": [
+            "Handy, David",
+            "Loeffler, Anika",
+            "Knudson, Medora",
+            "Campbell, Sydney",
+            "Jaiswal, Pankaj",
+            "Anderson, Jeffrey C.",
+            "Goyer, Aymeric"
+          ],
+          "cited_by": 3,
+          "term_overlap": 4,
+          "open_access": "https://www.nature.com/articles/s41526-026-00668-z.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7131216768"
+        },
+        {
+          "doi": "10.1016/j.heliyon.2023.e14683",
+          "url": "https://doi.org/10.1016/j.heliyon.2023.e14683",
+          "title": "Turning earthworms into moonworms: Earthworms colonization of lunar regolith as a bioengineering approach supporting future crop growth in space",
+          "year": 2023,
+          "venue": "Heliyon",
+          "authors": [
+            "Romano, Donato",
+            "Di Giovanni, Adriano",
+            "Pucciariello, Chiara",
+            "Stefanini, Cesare"
+          ],
+          "cited_by": 18,
+          "term_overlap": 3,
+          "open_access": "https://www.cell.com/article/S240584402301890X/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4327923897"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -18362,7 +19230,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 189,
+    "practice_absent": 202,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
