@@ -8181,6 +8181,69 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "6095f0181080ed21",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Top Tips: Are soybeans ready to take the lead? — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://www.farmprogress.com/management/top-tips-are-soybeans-ready-to-take-the-lead-"
+      ],
+      "evidence_publishers": [
+        "farmprogress.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/management/top-tips-are-soybeans-ready-to-take-the-lead-",
+      "development_title": "Top Tips: Are soybeans ready to take the lead?",
+      "development_region": "ABD",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Top Tips: Are soybeans ready to take the lead?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261218T002053Z"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/bilim-teknoloji/anadolunun-kirac-topraklarinda-verimi-artiran-5-cesit-yerli-soya-tohumu-gelistirildi/3793318",
+          "domain": "aa.com.tr",
+          "title": "Anadolu'nun kıraç topraklarında verimi artıran 5 çeşit yerli soya ...",
+          "turkish_domain": true,
+          "last_seen": "20261218T002053Z"
+        },
+        {
+          "url": "https://www.saanen.gen.tr/blog/soya-tohumu",
+          "domain": "saanen.gen.tr",
+          "title": "Soya Tohumu - Torunoğlu Tohumculuk",
+          "turkish_domain": true,
+          "last_seen": "20261218T002053Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "666480bb534ee619",
       "agrovoc": [
         "c_14477"
@@ -10609,6 +10672,69 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "9cf9cd34a2c3bee5",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "MDA anuncia R$ 400 milhões para ações no semiárido e celebra 200 mil quintais produtivos — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.canalrural.com.br/agricultura/mda-anuncia-r-400-milhoes-para-acoes-no-semiarido-e-celebra-200-mil-quintais-produtivos/"
+      ],
+      "evidence_publishers": [
+        "canalrural.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.canalrural.com.br/agricultura/mda-anuncia-r-400-milhoes-para-acoes-no-semiarido-e-celebra-200-mil-quintais-produtivos/",
+      "development_title": "MDA anuncia R$ 400 milhões para ações no semiárido e celebra 200 mil quintais produtivos",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "MDA anuncia R$ 400 milhões para ações no semiárido e celebra 200 mil quintais produtivos"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://acikerisim.sakarya.edu.tr/yayin/2021542",
+          "domain": "acikerisim.sakarya.edu.tr",
+          "title": "Farklı Mısır(Zea Mays L.) Çeşit Ve Hatlarında Kuraklık Stresi ...",
+          "turkish_domain": true,
+          "last_seen": "20261218T014930Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/2712552",
+          "domain": "dergipark.org.tr",
+          "title": "Bazı Gıda Örneklerinde Gama Spektrometresi İle Doğal 40K Aktivite ...",
+          "turkish_domain": true,
+          "last_seen": "20261218T014930Z"
+        },
+        {
+          "url": "https://m.aa.com.tr/tr/pg/foto-galeri/misirda-dunya-kupasindaki-tarihi-son-16-basarisi-coskuyla-kutlandi/164200",
+          "domain": "m.aa.com.tr",
+          "title": "Mısır'da Dünya Kupası'ndaki tarihi son 16 başarısı coşkuyla kutlandı",
+          "turkish_domain": true,
+          "last_seen": "20261218T014930Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "9feb1247722b604f",
@@ -18236,7 +18362,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 187,
+    "practice_absent": 189,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
