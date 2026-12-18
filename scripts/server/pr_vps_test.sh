@@ -231,8 +231,39 @@ PY
   return 1
 }
 
+# kimlik-v2: üretim veritabanı ve varsa WAL için SHA-256 + dosya kimliği (boyut, inode, mtime, ctime).
+# Yalnız dosya baytları okunur; DuckDB açılmaz, kilitlenmez, WAL birleştirilmez.
+uretim_db_kayit() {
+  local ek="$1" db="$PROD_STATE/research.duckdb" wal="$PROD_STATE/research.duckdb.wal"
+  "$VENV/bin/python" - "$ek" "$db" "$wal" >"$RUN/uretim-db-$ek.json" <<'PY' || echo '{"db_sha256":"olculemedi"}' >"$RUN/uretim-db-$ek.json"
+import datetime, hashlib, json, os, sys
+ek, db, wal = sys.argv[1:4]
+def ozet(yol):
+    h = hashlib.sha256()
+    with open(yol, "rb") as f:
+        for p in iter(lambda: f.read(1 << 20), b""):
+            h.update(p)
+    return h.hexdigest()
+def kimlik(yol):
+    s = os.stat(yol, follow_symlinks=False)
+    return f"{s.st_size} {s.st_ino} {s.st_mtime_ns} {s.st_ctime_ns}"
+r = {"asama": ek, "zaman": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "db": db}
+if os.path.isfile(db) and not os.path.islink(db):
+    r["db_sha256"], r["db_kimlik"] = ozet(db), kimlik(db)
+else:
+    r["db_sha256"], r["db_kimlik"] = "olculemedi", "yok"
+r["wal_var"] = os.path.isfile(wal)
+r["wal_sha256"] = ozet(wal) if r["wal_var"] else None
+r["wal_kimlik"] = kimlik(wal) if r["wal_var"] else None
+print(json.dumps(r, ensure_ascii=False))
+PY
+}
+
 EK_ORTAM=()
-if [ "$SENARYO" = "siniflandirma" ] || [ "$SENARYO" = "eksik" ]; then
+if [ "$SENARYO" = "kimlik-v2" ]; then
+  uretim_db_kayit once
+fi
+if [ "$SENARYO" = "siniflandirma" ] || [ "$SENARYO" = "eksik" ] || [ "$SENARYO" = "kimlik-v2" ]; then
   if hazine_tutarli_kopyala; then
     EK_ORTAM+=(--setenv=HAZINE_KOPYA="$RUN/hazine_kopya.duckdb")
   fi
@@ -302,6 +333,31 @@ awk 'NR>1 && $2 ~ /^[0-9]+$/ {if ($2>c) c=$2} NR>1 && $3 ~ /^[0-9]+$/ {if ($3>p)
           print "ornek_cgroup_peak_mb=" (p ? sprintf("%.1f", p/1048576) : "olculemedi")}' \
   "$RUN/bellek-ornek.txt" >>"$RUN/kaynak-olcum.txt"
 uretim_fotograf sonra
+if [ "$SENARYO" = "kimlik-v2" ]; then
+  uretim_db_kayit sonra
+  # Karşılaştırma: SHA-256 veya dosya kimliği farklıysa ya da ölçülemediyse koşu başarısız.
+  if "$VENV/bin/python" - "$RUN" >>"$RUN/uretim-db-karsilastirma.txt" 2>&1 <<'PY'
+import json, sys
+from pathlib import Path
+k = Path(sys.argv[1])
+once = json.loads((k / "uretim-db-once.json").read_text())
+sonra = json.loads((k / "uretim-db-sonra.json").read_text())
+alanlar = ("db_sha256", "db_kimlik", "wal_var", "wal_sha256", "wal_kimlik")
+fark = [a for a in alanlar if once.get(a) != sonra.get(a)]
+print("uretim_db_once=" + json.dumps(once, ensure_ascii=False))
+print("uretim_db_sonra=" + json.dumps(sonra, ensure_ascii=False))
+if "olculemedi" in (once.get("db_sha256"), sonra.get("db_sha256")):
+    print("uretim_db_karsilastirma=olculemedi")
+    raise SystemExit(1)
+print("uretim_db_karsilastirma=" + ("degismedi" if not fark else "degisti:" + ",".join(fark)))
+raise SystemExit(0 if not fark else 1)
+PY
+  then :; else
+    echo "uretim DB once/sonra karsilastirmasi basarisiz" >&2
+    [ "$KOD" -eq 0 ] && KOD=1
+  fi
+  cat "$RUN/uretim-db-karsilastirma.txt"
+fi
 if [ "$KOD" -ne 0 ] && [ ! -s "$RUN/vps-test.json" ]; then
   basarisiz calisma "python cikis kodu $KOD; python.log ve systemd-run.log"
 fi

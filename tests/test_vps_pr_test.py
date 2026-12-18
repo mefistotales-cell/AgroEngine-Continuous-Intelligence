@@ -420,6 +420,6 @@ def test_kapi_eksik_negatif_kirmizi(tmp_path, ad, boz, beklenen):
 
 def test_kabuk_eksik_senaryosu_tutarli_kopya_kullanir():
     sh = (KOK / "scripts" / "server" / "pr_vps_test.sh").read_text(encoding="utf-8")
-    assert 'if [ "$SENARYO" = "siniflandirma" ] || [ "$SENARYO" = "eksik" ]; then' in sh
+    assert 'if [ "$SENARYO" = "siniflandirma" ] || [ "$SENARYO" = "eksik" ] || [ "$SENARYO" = "kimlik-v2" ]; then' in sh
     assert "hazine_tutarli_kopyala" in sh
     assert 'cp "$PROD_STATE/research.duckdb"' not in sh

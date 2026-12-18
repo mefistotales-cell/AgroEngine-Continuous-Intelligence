@@ -26,6 +26,7 @@ on:
           - temizle-degil
           - siniflandirma
           - eksik
+          - kimlik-v2
   pull_request:
     paths:
       - .github/workflows/pr-vps-test.yml
@@ -115,15 +116,18 @@ jobs:
       - name: Yapıt
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
         with:
-          name: pr-vps-test
+          name: ${{ inputs.senaryo == 'kimlik-v2' && format('pr-vps-test-kimlik-v2-{0}-{1}', github.run_id, github.sha) || 'pr-vps-test' }}
           path: cikti
           if-no-files-found: error
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: inputs.senaryo != 'kimlik-v2'
         with:
           path: rapor-dal
           persist-credentials: true
           fetch-depth: 1
       - name: test/pr-vps-test dalına yaz
+        # kimlik-v2 raporu yalnız yapıt (artifact) olarak yüklenir; rapor dalına yazılmaz.
+        if: inputs.senaryo != 'kimlik-v2'
         run: |
           cd rapor-dal
           git fetch origin test/pr-vps-test || true

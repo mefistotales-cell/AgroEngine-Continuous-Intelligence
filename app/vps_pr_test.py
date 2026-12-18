@@ -20,7 +20,8 @@ V2_KATMAN = "Ortak orchestrator"
 ROOT = Path(__file__).resolve().parents[1]
 URETIM_APP = Path("/opt/agroengine/app")
 URETIM_STATE = Path("/var/lib/agroengine")
-SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil", "siniflandirma", "eksik")
+SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil", "siniflandirma", "eksik",
+              "kimlik-v2")
 
 
 def iso(an=None):
@@ -472,6 +473,410 @@ def kaynak_olc(bas):
             "duvar_sn": round(time.time() - bas, 1), "kaynak": "resource.getrusage"}
 
 
+
+# ---------------------------------------------------------------- kimlik-v2 senaryosu (açık seçim; issue #511)
+# Yalnız --senaryo kimlik-v2 ile çalışır. Diğer senaryolar ve kimlik v1 varsayılanı değişmez.
+KIMLIK_V2 = "kimlik-v2"
+KIMLIK_V2_T5_ANAHTAR = "app.kayit_kimligi:yeni_anahtar"
+KIMLIK_V2_T5_KATMAN = "app.kayit_kimligi:KimlikKatmani"
+ADAY_DEPOLAR = ("turkey_candidates", "world_candidates")
+
+
+def _kv2_sorgu(db, sql, arg=()):
+    import sqlite3
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        return con.execute(sql, arg).fetchall()
+    finally:
+        con.close()
+
+
+def _kv2_tablolar(db):
+    return {r[0] for r in _kv2_sorgu(db, "SELECT name FROM sqlite_master WHERE type='table'")}
+
+
+def _kv2_say(db, tablo):
+    return _kv2_sorgu(db, f'SELECT COUNT(*) FROM "{tablo}"')[0][0] if tablo in _kv2_tablolar(db) else None
+
+
+def _kv2_aday_inceleme(db):
+    return _kv2_sorgu(db, "SELECT i.* FROM inceleme_kuyrugu i WHERE i.anahtar LIKE 'turkey_candidates|%' "
+                          "OR i.anahtar LIKE 'world_candidates|%' ORDER BY i.anahtar")
+
+
+def kimlik_v2_adim_olcumu(db, adim, v1_aday=None):
+    """Bir adım sonrası salt okunur mutabakat sayıları."""
+    t = _kv2_tablolar(db)
+    m = {"adim": adim}
+    for tb in ("sinif_gecmisi", "inceleme_kuyrugu", "anahtar_eslesme", "eslesme_inceleme", "inceleme_eslesme",
+               "gelis_gecmisi", "gelis_kosulari", "kosu"):
+        m[tb] = _kv2_say(db, tb)
+    aday = _kv2_aday_inceleme(db) if "inceleme_kuyrugu" in t else []
+    m["inceleme_aday_satir"] = len(aday)
+    m["aday_anahtar"] = _kv2_sorgu(db, "SELECT COUNT(DISTINCT anahtar) FROM sinif_gecmisi WHERE depo IN (?, ?)",
+                                   ADAY_DEPOLAR)[0][0] if "sinif_gecmisi" in t else None
+    m["karar_aktarildi_sifirdan_farkli"] = (_kv2_sorgu(db, "SELECT COUNT(*) FROM inceleme_eslesme WHERE karar_aktarildi<>0")[0][0]
+                                           if "inceleme_eslesme" in t else None)
+    if "gelis_kosulari" in t:
+        m["gelis_kosulari_satirlar"] = [list(r) for r in _kv2_sorgu(db, "SELECT sira, kosu, budandi FROM gelis_kosulari ORDER BY sira")]
+    if v1_aday is not None:
+        s = set(aday)
+        m["v1_inceleme_aday_korunan"] = sum(1 for x in v1_aday if x in s)
+        m["v1_inceleme_aday_toplam"] = len(v1_aday)
+    return m
+
+
+def _kv2_yinelenen_mutabakat(kopya):
+    """v1 anahtarındaki yinelenen_anahtar ve dört sınıflı ayrımı (ortak_sinif.mutabakat_ayrimi ile aynı tanım)."""
+    from collections import Counter, defaultdict
+    from app import ortak_sinif as o
+    from app.kayit_kimligi import kayit_ozeti
+    anahtarlar, gruplar, giren = Counter(), defaultdict(list), 0
+    for ham in o.hazine_kayitlari(str(kopya)):
+        giren += 1
+        h = o.kayit_hazirla(ham)
+        anahtarlar[h["anahtar"]] += 1
+        gruplar[h["anahtar"]].append((kayit_ozeti(ham), str(h["depo"]).split(":")[0]))
+    ayrim = o.mutabakat_ayrimi(gruplar)
+    yinelenen = sum(v - 1 for v in anahtarlar.values() if v > 1)
+    return {"girdi": giren, "farkli_anahtar": len(anahtarlar), "yinelenen_anahtar": yinelenen, **ayrim,
+            "mutabakat_tutar": sum(ayrim.values()) == yinelenen}
+
+
+def _kv2_gorev(kopya):
+    """Görev adayları v1 / v2 ve v1→v2 görev eşleme planı (salt hesap; kuyruğa yazılmaz)."""
+    from app import eksik_dedektoru as ed
+    from app import ortak_sinif as o
+    v1, s1 = ed.tara(o.hazine_kayitlari(str(kopya)), kimlik_surumu=1)
+    r1, _ = ed.rapor(v1, s1, None)
+    es = {}
+    v2, s2 = ed.tara(o.hazine_kayitlari(str(kopya)), kimlik_surumu=2, eslesme=es)
+    r2, _ = ed.rapor(v2, s2, None)
+    plan = ed.gorev_eslesme_planla(v1, v2, es)
+    return {"v1_gorev_adayi": r1.get("gorev_adayi"), "v2_gorev_adayi": r2.get("gorev_adayi"),
+            "eslesme_cifti": len(es),
+            "gorev_eslesme": {k: v for k, v in plan.items() if k not in ("satirlar", "eslenemeyen", "yeni_eksik_gorevler")}}
+
+
+def _kv2_t5(kopya, hedef):
+    """T5'i (ve kök süreçteki T6 kaynak SHA denetimini) ayrı süreçte, aynı koşu kopyası üzerinde çalıştırır."""
+    betik = ROOT / "scripts" / "tekrar_anahtar_dogrula.py"
+    komut = [sys.executable, str(betik), "--kaynak", str(kopya), "--cikti", str(hedef),
+             "--yeni-anahtar", KIMLIK_V2_T5_ANAHTAR, "--kimlik-katmani", KIMLIK_V2_T5_KATMAN, "--senaryo", "T5"]
+    k = subprocess.run(komut, cwd=str(ROOT), capture_output=True, text=True,
+                       env=dict(os.environ, PYTHONPATH=str(ROOT), PYTHONHASHSEED="0"))
+    rapor_yol = hedef / "rapor" / "rapor.json"
+    sonuc = {"komut": " ".join(komut[1:]), "cikis_kodu": k.returncode}
+    if not rapor_yol.exists():
+        sonuc.update(durum="olculemedi", neden="T5 raporu yazılmadı", stderr=k.stderr[-2000:])
+        return sonuc
+    r = json.loads(rapor_yol.read_text(encoding="utf-8"))
+    t5 = ((r.get("isci") or {}).get("senaryolar") or {}).get("T5") or {}
+    t6 = r.get("T6") or {}
+    sonuc.update({
+        "genel_sonuc": r.get("genel_sonuc"), "isci_durumu": r.get("isci_durumu"),
+        "genel_sonuc_notu": "yalnız T5 seçildiği için T1–T4 'kosulmadi' sayılır ve genel sonuç EKSIK olabilir; "
+                            "karar T5 durumu ve T6 ile verilir",
+        "t5_durum": t5.get("durum"), "t5_durdu": t5.get("durdu"), "t5_ayrinti": t5.get("ayrinti"),
+        "ikinci_kosu_tablo_artisi": t5.get("ikinci_kosu_tablo_artisi"),
+        "beklenen_artis_sayisi": t5.get("beklenen_artis_sayisi"),
+        "zorunlu_artis_olculen": t5.get("zorunlu_artis_olculen"),
+        "ikinci_kosu_yeni_surum": t5.get("ikinci_kosu_yeni_surum"),
+        "icerik_butunlugu_sorunlar": (t5.get("icerik_butunlugu") or {}).get("sorunlar"),
+        "icerik_butunlugu_olcum": (t5.get("icerik_butunlugu") or {}).get("olcum"),
+        "t6_durum": t6.get("durum"), "t6_kaynak_sha256_once": t6.get("kaynak_sha256_once"),
+        "t6_kaynak_sha256_sonra": t6.get("kaynak_sha256_sonra"),
+        "rapor": str(rapor_yol.relative_to(hedef.parent)),
+    })
+    sonuc["durum"] = "gecti" if (t5.get("durum") == "gecti" and t6.get("durum") == "gecti") else "basarisiz"
+    return sonuc
+
+
+def kimlik_v2_kontrolleri(r):
+    """Tutarsızlık listesi. Boş liste: senaryo geçer."""
+    h = []
+    a = r.get("adimlar") or {}
+    v1, t1, t2 = a.get("v1") or {}, a.get("v2_1") or {}, a.get("v2_2") or {}
+    if not v1 or not t1 or not t2:
+        return ["adım ölçümleri eksik"]
+    if v1.get("kosu") not in (0, None):
+        h.append(f"v1 sonrası kosu tablosu {v1.get('kosu')} satır (beklenen 0)")
+    for ad, m in (("v2_1", t1), ("v2_2", t2)):
+        if m.get("kosu") != 0:
+            h.append(f"{ad} sonrası kosu tablosu {m.get('kosu')} satır (beklenen 0)")
+        if m.get("karar_aktarildi_sifirdan_farkli") != 0:
+            h.append(f"{ad}: karar_aktarildi<>0 satır {m.get('karar_aktarildi_sifirdan_farkli')}")
+        if m.get("v1_inceleme_aday_korunan") != m.get("v1_inceleme_aday_toplam"):
+            h.append(f"{ad}: v1 inceleme aday satırları korunmadı "
+                     f"({m.get('v1_inceleme_aday_korunan')}/{m.get('v1_inceleme_aday_toplam')})")
+    if t1.get("eslesme_inceleme") != v1.get("aday_anahtar"):
+        h.append(f"eslesme_inceleme {t1.get('eslesme_inceleme')} != v1 aday anahtarı {v1.get('aday_anahtar')}")
+    if (t1.get("gelis_kosulari") or 0) - (v1.get("gelis_kosulari") or 0) != 1:
+        h.append("v2_1 gelis_kosulari artışı +1 değil")
+    if (t2.get("gelis_kosulari") or 0) - (t1.get("gelis_kosulari") or 0) != 1:
+        h.append("v2_2 gelis_kosulari artışı +1 değil")
+    k = r.get("v2_kosulari") or {}
+    if (k.get("v2_2") or {}).get("yeni_surum_kural", 1) != 0 or (k.get("v2_2") or {}).get("yeni_surum_son", 1) != 0:
+        h.append(f"v2_2 yeni_surum sıfır değil: {k.get('v2_2')}")
+    yin = r.get("yinelenen_anahtar_mutabakati") or {}
+    if yin.get("mutabakat_tutar") is not True:
+        h.append("yinelenen_anahtar mutabakatı tutmuyor")
+    g = r.get("gorev") or {}
+    ge = g.get("gorev_eslesme") or {}
+    if not ge or ge.get("eslenemeyen_eski_gorev") != 0 or ge.get("otomatik_devir") != 0:
+        h.append(f"gorev_eslesme planı tutarsız: eslenemeyen={ge.get('eslenemeyen_eski_gorev')} "
+                 f"otomatik_devir={ge.get('otomatik_devir')}")
+    t5 = r.get("t5") or {}
+    if t5.get("durum") != "gecti":
+        h.append(f"T5 durum={t5.get('durum')} durdu={t5.get('t5_durdu')}")
+    z = t5.get("zorunlu_artis_olculen") or {}
+    if z.get("gelis_kosulari") != 1:
+        h.append(f"T5 gelis_kosulari artışı {z.get('gelis_kosulari')} (beklenen +1)")
+    if z.get("kosu") != 0:
+        h.append(f"T5 kosu artışı {z.get('kosu')} (beklenen 0)")
+    if t5.get("icerik_butunlugu_sorunlar"):
+        h.append("T5 içerik bütünlüğü sorunları var")
+    return h
+
+
+
+def _kv2_hash(satirlar):
+    import hashlib
+    metin = "\n".join(json.dumps(list(r), ensure_ascii=False) for r in sorted(satirlar, key=lambda r: str(r[0])))
+    return hashlib.sha256(metin.encode("utf-8")).hexdigest()
+
+
+def _kv2_kuyruk_anlik(db):
+    """İnceleme kuyruğunun salt okunur anlık görüntüsü: satır sayısı, tüm satırların hash'i, durum dağılımı."""
+    tum = _kv2_sorgu(db, "SELECT * FROM inceleme_kuyrugu ORDER BY anahtar")
+    aday = _kv2_aday_inceleme(db)
+    durum = {}
+    for r in tum:
+        durum[str(r[8])] = durum.get(str(r[8]), 0) + 1
+    return {"kuyruk": len(tum), "kuyruk_hash": _kv2_hash(tum), "aday": len(aday), "aday_hash": _kv2_hash(aday),
+            "durum_dagilimi": dict(sorted(durum.items()))}
+
+
+def kimlik_v2_inceleme_kaniti(v1_db, db):
+    """Eski inceleme satırlarının birebir korunması, 263 belirsiz eşleşmenin durumu ve otomatik karar aktarımı.
+    v1_db: v1 temel koşusunun SQLite'ı; db: v2 koşularından sonraki geçiş SQLite'ı. İkisi de salt okunur açılır."""
+    eski = _kv2_aday_inceleme(v1_db)
+    eski_kume = set(eski)
+    simdi = _kv2_aday_inceleme(db)
+    simdi_ayni = [r for r in simdi if r in eski_kume]
+    eski_anahtar = {r[0] for r in eski}
+    karsilik = [r for r in simdi if r[0] in eski_anahtar]
+    karsilik_kume = set(karsilik)
+    eksik_satir = len(eski_anahtar - {r[0] for r in karsilik})
+    degisen_satir = sum(1 for r in eski if r[0] in {x[0] for x in karsilik} and r not in karsilik_kume)
+    yeni = [r for r in simdi if r[0] not in eski_anahtar]
+    t = _kv2_tablolar(db)
+    kanit = {
+        "eski_aday_satir": len(eski),
+        "v2_sonrasi_ayni_anahtarli": len(karsilik),
+        "birebir_ayni_satir": len(simdi_ayni),
+        "full_outer_uyusmazlik": eksik_satir + degisen_satir,
+        "eski_hash": _kv2_hash(eski),
+        "v2_sonrasi_karsilik_hash": _kv2_hash(karsilik),
+        "eski_durum": {},
+        "yeni_aday_satir": len(yeni),
+        "yeni_aday_kosu": {},
+        "yeni_aday_durum": {},
+        "yeni_aday_eski_anahtarla_ayni": sum(1 for r in yeni if r[0] in eski_anahtar),
+    }
+    kanit["hash_esit"] = kanit["eski_hash"] == kanit["v2_sonrasi_karsilik_hash"]
+    for r in eski:
+        kanit["eski_durum"][str(r[8])] = kanit["eski_durum"].get(str(r[8]), 0) + 1
+    for r in yeni:
+        kanit["yeni_aday_kosu"][str(r[1])] = kanit["yeni_aday_kosu"].get(str(r[1]), 0) + 1
+        kanit["yeni_aday_durum"][str(r[8])] = kanit["yeni_aday_durum"].get(str(r[8]), 0) + 1
+    # eski karar içeriği yeni satıra taşınmış mı: yeni satırın karar alanı (durum) bekliyor dışında mı
+    kanit["yeni_aday_karar_verilmis"] = sum(1 for r in yeni if r[8] != "bekliyor")
+    if "inceleme_eslesme" in t:
+        kanit["karar_aktarildi_sifirdan_farkli"] = _kv2_sorgu(
+            db, "SELECT COUNT(*) FROM inceleme_eslesme WHERE karar_aktarildi IS NOT 0")[0][0]
+        kanit["inceleme_eslesme_dagilimi"] = [list(r) for r in _kv2_sorgu(
+            db, "SELECT eski_durum, yeni_durum, karar_aktarildi, COUNT(*) FROM inceleme_eslesme GROUP BY 1, 2, 3")]
+        bagli = {r[0] for r in _kv2_sorgu(db, "SELECT yeni_anahtar FROM inceleme_eslesme")}
+        kanit["yeni_aday_eslesmeye_bagli"] = sum(1 for r in yeni if r[0] in bagli)
+    if "eslesme_inceleme" in t:
+        kanit["eslesme_inceleme_durum"] = {str(a): b for a, b in _kv2_sorgu(
+            db, "SELECT durum, COUNT(*) FROM eslesme_inceleme GROUP BY 1")}
+        kanit["eslesme_inceleme"] = sum(kanit["eslesme_inceleme_durum"].values())
+        kanit["eslesme_inceleme_eski_kuyruk_durumu"] = {str(a): b for a, b in _kv2_sorgu(
+            db, "SELECT i.durum, COUNT(*) FROM eslesme_inceleme s LEFT JOIN inceleme_kuyrugu i ON i.anahtar = s.eski_anahtar "
+                "GROUP BY 1")}
+    return kanit
+
+
+def _kv2_gorev_iliskisi(kopya, db):
+    """Yeni aday inceleme satırlarının v2 görevleriyle ilişkisi ve dökümü (salt hesap)."""
+    import hashlib
+    from collections import Counter, defaultdict
+    from app import eksik_dedektoru as ed
+    from app import ortak_sinif as o
+    v1, _ = ed.tara(o.hazine_kayitlari(str(kopya)), kimlik_surumu=1)
+    es = {}
+    v2, _ = ed.tara(o.hazine_kayitlari(str(kopya)), kimlik_surumu=2, eslesme=es)
+    plan = ed.gorev_eslesme_planla(v1, v2, es)
+    aday = _kv2_aday_inceleme(db)
+    yeni = [r for r in aday if r[1] != "v1"]
+    bol, bir = defaultdict(set), defaultdict(set)
+    for s in plan["satirlar"]:
+        (bol if s["iliski"] == "bolundu" else bir)[(s["yeni_kimlik"], s["alan"])].add(s["eski_gorev_id"])
+    ye = {(s["yeni_kimlik"], s["alan"]) for s in plan["yeni_eksik_gorevler"]}
+    gorevler, yetim, gorevsiz = [], 0, 0
+    for anahtar, _kosu, neden, _am, _ak, _g, _ag, _yk, durum, _t in yeni:
+        s = v2.get(anahtar)
+        if s is None:
+            yetim += 1
+            continue
+        if not s["arastirilacak"]:
+            gorevsiz += 1
+        for alan in s["arastirilacak"]:
+            gid = "kro-" + hashlib.sha256(json.dumps([s["kimlik"], alan], ensure_ascii=False).encode()).hexdigest()[:16]
+            if (s["kimlik"], alan) in ye:
+                kaynak = "yeni_eksik"
+            elif (s["kimlik"], alan) in bol:
+                kaynak = "bolunmus_eski_gorev"
+            elif (s["kimlik"], alan) in bir:
+                kaynak = "birebir_eski_gorev"
+            else:
+                kaynak = "iliskisiz"
+            gorevler.append((anahtar, gid, alan, s["anahtar"], str(neden), str(durum), kaynak))
+    say = lambda i: dict(sorted(Counter(g[i] for g in gorevler).items()))  # noqa: E731
+    return {
+        "yeni_aday_satir": len(yeni),
+        "yetim_yeni_satir": yetim,
+        "gorevsiz_yeni_satir": gorevsiz,
+        "yeni_satir_gorevleri": len(gorevler),
+        "iliskisiz_gorev": sum(1 for g in gorevler if g[6] == "iliskisiz"),
+        "mukerrer_gorev_alan": sum(v - 1 for v in Counter((g[1], g[2]) for g in gorevler).values() if v > 1),
+        "mukerrer_gorev_alan_kayit": sum(v - 1 for v in Counter((g[1], g[2], g[3]) for g in gorevler).values() if v > 1),
+        "mukerrer_inceleme_anahtari": sum(v - 1 for v in Counter(r[0] for r in yeni).values() if v > 1),
+        "alan": say(2), "neden": say(4), "durum": say(5), "bag_kaynagi": say(6),
+        "kapsam": dict(sorted(Counter(r[0].split("|")[0] for r in yeni).items())),
+        "alan_x_bag_kaynagi": {f"{a}|{b}": n for (a, b), n in sorted(Counter((g[2], g[6]) for g in gorevler).items())},
+        "plan_yeni_eksik": plan["yeni_eksik"], "plan_bag": plan["bag"],
+        "otomatik_devir": plan["otomatik_devir"],
+    }
+
+
+def kimlik_v2_kanit_kontrolleri(r):
+    """Ek kanıt tutarsızlıkları: koruma, belirsiz eşleşme, yeni satır ilişkisi, tekrar koşusu."""
+    h = []
+    k = r.get("inceleme_kaniti")
+    if not k:
+        return ["inceleme kanıtı yok"]
+    if k.get("full_outer_uyusmazlik") != 0 or k.get("hash_esit") is not True or \
+            k.get("birebir_ayni_satir") != k.get("eski_aday_satir"):
+        h.append(f"eski inceleme satırları birebir korunmadı: uyuşmazlık={k.get('full_outer_uyusmazlik')} "
+                 f"hash_esit={k.get('hash_esit')}")
+    if k.get("karar_aktarildi_sifirdan_farkli") != 0:
+        h.append(f"karar_aktarildi<>0: {k.get('karar_aktarildi_sifirdan_farkli')}")
+    if k.get("yeni_aday_karar_verilmis"):
+        h.append(f"yeni inceleme satırlarında bekliyor dışı karar: {k.get('yeni_aday_karar_verilmis')}")
+    if k.get("yeni_aday_eslesmeye_bagli") != k.get("yeni_aday_satir"):
+        h.append("yeni inceleme satırlarının tümü inceleme_eslesme ile eski satıra bağlı değil")
+    ed_durum = k.get("eslesme_inceleme_durum") or {}
+    if not ed_durum or set(ed_durum) != {"inceleme_otomatik_birlestirme_yok"}:
+        h.append(f"belirsiz eşleşmeler insan incelemesinde değil: {ed_durum}")
+    g = r.get("yeni_satir_gorev_iliskisi")
+    if not g:
+        h.append("yeni satır görev ilişkisi yok")
+    else:
+        for alan in ("yetim_yeni_satir", "gorevsiz_yeni_satir", "iliskisiz_gorev", "mukerrer_gorev_alan",
+                     "mukerrer_gorev_alan_kayit", "mukerrer_inceleme_anahtari"):
+            if g.get(alan) != 0:
+                h.append(f"yeni satır görev ilişkisi {alan}={g.get(alan)}")
+        if g.get("yeni_aday_satir") != k.get("yeni_aday_satir"):
+            h.append("yeni satır sayısı görev ilişkisinde farklı")
+        if g.get("otomatik_devir") != 0:
+            h.append(f"otomatik_devir={g.get('otomatik_devir')}")
+    a = r.get("kuyruk_anlik") or {}
+    if not all(x in a for x in ("v2_1", "v2_2", "v2_3")):
+        h.append("kuyruk anlık görüntüleri eksik (v2_1, v2_2, v2_3)")
+    else:
+        for x, y in (("v2_1", "v2_2"), ("v2_2", "v2_3")):
+            if a[x]["kuyruk_hash"] != a[y]["kuyruk_hash"] or a[x]["kuyruk"] != a[y]["kuyruk"]: \
+                h.append(f"inceleme kuyruğu {x} → {y} arasında değişti")
+    v3 = (r.get("v2_kosulari") or {}).get("v2_3") or {}
+    if v3.get("yeni_surum_kural", 1) != 0 or v3.get("yeni_surum_son", 1) != 0:
+        h.append(f"v2_3 yeni_surum sıfır değil: {v3}")
+    return h
+
+def kimlik_v2(cikti):
+    """Kimlik v2 geçişi + T5, üretim hazinesinin bu koşu için alınmış tutarlı kopyası üzerinde.
+    Adımlar: v1 temel koşu (kimlik v1) → v2_1 → v2_2 → v2_3 aynı SQLite üzerinde → T5 aynı kopya üzerinde."""
+    import shutil
+    kopya = os.environ.get("HAZINE_KOPYA") or ""
+    if not kopya or not Path(kopya).is_file():
+        return {"durum": "olculemedi", "neden": "hazine kopyası yok", "publish_enabled": False}
+    from app import kayit_kimligi as kk
+    from app import ortak_sinif as o
+    hedef = Path(cikti) / KIMLIK_V2
+    hedef.mkdir(parents=True, exist_ok=True)
+    db = hedef / "gecis.sqlite"
+    bas = time.time()
+    r = {"kimlik_surumu_v1": 1, "kimlik_surumu_v2": 2, "publish_enabled": False, "adimlar": {}, "v2_kosulari": {}}
+    try:
+        t = time.time()
+        rv1 = o.karsilastir(hedef / "v1", db=str(kopya), kosu="v1", ai_butce=0, kimlik_surumu=1)
+        shutil.copyfile(hedef / "v1" / "ortak_sinif_test.sqlite", db)
+        r["v1"] = {"kimlik_surumu": rv1.get("kimlik_surumu"), "giren": rv1.get("giren"), "islenen": rv1.get("islenen"),
+                   "atlanan": rv1.get("atlanan_sayi"), "tutar": rv1.get("tutar"), "mutabakat": rv1.get("mutabakat"),
+                   "sure_sn": round(time.time() - t, 1)}
+        v1_aday = _kv2_aday_inceleme(db)
+        r["adimlar"]["v1"] = kimlik_v2_adim_olcumu(db, "v1")
+        r["kuyruk_anlik"] = {}
+        for kosu in ("v2_1", "v2_2", "v2_3"):
+            t = time.time()
+            x = o.calistir(o.hazine_kayitlari(str(kopya)), db, kosu=kosu, kimlik=kk.KimlikKatmani())
+            kim = x.get("kimlik") or {}
+            r["v2_kosulari"][kosu] = {
+                "yeni_surum_kural": x["yazim"]["kural"]["yeni_surum"], "yeni_surum_son": x["yazim"]["son"]["yeni_surum"],
+                "kimlik": {a: kim.get(a) for a in ("kimlik_surumu", "kayit", "eslesme_cifti", "degisen_anahtarli_kayit_cifti",
+                                                    "gelis_cifti", "inceleme_eski_anahtar", "gelis_mutabakati",
+                                                    "tablo_artisi", "inceleme_eslesme")},
+                "sure_sn": round(time.time() - t, 1)}
+            r["adimlar"][kosu] = kimlik_v2_adim_olcumu(db, kosu, v1_aday)
+            r["kuyruk_anlik"][kosu] = _kv2_kuyruk_anlik(db)
+        r["yinelenen_anahtar_mutabakati"] = _kv2_yinelenen_mutabakat(kopya)
+        r["gorev"] = _kv2_gorev(kopya)
+        r["t5"] = _kv2_t5(kopya, hedef / "t5")
+        r["inceleme_kaniti"] = kimlik_v2_inceleme_kaniti(hedef / "v1" / "ortak_sinif_test.sqlite", db)
+        r["yeni_satir_gorev_iliskisi"] = _kv2_gorev_iliskisi(kopya, db)
+    except Exception as e:  # noqa: BLE001 — hata raporda görünür, gizlenmez
+        r.update(durum="basarisiz", neden=f"{type(e).__name__}: {str(e)[:300]}")
+    r["sure_sn"] = round(time.time() - bas, 1)
+    if "durum" not in r:
+        sorunlar = kimlik_v2_kontrolleri(r)
+        sorunlar = sorunlar + kimlik_v2_kanit_kontrolleri(r)
+        r["tutarsizliklar"] = sorunlar
+        r["durum"] = "gecti" if not sorunlar else "basarisiz"
+    (hedef / "kimlik_v2_rapor.json").write_text(json.dumps(r, ensure_ascii=False, indent=1, default=str) + "\n",
+                                                encoding="utf-8")
+    r["rapor"] = f"{KIMLIK_V2}/kimlik_v2_rapor.json"
+    return r
+
+
+def uretim_db_karsilastir(cikti):
+    """Kabuğun yazdığı üretim DB önce/sonra kayıtlarını karşılaştırır. Kayıt yoksa ölçülemedi."""
+    k = Path(cikti)
+    o_yol, s_yol = k / "uretim-db-once.json", k / "uretim-db-sonra.json"
+    if not o_yol.exists():
+        return {"durum": "olculemedi", "neden": "üretim DB önce kaydı yok"}
+    if not s_yol.exists():
+        return {"durum": "sonra_bekleniyor", "once": json.loads(o_yol.read_text(encoding="utf-8"))}
+    once = json.loads(o_yol.read_text(encoding="utf-8"))
+    sonra = json.loads(s_yol.read_text(encoding="utf-8"))
+    alanlar = ("db_sha256", "db_kimlik", "wal_var", "wal_sha256", "wal_kimlik")
+    fark = [a for a in alanlar if once.get(a) != sonra.get(a)]
+    olculemedi = once.get("db_sha256") in (None, "", "olculemedi") or sonra.get("db_sha256") in (None, "", "olculemedi")
+    return {"once": once, "sonra": sonra, "farkli_alanlar": fark,
+            "durum": "olculemedi" if olculemedi else ("degismedi" if not fark else "degisti")}
+
+
 def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     if senaryo not in SENARYOLAR:
         raise ValueError(f"bilinmeyen senaryo: {senaryo}")
@@ -516,6 +921,23 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
         if sorun is not None:
             govde["atlanan"].append({"kayit": "eksik", "neden": sorun, "sayi": 1})
             eksik_basarisiz = (ek.get("durum") if ek.get("durum") in ("olculemedi", "basarisiz") else "basarisiz", sorun)
+    kv2_basarisiz = None
+    if senaryo == KIMLIK_V2:
+        kv2 = kimlik_v2(cikti)
+        kv2["uretim_db"] = uretim_db_karsilastir(cikti)
+        govde["kimlik_v2"] = kv2
+        sorunlar = []
+        if kv2.get("durum") != "gecti":
+            sorunlar.append(kv2.get("neden") or "; ".join(kv2.get("tutarsizliklar") or []) or f"durum={kv2.get('durum')}")
+        # sonra kaydı kabuk tarafından senaryo bittikten sonra yazılır; o aşamada yalnız önce kaydı beklenir.
+        # Önce/sonra karşılaştırmasını kapı (--kapi) yapıt dizinindeki iki kayıtla yapar.
+        if kv2["uretim_db"].get("durum") not in ("degismedi", "sonra_bekleniyor"):
+            sorunlar.append(f"uretim DB {kv2['uretim_db'].get('durum')}: "
+                            f"{kv2['uretim_db'].get('farkli_alanlar', kv2['uretim_db'].get('neden'))}")
+        if sorunlar:
+            neden = " | ".join(sorunlar)
+            govde["atlanan"].append({"kayit": KIMLIK_V2, "neden": neden, "sayi": 1})
+            kv2_basarisiz = ("olculemedi" if kv2.get("durum") == "olculemedi" else "basarisiz", neden)
     if senaryo == "siniflandirma":
         sf = siniflandirma(cikti)
         govde["siniflandirma"] = sf
@@ -538,7 +960,9 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     govde["atlanan_sayi"] = sum(a.get("sayi", 1) for a in govde["atlanan"])
     sinif_islenen = 1 if (senaryo == "siniflandirma" and sinif_basarisiz is None) else 0
     eksik_islenen = 1 if (senaryo == "eksik" and eksik_basarisiz is None) else 0
-    govde["islenen"] = len(govde["gorevler"]) + len(govde.get("sinav_satirlari") or []) + sinif_islenen + eksik_islenen
+    kv2_islenen = 1 if (senaryo == KIMLIK_V2 and kv2_basarisiz is None) else 0
+    govde["islenen"] = (len(govde["gorevler"]) + len(govde.get("sinav_satirlari") or []) + sinif_islenen + eksik_islenen
+                        + kv2_islenen)
     govde["giren"] = beklenen_giren(senaryo, secilen)
     govde["tutar"] = govde["giren"] == govde["islenen"] + govde["atlanan_sayi"]
     if "devir" in govde and govde["devir"].get("tutar") is not True:
@@ -551,6 +975,8 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
         govde["durum"], govde["neden"] = sinif_basarisiz
     elif eksik_basarisiz is not None:
         govde["durum"], govde["neden"] = eksik_basarisiz
+    elif kv2_basarisiz is not None:
+        govde["durum"], govde["neden"] = kv2_basarisiz
     else:
         govde["durum"] = "olculdu"
     govde["kaynak"] = kaynak_olc(bas)
@@ -579,6 +1005,8 @@ def beklenen_giren(senaryo, secilen):
     if senaryo == "siniflandirma":
         n += 1
     if senaryo == "eksik":
+        n += 1
+    if senaryo == KIMLIK_V2:
         n += 1
     return n
 
@@ -633,6 +1061,15 @@ def kapi_nedenleri(d):
                 nedenler.append(
                     f"siniflandirma tutar={sf.get('tutar')} "
                     f"(giren {sf.get('giren')}, işlenen {sf.get('islenen')}, atlanan {sf.get('atlanan_sayi')})")
+    kv2 = d.get("kimlik_v2")
+    if d.get("senaryo") == KIMLIK_V2 and kv2 is None:
+        nedenler.append("kimlik-v2 sonucu eksik")
+    elif kv2 is not None:
+        if not isinstance(kv2, dict):
+            nedenler.append("kimlik-v2 özeti nesne değil")
+        else:
+            if kv2.get("durum") != "gecti":
+                nedenler.append(f"kimlik-v2 durum={kv2.get('durum')}")
     ek = d.get("eksik")
     if d.get("senaryo") == "eksik" and ek is None:
         nedenler.append("eksik sonucu eksik")
@@ -664,7 +1101,21 @@ def kapi_main(argv=None):
         print("siniflandirma:", json.dumps(d.get("siniflandirma"), ensure_ascii=False)[:3000])
     if d.get("eksik") is not None:
         print("eksik:", json.dumps(d.get("eksik"), ensure_ascii=False)[:3000])
+    if d.get("kimlik_v2") is not None:
+        kv2 = d["kimlik_v2"]
+        print("kimlik-v2:", json.dumps({k: kv2.get(k) for k in ("durum", "tutarsizliklar", "uretim_db", "rapor")},
+                                     ensure_ascii=False, default=str)[:4000])
+        for ad in ("uretim-db-once.json", "uretim-db-sonra.json"):
+            f = k / ad
+            print(f"--- {ad}")
+            print(f.read_text(encoding="utf-8") if f.exists() else "yok")
     nedenler = kapi_nedenleri(d)
+    if d.get("senaryo") == KIMLIK_V2:
+        udb = uretim_db_karsilastir(k)
+        print("uretim_db_karsilastirma:", json.dumps({x: udb.get(x) for x in ("durum", "farkli_alanlar", "neden")},
+                                                 ensure_ascii=False))
+        if udb.get("durum") != "degismedi":
+            nedenler.append(f"kimlik-v2 uretim DB {udb.get('durum')}: {udb.get('farkli_alanlar', udb.get('neden'))}")
     for n in nedenler:
         print(f"::error::VPS denemesi kapısı: {n}")
     if nedenler:
