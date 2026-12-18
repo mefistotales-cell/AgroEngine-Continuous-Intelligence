@@ -418,12 +418,38 @@ def _kosu_gecmisi_ozeti(yol, kosu):
 
 T5_KARAR_ALANI = ("durum", "sinif", "motor", "neden", "guven", "yontem", "birincil_konu")
 T5_ARTISI_BEKLENEN = {
-    "kosu": "her koşu bir koşu kaydı ekler (koşu günlüğü; sınıflandırma sürümü değildir)",
     "gelis_gecmisi": "ikinci koşu bir geliş olayıdır: her (anahtar, kayıt özeti) için koşu başına tek satır; artış katmanın "
                      "bildirdiği geliş çifti sayısına birebir eşit olmalı (yeni kayıt/sürüm değildir)",
     "gelis_kosulari": "koşu günlüğü: her yeni koşu etiketi tek satır ekler (saklama bakımının koşu sırası; sınıflandırma "
-                      "sürümü değildir); artış tam 1 olmalı",
+                      "sürümü değildir); kimlik katmanı etkinken artış tam +1 olmalı (+0, +2 ve negatif başarısız)",
 }
+# kosu tablosu: uygulama kodunda bu tabloya yazan (INSERT/UPDATE/DELETE) hiçbir yol yoktur; gerçek veri T5 koşusunda
+# ikinci koşu öncesi ve sonrası 0 satırdır. Bu yüzden beklenen değişim tam 0'dır; "herhangi bir artış" kabul edilmez.
+T5_KOSU_BEKLENEN_ARTIS = 0
+T5_GELIS_KOSULARI_BEKLENEN_ARTIS = 1
+# İkinci koşuda mevcut satırları meşru olarak güncellenen tablolar ve izin verilen değişim:
+# - ai_is: aynı içerikli iş yeniden görülünce yalnız guncelleme (zaman damgası) yazılır; diğer sütunlar aynı kalmalı.
+# - gelis_ozeti: kalıcı sayaç; ikinci koşuda her çift için gelis += o çiftin t5_2 adedi, kosu_sayisi +1,
+#   son_kosu = t5_2 olur; anahtar, kayit_ozeti ve ilk_kosu değişmez, satır eklenmez/silinmez.
+# - sqlite_sequence: SQLite'ın AUTOINCREMENT sayacı; gelis_kosulari'na eklenen satırla ilerler, içerik denetimi dışı.
+
+
+def _t5_tablolar(con, sema):
+    return {r[0] for r in con.execute(f"SELECT name FROM {sema}.sqlite_master WHERE type='table'")}
+
+
+def _t5_sutunlar(con, sema, tablo):
+    return [r[1] for r in con.execute(f'PRAGMA {sema}.table_info("{tablo}")')]
+
+
+def _t5_kume_farki(con, a, b, tablo, sutunlar):
+    """a\b çoklu küme farkının satır sayısı (yinelenen satırlar da sayılır)."""
+    k = ", ".join(f'"{c}"' for c in sutunlar)
+    grup = ", ".join(str(i + 1) for i in range(len(sutunlar)))
+    return con.execute(f'SELECT COALESCE(SUM(f), 0) FROM (SELECT MAX(na - nb, 0) AS f FROM ('
+                       f'SELECT {k}, SUM(a_) AS na, SUM(b_) AS nb FROM ('
+                       f'SELECT {k}, COUNT(*) AS a_, 0 AS b_ FROM {a}."{tablo}" GROUP BY {k} UNION ALL '
+                       f'SELECT {k}, 0, COUNT(*) FROM {b}."{tablo}" GROUP BY {k}) GROUP BY {grup}))').fetchone()[0]
 
 
 def _kararlar_anahtara_gore(r):
@@ -431,6 +457,71 @@ def _kararlar_anahtara_gore(r):
     for k in r["kararlar"]:
         d[k["anahtar"]].append(tuple(k.get(a) for a in T5_KARAR_ALANI))
     return {a: sorted(v, key=repr) for a, v in d.items()}
+
+
+def t5_icerik_butunlugu(once_yol, sonra_yol, ikinci_kosu="t5_2"):
+    """İkinci koşu öncesi anlık kopya ile sonrası karşılaştırılır. Dönen sözlük: sorunlar listesi ve ölçümler.
+    Yakalananlar: tablo silinmesi, yeni tablo, şema değişimi, mevcut satırın silinmesi/değişmesi (UPDATE), beklenmeyen
+    satır ekleme. gelis_gecmisi ve gelis_kosulari'nda yalnız yeni satırlar muaftır; mevcut satırlar değişmemeli."""
+    import sqlite3
+    con = sqlite3.connect(f"file:{sonra_yol}?mode=ro", uri=True)
+    sorunlar, olcum = [], {}
+    try:
+        con.execute("ATTACH DATABASE ? AS o", (f"file:{once_yol}?mode=ro",))
+        once, sonra = _t5_tablolar(con, "o"), _t5_tablolar(con, "main")
+        for t in sorted(once - sonra):
+            sorunlar.append({"tablo": t, "sorun": "tablo_silindi"})
+        for t in sorted(sonra - once):
+            sorunlar.append({"tablo": t, "sorun": "yeni_tablo"})
+        for t in sorted(once & sonra):
+            so, ss = _t5_sutunlar(con, "o", t), _t5_sutunlar(con, "main", t)
+            if so != ss:
+                sorunlar.append({"tablo": t, "sorun": "sema_degisti", "once": so, "sonra": ss})
+                continue
+            if t == "sqlite_sequence":
+                continue
+            if t == "ai_is" and "guncelleme" in so:
+                kol = [c for c in so if c != "guncelleme"]
+                kayip, yeni_ = _t5_kume_farki(con, "o", "main", t, kol), _t5_kume_farki(con, "main", "o", t, kol)
+                olcum[t] = {"guncelleme_haric_kaybolan": kayip, "guncelleme_haric_yeni": yeni_}
+                if kayip or yeni_:
+                    sorunlar.append({"tablo": t, "sorun": "mevcut_satir_degisti_veya_eklendi", "kaybolan": kayip,
+                                     "yeni": yeni_})
+                continue
+            if t == "gelis_ozeti" and {"gelis", "kosu_sayisi", "ilk_kosu", "son_kosu"} <= set(so):
+                kotu = con.execute(
+                    'SELECT COUNT(*) FROM o.gelis_ozeti a LEFT JOIN main.gelis_ozeti m '
+                    'ON m.anahtar = a.anahtar AND m.kayit_ozeti = a.kayit_ozeti '
+                    'LEFT JOIN (SELECT anahtar, kayit_ozeti, SUM(adet) AS adet FROM main.gelis_gecmisi WHERE kosu = ? '
+                    'GROUP BY 1, 2) g ON g.anahtar = a.anahtar AND g.kayit_ozeti = a.kayit_ozeti '
+                    'WHERE m.anahtar IS NULL OR m.ilk_kosu IS NOT a.ilk_kosu '
+                    'OR (g.adet IS NULL AND (m.gelis IS NOT a.gelis OR m.kosu_sayisi IS NOT a.kosu_sayisi '
+                    'OR m.son_kosu IS NOT a.son_kosu)) '
+                    'OR (g.adet IS NOT NULL AND (m.gelis IS NOT a.gelis + g.adet OR m.kosu_sayisi IS NOT a.kosu_sayisi + 1 '
+                    'OR m.son_kosu IS NOT ?))', (ikinci_kosu, ikinci_kosu)).fetchone()[0]
+                eklenen = con.execute('SELECT COUNT(*) FROM main.gelis_ozeti m WHERE NOT EXISTS (SELECT 1 FROM o.gelis_ozeti a '
+                                      'WHERE a.anahtar = m.anahtar AND a.kayit_ozeti = m.kayit_ozeti)').fetchone()[0]
+                olcum[t] = {"beklenen_guncelleme_disi": kotu, "eklenen_cift": eklenen}
+                if kotu or eklenen:
+                    sorunlar.append({"tablo": t, "sorun": "ozet_beklenmeyen_degisim", "beklenen_guncelleme_disi": kotu,
+                                     "eklenen_cift": eklenen})
+                continue
+            kayip = _t5_kume_farki(con, "o", "main", t, so)
+            yeni_ = _t5_kume_farki(con, "main", "o", t, so)
+            olcum[t] = {"kaybolan_mevcut_satir": kayip, "yeni_satir": yeni_}
+            if kayip:
+                sorunlar.append({"tablo": t, "sorun": "mevcut_satir_silindi_veya_degisti", "kaybolan": kayip})
+            if yeni_ and t not in ("gelis_gecmisi", "gelis_kosulari"):
+                sorunlar.append({"tablo": t, "sorun": "beklenmeyen_satir_eklendi", "yeni": yeni_})
+            if t == "gelis_gecmisi" and yeni_ and "kosu" in so:
+                yabanci = con.execute(
+                    'SELECT COUNT(*) FROM (SELECT * FROM main.gelis_gecmisi EXCEPT SELECT * FROM o.gelis_gecmisi) '
+                    'WHERE kosu IS NOT ?', (ikinci_kosu,)).fetchone()[0]
+                if yabanci:
+                    sorunlar.append({"tablo": t, "sorun": "ikinci_kosu_disinda_yeni_satir", "yeni": yabanci})
+        return {"sorunlar": sorunlar, "olcum": olcum, "tablo_once": sorted(once), "tablo_sonra": sorted(sonra)}
+    finally:
+        con.close()
 
 
 def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
@@ -448,6 +539,8 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
     env["kosu_1_bitis"] = sqlite_envanteri(yol)
     gecmis1_once = _kosu_gecmisi_ozeti(yol, "t5_1")
     env["kosu_2_baslangic"] = sqlite_envanteri(yol)
+    once_yol = calisma / "t5_kosu2_oncesi.sqlite"  # içerik bütünlüğü için ikinci koşu öncesi anlık kopya
+    shutil.copy2(yol, once_yol)
     r2 = o.calistir(kayitlar(db, None, yeni), yol, sozluk=sozluk, kosu="t5_2", **kim())
     env["kosu_2_bitis"] = sqlite_envanteri(yol)
     gecmis1_sonra = _kosu_gecmisi_ozeti(yol, "t5_1")
@@ -466,9 +559,17 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
     o2 = ozet(r2, env["kosu_2_baslangic"], env["kosu_2_bitis"], "t5_2")
     b2, s2 = env["kosu_2_baslangic"]["tablo"], env["kosu_2_bitis"]["tablo"]
     artis = {t: s2[t]["satir"] - b2.get(t, {}).get("satir", 0) for t in s2 if s2[t]["satir"] != b2.get(t, {}).get("satir", 0)}
-    beklenen_n = {"gelis_gecmisi": (r2.get("kimlik") or {}).get("gelis_cifti"), "gelis_kosulari": 1}
-    beklenmeyen_artis = {t: n for t, n in artis.items()
-                         if t not in T5_ARTISI_BEKLENEN or (t in beklenen_n and n != beklenen_n[t])}
+    katman_etkin = r2.get("kimlik") is not None
+    beklenen_n = {"gelis_gecmisi": (r2.get("kimlik") or {}).get("gelis_cifti"), "kosu": T5_KOSU_BEKLENEN_ARTIS}
+    if katman_etkin or "gelis_kosulari" in b2 or "gelis_kosulari" in s2:
+        beklenen_n["gelis_kosulari"] = T5_GELIS_KOSULARI_BEKLENEN_ARTIS
+    # artış sözlüğü değişmeyen tabloları içermez; tam sayı zorunluluğu için fark doğrudan hesaplanır
+    zorunlu_fark = {t: s2.get(t, {}).get("satir", 0) - b2.get(t, {}).get("satir", 0) for t in beklenen_n
+                    if beklenen_n[t] is not None or t == "kosu"}
+    beklenmeyen_artis = {t: n for t, n in artis.items() if t not in T5_ARTISI_BEKLENEN}
+    for t, n in zorunlu_fark.items():
+        if n != (beklenen_n[t] or 0):
+            beklenmeyen_artis[t] = n
     yeni_surum_tablo = sum(env["kosu_2_bitis"]["sinif_gecmisi_kosu_depo"].get("t5_2", {}).values())
     yeni_surum_yazim = o2["yazim_kural"]["yeni_surum"] + o2["yazim_son"]["yeni_surum"]
     k1, k2 = _kararlar_anahtara_gore(r1), _kararlar_anahtara_gore(r2)
@@ -484,7 +585,7 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
           "ikinci_kosu_yeni_surum": {"sinif_gecmisi_tablosuna_gore": yeni_surum_tablo, "yazim_sayacina_gore": yeni_surum_yazim},
           "ikinci_kosu_tablo_artisi": artis, "beklenen_artis_gerekcesi": {t: T5_ARTISI_BEKLENEN[t] for t in artis
                                                                           if t in T5_ARTISI_BEKLENEN},
-          "beklenen_artis_sayisi": {t: n for t, n in beklenen_n.items() if t in artis},
+          "beklenen_artis_sayisi": dict(beklenen_n), "zorunlu_artis_olculen": zorunlu_fark,
           "kimlik_katmani": {"kosu_1": r1.get("kimlik"), "kosu_2": r2.get("kimlik")},
           "karar_karsilastirma": {"alanlar": list(T5_KARAR_ALANI), "kosu_1_anahtar": len(k1), "kosu_2_anahtar": len(k2),
                                   "farkli_anahtar": len(farkli), "ornek": farkli[:20],
@@ -507,6 +608,11 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
         hatalar.append(("ilk_kosu_gecmisi_degisti", ["kosu=t5_1"], "ilk koşunun sürüm geçmişi ikinci koşuda değişti"))
     if beklenmeyen_artis:
         hatalar.append(("ikinci_kosuda_beklenmeyen_artis", list(beklenmeyen_artis), json.dumps(beklenmeyen_artis)))
+    butunluk = t5_icerik_butunlugu(once_yol, yol)
+    ek["icerik_butunlugu"] = butunluk
+    if butunluk["sorunlar"]:
+        hatalar.append(("ikinci_kosuda_icerik_butunlugu_bozuldu", [x["tablo"] for x in butunluk["sorunlar"]],
+                        json.dumps(butunluk["sorunlar"], ensure_ascii=False)))
     if hatalar:
         ek["tum_hatalar"] = [{"kontrol": k, "kimlik_sayisi": len(i), "ayrinti": a} for k, i, a in hatalar]
         k, ids, a = hatalar[0]
