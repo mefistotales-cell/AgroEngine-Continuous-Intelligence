@@ -1,7 +1,8 @@
 {
   "counts": {
     "science": {
-      "done": 204
+      "done": 204,
+      "pending": 2
     },
     "draft": {
       "needs_editor": 5,
@@ -11,10 +12,10 @@
       "done": 11
     }
   },
-  "pending": 0,
+  "pending": 2,
   "needs_editor": 5,
   "stale_pending": 0,
-  "oldest_pending_hours": 0,
+  "oldest_pending_hours": 0.0,
   "waiting": [
     {
       "task": "draft|fb998a44afad7f0e",
@@ -22,7 +23,7 @@
       "attempts": 33,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Türkiye’nin iklim bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu, Güneydoğu Anadolu) h",
-      "hours": 265.2
+      "hours": 270.6
     },
     {
       "task": "draft|1903d7a87452e7e6",
@@ -30,7 +31,7 @@
       "attempts": 31,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (345 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Kaynaksız sayı: 1 500, 3,5; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kayn",
-      "hours": 264.7
+      "hours": 270.1
     },
     {
       "task": "draft|67b967853778f7f6",
@@ -38,7 +39,7 @@
       "attempts": 32,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Kaynaklar, Türkiye’nin iklim bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu, Güneydoğu",
-      "hours": 264.7
+      "hours": 270.1
     },
     {
       "task": "draft|6500564cb7308b64",
@@ -46,7 +47,7 @@
       "attempts": 18,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; 'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da 'kaynak bulunamadı' yazılmalı; Sonuç bölümü yetersiz (410 karakter; en az 600): bulgu, önerilen karar, e",
-      "hours": 245.9
+      "hours": 251.3
     },
     {
       "task": "draft|6eb8f8b6d6911011",
@@ -54,7 +55,23 @@
       "attempts": 16,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (194 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Kaynaksız sayı: 1006.26; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaks",
-      "hours": 245.5
+      "hours": 250.8
+    },
+    {
+      "task": "science|724f5e40e9a6105c",
+      "status": "pending",
+      "attempts": 1,
+      "error_kind": "network",
+      "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "hours": 0.0
+    },
+    {
+      "task": "science|b683e4d844f5b723",
+      "status": "pending",
+      "attempts": 1,
+      "error_kind": "network",
+      "last_error": "HTTPError: HTTP Error 429: Too Many Requests",
+      "hours": 0.0
     }
   ],
   "this_run": {

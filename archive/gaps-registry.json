@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -1114,7 +1114,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "scientific_evidence": [
         {
           "doi": "10.3389/fspas.2021.747821",
@@ -2265,7 +2265,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "turkey_pdf_check": "doğrulandı"
     },
     {
@@ -2726,7 +2726,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -3315,7 +3315,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "http://www.adtarim.com.tr/uretim",
@@ -3554,7 +3554,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
@@ -3919,6 +3919,129 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "a7f14b2554974f3f",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "The soybean market is trying to tell us something — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/1467-8489.12504",
+        "https://doi.org/10.3390/economies10080203",
+        "https://doi.org/10.4236/as.2023.143020",
+        "https://www.farmprogress.com/markets-and-quotes/morning-market-review"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/markets-and-quotes/morning-market-review",
+      "development_title": "The soybean market is trying to tell us something",
+      "development_region": "ABD",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "The soybean market is trying to tell us something"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        },
+        {
+          "url": "https://www.bantb.org.tr/dosyalar/soyatarimibandirma.pdf",
+          "domain": "bantb.org.tr",
+          "title": "marmara bölgesinde soya tarımı",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/1467-8489.12504",
+          "url": "https://doi.org/10.1111/1467-8489.12504",
+          "title": "Futures markets and price stabilisation: An analysis of soybeans markets in North America",
+          "year": 2023,
+          "venue": "Australian Journal of Agricultural and Resource Economics",
+          "authors": [
+            "Miljkovic, Dragan",
+            "Goetz, Cole"
+          ],
+          "cited_by": 5,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.22004/ag.econ.343034",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4320004603"
+        },
+        {
+          "doi": "10.3390/economies10080203",
+          "url": "https://doi.org/10.3390/economies10080203",
+          "title": "Price Transmission Analysis of the International Soybean Market in a Trade War Context",
+          "year": 2022,
+          "venue": "Economies",
+          "authors": [
+            "Barboza Martignone, Gustavo",
+            "Behrendt, Karl",
+            "Paparas, Dimitrios"
+          ],
+          "cited_by": 23,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2227-7099/10/8/203/pdf?version=1661325701",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4293208827"
+        },
+        {
+          "doi": "10.4236/as.2023.143020",
+          "url": "https://doi.org/10.4236/as.2023.143020",
+          "title": "Asymmetric Price Transmission Analysis of the International Soybean Market",
+          "year": 2023,
+          "venue": "Agricultural Sciences",
+          "authors": [
+            "Barboza Martignone, G.M.",
+            "Paparas, Dimitrios",
+            "Behrendt, Karl"
+          ],
+          "cited_by": 7,
+          "term_overlap": 4,
+          "open_access": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=123497",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4322721067"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b01d42ffc07cce05",
@@ -6565,7 +6688,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "2379bd368076790d",
@@ -6705,7 +6828,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -6910,7 +7033,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "32b202e975f30e14",
@@ -8256,7 +8379,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://abp.com.tr/sektorler/kuruyemis-uretimi-ve-isleme/",
@@ -8579,7 +8702,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -9293,7 +9416,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "69b56ca2056fc726",
@@ -9861,6 +9984,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "724f5e40e9a6105c",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://globorural.globo.com/conteudo-de-marca/pressworks/noticia/2026/12/credito-rural-mais-restrito-como-os-empresarios-do-agro-podem-preparar-seus-negocios-para-2027-1.ghtml"
+      ],
+      "evidence_publishers": [
+        "globo.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://globorural.globo.com/conteudo-de-marca/pressworks/noticia/2026/12/credito-rural-mais-restrito-como-os-empresarios-do-agro-podem-preparar-seus-negocios-para-2027-1.ghtml",
+      "development_title": "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://mopas.com.tr/turkiye-tarim-kredi-koop-misir-1000-gr/p/822535",
+          "domain": "mopas.com.tr",
+          "title": "Türkiye Tarım Kredi Koop. Mısır 1000 gr - Bakliyat, Makarna - Mopaş",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        },
+        {
+          "url": "https://www.tkkoop.com.tr/urun/tk-patlatmalik-misir-1-kg",
+          "domain": "tkkoop.com.tr",
+          "title": "TK PATLATMALIK MISIR 1 KG - KOOP MARKET",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        },
+        {
+          "url": "https://www.tktohum.com.tr/tr/urunler/misir-tohumu",
+          "domain": "tktohum.com.tr",
+          "title": "Mısır Tohumu - Tarım Kredi Tohumculuk A.Ş.",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "72b244daf90e11c7",
@@ -11078,7 +11264,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "94c93ad5e968a188",
@@ -11473,129 +11659,6 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7250230363"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "a7f14b2554974f3f",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "The soybean market is trying to tell us something — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1111/1467-8489.12504",
-        "https://doi.org/10.3390/economies10080203",
-        "https://doi.org/10.4236/as.2023.143020",
-        "https://www.farmprogress.com/markets-and-quotes/morning-market-review"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "farmprogress.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.farmprogress.com/markets-and-quotes/morning-market-review",
-      "development_title": "The soybean market is trying to tell us something",
-      "development_region": "ABD",
-      "development_published": "2026-12-18",
-      "world_titles": [
-        "The soybean market is trying to tell us something"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/207270",
-          "domain": "dergipark.org.tr",
-          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
-          "turkish_domain": true,
-          "last_seen": "20261218T135836Z"
-        },
-        {
-          "url": "https://piyasa.stb.org.tr/belge.php?slug=urun-raporu-soya-2026-07",
-          "domain": "piyasa.stb.org.tr",
-          "title": "2026 - Temmuz - STB Tarım Piyasaları · Sakarya Ticaret Borsası",
-          "turkish_domain": true,
-          "last_seen": "20261218T135836Z"
-        },
-        {
-          "url": "https://www.agromark.com.tr/soya-fasulyesi/",
-          "domain": "agromark.com.tr",
-          "title": "SOYA FASÜLYESİ - Agromark İthalat ve İhracat Ltd. Şti.",
-          "turkish_domain": true,
-          "last_seen": "20261218T135836Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1111/1467-8489.12504",
-          "url": "https://doi.org/10.1111/1467-8489.12504",
-          "title": "Futures markets and price stabilisation: An analysis of soybeans markets in North America",
-          "year": 2023,
-          "venue": "Australian Journal of Agricultural and Resource Economics",
-          "authors": [
-            "Miljkovic, Dragan",
-            "Goetz, Cole"
-          ],
-          "cited_by": 5,
-          "term_overlap": 2,
-          "open_access": "https://doi.org/10.22004/ag.econ.343034",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4320004603"
-        },
-        {
-          "doi": "10.3390/economies10080203",
-          "url": "https://doi.org/10.3390/economies10080203",
-          "title": "Price Transmission Analysis of the International Soybean Market in a Trade War Context",
-          "year": 2022,
-          "venue": "Economies",
-          "authors": [
-            "Barboza Martignone, Gustavo",
-            "Behrendt, Karl",
-            "Paparas, Dimitrios"
-          ],
-          "cited_by": 23,
-          "term_overlap": 4,
-          "open_access": "https://www.mdpi.com/2227-7099/10/8/203/pdf?version=1661325701",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4293208827"
-        },
-        {
-          "doi": "10.4236/as.2023.143020",
-          "url": "https://doi.org/10.4236/as.2023.143020",
-          "title": "Asymmetric Price Transmission Analysis of the International Soybean Market",
-          "year": 2023,
-          "venue": "Agricultural Sciences",
-          "authors": [
-            "Barboza Martignone, G.M.",
-            "Paparas, Dimitrios",
-            "Behrendt, Karl"
-          ],
-          "cited_by": 7,
-          "term_overlap": 4,
-          "open_access": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=123497",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4322721067"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -12219,7 +12282,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "beca22ef33038aa3",
@@ -13198,7 +13261,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "f49a150c9989ea72",
@@ -13237,28 +13300,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://avesis.comu.edu.tr/yayin/9a43029a-5422-46f1-b6ff-2cd6d4d7afc4/dunyada-ve-turkiyede-portakal-uretimi-ticareti-ve-turkiye-icin-gelecek-donem-ongoruleri",
           "domain": "avesis.comu.edu.tr",
           "title": "Dünyada ve Türkiye'de Portakal Üretimi, Ticareti ve ... - AVESİS",
           "turkish_domain": true,
-          "last_seen": "20261218T135836Z"
+          "last_seen": "20261218T153521Z"
         },
         {
           "url": "https://baka.gov.tr/assets/upload/dosyalar/antalya-ili-portakal-yagi-uretim-tesisi-on-fizibilite-raporu-2020.pdf",
           "domain": "baka.gov.tr",
           "title": "PORTAKAL YAĞI ÜRETİM TESİSİ ÖN FİZİBİLİTE RAPORU, ANTALYA",
           "turkish_domain": true,
-          "last_seen": "20261218T135836Z"
+          "last_seen": "20261218T153521Z"
         },
         {
           "url": "https://dayfresh.com.tr/tr/urunler/portakal/",
           "domain": "dayfresh.com.tr",
           "title": "Portakal • Day Fresh",
           "turkish_domain": true,
-          "last_seen": "20261218T135836Z"
+          "last_seen": "20261218T153521Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -15312,7 +15375,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/tr/download/article-file/2265412",
@@ -15703,7 +15766,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "42220418ac9fa894",
@@ -16268,7 +16331,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "69f00294110d02b9",
@@ -16451,7 +16514,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://ipsala.gov.tr/pirinc",
@@ -17165,6 +17228,69 @@
           "title": "İletişim – Lider Gübre",
           "turkish_domain": true,
           "last_seen": "20261217T172324Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "b683e4d844f5b723",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Sin crédito, levantan un megatambo de 3000 vacas que se financia con inversores que cobran en litros de leche: \"Invertimos en algo que la IA no va a reemplazar\" — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://news.agrofy.com.ar/noticia/217233/credito-levantan-megatambo-3000-vacas-se-financia-inversores-cobran-litros-leche-invertimos-algo-ia"
+      ],
+      "evidence_publishers": [
+        "agrofy.com.ar"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://news.agrofy.com.ar/noticia/217233/credito-levantan-megatambo-3000-vacas-se-financia-inversores-cobran-litros-leche-invertimos-algo-ia",
+      "development_title": "Sin crédito, levantan un megatambo de 3000 vacas que se financia con inversores que cobran en litros de leche: \"Invertimos en algo que la IA no va a reemplazar\"",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Sin crédito, levantan un megatambo de 3000 vacas que se financia con inversores que cobran en litros de leche: \"Invertimos en algo que la IA no va a reemplazar\""
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://okuldisiogrenme.eba.gov.tr/mekan-detay/tarim-kredi-sut-fabrikasi-586",
+          "domain": "okuldisiogrenme.eba.gov.tr",
+          "title": "Tarım Kredi Süt Fabrikası | ODÖO - Okul Dışı Öğrenme Ortamları",
+          "turkish_domain": true,
+          "last_seen": "20261218T194715Z"
+        },
+        {
+          "url": "https://tarimkredi.org.tr/",
+          "domain": "tarimkredi.org.tr",
+          "title": "Tarım Kredi",
+          "turkish_domain": true,
+          "last_seen": "20261218T194715Z"
+        },
+        {
+          "url": "https://www.tksut.com.tr/",
+          "domain": "tksut.com.tr",
+          "title": "Tarım Kredi Süt A.Ş.",
+          "turkish_domain": true,
+          "last_seen": "20261218T194715Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -18759,7 +18885,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-19"
     },
     {
       "id": "c63561296267033e",
@@ -19416,7 +19542,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 204,
+    "practice_absent": 206,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
