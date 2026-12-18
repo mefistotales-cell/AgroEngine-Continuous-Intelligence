@@ -336,3 +336,90 @@ def test_kabuk_hazine_tutarli_ve_pc_import_kopyadan():
     assert "hazine_tutarli_kopyala" in sh
     assert 'HAZINE_JSONL_DIZIN="$PROD_STATE/pc_import"' not in sh
     assert 'PC_KOPYA="$RUN/pc_import_kopya"' in sh
+
+
+# ---------------------------------------------------------------- KRO eksik senaryosu
+
+def _eksik_db(yol):
+    duckdb = pytest.importorskip("duckdb")
+    c = duckdb.connect(str(yol))
+    c.execute("CREATE TABLE intake_versions(identity VARCHAR, digest VARCHAR, payload VARCHAR, first_seen VARCHAR)")
+    c.execute("INSERT INTO intake_versions VALUES ('h1','d1',?, '2026-12-01')",
+              [json.dumps({"title": "Buğday pası Adana'da fungisit", "url": "https://n.example/1", "status": "unverified"})])
+    c.close()
+    return yol
+
+
+def test_eksik_ve_siniflandirma_kopya_yoksa_olculemedi(tmp_path, monkeypatch):
+    monkeypatch.delenv("HAZINE_KOPYA", raising=False)
+    assert v.eksik(tmp_path)["durum"] == "olculemedi"
+    assert v.siniflandirma(tmp_path)["durum"] == "olculemedi"
+
+
+def test_eksik_kopya_uzerinde_olculur_ve_kapi_yesil(tmp_path, monkeypatch):
+    monkeypatch.setenv("HAZINE_KOPYA", str(_eksik_db(tmp_path / "kopya.duckdb")))
+    r = v.eksik(tmp_path)
+    assert r["durum"] == "olculdu" and r["tutar"] is True and r["teknik_hata"] == 0
+    assert r["kayit"] >= 1 and (tmp_path / "eksik" / "kuyruk.sqlite").exists()
+    kod = v.main(["--cikti", str(tmp_path / "kosu"), "--senaryo", "eksik", "--run-id", "e-ok"])
+    d = json.loads((tmp_path / "kosu" / "vps-test.json").read_text(encoding="utf-8"))
+    assert kod == 0 and d["durum"] == "olculdu"
+    assert d["giren"] == 1 and d["islenen"] == 1 and d["atlanan_sayi"] == 0 and d["tutar"] is True
+    k = _kapi(tmp_path / "kosu")
+    assert k.returncode == 0 and "kapi=yesil" in k.stdout
+
+
+def test_eksik_kopya_yoksa_kosu_ve_kapi_kirmizi(tmp_path, monkeypatch):
+    monkeypatch.delenv("HAZINE_KOPYA", raising=False)
+    kod = v.main(["--cikti", str(tmp_path / "kosu"), "--senaryo", "eksik", "--run-id", "e-yok"])
+    d = json.loads((tmp_path / "kosu" / "vps-test.json").read_text(encoding="utf-8"))
+    assert kod == 1 and d["durum"] == "olculemedi" and d["eksik"]["durum"] == "olculemedi"
+    # Başarısız eksik koşusu atlanan sayılır: giren 1 = işlenen 0 + atlanan 1 (siniflandirma ile aynı muhasebe).
+    assert d["giren"] == 1 and d["islenen"] == 0 and d["atlanan_sayi"] == 1
+    k = _kapi(tmp_path / "kosu")
+    assert k.returncode == 1 and "::error::" in k.stdout and "kapi=yesil" not in k.stdout
+    assert "durum=olculemedi" in k.stdout and "atlanan_sayi=1" in k.stdout
+
+
+def _eksik_temiz():
+    d = _temiz()
+    d.update({"senaryo": "eksik", "giren": 1, "islenen": 1, "atlanan_sayi": 0})
+    d["eksik"] = {"durum": "olculdu", "tutar": True, "teknik_hata": 0, "kayit": 10}
+    return d
+
+
+def test_kapi_eksik_temiz_yesil(tmp_path):
+    r = _kapi(_yaz(tmp_path / "e_ok", _eksik_temiz()))
+    assert r.returncode == 0 and "kapi=yesil" in r.stdout
+
+
+TEMEL_YESIL = {"durum": "olculdu", "tutar": True, "giren": 1, "islenen": 1, "atlanan_sayi": 0}
+
+
+@pytest.mark.parametrize("ad,boz,beklenen", [
+    ("eksik_sonucu_yok", lambda d: d.pop("eksik"), "eksik sonucu eksik"),
+    ("eksik_olculemedi", lambda d: d.update({"eksik": {"durum": "olculemedi", "neden": "hazine kopyası yok"}}),
+     "hazine kopyası yok"),
+    ("eksik_basarisiz", lambda d: d["eksik"].update({"durum": "basarisiz", "neden": "hata"}), "eksik: hata"),
+    ("eksik_tutar_false", lambda d: d["eksik"].update({"tutar": False}), "eksik tutar=False"),
+    ("eksik_teknik_hata", lambda d: d["eksik"].update({"teknik_hata": 2}), "eksik teknik_hata=2"),
+    ("eksik_teknik_hata_yok", lambda d: d["eksik"].pop("teknik_hata"), "eksik teknik_hata=None"),
+    ("eksik_nesne_degil", lambda d: d.update({"eksik": "bozuk"}), "nesne değil"),
+])
+def test_kapi_eksik_negatif_kirmizi(tmp_path, ad, boz, beklenen):
+    # Üst düzey durum/tutar/atlanan temiz bırakılır: kırmızı yalnız eksik denetiminden gelmeli.
+    d = _eksik_temiz()
+    d.update(TEMEL_YESIL)
+    boz(d)
+    assert v.kapi_nedenleri(d) == [n for n in v.kapi_nedenleri(d) if n.startswith("eksik")]
+    assert any(beklenen in n for n in v.kapi_nedenleri(d)), (ad, v.kapi_nedenleri(d))
+    r = _kapi(_yaz(tmp_path / ad, d))
+    assert r.returncode != 0, (ad, r.stdout, r.stderr)
+    assert "::error::" in r.stdout and "kapi=yesil" not in r.stdout
+
+
+def test_kabuk_eksik_senaryosu_tutarli_kopya_kullanir():
+    sh = (KOK / "scripts" / "server" / "pr_vps_test.sh").read_text(encoding="utf-8")
+    assert 'if [ "$SENARYO" = "siniflandirma" ] || [ "$SENARYO" = "eksik" ]; then' in sh
+    assert "hazine_tutarli_kopyala" in sh
+    assert 'cp "$PROD_STATE/research.duckdb"' not in sh

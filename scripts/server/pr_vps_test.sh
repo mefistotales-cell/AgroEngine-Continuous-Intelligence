@@ -232,7 +232,7 @@ PY
 }
 
 EK_ORTAM=()
-if [ "$SENARYO" = "siniflandirma" ]; then
+if [ "$SENARYO" = "siniflandirma" ] || [ "$SENARYO" = "eksik" ]; then
   if hazine_tutarli_kopyala; then
     EK_ORTAM+=(--setenv=HAZINE_KOPYA="$RUN/hazine_kopya.duckdb")
   fi

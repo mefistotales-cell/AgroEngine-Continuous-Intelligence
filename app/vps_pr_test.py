@@ -20,7 +20,7 @@ V2_KATMAN = "Ortak orchestrator"
 ROOT = Path(__file__).resolve().parents[1]
 URETIM_APP = Path("/opt/agroengine/app")
 URETIM_STATE = Path("/var/lib/agroengine")
-SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil", "siniflandirma")
+SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil", "siniflandirma", "eksik")
 
 
 def iso(an=None):
@@ -420,6 +420,48 @@ def siniflandirma(cikti):
             "dogruluk": k["dogruluk"], "rapor": "siniflandirma/RAPOR.md"}
 
 
+def eksik(cikti):
+    """KRO alan bazlı eksik dedektörü, üretim hazinesinin bu koşu için alınmış tutarlı kopyası üzerinde.
+
+    Kopya betik tarafından koşu dizinine alınır (HAZINE_KOPYA, hazine_tutarli_kopyala). Üretim veritabanı açılmaz.
+    Araştırma kuyruğu koşu dizinindeki ayrı SQLite dosyasıdır (üretim kuyruğuna yazılmaz)."""
+    kopya = os.environ.get("HAZINE_KOPYA") or ""
+    if not kopya or not Path(kopya).is_file():
+        return {"durum": "olculemedi", "neden": "hazine kopyası yok"}
+    from app import eksik_dedektoru as ed
+    hedef = Path(cikti) / "eksik"
+    bas = time.time()
+    try:
+        kod = ed.main(["tara", "--db", kopya, "--cikti", str(hedef), "--kuyruk", str(hedef / "kuyruk.sqlite"), "--en-cok", "500"])
+        r = json.loads((hedef / "eksik_raporu.json").read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001 — hata raporda görünür, gizlenmez
+        return {"durum": "basarisiz", "neden": f"{type(e).__name__}: {str(e)[:200]}"}
+    sonuc = {"durum": "olculdu" if kod == 0 else "basarisiz", "sure_sn": round(time.time() - bas, 1),
+             **{k: r.get(k) for k in ("kayit", "teknik_hata", "karantina", "karantina_neden", "mutabakat",
+                                      "eksik_bilgili_kayit", "tekil_kimlik", "tekrar_surumu",
+                                      "veri_kumesinde_toplanan_satir", "kayit_turu", "gorev_adayi", "gorev_adayi_alan",
+                                      "kuyrukta_mevcut", "kuyruga_verilecek", "sonraki_kosuya_kalan", "yonlendirilen",
+                                      "uzmanlik_dagilimi", "tutar", "kuyruk")},
+             "neden_ilk": dict(list((r.get("neden") or {}).items())[:20]), "rapor": "eksik/eksik_raporu.json"}
+    if kod != 0:
+        sonuc["neden"] = (f"dedektör çıkış kodu {kod}: teknik_hata={r.get('teknik_hata')} tutar={r.get('tutar')}")
+    return sonuc
+
+
+def eksik_sorunu(ek):
+    """eksik sonucu yeşil sayılabilir mi? Sorun varsa neden metni, yoksa None."""
+    if not isinstance(ek, dict):
+        return "eksik özeti nesne değil"
+    if ek.get("durum") != "olculdu":
+        return ek.get("neden") or f"durum={ek.get('durum')}"
+    if ek.get("tutar") is not True:
+        return "eksik tutar=False"
+    th = ek.get("teknik_hata")
+    if not isinstance(th, int) or isinstance(th, bool) or th != 0:
+        return f"eksik teknik_hata={th}"
+    return None
+
+
 def kaynak_olc(bas):
     """Sürecin kendi ölçümü: motor görevleri bu süreçte (iş parçacığı) koşar, tepe RSS onların toplamıdır.
     Linux'ta ru_maxrss KiB'dir. Alt süreçler ayrı sayılır."""
@@ -466,6 +508,14 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
             "satir": len(sinav),
         }
     sinif_basarisiz = None
+    eksik_basarisiz = None
+    if senaryo == "eksik":
+        ek = eksik(cikti)
+        govde["eksik"] = ek
+        sorun = eksik_sorunu(ek)
+        if sorun is not None:
+            govde["atlanan"].append({"kayit": "eksik", "neden": sorun, "sayi": 1})
+            eksik_basarisiz = (ek.get("durum") if ek.get("durum") in ("olculemedi", "basarisiz") else "basarisiz", sorun)
     if senaryo == "siniflandirma":
         sf = siniflandirma(cikti)
         govde["siniflandirma"] = sf
@@ -487,7 +537,8 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     # atlanan_sayi = atlanan kayıt listesi.
     govde["atlanan_sayi"] = sum(a.get("sayi", 1) for a in govde["atlanan"])
     sinif_islenen = 1 if (senaryo == "siniflandirma" and sinif_basarisiz is None) else 0
-    govde["islenen"] = len(govde["gorevler"]) + len(govde.get("sinav_satirlari") or []) + sinif_islenen
+    eksik_islenen = 1 if (senaryo == "eksik" and eksik_basarisiz is None) else 0
+    govde["islenen"] = len(govde["gorevler"]) + len(govde.get("sinav_satirlari") or []) + sinif_islenen + eksik_islenen
     govde["giren"] = beklenen_giren(senaryo, secilen)
     govde["tutar"] = govde["giren"] == govde["islenen"] + govde["atlanan_sayi"]
     if "devir" in govde and govde["devir"].get("tutar") is not True:
@@ -498,6 +549,8 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     # Sınav bu süreçte gerçekten koştu; ölçülemeyen görevler ayrıca sayılır ve geçmiş sayılmaz.
     if sinif_basarisiz is not None:
         govde["durum"], govde["neden"] = sinif_basarisiz
+    elif eksik_basarisiz is not None:
+        govde["durum"], govde["neden"] = eksik_basarisiz
     else:
         govde["durum"] = "olculdu"
     govde["kaynak"] = kaynak_olc(bas)
@@ -524,6 +577,8 @@ def beklenen_giren(senaryo, secilen):
     if senaryo in ("hepsi", "sinav-80"):
         n += sinav_beklenen()
     if senaryo == "siniflandirma":
+        n += 1
+    if senaryo == "eksik":
         n += 1
     return n
 
@@ -578,6 +633,13 @@ def kapi_nedenleri(d):
                 nedenler.append(
                     f"siniflandirma tutar={sf.get('tutar')} "
                     f"(giren {sf.get('giren')}, işlenen {sf.get('islenen')}, atlanan {sf.get('atlanan_sayi')})")
+    ek = d.get("eksik")
+    if d.get("senaryo") == "eksik" and ek is None:
+        nedenler.append("eksik sonucu eksik")
+    elif ek is not None:
+        sorun = eksik_sorunu(ek)
+        if sorun is not None:
+            nedenler.append(f"eksik: {sorun}")
     return nedenler
 
 
@@ -600,6 +662,8 @@ def kapi_main(argv=None):
     print("durum:", d.get("durum"), "| neden:", d.get("neden", "-"), "| tutar:", d.get("tutar"), "| sinav:", d.get("sinav"))
     if d.get("siniflandirma") is not None:
         print("siniflandirma:", json.dumps(d.get("siniflandirma"), ensure_ascii=False)[:3000])
+    if d.get("eksik") is not None:
+        print("eksik:", json.dumps(d.get("eksik"), ensure_ascii=False)[:3000])
     nedenler = kapi_nedenleri(d)
     for n in nedenler:
         print(f"::error::VPS denemesi kapısı: {n}")
