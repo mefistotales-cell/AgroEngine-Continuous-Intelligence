@@ -5285,6 +5285,116 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "fc401f951e83bc37",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Oregon team grows potatoes in simulated Moon soil, with help from worm compost — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.heliyon.2023.e14683",
+        "https://doi.org/10.1038/s41526-026-00668-z",
+        "https://www.potatonewstoday.com/2026/11/25/oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost/?utm_source=rss&utm_medium=rss&utm_campaign=oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "potatonewstoday.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatonewstoday.com/2026/11/25/oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost/?utm_source=rss&utm_medium=rss&utm_campaign=oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost",
+      "development_title": "Oregon team grows potatoes in simulated Moon soil, with help from worm compost",
+      "development_region": "Dünya",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "Oregon team grows potatoes in simulated Moon soil, with help from worm compost"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261218T043020Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "turkish_domain": true,
+          "last_seen": "20261218T043020Z"
+        },
+        {
+          "url": "https://www.patates.net.tr/",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261218T043020Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1038/s41526-026-00668-z",
+          "url": "https://doi.org/10.1038/s41526-026-00668-z",
+          "title": "Growth and molecular responses of potato to lunar regolith simulants",
+          "year": 2026,
+          "venue": "npj Microgravity",
+          "authors": [
+            "Handy, David",
+            "Loeffler, Anika",
+            "Knudson, Medora",
+            "Campbell, Sydney",
+            "Jaiswal, Pankaj",
+            "Anderson, Jeffrey C.",
+            "Goyer, Aymeric"
+          ],
+          "cited_by": 3,
+          "term_overlap": 4,
+          "open_access": "https://www.nature.com/articles/s41526-026-00668-z.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7131216768"
+        },
+        {
+          "doi": "10.1016/j.heliyon.2023.e14683",
+          "url": "https://doi.org/10.1016/j.heliyon.2023.e14683",
+          "title": "Turning earthworms into moonworms: Earthworms colonization of lunar regolith as a bioengineering approach supporting future crop growth in space",
+          "year": 2023,
+          "venue": "Heliyon",
+          "authors": [
+            "Romano, Donato",
+            "Di Giovanni, Adriano",
+            "Pucciariello, Chiara",
+            "Stefanini, Cesare"
+          ],
+          "cited_by": 18,
+          "term_overlap": 3,
+          "open_access": "https://www.cell.com/article/S240584402301890X/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4327923897"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "028daf3b9fe4ec66",
       "agrovoc": [
         "c_14477"
@@ -9326,21 +9436,21 @@
           "domain": "arastirma.tarimorman.gov.tr",
           "title": "Başlıksız",
           "turkish_domain": true,
-          "last_seen": "20261218T080959Z"
+          "last_seen": "20261218T092632Z"
         },
         {
           "url": "https://avesis.isparta.edu.tr/dosya?id=43d6c76a-0663-499b-bb3f-66805016a5a2",
           "domain": "avesis.isparta.edu.tr",
           "title": "çiftçilerin silajlık mısır üretim desteğinden yararlanmasını etkileyen ...",
           "turkish_domain": true,
-          "last_seen": "20261218T080959Z"
+          "last_seen": "20261218T092632Z"
         },
         {
           "url": "https://ticaret.gov.tr/data/684d9fcd13b876b9c40cb60a/Misir_Tarim_ve_Gida_Sanayi_Sektoru_Pazar_Arastirmasi_Raporu.pdf",
           "domain": "ticaret.gov.tr",
           "title": "MISIR TARIM VE GIDA SANAYİ PAZAR ARAŞTIRMASI RAPORU",
           "turkish_domain": true,
-          "last_seen": "20261218T080959Z"
+          "last_seen": "20261218T092632Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -11286,21 +11396,21 @@
           "domain": "arastirma.tarimorman.gov.tr",
           "title": "Başlıksız",
           "turkish_domain": true,
-          "last_seen": "20261218T080959Z"
+          "last_seen": "20261218T092632Z"
         },
         {
           "url": "https://avesis.isparta.edu.tr/dosya?id=43d6c76a-0663-499b-bb3f-66805016a5a2",
           "domain": "avesis.isparta.edu.tr",
           "title": "çiftçilerin silajlık mısır üretim desteğinden yararlanmasını etkileyen ...",
           "turkish_domain": true,
-          "last_seen": "20261218T080959Z"
+          "last_seen": "20261218T092632Z"
         },
         {
           "url": "https://dergipark.org.tr/en/download/article-file/3722049",
           "domain": "dergipark.org.tr",
           "title": "1 Mısır Yetiştiriciliğinde Toprak ve Su Kaynaklarının Sürdürülebilirliği ...",
           "turkish_domain": true,
-          "last_seen": "20261218T080959Z"
+          "last_seen": "20261218T092632Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -11363,6 +11473,129 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7250230363"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "a7f14b2554974f3f",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "The soybean market is trying to tell us something — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/1467-8489.12504",
+        "https://doi.org/10.3390/economies10080203",
+        "https://doi.org/10.4236/as.2023.143020",
+        "https://www.farmprogress.com/markets-and-quotes/morning-market-review"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "farmprogress.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmprogress.com/markets-and-quotes/morning-market-review",
+      "development_title": "The soybean market is trying to tell us something",
+      "development_region": "ABD",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "The soybean market is trying to tell us something"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261218T135836Z"
+        },
+        {
+          "url": "https://piyasa.stb.org.tr/belge.php?slug=urun-raporu-soya-2026-07",
+          "domain": "piyasa.stb.org.tr",
+          "title": "2026 - Temmuz - STB Tarım Piyasaları · Sakarya Ticaret Borsası",
+          "turkish_domain": true,
+          "last_seen": "20261218T135836Z"
+        },
+        {
+          "url": "https://www.agromark.com.tr/soya-fasulyesi/",
+          "domain": "agromark.com.tr",
+          "title": "SOYA FASÜLYESİ - Agromark İthalat ve İhracat Ltd. Şti.",
+          "turkish_domain": true,
+          "last_seen": "20261218T135836Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/1467-8489.12504",
+          "url": "https://doi.org/10.1111/1467-8489.12504",
+          "title": "Futures markets and price stabilisation: An analysis of soybeans markets in North America",
+          "year": 2023,
+          "venue": "Australian Journal of Agricultural and Resource Economics",
+          "authors": [
+            "Miljkovic, Dragan",
+            "Goetz, Cole"
+          ],
+          "cited_by": 5,
+          "term_overlap": 2,
+          "open_access": "https://doi.org/10.22004/ag.econ.343034",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4320004603"
+        },
+        {
+          "doi": "10.3390/economies10080203",
+          "url": "https://doi.org/10.3390/economies10080203",
+          "title": "Price Transmission Analysis of the International Soybean Market in a Trade War Context",
+          "year": 2022,
+          "venue": "Economies",
+          "authors": [
+            "Barboza Martignone, Gustavo",
+            "Behrendt, Karl",
+            "Paparas, Dimitrios"
+          ],
+          "cited_by": 23,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2227-7099/10/8/203/pdf?version=1661325701",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4293208827"
+        },
+        {
+          "doi": "10.4236/as.2023.143020",
+          "url": "https://doi.org/10.4236/as.2023.143020",
+          "title": "Asymmetric Price Transmission Analysis of the International Soybean Market",
+          "year": 2023,
+          "venue": "Agricultural Sciences",
+          "authors": [
+            "Barboza Martignone, G.M.",
+            "Paparas, Dimitrios",
+            "Behrendt, Karl"
+          ],
+          "cited_by": 7,
+          "term_overlap": 4,
+          "open_access": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=123497",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4322721067"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -12968,6 +13201,69 @@
       "last_seen": "2026-12-18"
     },
     {
+      "id": "f49a150c9989ea72",
+      "agrovoc": [
+        "c_1641"
+      ],
+      "type": "practice_absent",
+      "title": "Image data from field to packhouse guides citrus cultivation and sales — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://www.freshplaza.com/article/9901411/image-data-from-field-to-packhouse-guides-citrus-cultivation-and-sales/"
+      ],
+      "evidence_publishers": [
+        "freshplaza.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.freshplaza.com/article/9901411/image-data-from-field-to-packhouse-guides-citrus-cultivation-and-sales/",
+      "development_title": "Image data from field to packhouse guides citrus cultivation and sales",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Image data from field to packhouse guides citrus cultivation and sales"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://avesis.comu.edu.tr/yayin/9a43029a-5422-46f1-b6ff-2cd6d4d7afc4/dunyada-ve-turkiyede-portakal-uretimi-ticareti-ve-turkiye-icin-gelecek-donem-ongoruleri",
+          "domain": "avesis.comu.edu.tr",
+          "title": "Dünyada ve Türkiye'de Portakal Üretimi, Ticareti ve ... - AVESİS",
+          "turkish_domain": true,
+          "last_seen": "20261218T135836Z"
+        },
+        {
+          "url": "https://baka.gov.tr/assets/upload/dosyalar/antalya-ili-portakal-yagi-uretim-tesisi-on-fizibilite-raporu-2020.pdf",
+          "domain": "baka.gov.tr",
+          "title": "PORTAKAL YAĞI ÜRETİM TESİSİ ÖN FİZİBİLİTE RAPORU, ANTALYA",
+          "turkish_domain": true,
+          "last_seen": "20261218T135836Z"
+        },
+        {
+          "url": "https://dayfresh.com.tr/tr/urunler/portakal/",
+          "domain": "dayfresh.com.tr",
+          "title": "Portakal • Day Fresh",
+          "turkish_domain": true,
+          "last_seen": "20261218T135836Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "fa045ca4b18fd972",
       "agrovoc": [
         "c_14477"
@@ -13027,116 +13323,6 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7236333537"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "fc401f951e83bc37",
-      "agrovoc": [
-        "c_13551"
-      ],
-      "type": "practice_absent",
-      "title": "Oregon team grows potatoes in simulated Moon soil, with help from worm compost — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "potato"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.heliyon.2023.e14683",
-        "https://doi.org/10.1038/s41526-026-00668-z",
-        "https://www.potatonewstoday.com/2026/11/25/oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost/?utm_source=rss&utm_medium=rss&utm_campaign=oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "potatonewstoday.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.potatonewstoday.com/2026/11/25/oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost/?utm_source=rss&utm_medium=rss&utm_campaign=oregon-team-grows-potatoes-in-simulated-moon-soil-with-help-from-worm-compost",
-      "development_title": "Oregon team grows potatoes in simulated Moon soil, with help from worm compost",
-      "development_region": "Dünya",
-      "development_published": "2026-11-25",
-      "world_titles": [
-        "Oregon team grows potatoes in simulated Moon soil, with help from worm compost"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
-          "domain": "medipol.com.tr",
-          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
-          "turkish_domain": true,
-          "last_seen": "20261218T043020Z"
-        },
-        {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
-          "turkish_domain": true,
-          "last_seen": "20261218T043020Z"
-        },
-        {
-          "url": "https://www.patates.net.tr/",
-          "domain": "patates.net.tr",
-          "title": "Patates",
-          "turkish_domain": true,
-          "last_seen": "20261218T043020Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1038/s41526-026-00668-z",
-          "url": "https://doi.org/10.1038/s41526-026-00668-z",
-          "title": "Growth and molecular responses of potato to lunar regolith simulants",
-          "year": 2026,
-          "venue": "npj Microgravity",
-          "authors": [
-            "Handy, David",
-            "Loeffler, Anika",
-            "Knudson, Medora",
-            "Campbell, Sydney",
-            "Jaiswal, Pankaj",
-            "Anderson, Jeffrey C.",
-            "Goyer, Aymeric"
-          ],
-          "cited_by": 3,
-          "term_overlap": 4,
-          "open_access": "https://www.nature.com/articles/s41526-026-00668-z.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7131216768"
-        },
-        {
-          "doi": "10.1016/j.heliyon.2023.e14683",
-          "url": "https://doi.org/10.1016/j.heliyon.2023.e14683",
-          "title": "Turning earthworms into moonworms: Earthworms colonization of lunar regolith as a bioengineering approach supporting future crop growth in space",
-          "year": 2023,
-          "venue": "Heliyon",
-          "authors": [
-            "Romano, Donato",
-            "Di Giovanni, Adriano",
-            "Pucciariello, Chiara",
-            "Stefanini, Cesare"
-          ],
-          "cited_by": 18,
-          "term_overlap": 3,
-          "open_access": "https://www.cell.com/article/S240584402301890X/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4327923897"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -19230,7 +19416,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 202,
+    "practice_absent": 204,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
