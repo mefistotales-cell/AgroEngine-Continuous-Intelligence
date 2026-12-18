@@ -589,3 +589,92 @@ def test_karsilastir_akis_ve_ai_butce_0_gereksiz_ikinci_yazim_atlar(tmp_path, sz
     assert r["yazim"]["son"]["yeni_surum"] == 0
     assert (tmp_path / "out" / "ornek_etiketleme.csv").is_file()
     assert (tmp_path / "out" / "ornek_anahtar.csv").is_file()
+
+
+def test_eszamanli_soguk_baslatma_ve_yazim_kilitlenmez(tmp_path, sz):
+    """6 iş parçacığı Barrier ile soğuk DB'yi aynı anda açıp yazdığında database is locked oluşmamalı."""
+    kararlar = [o.siniflandir(k, sz) for k in KAYIT]
+    for tur in range(30):
+        db = tmp_path / f"cold_{tur}.sqlite"
+        bariyer = threading.Barrier(6, timeout=5)
+        hatalar = []
+
+        def is_():
+            try:
+                bariyer.wait()
+                o.Depo(db).kararlari_yaz("p", kararlar)
+            except Exception as e:  # noqa: BLE001
+                hatalar.append(e)
+
+        th = [threading.Thread(target=is_) for _ in range(6)]
+        for t in th:
+            t.start()
+        for t in th:
+            t.join()
+        assert not hatalar, (tur, hatalar)
+        assert o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == len(KAYIT)
+
+
+def test_eszamanli_okuma_ve_yazma_yukseltme_kilitlenmez(tmp_path, sz):
+    """Aynı anda okuyan ve yazan iş parçacıkları kilitlenmemeli ve kısmi/bozuk kayıt görünmemeli."""
+    db = tmp_path / "rw.sqlite"
+    o.Depo(db)
+    kararlar = [o.siniflandir(k, sz) for k in KAYIT]
+    bariyer = threading.Barrier(8, timeout=5)
+    hatalar = []
+    okunan_sayilar = []
+
+    def yazici(idx):
+        try:
+            bariyer.wait()
+            for r in range(5):
+                o.Depo(db).kararlari_yaz(f"w{idx}_{r}", kararlar)
+        except Exception as e:  # noqa: BLE001
+            hatalar.append(e)
+
+    def okuyucu():
+        try:
+            bariyer.wait()
+            for _ in range(10):
+                n = o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0]
+                okunan_sayilar.append(n)
+                o.Depo(db).son_kararlar()
+        except Exception as e:  # noqa: BLE001
+            hatalar.append(e)
+
+    th = [threading.Thread(target=yazici, args=(i,)) for i in range(4)] + [threading.Thread(target=okuyucu) for _ in range(4)]
+    for t in th:
+        t.start()
+    for t in th:
+        t.join()
+    assert not hatalar, hatalar
+    assert all(n in (0, len(KAYIT)) for n in okunan_sayilar), okunan_sayilar
+    assert o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == len(KAYIT)
+
+
+def test_coklu_surec_soguk_wal_baslatma_kilitlenmez(tmp_path):
+    """Farklı OS süreçleri aynı soğuk SQLite dosyasını eşzamanlı açıp yazdığında hata oluşmamalı."""
+    import subprocess
+    import sys
+
+    db = tmp_path / "multiproc.sqlite"
+    kod = (
+        "import sys; from app import ortak_sinif as o; "
+        "sz = o.Sozluk.yukle(); "
+        "k = [o.siniflandir({'id': 'k0', 'title': 'Kuraklık ve sulama', 'description': 'Damla sulama'}, sz)]; "
+        "o.Depo(sys.argv[1]).kararlari_yaz('mp', k)"
+    )
+    proclar = [
+        subprocess.Popen(
+            [sys.executable, "-c", kod, str(db)],
+            cwd=ROOT,
+            env={**os.environ, "PYTHONPATH": str(ROOT)},
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        for _ in range(4)
+    ]
+    sonuclar = [(p.wait(timeout=30), p.stderr.read()) for p in proclar]
+    assert all(rc == 0 for rc, _ in sonuclar), sonuclar
+    assert o.Depo(db).oku("SELECT COUNT(*) FROM sinif_gecmisi")[0][0] == 1

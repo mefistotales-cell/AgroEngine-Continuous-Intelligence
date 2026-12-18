@@ -610,20 +610,56 @@ def yol_guvenli(yol):
     return p
 
 
+_DEPO_KILIT_KORUMA = threading.Lock()
+_DEPO_KILITLERI: dict[Path, threading.Lock] = {}
+
+
+def _depo_kilidi(yol: Path) -> threading.Lock:
+    """Aynı veritabanı yolunu açan tüm Depo örnekleri süreç içinde tek yazma/kurulum kilidini paylaşır."""
+    with _DEPO_KILIT_KORUMA:
+        kilit = _DEPO_KILITLERI.get(yol)
+        if kilit is None:
+            kilit = threading.Lock()
+            _DEPO_KILITLERI[yol] = kilit
+        return kilit
+
+
 class Depo:
     """Ayrı test veritabanı. Kaynak kayıtlara dokunmaz; sınıflandırma sürümleri eklenir, silinmez."""
 
     def __init__(self, yol):
         self.yol = yol_guvenli(yol)
         self.yol.parent.mkdir(parents=True, exist_ok=True)
-        self._kilit = threading.Lock()
-        con = self._ac()
-        con.executescript(SEMA)
-        con.close()
+        self._kilit = _depo_kilidi(self.yol)
+        self._hazirla()
+
+    def _hazirla(self):
+        """WAL geçişi ve şema kurulumu tek seferde, yol kilidi altında ve atomik BEGIN IMMEDIATE ile yapılır."""
+        komutlar = [s.strip() for s in SEMA.split(";") if s.strip()]
+        with self._kilit:
+            for deneme in range(6):
+                con = self._ac()
+                try:
+                    if (con.execute("PRAGMA journal_mode").fetchone() or ("",))[0].lower() != "wal":
+                        con.execute("PRAGMA journal_mode=WAL")
+                    con.execute("BEGIN IMMEDIATE")
+                    for sql in komutlar:
+                        con.execute(sql)
+                    con.execute("COMMIT")
+                    return
+                except sqlite3.OperationalError as e:
+                    if con.in_transaction:
+                        con.execute("ROLLBACK")
+                    msj = str(e).lower()
+                    if deneme < 5 and ("locked" in msj or "busy" in msj):
+                        time.sleep(0.02 * (deneme + 1) + random.uniform(0.0, 0.02))
+                        continue
+                    raise
+                finally:
+                    con.close()
 
     def _ac(self):
         con = sqlite3.connect(self.yol, timeout=30, isolation_level=None)
-        con.execute("PRAGMA journal_mode=WAL")
         con.execute("PRAGMA busy_timeout=30000")
         return con
 
@@ -637,7 +673,8 @@ class Depo:
                 con.execute("COMMIT")
                 return sonuc
             except BaseException:
-                con.execute("ROLLBACK")
+                if con.in_transaction:
+                    con.execute("ROLLBACK")
                 raise
             finally:
                 con.close()
