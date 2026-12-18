@@ -46,71 +46,10 @@
     ]
   },
   "search_engines": null,
-  "synced_at": "20261218T234244Z",
-  "server_sources": {
-    "total": 906,
-    "ok": 850,
-    "failed": [
-      "AGRA",
-      "AMIS",
-      "AgFunderNews",
-      "AgWeb",
-      "Agbiz South Africa",
-      "Agriculture and Agri-Food Canada",
-      "Agronews Castilla y León",
-      "Agronotizie",
-      "Brownfield Ag News",
-      "CIP",
-      "CSIRO",
-      "Center for Farm Financial Management",
-      "Copernicus",
-      "DSİ",
-      "Dairy Australia",
-      "DairyNZ",
-      "EU Agri-food Data",
-      "Embrapa",
-      "Farmers Weekly",
-      "Farmers Weekly NZ",
-      "Fruitnet",
-      "Global Cold Chain Alliance",
-      "Globo Rural",
-      "Güney Ege Kalkınma Ajansı",
-      "Güney Marmara Kalkınma Ajansı",
-      "Hortgro",
-      "IBGE",
-      "ICRAF",
-      "IFCN Dairy Research Network",
-      "IFPRI",
-      "INIA Uruguay",
-      "INRAE",
-      "IWMI",
-      "Meat & Livestock Australia",
-      "Morning Ag Clips",
-      "Notícias Agrícolas",
-      "RealAgriculture",
-      "Successful Farming",
-      "TAGEM",
-      "TARMAKBİR",
-      "Tarım ve Orman Bakanlığı",
-      "TÜBİTAK",
-      "TÜRİB",
-      "TÜSEDAD",
-      "TÜİK",
-      "Türkiye Damızlık Sığır Yetiştiricileri Merkez Birliği",
-      "TİGEM",
-      "USDA FAS",
-      "Urban Ag News",
-      "Valencia Fruits",
-      "WPSA",
-      "Western Producer",
-      "YÖK",
-      "Çin Tarım Bakanlığı",
-      "Çin İstatistik Bürosu",
-      "Çukurova Kalkınma Ajansı"
-    ]
-  },
+  "synced_at": "20261218T234538Z",
+  "server_sources": null,
   "kaynak_yonlendirme": {
-    "uretildi": "20261218T234244Z",
+    "uretildi": "20261218T234538Z",
     "kaynaklar": {
       "USDA ERS": "sunucu",
       "USDA FAS": "sunucu",
@@ -1023,7 +962,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261218T234244Z",
+    "uretildi": "20261218T234538Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-announces-changes-producer-and-packer-sold-swine-reporting-increasing-transparency",
@@ -35360,36 +35299,13 @@
   },
   "server_package_summary": {
     "received": 8,
-    "processed": 8,
-    "duplicate": 0,
+    "processed": 0,
+    "duplicate": 8,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 48,
-    "new_by_publisher": {
-      "Agri Mutuel": 1,
-      "Agri-Pulse": 1,
-      "Agrolink": 17,
-      "Bichos de Campo": 1,
-      "Canal Rural": 13,
-      "Demirören Haber Ajansı": 1,
-      "Feedstuffs": 3,
-      "Globo Rural": 5,
-      "Infocampo": 1,
-      "Top Agrar Polska": 1,
-      "UF IFAS": 3,
-      "INIA Chile": 1
-    },
-    "tables": {
-      "knowledge_entries": {
-        "gelen": 158,
-        "yeni": 63
-      },
-      "source_files": {
-        "gelen": 4,
-        "yeni": 0
-      }
-    }
+    "new_articles": 0,
+    "new_by_publisher": {}
   },
   "kaynak_kesfi": {
     "ts": "20261218T181634Z",
