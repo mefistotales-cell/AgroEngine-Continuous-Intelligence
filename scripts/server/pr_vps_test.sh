@@ -138,6 +138,118 @@ if ! (cd "$SRC" && as_test PYTHONPATH="$SRC" "$VENV/bin/python" -c 'import app.v
 fi
 echo "import=tamam" >>"$RUN/python-import.log"
 
+# Sınıflandırma senaryosu: üretim hazinesi açılmaz/kilitlenmez; önce/sonra kimlik+SHA-256 doğrulamalı tutarlı kopya alınır.
+# Doğrulama ve olası WAL birleştirme yalnız koşu dizinindeki kopyada yapılır; pc_import da kopyadan okunur.
+dosya_kimlik() {
+  "$VENV/bin/python" -c 'import os,sys; s=os.stat(sys.argv[1], follow_symlinks=False); print("%d %d %d %d" % (s.st_size, s.st_ino, s.st_mtime_ns, s.st_ctime_ns))' "$1"
+}
+dosya_ozet() {
+  sha256sum -- "$1" | awk 'NR==1 { print $1 }'
+}
+hazine_tutarli_kopyala() {
+  local kaynak="$PROD_STATE/research.duckdb"
+  local hedef="$RUN/hazine_kopya.duckdb"
+  local tmp_db="$RUN/.hazine_kopya.duckdb.tmp"
+  local tmp_wal="$RUN/.hazine_kopya.duckdb.tmp.wal"
+  local deneme id1 sum1 id2 sum2 sumtmp wal_var wal_id1 wal_sum1 wal_id2 wal_sum2 wal_sumtmp
+  if [ -L "$kaynak" ] || [ ! -f "$kaynak" ]; then
+    echo "uretim hazinesi yok: $kaynak" >"$RUN/hazine-kopya.txt"
+    return 1
+  fi
+  for deneme in 1 2 3; do
+    rm -f "$tmp_db" "$tmp_wal"
+    wal_var=0
+    [ -f "${kaynak}.wal" ] && wal_var=1
+    id1=$(dosya_kimlik "$kaynak") || continue
+    sum1=$(dosya_ozet "$kaynak") || continue
+    if [ "$wal_var" -eq 1 ]; then
+      wal_id1=$(dosya_kimlik "${kaynak}.wal") || continue
+      wal_sum1=$(dosya_ozet "${kaynak}.wal") || continue
+    fi
+    cp -- "$kaynak" "$tmp_db" || continue
+    if [ "$wal_var" -eq 1 ]; then
+      cp -- "${kaynak}.wal" "$tmp_wal" || continue
+    fi
+    # Kopya sırasında WAL belirmiş ya da kaybolmuşsa tutarsız sayılır.
+    if [ "$wal_var" -eq 0 ] && [ -e "${kaynak}.wal" ]; then
+      sleep 1
+      continue
+    fi
+    if [ "$wal_var" -eq 1 ] && [ ! -f "${kaynak}.wal" ]; then
+      sleep 1
+      continue
+    fi
+    id2=$(dosya_kimlik "$kaynak") || continue
+    sum2=$(dosya_ozet "$kaynak") || continue
+    sumtmp=$(dosya_ozet "$tmp_db") || continue
+    if [ "$id1" != "$id2" ] || [ "$sum1" != "$sum2" ] || [ "$sumtmp" != "$sum2" ]; then
+      sleep 1
+      continue
+    fi
+    if [ "$wal_var" -eq 1 ]; then
+      wal_id2=$(dosya_kimlik "${kaynak}.wal") || continue
+      wal_sum2=$(dosya_ozet "${kaynak}.wal") || continue
+      wal_sumtmp=$(dosya_ozet "$tmp_wal") || continue
+      if [ "$wal_id1" != "$wal_id2" ] || [ "$wal_sum1" != "$wal_sum2" ] || [ "$wal_sumtmp" != "$wal_sum2" ]; then
+        sleep 1
+        continue
+      fi
+    fi
+    # Doğrulama (ve varsa WAL checkpoint) yalnız geçici kopyada yapılır; canlı arşiv açılmaz.
+    if "$VENV/bin/python" - "$tmp_db" "$wal_var" <<'PY'
+import sys, duckdb
+yol, wal_var = sys.argv[1], sys.argv[2] == "1"
+if wal_var:
+    con = duckdb.connect(yol, config={"threads": "1", "memory_limit": "256MB"})
+    try:
+        con.execute("CHECKPOINT")
+    finally:
+        con.close()
+con = duckdb.connect(yol, read_only=True, config={"threads": "1", "memory_limit": "256MB"})
+try:
+    tablolar = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
+    if not tablolar:
+        raise SystemExit(1)
+finally:
+    con.close()
+PY
+    then
+      rm -f "$tmp_wal"
+      mv -f "$tmp_db" "$hedef"
+      chown "$TU:$TU" "$hedef"
+      chmod 640 "$hedef"
+      {
+        echo "kopya_durum=tamam deneme=$deneme wal=$wal_var sha256=$sumtmp"
+        ls -la "$hedef"
+      } >"$RUN/hazine-kopya.txt"
+      return 0
+    fi
+    sleep 1
+  done
+  rm -f "$tmp_db" "$tmp_wal"
+  echo "hazine tutarli kopyalanamadi (3 deneme basarisiz)" >"$RUN/hazine-kopya.txt"
+  return 1
+}
+
+EK_ORTAM=()
+if [ "$SENARYO" = "siniflandirma" ]; then
+  if hazine_tutarli_kopyala; then
+    EK_ORTAM+=(--setenv=HAZINE_KOPYA="$RUN/hazine_kopya.duckdb")
+  fi
+  if [ -d "$PROD_STATE/pc_import" ]; then
+    PC_KOPYA="$RUN/pc_import_kopya"
+    install -d -m 750 "$PC_KOPYA"
+    if find "$PROD_STATE/pc_import" -maxdepth 1 -type f -name '*.jsonl' -exec cp -- {} "$PC_KOPYA/" +; then
+      chown -R "$TU:$TU" "$PC_KOPYA"
+      chmod 640 "$PC_KOPYA"/*.jsonl 2>/dev/null || true
+      EK_ORTAM+=(--setenv=HAZINE_JSONL_DIZIN="$PC_KOPYA")
+    else
+      echo "pc_import kopyalanamadi: $PROD_STATE/pc_import" >>"$RUN/hazine-kopya.txt"
+      EK_ORTAM+=(--setenv=HAZINE_JSONL_HATA="pc_import kopyalanamadi")
+    fi
+  fi
+fi
+
 UNIT="agroengine-pr-test-${TS}"
 # Bellek, systemd özetinden bağımsız olarak koşu boyunca örneklenir: MemoryCurrent ve cgroup memory.peak.
 bellek_ornekle() {
@@ -175,6 +287,7 @@ systemd-run --collect --wait --pipe --uid="$TU" \
   --setenv=HF_HUB_OFFLINE=1 \
   --setenv=TRANSFORMERS_OFFLINE=1 \
   --setenv=PYTHONPATH="$SRC" \
+  "${EK_ORTAM[@]}" \
   "$VENV/bin/python" -m app.vps_pr_test --senaryo "$SENARYO" --cikti "$RUN" --run-id "${TS}-${SHA7}" \
   >"$RUN/python.log" 2>"$RUN/systemd-run.log"
 KOD=$?

@@ -20,7 +20,7 @@ V2_KATMAN = "Ortak orchestrator"
 ROOT = Path(__file__).resolve().parents[1]
 URETIM_APP = Path("/opt/agroengine/app")
 URETIM_STATE = Path("/var/lib/agroengine")
-SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil")
+SENARYOLAR = ("hepsi", "motor-tek", "motor-ortak", "senaryolar", "sinav-80", "durum", "temizle-degil", "siniflandirma")
 
 
 def iso(an=None):
@@ -383,6 +383,43 @@ def _metin(run_id, govde):
     return "\n".join(satir)
 
 
+def siniflandirma(cikti):
+    """Ortak sınıflandırma hizmeti, üretim hazinesinin bu koşu için alınmış kopyası üzerinde.
+
+    Kopya betik tarafından koşu dizinine alınır (HAZINE_KOPYA). Üretim veritabanı açılmaz.
+    Kayıt düzeyindeki çıktı (test SQLite, örneklem) koşu dizininde, sunucuda kalır."""
+    kopya = os.environ.get("HAZINE_KOPYA") or ""
+    if not kopya or not Path(kopya).is_file():
+        return {"durum": "olculemedi", "neden": "hazine kopyası yok"}
+    jsonl_hata = os.environ.get("HAZINE_JSONL_HATA") or ""
+    if jsonl_hata:
+        return {"durum": "olculemedi", "neden": f"pc_import kopyalanamadı: {jsonl_hata}"}
+    jsonl_dizin = os.environ.get("HAZINE_JSONL_DIZIN") or ""
+    if jsonl_dizin:
+        jd = Path(jsonl_dizin)
+        if not jd.is_dir():
+            return {"durum": "olculemedi", "neden": f"pc_import kopya dizini yok: {jd}"}
+        try:
+            jsonl = sorted(str(p) for p in jd.iterdir() if p.is_file() and p.suffix == ".jsonl")
+        except OSError as e:
+            return {"durum": "olculemedi", "neden": f"pc_import okunamadı: {type(e).__name__}: {e}"}
+    else:
+        jsonl = []
+    from app import ortak_sinif
+    hedef = Path(cikti) / "siniflandirma"
+    bas = time.time()
+    try:
+        r = ortak_sinif.karsilastir(hedef, db=kopya, jsonl=jsonl, ai_butce=0, kosu=hedef.parent.name)
+    except Exception as e:  # noqa: BLE001 — hata raporda görünür, gizlenmez
+        return {"durum": "basarisiz", "neden": f"{type(e).__name__}: {str(e)[:200]}"}
+    k = r["karsilastirma"]
+    return {"durum": "olculdu", "sure_sn": round(time.time() - bas, 1), "giren": r["giren"], "islenen": r["islenen"],
+            "atlanan_sayi": r["atlanan_sayi"], "tutar": r["tutar"], "jsonl_dosya": len(jsonl),
+            "eski_siniflanamadi": k["eski"]["siniflanamadi"], "yeni_durum": k["yeni"]["durum"],
+            "atama_orani_arastirma": k["yeni"]["atama_orani_arastirma"], "eksikler": r.get("eksikler", {}).get("ozet"),
+            "dogruluk": k["dogruluk"], "rapor": "siniflandirma/RAPOR.md"}
+
+
 def kaynak_olc(bas):
     """Sürecin kendi ölçümü: motor görevleri bu süreçte (iş parçacığı) koşar, tepe RSS onların toplamıdır.
     Linux'ta ru_maxrss KiB'dir. Alt süreçler ayrı sayılır."""
@@ -428,6 +465,14 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
             "giren": sinav_beklenen(),
             "satir": len(sinav),
         }
+    sinif_basarisiz = None
+    if senaryo == "siniflandirma":
+        sf = siniflandirma(cikti)
+        govde["siniflandirma"] = sf
+        if sf.get("durum") != "olculdu" or sf.get("tutar") is not True:
+            neden = sf.get("neden") or (f"durum={sf.get('durum')}" if sf.get("durum") != "olculdu" else "siniflandirma tutar=False")
+            govde["atlanan"].append({"kayit": "siniflandirma", "neden": neden, "sayi": 1})
+            sinif_basarisiz = (sf.get("durum") if sf.get("durum") in ("olculemedi", "basarisiz") else "basarisiz", neden)
     if senaryo == "durum":
         govde["durum_neden"] = "ayrı koşu seçilmedi; ölçüm bu çağrının kendi saatidir"
     if senaryo == "temizle-degil":
@@ -437,18 +482,24 @@ def kos(cikti, senaryo="hepsi", iller=None, butce_sn=30, run_id=None):
     govde["motorlar"] = _ozet_motor(govde["gorevler"])
     govde["eszaman"] = eszaman_olc(govde["gorevler"])
     # Üç sayı birbirinden bağımsız kaynaklardan gelir:
-    # giren = planlanan görev (seçilen il sayısı x 5 motor + katalogdan beklenen sınav görevi),
-    # islenen = gerçekten kaydedilen motor görevi + sınav satırı,
+    # giren = planlanan görev (seçilen il sayısı x 5 motor + katalogdan beklenen sınav görevi + siniflandirma),
+    # islenen = gerçekten kaydedilen motor görevi + sınav satırı + ölçülen siniflandirma,
     # atlanan_sayi = atlanan kayıt listesi.
     govde["atlanan_sayi"] = sum(a.get("sayi", 1) for a in govde["atlanan"])
-    govde["islenen"] = len(govde["gorevler"]) + len(govde.get("sinav_satirlari") or [])
+    sinif_islenen = 1 if (senaryo == "siniflandirma" and sinif_basarisiz is None) else 0
+    govde["islenen"] = len(govde["gorevler"]) + len(govde.get("sinav_satirlari") or []) + sinif_islenen
     govde["giren"] = beklenen_giren(senaryo, secilen)
     govde["tutar"] = govde["giren"] == govde["islenen"] + govde["atlanan_sayi"]
     if "devir" in govde and govde["devir"].get("tutar") is not True:
         govde["tutar"] = False
+    if "siniflandirma" in govde and govde["siniflandirma"].get("tutar") is not True and govde["siniflandirma"].get("durum") == "olculdu":
+        govde["tutar"] = False
     govde["damga"] = iso()
     # Sınav bu süreçte gerçekten koştu; ölçülemeyen görevler ayrıca sayılır ve geçmiş sayılmaz.
-    govde["durum"] = "olculdu"
+    if sinif_basarisiz is not None:
+        govde["durum"], govde["neden"] = sinif_basarisiz
+    else:
+        govde["durum"] = "olculdu"
     govde["kaynak"] = kaynak_olc(bas)
     rapor_yaz(cikti, run_id, govde)
     return govde
@@ -472,6 +523,8 @@ def beklenen_giren(senaryo, secilen):
         n += len(secilen) * MOTOR_SAYISI
     if senaryo in ("hepsi", "sinav-80"):
         n += sinav_beklenen()
+    if senaryo == "siniflandirma":
+        n += 1
     return n
 
 
@@ -512,6 +565,19 @@ def kapi_nedenleri(d):
     for s in d.get("sinav_satirlari") or []:
         if s.get("durum") not in SINAV_DURUMLARI:
             nedenler.append(f"sınav #{s.get('no')}: bilinmeyen durum {s.get('durum')}")
+    sf = d.get("siniflandirma")
+    if d.get("senaryo") == "siniflandirma" and sf is None:
+        nedenler.append("siniflandirma sonucu eksik")
+    elif sf is not None:
+        if not isinstance(sf, dict):
+            nedenler.append("siniflandirma özeti nesne değil")
+        else:
+            if sf.get("durum") != "olculdu":
+                nedenler.append(f"siniflandirma durum={sf.get('durum')} neden={sf.get('neden', '-')}")
+            if sf.get("tutar") is not True:
+                nedenler.append(
+                    f"siniflandirma tutar={sf.get('tutar')} "
+                    f"(giren {sf.get('giren')}, işlenen {sf.get('islenen')}, atlanan {sf.get('atlanan_sayi')})")
     return nedenler
 
 
@@ -532,6 +598,8 @@ def kapi_main(argv=None):
         print(f.read_text(encoding="utf-8") if f.exists() else "yok")
     print("surec_olcumu:", json.dumps(d.get("kaynak"), ensure_ascii=False))
     print("durum:", d.get("durum"), "| neden:", d.get("neden", "-"), "| tutar:", d.get("tutar"), "| sinav:", d.get("sinav"))
+    if d.get("siniflandirma") is not None:
+        print("siniflandirma:", json.dumps(d.get("siniflandirma"), ensure_ascii=False)[:3000])
     nedenler = kapi_nedenleri(d)
     for n in nedenler:
         print(f"::error::VPS denemesi kapısı: {n}")
@@ -562,7 +630,7 @@ def main(argv=None):
         "run_id": govde["run_id"], "tutar": govde["tutar"], "giren": govde["giren"],
         "islenen": govde["islenen"], "atlanan": govde["atlanan_sayi"], "publish_enabled": False,
     }, ensure_ascii=False))
-    return 0 if govde["tutar"] else 1
+    return 0 if (govde["tutar"] and govde.get("durum") == "olculdu") else 1
 
 
 if __name__ == "__main__":
