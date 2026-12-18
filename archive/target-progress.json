@@ -1,14 +1,14 @@
 {
   "day": "2026-12-18",
   "status_counts": {
-    "aday": 27478,
+    "aday": 27541,
     "künye": 349,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 20964,
+      "aday": 21027,
       "künye": 349,
       "doğrulandı": 0,
       "editör onaylı": 9
@@ -59,7 +59,7 @@
     "cost_products_forecast_only": 3,
     "comparisons": 213,
     "tuik_series": {
-      "auto": 191430,
+      "auto": 194778,
       "dairy": 86,
       "input_price_index": 5427,
       "labor_wage": 844,
@@ -154,8 +154,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 190,
-    "cycle_success_rate": 90.2,
-    "_cycles": 82,
+    "cycle_success_rate": 90.4,
+    "_cycles": 83,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -163,8 +163,8 @@
     "duplicate_rate": 0.39,
     "duplicate_rate_eski_yontem": 0.23,
     "duplicate_detail": {
-      "satır": 590746,
-      "tekil": 588458,
+      "satır": 590809,
+      "tekil": 588521,
       "mükerrer": 2288,
       "çelişkili_anahtar": 872,
       "çelişkiler": [
@@ -173,9 +173,9 @@
           "anahtar": [
             "usda psd",
             "türkiye",
-            "barley",
+            "maize",
             "2026/27",
-            "yield"
+            "production"
           ],
           "değerler": [],
           "satır": 2
@@ -185,7 +185,7 @@
           "anahtar": [
             "usda psd",
             "türkiye",
-            "maize",
+            "sunflower",
             "2026/27",
             "domestic consumption"
           ],
@@ -197,36 +197,24 @@
           "anahtar": [
             "usda psd",
             "türkiye",
-            "maize",
-            "2026/27",
-            "feed dom. consumption"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
-            "cotton",
-            "2026/27",
-            "exports"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "usda psd",
-            "türkiye",
             "wheat",
             "2026/27",
-            "ending stocks"
+            "imports"
           ],
           "değerler": [],
           "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "cotton",
+            "2026-12-10",
+            "en_yuksek"
+          ],
+          "değerler": [],
+          "satır": 4
         },
         {
           "tablo": "open_data_records",
@@ -235,6 +223,18 @@
             "gaziantep",
             "antep fis.boz.kavlak",
             "2026-12-11",
+            "en_dusuk"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "gaziantep ticaret borsası",
+            "gaziantep",
+            "maize",
+            "2026-12-10",
             "en_yuksek"
           ],
           "değerler": [],
@@ -245,8 +245,56 @@
           "anahtar": [
             "gaziantep ticaret borsası",
             "gaziantep",
-            "sumak tane",
-            "2026-12-11",
+            "wheat",
+            "2026-12-10",
+            "miktar"
+          ],
+          "değerler": [],
+          "satır": 7
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "gaziantep ticaret borsası",
+            "gaziantep",
+            "antep fis.boz iç",
+            "2026-12-10",
+            "en_dusuk"
+          ],
+          "değerler": [],
+          "satır": 4
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "gaziantep ticaret borsası",
+            "gaziantep",
+            "antep fis.çitl.kavl.",
+            "2026-12-10",
+            "en_dusuk"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "gaziantep ticaret borsası",
+            "gaziantep",
+            "antep fis.kavrulmuş",
+            "2026-12-10",
+            "miktar"
+          ],
+          "değerler": [],
+          "satır": 3
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "gaziantep ticaret borsası",
+            "gaziantep",
+            "çerez karişik",
+            "2026-12-10",
             "miktar"
           ],
           "değerler": [],
@@ -257,47 +305,11 @@
           "anahtar": [
             "gaziantep ticaret borsası",
             "gaziantep",
-            "makarna",
-            "2026-12-10",
-            "satis_tutari"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "gaziantep ticaret borsası",
-            "gaziantep",
-            "antep fis.boz iç",
-            "2026-12-10",
-            "en_yuksek"
-          ],
-          "değerler": [],
-          "satır": 4
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "gaziantep ticaret borsası",
-            "gaziantep",
-            "antep fis.boz iç",
+            "havuç",
             "2026-12-10",
             "ortalama"
           ],
           "değerler": [],
-          "satır": 4
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "gaziantep ticaret borsası",
-            "gaziantep",
-            "ay çek.kavrulmuş",
-            "2026-12-10",
-            "miktar"
-          ],
-          "değerler": [],
           "satır": 2
         },
         {
@@ -305,12 +317,24 @@
           "anahtar": [
             "gaziantep ticaret borsası",
             "gaziantep",
-            "potato",
+            "onion",
             "2026-12-10",
             "en_yuksek"
           ],
           "değerler": [],
-          "satır": 2
+          "satır": 3
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "gaziantep ticaret borsası",
+            "gaziantep",
+            "onion",
+            "2026-12-10",
+            "ortalama"
+          ],
+          "değerler": [],
+          "satır": 3
         },
         {
           "tablo": "open_data_records",
@@ -319,7 +343,7 @@
             "gaziantep",
             "kuzu eti(gövde)",
             "2026-12-10",
-            "en_dusuk"
+            "en_yuksek"
           ],
           "değerler": [],
           "satır": 2
@@ -331,7 +355,7 @@
             "gaziantep",
             "kuyruk yaği",
             "2026-12-10",
-            "satis_tutari"
+            "miktar"
           ],
           "değerler": [],
           "satır": 2
@@ -343,7 +367,7 @@
             "gaziantep",
             "wheat",
             "2026-12-09",
-            "satis_tutari"
+            "miktar"
           ],
           "değerler": [],
           "satır": 10
@@ -355,6 +379,18 @@
             "gaziantep",
             "un tatlilik",
             "2026-12-09",
+            "en_yuksek"
+          ],
+          "değerler": [],
+          "satır": 2
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "gaziantep ticaret borsası",
+            "gaziantep",
+            "bulgur köftelik",
+            "2026-12-09",
             "en_dusuk"
           ],
           "değerler": [],
@@ -365,45 +401,9 @@
           "anahtar": [
             "gaziantep ticaret borsası",
             "gaziantep",
-            "antep fis.boz iç",
+            "ceviz kabuklu(2.kal)",
             "2026-12-09",
-            "en_yuksek"
-          ],
-          "değerler": [],
-          "satır": 4
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "gaziantep ticaret borsası",
-            "gaziantep",
-            "antep fis.kavlak",
-            "2026-12-09",
-            "en_yuksek"
-          ],
-          "değerler": [],
-          "satır": 2
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "polatlı ticaret borsası",
-            "ankara (polatlı)",
-            "wheat",
-            "2026-12-11",
-            "miktar"
-          ],
-          "değerler": [],
-          "satır": 4
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "polatlı ticaret borsası",
-            "ankara (polatlı)",
-            "barley",
-            "2026-12-09",
-            "en_yuksek"
+            "satis_tutari"
           ],
           "değerler": [],
           "satır": 3
@@ -411,8 +411,8 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 15111,
-          "tekil": 14993,
+          "satır": 15174,
+          "tekil": 15056,
           "mükerrer": 118,
           "çelişkili anahtar": 0,
           "oran": 0.78
@@ -764,7 +764,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 90.2,
+      "value": 90.4,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
