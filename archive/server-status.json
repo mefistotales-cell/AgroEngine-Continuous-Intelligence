@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261219T051409Z",
+  "exported_at": "20261219T062852Z",
   "code_version": "23c939f3e6f23a35daf926c2ba61713f2661dbd9",
   "resources": {
     "mem_total_mb": 24030,
-    "mem_available_mb": 22904,
+    "mem_available_mb": 22886,
     "disk_free_gb": 214.0,
-    "load1": 0.09
+    "load1": 0.08
   },
   "latest_run": {
-    "ts": "20261219T040309Z",
+    "ts": "20261219T051416Z",
     "status": "ok",
     "failed": [],
-    "news_items": 2188
+    "news_items": 2223
   },
   "recent_statuses": [
     "ok",
@@ -21,35 +21,118 @@
   "github_schedule": {
     "status": "gecikme",
     "stale": [
-      "Server sync"
+      "Health check"
     ],
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-19T03:51:19Z",
-        "age_h": 1.8,
+        "age_h": 2.8,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-19T03:47:15Z",
-        "age_h": 1.9,
+        "last": "2026-12-19T05:50:57Z",
+        "age_h": 0.9,
         "limit_h": 1.5
       },
       "Health check": {
         "last": "2026-12-19T03:53:19Z",
-        "age_h": 1.8,
+        "age_h": 2.8,
         "limit_h": 2
       }
     },
-    "checked_at": "20261219T054104Z",
+    "checked_at": "20261219T064211Z",
     "kicked": [
-      "Server sync"
+      "Health check"
     ]
   },
   "search_engines": null,
-  "synced_at": "20261219T054742Z",
-  "server_sources": null,
+  "synced_at": "20261219T074204Z",
+  "server_sources": {
+    "total": 906,
+    "ok": 828,
+    "failed": [
+      "AGRA",
+      "AMIS",
+      "AgFunderNews",
+      "AgWeb",
+      "Agbiz South Africa",
+      "Agriculture and Agri-Food Canada",
+      "Agronews Castilla y León",
+      "Agronotizie",
+      "Berkeley Earth",
+      "Brownfield Ag News",
+      "CIP",
+      "CSIRO",
+      "Canadian Federation of Agriculture",
+      "Carbon Brief",
+      "Climate Home News",
+      "Climate Policy Initiative",
+      "Copernicus",
+      "DSİ",
+      "Dairy Australia",
+      "DairyNZ",
+      "Drought.gov",
+      "EFSA",
+      "EU Agri-food Data",
+      "Embrapa",
+      "European Dairy Association",
+      "FEFAC",
+      "Farmers Weekly",
+      "Farmers Weekly NZ",
+      "Fruit Growers News",
+      "Fruitnet",
+      "Güney Ege Kalkınma Ajansı",
+      "Güney Marmara Kalkınma Ajansı",
+      "Hortgro",
+      "IBGE",
+      "ICAR",
+      "ICRAF",
+      "IFPRI",
+      "INIA Uruguay",
+      "INRAE",
+      "IWMI",
+      "International Cotton Advisory Committee",
+      "Irish Farmers' Association",
+      "La Via Campesina",
+      "Meat & Livestock Australia",
+      "Milling and Grain",
+      "Morning Ag Clips",
+      "National Farmers Union (ABD)",
+      "National Milk Producers Federation",
+      "National Pork Producers Council",
+      "Notícias Agrícolas",
+      "RealAgriculture",
+      "ReliefWeb",
+      "Successful Farming",
+      "TAGEM",
+      "TARMAKBİR",
+      "Tarım ve Orman Bakanlığı",
+      "TÜBİTAK",
+      "TÜRİB",
+      "TÜSEDAD",
+      "TÜİK",
+      "TİGEM",
+      "UNCTAD",
+      "UNEP",
+      "US Wheat Associates",
+      "USDA Climate Hubs",
+      "USDA FAS",
+      "USDA Risk Management Agency",
+      "Union for the Mediterranean",
+      "Urban Ag News",
+      "Valencia Fruits",
+      "Vegetable Growers News",
+      "WPSA",
+      "Water Footprint Network",
+      "Western Producer",
+      "YÖK",
+      "Çin Tarım Bakanlığı",
+      "Çin İstatistik Bürosu",
+      "Çukurova Kalkınma Ajansı"
+    ]
+  },
   "kaynak_yonlendirme": {
-    "uretildi": "20261219T054742Z",
+    "uretildi": "20261219T074204Z",
     "kaynaklar": {
       "USDA ERS": "sunucu",
       "USDA FAS": "sunucu",
@@ -962,7 +1045,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261219T054742Z",
+    "uretildi": "20261219T074204Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-announces-changes-producer-and-packer-sold-swine-reporting-increasing-transparency",
@@ -13544,7 +13627,7 @@
       {
         "url": "https://www.farmonline.com.au/story/9412137/abares-calls-for-mandatory-code-for-chicken-meat-industry/?src=rss",
         "publisher": "Farmonline",
-        "title": "Plucked: Inquiry finds poultry market failure, growers caught in stranglehold",
+        "title": "Plucked: inquiry finds poultry market failure, growers caught in stranglehold",
         "published": "2026-12-18",
         "region": "Okyanusya",
         "topic": "market",
@@ -42355,17 +42438,17 @@
       {
         "url": "https://www.thehindubusinessline.com/info-tech/second-google-engineer-resigns-publicly-amid-ai-concerns/article71833987.ece",
         "publisher": "The Hindu BusinessLine",
-        "title": "Second Google engineer resigns publicly amid AI concerns",
+        "title": "Google AI researcher Neel Nanda quits as safety fears mount",
         "published": "2026-12-19",
         "region": "Asya",
-        "topic": "market",
+        "topic": "science",
         "language": "en",
         "topic_review_required": true,
         "status": "unverified",
         "publishable": false,
         "date_confidence": "yüksek",
         "topic_reason": [
-          "publisher_fallback"
+          "research"
         ],
         "suggested_category": "dunyadan",
         "category_reason": [
@@ -48493,24 +48576,687 @@
           "region_fallback"
         ],
         "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/clima-hoy-en-corrientes-el-pronostico-del-tiempo-para-este-19-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Clima hoy en Corrientes, el pronóstico del tiempo para este 19 diciembre 2026",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/clima-hoy-en-cordoba-el-pronostico-del-tiempo-para-este-19-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Clima Hoy en Córdoba, el pronóstico del tiempo para este 19 diciembre 2026",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/clima-hoy-en-salta-el-pronostico-del-tiempo-para-este-19-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Clima hoy en Salta, el pronóstico del tiempo para este 19 diciembre 2026",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/clima-hoy-en-san-luis-el-pronostico-del-tiempo-para-este-19-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Clima hoy en San Luis, el pronóstico del tiempo para este 19 diciembre 2026",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/clima-hoy-en-rosario-el-pronostico-del-tiempo-para-este-19-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Clima hoy en Rosario, el pronóstico del tiempo para este 19 diciembre 2026",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.infocampo.com.ar/clima-hoy-en-buenos-aires-el-pronostico-del-tiempo-para-este-19-diciembre-2026/",
+        "publisher": "Infocampo",
+        "title": "Clima hoy en Buenos Aires: el pronóstico del tiempo para este\n 19 diciembre 2026",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://ahdb.org.uk:443/news/consumer-insight-red-meat-retail-performance-29-november-2026",
+        "publisher": "AHDB",
+        "title": "Red meat retail performance - 29 November 2026",
+        "published": "2026-12-15",
+        "region": "Avrupa",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://ahdb.org.uk:443/events/the-heat-is-on-is-your-farm-ready",
+        "publisher": "AHDB",
+        "title": "The heat is on – is your farm ready?",
+        "published": "2026-12-04",
+        "region": "Avrupa",
+        "topic": "feed",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "forage"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://ahdb.org.uk:443/news/consumer-insights-christmas-2026-what-s-on-the-plate-this-year",
+        "publisher": "AHDB",
+        "title": "Christmas 2026: what's on the plate this year?",
+        "published": "2026-11-30",
+        "region": "Avrupa",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://ahdb.org.uk:443/news/sheep-imports-rise-as-exports-ease-in-q3-lamb-market",
+        "publisher": "AHDB",
+        "title": "Sheep imports rise as exports ease in Q3: Lamb Market",
+        "published": "2026-11-27",
+        "region": "Avrupa",
+        "topic": "trade",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "export",
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agrarheute.com/tier/gefluegel/eier-ukraine-fuer-11-cent-oesterreichs-gefluegelhalter-schlagen-alarm-644561",
+        "publisher": "Agrarheute",
+        "title": "Eier aus der Ukraine für 11 Cent: Österreichs Geflügelhalter schlagen Alarm #eier #ukraine",
+        "published": "2026-12-19",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "de",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/news/world/hormuz-war-insurance-costs-rise-after-latest-wave-of-attacks/article71834028.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Hormuz war insurance costs rise after latest wave of attacks",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "economics",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "cost"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/news/world/us-adds-47-entities-including-megaspeed-indonesia-to-trade-blacklist/article71834090.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "US adds 47 entities, including Megaspeed Indonesia, to trade blacklist",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/info-tech/whatsapp-launches-sim-binding-in-india-heres-what-you-should-know/article71834047.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "WhatsApp launches SIM binding in India: Here’s what you should know",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/india-to-always-retain-lower-us-tariff-than-competitors-full-bta-talks-to-resume-soon/article71834026.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "India to always retain lower US tariff than competitors; full BTA talks to resume soon",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/news/india-mandates-domestic-solar-cells-for-more-projects-curbing-reliance-on-chinese-imports/article71834021.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "India mandates domestic solar cells for more projects, curbing reliance on Chinese imports",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "trade",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "import"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/money-and-banking/kotak-mahindra-bank-gets-rbi-nod-for-up-to-999-indusind-bank-stake-acquisition/article71834024.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Kotak Mahindra Bank gets RBI nod for up to 9.99% IndusInd Bank stake acquisition",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/news/uidai-deactivates-over-3-cr-aadhaar-numbers-of-deceased-persons/article71834018.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "UIDAI deactivates over 3 cr Aadhaar numbers of deceased persons",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/economy/agri-business/farm-to-fork-sustainability-should-be-a-practice-not-a-marketing-strategy/article71832491.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Farm to fork: Sustainability should be a practice, not a marketing strategy",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "market"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.thehindubusinessline.com/markets/gold/lower-gold-prices-set-to-unlock-a-volume-revival-for-indias-jewellery-industry/article71832354.ece",
+        "publisher": "The Hindu BusinessLine",
+        "title": "Lower gold prices set to unlock a volume revival for India’s jewellery industry",
+        "published": "2026-12-19",
+        "region": "Asya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "price"
+        ],
+        "suggested_category": "hava-ve-iklim",
+        "category_reason": [
+          "don"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://gidatarim.com/sekerde-ozel-fabrikalar-kacak-uretime-dondu-kotayi-delip-ciftciden-ucuza-pancar-almislar/",
+        "publisher": "Gıda Tarım",
+        "title": "Şekerde özel fabrikalar kaçak üretime döndü. Kotayı delip çiftçiden ucuza pancar almışlar",
+        "published": "2026-12-19",
+        "region": "Türkiye",
+        "topic": "production",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "üretim"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice",
+          "market"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://gidatarim.com/bugdayi-hirsiz-calar-ihmali-sistem-buyutur/",
+        "publisher": "Gıda Tarım",
+        "title": "Buğdayı hırsız çalar, ihmali sistem büyütür!",
+        "published": "2026-12-19",
+        "region": "Türkiye",
+        "topic": "crops",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "buğday"
+        ],
+        "suggested_category": "sorunlar",
+        "category_reason": [
+          "ihmal"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://gidatarim.com/eyvah-sili-findikta-turkiyeye-rakip-oldu-simdi-de-antep-fistigina-el-atiyorlar/",
+        "publisher": "Gıda Tarım",
+        "title": "Eyvah Şili! Fındıkta Türkiye’ye rakip oldu, şimdi de Antep fıstığına el atıyorlar",
+        "published": "2026-12-19",
+        "region": "Türkiye",
+        "topic": "trade",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "ihracat"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice",
+          "trade"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://gidatarim.com/abd-senatosu-bes-yillik-tarim-tasarisini-kabul-etti/",
+        "publisher": "Gıda Tarım",
+        "title": "ABD Senatosu beş yıllık tarım tasarısını kabul etti",
+        "published": "2026-12-19",
+        "region": "Türkiye",
+        "topic": "economics",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "maliyet"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://gidatarim.com/toprak-hicbir-seyi-unutmaz/",
+        "publisher": "Gıda Tarım",
+        "title": "Toprak hiçbir şeyi unutmaz",
+        "published": "2026-12-19",
+        "region": "Türkiye",
+        "topic": "crops",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://gidatarim.com/kilosu-600-bin-liraya-kadar-cikiyor-istiridye-mantari-artvinde-60-ton-uretildi/",
+        "publisher": "Gıda Tarım",
+        "title": "Kilosu 600 bin liraya kadar çıkıyor! İstiridye mantarı Artvin’de 60 ton üretildi",
+        "published": "2026-12-19",
+        "region": "Türkiye",
+        "topic": "market",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "pazar",
+          "market"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://gidatarim.com/hep-fareler-calacak-degil-ya/",
+        "publisher": "Gıda Tarım",
+        "title": "Hep fareler çalacak değil ya…",
+        "published": "2026-12-18",
+        "region": "Türkiye",
+        "topic": "crops",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "buğday"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://gidatarim.com/gastronomi-ve-gidada-guzel-etkinlikler/",
+        "publisher": "Gıda Tarım",
+        "title": "Gastronomi ve Gıdada Güzel Etkinlikler",
+        "published": "2026-12-18",
+        "region": "Türkiye",
+        "topic": "production",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "üretim"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true
+      },
+      {
+        "url": "https://www.sciencedaily.com/releases/2026/12/261217005639.htm",
+        "publisher": "ScienceDaily Agriculture",
+        "title": "Honeybee semen contains a secret weapon against a deadly parasite",
+        "published": "2026-12-19",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://landbrugsavisen.dk/kvaeg/halte-koeer-bruger-mindre-tid-ved-foderbordet-346088",
+        "publisher": "LandbrugsAvisen",
+        "title": "Halte køer bruger mindre tid ved foderbordet",
+        "published": "2026-12-19",
+        "region": "Avrupa",
+        "topic": "science",
+        "language": "da",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
       }
     ]
   },
   "server_outbox": {
-    "bekleyen": 10,
+    "bekleyen": 15,
     "bozuk": 0,
-    "gonderilen": 10,
+    "gonderilen": 15,
     "ertelenen": 0
   },
   "server_package_summary": {
-    "received": 10,
-    "processed": 0,
+    "received": 15,
+    "processed": 5,
     "duplicate": 10,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 0,
-    "new_by_publisher": {}
+    "new_articles": 30,
+    "new_by_publisher": {
+      "AHDB": 4,
+      "Agrarheute": 1,
+      "Gıda Tarım": 8,
+      "Infocampo": 6,
+      "LandbrugsAvisen": 1,
+      "ScienceDaily Agriculture": 1,
+      "The Hindu BusinessLine": 9
+    },
+    "tables": {
+      "knowledge_entries": {
+        "gelen": 137,
+        "yeni": 33
+      },
+      "open_data_records": {
+        "gelen": 6,
+        "yeni": 0
+      },
+      "source_files": {
+        "gelen": 2,
+        "yeni": 0
+      }
+    }
   },
   "kaynak_kesfi": {
     "ts": "20261218T181634Z",
@@ -61984,9 +62730,9 @@
     ]
   },
   "tob_erisim": {
-    "ts": "20261219T040309Z",
+    "ts": "20261219T051416Z",
     "calisma": {
-      "ts": "2026-12-19T04:21:06+00:00",
+      "ts": "2026-12-19T05:32:39+00:00",
       "secilen": 0,
       "olculen": 0,
       "yarida_kalan": 0,
@@ -64674,9 +65420,9 @@
       }
     ],
     "kaynak_tuketimi": {
-      "cpu_sn": 0.3,
+      "cpu_sn": 0.4,
       "tepe_bellek_mb": 28.1,
-      "durum_dosyasi_kb": 35188.0
+      "durum_dosyasi_kb": 35768.0
     },
     "il_envanteri": [
       {
@@ -65999,7 +66745,7 @@
           "neden_onemli": "Rakamlarla DSİ özet tabloları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/1916",
@@ -66008,7 +66754,7 @@
           "neden_onemli": "Yıllara göre faaliyet raporları; eski yıllar burada",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/2186",
@@ -66017,7 +66763,7 @@
           "neden_onemli": "İl bazında sulama alanı ve su kaynakları tabloları; su ve toprak katmanının sulama girdisi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/720",
@@ -66026,7 +66772,7 @@
           "neden_onemli": "Sulama ve baraj istatistiklerinin bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/784",
@@ -66035,7 +66781,7 @@
           "neden_onemli": "Faaliyet ve istatistik belgelerinin listesi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM",
@@ -66044,7 +66790,7 @@
           "neden_onemli": "Yayınlar, proje listeleri ve enstitü bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2023%20TAGEM%20Faaliyet%20Raporu.docx",
@@ -66053,7 +66799,7 @@
           "neden_onemli": "Önceki yıl karşılaştırması",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2024%20Y%C4%B1l%C4%B1%20TAGEM%20Birim%20Faaliyet%20Raporu.pdf",
@@ -66062,7 +66808,7 @@
           "neden_onemli": "TAGEM proje, enstitü ve çıktı sayıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2184",
@@ -66071,7 +66817,7 @@
           "neden_onemli": "Bakanlık resmî tarım istatistikleri",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         },
         {
           "url": "https://kutuphane.tarimorman.gov.tr/",
@@ -66080,15 +66826,15 @@
           "neden_onemli": "TAGEM proje sonuç raporları ve enstitü yayınlarının katalog kayıtları",
           "engel": "ssl",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T04:21:06+00:00"
+          "son_gorulme": "2026-12-19T05:32:39+00:00"
         }
       ]
     }
   },
   "tob_belge": {
-    "ts": "20261219T040309Z",
+    "ts": "20261219T051416Z",
     "calisma": {
-      "ts": "2026-12-19T04:21:07+00:00",
+      "ts": "2026-12-19T05:32:40+00:00",
       "kunye_kuyruga_eklenen": 0,
       "ozet_bilgisi": {
         "secilen": 0,
@@ -66107,157 +66853,157 @@
       "yeniden_isleme_secilen": 0,
       "islenen": 8,
       "yarida_kalan": 0,
-      "sure_sn": 400.2,
+      "sure_sn": 521.6,
       "sonuclar": [
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/1428684",
+          "url": "https://dergipark.org.tr/en/download/article-file/1593221",
           "durum": "islendi",
-          "koken": "8e273c08fa0b6bb9f93a89acee5b69d7631f183b062cad7802fb178473d3185b",
-          "tablo": 0,
-          "sayisal": 0,
-          "dogrulama": 0,
-          "sn": 22.9,
-          "bellek_mb": 1342.6
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/1494023",
-          "durum": "islendi",
-          "koken": "e922434309dc410d3282b25a9ff0ecc95109c8c1ca1cbc3a39ef3dc81de508c7",
+          "koken": "781dec9688d76cf45bbea57e903ea284466f41b5b8f47cb969f996db15e67175",
           "tablo": 2,
-          "sayisal": 274,
-          "dogrulama": 274,
-          "sn": 61.64,
-          "bellek_mb": 2158.0
+          "sayisal": 89,
+          "dogrulama": 74,
+          "sn": 47.57,
+          "bellek_mb": 1782.2
         },
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/1538004",
+          "url": "https://dergipark.org.tr/en/download/article-file/1593823",
           "durum": "islendi",
-          "koken": "c834a0881323395c743ec867dbdf7569250eb874403013abd5a8ca6e2b39fad6",
-          "tablo": 3,
-          "sayisal": 116,
-          "dogrulama": 116,
-          "sn": 61.95,
-          "bellek_mb": 2008.1
+          "koken": "d308e9d83f218b2dd28123a2ca31205651318a3fb5c56159dfe8d2edd8897466",
+          "tablo": 1,
+          "sayisal": 16,
+          "dogrulama": 16,
+          "sn": 32.96,
+          "bellek_mb": 1828.1
         },
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/1545793",
+          "url": "https://dergipark.org.tr/en/download/article-file/1595981",
           "durum": "islendi",
-          "koken": "608562f0356bef3ce0addc1a51b0d40185600291a371c9945894369589a348b8",
-          "tablo": 3,
-          "sayisal": 59,
-          "dogrulama": 59,
-          "sn": 51.71,
-          "bellek_mb": 1855.2
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/1560822",
-          "durum": "islendi",
-          "koken": "ad060ad9cdc0a17302a650e6f7b5ae555faf55d7b38cdbaf56b96a7780dad1f1",
-          "tablo": 6,
-          "sayisal": 295,
-          "dogrulama": 295,
-          "sn": 84.11,
-          "bellek_mb": 2088.9
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/1561213",
-          "durum": "islendi",
-          "koken": "d60907c5486832a13cb744d000d70e942525c0adac17427e5de46b97d19b4059",
-          "tablo": 2,
-          "sayisal": 0,
-          "dogrulama": 2,
-          "sn": 31.25,
-          "bellek_mb": 1798.4
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/1563844",
-          "durum": "islendi",
-          "koken": "249e681a87dcc3e0798fde0bf1dc2983bbe17f666dcf20055e13e642eefedef4",
-          "tablo": 10,
-          "sayisal": 147,
-          "dogrulama": 147,
-          "sn": 40.37,
-          "bellek_mb": 1871.6
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/1571082",
-          "durum": "islendi",
-          "koken": "a6f4967284848dd3330fdaec0715390251ae156ba52836d14cb118aa8b81140e",
+          "koken": "f0da88db16a24c06415f9e238c356d940ec01d2799e77a69d732c259b07b397f",
           "tablo": 4,
-          "sayisal": 241,
-          "dogrulama": 207,
-          "sn": 45.9,
-          "bellek_mb": 1912.2
+          "sayisal": 237,
+          "dogrulama": 205,
+          "sn": 68.75,
+          "bellek_mb": 1849.4
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/1621019",
+          "durum": "islendi",
+          "koken": "7e2a7dc632897ead86895f01cd54f7e23ddfdbf63fadf7850ddd57a78f11633b",
+          "tablo": 8,
+          "sayisal": 448,
+          "dogrulama": 431,
+          "sn": 102.07,
+          "bellek_mb": 1997.1
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/1643390",
+          "durum": "islendi",
+          "koken": "962116725d193e9d621e29d871462949a54a21e4baa0230b2c84620c3207ac5e",
+          "tablo": 11,
+          "sayisal": 341,
+          "dogrulama": 342,
+          "sn": 76.84,
+          "bellek_mb": 1918.7
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/1645097",
+          "durum": "islendi",
+          "koken": "ac4dff051a070d74de156124abaab638d8c7722ff87dd488033e536ee387b650",
+          "tablo": 3,
+          "sayisal": 192,
+          "dogrulama": 152,
+          "sn": 72.18,
+          "bellek_mb": 1916.3
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/1651623",
+          "durum": "islendi",
+          "koken": "d4ea072e6ddc295959c91c73d51e0bf08c8a45cba0fbdf7a0c03d3d3b84d8a6c",
+          "tablo": 6,
+          "sayisal": 0,
+          "dogrulama": 6,
+          "sn": 35.61,
+          "bellek_mb": 1848.3
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/1654059",
+          "durum": "islendi",
+          "koken": "7662b21ed838b6d375abdd9c9dccf0ab9d7f957abe52ef771be7cda5cbea7c17",
+          "tablo": 13,
+          "sayisal": 322,
+          "dogrulama": 178,
+          "sn": 85.15,
+          "bellek_mb": 1964.8
         }
       ]
     },
     "yontem": "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)",
     "belge": {
       "kesfedilen_pdf": 6886,
-      "islenen_benzersiz": 271,
-      "islenen_adres": 271,
+      "islenen_benzersiz": 279,
+      "islenen_adres": 279,
       "mukerrer_adres": 0,
       "mukerrer_orani_yuzde": 0.0,
       "durum": {
         "hata": 12,
-        "islendi": 271,
+        "islendi": 279,
         "pdf_degil": 21,
         "robots_yasagi": 8
       }
     },
     "kayit": {
-      "sayisal": 43479,
-      "etiket_ve_birimli": 10839,
-      "dogrulama_kuyrugu": 32874,
+      "sayisal": 45124,
+      "etiket_ve_birimli": 11092,
+      "dogrulama_kuyrugu": 34278,
       "kaynak_baglantili_yuzde": 100.0,
       "il_kapsami": 0,
-      "urunlu": 35393,
-      "bilimsel_arastirma": 243,
+      "urunlu": 37038,
+      "bilimsel_arastirma": 251,
       "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"
     },
     "kapsam": {
       "il": 81,
-      "ilce": 308,
+      "ilce": 310,
       "konular": {
-        "yem_bitkileri": 79,
-        "hastalik_zararli": 67,
-        "hayvan_besleme": 29,
+        "yem_bitkileri": 81,
+        "hastalik_zararli": 70,
+        "hayvan_besleme": 30,
         "tarim_ekonomisi": 27,
-        "bitki_islahi": 21,
+        "bitki_islahi": 22,
         "teknik_yayin": 21,
         "gubreleme": 20,
         "hasat_depolama": 19,
         "uretim_maliyeti": 18,
         "iklim_kuraklik": 14,
-        "sulama_su_tuketimi": 13,
+        "sulama_su_tuketimi": 14,
         "toprak_verimliligi": 10,
         "mekanizasyon": 8,
         "tescilli_cesit": 7,
         "tarim_teknolojisi": 5,
         "hayvan_islahi": 5,
-        "arastirma_projesi": 2,
-        "biyolojik_mucadele": 2
+        "biyolojik_mucadele": 3,
+        "arastirma_projesi": 2
       }
     },
     "dogrulama_nedenleri": {
-      "birim yok": 19366,
-      "satır etiketi yok": 7309,
-      "tablo yapısı şüpheli (birleşik hücre)": 5672,
+      "birim yok": 19927,
+      "satır etiketi yok": 8018,
+      "tablo yapısı şüpheli (birleşik hücre)": 5794,
       "birim çelişkili (başlık ve satır)": 293,
-      "tabloda sayısal hücre yok": 203,
+      "tabloda sayısal hücre yok": 215,
       "tablo okunamadı (satır ya da hücre yok)": 29,
       "Docling okuyamadı: ConversionError": 2
     },
     "dogrulama_on_tarama": {
-      "kuyruk_satiri": 32874,
-      "incelenecek_tablo": 921,
+      "kuyruk_satiri": 34278,
+      "incelenecek_tablo": 967,
       "siniflar": {
-        "tablo_okunamadi": 5703,
+        "tablo_okunamadi": 5825,
         "istatistik_satiri": 778,
-        "etiket_yok_tanimlayici_olabilir": 7174,
-        "birim_ust_baslikta_olabilir": 7626,
-        "birim_belgede_yok": 10980,
-        "insan_incelemesi": 613
+        "etiket_yok_tanimlayici_olabilir": 7882,
+        "birim_ust_baslikta_olabilir": 7782,
+        "birim_belgede_yok": 11385,
+        "insan_incelemesi": 626
       },
       "en_buyuk_tablolar": [
         {
@@ -66417,8 +67163,8 @@
         "id": "kuraklik-cesit",
         "ad": "Kuraklığa dayanıklı yerli çeşitlerin ekonomik etkisi",
         "arastirma_sorusu": null,
-        "islenen_belge": 5,
-        "bagimsiz_koken": 5,
+        "islenen_belge": 6,
+        "bagimsiz_koken": 6,
         "kanitlar": [
           {
             "kaynak": "https://ankad.org/index.php/ankad/article/download/437/436",
@@ -66766,8 +67512,8 @@
         "id": "alternatif-yem",
         "ad": "Alternatif yem kaynakları",
         "arastirma_sorusu": "v7-yerli-yem",
-        "islenen_belge": 2,
-        "bagimsiz_koken": 2,
+        "islenen_belge": 3,
+        "bagimsiz_koken": 3,
         "kanitlar": [
           {
             "kaynak": "https://avesis.atauni.edu.tr/publication/details/470d08ff-67db-4496-8e47-cb32b67fc914/oai/document.pdf",
@@ -66890,6 +67636,31 @@
               }
             ],
             "uygulanabilirlik": "kanıt gerekli"
+          },
+          {
+            "kaynak": "https://dergipark.org.tr/en/download/article-file/1643390",
+            "kurum": "openalex:I4405262973",
+            "il": null,
+            "baslik": "Research Article",
+            "yil": 2020,
+            "yontem": [
+              "anket / görüşme",
+              "anket / görüşme"
+            ],
+            "bulgu": [
+              {
+                "metin": "It has been determined that per year hectare in the age of the farmer creates an increase of about 20% after supports forage production.",
+                "sayfa": 7,
+                "bolum": "results",
+                "sayilar": [
+                  "20%"
+                ],
+                "tablo_eslesmesi": [],
+                "eslesme": "yalnız metinde"
+              }
+            ],
+            "ekonomik_etki": "kanıt gerekli",
+            "uygulanabilirlik": "kanıt gerekli"
           }
         ]
       }
@@ -66900,8 +67671,8 @@
         "cc": 2398,
         "yalniz_bilgi": 2009
       },
-      "islenen_pdf": 271,
-      "sayisal_veri_cikan_belge": 213,
+      "islenen_pdf": 279,
+      "sayisal_veri_cikan_belge": 220,
       "ozet_bilgisi": {
         "yayin": 7585,
         "ozetli": 6187,
@@ -66920,10 +67691,10 @@
       "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır."
     },
     "kaynak_tuketimi": {
-      "cpu_sn": 9.5,
-      "tepe_bellek_mb": 61.0,
-      "alt_surec_tepe_mb": 2158.0,
-      "durum_dosyasi_kb": 35768.0
+      "cpu_sn": 9.3,
+      "tepe_bellek_mb": 63.0,
+      "alt_surec_tepe_mb": 1997.1,
+      "durum_dosyasi_kb": 36580.0
     },
     "publish_enabled": false
   }

@@ -2,7 +2,7 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 29589, künye 390, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 29619, künye 390, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -21,8 +21,8 @@ TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 2; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 592293, tekil kayıt 589823, mükerrer 2470 (oran %0.42; eski ölçü %0.25); çelişkili anahtar 928 (iki satır da saklanır, tek kayıt sayılır)
-- mükerrer, knowledge_entries: 128 / 16244 (%0.79), çelişkili anahtar 0
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 592323, tekil kayıt 589853, mükerrer 2470 (oran %0.42; eski ölçü %0.25); çelişkili anahtar 928 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 128 / 16274 (%0.79), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
@@ -54,7 +54,7 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 3 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 3 | geride |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 4 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 90.8 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 90.9 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.42 | 0.99 (2027-01-07) | — | yolunda |

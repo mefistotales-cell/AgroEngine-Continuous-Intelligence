@@ -1,14 +1,14 @@
 {
   "day": "2026-12-19",
   "status_counts": {
-    "aday": 29589,
+    "aday": 29619,
     "künye": 390,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 22991,
+      "aday": 23021,
       "künye": 390,
       "doğrulandı": 0,
       "editör onaylı": 9
@@ -154,8 +154,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 225,
-    "cycle_success_rate": 90.8,
-    "_cycles": 87,
+    "cycle_success_rate": 90.9,
+    "_cycles": 88,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -163,8 +163,8 @@
     "duplicate_rate": 0.42,
     "duplicate_rate_eski_yontem": 0.25,
     "duplicate_detail": {
-      "satır": 592293,
-      "tekil": 589823,
+      "satır": 592323,
+      "tekil": 589853,
       "mükerrer": 2470,
       "çelişkili_anahtar": 928,
       "çelişkiler": [
@@ -411,8 +411,8 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 16244,
-          "tekil": 16116,
+          "satır": 16274,
+          "tekil": 16146,
           "mükerrer": 128,
           "çelişkili anahtar": 0,
           "oran": 0.79
@@ -764,7 +764,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 90.8,
+      "value": 90.9,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
