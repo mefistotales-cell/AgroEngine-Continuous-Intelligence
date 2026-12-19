@@ -1,17 +1,17 @@
 {
-  "exported_at": "20261219T191659Z",
+  "exported_at": "20261219T205047Z",
   "code_version": "23c939f3e6f23a35daf926c2ba61713f2661dbd9",
   "resources": {
     "mem_total_mb": 24030,
-    "mem_available_mb": 22966,
+    "mem_available_mb": 22918,
     "disk_free_gb": 213.8,
-    "load1": 0.08
+    "load1": 0.15
   },
   "latest_run": {
-    "ts": "20261219T180643Z",
+    "ts": "20261219T193343Z",
     "status": "ok",
     "failed": [],
-    "news_items": 1933
+    "news_items": 1947
   },
   "recent_statuses": [
     "ok",
@@ -21,28 +21,30 @@
   "github_schedule": {
     "status": "gecikme",
     "stale": [
-      "Server sync"
+      "Server sync",
+      "Health check"
     ],
     "workflows": {
       "Source intake and category validation": {
         "last": "2026-12-19T18:52:22Z",
-        "age_h": 0.8,
+        "age_h": 2.8,
         "limit_h": 5
       },
       "Server sync": {
-        "last": "2026-12-19T17:25:33Z",
-        "age_h": 2.3,
+        "last": "2026-12-19T19:44:35Z",
+        "age_h": 2.0,
         "limit_h": 1.5
       },
       "Health check": {
         "last": "2026-12-19T18:54:27Z",
-        "age_h": 0.8,
+        "age_h": 2.8,
         "limit_h": 2
       }
     },
-    "checked_at": "20261219T194105Z",
+    "checked_at": "20261219T214152Z",
     "kicked": [
-      "Server sync"
+      "Server sync",
+      "Health check"
     ]
   },
   "search_engines": {
@@ -63,7 +65,7 @@
       "nedenler": {}
     }
   },
-  "synced_at": "20261219T194146Z",
+  "synced_at": "20261219T214226Z",
   "server_sources": {
     "total": 906,
     "ok": 830,
@@ -97,7 +99,6 @@
       "Farmers Weekly",
       "Farmers Weekly NZ",
       "Fruitnet",
-      "Globo Rural",
       "Güney Ege Kalkınma Ajansı",
       "Güney Marmara Kalkınma Ajansı",
       "Hortgro",
@@ -123,6 +124,7 @@
       "TAGEM",
       "TARMAKBİR",
       "Tarım ve Orman Bakanlığı",
+      "The Robot Report",
       "TÜBİTAK",
       "TÜRİB",
       "TÜSEDAD",
@@ -147,7 +149,7 @@
     ]
   },
   "kaynak_yonlendirme": {
-    "uretildi": "20261219T194146Z",
+    "uretildi": "20261219T214226Z",
     "kaynaklar": {
       "USDA ERS": "sunucu",
       "USDA FAS": "sunucu",
@@ -1060,7 +1062,7 @@
     "sunucuda": 906
   },
   "sunucu_adaylari": {
-    "uretildi": "20261219T194146Z",
+    "uretildi": "20261219T214226Z",
     "adaylar": [
       {
         "url": "https://www.ams.usda.gov/content/usda-announces-changes-producer-and-packer-sold-swine-reporting-increasing-transparency",
@@ -42765,49 +42767,409 @@
           "region_fallback"
         ],
         "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/economia/fazenda-pede-ao-stf-adiamento-da-reforma-tributaria-para-marco-de-2027/",
+        "publisher": "Canal Rural",
+        "title": "Fazenda pede ao STF adiamento da reforma tributária para março de 2027",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "crops",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/diversos/aprosoja-tocantins-encerra-trienio-com-foco-em-seguranca-juridica-e-projeta-desafios-para-2027/",
+        "publisher": "Canal Rural",
+        "title": "Aprosoja Tocantins encerra triênio com foco em segurança jurídica e projeta desafios para 2027",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "finance",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "credit",
+          "crédito"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.canalrural.com.br/agricultura/agronegocio/escala-5x2-novo-ministro-e-lei-da-ue-sao-destaques-do-radar-rural-veja-o-video/",
+        "publisher": "Canal Rural",
+        "title": "Escala 5×2, novo ministro e lei da UE são destaques do Radar Rural; veja o vídeo",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "trade",
+        "language": "pt",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "export"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://news.agrofy.com.ar/noticia/217238/murio-luis-landriscina-91-anos-humorista-chaqueno-llevo-campo-pais-apadrino-escuelas-rurales",
+        "publisher": "Agrofy News",
+        "title": "Murió Luis Landriscina a los 91 años: el humorista chaqueño que llevó el campo al país y apadrinó escuelas rurales",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "market",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://ahdb.org.uk:443/events/ukcpvs-stakeholder-meeting-2027",
+        "publisher": "AHDB",
+        "title": "UKCPVS stakeholder meeting 2027",
+        "published": "2026-12-08",
+        "region": "Avrupa",
+        "topic": "production",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "production"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://ahdb.org.uk:443/events/taking-control-of-csfb",
+        "publisher": "AHDB",
+        "title": "Taking control of CSFB",
+        "published": "2026-12-03",
+        "region": "Avrupa",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research",
+          "trial"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://ahdb.org.uk:443/news/ipm-research-investment-a-sustained-focus-reaps-rewards",
+        "publisher": "AHDB",
+        "title": "IPM research investment: A sustained focus reaps rewards",
+        "published": "2026-11-24",
+        "region": "Avrupa",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/industry-news/jt-crop-announces-acquisition-of-ascenza-from-rovensa-group/",
+        "publisher": "AgriBusiness Global",
+        "title": "JT Crop Announces Acquisition of Ascenza from Rovensa Group",
+        "published": "2026-12-14",
+        "region": "Dünya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "market"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/markets/asia/u-s-india-agricultural-science-partnership-creates-new-opportunities-for-agribusiness-innovation/",
+        "publisher": "AgriBusiness Global",
+        "title": "U.S.-India Agricultural Science Partnership Creates New Opportunities for Agribusiness Innovation",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/markets/law-or-guidance-eight-checks-before-you-submit-a-field-trial-protocol/",
+        "publisher": "AgriBusiness Global",
+        "title": "Law or Guidance? Eight Checks Before You Submit a Field-Trial Protocol",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "trial"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/agrochemicals/seeds-traits/bayer-and-pairwise-advance-more-than-30-genome-edited-crop-traits-toward-commercialization-through-multiyear-collaboration/",
+        "publisher": "AgriBusiness Global",
+        "title": "Bayer and Pairwise Advance More Than 30 Genome-Edited Crop Traits Toward Commercialization Through Multiyear Collaboration",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "inputs",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/agrochemicals/seeds-traits/incotec-joins-india-netherlands-partnership-to-advance-seed-enhancement-in-india/",
+        "publisher": "AgriBusiness Global",
+        "title": "Incotec Joins India-Netherlands Partnership to Advance Seed Enhancement in India",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "inputs",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.agribusinessglobal.com/agrochemicals/adjuvants/rovensa-next-launches-driffo-adjuvant-in-europe/",
+        "publisher": "AgriBusiness Global",
+        "title": "Rovensa Next Launches Driffo Adjuvant in Europe",
+        "published": "2026-12-09",
+        "region": "Dünya",
+        "topic": "market",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "market"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://hpj.com/2026/12/19/recipe-dec-18/",
+        "publisher": "High Plains Journal",
+        "title": "A holiday flavor secret that may be hiding in your pantry",
+        "published": "2026-12-19",
+        "region": "ABD",
+        "topic": "science",
+        "language": "en",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "research"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.topagrar.pl/uprawa/latem-prasuja-slome-i-sianokiszonke-zima-sprzedaja-choinki-siegajace-dziewieciu-metrow-2696788",
+        "publisher": "Top Agrar Polska",
+        "title": "Latem prasują słomę i sianokiszonkę, zimą sprzedają choinki sięgające dziewięciu metrów",
+        "published": "2026-12-19",
+        "region": "Avrupa",
+        "topic": "crops",
+        "language": "pl",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": "dunyadan",
+        "category_reason": [
+          "region_fallback"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://bichosdecampo.com/siguen-cayendo-los-precios-de-los-fertilizantes-ante-una-demanda-apatica-pero-en-fosfatados-los-valores-superan-el-costo-de-reposicion/",
+        "publisher": "Bichos de Campo",
+        "title": "Siguen cayendo los precios de los fertilizantes ante una demanda apática, pero en fosfatados los valores superan el costo de reposición",
+        "published": "2026-12-19",
+        "region": "Güney Amerika",
+        "topic": "inputs",
+        "language": "es",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "date_confidence": "yüksek",
+        "topic_reason": [
+          "fertilizer",
+          "fertilizante"
+        ],
+        "suggested_category": "hava-ve-iklim",
+        "category_reason": [
+          "don"
+        ],
+        "category_review_required": true
+      },
+      {
+        "url": "https://www.trthaber.com/haber/turkiye/tarim-iscilerini-tasiyan-minibus-devrildi-1-olu-967195.html",
+        "publisher": "TRT Haber",
+        "title": "Tarım işçilerini taşıyan minibüs devrildi: 1 ölü",
+        "published": "2026-12-19",
+        "region": "Türkiye",
+        "topic": "policy",
+        "language": "tr",
+        "topic_review_required": true,
+        "status": "unverified",
+        "publishable": false,
+        "topic_reason": [
+          "publisher_fallback"
+        ],
+        "suggested_category": null,
+        "category_reason": [
+          "editor_choice"
+        ],
+        "category_review_required": true,
+        "category_editor_choice": true,
+        "discovery_method": "news_sitemap"
       }
     ]
   },
   "server_outbox": {
-    "bekleyen": 9,
+    "bekleyen": 14,
     "bozuk": 0,
-    "gonderilen": 9,
+    "gonderilen": 14,
     "ertelenen": 0
   },
   "server_package_summary": {
-    "received": 9,
-    "processed": 9,
-    "duplicate": 0,
+    "received": 14,
+    "processed": 5,
+    "duplicate": 9,
     "corrupt": 0,
     "no_merger": [],
     "errors": [],
-    "new_articles": 14,
+    "new_articles": 8,
     "new_by_publisher": {
-      "Agriland": 3,
-      "Agropolska": 1,
+      "Agrofy News": 1,
       "Bichos de Campo": 1,
       "Canal Rural": 3,
-      "The Hindu BusinessLine": 4,
       "High Plains Journal": 1,
+      "TRT Haber": 1,
       "Top Agrar Polska": 1
     },
     "tables": {
       "knowledge_entries": {
-        "gelen": 97,
-        "yeni": 18
+        "gelen": 26,
+        "yeni": 9
       },
       "open_data_records": {
-        "gelen": 7,
-        "yeni": 0
+        "gelen": 180,
+        "yeni": 180
       },
       "source_files": {
-        "gelen": 4,
+        "gelen": 7,
         "yeni": 0
       }
     }
   },
   "kaynak_kesfi": {
-    "ts": "20261218T181634Z",
+    "ts": "20261219T193343Z",
     "kaynaklar": [
       {
         "name": "TÜİK",
@@ -42841,7 +43203,7 @@
           {
             "adres": "https://tmo.gov.tr/",
             "robots": true,
-            "bayt": 121528,
+            "bayt": 121541,
             "dis_alanlar": {
               "http://portal.tmo.gov.tr": [
                 "",
@@ -43395,7 +43757,7 @@
           {
             "adres": "https://www.besd-bir.org/",
             "robots": true,
-            "bayt": 12214,
+            "bayt": 12215,
             "dis_alanlar": {}
           }
         ],
@@ -43542,7 +43904,7 @@
           {
             "adres": "https://odtuteknokent.com.tr/",
             "robots": true,
-            "bayt": 11987,
+            "bayt": 11956,
             "dis_alanlar": {}
           }
         ],
@@ -43624,7 +43986,7 @@
           {
             "adres": "https://www.nusaybintb.org.tr/",
             "robots": true,
-            "bayt": 163961,
+            "bayt": 163959,
             "dis_alanlar": {
               "www.tobb.org.tr": [
                 "/FuarlarMudurlugu/Sayfalar/AnaSayfa.php",
@@ -43746,7 +44108,7 @@
           {
             "adres": "https://aydinticaretborsasi.org.tr/",
             "robots": true,
-            "bayt": 87853,
+            "bayt": 87854,
             "dis_alanlar": {
               "www.yoreselaydin.com": [
                 "",
@@ -43832,7 +44194,7 @@
             "adres": "https://www.aydinticaretborsasi.org.tr/borsa-bulteni",
             "onek": "/borsa-bulteni/",
             "robots": true,
-            "tarih": "2026-12-18",
+            "tarih": "2026-12-19",
             "baslik": "Borsa Bülteni",
             "ic_baglanti": 80
           },
@@ -43845,8 +44207,8 @@
             "ic_baglanti": 2414,
             "tarih_adaylari": [
               {
-                "ifade": "18 Aralık 2026",
-                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 18 Aralık 2026 Cuma</p> </div> <div class=\"language inli"
+                "ifade": "19 Aralık 2026",
+                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 19 Aralık 2026 Cumartesi</p> </div> <div class=\"language"
               },
               {
                 "ifade": "21.09.2026",
@@ -43875,8 +44237,8 @@
             "ic_baglanti": 532,
             "tarih_adaylari": [
               {
-                "ifade": "18 Aralık 2026",
-                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 18 Aralık 2026 Cuma</p> </div> <div class=\"language inli"
+                "ifade": "19 Aralık 2026",
+                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 19 Aralık 2026 Cumartesi</p> </div> <div class=\"language"
               },
               {
                 "ifade": "17.08.2026",
@@ -43905,8 +44267,8 @@
             "ic_baglanti": 203,
             "tarih_adaylari": [
               {
-                "ifade": "18 Aralık 2026",
-                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 18 Aralık 2026 Cuma</p> </div> <div class=\"language inli"
+                "ifade": "19 Aralık 2026",
+                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 19 Aralık 2026 Cumartesi</p> </div> <div class=\"language"
               },
               {
                 "ifade": "01.08.2026",
@@ -43935,8 +44297,8 @@
             "ic_baglanti": 108,
             "tarih_adaylari": [
               {
-                "ifade": "18 Aralık 2026",
-                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 18 Aralık 2026 Cuma</p> </div> <div class=\"language inli"
+                "ifade": "19 Aralık 2026",
+                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 19 Aralık 2026 Cumartesi</p> </div> <div class=\"language"
               },
               {
                 "ifade": "22.12.2025",
@@ -43965,8 +44327,8 @@
             "ic_baglanti": 127,
             "tarih_adaylari": [
               {
-                "ifade": "18 Aralık 2026",
-                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 18 Aralık 2026 Cuma</p> </div> <div class=\"language inli"
+                "ifade": "19 Aralık 2026",
+                "cevre": " <div class=\"top-nav_left\"> <p class=\"notification\"><i class=\"far fa-clock\"></i>&nbsp; 19 Aralık 2026 Cumartesi</p> </div> <div class=\"language"
               },
               {
                 "ifade": "05.01.2025",
@@ -44262,7 +44624,7 @@
           {
             "adres": "https://www.bantb.org.tr/",
             "robots": true,
-            "bayt": 242901,
+            "bayt": 242912,
             "dis_alanlar": {
               "http://bulten.bantb.org.tr": [
                 "/",
@@ -45778,7 +46140,7 @@
           {
             "adres": "https://www.oran.gov.tr/",
             "robots": true,
-            "bayt": 11871,
+            "bayt": 11940,
             "dis_alanlar": {}
           }
         ],
@@ -45800,7 +46162,7 @@
           {
             "adres": "https://www.trakyaka.org.tr/",
             "robots": true,
-            "bayt": 11876,
+            "bayt": 11916,
             "dis_alanlar": {}
           }
         ],
@@ -45822,7 +46184,7 @@
           {
             "adres": "https://www.kudaka.gov.tr/",
             "robots": true,
-            "bayt": 11874,
+            "bayt": 11914,
             "dis_alanlar": {}
           }
         ],
@@ -46338,7 +46700,7 @@
     }
   },
   "kuresel_kesif": {
-    "ts": "20261218T181634Z",
+    "ts": "20261219T193343Z",
     "kaynaklar": [
       {
         "name": "IMF",
@@ -46394,7 +46756,7 @@
           {
             "adres": "https://undp.org/",
             "robots": true,
-            "bayt": 178757,
+            "bayt": 178918,
             "dis_alanlar": {
               "cdn.jsdelivr.net": [
                 "",
@@ -46913,67 +47275,24 @@
         "sayfalar": [
           {
             "adres": "https://au-ibar.org/",
-            "robots": true,
-            "hata": "HTTPError: HTTP Error 400: Bad Request"
+            "robots": false
           }
         ],
         "gruplar": [],
         "ornekler": [],
         "robots": {
-          "tur": "kurallar",
-          "neden": "robots.txt okundu",
-          "kurallar": [
-            "Allow: /core/*.css$",
-            "Allow: /core/*.css?",
-            "Allow: /core/*.js$",
-            "Allow: /core/*.js?",
-            "Allow: /core/*.gif",
-            "Allow: /core/*.jpg",
-            "Allow: /core/*.jpeg",
-            "Allow: /core/*.png",
-            "Allow: /core/*.svg",
-            "Allow: /profiles/*.css$",
-            "Allow: /profiles/*.css?",
-            "Allow: /profiles/*.js$",
-            "Allow: /profiles/*.js?",
-            "Allow: /profiles/*.gif",
-            "Allow: /profiles/*.jpg",
-            "Allow: /profiles/*.jpeg",
-            "Allow: /profiles/*.png",
-            "Allow: /profiles/*.svg",
-            "Disallow: /core/",
-            "Disallow: /profiles/",
-            "Disallow: /README.md",
-            "Disallow: /composer/Metapackage/README.txt",
-            "Disallow: /composer/Plugin/ProjectMessage/README.md",
-            "Disallow: /composer/Plugin/Scaffold/README.md",
-            "Disallow: /composer/Plugin/VendorHardening/README.txt",
-            "Disallow: /composer/Template/README.txt",
-            "Disallow: /modules/README.txt",
-            "Disallow: /sites/README.txt",
-            "Disallow: /themes/README.txt",
-            "Disallow: /web.config",
-            "Disallow: /admin/",
-            "Disallow: /comment/reply/",
-            "Disallow: /filter/tips",
-            "Disallow: /node/add/",
-            "Disallow: /search/",
-            "Disallow: /user/register",
-            "Disallow: /user/password",
-            "Disallow: /user/login",
-            "Disallow: /user/logout",
-            "Disallow: /media/oembed"
-          ],
+          "tur": "tümü yasak",
+          "neden": "erişilemez (bağlantı yok: TimeoutError: timed out)",
           "site_haritalari": []
         },
         "tarihli_ornek": 0,
         "okuma": {
-          "durum": "failed",
+          "durum": "robots_unavailable_or_disallowed",
           "yontem": null,
           "akis": null,
           "site_haritalari": null,
           "oge": 0,
-          "hata": "HTTP Error 400: Bad Request",
+          "hata": "robots disallows homepage: erişilemez (bağlantı yok: TimeoutError: timed out)",
           "ilk_basliklar": []
         },
         "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: ConnectionResetError: [Errno 104] Con",
@@ -47490,7 +47809,7 @@
           {
             "adres": "https://imf.org/en/research/commodity-prices",
             "robots": true,
-            "bayt": 188531,
+            "bayt": 188547,
             "dis_alanlar": {
               "data.imf.org": [
                 "/en/CID",
@@ -48309,223 +48628,24 @@
         "sayfalar": [
           {
             "adres": "https://unesco.org/en/wwap",
-            "robots": true,
-            "bayt": 291646,
-            "dis_alanlar": {
-              "unesdoc.unesco.org": [
-                "/",
-                "/home"
-              ],
-              "house.unesco.org": [
-                "/en",
-                "/en/organize-your-event"
-              ],
-              "twitter.com": [
-                "/UNESCOWWAP"
-              ],
-              "shop.unesco.org": [
-                "/"
-              ],
-              "unesco.us1.list-manage.com": [
-                "/subscribe"
-              ],
-              "www.wfuca.org": [
-                "/"
-              ],
-              "www.unevoc.unesco.org": [
-                "/en"
-              ],
-              "whc.unesco.org": [
-                "/"
-              ]
-            }
+            "robots": false
           }
         ],
-        "gruplar": [
-          {
-            "onek": "/en/",
-            "baglanti": 40,
-            "ilk": [
-              "https://www.unesco.org/en/wwap",
-              "https://www.unesco.org/en/manifest.json",
-              "https://www.unesco.org/en"
-            ],
-            "sayfa": "https://unesco.org/en/wwap"
-          },
-          {
-            "onek": "/en/articles/",
-            "baglanti": 12,
-            "ilk": [
-              "https://www.unesco.org/en/articles/first-unesco-category-2-institute-focused-water-australia",
-              "https://www.unesco.org/en/articles/mainstreaming-citizen-science-water-expanding-monitoring-strengthening-communities-mobilizing-action",
-              "https://www.unesco.org/en/articles/water-all-people-equal-rights-and-opportunities"
-            ],
-            "sayfa": "https://unesco.org/en/wwap"
-          },
-          {
-            "onek": "/en/reports/",
-            "baglanti": 7,
-            "ilk": [
-              "https://www.unesco.org/en/reports/wwdr/2026",
-              "https://www.unesco.org/en/reports/wwdr",
-              "https://www.unesco.org/en/reports/wwdr/2026?hub=68313"
-            ],
-            "sayfa": "https://unesco.org/en/wwap"
-          },
-          {
-            "onek": "/en/wwap/",
-            "baglanti": 4,
-            "ilk": [
-              "https://www.unesco.org/en/wwap/about",
-              "https://www.unesco.org/en/wwap/capacity",
-              "https://www.unesco.org/en/wwap/gender"
-            ],
-            "sayfa": "https://unesco.org/en/wwap"
-          },
-          {
-            "onek": "/en/search/",
-            "baglanti": 3,
-            "ilk": [
-              "https://www.unesco.org/en/search/artificial-intelligence",
-              "https://www.unesco.org/en/search/emergencies",
-              "https://www.unesco.org/en/search/key-challenges"
-            ],
-            "sayfa": "https://unesco.org/en/wwap"
-          },
-          {
-            "onek": "/en/unesco-paragraph/",
-            "baglanti": 3,
-            "ilk": [
-              "https://www.unesco.org/en/unesco-paragraph/81425/load-more/1",
-              "https://www.unesco.org/en/unesco-paragraph/81426/load-more/1",
-              "https://www.unesco.org/en/unesco-paragraph/174803/load-more/1"
-            ],
-            "sayfa": "https://unesco.org/en/wwap"
-          }
-        ],
-        "ornekler": [
-          {
-            "adres": "https://www.unesco.org/en/wwap",
-            "onek": "/en/",
-            "robots": true,
-            "tarih": "2022-09-29T09:44:58+02:00",
-            "baslik": "World Water Assessment Programme",
-            "ic_baglanti": 80
-          },
-          {
-            "adres": "https://www.unesco.org/en/manifest.json",
-            "onek": "/en/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Request Rejected",
-            "ic_baglanti": 0,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://www.unesco.org/en/articles/first-unesco-category-2-institute-focused-water-australia",
-            "onek": "/en/articles/",
-            "robots": true,
-            "hata": "RemoteDisconnected: Remote end closed connection without response"
-          },
-          {
-            "adres": "https://www.unesco.org/en/articles/mainstreaming-citizen-science-water-expanding-monitoring-strengthening-communities-mobilizing-action",
-            "onek": "/en/articles/",
-            "robots": true,
-            "hata": "RemoteDisconnected: Remote end closed connection without response"
-          },
-          {
-            "adres": "https://www.unesco.org/en/reports/wwdr/2026",
-            "onek": "/en/reports/",
-            "robots": true,
-            "hata": "RemoteDisconnected: Remote end closed connection without response"
-          },
-          {
-            "adres": "https://www.unesco.org/en/reports/wwdr",
-            "onek": "/en/reports/",
-            "robots": true,
-            "hata": "RemoteDisconnected: Remote end closed connection without response"
-          },
-          {
-            "adres": "https://www.unesco.org/en/wwap/about",
-            "onek": "/en/wwap/",
-            "robots": true,
-            "hata": "RemoteDisconnected: Remote end closed connection without response"
-          },
-          {
-            "adres": "https://www.unesco.org/en/wwap/capacity",
-            "onek": "/en/wwap/",
-            "robots": true,
-            "hata": "RemoteDisconnected: Remote end closed connection without response"
-          }
-        ],
+        "gruplar": [],
+        "ornekler": [],
         "robots": {
-          "tur": "kurallar",
-          "neden": "robots.txt okundu",
-          "kurallar": [
-            "Allow: /core/*.css$",
-            "Allow: /core/*.css?",
-            "Allow: /core/*.js$",
-            "Allow: /core/*.js?",
-            "Allow: /core/*.gif",
-            "Allow: /core/*.jpg",
-            "Allow: /core/*.jpeg",
-            "Allow: /core/*.png",
-            "Allow: /core/*.svg",
-            "Allow: /profiles/*.css$",
-            "Allow: /profiles/*.css?",
-            "Allow: /profiles/*.js$",
-            "Allow: /profiles/*.js?",
-            "Allow: /profiles/*.gif",
-            "Allow: /profiles/*.jpg",
-            "Allow: /profiles/*.jpeg",
-            "Allow: /profiles/*.png",
-            "Allow: /profiles/*.svg",
-            "Disallow: /core/",
-            "Disallow: /profiles/",
-            "Disallow: /README.txt",
-            "Disallow: /web.config",
-            "Disallow: /files/css/",
-            "Disallow: /files/js/",
-            "Disallow: /files/tmp/",
-            "Disallow: /files/private/",
-            "Disallow: /*/files/css/",
-            "Disallow: /*/files/js/",
-            "Disallow: /*/files/tmp/",
-            "Disallow: /*/files/private/",
-            "Disallow: /map",
-            "Disallow: /grid",
-            "Disallow: /*/map",
-            "Disallow: /*/grid",
-            "Disallow: /admin/",
-            "Disallow: /comment/reply/",
-            "Disallow: /filter/tips",
-            "Disallow: /node/add/",
-            "Disallow: /user/register",
-            "Disallow: /user/password"
-          ],
-          "site_haritalari": [
-            "https://www.unesco.org/unesco-sitemap.xml"
-          ]
+          "tur": "tümü yasak",
+          "neden": "erişilemez (bağlantı yok: RemoteDisconnected: Remote end closed connection without response)",
+          "site_haritalari": []
         },
-        "tarihli_ornek": 1,
-        "liste_denemesi": [
-          {
-            "liste_url": "https://unesco.org/en/wwap",
-            "liste_deseni": "^/en/[^?]+$",
-            "durum": "failed",
-            "tarihli": null,
-            "oge": 0,
-            "basliklar": [],
-            "hata": "Remote end closed connection without response"
-          }
-        ],
+        "tarihli_ornek": 0,
         "okuma": {
-          "durum": "failed",
+          "durum": "robots_unavailable_or_disallowed",
           "yontem": null,
           "akis": null,
           "site_haritalari": null,
           "oge": 0,
-          "hata": "Remote end closed connection without response",
+          "hata": "robots disallows homepage: erişilemez (bağlantı yok: RemoteDisconnected: Remote end closed connection without response)",
           "ilk_basliklar": []
         },
         "bulut_hatasi": "Remote end closed connection without response",
@@ -48791,196 +48911,11 @@
           {
             "adres": "https://solgenomics.net/",
             "robots": true,
-            "bayt": 106845,
-            "dis_alanlar": {
-              "http://bti.cornell.edu": [
-                "/research/projects/nicotiana-benthamiana",
-                "/",
-                ""
-              ],
-              "doi.org": [
-                "/10.1111/tpj.14460",
-                "/10.1016/j.cub.2019.04.047",
-                "/10.1016/j.cub.2019.04.027"
-              ],
-              "http://www.nsf.gov": [
-                "/",
-                "/awardsearch/showAward"
-              ],
-              "http://browsehappy.com": [
-                ""
-              ],
-              "http://maps.solgenomics.net": [
-                ""
-              ],
-              "http://vigs.solgenomics.net": [
-                "/"
-              ],
-              "http://tea.solgenomics.net": [
-                "/"
-              ],
-              "http://ted.bti.cornell.edu": [
-                "/"
-              ]
-            }
+            "hata": "HTTPError: HTTP Error 500: Internal Server Error"
           }
         ],
-        "gruplar": [
-          {
-            "onek": "/cview/",
-            "baglanti": 18,
-            "ilk": [
-              "https://solgenomics.net/cview/index.pl",
-              "https://solgenomics.net/cview/view_chromosome.pl?show_offsets=1&show_ruler=1&show_offsets=1",
-              "https://solgenomics.net/cview/map.pl?map_id=9&show_offsets=1&show_ruler=1"
-            ],
-            "sayfa": "https://solgenomics.net/"
-          },
-          {
-            "onek": "/search/",
-            "baglanti": 12,
-            "ilk": [
-              "https://solgenomics.net/search/clone-order.pl",
-              "https://solgenomics.net/search/organisms",
-              "https://solgenomics.net/search/locus"
-            ],
-            "sayfa": "https://solgenomics.net/"
-          },
-          {
-            "onek": "/projects/",
-            "baglanti": 10,
-            "ilk": [
-              "https://solgenomics.net/projects/varitome",
-              "https://solgenomics.net/projects/tgg",
-              "https://solgenomics.net/projects/tomato100"
-            ],
-            "sayfa": "https://solgenomics.net/"
-          },
-          {
-            "onek": "/tools/",
-            "baglanti": 10,
-            "ilk": [
-              "https://solgenomics.net/tools/blast/",
-              "https://solgenomics.net/tools/align_viewer/",
-              "https://solgenomics.net/tools/tree_browser/"
-            ],
-            "sayfa": "https://solgenomics.net/"
-          },
-          {
-            "onek": "/organism/Solanum_lycopersicum/",
-            "baglanti": 5,
-            "ilk": [
-              "https://solgenomics.net/organism/Solanum_lycopersicum/genome",
-              "https://solgenomics.net/organism/Solanum_lycopersicum/inbred_genomes",
-              "https://solgenomics.net/organism/Solanum_lycopersicum/tomato_150"
-            ],
-            "sayfa": "https://solgenomics.net/"
-          },
-          {
-            "onek": "/about/",
-            "baglanti": 3,
-            "ilk": [
-              "https://solgenomics.net/about/us_tomato_sequencing.pl",
-              "https://solgenomics.net/about",
-              "https://solgenomics.net/about/index.pl"
-            ],
-            "sayfa": "https://solgenomics.net/"
-          }
-        ],
-        "ornekler": [
-          {
-            "adres": "https://solgenomics.net/cview/index.pl",
-            "onek": "/cview/",
-            "robots": false
-          },
-          {
-            "adres": "https://solgenomics.net/cview/view_chromosome.pl?show_offsets=1&show_ruler=1&show_offsets=1",
-            "onek": "/cview/",
-            "robots": false
-          },
-          {
-            "adres": "https://solgenomics.net/search/clone-order.pl",
-            "onek": "/search/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Clone Shopping Cart - Sol Genomics Network",
-            "ic_baglanti": 98,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://solgenomics.net/search/organisms",
-            "onek": "/search/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Sol Genomics Network",
-            "ic_baglanti": 110,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://solgenomics.net/projects/varitome",
-            "onek": "/projects/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Sol Genomics Network",
-            "ic_baglanti": 103,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://solgenomics.net/projects/tgg",
-            "onek": "/projects/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Sol Genomics Network",
-            "ic_baglanti": 101,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://solgenomics.net/tools/blast/",
-            "onek": "/tools/",
-            "robots": false
-          },
-          {
-            "adres": "https://solgenomics.net/tools/align_viewer/",
-            "onek": "/tools/",
-            "robots": false
-          },
-          {
-            "adres": "https://solgenomics.net/organism/Solanum_lycopersicum/genome",
-            "onek": "/organism/Solanum_lycopersicum/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Sol Genomics Network",
-            "ic_baglanti": 143,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://solgenomics.net/organism/Solanum_lycopersicum/inbred_genomes",
-            "onek": "/organism/Solanum_lycopersicum/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Sol Genomics Network",
-            "ic_baglanti": 117,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://solgenomics.net/about/us_tomato_sequencing.pl",
-            "onek": "/about/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "About the US Tomato Sequencing Project - Sol Genomics Network",
-            "ic_baglanti": 103,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://solgenomics.net/about",
-            "onek": "/about/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Sol Genomics Network",
-            "ic_baglanti": 118,
-            "tarih_adaylari": []
-          }
-        ],
+        "gruplar": [],
+        "ornekler": [],
         "robots": {
           "tur": "kurallar",
           "neden": "robots.txt okundu",
@@ -49001,12 +48936,12 @@
         },
         "tarihli_ornek": 0,
         "okuma": {
-          "durum": "no_feed_discovered",
-          "yontem": "news_sitemap",
+          "durum": "failed",
+          "yontem": null,
           "akis": null,
-          "site_haritalari": [],
+          "site_haritalari": null,
           "oge": 0,
-          "hata": null,
+          "hata": "HTTP Error 500: Internal Server Error",
           "ilk_basliklar": []
         },
         "bulut_hatasi": "robots disallows homepage: erişilemez (bağlantı yok: TimeoutError: The read operation time",
@@ -49141,7 +49076,7 @@
           {
             "adres": "https://github.com/pratikkayal/PlantDoc-Dataset",
             "robots": true,
-            "bayt": 219268,
+            "bayt": 218974,
             "dis_alanlar": {
               "github.githubassets.com": [
                 "",
@@ -49421,8 +49356,8 @@
                 "cevre": "fg-muted\"> <li class=\"tmp-mr-4\"> Updated <relative-time datetime=\"2026-12-17T18:44:15Z\" class=\"no-wrap\">Dec 17, 2026</relative-time> "
               },
               {
-                "ifade": "2026-12-18",
-                "cevre": "fg-muted\"> <li class=\"tmp-mr-4\"> Updated <relative-time datetime=\"2026-12-18T17:54:14Z\" class=\"no-wrap\">Dec 18, 2026</relative-time> "
+                "ifade": "2026-12-19",
+                "cevre": "fg-muted\"> <li class=\"tmp-mr-4\"> Updated <relative-time datetime=\"2026-12-19T04:33:31Z\" class=\"no-wrap\">Dec 19, 2026</relative-time> "
               },
               {
                 "ifade": "2026-07-16",
@@ -49447,12 +49382,12 @@
             "ic_baglanti": 356,
             "tarih_adaylari": [
               {
-                "ifade": "2026-12-17",
-                "cevre": "fg-muted\"> <li class=\"tmp-mr-4\"> Updated <relative-time datetime=\"2026-12-17T13:25:58Z\" class=\"no-wrap\">Dec 17, 2026</relative-time> "
+                "ifade": "2026-12-19",
+                "cevre": "fg-muted\"> <li class=\"tmp-mr-4\"> Updated <relative-time datetime=\"2026-12-19T14:57:54Z\" class=\"no-wrap\">Dec 19, 2026</relative-time> "
               },
               {
                 "ifade": "2026-12-18",
-                "cevre": "fg-muted\"> <li class=\"tmp-mr-4\"> Updated <relative-time datetime=\"2026-12-18T08:53:52Z\" class=\"no-wrap\">Dec 18, 2026</relative-time> "
+                "cevre": "fg-muted\"> <li class=\"tmp-mr-4\"> Updated <relative-time datetime=\"2026-12-18T22:30:00Z\" class=\"no-wrap\">Dec 18, 2026</relative-time> "
               },
               {
                 "ifade": "2024-06-07",
@@ -49571,7 +49506,7 @@
           {
             "adres": "https://internationalpoultrycouncil.org/",
             "robots": true,
-            "bayt": 218666,
+            "bayt": 218663,
             "dis_alanlar": {
               "www.linkedin.com": [
                 "/company/international-poultry-council",
@@ -49818,7 +49753,7 @@
           {
             "adres": "https://nationalacademies.org/",
             "robots": true,
-            "bayt": 404521,
+            "bayt": 403487,
             "dis_alanlar": {
               "academic.oup.com": [
                 "/pnasnexus",
@@ -49854,8 +49789,8 @@
             "baglanti": 9,
             "ilk": [
               "https://www.nationalacademies.org/news/loss-of-workforce-rapid-campus-consolidation-at-goddard-space-flight-center-created-risks-to-mission-success-safety-says-new-report-that-offers-path-forward",
-              "https://www.nationalacademies.org/news/phased-reform-needed-to-improve-u-s-cyber-operations-to-address-rapidly-evolving-threats",
-              "https://www.nationalacademies.org/news/from-nobel-laureate-to-human-rights-champion-qa-with-martin-chalfie"
+              "https://www.nationalacademies.org/news/celebrating-our-2026-science-communication-award-recipients",
+              "https://www.nationalacademies.org/news/phased-reform-needed-to-improve-u-s-cyber-operations-to-address-rapidly-evolving-threats"
             ],
             "sayfa": "https://nationalacademies.org/"
           },
@@ -49891,7 +49826,7 @@
             "ilk": [
               "https://www.nationalacademies.org/events/886",
               "https://www.nationalacademies.org/events",
-              "https://www.nationalacademies.org/events/1215"
+              "https://www.nationalacademies.org/events/1213"
             ],
             "sayfa": "https://nationalacademies.org/"
           },
@@ -49930,24 +49865,24 @@
             ]
           },
           {
-            "adres": "https://www.nationalacademies.org/news/phased-reform-needed-to-improve-u-s-cyber-operations-to-address-rapidly-evolving-threats",
+            "adres": "https://www.nationalacademies.org/news/celebrating-our-2026-science-communication-award-recipients",
             "onek": "/news/",
             "robots": true,
             "tarih": null,
-            "baslik": "Phased Reform Needed to Improve U.S. Cyber Operations to Address Rapidly Evolving Threats",
-            "ic_baglanti": 51,
+            "baslik": "Celebrating Our 2026 Science Communication Award Recipients",
+            "ic_baglanti": 50,
             "tarih_adaylari": [
               {
-                "ifade": "2026-12-11",
-                "cevre": "elligence\",\"Cybersecurity\",\"Space, Security, and Conflicts\",\"Security\",\"National Security\"],\"date\":\"2026-12-11 00:00:00\",\"author\":\"Jennifer Walsh\",\"created_at\":"
+                "ifade": "2026-12-18",
+                "cevre": "ews\",\"sub_type\":\"Feature Story\",\"topics\":[\"Research and Standards\",\"Science Communication\"],\"date\":\"2026-12-18 00:00:00\",\"author\":\"Olivia Hamilton\",\"created_at\""
               },
               {
-                "ifade": "2026-12-11",
-                "cevre": "Security\",\"National Security\"],\"date\":\"2026-12-11 00:00:00\",\"author\":\"Jennifer Walsh\",\"created_at\":\"2026-12-11 13:44:26\",\"updated_at\":\"2026-12-11 16:00:02\"}); "
+                "ifade": "2026-12-18",
+                "cevre": "rds\",\"Science Communication\"],\"date\":\"2026-12-18 00:00:00\",\"author\":\"Olivia Hamilton\",\"created_at\":\"2026-12-18 19:52:36\",\"updated_at\":\"2026-12-18 20:05:21\"}); "
               },
               {
-                "ifade": "2026-12-11",
-                "cevre": "e\":\"2026-12-11 00:00:00\",\"author\":\"Jennifer Walsh\",\"created_at\":\"2026-12-11 13:44:26\",\"updated_at\":\"2026-12-11 16:00:02\"}); // Update login statu"
+                "ifade": "2026-12-18",
+                "cevre": "\":\"2026-12-18 00:00:00\",\"author\":\"Olivia Hamilton\",\"created_at\":\"2026-12-18 19:52:36\",\"updated_at\":\"2026-12-18 20:05:21\"}); // Update login statu"
               }
             ]
           },
@@ -49973,7 +49908,10 @@
             "adres": "https://www.nationalacademies.org/topics/law-society-and-justice",
             "onek": "/topics/",
             "robots": true,
-            "hata": "HTTPError: HTTP Error 429: Too Many Requests"
+            "tarih": null,
+            "baslik": "Law, Society, and Justice",
+            "ic_baglanti": 413,
+            "tarih_adaylari": []
           },
           {
             "adres": "https://www.nationalacademies.org/topics/information-technology",
@@ -50059,7 +49997,7 @@
           {
             "adres": "https://coloss.org/",
             "robots": true,
-            "bayt": 287238,
+            "bayt": 287240,
             "dis_alanlar": {
               "www.facebook.com": [
                 "/coloss.org"
@@ -51109,7 +51047,7 @@
           {
             "adres": "https://fooddive.com/",
             "robots": true,
-            "bayt": 271696,
+            "bayt": 266586,
             "dis_alanlar": {
               "www.informatechtarget.com": [
                 "/",
@@ -51119,13 +51057,16 @@
                 ""
               ],
               "imgproxy.divecdn.com": [
-                "/MKHbl4UfSEUdDNBkpuzYPBaJIdtYr93wq8H56AASiLg/g:nowe:13:26/c:1850:1045/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9TaGFxX0dhbWVfRGF5X0hlcm9fSW1hZ2VfMl9BU1BDMjZELmpwZw==.webp"
+                "/Y3nlNLYBQwhdhvZCfW9XK6UUyVE68XBrsVb4llSAOIM/g:ce/rs:fill:1200:675:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xMTQ5Njg5NTE1LmpwZw==.webp"
               ],
               "www.grocerydive.com": [
                 "/"
               ],
               "www.restaurantdive.com": [
                 "/"
+              ],
+              "www.sujalife.com": [
+                "/wp-content/uploads/2026/04/Suja_Vive_Slice_Family_COMP_ALT6_r3-2.png"
               ],
               "http://fooddive.com": [
                 "/spons/podcast-cold-chain-2026-evolving-under-pressure-episode-3/876311/"
@@ -51135,9 +51076,6 @@
               ],
               "http://resources.industrydive.com": [
                 "/smarter-decisions-for-food-beverage-r-and-d"
-              ],
-              "www.wsj.com": [
-                "/business/retail/activist-investor-elliott-ramps-up-pressure-on-pepsico-ed3a50c0"
               ]
             }
           }
@@ -51147,9 +51085,9 @@
             "onek": "/news/",
             "baglanti": 31,
             "ilk": [
+              "https://www.fooddive.com/news/beyond-meat-ceo-founder-exit-corporate-layoffs/886358/",
               "https://www.fooddive.com/news/leftovers-shaquille-oneal-general-mills-real-international-delight-danone-tru-fru-cherry-truffles/886287/",
-              "https://www.fooddive.com/news/Darling-ends-tessenderlo-collagen-spinout-ingredients/886187/",
-              "https://www.fooddive.com/news/Kraft-heinz-innovation-snacking-workers-hiring-jell-o-frozen/877241/"
+              "https://www.fooddive.com/news/Darling-ends-tessenderlo-collagen-spinout-ingredients/886187/"
             ],
             "sayfa": "https://fooddive.com/"
           },
@@ -51202,20 +51140,20 @@
         ],
         "ornekler": [
           {
+            "adres": "https://www.fooddive.com/news/beyond-meat-ceo-founder-exit-corporate-layoffs/886358/",
+            "onek": "/news/",
+            "robots": true,
+            "tarih": "2026-12-18T15:42:00",
+            "baslik": "Beyond Meat ousts CEO and cuts 7% of workforce",
+            "ic_baglanti": 49
+          },
+          {
             "adres": "https://www.fooddive.com/news/leftovers-shaquille-oneal-general-mills-real-international-delight-danone-tru-fru-cherry-truffles/886287/",
             "onek": "/news/",
             "robots": true,
             "tarih": "2026-12-18T10:06:00",
             "baslik": "Leftovers: General Mills goes big with Shaq | International Delight gets real",
             "ic_baglanti": 45
-          },
-          {
-            "adres": "https://www.fooddive.com/news/Darling-ends-tessenderlo-collagen-spinout-ingredients/886187/",
-            "onek": "/news/",
-            "robots": true,
-            "tarih": "2026-12-17T12:23:00",
-            "baslik": "Darling abandons collagen business spinout",
-            "ic_baglanti": 44
           },
           {
             "adres": "https://www.fooddive.com/press-release/",
@@ -51258,7 +51196,7 @@
             "robots": true,
             "tarih": null,
             "baslik": "Don't miss tomorrow's food industry news",
-            "ic_baglanti": 58,
+            "ic_baglanti": 57,
             "tarih_adaylari": [
               {
                 "ifade": "2026-12-18",
@@ -51390,9 +51328,9 @@
             "tarihli": 10,
             "oge": 10,
             "basliklar": [
+              "Beyond Meat ousts CEO and cuts 7% of workforce",
               "Leftovers: General Mills goes big with Shaq | International Delight gets real",
-              "Darling abandons collagen business spinout",
-              "Kraft Heinz accelerates hiring as Jell-O maker ramps up innovation goals"
+              "Darling abandons collagen business spinout"
             ]
           }
         ],
@@ -51404,9 +51342,9 @@
           "oge": 10,
           "hata": null,
           "ilk_basliklar": [
+            "Beyond Meat ousts CEO and cuts 7% of workforce",
             "Leftovers: General Mills goes big with Shaq | International Delight gets real",
-            "Grocery store sales trends reveal changing tides in packaging",
-            "Darling abandons collagen business spinout"
+            "Grocery store sales trends reveal changing tides in packaging"
           ]
         },
         "bulut_hatasi": "HTTP Error 403: Forbidden",
@@ -51415,13 +51353,13 @@
       }
     ],
     "ozet": {
-      "tarihsiz": 64,
-      "tarihli": 7
+      "tarihsiz": 65,
+      "tarihli": 6
     },
     "publish_enabled": false
   },
   "onarim_kesfi": {
-    "ts": "20261218T181634Z",
+    "ts": "20261219T193343Z",
     "kaynaklar": [
       {
         "name": "AGRA",
@@ -51430,7 +51368,7 @@
           {
             "adres": "https://agra.org/",
             "robots": true,
-            "bayt": 8581,
+            "bayt": 8676,
             "dis_alanlar": {}
           }
         ],
@@ -51658,7 +51596,7 @@
           {
             "adres": "https://www.brownfieldagnews.com/",
             "robots": true,
-            "hata": "TimeoutError: The read operation timed out"
+            "hata": "HTTPError: HTTP Error 403: Forbidden"
           }
         ],
         "gruplar": [],
@@ -51684,7 +51622,7 @@
           "akis": "https://brownfieldagnews.com/feed/",
           "site_haritalari": null,
           "oge": 0,
-          "hata": "The read operation timed out",
+          "hata": "HTTP Error 403: Forbidden",
           "ilk_basliklar": []
         }
       },
@@ -52146,7 +52084,7 @@
           {
             "adres": "https://fwi.co.uk/",
             "robots": true,
-            "bayt": 409240,
+            "bayt": 409350,
             "dis_alanlar": {
               "web.staypost.app": [
                 "/agronomy-edge-1",
@@ -52184,11 +52122,11 @@
         "gruplar": [
           {
             "onek": "/news/",
-            "baglanti": 7,
+            "baglanti": 6,
             "ilk": [
-              "https://www.fwi.co.uk/news/farm-policy",
               "https://www.fwi.co.uk/news/opinion",
-              "https://www.fwi.co.uk/news/this-week-in-farming-deere-6m-update-and-pig-sector-woe?fw_soucre=home_focus"
+              "https://www.fwi.co.uk/news/this-week-in-farming-the-best-of-fws-christmas-content?fw_soucre=home_focus",
+              "https://www.fwi.co.uk/news"
             ],
             "sayfa": "https://fwi.co.uk/"
           },
@@ -52212,14 +52150,6 @@
             "sayfa": "https://fwi.co.uk/"
           },
           {
-            "onek": "/news/farm-policy/",
-            "baglanti": 1,
-            "ilk": [
-              "https://www.fwi.co.uk/news/farm-policy/pm-pledges-to-increase-food-production-in-10-year-plan?fw_source=home_latestnews"
-            ],
-            "sayfa": "https://fwi.co.uk/"
-          },
-          {
             "onek": "/arable/",
             "baglanti": 15,
             "ilk": [
@@ -52231,34 +52161,26 @@
           },
           {
             "onek": "/livestock/",
-            "baglanti": 15,
+            "baglanti": 14,
             "ilk": [
               "https://www.fwi.co.uk/livestock",
               "https://www.fwi.co.uk/livestock/poultry",
               "https://www.fwi.co.uk/livestock/livestock-farmer-focus"
             ],
             "sayfa": "https://fwi.co.uk/"
+          },
+          {
+            "onek": "/business/business-management/",
+            "baglanti": 14,
+            "ilk": [
+              "https://www.fwi.co.uk/business/business-management/agricultural-transition",
+              "https://www.fwi.co.uk/business/business-management/finance",
+              "https://www.fwi.co.uk/business/business-management/health-and-safety"
+            ],
+            "sayfa": "https://fwi.co.uk/"
           }
         ],
         "ornekler": [
-          {
-            "adres": "https://www.fwi.co.uk/news/farm-policy",
-            "onek": "/news/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "All articles about Farm policy",
-            "ic_baglanti": 148,
-            "tarih_adaylari": [
-              {
-                "ifade": "31 December 2020",
-                "cevre": "</a><p>On Friday 31 January, the UK left the EU and embarked on a transitional period which ends on 31 December 2020. We have the greatest advantage: to sweep a"
-              },
-              {
-                "ifade": "18 Dec 2026",
-                "cevre": "sticsearch_widgets.js?ver=1.62.0-4098.7fcc12d98-4099\"></script> <!-- Page generated at Fri, 18 Dec 2026 11:49:30 +0000 by d64be2abbc16 in 0.833 seconds, using 1"
-              }
-            ]
-          },
           {
             "adres": "https://www.fwi.co.uk/news/opinion",
             "onek": "/news/",
@@ -52268,10 +52190,18 @@
             "ic_baglanti": 132,
             "tarih_adaylari": [
               {
-                "ifade": "18 Dec 2026",
-                "cevre": "sticsearch_widgets.js?ver=1.62.0-4098.7fcc12d98-4099\"></script> <!-- Page generated at Fri, 18 Dec 2026 11:53:50 +0000 by d64be2abbc16 in 0.550 seconds, using 1"
+                "ifade": "19 Dec 2026",
+                "cevre": "sticsearch_widgets.js?ver=1.62.0-4098.7fcc12d98-4099\"></script> <!-- Page generated at Sat, 19 Dec 2026 17:07:08 +0000 by d64be2abbc16 in 0.666 seconds, using 1"
               }
             ]
+          },
+          {
+            "adres": "https://www.fwi.co.uk/news/this-week-in-farming-the-best-of-fws-christmas-content?fw_soucre=home_focus",
+            "onek": "/news/",
+            "robots": true,
+            "tarih": "2026-12-19T01:25:38+00:00",
+            "baslik": "This Week in Farming: The best of FW’s Christmas content",
+            "ic_baglanti": 132
           },
           {
             "adres": "https://www.fwi.co.uk/newsletters/?utm_source=discover",
@@ -52306,24 +52236,30 @@
             "ic_baglanti": 115
           },
           {
-            "adres": "https://www.fwi.co.uk/news/farm-policy/pm-pledges-to-increase-food-production-in-10-year-plan?fw_source=home_latestnews",
-            "onek": "/news/farm-policy/",
-            "robots": true,
-            "tarih": "2026-12-17T08:30:28+00:00",
-            "baslik": "PM pledges to increase food production in 10-year plan",
-            "ic_baglanti": 114
-          },
-          {
             "adres": "https://www.fwi.co.uk/arable",
             "onek": "/arable/",
             "robots": true,
             "tarih": null,
             "baslik": "Arable farming - Arable crops news, advice and insights - Farmers Weekly",
-            "ic_baglanti": 171,
+            "ic_baglanti": 172,
             "tarih_adaylari": [
               {
-                "ifade": "18 Dec 2026",
-                "cevre": " }); DatastoreBuilderv2_client.init(); </script> <!-- Page generated at Fri, 18 Dec 2026 11:32:17 +0000 by d64be2abbc16 in 2.378 seconds, using 233 "
+                "ifade": "19 Dec 2026",
+                "cevre": " }); DatastoreBuilderv2_client.init(); </script> <!-- Page generated at Sat, 19 Dec 2026 11:32:37 +0000 by d64be2abbc16 in 1.633 seconds, using 233 "
+              }
+            ]
+          },
+          {
+            "adres": "https://www.fwi.co.uk/arable/farmer-focus",
+            "onek": "/arable/",
+            "robots": true,
+            "tarih": null,
+            "baslik": "Arable farming – Arable Farmer Focus- Farmers Weekly",
+            "ic_baglanti": 125,
+            "tarih_adaylari": [
+              {
+                "ifade": "19 Dec 2026",
+                "cevre": "sticsearch_widgets.js?ver=1.62.0-4098.7fcc12d98-4099\"></script> <!-- Page generated at Sat, 19 Dec 2026 19:22:29 +0000 by d64be2abbc16 in 0.315 seconds, using 1"
               }
             ]
           }
@@ -52345,21 +52281,23 @@
         "liste_denemesi": [
           {
             "liste_url": "https://fwi.co.uk/",
+            "liste_deseni": "^/news/[^?]+$",
+            "durum": "ok",
+            "tarihli": 5,
+            "oge": 4,
+            "basliklar": [
+              "Editor’s View: Secret AHDB levy tale fit for a festive panto",
+              "This Week in Farming: The best of FW’s Christmas content",
+              "Farmers Weekly Podcast Ep 335: Farming’s 10-year future"
+            ]
+          },
+          {
+            "liste_url": "https://fwi.co.uk/",
             "liste_deseni": "^/newsletters/[^?]+$",
             "durum": "liste_tarihli_haber_yok",
             "tarihli": 0,
             "oge": 0,
             "basliklar": []
-          },
-          {
-            "liste_url": "https://fwi.co.uk/",
-            "liste_deseni": "^/news/opinion/[^?]+$",
-            "durum": "ok",
-            "tarihli": 1,
-            "oge": 1,
-            "basliklar": [
-              "Editor’s View: Secret AHDB levy tale fit for a festive panto"
-            ]
           }
         ],
         "okuma": {
@@ -52438,7 +52376,7 @@
           {
             "adres": "https://www.geka.gov.tr/",
             "robots": true,
-            "bayt": 11905,
+            "bayt": 11966,
             "dis_alanlar": {}
           }
         ],
@@ -52731,7 +52669,7 @@
           {
             "adres": "https://mla.com.au/",
             "robots": true,
-            "bayt": 171828,
+            "bayt": 171746,
             "dis_alanlar": {
               "www.integritysystems.com.au": [
                 "/on-farm-assurance/livestock-product-assurance/",
@@ -52980,7 +52918,7 @@
           {
             "adres": "https://noticiasagricolas.com.br/",
             "robots": true,
-            "bayt": 169746,
+            "bayt": 168021,
             "dis_alanlar": {
               "cdn.noticiasagricolas.com.br": [
                 "/",
@@ -53063,12 +53001,12 @@
             "sayfa": "https://noticiasagricolas.com.br/"
           },
           {
-            "onek": "/videos/tempo-e-clima/",
+            "onek": "/noticias/politica-economia/",
             "baglanti": 4,
             "ilk": [
-              "https://www.noticiasagricolas.com.br/videos/tempo-e-clima/433307-temporais-avancam-pelo-brasil-e-sp-pode-ter-novos-alagamentos-neste-fim-de-semana.html",
-              "https://www.noticiasagricolas.com.br/videos/tempo-e-clima/433303-fim-de-semana-tera-novos-temporais-em-sp-e-calor-acima-dos-40c-no-brasil.html",
-              "https://www.noticiasagricolas.com.br/videos/tempo-e-clima/433224-temporais-ganham-forca-no-centro-sul-e-rs-pode-ter-100-mm-de-chuva-em-24-horas.html"
+              "https://www.noticiasagricolas.com.br/noticias/politica-economia/433343-dolar-tem-leve-baixa-ante-o-real-em-dia-de-avanco-no-exterior.html",
+              "https://www.noticiasagricolas.com.br/noticias/politica-economia/433354-etanol-sobe-318-na-primeira-metade-de-dezembro-gasolina-e-diesel-caem-aponta-ticket-log.html",
+              "https://www.noticiasagricolas.com.br/noticias/politica-economia/433353-ibovespa-fecha-proximo-da-estabilidade-em-dia-de-ajustes-petrobras-avanca.html"
             ],
             "sayfa": "https://noticiasagricolas.com.br/"
           }
@@ -53160,7 +53098,8 @@
           "neden": "robots.txt okundu",
           "kurallar": [],
           "site_haritalari": [
-            "https://www.noticiasagricolas.com.br/sitemap.xml"
+            "https://www.noticiasagricolas.com.br/sitemap.xml",
+            "https://www.noticiasagricolas.com.br/sitemap_news.xml.gz"
           ]
         },
         "tarihli_ornek": 0,
@@ -53246,7 +53185,7 @@
           {
             "adres": "https://www.tarmakbir.org/",
             "robots": true,
-            "bayt": 12042,
+            "bayt": 11941,
             "dis_alanlar": {}
           }
         ],
@@ -53302,7 +53241,7 @@
           {
             "adres": "https://turib.com.tr/",
             "robots": true,
-            "bayt": 11928,
+            "bayt": 11861,
             "dis_alanlar": {}
           }
         ],
@@ -53331,7 +53270,7 @@
           {
             "adres": "https://www.tusedad.org/",
             "robots": true,
-            "bayt": 11832,
+            "bayt": 11962,
             "dis_alanlar": {}
           }
         ],
@@ -53450,7 +53389,7 @@
           {
             "adres": "https://urbanagnews.com/",
             "robots": true,
-            "bayt": 7117,
+            "bayt": 7122,
             "dis_alanlar": {}
           }
         ],
@@ -53480,7 +53419,7 @@
     "publish_enabled": false
   },
   "onarim_adaylari": {
-    "ts": "20261218T181634Z",
+    "ts": "20261219T193343Z",
     "kaynaklar": [
       {
         "name": "ICRAF · onarım: CIFOR-ICRAF",
@@ -53669,7 +53608,7 @@
           {
             "adres": "https://www.fas.usda.gov/",
             "robots": true,
-            "bayt": 75769,
+            "bayt": 75868,
             "dis_alanlar": {
               "www.usda.gov": [
                 "/accessibility-statement",
@@ -53714,6 +53653,16 @@
             "sayfa": "https://www.fas.usda.gov/"
           },
           {
+            "onek": "/data/",
+            "baglanti": 6,
+            "ilk": [
+              "https://www.fas.usda.gov/data/commodities",
+              "https://www.fas.usda.gov/data",
+              "https://www.fas.usda.gov/data/search?reports%5B0%5D=report_type%3A10251"
+            ],
+            "sayfa": "https://www.fas.usda.gov/"
+          },
+          {
             "onek": "/topics/",
             "baglanti": 5,
             "ilk": [
@@ -53724,28 +53673,18 @@
             "sayfa": "https://www.fas.usda.gov/"
           },
           {
-            "onek": "/data/",
-            "baglanti": 5,
-            "ilk": [
-              "https://www.fas.usda.gov/data/commodities",
-              "https://www.fas.usda.gov/data",
-              "https://www.fas.usda.gov/data/search?reports%5B0%5D=report_type%3A10251"
-            ],
-            "sayfa": "https://www.fas.usda.gov/"
-          },
-          {
             "onek": "/report-release-announcement/",
-            "baglanti": 5,
+            "baglanti": 4,
             "ilk": [
-              "https://www.fas.usda.gov/report-release-announcement/fresh-apples-grapes-and-pears-world-markets-and-trade-8",
               "https://www.fas.usda.gov/report-release-announcement/dairy-world-markets-and-trade-10",
-              "https://www.fas.usda.gov/report-release-announcement/weekly-export-sales-318"
+              "https://www.fas.usda.gov/report-release-announcement/weekly-export-sales-318",
+              "https://www.fas.usda.gov/report-release-announcement/weekly-export-sales-319"
             ],
             "sayfa": "https://www.fas.usda.gov/"
           },
           {
             "onek": "/data/gain/",
-            "baglanti": 4,
+            "baglanti": 3,
             "ilk": [
               "https://www.fas.usda.gov/data/gain/2026/12/japan-food-service-hotel-restaurant-institutional-annual",
               "https://www.fas.usda.gov/data/gain/2026/12/china-food-service-hotel-restaurant-institutional-annual",
@@ -53781,6 +53720,23 @@
             "ic_baglanti": 22
           },
           {
+            "adres": "https://www.fas.usda.gov/data/commodities",
+            "onek": "/data/",
+            "robots": true,
+            "tarih": null,
+            "baslik": "Commodities and Products",
+            "ic_baglanti": 78,
+            "tarih_adaylari": []
+          },
+          {
+            "adres": "https://www.fas.usda.gov/data",
+            "onek": "/data/",
+            "robots": true,
+            "tarih": "2026-12-18T20:00:00Z",
+            "baslik": "Data and Analysis",
+            "ic_baglanti": 55
+          },
+          {
             "adres": "https://www.fas.usda.gov/topics",
             "onek": "/topics/",
             "robots": true,
@@ -53798,37 +53754,20 @@
             "ic_baglanti": 28
           },
           {
-            "adres": "https://www.fas.usda.gov/data/commodities",
-            "onek": "/data/",
-            "robots": true,
-            "tarih": null,
-            "baslik": "Commodities and Products",
-            "ic_baglanti": 78,
-            "tarih_adaylari": []
-          },
-          {
-            "adres": "https://www.fas.usda.gov/data",
-            "onek": "/data/",
-            "robots": true,
-            "tarih": "2026-12-17T20:00:00Z",
-            "baslik": "Data and Analysis",
-            "ic_baglanti": 55
-          },
-          {
-            "adres": "https://www.fas.usda.gov/report-release-announcement/fresh-apples-grapes-and-pears-world-markets-and-trade-8",
-            "onek": "/report-release-announcement/",
-            "robots": true,
-            "tarih": "2026-12-17T20:00:00Z",
-            "baslik": "Fresh Apples, Grapes, and Pears: World Markets and Trade",
-            "ic_baglanti": 23
-          },
-          {
             "adres": "https://www.fas.usda.gov/report-release-announcement/dairy-world-markets-and-trade-10",
             "onek": "/report-release-announcement/",
             "robots": true,
-            "tarih": null,
+            "tarih": "2026-12-18T20:00:00Z",
             "baslik": "Dairy: World Markets and Trade",
-            "ic_baglanti": 25,
+            "ic_baglanti": 25
+          },
+          {
+            "adres": "https://www.fas.usda.gov/report-release-announcement/weekly-export-sales-318",
+            "onek": "/report-release-announcement/",
+            "robots": true,
+            "tarih": null,
+            "baslik": "Weekly Export Sales",
+            "ic_baglanti": 22,
             "tarih_adaylari": []
           }
         ],
@@ -53895,11 +53834,15 @@
           },
           {
             "liste_url": "https://www.fas.usda.gov/",
-            "liste_deseni": "^/topics/[^?]+$",
+            "liste_deseni": "^/data/[^?]+$",
             "durum": "ok",
-            "tarihli": 3,
-            "oge": 0,
-            "basliklar": []
+            "tarihli": 5,
+            "oge": 5,
+            "basliklar": [
+              "Dairy: World Markets and Trade",
+              "Fresh Apples, Grapes, and Pears: World Markets and Trade",
+              "Japan: Food Service - Hotel Restaurant Institutional Annual"
+            ]
           }
         ],
         "okuma": {
@@ -56278,9 +56221,9 @@
     ]
   },
   "tob_erisim": {
-    "ts": "20261219T180643Z",
+    "ts": "20261219T193343Z",
     "calisma": {
-      "ts": "2026-12-19T18:22:24+00:00",
+      "ts": "2026-12-19T19:54:32+00:00",
       "secilen": 0,
       "olculen": 0,
       "yarida_kalan": 0,
@@ -58968,9 +58911,9 @@
       }
     ],
     "kaynak_tuketimi": {
-      "cpu_sn": 0.4,
-      "tepe_bellek_mb": 28.5,
-      "durum_dosyasi_kb": 41228.0
+      "cpu_sn": 0.3,
+      "tepe_bellek_mb": 28.4,
+      "durum_dosyasi_kb": 41652.0
     },
     "il_envanteri": [
       {
@@ -60293,7 +60236,7 @@
           "neden_onemli": "Rakamlarla DSİ özet tabloları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/1916",
@@ -60302,7 +60245,7 @@
           "neden_onemli": "Yıllara göre faaliyet raporları; eski yıllar burada",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/2186",
@@ -60311,7 +60254,7 @@
           "neden_onemli": "İl bazında sulama alanı ve su kaynakları tabloları; su ve toprak katmanının sulama girdisi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/720",
@@ -60320,7 +60263,7 @@
           "neden_onemli": "Sulama ve baraj istatistiklerinin bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://www.dsi.gov.tr/Sayfa/Detay/784",
@@ -60329,7 +60272,7 @@
           "neden_onemli": "Faaliyet ve istatistik belgelerinin listesi",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM",
@@ -60338,7 +60281,7 @@
           "neden_onemli": "Yayınlar, proje listeleri ve enstitü bağlantıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2023%20TAGEM%20Faaliyet%20Raporu.docx",
@@ -60347,7 +60290,7 @@
           "neden_onemli": "Önceki yıl karşılaştırması",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://www.tarimorman.gov.tr/TAGEM/Belgeler/Faaliyet%20Raporlar%C4%B1/2024%20Y%C4%B1l%C4%B1%20TAGEM%20Birim%20Faaliyet%20Raporu.pdf",
@@ -60356,7 +60299,7 @@
           "neden_onemli": "TAGEM proje, enstitü ve çıktı sayıları",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2184",
@@ -60365,7 +60308,7 @@
           "neden_onemli": "Bakanlık resmî tarım istatistikleri",
           "engel": "robots_yasagi",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         },
         {
           "url": "https://kutuphane.tarimorman.gov.tr/",
@@ -60374,15 +60317,15 @@
           "neden_onemli": "TAGEM proje sonuç raporları ve enstitü yayınlarının katalog kayıtları",
           "engel": "ssl",
           "kaynak": "yapilandirma",
-          "son_gorulme": "2026-12-19T18:22:24+00:00"
+          "son_gorulme": "2026-12-19T19:54:32+00:00"
         }
       ]
     }
   },
   "tob_belge": {
-    "ts": "20261219T180643Z",
+    "ts": "20261219T193343Z",
     "calisma": {
-      "ts": "2026-12-19T18:22:25+00:00",
+      "ts": "2026-12-19T19:54:34+00:00",
       "kunye_kuyruga_eklenen": 0,
       "ozet_bilgisi": {
         "secilen": 0,
@@ -60401,129 +60344,129 @@
       "yeniden_isleme_secilen": 0,
       "islenen": 8,
       "yarida_kalan": 0,
-      "sure_sn": 398.4,
+      "sure_sn": 442.6,
       "sonuclar": [
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/2698836",
+          "url": "https://dergipark.org.tr/en/download/article-file/2822658",
           "durum": "islendi",
-          "koken": "773d341189b84b8955a055daa45b27ba6d49ff2ca868bcefb7d4d2f92011f56f",
-          "tablo": 5,
-          "sayisal": 75,
-          "dogrulama": 62,
-          "sn": 48.73,
-          "bellek_mb": 1858.8
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/270244",
-          "durum": "islendi",
-          "koken": "9010ddd796486f4138ba5c99f869d57df16a4bf369e5b7572fa9aaf158bb19ee",
+          "koken": "371a70c738bce058988c942ccbc93852410204e4cf2518adf286b962025267bb",
           "tablo": 1,
-          "sayisal": 12,
-          "dogrulama": 8,
-          "sn": 27.52,
-          "bellek_mb": 1516.0
+          "sayisal": 14,
+          "dogrulama": 14,
+          "sn": 32.23,
+          "bellek_mb": 1716.9
         },
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/2725997",
+          "url": "https://dergipark.org.tr/en/download/article-file/2836520",
           "durum": "islendi",
-          "koken": "3c562861b685b467feed793f84bdbe144473af8e2b2660cb5c61c4bb30b8c560",
-          "tablo": 2,
-          "sayisal": 48,
-          "dogrulama": 49,
-          "sn": 44.32,
-          "bellek_mb": 1880.5
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/2746004",
-          "durum": "islendi",
-          "koken": "69b27d2f5585d19a02bcda9a71d494aa16564c047b65168bae990e5e38372012",
-          "tablo": 20,
-          "sayisal": 181,
-          "dogrulama": 110,
-          "sn": 85.02,
-          "bellek_mb": 2076.9
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/2749325",
-          "durum": "islendi",
-          "koken": "2ff4edbf92707f7cb853c8b0b26d68e1f03133bfe1b93ff8ce3ad5160d91a6a2",
-          "tablo": 0,
-          "sayisal": 0,
-          "dogrulama": 0,
-          "sn": 29.31,
-          "bellek_mb": 1731.3
-        },
-        {
-          "url": "https://dergipark.org.tr/en/download/article-file/2751797",
-          "durum": "islendi",
-          "koken": "bc48b11ed3fac9d692d449af92d2670567ab3ed0095db6abd6dee57166aa12aa",
+          "koken": "ed00e0b6a61a508a0215d4346f024beb4554388ad46969412d9c2d4608b57b85",
           "tablo": 3,
-          "sayisal": 267,
-          "dogrulama": 255,
-          "sn": 69.13,
-          "bellek_mb": 1881.6
+          "sayisal": 68,
+          "dogrulama": 68,
+          "sn": 61.27,
+          "bellek_mb": 1914.3
         },
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/2803222",
+          "url": "https://dergipark.org.tr/en/download/article-file/2847062",
           "durum": "islendi",
-          "koken": "8ce6daa85a58c3c1243125614b34a63f34975190c8ac984debdfbe92ebe03859",
-          "tablo": 2,
-          "sayisal": 194,
-          "dogrulama": 136,
-          "sn": 56.65,
-          "bellek_mb": 1962.3
+          "koken": "62c80643cfc7a168f68f52a71f5ff942bac32cc1f70f167a82ee16a9a5ca269b",
+          "tablo": 1,
+          "sayisal": 15,
+          "dogrulama": 15,
+          "sn": 36.2,
+          "bellek_mb": 1842.0
         },
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/2815607",
+          "url": "https://dergipark.org.tr/en/download/article-file/2871482",
           "durum": "islendi",
-          "koken": "b1411a51b7b9abab392dd27e941e87383d4454ae528935d3222465d526a2dedd",
+          "koken": "70f64468d721181ffad94932d156ddf373f7d4e287ff0255c87716163b6dca94",
           "tablo": 3,
-          "sayisal": 72,
-          "dogrulama": 72,
-          "sn": 37.42,
-          "bellek_mb": 1944.8
+          "sayisal": 68,
+          "dogrulama": 34,
+          "sn": 37.36,
+          "bellek_mb": 1911.7
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/2883351",
+          "durum": "islendi",
+          "koken": "1414c56145d224eb07f757d5d8be23a669b851257416e1e1632bb4fbeebbb696",
+          "tablo": 9,
+          "sayisal": 340,
+          "dogrulama": 229,
+          "sn": 90.25,
+          "bellek_mb": 1983.7
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/2902096",
+          "durum": "islendi",
+          "koken": "20838e5e8ac3e574664cfee309f6bb5ff2d42002cb3749ed00c4d75eab923e15",
+          "tablo": 22,
+          "sayisal": 726,
+          "dogrulama": 448,
+          "sn": 106.37,
+          "bellek_mb": 1938.0
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/2919983",
+          "durum": "islendi",
+          "koken": "52666eeed170412841d57cfe45bf1e8f226a63e2855bf6f2e7e5c8fe24d16421",
+          "tablo": 2,
+          "sayisal": 108,
+          "dogrulama": 23,
+          "sn": 37.01,
+          "bellek_mb": 1858.7
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/2956861",
+          "durum": "islendi",
+          "koken": "c2efb1d0288e1674167674e6a76fe3f50f9125e2fa641b2b207d5ebe3fd8727f",
+          "tablo": 2,
+          "sayisal": 111,
+          "dogrulama": 69,
+          "sn": 41.51,
+          "bellek_mb": 1897.6
         }
       ]
     },
     "yontem": "Docling + Türkçe kural tabanlı ayrıştırma (yapay zekâ yok)",
     "belge": {
       "kesfedilen_pdf": 6886,
-      "islenen_benzersiz": 351,
-      "islenen_adres": 351,
+      "islenen_benzersiz": 359,
+      "islenen_adres": 359,
       "mukerrer_adres": 0,
       "mukerrer_orani_yuzde": 0.0,
       "durum": {
         "hata": 12,
-        "islendi": 351,
+        "islendi": 359,
         "pdf_degil": 21,
         "robots_yasagi": 8
       }
     },
     "kayit": {
-      "sayisal": 55764,
-      "etiket_ve_birimli": 13944,
-      "dogrulama_kuyrugu": 42098,
+      "sayisal": 57214,
+      "etiket_ve_birimli": 14495,
+      "dogrulama_kuyrugu": 42998,
       "kaynak_baglantili_yuzde": 100.0,
       "il_kapsami": 0,
-      "urunlu": 44142,
-      "bilimsel_arastirma": 315,
+      "urunlu": 45592,
+      "bilimsel_arastirma": 322,
       "not": "etiket_ve_birimli yapısal denetimdir (satır etiketi ve birim yazılı), editör doğrulaması değildir"
     },
     "kapsam": {
       "il": 81,
-      "ilce": 339,
+      "ilce": 343,
       "konular": {
-        "yem_bitkileri": 105,
-        "hastalik_zararli": 88,
+        "yem_bitkileri": 106,
+        "hastalik_zararli": 91,
         "hayvan_besleme": 37,
-        "tarim_ekonomisi": 35,
-        "teknik_yayin": 28,
-        "bitki_islahi": 27,
+        "tarim_ekonomisi": 36,
+        "teknik_yayin": 29,
+        "bitki_islahi": 28,
         "uretim_maliyeti": 24,
         "hasat_depolama": 24,
         "gubreleme": 22,
         "iklim_kuraklik": 20,
-        "toprak_verimliligi": 15,
+        "toprak_verimliligi": 16,
         "sulama_su_tuketimi": 14,
         "mekanizasyon": 10,
         "tarim_teknolojisi": 9,
@@ -60534,24 +60477,24 @@
       }
     },
     "dogrulama_nedenleri": {
-      "birim yok": 25094,
-      "satır etiketi yok": 9931,
-      "tablo yapısı şüpheli (birleşik hücre)": 6466,
-      "birim çelişkili (başlık ve satır)": 329,
-      "tabloda sayısal hücre yok": 246,
+      "birim yok": 25613,
+      "satır etiketi yok": 10123,
+      "tablo yapısı şüpheli (birleşik hücre)": 6604,
+      "birim çelişkili (başlık ve satır)": 379,
+      "tabloda sayısal hücre yok": 247,
       "tablo okunamadı (satır ya da hücre yok)": 30,
       "Docling okuyamadı: ConversionError": 2
     },
     "dogrulama_on_tarama": {
-      "kuyruk_satiri": 42098,
-      "incelenecek_tablo": 1258,
+      "kuyruk_satiri": 42998,
+      "incelenecek_tablo": 1299,
       "siniflar": {
-        "tablo_okunamadi": 6498,
+        "tablo_okunamadi": 6636,
         "istatistik_satiri": 1030,
-        "etiket_yok_tanimlayici_olabilir": 9650,
-        "birim_ust_baslikta_olabilir": 9633,
-        "birim_belgede_yok": 14453,
-        "insan_incelemesi": 834
+        "etiket_yok_tanimlayici_olabilir": 9840,
+        "birim_ust_baslikta_olabilir": 10058,
+        "birim_belgede_yok": 14547,
+        "insan_incelemesi": 887
       },
       "en_buyuk_tablolar": [
         {
@@ -60925,8 +60868,8 @@
         "id": "yerli-yabanci-teknoloji",
         "ad": "Yerli ve yabancı tarım teknolojilerinin karşılaştırılması",
         "arastirma_sorusu": "v7-turkiye-teknoloji",
-        "islenen_belge": 5,
-        "bagimsiz_koken": 5,
+        "islenen_belge": 6,
+        "bagimsiz_koken": 6,
         "kanitlar": [
           {
             "kaynak": "https://agrifoodscience.com/index.php/TURJAF/article/download/1347/642",
@@ -61241,8 +61184,8 @@
         "cc": 2398,
         "yalniz_bilgi": 2009
       },
-      "islenen_pdf": 351,
-      "sayisal_veri_cikan_belge": 279,
+      "islenen_pdf": 359,
+      "sayisal_veri_cikan_belge": 287,
       "ozet_bilgisi": {
         "yayin": 7585,
         "ozetli": 6187,
@@ -61261,10 +61204,10 @@
       "not": "Yalnız bilgi çıkarımı (bulgu, sayı, yöntem, künye); yayın, yeniden dağıtım ve ticari kullanım yok; ham PDF ve özet metni saklanmaz; yayında kaynak bağlantısı (DOI) verilir; editör onayı şarttır."
     },
     "kaynak_tuketimi": {
-      "cpu_sn": 9.3,
-      "tepe_bellek_mb": 43.6,
-      "alt_surec_tepe_mb": 2076.9,
-      "durum_dosyasi_kb": 41652.0
+      "cpu_sn": 9.4,
+      "tepe_bellek_mb": 43.9,
+      "alt_surec_tepe_mb": 1983.7,
+      "durum_dosyasi_kb": 42300.0
     },
     "publish_enabled": false
   }
