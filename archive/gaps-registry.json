@@ -7841,6 +7841,92 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "3df5c0edadf14a5d",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Effects of Replacing Soybean Oil with an Emulsified Composite Lipid Preparation on Growth Performance, Immune and Inflammatory Responses, and Intestinal Function in Weaned Piglets — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/ani16244058"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/ani16244058",
+      "development_title": "Effects of Replacing Soybean Oil with an Emulsified Composite Lipid Preparation on Growth Performance, Immune and Inflammatory Responses, and Intestinal Function in Weaned Piglets",
+      "development_region": "Asya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Effects of Replacing Soybean Oil with an Emulsified Composite Lipid Preparation on Growth Performance, Immune and Inflammatory Responses, and Intestinal Function in Weaned Piglets"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        },
+        {
+          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
+          "domain": "piyasa.stb.org.tr",
+          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/ani16244058",
+          "url": "https://doi.org/10.3390/ani16244058",
+          "title": "Effects of Replacing Soybean Oil with an Emulsified Composite Lipid Preparation on Growth Performance, Immune and Inflammatory Responses, and Intestinal Function in Weaned Piglets",
+          "year": 2026,
+          "venue": "Animals",
+          "authors": [
+            "Dong, Shuang",
+            "Xu, Yiou",
+            "Ma, Yongxi",
+            "Wang, Jihua",
+            "Cao, Yu"
+          ],
+          "cited_by": 0,
+          "term_overlap": 17,
+          "open_access": "https://doi.org/10.3390/ani16244058",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252861496"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "3f28d8adb24c390d",
       "agrovoc": [
         "c_9022"
@@ -9049,6 +9135,138 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "5fac3defe2a31704",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "Sustainable industrial crop production non-film: Stage-specific drip irrigation improves cotton water productivity in extremely arid regions — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.indcrop.2026.125000",
+        "https://doi.org/10.2135/cropsci2016.01.0009",
+        "https://doi.org/10.3390/w18141676"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.indcrop.2026.125000",
+      "development_title": "Sustainable industrial crop production non-film: Stage-specific drip irrigation improves cotton water productivity in extremely arid regions",
+      "development_region": "Asya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Sustainable industrial crop production non-film: Stage-specific drip irrigation improves cotton water productivity in extremely arid regions"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/turkiye-de-pamuk-hangi-bolgede-yetisir",
+          "domain": "hektas.com.tr",
+          "title": "Türkiye'de Pamuk Hangi Bölgede Yetişir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        },
+        {
+          "url": "https://itb.org.tr/uploads/downloads/20252026-sezonu-ege-bolgesi-rekolte-raporu.pdf",
+          "domain": "itb.org.tr",
+          "title": "ege bölgesi 2025 üretim yılı pamuk ekili alanlarının ve ürün",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.indcrop.2026.125000",
+          "url": "https://doi.org/10.1016/j.indcrop.2026.125000",
+          "title": "Sustainable industrial crop production non-film: Stage-specific drip irrigation improves cotton water productivity in extremely arid regions",
+          "year": 2026,
+          "venue": "Industrial Crops and Products",
+          "authors": [
+            "Fan, Jundong",
+            "Wang, Hongbo",
+            "Zhang, Lei",
+            "Guo, Yinglei",
+            "Jiao, Baoqin",
+            "Wang, Xingpeng"
+          ],
+          "cited_by": 0,
+          "term_overlap": 17,
+          "open_access": "https://doi.org/10.1016/j.indcrop.2026.125000",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252923004"
+        },
+        {
+          "doi": "10.2135/cropsci2016.01.0009",
+          "url": "https://doi.org/10.2135/cropsci2016.01.0009",
+          "title": "Irrigation Scheduling Using Predawn Leaf Water Potential Improves Water Productivity in Drip‐Irrigated Cotton",
+          "year": 2016,
+          "venue": "Crop Science",
+          "authors": [
+            "Chastain, Daryl R.",
+            "Snider, John L.",
+            "Collins, Guy D.",
+            "Perry, Calvin D.",
+            "Whitaker, Jared",
+            "Byrd, Seth A.",
+            "Oosterhuis, Derrick M.",
+            "Porter, Wesley M."
+          ],
+          "cited_by": 55,
+          "term_overlap": 6,
+          "open_access": "https://acsess.onlinelibrary.wiley.com/doi/pdfdirect/10.2135/cropsci2016.01.0009",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2522722283"
+        },
+        {
+          "doi": "10.3390/w18141676",
+          "url": "https://doi.org/10.3390/w18141676",
+          "title": "Irrigation Decision Parameters for Cotton in Arid Xinjiang Based on Growth-Stage-Specific Soil Moisture Thresholds",
+          "year": 2026,
+          "venue": "Water",
+          "authors": [
+            "Minaduola, Milixiati",
+            "Xie, Xiangwen",
+            "Xu, Yongmei",
+            "Li, Tanyi",
+            "Lu, Wenlong"
+          ],
+          "cited_by": 3,
+          "term_overlap": 5,
+          "open_access": "https://doi.org/10.3390/w18141676",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7167926016"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "603517b61f3fba0b",
@@ -11798,6 +12016,118 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "9c4495df194d7af8",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soybean mosaic virus antagonizes host antiviral resistance by disrupting the m 6 A methyltransferase complex — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/jipb.70491",
+        "https://doi.org/10.3390/agronomy16020208"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1111/jipb.70491",
+      "development_title": "Soybean mosaic virus antagonizes host antiviral resistance by disrupting the m 6 A methyltransferase complex",
+      "development_region": "Asya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Soybean mosaic virus antagonizes host antiviral resistance by disrupting the m 6 A methyltransferase complex"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        },
+        {
+          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
+          "domain": "piyasa.stb.org.tr",
+          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/jipb.70491",
+          "url": "https://doi.org/10.1111/jipb.70491",
+          "title": "Soybean mosaic virus antagonizes host antiviral resistance by disrupting the m 6 A methyltransferase complex",
+          "year": 2026,
+          "venue": "Journal of Integrative Plant Biology",
+          "authors": [
+            "He, Hao",
+            "Jia, Mingxuan",
+            "Pan, Fuan",
+            "Cheng, Yang",
+            "Chen, Xin",
+            "Li, Fangfang",
+            "Cui, Xiaoyan"
+          ],
+          "cited_by": 0,
+          "term_overlap": 10,
+          "open_access": "https://doi.org/10.1111/jipb.70491",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252938960"
+        },
+        {
+          "doi": "10.3390/agronomy16020208",
+          "url": "https://doi.org/10.3390/agronomy16020208",
+          "title": "Transcriptome-Wide Profiling of RNA M6A Modifications in Soybean Reveals Shared and Specific Mechanisms of Resistance to Viral and Bacterial Infections",
+          "year": 2026,
+          "venue": "Agronomy",
+          "authors": [
+            "Peng, Guoqing",
+            "Zou, Jianan",
+            "Dong, Honghao",
+            "Wang, Jing",
+            "Wang, Qiuyu",
+            "Xin, Dawei",
+            "Chen, Qingshan",
+            "Qi, Zhaoming"
+          ],
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2073-4395/16/2/208/pdf?version=1768470982",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7124256092"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "9cf9cd34a2c3bee5",
       "agrovoc": [
         "c_12332"
@@ -12294,6 +12624,140 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "afd17cd93d78813b",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "Effects of Lower Irrigation Thresholds During the Squaring and Flowering–Boll Stages on Reproductive Development, Dry Matter Accumulation and Partitioning, and Yield Formation in Drip-Irrigated Cotton — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agwat.2026.110687",
+        "https://doi.org/10.1016/j.indcrop.2026.123649",
+        "https://doi.org/10.3390/agronomy16242561"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/agronomy16242561",
+      "development_title": "Effects of Lower Irrigation Thresholds During the Squaring and Flowering–Boll Stages on Reproductive Development, Dry Matter Accumulation and Partitioning, and Yield Formation in Drip-Irrigated Cotton",
+      "development_region": "Asya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Effects of Lower Irrigation Thresholds During the Squaring and Flowering–Boll Stages on Reproductive Development, Dry Matter Accumulation and Partitioning, and Yield Formation in Drip-Irrigated Cotton"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://manisatb.org.tr/UserFiles/Download/Pamuk-Sektoru--2025-2026-Sezonlari-Degerlendirme-Raporu.pdf",
+          "domain": "manisatb.org.tr",
+          "title": "türkiye ve manisa ili pamuk sektörü 2025-2026 sezonları ...",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Pamuk Üretiminin Su Yönetimi Açısından İncelenmesi",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        },
+        {
+          "url": "https://itb.org.tr/uploads/downloads/20252026-sezonu-ege-bolgesi-rekolte-raporu.pdf",
+          "domain": "itb.org.tr",
+          "title": "ege bölgesi 2025 üretim yılı pamuk ekili alanlarının ve ürün",
+          "turkish_domain": true,
+          "last_seen": "20261219T104830Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/agronomy16242561",
+          "url": "https://doi.org/10.3390/agronomy16242561",
+          "title": "Effects of Lower Irrigation Thresholds During the Squaring and Flowering–Boll Stages on Reproductive Development, Dry Matter Accumulation and Partitioning, and Yield Formation in Drip-Irrigated Cotton",
+          "year": 2026,
+          "venue": "Agronomy",
+          "authors": [
+            "Zhang, Xinxin",
+            "Ma, Xiaopeng",
+            "Xu, Peng",
+            "Chen, Zhaoxia",
+            "Fu, Qiuping",
+            "Lin, Shudong",
+            "Wang, Hang",
+            "Wang, Jiandong",
+            "Wang, Quanjiu"
+          ],
+          "cited_by": 0,
+          "term_overlap": 20,
+          "open_access": "https://doi.org/10.3390/agronomy16242561",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252831218"
+        },
+        {
+          "doi": "10.1016/j.indcrop.2026.123649",
+          "url": "https://doi.org/10.1016/j.indcrop.2026.123649",
+          "title": "Modeling the impact of irrigation thresholds on cotton yield in Northern Xinjiang using a field-calibrated CROPGRO-cotton model",
+          "year": 2026,
+          "venue": "Industrial Crops and Products",
+          "authors": [
+            "Qi, Wenting",
+            "Cheng, Qianyu",
+            "Ma, Xiaopeng",
+            "Wang, Jiandong",
+            "Wang, Chuanjuan",
+            "Wang, Hang"
+          ],
+          "cited_by": 0,
+          "term_overlap": 4,
+          "open_access": "https://doi.org/10.1016/j.indcrop.2026.123649",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7164005133"
+        },
+        {
+          "doi": "10.1016/j.agwat.2026.110687",
+          "url": "https://doi.org/10.1016/j.agwat.2026.110687",
+          "title": "Identification of key growth stages for cotton yield formation and SPAD response to irrigation thresholds using UAV multispectral data",
+          "year": 2026,
+          "venue": "Agricultural Water Management",
+          "authors": [
+            "Zhao, Xin",
+            "Shi, Cong",
+            "Gulibiya, Haireati",
+            "Huang, Zhipeng",
+            "Wang, Hang",
+            "He, Wenqing"
+          ],
+          "cited_by": 0,
+          "term_overlap": 6,
+          "open_access": "https://doi.org/10.1016/j.agwat.2026.110687",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7160325637"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b5f8a5b42da8261b",
@@ -13168,6 +13632,69 @@
           "title": "ERZURUM İLİ DONDURULMUŞ PARMAK PATATES ÜRETİM VE ...",
           "turkish_domain": true,
           "last_seen": "20261217T115508Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "d55678533d0bff25",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Ampliado hasta el 26 de diciembre el plazo de contratación de los seguros de cultivos herbáceos y la uva de vinificación — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://agroinformacion.com/ampliado-hasta-el-26-de-diciembre-el-plazo-de-contratacion-de-los-seguros-de-cultivos-herbaceos-y-la-uva-de-vinificacion/"
+      ],
+      "evidence_publishers": [
+        "agroinformacion.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://agroinformacion.com/ampliado-hasta-el-26-de-diciembre-el-plazo-de-contratacion-de-los-seguros-de-cultivos-herbaceos-y-la-uva-de-vinificacion/",
+      "development_title": "Ampliado hasta el 26 de diciembre el plazo de contratación de los seguros de cultivos herbáceos y la uva de vinificación",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-19",
+      "world_titles": [
+        "Ampliado hasta el 26 de diciembre el plazo de contratación de los seguros de cultivos herbáceos y la uva de vinificación"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/107-organik.uzum.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ORGANİK ÜZÜM YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261219T092419Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/118775",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Üzüm (Vitis spp.) Yetiştirmeye Uygun Potansiyel ...",
+          "turkish_domain": true,
+          "last_seen": "20261219T092419Z"
+        },
+        {
+          "url": "https://www.aksun.com.tr/tr/product/grapes",
+          "domain": "aksun.com.tr",
+          "title": "Üzüm - Aksun Tarımsal Ürünler A.Ş.",
+          "turkish_domain": true,
+          "last_seen": "20261219T092419Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -20674,7 +21201,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 216,
+    "practice_absent": 221,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
