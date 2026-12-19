@@ -25,6 +25,20 @@ def test_manifest_release_eki_ve_ozetleri():
 
 
 def test_ham_zip_depoda_yok():
+    import pytest
+
+    try:
+        kok = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=ROOT, capture_output=True,
+                             text=True, check=False)
+    except FileNotFoundError:
+        pytest.skip("git komutu bulunamadı; Git çalışma ağacı önkoşulu doğrulanamadığı için atlandı")
+    if kok.returncode != 0:
+        pytest.skip(f"Git deposu değil (git rev-parse --show-toplevel çıkış kodu {kok.returncode}); "
+                    "Git çalışma ağacı önkoşulu sağlanmadığı için atlandı")
+    git_koku = Path(kok.stdout.strip()).resolve()
+    if git_koku != ROOT.resolve():
+        pytest.skip(f"Git kökü ({git_koku}) proje köküyle ({ROOT.resolve()}) aynı değil; "
+                    "üst Git deposuna bağlı ortamda kontrol atlandı")
     izli = subprocess.run(["git", "ls-files", "datasets/iklim/era5land_saatlik"], cwd=ROOT, capture_output=True,
                           text=True, check=True).stdout.split()
     assert not [p for p in izli if p.endswith((".zip", ".nc"))]
