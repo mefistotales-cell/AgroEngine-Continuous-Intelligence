@@ -289,6 +289,7 @@ def sunucu_durumu(url=YONLENDIRME_URL,simdi=None,getir=None):
     try:
         raw=(getir or (lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":AGENT}),timeout=20).read(12_000_000)))(url)
         d=json.loads(raw);y=d.get("kaynak_yonlendirme") or {}
+        sunucu_durumu.saglik=d.get("server_sources") if isinstance(d.get("server_sources"),dict) else None
         now=simdi or datetime.now(timezone.utc)
         t=datetime.strptime(y["uretildi"],"%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
         if (now-t).total_seconds()>24*3600:return {},{}
@@ -311,10 +312,26 @@ def sunucudan(adaylar,day):
         except (ValueError,KeyError,TypeError):continue
         out.append({**c,"okuyan_ortam":"sunucu"})
     return out
+def source_execution_status(results,saglik=None):
+    """Kaynağın NEREDE ve NASIL sorgulandığı ayrı sayılır: GitHub'da sorgulanmayan (sunucuya yönlendirilmiş) kaynak ile
+    sunucuda başarıyla sorgulanan kaynak karışmaz. saglik: server-status.json 'server_sources' ({'total','ok','failed'});
+    yoksa sunucudaki kaynakların sonucu 'sunucu_sonucu_bilinmiyor' sayılır (başarılı sayılmaz)."""
+    basarisiz=set((saglik or {}).get("failed") or [])
+    say={"github_basarili":0,"github_basarisiz":0,"sunucu_basarili":0,"sunucu_basarisiz":0,"sunucu_sonucu_bilinmiyor":0}
+    for r in results:
+        if r.get("status")=="sunucuda":
+            k="sunucu_sonucu_bilinmiyor" if saglik is None else ("sunucu_basarisiz" if r["name"] in basarisiz else "sunucu_basarili")
+        else:
+            k="github_basarili" if r.get("status")=="ok" else "github_basarisiz"
+        r["execution"]=k;say[k]+=1
+    toplam=len(results);calisan=say["github_basarili"]+say["sunucu_basarili"]
+    return {"sayim":say,"toplam":toplam,"dogrulanmis_calisan":calisan,"dogrulanmis_oran":round(calisan/toplam,4) if toplam else 0.0,
+            "sunucu_ozeti":{k:(v if k!="failed" else len(v)) for k,v in (saglik or {}).items() if k in ("total","ok","failed")} or None}
 def run(output):
     p=Path(output);p.mkdir(parents=True,exist_ok=True);day=datetime.now(timezone.utc).date().isoformat()
     inv=p/"inventory.json";rows=read_inventory(inv) if inv.exists() else None
     sources=registry()
+    sunucu_durumu.saglik=None
     yon,sunucu_adaylari=sunucu_durumu()
     def oku(s):
         # Dağıtık toplama: sunucunun düzenli okuduğu kaynak GitHub'da yeniden sorgulanmaz; sunucunun okuduğu adaylar
@@ -331,11 +348,13 @@ def run(output):
             seen.add(key)
             candidate={"id":"source-"+str(len(seen)),"kategori":item["suggested_category"],"tarih":item["published"],"baslik":item["title"],"kaynaklar":[{"url":item["url"]}]}
             items.append({**item,"site_review":inspect(candidate,rows) if rows is not None else None})
-    report={"date":day,"registered_sources":len(sources),"sources":results,"candidates":items,"inventory_available":rows is not None,"publish_enabled":False}
+    durum=source_execution_status(results,getattr(sunucu_durumu,"saglik",None))
+    report={"date":day,"registered_sources":len(sources),"sources":results,"candidates":items,"inventory_available":rows is not None,
+            "source_execution_status":durum,"publish_enabled":False}
     (p/"source-intake.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     from app import erisim_onarim  # onarılanlar (kayıt önerisiyle) ve onarılamayanlar (çözüm önerisiyle); kayıt değişmez
     (p/"erisim-onarim.json").write_text(json.dumps(erisim_onarim.rapor(results,day),ensure_ascii=False,indent=2))
-    print(json.dumps({"registered_sources":len(sources),"working_feeds":sum(r["status"]=="ok" and r.get("feed_url") is not None for r in results),"working_sitemaps":sum(r["status"]=="ok" and r.get("method")=="news_sitemap" for r in results),"unique_candidates":len(items),"inventory_available":rows is not None}))
+    print(json.dumps({"source_execution_status":durum["sayim"],"registered_sources":len(sources),"working_feeds":sum(r["status"]=="ok" and r.get("feed_url") is not None for r in results),"working_sitemaps":sum(r["status"]=="ok" and r.get("method")=="news_sitemap" for r in results),"unique_candidates":len(items),"inventory_available":rows is not None}))
     return report
 if __name__=="__main__":
     import sys
