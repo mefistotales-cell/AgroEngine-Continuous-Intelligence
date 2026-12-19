@@ -23,7 +23,11 @@
 
 **Ölçülen olumlu durumlar:**
 - CI: son `main` koşusunda 2138 geçti, 6 atlandı, 0 başarısız; kapsam %83,78 (eşik %72).
-- Bu denetimin bağımsız koşusu (Python 3.13, ayrı kopya): 2136 geçti, 2 başarısız (ortam kaynaklı, aşağıda), 6 atlandı.
+- Bu denetimin bağımsız koşuları (Python 3.13, venv) farklı commit ve ortamlardadır; birleştirilmemelidir (ayrıntı §4.1):
+  - `0a27921` (`main`), `git archive` kopyası, `.git` yok: 2136 geçti, 2 başarısız, 6 atlandı.
+  - `6fc7d67` (#521), gerçek çalışma ağacı, `.git` var: 2145 geçti, 1 başarısız, 6 atlandı.
+  - `6fc7d67`, CI Core tests run 50136242157 (Python 3.11.18): 2146 geçti, 0 başarısız, 6 atlandı.
+  - Yerel başarısızlıkların ikisi de ortam bağımlılığıdır (B28-a, B28-b); ürün regresyonu değildir, ama gizlenmemiştir.
 - Testler depo kopyasına yazmadı.
 - Son yedek ve geri yükleme testi başarılı (14 Aralık).
 
@@ -115,9 +119,11 @@
 |---|---|---|
 | Test dosyası / test fonksiyonu | 228 / 1959 (parametreli koşumla 2144 test) | `tests/` |
 | CI son `main` koşusu | 2138 geçti, 6 atlandı, 0 başarısız, 417 s; kapsam %83,78 | Run 50051455717 |
-| Bu denetimin koşusu (Python 3.13, duckdb 1.5.6) | 2136 geçti, **2 başarısız**, 6 atlandı, 425 s; kapsam %84 | `test_cikti/pytest.log`, `junit.xml` |
-| 2 başarısızlığın nedeni | `test_ham_zip_depoda_yok`: kopyada `.git` yok. `test_api_failure_keeps_committed_data_archive`: alt kabuktaki `python` sanal ortamı göstermiyor | Ortam kaynaklı; CI'da geçiyor. Ürün hatası değil, ama testlerin ortam bağımlılığı kanıtı (B28) |
-| Her CI koşusunda atlanan 6 test | `numpy` (3) ve `pdfplumber` (3) gereksinimlerde yok. `tob_belge` PDF ayrıştırma, ERA5/CHIRPS il ortalaması, `sekil_verisi` | **Ölçülemiyor** (B13) |
+| Yerel koşu 1: `0a27921`, `git archive` kopyası, `.git` yok (Python 3.13.18, duckdb 1.5.6) | 2136 geçti, **2 başarısız**, 6 atlandı, 425 s; kapsam %84 | `test_cikti/pytest.log`, `junit.xml` |
+| Yerel koşu 2: `6fc7d67`, gerçek çalışma ağacı, `.git` var (aynı yorumlayıcı) | 2145 geçti, **1 başarısız**, 6 atlandı, 406 s; kapsam %83,73 | `test_cikti/pytest_b02b11.log` |
+| CI: `6fc7d67`, Core tests run 50136242157 (Python 3.11.18, venv değil) | 2146 geçti, 0 başarısız, 6 atlandı, 585 s; kapsam %83,78 | CI günlüğü |
+| Yerel başarısızlıkların nedeni | İki ayrı ortam bağımlılığı: B28-a (Python ortamı, sembolik bağ) ve B28-b (Git deposu bağlamı). Ayrıntı ve deneyler §4.1 | Ortam kaynaklı; CI'da ikisi de geçiyor. Ürün regresyonu değil; gizlenmedi |
+| Her CI koşusunda atlanan 6 test | `numpy` (3) ve `pdfplumber` (3) CI'ın kurduğu gereksinimlerde yok. Test test liste §4.1 | **Ölçülemiyor** (B13) |
 | `importorskip("duckdb")` kullanımı | 123 atlama işaretinin büyük kısmı | duckdb kurulamazsa testler sessizce atlanır ve CI yeşil görünür |
 | Kabuk betikleri | `cycle.sh` ve `bootstrap.sh` testlerde yalnız metin olarak denetleniyor; çalıştırılmıyor | `tests/test_server_bootstrap.py` |
 | Test yalıtımı | Testler depo kopyasına dosya yazmadı (`tar -d` farkı yok) | Bu denetim |
@@ -125,6 +131,44 @@
 | Sürüm uyumu | CI Python 3.11; sunucu Ubuntu 24.04 sistem `python3` (3.12 beklenir, **doğrulanamadı**); bu denetim 3.13. `duckdb>=1.1,<2` sabitlenmemiş: CI'da 1.5.6, sunucudaki sürüm doğrulanamadı | B12 |
 | Kapsam kapısı | Eşik %72, gerçek %83,78. 11 puanlık gerileme kapıdan geçer. `scripts/` ölçülmüyor | B30 |
 | İptal edilen ve başarısız CI | 3 günde Core tests: 408 koşu, 16 başarısız (hepsi PR dallarında), 2 iptal. PR VPS test: 1 iptal, 1 başarısız | `ham/runs.jsonl` |
+
+
+### 4.1 Test koşuları ve ortam bağımlılıkları (ek, 17 Aralık 2026)
+
+Üç koşu farklı commit ve ortamlardadır; tek bir test sonucu gibi okunmamalıdır.
+
+| Koşu | Commit | Ortam | Geçti | Başarısız | Atlandı | Başarısız testler |
+|---|---|---|---|---|---|---|
+| Yerel 1 | `0a27921` (`main`) | `git archive` kopyası, **`.git` yok**; Python 3.13.18 venv | 2136 | 2 | 6 | `test_era5land_saatlik.py::test_ham_zip_depoda_yok`, `test_review_queue.py::test_api_failure_keeps_committed_data_archive` |
+| Yerel 2 | `6fc7d67` (#521) | Gerçek çalışma ağacı, **`.git` var**; aynı venv, `PATH` başında venv | 2145 | 1 | 6 | `test_review_queue.py::test_api_failure_keeps_committed_data_archive` |
+| CI | `6fc7d67` (#521) | Core tests run 50136242157; Python 3.11.18, `/opt/hostedtoolcache/Python/3.11.18/x64/bin/python` (venv değil) | 2146 | 0 | 6 | — |
+
+Yerel tam takım **yeşil kabul edilmemiştir**. İki başarısızlık iki **ayrı** ortam bağımlılığından kaynaklanır:
+
+**B28-a – Python ortamı (sembolik bağ / venv dışına çıkış)**
+- **Test:** `tests/test_review_queue.py::test_api_failure_keeps_committed_data_archive`. Test, `tmp_path/bin/python` → `sys.executable` sembolik bağı kurup PATH başına koyar (`tests/test_review_queue.py:89`); iş akışı adımı `python -c 'import duckdb …'` çalıştırır.
+- **Yorumlayıcı:** `sys.executable=…/scratchpad/venv/bin/python`, `sys.prefix=…/venv`, `base_prefix=/usr/local`. Bağ zinciri: `venv/bin/python → python3 → /usr/local/bin/python3 → /usr/local/bin/python3.13`. `pyvenv.cfg` yalnız `venv/` altındadır.
+- **Deney:** venv dışındaki bağla `sys.prefix=/usr/local` olur ve `import duckdb` → `ModuleNotFoundError`. **Karşı deney:** venv'in kendi `python`'ı ile `sys.prefix=venv`, içe aktarma başarılı. Sistem yorumlayıcısında duckdb yoktur.
+- **CI:** Yorumlayıcı venv değildir; test PASSED.
+- **Regresyon değil:** Test her iki yerel koşuda da başarısızdır (`0a27921` ve `6fc7d67`); #521 bu test dosyasına ve `review_queue`'ya dokunmaz.
+
+**B28-b – Git deposu bağlamı (`.git` varlığı)**
+- **Test:** `tests/test_era5land_saatlik.py::test_ham_zip_depoda_yok`. Test `git ls-files datasets/iklim/era5land_saatlik` çalıştırır (`tests/test_era5land_saatlik.py:28`).
+- **Deney (aynı yorumlayıcı, tek test):** `.git` olan çalışma ağacında **PASSED**; `.git` olmayan `git archive` kopyasında **FAILED**, `fatal: not a git repository (or any of the parent directories): .git`.
+- **Sonuç:** Yerel 1 ile Yerel 2 arasındaki tek başarısızlık farkı budur; test dosyası iki commit arasında değişmemiştir.
+
+Her iki alt bulgu için kod düzeltmesi bu aşamada **yapılmamıştır** (editör kararı).
+
+**Her koşuda atlanan 6 test (B13)**
+
+| Test | Neden | Bağımlılık | CI'da adıyla görüldü mü |
+|---|---|---|---|
+| `tests/test_chirps_il.py:29` | `numpy` yok | Hiçbir requirements dosyasında yok | Evet |
+| `tests/test_era5land_il.py:19` | `numpy` yok | Yok | Evet |
+| `tests/test_era5land_il.py:41` | `numpy` yok | Yok | Evet |
+| `tests/test_tob_belge.py:340` | `pdfplumber` yok | Yalnız `requirements-server.txt` (CI kurmaz) | Evet |
+| `tests/test_tob_belge.py:414` | `pdfplumber` yok | Yalnız `requirements-server.txt` | Evet |
+| `tests/test_sekil_verisi.py:4` (modül düzeyi) | `pdfplumber` yok | Yalnız `requirements-server.txt` | **Hayır – çıkarım.** Modül düzeyi atlama CI'ın `-v` çıktısında ad satırı üretmez. Dayanak: CI atlama toplamı 6; yerel `-rs` çıktısında açıkça listelendi; `app/sekil_verisi.py` CI kapsamı %13 |
 
 ---
 
@@ -339,7 +383,7 @@ Biçim: **Etkilenen** · **Tanım** · **Tespit** · **Kanıt** · **Olasılık*
 |---|---|---|---|---|---|
 | B11 | `main_guard.py`, kontrol adları | `REQUIRED=("lint","tests","intake")`; AGENTS.md'deki `gate` yok. `lint` adı 3 iş akışında (`test.yml`, `pr-vps-test.yml`, `server-bootstrap.yml`), `run` adı 2'sinde. `check_status` en son tamamlananı aldığı için başarısız bir `lint`, başka iş akışının başarılı `lint`'iyle örtülebilir | Orta / yanlış "geçti" | Benzersiz kontrol adları; `gate` eklenir. Test: aynı adla biri başarısız iki koşu → uyarı. Kabul: birim testi | B02 · kod PR'ı |
 | B12 | Sürüm uyumu | CI 3.11; sunucu sistem `python3` (**doğrulanamadı**); duckdb sabitlenmemiş. Farklı DuckDB sürümleri aynı dosyaya yazınca biçim uyumsuzluğu olabilir | Orta / arşiv okunamaz | Sürümleri kilit dosyasıyla sabitlemek; CI'da sunucu sürümüyle ek iş. Kabul: CI ve sunucuda aynı sürüm | · kod PR'ı, üretim onayı |
-| B13 | Atlanan testler | Her CI koşusunda 6 test atlanıyor (numpy, pdfplumber); `importorskip("duckdb")` başarısızlığı gizleyebilir | Kesin / ölçülemeyen yol | Gereksinimlere eklenir ya da ayrı CI işi açılır; atlama sayısı >6 ise CI kırmızı | · kod PR'ı |
+| B13 | Atlanan testler | Her CI koşusunda 6 test atlanıyor (numpy 3, pdfplumber 3; test test liste §4.1; `test_sekil_verisi.py` CI adı çıkarım); `importorskip("duckdb")` başarısızlığı gizleyebilir | Kesin / ölçülemeyen yol | Gereksinimlere eklenir ya da ayrı CI işi açılır; atlama sayısı >6 ise CI kırmızı | · kod PR'ı |
 | B14 | PR zinciri | #505→#506→{#507,#512} zinciri; zincirdeki PR'larda intake ve gate hiç koşmuyor. #508 ile #509 örtüşüyor. #512'nin kontrolü `unstable` | Kesin / yanlış birleştirme sırası | Tabanı `main`'e çevirerek sırayla birleştirme (§3.2) | B02 · editör |
 | B15 | `open_data_records` | PK `value` içeriyor; 51 anahtarda birden çok değer var ve hangisinin güncel olduğu tabloda belli değil | Kesin / yanlış değer seçimi (**okuyucu davranışı doğrulanamadı**) | Gözlem zamanı ve sürüm sütunu; okuyucu testi | · şema kararı |
 | B16 | AI sağlayıcıları | 1.022 çağrının yalnız 225'i başarılı (%22); Groq `max_tokens` 400 hatası 97 kez; 1 analiz 219 saattir bekliyor; 4 taslak üst üste reddedildi | Kesin / kuyruk tıkanıyor | `max_tokens` sınırını sağlayıcıya göre ayarlamak; ölü kuyruk süresi alarmı | · kod PR'ı |
@@ -358,7 +402,8 @@ Biçim: **Etkilenen** · **Tanım** · **Tespit** · **Kanıt** · **Olasılık*
 |---|---|---|---|
 | B23 | `_rewrite_database` taşımalarda parmak izi denetimi olmadan çalışıyor; `os.replace` öncesi `fsync` yok | `consistency.py:616-634` | `_fingerprint` her yeniden yazımda kullanılır |
 | B27 | Sunucu kodu `main`'in 11 commit gerisinde; sapma alarmı yok | `server-status.json` `code_version` | Health check'e sürüm farkı satırı |
-| B28 | Testler `.git` varlığına ve PATH'teki `python`'a bağımlı | Bu denetimde 2 başarısızlık | `sys.executable`; git yoksa açık atlama nedeni |
+| B28-a | Python ortamı: test, venv yorumlayıcısına venv dışında sembolik bağ kurunca `pyvenv.cfg` bulunamıyor, sistem Python'ına düşülüyor, duckdb yok (`test_api_failure_keeps_committed_data_archive`) | §4.1: deney ve karşı deney; `0a27921` ve `6fc7d67` yerel koşularında başarısız, CI'da geçti | Açık; düzeltme yok (editör kararı). Olası yön: alt kabukta `sys.executable` doğrudan kullanmak |
+| B28-b | Git deposu bağlamı: `.git` olmayan kopyada `git ls-files` → `fatal: not a git repository` (`test_ham_zip_depoda_yok`) | §4.1: `.git` var → PASSED, yok → FAILED (aynı yorumlayıcı) | Açık; düzeltme yok (editör kararı). Olası yön: git yoksa açık atlama nedeni |
 | B29 | Node 20 kullanım dışı uyarısı (checkout v4.4.0) | Bootstrap koşu notu | Sabit SHA ile sürüm yükseltme |
 | B30 | Kapsam eşiği %72, gerçek %83,78; `scripts/` ölçülmüyor | CI günlüğü | Eşiği kademeli yükseltmek |
 
@@ -381,6 +426,8 @@ Biçim: **Etkilenen** · **Tanım** · **Tespit** · **Kanıt** · **Olasılık*
 | #505 (VPS test altyapısı) | 4 kontrol yeşil, `main`'in 7 commit gerisinde | B25 riskleri geçerli |
 | #245, #33 | İkisi de açık; #245'teki son kayıt 16 Aralık (#499) | Kural kümesi olmadan tekrarlanabilir |
 | #251 | Açık; güncel sorun: 219 saatlik AI bekleyişi ve 4 reddedilen taslak | Geçerli |
+| B11 (ek) | #521 (`6fc7d67`): `gate` zorunlu, aynı adlı kontroller (ad, iş akışı koşusu) grubuna göre; yeni testler eski sürümde 4 başarısız, yenide 16/16; CI run 50136242157 başarılı | **CI açısından tamamlandı**; #521 taslak, birleşmedi |
+| B02 (ek) | #521'de varsayım ve `main-protection.json` düzeltildi; GitHub'da etkin `main` ruleset'i henüz doğrulanmadı | **Açık**; depodaki JSON etkin kural değildir, salt okunur API doğrulaması bekleniyor |
 
 ---
 
@@ -431,6 +478,8 @@ Bunlar **hedeftir**; mevcut durum ayrı sütundadır.
 8. `open_data_records` okuyucularının çok değerli anahtarlarda hangi değeri seçtiği.
 9. DOI'lerin gerçekten çözümlendiği.
 10. PR #505 ve #508'in güncel birleşebilirliği (GitHub `unknown` döndürdü).
+11. CI'da atlanan 6. testin `tests/test_sekil_verisi.py` olduğu (CI günlüğünde ad satırı yok; çıkarım, §4.1).
+12. GitHub'da etkin `main` ruleset'i (B02; editör açacak, ardından salt okunur API ile doğrulanacak).
 
 ---
 

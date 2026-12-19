@@ -30,6 +30,21 @@ def _olculdu(olcum):
     return {"durum": "olculdu", "olcum": olcum}
 
 
+_KANIT_KLASORLERI = ("reports/agroengine-benchmark-100", "scripts")
+
+
+def kanit_yolu(yol):
+    """Kanıt dosyasının depodaki gerçek yolu. Önce yazıldığı yol, sonra sınav rapor klasörü ve scripts.
+    Bulunamazsa None. Başka klasörler taranmaz; bulunmayan dosya bulunmuş sayılmaz."""
+    if (ROOT / yol).exists():
+        return yol
+    if "/" not in yol:
+        for klasor in _KANIT_KLASORLERI:
+            if (ROOT / klasor / yol).exists():
+                return f"{klasor}/{yol}"
+    return None
+
+
 def inceleme_nedeni(kanit):
     """Dosya yolu kanıtta geçiyorsa var ya da yok diye yazılır. Varlık puan değildir."""
     var, yok, gorulen = [], [], set()
@@ -38,7 +53,11 @@ def inceleme_nedeni(kanit):
         if not yol or yol.startswith("http") or yol in gorulen:
             continue
         gorulen.add(yol)
-        (var if (ROOT / yol).exists() else yok).append(yol)
+        bulunan = kanit_yolu(yol)
+        if bulunan is None:
+            yok.append(yol)
+        else:
+            var.append(bulunan if bulunan == yol else f"{yol} ({bulunan})")
     ek = ""
     if var:
         ek += " Depodaki kanıt dosyası: " + ", ".join(var) + " (bu koşu yeniden ölçmedi)."
@@ -68,24 +87,136 @@ def _ders():
     })
 
 
+def _gc():
+    from importlib.machinery import SourceFileLoader
+    return SourceFileLoader("global_cozumler20_sinav", str(ROOT / "scripts" / "global_cozumler20.py")).load_module()
+
+
+class _SahteIstemci:
+    """Ağa çıkmaz. Sağlayıcı çağrılarını URL'ye göre sayar; boş sonuç döndürür."""
+
+    def __init__(self):
+        self.urller = []
+
+    def json(self, url, *a, **k):
+        self.urller.append(url)
+        return {}
+
+    def ham(self, url, *a, **k):
+        self.urller.append(url)
+        return b"{}"
+
+    def get(self, url, *a, **k):
+        self.urller.append(url)
+        return b"{}"
+
+
+def _kayit_yaz(kok, ad, ts, denemeler, adaylar=()):
+    ham = Path(kok) / "onceki" / "ham"
+    ham.mkdir(parents=True, exist_ok=True)
+    (ham / f"{ad}.json").write_text(json.dumps({"ts": ts, "denemeler": denemeler, "adaylar": list(adaylar)}), encoding="utf-8")
+
+
+def _deneme(sag, dil, durum="sonuc_yok", n=1):
+    return [{"saglayici": sag, "dil": dil, "durum": durum, "ilgili": 0}] * n
+
+
+def _iso(gun_once):
+    from datetime import datetime, timedelta, timezone
+    return (datetime.now(timezone.utc) - timedelta(days=gun_once)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _kesfet_olc(gc, kok):
+    """tara() ile aynı seçim yolu: atla = verimsiz(verim(kok)); ck.kesfet sahte istemciyle."""
+    from app import cozum_kesfi as ck
+    g = gc.ayar()["gorevler"][0]
+    t, anahtar = gc.terim_sozlugu(g)
+    atla = gc.verimsiz(gc.verim(kok))
+    ist = _SahteIstemci()
+    s = ck.kesfet(g["soru"], anahtar, None, istemci=ist, saglayicilar=gc.SAGLAYICI, diller=gc.DILLER, n=3, t=t,
+                  metin_ust=0, ders_dislama=False, atla=atla)
+    return {
+        "cagri": len(ist.urller),
+        "atlandi": sorted([d["saglayici"], d["dil"]] for d in s["denemeler"] if d["durum"] == "atlandi"),
+        "deneme": len(s["denemeler"]),
+        "atla_haritasi": sorted([list(k) for k in atla]),
+    }
+
+
+def _ek_tur_olc(gc, atla):
+    """ek_tur() gerçekten çağrılır; atla açıkça verilir (depo hafızasına bağlı kalmaz)."""
+    import tempfile
+    g = gc.ayar()["gorevler"][0]
+    ortak = gc.ayar()
+    ist = _SahteIstemci()
+    with tempfile.TemporaryDirectory() as d:
+        hedef = Path(d) / "01.json"
+        hedef.write_text(json.dumps({
+            "adaylar": [], "dislanan": {"sayi": 0, "ornek": []},
+            "tam_metin": [{"doi": "10.0/a", "durum": "okundu"}, {"doi": "10.0/b", "durum": "okundu"}],
+            "denemeler": [], "sorgular": [], "ham_sonuc": 0, "tekil_aday": 0, "sure_sn": 0.0, "ram_mb_tepe": 0.0,
+        }), encoding="utf-8")
+        r = gc.ek_tur(g, ortak, ist, hedef, atla=atla)
+    den = [x for x in r["denemeler"] if x.get("saglayici") != "europepmc"]
+    return {
+        "cagri": len(ist.urller),
+        "atlandi": sorted([x["saglayici"], x["dil"]] for x in den if x.get("durum") == "atlandi"),
+        "deneme": len(den),
+    }
+
+
+def _sabit_secim_bir_kez():
+    import tempfile
+    gc = _gc()
+    simdi, eski = _iso(1), _iso(gc.VERIM_GUN + 5)
+    with tempfile.TemporaryDirectory() as kok0:
+        bos = _kesfet_olc(gc, kok0)
+    with tempfile.TemporaryDirectory() as kok1:
+        for i in range(25):
+            _kayit_yaz(kok1, f"{i:02d}", simdi, _deneme("doaj", "en"))
+        yeterli = _kesfet_olc(gc, kok1)
+    with tempfile.TemporaryDirectory() as kok2:
+        for i in range(gc.VERIM_EN_AZ - 1):
+            _kayit_yaz(kok2, f"{i:02d}", simdi, _deneme("doaj", "en"))
+        yetersiz = _kesfet_olc(gc, kok2)
+    with tempfile.TemporaryDirectory() as kok3:
+        for i in range(25):
+            _kayit_yaz(kok3, f"{i:02d}", simdi, _deneme("doaj", "en", "erisilemedi"))
+        hata429 = _kesfet_olc(gc, kok3)
+    with tempfile.TemporaryDirectory() as kok4:
+        for i in range(25):
+            _kayit_yaz(kok4, f"{i:02d}", eski, _deneme("doaj", "en"))
+        dolmus = _kesfet_olc(gc, kok4)
+    ek_bos = _ek_tur_olc(gc, {})
+    ek_atla = _ek_tur_olc(gc, {("doaj", "en"): "verim hafızası: sınav kaydı"})
+    tam = len(gc.DILLER) * 3 + 1  # Semantic Scholar yalnız İngilizce
+    kosul = {
+        "1_hafiza_bos_tam_kombinasyon": bos["atlandi"] == [] and bos["deneme"] == tam and bos["cagri"] == tam,
+        "2_yeterli_gecmis_verimsiz_atlanir": yeterli["atlandi"] == [["doaj", "en"]] and yeterli["cagri"] == bos["cagri"] - 1,
+        "3_yetersiz_gecmis_atlanmaz": yetersiz["atlandi"] == [] and yetersiz["cagri"] == bos["cagri"],
+        "4_erisim_hatasi_verimsizlik_degil": hata429["atlandi"] == [] and hata429["cagri"] == bos["cagri"],
+        "5_60_gun_sonra_yeniden_denen": dolmus["atlandi"] == [] and dolmus["cagri"] == bos["cagri"],
+        # ek_tur her ek_sorgu için bir kez arar; atlanan birleşim sorgu başına bir atlandi kaydı ve bir eksik çağrı demektir.
+        "6_ek_tur_atla_aktarilir": bool(ek_atla["atlandi"]) and set(map(tuple, ek_atla["atlandi"])) == {("doaj", "en")}
+        and ek_bos["atlandi"] == [] and ek_atla["cagri"] == ek_bos["cagri"] - len(ek_atla["atlandi"]),
+    }
+    return kosul, {"bos": bos, "yeterli": yeterli, "yetersiz": yetersiz, "erisim_hatasi": hata429, "suresi_dolmus": dolmus,
+                   "ek_tur_bos": ek_bos, "ek_tur_atla": ek_atla, "beklenen_tam_kombinasyon": tam}
+
+
 def _sabit_secim():
-    src = (ROOT / "scripts" / "global_cozumler20.py").read_text(encoding="utf-8")
-    sabit = {}
-    for node in ast.parse(src).body:
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            ad = node.targets[0].id
-            if ad in ("DILLER", "SAGLAYICI"):
-                sabit[ad] = ast.literal_eval(node.value)
-    secim = "saglayicilar=SAGLAYICI" in src and "diller=DILLER" in src
-    hafiza_secim = "saglayicilar=haf" in src or "diller=haf" in src
-    if not sabit.get("DILLER") or not sabit.get("SAGLAYICI") or not secim or hafiza_secim:
-        return _olculemedi("dil ve sağlayıcı seçimi bu koşuda doğrulanamadı; puan editör incelemesi gerekir")
-    return _olculdu({
-        "dil": len(sabit["DILLER"]),
-        "saglayici": len(sabit["SAGLAYICI"]),
-        "secim": "sabit liste",
-        "hafiza_secimde": False,
-    })
+    """Görev 8: kaynak/dil seçiminde hafıza. Statik metin değil, ağsız davranış karşılaştırması. Puan değildir."""
+    try:
+        kosul1, olcum1 = _sabit_secim_bir_kez()
+        kosul2, olcum2 = _sabit_secim_bir_kez()
+    except Exception as e:  # noqa: BLE001
+        return _olculemedi(f"davranış ölçümü çalışmadı ({type(e).__name__}: {e}); puan editör incelemesi gerekir"[:300])
+    kosul = dict(kosul1)
+    kosul["7_deterministik_tekrar"] = kosul1 == kosul2 and olcum1 == olcum2
+    olcum = {"kosullar": kosul, "gecen": sum(bool(v) for v in kosul.values()), "toplam": len(kosul), **olcum1}
+    sonuc = _olculdu(olcum)
+    sonuc["kosullar"] = kosul
+    return sonuc
 
 
 def _sekil():
