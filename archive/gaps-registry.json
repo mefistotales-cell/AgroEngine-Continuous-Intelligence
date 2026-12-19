@@ -2785,6 +2785,123 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "724f5e40e9a6105c",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027 — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1017/aae.2020.25",
+        "https://doi.org/10.21162/pakjas/19.7872",
+        "https://doi.org/10.7896/j.2180",
+        "https://globorural.globo.com/conteudo-de-marca/pressworks/noticia/2026/12/credito-rural-mais-restrito-como-os-empresarios-do-agro-podem-preparar-seus-negocios-para-2027-1.ghtml"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "globo.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://globorural.globo.com/conteudo-de-marca/pressworks/noticia/2026/12/credito-rural-mais-restrito-como-os-empresarios-do-agro-podem-preparar-seus-negocios-para-2027-1.ghtml",
+      "development_title": "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://mopas.com.tr/turkiye-tarim-kredi-koop-misir-1000-gr/p/822535",
+          "domain": "mopas.com.tr",
+          "title": "Türkiye Tarım Kredi Koop. Mısır 1000 gr - Bakliyat, Makarna - Mopaş",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        },
+        {
+          "url": "https://www.tkkoop.com.tr/urun/tk-patlatmalik-misir-1-kg",
+          "domain": "tkkoop.com.tr",
+          "title": "TK PATLATMALIK MISIR 1 KG - KOOP MARKET",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        },
+        {
+          "url": "https://www.tktohum.com.tr/tr/urunler/misir-tohumu",
+          "domain": "tktohum.com.tr",
+          "title": "Mısır Tohumu - Tarım Kredi Tohumculuk A.Ş.",
+          "turkish_domain": true,
+          "last_seen": "20261218T153521Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.21162/pakjas/19.7872",
+          "url": "https://doi.org/10.21162/pakjas/19.7872",
+          "title": "FARM LEVEL IMPACTS OF CREDIT CONSTRAINTS ON AGRICULTURAL INVESTMENT AND INCOME",
+          "year": 2022,
+          "venue": "Pakistan Journal of Agricultural Sciences",
+          "authors": [
+            "., Amanullah",
+            "Jing, Wang"
+          ],
+          "cited_by": 38,
+          "term_overlap": 5,
+          "open_access": "https://doi.org/10.21162/pakjas/19.7872",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3193488270"
+        },
+        {
+          "doi": "10.7896/j.2180",
+          "url": "https://doi.org/10.7896/j.2180",
+          "title": "The impact of non-farm activities on agricultural investment in Vietnam: the difference made by credit constraints levels",
+          "year": 2021,
+          "venue": "Studies in Agricultural Economics",
+          "authors": [],
+          "cited_by": 21,
+          "term_overlap": 5,
+          "open_access": "https://studies.hu/wp-content/uploads/2021/12/2180_Nguyen.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4200483647"
+        },
+        {
+          "doi": "10.1017/aae.2020.25",
+          "url": "https://doi.org/10.1017/aae.2020.25",
+          "title": "Off-farm Income, Credit Constraints, and Farm Investment",
+          "year": 2020,
+          "venue": "Journal of Agricultural and Applied Economics",
+          "authors": [
+            "Key, Nigel"
+          ],
+          "cited_by": 48,
+          "term_overlap": 4,
+          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FD4EC98F8F9AAB3AD0E5366F73C1EF9E/S1074070820000255a.pdf/div-class-title-off-farm-income-credit-constraints-and-farm-investment-div.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3111919833"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "75d5e6889db49bc1",
       "agrovoc": [
         "c_12332",
@@ -4966,6 +5083,109 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "d71d5e3140bd5399",
+      "agrovoc": [
+        "c_12926"
+      ],
+      "type": "practice_absent",
+      "title": "Olive polyphenols for resilient animal production — Türkiye karşılığı bulunamadı",
+      "topic": "livestock",
+      "metric": null,
+      "subjects": [
+        "olive"
+      ],
+      "evidence": [
+        "https://doi.org/10.1163/2049257x-20231001",
+        "https://doi.org/10.15414/afz.2020.23.mi-fpap.105-111",
+        "https://eaap.org/olive-polyphenols-for-resilient-animal-production/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "eaap.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://eaap.org/olive-polyphenols-for-resilient-animal-production/",
+      "development_title": "Olive polyphenols for resilient animal production",
+      "development_region": "Avrupa",
+      "development_published": "2026-11-24",
+      "world_titles": [
+        "Olive polyphenols for resilient animal production"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/447901",
+          "domain": "dergipark.org.tr",
+          "title": "türkiye'de zeytin yetiştiriciliğinin durumu ve ülkemizde ... - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261219T023914Z"
+        },
+        {
+          "url": "https://www.marmarabirlik.com.tr/",
+          "domain": "marmarabirlik.com.tr",
+          "title": "Marmarabirlik, Zeytin Çeşitleri, Zeytinyağları",
+          "turkish_domain": true,
+          "last_seen": "20261219T023914Z"
+        },
+        {
+          "url": "https://www.tarimorman.gov.tr/BUGEM/kumelenme/Belgeler/Budama/Zeytin%20Yeti%C5%9Ftiricili%C4%9Fi.pdf",
+          "domain": "tarimorman.gov.tr",
+          "title": "Zeytin Yetiştiriciliği",
+          "turkish_domain": true,
+          "last_seen": "20261219T023914Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.15414/afz.2020.23.mi-fpap.105-111",
+          "url": "https://doi.org/10.15414/afz.2020.23.mi-fpap.105-111",
+          "title": "Effect of the supplementation of olive leaves and olive cake on growth performance and bone mineralisation of broiler chickens",
+          "year": 2020,
+          "venue": "Acta fytotechnica et zootechnica",
+          "authors": [
+            "Pečjak, Manca"
+          ],
+          "cited_by": 22,
+          "term_overlap": 2,
+          "open_access": "https://afz.fapz.uniag.sk/legacy/journal/index.php/on_line/article/download/677/677-4086-1-PB.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3102384304"
+        },
+        {
+          "doi": "10.1163/2049257x-20231001",
+          "url": "https://doi.org/10.1163/2049257x-20231001",
+          "title": "The effect of dietary olive polyphenols on markers of inflammation and bodyweight in senior domestic cats",
+          "year": 2024,
+          "venue": "Journal of Applied Animal Nutrition",
+          "authors": [
+            "Thomas, D.G.",
+            "Dyer, P.",
+            "Andrews, C.J."
+          ],
+          "cited_by": 3,
+          "term_overlap": 2,
+          "open_access": "https://brill.com/downloadpdf/view/journals/jaan/aop/article-10.1163-2049257x-20231001/article-10.1163-2049257x-20231001.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4392761220"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "d93b680560d77f14",
       "agrovoc": [
         "c_8373"
@@ -5447,7 +5667,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
@@ -5853,7 +6073,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/patates/BelgelerArsiv/Belgeler/e%C4%9Fitim-yay%C4%B1m/Kongre%20Kitab%C4%B1.pdf",
@@ -7227,25 +7447,25 @@
       "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
-          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
-          "domain": "piyasa.stb.org.tr",
-          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
-          "url": "https://www.aa.com.tr/tr/bilim-teknoloji/anadolunun-kirac-topraklarinda-verimi-artiran-5-cesit-yerli-soya-tohumu-gelistirildi/3793318",
-          "domain": "aa.com.tr",
-          "title": "Anadolu'nun kıraç topraklarında verimi artıran 5 çeşit yerli soya ...",
+          "url": "https://www.bantb.org.tr/dosyalar/soyatarimibandirma.pdf",
+          "domain": "bantb.org.tr",
+          "title": "marmara bölgesinde soya tarımı",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
           "domain": "secertarim.com.tr",
           "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -8048,25 +8268,25 @@
       "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
-          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
-          "domain": "piyasa.stb.org.tr",
-          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
-          "url": "https://www.aa.com.tr/tr/bilim-teknoloji/anadolunun-kirac-topraklarinda-verimi-artiran-5-cesit-yerli-soya-tohumu-gelistirildi/3793318",
-          "domain": "aa.com.tr",
-          "title": "Anadolu'nun kıraç topraklarında verimi artıran 5 çeşit yerli soya ...",
+          "url": "https://www.agromark.com.tr/soya-fasulyesi/",
+          "domain": "agromark.com.tr",
+          "title": "SOYA FASÜLYESİ - Agromark İthalat ve İhracat Ltd. Şti.",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
           "domain": "secertarim.com.tr",
           "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -8157,7 +8377,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -8867,7 +9087,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://agriline.com.tr/-/patates-tarim-makineleri--c258",
@@ -10214,123 +10434,6 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
-      "id": "724f5e40e9a6105c",
-      "agrovoc": [
-        "c_12332"
-      ],
-      "type": "practice_absent",
-      "title": "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027 — Türkiye karşılığı bulunamadı",
-      "topic": "finance",
-      "metric": null,
-      "subjects": [
-        "maize"
-      ],
-      "evidence": [
-        "https://doi.org/10.1017/aae.2020.25",
-        "https://doi.org/10.21162/pakjas/19.7872",
-        "https://doi.org/10.7896/j.2180",
-        "https://globorural.globo.com/conteudo-de-marca/pressworks/noticia/2026/12/credito-rural-mais-restrito-como-os-empresarios-do-agro-podem-preparar-seus-negocios-para-2027-1.ghtml"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "globo.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://globorural.globo.com/conteudo-de-marca/pressworks/noticia/2026/12/credito-rural-mais-restrito-como-os-empresarios-do-agro-podem-preparar-seus-negocios-para-2027-1.ghtml",
-      "development_title": "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-18",
-      "world_titles": [
-        "Crédito rural mais restrito: como os empresários do agro podem preparar seus negócios para 2027"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://mopas.com.tr/turkiye-tarim-kredi-koop-misir-1000-gr/p/822535",
-          "domain": "mopas.com.tr",
-          "title": "Türkiye Tarım Kredi Koop. Mısır 1000 gr - Bakliyat, Makarna - Mopaş",
-          "turkish_domain": true,
-          "last_seen": "20261218T153521Z"
-        },
-        {
-          "url": "https://www.tkkoop.com.tr/urun/tk-patlatmalik-misir-1-kg",
-          "domain": "tkkoop.com.tr",
-          "title": "TK PATLATMALIK MISIR 1 KG - KOOP MARKET",
-          "turkish_domain": true,
-          "last_seen": "20261218T153521Z"
-        },
-        {
-          "url": "https://www.tktohum.com.tr/tr/urunler/misir-tohumu",
-          "domain": "tktohum.com.tr",
-          "title": "Mısır Tohumu - Tarım Kredi Tohumculuk A.Ş.",
-          "turkish_domain": true,
-          "last_seen": "20261218T153521Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.21162/pakjas/19.7872",
-          "url": "https://doi.org/10.21162/pakjas/19.7872",
-          "title": "FARM LEVEL IMPACTS OF CREDIT CONSTRAINTS ON AGRICULTURAL INVESTMENT AND INCOME",
-          "year": 2022,
-          "venue": "Pakistan Journal of Agricultural Sciences",
-          "authors": [
-            "., Amanullah",
-            "Jing, Wang"
-          ],
-          "cited_by": 38,
-          "term_overlap": 5,
-          "open_access": "https://doi.org/10.21162/pakjas/19.7872",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3193488270"
-        },
-        {
-          "doi": "10.7896/j.2180",
-          "url": "https://doi.org/10.7896/j.2180",
-          "title": "The impact of non-farm activities on agricultural investment in Vietnam: the difference made by credit constraints levels",
-          "year": 2021,
-          "venue": "Studies in Agricultural Economics",
-          "authors": [],
-          "cited_by": 21,
-          "term_overlap": 5,
-          "open_access": "https://studies.hu/wp-content/uploads/2021/12/2180_Nguyen.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4200483647"
-        },
-        {
-          "doi": "10.1017/aae.2020.25",
-          "url": "https://doi.org/10.1017/aae.2020.25",
-          "title": "Off-farm Income, Credit Constraints, and Farm Investment",
-          "year": 2020,
-          "venue": "Journal of Agricultural and Applied Economics",
-          "authors": [
-            "Key, Nigel"
-          ],
-          "cited_by": 48,
-          "term_overlap": 4,
-          "open_access": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FD4EC98F8F9AAB3AD0E5366F73C1EF9E/S1074070820000255a.pdf/div-class-title-off-farm-income-credit-constraints-and-farm-investment-div.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3111919833"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "72b244daf90e11c7",
       "agrovoc": [
         "c_14477"
@@ -10606,7 +10709,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -10671,7 +10774,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.antalyaborsa.org.tr/_fm/221-202205312205471.pdf",
@@ -12166,7 +12269,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -12755,25 +12858,25 @@
       "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
-          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
-          "domain": "piyasa.stb.org.tr",
-          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
-          "url": "https://www.aa.com.tr/tr/bilim-teknoloji/anadolunun-kirac-topraklarinda-verimi-artiran-5-cesit-yerli-soya-tohumu-gelistirildi/3793318",
-          "domain": "aa.com.tr",
-          "title": "Anadolu'nun kıraç topraklarında verimi artıran 5 çeşit yerli soya ...",
+          "url": "https://www.agromark.com.tr/soya-fasulyesi/",
+          "domain": "agromark.com.tr",
+          "title": "SOYA FASÜLYESİ - Agromark İthalat ve İhracat Ltd. Şti.",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
           "domain": "secertarim.com.tr",
           "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -13068,109 +13171,6 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
-    },
-    {
-      "id": "d71d5e3140bd5399",
-      "agrovoc": [
-        "c_12926"
-      ],
-      "type": "practice_absent",
-      "title": "Olive polyphenols for resilient animal production — Türkiye karşılığı bulunamadı",
-      "topic": "livestock",
-      "metric": null,
-      "subjects": [
-        "olive"
-      ],
-      "evidence": [
-        "https://doi.org/10.1163/2049257x-20231001",
-        "https://doi.org/10.15414/afz.2020.23.mi-fpap.105-111",
-        "https://eaap.org/olive-polyphenols-for-resilient-animal-production/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "eaap.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://eaap.org/olive-polyphenols-for-resilient-animal-production/",
-      "development_title": "Olive polyphenols for resilient animal production",
-      "development_region": "Avrupa",
-      "development_published": "2026-11-24",
-      "world_titles": [
-        "Olive polyphenols for resilient animal production"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://dergipark.org.tr/tr/download/article-file/447901",
-          "domain": "dergipark.org.tr",
-          "title": "türkiye'de zeytin yetiştiriciliğinin durumu ve ülkemizde ... - DergiPark",
-          "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
-        },
-        {
-          "url": "https://www.adtarim.com.tr/zeytin-hakkinda",
-          "domain": "adtarim.com.tr",
-          "title": "Zeytin Hakkında - AD Tarım",
-          "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
-        },
-        {
-          "url": "https://www.tarimorman.gov.tr/BUGEM/kumelenme/Belgeler/Budama/Zeytin%20Yeti%C5%9Ftiricili%C4%9Fi.pdf",
-          "domain": "tarimorman.gov.tr",
-          "title": "Zeytin Yetiştiriciliği",
-          "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.15414/afz.2020.23.mi-fpap.105-111",
-          "url": "https://doi.org/10.15414/afz.2020.23.mi-fpap.105-111",
-          "title": "Effect of the supplementation of olive leaves and olive cake on growth performance and bone mineralisation of broiler chickens",
-          "year": 2020,
-          "venue": "Acta fytotechnica et zootechnica",
-          "authors": [
-            "Pečjak, Manca"
-          ],
-          "cited_by": 22,
-          "term_overlap": 2,
-          "open_access": "https://afz.fapz.uniag.sk/legacy/journal/index.php/on_line/article/download/677/677-4086-1-PB.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3102384304"
-        },
-        {
-          "doi": "10.1163/2049257x-20231001",
-          "url": "https://doi.org/10.1163/2049257x-20231001",
-          "title": "The effect of dietary olive polyphenols on markers of inflammation and bodyweight in senior domestic cats",
-          "year": 2024,
-          "venue": "Journal of Applied Animal Nutrition",
-          "authors": [
-            "Thomas, D.G.",
-            "Dyer, P.",
-            "Andrews, C.J."
-          ],
-          "cited_by": 3,
-          "term_overlap": 2,
-          "open_access": "https://brill.com/downloadpdf/view/journals/jaan/aop/article-10.1163-2049257x-20231001/article-10.1163-2049257x-20231001.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4392761220"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d7812e5e03a18230",
@@ -13510,21 +13510,21 @@
           "domain": "dogruhaber.com.tr",
           "title": "Domates tarımında devrim - | Doğruhaber",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://smartsera.tr/",
           "domain": "smartsera.tr",
           "title": "Smart Sera: Sera Robotik Drip & Drenaj Ölçüm İstasyonu",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://www.aa.com.tr/tr/bilim-teknoloji/liseli-gencler-robotik-sistemli-topraksiz-serada-sebze-meyve-yetistiriyor/1953589",
           "domain": "aa.com.tr",
           "title": "Liseli gençler robotik sistemli topraksız serada sebze meyve yetiştiriyor",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -13615,7 +13615,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -13678,7 +13678,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/34238",
@@ -13741,7 +13741,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -13885,25 +13885,25 @@
       "last_seen": "2026-12-19",
       "possible_turkey_counterparts": [
         {
-          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
-          "domain": "piyasa.stb.org.tr",
-          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://www.agromark.com.tr/soya-fasulyesi/",
           "domain": "agromark.com.tr",
           "title": "SOYA FASÜLYESİ - Agromark İthalat ve İhracat Ltd. Şti.",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
           "domain": "secertarim.com.tr",
           "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -14927,6 +14927,132 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W3099602746"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "7c032f49617ebaa9",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Defining the value of circularity in beef cattle production systems — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agsy.2018.11.005",
+        "https://doi.org/10.1093/af/vfag042",
+        "https://doi.org/10.1139/cjas-2020-0022",
+        "https://eaap.org/defining-the-value-of-circularity-in-beef-cattle-production-systems/"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "eaap.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://eaap.org/defining-the-value-of-circularity-in-beef-cattle-production-systems/",
+      "development_title": "Defining the value of circularity in beef cattle production systems",
+      "development_region": "Avrupa",
+      "development_published": "2026-11-24",
+      "world_titles": [
+        "Defining the value of circularity in beef cattle production systems"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
+          "domain": "emekyem.com.tr",
+          "title": "Büyükbaş Yemleri - Emek Yem",
+          "turkish_domain": true,
+          "last_seen": "20261219T023914Z"
+        },
+        {
+          "url": "https://kayseriyem.com.tr/sigir-besi-konsantre-yemi",
+          "domain": "kayseriyem.com.tr",
+          "title": "Sığır Besi Konsantre Yemi | Kayseri Yem A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261219T023914Z"
+        },
+        {
+          "url": "https://www.ankarayem.com.tr/soylum-sigir-besi-yemi-50.html",
+          "domain": "ankarayem.com.tr",
+          "title": "Soylum Sığır Besi Yemi - Ankara Yem",
+          "turkish_domain": true,
+          "last_seen": "20261219T023914Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/af/vfag042",
+          "url": "https://doi.org/10.1093/af/vfag042",
+          "title": "Defining the value of circularity in beef cattle production systems",
+          "year": 2026,
+          "venue": "Animal Frontiers",
+          "authors": [
+            "Werth, Samantha J",
+            "Lai, Ellen",
+            "Klopatek, Sarah C"
+          ],
+          "cited_by": 1,
+          "term_overlap": 7,
+          "open_access": "https://academic.oup.com/af/article-pdf/16/5/76/72116757/vfag042.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7222937967"
+        },
+        {
+          "doi": "10.1016/j.agsy.2018.11.005",
+          "url": "https://doi.org/10.1016/j.agsy.2018.11.005",
+          "title": "Environmental footprints of beef cattle production in the United States",
+          "year": 2018,
+          "venue": "Agricultural Systems",
+          "authors": [
+            "Rotz, C. Alan",
+            "Asem-Hiablie, Senorpe",
+            "Place, Sara",
+            "Thoma, Greg"
+          ],
+          "cited_by": 359,
+          "term_overlap": 3,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0308521X18305675/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2902640353"
+        },
+        {
+          "doi": "10.1139/cjas-2020-0022",
+          "url": "https://doi.org/10.1139/cjas-2020-0022",
+          "title": "Strategies to improve the efficiency of beef cattle production",
+          "year": 2020,
+          "venue": "Canadian Journal of Animal Science",
+          "authors": [
+            "Terry, Stephanie A.",
+            "Basarab, John A.",
+            "Guan, Le Luo",
+            "McAllister, Tim A."
+          ],
+          "cited_by": 210,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.1139/cjas-2020-0022",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3045238561"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -16137,21 +16263,21 @@
           "domain": "acikders.ankara.edu.tr",
           "title": "KOYUN YETİŞTİRİCİLİĞİNDE ÜRETİM SİSTEMLERİ",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://acikerisim.uludag.edu.tr/server/api/core/bitstreams/f1b36caf-7454-4cbb-8e90-2b333360549a/content",
           "domain": "acikerisim.uludag.edu.tr",
           "title": "Türkiye Koyun Islahı Stratejisi",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
-          "url": "https://dergipark.org.tr/tr/download/article-file/41724",
-          "domain": "dergipark.org.tr",
-          "title": "DOĞU ANADOLU BÖLGESİNDE ORGANİK KOYUN YETİŞRİRİCİLİĞİ",
+          "url": "https://www.konyadayatirim.gov.tr/assets/upload/dosyalar/kucukbas-hayvancilik-uretici-rehberi-kop.pdf",
+          "domain": "konyadayatirim.gov.tr",
+          "title": "ÜRETİCİ REHBERİ – KÜÇÜKBAŞ HAYVANCILIK - Konyada Yatırım",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -17554,132 +17680,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17"
-    },
-    {
-      "id": "7c032f49617ebaa9",
-      "agrovoc": [
-        "c_1391"
-      ],
-      "type": "practice_absent",
-      "title": "Defining the value of circularity in beef cattle production systems — Türkiye karşılığı bulunamadı",
-      "topic": "feed",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.agsy.2018.11.005",
-        "https://doi.org/10.1093/af/vfag042",
-        "https://doi.org/10.1139/cjas-2020-0022",
-        "https://eaap.org/defining-the-value-of-circularity-in-beef-cattle-production-systems/"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "eaap.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://eaap.org/defining-the-value-of-circularity-in-beef-cattle-production-systems/",
-      "development_title": "Defining the value of circularity in beef cattle production systems",
-      "development_region": "Avrupa",
-      "development_published": "2026-11-24",
-      "world_titles": [
-        "Defining the value of circularity in beef cattle production systems"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
-          "domain": "emekyem.com.tr",
-          "title": "Büyükbaş Yemleri - Emek Yem",
-          "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
-        },
-        {
-          "url": "https://kayseriyem.com.tr/sigir-besi-konsantre-yemi",
-          "domain": "kayseriyem.com.tr",
-          "title": "Sığır Besi Konsantre Yemi | Kayseri Yem A.Ş",
-          "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
-        },
-        {
-          "url": "https://www.ankarayem.com.tr/soylum-sigir-besi-yemi-50.html",
-          "domain": "ankarayem.com.tr",
-          "title": "Soylum Sığır Besi Yemi - Ankara Yem",
-          "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1093/af/vfag042",
-          "url": "https://doi.org/10.1093/af/vfag042",
-          "title": "Defining the value of circularity in beef cattle production systems",
-          "year": 2026,
-          "venue": "Animal Frontiers",
-          "authors": [
-            "Werth, Samantha J",
-            "Lai, Ellen",
-            "Klopatek, Sarah C"
-          ],
-          "cited_by": 1,
-          "term_overlap": 7,
-          "open_access": "https://academic.oup.com/af/article-pdf/16/5/76/72116757/vfag042.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7222937967"
-        },
-        {
-          "doi": "10.1016/j.agsy.2018.11.005",
-          "url": "https://doi.org/10.1016/j.agsy.2018.11.005",
-          "title": "Environmental footprints of beef cattle production in the United States",
-          "year": 2018,
-          "venue": "Agricultural Systems",
-          "authors": [
-            "Rotz, C. Alan",
-            "Asem-Hiablie, Senorpe",
-            "Place, Sara",
-            "Thoma, Greg"
-          ],
-          "cited_by": 359,
-          "term_overlap": 3,
-          "open_access": "https://www.sciencedirect.com/science/article/pii/S0308521X18305675/pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2902640353"
-        },
-        {
-          "doi": "10.1139/cjas-2020-0022",
-          "url": "https://doi.org/10.1139/cjas-2020-0022",
-          "title": "Strategies to improve the efficiency of beef cattle production",
-          "year": 2020,
-          "venue": "Canadian Journal of Animal Science",
-          "authors": [
-            "Terry, Stephanie A.",
-            "Basarab, John A.",
-            "Guan, Le Luo",
-            "McAllister, Tim A."
-          ],
-          "cited_by": 210,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.1139/cjas-2020-0022",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3045238561"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8e1aeaf9e19eeeb2",
@@ -20004,21 +20004,21 @@
           "domain": "dergipark.org.tr",
           "title": "Kuru Soğan Üreticilerinin Üretim ve Pazarlama Süreçlerinin ...",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/So%C4%9Fan%20Yeti%C5%9Ftiricili%C4%9Fi.pdf",
           "domain": "megep.meb.gov.tr",
           "title": "BAHÇECİLİK SOĞAN YETİŞTİRİCİLİĞİ - || MEGEP ||",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://www.aksun.com.tr/public/tr/product/onion",
           "domain": "aksun.com.tr",
           "title": "Soğan | Aksun Tarımsal Ürünler A.Ş.",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -20351,21 +20351,21 @@
           "domain": "megep.meb.gov.tr",
           "title": "GIDA TEKNOLOJİSİ BAL İŞLEME - || MEGEP ||",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
           "url": "https://aa.com.tr/tr/ekonomi/turkiye-bal-uretiminde-dunyada-ilkleri-zorluyor/4159741",
           "domain": "aa.com.tr",
           "title": "Türkiye bal üretiminde dünyada ilkleri zorluyor - Anadolu Ajansı",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         },
         {
-          "url": "https://abholding.com.tr/tr/icerik/detay/2099/ari-yemi-ve-sivi-ari-yemi-uretim-tesisi",
-          "domain": "abholding.com.tr",
-          "title": "Arı Yemi ve Sıvı Arı Yemi Üretim Tesisi - Anadolu Birlik Holding",
+          "url": "https://dergipark.org.tr/tr/download/article-file/315991",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Arıcılığın Mevcut Durumu ve Bal Üretim Öngörüsü",
           "turkish_domain": true,
-          "last_seen": "20261219T010407Z"
+          "last_seen": "20261219T023914Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
