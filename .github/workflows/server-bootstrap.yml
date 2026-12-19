@@ -64,6 +64,25 @@ jobs:
       USER_NAME: ${{ secrets.SERVER_USER }}
       FINGERPRINT: ${{ secrets.SERVER_HOST_FINGERPRINT }}
     steps:
+      - name: Dal koruması (yazma yapan adımlar yalnız main; denetim B04)
+        # 15 Aralık 2026'da birleşmemiş bir dal (2ec895a) deploy ile üretime kuruldu (rapor B04). Sunucuda yazma yapan
+        # her adım yalnız main'den çalışır. Salt okunur check ve status main dışında da çalışabilir; o durumda
+        # sunucuya gönderilen bootstrap.sh main'den alınır (dalın kendi betiği root ile çalıştırılmaz).
+        # Sınır: workflow_dispatch bu dosyayı da tetiklenen daldan okur; bu denetim kazara çalıştırmayı engeller,
+        # dosyayı bilerek değiştiren dalı engellemez. Kesin engel: SSH sırlarının yalnız main'e açık bir
+        # GitHub Environment'ta tutulması (depo ayarı, yetkili editör).
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          case "$STEP" in
+            check|status) echo "Salt okunur adım: $STEP (ref: $REF)" ;;
+            *)
+              if [ "$REF" != "refs/heads/main" ]; then
+                echo "::error::'$STEP' sunucuda yazma yapar; yalnız main'den çalışır (bu çalıştırma: $REF). Durduruldu."
+                exit 1
+              fi
+              echo "Yazma yapan adım main'den: $STEP" ;;
+          esac
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
@@ -100,7 +119,7 @@ jobs:
         # Editör kararı (14 Aralık 2026): yapay zekâ dahil her şey sunucuda. Anahtarlar ssh'nin standart girdisinden
         # /etc/agroengine/ai.env'e (640 root:agroengine) yazılır; loga yalnız ad listesi düşer.
         # Ücretli/kapalı sağlayıcılar (Anthropic, Mistral, SambaNova, Ollama) taşınmaz. DeepSeek sınırları kodda kalır.
-        if: inputs.step == 'deploy' || inputs.step == 'ai-anahtar'
+        if: (inputs.step == 'deploy' || inputs.step == 'ai-anahtar') && github.ref == 'refs/heads/main'
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -128,7 +147,7 @@ jobs:
         # GitHub secret'ındaki TÜİK anahtarı /etc/agroengine/tuik-api-key dosyasına (640 root:agroengine) yazılır;
         # döngü tuik_sdmx adımını bu dosya okunabiliyorsa çalıştırır. Anahtar ssh'nin standart girdisinden gider,
         # komut satırına ve loga yazılmaz. Secret boşsa sunucudaki dosyaya dokunulmaz.
-        if: inputs.step == 'deploy'
+        if: inputs.step == 'deploy' && github.ref == 'refs/heads/main'
         env:
           TUIK_API_KEY: ${{ secrets.TUIK_API_KEY || secrets.TUIK_SDMX_API_KEY }}
         run: |
@@ -142,7 +161,7 @@ jobs:
                chgrp agroengine /etc/agroengine/tuik-api-key.new && chmod 640 /etc/agroengine/tuik-api-key.new && \
                mv /etc/agroengine/tuik-api-key.new /etc/agroengine/tuik-api-key && echo tuik-anahtari-kuruldu'
       - name: İş başlatma anahtarını sunucuya kur (yalnızca dispatch-token)
-        if: inputs.step == 'dispatch-token'
+        if: inputs.step == 'dispatch-token' && github.ref == 'refs/heads/main'
         env:
           DISPATCH_TOKEN: ${{ secrets.SERVER_DISPATCH_TOKEN }}
         run: |
@@ -157,7 +176,7 @@ jobs:
       - name: Salt okunur köprü sırlarını sunucuya yaz (bridge-setup)
         # MZA_READ_TOKEN ve CF_TUNNEL_TOKEN ssh standart girdisinden gider. Komut satırına, loga ve birim dosyasına yazılmaz.
         # Değer üretilmez; uzunluk betikte denetlenir, standart hataya yalnız "değer yazılmadı" düşer.
-        if: inputs.step == 'bridge-setup'
+        if: inputs.step == 'bridge-setup' && github.ref == 'refs/heads/main'
         env:
           MZA_READ_TOKEN: ${{ secrets.MZA_READ_TOKEN }}
           CF_TUNNEL_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
@@ -185,14 +204,29 @@ jobs:
           else
             echo "uzak tünel doğrulama bilgisi sağlanmadı"
           fi
+      - name: main'deki bootstrap.sh (main dışı salt okunur adım)
+        if: github.ref != 'refs/heads/main' && (inputs.step == 'check' || inputs.step == 'status')
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          path: main-kod
+          persist-credentials: false
       - name: Adımı çalıştır
-        if: inputs.step != 'dispatch-token'
+        if: inputs.step != 'dispatch-token' && (github.ref == 'refs/heads/main' || inputs.step == 'check' || inputs.step == 'status')
+        env:
+          REF: ${{ github.ref }}
         run: |
+          # Sunucuda root ile çalışacak betik: main'de dalın kendi betiği; main dışında yalnız check/status ve main'in betiği.
+          SCRIPT=scripts/server/bootstrap.sh
+          if [ "$REF" != "refs/heads/main" ]; then
+            case "$STEP" in check|status) SCRIPT=main-kod/scripts/server/bootstrap.sh ;; *) echo "::error::main dışı yazma adımı"; exit 1 ;; esac
+          fi
+          echo "Betik: $SCRIPT"
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$USER_NAME@$HOST" \
-              "SSH_PORT=$PORT DEPLOY_REF=$GITHUB_SHA bash -s -- $STEP" < scripts/server/bootstrap.sh
+              "SSH_PORT=$PORT DEPLOY_REF=$GITHUB_SHA bash -s -- $STEP" < "$SCRIPT"
       - name: Şifre kapatıldıktan sonra anahtarla yeniden bağlan
-        if: inputs.step == 'disable-password'
+        if: inputs.step == 'disable-password' && github.ref == 'refs/heads/main'
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes \
               -o ConnectTimeout=20 "$USER_NAME@$HOST" 'echo anahtarla-giris-calisiyor'
