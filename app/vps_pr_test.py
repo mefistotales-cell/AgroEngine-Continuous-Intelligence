@@ -826,6 +826,7 @@ def kimlik_v2(cikti):
         r["v1"] = {"kimlik_surumu": rv1.get("kimlik_surumu"), "giren": rv1.get("giren"), "islenen": rv1.get("islenen"),
                    "atlanan": rv1.get("atlanan_sayi"), "tutar": rv1.get("tutar"), "mutabakat": rv1.get("mutabakat"),
                    "sure_sn": round(time.time() - t, 1)}
+        del rv1  # özet alanlar ayrıldı; büyük sonuç sözlüğü bellekten bırakılır
         v1_aday = _kv2_aday_inceleme(db)
         r["adimlar"]["v1"] = kimlik_v2_adim_olcumu(db, "v1")
         r["kuyruk_anlik"] = {}
@@ -841,6 +842,7 @@ def kimlik_v2(cikti):
                 "sure_sn": round(time.time() - t, 1)}
             r["adimlar"][kosu] = kimlik_v2_adim_olcumu(db, kosu, v1_aday)
             r["kuyruk_anlik"][kosu] = _kv2_kuyruk_anlik(db)
+            del x, kim  # sonraki koşu ve T5 öncesi koşu sonucu referansları bırakılır
         r["yinelenen_anahtar_mutabakati"] = _kv2_yinelenen_mutabakat(kopya)
         r["gorev"] = _kv2_gorev(kopya)
         r["t5"] = _kv2_t5(kopya, hedef / "t5")

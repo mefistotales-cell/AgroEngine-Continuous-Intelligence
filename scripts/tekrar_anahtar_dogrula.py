@@ -384,6 +384,78 @@ def _eslesme_tablosu_yaz(sqlite_yol, csv_yol):
         con.close()
 
 
+_ENVANTER_PARCA_BOYUTU = 10000
+
+
+def _envanter_parca_yaz(dizin, no, dizeler):
+    import struct
+    dizeler.sort()
+    yol = Path(dizin) / f"parca_{no:06d}.bin"
+    with yol.open("wb") as fh:
+        for d in dizeler:
+            b = d.encode("utf-8", "surrogatepass")
+            fh.write(struct.pack(">Q", len(b)))
+            fh.write(b)
+    return yol
+
+
+def _envanter_parca_oku(yol):
+    import struct
+    with open(yol, "rb") as fh:
+        while True:
+            bas = fh.read(8)
+            if not bas:
+                return
+            (n,) = struct.unpack(">Q", bas)
+            yield fh.read(n).decode("utf-8", "surrogatepass")
+
+
+def _envanter_ozetine_besle(h, dizeler, durum):
+    for d in dizeler:
+        if durum[0]:
+            h.update(b", ")
+        h.update(repr(d).encode())
+        durum[0] = True
+        durum[1] += 1
+
+
+def _akis_ozeti(imlec, parca=_ENVANTER_PARCA_BOYUTU):
+    """(satır sayısı, icerik_ozeti) — sıralı satır repr listesinin SHA-256 özeti, parça parça dış sıralamayla."""
+    import heapq
+    import tempfile
+    h = hashlib.sha256()
+    h.update(b"[")
+    durum = [False, 0]
+    tampon = []
+    yollar = []
+    gecici = None
+    try:
+        while True:
+            satirlar = imlec.fetchmany(parca)
+            if not satirlar:
+                break
+            tampon.extend(map(repr, satirlar))
+            del satirlar
+            if len(tampon) > parca or (yollar and tampon):
+                if gecici is None:
+                    gecici = tempfile.mkdtemp(prefix="sqlite_envanter_")
+                yollar.append(_envanter_parca_yaz(gecici, len(yollar), tampon))
+                tampon = []
+        if not yollar:
+            tampon.sort()
+            _envanter_ozetine_besle(h, tampon, durum)
+        else:
+            if tampon:
+                yollar.append(_envanter_parca_yaz(gecici, len(yollar), tampon))
+                tampon = []
+            _envanter_ozetine_besle(h, heapq.merge(*(_envanter_parca_oku(y) for y in yollar)), durum)
+    finally:
+        if gecici is not None:
+            shutil.rmtree(gecici)
+    h.update(b"]")
+    return durum[1], h.hexdigest()
+
+
 def sqlite_envanteri(yol):
     """Test veritabanı envanteri: tablo → satır sayısı ve sıradan bağımsız içerik özeti; sinif_gecmisi için koşu ve
     depo kırılımı. Dosya yoksa boş envanter (ilk koşu başlangıcı)."""
@@ -394,9 +466,8 @@ def sqlite_envanteri(yol):
     try:
         tablo = {}
         for (ad,) in con.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1"):
-            satirlar = con.execute(f'SELECT * FROM "{ad}"').fetchall()
-            tablo[ad] = {"satir": len(satirlar),
-                         "icerik_ozeti": hashlib.sha256(repr(sorted(map(repr, satirlar))).encode()).hexdigest()}
+            n, ozet = _akis_ozeti(con.execute(f'SELECT * FROM "{ad}"'))
+            tablo[ad] = {"satir": n, "icerik_ozeti": ozet}
         kirilim = defaultdict(dict)
         if "sinif_gecmisi" in tablo:
             for kosu, depo, n in con.execute("SELECT kosu, depo, COUNT(*) FROM sinif_gecmisi GROUP BY 1, 2 ORDER BY 1, 2"):
@@ -410,8 +481,7 @@ def _kosu_gecmisi_ozeti(yol, kosu):
     import sqlite3
     con = sqlite3.connect(yol)
     try:
-        satirlar = con.execute("SELECT * FROM sinif_gecmisi WHERE kosu=?", (kosu,)).fetchall()
-        return len(satirlar), hashlib.sha256(repr(sorted(map(repr, satirlar))).encode()).hexdigest()
+        return _akis_ozeti(con.execute("SELECT * FROM sinif_gecmisi WHERE kosu=?", (kosu,)))
     finally:
         con.close()
 
@@ -535,32 +605,45 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
     def kim():
         k = _katman(yeni)
         return {"kimlik": k} if k is not None else {}
+    import gc
     r1 = o.calistir(kayitlar(db, None, yeni), yol, sozluk=sozluk, kosu="t5_1", **kim())
+    k1 = _kararlar_anahtara_gore(r1)
+    r1_kimlik = r1.get("kimlik")
+    r1_ozet_alan = {"girdi_kayit": len(r1["kararlar"]) + len(r1["atlanan"]), "karar": len(r1["kararlar"]),
+                    "atlanan": len(r1["atlanan"]), "farkli_anahtar": len({k["anahtar"] for k in r1["kararlar"]}),
+                    "yazim_kural": r1["yazim"]["kural"], "yazim_son": r1["yazim"]["son"]}
+    del r1
+    gc.collect()
     env["kosu_1_bitis"] = sqlite_envanteri(yol)
     gecmis1_once = _kosu_gecmisi_ozeti(yol, "t5_1")
     env["kosu_2_baslangic"] = sqlite_envanteri(yol)
     once_yol = calisma / "t5_kosu2_oncesi.sqlite"  # içerik bütünlüğü için ikinci koşu öncesi anlık kopya
     shutil.copy2(yol, once_yol)
     r2 = o.calistir(kayitlar(db, None, yeni), yol, sozluk=sozluk, kosu="t5_2", **kim())
+    k2 = _kararlar_anahtara_gore(r2)
+    r2_kimlik = r2.get("kimlik")
+    r2_ozet_alan = {"girdi_kayit": len(r2["kararlar"]) + len(r2["atlanan"]), "karar": len(r2["kararlar"]),
+                    "atlanan": len(r2["atlanan"]), "farkli_anahtar": len({k["anahtar"] for k in r2["kararlar"]}),
+                    "yazim_kural": r2["yazim"]["kural"], "yazim_son": r2["yazim"]["son"]}
+    del r2
+    gc.collect()
     env["kosu_2_bitis"] = sqlite_envanteri(yol)
     gecmis1_sonra = _kosu_gecmisi_ozeti(yol, "t5_1")
     with (Path(rapor_dizin) / "T5_envanter.json").open("x", encoding="utf-8") as fh:
         json.dump(env, fh, ensure_ascii=False, indent=1)
 
-    def ozet(r, bas, bit, kosu):
-        return {"kosu": kosu, "girdi_kayit": len(r["kararlar"]) + len(r["atlanan"]), "karar": len(r["kararlar"]),
-                "atlanan": len(r["atlanan"]), "farkli_anahtar": len({k["anahtar"] for k in r["kararlar"]}),
-                "yazim_kural": r["yazim"]["kural"], "yazim_son": r["yazim"]["son"],
+    def ozet(alan, bas, bit, kosu):
+        return {"kosu": kosu, **alan,
                 "sinif_gecmisi_bu_kosu_depo": bit["sinif_gecmisi_kosu_depo"].get(kosu, {}),
                 "tablo_baslangic": {t: v["satir"] for t, v in bas["tablo"].items()},
                 "tablo_bitis": {t: v["satir"] for t, v in bit["tablo"].items()}}
 
-    o1 = ozet(r1, env["kosu_1_baslangic"], env["kosu_1_bitis"], "t5_1")
-    o2 = ozet(r2, env["kosu_2_baslangic"], env["kosu_2_bitis"], "t5_2")
+    o1 = ozet(r1_ozet_alan, env["kosu_1_baslangic"], env["kosu_1_bitis"], "t5_1")
+    o2 = ozet(r2_ozet_alan, env["kosu_2_baslangic"], env["kosu_2_bitis"], "t5_2")
     b2, s2 = env["kosu_2_baslangic"]["tablo"], env["kosu_2_bitis"]["tablo"]
     artis = {t: s2[t]["satir"] - b2.get(t, {}).get("satir", 0) for t in s2 if s2[t]["satir"] != b2.get(t, {}).get("satir", 0)}
-    katman_etkin = r2.get("kimlik") is not None
-    beklenen_n = {"gelis_gecmisi": (r2.get("kimlik") or {}).get("gelis_cifti"), "kosu": T5_KOSU_BEKLENEN_ARTIS}
+    katman_etkin = r2_kimlik is not None
+    beklenen_n = {"gelis_gecmisi": (r2_kimlik or {}).get("gelis_cifti"), "kosu": T5_KOSU_BEKLENEN_ARTIS}
     if katman_etkin or "gelis_kosulari" in b2 or "gelis_kosulari" in s2:
         beklenen_n["gelis_kosulari"] = T5_GELIS_KOSULARI_BEKLENEN_ARTIS
     # artış sözlüğü değişmeyen tabloları içermez; tam sayı zorunluluğu için fark doğrudan hesaplanır
@@ -572,7 +655,6 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
             beklenmeyen_artis[t] = n
     yeni_surum_tablo = sum(env["kosu_2_bitis"]["sinif_gecmisi_kosu_depo"].get("t5_2", {}).values())
     yeni_surum_yazim = o2["yazim_kural"]["yeni_surum"] + o2["yazim_son"]["yeni_surum"]
-    k1, k2 = _kararlar_anahtara_gore(r1), _kararlar_anahtara_gore(r2)
     farkli = sorted(a for a in set(k1) | set(k2) if k1.get(a) != k2.get(a))
     if farkli:
         with (Path(rapor_dizin) / "T5_karar_farklari.csv").open("x", encoding="utf-8", newline="") as fh:
@@ -586,7 +668,7 @@ def t5_ikinci_kosu(db, calisma, yeni, sozluk, rapor_dizin):
           "ikinci_kosu_tablo_artisi": artis, "beklenen_artis_gerekcesi": {t: T5_ARTISI_BEKLENEN[t] for t in artis
                                                                           if t in T5_ARTISI_BEKLENEN},
           "beklenen_artis_sayisi": dict(beklenen_n), "zorunlu_artis_olculen": zorunlu_fark,
-          "kimlik_katmani": {"kosu_1": r1.get("kimlik"), "kosu_2": r2.get("kimlik")},
+          "kimlik_katmani": {"kosu_1": r1_kimlik, "kosu_2": r2_kimlik},
           "karar_karsilastirma": {"alanlar": list(T5_KARAR_ALANI), "kosu_1_anahtar": len(k1), "kosu_2_anahtar": len(k2),
                                   "farkli_anahtar": len(farkli), "ornek": farkli[:20],
                                   "dosya": "T5_karar_farklari.csv" if farkli else None},
@@ -903,6 +985,8 @@ def ana(argv=None):
                  "--inh-caps=-all", "--bounding-set=-all"] + komut
     ortam = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(cikti / "calisma"), "PYTHONHASHSEED": "0",
              "PYTHONPATH": str(ROOT)}
+    if os.environ.get("TMPDIR"):
+        ortam["TMPDIR"] = os.environ["TMPDIR"]
     k = subprocess.run(komut, env=ortam, capture_output=True, text=True)
     isci_yol = cikti / "rapor" / "isci.json"
     isci_r = json.loads(isci_yol.read_text(encoding="utf-8")) if isci_yol.exists() else {
