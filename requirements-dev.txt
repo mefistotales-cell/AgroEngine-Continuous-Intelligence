@@ -3,3 +3,8 @@ pytest==8.3.4
 pytest-cov==6.0.0
 jsonschema==4.23.0
 ruff==0.16.9
+# B13: iklim betiği testleri (tests/test_chirps_il.py, tests/test_era5land_il.py) numpy ister. Yalnız test bağımlılığıdır;
+# iklim workflow'larının çalışma zamanı kurulumu ayrı değerlendirilir.
+numpy>=1.26,<3
+# B13: pdfplumber testleri (tests/test_sekil_verisi.py, tests/test_tob_belge.py). Aralık requirements-server.txt ile aynı.
+pdfplumber>=0.11,<0.12
