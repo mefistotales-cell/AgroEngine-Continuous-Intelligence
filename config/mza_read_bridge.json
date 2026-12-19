@@ -1,0 +1,23 @@
+{
+  "aciklama": "Çukurova Defteri haber odası salt okunur köprü (Aşama 5). Yayın kapalı. API MZA-Research-Core içindedir; bu depoya kopyalanmaz. 8765 ve 8888 tünele açılmaz.",
+  "publish_enabled": false,
+  "publish_bridge": "off",
+  "bind_host": "127.0.0.1",
+  "port": 8788,
+  "workers": 1,
+  "forbidden_ports": [8765, 8888],
+  "snapshot_dir": "/var/lib/agroengine/snapshot",
+  "snapshot_name": "research-readonly.duckdb",
+  "snapshot_mode": "0640",
+  "env_file": "/etc/agroengine/mza-read.env",
+  "env_mode": "0600",
+  "tunnel_env_file": "/etc/agroengine/cloudflared.env",
+  "archive_source": "/var/lib/agroengine/research.duckdb",
+  "api_module": "app.mza_read_api:app",
+  "api_repo": "MZA-Research-Core",
+  "api_path": "app/mza_read_api.py",
+  "api_root": "/opt/mza-research-core",
+  "token_env": "MZA_READ_TOKEN",
+  "token_min_length": 40,
+  "status_path": "/v1/status"
+}

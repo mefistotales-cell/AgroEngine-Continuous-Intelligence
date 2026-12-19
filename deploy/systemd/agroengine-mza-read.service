@@ -1,0 +1,35 @@
+[Unit]
+Description=MZA salt okunur API (127.0.0.1:8788; yayın yok)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=agroengine
+Group=agroengine
+# API bu depoda yok. MZA-Research-Core app/mza_read_api.py ayrı kurulur (varsayılan /opt/mza-research-core).
+# MZA_APP_ROOT, MZA_UVICORN_APP, MZA_ARCHIVE_SNAPSHOT ve MZA_READ_TOKEN ortam dosyasından gelir.
+Environment=MZA_APP_ROOT=/opt/mza-research-core
+Environment=MZA_UVICORN_APP=app.mza_read_api:app
+Environment=MZA_ARCHIVE_SNAPSHOT=/var/lib/agroengine/snapshot/research-readonly.duckdb
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/etc/agroengine/mza-read.env
+# Ortam dosyası bu anahtarı açamaz.
+Environment=PUBLISH_BRIDGE=off
+# $$ systemd'de $ olur; kabuk MZA_APP_ROOT içinde uvicorn'u başlatır. Adres ve port sabit.
+ExecStart=/bin/bash -c 'cd "$$MZA_APP_ROOT" && exec /opt/agroengine/venv/bin/uvicorn "$$MZA_UVICORN_APP" --host 127.0.0.1 --port 8788 --workers 1'
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/var/lib/agroengine/snapshot
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

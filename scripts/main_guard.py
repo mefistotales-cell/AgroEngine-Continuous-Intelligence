@@ -1,7 +1,9 @@
 """main/data koruma uyarısı (ikinci savunma hattı).
 
 Depo herkese açıktır ve GitHub ruleset'leri bu depoda açılabilir: `data` için ruleset 16 Aralık 2026'dan beri
-etkindir; `main` için `.github/rulesets/main-protection.json` yetkili editör tarafından depo ayarlarından açılır.
+etkindir. Main koruma kural kümesi etkin ("Protect main", ruleset 29840283, 17 Aralık 2026 19.06 UTC). Doğrudan
+push, force push ve dal silme engellenmiştir. Zorunlu CI durum kontrolleri henüz etkin olmadığından B02
+tamamlanmamıştır: kontrolleri geçmemiş bir PR'ın birleştirilmesini şu an yalnız bu betik (olaydan sonra) görür.
 Eski "ücretsiz planda ruleset açılamaz" varsayımı geçersizdir (güvenilirlik denetimi B02, 17 Aralık 2026).
 Ruleset asıl engeldir; bu betik engellemez, olaydan sonra uyarır ve ruleset devre dışı kalırsa ya da atlanırsa
 iz bırakır:

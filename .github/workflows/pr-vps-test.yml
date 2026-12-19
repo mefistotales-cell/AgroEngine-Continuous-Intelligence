@@ -2,6 +2,7 @@ name: PR VPS test
 # Yayın kapısı kapalı. Bu iş akışı üretimi kurmaz, agroengine-cycle ve stres servisini durdurmaz.
 # Deneme /opt/agroengine-test ve /var/lib/agroengine-test altındadır. main ve data dallarına yazmaz.
 # Eski deneme dizinleri silinmez.
+# Kayıt düzeyindeki veri (SQLite, DuckDB kopyası, örneklem CSV) sunucuda kalır; yalnız özet dışarı alınır.
 on:
   workflow_dispatch:
     inputs:
@@ -11,7 +12,7 @@ on:
         default: main
         type: string
       senaryo:
-        description: hepsi / motor-tek / motor-ortak / senaryolar / sinav-80 / durum / temizle-degil
+        description: hepsi / motor-tek / motor-ortak / senaryolar / sinav-80 / durum / temizle-degil / siniflandirma / eksik
         required: true
         default: hepsi
         type: choice
@@ -23,6 +24,9 @@ on:
           - sinav-80
           - durum
           - temizle-degil
+          - siniflandirma
+          - eksik
+          - kimlik-v2
   pull_request:
     paths:
       - .github/workflows/pr-vps-test.yml
@@ -108,7 +112,7 @@ jobs:
           test -n "$kosu"
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
-              "tar -C $(printf '%q' "$kosu") -czf - ." > rapor.tgz
+              "tar -C $(printf '%q' "$kosu") --exclude='*.sqlite*' --exclude='*.duckdb*' --exclude='ornek_*.csv' -czf - ." > rapor.tgz
           mkdir -p cikti
           tar -xzf rapor.tgz -C cikti
           echo "test_sha=$(sed -n 's/^test_sha=//p' vps.log | tail -1)"
@@ -116,15 +120,18 @@ jobs:
       - name: Yapıt
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
         with:
-          name: pr-vps-test
+          name: ${{ inputs.senaryo == 'kimlik-v2' && format('pr-vps-test-kimlik-v2-{0}-{1}', github.run_id, github.sha) || 'pr-vps-test' }}
           path: cikti
           if-no-files-found: error
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: inputs.senaryo != 'kimlik-v2'
         with:
           path: rapor-dal
           persist-credentials: true
           fetch-depth: 1
       - name: test/pr-vps-test dalına yaz
+        # kimlik-v2 raporu yalnız yapıt (artifact) olarak yüklenir; rapor dalına yazılmaz.
+        if: inputs.senaryo != 'kimlik-v2'
         run: |
           cd rapor-dal
           git fetch origin test/pr-vps-test || true
@@ -148,6 +155,16 @@ jobs:
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "PR VPS denemesi $ad"
           git push origin HEAD:test/pr-vps-test
+      - name: Sonucu denetle
+        # olculemedi/basarisiz koşu, tutmayan sayım, motor hatası/zaman aşımı, başarısız senaryo,
+        # atlanan görev ve sınavda kalan görev yeşil sayılmaz. Rapor dala yazıldıktan sonra karar verilir.
+        # Kapı kodu ilk checkout'taki iş akışı commit'inden gelir (kökteki app/ değişmez).
+        run: |
+          if ! grep -q -- '--kapi' app/vps_pr_test.py; then
+            echo "::error::bu commit içinde sonuç kapısı (--kapi) yok"
+            exit 1
+          fi
+          python3 -m app.vps_pr_test --kapi cikti
       - name: Anahtarı sil
         if: always()
         run: rm -f ~/.ssh/id_deploy

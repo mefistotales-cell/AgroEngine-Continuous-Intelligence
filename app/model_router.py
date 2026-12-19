@@ -13,6 +13,7 @@ Anahtarlar kayda yazılmaz.
 import json
 import os
 from contextlib import closing
+import threading
 import time
 import re
 from datetime import datetime, timedelta, timezone
@@ -64,6 +65,13 @@ DDL = ("CREATE TABLE IF NOT EXISTS model_usage (ts TIMESTAMP, day DATE, provider
        "ok BOOLEAN, error VARCHAR, PRIMARY KEY(ts, provider))")
 USAGE = []
 LAST_PROVIDER = {}  # son başarılı çağrının sağlayıcısı (bağımsız denetimde yazarı dışlamak için)
+_LAST_PROVIDER_LOCAL = threading.local()
+
+
+def last_provider():
+    """Mevcut iş parçacığının son başarılı sağlayıcı adı; eşzamanlı çağrılarda yarışmaz."""
+    return getattr(_LAST_PROVIDER_LOCAL, "name", None) or LAST_PROVIDER.get("name") or "bilinmiyor"
+
 RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
 
 
@@ -231,6 +239,7 @@ def route(payload, call=None, _names=None, _retrying=False, system=None, validat
             continue
         record(name, True)
         LAST_PROVIDER["name"] = name
+        _LAST_PROVIDER_LOCAL.name = name
         return text
     # Dakikalık hız sınırı (günlük kota değil) geçicidir: bir kez bekleyip yalnızca o sağlayıcıları yeniden dene.
     retry = [n for n, e in failed.items() if rate_limited(e)] if not _retrying else []

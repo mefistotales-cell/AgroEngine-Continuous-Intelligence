@@ -53,6 +53,8 @@ YAZMA = {
     "stres-baslat": "stres klasörünü taşır, döngü zamanlayıcısını durdurur, stres servisini başlatır",
     "stres-durdur": "stres servisini durdurur, döngü zamanlayıcısını başlatır",
     "stres-durum": "salt okur; kullanıcı kararıyla main dışında izinli değil",
+    "bridge-setup": "/etc/agroengine/mza-read.env, cloudflared.env ve cloudflare-ingress.env yazar",
+    "bridge-status": "salt okur; kullanıcı kararıyla (19 Aralık 2026) şimdilik main dışında izinli değil",
 }
 
 
@@ -92,7 +94,8 @@ def test_anahtar_kuran_ve_yazan_adimlar_main_kosullu():
     """İkinci katman: dal koruması atlansa da anahtar kuran adımlar main dışında koşmaz."""
     steps = _adimlar("server-bootstrap.yml", "run")
     for parca in ("Yapay zekâ anahtarlarını sunucuya kur", "TÜİK API anahtarını sunucuya kur",
-                  "İş başlatma anahtarını sunucuya kur", "Şifre kapatıldıktan sonra"):
+                  "İş başlatma anahtarını sunucuya kur", "Şifre kapatıldıktan sonra",
+                  "Salt okunur köprü sırlarını sunucuya yaz"):
         assert "github.ref == 'refs/heads/main'" in _adim(steps, parca)["if"], parca
     calistir = _adim(steps, "Adımı çalıştır")["if"]
     assert "github.ref == 'refs/heads/main'" in calistir and "'check'" in calistir and "'status'" in calistir
@@ -141,7 +144,15 @@ def test_main_betigi_yalniz_main_disinda_ve_salt_okunurda_alinir():
 
 def test_server_sync_data_yazimi_yalniz_main():
     sync = _adimlar("server-sync.yml", "sync")
-    assert _adim(sync, "data dalına yaz ve doğrula")["if"] == "github.ref == 'refs/heads/main'"
+    yaz = _adim(sync, "data dalına yaz ve doğrula")["if"]
+    assert "!inputs.kuru_calisma" in yaz and "github.ref == 'refs/heads/main'" in yaz
+    assert yaz == "${{ !inputs.kuru_calisma && github.ref == 'refs/heads/main' }}"
+    adlar = [s.get("name") or "" for s in sync]
+    kuru = next(i for i, a in enumerate(adlar) if "kuru çalışma özeti" in a)
+    atla = next(i for i, a in enumerate(adlar) if "data yazımı atlandı" in a)
+    yaz_i = next(i for i, a in enumerate(adlar) if "data dalına yaz ve doğrula" in a)
+    assert kuru < atla < yaz_i
+    assert _adim(sync, "kuru çalışma özeti")["if"] == "${{ inputs.kuru_calisma }}"
     atlandi = _adim(sync, "data yazımı atlandı")
     assert atlandi["if"] == "github.ref != 'refs/heads/main'" and "::warning::" in atlandi["run"]
     live = _wf("server-sync.yml")["jobs"]["livestock-archive"]

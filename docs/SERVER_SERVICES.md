@@ -102,3 +102,13 @@ Sunucuya deploy ve dispatch anahtarının kurulumu kullanıcıdadır (bu belgede
 - **Hazineye aktarım:** Gözlemler sunucu paketinin `tuik` bölümünde taşınır. GitHub server-sync bunları `tuik_observations` tablosuna yazar; aynı (akış, seri, dönem, değer) tekrar yazılmaz. Akış durumları `tuik_flows` tablosundadır.
 - **Bitkisel üretim:** Alan, üretim ve verim SDMX servisinde henüz yok (8 Aralık 2026, 539 akış tarandı). Bu tablolar editörün veri portalından indirdiği Excel dosyalarından ayrı modülle okunur.
 
+## Salt okunur MZA köprüsü
+
+Aşama 5. Yayın köprüsü değildir (`docs/PUBLISH_BRIDGE.md`). Ayrıntı `docs/MZA_SALT_OKUMA_KOPRUSU.md`.
+
+- Anlık görüntü zamanlayıcısı canlı DuckDB dosyasını açmaz; doğrulanmış kopyayı `/var/lib/agroengine/snapshot/research-readonly.duckdb` yapar.
+- Okuma API'si `MZA-Research-Core` `app/mza_read_api.py` üzerinden yalnız `127.0.0.1:8788` dinler. `8765` ve `8888` aynı kalır, tünele verilmez.
+- Kurulum elle: Server bootstrap → `bridge-setup`. `SERVER_HOST_FINGERPRINT` boşsa veya sunucu anahtarıyla uyuşmazsa iş akışı bağlanmadan durur. Durum elle ve yalnız okuma: `bridge-status`. Döngü, stres, bekçi ve SearXNG bu adımda yeniden başlatılmaz.
+- Tünel girişi kurulumu bitirmeden doğrulanır. Yerel `/etc/cloudflared/config.yml` yoksa uzak tünel okunur. İzinli tek servis `http://127.0.0.1:8788`, sonda `http_status:404`. Başka rota veya eksik bilgi kurulumu durdurur.
+- Sırlar `/etc/agroengine/mza-read.env` ve `/etc/agroengine/cloudflared.env` (ikisi de `0600`). Günlük ve birim dosyası değeri taşımaz.
+
