@@ -298,13 +298,23 @@ def gorev_tanimlari(sonuc):
     return out
 
 
-def tara(hamlar, sozluk=None):
+def tara(hamlar, sozluk=None, kimlik_surumu=1, eslesme=None):
     """Akış halinde: her kayıt sınıflandırılır, değerlendirilir ve yalnız küçük özet tutulur (kararlar tutulmaz).
-    Aynı kimliğin birden çok sürümünde yalnız en son görüleni görev adayıdır; diğerleri tekrar sürümü sayılır."""
+    Aynı kimliğin birden çok sürümünde yalnız en son görüleni görev adayıdır; diğerleri tekrar sürümü sayılır.
+    kimlik_surumu=1 (varsayılan): mevcut davranış birebir. kimlik_surumu=2 (açıkça seçilir): kayıt kimliği v2 katmanı
+    uygulanır; eslesme sözlük verilirse (eski anahtar, yeni anahtar) çiftleri oraya toplanır."""
     sozluk = sozluk or o.Sozluk.yukle()
     say = Counter()
     son = {}
+    surum = int(kimlik_surumu or 1)
+    if surum == 2:
+        from app import kayit_kimligi as kk
+        hamlar = kk.KimlikKatmani().uygula(hamlar)
+    elif surum != 1:
+        raise ValueError(f"bilinmeyen kimlik sürümü: {kimlik_surumu}")
     for ham in hamlar:
+        if eslesme is not None and isinstance(ham, dict) and "_eski_anahtar" in ham:
+            eslesme[(str(ham["_eski_anahtar"]), str(ham["anahtar"]))] = str(ham.get("depo")).split(":")[0]
         try:
             karar = o.siniflandir(ham, sozluk)
         except Exception as e:  # noqa: BLE001 — kayıt kaybolmaz; teknik hata nedeniyle sayılır
@@ -408,6 +418,8 @@ def main(argv=None):
     t.add_argument("--db", required=True, help="bilgi hazinesi DuckDB (salt okunur)")
     t.add_argument("--cikti", required=True)
     t.add_argument("--kuyruk", help="araştırma kuyruğu SQLite (verilmezse yalnız rapor)")
+    t.add_argument("--kimlik-surumu", type=int, choices=(1, 2), default=1,
+                   help="1 (varsayılan): mevcut kimlik davranışı; 2: kayıt kimliği v2 (açıkça seçilir)")
     t.add_argument("--en-cok", type=int, default=500,
                    help="bu koşuda kuyruğa verilecek en çok YENİ görev; kuyrukta olanlar atlanır, kalan sayılır")
     a = p.parse_args(argv)
@@ -415,7 +427,7 @@ def main(argv=None):
     cikti.mkdir(parents=True, exist_ok=True)
     bas = time.monotonic()
     kuyruk = o.yol_guvenli(a.kuyruk) if a.kuyruk else None
-    son, say = tara(o.hazine_kayitlari(a.db))
+    son, say = tara(o.hazine_kayitlari(a.db), kimlik_surumu=a.kimlik_surumu)
     hazine_okuma = dict(getattr(o.hazine_kayitlari, "sayac", {}) or {})
     mevcut = kuyruktaki_gorevler(kuyruk) if kuyruk else set()
     r, secilen = rapor(son, say, a.en_cok, mevcut=mevcut, hazine_okuma=hazine_okuma)
@@ -435,3 +447,132 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# ---------------------------------------------------------------- kimlik v2 geçişi: görev kimliği eşlemesi
+
+TAMAMLANMIS = ("completed", "validated")
+GOREV_ESLESME_SEMA = """
+CREATE TABLE IF NOT EXISTS gorev_eslesme (eski_gorev_id TEXT, yeni_gorev_id TEXT, eski_kimlik TEXT, yeni_kimlik TEXT,
+  alan TEXT, iliski TEXT, eski_durum TEXT, devir_adayi INTEGER NOT NULL DEFAULT 0, kosu TEXT,
+  PRIMARY KEY (eski_gorev_id, yeni_gorev_id))
+"""
+
+
+def _gorevler(son):
+    """tara() sonucu → {(kimlik, alan): gorev_id} (yalnız araştırılabilir eksikler)."""
+    return {(s["kimlik"], a): _gorev_id(s["kimlik"], a) for s in son.values() for a in s["arastirilacak"]}
+
+
+def gorev_eslesme_planla(v1_son, v2_son, anahtar_eslesme, eski_durumlar=None):
+    """v1 → v2 görev kimliği geçiş planı (salt hesap; hiçbir yere yazmaz).
+
+    v1_son / v2_son: tara(..., kimlik_surumu=1) ve tara(..., kimlik_surumu=2) sonuçları.
+    anahtar_eslesme: (eski anahtar, yeni anahtar) çiftleri (sözlük, çift listesi ya da satır listesi).
+    Eski görev (eski kimlik, alan) aynı alandaki yeni görevlere (yeni kimlik, alan) bağlanır. Eski görevler silinmez,
+    yeniden adlandırılmaz. Tamamlanmış (completed/validated) eski görevlerin sonucu hiçbir yeni göreve aktarılmaz;
+    birebir eşleşenler yalnız devir_adayi=1 inceleme adayıdır. Eski karşılığı olmayan yeni görevler yeni_eksik."""
+    eski_durumlar = eski_durumlar or {}
+    ciftler = set()
+    if isinstance(anahtar_eslesme, dict):
+        ciftler = {(str(a), str(b)) for a, b in anahtar_eslesme}
+    else:
+        for satir in anahtar_eslesme or ():
+            ciftler.add((str(satir[0]), str(satir[1])))
+    yeni_eski = {}
+    for eski, yeni in ciftler:
+        yeni_eski.setdefault(yeni, set()).add(eski)
+    v1 = _gorevler(v1_son)
+    v2 = _gorevler(v2_son)
+    v2_alan = {}
+    for kimlik, alan in v2:
+        v2_alan.setdefault(kimlik, set()).add(alan)
+    eski_yeni = {}
+    for eski, yeni in ciftler:
+        eski_yeni.setdefault(eski, set()).add(yeni)
+    satirlar, eslenemeyen, dagilim = [], [], Counter()
+    eski_gorev = 0
+    for (kimlik, alan), gid in sorted(v1.items()):
+        if kimlik not in eski_yeni or eski_yeni[kimlik] == {kimlik}:
+            continue  # kimliği değişmeyen kayıt: görev kimliği aynı kalır, geçiş gerektirmez
+        eski_gorev += 1
+        hedefler = sorted(y for y in eski_yeni[kimlik] if alan in v2_alan.get(y, ()))
+        if not hedefler:
+            eslenemeyen.append({"eski_gorev_id": gid, "eski_kimlik": kimlik, "alan": alan})
+            continue
+        iliski = "birebir" if len(hedefler) == 1 else "bolundu"
+        dagilim[len(hedefler)] += 1
+        durum = eski_durumlar.get(gid)
+        for y in hedefler:
+            satirlar.append({"eski_gorev_id": gid, "yeni_gorev_id": v2[(y, alan)], "eski_kimlik": kimlik,
+                             "yeni_kimlik": y, "alan": alan, "iliski": iliski, "eski_durum": durum,
+                             "devir_adayi": 1 if iliski == "birebir" else 0})
+    yeni_eksik = []
+    for (kimlik, alan), gid in sorted(v2.items()):
+        eskiler = yeni_eski.get(kimlik)
+        if not eskiler or eskiler == {kimlik}:
+            continue
+        if not any((e, alan) in v1 for e in eskiler):
+            yeni_eksik.append({"yeni_gorev_id": gid, "yeni_kimlik": kimlik, "alan": alan})
+    return {"satirlar": satirlar, "eski_gorev": eski_gorev, "bag": len(satirlar),
+            "birebir_eski_gorev": dagilim.get(1, 0), "bolundu_eski_gorev": sum(v for k, v in dagilim.items() if k > 1),
+            "devir_adayi": sum(r["devir_adayi"] for r in satirlar),
+            "dagilim": {str(k): v for k, v in sorted(dagilim.items())},
+            "eslenemeyen_eski_gorev": len(eslenemeyen), "eslenemeyen": eslenemeyen,
+            "yeni_eksik": len(yeni_eksik), "yeni_eksik_gorevler": yeni_eksik,
+            "gecis_izinli": not eslenemeyen, "otomatik_devir": 0}
+
+
+def _kuyruk_durumlari(yol):
+    import sqlite3
+    if not Path(yol).is_file():
+        return {}
+    c = sqlite3.connect(f"{Path(yol).resolve().as_uri()}?mode=ro", uri=True, timeout=20)
+    try:
+        if not c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='gorevler'").fetchone():
+            return {}
+        return dict(c.execute("SELECT gorev_id, durum FROM gorevler").fetchall())
+    finally:
+        c.close()
+
+
+def gorev_eslesme_yaz(kuyruk_db, plan, kosu, kuru=True):
+    """Salt-eklemeli gorev_eslesme tablosuna planı yazar. kuru=True (varsayılan) yazmaz, raporu döndürür.
+    Kapı: eslenemeyen_eski_gorev > 0 ise geçiş reddedilir ve hiçbir şey yazılmaz. gorevler tablosuna dokunulmaz;
+    eski görev durumu yalnız okunur. Tamamlanmış eski görev sonucu aktarılmaz (otomatik devir yok)."""
+    import sqlite3
+    rapor = {k: plan[k] for k in ("eski_gorev", "bag", "birebir_eski_gorev", "bolundu_eski_gorev", "devir_adayi",
+                                  "dagilim", "eslenemeyen_eski_gorev", "yeni_eksik")}
+    rapor.update({"kuru": kuru, "kosu": kosu, "yazilan": 0, "otomatik_devir": 0})
+    if plan["eslenemeyen_eski_gorev"] > 0:
+        rapor.update({"gecis": "reddedildi", "neden": "eslenemeyen_eski_gorev > 0"})
+        return rapor
+    rapor["gecis"] = "izinli"
+    if kuru:
+        return rapor
+    durumlar = _kuyruk_durumlari(kuyruk_db)
+    yol = Path(kuyruk_db)
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    c = sqlite3.connect(yol, timeout=30, isolation_level=None)
+    try:
+        c.execute("BEGIN IMMEDIATE")
+        c.execute(GOREV_ESLESME_SEMA)
+        gorev_once = c.execute("SELECT COUNT(*) FROM gorevler").fetchone()[0] if c.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='gorevler'").fetchone() else None
+        once = c.execute("SELECT COUNT(*) FROM gorev_eslesme").fetchone()[0]
+        c.executemany("INSERT OR IGNORE INTO gorev_eslesme VALUES (?,?,?,?,?,?,?,?,?)",
+                      [(r["eski_gorev_id"], r["yeni_gorev_id"], r["eski_kimlik"], r["yeni_kimlik"], r["alan"],
+                        r["iliski"], durumlar.get(r["eski_gorev_id"], r["eski_durum"]), r["devir_adayi"], kosu)
+                       for r in plan["satirlar"]])
+        rapor["yazilan"] = c.execute("SELECT COUNT(*) FROM gorev_eslesme").fetchone()[0] - once
+        rapor["gorev_eslesme"] = c.execute("SELECT COUNT(*) FROM gorev_eslesme").fetchone()[0]
+        if gorev_once is not None:
+            rapor["gorevler_degismedi"] = c.execute("SELECT COUNT(*) FROM gorevler").fetchone()[0] == gorev_once
+        c.execute("COMMIT")
+    except BaseException:
+        if c.in_transaction:
+            c.execute("ROLLBACK")
+        raise
+    finally:
+        c.close()
+    return rapor

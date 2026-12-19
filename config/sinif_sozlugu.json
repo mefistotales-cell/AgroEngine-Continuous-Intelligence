@@ -2129,7 +2129,17 @@
   "intake_sightings": {
    "kapsam": "gozlem_kaydi",
    "neden": "haber görülme kaydı; içerik intake_versions'tadır",
-   "ana_tablo": "intake_versions"
+   "ana_tablo": "intake_versions",
+   "kayit_kimligi": {
+    "olay": "haber_gorulmesi",
+    "alanlar": [
+     "identity",
+     "digest"
+    ],
+    "eski_anahtar": "depo|identity:digest",
+    "gorulme": "observed",
+    "anahtar_korunur": true
+   }
   },
   "livestock_identity": {
    "kapsam": "surum_kaydi",
@@ -2214,10 +2224,26 @@
    "sozlesme_oncelikli": true
   },
   "turkey_candidates": {
-   "kapsam": "metin"
+   "kapsam": "metin",
+   "kayit_kimligi": {
+    "olay": "farkli_aday",
+    "alanlar": [
+     "gap_id",
+     "url"
+    ],
+    "eski_anahtar": "depo|gap_id:"
+   }
   },
   "world_candidates": {
-   "kapsam": "metin"
+   "kapsam": "metin",
+   "kayit_kimligi": {
+    "olay": "farkli_aday",
+    "alanlar": [
+     "gap_id",
+     "url"
+    ],
+    "eski_anahtar": "depo|gap_id:"
+   }
   },
   "comparisons": {
    "kapsam": "metin"
