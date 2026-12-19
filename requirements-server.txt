@@ -1,4 +1,4 @@
 # Yalnızca sunucuda (V10-C): sürekli çalışan toplama araçları. GitHub Actions'ta kurulmaz.
 scrapy>=2.11,<3
-# Docling kurulu değilken metin tabanlı PDF yedeği (app.tob_belge.pdfplumber_cozumle; #419 §4). MIT lisanslı, hafif.
+# app/sekil_verisi.py için zorunlu; app/tob_belge.py için PDF metin çıkarma yedeği.
 pdfplumber>=0.11,<0.12

@@ -1,8 +1,13 @@
 """app.sekil_verisi: değerleri bilinen, elle yazılmış vektörel PDF grafikleri (matplotlib gerekmez)."""
 import pytest
 
-pdfplumber = pytest.importorskip("pdfplumber")
-from app import sekil_verisi as sv  # noqa: E402
+from app import sekil_verisi as sv
+
+
+@pytest.fixture(autouse=True)
+def _pdfplumber_gerekli():
+    # Modül düzeyi importorskip dosyanın tamamını tek atlama olarak gizlerdi; fixture içinde her test kendi adıyla SKIPPED görünür.
+    pytest.importorskip("pdfplumber")
 
 H = 400  # sayfa yüksekliği (PDF koordinatı alttan)
 
