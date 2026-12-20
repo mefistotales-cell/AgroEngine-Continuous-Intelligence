@@ -364,6 +364,35 @@ def test_source_intake_is_akisi_sikistirma_oncesi_sonrasi_kayit_ve_aciklayici_ha
     assert "--stage source-intake:editorial-queue-sonrasi" in wf
 
 
+def test_source_intake_son_denetim_analiz_ozetinden_sonra_commit_oncesi_calisir():
+    """persist-memory: 'Bekleyen analiz özeti' yazılabilir DuckDB bağlantısı açıp arşivi değiştirebilir; bu yüzden
+    zorunlu son boyut denetimi (persist-memory:son-denetim) o adımdan sonra ve 'Commit and push archive' adımından
+    hemen önce, arada başka adım olmadan çalışmalıdır."""
+    import yaml
+
+    wf = yaml.safe_load((KOK / ".github/workflows/source-intake.yml").read_text(encoding="utf-8"))
+    steps = wf["jobs"]["persist-memory"]["steps"]
+    adlar = [s.get("name") for s in steps]
+    i_merge = adlar.index("Merge research versions without overwriting previous data")
+    i_ozet = adlar.index("Bekleyen analiz özeti")
+    son = [i for i, s in enumerate(steps) if "persist-memory:son-denetim" in str(s.get("run", ""))]
+    assert len(son) == 1  # son denetim tek yerde
+    i_son = son[0]
+    i_commit = adlar.index("Commit and push archive")
+    assert "app.analysis_queue" in steps[i_ozet]["run"]
+    assert i_merge < i_ozet < i_son < i_commit
+    assert i_commit == i_son + 1  # son denetim ile commit/push arasında adım yok
+    denetim = steps[i_son]["run"]
+    assert "check-sizes" in denetim
+    assert "--no-enforce" not in denetim  # zorunlu (enforce) denetim
+    assert "--limit" not in denetim  # varsayılan 90_000_000 bayt sınırı
+    for dosya in ("research.duckdb", "consistency.duckdb", "tuik.duckdb"):
+        assert dosya in denetim
+    # Son denetim ile commit/push aynı çalışma dizininde (memory-data) arşivi görür
+    assert steps[i_son].get("working-directory") == steps[i_commit].get("working-directory") == "memory-data"
+    assert "--dir archive" in denetim
+
+
 # 6 — Takip düzeltmeleri: dolu gerçek WAL, 2. denemede başarı, gerçek deneme sayısı, WAL temizleme hatası, uyarı ----
 import subprocess
 import sys
