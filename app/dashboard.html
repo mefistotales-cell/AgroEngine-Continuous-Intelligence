@@ -1,3 +1,908 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Çukurova Defteri | Araştırma Merkezi</title><style>body{font:15px system-ui;background:#f1f5f2;color:#17362d;margin:0}main{max-width:1100px;margin:auto;padding:24px}header{background:#173e34;color:white;padding:24px}header h1{margin:0;font-size:26px}section{background:white;padding:20px;border-radius:12px;margin:16px 0;box-shadow:0 2px 8px #1232}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #bdcbc3;border-radius:7px;box-sizing:border-box}input,textarea,select{width:100%;margin:5px 0}button{background:#24674e;color:white;cursor:pointer;margin:4px}label{display:block;font-weight:600}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.metric{padding:18px;background:#e5efe9;border-radius:9px;font-size:20px}article{border-top:1px solid #ddd;padding:15px 0}small{color:#51665c}#msg{white-space:pre-wrap}a{color:#21654c}</style><header><h1>Çukurova Defteri</h1> Küresel Tarım ve Hayvancılık Araştırma Merkezi • Editör paneli</header><main><section><label>Yönetici anahtarı<input id="token" type="password" autocomplete="off"></label><button id="load">Bağlan / Yenile</button><button id="archive">DuckDB arşivine aktar</button><div id="msg" role="status"></div></section><div class="grid" id="metrics"></div><section><h2>Yeni araştırma kaydı</h2><form id="form"><div class="grid"><label>Başlık<input name="title" required></label><label>Kaynak URL<input name="url" type="url" required></label><label>Kategori<select name="category" id="cats"></select></label><label>Bölge<select name="region"><option>ABD</option><option>Güney Amerika</option><option>Avrupa</option><option>Türkiye</option><option>Asya</option><option>Afrika</option><option>Okyanusya</option></select></label><label>Yayın tarihi<input name="published" type="date" required></label></div><label>Özgün özet<textarea name="summary" required></textarea></label><button>Kaydet</button></form></section><section><h2>Araştırma kuyruğu</h2><input id="search" placeholder="Başlık, kategori veya bölge ara"><select id="filter"><option value="">Tüm durumlar</option><option>draft</option><option>review</option><option>approved</option><option>rejected</option></select><div id="items"></div></section></main><script>
-const $=id=>document.getElementById(id);let rows=[];async function api(path,method='GET',data){let r=await fetch(path,{method,headers:{'X-Admin-Token':$('token').value,'Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});let j=await r.json();if(!r.ok)throw Error(JSON.stringify(j.detail));return j}function msg(s){$('msg').textContent=s}async function run(fn){try{await fn()}catch(e){msg(e.message)}}async function load(){let cats=await api('/categories');$('cats').replaceChildren(...cats.map(c=>new Option(c,c)));rows=await api('/drafts');render();msg('Bağlantı başarılı. Otomatik yayın kapalı.')}function el(tag,text){let e=document.createElement(tag);e.textContent=text;return e}function render(){let labels={draft:'Taslak',review:'İncelemede',approved:'Onaylı',rejected:'Reddedildi'};$('metrics').replaceChildren(...Object.keys(labels).map(k=>{let x=el('div',labels[k]+' · '+rows.filter(r=>r.status===k).length);x.className='metric';return x}));$('items').replaceChildren();for(let r of rows.filter(r=>(!$('filter').value||r.status===$('filter').value)&&[r.title,r.category,r.region].join(' ').toLocaleLowerCase('tr').includes($('search').value.toLocaleLowerCase('tr')))){let a=el('article','');a.append(el('strong',r.title),el('p',r.summary),el('small',r.category+' · '+r.region+' · '+r.published+' · '+labels[r.status]+(r.demo?' · DEMO':'')));let link=el('a',' Kaynak');link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';a.append(link);for(let [action,label] of ({draft:[['review','İncelemeye al']],review:[['approve','Onayla'],['reject','Reddet']],rejected:[['revise','Düzelt']]}[r.status]||[])){let b=el('button',label);b.onclick=()=>run(async()=>{let note='',evidence=[];if(action==='approve'){note=prompt('Editör doğrulama notu');if(note===null)return;let urls=prompt('İki bağımsız kaynak URL’si (virgülle ayırın)');if(urls===null)return;evidence=urls.split(',').map(s=>s.trim())}await api('/drafts/'+r.id+'/transition','POST',{action,note,evidence});await load()});a.append(b)}$('items').append(a)}}$('load').onclick=()=>run(load);$('archive').onclick=()=>run(async()=>msg(JSON.stringify(await api('/archive','POST',{}))));$('form').onsubmit=e=>{e.preventDefault();run(async()=>{await api('/drafts','POST',Object.fromEntries(new FormData(e.target)));await load();e.target.reset()})};$('search').oninput=render;$('filter').onchange=render;
-</script></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AgroEngine &amp; Çukurova Defteri | Araştırma Paneli</title>
+<style>
+  :root{--bg:#f1f5f2;--card:#ffffff;--ink:#17362d;--muted:#51665c;--brand:#173e34;--accent:#24674e;--soft:#e5efe9;--border:#bdcbc3;--warn:#8a4b08;--warnbg:#fff4e5;--err:#8b1e1e;--errbg:#fdecec}
+  *{box-sizing:border-box}
+  body{font:15px/1.45 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);margin:0}
+  header{background:var(--brand);color:#fff;padding:20px 24px}
+  header h1{margin:0;font-size:24px}
+  header p{margin:4px 0 0;opacity:.9;font-size:14px}
+  main{max-width:1200px;margin:auto;padding:16px 20px 40px}
+  section{background:var(--card);padding:18px;border-radius:12px;margin:14px 0;box-shadow:0 2px 8px rgba(17,34,51,.08)}
+  h2{margin:0 0 12px;font-size:19px}
+  h3{margin:14px 0 8px;font-size:16px}
+  input,select,textarea,button{font:inherit;padding:9px 11px;border:1px solid var(--border);border-radius:7px}
+  input,textarea,select{width:100%;margin:4px 0}
+  button{background:var(--accent);color:#fff;cursor:pointer;margin:4px 4px 4px 0;border:none}
+  button.secondary{background:#eef4f0;color:var(--ink);border:1px solid var(--border)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  label{display:block;font-weight:600;font-size:13px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .tabs button{background:#e2ece6;color:var(--ink);padding:8px 13px;border-radius:8px;font-weight:600}
+  .tabs button.active{background:var(--brand);color:#fff}
+  .panel-view{display:none}
+  .panel-view.active{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end;margin-bottom:12px}
+  .metric{padding:14px 16px;background:var(--soft);border-radius:9px}
+  .metric .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .metric .v{font-size:22px;font-weight:700;margin-top:4px}
+  .meta-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .empty-state{padding:18px;border:1px dashed var(--border);border-radius:9px;background:#f8fbf9;color:var(--muted)}
+  .warn-box{padding:12px;border-radius:8px;background:var(--warnbg);color:var(--warn);margin:8px 0;font-size:14px}
+  .err-box{padding:12px;border-radius:8px;background:var(--errbg);color:var(--err);margin:8px 0;font-size:14px}
+  .pager{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e4ece7;vertical-align:top}
+  th{background:#f4f8f5;font-weight:600;color:var(--muted)}
+  .table-wrap{overflow-x:auto}
+  article{border-top:1px solid #ddd;padding:14px 0}
+  small{color:var(--muted)}
+  #msg{white-space:pre-wrap;margin-top:8px;font-size:13.5px}
+  a{color:#21654c}
+  .hidden{display:none!important}
+  button.danger{background:#9b2226;color:#fff}
+  button.warn{background:#b45309;color:#fff}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;margin-right:4px;background:#e5efe9;color:#17362d}
+  .badge-taslak,.badge-yeni_kayit,.badge-duzenleniyor{background:#e2e8f0;color:#1e293b}
+  .badge-onay_bekliyor{background:#fef3c7;color:#92400e}
+  .badge-duzeltme_istendi{background:#ffedd5;color:#9a3412}
+  .badge-onaylandi{background:#dcfce7;color:#166534}
+  .badge-yayimlandi{background:#dbeafe;color:#1e40af}
+  .badge-reddedildi{background:#fee2e2;color:#991b1b}
+  .badge-arsivlendi{background:#f3f4f6;color:#4b5563}
+  .wf-strip{margin:10px 0;padding:10px 12px;border-radius:8px;background:#f8fbf9;border:1px solid #d7e3dc;font-size:13px}
+  .queue-card{border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0;background:#fcfefd}
+  .field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:13px;margin:8px 0}
+  .field-grid div{background:#f4f8f5;padding:7px 9px;border-radius:6px}
+  .session-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--soft);border-radius:8px;margin-top:8px;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>AgroEngine · Çukurova Defteri</h1>
+  <p>Küresel Tarım ve Hayvancılık Araştırma Merkezi • Gerçek Veri Paneli (Otomatik yayın kapalı)</p>
+</header>
+<main>
+  <section id="auth-section">
+    <div class="filters">
+      <label>Kullanıcı adı<input id="login-username" autocomplete="username" placeholder="örn. editor1"></label>
+      <label>Parola<input id="login-password" type="password" autocomplete="current-password" placeholder="Parola"></label>
+      <div>
+        <button id="login-btn">Oturum Aç</button>
+        <button id="logout-btn" class="secondary hidden">Çıkış Yap</button>
+      </div>
+      <label>Yönetici anahtarı (geriye dönük)<input id="token" type="password" autocomplete="off" placeholder="X-Admin-Token"></label>
+      <div>
+        <button id="load">Bağlan / Yenile</button>
+        <button id="archive" class="secondary hidden" data-roles="yonetici">DuckDB arşivine aktar</button>
+      </div>
+    </div>
+    <div class="session-bar" id="session-badge">Oturum açılmadı — yönetim ve iş akışı ekranları kimlik doğrulaması gerektirir.</div>
+    <div id="msg" role="status"></div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Panel ekranları">
+    <button data-tab="overview" class="active">Genel Bakış</button>
+    <button data-tab="dunyadan">Dünyadan</button>
+    <button data-tab="sources">Küresel Kaynak Haritası</button>
+    <button data-tab="climate">İklim / Erken Uyarı</button>
+    <button data-tab="markets">Üretim / Piyasa</button>
+    <button data-tab="research">Araştırma / Teknoloji</button>
+    <button data-tab="health">Sistem Sağlığı</button>
+    <button data-tab="editorial" class="hidden" data-roles="editor,onaylayici,yonetici">Editoryal Kuyruk</button>
+    <button data-tab="editor-workspace" class="hidden" data-roles="editor,yonetici">Editör Çalışma Alanı</button>
+    <button data-tab="approval-queue" class="hidden" data-roles="onaylayici,yonetici">Onay Kuyruğu</button>
+    <button data-tab="admin-panel" class="hidden" data-roles="yonetici">Yönetici &amp; Denetim</button>
+  </nav>
+
+  <section id="tab-overview" class="panel-view active">
+    <h2>Genel Bakış</h2>
+    <div class="meta-bar" id="overview-meta"></div>
+    <div class="grid" id="overview-cards"></div>
+    <div class="wf-strip" id="wf-overview"></div>
+    <div id="overview-body"></div>
+  </section>
+
+  <section id="tab-dunyadan" class="panel-view">
+    <h2>Dünyadan</h2>
+    <div class="filters">
+      <label>Arama<input id="dunyadan-q" placeholder="Ülke, kurum, başlık..."></label>
+      <label>Bölge / Ülke<input id="dunyadan-region" placeholder="örn. Avrupa, Brezilya"></label>
+      <label>Kategori<input id="dunyadan-cat" placeholder="örn. üretim, piyasa"></label>
+      <label><input id="dunyadan-verified" type="checkbox" style="width:auto"> Yalnız doğrulanmış</label>
+      <button id="dunyadan-apply">Filtrele</button>
+    </div>
+    <div class="meta-bar" id="dunyadan-meta"></div>
+    <div class="wf-strip" id="wf-dunyadan"></div>
+    <div id="dunyadan-body"></div>
+    <div class="pager" id="dunyadan-pager"></div>
+  </section>
+
+  <section id="tab-sources" class="panel-view">
+    <h2>Küresel Kaynak Haritası</h2>
+    <div class="filters">
+      <label>Arama<input id="sources-q" placeholder="Kaynak adı, URL, konu..."></label>
+      <label>Bölge<input id="sources-region" placeholder="örn. ABD, Avrupa, Türkiye"></label>
+      <label>Konu<input id="sources-topic" placeholder="örn. market, climate"></label>
+      <label>Durum<select id="sources-status"><option value="">Tümü</option><option value="active">Aktif</option><option value="disabled">Kapalı</option><option value="failed">Başarısız</option><option value="manual_review">İnceleme</option></select></label>
+      <button id="sources-apply">Filtrele</button>
+    </div>
+    <div class="meta-bar" id="sources-meta"></div>
+    <div class="grid" id="sources-cards"></div>
+    <div class="wf-strip" id="wf-sources"></div>
+    <div id="sources-body"></div>
+    <div class="pager" id="sources-pager"></div>
+  </section>
+
+  <section id="tab-climate" class="panel-view">
+    <h2>İklim ve Erken Uyarı</h2>
+    <div class="filters">
+      <label>Arama<input id="climate-q" placeholder="Sıcaklık, yağış, don, kuraklık..."></label>
+      <label>Bölge<input id="climate-region" placeholder="örn. Çukurova, Adana"></label>
+      <label>Gösterge<input id="climate-metric" placeholder="örn. frost, et0, soil"></label>
+      <button id="climate-apply">Filtrele</button>
+    </div>
+    <div class="meta-bar" id="climate-meta"></div>
+    <div class="wf-strip" id="wf-climate"></div>
+    <div id="climate-body"></div>
+    <div class="pager" id="climate-pager"></div>
+  </section>
+
+  <section id="tab-markets" class="panel-view">
+    <h2>Üretim ve Piyasa</h2>
+    <div class="filters">
+      <label>Arama<input id="markets-q" placeholder="Ürün, fiyat, maliyet..."></label>
+      <label>Ürün<input id="markets-product" placeholder="örn. buğday, narenciye, süt"></label>
+      <label>Bölge<input id="markets-region" placeholder="örn. Türkiye, Çukurova"></label>
+      <label>Kategori<input id="markets-cat" placeholder="örn. maliyet, hayvancılık, tüik"></label>
+      <button id="markets-apply">Filtrele</button>
+    </div>
+    <div class="meta-bar" id="markets-meta"></div>
+    <div class="wf-strip" id="wf-markets"></div>
+    <div id="markets-body"></div>
+    <div class="pager" id="markets-pager"></div>
+  </section>
+
+  <section id="tab-research" class="panel-view">
+    <h2>Araştırma ve Teknoloji</h2>
+    <div class="filters">
+      <label>Arama<input id="research-q" placeholder="Çeşit, ıslah, sulama, robotik..."></label>
+      <label>Kategori<input id="research-cat" placeholder="Kategori"></label>
+      <label>Durum<input id="research-status" placeholder="örn. pending, kayitli"></label>
+      <button id="research-apply">Filtrele</button>
+    </div>
+    <div class="meta-bar" id="research-meta"></div>
+    <div class="wf-strip" id="wf-research"></div>
+    <div id="research-body"></div>
+    <div class="pager" id="research-pager"></div>
+  </section>
+
+  <section id="tab-health" class="panel-view">
+    <h2>Sistem Sağlığı</h2>
+    <div class="meta-bar" id="health-meta"></div>
+    <div class="grid" id="health-cards"></div>
+    <div class="wf-strip" id="wf-health"></div>
+    <div id="health-body"></div>
+  </section>
+
+  <section id="tab-editorial" class="panel-view">
+    <h2>Editoryal Kuyruk</h2>
+    <div class="grid" id="metrics"></div>
+    <section>
+      <h3>Yeni araştırma kaydı</h3>
+      <form id="form">
+        <div class="grid">
+          <label>Başlık<input name="title" required></label>
+          <label>Kaynak URL<input name="url" type="url" required></label>
+          <label>Kategori<select name="category" id="cats"></select></label>
+          <label>Bölge<select name="region"><option>ABD</option><option>Güney Amerika</option><option>Avrupa</option><option>Türkiye</option><option>Asya</option><option>Afrika</option><option>Okyanusya</option></select></label>
+          <label>Yayın tarihi<input name="published" type="date" required></label>
+        </div>
+        <label>Özgün özet<textarea name="summary" required></textarea></label>
+        <button>Kaydet</button>
+      </form>
+    </section>
+    <section>
+      <h3>Araştırma kuyruğu</h3>
+      <input id="search" placeholder="Başlık, kategori veya bölge ara">
+      <select id="filter"><option value="">Tüm durumlar</option><option>draft</option><option>review</option><option>approved</option><option>rejected</option></select>
+      <div id="items"></div>
+    </section>
+  </section>
+
+  <section id="tab-editor-workspace" class="panel-view">
+    <h2>Editör Çalışma Alanı</h2>
+    <p><small>Kaynak verilerinden taslak oluşturun, başlık/özet/kategori ve Türkiye-Çukurova değerlendirmesini düzenleyip onaya gönderin. Onaylanmış içerikler doğrudan değiştirilemez.</small></p>
+    <form id="editor-form">
+      <input type="hidden" name="id" id="ed-id">
+      <div class="grid">
+        <label>Başlık<input name="title" id="ed-title" required></label>
+        <label>Ülke<input name="country" id="ed-country" placeholder="örn. Türkiye, Brezilya"></label>
+        <label>Kaynak kurum<input name="source_org" id="ed-source-org" placeholder="örn. FAO, TAGEM"></label>
+        <label>Kaynak URL<input name="source_url" id="ed-source-url" type="url" placeholder="https://..."></label>
+        <label>Yayın tarihi<input name="published_date" id="ed-published-date" type="date"></label>
+        <label>Kategori<input name="category" id="ed-category" placeholder="örn. iklim, piyasa, hayvancılık"></label>
+        <label>Panel ekranı<select name="screen" id="ed-screen">
+          <option value="overview">Genel Bakış</option>
+          <option value="dunyadan">Dünyadan</option>
+          <option value="sources">Kaynaklar</option>
+          <option value="production_livestock">Üretim ve Hayvancılık</option>
+          <option value="diseases_early_warning">Hastalıklar ve Erken Uyarı</option>
+          <option value="climate">İklim</option>
+          <option value="markets">Piyasalar</option>
+          <option value="research">Araştırma</option>
+        </select></label>
+        <label>Kaynak doğrulama sonucu<select name="source_verification" id="ed-verification">
+          <option value="bekliyor">Bekliyor</option>
+          <option value="dogrulandi">Doğrulandı</option>
+          <option value="uyari">Uyarı</option>
+          <option value="basarisiz">Başarısız</option>
+        </select></label>
+      </div>
+      <label>İçerik özeti<textarea name="summary" id="ed-summary" rows="3"></textarea></label>
+      <label>Türkiye ve Çukurova açısından değerlendirme<textarea name="tr_cukurova_eval" id="ed-tr-eval" rows="2"></textarea></label>
+      <label>Değişiklik notu<input name="note" id="ed-note" placeholder="Kısa düzenleme notu"></label>
+      <div>
+        <button type="submit">Taslak Kaydet / Güncelle</button>
+        <button type="button" id="ed-reset" class="secondary">Formu Temizle</button>
+      </div>
+    </form>
+    <h3>İçerik Listesi ve Onay Durumu Takibi</h3>
+    <div id="editor-list"></div>
+  </section>
+
+  <section id="tab-approval-queue" class="panel-view">
+    <h2>Onay Kuyruğu</h2>
+    <p><small>Onaya gönderilen içerikleri inceleyin. Düzeltme iadesi ve ret işlemlerinde gerekçe zorunludur. Hiçbir kullanıcı kendi hazırladığı içeriği onaylayamaz.</small></p>
+    <div id="approval-queue-list"></div>
+  </section>
+
+  <section id="tab-admin-panel" class="panel-view">
+    <h2>Yönetici &amp; Denetim Paneli</h2>
+    <h3>Yeni Kullanıcı Ekle</h3>
+    <form id="admin-user-form">
+      <div class="grid">
+        <label>Kullanıcı adı<input name="username" required placeholder="örn. editor_yeni"></label>
+        <label>Ad Soyad<input name="full_name" required placeholder="Ad Soyad"></label>
+        <label>Parola (en az 8 karakter)<input name="password" type="password" required minlength="8"></label>
+        <label>Rol<select name="role">
+          <option value="editor">Editör</option>
+          <option value="onaylayici">Onaylayıcı</option>
+          <option value="yonetici">Yönetici</option>
+        </select></label>
+      </div>
+      <button type="submit">Kullanıcı Oluştur</button>
+    </form>
+    <h3>Kullanıcılar ve Rol Yönetimi</h3>
+    <div id="admin-users-list"></div>
+    <h3>Değiştirilemez İşlem Geçmişi ve Denetim Kayıtları</h3>
+    <div id="admin-audit-list"></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let rows = [];
+let activeTab = 'overview';
+let sessionToken = '';
+let currentUser = null;
+let csrfToken = '';
+const offsets = { dunyadan: 0, sources: 0, climate: 0, markets: 0, research: 0 };
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined && text !== null) e.textContent = String(text);
+  if (cls) e.className = cls;
+  return e;
+}
+
+function fmtTime(iso) {
+  if (!iso) return 'Veri yok';
+  try {
+    return new Date(iso).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' TSİ';
+  } catch { return String(iso); }
+}
+
+function card(label, value) {
+  const d = el('div', '', 'metric');
+  d.append(el('div', label, 'k'), el('div', value === null || value === undefined ? 'Veri yok' : value, 'v'));
+  return d;
+}
+
+function emptyState(text) {
+  return el('div', text || 'Veri yok', 'empty-state');
+}
+
+function renderTable(headers, rowCells) {
+  const wrap = el('div', '', 'table-wrap');
+  const tbl = el('table');
+  const thead = el('thead');
+  const hr = el('tr');
+  headers.forEach(h => hr.append(el('th', h)));
+  thead.append(hr);
+  const tbody = el('tbody');
+  rowCells.forEach(cells => {
+    const tr = el('tr');
+    cells.forEach(c => {
+      const td = el('td');
+      if (c instanceof Node) td.append(c);
+      else td.textContent = c === null || c === undefined || c === '' ? '—' : String(c);
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  tbl.append(thead, tbody);
+  wrap.append(tbl);
+  return wrap;
+}
+
+function renderPager(containerId, key, total, limit, loader) {
+  const box = $(containerId);
+  box.replaceChildren();
+  if (!total) return;
+  const off = offsets[key];
+  const prev = el('button', 'Önceki', 'secondary');
+  prev.disabled = off <= 0;
+  prev.onclick = () => { offsets[key] = Math.max(0, off - limit); run(loader); };
+  const next = el('button', 'Sonraki', 'secondary');
+  next.disabled = off + limit >= total;
+  next.onclick = () => { offsets[key] = off + limit; run(loader); };
+  box.append(prev, el('span', (off + 1) + '–' + Math.min(off + limit, total) + ' / ' + total), next);
+}
+
+async function api(path, method, data) {
+  const m = (method || 'GET').toUpperCase();
+  const headers = { 'Content-Type': 'application/json' };
+  if (sessionToken) headers['Authorization'] = 'Bearer ' + sessionToken;
+  else if ($('token').value) headers['X-Admin-Token'] = $('token').value;
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(m)) {
+    const ck = document.cookie.split(';').map(s => s.trim()).find(s => s.startsWith('agro_csrf='));
+    const tok = csrfToken || (ck ? decodeURIComponent(ck.slice('agro_csrf='.length)) : '');
+    if (tok) headers['X-CSRF-Token'] = tok;
+  }
+  const r = await fetch(path, {
+    method: method || 'GET',
+    credentials: 'same-origin',
+    headers,
+    ...(data ? { body: JSON.stringify(data) } : {})
+  });
+  let j = null;
+  try { j = await r.json(); } catch { j = { detail: 'Sunucu yanıtı okunamadı' }; }
+  if (!r.ok) throw Error(typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail));
+  return j;
+}
+
+function msg(s, isErr) {
+  $('msg').textContent = s;
+  $('msg').className = isErr ? 'err-box' : '';
+}
+
+async function run(fn) {
+  try { await fn(); } catch (e) { msg('Hata: ' + e.message, true); }
+}
+
+function setMeta(id, data) {
+  const box = $(id);
+  box.replaceChildren(
+    el('span', data.message || ''),
+    el('span', 'Son güncelleme: ' + fmtTime(data.last_updated))
+  );
+}
+
+async function loadOverview() {
+  const d = await api('/api/panel/overview');
+  setMeta('overview-meta', d);
+  $('overview-cards').replaceChildren(
+    card('Toplam Kaynak', d.total_sources),
+    card('Aktif Kaynak', d.active_sources),
+    card('Başarısız Kaynak', d.failed_sources === null ? 'Ölçülmedi' : d.failed_sources),
+    card('Toplanan Kayıt', d.collected_records),
+    card('Bölge Kapsamı', d.country_region_coverage.region_count),
+    card('MZA Snapshot', d.mza_snapshot.ready ? 'Hazır' : 'Hazır değil')
+  );
+  const body = $('overview-body');
+  body.replaceChildren();
+  if (!d.has_data) { body.append(emptyState(d.message)); return; }
+  if (d.recent_runs && d.recent_runs.length) {
+    body.append(el('h3', 'Son sistem çalışmaları'));
+    body.append(renderTable(
+      ['Tür', 'Zaman', 'Durum / Özet'],
+      d.recent_runs.map(r => [r.type, fmtTime(r.ts), r.status || ('ok=' + (r.sources_ok ?? '?') + ' fail=' + (r.sources_failed ?? '?'))])
+    ));
+  } else {
+    body.append(emptyState('Veri yok — son sistem çalışması kaydı bulunamadı.'));
+  }
+}
+
+async function loadDunyadan() {
+  const p = new URLSearchParams({
+    q: $('dunyadan-q').value.trim(),
+    region: $('dunyadan-region').value.trim(),
+    category: $('dunyadan-cat').value.trim(),
+    verified_only: String($('dunyadan-verified').checked),
+    limit: '20',
+    offset: String(offsets.dunyadan)
+  });
+  const d = await api('/api/panel/dunyadan?' + p.toString());
+  setMeta('dunyadan-meta', d);
+  const body = $('dunyadan-body');
+  body.replaceChildren();
+  if (!d.has_data) { body.append(emptyState(d.message)); renderPager('dunyadan-pager', 'dunyadan', 0, 20, loadDunyadan); return; }
+  body.append(renderTable(
+    ['Başlık', 'Ülke / Bölge', 'Kurum / Kaynak', 'Tarih', 'Doğrulama', 'Kategori'],
+    d.items.map(i => [i.title, i.country_or_region, i.institution_or_source, i.news_date || i.published_at, i.verification_status, i.category])
+  ));
+  renderPager('dunyadan-pager', 'dunyadan', d.total, d.limit, loadDunyadan);
+}
+
+async function loadSources() {
+  const p = new URLSearchParams({
+    q: $('sources-q').value.trim(),
+    region: $('sources-region').value.trim(),
+    topic: $('sources-topic').value.trim(),
+    status: $('sources-status').value,
+    limit: '25',
+    offset: String(offsets.sources)
+  });
+  const d = await api('/api/panel/sources?' + p.toString());
+  setMeta('sources-meta', d);
+  $('sources-cards').replaceChildren(
+    card('Toplam', d.summary.total),
+    card('Aktif', d.summary.active),
+    card('Kapalı', d.summary.disabled),
+    card('Başarısız', d.summary.failed)
+  );
+  const body = $('sources-body');
+  body.replaceChildren();
+  if (!d.items.length) { body.append(emptyState(d.has_data ? 'Filtreye uygun kaynak yok.' : d.message)); renderPager('sources-pager', 'sources', 0, 25, loadSources); return; }
+  body.append(renderTable(
+    ['Kimlik', 'Kaynak', 'Bölge', 'Konular', 'Yöntem', 'Durum'],
+    d.items.map(s => [s.id, s.name, s.region, (s.topics || []).join(', '), s.discovery_method, s.effective_status])
+  ));
+  renderPager('sources-pager', 'sources', d.total, d.limit, loadSources);
+}
+
+async function loadClimate() {
+  const p = new URLSearchParams({
+    q: $('climate-q').value.trim(),
+    region: $('climate-region').value.trim(),
+    metric: $('climate-metric').value.trim(),
+    limit: '25',
+    offset: String(offsets.climate)
+  });
+  const d = await api('/api/panel/climate?' + p.toString());
+  setMeta('climate-meta', d);
+  const body = $('climate-body');
+  body.replaceChildren();
+  if (!d.has_data) { body.append(emptyState(d.message)); renderPager('climate-pager', 'climate', 0, 25, loadClimate); return; }
+  body.append(renderTable(
+    ['Gösterge', 'Bölge', 'Değer', 'Birim', 'Tarih', 'Kaynak'],
+    d.items.map(i => [i.indicator, i.region, i.value, i.unit, i.observed_at, i.source])
+  ));
+  renderPager('climate-pager', 'climate', d.total, d.limit, loadClimate);
+}
+
+async function loadMarkets() {
+  const p = new URLSearchParams({
+    q: $('markets-q').value.trim(),
+    product: $('markets-product').value.trim(),
+    region: $('markets-region').value.trim(),
+    category: $('markets-cat').value.trim(),
+    limit: '25',
+    offset: String(offsets.markets)
+  });
+  const d = await api('/api/panel/markets?' + p.toString());
+  setMeta('markets-meta', d);
+  const body = $('markets-body');
+  body.replaceChildren();
+  if (!d.has_data) { body.append(emptyState(d.message)); renderPager('markets-pager', 'markets', 0, 25, loadMarkets); return; }
+  body.append(renderTable(
+    ['Kategori', 'Ürün', 'Bölge', 'Ölçüt', 'Değer', 'Dönem', 'Kaynak'],
+    d.items.map(i => [i.category, i.product, i.region, i.metric, ((i.value ?? '—') + ' ' + (i.unit || '')).trim(), i.period, i.source])
+  ));
+  renderPager('markets-pager', 'markets', d.total, d.limit, loadMarkets);
+}
+
+async function loadResearch() {
+  const p = new URLSearchParams({
+    q: $('research-q').value.trim(),
+    category: $('research-cat').value.trim(),
+    status: $('research-status').value.trim(),
+    limit: '25',
+    offset: String(offsets.research)
+  });
+  const d = await api('/api/panel/research?' + p.toString());
+  setMeta('research-meta', d);
+  const body = $('research-body');
+  body.replaceChildren();
+  if (!d.has_data) { body.append(emptyState(d.message)); renderPager('research-pager', 'research', 0, 25, loadResearch); return; }
+  body.append(renderTable(
+    ['Başlık', 'Kategori', 'Durum', 'Tarih', 'Kaynak Tablo'],
+    d.items.map(i => [i.title, i.category, i.status, i.recorded_at, i.origin_table])
+  ));
+  renderPager('research-pager', 'research', d.total, d.limit, loadResearch);
+}
+
+async function loadHealth() {
+  const d = await api('/api/panel/system-health');
+  setMeta('health-meta', d);
+  $('health-cards').replaceChildren(
+    card('API Durumu', d.api_status),
+    card('Son Başarılı Koşu', d.last_successful_run ? fmtTime(d.last_successful_run) : 'Veri yok'),
+    card('Hata Oranı', d.error_rate === null ? 'Ölçülmedi' : (d.error_rate * 100).toFixed(1) + '%'),
+    card('Veri Gecikmesi', d.data_lag_hours === null ? 'Ölçülmedi' : d.data_lag_hours + ' saat'),
+    card('Kayıtlı Motor', d.registered_engines_count),
+    card('MZA Snapshot', d.mza_snapshot.ready ? 'Hazır' : 'Hazır değil')
+  );
+  const body = $('health-body');
+  body.replaceChildren();
+  (d.warnings || []).forEach(w => body.append(el('div', w, 'warn-box')));
+  const dbKeys = Object.keys(d.db_sizes_bytes || {});
+  if (dbKeys.length) {
+    body.append(el('h3', 'Veritabanı Boyutları'));
+    body.append(renderTable(['Arşiv', 'Boyut (bayt)'], dbKeys.map(k => [k + '.duckdb', d.db_sizes_bytes[k]])));
+  }
+  const tblKeys = Object.keys(d.table_row_counts || {});
+  if (tblKeys.length) {
+    body.append(el('h3', 'Tablo Satır Sayıları'));
+    body.append(renderTable(['Tablo', 'Satır'], tblKeys.map(k => [k, d.table_row_counts[k]])));
+  } else if (!d.has_data) {
+    body.append(emptyState(d.message));
+  }
+}
+
+async function loadEditorial() {
+  const cats = await api('/categories');
+  $('cats').replaceChildren(...cats.map(c => new Option(c, c)));
+  rows = await api('/drafts');
+  renderEditorial();
+}
+
+function renderEditorial() {
+  const labels = { draft: 'Taslak', review: 'İncelemede', approved: 'Onaylı', rejected: 'Reddedildi' };
+  $('metrics').replaceChildren(...Object.keys(labels).map(k => card(labels[k], rows.filter(r => r.status === k).length)));
+  $('items').replaceChildren();
+  const q = $('search').value.toLocaleLowerCase('tr');
+  const filt = $('filter').value;
+  for (const r of rows.filter(r => (!filt || r.status === filt) && [r.title, r.category, r.region].join(' ').toLocaleLowerCase('tr').includes(q))) {
+    const a = el('article', '');
+    a.append(el('strong', r.title), el('p', r.summary), el('small', r.category + ' · ' + r.region + ' · ' + r.published + ' · ' + labels[r.status] + (r.demo ? ' · DEMO' : '')));
+    const link = el('a', ' Kaynak');
+    link.href = r.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    a.append(link);
+    for (const [action, label] of ({ draft: [['review', 'İncelemeye al']], review: [['approve', 'Onayla'], ['reject', 'Reddet']], rejected: [['revise', 'Düzelt']] }[r.status] || [])) {
+      const b = el('button', label);
+      b.onclick = () => run(async () => {
+        let note = '', evidence = [];
+        if (action === 'approve') {
+          note = prompt('Editör doğrulama notu'); if (note === null) return;
+          const urls = prompt('İki bağımsız kaynak URL’si (virgülle ayırın)'); if (urls === null) return;
+          evidence = urls.split(',').map(s => s.trim());
+        }
+        await api('/drafts/' + r.id + '/transition', 'POST', { action, note, evidence });
+        await loadEditorial();
+      });
+      a.append(b);
+    }
+    $('items').append(a);
+  }
+}
+
+const loaders = {
+  overview: loadOverview,
+  dunyadan: loadDunyadan,
+  sources: loadSources,
+  climate: loadClimate,
+  markets: loadMarkets,
+  research: loadResearch,
+  health: loadHealth,
+  editorial: loadEditorial
+};
+
+async function loadActive() {
+  await loaders[activeTab]();
+  msg('Bağlantı başarılı. Gerçek arka uç verisi yüklendi. Otomatik yayın kapalı.');
+}
+
+$('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  activeTab = btn.dataset.tab;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.panel-view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + activeTab));
+  if (sessionToken || currentUser || $('token').value) run(loadActive);
+});
+
+$('load').onclick = () => run(loadActive);
+$('archive').onclick = () => run(async () => msg(JSON.stringify(await api('/archive', 'POST', {}))));
+$('dunyadan-apply').onclick = () => { offsets.dunyadan = 0; run(loadDunyadan); };
+$('sources-apply').onclick = () => { offsets.sources = 0; run(loadSources); };
+$('climate-apply').onclick = () => { offsets.climate = 0; run(loadClimate); };
+$('markets-apply').onclick = () => { offsets.markets = 0; run(loadMarkets); };
+$('research-apply').onclick = () => { offsets.research = 0; run(loadResearch); };
+$('form').onsubmit = e => {
+  e.preventDefault();
+  run(async () => {
+    await api('/drafts', 'POST', Object.fromEntries(new FormData(e.target)));
+    await loadEditorial();
+    e.target.reset();
+  });
+};
+$('search').oninput = renderEditorial;
+$('filter').onchange = renderEditorial;
+
+function statusBadge(status, label) {
+  return el('span', label || status, 'badge badge-' + status);
+}
+
+function applyRoleVisibility() {
+  const role = currentUser ? currentUser.role : '';
+  document.querySelectorAll('[data-roles]').forEach(node => {
+    const allowed = (node.dataset.roles || '').split(',').filter(Boolean);
+    node.classList.toggle('hidden', !role || !allowed.includes(role));
+  });
+  $('logout-btn').classList.toggle('hidden', !currentUser || currentUser.auth_type !== 'session');
+  if (currentUser) {
+    $('session-badge').textContent = 'Aktif kullanıcı: ' + currentUser.full_name + ' (@' + currentUser.username + ') · Rol: ' + currentUser.role_label;
+  } else {
+    $('session-badge').textContent = 'Oturum açılmadı — yönetim ve iş akışı ekranları kimlik doğrulaması gerektirir.';
+  }
+}
+
+async function refreshSession() {
+  try {
+    const me = await api('/api/auth/me');
+    currentUser = me.user;
+  } catch {
+    currentUser = null;
+  }
+  applyRoleVisibility();
+}
+
+async function loadScreenWorkflowStrips() {
+  if (!currentUser) return;
+  try {
+    const data = await api('/api/rbac/screen-summary');
+    const mapping = {
+      'wf-overview': ['overview'],
+      'wf-dunyadan': ['dunyadan'],
+      'wf-sources': ['sources'],
+      'wf-climate': ['climate', 'diseases_early_warning'],
+      'wf-markets': ['markets', 'production_livestock'],
+      'wf-research': ['research'],
+      'wf-health': ['overview']
+    };
+    const keyStates = ['taslak', 'onay_bekliyor', 'onaylandi', 'yayimlandi', 'duzeltme_istendi', 'reddedildi'];
+    for (const [elId, keys] of Object.entries(mapping)) {
+      const box = $(elId);
+      if (!box) continue;
+      box.replaceChildren(el('strong', 'İçerik İş Akışı Durumu: '));
+      for (const st of keyStates) {
+        const total = keys.reduce((acc, k) => acc + ((data.screens[k]?.counts?.[st]) || 0), 0);
+        if (total > 0) box.append(statusBadge(st, (data.state_labels[st] || st) + ': ' + total));
+      }
+      const items = keys.flatMap(k => data.screens[k]?.items || []).slice(0, 4);
+      if (!items.length) box.append(el('small', ' Bu ekran için kayıtlı iş akışı içeriği yok.'));
+    }
+  } catch { /* sessiz geç */ }
+}
+
+async function loadEditorWorkspace() {
+  const res = await api('/api/rbac/contents');
+  const box = $('editor-list');
+  box.replaceChildren();
+  if (!res.items.length) { box.append(emptyState('Henüz içerik kaydı yok.')); return; }
+  for (const item of res.items) {
+    const cardEl = el('div', '', 'queue-card');
+    const hdr = el('div', '');
+    hdr.append(el('strong', item.title + ' '), statusBadge(item.status, item.status_label), el('small', ' v' + item.version + ' · Editör: ' + item.editor));
+    cardEl.append(hdr, el('p', item.summary || '—'));
+    if (item.last_reason) cardEl.append(el('div', 'Son not / gerekçe: ' + item.last_reason, 'warn-box'));
+    const actions = el('div', '');
+    const editable = ['yeni_kayit', 'taslak', 'duzenleniyor', 'duzeltme_istendi'].includes(item.status);
+    const canEdit = editable && currentUser && (currentUser.role === 'yonetici' || item.created_by === currentUser.username);
+    if (canEdit) {
+      const editBtn = el('button', 'Düzenle', 'secondary');
+      editBtn.onclick = () => {
+        $('ed-id').value = item.id;
+        $('ed-title').value = item.title;
+        $('ed-country').value = item.country;
+        $('ed-source-org').value = item.source_org;
+        $('ed-source-url').value = item.source_url;
+        $('ed-published-date').value = item.published_date;
+        $('ed-category').value = item.category;
+        $('ed-screen').value = item.screen;
+        $('ed-verification').value = item.source_verification;
+        $('ed-summary').value = item.summary;
+        $('ed-tr-eval').value = item.tr_cukurova_eval;
+      };
+      const submitBtn = el('button', 'Onaya Gönder');
+      submitBtn.onclick = () => run(async () => {
+        await api('/api/rbac/contents/' + item.id + '/submit', 'POST', { note: 'Editör tarafından onaya gönderildi' });
+        await loadEditorWorkspace();
+      });
+      actions.append(editBtn, submitBtn);
+    }
+    cardEl.append(actions);
+    box.append(cardEl);
+  }
+}
+
+async function loadApprovalQueue() {
+  const res = await api('/api/rbac/approval-queue');
+  const box = $('approval-queue-list');
+  box.replaceChildren();
+  if (!res.items.length) { box.append(emptyState('Onay kuyruğunda bekleyen içerik yok.')); return; }
+  for (const item of res.items) {
+    const cardEl = el('div', '', 'queue-card');
+    const hdr = el('div', '');
+    hdr.append(el('strong', item.title + ' '), statusBadge(item.status, item.status_label));
+    const fg = el('div', '', 'field-grid');
+    const fields = [
+      ['Ülke', item.country || '—'],
+      ['Kaynak kurum', item.source_org || '—'],
+      ['Kaynak URL', item.source_url || '—'],
+      ['Yayın tarihi', item.published_date || '—'],
+      ['Sisteme alınma tarihi', fmtTime(item.ingested_at)],
+      ['Kategori', item.category || '—'],
+      ['Editör', item.editor],
+      ['Onay durumu', item.status_label],
+      ['Kaynak doğrulama sonucu', item.source_verification]
+    ];
+    for (const [k, v] of fields) {
+      const cell = el('div', '');
+      cell.append(el('small', k + ': '), el('span', v));
+      fg.append(cell);
+    }
+    cardEl.append(
+      hdr,
+      fg,
+      el('p', 'İçerik özeti: ' + (item.summary || '—')),
+      el('p', 'Türkiye ve Çukurova değerlendirmesi: ' + (item.tr_cukurova_eval || '—')),
+      el('small', 'Önceki sürüm ve değişiklik geçmişi: ' + (item.versions ? item.versions.length + ' sürüm' : '1 sürüm'))
+    );
+    const actions = el('div', '');
+    if (item.status === 'onay_bekliyor') {
+      const appBtn = el('button', 'Onayla');
+      appBtn.onclick = () => run(async () => {
+        await api('/api/rbac/contents/' + item.id + '/approve', 'POST', { note: 'Kaynak doğrulandı ve onaylandı', source_verification: 'dogrulandi' });
+        await loadApprovalQueue();
+      });
+      const revBtn = el('button', 'Düzeltme İste', 'warn');
+      revBtn.onclick = () => run(async () => {
+        const reason = prompt('Düzeltme gerekçesi (zorunlu):');
+        if (reason === null) return;
+        await api('/api/rbac/contents/' + item.id + '/request-revision', 'POST', { reason });
+        await loadApprovalQueue();
+      });
+      const rejBtn = el('button', 'Reddet', 'danger');
+      rejBtn.onclick = () => run(async () => {
+        const reason = prompt('Ret gerekçesi (zorunlu):');
+        if (reason === null) return;
+        await api('/api/rbac/contents/' + item.id + '/reject', 'POST', { reason });
+        await loadApprovalQueue();
+      });
+      actions.append(appBtn, revBtn, rejBtn);
+    } else if (item.status === 'onaylandi') {
+      const pubBtn = el('button', 'Yayımla');
+      pubBtn.onclick = () => run(async () => {
+        await api('/api/rbac/contents/' + item.id + '/publish', 'POST', { note: 'Onay sonrası yayımlandı' });
+        await loadApprovalQueue();
+      });
+      actions.append(pubBtn);
+    }
+    cardEl.append(actions);
+    box.append(cardEl);
+  }
+}
+
+async function loadAdminPanel() {
+  const [usersRes, auditRes] = await Promise.all([api('/api/rbac/users'), api('/api/rbac/audit?limit=50')]);
+  const uBox = $('admin-users-list');
+  uBox.replaceChildren(
+    renderTable(
+      ['Kullanıcı', 'Ad Soyad', 'Rol', 'Durum', 'İşlem'],
+      usersRes.users.map(u => {
+        const wrap = el('div', '');
+        const sel = el('select', '');
+        sel.style.width = 'auto';
+        for (const r of ['editor', 'onaylayici', 'yonetici']) sel.append(new Option(r, r, false, r === u.role));
+        sel.onchange = () => run(async () => {
+          await api('/api/rbac/users/' + u.username + '/role', 'PATCH', { role: sel.value });
+          await loadAdminPanel();
+        });
+        const toggleBtn = el('button', u.is_active ? 'Devre Dışı Bırak' : 'Etkinleştir', 'secondary');
+        toggleBtn.onclick = () => run(async () => {
+          await api('/api/rbac/users/' + u.username + '/status', 'PATCH', { is_active: !u.is_active });
+          await loadAdminPanel();
+        });
+        wrap.append(sel, toggleBtn);
+        return [u.username, u.full_name, u.role_label, u.is_active ? 'Aktif' : 'Pasif', wrap];
+      })
+    )
+  );
+  const aBox = $('admin-audit-list');
+  aBox.replaceChildren(
+    renderTable(
+      ['Tarih (TSİ)', 'Kullanıcı', 'Rol', 'İşlem', 'Hedef', 'Önceki → Yeni', 'Gerekçe'],
+      auditRes.items.map(a => [
+        a.created_at_tsi || fmtTime(a.created_at),
+        a.actor_username,
+        a.actor_role,
+        a.action_type,
+        a.content_id || '—',
+        (a.previous_state || '—') + ' → ' + (a.new_state || '—'),
+        a.reason || '—'
+      ])
+    )
+  );
+}
+
+loaders['editor-workspace'] = loadEditorWorkspace;
+loaders['approval-queue'] = loadApprovalQueue;
+loaders['admin-panel'] = loadAdminPanel;
+
+const _origLoadActive = loadActive;
+loadActive = async function() {
+  await refreshSession();
+  await _origLoadActive();
+  await loadScreenWorkflowStrips();
+};
+
+$('login-btn').onclick = () => run(async () => {
+  const res = await api('/api/auth/login', 'POST', {
+    username: $('login-username').value,
+    password: $('login-password').value
+  });
+  sessionToken = res.token;
+  csrfToken = res.csrf_token || '';
+  currentUser = res.user;
+  $('login-password').value = '';
+  applyRoleVisibility();
+  await loadActive();
+  msg('Oturum açıldı: ' + currentUser.full_name + ' (' + currentUser.role_label + ')');
+});
+
+$('logout-btn').onclick = () => run(async () => {
+  await api('/api/auth/logout', 'POST', {});
+  sessionToken = '';
+  csrfToken = '';
+  currentUser = null;
+  applyRoleVisibility();
+  msg('Oturum kapatıldı.');
+});
+
+$('ed-reset').onclick = () => { $('editor-form').reset(); $('ed-id').value = ''; };
+$('editor-form').onsubmit = e => {
+  e.preventDefault();
+  run(async () => {
+    const fd = Object.fromEntries(new FormData(e.target));
+    const id = fd.id;
+    delete fd.id;
+    if (id) await api('/api/rbac/contents/' + id, 'PUT', fd);
+    else await api('/api/rbac/contents', 'POST', fd);
+    e.target.reset();
+    $('ed-id').value = '';
+    await loadEditorWorkspace();
+  });
+};
+
+$('admin-user-form').onsubmit = e => {
+  e.preventDefault();
+  run(async () => {
+    await api('/api/rbac/users', 'POST', Object.fromEntries(new FormData(e.target)));
+    e.target.reset();
+    await loadAdminPanel();
+  });
+};
+
+refreshSession();
+
+</script>
+</body>
+</html>
