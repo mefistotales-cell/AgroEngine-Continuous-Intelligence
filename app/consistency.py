@@ -794,14 +794,83 @@ def _ensure_journal_recovered_locked(path):
         )
 
 
+class _LockedDuckDBConnection:
+    """connect_archive_db(read_only=False) için ince bağlantı sarmalayıcısı.
+
+    Altta yatan DuckDB bağlantısına tüm erişimi aktarır; archive_write_lock(path) bağlantı kapanana (close() veya
+    'with' çıkışı) kadar tutulur ve close() sırasında tam bir kez bırakılır. con.close() hata verse bile kilit
+    bırakılır; kapatılmadan çöp toplanırsa __del__ bağlantıyı kapatıp kilidi bırakır.
+    """
+
+    __slots__ = ("_con", "_lock_cm", "_lock_released")
+    _SELF_RETURNING = ("execute", "executemany", "begin", "commit", "rollback")
+
+    def __init__(self, con, lock_cm):
+        object.__setattr__(self, "_con", con)
+        object.__setattr__(self, "_lock_cm", lock_cm)
+        object.__setattr__(self, "_lock_released", False)
+
+    def _release_lock(self):
+        if object.__getattribute__(self, "_lock_released"):
+            return
+        object.__setattr__(self, "_lock_released", True)
+        lock_cm = object.__getattribute__(self, "_lock_cm")
+        object.__setattr__(self, "_lock_cm", None)
+        if lock_cm is not None:
+            lock_cm.__exit__(None, None, None)
+
+    def __getattr__(self, name):
+        attr = getattr(object.__getattribute__(self, "_con"), name)
+        if name in _LockedDuckDBConnection._SELF_RETURNING and callable(attr):
+            con = object.__getattribute__(self, "_con")
+
+            def _chained(*args, **kwargs):
+                result = attr(*args, **kwargs)
+                return self if result is con else result
+
+            return _chained
+        return attr
+
+    def __setattr__(self, name, value):
+        setattr(object.__getattribute__(self, "_con"), name, value)
+
+    def close(self):
+        try:
+            object.__getattribute__(self, "_con").close()
+        finally:
+            self._release_lock()
+
+    def __enter__(self):
+        object.__getattribute__(self, "_con").__enter__()
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        try:
+            return object.__getattribute__(self, "_con").__exit__(exc_type, exc, tb)
+        finally:
+            self._release_lock()
+
+    def __del__(self):
+        try:
+            if not object.__getattribute__(self, "_lock_released"):
+                try:
+                    object.__getattribute__(self, "_con").close()
+                finally:
+                    self._release_lock()
+        except BaseException:
+            pass
+
+
 @contextmanager
 def open_archive_db(path, *, read_only=False):
     """Arşiv DuckDB bağlantısını journal denetimi + kurtarma bariyeri arkasından güvenle açar.
 
     - read_only=False: archive_write_lock(path) journal denetimi, kurtarma, bağlantı açılışı ve işlem boyunca
       tutulur (yeniden girilebilir RLock + flock). Kurtarma ile açılış arasına başka yazıcı sızamaz.
-    - read_only=True: archive_write_lock(path) journal denetimi + kurtarma süresince tutulur, sonra bırakılır
-      ve bağlantı salt-okunur açılır.
+    - read_only=True: archive_write_lock(path) journal denetimi, kurtarma VE salt-okunur bağlantının açılışı
+      boyunca tutulur; duckdb.connect(..., read_only=True) döndükten (veya hata verdikten) hemen sonra bırakılır.
+      Böylece kurtarma ile açılış arasına bir yazıcının os.replace + SIGKILL penceresi giremez; açık salt-okunur
+      bağlantı ise kilit dışında kaldığı için eşzamanlı yazıcıları engellemez.
     - Kurtarma başarısız olursa (KRITIK:) duckdb.connect kesinlikle çağrılmaz; yedekler ve journal korunur.
     """
     import duckdb
@@ -813,8 +882,11 @@ def open_archive_db(path, *, read_only=False):
     if read_only:
         with archive_write_lock(p):
             _ensure_journal_recovered_locked(p)
-        with duckdb.connect(str(p), read_only=True) as db:
+            db = duckdb.connect(str(p), read_only=True)
+        try:
             yield db
+        finally:
+            db.close()
     else:
         with archive_write_lock(p):
             _ensure_journal_recovered_locked(p)
@@ -823,14 +895,37 @@ def open_archive_db(path, *, read_only=False):
 
 
 def connect_archive_db(path, *, read_only=False):
-    """Ham bağlantı döndüren yardımcılar için: DuckDB açılmadan önce kilit altında journal kurtarmasını çalıştırır."""
+    """Ham bağlantı döndüren yardımcılar için: DuckDB açılmadan önce kilit altında journal kurtarmasını çalıştırır.
+
+    - read_only=True: duckdb.connect(..., read_only=True) kilit hâlâ tutulurken çağrılır; bağlantı kurulduktan
+      (veya hata verdikten) hemen sonra kilit bırakılır ve ham bağlantı döner.
+    - read_only=False: kilit bağlantı kapanana kadar tutulur; close() / 'with' çıkışında kilidi bırakan
+      _LockedDuckDBConnection sarmalayıcısı döner.
+    - Kurtarma veya açılış başarısız olursa kilit temiz biçimde bırakılır ve hata yükseltilir.
+    """
     import duckdb
     if str(path) == ":memory:":
         return duckdb.connect(":memory:")
     p = Path(path)
-    with archive_write_lock(p):
+    lock_cm = archive_write_lock(p)
+    lock_cm.__enter__()
+    try:
         _ensure_journal_recovered_locked(p)
-    return duckdb.connect(str(p), read_only=read_only)
+        db = duckdb.connect(str(p), read_only=read_only)
+    except BaseException:
+        lock_cm.__exit__(None, None, None)
+        raise
+    if read_only:
+        lock_cm.__exit__(None, None, None)
+        return db
+    try:
+        return _LockedDuckDBConnection(db, lock_cm)
+    except BaseException:
+        try:
+            db.close()
+        finally:
+            lock_cm.__exit__(None, None, None)
+        raise
 
 
 def _atomic_replace_with_backup(path, build, *, stage, candidate_names=(), allow_create=False):

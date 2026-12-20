@@ -287,3 +287,253 @@ def test_6_gitignore_covers_journal_and_shrink_backups():
     assert "*.atomic-replace.journal.json.*.tmp" in satirlar
     assert "*.shrink-bak-*" in satirlar
 
+
+
+
+# 7 — Kilit penceresi regresyonları -------------------------------------------------------------------------
+# Senaryo A: salt-okunur açılışlar duckdb.connect sırasında archive_write_lock'u tutar; os.replace hemen sonrası
+#            SIGKILL bırakılmışsa kilit altında kurtarıp bağlanır (3001/3001, 0 yinelenen, özgün SHA-256).
+# Senaryo C: açık salt-okunur bağlantı eşzamanlı _rewrite_database'i (os.replace) engellemez, eski inode'da
+#            tutarlı görüntüsünü korur; yeni okuyucu yeni inode'u görür.
+# Senaryo D1: connect_archive_db(read_only=False) kilidi duckdb.connect sırasında ve bağlantı kapanana kadar tutar;
+#            SIGKILL sonrası kurtarıp bağlanır/yazar, 0 yinelenen, KRITIK bozuk canlı durum yok.
+
+def _kilit_durumu(path):
+    """Başka bir süreçten blocking=False archive_write_lock dener: 'HELD' (tutuluyor) veya 'FREE' (boş)."""
+    r = _run_py(f"""
+        from app import consistency as c
+        try:
+            with c.archive_write_lock({str(path)!r}, blocking=False):
+                print("FREE")
+        except BlockingIOError:
+            print("HELD")
+    """)
+    assert r.returncode == 0, r.stderr
+    return r.stdout.strip()
+
+
+def _sayimlar(db):
+    n_total, n_uniq = db.execute("SELECT count(*), count(DISTINCT key) FROM knowledge_entries").fetchone()
+    n_wal = db.execute("SELECT count(*) FROM knowledge_entries WHERE key = 'walrow'").fetchone()[0]
+    return n_total, n_uniq, n_wal
+
+
+def _inode(path):
+    st = os.stat(path)
+    return st.st_dev, st.st_ino
+
+
+class _ConnectGozlemci:
+    """Hedef dosya için duckdb.connect çağrıldığı anda kilidi ve journal durumunu başka süreçten gözler."""
+
+    def __init__(self, monkeypatch, a):
+        self.a = Path(a)
+        self.gozlemler = []
+        gercek = duckdb.connect
+
+        def gozlemli(*args, **kwargs):
+            if args and str(args[0]) == str(self.a):
+                self.gozlemler.append({
+                    "kilit": _kilit_durumu(self.a),
+                    "journal": c._atomic_journal_path(self.a).exists(),
+                    "read_only": kwargs.get("read_only", False),
+                })
+            return gercek(*args, **kwargs)
+
+        monkeypatch.setattr(duckdb, "connect", gozlemli)
+
+
+def _kesinti_durumunu_dogrula(a, before_db, before_wal):
+    assert c._atomic_journal_path(a).exists()
+    assert _sha(a) != before_db and _wal(a).exists() and _sha(_wal(a)) == before_wal
+
+
+# --- Senaryo A ---------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("acici", ["open", "connect"])
+def test_7a_read_only_openers_hold_archive_lock_during_duckdb_connect(tmp_path, monkeypatch, acici):
+    a = _dolu_wal_research(tmp_path / "research.duckdb", n=500)
+    assert _kilit_durumu(a) == "FREE"
+    gozlemci = _ConnectGozlemci(monkeypatch, a)
+    if acici == "open":
+        with c.open_archive_db(a, read_only=True) as db:
+            assert _sayimlar(db) == (501, 501, 1)
+            # Bağlantı kurulduktan sonra kilit bırakılmış olmalı: açık okuyucu yazıcıları engellemez
+            assert _kilit_durumu(a) == "FREE"
+    else:
+        db = c.connect_archive_db(a, read_only=True)
+        try:
+            assert _sayimlar(db) == (501, 501, 1)
+            assert _kilit_durumu(a) == "FREE"
+        finally:
+            db.close()
+    monkeypatch.undo()
+    assert gozlemci.gozlemler == [{"kilit": "HELD", "journal": False, "read_only": True}]
+    assert _kilit_durumu(a) == "FREE"
+
+
+@pytest.mark.parametrize("acici", ["open", "connect"])
+def test_7a_read_only_openers_release_lock_when_duckdb_connect_raises(tmp_path, acici):
+    a = tmp_path / "bozuk.duckdb"
+    a.write_bytes(b"bu bir duckdb dosyasi degil" * 100)
+    with pytest.raises(duckdb.Error):
+        if acici == "open":
+            with c.open_archive_db(a, read_only=True):
+                pass
+        else:
+            c.connect_archive_db(a, read_only=True)
+    assert _kilit_durumu(a) == "FREE"
+
+
+@pytest.mark.parametrize("acici", ["open", "connect"])
+def test_7a_read_only_openers_after_sigkill_recover_under_lock_before_connect(tmp_path, monkeypatch, acici):
+    a = _dolu_wal_research(tmp_path / "research.duckdb", n=3000)
+    before_db, before_wal = _sha(a), _sha(_wal(a))
+    _sigkill_rewrite_after_replace(a)
+    _kesinti_durumunu_dogrula(a, before_db, before_wal)
+
+    gozlemci = _ConnectGozlemci(monkeypatch, a)
+    if acici == "open":
+        with c.open_archive_db(a, read_only=True) as db:
+            sonuc = _sayimlar(db)
+            sha_acikken = (_sha(a), _sha(_wal(a)))
+    else:
+        db = c.connect_archive_db(a, read_only=True)
+        try:
+            sonuc = _sayimlar(db)
+            sha_acikken = (_sha(a), _sha(_wal(a)))
+        finally:
+            db.close()
+    monkeypatch.undo()
+
+    # duckdb.connect anında: kilit başka süreççe alınamıyor ve kurtarma çoktan bitmiş (journal yok)
+    assert gozlemci.gozlemler == [{"kilit": "HELD", "journal": False, "read_only": True}]
+    assert sonuc == (3001, 3001, 1)
+    assert sha_acikken == (before_db, before_wal)
+    assert (_sha(a), _sha(_wal(a))) == (before_db, before_wal)
+    assert not c._atomic_journal_path(a).exists()
+    assert _kilit_durumu(a) == "FREE"
+
+
+# --- Senaryo C ---------------------------------------------------------------------------------------------
+def test_7c_open_read_only_connection_does_not_block_concurrent_rewrite_and_keeps_snapshot(tmp_path):
+    a = _dolu_wal_research(tmp_path / "research.duckdb", n=3000)
+    with c.open_archive_db(a, read_only=True) as db:
+        eski_inode = _inode(a)
+        assert _sayimlar(db) == (3001, 3001, 1)
+        assert _kilit_durumu(a) == "FREE"
+
+        r = _run_py(f"""
+            from pathlib import Path
+            from app import consistency as c
+            c._rewrite_database(Path({str(a)!r}))
+            print("REWRITE OK")
+        """)
+        assert r.returncode == 0 and "REWRITE OK" in r.stdout, (r.returncode, r.stdout, r.stderr)
+        assert not c._atomic_journal_path(a).exists()
+        yeni_inode = _inode(a)
+        assert yeni_inode != eski_inode
+
+        # Açık okuyucu eski (artık dizinden kaldırılmış) inode üzerinde tutarlı görüntüsünü korur
+        assert _sayimlar(db) == (3001, 3001, 1)
+
+        # Yeni okuyucular yeni inode'u ve güncel veriyi görür
+        with c.open_archive_db(a, read_only=True) as yeni:
+            assert _sayimlar(yeni) == (3001, 3001, 1)
+        yeni2 = c.connect_archive_db(a, read_only=True)
+        try:
+            assert _sayimlar(yeni2) == (3001, 3001, 1)
+        finally:
+            yeni2.close()
+        assert _inode(a) == yeni_inode
+    assert _kilit_durumu(a) == "FREE"
+
+
+# --- Senaryo D1 --------------------------------------------------------------------------------------------
+def test_7d1_connect_archive_db_write_holds_lock_until_close_and_close_is_idempotent(tmp_path, monkeypatch):
+    a = _dolu_wal_research(tmp_path / "research.duckdb", n=500)
+    gozlemci = _ConnectGozlemci(monkeypatch, a)
+    db = c.connect_archive_db(a, read_only=False)
+    monkeypatch.undo()
+    assert gozlemci.gozlemler == [{"kilit": "HELD", "journal": False, "read_only": False}]
+    assert _kilit_durumu(a) == "HELD"
+    # Zincirleme çağrılar sarmalayıcıyı döndürür; close() kilidi bırakır
+    assert db.execute("SELECT count(*) FROM knowledge_entries") is db
+    db.execute("INSERT INTO knowledge_entries VALUES ('research', 'yeni', 'dy', 'x')")
+    assert db.execute("SELECT count(*) FROM knowledge_entries").fetchone()[0] == 502
+    db.close()
+    assert _kilit_durumu(a) == "FREE"
+    db.close()  # ikinci close zararsız
+    assert _kilit_durumu(a) == "FREE"
+
+
+def test_7d1_connect_archive_db_write_releases_lock_on_with_exit(tmp_path):
+    a = _dolu_wal_research(tmp_path / "research.duckdb", n=500)
+    with c.connect_archive_db(a) as db:
+        assert _kilit_durumu(a) == "HELD"
+        db.execute("SELECT 1").fetchone()
+    assert _kilit_durumu(a) == "FREE"
+    with pytest.raises(ValueError):
+        with c.connect_archive_db(a) as db:
+            assert _kilit_durumu(a) == "HELD"
+            raise ValueError("govde hatasi")
+    assert _kilit_durumu(a) == "FREE"
+
+
+def test_7d1_connect_archive_db_write_releases_lock_when_connect_fails(tmp_path):
+    a = tmp_path / "bozuk.duckdb"
+    a.write_bytes(b"bu bir duckdb dosyasi degil" * 100)
+    with pytest.raises(duckdb.Error):
+        c.connect_archive_db(a, read_only=False)
+    assert _kilit_durumu(a) == "FREE"
+
+
+def test_7d1_connect_archive_db_write_releases_lock_when_recovery_fails(tmp_path):
+    a = _dolu_wal_research(tmp_path / "research.duckdb", n=500)
+    _sigkill_rewrite_after_replace(a)
+    c._atomic_journal_path(a).write_text("{bozuk-json", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="^KRITIK:"):
+        c.connect_archive_db(a, read_only=False)
+    assert _kilit_durumu(a) == "FREE"
+
+
+def test_7d1_connect_archive_db_write_releases_lock_when_garbage_collected_unclosed(tmp_path):
+    import gc
+    a = _dolu_wal_research(tmp_path / "research.duckdb", n=500)
+    db = c.connect_archive_db(a, read_only=False)
+    assert _kilit_durumu(a) == "HELD"
+    del db
+    gc.collect()
+    assert _kilit_durumu(a) == "FREE"
+
+
+def test_7d1_connect_archive_db_write_after_sigkill_recovers_before_insert_without_duplicates(tmp_path, monkeypatch):
+    a = _dolu_wal_research(tmp_path / "research.duckdb", n=3000)
+    before_db, before_wal = _sha(a), _sha(_wal(a))
+    _sigkill_rewrite_after_replace(a)
+    _kesinti_durumunu_dogrula(a, before_db, before_wal)
+
+    gozlemci = _ConnectGozlemci(monkeypatch, a)
+    db = c.connect_archive_db(a, read_only=False)
+    monkeypatch.undo()
+    try:
+        assert gozlemci.gozlemler == [{"kilit": "HELD", "journal": False, "read_only": False}]
+        assert (_sha(a), _sha(_wal(a))) == (before_db, before_wal)
+        assert _sayimlar(db) == (3001, 3001, 1)
+        # Bağlantı açıkken başka yazıcı kilidi alamaz (os.replace penceresi araya giremez)
+        assert _kilit_durumu(a) == "HELD"
+        db.execute("INSERT INTO knowledge_entries VALUES ('research', 'd1-yeni', 'dd1', 'sonradan')")
+        assert _sayimlar(db) == (3002, 3002, 1)
+    finally:
+        db.close()
+    assert _kilit_durumu(a) == "FREE"
+
+    # Sonraki kurtarma çağrısı bozuk canlı duruma düşmez; yinelenen kayıt yok
+    rec = c.recover_pending_atomic_replace(a)
+    assert rec["found"] is False
+    assert not c._atomic_journal_path(a).exists()
+    with c.open_archive_db(a, read_only=True) as db:
+        n_total, n_uniq = db.execute("SELECT count(*), count(DISTINCT key) FROM knowledge_entries").fetchone()
+        n_wal = db.execute("SELECT count(*) FROM knowledge_entries WHERE key = 'walrow'").fetchone()[0]
+        n_yeni = db.execute("SELECT count(*) FROM knowledge_entries WHERE key = 'd1-yeni'").fetchone()[0]
+    assert (n_total, n_uniq, n_wal, n_yeni) == (3002, 3002, 1, 1)
+    assert n_total - n_uniq == 0
