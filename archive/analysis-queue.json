@@ -22,7 +22,7 @@
       "attempts": 33,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Türkiye’nin iklim bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu, Güneydoğu Anadolu) h",
-      "hours": 312.5
+      "hours": 318.3
     },
     {
       "task": "draft|1903d7a87452e7e6",
@@ -30,7 +30,7 @@
       "attempts": 31,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (345 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Kaynaksız sayı: 1 500, 3,5; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kayn",
-      "hours": 312.0
+      "hours": 317.7
     },
     {
       "task": "draft|67b967853778f7f6",
@@ -38,7 +38,7 @@
       "attempts": 32,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Kaynaklar, Türkiye’nin iklim bölgeleri (Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu, Güneydoğu",
-      "hours": 312.0
+      "hours": 317.7
     },
     {
       "task": "draft|6500564cb7308b64",
@@ -46,7 +46,7 @@
       "attempts": 18,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; 'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da 'kaynak bulunamadı' yazılmalı; Sonuç bölümü yetersiz (410 karakter; en az 600): bulgu, önerilen karar, e",
-      "hours": 293.2
+      "hours": 298.9
     },
     {
       "task": "draft|6eb8f8b6d6911011",
@@ -54,7 +54,7 @@
       "attempts": 16,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (194 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Kaynaksız sayı: 1006.26; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaks",
-      "hours": 292.7
+      "hours": 298.5
     }
   ],
   "this_run": {
