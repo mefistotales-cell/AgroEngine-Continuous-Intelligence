@@ -17,6 +17,7 @@ Onarım kaydı DEĞİŞTİRMEZ (güvenli öğrenme sınırı, V7 §19). Çalış
 `erisim-onarim.json` raporuna kalıcı kayıt düzeltmesi önerisi olarak yazılır; kaydı editör PR ile günceller.
 Onarılamayan kaynak için hata sınıfına göre somut çözüm önerisi üretilir (`cozum`).
 """
+from app.consistency import open_archive_db
 
 V2_KATMAN = "Veri toplama"  # motor envanteri (V2 §12)
 import os
@@ -60,7 +61,7 @@ def bilinen_iyi(arsiv=None):
     if arsiv and Path(arsiv).exists():
         try:
             import duckdb
-            with closing(duckdb.connect(str(arsiv), read_only=True)) as db:
+            with open_archive_db(str(arsiv), read_only=True) as db:
                 if "erisim_hafizasi" in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
                     for name, feed in db.execute("SELECT name, feed_url FROM erisim_hafizasi WHERE feed_url IS NOT NULL "
                                                  "AND last_ok IS NOT NULL").fetchall():

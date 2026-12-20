@@ -32,6 +32,7 @@ kimliğiyle bir kez yazılır, türün birleştiricisine verilir. `haber`: hazin
 `research_memory.store` ile eklenir, var olana dokunulmaz. `kaynak_durumu`: `server_source_status` ve ortam başarı
 hafızası (`kaynak_ortam_basari`). Birleştiricisi olmayan tür onaylanmaz, sunucuda bekler.
 """
+from app.consistency import open_archive_db
 import argparse
 import json
 import os
@@ -330,7 +331,7 @@ def _ingest_locked(bundle, archive, status_path=None):
     validate(bundle)
     now = datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0)
     new_runs = new_cands = new_world = 0
-    with closing(duckdb.connect(str(archive))) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(RUNS_DDL)
         db.execute(CAND_DDL)
         db.execute(ENG_DDL)
@@ -402,7 +403,7 @@ def _ingest_locked(bundle, archive, status_path=None):
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
     status["server_sources"] = news.get("sources")
     from app import toplama_paketi as tp
-    with closing(duckdb.connect(str(archive))) as db:
+    with open_archive_db(str(archive)) as db:
         yon = tp.yonlendirme(db)
     # GitHub'daki kaynak okuması bu dosyayı (data dalı) okur; `sunucu` olan kaynağı yeniden sorgulamaz.
     status["kaynak_yonlendirme"] = {"uretildi": status["synced_at"], "kaynaklar": yon, "ilke": tp.TOPLAMA_ILKESI,
@@ -437,7 +438,7 @@ def _birlestir_haber(z, archive):
     import duckdb
     from app import research_memory
     from app.site_memory import canonical
-    with closing(duckdb.connect(str(archive))) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute("CREATE TABLE IF NOT EXISTS intake_versions (identity VARCHAR, digest VARCHAR, payload JSON, "
                    "first_seen DATE, PRIMARY KEY(identity,digest))")
         known = {r[0] for r in db.execute("SELECT DISTINCT identity FROM intake_versions").fetchall()}
@@ -461,7 +462,7 @@ def _birlestir_kaynak_durumu(z, archive):
     import duckdb
     from app import toplama_paketi as tp
     rows = [r for r in z["kayitlar"] if isinstance(r, dict) and str(r.get("name", "")).strip()]
-    with closing(duckdb.connect(str(archive))) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(SRC_DDL)
         db.executemany("INSERT OR IGNORE INTO server_source_status VALUES (?,?,?,?,?)",
                        [[r.get("ts"), r["name"], r.get("status"), r.get("error") or None,
@@ -519,7 +520,7 @@ def ingest_packages(paketler, archive):
     from app import toplama_paketi as tp
     out = {"received": len(paketler), "processed": 0, "duplicate": 0, "corrupt": 0, "no_merger": [], "errors": [],
            "new_articles": 0, "new_by_publisher": {}, "sources": None}
-    with closing(duckdb.connect(str(archive))) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(tp.PKG_DDL)
         done = {r[0] for r in db.execute("SELECT paket_id FROM server_packages").fetchall()}
     for z in paketler:
@@ -541,7 +542,7 @@ def ingest_packages(paketler, archive):
         except Exception as e:  # birleştirici hatası paketi düşürmez: onay yok, sunucu yeniden gönderir
             out["errors"].append(f"{z['tur']}: {type(e).__name__}: {str(e)[:120]}")
             continue
-        with closing(duckdb.connect(str(archive))) as db:
+        with open_archive_db(str(archive)) as db:
             db.execute(tp.PKG_DDL)
             db.execute("INSERT OR IGNORE INTO server_packages VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                        [z["paket_id"], z["tur"], z["kaynak"], z["tarih"], z["lisans"], z["surum"], z["sha256"],
@@ -568,7 +569,7 @@ def attach(output, archive):
     if not p.exists() or not Path(archive).exists():
         return 0
     import duckdb
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "turkey_candidates" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return 0
         rows = db.execute("SELECT gap_id, url, domain, title, turkish_domain, last_seen FROM turkey_candidates "

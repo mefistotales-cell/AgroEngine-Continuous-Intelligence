@@ -16,6 +16,7 @@ Sağlayıcı hiç tanımlı değilse (ör. anahtarsız sunucu döngüsü, PR kon
 var olan bekleyen görevlere dokunulmaz. Böylece kuyruk anahtarlı ana çalışmalarda tamamlanır.
 Tablo research.duckdb içindedir ve data dalında kalıcıdır. Anahtar ya da model metni dışında gizli bilgi yazılmaz.
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -65,7 +66,7 @@ class Queue:
         q = cls(path, clock)
         if q.path and Path(q.path).exists():
             import duckdb
-            with closing(duckdb.connect(q.path)) as db:
+            with open_archive_db(q.path) as db:
                 db.execute(DDL)
                 for row in db.execute(f"SELECT {', '.join(COLUMNS)} FROM analysis_queue").fetchall():
                     t = dict(zip(COLUMNS, row))
@@ -77,7 +78,7 @@ class Queue:
         if not self.path or not self.touched:
             return 0
         import duckdb
-        with closing(duckdb.connect(self.path)) as db:
+        with open_archive_db(self.path) as db:
             db.execute(DDL)
             db.execute("BEGIN")
             try:

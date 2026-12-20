@@ -9,6 +9,7 @@ Tablo `cause.duckdb` içine yazılır, `research.duckdb` içine yazılmaz.
   python -m app.cause_evidence reverify
   python -m app.cause_evidence build --out cause.duckdb
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -256,7 +257,7 @@ def write_evidence(path, data):
     evaluated = evaluate(data)
     path.parent.mkdir(parents=True, exist_ok=True)
     import duckdb
-    with duckdb.connect(str(path)) as db:
+    with open_archive_db(str(path)) as db:
         db.execute(HYP_DDL)
         db.execute(EV_DDL)
         db.execute("DELETE FROM cause_evidence")

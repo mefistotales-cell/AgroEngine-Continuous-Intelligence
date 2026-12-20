@@ -6,6 +6,7 @@ Dış istek yok. Tablo `research.duckdb` içine yazılmaz. Ayrı `cause.duckdb`,
 
   python -m app.cause_groups build --archive ARCHIVE --out cause.duckdb
 """
+from app.consistency import open_archive_db
 import argparse
 import csv
 import json
@@ -235,7 +236,7 @@ def write_groups(path, records):
         raise ValueError("cause_groups research.duckdb içine yazılmaz")
     path.parent.mkdir(parents=True, exist_ok=True)
     import duckdb
-    with duckdb.connect(str(path)) as db:
+    with open_archive_db(str(path)) as db:
         db.execute(DDL)
         db.execute("DELETE FROM cause_groups")
         db.executemany(
@@ -284,13 +285,13 @@ def from_archive(archive, ranking_path=None, out=None):
     series, national, jumps = [], [], []
     if archive and archive.exists():
         import duckdb
-        with duckdb.connect(str(archive), read_only=True) as db:
+        with open_archive_db(str(archive), read_only=True) as db:
             series = _read_series(db)
             national = load_national(db)
         from app.consistency import consistency_file
         store = consistency_file(archive)
         if store.exists():
-            with duckdb.connect(str(store), read_only=True) as db:
+            with open_archive_db(str(store), read_only=True) as db:
                 jumps = stored(db)
     widespread = {g["id"]: g for g in group_jumps(jumps)["widespread"]} if jumps else {}
     records = build(ranking, widespread, series, national, _jump_index(jumps))

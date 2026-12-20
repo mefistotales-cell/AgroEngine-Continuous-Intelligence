@@ -1,4 +1,5 @@
 """Conservative topic + product matching over supplied evidence; no absence claims."""
+from app.consistency import open_archive_db
 import json
 import re
 from contextlib import closing
@@ -160,7 +161,7 @@ def match(world, turkey_sources=(), site_rows=(), previous_articles=(), index=No
 def archive_rows(db_path):
     """Read all stored evidence versions, newest sightings first; never mutate DuckDB."""
     import duckdb
-    with closing(duckdb.connect(str(db_path),read_only=True)) as db:
+    with open_archive_db(str(db_path),read_only=True) as db:
         if "intake_versions" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
         return [json.loads(r[0]) for r in db.execute("SELECT v.payload FROM intake_versions v LEFT JOIN (SELECT identity,digest,max(observed) AS latest FROM intake_sightings GROUP BY identity,digest) s ON v.identity=s.identity AND v.digest=s.digest ORDER BY s.latest DESC NULLS LAST,v.first_seen DESC,v.digest").fetchall()]

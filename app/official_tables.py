@@ -18,6 +18,7 @@ FAOSTAT üretimiyle karşılaştırılır (FAO Türkiye verisini ulusal kaynakta
 
 Kullanım: python -m app.official_tables import <dosya.xls> [<dosya.xls> ...]
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -515,15 +516,13 @@ def migrate_medas(archive):
     import duckdb
     from app import consistency
     archive = Path(archive)
-    if consistency._atomic_journal_path(archive).exists():
-        consistency.recover_pending_atomic_replace(archive)
     if not archive.exists():
         return False
-    with duckdb.connect(str(archive), read_only=True) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "regional_statistics" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return False
         n_src = db.execute("SELECT count(*) FROM regional_statistics").fetchone()[0]
-    with duckdb.connect(str(medas_file(archive))) as tdb:
+    with open_archive_db(str(medas_file(archive))) as tdb:
         tdb.execute(MEDAS_DDL)
         tdb.execute(f"ATTACH '{archive.as_posix()}' AS src (READ_ONLY)")
         if tdb.execute("SELECT count(*) FROM regional_statistics").fetchone()[0] == 0:
@@ -533,7 +532,7 @@ def migrate_medas(archive):
         tdb.execute("CHECKPOINT")
     if n_dst < n_src:
         raise RuntimeError(f"MEDAS taşıma: tuik.duckdb {n_dst} satır, hazine {n_src}; hazineden düşürülmedi")
-    with duckdb.connect(str(archive)) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute("DROP TABLE IF EXISTS regional_statistics")
         db.execute("CHECKPOINT")
     consistency._rewrite_database(archive)  # DuckDB VACUUM dosyayı küçültmez; canlı tablolar yeni dosyaya yazılır
@@ -575,7 +574,7 @@ def store_medas(archive):
         print("MEDAS_STORE " + json.dumps({"status": "research.duckdb → tuik.duckdb taşındı"}, ensure_ascii=False))
     manifest = json.loads(MEDAS_MANIFEST.read_text(encoding="utf-8")) if MEDAS_MANIFEST.exists() else {"files": []}
     shas = sorted(f["sha256"][:12] for f in manifest.get("files", []))
-    with duckdb.connect(str(medas_file(archive))) as db:
+    with open_archive_db(str(medas_file(archive))) as db:
         db.execute(MEDAS_DDL)
         stored = sorted(r[0] for r in db.execute(
             "SELECT DISTINCT file_sha FROM regional_statistics WHERE source='TÜİK MEDAS'").fetchall())

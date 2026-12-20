@@ -10,6 +10,7 @@ Bulunan yayınlar eksiğe "bilimsel kaynak" olarak eklenir (https://doi.org/...)
 ancak haberdeki gelişmenin kendisini değil, aynı konudaki araştırmayı gösterir: kanıt düzeyi editörce
 değerlendirilir, güven "orta"yı geçmez. Yalnızca api.openalex.org ve api.crossref.org okunur.
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -160,7 +161,7 @@ def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None):
         return out
     import duckdb
     from contextlib import closing
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return out
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
@@ -271,7 +272,7 @@ def fulltext_access(archive, fetcher=None, limit=FULLTEXT_LIMIT, base=None):
         return out
     import duckdb
     from contextlib import closing
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return out
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "

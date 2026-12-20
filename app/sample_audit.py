@@ -11,6 +11,7 @@ Seçim haftaya bağlı ve belirlenimcidir (aynı hafta aynı örnek). Yapay zek�
 Kullanım (GitHub, server-sync; GITHUB_TOKEN issues:write):
   python -m app.sample_audit sync --archive memory-data/archive/research.duckdb
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -400,7 +401,7 @@ def sync(api, archive, now=None, opener=None):
     week = week_of(now)
     title = f"Örneklem denetimi: {week}"
     report = {"week": week, "created": None, "recorded": 0}
-    with duckdb.connect(str(archive)) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(DDL)
         db.execute("ALTER TABLE audit_results ADD COLUMN IF NOT EXISTS note VARCHAR")
         # Kapanan denetimler: kararlar hazineye (bir kez)

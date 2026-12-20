@@ -15,6 +15,7 @@ siler. Onaylanmayan paket kalır ve sonraki dışa aktarımda yeniden gönderili
 
 Hazineye tek yazar GitHub'daki birleştirme sürecidir; sunucu hazineye yazmaz.
 """
+from app.consistency import open_archive_db
 import gzip
 import hashlib
 import json
@@ -92,7 +93,7 @@ def tablo_farki(taban, guncel):
     """{tablo: (ddl, sütunlar, [satır dict])}: güncel kopyada olup tabanda olmayan satırlar (izinli tablolar)."""
     import duckdb
     out = {}
-    with duckdb.connect(str(guncel), read_only=True) as db:
+    with open_archive_db(str(guncel), read_only=True) as db:
         var = {r[0]: r[1] for r in db.execute("SELECT table_name, sql FROM duckdb_tables() WHERE database_name = current_database()").fetchall()}
         db.execute(f"ATTACH '{Path(taban).resolve()}' AS taban (READ_ONLY)")
         tabanda = {r[0] for r in db.execute("SELECT table_name FROM duckdb_tables() WHERE database_name = 'taban'").fetchall()}
@@ -128,7 +129,7 @@ def tablo_birlestir(z, arsiv):
     if TABLO_TURLERI.get(t) != z["tur"]:
         raise ValueError(f"İzinsiz tablo ya da tür: {t} / {z['tur']}")
     ddl = str(ek.get("ddl") or "")
-    with duckdb.connect(str(arsiv)) as db:
+    with open_archive_db(str(arsiv)) as db:
         if t not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             if not ddl.upper().startswith(f"CREATE TABLE {t.upper()}(") and not ddl.upper().startswith(f"CREATE TABLE {t.upper()} ("):
                 raise ValueError(f"Tablo şeması geçersiz: {t}")
@@ -196,7 +197,7 @@ def onaylari_uygula(state, arsiv):
     if not d.exists() or not Path(arsiv).exists():
         return 0
     import duckdb
-    with duckdb.connect(str(arsiv), read_only=True) as db:
+    with open_archive_db(str(arsiv), read_only=True) as db:
         if "server_packages" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return 0
         onay = dict(db.execute("SELECT paket_id, sha256 FROM server_packages").fetchall())

@@ -34,8 +34,8 @@ _AD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
 
 def _baglan(path, read_only=False):
-    import duckdb
-    db = duckdb.connect(str(path), read_only=read_only)
+    from app.consistency import connect_archive_db
+    db = connect_archive_db(path, read_only=read_only)
     db.execute("SET TimeZone = 'UTC'")
     return db
 

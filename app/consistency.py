@@ -512,7 +512,7 @@ ATOMIC_JOURNAL_SUFFIX = ".atomic-replace.journal.json"
 
 def _atomic_journal_path(path):
     """Hedef DB'nin yanında tutulan kalıcı atomik yer değiştirme işaretçisi (journal) yolu."""
-    return Path(str(Path(path)) + ATOMIC_JOURNAL_SUFFIX)
+    return Path(os.path.realpath(os.fspath(path)) + ATOMIC_JOURNAL_SUFFIX)
 
 
 def _fsync_file(path):
@@ -660,9 +660,30 @@ def recover_pending_atomic_replace(db_path):
             return {"found": False, "action": "none", "file": path.name}
         try:
             j = json.loads(journal_path.read_text(encoding="utf-8"))
-            req = ("op_id", "operation", "stage", "had_original", "new_db_size", "new_db_sha256")
-            if not isinstance(j, dict) or any(k not in j for k in req):
-                raise ValueError("eksik veya geçersiz journal alanları")
+            req = (
+                "op_id", "operation", "stage", "had_original",
+                "orig_db_size", "orig_db_sha256", "orig_wal_size", "orig_wal_sha256",
+                "new_db_size", "new_db_sha256", "backup_db", "backup_wal", "staged_db",
+            )
+            if not isinstance(j, dict):
+                raise ValueError("journal kök nesnesi dict değil")
+            missing = [k for k in req if k not in j]
+            if missing:
+                raise ValueError(f"eksik journal alanları: {', '.join(missing)}")
+            if j["stage"] not in ("prepared", "replaced", "wal_cleaned", "rolling_back"):
+                raise ValueError(f"geçersiz journal stage: {j['stage']!r}")
+            if not isinstance(j["had_original"], bool):
+                raise ValueError("had_original bool olmalı")
+            if not isinstance(j["new_db_size"], int) or j["new_db_size"] < 0 or not isinstance(j["new_db_sha256"], str) or not j["new_db_sha256"]:
+                raise ValueError("new_db_size / new_db_sha256 geçersiz")
+            if j["had_original"]:
+                if not isinstance(j["orig_db_size"], int) or j["orig_db_size"] < 0 or not isinstance(j["orig_db_sha256"], str) or not j["orig_db_sha256"]:
+                    raise ValueError("had_original=True iken orig_db_size / orig_db_sha256 geçersiz")
+                if not isinstance(j["backup_db"], str) or not j["backup_db"]:
+                    raise ValueError("had_original=True iken backup_db eksik")
+            if j["orig_wal_sha256"] is not None:
+                if not isinstance(j["orig_wal_size"], int) or j["orig_wal_size"] < 0 or not isinstance(j["orig_wal_sha256"], str) or not j["orig_wal_sha256"]:
+                    raise ValueError("orig_wal_size / orig_wal_sha256 geçersiz")
         except Exception as err:
             raise RuntimeError(
                 f"KRITIK: Yarım kalmış atomik işlem işaretçisi (journal) bozuk veya okunamıyor; "
@@ -761,6 +782,57 @@ def recover_pending_atomic_replace(db_path):
         _kritik("belirsiz_veya_bozuk_canli_durum")
 
 
+def _ensure_journal_recovered_locked(path):
+    """Çağıranda archive_write_lock(path) varken yarım kalmış journal varsa kurtarır; duruyorsa KRITIK verir."""
+    journal_path = _atomic_journal_path(path)
+    if journal_path.exists():
+        recover_pending_atomic_replace(path)
+    if journal_path.exists():
+        raise RuntimeError(
+            f"KRITIK: Kurtarma sonrası işlem işaretçisi hâlâ diskte; DuckDB bağlantısı açılmadı "
+            f"(file={Path(path).name}, journal={journal_path})"
+        )
+
+
+@contextmanager
+def open_archive_db(path, *, read_only=False):
+    """Arşiv DuckDB bağlantısını journal denetimi + kurtarma bariyeri arkasından güvenle açar.
+
+    - read_only=False: archive_write_lock(path) journal denetimi, kurtarma, bağlantı açılışı ve işlem boyunca
+      tutulur (yeniden girilebilir RLock + flock). Kurtarma ile açılış arasına başka yazıcı sızamaz.
+    - read_only=True: archive_write_lock(path) journal denetimi + kurtarma süresince tutulur, sonra bırakılır
+      ve bağlantı salt-okunur açılır.
+    - Kurtarma başarısız olursa (KRITIK:) duckdb.connect kesinlikle çağrılmaz; yedekler ve journal korunur.
+    """
+    import duckdb
+    if str(path) == ":memory:":
+        with duckdb.connect(":memory:") as db:
+            yield db
+        return
+    p = Path(path)
+    if read_only:
+        with archive_write_lock(p):
+            _ensure_journal_recovered_locked(p)
+        with duckdb.connect(str(p), read_only=True) as db:
+            yield db
+    else:
+        with archive_write_lock(p):
+            _ensure_journal_recovered_locked(p)
+            with duckdb.connect(str(p), read_only=False) as db:
+                yield db
+
+
+def connect_archive_db(path, *, read_only=False):
+    """Ham bağlantı döndüren yardımcılar için: DuckDB açılmadan önce kilit altında journal kurtarmasını çalıştırır."""
+    import duckdb
+    if str(path) == ":memory:":
+        return duckdb.connect(":memory:")
+    p = Path(path)
+    with archive_write_lock(p):
+        _ensure_journal_recovered_locked(p)
+    return duckdb.connect(str(p), read_only=read_only)
+
+
 def _atomic_replace_with_backup(path, build, *, stage, candidate_names=(), allow_create=False):
     """_rewrite_database ve write_store için ortak güvenli yer değiştirme akışı (çağıran archive_write_lock tutar).
 
@@ -817,6 +889,15 @@ def _atomic_replace_with_backup(path, build, *, stage, candidate_names=(), allow
             degisim = _concurrent_change_since_backup(path, backup)
         elif path.exists():
             degisim = "canli_db_sonradan_olustu"
+        elif state["orphan_wal_before"]:
+            if not wal.exists():
+                degisim = "canli_wal_kayboldu"
+            elif _sha256_and_size(wal) != orphan_wal_sig:
+                degisim = "canli_wal_degisti"
+            else:
+                degisim = None
+        elif wal.exists():
+            degisim = "canli_wal_sonradan_belirdi"
         else:
             degisim = None
         if degisim:
@@ -833,6 +914,8 @@ def _atomic_replace_with_backup(path, build, *, stage, candidate_names=(), allow
             "target_db": str(path),
             "target_wal": str(wal),
             "had_original": had_original,
+            "orig_db_exists": had_original,
+            "orig_wal_exists": (backup["wal_bak"] is not None) if backup is not None else state["orphan_wal_before"],
             "orphan_wal_before": state["orphan_wal_before"],
             "backup_db": str(backup["db_bak"]) if backup is not None else None,
             "backup_wal": str(backup["wal_bak"]) if (backup is not None and backup["wal_bak"] is not None) else None,
@@ -1058,8 +1141,7 @@ def read_saved(db=None, archive=None):
         recover_pending_atomic_replace(path)
     if not path.exists():
         return None, None
-    import duckdb
-    with duckdb.connect(str(path), read_only=True) as cdb:
+    with open_archive_db(path, read_only=True) as cdb:
         if not _has_store(cdb):
             return None, None
         return store_summary(cdb), stored(cdb)
@@ -1724,7 +1806,7 @@ def drop_legacy_and_shrink(archive):
             )
         if not path.exists():
             return False
-        with duckdb.connect(str(path)) as db:
+        with open_archive_db(path) as db:
             present = [table for table in _LEGACY if table in _tables(db)]
             if not present:
                 return False
@@ -1736,7 +1818,6 @@ def drop_legacy_and_shrink(archive):
             except duckdb.Error:
                 pass
         _rewrite_database(path)
-        _drop_wal(path)
         return True
 
 
@@ -1745,13 +1826,12 @@ def migrate_legacy(archive):
 
     Ayrı dosya zaten varsa (bu çalışma yeni sonuç yazdıysa) eski satırlar onun üzerine yazılmaz.
     """
-    import duckdb
     path = Path(archive)
     if _atomic_journal_path(path).exists():
         recover_pending_atomic_replace(path)
     if not path.exists():
         return False
-    with duckdb.connect(str(path), read_only=True) as db:
+    with open_archive_db(path, read_only=True) as db:
         if "consistency_checks" not in _tables(db):
             return False
         need_copy = not consistency_file(path).exists()
@@ -1763,10 +1843,7 @@ def migrate_legacy(archive):
 
 def evaluate_archive(archive):
     """Hazinedeki resmî satırların karar uygulanmamış A1 sonucu (grup kimlikleri bu listeden çıkar)."""
-    import duckdb
-    if _atomic_journal_path(archive).exists():
-        recover_pending_atomic_replace(archive)
-    with duckdb.connect(str(archive), read_only=True) as db:
+    with open_archive_db(archive, read_only=True) as db:
         return evaluate(load(db), national=load_national(db))
 
 
@@ -2024,8 +2101,7 @@ def load_decisions(archive):
         recover_pending_atomic_replace(path)
     if not path.exists():
         return []
-    import duckdb
-    with duckdb.connect(str(path), read_only=True) as db:
+    with open_archive_db(path, read_only=True) as db:
         if "decisions" not in _tables(db):
             return []
         cols = ("key", "verdict", "reason", "comment_url", "author", "decided_at")
@@ -2044,8 +2120,7 @@ def save_decisions(archive, rows):
         )
     if not path.exists():
         return 0
-    import duckdb
-    with duckdb.connect(str(path)) as db:
+    with open_archive_db(path) as db:
         if not rows and "decisions" not in _tables(db):
             return 0
         db.execute(DECISIONS_DDL)
@@ -2335,8 +2410,7 @@ def load_saved(archive):
     if _atomic_journal_path(archive).exists():
         recover_pending_atomic_replace(archive)
     if summary is None and Path(archive).exists():
-        import duckdb
-        with duckdb.connect(str(archive), read_only=True) as db:
+        with open_archive_db(archive, read_only=True) as db:
             if _has_store(db):
                 return stored(db), store_summary(db)
     return rows or [], summary

@@ -1,4 +1,5 @@
 """Source-bound indicator observations, append-only storage and strict comparison."""
+from app.consistency import open_archive_db
 import json
 import hashlib
 from collections import Counter
@@ -38,7 +39,7 @@ DDL="CREATE TABLE IF NOT EXISTS indicator_observations (identity VARCHAR PRIMARY
 
 def store(path,rows):
     observations=[validate(r) for r in rows]
-    with closing(duckdb.connect(str(path))) as db:
+    with open_archive_db(str(path)) as db:
         db.execute(DDL)
         db.execute("BEGIN")
         try:
@@ -53,7 +54,7 @@ def store(path,rows):
         return db.execute("SELECT count(*) FROM indicator_observations").fetchone()[0]
 
 def read(path):
-    with closing(duckdb.connect(str(path),read_only=True)) as db:
+    with open_archive_db(str(path),read_only=True) as db:
         if "indicator_observations" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
         return [json.loads(r[0]) for r in db.execute("SELECT payload FROM indicator_observations ORDER BY identity").fetchall()]
