@@ -506,8 +506,448 @@ def _drop_wal(path):
         wal.unlink()
 
 
+
+ATOMIC_JOURNAL_SUFFIX = ".atomic-replace.journal.json"
+
+
+def _atomic_journal_path(path):
+    """Hedef DB'nin yanında tutulan kalıcı atomik yer değiştirme işaretçisi (journal) yolu."""
+    return Path(str(Path(path)) + ATOMIC_JOURNAL_SUFFIX)
+
+
+def _fsync_file(path):
+    """Dosya içeriğini diske kalıcı olarak yazar (Linux-uyumlu O_RDONLY + os.fsync)."""
+    fd = os.open(os.fspath(path), os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _fsync_dir(dir_path):
+    """Dizin girdilerini (rename/unlink/create) diske kalıcı olarak yazar."""
+    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
+    fd = os.open(os.fspath(dir_path), flags)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _atomic_write_json(path, payload):
+    """JSON dosyasını geçici dosya + fsync + os.replace + dizin fsync ile atomik ve kalıcı yazar."""
+    path = Path(path)
+    tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex[:8]}.tmp")
+    data = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True).encode("utf-8")
+    try:
+        with open(tmp, "xb") as fout:
+            fout.write(data)
+            fout.flush()
+            os.fsync(fout.fileno())
+        os.replace(tmp, path)
+        _fsync_dir(path.parent)
+    except BaseException:
+        _unlink_quiet([tmp])
+        raise
+
+
+def _atomic_backup_locations(backup):
+    if backup is None:
+        return "db_yedek=yok (özgün dosya yoktu), wal_yedek=yok"
+    return _backup_locations(backup)
+
+
+def _rollback_after_failed_wal_drop(path, backup, had_original, state):
+    """os.replace SONRASI eski WAL silinemediğinde önceki durumu kurar. Başarıda None, başarısızlıkta neden döner.
+
+    had_original ise özgün DB + WAL doğrulanmış yedekten geri yüklenir ve fsync edilir; özgün dosya yoktuysa
+    yeni konan dosya kaldırılır ve işlem öncesinde WAL yoktuysa yeni dosyanın WAL'ı da kaldırılır.
+    """
+    path = Path(path)
+    wal = Path(str(path) + ".wal")
+    try:
+        if had_original:
+            _restore_from_backup(path, backup)
+            _fsync_file(path)
+            if backup["wal_bak"] is not None:
+                if not wal.exists() or _sha256_and_size(wal) != (backup["wal_size"], backup["wal_sha"]):
+                    return "geri yüklenen WAL yedekle eşleşmiyor"
+                _fsync_file(wal)
+            elif wal.exists():
+                return "özgün durumda olmayan WAL geri yükleme sonrası kaldı"
+            _fsync_dir(path.parent)
+            if _sha256_and_size(path) != (backup["db_size"], backup["db_sha"]):
+                return "geri yüklenen DB yedekle eşleşmiyor"
+        else:
+            if path.exists():
+                path.unlink()
+            if path.exists():
+                return "yeni konan dosya kaldırılamadı"
+            if not state["orphan_wal_before"] and wal.exists():
+                wal.unlink()
+                if wal.exists():
+                    return "yeni dosyanın WAL'ı kaldırılamadı"
+            _fsync_dir(path.parent)
+    except Exception as err:  # geri yükleme hatası asla gizlenmez; çağıran KRİTİK hata olarak bildirir
+        return f"{type(err).__name__}: {err}"
+    return None
+
+
+def _verify_journal_backups(j, path):
+    """Journal'daki doğrulanmış yedek dosyalarının diskte var olduğunu ve SHA-256'larının tuttuğunu denetler."""
+    wal = Path(str(path) + ".wal")
+    db_bak = Path(j["backup_db"]) if j.get("backup_db") else None
+    wal_bak = Path(j["backup_wal"]) if j.get("backup_wal") else None
+    orig_db_sig = (j["orig_db_size"], j["orig_db_sha256"])
+    orig_wal_sig = (j["orig_wal_size"], j["orig_wal_sha256"]) if j.get("orig_wal_sha256") is not None else None
+    if db_bak is None or not db_bak.exists():
+        return None, f"db_yedek_eksik({db_bak})"
+    if _sha256_and_size(db_bak) != orig_db_sig:
+        return None, f"db_yedek_sha_uyusmuyor({db_bak})"
+    if orig_wal_sig is not None:
+        if wal_bak is None or not wal_bak.exists():
+            return None, f"wal_yedek_eksik({wal_bak})"
+        if _sha256_and_size(wal_bak) != orig_wal_sig:
+            return None, f"wal_yedek_sha_uyusmuyor({wal_bak})"
+    return {
+        "db_bak": db_bak,
+        "db_size": j["orig_db_size"],
+        "db_sha": j["orig_db_sha256"],
+        "wal_path": wal,
+        "wal_bak": wal_bak,
+        "wal_size": j.get("orig_wal_size"),
+        "wal_sha": j.get("orig_wal_sha256"),
+    }, None
+
+
+def _cleanup_journal_and_artifacts(path, journal_path, j):
+    """Kurtarma veya tamamlama sonrasında geçici dosyaları, yedekleri ve journal'ı temizleyip dizini fsync eder."""
+    path = Path(path)
+    staged = Path(j["staged_db"]) if j.get("staged_db") else None
+    db_bak = Path(j["backup_db"]) if j.get("backup_db") else None
+    wal_bak = Path(j["backup_wal"]) if j.get("backup_wal") else None
+    extras = [
+        path.with_name(path.name + ".writing.csv"),
+        *path.parent.glob(f"{path.name}.restore-tmp-*"),
+        *path.parent.glob(f"{path.name}.pre-restore-*"),
+        *path.parent.glob(f"{path.name}.rewrite-work-*"),
+    ]
+    if staged is not None:
+        extras.extend([staged, Path(str(staged) + ".wal")])
+    # Önce geçici dosyalar ve yedekler, en son journal silinir: arada kesinti olursa canlı DB+WAL zaten doğrulanmıştır.
+    _unlink_quiet([*extras, db_bak, wal_bak, journal_path])
+    _fsync_dir(path.parent)
+
+
+def recover_pending_atomic_replace(db_path):
+    """Yarım kalmış atomik yer değiştirme (SIGKILL / çökme) işaretçisini DuckDB açılmadan ÖNCE denetler ve kurtarır.
+
+    - İşaretçi (journal) yoksa {'found': False, 'action': 'none', ...} döner.
+    - İşaretçi varsa journal'daki stage alanına körü körüne güvenmez; canlı DB, canlı WAL ve yedeklerin gerçek
+      boyut + SHA-256 değerlerini karşılaştırarak karar verir:
+        1. os.replace öncesi kesinti (canlı DB+WAL == özgün): özgün çift sağlam; geçici/yedek/journal temizlenir.
+        2. WAL silinmesi sonrası kesinti (canlı DB == yeni, WAL yok, rolling_back değil): yeni DB tutarlı; fsync
+           edilip yedek/journal temizlenir.
+        3. os.replace sonrası WAL silinmeden kesinti (canlı DB == yeni, canlı WAL == özgün) veya geri yükleme
+           sırasında kesinti: doğrulanmış yedekten DB + WAL geri yüklenir, fsync + SHA-256 doğrulanır, ardından
+           yedek ve journal temizlenir. (Böylece eski WAL asla yeni DB üzerine uygulanmaz.)
+        4. Belirsiz / bozuk / eksik yedek durumu: yedeklere ve journal'a ASLA dokunulmaz, KRITIK RuntimeError verilir.
+    """
+    path = Path(db_path)
+    journal_path = _atomic_journal_path(path)
+    with archive_write_lock(path):
+        if not journal_path.exists():
+            return {"found": False, "action": "none", "file": path.name}
+        try:
+            j = json.loads(journal_path.read_text(encoding="utf-8"))
+            req = ("op_id", "operation", "stage", "had_original", "new_db_size", "new_db_sha256")
+            if not isinstance(j, dict) or any(k not in j for k in req):
+                raise ValueError("eksik veya geçersiz journal alanları")
+        except Exception as err:
+            raise RuntimeError(
+                f"KRITIK: Yarım kalmış atomik işlem işaretçisi (journal) bozuk veya okunamıyor; "
+                f"yedekler ve işaretçi elle kurtarma için diskte korundu "
+                f"(file={path.name}, journal={journal_path}, error={type(err).__name__}: {err})"
+            ) from err
+
+        wal = Path(str(path) + ".wal")
+        had_original = bool(j["had_original"])
+        orphan_wal_before = bool(j.get("orphan_wal_before", False))
+        orig_db_sig = (j["orig_db_size"], j["orig_db_sha256"]) if had_original else None
+        orig_wal_sig = (j["orig_wal_size"], j["orig_wal_sha256"]) if j.get("orig_wal_sha256") is not None else None
+        new_db_sig = (j["new_db_size"], j["new_db_sha256"])
+        live_db_sig = _sha256_and_size(path) if path.exists() else None
+        live_wal_sig = _sha256_and_size(wal) if wal.exists() else None
+        j_stage = j["stage"]
+        op_id = j["op_id"]
+
+        def _kritik(neden, err=None):
+            ek = f", error={type(err).__name__}: {err}" if err is not None else ""
+            raise RuntimeError(
+                f"KRITIK: Yarım kalmış atomik işlem kurtarılamadı; yedekler ve journal elle kurtarma için "
+                f"diskte korundu (file={path.name}, op_id={op_id}, operation={j['operation']}, stage={j_stage}, "
+                f"neden={neden}{ek}, journal={journal_path}, "
+                f"db_yedek={j.get('backup_db') or 'yok'}, wal_yedek={j.get('backup_wal') or 'yok'}, "
+                f"live_db_sha={live_db_sig[1] if live_db_sig else None}, "
+                f"live_wal_sha={live_wal_sig[1] if live_wal_sig else None})"
+            )
+
+        # Durum A: Özgün durum zaten sağlam (os.replace öncesi kesinti veya tamamlanmış geri dönüş).
+        orig_intact = (
+            (had_original and live_db_sig == orig_db_sig and live_wal_sig == orig_wal_sig)
+            or (
+                not had_original
+                and live_db_sig is None
+                and (live_wal_sig is None or (orphan_wal_before and live_wal_sig == orig_wal_sig))
+            )
+        )
+        if orig_intact:
+            if path.exists():
+                _fsync_file(path)
+            if wal.exists():
+                _fsync_file(wal)
+            _fsync_dir(path.parent)
+            _cleanup_journal_and_artifacts(path, journal_path, j)
+            action = "cleaned_after_rollback" if j_stage == "rolling_back" else "cleaned_pre_replace"
+            rep = {"found": True, "op_id": op_id, "operation": j["operation"], "stage": j_stage,
+                   "action": action, "restored": False, "file": path.name}
+            print("ATOMIC_REPLACE_RECOVERY", json.dumps(rep, ensure_ascii=False))
+            return rep
+
+        # Durum B: Yeni DB yerleşmiş ve eski WAL zaten silinmiş (tutarlı son durum, rolling_back değilse).
+        if live_db_sig == new_db_sig and live_wal_sig is None and j_stage != "rolling_back":
+            _fsync_file(path)
+            _fsync_dir(path.parent)
+            _cleanup_journal_and_artifacts(path, journal_path, j)
+            rep = {"found": True, "op_id": op_id, "operation": j["operation"], "stage": j_stage,
+                   "action": "finalized_post_wal_cleanup", "restored": False, "file": path.name}
+            print("ATOMIC_REPLACE_RECOVERY", json.dumps(rep, ensure_ascii=False))
+            return rep
+
+        # Durum C: os.replace sonrası WAL silinmeden kesinti (yeni DB + eski WAL) VEYA rolling_back sırasında kesinti.
+        replace_with_old_wal = (
+            live_db_sig == new_db_sig
+            and live_wal_sig is not None
+            and orig_wal_sig is not None
+            and live_wal_sig == orig_wal_sig
+        )
+        interrupted_rollback = (
+            j_stage == "rolling_back"
+            and live_db_sig in (new_db_sig, orig_db_sig, None)
+            and live_wal_sig in (orig_wal_sig, None)
+        )
+        if replace_with_old_wal or interrupted_rollback:
+            backup_dict = None
+            if had_original:
+                backup_dict, bak_err = _verify_journal_backups(j, path)
+                if bak_err is not None:
+                    _kritik(bak_err)
+            if j_stage != "rolling_back":
+                j["stage"] = "rolling_back"
+                j["updated_at"] = datetime.now(timezone.utc).isoformat()
+                _atomic_write_json(journal_path, j)
+            rb_err = _rollback_after_failed_wal_drop(
+                path, backup_dict, had_original, {"orphan_wal_before": orphan_wal_before}
+            )
+            if rb_err is not None:
+                _kritik(f"geri_yukleme_basarisiz({rb_err})")
+            _cleanup_journal_and_artifacts(path, journal_path, j)
+            rep = {"found": True, "op_id": op_id, "operation": j["operation"], "stage": j_stage,
+                   "action": "rolled_back_from_backup", "restored": True, "file": path.name}
+            print("ATOMIC_REPLACE_RECOVERY", json.dumps(rep, ensure_ascii=False))
+            return rep
+
+        # Durum D: Belirsiz / bozuk / beklenmeyen durum — yedeklere ve journal'a asla dokunma.
+        _kritik("belirsiz_veya_bozuk_canli_durum")
+
+
+def _atomic_replace_with_backup(path, build, *, stage, candidate_names=(), allow_create=False):
+    """_rewrite_database ve write_store için ortak güvenli yer değiştirme akışı (çağıran archive_write_lock tutar).
+
+    build(backup, temps) doğrulanmış aday dosyanın yolunu döndürür; ürettiği geçici dosyaları temps listesine ekler.
+    Adımlar: yarım kalmış journal denetimi -> doğrulanmış DB + WAL yedeği (hedef varsa) + fsync -> izole üretim
+    + doğrulama + fsync -> eşzamanlı değişim denetimi -> kalıcı journal ('prepared') -> os.replace + dir fsync
+    -> journal ('replaced') -> eski WAL temizliği + dir fsync -> journal ('wal_cleaned') -> kalıcılık doğrulaması
+    -> temizlik. Yedek ve journal yalnız işlem temiz bittiğinde veya geri dönüş doğrulandığında silinir.
+    """
+    path = Path(path)
+    wal = Path(str(path) + ".wal")
+    journal_path = _atomic_journal_path(path)
+
+    # Önce yarım kalmış bir önceki işlem var mı kontrol edilir; varsa otomatik olarak normal yazmaya devam edilmez.
+    if journal_path.exists():
+        rec = recover_pending_atomic_replace(path)
+        raise RuntimeError(
+            f"Yarım kalmış önceki atomik işlem tespit edildi ve kurtarıldı; otomatik normal yazmaya devam edilmedi "
+            f"(stage={stage}:kurtarma, file={path.name}, op_id={rec['op_id']}, action={rec['action']})"
+        )
+
+    had_original = path.exists()
+    if not had_original and not allow_create:
+        raise FileNotFoundError(f"Yeniden yazılacak dosya yok (stage={stage}, file={path})")
+    backup = None
+    state = {"orphan_wal_before": (not had_original) and wal.exists()}
+    orphan_wal_sig = _sha256_and_size(wal) if state["orphan_wal_before"] else None
+    temps = []
+    keep_backup = False
+    keep_journal = False
+    replaced = False
+    journal_written = False
+    op_id = uuid.uuid4().hex[:16]
+    journal = None
+
+    def _write_journal(new_stage):
+        nonlocal journal_written
+        journal["stage"] = new_stage
+        journal["updated_at"] = datetime.now(timezone.utc).isoformat()
+        _atomic_write_json(journal_path, journal)
+        journal_written = True
+
+    try:
+        if had_original:
+            backup = _create_verified_backup(path, uuid.uuid4().hex[:10])
+            _fsync_file(backup["db_bak"])
+            if backup["wal_bak"] is not None:
+                _fsync_file(backup["wal_bak"])
+        candidate = Path(build(backup, temps))
+        _fsync_file(candidate)
+        _fsync_dir(path.parent)
+        new_db_size, new_db_sha = _sha256_and_size(candidate)
+        if had_original:
+            degisim = _concurrent_change_since_backup(path, backup)
+        elif path.exists():
+            degisim = "canli_db_sonradan_olustu"
+        else:
+            degisim = None
+        if degisim:
+            raise RuntimeError(
+                f"Yedeklemeden sonra canlı dosya veya WAL dışarıdan değişti; üzerine yazılmadı "
+                f"(stage={stage}:eszamanli-degisim, file={path.name}, neden={degisim})"
+            )
+        now_iso = datetime.now(timezone.utc).isoformat()
+        journal = {
+            "version": 1,
+            "op_id": op_id,
+            "operation": stage,
+            "stage": "prepared",
+            "target_db": str(path),
+            "target_wal": str(wal),
+            "had_original": had_original,
+            "orphan_wal_before": state["orphan_wal_before"],
+            "backup_db": str(backup["db_bak"]) if backup is not None else None,
+            "backup_wal": str(backup["wal_bak"]) if (backup is not None and backup["wal_bak"] is not None) else None,
+            "staged_db": str(candidate),
+            "orig_db_size": backup["db_size"] if backup is not None else None,
+            "orig_db_sha256": backup["db_sha"] if backup is not None else None,
+            "orig_wal_size": (backup["wal_size"] if backup is not None else (orphan_wal_sig[0] if orphan_wal_sig else None)),
+            "orig_wal_sha256": (backup["wal_sha"] if backup is not None else (orphan_wal_sig[1] if orphan_wal_sig else None)),
+            "new_db_size": new_db_size,
+            "new_db_sha256": new_db_sha,
+            "created_at": now_iso,
+            "updated_at": now_iso,
+        }
+        _write_journal("prepared")
+
+        os.replace(candidate, path)
+        replaced = True
+        _fsync_dir(path.parent)
+        _write_journal("replaced")
+
+        # Eski WAL ancak yeni dosya güvenle yerleştikten SONRA ele alınır.
+        if wal.exists():
+            try:
+                _drop_wal(path)
+                _fsync_dir(path.parent)
+            except OSError as wal_err:
+                _write_journal("rolling_back")
+                neden = _rollback_after_failed_wal_drop(path, backup, had_original, state)
+                if neden is None:
+                    replaced = False
+                    raise RuntimeError(
+                        f"Yer değişimi sonrası eski WAL silinemedi; önceki durum geri yüklendi (geri dönüş başarılı) "
+                        f"(stage={stage}:wal-temizleme, file={path.name}, "
+                        f"wal_error={type(wal_err).__name__}: {wal_err})"
+                    ) from wal_err
+                keep_backup = backup is not None
+                keep_journal = True
+                raise RuntimeError(
+                    f"KRITIK: Yer değişimi sonrası eski WAL silinemedi ve geri yükleme de başarısız; "
+                    f"doğrulanmış yedek ve journal elle kurtarma için diskte korundu "
+                    f"(stage={stage}:wal-temizleme, file={path.name}, op_id={op_id}, "
+                    f"wal_error={type(wal_err).__name__}: {wal_err}, rollback_error={neden}, "
+                    f"journal={journal_path}, {_atomic_backup_locations(backup)}, canli_dosya={path})"
+                ) from wal_err
+
+        _write_journal("wal_cleaned")
+        _fsync_file(path)
+        _fsync_dir(path.parent)
+        replaced = False
+    finally:
+        leftovers = [*temps]
+        for name in candidate_names:
+            base = path.with_name(name)
+            leftovers.extend([base, Path(str(base) + ".wal")])
+        _unlink_quiet(leftovers)
+        cleaned_durable = False
+        if backup is not None and not keep_backup and not replaced:
+            _unlink_quiet([backup["db_bak"], backup["wal_bak"]])
+            cleaned_durable = True
+        if journal_written and not keep_journal and not replaced:
+            _unlink_quiet([journal_path])
+            cleaned_durable = True
+        if cleaned_durable and path.parent.exists():
+            try:
+                _fsync_dir(path.parent)
+            except OSError:
+                pass
+
+
+def _verify_written_store(tmp, *, detail, counts, cells, why, stage):
+    """Yazılan .writing dosyasını salt-okunur açar ve bellek içi girdilerle birebir karşılaştırır.
+
+    consistency_checks satır sayısı, consistency_counts durum sayıları, consistency_untested_cells ve
+    consistency_untested_reasons satır sayıları tutmazsa RuntimeError fırlatır (canlı hedefe dokunulmaz).
+    """
+    import duckdb
+    tmp = Path(tmp)
+    beklenen_counts = {status: int(counts.get(status, 0)) for status in _STATUSES}
+    if counts.get(EDITOR_BAD):
+        beklenen_counts[EDITOR_BAD] = int(counts[EDITOR_BAD])
+    try:
+        with duckdb.connect(str(tmp), read_only=True) as db:
+            n_checks = db.execute("SELECT count(*) FROM consistency_checks").fetchone()[0]
+            yazilan_counts = {s: int(n) for s, n in db.execute("SELECT status, n FROM consistency_counts").fetchall()}
+            n_cells = db.execute("SELECT count(*) FROM consistency_untested_cells").fetchone()[0]
+            n_why = db.execute("SELECT count(*) FROM consistency_untested_reasons").fetchone()[0]
+    except duckdb.Error as err:
+        raise RuntimeError(
+            f"Yazılan sonuç dosyası doğrulanamadı; canlı dosya ve WAL korundu "
+            f"(stage={stage}:dogrulama, file={tmp.name}, error={type(err).__name__}: {err})"
+        ) from err
+    farklar = []
+    if n_checks != len(detail):
+        farklar.append(f"consistency_checks={n_checks} beklenen={len(detail)}")
+    if yazilan_counts != beklenen_counts:
+        farklar.append(f"consistency_counts={yazilan_counts} beklenen={beklenen_counts}")
+    if n_cells != len(cells):
+        farklar.append(f"consistency_untested_cells={n_cells} beklenen={len(cells)}")
+    if n_why != len(why):
+        farklar.append(f"consistency_untested_reasons={n_why} beklenen={len(why)}")
+    if farklar:
+        raise RuntimeError(
+            f"Yazılan sonuç dosyası bellek içi girdilerle eşleşmiyor; canlı dosya ve WAL korundu "
+            f"(stage={stage}:dogrulama, file={tmp.name}, " + "; ".join(farklar) + ")"
+        )
+
+
 def write_store(path, results, now=None):
-    """A1 sonuçlarını ayrı dosyaya yazar. test edilemedi satırları tek tek durmaz."""
+    """A1 sonuçlarını ayrı dosyaya yazar. test edilemedi satırları tek tek durmaz.
+
+    Güvenceler: tüm işlem archive_write_lock altında yürür; hedef varsa DB + WAL doğrulanmış yedeği alınır;
+    .writing dosyası yer değiştirmeden önce bellek içi girdilerle doğrulanır; canlı hedef yedekten beri değiştiyse
+    yer değiştirme yapılmaz. Eski WAL ancak doğrulanmış os.replace SONRASINDA silinir; WAL silinemezse eski
+    DB + WAL yedekten geri yüklenir, geri yükleme de başarısızsa yedek diskte korunur ve KRİTİK hata verilir.
+    """
     import duckdb
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -518,11 +958,13 @@ def write_store(path, results, now=None):
     why = untested_reasons(results)
     tmp = path.with_name(path.name + ".writing")
     csv_path = path.with_name(path.name + ".writing.csv")
-    if tmp.exists():
-        tmp.unlink()
-    _drop_wal(tmp)
     stamp = now.strftime("%Y-%m-%d %H:%M:%S")
-    try:
+    stage = "write_store"
+
+    def build(backup, temps):
+        if tmp.exists():
+            tmp.unlink()
+        _drop_wal(tmp)
         if detail:
             with csv_path.open("w", newline="", encoding="utf-8") as handle:
                 writer = csv.writer(handle)
@@ -553,14 +995,13 @@ def write_store(path, results, now=None):
                                [[*key, n] for key, n in cells.items()])
             db.execute("CHECKPOINT")
         _drop_wal(tmp)
-        _drop_wal(path)  # eski wal yeni dosyaya uygulanmasın
-        os.replace(tmp, path)
-    finally:
-        if csv_path.exists():
-            csv_path.unlink()
-        if tmp.exists():
-            tmp.unlink()
-        _drop_wal(tmp)
+        _verify_written_store(tmp, detail=detail, counts=counts, cells=cells, why=why, stage=stage)
+        return tmp
+
+    with archive_write_lock(path):
+        _atomic_replace_with_backup(
+            path, build, stage=stage, candidate_names=(tmp.name, csv_path.name), allow_create=True
+        )
     return path
 
 
@@ -613,6 +1054,8 @@ def read_saved(db=None, archive=None):
     if archive is None:
         return None, None
     path = consistency_file(archive)
+    if _atomic_journal_path(path).exists():
+        recover_pending_atomic_replace(path)
     if not path.exists():
         return None, None
     import duckdb
@@ -623,24 +1066,57 @@ def read_saved(db=None, archive=None):
 
 
 def _rewrite_database(path):
-    """Canlı tabloları yeni dosyaya kopyalar. VACUUM bu DuckDB sürümünde dosyayı küçültmez."""
+    """Canlı tabloları yeni dosyaya kopyalar. VACUUM bu DuckDB sürümünde dosyayı küçültmez.
+
+    Güvenceler (shrink_if_large ile aynı ilke, ayrı yardımcı):
+    1. Tüm işlem archive_write_lock altında yürür (yeniden girilebilir; drop_legacy_and_shrink içinden kilitlenmez).
+    2. Canlı DB ve varsa .wal için bayt-bayt doğrulanmış yedek alınır; canlı dosya doğrudan açılmaz.
+    3. Yeniden yazım yedeğin taze çalışma kopyasında (DB + WAL) yapılır; CHECKPOINT sonrası çalışma kopyası ile
+       yeni dosyanın parmak izi eşleşmezse canlı dosya ve WAL'a dokunulmaz.
+    4. os.replace hemen öncesinde canlı DB + WAL yedekle aynı değilse işlem iptal edilir.
+    5. Eski WAL ancak os.replace SONRASINDA silinir; silinemezse eski DB + WAL yedekten geri yüklenir, geri
+       yükleme de başarısızsa yedek diskte korunur ve KRİTİK hata verilir.
+    """
     import duckdb
     path = Path(path)
-    dest = path.with_name(path.name + ".rewrite")
-    if dest.exists():
-        dest.unlink()
-    _drop_wal(dest)
-    with duckdb.connect(str(path)) as src:
-        name = src.execute("SELECT current_database()").fetchone()[0]
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name or ""):
-            raise RuntimeError("beklenmeyen veritabanı adı")
-        src.execute("CHECKPOINT")
-        src.execute(f"ATTACH '{dest.as_posix()}' AS rebuilt")
-        src.execute(f'COPY FROM DATABASE "{name}" TO rebuilt')
-        src.execute("DETACH rebuilt")
-    _drop_wal(path)
-    _drop_wal(dest)
-    os.replace(dest, path)
+    token = uuid.uuid4().hex[:10]
+    dest = path.with_name(f"{path.name}.rewrite-{token}")
+    work = path.with_name(f"{path.name}.rewrite-work-{token}")
+    work_wal = Path(str(work) + ".wal")
+    stage = "_rewrite_database"
+
+    def build(backup, temps):
+        temps.extend([work, work_wal, dest, Path(str(dest) + ".wal")])
+        _unlink_quiet([work, work_wal, dest, Path(str(dest) + ".wal")])
+        _copy_file_atomic_verified(backup["db_bak"], work)
+        if backup["wal_bak"] is not None:
+            _copy_file_atomic_verified(backup["wal_bak"], work_wal)
+        with duckdb.connect(str(work)) as src:
+            name = src.execute("SELECT current_database()").fetchone()[0]
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name or ""):
+                raise RuntimeError("beklenmeyen veritabanı adı")
+            src.execute("CHECKPOINT")
+            src.execute(f"ATTACH '{dest.as_posix()}' AS rebuilt")
+            src.execute(f'COPY FROM DATABASE "{name}" TO rebuilt')
+            src.execute("DETACH rebuilt")
+        _drop_wal(dest)
+        # Yedek DB + WAL çifti salt-okunur açılır: WAL içindeki işlenmiş kayıtlar dahil mantıksal içerik.
+        backup_fp = _fingerprint(backup["db_bak"])
+        work_fp = _fingerprint(work)
+        dest_fp = _verify_compact_db(dest)
+        if not (backup_fp == work_fp == dest_fp):
+            raise RuntimeError(
+                f"Yeniden yazım içerik parmak izi eşleşmiyor; canlı dosya ve WAL korundu "
+                f"(stage={stage}:parmak-izi, file={path.name})"
+            )
+        return dest
+
+    with archive_write_lock(path):
+        _atomic_replace_with_backup(
+            path, build, stage=stage,
+            candidate_names=(dest.name, work.name, f"{path.name}.rewrite", f"{path.name}.rewrite.wal"),
+            allow_create=False,
+        )
 
 
 SHRINK_AT = 80_000_000  # bayt; iş akışlarının sınırı 90 MB. Bu eşiği geçen hazine sıkıştırılarak yeniden yazılır.
@@ -1240,6 +1716,12 @@ def drop_legacy_and_shrink(archive):
     import duckdb
     path = Path(archive)
     with archive_write_lock(path):
+        if _atomic_journal_path(path).exists():
+            rec = recover_pending_atomic_replace(path)
+            raise RuntimeError(
+                f"Yarım kalmış önceki atomik işlem tespit edildi ve kurtarıldı; otomatik normal yazmaya devam edilmedi "
+                f"(stage=drop_legacy_and_shrink:kurtarma, file={path.name}, op_id={rec['op_id']}, action={rec['action']})"
+            )
         if not path.exists():
             return False
         with duckdb.connect(str(path)) as db:
@@ -1265,6 +1747,8 @@ def migrate_legacy(archive):
     """
     import duckdb
     path = Path(archive)
+    if _atomic_journal_path(path).exists():
+        recover_pending_atomic_replace(path)
     if not path.exists():
         return False
     with duckdb.connect(str(path), read_only=True) as db:
@@ -1280,6 +1764,8 @@ def migrate_legacy(archive):
 def evaluate_archive(archive):
     """Hazinedeki resmî satırların karar uygulanmamış A1 sonucu (grup kimlikleri bu listeden çıkar)."""
     import duckdb
+    if _atomic_journal_path(archive).exists():
+        recover_pending_atomic_replace(archive)
     with duckdb.connect(str(archive), read_only=True) as db:
         return evaluate(load(db), national=load_national(db))
 
@@ -1534,6 +2020,8 @@ def decisions_from_comments(comments, index):
 def load_decisions(archive):
     """Hazine `decisions` tablosu. Tablo yoksa boş: sayılar değişmez, dosyaya yazılmaz."""
     path = Path(archive)
+    if _atomic_journal_path(path).exists():
+        recover_pending_atomic_replace(path)
     if not path.exists():
         return []
     import duckdb
@@ -1548,6 +2036,12 @@ def load_decisions(archive):
 def save_decisions(archive, rows):
     """Tabloyu yorumlardan kurulan kümeyle değiştirir. Karar yoksa ve tablo da yoksa dosyaya dokunulmaz."""
     path = Path(archive)
+    if _atomic_journal_path(path).exists():
+        rec = recover_pending_atomic_replace(path)
+        raise RuntimeError(
+            f"Yarım kalmış önceki atomik işlem tespit edildi ve kurtarıldı; otomatik normal yazmaya devam edilmedi "
+            f"(stage=save_decisions:kurtarma, file={path.name}, op_id={rec['op_id']}, action={rec['action']})"
+        )
     if not path.exists():
         return 0
     import duckdb
@@ -1838,6 +2332,8 @@ def load_saved(archive):
     """Editör issue'su ve hedef raporu: eski tabloyu taşır, sonra ayrı dosyadaki sonucu okur."""
     migrate_legacy(archive)
     summary, rows = read_saved(archive=archive)
+    if _atomic_journal_path(archive).exists():
+        recover_pending_atomic_replace(archive)
     if summary is None and Path(archive).exists():
         import duckdb
         with duckdb.connect(str(archive), read_only=True) as db:

@@ -266,6 +266,8 @@ def migrate_from_archive(archive):
     import duckdb
     from app import consistency
     archive = Path(archive)
+    if consistency._atomic_journal_path(archive).exists():
+        consistency.recover_pending_atomic_replace(archive)
     if not archive.exists():
         return False
     with duckdb.connect(str(archive), read_only=True) as db:
