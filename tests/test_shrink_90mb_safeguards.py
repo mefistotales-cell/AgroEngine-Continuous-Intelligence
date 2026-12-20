@@ -388,9 +388,136 @@ def test_source_intake_son_denetim_analiz_ozetinden_sonra_commit_oncesi_calisir(
     assert "--limit" not in denetim  # varsayılan 90_000_000 bayt sınırı
     for dosya in ("research.duckdb", "consistency.duckdb", "tuik.duckdb"):
         assert dosya in denetim
-    # Son denetim ile commit/push aynı çalışma dizininde (memory-data) arşivi görür
-    assert steps[i_son].get("working-directory") == steps[i_commit].get("working-directory") == "memory-data"
-    assert "--dir archive" in denetim
+    # data dalındaki memory-data/app (consistency.py yok) modülü gölgeler: son denetim depo kökünden,
+    # PYTHONPATH=queue-code ve çalışma dizinini sys.path'e koymayan python -P ile çalışır.
+    assert steps[i_son].get("working-directory") in (None, ".")
+    assert steps[i_son].get("working-directory") != "memory-data"
+    assert steps[i_son].get("env", {}).get("PYTHONPATH") == "queue-code"
+    satirlar = [s.strip() for s in denetim.splitlines() if "check-sizes" in s]
+    assert len(satirlar) == 1
+    assert satirlar[0].startswith("python -P -m app.consistency check-sizes ")
+    assert "--dir memory-data/archive" in denetim
+    assert "--dir archive " not in denetim
+    assert steps[i_commit].get("working-directory") == "memory-data"
+
+
+def _source_intake_check_sizes_adimlari():
+    import yaml
+
+    wf = yaml.safe_load((KOK / ".github/workflows/source-intake.yml").read_text(encoding="utf-8"))
+    return [s for s in wf["jobs"]["persist-memory"]["steps"] if "app.consistency check-sizes" in str(s.get("run", ""))]
+
+
+def _check_sizes_satirlari(run):
+    satirlar = run.splitlines()
+    cagrilar = []
+    for i, s in enumerate(satirlar):
+        if "app.consistency check-sizes" not in s or s.strip().startswith("#"):
+            continue
+        metin = s.strip()
+        j = i
+        while metin.endswith(chr(92)):
+            j += 1
+            metin = metin[:-1].strip() + " " + satirlar[j].strip()
+        cagrilar.append(shlex.split(metin))
+    return cagrilar
+
+
+def test_source_intake_memory_data_check_sizes_cagrilari_app_golgelemesine_karsi_korumali():
+    """persist-memory içindeki her check-sizes çağrısı, data dalının memory-data/app paketinin app.consistency'yi
+    gölgelemesine karşı korunmalı: ya depo kökünden çalışır ya da memory-data içinden python -P ile."""
+    adimlar = _source_intake_check_sizes_adimlari()
+    asamalar = {}
+    for adim in adimlar:
+        for parcalar in _check_sizes_satirlari(adim["run"]):
+            assert parcalar[0] == "python"
+            asamalar[parcalar[parcalar.index("--stage") + 1]] = (adim, parcalar)
+    assert set(asamalar) == {"persist-memory:son-denetim", "source-intake:editorial-queue-sonrasi"}
+    for asama, (adim, parcalar) in asamalar.items():
+        guvenli_bayrak = parcalar[1:4] == ["-P", "-m", "app.consistency"]
+        kokten = adim.get("working-directory") in (None, ".")
+        assert guvenli_bayrak or kokten, (asama, adim.get("working-directory"), parcalar)
+        if adim.get("working-directory") == "memory-data":
+            assert guvenli_bayrak, asama
+            assert adim.get("env", {}).get("PYTHONPATH") == "../queue-code"
+    ed_adim, ed = asamalar["source-intake:editorial-queue-sonrasi"]
+    assert ed_adim.get("name") == "Commit successful queue history"
+    assert ed[1:5] == ["-P", "-m", "app.consistency", "check-sizes"]
+    assert ed[ed.index("--dir") + 1] == "archive"
+    assert "--no-enforce" not in ed and "--limit" not in ed
+    for bayrak, dosya in (("--required", "research.duckdb"), ("--optional", "consistency.duckdb"),
+                          ("--optional", "tuik.duckdb")):
+        assert any(ed[i] == bayrak and ed[i + 1] == dosya for i in range(len(ed) - 1)), (bayrak, dosya)
+
+
+def _data_dali_golgeleme_duzeni(tmp_path):
+    """persist-memory düzenini taklit eder: kök altında queue-code (main kodu) ve data dalından gelen,
+    consistency.py içermeyen memory-data/app paketi ile memory-data/archive."""
+    kok = tmp_path / "runner"
+    (kok / "memory-data" / "archive").mkdir(parents=True)
+    (kok / "queue-code").symlink_to(KOK, target_is_directory=True)
+    golge = kok / "memory-data" / "app"
+    golge.mkdir()
+    (golge / "__init__.py").write_text("", encoding="utf-8")
+    (golge / "core.py").write_text("# data dalı eski app paketi\n", encoding="utf-8")
+    assert not (golge / "consistency.py").exists()
+    for ad in UC_DOSYA:
+        (kok / "memory-data" / "archive" / ad).write_bytes(b"x" * 4096)
+    return kok
+
+
+def _calistir(argv, cwd, pythonpath):
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONSAFEPATH")}
+    env["PYTHONPATH"] = pythonpath
+    return subprocess.run([sys.executable, *argv], cwd=str(cwd), env=env, capture_output=True, text=True, timeout=120)
+
+
+def _adim_check_sizes_argv(asama):
+    for adim in _source_intake_check_sizes_adimlari():
+        for parcalar in _check_sizes_satirlari(adim["run"]):
+            if parcalar[parcalar.index("--stage") + 1] == asama:
+                return adim, parcalar
+    raise AssertionError(asama)
+
+
+def test_memory_data_app_golgelemesi_eski_cagriyi_dusurur_duzeltilmis_cagrilar_gecer(tmp_path):
+    kok = _data_dali_golgeleme_duzeni(tmp_path)
+    memory = kok / "memory-data"
+    uc = ["--required", "research.duckdb", "--optional", "consistency.duckdb", "--optional", "tuik.duckdb"]
+
+    # 1) Canlı hatanın yeniden üretimi: memory-data içinden, -P olmadan -> memory-data/app gölgeler.
+    for asama in ("persist-memory:son-denetim", "source-intake:editorial-queue-sonrasi"):
+        eski = _calistir(["-m", "app.consistency", "check-sizes", "--dir", "archive", "--stage", asama, *uc],
+                         memory, "../queue-code")
+        assert eski.returncode != 0
+        assert "No module named app.consistency" in eski.stderr
+
+    # 2) Düzeltilmiş son denetim: depo kökünden, iş akışındaki gerçek argv ile.
+    son_adim, son_argv = _adim_check_sizes_argv("persist-memory:son-denetim")
+    assert son_adim.get("working-directory") in (None, ".")
+    assert son_adim["env"]["PYTHONPATH"] == "queue-code"
+    assert son_argv[son_argv.index("--dir") + 1] == "memory-data/archive"
+    r = _calistir(son_argv[1:], kok, son_adim["env"]["PYTHONPATH"])
+    assert r.returncode == 0, r.stderr
+    assert {d["status"] for d in _durumlar(r.stdout).values()} == {"OK"}
+    assert set(_durumlar(r.stdout)) == set(UC_DOSYA)
+
+    # 3) Düzeltilmiş editorial-queue denetimi: memory-data içinden, iş akışındaki gerçek argv ile.
+    ed_adim, ed_argv = _adim_check_sizes_argv("source-intake:editorial-queue-sonrasi")
+    assert ed_adim.get("working-directory") == "memory-data"
+    assert ed_adim["env"]["PYTHONPATH"] == "../queue-code"
+    r = _calistir(ed_argv[1:], memory, ed_adim["env"]["PYTHONPATH"])
+    assert r.returncode == 0, r.stderr
+    assert set(_durumlar(r.stdout)) == set(UC_DOSYA)
+    yer = _calistir(["-P", "-c", "import app.consistency as c; print(c.__file__)"], memory, "../queue-code")
+    assert Path(yer.stdout.strip()).resolve() == (KOK / "app" / "consistency.py").resolve()
+
+    # 4) Düzeltilmiş çağrılar zorunlu denetimi hâlâ uygular (90 MB üstü -> != 0).
+    _seyrek_dosya(memory / "archive" / "research.duckdb", c.HARD_SIZE_LIMIT + 1)
+    for argv, cwd, pp in ((son_argv, kok, "queue-code"), (ed_argv, memory, "../queue-code")):
+        r = _calistir(argv[1:], cwd, pp)
+        assert r.returncode != 0, argv
+        assert "file=research.duckdb" in r.stderr and "SINIR_USTU" in r.stderr
 
 
 # 6 — Takip düzeltmeleri: dolu gerçek WAL, 2. denemede başarı, gerçek deneme sayısı, WAL temizleme hatası, uyarı ----
