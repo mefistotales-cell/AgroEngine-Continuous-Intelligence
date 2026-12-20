@@ -8,6 +8,7 @@ hangi değerlerle yapıldığı ve nasıl sonuçlandığı izlenebilir. Yapay ze
 Kullanım (GitHub, server-sync; tek yazar):
   python -m app.comparison.store --registry memory-data/archive/gaps-registry.json --archive memory-data/archive/research.duckdb
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -44,7 +45,7 @@ def store(registry, archive):
     gaps = registry.get("gaps", []) if isinstance(registry, dict) else registry
     gaps = [g for g in gaps if isinstance(g, dict) and g.get("id")]
     now = datetime.now(timezone.utc).replace(tzinfo=None)
-    with duckdb.connect(str(archive)) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(DDL)
         before = db.execute("SELECT count(*) FROM comparisons").fetchone()[0]
         db.execute("BEGIN")

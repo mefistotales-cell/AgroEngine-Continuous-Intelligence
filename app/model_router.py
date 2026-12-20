@@ -122,10 +122,11 @@ def _db():
     if not path:
         return None
     try:
-        import duckdb
+        import duckdb  # noqa: F401
     except ImportError:
         return None
-    return duckdb.connect(path)
+    from app.consistency import connect_archive_db
+    return connect_archive_db(path)
 
 
 def used_today(provider, day):

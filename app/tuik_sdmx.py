@@ -14,6 +14,7 @@ $STATE/tuik/observations.json'a. Sunucu paketi bunu taşır; GitHub (server_sync
 
 Kullanım (sunucu döngüsü): python -m app.tuik_sdmx --state /var/lib/agroengine
 """
+from app.consistency import open_archive_db
 import argparse
 import csv
 import hashlib
@@ -268,12 +269,12 @@ def migrate_from_archive(archive):
     archive = Path(archive)
     if not archive.exists():
         return False
-    with duckdb.connect(str(archive), read_only=True) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         present = [t for t in _TABLES if t in {r[0] for r in db.execute("SHOW TABLES").fetchall()}]
     if not present:
         return False
     target = tuik_file(archive)
-    with duckdb.connect(str(target)) as tdb:
+    with open_archive_db(str(target)) as tdb:
         tdb.execute(DDL)
         tdb.execute(FLOWS_DDL)
         tdb.execute(f"ATTACH '{archive.as_posix()}' AS src (READ_ONLY)")
@@ -282,7 +283,7 @@ def migrate_from_archive(archive):
                 tdb.execute(f"INSERT INTO {t} SELECT * FROM src.{t}")
         tdb.execute("DETACH src")
         tdb.execute("CHECKPOINT")
-    with duckdb.connect(str(archive)) as db:
+    with open_archive_db(str(archive)) as db:
         for t in present:
             db.execute(f"DROP TABLE IF EXISTS {t}")
         db.execute("CHECKPOINT")
@@ -296,7 +297,7 @@ def merge_file(archive, section, stamp):
     migrated = migrate_from_archive(archive)
     if not section and not tuik_file(archive).exists():
         return {"new": 0, "migrated": migrated}
-    with duckdb.connect(str(tuik_file(archive))) as tdb:
+    with open_archive_db(str(tuik_file(archive))) as tdb:
         tdb.execute("BEGIN")
         try:
             out = merge(tdb, section or {}, stamp)
@@ -316,7 +317,7 @@ def series_counts(archive):
     path = tuik_file(archive)
     if not path.exists():
         return {}
-    with duckdb.connect(str(path), read_only=True) as tdb:
+    with open_archive_db(str(path), read_only=True) as tdb:
         if "tuik_observations" not in {r[0] for r in tdb.execute("SHOW TABLES").fetchall()}:
             return {}
         return dict(tdb.execute("SELECT kind, count(*) FROM tuik_observations GROUP BY kind ORDER BY kind").fetchall())

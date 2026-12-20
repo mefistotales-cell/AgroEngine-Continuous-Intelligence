@@ -1,4 +1,5 @@
 """Daily editorial queue. No publication. Durable history is written by persist-memory."""
+from app.consistency import open_archive_db
 import json, os, re, urllib.request, urllib.error, urllib.parse
 from collections import Counter
 from contextlib import closing
@@ -36,11 +37,11 @@ def link(title,url):
 def issue_title(day):
     return PREFIX+date.fromisoformat(day).strftime("%d.%m.%Y")
 def history(db_path,day):
-    with closing(duckdb.connect(str(db_path),read_only=True)) as db:
+    with open_archive_db(str(db_path),read_only=True) as db:
         if "review_queue_listings" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:return set()
         return {r[0] for r in db.execute("SELECT identity FROM review_queue_listings WHERE listed_on < ?",[day]).fetchall()}
 def remember(db_path,day,identities):
-    with closing(duckdb.connect(str(db_path))) as db:
+    with open_archive_db(str(db_path)) as db:
         db.execute("CREATE TABLE IF NOT EXISTS review_queue_listings(identity VARCHAR, listed_on DATE, PRIMARY KEY(identity,listed_on))")
         for identity in identities:db.execute("INSERT OR IGNORE INTO review_queue_listings VALUES (?,?)",[identity,day])
 def editorial_relevance(item):

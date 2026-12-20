@@ -1,3 +1,4 @@
+from app.consistency import open_archive_db
 import json, sqlite3, os, secrets
 from pathlib import Path
 from contextlib import contextmanager
@@ -46,7 +47,7 @@ def export_archive():
     p=Path(os.getenv('RESEARCH_DB','data/research.duckdb')); p.parent.mkdir(parents=True,exist_ok=True)
     with db() as s:
         rows=s.execute('SELECT id,payload,status,updated FROM records').fetchall()
-        with duckdb.connect(str(p)) as c:
+        with open_archive_db(str(p)) as c:
             c.execute('CREATE TABLE IF NOT EXISTS editorial_archive(id VARCHAR PRIMARY KEY,payload JSON,status VARCHAR,updated VARCHAR)')
             c.execute('BEGIN')
             try:

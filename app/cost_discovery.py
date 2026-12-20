@@ -9,6 +9,7 @@ Kurallar: birim satırda, başlıkta ya da tabloda açıkça yazmıyorsa değer 
 saklanır); dönem tablodan okunur. Bütün değerler "aday"dır; editör onaylayıp knowledge_entries.json'a
 production_cost kaydı olarak eklemeden ekonomik hesaba girmez. Erişilemeyen kaynak raporda görünür.
 """
+from app.consistency import open_archive_db
 import argparse
 import csv
 import io
@@ -1223,7 +1224,7 @@ def load_progress(archive=None):
     try:
         import duckdb
         from contextlib import closing
-        with closing(duckdb.connect(str(path), read_only=True)) as db:
+        with open_archive_db(str(path), read_only=True) as db:
             if not db.execute("SELECT count(*) FROM information_schema.tables WHERE table_name='cost_doc_progress'").fetchone()[0]:
                 return {}
             rows = db.execute("SELECT url, source_id, sha256, status, reason, pages_done, page_lo, page_hi, format, updated "
@@ -1241,7 +1242,7 @@ def persist(report, archive):
     stamp = report.get("retrieved") or datetime.now(timezone.utc).isoformat(timespec="minutes")
     new = matched = superseded = 0
     produced = {}  # kaynak belge -> bu çalışmada üretilen (ürün, etiket, dönem, birim) anahtarları
-    with closing(duckdb.connect(str(archive))) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(DDL)
         db.execute(PROGRESS_DDL)
         for col, typ in MIGRATE:
@@ -1310,7 +1311,7 @@ def summary_for(archive, subjects):
         return []
     import duckdb
     from contextlib import closing
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "cost_observations" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
         cols_now = {r[0] for r in db.execute("DESCRIBE cost_observations").fetchall()}

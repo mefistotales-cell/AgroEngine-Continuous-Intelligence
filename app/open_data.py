@@ -49,6 +49,7 @@ Kullanım (open-data.yml):
   python -m app.open_data borsa --archive A --out DIR [--son DURUM/borsa-son.json]   (sunucu döngüsü, günde bir)
   python -m app.open_data uyari --archive A --out DIR   (sunucu döngüsü, her döngü; değişmeyen bülten atlanır)
 """
+from app.consistency import open_archive_db
 import argparse
 import csv
 import io
@@ -671,7 +672,7 @@ def persist(rep, archive):
     from app import source_files
     if rep.get("file") or rep.get("files"):
         source_files.persist([*([rep["file"]] if rep.get("file") else []), *rep.get("files", [])], archive)
-    with duckdb.connect(str(archive)) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(DDL)
         db.execute(YIELD_DDL)
         new = 0
@@ -785,7 +786,7 @@ def report(archive, now=None):
     now = now or datetime.now(timezone.utc)
     since7 = (now - timedelta(days=7)).strftime("%Y%m%dT%H%M%SZ")
     since2 = (now - timedelta(days=SILENT_DAYS)).strftime("%Y%m%dT%H%M%SZ")
-    with duckdb.connect(str(archive), read_only=True) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "source_yield" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return {"week": {}, "silent": [], "totals": {}}
         week = {s: {"runs": n, "new_records": int(k or 0), "ok_runs": int(o or 0)} for s, n, k, o in db.execute(

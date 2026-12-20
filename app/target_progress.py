@@ -8,6 +8,7 @@ Kullanım (GitHub, server-sync iş akışı; tek yazar):
   python -m app.target_progress record --archive memory-data/archive/research.duckdb \
       --out memory-data/archive/target-progress.json
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -401,7 +402,7 @@ def record(archive, out=None, today=None):
     with consistency.archive_write_lock(archive):
         consistency.migrate_legacy(archive)
         today = today or datetime.now(timezone.utc).date()
-        with duckdb.connect(str(archive)) as db:
+        with open_archive_db(str(archive)) as db:
             db.execute(DDL)
             prev = db.execute("SELECT report FROM target_progress WHERE day <= ? ORDER BY day DESC LIMIT 1",
                               [today - timedelta(days=7)]).fetchone()
@@ -1196,8 +1197,8 @@ def g3_analysis(db):
 
 
 def audit(archive, network=False, cache=None, max_urls=None, delay=1.5, fetch=None, log=print, frost_comments=None):
-    import duckdb
-    db = duckdb.connect(str(archive), read_only=True)
+    from app.consistency import connect_archive_db
+    db = connect_archive_db(archive, read_only=True)
     measured = measure(db)
     cands = audit_offline(candidates(db))
     expected = measured["status_counts"]["aday"]

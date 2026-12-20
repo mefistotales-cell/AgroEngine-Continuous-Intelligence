@@ -24,6 +24,7 @@ haftalık yeni kayıt, konuyla ilgili, kullanılabilir tam metin, doğrulanmış
     python -m app.agris_pilot kos --state DURUM_KLASORU --cikti pilot-output --arsiv pilot-output/research.duckdb [--zorla]
     python -m app.agris_pilot olcum --arsiv research.duckdb
 """
+from app.consistency import open_archive_db
 import argparse
 import json
 import re
@@ -67,7 +68,7 @@ def hazinedeki(arsiv):
     if not arsiv or not Path(arsiv).exists():
         return agris, doi
     import duckdb
-    with closing(duckdb.connect(str(arsiv), read_only=True)) as db:
+    with open_archive_db(str(arsiv), read_only=True) as db:
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return agris, doi
         for key, kimlik, lastmod, d in db.execute(
@@ -234,7 +235,7 @@ def olcum(arsiv):
     """Haftalık sonuç: koşu raporları + AGRIS künyelerinin güncel sürümleri (tam metin, bilimsel düzey)."""
     import duckdb
     out = {"haftalar": {}, "publish_enabled": False}
-    with closing(duckdb.connect(str(arsiv), read_only=True)) as db:
+    with open_archive_db(str(arsiv), read_only=True) as db:
         for (p,) in db.execute("SELECT payload FROM knowledge_entries WHERE kind = 'source_reliability' AND "
                                "json_extract_string(payload, '$.source') = ? ORDER BY recorded", [KAYNAK]).fetchall():
             p = json.loads(p) if isinstance(p, str) else p

@@ -1,4 +1,5 @@
 """Offline livestock archive import. Existing archive only; no publishing."""
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -70,7 +71,7 @@ def persist(archive, path=KAYITLAR, now=None):
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate kayit_id")
     columns = ", ".join(a + " VARCHAR" + (" PRIMARY KEY" if a == "kayit_id" else "") for a in ALANLAR)
-    with duckdb.connect(str(archive)) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute("BEGIN TRANSACTION")
         db.execute("CREATE TABLE IF NOT EXISTS livestock_records (" + columns
                    + ", payload JSON, sha256 VARCHAR, first_seen VARCHAR)")
@@ -97,7 +98,7 @@ def persist(archive, path=KAYITLAR, now=None):
 def ozet(archive):
     import duckdb
 
-    with duckdb.connect(str(archive), read_only=True) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "livestock_records" not in {row[0] for row in db.execute("SHOW TABLES").fetchall()}:
             return {"toplam": 0, "olcum_turu": {}, "sayilan": 0}
         types = dict(db.execute("SELECT olcum_turu, count(*) FROM livestock_records GROUP BY 1").fetchall())

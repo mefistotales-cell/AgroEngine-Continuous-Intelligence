@@ -28,6 +28,7 @@ Bilimsel düzey (V3, B0-B6) yalnız inceleme gerçekten yapıldıysa yükselir:
   B4  otomatik verilmez: sayısal sonuç tabloyla eşleşti ve istatistik yöntemi bulunduysa `b4_candidate` (editör onaylar);
   B5, B6 bu katmanda üretilmez (bağımsız karşılaştırma ve Türkiye saha kanıtı gerekir).
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -99,7 +100,7 @@ def candidates(archive, cfg, limit=None, today=None):
         return [], 0
     import duckdb
     from contextlib import closing
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return [], 0
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
@@ -674,7 +675,7 @@ def bulgular(archive, subject=None, min_level="B2"):
         return []
     import duckdb
     from contextlib import closing
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
         rows = db.execute("SELECT key, payload, sources FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded "
@@ -774,7 +775,7 @@ def known_keys(archive):
         return set()
     import duckdb
     from contextlib import closing
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return set()
         return {k for (k,) in db.execute("SELECT DISTINCT key FROM knowledge_entries WHERE kind = 'research'").fetchall()}
