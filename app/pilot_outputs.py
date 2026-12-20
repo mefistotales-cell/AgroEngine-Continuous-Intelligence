@@ -6,7 +6,8 @@ from app.visual_intelligence import chart, percent_change
 
 def run(output):
     p=Path(output); data=json.loads((p/"report.json").read_text()); news=json.loads((p/"news-report.json").read_text())
-    db=duckdb.connect(str(p/"research.duckdb"))
+    from app.consistency import connect_archive_db
+    db=connect_archive_db(p/"research.duckdb")
     db.execute("CREATE TABLE IF NOT EXISTS news(url VARCHAR, digest VARCHAR, payload JSON, PRIMARY KEY(url,digest))")
     db.execute("CREATE TABLE IF NOT EXISTS observations(indicator VARCHAR, year VARCHAR, value DOUBLE, source VARCHAR, PRIMARY KEY(indicator,year,value))")
     for item in news["candidates"]:

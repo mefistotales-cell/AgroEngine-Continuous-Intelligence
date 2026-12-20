@@ -30,6 +30,7 @@ açılmayan kaynağın sunucudan okunup okunamadığı ölçülür. Okunan öğe
 hiç istek göndermeden "atlandı" der ve çıktı yazmaz (`server_sync.son_kesif` önceki çalışmanın sonucunu bulur).
 Damga yalnız keşif tamamlanınca yazılır; yarıda kalan çalışma bir sonraki döngüde yinelenir.
 """
+from app.consistency import open_archive_db
 import argparse
 import json
 import re
@@ -283,7 +284,7 @@ def basarisizlar(arsiv, gun_sayisi=3, sinir=ONARIM_SINIRI):
     yasağı olanlar dışarıda kalır; sonuç ada göre sıralı ve sınırlıdır."""
     import duckdb
     try:
-        with duckdb.connect(str(arsiv), read_only=True) as db:
+        with open_archive_db(str(arsiv), read_only=True) as db:
             rows = db.execute(
                 "SELECT name, arg_max(son_hata, gun) FROM kaynak_ortam_basari WHERE ortam = 'sunucu' "
                 "AND gun >= current_date - ?::INTEGER GROUP BY 1 HAVING sum(basari) = 0 AND sum(deneme) > 0 ORDER BY 1",

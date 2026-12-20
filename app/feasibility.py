@@ -13,6 +13,7 @@ Yapay zekâ kullanılmaz; kaynaksız girdi kabul edilmez (economics.validate).
 Kullanım (GitHub, server-sync; tek yazar):
   python -m app.feasibility --assumptions config/scenario_assumptions.json --archive memory-data/archive/research.duckdb
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -66,7 +67,7 @@ def run(assumptions, archive, subjects=None, runs=2000):
     cases = {k: v["economics"] for k, v in assumptions.get("assumptions", {}).items() if isinstance(v, dict) and v.get("economics")}
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     report = {"cases": len(cases), "new_versions": 0, "errors": {}, "studies": []}
-    with duckdb.connect(str(archive)) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(DDL)
         for gap_id, case in sorted(cases.items()):
             try:
@@ -180,7 +181,7 @@ def _locations(archive, keys):
         return {}
     import duckdb
     from contextlib import closing
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         rows = db.execute("SELECT key, payload->>'location' FROM knowledge_entries WHERE kind = 'research' AND origin = 'science' "
                           f"AND key IN ({','.join('?' * len(keys))})", keys).fetchall()
     return {k: v for k, v in rows}

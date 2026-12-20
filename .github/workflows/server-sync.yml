@@ -131,7 +131,8 @@ jobs:
           fi
           python -m app.server_sync ingest bundle.json --archive memory-data/archive/research.duckdb \
               --status memory-data/archive/server-status.json
-          test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
+          python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:ingest-sonrasi \
+              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
       - name: editör örneklem denetimi (haftalık issue, kapanan kararlar hazineye)
         if: ${{ !inputs.kuru_calisma }}
         env:
@@ -151,15 +152,19 @@ jobs:
           # Doğrulama fabrikası A1: resmî değerlerin iç tutarlılık testleri (kalanlar editör issue'suna).
           # Sonuçlar archive/consistency.duckdb dosyasına yazılır; research.duckdb'deki eski tablo düşer.
           python -m app.consistency run --archive memory-data/archive/research.duckdb
-          test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
-          test "$(stat -c%s memory-data/archive/consistency.duckdb)" -le 90000000
-          if [ -f memory-data/archive/tuik.duckdb ]; then test "$(stat -c%s memory-data/archive/tuik.duckdb)" -le 90000000; fi
+          python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:consistency-sonrasi \
+              --required research.duckdb --required consistency.duckdb --optional tuik.duckdb --no-enforce
           python -m app.feasibility --assumptions config/scenario_assumptions.json \
               --archive memory-data/archive/research.duckdb --registry memory-data/archive/gaps-registry.json
+          python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:target-progress-oncesi \
+              --required research.duckdb --required consistency.duckdb --optional tuik.duckdb --no-enforce
           python -m app.target_progress record --archive memory-data/archive/research.duckdb \
               --out memory-data/archive/target-progress.json --markdown memory-data/archive/TARGET_PROGRESS.md
-          test "$(stat -c%s memory-data/archive/research.duckdb)" -le 90000000
-          test "$(stat -c%s memory-data/archive/consistency.duckdb)" -le 90000000
+          python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:target-progress-sonrasi-sikistirma-oncesi \
+              --required research.duckdb --required consistency.duckdb --optional tuik.duckdb --no-enforce
+          python -m app.consistency shrink --archive memory-data/archive/research.duckdb
+          python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:target-progress-sonrasi \
+              --required research.duckdb --required consistency.duckdb --optional tuik.duckdb
       - name: tutarlılık incelemesi (editör issue'su; liste boşsa kapanır)
         if: ${{ !inputs.kuru_calisma }}
         env:
@@ -252,7 +257,8 @@ jobs:
               assert before <= set(db.execute("SHOW TABLES").fetchall())
           print({"aktarim": first, "tekrar": second, "arsiv": summary})
           PY
-          test "$(stat -c%s "$archive")" -le 90000000
+          python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:livestock-sonrasi \
+              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
       - name: data dalına yaz ve doğrula
         if: github.ref == 'refs/heads/main'  # ikinci katman (iş koşuluna ek)
         working-directory: memory-data

@@ -37,6 +37,7 @@ tablosundan okunur.
 
 Kullanım (GitHub, server-sync; tek yazar): python -m app.cross_verify --archive memory-data/archive/research.duckdb
 """
+from app.consistency import open_archive_db
 import argparse
 import json
 import re
@@ -540,7 +541,7 @@ def incomparable_areas(facts, prov=None):
 
 def run(archive):
     import duckdb
-    with duckdb.connect(str(archive)) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(DDL)
         for col in ("evidence_kind VARCHAR", "origins JSON", "tolerance_pct DOUBLE", "notes JSON", "neden VARCHAR", "neden_kanit VARCHAR"):
             db.execute("ALTER TABLE cross_verifications ADD COLUMN IF NOT EXISTS " + col)

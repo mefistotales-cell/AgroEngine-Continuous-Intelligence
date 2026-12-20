@@ -29,6 +29,7 @@ Her çalışma için görev kimliği, adım başına kullanılan motorlar, kayna
 
     python -m app.arastirma_yurutucu SORU.json --out KLASOR [--hazine research.duckdb ...]
 """
+from app.consistency import open_archive_db
 import argparse
 import csv
 import gzip
@@ -924,7 +925,7 @@ def adim_hazine(ctx):
     iller = sorted(es["iller"])
     sayim = {}
     for yol in ctx["hazine"]:
-        with duckdb.connect(str(yol), read_only=True) as db:
+        with open_archive_db(str(yol), read_only=True) as db:
             for (tablo,) in db.execute("SELECT table_name FROM duckdb_tables() WHERE schema_name='main' ORDER BY 1").fetchall():
                 # Yalnız sütun değerleri taranır (sütun adları değil); terim tam sözcük olarak aranır ('süt' ≠ 'sütun').
                 sutunlar = [d[0] for d in db.execute(f'SELECT * FROM "{tablo}" LIMIT 0').description]

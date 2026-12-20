@@ -10,6 +10,7 @@ Kaynak kendiliğinden kapatılmaz; kapatma ya da düzeltme PR ile yapılır.
 Hata nedeni (V3 §3, §19): başarısız her kaynağın nedeni sınıflandırılır (failure_kind) ve kısaltılmış hata metniyle
 özete yazılır (failure_kinds sayımı, failed_detail). Neden bilinmiyorsa "bilinmiyor" yazılır; tahmin edilmez.
 """
+from app.consistency import open_archive_db
 import re
 import argparse
 import json
@@ -142,7 +143,7 @@ def record(output, db_path, run_id=None):
     import duckdb
     summary, failed = summarize(output)
     run_id = run_id or os.environ.get("GITHUB_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%d%H%M%S")
-    with closing(duckdb.connect(str(db_path))) as db:
+    with open_archive_db(str(db_path)) as db:
         db.execute(DDL)
         history = [json.loads(r[0]) for r in db.execute(
             "SELECT failed_sources FROM run_ledger WHERE run_id <> ? ORDER BY ts DESC LIMIT ?", [run_id, DEGRADED_AFTER]).fetchall()]

@@ -327,20 +327,48 @@ jobs:
               c.close()
           # Birincil anahtarlı tabloya yazım dosyayı büyütür (boş bloklar kalır; 16 Aralık 2026 ölçümü: 130 yeni satır
           # +12,6 MB). Eşiği aşan hazine, satır sayısı ve kısıtlar aynı kalarak yeniden yazılır; satır silinmez.
+          from app.consistency import check_archive_sizes, shrink_if_large
+          check_archive_sizes(
+              dest.parent,
+              stage="persist-memory:sikistirma-oncesi",
+              required=("research.duckdb",),
+              optional=("consistency.duckdb", "tuik.duckdb"),
+              enforce=False,
+          )
           if dest.exists():
-              from app.consistency import shrink_if_large
               try:
                   shrink_if_large(dest)
               except Exception as e:  # sıkıştırma hatası boyut denetimini atlatmaz
-                  print("::warning::Hazine sıkıştırılamadı:", type(e).__name__, str(e)[:160])
+                  print("::warning::Hazine sıkıştırılamadı:", type(e).__name__, " ".join(str(e).splitlines()))
+          check_archive_sizes(
+              dest.parent,
+              stage="persist-memory:sikistirma-sonrasi",
+              required=("research.duckdb",),
+              optional=("consistency.duckdb", "tuik.duckdb"),
+              enforce=False,
+          )
           if dest.stat().st_size > 90_000_000:
-              raise RuntimeError('Archive exceeds Git data branch limit; migrate to object storage')
+              raise RuntimeError(
+                  f"Archive exceeds Git data branch limit; migrate to object storage "
+                  f"(stage=persist-memory:sikistirma-sonrasi, file={dest.name}, bytes={dest.stat().st_size})"
+              )
           PY
           python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries","indicator_observations","analysis_queue") if t in names}); c.close()'
       - name: Bekleyen analiz özeti
         env:
           PYTHONPATH: queue-code
         run: python -m app.analysis_queue memory-data/archive/research.duckdb --out memory-data/archive/analysis-queue.json
+      # Bekleyen analiz özeti yazılabilir DuckDB bağlantısı açar ve arşivi değiştirebilir; zorunlu son boyut
+      # denetimi bu yüzden o adımdan SONRA, commit/push'tan hemen ÖNCE ayrı adım olarak çalışır.
+      # data dalındaki memory-data/ içinde consistency.py içermeyen ayrı bir app/ paketi var; memory-data içinden
+      # python -m app.consistency çağrısı bu paketi görüp No module named app.consistency ile düşer. Bu yüzden
+      # denetim depo kökünden, PYTHONPATH=queue-code ve çalışma dizinini sys.path'e koymayan python -P ile çalışır.
+      - name: Arşiv boyut son denetimi (analiz özeti sonrası, commit öncesi)
+        env:
+          PYTHONPATH: queue-code
+        run: |
+          python -P -m app.consistency check-sizes --dir memory-data/archive --stage persist-memory:son-denetim \
+              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
       - name: Commit and push archive
         working-directory: memory-data
         run: |
@@ -376,9 +404,13 @@ jobs:
       - name: Commit successful queue history
         if: steps.editorial_issue.outcome == 'success'
         working-directory: memory-data
+        env:
+          PYTHONPATH: ../queue-code
         run: |
           cp ../incoming/research.duckdb archive/research.duckdb
-          test "$(stat -c%s archive/research.duckdb)" -le 90000000
+          # Aynı memory-data/app gölgelemesi: -P çalışma dizinini sys.path'e koymaz, app ../queue-code'dan çözülür.
+          python -P -m app.consistency check-sizes --dir archive --stage source-intake:editorial-queue-sonrasi \
+              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
           git add archive/research.duckdb
           if ! git diff --cached --quiet; then
             git commit -m "Record editorial queue run ${GITHUB_RUN_ID}"

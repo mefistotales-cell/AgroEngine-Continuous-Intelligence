@@ -4,3 +4,6 @@ data/
 __pycache__/
 *.pyc
 .coverage.*
+*.atomic-replace.journal.json
+*.atomic-replace.journal.json.*.tmp
+*.shrink-bak-*

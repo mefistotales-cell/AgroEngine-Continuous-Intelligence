@@ -14,6 +14,7 @@ Değişiklik kontrolü (app/source_files.py): rapor dosyası koşullu istekle (E
 denetlenir; değişmeyen dosya yeniden indirilip işlenmez (önceki değerleri hazinede durur). Dosya kayıtları
 `source_files` tablosuna, dosyalar yerel arşive (önbellek klasörü) yazılır. --force tümünü yeniden işler.
 """
+from app.consistency import open_archive_db
 import argparse
 import json
 import os
@@ -259,7 +260,7 @@ def persist(report, archive):
     if report.get("files"):
         from app import source_files
         source_files.persist(report["files"], archive)
-    with closing(duckdb.connect(str(archive))) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(VERIFY_DDL)
         db.execute("ALTER TABLE indicator_verifications ADD COLUMN IF NOT EXISTS unit VARCHAR")
         db.execute("BEGIN")
@@ -297,7 +298,7 @@ def annotate(output, archive):
     import duckdb
     from contextlib import closing
     from app.comparison.indicators import read
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         tables = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
         checks = db.execute("SELECT source, period, value, status, last_checked FROM indicator_verifications").fetchall() \
             if "indicator_verifications" in tables else []

@@ -166,8 +166,9 @@ def duckdb_ac(yol, *, read_only=False, motor="hazine_duzen", islem="oku", olcu=N
     import duckdb
     olcu = olcu or Olcu()
     bas = time.perf_counter()
+    from app.consistency import connect_archive_db
     try:
-        con = duckdb.connect(str(yol), read_only=read_only)
+        con = connect_archive_db(yol, read_only=read_only)
     except Exception as e:
         olcu.ekle(motor, islem, (time.perf_counter() - bas) * 1000,
                   kilit_hata=1 if kilit_hata_mi(str(e)) else 0)

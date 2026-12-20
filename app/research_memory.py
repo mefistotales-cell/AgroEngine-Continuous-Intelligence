@@ -1,4 +1,5 @@
 """Versioned research intake archive; no automatic publication."""
+from app.consistency import open_archive_db
 import json,hashlib
 from pathlib import Path
 from contextlib import closing
@@ -11,7 +12,7 @@ def digest(payload):
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 def store(db_path, candidates, day):
-    with closing(duckdb.connect(str(db_path))) as db:
+    with open_archive_db(str(db_path)) as db:
         db.execute("CREATE TABLE IF NOT EXISTS intake_versions (identity VARCHAR, digest VARCHAR, payload JSON, first_seen DATE, PRIMARY KEY(identity,digest))")
         db.execute("CREATE TABLE IF NOT EXISTS intake_sightings (identity VARCHAR, digest VARCHAR, observed DATE, PRIMARY KEY(identity,digest,observed))")
         db.execute("BEGIN TRANSACTION")

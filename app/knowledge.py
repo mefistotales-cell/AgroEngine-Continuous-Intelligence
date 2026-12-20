@@ -7,6 +7,7 @@ destek, araştırma ve saha denemesi, üretim maliyeti, yatırım, editör düze
 Kaynaksız kayıt kabul edilmez (yalnızca sistemin kendi ölçtüğü güvenilirlik ve editör kayıtları hariç).
 Yayın yapmaz.
 """
+from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
@@ -349,7 +350,7 @@ def from_curated(path):
 
 def store(db_path, entries, day):
     import duckdb
-    with closing(duckdb.connect(str(db_path))) as db:
+    with open_archive_db(str(db_path)) as db:
         db.execute(DDL)
         before = db.execute("SELECT count(*) FROM knowledge_entries").fetchone()[0]
         db.execute("BEGIN TRANSACTION")
@@ -406,7 +407,7 @@ def latest(db_path, kinds=None, include_withdrawn=False):
     import duckdb
     if not Path(db_path).exists():
         return []
-    with closing(duckdb.connect(str(db_path), read_only=True)) as db:
+    with open_archive_db(str(db_path), read_only=True) as db:
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
         rows = db.execute("SELECT kind, key, payload, sources, origin, recorded, "
@@ -438,7 +439,7 @@ def surumler(db_path, kinds=None, key=None, include_withdrawn=True):
     import duckdb
     if not Path(db_path).exists():
         return []
-    with closing(duckdb.connect(str(db_path), read_only=True)) as db:
+    with open_archive_db(str(db_path), read_only=True) as db:
         if "knowledge_entries" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return []
         rows = db.execute("SELECT kind, key, digest, payload, sources, origin, recorded, "

@@ -133,7 +133,8 @@ def recently_searched(archive, hours=72):
     from datetime import datetime, timedelta, timezone
     import duckdb
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y%m%dT%H%M%SZ")
-    with closing(duckdb.connect(str(archive), read_only=True)) as db:
+    from app.consistency import open_archive_db
+    with open_archive_db(str(archive), read_only=True) as db:
         if "turkey_candidates" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return set()
         return {r[0] for r in db.execute("SELECT DISTINCT gap_id FROM turkey_candidates WHERE last_seen >= ?", [cutoff]).fetchall()}

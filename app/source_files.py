@@ -10,6 +10,7 @@ Her çalışmada aynı dosyayı yeniden indirip işlemek yerine:
 
 Yalnız HTTPS; izinli alan adı ve robots.txt denetimi çağıran modülündür (pdf_tables, cost_discovery, tuik).
 """
+from app.consistency import open_archive_db
 import hashlib
 import json
 import urllib.error
@@ -26,7 +27,7 @@ def load_meta(archive):
     if not archive or not Path(archive).exists():
         return {}
     import duckdb
-    with duckdb.connect(str(archive), read_only=True) as db:
+    with open_archive_db(str(archive), read_only=True) as db:
         if "source_files" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return {}
         cols = [d[0] for d in db.execute("SELECT * FROM source_files LIMIT 0").description]
@@ -147,7 +148,7 @@ def persist(metas, archive):
     import duckdb
     from contextlib import closing
     rows = [m for m in metas if m and m.get("url") and m.get("sha256")]
-    with closing(duckdb.connect(str(archive))) as db:
+    with open_archive_db(str(archive)) as db:
         db.execute(DDL)
         for m in rows:
             db.execute("INSERT OR REPLACE INTO source_files VALUES (?,?,?,?,?,?,?,?,?)",

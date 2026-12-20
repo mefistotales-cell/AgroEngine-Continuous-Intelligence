@@ -1,4 +1,5 @@
 """Consolidated readiness report and persistent versioned discovery metadata."""
+from app.consistency import open_archive_db
 import json,hashlib
 from pathlib import Path
 import duckdb
@@ -15,7 +16,7 @@ def run(output):
     checks={}
     for name,s in base["sources"].items():checks[name]={"status":s["status"],"count":s.get("articles",len(s.get("observations",[])))}
     for s in news["sources"]:checks["rss:"+s["name"]]={"status":s["status"],"count":s.get("recent",0)}
-    with duckdb.connect(str(p/"research.duckdb")) as db:
+    with open_archive_db(str(p/"research.duckdb")) as db:
         db.execute("CREATE TABLE IF NOT EXISTS discovery_versions(provider VARCHAR, identity VARCHAR, digest VARCHAR, payload JSON, PRIMARY KEY(provider,identity,digest))")
         for provider,s in discovery["sources"].items():
             checks[provider]={"status":s["status"],"count":s.get("count",0)}

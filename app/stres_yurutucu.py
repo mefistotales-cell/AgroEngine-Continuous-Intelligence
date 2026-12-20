@@ -21,6 +21,7 @@ Komutlar:
   python -m app.stres_yurutucu sinav --out DIZIN                     (sınav görevleri 41-60, eski çekme betiği)
 """
 from __future__ import annotations
+from app.consistency import open_archive_db
 
 import argparse
 import csv
@@ -1006,7 +1007,7 @@ def tablo_sayimlari(db, kilit_bos=True):
         return None
     try:
         import duckdb
-        with duckdb.connect(str(db), read_only=True) as c:
+        with open_archive_db(str(db), read_only=True) as c:
             return {t: c.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for (t,) in c.execute("SHOW TABLES").fetchall()}
     except Exception:  # noqa: BLE001 — kilitli ya da bozuk: ölçülemedi
         return None
@@ -1044,7 +1045,7 @@ def yz_kullanim(bas, bit):
         return None
     try:
         import duckdb
-        with duckdb.connect(yol, read_only=True) as c:
+        with open_archive_db(yol, read_only=True) as c:
             return [dict(zip(("saglayici", "model", "cagri", "basarili"), r)) for r in c.execute(
                 "SELECT provider, model, count(*), sum(CASE WHEN ok THEN 1 ELSE 0 END) FROM model_usage "
                 "WHERE ts >= ? AND ts < ? GROUP BY 1, 2 ORDER BY 3 DESC", [bas.replace(tzinfo=None), bit.replace(tzinfo=None)]).fetchall()]
