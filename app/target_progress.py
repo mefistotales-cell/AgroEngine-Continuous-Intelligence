@@ -398,15 +398,16 @@ def report(db, targets=None, today=None, previous=None, archive=None):
 def record(archive, out=None, today=None):
     import duckdb
     from app import consistency
-    consistency.migrate_legacy(archive)
-    today = today or datetime.now(timezone.utc).date()
-    with duckdb.connect(str(archive)) as db:
-        db.execute(DDL)
-        prev = db.execute("SELECT report FROM target_progress WHERE day <= ? ORDER BY day DESC LIMIT 1",
-                          [today - timedelta(days=7)]).fetchone()
-        rep = report(db, today=today, previous=json.loads(prev[0]) if prev else None, archive=archive)
-        db.execute("INSERT OR REPLACE INTO target_progress VALUES (?, ?, current_timestamp)",
-                   [today, json.dumps(rep, ensure_ascii=False)])
+    with consistency.archive_write_lock(archive):
+        consistency.migrate_legacy(archive)
+        today = today or datetime.now(timezone.utc).date()
+        with duckdb.connect(str(archive)) as db:
+            db.execute(DDL)
+            prev = db.execute("SELECT report FROM target_progress WHERE day <= ? ORDER BY day DESC LIMIT 1",
+                              [today - timedelta(days=7)]).fetchone()
+            rep = report(db, today=today, previous=json.loads(prev[0]) if prev else None, archive=archive)
+            db.execute("INSERT OR REPLACE INTO target_progress VALUES (?, ?, current_timestamp)",
+                       [today, json.dumps(rep, ensure_ascii=False)])
     if out:
         Path(out).write_text(json.dumps(rep, ensure_ascii=False, indent=2))
     return rep

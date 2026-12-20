@@ -320,6 +320,12 @@ def validate(bundle):
 
 def ingest(bundle, archive, status_path=None):
     """Paketi hazineye birleştirir; aynı çalışma/aday tekrar gelirse çoğalmaz. Özet döner."""
+    from app import consistency
+    with consistency.archive_write_lock(archive):
+        return _ingest_locked(bundle, archive, status_path=status_path)
+
+
+def _ingest_locked(bundle, archive, status_path=None):
     import duckdb
     validate(bundle)
     now = datetime.now(timezone.utc).replace(tzinfo=None, microsecond=0)

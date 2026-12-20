@@ -114,15 +114,17 @@ def test_cakisma_kopya_ile_yer_degistirme_arasinda_yazilan_kayit_ezilmez(tmp_pat
     a = tmp_path / "research.duckdb"
     _arsiv(a, 1000)
     once = _icerik(a)
-    gercek = c._drop_wal
+    gercek = c._fingerprint
+    yazildi = []
 
     def araya_yaz(p):
-        if Path(p) == a:  # COPY bitti, os.replace henüz yok: eşitleme tam bu anda yazıyor
+        if Path(p) == a and not yazildi:  # COPY bitti, os.replace henüz yok: eşitleme tam bu anda yazıyor
+            yazildi.append(True)
             with duckdb.connect(str(a)) as db:
                 db.execute("INSERT INTO intake_versions VALUES ('arada', 'd1', '{}', DATE '2026-12-17', NULL)")
-        gercek(p)
+        return gercek(p)
 
-    monkeypatch.setattr(c, "_drop_wal", araya_yaz)
+    monkeypatch.setattr(c, "_fingerprint", araya_yaz)
     r = c.shrink_if_large(a, limit=0)
     assert r["replaced"] is False and r["same_content"] is False
     sonra = _icerik(a)
