@@ -360,12 +360,14 @@ jobs:
         run: python -m app.analysis_queue memory-data/archive/research.duckdb --out memory-data/archive/analysis-queue.json
       # Bekleyen analiz özeti yazılabilir DuckDB bağlantısı açar ve arşivi değiştirebilir; zorunlu son boyut
       # denetimi bu yüzden o adımdan SONRA, commit/push'tan hemen ÖNCE ayrı adım olarak çalışır.
+      # data dalındaki memory-data/ içinde consistency.py içermeyen ayrı bir app/ paketi var; memory-data içinden
+      # python -m app.consistency çağrısı bu paketi görüp No module named app.consistency ile düşer. Bu yüzden
+      # denetim depo kökünden, PYTHONPATH=queue-code ve çalışma dizinini sys.path'e koymayan python -P ile çalışır.
       - name: Arşiv boyut son denetimi (analiz özeti sonrası, commit öncesi)
-        working-directory: memory-data
         env:
-          PYTHONPATH: ../queue-code
+          PYTHONPATH: queue-code
         run: |
-          python -m app.consistency check-sizes --dir archive --stage persist-memory:son-denetim \
+          python -P -m app.consistency check-sizes --dir memory-data/archive --stage persist-memory:son-denetim \
               --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
       - name: Commit and push archive
         working-directory: memory-data
@@ -406,7 +408,8 @@ jobs:
           PYTHONPATH: ../queue-code
         run: |
           cp ../incoming/research.duckdb archive/research.duckdb
-          python -m app.consistency check-sizes --dir archive --stage source-intake:editorial-queue-sonrasi \
+          # Aynı memory-data/app gölgelemesi: -P çalışma dizinini sys.path'e koymaz, app ../queue-code'dan çözülür.
+          python -P -m app.consistency check-sizes --dir archive --stage source-intake:editorial-queue-sonrasi \
               --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
           git add archive/research.duckdb
           if ! git diff --cached --quiet; then
