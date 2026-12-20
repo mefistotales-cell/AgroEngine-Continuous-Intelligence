@@ -1,0 +1,76 @@
+# MZA laboratuvar sunucusu: SSH parola girişini aç / kapat (tek seferlik, elle).
+# Laboratuvar sunucusu (eski AgroEngine sunucusu, ~8 GB) yalnız agroengine-deploy anahtarını kabul ediyor;
+# özel anahtar yalnız bu depodaki SERVER_SSH_KEY sırrında. MZA-Research-Core'daki mza-lab.yml parolayla
+# bağlanabilsin diye bu iş akışı parola girişini açar (kullanıcı kararı, 20 Aralık 2026).
+#
+# Gerekli sır (bu depoda): MZA_LAB_HOST (laboratuvar IP'si). SERVER_SSH_KEY ve SERVER_USER mevcut sırlardır.
+# Korumalar:
+#   - MZA_LAB_HOST, SERVER_HOST'a (üretim) eşitse bağlanılmaz.
+#   - Sunucu ED25519 parmak izi aşağıdaki laboratuvar değerine eşit değilse bağlanılmaz.
+#   - Uzak betik toplam bellek ≥ 12 GB ise (üretim 24 GB) hiçbir şey değiştirmez.
+#   - Anahtar kuran ve sunucuya yazan adımlar yalnız main'den çalışır (B04).
+name: MZA lab parola girişi
+on:
+  workflow_dispatch:
+    inputs:
+      islem:
+        description: "durum (salt okur) | parola-ac | parola-kapat"
+        required: true
+        default: durum
+        type: choice
+        options: [durum, parola-ac, parola-kapat]
+permissions:
+  contents: read
+concurrency:
+  group: mza-lab-parola
+  cancel-in-progress: false
+jobs:
+  mza-lab-parola:
+    name: mza-lab-parola
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HOST: ${{ secrets.MZA_LAB_HOST }}
+      URETIM_HOST: ${{ secrets.SERVER_HOST }}
+      PORT: "22666"
+      USER_NAME: ${{ secrets.SERVER_USER }}
+      # Laboratuvar sunucusu ED25519 (ssh-keyscan, MZA-Research-Core çalıştırma 50696078722, 20.12.2026).
+      FINGERPRINT: "SHA256:8C9fvQY2odrqZksnAfAByoXyp/jZKvCCcrIFI93M0q8"
+      ISLEM: ${{ inputs.islem }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Hedef ve dal denetimi
+        run: |
+          if [ -z "$HOST" ]; then echo "::error::GitHub Secrets eksik: MZA_LAB_HOST"; exit 1; fi
+          if [ -n "$URETIM_HOST" ] && [ "$HOST" = "$URETIM_HOST" ]; then
+            echo "::error::MZA_LAB_HOST üretim sunucusuyla aynı; bağlanılmadı."; exit 1
+          fi
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Bu iş akışı yalnız main'den çalışır (B04)."; exit 1
+          fi
+          case "$ISLEM" in durum|parola-ac|parola-kapat) ;; *) echo "::error::geçersiz işlem"; exit 1 ;; esac
+      - name: Anahtar ve sunucu kimliği
+        if: github.ref == 'refs/heads/main'
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then echo "::error::GitHub Secrets eksik: SERVER_SSH_KEY"; exit 1; fi
+          install -m 700 -d ~/.ssh
+          python3 scripts/server/normalize_key.py > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -T 15 -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts || true
+          gorulen="$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 2>/dev/null | awk '{print $2}' | head -1 || true)"
+          echo "Sunucu ed25519 parmak izi: ${gorulen:-okunamadı}"
+          if [ "$gorulen" != "$FINGERPRINT" ]; then echo "::error::Laboratuvar parmak izi eşleşmedi; bağlanılmadı."; exit 1; fi
+      - name: Uzak işlemi çalıştır
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if [ "$USER_NAME" = root ]; then SUDO=""; else SUDO="sudo -n"; fi
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "$USER_NAME@$HOST" \
+              "$SUDO bash -s -- '$ISLEM'" < scripts/server/mza_lab_parola.sh
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f ~/.ssh/id_deploy
