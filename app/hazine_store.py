@@ -52,9 +52,75 @@ def tablolar(db):
     ).fetchall()]
 
 
+def _tablo_kaynak(db, tablo):
+    """Parquet aktarımı ve özet hesabı için deterministik tablo kaynağı.
+
+    livestock_versions tablosu livestock_records ile birlikte bulunuyorsa NULL payload'lar
+    kanonik eşleşme (r.kayit_id = v.kayit_id AND r.sha256 = v.sha256) üzerinden
+    COALESCE(v.payload, r.payload) ile açık ve deterministik biçimde çözümlenir.
+    """
+    ad = _ad(tablo)
+    if ad != "livestock_versions":
+        return f'"{ad}"'
+    tabs = {t for t, _ in tablolar(db)}
+    if "livestock_records" not in tabs:
+        return f'"{ad}"'
+    v_cols = [c for c, _ in _sutunlar(db, '"livestock_versions"')]
+    r_cols = {c for c, _ in _sutunlar(db, '"livestock_records"')}
+    if not {"kayit_id", "sha256", "payload"} <= set(v_cols) or not {"kayit_id", "sha256", "payload"} <= r_cols:
+        return f'"{ad}"'
+    secim = ", ".join(
+        'COALESCE(v."payload", r."payload") AS "payload"' if c == "payload" else f'v."{c}"'
+        for c in v_cols
+    )
+    return (
+        f'(SELECT {secim} FROM "livestock_versions" v '
+        f'LEFT JOIN "livestock_records" r ON r."kayit_id" = v."kayit_id" AND r."sha256" = v."sha256")'
+    )
+
+
+def _hayvancilik_dogrula(db):
+    """Hayvancılık tablolarında kanonik ve sürüm payload/SHA bütünlüğünü doğrular."""
+    tabs = {t for t, _ in tablolar(db)}
+    if "livestock_records" not in tabs and "livestock_versions" not in tabs:
+        return
+    from app.hayvancilik_hazine import _payload_matches_sha, read_version_payloads, verify_livestock_integrity
+
+    if "livestock_records" in tabs:
+        for kid, sha, raw in db.execute(
+            'SELECT kayit_id, sha256, CAST(payload AS VARCHAR) FROM "livestock_records"'
+        ).fetchall():
+            if raw is None or not str(raw).strip():
+                raise ValueError(f"livestock_records kanonik payload eksik/NULL: kayit_id={kid}")
+            try:
+                obj = json.loads(raw)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"livestock_records kanonik payload bozuk JSON: kayit_id={kid}") from exc
+            if not isinstance(obj, dict) or not _payload_matches_sha(raw, obj, sha):
+                raise ValueError(f"livestock_records kanonik SHA uyuşmazlığı: kayit_id={kid}, sha256={sha}")
+    if "livestock_versions" in tabs:
+        if "livestock_records" in tabs:
+            read_version_payloads(db, strict=True, verify_hash=True)
+            integ = verify_livestock_integrity(db)
+            if not integ["ok"]:
+                raise ValueError(f"livestock bütünlük doğrulaması başarısız: {integ}")
+        else:
+            for kid, sha, raw in db.execute(
+                'SELECT kayit_id, sha256, CAST(payload AS VARCHAR) FROM "livestock_versions"'
+            ).fetchall():
+                if raw is None or not str(raw).strip():
+                    raise ValueError(f"livestock_versions payload eksik/NULL: kayit_id={kid}, sha256={sha}")
+                try:
+                    obj = json.loads(raw)
+                except (TypeError, ValueError) as exc:
+                    raise ValueError(f"livestock_versions payload bozuk JSON: kayit_id={kid}, sha256={sha}") from exc
+                if not isinstance(obj, dict) or not _payload_matches_sha(raw, obj, sha):
+                    raise ValueError(f"livestock_versions SHA uyuşmazlığı: kayit_id={kid}, sha256={sha}")
+
+
 def ozet(db, tablo, kaynak=None):
     """(satır, içerik özeti). `kaynak` verilirse tablo yerine o ifade (ör. read_parquet) okunur."""
-    ifade = kaynak or f'"{_ad(tablo)}"'
+    ifade = kaynak or _tablo_kaynak(db, tablo)
     n, h = db.execute(
         f"SELECT count(*), sha256(coalesce(string_agg(h, '' ORDER BY h), '')) "
         f"FROM (SELECT md5(CAST(t AS VARCHAR)) AS h FROM {ifade} AS t)").fetchone()
@@ -101,20 +167,21 @@ def sorgu_ozeti(db, tablo):
     """Taşımada karşılaştırılan sorgu sonuçları: satır, sütun tipleri, anahtar başına farklı değer ve mükerrer,
     sütun başına boş sayısı, sayısal sütunlarda toplam/en küçük/en büyük, içerik özeti."""
     t = f'"{_ad(tablo)}"'
+    kaynak = _tablo_kaynak(db, tablo)
     tipler = _sutunlar(db, t)
-    sonuc = {"satir": int(db.execute(f"SELECT count(*) FROM {t}").fetchone()[0]), "tipler": tipler,
+    sonuc = {"satir": int(db.execute(f"SELECT count(*) FROM {kaynak} AS _s").fetchone()[0]), "tipler": tipler,
              "anahtar": {}, "bos": {}, "sayisal": {}, "ozet": ozet(db, tablo)[1]}
     for k in anahtarlar(db, tablo):
         s = ", ".join(f'"{c}"' for c in k)
-        sonuc["anahtar"][",".join(k)] = (int(db.execute(f"SELECT count(DISTINCT ({s})) FROM {t}").fetchone()[0]),
-                                          mukerrer(db, t, k))
+        sonuc["anahtar"][",".join(k)] = (int(db.execute(f"SELECT count(DISTINCT ({s})) FROM {kaynak} AS _s").fetchone()[0]),
+                                          mukerrer(db, f"{kaynak} AS _s", k))
     if tipler:
-        bos = db.execute("SELECT " + ", ".join(f'count(*) - count("{c}")' for c, _ in tipler) + f" FROM {t}").fetchone()
+        bos = db.execute("SELECT " + ", ".join(f'count(*) - count("{c}")' for c, _ in tipler) + f" FROM {kaynak} AS _s").fetchone()
         sonuc["bos"] = {c: int(n) for (c, _), n in zip(tipler, bos)}
     for c, tip in tipler:
         if tip in _SAYISAL:
             sonuc["sayisal"][c] = tuple(db.execute(
-                f'SELECT sum("{c}")::DOUBLE, min("{c}")::DOUBLE, max("{c}")::DOUBLE FROM {t}').fetchone())
+                f'SELECT sum("{c}")::DOUBLE, min("{c}")::DOUBLE, max("{c}")::DOUBLE FROM {kaynak} AS _s').fetchone())
     return sonuc
 
 
@@ -171,6 +238,7 @@ def yaz(arsiv, klasor, ad=None, simdi=None, tam_dogrulama=True):
     try:
         with _baglan(arsiv, read_only=True) as db:
             db.execute("SET preserve_insertion_order = false")
+            _hayvancilik_dogrula(db)
             for tablo, ddl in tablolar(db):
                 _ad(tablo)
                 satir, h = ozet(db, tablo)
@@ -182,7 +250,8 @@ def yaz(arsiv, klasor, ad=None, simdi=None, tam_dogrulama=True):
                     continue
                 tmp = (klasor / dosya).with_suffix(".parquet.yaziliyor")
                 gecici[tablo] = tmp
-                db.execute(f"COPY (SELECT * FROM \"{tablo}\" ORDER BY ALL) TO '{tmp.as_posix()}' "
+                kaynak_sql = _tablo_kaynak(db, tablo)
+                db.execute(f"COPY (SELECT * FROM {kaynak_sql} AS _q ORDER BY ALL) TO '{tmp.as_posix()}' "
                            "(FORMAT parquet, COMPRESSION zstd)")
                 oku = f"read_parquet('{tmp.as_posix()}')"
                 if ozet(db, tablo, oku) != (satir, h):
@@ -266,6 +335,7 @@ def kur(klasor, hedef, ad):
                 db.execute(f"INSERT INTO \"{tablo}\" SELECT * FROM read_parquet('{(klasor / t['dosya']).as_posix()}')")
                 if ozet(db, tablo) != (t["satir"], t["ozet"]):
                     raise ValueError(f"{ad}.{tablo}: satır ya da içerik özeti manifestle tutmuyor")
+            _hayvancilik_dogrula(db)
             db.execute("CHECKPOINT")
         Path(str(tmp) + ".wal").unlink(missing_ok=True)
         os.replace(tmp, hedef)
