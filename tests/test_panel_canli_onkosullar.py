@@ -179,8 +179,12 @@ def test_tunel_panel_kuralini_yalniz_alan_adiyla_kabul_eder():
     with pytest.raises(SystemExit, match="alan adıyla"):
         mod.kurallari_denetle([{"service": "http://127.0.0.1:8788"}, {"service": "http://127.0.0.1:8790"},
                                {"service": "http_status:404"}])
-    for kotu in (["http://127.0.0.1:8790", "http_status:404"],
-                 ["http://127.0.0.1:8788", "http://127.0.0.1:8791", "http_status:404"],
+    # Yalnız AgroEngine (21 Aralık 2026): panel tek başına, alan adıyla geçer; alan adsız geçmez.
+    mod.kurallari_denetle([{"hostname": "panel.ornek", "service": "http://127.0.0.1:8790"},
+                           {"service": "http_status:404"}])
+    with pytest.raises(SystemExit, match="alan adıyla"):
+        mod.kurallari_denetle([{"service": "http://127.0.0.1:8790"}, {"service": "http_status:404"}])
+    for kotu in (["http://127.0.0.1:8788", "http://127.0.0.1:8791", "http_status:404"],
                  ["http://127.0.0.1:8788", "http://127.0.0.1:8765", "http_status:404"]):
         with pytest.raises(SystemExit):
             mod.kurallari_denetle([{"hostname": "h", "service": s} for s in kotu[:-1]] + [{"service": kotu[-1]}])

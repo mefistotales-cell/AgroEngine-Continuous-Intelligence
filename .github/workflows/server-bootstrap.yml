@@ -1,6 +1,9 @@
 name: Server bootstrap
 # Yayın kapısı (editör, 16 Aralık 2026): main birleştirmesi ve bu kurulum ancak GitHub yayını
 # çıktıktan, editör bilgilendirilip onayladıktan sonra o yayın etiketine yapılır. Yayından önce yok.
+# Kapı iş akışına bağlıdır (21 Aralık 2026, scripts/server/yayin_kapisi.py): deploy için release alanına
+# yayımlanmış bir kod yayını etiketi (v... / surum-...) yazılır, confirm alanına aynı etiket yazılır (editör
+# onayı); etiket main'de olmalıdır. Sunucu main'in ucuna değil, o etiketin commit'ine kurulur.
 # Kayıt atlanmaz: tarama, sınıflama, motor ataması ve motor devrinde her kayıt tek tek işlenir.
 # Atlanan olursa raporda Atlananlar (neden, sayı); yoksa yok, 0. İşlenen + atlanan = giren.
 # Bu yorum iş akışının adımlarını değiştirmez.
@@ -18,8 +21,12 @@ on:
         default: check
         type: choice
         options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum, bridge-setup, bridge-status, panel-setup, panel-status]
+      release:
+        description: 'deploy: kurulacak yayın etiketi (v... veya surum-...; yayımlanmış, main üzerinde)'
+        required: false
+        default: ''
       confirm:
-        description: 'disable-password için EVET yazın'
+        description: 'disable-password için EVET; deploy için yayın etiketini aynen yazın (editör onayı)'
         required: false
         default: ''
   pull_request:
@@ -86,6 +93,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - name: Yayın kapısı (deploy yalnız yayımlanmış, editörün onayladığı, main'deki yayın etiketine)
+        # Editör kararı 16 Aralık 2026, iş akışına bağlandı 21 Aralık 2026. Kapı kapalıysa anahtarlar dahil
+        # sunucuya hiçbir şey gönderilmez (bu adım bağlantı ve anahtar adımlarından öncedir).
+        id: yayin
+        if: inputs.step == 'deploy'
+        env:
+          RELEASE: ${{ inputs.release }}
+          GH_TOKEN: ${{ github.token }}
+          MAIN_SHA: ${{ github.sha }}
+        run: python3 scripts/server/yayin_kapisi.py
       - name: Sırları denetle
         run: |
           for v in HOST PORT USER_NAME; do
@@ -204,6 +221,32 @@ jobs:
           else
             echo "uzak tünel doğrulama bilgisi sağlanmadı"
           fi
+      - name: Tünel ortamını sunucuya yaz (panel-setup, yalnız AgroEngine)
+        # MZA köprüsü olmadan panel kurulumu: yalnız tünel jetonu ve (varsa) uzak ingress okuma bilgisi yazılır.
+        # mza-read.env yazılmaz. Değerler ssh standart girdisinden gider; komut satırına ve loga yazılmaz.
+        if: inputs.step == 'panel-setup' && github.ref == 'refs/heads/main'
+        env:
+          CF_TUNNEL_TOKEN: ${{ secrets.CF_TUNNEL_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_TUNNEL_ID: ${{ secrets.CF_TUNNEL_ID }}
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          python3 scripts/server/mza_bridge_env.py tunnel > "$tmp"
+          ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/cloudflared.env.new && chmod 600 /etc/agroengine/cloudflared.env.new && mv -f /etc/agroengine/cloudflared.env.new /etc/agroengine/cloudflared.env && echo tunel-ortami-kuruldu' < "$tmp"
+          python3 scripts/server/mza_tunnel_ingress.py ortam > "$tmp"
+          if [ -s "$tmp" ]; then
+            ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+                -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+                'umask 077 && cat > /etc/agroengine/cloudflare-ingress.env.new && chmod 600 /etc/agroengine/cloudflare-ingress.env.new && mv -f /etc/agroengine/cloudflare-ingress.env.new /etc/agroengine/cloudflare-ingress.env && echo uzak-ingress-ortami-kuruldu' < "$tmp"
+          else
+            echo "uzak tünel doğrulama bilgisi sağlanmadı"
+          fi
       - name: Panel ortamını sunucuya yaz (panel-setup)
         # Sır değil: yalnız panelin genel adresi (depo değişkeni PANEL_PUBLIC_ORIGIN, ör. https://panel.alan).
         # Birimdeki güvenlik ayarlarını ezemesin diye dosyada başka satır olmaz; bootstrap.sh de denetler.
@@ -229,7 +272,17 @@ jobs:
         if: inputs.step != 'dispatch-token' && (github.ref == 'refs/heads/main' || inputs.step == 'check' || inputs.step == 'status')
         env:
           REF: ${{ github.ref }}
+          # deploy: yayın kapısının çözdüğü etiket commit'i; öteki adımlar DEPLOY_REF kullanmaz.
+          YAYIN_SHA: ${{ steps.yayin.outputs.deploy_ref }}
         run: |
+          KURULACAK="$GITHUB_SHA"
+          if [ "$STEP" = "deploy" ]; then
+            # Kapının çıktısı yoksa main'in ucuna düşülmez (fail-closed).
+            if ! printf '%s' "$YAYIN_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "::error::Yayın kapısı commit vermedi; kurulum yapılmadı."; exit 1
+            fi
+            KURULACAK="$YAYIN_SHA"
+          fi
           # Sunucuda root ile çalışacak betik: main'de dalın kendi betiği; main dışında yalnız check/status ve main'in betiği.
           SCRIPT=scripts/server/bootstrap.sh
           if [ "$REF" != "refs/heads/main" ]; then
@@ -238,7 +291,7 @@ jobs:
           echo "Betik: $SCRIPT"
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$USER_NAME@$HOST" \
-              "SSH_PORT=$PORT DEPLOY_REF=$GITHUB_SHA bash -s -- $STEP" < "$SCRIPT"
+              "SSH_PORT=$PORT DEPLOY_REF=$KURULACAK bash -s -- $STEP" < "$SCRIPT"
       - name: Şifre kapatıldıktan sonra anahtarla yeniden bağlan
         if: inputs.step == 'disable-password' && github.ref == 'refs/heads/main'
         run: |

@@ -10,7 +10,8 @@
 #   status           — servis, zamanlayıcı, son kalp atışı ve kesintisiz çalışma kaydı
 #   bridge-setup     — salt okunur MZA köprüsü (127.0.0.1:8788). 8765 ve 8888 açılmaz; mevcut servisler durmaz
 #   bridge-status    — anlık görüntü yaşı, mza-read ve cloudflared (yalnız okur; sır yazdırılmaz)
-#   panel-setup      — panel (127.0.0.1:8790; ayrı kullanıcı agroengine-panel; yayın yok). Önce deploy ve bridge-setup
+#   panel-setup      — panel (127.0.0.1:8790; ayrı kullanıcı agroengine-panel; yayın yok), tünel ve anlık görüntü.
+#                      Önce deploy. MZA-Research-Core ve bridge-setup gerekmez
 #   panel-status     — panel birimi, yerel /health, dinleme ve yönetici sayısı (yalnız okur; parola yazdırılmaz)
 # Her adım tekrar çalıştırılabilir (idempotent). SSH portu SSH_PORT ile verilir (varsayılan 22666).
 set -euo pipefail
@@ -514,6 +515,76 @@ bridge_status() {
   ss -tlnH | awk '$4 ~ /:(8788|8765|8888)$/' || true
 }
 
+# Yalnız AgroEngine: panel, tünel ve anlık görüntü MZA-Research-Core ve agroengine-mza-read olmadan kurulur
+# (editör kararı, 21 Aralık 2026: "sadece agro engine kullanacağız, mza olmayacak").
+# cloudflared.env iş akışı tarafından yazılır; jeton burada okunmaz ve yazdırılmaz.
+tunel_ortam_denetle() {
+  f=/etc/agroengine/cloudflared.env
+  [ -s "$f" ] || { echo "HATA: cloudflared.env yok (panel-setup iş akışı CF_TUNNEL_TOKEN'dan yazar)" >&2; exit 1; }
+  [ "$(stat -c %a "$f")" = "600" ] || { echo "HATA: cloudflared.env kipi 0600 değil" >&2; exit 1; }
+  python3 - "$f" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+deger = None
+for satir in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
+    if satir.startswith("TUNNEL_TOKEN="):
+        deger = satir.split("=", 1)[1].strip()
+if deger is None or len(deger) < 40 or re.fullmatch(r"[A-Za-z0-9+/=_.~-]+", deger) is None:
+    sys.stderr.write("HATA: TUNNEL_TOKEN geçersiz\n")
+    raise SystemExit(1)
+print("tünel jetonu uygun; değer yazılmadı")
+PY
+}
+
+panel_tunel_ve_anlik_goruntu() {
+  betik=/opt/agroengine/app/scripts/server/refresh_mza_snapshot.sh
+  [ -f "$betik" ] || { echo "HATA: anlık görüntü betiği yok; önce bu sürümü deploy edin" >&2; exit 1; }
+  [ -f /opt/agroengine/app/deploy/systemd/cloudflared.service ] || { echo "HATA: tünel birimi yok; önce deploy" >&2; exit 1; }
+  chmod 755 "$betik"
+  tunel_ortam_denetle
+  if [ ! -x /usr/bin/cloudflared ]; then
+    say "cloudflared (resmi paket)"
+    install -d -m 755 /usr/share/keyrings
+    curl -fsSL -o /usr/share/keyrings/cloudflare-main.gpg https://pkg.cloudflare.com/cloudflare-main.gpg
+    echo 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main' > /etc/apt/sources.list.d/cloudflared.list
+    apt-get update -q
+    apt-get -y -q install cloudflared
+  fi
+  [ -x /usr/bin/cloudflared ] || { echo "HATA: /usr/bin/cloudflared yok" >&2; exit 1; }
+  say "Anlık görüntü ve tünel birimleri (mevcut AgroEngine servisleri ve MZA köprüsü başlatılmaz)"
+  install -d -o agroengine -g agroengine -m 750 /var/lib/agroengine/snapshot
+  install -m 644 \
+    /opt/agroengine/app/deploy/systemd/agroengine-mza-snapshot.service \
+    /opt/agroengine/app/deploy/systemd/agroengine-mza-snapshot.timer \
+    /opt/agroengine/app/deploy/systemd/cloudflared.service \
+    /etc/systemd/system/
+  if grep -E -- '--token|8765|8888' /etc/systemd/system/cloudflared.service; then
+    echo "HATA: tünel birimi yasak port veya jeton anahtarı içeriyor" >&2
+    exit 1
+  fi
+  if ! runuser -u agroengine -- "$betik"; then
+    echo "HATA: anlık görüntü yenilenemedi; panel başlatılmadı" >&2
+    exit 1
+  fi
+  systemctl daemon-reload
+  systemctl enable agroengine-mza-snapshot.timer
+  systemctl restart agroengine-mza-snapshot.timer
+}
+
+panel_tunel_baslat() {
+  systemctl enable cloudflared.service
+  systemctl restart cloudflared.service
+  cf=0
+  for _ in $(seq 1 15); do
+    if systemctl is-active -q cloudflared.service; then cf=1; break; fi
+    sleep 1
+  done
+  [ "$cf" -eq 1 ] || { echo "HATA: cloudflared çalışmıyor" >&2; exit 1; }
+  echo "tünel çalışıyor (cloudflared)"
+}
+
 panel_env_denetle() {
   f=/etc/agroengine/panel.env
   [ -s "$f" ] || { echo "HATA: panel.env yok (iş akışı PANEL_PUBLIC_ORIGIN'den yazar)" >&2; exit 1; }
@@ -529,8 +600,9 @@ panel_setup() {
   id agroengine >/dev/null 2>&1 || { echo "HATA: önce deploy" >&2; exit 1; }
   birim=/opt/agroengine/app/deploy/systemd/agroengine-panel.service
   [ -f "$birim" ] || { echo "HATA: bu sürüm sunucuda yok; önce panelli sürümü deploy edin" >&2; exit 1; }
-  [ -f /var/lib/agroengine/snapshot/research-readonly.duckdb ] || { echo "HATA: anlık görüntü yok; önce bridge-setup" >&2; exit 1; }
   panel_env_denetle
+  # Anlık görüntü AgroEngine'in kendi arşivinden alınır; MZA-Research-Core ve bridge-setup gerekmez.
+  panel_tunel_ve_anlik_goruntu
   say "Panel kullanıcısı (agroengine-panel; döngü kullanıcısı panel veritabanını okuyamaz)"
   id agroengine-panel >/dev/null 2>&1 || useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin agroengine-panel
   usermod -a -G agroengine agroengine-panel
@@ -564,6 +636,7 @@ sys.exit(0 if b.get("publish_enabled") is False and b.get("rbac_enabled") is Tru
     systemctl stop agroengine-panel.service || true
     exit 1
   fi
+  panel_tunel_baslat
   panel_yonetici_sayisi
   echo "panel kuruldu: yalnız yerel (127.0.0.1:8790). Dışarıdan erişim Cloudflare Access ile açılır."
 }
@@ -594,6 +667,12 @@ panel_status() {
   if [ -s /etc/agroengine/panel.env ]; then echo "panel.env: var"; else echo "panel.env: yok"; fi
   say "Dinleme"
   ss -tlnH 'sport = :8790' || true
+  say "cloudflared.service"
+  systemctl is-active cloudflared.service || true
+  say "Anlık görüntü"
+  snap=/var/lib/agroengine/snapshot/research-readonly.duckdb
+  if [ -f "$snap" ]; then stat -c 'boyut_bayt=%s zaman=%y' "$snap"; else echo "anlık görüntü yok"; fi
+  systemctl is-active agroengine-mza-snapshot.timer || true
   panel_yonetici_sayisi
 }
 
