@@ -1,0 +1,397 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgroEngine Otonom Giren Bilgi ve Kaynak Envanteri",
+  "description": "Sisteme giren her bilgi/arşiv/haber/araştırma kaydını ve kaynak kataloğunu elle müdahalesiz sınıflandıran, fark (delta) üreten, sıfır-PII ve publish_enabled=false zorunlu envanter şeması.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_surumu",
+    "guncelleme_utc",
+    "guncelleme_tsi",
+    "publish_enabled",
+    "pii_icermiyor",
+    "toplam_kaynak",
+    "aktif_kaynak",
+    "pasif_kaynak",
+    "toplam_bilgi_kaydi",
+    "tekillestirilen_tekrar",
+    "delta",
+    "kaynak_envanteri",
+    "bilgi_envanteri",
+    "parmak_izleri"
+  ],
+  "properties": {
+    "schema_surumu": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "guncelleme_utc": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 40
+    },
+    "guncelleme_tsi": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 40
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "pii_icermiyor": {
+      "const": true
+    },
+    "toplam_kaynak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "aktif_kaynak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pasif_kaynak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "toplam_bilgi_kaydi": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tekillestirilen_tekrar": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ilk_kosu",
+        "yeni_eklenen",
+        "guncellenen",
+        "pasiflesen",
+        "kaynak_delta",
+        "bilgi_delta"
+      ],
+      "properties": {
+        "ilk_kosu": {
+          "type": "boolean"
+        },
+        "yeni_eklenen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guncellenen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pasiflesen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kaynak_delta": {
+          "$ref": "#/$defs/delta_sayac"
+        },
+        "bilgi_delta": {
+          "$ref": "#/$defs/delta_sayac"
+        }
+      }
+    },
+    "kaynak_envanteri": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "active",
+        "manual_review",
+        "dimensions",
+        "breakdowns",
+        "cross",
+        "publish_enabled"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "manual_review": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "breakdowns": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "total",
+                "active",
+                "manual_review"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "active": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "manual_review": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "cross": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "publish_enabled": {
+          "const": false
+        }
+      }
+    },
+    "bilgi_envanteri": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "toplam",
+        "kirilimlar",
+        "son_kayitlar"
+      ],
+      "properties": {
+        "toplam": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kirilimlar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record_type",
+            "kind",
+            "region",
+            "topics",
+            "language",
+            "discovery_method",
+            "status"
+          ],
+          "properties": {
+            "record_type": {
+              "$ref": "#/$defs/kirilim_listesi"
+            },
+            "kind": {
+              "$ref": "#/$defs/kirilim_listesi"
+            },
+            "region": {
+              "$ref": "#/$defs/kirilim_listesi"
+            },
+            "topics": {
+              "$ref": "#/$defs/kirilim_listesi"
+            },
+            "language": {
+              "$ref": "#/$defs/kirilim_listesi"
+            },
+            "discovery_method": {
+              "$ref": "#/$defs/kirilim_listesi"
+            },
+            "status": {
+              "$ref": "#/$defs/kirilim_listesi"
+            }
+          }
+        },
+        "son_kayitlar": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/bilgi_kaydi_ozeti"
+          }
+        }
+      }
+    },
+    "parmak_izleri": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kaynaklar",
+        "bilgi_kayitlari"
+      ],
+      "properties": {
+        "kaynaklar": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 80
+          }
+        },
+        "bilgi_kayitlari": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 80
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "delta_sayac": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "yeni_eklenen",
+        "guncellenen",
+        "pasiflesen"
+      ],
+      "properties": {
+        "yeni_eklenen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guncellenen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pasiflesen": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "kirilim_listesi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "total"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "bilgi_kaydi_ozeti": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fingerprint",
+        "record_type",
+        "source_id",
+        "kind",
+        "region",
+        "topics",
+        "language",
+        "discovery_method",
+        "status",
+        "ingested_at"
+      ],
+      "properties": {
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "knowledge_entry",
+            "intake_news",
+            "reviewed_evidence",
+            "archive_record",
+            "open_data",
+            "research_science",
+            "agtech",
+            "document"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "discovery_method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "ingested_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        }
+      }
+    }
+  }
+}

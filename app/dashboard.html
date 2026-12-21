@@ -276,6 +276,10 @@
       <div id="sources-inventory"></div>
       <button id="sources-clear" type="button">Filtreleri temizle</button>
     </details>
+    <details id="auto-inventory-wrap" open>
+      <summary>Otonom giren bilgi envanteri (canlı fark ve tür özeti)</summary>
+      <div id="auto-inventory-box"></div>
+    </details>
     <div class="wf-strip" id="wf-sources"></div>
     <div id="sources-body"></div>
     <div class="pager" id="sources-pager"></div>
@@ -626,6 +630,7 @@ async function loadSources() {
   ));
   renderPager('sources-pager', 'sources', d.total, d.limit, loadSources);
   renderInventory(d.summary.classification);
+  renderAutoInventory(d.summary.auto_inventory);
 }
 
 const INV_TR = {research:'Araştırma / akademik', official:'Resmi kurum', media:'Tarım medyası', industry:'Sektör / birlik', listing:'Liste / sayfa akışı', news_sitemap:'Haber site haritası', active:'Aktif', manual_review:'Manuel inceleme', 'belirtilmemiş':'Kanalı belirtilmemiş'};
@@ -684,6 +689,50 @@ function renderInventory(inv) {
     }
     block.append(list);
     box.append(block);
+  }
+}
+
+const REC_TYPE_TR = {
+  knowledge_entry: 'Bilgi birikimi',
+  intake_news: 'Haber / akış adayı',
+  reviewed_evidence: 'İncelenmiş kanıt',
+  archive_record: 'Arşiv kaydı',
+  open_data: 'Açık veri',
+  research_science: 'Bilim / araştırma',
+  agtech: 'Tarım teknolojisi',
+  document: 'Kurumsal belge'
+};
+function renderAutoInventory(ai) {
+  const box = $('auto-inventory-box');
+  if (!box) return;
+  if (!ai) { box.replaceChildren(emptyState('Otonom envanter özeti henüz oluşmadı.')); return; }
+  box.replaceChildren();
+  const d = ai.delta || {};
+  const kd = d.kaynak_delta || {};
+  const bd = d.bilgi_delta || {};
+  box.append(el(
+    'p',
+    'Son güncelleme (TSİ): ' + (ai.guncelleme_tsi || '—') +
+    ' · Toplam kaynak: ' + (ai.toplam_kaynak ?? 0) + ' (' + (ai.aktif_kaynak ?? 0) + ' aktif)' +
+    ' · Toplam bilgi kaydı: ' + (ai.toplam_bilgi_kaydi ?? 0) +
+    ' · Tekilleştirilen tekrar: ' + (ai.tekillestirilen_tekrar ?? 0)
+  ));
+  box.append(el(
+    'p',
+    'Son tur farkı — Yeni: +' + (d.yeni_eklenen ?? 0) +
+    ' (kaynak +' + (kd.yeni_eklenen ?? 0) + ', bilgi +' + (bd.yeni_eklenen ?? 0) + ')' +
+    ' · Güncellenen: ' + (d.guncellenen ?? 0) +
+    ' · Pasifleşen: ' + (d.pasiflesen ?? 0)
+  ));
+  const types = (ai.bilgi_kirilimlari && ai.bilgi_kirilimlari.record_type) || [];
+  if (types.length) {
+    const list = el('div', null, 'inv-chips');
+    list.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px';
+    for (const r of types) {
+      const tag = el('span', (REC_TYPE_TR[r.value] || r.value) + ': ' + r.total, 'inv-chip');
+      list.append(tag);
+    }
+    box.append(list);
   }
 }
 

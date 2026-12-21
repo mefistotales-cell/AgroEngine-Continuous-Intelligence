@@ -452,3 +452,12 @@ Açıklama, modülün kendi belge dizesinin Türkçesidir. Belge dizesi yoksa ko
 - CLI: `python -m app.source_inventory --json-out <yol> --md-out <yol>`. İnsan okunur rapor: `docs/KAYNAK_SINIFLANDIRMA.md` (üretim anındaki sayılar; eski Aşama 1 belgesi `docs/KAYNAK_ENVANTERI.md` ayrıdır).
 - Panel: `app/panel_backend.py` `get_sources()` yanıtındaki `summary.classification` alanı envanteri taşır ve `language` filtresi eklendi. `app/dashboard.html` Kaynaklar sekmesinde "Kaynak sınıflandırma envanteri" bloğu her değeri tek tıkla filtreler; tür, kanal ve dil açılır listeleri eklendi. `/api/panel/sources` ucuna yalnız salt okunur `language` sorgu parametresi eklendi; `app/panel_rbac.py` ve rol/onay akışı bloklarına dokunulmadı.
 - Test: `tests/test_source_classification.py` (sayımlar yapılandırmayla dinamik karşılaştırılır, panel ve arayüz bağlantısı denetlenir). `publish_enabled=false` korunur.
+
+
+## Otonom giren bilgi ve kaynak envanteri (21 Aralık 2026)
+
+- `app/auto_inventory.py` + `config/schemas/auto_inventory.schema.json`: sisteme giren her yeni kaynağı (`app/source_inventory.py` üzerinden `config/global_sources.json`) ve her yeni bilgi/arşiv/belge/haber/araştırma kaydını (`config/knowledge_entries.json`, `reviewed-evidence/`, döngü `pilot-output/` ve salt-okunur `research.duckdb`) elle müdahale gerekmeden otomatik tarar, parmak iziyle tekilleştirir ve önceki anlık görüntüyle karşılaştırarak fark (`yeni_eklenen`, `guncellenen`, `pasiflesen`) üretir.
+- Güvenlik ve bütünlük: katı alan beyaz-listesi (ham metin, e-posta, telefon, IBAN, JWT/token/sır veya maliyetlendirme alanları alınmaz), fail-closed JSON şema + sıfır-PII/sır kapısı (`InventorySecurityError`), atomik dosya yazımı (`tmp` + `fsync` + `os.replace`) ve `publish_enabled=false` değişmezi.
+- Sunucu döngüsü: `scripts/server/cycle.sh` içinde `step auto_inventory` adımı her döngüde `$STATE/auto-inventory.json` ve `$OUT/auto-inventory-summary.json` dosyalarını otomatik günceller.
+- Panel: `app/panel_backend.py` `get_sources()` yanıtındaki `summary.auto_inventory` alanı canlı özeti ve son tur farkını taşır; `app/dashboard.html` Kaynaklar sekmesinde canlı gösterilir. `app/panel_rbac.py` ve `app/api.py` dosyalarına dokunulmadı.
+- Testler: `tests/test_auto_inventory.py`, `tests/test_config_schemas.py`.

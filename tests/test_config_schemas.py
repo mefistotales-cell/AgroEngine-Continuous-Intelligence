@@ -106,3 +106,20 @@ def test_sistem_denetci_raporu_schema_valid_and_blocks_publish():
     bad["publish_enabled"] = True
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(bad, schema)
+
+
+def test_auto_inventory_schema_valid_and_blocks_publish():
+    from app import auto_inventory
+
+    schema = load(ROOT / "config" / "schemas" / "auto_inventory.schema.json")
+    jsonschema.Draft202012Validator.check_schema(schema)
+    sample = auto_inventory.build_auto_inventory(
+        sources_path=ROOT / "config" / "global_sources.json",
+        knowledge_file=ROOT / "config" / "knowledge_entries.json",
+        reviewed_dir=ROOT / "reviewed-evidence",
+    )
+    jsonschema.validate(sample, schema)
+    bad = json.loads(json.dumps(sample))
+    bad["publish_enabled"] = True
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(bad, schema)
