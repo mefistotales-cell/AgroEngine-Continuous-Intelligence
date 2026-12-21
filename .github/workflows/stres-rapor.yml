@@ -2,9 +2,8 @@ name: Stress test reports
 # 24 saatlik sunucu testi raporlarını sunucudan YALNIZCA OKUR ve test/server-stress-24h dalına
 # reports/server-stress-24h/ altında yazar. main ve data dallarına yazmaz. Ham veri, günlük, anahtar taşınmaz.
 on:
+  # Editör kararı (21 Aralık 2026): zamanlanmış stres-rapor uyarıları kapatıldı; yalnız elle (workflow_dispatch) çalışır.
   workflow_dispatch:
-  schedule:
-    - cron: '7,37 * * * *'
 permissions:
   contents: read
 concurrency:
