@@ -14,11 +14,13 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from pathlib import Path
 
 AYAR = Path(__file__).resolve().parents[1] / "config" / "oz_onarim.json"
-VARSAYILAN = {"etkin": True, "devre_esigi": 3, "izlenen_olaylar": ["schedule", "workflow_dispatch", "workflow_run"],
-              "izlenen_dal": "main"}
+MOTOR_SOGUMA_SANIYE = 900
+VARSAYILAN = {"etkin": True, "devre_esigi": 3, "motor_soguma_saniye": MOTOR_SOGUMA_SANIYE,
+              "izlenen_olaylar": ["schedule", "workflow_dispatch", "workflow_run"], "izlenen_dal": "main"}
 HATA = {"failure", "cancelled", "timed_out", "startup_failure"}
 SURUYOR = {"queued", "in_progress", "waiting", "requested", "pending"}
 
@@ -38,6 +40,9 @@ IMZALAR = (
      "SERVER_HOST_FINGERPRINT sırrını sunucunun gerçek ED25519 parmak iziyle karşılaştırın; uyuşmazlık saldırı belirtisi olabilir."),
     ("sir_eksik", r"GitHub Secrets eksik",
      "kalici", "Gerekli bir GitHub sırrı tanımlı değil.", "Hata satırında adı geçen sırrı editör tanımlamalı."),
+    ("motor_engeli", r"(?i)captcha|access denied|too many requests|\b403\b|\b429\b|suspended",
+     "gecici", "Arama motoru istek sınırı ya da bot doğrulaması (CAPTCHA/403/429) verdi.",
+     "Motoru soğuma süresince atlayın; yedek motorları kullanın."),
     ("push_yarisi", r"\[rejected\]|non-fast-forward|fetch first|failed to push some refs",
      "gecici", "data dalına aynı anda başka bir yazım oldu (yarış).", "Bir sonraki koşu yeniden dener; tekrarlarsa eşzamanlılık grubunu denetleyin."),
     ("ag_gecici", r"HTTP Error 5\d\d|Connection reset|Temporary failure in name resolution|timed out|RemoteDisconnected|"
@@ -93,3 +98,56 @@ def karar(kosular, ayar=None):
         return {"eylem": "devre_kesik", "ardisik_hata": ardisik, "son": son,
                 "neden": f"son {ardisik} koşu üst üste düştü; aynı hatayı yeniden denemek düzeltmez (devre kesici)"}
     return {"eylem": "tetikle", "ardisik_hata": ardisik, "neden": "geçici gecikme; yeniden tetiklenir", "son": son}
+
+
+def _motor_kosusu(conclusion):
+    return {"status": "completed", "conclusion": conclusion, "event": "schedule", "head_branch": "main"}
+
+
+def motor_durumu_guncelle(durum, motor, basarili, neden=None, simdi=None, ayar=None):
+    """Arama motoru sonucunu ortak devre kesiciye (karar + teshis) işler.
+
+    CAPTCHA / access denied / 403 / 429 / too many requests ('motor_engeli') doğrudan devreyi açar ve
+    motoru soğuma süresince atlatır. Diğer hatalar üst üste `devre_esigi` kez olursa devre açılır.
+    Başarılı bir yanıt geldiğinde devre kendiliğinden kapanır.
+    """
+    simdi = time.time() if simdi is None else float(simdi)
+    ayar = ayar or ayar_yukle()
+    esik = int(ayar.get("devre_esigi", 3))
+    soguma = float(ayar.get("motor_soguma_saniye", MOTOR_SOGUMA_SANIYE))
+    kayit = durum.setdefault(motor, {"kosular": [], "devre_acik_kadar": 0.0, "son_neden": None, "son_imza": None})
+    if basarili:
+        kayit["kosular"] = ([_motor_kosusu("success")] + kayit["kosular"])[: esik + 2]
+        kayit["devre_acik_kadar"] = 0.0
+        kayit["son_neden"] = None
+        kayit["son_imza"] = None
+        return karar(kayit["kosular"], ayar=ayar)
+    t = teshis(neden or "")
+    kayit["son_neden"] = str(neden or "bilinmiyor")[:120]
+    kayit["son_imza"] = t["imza"]
+    ek = [_motor_kosusu("failure")] * (esik if t["imza"] == "motor_engeli" else 1)
+    kayit["kosular"] = (ek + kayit["kosular"])[: esik + 2]
+    k = karar(kayit["kosular"], ayar=ayar)
+    if k["eylem"] == "devre_kesik":
+        kayit["devre_acik_kadar"] = max(float(kayit.get("devre_acik_kadar") or 0.0), simdi + soguma)
+    return k
+
+
+def motor_devre_karari(durum, motor, simdi=None, ayar=None):
+    """Arama motoru için soğuma pencereli devre kesici kararı (karar() üzerine kurulu)."""
+    simdi = time.time() if simdi is None else float(simdi)
+    ayar = ayar or ayar_yukle()
+    if not ayar.get("etkin", True):
+        return {"eylem": "kullan", "ardisik_hata": 0, "kalan_saniye": 0.0,
+                "neden": "öz onarım kapalı (etkin=false)", "imza": None}
+    kayit = (durum or {}).get(motor)
+    if not kayit:
+        return {"eylem": "kullan", "ardisik_hata": 0, "kalan_saniye": 0.0, "neden": "motor sağlıklı", "imza": None}
+    k = karar(kayit.get("kosular") or [], ayar=ayar)
+    acik_kadar = float(kayit.get("devre_acik_kadar") or 0.0)
+    if k["eylem"] == "devre_kesik" and simdi < acik_kadar:
+        return {"eylem": "devre_kesik", "ardisik_hata": k["ardisik_hata"], "kalan_saniye": round(acik_kadar - simdi, 1),
+                "neden": kayit.get("son_neden") or k["neden"], "imza": kayit.get("son_imza")}
+    neden = "soğuma süresi doldu; motor yeniden denenir" if k["eylem"] == "devre_kesik" else "motor sağlıklı"
+    return {"eylem": "kullan", "ardisik_hata": k["ardisik_hata"], "kalan_saniye": 0.0,
+            "neden": neden, "imza": kayit.get("son_imza")}
