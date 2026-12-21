@@ -666,6 +666,22 @@
    "bilinen_erisim": "ayri_site_yok",
    "kanit": "İlçe müdürlükleri il müdürlüğü sitelerinin alt sayfalarıdır; il sitelerindeki ilçe bağlantılarından keşfedilir.",
    "not": ""
+  },
+  {
+   "id": "sp-gov-tr-tob",
+   "ad": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı — Stratejik Planlama Portalı (TOB/GTHB Faaliyet Raporları)",
+   "tur": "belge_sunucusu",
+   "ust": "tob",
+   "adresler": [
+    "https://www.sp.gov.tr/kurum/tarim-ve-orman-bakanligi/"
+   ],
+   "belge_kokleri": [
+    "https://www.sp.gov.tr/wp-content/uploads/2026/09/",
+    "https://www.sp.gov.tr/faaliyet_raporu/feed/"
+   ],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "21 Aralık 2026 canlı denetim: robots.txt HTTP 200 (yalnız /wp-admin/ kapalı), 2014–2025 TOB/GTHB İdare Faaliyet Raporu PDF'leri ve /faaliyet_raporu/feed/ RSS HTTP 200.",
+   "not": "tarimorman.gov.tr robots.txt engeli için açık resmî alternatif arşiv; 2014–2025 dönemi 12 yıllık İdare Faaliyet Raporları ve 2023 TAGEM 17/17 gösterge doğrulaması buradan elde edildi."
   }
  ],
  "alan_adi_karsiliklari": {

@@ -1,0 +1,913 @@
+{
+  "tarama_tarihi": "2026-12-21",
+  "publish_enabled": false,
+  "not": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (www.sp.gov.tr) üzerinden robots.txt izinli ve HTTP 200 ile doğrulanan 2014–2025 TOB/GTHB İdare Faaliyet Raporları TAGEM çıkarımı ve 2023 performans göstergeleri doğrulaması. Ham PDF dosyaları depoda saklanmaz.",
+  "portal_denetimi": [
+    {
+      "alan_adi": "www.sp.gov.tr",
+      "kurum": "Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı (Stratejik Planlama Portalı)",
+      "robots_txt_durum": "HTTP 200 — izinli (yalnız /wp-admin/ kapalı)",
+      "erisim_durumu": "acik_http_200",
+      "kanit": "RSS /faaliyet_raporu/feed/ ve WP medya arşivi HTTP 200; 2014–2025 dönemi 12 yıllık TOB/GTHB İdare Faaliyet Raporu PDF'leri canlı doğrulandı. Not: Eski /upload/xSPRapor/files/ bağlantıları Ağustos 2026 WordPress geçişi sonrası HTTP 404 dönüyor; güncel bağlantılar /wp-content/uploads/2026/09/ altında."
+    },
+    {
+      "alan_adi": "www.tarimorman.gov.tr",
+      "kurum": "T.C. Tarım ve Orman Bakanlığı (Merkez)",
+      "robots_txt_durum": "HTTP 200 — User-agent: * Disallow: /",
+      "erisim_durumu": "robots_yasagi",
+      "kanit": "robots.txt genel tarayıcıları yasaklıyor; taranmadı (robots kuralına uyuldu)."
+    },
+    {
+      "alan_adi": "arastirma.tarimorman.gov.tr",
+      "kurum": "TAGEM Tarımsal Araştırma Portalı",
+      "robots_txt_durum": "HTTP 200 — User-agent: * Disallow: /",
+      "erisim_durumu": "robots_yasagi",
+      "kanit": "robots.txt genel tarayıcıları yasaklıyor; taranmadı (robots kuralına uyuldu)."
+    },
+    {
+      "alan_adi": "sp2.tarimorman.gov.tr",
+      "kurum": "TOB SharePoint 2 (TAGEM Proje Değerlendirme Toplantıları)",
+      "robots_txt_durum": "Erişilemedi — TLS el sıkışma hatası",
+      "erisim_durumu": "tls_hatasi",
+      "kanit": "curl (35) SSL routines::unexpected eof while reading; TLS doğrulaması kapatılmadı."
+    },
+    {
+      "alan_adi": "kutuphane.tarimorman.gov.tr",
+      "kurum": "TOB Dijital Kütüphane (VuFind)",
+      "robots_txt_durum": "Erişilemedi — bağlantı zaman aşımı",
+      "erisim_durumu": "zaman_asimi",
+      "kanit": "curl (28) 20 saniye içinde yanıt vermedi; bağlantıya ulaşılamadı."
+    },
+    {
+      "alan_adi": "web.archive.org",
+      "kurum": "Internet Archive Wayback Machine",
+      "robots_txt_durum": "HTTP 404 (kısıtlama yok)",
+      "erisim_durumu": "kismi_arsiv",
+      "kanit": "tarimorman.gov.tr/TAGEM CDX sorguları 500/503 Temporarily Offline döndü; tarim.gov.tr/TAGEM/Belgeler/ altında 2014–2018 teknik belgeler var ancak yıllık faaliyet raporu bulunamadı."
+    }
+  ],
+  "belgeler": [
+    {
+      "yil": 2014,
+      "kurum": "T.C. Gıda, Tarım ve Hayvancılık Bakanlığı",
+      "wp_media_id": 11046,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/LHilcTARIM_2014_FAALIYET_RAPORU.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 4159693,
+      "sayfa_sayisi": 144,
+      "sha256": "a338149422d6bade2a96e551f72183f187812761a38c16b3a9f945debfafe17b",
+      "tagem_sayfa_sayisi": 12,
+      "tagem_gecis_sayisi": 19,
+      "ilk_tagem_sayfalari": [
+        9,
+        25,
+        28,
+        54,
+        63,
+        107,
+        108,
+        109,
+        110,
+        111
+      ],
+      "ozet_alintilar": []
+    },
+    {
+      "yil": 2015,
+      "kurum": "T.C. Gıda, Tarım ve Hayvancılık Bakanlığı",
+      "wp_media_id": 11044,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/ghpYm2015_YILI_BAKANLIK_FAALIYET_RAPORU.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 4501027,
+      "sayfa_sayisi": 210,
+      "sha256": "dc58eaf1d99b67920e64da4a93f742a88a0ced45c7691b8aa5738fa2c72997fe",
+      "tagem_sayfa_sayisi": 21,
+      "tagem_gecis_sayisi": 39,
+      "ilk_tagem_sayfalari": [
+        9,
+        23,
+        25,
+        73,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 73,
+          "alinti": "F. Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü"
+        },
+        {
+          "sayfa": 73,
+          "alinti": "uygulanan koruma yöntemleri arasında Botanik Bahçesi ve Gen Bankaları mevcuttur. TAGEM’e"
+        },
+        {
+          "sayfa": 78,
+          "alinti": "16 ülkeden 27 araştırma kuruluşunun ve ülkemizden TAGEM’in dahil olduğu COFASP"
+        }
+      ]
+    },
+    {
+      "yil": 2016,
+      "kurum": "T.C. Gıda, Tarım ve Hayvancılık Bakanlığı",
+      "wp_media_id": 11042,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/kKPr62016_YILI_BAKANLIK_FAALIYET_RAPORU.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 4068915,
+      "sayfa_sayisi": 244,
+      "sha256": "4e9ce944e87305585f222c927d7e47308153712da835db1f48ee1c7a68e7fc3e",
+      "tagem_sayfa_sayisi": 30,
+      "tagem_gecis_sayisi": 40,
+      "ilk_tagem_sayfalari": [
+        12,
+        27,
+        29,
+        57,
+        60,
+        98,
+        107,
+        110,
+        111,
+        112
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 57,
+          "alinti": " Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü ile işbirliği halinde,"
+        },
+        {
+          "sayfa": 60,
+          "alinti": "Projesi 2016 yılında başlatılmıştır. BÜGEM, TAGEM, bazı İl Müdürlüklerini (Mersin,"
+        },
+        {
+          "sayfa": 98,
+          "alinti": "F. Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü"
+        }
+      ]
+    },
+    {
+      "yil": 2017,
+      "kurum": "T.C. Gıda, Tarım ve Hayvancılık Bakanlığı",
+      "wp_media_id": 11040,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/6sK482017.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 4386116,
+      "sayfa_sayisi": 290,
+      "sha256": "2e68012fa4ade66b39002f2d179cc308bf5717aa409a3dd277babfc8cf706116",
+      "tagem_sayfa_sayisi": 37,
+      "tagem_gecis_sayisi": 58,
+      "ilk_tagem_sayfalari": [
+        12,
+        29,
+        45,
+        65,
+        68,
+        129,
+        131,
+        136,
+        144,
+        145
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 45,
+          "alinti": "TAGEM işbirliğinde Ulusal Veteriner Antibiyotik Direnç İzleme Projesi yürütülmektedir."
+        },
+        {
+          "sayfa": 65,
+          "alinti": " Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü ile işbirliği halinde,"
+        },
+        {
+          "sayfa": 68,
+          "alinti": "belirlenmesi amacıyla proje paydaşları (TAGEM, TTSM, TÜRKTOB, FÜAB, SÜSBİR,"
+        }
+      ]
+    },
+    {
+      "yil": 2018,
+      "kurum": "T.C. Tarım ve Orman Bakanlığı",
+      "wp_media_id": 12338,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/Cwd1s2018_FAALIYET_RAPORU.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 2858375,
+      "sayfa_sayisi": 416,
+      "sha256": "bd483715c64e28c8d09261ac6f82d03423e659b6bb20e068755498c3829067bd",
+      "tagem_sayfa_sayisi": 37,
+      "tagem_gecis_sayisi": 64,
+      "ilk_tagem_sayfalari": [
+        14,
+        35,
+        57,
+        63,
+        78,
+        121,
+        131,
+        132,
+        133,
+        134
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 63,
+          "alinti": "Genel Müdürlüğü, Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü, Bitkisel Üretim Genel Müdürlüğü"
+        },
+        {
+          "sayfa": 78,
+          "alinti": "sağlamak amacıyla Doğal Çiçek Soğanlı Bitkileri Koruma Projesi 2016 yılında başlatılmıştır. BÜGEM, TAGEM,"
+        },
+        {
+          "sayfa": 121,
+          "alinti": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü, Tarım İşletmeleri Genel Müdürlüğü, Toprak Mahsulleri"
+        }
+      ]
+    },
+    {
+      "yil": 2019,
+      "kurum": "T.C. Tarım ve Orman Bakanlığı",
+      "wp_media_id": 12762,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/tII7cTarim_ve_Orman_Bakanligi_2019_Yili_Faaliyet_Raporu.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 4474131,
+      "sayfa_sayisi": 256,
+      "sha256": "733c48e421a2bd374791d5fa4000ce367916258cc551cb52db11c86f7146fef4",
+      "tagem_sayfa_sayisi": 31,
+      "tagem_gecis_sayisi": 49,
+      "ilk_tagem_sayfalari": [
+        10,
+        30,
+        51,
+        73,
+        141,
+        160,
+        163,
+        164,
+        168,
+        170
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 30,
+          "alinti": " Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü"
+        },
+        {
+          "sayfa": 73,
+          "alinti": "artışı sağlamaktır. Proje 3 yıllıktır. Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğüne"
+        },
+        {
+          "sayfa": 141,
+          "alinti": "(Bakanlığımız il/ilçe:22, Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü(TAGEM):22,"
+        }
+      ]
+    },
+    {
+      "yil": 2020,
+      "kurum": "T.C. Tarım ve Orman Bakanlığı",
+      "wp_media_id": 12760,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/ilHGKTarim_ve_Orman_Bak_2020_Yili_Faal_Rap_.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 6534155,
+      "sayfa_sayisi": 342,
+      "sha256": "0e1ec9715d689245a93931aa84a0013d12011bc648097eb03dd05221518d54ad",
+      "tagem_sayfa_sayisi": 22,
+      "tagem_gecis_sayisi": 31,
+      "ilk_tagem_sayfalari": [
+        9,
+        33,
+        38,
+        39,
+        45,
+        60,
+        93,
+        170,
+        184,
+        186
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 45,
+          "alinti": "Korunması” projesi hakkında 19 Kasım 2020 tarihinde TAGEM tarafından düzenlenen"
+        },
+        {
+          "sayfa": 60,
+          "alinti": "tohum) Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğüne bağlı araştırma enstitüleri"
+        },
+        {
+          "sayfa": 93,
+          "alinti": "sağlamaktır. Proje 3 yıllıktır. Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğüne bağlı"
+        }
+      ]
+    },
+    {
+      "yil": 2021,
+      "kurum": "T.C. Tarım ve Orman Bakanlığı",
+      "wp_media_id": 13876,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/KqupcTarim_Orman_21_FR.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 6844117,
+      "sayfa_sayisi": 367,
+      "sha256": "70e65914071023f1bd5efd49fea2f57fb54ed54b7cec973ef0f691a25e0a0829",
+      "tagem_sayfa_sayisi": 31,
+      "tagem_gecis_sayisi": 71,
+      "ilk_tagem_sayfalari": [
+        10,
+        13,
+        19,
+        23,
+        36,
+        37,
+        80,
+        81,
+        85,
+        163
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 19,
+          "alinti": "e) Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü,"
+        },
+        {
+          "sayfa": 23,
+          "alinti": "MADDE 418 - (1) Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğünün görev ve yetkileri"
+        },
+        {
+          "sayfa": 163,
+          "alinti": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğüne (TAGEM) bağlı hem Ulusal Gen Bankası (İzmir)"
+        }
+      ]
+    },
+    {
+      "yil": 2022,
+      "kurum": "T.C. Tarım ve Orman Bakanlığı",
+      "wp_media_id": 14028,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/RQpxATarim_ve_Orman_Bak_2022_Yili_Faal_Rap_.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 11869918,
+      "sayfa_sayisi": 397,
+      "sha256": "e18dd202efe8166ca976bc84b8e718a423a15f2ade7fea771875f01b382007de",
+      "tagem_sayfa_sayisi": 28,
+      "tagem_gecis_sayisi": 69,
+      "ilk_tagem_sayfalari": [
+        14,
+        20,
+        24,
+        43,
+        44,
+        51,
+        115,
+        119,
+        197,
+        205
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 20,
+          "alinti": "e) Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü,"
+        },
+        {
+          "sayfa": 24,
+          "alinti": "MADDE 418 - (1) Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğünün görev ve yetkileri"
+        },
+        {
+          "sayfa": 197,
+          "alinti": "Hayvancılık Genel Müdürlüğü, Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü ve Türkiye Damızlık"
+        }
+      ]
+    },
+    {
+      "yil": 2023,
+      "kurum": "T.C. Tarım ve Orman Bakanlığı",
+      "wp_media_id": 14026,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/QkhRQTARIM_VE_ORMAN_BAKANLIGI_2023_YILI_IDARE_FAALIYET_RAPORU.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 6225043,
+      "sayfa_sayisi": 331,
+      "sha256": "22d5f99b68235e11aa53b15a88195606eb5db9abe5022796997b43d38ef155a2",
+      "tagem_sayfa_sayisi": 25,
+      "tagem_gecis_sayisi": 45,
+      "ilk_tagem_sayfalari": [
+        14,
+        20,
+        24,
+        44,
+        45,
+        109,
+        113,
+        118,
+        176,
+        180
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 20,
+          "alinti": "e)Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü,"
+        },
+        {
+          "sayfa": 24,
+          "alinti": "MADDE 418 -Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğünün görev ve yetkileri"
+        },
+        {
+          "sayfa": 176,
+          "alinti": "kaynaklarımız toplanmaktadır. Yerel tohumlarımız TAGEM’e bağlı Ulusal Gen Bankası (İzmir) ve Türkiye"
+        }
+      ]
+    },
+    {
+      "yil": 2024,
+      "kurum": "T.C. Tarım ve Orman Bakanlığı",
+      "wp_media_id": 14114,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/0QongTarim_ve_Orman_Bak_2024_Yili_Faal_Rap_.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 15582448,
+      "sayfa_sayisi": 133,
+      "sha256": "4b07e6ac6d76c77e3c4238d5da287183d226a30cbb811634698048e69754b504",
+      "tagem_sayfa_sayisi": 13,
+      "tagem_gecis_sayisi": 21,
+      "ilk_tagem_sayfalari": [
+        7,
+        11,
+        19,
+        64,
+        66,
+        110,
+        111,
+        112,
+        113,
+        115
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 110,
+          "alinti": "PG4.3.2: Araştırma enstitüleri ile Bakanlığımız araştırma yetkisi bulunan birimlerinde TAGEM 2021-2025 Mastır Planı Gıda Yem Fırsat alanı"
+        },
+        {
+          "sayfa": 111,
+          "alinti": "PG4.4.2: TAGEM 2021-2025 Mastır Planı Hayvan Sağlığı Araştırma Fırsat Alanı ve Ar-Ge Destekleme Programı kapsamında desteklenen (yerli"
+        }
+      ]
+    },
+    {
+      "yil": 2025,
+      "kurum": "T.C. Tarım ve Orman Bakanlığı",
+      "wp_media_id": 14112,
+      "url": "https://www.sp.gov.tr/wp-content/uploads/2026/09/q7yASFKOWG_Tarim_ve_Orman_Bak_2025_Yili_Faal_Rap_.pdf",
+      "http_durum": 200,
+      "boyut_bayt": 18996135,
+      "sayfa_sayisi": 148,
+      "sha256": "651c63819fc3bb2e7ae7ef95f13440a902ca77b5287e030b366d8258ecd2d25b",
+      "tagem_sayfa_sayisi": 13,
+      "tagem_gecis_sayisi": 17,
+      "ilk_tagem_sayfalari": [
+        7,
+        11,
+        16,
+        23,
+        75,
+        125,
+        126,
+        127,
+        128,
+        130
+      ],
+      "ozet_alintilar": [
+        {
+          "sayfa": 75,
+          "alinti": "TAGEM Araştırma Enstitülerinin Sulama Altyapılarının İyileştirilmesi ve Modernizasyonu Projesi: Enstitülerin sulama"
+        },
+        {
+          "sayfa": 75,
+          "alinti": "TAGEM Araştırma Enstitüleri Sera Modernizasyonu Projesi (TAGEMSER): Antalya Batı Akdeniz Tarımsal Araştırma"
+        }
+      ]
+    }
+  ],
+  "dogrulama_2023": [
+    {
+      "kod": "1.1.4",
+      "ad": "Bitkisel üretim için geliştirilecek çeşit sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 68,
+        "hedef_B": 394,
+        "gerceklesme_C": 408,
+        "performans_yuzde": 104.3
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 68,
+        "hedef_B": 394,
+        "gerceklesme_C": 408,
+        "performans_yuzde": 104.3
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 278,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 68,
+        "hedef_B": 454,
+        "gerceklesme_C": 472,
+        "performans_yuzde": 104.7
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "1.1.5",
+      "ad": "Bitki sağlığında geliştirilen biyolojik ve/veya biyoteknik mücadele ürünü ve metodu sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 3,
+        "hedef_B": 15,
+        "gerceklesme_C": 15,
+        "performans_yuzde": 100.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 3,
+        "hedef_B": 15,
+        "gerceklesme_C": 15,
+        "performans_yuzde": 100.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 278,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 3,
+        "hedef_B": 18,
+        "gerceklesme_C": 18,
+        "performans_yuzde": 100
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "1.2.4",
+      "ad": "Geliştirilen biyolojik ürün, teşhis metodu ve epidemiyolojisi tespit edilen hastalıkların sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 5,
+        "hedef_B": 25,
+        "gerceklesme_C": 25,
+        "performans_yuzde": 100.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 5,
+        "hedef_B": 25,
+        "gerceklesme_C": 25,
+        "performans_yuzde": 100.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 280,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 5,
+        "hedef_B": 30,
+        "gerceklesme_C": 30,
+        "performans_yuzde": 100
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "1.2.5",
+      "ad": "Enstitülerde hayvan ıslahına yönelik yürütülen yıllık proje sayısı",
+      "birim_2022": {
+        "baslangic_A": 10,
+        "hedef_B": 10,
+        "gerceklesme_C": 10,
+        "performans_yuzde": 100.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 10,
+        "hedef_B": 10,
+        "gerceklesme_C": 10,
+        "performans_yuzde": 100.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 280,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 10,
+        "hedef_B": 10,
+        "gerceklesme_C": 10,
+        "performans_yuzde": 100
+      },
+      "durum": "dogrulandi_sabit_deger"
+    },
+    {
+      "kod": "1.3.4",
+      "ad": "Alt sektörler için hazırlanan orta ve uzun vadeli politika raporu sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 5,
+        "hedef_B": 20,
+        "gerceklesme_C": 20,
+        "performans_yuzde": 100.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 5,
+        "hedef_B": 20,
+        "gerceklesme_C": 20,
+        "performans_yuzde": 100.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 282,
+        "hedefe_etki_yuzde": 25,
+        "baslangic_A": 5,
+        "hedef_B": 21,
+        "gerceklesme_C": 25,
+        "performans_yuzde": 125
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "3.1.3",
+      "ad": "Yıllık stokları belirlenen ticari olarak avcılığı yapılan balık türü sayısı",
+      "birim_2022": {
+        "baslangic_A": 5,
+        "hedef_B": 5,
+        "gerceklesme_C": 5,
+        "performans_yuzde": 100.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 5,
+        "hedef_B": 5,
+        "gerceklesme_C": 5,
+        "performans_yuzde": 100.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 296,
+        "hedefe_etki_yuzde": 35,
+        "baslangic_A": 5,
+        "hedef_B": 5,
+        "gerceklesme_C": 5,
+        "performans_yuzde": 100
+      },
+      "durum": "dogrulandi_sabit_deger"
+    },
+    {
+      "kod": "5.1.1",
+      "ad": "Erozyon ve Çölleşme ile mücadele kapsamında yürütülen ulusal ve uluslararası proje sayısı (Kümülatif )*",
+      "birim_2022": {
+        "baslangic_A": 15,
+        "hedef_B": 17,
+        "gerceklesme_C": 18,
+        "performans_yuzde": 150.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 15,
+        "hedef_B": 17,
+        "gerceklesme_C": 18,
+        "performans_yuzde": 150.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 305,
+        "hedefe_etki_yuzde": 50,
+        "baslangic_A": 15,
+        "hedef_B": 20,
+        "gerceklesme_C": 18,
+        "performans_yuzde": 60
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "5.1.3",
+      "ad": "Erozyon ve çölleşme ile mücadele kapsamında eğitim verilen uzman/personel sayısı (Kümülatif )*",
+      "birim_2022": {
+        "baslangic_A": 40,
+        "hedef_B": 75,
+        "gerceklesme_C": 75,
+        "performans_yuzde": 100.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 40,
+        "hedef_B": 75,
+        "gerceklesme_C": 75,
+        "performans_yuzde": 100.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 305,
+        "hedefe_etki_yuzde": 30,
+        "baslangic_A": 40,
+        "hedef_B": 95,
+        "gerceklesme_C": 95,
+        "performans_yuzde": 100
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "5.2.2",
+      "ad": "Arazi tahribatı ve erozyonu önlemeye yönelik sonuçlanan araştırma proje sayısı (Kümülatif )*",
+      "birim_2022": {
+        "baslangic_A": 3,
+        "hedef_B": 4,
+        "gerceklesme_C": 3,
+        "performans_yuzde": 0.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 3,
+        "hedef_B": 4,
+        "gerceklesme_C": 3,
+        "performans_yuzde": 0.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 306,
+        "hedefe_etki_yuzde": 40,
+        "baslangic_A": 3,
+        "hedef_B": 7,
+        "gerceklesme_C": 4,
+        "performans_yuzde": 25
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "5.3.1",
+      "ad": "İklim değişikliğine uyum ve tarımsal kuraklık proje sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 11,
+        "hedef_B": 24,
+        "gerceklesme_C": 29,
+        "performans_yuzde": 138.46
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 11,
+        "hedef_B": 24,
+        "gerceklesme_C": 29,
+        "performans_yuzde": 138.46
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 307,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 11,
+        "hedef_B": 26,
+        "gerceklesme_C": 31,
+        "performans_yuzde": 133.3
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "5.3.2",
+      "ad": "Emisyonları ölçme, izleme ve azaltım proje sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 4,
+        "hedef_B": 11,
+        "gerceklesme_C": 14,
+        "performans_yuzde": 142.86
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 4,
+        "hedef_B": 11,
+        "gerceklesme_C": 14,
+        "performans_yuzde": 142.86
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 307,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 4,
+        "hedef_B": 12,
+        "gerceklesme_C": 16,
+        "performans_yuzde": 150
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "5.3.3",
+      "ad": "Tarım ve mera topraklarında erozyonu belirlemek ve önlemek için yapılan proje sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 9,
+        "hedef_B": 17,
+        "gerceklesme_C": 17,
+        "performans_yuzde": 100.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 9,
+        "hedef_B": 17,
+        "gerceklesme_C": 17,
+        "performans_yuzde": 100.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 307,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 9,
+        "hedef_B": 19,
+        "gerceklesme_C": 17,
+        "performans_yuzde": 80
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "6.1.1",
+      "ad": "Halk elinde ve Araştırma Enstitülerinde canlı olarak korunan hayvan ırkı sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 25,
+        "hedef_B": 27,
+        "gerceklesme_C": 27,
+        "performans_yuzde": 100.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 25,
+        "hedef_B": 27,
+        "gerceklesme_C": 27,
+        "performans_yuzde": 100.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 309,
+        "hedefe_etki_yuzde": 30,
+        "baslangic_A": 25,
+        "hedef_B": 27,
+        "gerceklesme_C": 31,
+        "performans_yuzde": 300
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "6.1.2",
+      "ad": "Arazi ve tohum gen bankalarında korunan bitki örneğindeki artış oranı (%)",
+      "birim_2022": {
+        "baslangic_A": 1.24,
+        "hedef_B": 0.5,
+        "gerceklesme_C": 1.87,
+        "performans_yuzde": 374.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 1.24,
+        "hedef_B": 0.5,
+        "gerceklesme_C": 1.87,
+        "performans_yuzde": 374.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 309,
+        "hedefe_etki_yuzde": 50,
+        "baslangic_A": 1.24,
+        "hedef_B": 0.5,
+        "gerceklesme_C": 2.2,
+        "performans_yuzde": 440
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "6.1.3",
+      "ad": "Gıda endüstrisinde kullanılan yerli starter kültürlerin geliştirilmesine yönelik yapılan proje sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 1,
+        "hedef_B": 5,
+        "gerceklesme_C": 6,
+        "performans_yuzde": 125.0
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 1,
+        "hedef_B": 5,
+        "gerceklesme_C": 6,
+        "performans_yuzde": 125.0
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 309,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 1,
+        "hedef_B": 6,
+        "gerceklesme_C": 6,
+        "performans_yuzde": 100
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "7.3.2",
+      "ad": "Hizmet içi eğitimler kapsamında yabancı dil eğitimine katılan Ar-Ge personeli sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 50,
+        "hedef_B": 323,
+        "gerceklesme_C": 267,
+        "performans_yuzde": 79.5
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 50,
+        "hedef_B": 323,
+        "gerceklesme_C": 267,
+        "performans_yuzde": 79.5
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 320,
+        "hedefe_etki_yuzde": 20,
+        "baslangic_A": 50,
+        "hedef_B": 393,
+        "gerceklesme_C": 418,
+        "performans_yuzde": 107.3
+      },
+      "durum": "duzeltildi_idare_2023"
+    },
+    {
+      "kod": "7.4.2",
+      "ad": "Ar-Ge destek programı ve Kamu – Özel sektör işbirliği kapsamında yapılan proje sayısı (Kümülatif)",
+      "birim_2022": {
+        "baslangic_A": 52,
+        "hedef_B": 216,
+        "gerceklesme_C": 214,
+        "performans_yuzde": 98.8
+      },
+      "birim_2023_kopya_suphesi": {
+        "baslangic_A": 52,
+        "hedef_B": 216,
+        "gerceklesme_C": 214,
+        "performans_yuzde": 98.8
+      },
+      "idare_2023_dogrulanan": {
+        "sayfa": 321,
+        "hedefe_etki_yuzde": 50,
+        "baslangic_A": 52,
+        "hedef_B": 246,
+        "gerceklesme_C": 225,
+        "performans_yuzde": 89.2
+      },
+      "durum": "duzeltildi_idare_2023"
+    }
+  ]
+}
