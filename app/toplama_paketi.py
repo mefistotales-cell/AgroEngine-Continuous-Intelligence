@@ -89,9 +89,76 @@ def _jsonla(v):
     return str(v)  # tarih, zaman, ondalık
 
 
+def _dogrula_kanonik_payload(raw_payload, expected_sha, baglam):
+    """Kanonik/sürüm JSON payload'ını ve SHA-256 eşleşmesini doğrular."""
+    from app.hayvancilik_hazine import _payload_matches_sha
+
+    if raw_payload is None or not isinstance(raw_payload, str) or not raw_payload.strip():
+        raise ValueError(f"{baglam}: payload eksik/NULL")
+    try:
+        parsed = json.loads(raw_payload)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{baglam}: payload bozuk JSON") from exc
+    if not isinstance(parsed, dict):
+        raise ValueError(f"{baglam}: payload JSON nesnesi değil")
+    if not _payload_matches_sha(raw_payload, parsed, expected_sha):
+        raise ValueError(f"{baglam}: payload ile sha256 uyuşmuyor")
+    return raw_payload
+
+
+def _livestock_fark_null_coz(db, rows, var, tabanda):
+    """tablo_farki içinde NULL payload'lı livestock_versions satırlarını doğrular ve gerekirse materyalize eder."""
+    if not any(r.get("payload") is None for r in rows):
+        return rows
+    if "livestock_records" not in var:
+        raise ValueError("livestock_versions NULL payload için kaynak DB'de livestock_records tablosu yok")
+    kaynak_rec = {
+        kid: (sha, raw)
+        for kid, sha, raw in db.execute(
+            "SELECT kayit_id, sha256, CAST(payload AS VARCHAR) FROM livestock_records"
+        ).fetchall()
+    }
+    taban_rec = (
+        {
+            kid: (sha, raw)
+            for kid, sha, raw in db.execute(
+                "SELECT kayit_id, sha256, CAST(payload AS VARCHAR) FROM taban.livestock_records"
+            ).fetchall()
+        }
+        if "livestock_records" in tabanda
+        else {}
+    )
+    cozulmus = []
+    for row in rows:
+        item = dict(row)
+        if item.get("payload") is None:
+            kid = item.get("kayit_id")
+            v_sha = item.get("sha256")
+            src = kaynak_rec.get(kid)
+            if src is None or src[0] != v_sha:
+                raise ValueError(
+                    f"Çözümlenemeyen NULL livestock_versions satırı (kaynak kanonik eşleşme yok): "
+                    f"kayit_id={kid}, sha256={v_sha}"
+                )
+            src_payload = _dogrula_kanonik_payload(
+                src[1], v_sha, f"Kaynak livestock_records (kayit_id={kid}, sha256={v_sha})"
+            )
+            base = taban_rec.get(kid)
+            # Tabanda eşleşen geçerli kanonik kayıt yoksa (kayıt yok, SHA farklı veya payload geçersiz)
+            # paket sırasından bağımsız ve veri kayıpsız aktarım için gerçek payload materyalize edilir.
+            if base is None or base[0] != v_sha:
+                item["payload"] = src_payload
+            else:
+                try:
+                    _dogrula_kanonik_payload(base[1], v_sha, f"Taban livestock_records (kayit_id={kid})")
+                except ValueError:
+                    item["payload"] = src_payload
+        cozulmus.append(item)
+    return cozulmus
+
+
 def tablo_farki(taban, guncel):
     """{tablo: (ddl, sütunlar, [satır dict])}: güncel kopyada olup tabanda olmayan satırlar (izinli tablolar)."""
-    import duckdb
     out = {}
     with open_archive_db(str(guncel), read_only=True) as db:
         var = {r[0]: r[1] for r in db.execute("SELECT table_name, sql FROM duckdb_tables() WHERE database_name = current_database()").fetchall()}
@@ -104,6 +171,8 @@ def tablo_farki(taban, guncel):
             liste = ", ".join(f'"{c}"' for c in cols)
             q = f"SELECT {liste} FROM {t}" + (f" EXCEPT SELECT {liste} FROM taban.{t}" if t in tabanda else "")
             rows = [dict(zip(cols, (_jsonla(v) for v in r))) for r in db.execute(q).fetchall()]
+            if t == "livestock_versions" and rows:
+                rows = _livestock_fark_null_coz(db, rows, var, tabanda)
             if rows:
                 out[t] = (var[t], cols, rows)
     return out
@@ -121,28 +190,123 @@ def tablo_paketleri(state, taban, guncel, ts, gun, surum):
     return ids
 
 
-def tablo_birlestir(z, arsiv):
-    """Tablo paketini hazinedeki aynı tabloya ekler (INSERT OR IGNORE: tekrar gelen satır ikinci kayıt olmaz)."""
-    import duckdb
+def _kaynak_livestock_payload_yukle(kaynak_arsiv):
+    """Kaynak DB'den (kayit_id -> (sha256, payload)) haritasını salt okunur yükler."""
+    if kaynak_arsiv is None:
+        return {}
+    with open_archive_db(str(kaynak_arsiv), read_only=True) as src_db:
+        tables = {r[0] for r in src_db.execute("SHOW TABLES").fetchall()}
+        if "livestock_records" not in tables:
+            return {}
+        return {
+            kid: (sha, raw)
+            for kid, sha, raw in src_db.execute(
+                "SELECT kayit_id, sha256, CAST(payload AS VARCHAR) FROM livestock_records"
+            ).fetchall()
+        }
+
+
+def _livestock_birlestir_satirlari_hazirla(db, kayitlar, *, kaynak_arsiv=None):
+    """livestock_versions birleştirmesi öncesi NULL payload'ları hedef/kaynak kanonik SHA ile doğrular.
+
+    Hedefte eşleşen kanonik (kayit_id, sha256) ve geçerli payload varsa NULL korunur; yoksa
+    kaynak_arsiv verildiyse gerçek payload materyalize edilir, aksi halde ValueError fırlatılır.
+    """
+    mevcut_tablolar = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+    hedef_rec = (
+        {
+            kid: (sha, raw)
+            for kid, sha, raw in db.execute(
+                "SELECT kayit_id, sha256, CAST(payload AS VARCHAR) FROM livestock_records"
+            ).fetchall()
+        }
+        if "livestock_records" in mevcut_tablolar
+        else {}
+    )
+    kaynak_rec = None
+    hazir = []
+    for r in kayitlar:
+        item = dict(r)
+        kid = item.get("kayit_id")
+        v_sha = item.get("sha256")
+        v_payload = item.get("payload")
+        if v_payload is not None:
+            _dogrula_kanonik_payload(v_payload, v_sha, f"Gelen livestock_versions (kayit_id={kid}, sha256={v_sha})")
+            hazir.append(item)
+            continue
+        tgt = hedef_rec.get(kid)
+        hedef_eslesti = False
+        if tgt is not None and tgt[0] == v_sha:
+            try:
+                _dogrula_kanonik_payload(tgt[1], v_sha, f"Hedef livestock_records (kayit_id={kid})")
+                hedef_eslesti = True
+            except ValueError:
+                hedef_eslesti = False
+        if hedef_eslesti:
+            hazir.append(item)
+            continue
+        if kaynak_arsiv is not None:
+            if kaynak_rec is None:
+                kaynak_rec = _kaynak_livestock_payload_yukle(kaynak_arsiv)
+            src = kaynak_rec.get(kid)
+            if src is not None and src[0] == v_sha:
+                item["payload"] = _dogrula_kanonik_payload(
+                    src[1], v_sha, f"Kaynak livestock_records (kayit_id={kid}, sha256={v_sha})"
+                )
+                hazir.append(item)
+                continue
+        neden = (
+            "hedefte kanonik kayıt yok"
+            if tgt is None
+            else f"hedef kanonik SHA farklı (hedef={tgt[0]}, sürüm={v_sha})"
+            if tgt[0] != v_sha
+            else "hedef kanonik payload geçersiz/SHA uyuşmaz"
+        )
+        raise ValueError(
+            f"Çözümlenemeyen veya çelişkili NULL livestock_versions satırı ({neden}): "
+            f"kayit_id={kid}, sha256={v_sha}"
+        )
+    return hazir
+
+
+def tablo_birlestir(z, arsiv, *, kaynak_arsiv=None):
+    """Tablo paketini hazinedeki aynı tabloya atomik işlem içinde ekler (INSERT OR IGNORE)."""
     ek = z.get("ek") or {}
     t = ek.get("tablo")
     if TABLO_TURLERI.get(t) != z["tur"]:
         raise ValueError(f"İzinsiz tablo ya da tür: {t} / {z['tur']}")
     ddl = str(ek.get("ddl") or "")
     with open_archive_db(str(arsiv)) as db:
-        if t not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
-            if not ddl.upper().startswith(f"CREATE TABLE {t.upper()}(") and not ddl.upper().startswith(f"CREATE TABLE {t.upper()} ("):
-                raise ValueError(f"Tablo şeması geçersiz: {t}")
-            db.execute(ddl)
-        hedef = {r[0] for r in db.execute(f"DESCRIBE {t}").fetchall()}
-        cols = [c for c in ek.get("sutunlar") or [] if c in hedef]
-        if not cols or set(ek["sutunlar"]) - hedef:
-            raise ValueError(f"Şema farkı: {t} ({sorted(set(ek.get('sutunlar') or []) - hedef)})")
-        once = db.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
-        liste = ", ".join(f'"{c}"' for c in cols)
-        db.executemany(f"INSERT OR IGNORE INTO {t} ({liste}) VALUES ({', '.join('?' * len(cols))})",
-                       [[r.get(c) for c in cols] for r in z["kayitlar"]])
-        yeni = db.execute(f"SELECT count(*) FROM {t}").fetchone()[0] - once
+        db.execute("BEGIN TRANSACTION")
+        try:
+            if t not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+                if not ddl.upper().startswith(f"CREATE TABLE {t.upper()}(") and not ddl.upper().startswith(f"CREATE TABLE {t.upper()} ("):
+                    raise ValueError(f"Tablo şeması geçersiz: {t}")
+                db.execute(ddl)
+            hedef = {r[0] for r in db.execute(f"DESCRIBE {t}").fetchall()}
+            cols = [c for c in ek.get("sutunlar") or [] if c in hedef]
+            if not cols or set(ek["sutunlar"]) - hedef:
+                raise ValueError(f"Şema farkı: {t} ({sorted(set(ek.get('sutunlar') or []) - hedef)})")
+            kayitlar = z["kayitlar"]
+            if t == "livestock_versions":
+                kayitlar = _livestock_birlestir_satirlari_hazirla(db, kayitlar, kaynak_arsiv=kaynak_arsiv)
+            once = db.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
+            liste = ", ".join(f'"{c}"' for c in cols)
+            db.executemany(f"INSERT OR IGNORE INTO {t} ({liste}) VALUES ({', '.join('?' * len(cols))})",
+                           [[r.get(c) for c in cols] for r in kayitlar])
+            if t == "livestock_versions" and "livestock_records" in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+                unresolved = db.execute(
+                    "SELECT count(*) FROM livestock_versions v "
+                    "LEFT JOIN livestock_records r ON r.kayit_id = v.kayit_id AND r.sha256 = v.sha256 "
+                    "WHERE COALESCE(v.payload, r.payload) IS NULL"
+                ).fetchone()[0]
+                if unresolved:
+                    raise ValueError(f"Birleştirme sonrası çözümlenemeyen NULL livestock_versions satırı: {unresolved}")
+            yeni = db.execute(f"SELECT count(*) FROM {t}").fetchone()[0] - once
+            db.execute("COMMIT")
+        except BaseException:
+            db.execute("ROLLBACK")
+            raise
     return {"tablo": t, "gelen": len(z["kayitlar"]), "yeni": yeni, "zaten_vardi": len(z["kayitlar"]) - yeni}
 
 
