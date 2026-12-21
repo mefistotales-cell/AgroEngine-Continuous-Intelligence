@@ -138,7 +138,7 @@ def test_world_query_uses_agrovoc_label_and_english_terms_only():
     assert ts.world_query(GAP, "en", labels) == "tomato robotic harvesting"
     assert ts.world_query(GAP, "de", labels) is None  # AGROVOC adı yoksa aranmaz
     sade = dict(GAP, development_title="Farm news of the week")
-    assert ts.world_query(sade, "en", labels) == "tomato farm"  # İngilizce başlığın kendi kelimeleri (çeviri yok)
+    assert ts.world_query(sade, "en", labels) is None  # sözlük eşleşmesi yoksa rastgele kelime alınmaz
     assert ts.world_query(sade, "es", labels) is None  # İngilizce dışında terim yoksa aranmaz
     assert ts.world_query(dict(GAP, development_title="GROWING TOGETHER: POTATOES"), "es", labels) is None  # büyük harf kısaltma değil
     gercek = ts._labels()
@@ -162,7 +162,7 @@ def test_world_results_exclude_turkish_domains_and_are_separate(tmp_path):
             return PAYLOAD
         return {"results": [{"url": "https://www.hortoinfo.es/robot", "title": "robot tomate", "engines": ["brave"]},
                             {"url": "https://tarimorman.gov.tr/x", "title": "tr", "engines": ["brave"]},
-                            {"url": "https://example.com/y", "title": "y", "engines": ["brave"]}]}
+                            {"url": "https://example.com/y", "title": "tomato greenhouse harvest", "engines": ["brave"]}]}
     rep = ts.run(tmp_path, fetcher=fetcher, base="http://127.0.0.1:8888", langs=["en", "es"])
     assert [w["lang"] for w in rep["world"]] == ["en", "es"]
     es = rep["world"][1]
@@ -182,3 +182,118 @@ def test_world_search_failure_keeps_turkish_results(tmp_path):
     rep = ts.run(tmp_path, fetcher=fetcher, base="http://127.0.0.1:8888", langs=["en"])
     assert rep["status"] == "ok" and rep["items"][0]["results"] and rep["world"] == []
     assert rep["world_error"].startswith("OSError")
+
+def test_blocklist_rejects_off_topic_domains_and_subdomains():
+    """Kara liste: hastane, market, yemek tarifi, harita, viki, video ve sosyal medya elenir."""
+    blocked_urls = [
+        "https://www.medicalpark.com.tr/domates-faydalari",
+        "https://randevu.medicalpark.com.tr/randevu",
+        "https://yemek.com/tarif/domates-corbasi",
+        "https://www.migros.com.tr/domates-c-420",
+        "https://tr.wikipedia.org/wiki/Domates",
+        "https://www.youtube.com/watch?v=abc123",
+        "https://m.youtube.com/watch?v=xyz",
+        "https://www.instagram.com/tarim/",
+        "https://maps.google.com/?q=tarsus",
+        "https://yandex.com.tr/maps/103833/tarsus/",
+    ]
+    payload = {
+        "results": [
+            {"url": u, "title": "Domates tarım hasat sulama", "content": "tarım teknolojisi", "engines": ["bing"]}
+            for u in blocked_urls
+        ]
+    }
+    assert ts.candidates(payload) == []
+    for u in blocked_urls:
+        assert ts.is_blocked(u), u
+
+
+def test_agricultural_institutions_accepted():
+    """Tarım kurumları ve ilgili üniversite ziraat fakülteleri geçer."""
+    good_results = [
+        {"url": "https://www.tarimorman.gov.tr/Haber/1", "title": "Bitkisel üretim", "content": "", "engines": ["bing"]},
+        {"url": "https://www.tigem.gov.tr/Sayfalar/Tohumluk", "title": "Tohumluk üretimi", "content": "", "engines": ["bing"]},
+        {"url": "https://www.dsi.gov.tr/Sayfa/Sulama", "title": "Sulama projeleri", "content": "", "engines": ["bing"]},
+        {"url": "https://data.tuik.gov.tr/Bulten/1", "title": "Bitkisel üretim istatistikleri", "content": "", "engines": ["bing"]},
+        {"url": "https://www.tmo.gov.tr/hububat", "title": "Hububat raporu", "content": "", "engines": ["bing"]},
+        {"url": "https://tarimkutuphanesi.tarimorman.gov.tr/x", "title": "Rapor", "content": "", "engines": ["bing"]},
+        {"url": "https://dergipark.org.tr/tr/pub/tarim", "title": "Domates verimi", "content": "", "engines": ["bing"]},
+        {"url": "https://www.fao.org/publications/card", "title": "Crop production", "content": "", "engines": ["bing"]},
+        {"url": "https://ziraat.cu.edu.tr/arastirma/sera", "title": "Çukurova Ziraat Fakültesi sera domates hasadı", "content": "", "engines": ["bing"]},
+    ]
+    rows = ts.candidates({"results": good_results}, limit=20)
+    domains = {r["domain"] for r in rows}
+    assert {
+        "tarimorman.gov.tr", "tigem.gov.tr", "dsi.gov.tr", "data.tuik.gov.tr",
+        "tmo.gov.tr", "tarimkutuphanesi.tarimorman.gov.tr", "dergipark.org.tr",
+        "fao.org", "ziraat.cu.edu.tr",
+    } <= domains
+
+
+def test_tr_boost_runs_after_blocklist_and_relevance():
+    """.tr önceliği kara liste ve konu ilgililiği elemesinden SONRA uygulanır."""
+    payload = {"results": [
+        {"url": "https://www.fao.org/agtech/tomato-harvest", "title": "Tomato robotic harvest", "content": "crop", "engines": ["brave"]},
+        {"url": "https://www.medicalpark.com.tr/saglik-rehberi", "title": "Sağlıklı beslenme domates", "content": "hastane", "engines": ["bing"]},
+        {"url": "https://www.migros.com.tr/sanal-market", "title": "Taze domates fiyatları", "content": "market", "engines": ["bing"]},
+        {"url": "https://ornek-magazin.com.tr/spor/mac-ozeti", "title": "Derbi maç özeti ve skor", "content": "futbol", "engines": ["bing"]},
+        {"url": "https://www.tagem.gov.tr/arastirma/sera-robot", "title": "Sera hasat robotu", "content": "tarım", "engines": ["brave"]},
+    ]}
+    rows = ts.candidates(payload, limit=5)
+    assert [r["domain"] for r in rows] == ["tagem.gov.tr", "fao.org"]
+
+
+def test_world_query_returns_none_without_glossary_match():
+    """Sözlük/kısaltma eşleşmesi yoksa İngilizce dahil hiçbir dilde rastgele başlık kelimesiyle sorgu üretilmez."""
+    labels = {("tomato", "en"): "tomato", ("tomato", "es"): "tomate"}
+    for title in (
+        "Farm news of the week",
+        "Local festival brings people together",
+        "Strong El Nino may boost prices",
+        "GROWING TOGETHER: POTATOES",
+    ):
+        gap = dict(GAP, development_title=title)
+        assert ts.world_query(gap, "en", labels) is None
+        assert ts.world_query(gap, "es", labels) is None
+
+
+def test_engine_circuit_breaker_trips_via_oz_onarim_and_skips_in_cooldown():
+    """CAPTCHA / access denied / too many requests alan motor app/oz_onarim.py üzerinden soğuma boyunca atlanır."""
+    istekler = []
+
+    def fetcher(url):
+        istekler.append(url)
+        if len(istekler) == 1:
+            return {"results": [], "unresponsive_engines": [
+                ["duckduckgo", "CAPTCHA"],
+                ["bing", "access denied"],
+                ["qwant", "429 Too Many Requests"],
+            ]}
+        return {"results": [{"url": "https://www.tarimorman.gov.tr/x", "title": "Domates hasadı", "engines": ["brave"]}]}
+
+    stats, breaker = {}, {}
+    payload, path = ts.search_measured("domates hasat Türkiye", stats, fetcher=fetcher,
+                                       base="http://127.0.0.1:8888", breaker_state=breaker, now=1000.0)
+    assert path.startswith("yedek") and payload["results"]
+    yedek_url = istekler[1]
+    assert "duckduckgo" not in yedek_url and "bing" not in yedek_url and "qwant" not in yedek_url and "brave" in yedek_url
+
+    # Soğuma penceresi içinde ikinci sorguda devresi açık motorlar baştan atlanır
+    ts.search_measured("buğday sulama Türkiye", stats, fetcher=fetcher,
+                       base="http://127.0.0.1:8888", breaker_state=breaker, now=1100.0)
+    assert "engines=" in istekler[2]
+    assert "duckduckgo" not in istekler[2] and "bing" not in istekler[2] and "qwant" not in istekler[2]
+
+    # Soğuma süresi (900 sn) dolunca motorlar yeniden denenebilir
+    ts.search_measured("mısır tohum Türkiye", stats, fetcher=fetcher,
+                       base="http://127.0.0.1:8888", breaker_state=breaker, now=2000.0)
+    assert "engines=" not in istekler[3]
+
+
+def test_searxng_compose_image_is_pinned_with_version_and_sha256():
+    """deploy/searxng/compose.yaml :latest kullanmaz; sürüm etiketi ve @sha256 özeti ile sabitlidir."""
+    import re
+    compose = (Path(__file__).resolve().parents[1] / "deploy" / "searxng" / "compose.yaml").read_text(encoding="utf-8")
+    assert ":latest" not in compose
+    m = re.search(r"docker\.io/searxng/searxng:([0-9][0-9A-Za-z._-]+)@sha256:([0-9a-f]{64})", compose)
+    assert m is not None, "SearXNG imajı sürüm etiketi ve 64 karakterlik sha256 özeti taşımalı"
