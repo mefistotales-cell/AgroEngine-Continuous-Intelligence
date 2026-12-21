@@ -531,10 +531,10 @@ def get_sources(
         db_mtime = mtime
         if db is not None:
             if "server_source_status" in names:
-                for row in _fetch_dicts(db, "server_source_status", limit=1000):
-                    sname = str(row.get("source") or row.get("name") or "").strip()
+                for row in _fetch_dicts(db, "server_source_status", limit=max(2000, len(sources) * 2)):
+                    sname = str(row.get("source") or row.get("name") or "").strip().lower()
                     if sname and sname not in live_status_map:
-                        live_status_map[sname.lower()] = row
+                        live_status_map[sname] = row
             if "run_ledger" in names:
                 led = _fetch_dicts(db, "run_ledger", limit=1)
                 if led:

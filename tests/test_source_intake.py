@@ -152,3 +152,89 @@ def test_tarim_suzgeci_kuresel_terimler():
     for t in ("IMF raises global growth forecast", "Ağrı'da trafik kazası", "Power plant outage in Texas",
               "Startup closes seed funding round", "Rice University study on batteries", "Price of gold rises"):
         assert not is_agricultural(t), t
+
+
+def test_fetch_api_retries_429_and_scrubs_secrets():
+    import urllib.error
+    from email.message import Message
+    from app import source_intake as si
+
+    calls = []
+    sleeps = []
+
+    def fake_fetch(url, hosts, accept=None):
+        calls.append(url)
+        if len(calls) == 1:
+            hdrs = Message()
+            hdrs["Retry-After"] = "2"
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", hdrs, None)
+        return b'{"results":[]}', url
+
+    raw, final = si._fetch_api(
+        "https://api.openalex.org/works?api_key=SECRET123",
+        {"api.openalex.org"},
+        "application/json",
+        "api.openalex.org",
+        fetch_fn=fake_fetch,
+        sleep=sleeps.append,
+        clock=lambda: 100.0,
+        gizliler=("SECRET123",),
+    )
+    assert raw == b'{"results":[]}' and len(calls) == 2
+    assert 2.0 in sleeps
+
+    # Retry-After > 30s fails fast without sleeping and never leaks api_key
+    sleeps.clear()
+
+    def daily_quota_fetch(url, hosts, accept=None):
+        hdrs = Message()
+        hdrs["Retry-After"] = "3600"
+        raise urllib.error.HTTPError(url, 429, "Too Many Requests", hdrs, None)
+
+    try:
+        si._fetch_api(
+            "https://api.openalex.org/works?api_key=SECRET123",
+            {"api.openalex.org"},
+            "application/json",
+            "api.openalex.org",
+            fetch_fn=daily_quota_fetch,
+            sleep=sleeps.append,
+            clock=lambda: 200.0,
+            gizliler=("SECRET123",),
+        )
+        assert False, "expected HTTPError"
+    except urllib.error.HTTPError as e:
+        assert "SECRET123" not in str(e) and "Retry-After 3600s" in str(e)
+        assert 3600.0 not in sleeps
+
+
+def test_read_api_uses_openalex_url_and_hides_key_in_feed_url(monkeypatch):
+    from app import robots_gate, source_intake as si
+
+    seen_urls = []
+
+    class AllowAll:
+        def can_fetch(self, agent, url):
+            return True
+
+    monkeypatch.setenv("OPENALEX_API_KEY", "OA_TEST_KEY_999")
+    monkeypatch.setattr(robots_gate, "rules_for", lambda url, fn: AllowAll())
+    monkeypatch.setattr(
+        si,
+        "fetch",
+        lambda url, hosts, accept=None, truncate=False: (seen_urls.append(url) or (b'{"results":[]}', url)),
+    )
+    monkeypatch.setattr(si.time, "sleep", lambda s: None)
+
+    src = {
+        "name": "OpenAlex Test",
+        "region": "Dünya",
+        "language": "en",
+        "homepage": "https://openalex.org/",
+        "topics": ["science"],
+        "api": "openalex",
+    }
+    res = si.read_api(src, "2026-12-21", {"openalex.org"})
+    assert res["status"] == "ok"
+    assert len(seen_urls) == 1 and "api_key=OA_TEST_KEY_999" in seen_urls[0]
+    assert "OA_TEST_KEY_999" not in res["feed_url"] and "api_key=" not in res["feed_url"]
