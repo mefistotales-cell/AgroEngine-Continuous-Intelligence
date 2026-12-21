@@ -913,23 +913,21 @@
     "region": "Türkiye",
     "language": "tr",
     "kind": "research",
-    "homepage": "https://arastirma.tarimorman.gov.tr/tagem",
+    "homepage": "https://openalex.org/I4210105427",
     "topics": [
       "science",
       "crops",
       "livestock",
       "technology"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "GitHub/buluttan bağlantı sıfırlanıyor (13 Ara 2026); sunucu keşfi bekleniyor",
-    "access_note": "Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü; enstitü duyuru ve yayınları. Liste adresi sunucu keşfiyle (app.kaynak_kesfi) belirlenecek.",
-    "kesif_adresleri": [
-      "https://arastirma.tarimorman.gov.tr/",
-      "https://arastirma.tarimorman.gov.tr/tagem/Haberler",
-      "https://arastirma.tarimorman.gov.tr/tagem/Duyurular"
-    ]
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210105427",
+    "discovery_method": "api",
+    "access_note": "TAGEM sürekli yayın kanalı (21 Aralık 2026 onarımı): eski /tagem adresi 404 dönüyordu ve arastirma.tarimorman.gov.tr robots.txt User-agent: * Disallow: / uyguluyor. OpenAlex kurum kaydı I4210105427 (Tarımsal Araştırmalar ve Politikalar Genel Müdürlüğü; canlı doğrulama HTTP 200, son 30 günde 10, son 365 günde 217 tarım makalesi) üzerinden haftalık (salı) okunur; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
   },
   {
     "name": "DSİ",
@@ -21019,5 +21017,253 @@
     "feed_url": null,
     "enabled": false,
     "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "TAGEM · Zirai Mücadele Merkez Araştırma Enstitüsü (ZMMAE)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405262793",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405262793",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405262793 (canlı doğrulama HTTP 200, son 365 günde 46 makale). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "TAGEM · Su Ürünleri Merkez Araştırma Enstitüsü (SUMAE)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405255127",
+    "topics": [
+      "science",
+      "livestock"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405255127",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405255127 (canlı doğrulama HTTP 200, son 365 günde 18 tarım/su ürünleri makalesi). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "TAGEM · Karadeniz Tarımsal Araştırma Enstitüsü (KTAE)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405253952",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405253952",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405253952 (canlı doğrulama HTTP 200, son 365 günde 44 makale, son 30 günde 8). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "TAGEM · Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü (Yalova)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405272623",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405272623",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405272623 (canlı doğrulama HTTP 200, son 365 günde 41 makale, son 30 günde 3). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "TAGEM · Ege Tarımsal Araştırma Enstitüsü (ETAE)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405263252",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405263252",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405263252 (canlı doğrulama HTTP 200, son 365 günde 25 makale, son 30 günde 2). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "TAGEM · Alata Bahçe Kültürleri Araştırma Enstitüsü",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405257798",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405257798",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405257798 (canlı doğrulama HTTP 200, son 365 günde 24 makale). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "TAGEM · Doğu Akdeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü (DAGTEM)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405258191",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405258191",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405258191 (canlı doğrulama HTTP 200, son 365 günde 18 makale, son 30 günde 1). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "TAGEM · Koyunculuk Araştırma Enstitüsü",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405259273",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405259273",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405259273 (canlı doğrulama HTTP 200, son 365 günde 7 makale, son 30 günde 1). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "TAGEM · Gıda ve Yem Kontrol Merkez Araştırma Enstitüsü (Bursa)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/I4405290913",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405290913",
+    "discovery_method": "api",
+    "access_note": "TAGEM bağlı araştırma enstitüsü (21 Aralık 2026): OpenAlex kurum kaydı I4405290913 (canlı doğrulama HTTP 200, son 365 günde 7 makale, son 30 günde 1). Haftalık (sali) okunur; son 30 günün tarım alanı (field 11) makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "sali"
+  },
+  {
+    "name": "Anadolu Ege Tarımsal Araştırma Enstitüsü Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4306501668",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1300-0225",
+    "discovery_method": "api",
+    "access_note": "TAGEM/TOB hakemli dergisi (21 Aralık 2026): OpenAlex kaynak kaydı S4306501668, ISSN-L 1300-0225 (canlı doğrulama HTTP 200, ETAE hakemli dergisi; son 365 günde 25 makale). Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Tarım Ekonomisi Araştırmaları Dergisi (TEPGE)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4387997923",
+    "topics": [
+      "economics",
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2687-2765",
+    "discovery_method": "api",
+    "access_note": "TAGEM/TOB hakemli dergisi (21 Aralık 2026): OpenAlex kaynak kaydı S4387997923, ISSN-L 2687-2765 (canlı doğrulama HTTP 200, TEPGE hakemli dergisi; son 365 günde 22 makale). Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Etlik Veteriner Mikrobiyoloji Dergisi",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210216972",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1016-3573",
+    "discovery_method": "api",
+    "access_note": "TAGEM/TOB hakemli dergisi (21 Aralık 2026): OpenAlex kaynak kaydı S4210216972, ISSN-L 1016-3573 (canlı doğrulama HTTP 200, TOB Etlik VKMAE hakemli dergisi; son 365 günde 16 makale). Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Meyve Bilimi (MAREM)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210175741",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2148-8770",
+    "discovery_method": "api",
+    "access_note": "TAGEM/TOB hakemli dergisi (21 Aralık 2026): OpenAlex kaynak kaydı S4210175741, ISSN-L 2148-8770 (canlı doğrulama HTTP 200, MAREM Eğirdir hakemli dergisi; son 365 günde 10 makale). Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
+    "okuma_gunu": "pazartesi"
   }
 ]

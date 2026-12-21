@@ -206,6 +206,13 @@ def build_item(source,day,link,title,stamp,summary):
     item=intake(dict(url=link,publisher=source["name"],title=title,published=published,region=source["region"],topic=classification["topic"],language=source["language"],topic_review_required=True),day)
     item["date_confidence"]=confidence
     return {**item,**classification,**classify(title,summary,source["region"],source.get("topics",[]))}
+def _gizle_api_hata(e, gizliler):
+    from app import dis_kaynak_erisim
+    if isinstance(e, urllib.error.HTTPError):
+        return urllib.error.HTTPError(
+            dis_kaynak_erisim.gizle(e.url, gizliler), e.code,
+            dis_kaynak_erisim.gizle(e.msg, gizliler), e.hdrs, None)
+    return RuntimeError(dis_kaynak_erisim.gizle(f"{type(e).__name__}: {e}", gizliler))
 _API_LOCK=threading.Lock()
 _API_LAST={}
 _API_HOST_INTERVAL={"api.openalex.org":0.25}
@@ -236,12 +243,12 @@ def _fetch_api(url,hosts,accept,host,fetch_fn=None,sleep=time.sleep,clock=time.m
             if e.code in (429,503) and attempt<_API_MAX_ATTEMPTS-1:
                 ra=dis_kaynak_erisim.retry_after(e.headers.get("Retry-After") if e.headers is not None else None)
                 if ra is not None and ra>_API_RETRY_CAP:
-                    raise ValueError(dis_kaynak_erisim.gizle(f"HTTP Error {e.code}: {e.reason} (Retry-After {int(ra)}s > {int(_API_RETRY_CAP)}s)",gizliler)) from None
+                    raise _gizle_api_hata(urllib.error.HTTPError(e.url,e.code,f"{e.msg} (Retry-After {int(ra)}s > {int(_API_RETRY_CAP)}s)",e.hdrs,None),gizliler) from None
                 sleep(ra if ra is not None else min(2**attempt,8))
                 continue
-            raise ValueError(dis_kaynak_erisim.gizle(str(e),gizliler)) from None
+            raise _gizle_api_hata(e,gizliler) from None
         except Exception as e:
-            raise type(e)(dis_kaynak_erisim.gizle(str(e),gizliler)) from None
+            raise _gizle_api_hata(e,gizliler) from None
     raise ValueError("API deneme sınırı aşıldı")
 def read_api(source,day,hosts):
     """Resmî JSON API kanalı (app.api_kanallari); robots API alan adında denetlenir, engel aşılmaz.

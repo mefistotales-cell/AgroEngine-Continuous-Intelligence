@@ -24,6 +24,7 @@ from app import panel_rbac
 TEAM = "wild-grass-11dc.cloudflareaccess.com"
 AUD = "ba14a017cb32c2225d8b4ffc87e1241e0070eed1c275608f4694079f0a10e234"
 ADMIN_EMAIL = "mefistotales@gmail.com"
+SERVICE_CLIENT_ID = "00000000000000000000000000000000.access"
 
 
 def _b64u(data: bytes) -> str:
@@ -157,6 +158,7 @@ def env(tmp_path, monkeypatch, keys):
     monkeypatch.setenv("PANEL_CF_ACCESS_ADMIN_EMAIL", ADMIN_EMAIL)
     monkeypatch.delenv("PANEL_CF_ACCESS_ADMIN_USERNAME", raising=False)
     monkeypatch.delenv("PANEL_CF_ACCESS_ADMIN_NAME", raising=False)
+    monkeypatch.delenv("PANEL_CF_ACCESS_SERVICE_CLIENT_ID", raising=False)
     monkeypatch.delenv("ALLOW_LEGACY_ADMIN_TOKEN", raising=False)
     fetches = {"n": 0, "keys": [keys["main"].jwk()]}
 
@@ -198,7 +200,7 @@ def _audit_actions(db):
 
 
 def test_config_opt_in_and_validation(monkeypatch):
-    for k in ("PANEL_CF_ACCESS_ENABLED", "PANEL_CF_ACCESS_TEAM_DOMAIN", "PANEL_CF_ACCESS_AUD", "PANEL_CF_ACCESS_ADMIN_EMAIL"):
+    for k in ("PANEL_CF_ACCESS_ENABLED", "PANEL_CF_ACCESS_TEAM_DOMAIN", "PANEL_CF_ACCESS_AUD", "PANEL_CF_ACCESS_ADMIN_EMAIL", "PANEL_CF_ACCESS_SERVICE_CLIENT_ID"):
         monkeypatch.delenv(k, raising=False)
     assert cfa.load_config() is None
     monkeypatch.setenv("PANEL_CF_ACCESS_TEAM_DOMAIN", TEAM)
@@ -494,3 +496,131 @@ def test_dashboard_hides_password_form_for_cf_access(env):
 def test_health_flags_unchanged(env):
     b = env["client"].get("/health").json()
     assert b["publish_enabled"] is False and b["rbac_enabled"] is True
+
+
+# --- Service Token JWT (PANEL_CF_ACCESS_SERVICE_CLIENT_ID) ---
+
+
+def _service_claims(**over) -> dict:
+    now = int(time.time())
+    c = {
+        "aud": [AUD],
+        "iss": f"https://{TEAM}",
+        "common_name": SERVICE_CLIENT_ID,
+        "exp": now + 3600,
+        "iat": now - 5,
+        "nbf": now - 5,
+        "sub": "",
+        "type": "app",
+    }
+    c.update(over)
+    return c
+
+
+def test_service_client_id_config_validation(monkeypatch):
+    monkeypatch.setenv("PANEL_CF_ACCESS_ENABLED", "1")
+    monkeypatch.setenv("PANEL_CF_ACCESS_TEAM_DOMAIN", TEAM)
+    monkeypatch.setenv("PANEL_CF_ACCESS_AUD", AUD)
+    monkeypatch.setenv("PANEL_CF_ACCESS_ADMIN_EMAIL", ADMIN_EMAIL)
+    monkeypatch.delenv("PANEL_CF_ACCESS_SERVICE_CLIENT_ID", raising=False)
+
+    cfg = cfa.load_config()
+    assert cfg is not None and cfg.service_client_id == ""
+
+    monkeypatch.setenv("PANEL_CF_ACCESS_SERVICE_CLIENT_ID", "0123456789ABCDEF0123456789ABCDEF.access")
+    cfg = cfa.load_config()
+    assert cfg is not None and cfg.service_client_id == "0123456789abcdef0123456789abcdef.access"
+
+    for bad in ("gecersiz", "0000.access", "g" * 32 + ".access", "0" * 32 + ".other", "0" * 33 + ".access"):
+        monkeypatch.setenv("PANEL_CF_ACCESS_SERVICE_CLIENT_ID", bad)
+        cfg = cfa.load_config()
+        assert cfg is not None and cfg.service_client_id == ""
+
+
+def test_service_token_rejected_when_env_unset(env, keys):
+    cfg = cfa.load_config()
+    assert cfg is not None and cfg.service_client_id == ""
+    tok = keys["main"].token(env["dir"], _service_claims())
+    with pytest.raises(cfa.CfAccessError):
+        cfa.verify_assertion(tok, cfg)
+    assert cfa.verified_admin_email(tok, cfg) is None
+
+
+def test_service_token_valid_jwt_accepted(env, keys, monkeypatch):
+    monkeypatch.setenv("PANEL_CF_ACCESS_SERVICE_CLIENT_ID", SERVICE_CLIENT_ID)
+    cfg = cfa.load_config()
+    assert cfg is not None
+    tok = keys["main"].token(env["dir"], _service_claims(common_name=SERVICE_CLIENT_ID.upper()))
+    claims = cfa.verify_assertion(tok, cfg)
+    assert claims["common_name"] == SERVICE_CLIENT_ID.upper()
+    assert cfa.verified_admin_email(tok, cfg) == ADMIN_EMAIL
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "wrong_common_name",
+        "missing_common_name",
+        "wrong_aud",
+        "wrong_iss",
+        "expired",
+        "future_nbf",
+        "wrong_signature",
+        "tampered_payload",
+        "alg_none",
+        "wrong_email_with_matching_cn",
+    ],
+)
+def test_service_token_invalid_jwt_rejected(env, keys, monkeypatch, kind):
+    monkeypatch.setenv("PANEL_CF_ACCESS_SERVICE_CLIENT_ID", SERVICE_CLIENT_ID)
+    cfg = cfa.load_config()
+    d = env["dir"]
+    now = int(time.time())
+    if kind == "wrong_common_name":
+        tok = keys["main"].token(d, _service_claims(common_name="11111111111111111111111111111111.access"))
+    elif kind == "missing_common_name":
+        c = _service_claims()
+        del c["common_name"]
+        tok = keys["main"].token(d, c)
+    elif kind == "wrong_aud":
+        tok = keys["main"].token(d, _service_claims(aud=["0" * 64]))
+    elif kind == "wrong_iss":
+        tok = keys["main"].token(d, _service_claims(iss="https://baska.cloudflareaccess.com"))
+    elif kind == "expired":
+        tok = keys["main"].token(d, _service_claims(exp=now - 3600))
+    elif kind == "future_nbf":
+        tok = keys["main"].token(d, _service_claims(nbf=now + 3600))
+    elif kind == "wrong_signature":
+        tok = keys["other"].token(d, _service_claims(), header={"alg": "RS256", "kid": "kid-main"})
+    elif kind == "tampered_payload":
+        base_tok = keys["main"].token(d, _service_claims(common_name="11111111111111111111111111111111.access"))
+        h, _, s = base_tok.split(".")
+        tok = f"{h}.{_b64u(json.dumps(_service_claims()).encode())}.{s}"
+    elif kind == "alg_none":
+        tok = keys["main"].token(d, _service_claims(), header={"alg": "none", "kid": "kid-main"}, alg_none=True)
+    else:
+        tok = keys["main"].token(d, _service_claims(email="baskasi@example.com"))
+    assert cfa.verified_admin_email(tok, cfg) is None
+
+
+def test_api_service_token_header_alone_rejected_and_signed_jwt_creates_draft(env, keys, monkeypatch):
+    monkeypatch.setenv("PANEL_CF_ACCESS_SERVICE_CLIENT_ID", SERVICE_CLIENT_ID)
+    client = env["client"]
+
+    # Yalnız CF-Access-Client-Id başlığı (imzalı JWT olmadan) asla kabul edilmez
+    spoof = client.get("/api/auth/me", headers={"CF-Access-Client-Id": SERVICE_CLIENT_ID})
+    assert spoof.status_code == 401
+
+    # İmzalı Service Token JWT ile kimlik doğrulanır ve JSON gövdeyle taslak açılır (publish_enabled=False)
+    tok = keys["main"].token(env["dir"], _service_claims())
+    me = client.get("/api/auth/me", headers=_jwt_header(tok))
+    assert me.status_code == 200 and me.json()["user"]["auth_type"] == "cf_access"
+
+    created = client.post(
+        "/api/rbac/contents",
+        headers=_jwt_header(tok),
+        json_body={"title": "Servis jetonu taslağı", "screen": "climate", "summary": "örnek"},
+    )
+    assert created.status_code == 200, created.text
+    health = client.get("/health").json()
+    assert health["publish_enabled"] is False

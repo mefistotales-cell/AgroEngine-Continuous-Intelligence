@@ -202,8 +202,8 @@ def test_fetch_api_retries_429_and_scrubs_secrets():
             clock=lambda: 200.0,
             gizliler=("SECRET123",),
         )
-        assert False, "expected ValueError"
-    except ValueError as e:
+        assert False, "expected HTTPError"
+    except urllib.error.HTTPError as e:
         assert "SECRET123" not in str(e) and "Retry-After 3600s" in str(e)
         assert 3600.0 not in sleeps
 
