@@ -1,81 +1,72 @@
 {
- "aciklama": "Erişilemeyen kaynakların resmî alternatif kanalları (13 Aralık 2026). Sunucunun okuyamadığı kayıt kaynakları için kurumun KENDİ başka resmî giriş noktası: taşınan alan adı (ICRAF → CIFOR-ICRAF), kurumun haber ajansı alt alanı (IBGE), www ana makinesi (CSIRO, AMIS, USDA FAS), üst portal (TAGEM) ya da dil sürümü (Çin kurumları). Sunucuda `app.kaynak_kesfi --adaylar config/kaynak_onarim_adaylari.json --okuma` ile günde en çok bir kez ölçülür; yalnız ölçümdür, kayda ekleme insan incelemesiyle PR'dadır. Engel aşılmaz: robots yasağı olan (DSİ, Tarım ve Orman Bakanlığı) ve 403/402 veren kaynaklar için aynı kurumda başka uç denenmez; bu listede yoktur.",
- "adaylar": [
-  {
-   "name": "ICRAF · onarım: CIFOR-ICRAF",
-   "onarim_icin": "ICRAF",
-   "kategori": "arastirma_enstitusu",
-   "homepage": "https://www.cifor-icraf.org/",
-   "feed_url": "https://www.cifor-icraf.org/feed/",
-   "region": "Dünya",
-   "language": "en",
-   "bulut_hatasi": "Redirect outside approved publisher: https://www.landscapealliance.org/"
-  },
-  {
-   "name": "IBGE · onarım: Agência de Notícias",
-   "onarim_icin": "IBGE",
-   "kategori": "ulusal_tarim_kurumu",
-   "homepage": "https://agenciadenoticias.ibge.gov.br/",
-   "region": "Güney Amerika",
-   "language": "pt",
-   "bulut_hatasi": "SSLCertVerificationError: self-signed certificate (ibge.gov.br)"
-  },
-  {
-   "name": "CSIRO · onarım: www",
-   "onarim_icin": "CSIRO",
-   "kategori": "arastirma_enstitusu",
-   "homepage": "https://www.csiro.au/",
-   "region": "Okyanusya",
-   "language": "en",
-   "bulut_hatasi": "SSLError: WRONG_VERSION_NUMBER (csiro.au)",
-   "kesif_adresleri": [
-    "https://www.csiro.au/en/news"
-   ]
-  },
-  {
-   "name": "AMIS · onarım: www",
-   "onarim_icin": "AMIS",
-   "kategori": "uluslararasi_kurum",
-   "homepage": "https://www.amis-outlook.org/",
-   "region": "Dünya",
-   "language": "en",
-   "bulut_hatasi": "gaierror: No address associated with hostname (amis-outlook.org)"
-  },
-  {
-   "name": "USDA FAS · onarım: www",
-   "onarim_icin": "USDA FAS",
-   "kategori": "ulusal_tarim_kurumu",
-   "homepage": "https://www.fas.usda.gov/",
-   "region": "ABD",
-   "language": "en",
-   "bulut_hatasi": "no_feed_discovered (fas.usda.gov)"
-  },
-  {
-   "name": "TAGEM · onarım: araştırma portalı",
-   "onarim_icin": "TAGEM",
-   "kategori": "ulusal_tarim_kurumu",
-   "homepage": "https://arastirma.tarimorman.gov.tr/",
-   "region": "Türkiye",
-   "language": "tr",
-   "bulut_hatasi": "HTTP Error 404: NOT FOUND (/tagem)"
-  },
-  {
-   "name": "Çin İstatistik Bürosu · onarım: İngilizce",
-   "onarim_icin": "Çin İstatistik Bürosu",
-   "kategori": "ulusal_tarim_kurumu",
-   "homepage": "https://www.stats.gov.cn/english/",
-   "region": "Asya",
-   "language": "en",
-   "bulut_hatasi": "no_feed_discovered (www.stats.gov.cn)"
-  },
-  {
-   "name": "Çin Tarım Bakanlığı · onarım: Çince",
-   "onarim_icin": "Çin Tarım Bakanlığı",
-   "kategori": "ulusal_tarim_kurumu",
-   "homepage": "https://www.moa.gov.cn/",
-   "region": "Asya",
-   "language": "zh",
-   "bulut_hatasi": "no_feed_discovered (english.moa.gov.cn)"
-  }
- ]
+  "aciklama": "Erişilemeyen kaynakların resmî alternatif kanalları (13 Aralık 2026). Sunucunun okuyamadığı kayıt kaynakları için kurumun KENDİ başka resmî giriş noktası: taşınan alan adı (ICRAF → CIFOR-ICRAF), kurumun haber ajansı alt alanı (IBGE), www ana makinesi (CSIRO, AMIS, USDA FAS), üst portal (TAGEM) ya da dil sürümü (Çin kurumları). Sunucuda `app.kaynak_kesfi --adaylar config/kaynak_onarim_adaylari.json --okuma` ile günde en çok bir kez ölçülür; yalnız ölçümdür, kayda ekleme insan incelemesiyle PR'dadır. Engel aşılmaz: robots yasağı olan (DSİ, Tarım ve Orman Bakanlığı) ve 403/402 veren kaynaklar için aynı kurumda başka uç denenmez; bu listede yoktur.",
+  "adaylar": [
+    {
+      "name": "ICRAF · onarım: CIFOR-ICRAF",
+      "onarim_icin": "ICRAF",
+      "kategori": "arastirma_enstitusu",
+      "homepage": "https://www.cifor-icraf.org/",
+      "feed_url": "https://www.cifor-icraf.org/feed/",
+      "region": "Dünya",
+      "language": "en",
+      "bulut_hatasi": "Redirect outside approved publisher: https://www.landscapealliance.org/"
+    },
+    {
+      "name": "IBGE · onarım: Agência de Notícias",
+      "onarim_icin": "IBGE",
+      "kategori": "ulusal_tarim_kurumu",
+      "homepage": "https://agenciadenoticias.ibge.gov.br/",
+      "region": "Güney Amerika",
+      "language": "pt",
+      "bulut_hatasi": "SSLCertVerificationError: self-signed certificate (ibge.gov.br)"
+    },
+    {
+      "name": "CSIRO · onarım: www",
+      "onarim_icin": "CSIRO",
+      "kategori": "arastirma_enstitusu",
+      "homepage": "https://www.csiro.au/",
+      "region": "Okyanusya",
+      "language": "en",
+      "bulut_hatasi": "SSLError: WRONG_VERSION_NUMBER (csiro.au)",
+      "kesif_adresleri": [
+        "https://www.csiro.au/en/news"
+      ]
+    },
+    {
+      "name": "AMIS · onarım: www",
+      "onarim_icin": "AMIS",
+      "kategori": "uluslararasi_kurum",
+      "homepage": "https://www.amis-outlook.org/",
+      "region": "Dünya",
+      "language": "en",
+      "bulut_hatasi": "gaierror: No address associated with hostname (amis-outlook.org)"
+    },
+    {
+      "name": "USDA FAS · onarım: www",
+      "onarim_icin": "USDA FAS",
+      "kategori": "ulusal_tarim_kurumu",
+      "homepage": "https://www.fas.usda.gov/",
+      "region": "ABD",
+      "language": "en",
+      "bulut_hatasi": "no_feed_discovered (fas.usda.gov)"
+    },
+    {
+      "name": "Çin İstatistik Bürosu · onarım: İngilizce",
+      "onarim_icin": "Çin İstatistik Bürosu",
+      "kategori": "ulusal_tarim_kurumu",
+      "homepage": "https://www.stats.gov.cn/english/",
+      "region": "Asya",
+      "language": "en",
+      "bulut_hatasi": "no_feed_discovered (www.stats.gov.cn)"
+    },
+    {
+      "name": "Çin Tarım Bakanlığı · onarım: Çince",
+      "onarim_icin": "Çin Tarım Bakanlığı",
+      "kategori": "ulusal_tarim_kurumu",
+      "homepage": "https://www.moa.gov.cn/",
+      "region": "Asya",
+      "language": "zh",
+      "bulut_hatasi": "no_feed_discovered (english.moa.gov.cn)"
+    }
+  ]
 }
