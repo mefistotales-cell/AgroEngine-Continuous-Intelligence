@@ -142,6 +142,17 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 'duckdb>=1.1,<2'
+      - name: Parquet geçiş koruması (pdf-tables; manifest varsa data dalına yazmadan dur)
+        # PR-1: server-sync ve source-intake Parquet + MANIFEST.json'u yetkili arşiv yapar. pdf-tables henüz
+        # Parquet'e geçmedi (PR-4). Manifest varken eski research.duckdb'ye yazmak sonraki yazar turunda kaybolur;
+        # bu yüzden manifest varsa hazineye yazmadan ve data dalına push etmeden önce açık hatayla durulur.
+        run: |
+          if [ -e memory-data/archive/hazine/MANIFEST.json ]; then
+            echo "::error::data dalında archive/hazine/MANIFEST.json var: Parquet hazine yetkili arşiv. pdf-tables henüz Parquet'e geçmedi (PR-4); eski research.duckdb'ye yazılmadı ve data dalına push edilmedi."
+            exit 1
+          fi
+          echo "Parquet manifest yok; eski DuckDB akışı sürüyor."
+
       - name: Hazineye yaz
         run: |
           if [ -f incoming/pdf-tables.json ]; then
