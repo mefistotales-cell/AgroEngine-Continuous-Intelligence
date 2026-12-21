@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Alt-sistem kaynak onarım kuyruğu (onarim_kuyrugu.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aciklama",
+    "publish_enabled",
+    "guncelleme_tarihi",
+    "toplam_gorev",
+    "kok_neden_ozeti",
+    "gorevler"
+  ],
+  "properties": {
+    "aciklama": {
+      "type": "string",
+      "minLength": 10
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "guncelleme_tarihi": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "toplam_gorev": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "kok_neden_ozeti": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "gorevler": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kaynak_adi",
+          "alan_adi",
+          "region",
+          "kind",
+          "kok_neden",
+          "seviye",
+          "hedef_modul",
+          "oncelik",
+          "kanit",
+          "onerilen_duzeltme",
+          "durum",
+          "tespit_tarihi"
+        ],
+        "properties": {
+          "kaynak_adi": {
+            "type": "string",
+            "minLength": 2
+          },
+          "alan_adi": {
+            "type": "string",
+            "minLength": 3
+          },
+          "region": {
+            "enum": [
+              "ABD",
+              "Güney Amerika",
+              "Avrupa",
+              "Türkiye",
+              "Kanada",
+              "Asya",
+              "Afrika",
+              "Okyanusya",
+              "Dünya"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "official",
+              "research",
+              "media",
+              "industry"
+            ]
+          },
+          "kok_neden": {
+            "enum": [
+              "dns_hata",
+              "ssl_hata",
+              "robots_engeli",
+              "rate_limit_429",
+              "http_403",
+              "http_404",
+              "http_5xx",
+              "tasinmis_url",
+              "ayristirici_hatasi",
+              "bos_icerik",
+              "zaman_asimi",
+              "akis_bulunamadi",
+              "manuel_inceleme_bekliyor",
+              "bilinmeyen_hata"
+            ]
+          },
+          "seviye": {
+            "enum": [
+              "seviye_1",
+              "seviye_2",
+              "seviye_3"
+            ]
+          },
+          "hedef_modul": {
+            "type": "string",
+            "minLength": 5
+          },
+          "oncelik": {
+            "enum": [
+              "yuksek",
+              "orta",
+              "dusuk"
+            ]
+          },
+          "kanit": {
+            "type": "string",
+            "minLength": 3
+          },
+          "onerilen_duzeltme": {
+            "type": "string",
+            "minLength": 10
+          },
+          "durum": {
+            "enum": [
+              "acik",
+              "otomatik_onarildi",
+              "manuel_onay_bekliyor"
+            ]
+          },
+          "tespit_tarihi": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    }
+  }
+}
