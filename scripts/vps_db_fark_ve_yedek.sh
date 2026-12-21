@@ -171,7 +171,8 @@ except Exception: print("null")' "$CONFIG_PATH")"
   oom="$( (journalctl -k --no-pager 2>/dev/null | grep -ciE 'out of memory|killed process') || true)"
   JJ_SYSTEM="$("$PYTHON_BIN" -c 'import json,sys; m=(sys.argv[1].split()+["0"]*3)[:3]; d=(sys.argv[2].split()+["0","0","0","0%"])[:4]; o=sys.argv[3].strip()
 print(json.dumps({"mem_total_mib":int(m[0]),"mem_used_mib":int(m[1]),"mem_available_mib":int(m[2]),"disk_total_bytes":int(d[0]),"disk_used_bytes":int(d[1]),"disk_avail_bytes":int(d[2]),"disk_use_pct":d[3],"oom_event_count":int(o) if o.isdigit() else 0}))' "$mem" "$disk" "$oom")"
-  export JJ_SYSTEM JS_HOST="$(hostname -s 2>/dev/null || echo unknown)"
+  JS_HOST="$(hostname -s 2>/dev/null || echo unknown)"
+  export JJ_SYSTEM JS_HOST
   finish ok 0
 }
 
