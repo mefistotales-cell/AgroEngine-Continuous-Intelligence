@@ -1,7 +1,7 @@
 """Dağıtık toplama: paket zarfı, giden kutusu, onay, mükerrer önleme, yönlendirme ve hata senaryoları."""
 import gzip
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -58,7 +58,10 @@ def test_end_to_end_news_dedup_ack_and_rates(tmp_path):
         assert db.execute("SELECT count(*) FROM intake_versions").fetchone()[0] == 2
         assert db.execute("SELECT count(*) FROM server_packages").fetchone()[0] == 2
         assert db.execute("SELECT payload->>'title' FROM intake_versions WHERE identity LIKE '%aa.com.tr%'").fetchone()[0] == "GitHub sürümü"
-        o = tp.oranlar(db)
+        # Kayıt günü test verisinden gelir (2026-12-13); oranlar() son N günü okur. Sabit 7 günlük pencere
+        # 21 Aralık 2026'dan itibaren kaydı dışarıda bırakıp testi tarihe bağlı olarak kırıyordu.
+        gun = db.execute("SELECT min(gun) FROM kaynak_ortam_basari").fetchone()[0]
+        o = tp.oranlar(db, gun_sayisi=max(7, (date.today() - gun).days))
     assert o["TÜİK"]["sunucu"] == {"deneme": 1, "basari": 0, "oran": 0.0, "son_basari": None}
     assert tp.onaylari_uygula(state, archive) == 2 and not list((state / "outbox").glob("*.json.gz"))
 
@@ -125,20 +128,49 @@ def test_server_policy_github_reads_no_source(monkeypatch):
                         "sunucu_adaylari": {"adaylar": [{"publisher": "Yeni Kaynak", "url": "https://x.org/1"}]}})
     yon, ad = si.sunucu_durumu(getir=lambda u: durum.encode(), simdi=simdi)
     assert yon["FAO"] == "sunucu" and yon.get("Kayıtsız", yon["*"]) == "sunucu"
-    assert list(ad) == ["Yeni Kaynak"]
-    assert si.sunucu_durumu(getir=lambda u: durum.encode(), simdi=simdi.replace(day=15)) == ({}, {})  # sunucu kesik: acil yedek
+    assert list(ad) == ["Yeni Kaynak"] and si.sunucu_durumu.bayat is None
+    # Editör kararı (21 Aralık 2026): acil yedek kaldırıldı. Sunucu durumu bayatsa GitHub yine hiçbir kaynağı okumaz.
+    assert si.sunucu_durumu(getir=lambda u: durum.encode(), simdi=simdi.replace(day=15)) == ({"*": "sunucu"}, {})
+    assert "saat eski" in si.sunucu_durumu.bayat
 
 
-def test_github_skips_server_routed_sources_only_with_fresh_status(monkeypatch):
+def test_github_never_reads_sources_fresh_stale_or_unreachable(monkeypatch):
+    """GitHub yalnız geliştirme ve yayın yeridir (editör kararı, 21 Aralık 2026): taze, bayat ya da okunamayan
+    sunucu durumunda ve eski "karma" yönlendirmede ("github" değeri) bile her kaynak sunucuya yönlenir."""
     from app import source_intake as si
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     simdi = datetime(2026, 12, 13, 12, tzinfo=timezone.utc)
     durum = json.dumps({"kaynak_yonlendirme": {"uretildi": "20261213T020000Z", "kaynaklar": {"TMO": "sunucu", "FAO": "github"}}})
-    assert si.yonlendirme(getir=lambda u: durum.encode(), simdi=simdi) == {"TMO": "sunucu", "FAO": "github"}
-    assert si.yonlendirme(getir=lambda u: durum.encode(), simdi=simdi.replace(day=15)) == {}  # bayat
-    assert si.yonlendirme(getir=lambda u: (_ for _ in ()).throw(OSError("kesik")), simdi=simdi) == {}
+    assert si.yonlendirme(getir=lambda u: durum.encode(), simdi=simdi) == {"TMO": "sunucu", "FAO": "sunucu", "*": "sunucu"}
+    assert si.yonlendirme(getir=lambda u: durum.encode(), simdi=simdi.replace(day=15)) == {"*": "sunucu"}  # bayat
+    assert si.yonlendirme(getir=lambda u: (_ for _ in ()).throw(OSError("kesik")), simdi=simdi) == {"*": "sunucu"}
+    assert "OSError" in si.sunucu_durumu.bayat
+    assert si.yonlendirme(getir=lambda u: b"bozuk", simdi=simdi) == {"*": "sunucu"}
+    monkeypatch.setenv("AGROENGINE_YONLENDIRME", "0")  # eski elle açma anahtarı artık GitHub'a okuma yaptırmaz
+    assert si.yonlendirme(getir=lambda u: durum.encode(), simdi=simdi.replace(day=15)) == {"*": "sunucu"}
     monkeypatch.setenv("GITHUB_ACTIONS", "false")
-    assert si.yonlendirme(getir=lambda u: durum.encode(), simdi=simdi) == {}  # sunucuda yönlendirme yok
+    assert si.yonlendirme(getir=lambda u: durum.encode(), simdi=simdi) == {}  # sunucuda yönlendirme yok: sunucu okur
+
+
+def test_github_run_with_stale_status_queries_no_source(monkeypatch, tmp_path, capsys):
+    """Uçtan uca: bayat sunucu durumunda run() hiçbir kaynağa istek atmaz, uyarı verir, kaynaklar 'sunucuda' kalır."""
+    from app import source_intake as si
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr(si, "registry", lambda: [{"name": f"K{i}", "homepage": f"https://k{i}.org", "feed_url": f"https://k{i}.org/rss"}
+                                                 for i in range(5)])
+    cagri = []
+    monkeypatch.setattr(si, "read_source", lambda s, day: cagri.append(s["name"]) or {"name": s["name"], "status": "ok", "items": []})
+    bayat = json.dumps({"kaynak_yonlendirme": {"uretildi": "20200101T000000Z", "ilke": "sunucu", "kaynaklar": {}}})
+    monkeypatch.setattr(si, "sunucu_durumu", si.sunucu_durumu)
+    orijinal = si.sunucu_durumu
+    monkeypatch.setattr(si, "sunucu_durumu", lambda *a, **k: orijinal(getir=lambda u: bayat.encode()))
+    si.sunucu_durumu.saglik = None
+    import app.erisim_onarim as eo
+    monkeypatch.setattr(eo, "rapor", lambda results, day: {})
+    rapor = si.run(tmp_path)
+    assert cagri == []  # GitHub hiçbir kaynağı okumadı
+    assert {r["status"] for r in rapor["sources"]} == {"sunucuda"}
+    assert "::warning::Sunucu durumu güncel değil" in capsys.readouterr().out
 
 
 def test_ledger_does_not_count_routed_sources_as_failed(tmp_path):

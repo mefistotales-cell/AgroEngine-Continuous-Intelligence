@@ -24,9 +24,12 @@ Sitede otomatik yayın yine kapalıdır (`publish_enabled: false`). Her içerik 
   Sunucunun okuduğu her haber adayını GitHub'ın işleme zincirine taşır.
 - `app/source_intake.py` GitHub'da çalışırken `ilke: sunucu` görürse hiçbir kaynağı sorgulamaz. Kayıtta olup
   yönlendirmede görünmeyen kaynak da buna dahildir. Yalnız sunucunun adaylarını işler.
-- **Acil yedek.** `server-status.json` 24 saatten eskiyse ya da okunamazsa (sunucu kesik), GitHub o turda kaynakları
-  kendisi okur. Böylece bilgi akışı kopmaz. Bu yedeğin de kapanması isteniyorsa `sunucu_durumu` içindeki boş dönüş
-  "hiç okuma" olarak değiştirilir.
+- **Acil yedek kaldırıldı (editör kararı, 21 Aralık 2026).** Proje tek sunucudan çalışır; GitHub yalnız geliştirme ve
+  yayın yeridir. `server-status.json` 24 saatten eski, bozuk ya da okunamıyorsa da GitHub kaynak okumaz: o turda
+  sunucudan aday gelmez, `::warning::` düşer ve kaynaklar raporda "sunucu_sonucu_bilinmiyor" sayılır. Gerekçe: 21 Aralık
+  2026'da Server sync kesintisi yedeği tetikledi, GitHub 906 kaynağı okurken kaynak okuma işi 20 dakikalık sınırı aştı
+  ve `data` yazımı durdu. Bedeli: sunucu ya da Server sync durduğunda o süre haber işlenmez; kesinti hızla
+  giderilmelidir. Eski `AGROENGINE_YONLENDIRME=0` anahtarı artık GitHub'a okuma yaptırmaz.
 - `scripts/server/cycle.sh` `periyot <ad> <saat> <komut>`: adım en çok belirtilen aralıkta bir çalışır. Damga yalnız
   başarıda yazılır.
 

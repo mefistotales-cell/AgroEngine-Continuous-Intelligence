@@ -254,8 +254,8 @@ def test_is_akisinda_sikistirma_hatasi_boyut_denetimini_atlatmaz(tmp_path):
     i = wf.index("incoming=Path('incoming/research.duckdb')")
     blok = wf[wf.rfind("python - <<'PY'", 0, i):]
     blok = textwrap.dedent(blok[blok.index("\n") + 1:blok.index("\n          PY")])
-    assert blok.count("90_000_000") == 1
-    blok = blok.replace("90_000_000", "1")  # küçük deneme dosyası sınırı aşsın
+    # PR-1: birleştirme bloğu artık 90 MB ile durdurmaz; sınır commit öncesi data-kapisi'nda (aşağıda sınanır).
+    assert blok.count("90_000_000") == 0
     on = ("from app import consistency\n"
           "def _bozuk(*a, **k):\n    raise OSError('deneme: sikistirma')\n"
           "consistency.shrink_if_large = _bozuk\n")
@@ -273,9 +273,12 @@ def test_is_akisinda_sikistirma_hatasi_boyut_denetimini_atlatmaz(tmp_path):
     once = _icerik(hedef)
     r = subprocess.run([sys.executable, "merge.py"], cwd=tmp_path, capture_output=True, text=True,
                        env={**os.environ, "PYTHONPATH": str(KOK)})
-    assert r.returncode != 0
+    assert r.returncode == 0, r.stderr
     assert "Hazine sıkıştırılamadı: OSError" in r.stdout
-    assert "Archive exceeds Git data branch limit" in r.stderr
+    kapi = subprocess.run([sys.executable, "-P", "-m", "app.hazine_store", "data-kapisi", "memory-data/archive",
+                           "--sinir", "1"], cwd=tmp_path, capture_output=True, text=True,
+                          env={**os.environ, "PYTHONPATH": str(KOK)})
+    assert kapi.returncode != 0 and "SINIR_USTU" in kapi.stderr  # sıkıştırma hatası boyut kapısını atlatmaz
     assert _icerik(hedef)["intake_versions"] == once["intake_versions"]  # yerel kopyada eski kayıtlar aynen
     step = wf[wf.index("Merge research versions"):]
     sonraki = step[step.index("\n      - "):]

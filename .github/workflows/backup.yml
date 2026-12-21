@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/backup.yml'
       - 'scripts/backup_verify.py'
+      - 'app/hazine_store.py'
 permissions:
   contents: read
 concurrency:
@@ -38,7 +39,17 @@ jobs:
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
         run: |
           mkdir -p backup
-          cp data-branch/archive/research.duckdb backup/
+          # Parquet 2. adım PR-3: archive/hazine/MANIFEST.json varsa yetkili arşiv Parquet hazinedir; tamamı yedeklenir.
+          # Eski research.duckdb donmuş geri dönüş kopyası olarak (varsa) pakete girer ama doğrulamanın kaynağı değildir.
+          if [ -f data-branch/archive/hazine/MANIFEST.json ]; then
+            cp -a data-branch/archive/hazine backup/hazine
+            echo "Parquet hazine yedeklendi: $(find backup/hazine -type f | wc -l) dosya"
+            if [ -f data-branch/archive/research.duckdb ]; then cp data-branch/archive/research.duckdb backup/; fi
+          elif [ -d data-branch/archive/hazine ]; then
+            echo "::error::archive/hazine var ama MANIFEST.json yok; yarım Parquet hazine yedeklenmez"; exit 1
+          else
+            cp data-branch/archive/research.duckdb backup/
+          fi
           # K-007: tuik ve consistency de yedeklenir (backup_verify.py EXTRA_DBS; geri yüklemede tablo ve satır sayısı denetlenir)
           for db in tuik.duckdb consistency.duckdb; do
             if [ -f "data-branch/archive/$db" ]; then cp "data-branch/archive/$db" backup/; else echo "::error::$db data dalında yok"; exit 1; fi
@@ -87,6 +98,10 @@ jobs:
           gpg --batch --yes --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/pass" -o agroengine-archive.tar.gz -d "$PKG"
           tar -xzf agroengine-archive.tar.gz && cd ..
           python scripts/backup_verify.py verify restore
+          # Parquet hazine varsa geri yükleme provası research'ü kur ile yeniden kurar; kur başarısızsa iş düşer.
+          if [ -f data-branch/archive/hazine/MANIFEST.json ] && [ ! -f restore/hazine/MANIFEST.json ]; then
+            echo "::error::data dalında Parquet hazine var ama geri yüklenen yedekte hazine/MANIFEST.json yok"; exit 1
+          fi
       - name: Parola dosyasını sil
         if: always()
         run: rm -f "$RUNNER_TEMP/pass"

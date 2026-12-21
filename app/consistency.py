@@ -1667,6 +1667,9 @@ def _concurrent_change_since_backup(path, backup):
     return None
 
 
+SHRINK_LIMIT_ERROR = "Sıkıştırma sonrası boyut sınırı aşıldı"  # yalnız bu hata `shrink --no-enforce` ile uyarıya döner
+
+
 def shrink_if_large(archive, limit=SHRINK_AT, *, hard_limit=HARD_SIZE_LIMIT, max_extra_retries=MAX_SHRINK_EXTRA_RETRIES):
     """Hazine `limit`i aşınca canlı tabloları sıkıştırarak yeni dosyaya yazar (geçici köprü; kalıcı çözüm Parquet).
 
@@ -1824,7 +1827,7 @@ def _shrink_if_large_locked(path, *, limit=SHRINK_AT, hard_limit=HARD_SIZE_LIMIT
         }
         print("ARCHIVE_SHRINK", json.dumps(fail_summary, ensure_ascii=False))
         raise RuntimeError(
-            f"Sıkıştırma sonrası boyut sınırı aşıldı "
+            f"{SHRINK_LIMIT_ERROR} "
             f"(stage=shrink_if_large, file={path.name}, bytes={actual}, "
             f"last_attempt_bytes={last_after}, limit={hard_limit}, attempts={attempts_run})"
         )
@@ -2551,6 +2554,9 @@ def main(argv=None):
     sh.add_argument("--archive", required=True)
     sh.add_argument("--limit", type=int, default=SHRINK_AT)
     sh.add_argument("--hard-limit", type=int, default=HARD_SIZE_LIMIT)
+    # Parquet geçişi sonrası: çalışma kopyası data dalına yazılmaz, 90 MB'ı aşabilir. Sıkıştırma yine denenir; sonuç
+    # sınır üstünde kalırsa (özgün dosya yedekten korunmuş olarak) uyarı düşer, iş durmaz. Sınırı data-kapisi uygular.
+    sh.add_argument("--no-enforce", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "check-sizes":
         req = tuple(a.required)
@@ -2559,7 +2565,12 @@ def main(argv=None):
                             hard_limit=a.limit, enforce=not a.no_enforce)
         return
     if a.cmd == "shrink":
-        shrink_if_large(a.archive, limit=a.limit, hard_limit=a.hard_limit)
+        try:
+            shrink_if_large(a.archive, limit=a.limit, hard_limit=a.hard_limit)
+        except RuntimeError as e:
+            if not (a.no_enforce and str(e).startswith(SHRINK_LIMIT_ERROR)):
+                raise
+            print(f"::warning::Çalışma kopyası sıkıştırma sonrası sınır üstünde (data dalına yazılmaz): {e}")
         return
     if not Path(a.archive).exists():
         print("CONSISTENCY hazine yok")

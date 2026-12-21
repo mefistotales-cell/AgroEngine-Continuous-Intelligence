@@ -91,8 +91,11 @@ def test_api_failure_keeps_committed_data_archive(tmp_path,monkeypatch):
     wrapper.write_text("#!/bin/sh\nexec "+shlex.quote(sys.executable)+" \"$@\"\n")
     wrapper.chmod(0o755)
     env=dict(os.environ,GITHUB_RUN_ID="test",PATH=f"{shim}{os.pathsep}{os.environ.get('PATH','')}")
+    # PR-1: commit research.duckdb yerine Parquet + MANIFEST.json ekler; önceki adımların ürettiği hazine gerekir.
+    from app import hazine_store
+    hazine_store.parquet_yaz(work/"archive", "research")
     for name in ("Commit and push archive","Verify remote archive"):
-        subprocess.run(["bash","-e","-c",script(name)],cwd=work,env=env,check=True)
+        subprocess.run(["bash","-e","-c",script(name)],cwd=work,env=dict(env,PYTHONPATH=str(root)),check=True)
     import shutil
     shutil.copyfile(db,incoming/"research.duckdb")
     for name,obj in [("source-intake.json",items),("research-scoring.json",scoring),("corroboration-report.json",corroboration)]:
@@ -105,8 +108,10 @@ def test_api_failure_keeps_committed_data_archive(tmp_path,monkeypatch):
     monkeypatch.setenv("GITHUB_EVENT_NAME","push")
     monkeypatch.setenv("GITHUB_REPOSITORY","mefistotales-cell/AgroEngine-Continuous-Intelligence")
     with pytest.raises(HTTPError):review_queue.run(incoming,apply=True)
-    committed=git("show","refs/heads/data:archive/research.duckdb",cwd=remote).stdout
-    assert committed==db.read_bytes()
+    # PR-1: eski research.duckdb data dalına hiç yazılmaz (geri dönüş kopyası); kalıcı arşiv Parquet + manifest.
+    assert git("show","refs/heads/data:archive/hazine/MANIFEST.json",cwd=remote).stdout
+    eksik=subprocess.run(["git","show","refs/heads/data:archive/research.duckdb"],cwd=remote,capture_output=True)
+    assert eksik.returncode != 0
     assert history(incoming/"research.duckdb","2099-01-01")==set()
     assert "if: steps.editorial_issue.outcome == 'success'" in workflow
 
