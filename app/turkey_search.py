@@ -10,6 +10,7 @@ başarısız sayılır (sunucu kalp atışında "degraded" görünür); boş son
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -22,18 +23,20 @@ PER_GAP = 5
 NOTE = "Olası Türkiye karşılıkları (SearXNG, Türkçe arama). Eşleşme kanıtı değildir; editör inceler."
 # Arama motoru başına bağımsız ölçüm ve otomatik alternatif (V3 §4 arama eksikleri, 11 Aralık 2026).
 # SearXNG yanıtındaki `unresponsive_engines` ve sonuçların `engines` alanı motor başına sayılır. Sorgu sonuçsuz kalırsa
-# bir kez yedek motorlarla (o sorguda cevap vermeyenler hariç) yeniden aranır. Liste yalnız SearXNG'nin anahtarsız
-# genel motorlarıdır; SearXNG'de kapalı olan motor yok sayılır (ölçümde "sonuç yok" görünür, uydurma yapılmaz).
+# bir kez yedek motorlarla (o sorguda cevap vermeyenler ve devre kesici açık olanlar hariç) yeniden aranır. Liste yalnız
+# SearXNG'nin anahtarsız genel motorlarıdır; SearXNG'de kapalı olan motor yok sayılır.
 FALLBACK_ENGINES = ("duckduckgo", "brave", "startpage", "qwant", "mojeek", "wikipedia", "bing")
-ENGINE_NAME = __import__("re").compile(r"[a-z0-9][a-z0-9 ._-]{0,39}")
+ENGINE_NAME = re.compile(r"[a-z0-9][a-z0-9 ._-]{0,39}")
 # Çok dilli dünya araması (11 Aralık 2026): aynı eksik için Türkiye dışı kanıt adayları. Ürün adı AGROVOC'tan (FAO,
 # CC BY 4.0) o dilin tercih edilen adıdır; teknik terim gelişme başlığındaki İngilizce terim ve kısaltmalardır (çeviri
-# yapılmaz, uydurulmaz). Terim yoksa İngilizce dışı dilde aranmaz. Her döngüde İngilizce + sırayla bir dil (sunucu yükü).
+# yapılmaz, uydurulmaz). Terim yoksa aranmaz. Her döngüde İngilizce + sırayla bir dil (sunucu yükü).
 # Sonuçlar Türkiye karşılığı değildir: .tr alan adları alınmaz, ayrı tabloya (world_candidates) yazılır; kanıt değildir.
 WORLD_LANGS = ("es", "pt", "fr", "de", "it")
 WORLD_NOTE = ("Dünya kanıt adayları (SearXNG, çok dilli arama; ürün adı AGROVOC). Bağımsız kanıt değildir; "
               "aynı haberi yayan siteler ayrı kaynak sayılmaz; editör inceler.")
 AGROVOC_FILE = Path(__file__).resolve().parents[1] / "config" / "agrovoc_concepts.json"
+FILTERS_FILE = Path(__file__).resolve().parents[1] / "config" / "turkey_search_filters.json"
+_FILTERS_CACHE = {}
 
 
 # Gelişmeye özgü teknik terimlerin Türkçesi (sözlük; yapay zekâ kullanılmaz). Eşleşme yoksa terim alınmaz.
@@ -49,13 +52,80 @@ TERMS_TR = {
     "soil": "toprak", "water": "su", "feed": "yem", "vaccine": "aşı", "milk": "süt",
 }
 ACRONYM_STOP = {"USDA", "FAO", "EU", "US", "UK", "USA", "AB", "THE", "AND", "FOR", "NEW"}
-EN_STOP = {"the", "and", "for", "new", "with", "from", "into", "over", "their", "this", "that", "are", "is", "of", "to", "in",
-           "on", "at", "by", "as", "an", "a", "its", "it", "just", "more", "than", "how", "why", "what", "week", "news"}
+_TR_CHAR = r"a-zçğıöşü0-9"
+
+
+def _norm_tr(text):
+    return (text or "").replace("İ", "i").replace("I", "ı").lower()
+
+
+def load_filters(path=FILTERS_FILE):
+    """Kara liste, izinli tarım kurumları ve konu ilgililiği yapılandırmasını yükler (config/turkey_search_filters.json)."""
+    key = str(Path(path).resolve())
+    if key in _FILTERS_CACHE:
+        return _FILTERS_CACHE[key]
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    blocked = set()
+    for domains in (raw.get("kara_liste") or {}).values():
+        blocked.update(d.lower().strip() for d in domains if d)
+    path_prefixes = tuple(p.lower().strip().rstrip("/") for p in (raw.get("kara_liste_yol_onekleri") or []) if p)
+    allowed_ag = {d.lower().strip() for d in (raw.get("izinli_tarim_alanlari") or []) if d}
+    prefix_terms = tuple(sorted({_norm_tr(t.strip()) for t in (raw.get("ilgili_terimler") or []) if t.strip()}))
+    exact_terms = tuple(sorted({_norm_tr(t.strip()) for t in (raw.get("tam_kelime_terimler") or []) if t.strip()}))
+    prefix_re = re.compile(rf"(?<![{_TR_CHAR}])(?:" + "|".join(re.escape(t) for t in prefix_terms) + ")") if prefix_terms else None
+    exact_re = re.compile(rf"(?<![{_TR_CHAR}])(?:" + "|".join(re.escape(t) for t in exact_terms) + rf")(?![{_TR_CHAR}])") if exact_terms else None
+    compiled = {
+        "blocked_domains": blocked,
+        "blocked_path_prefixes": path_prefixes,
+        "allowed_ag_domains": allowed_ag,
+        "prefix_re": prefix_re,
+        "exact_re": exact_re,
+    }
+    _FILTERS_CACHE[key] = compiled
+    return compiled
+
+
+def _domain_in_set(host, domain_set):
+    if not host:
+        return False
+    return host in domain_set or any(host.endswith("." + d) for d in domain_set)
+
+
+def is_blocked(url, filters=None):
+    """Alan adı (tam veya alt alan adı) ya da yol öneki kara listedeyse True döner."""
+    f = load_filters() if filters is None else filters
+    u = urllib.parse.urlsplit(url or "")
+    host = (u.hostname or "").lower().removeprefix("www.")
+    if not host:
+        return True
+    if _domain_in_set(host, f["blocked_domains"]):
+        return True
+    host_path = host + (u.path or "").lower()
+    for prefix in f["blocked_path_prefixes"]:
+        if host_path == prefix or host_path.startswith(prefix + "/"):
+            return True
+    return False
+
+
+def is_relevant(url, title="", snippet="", filters=None):
+    """Kara listede olmayan adayın tarım/hayvancılık konu ilgililiğini denetler."""
+    f = load_filters() if filters is None else filters
+    if is_blocked(url, f):
+        return False
+    d = domain(url)
+    if _domain_in_set(d, f["allowed_ag_domains"]):
+        return True
+    path_text = urllib.parse.unquote(urllib.parse.urlsplit(url or "").path or "")
+    text = _norm_tr(f"{title or ''} {snippet or ''} {path_text}")
+    if f["prefix_re"] and f["prefix_re"].search(text):
+        return True
+    if f["exact_re"] and f["exact_re"].search(text):
+        return True
+    return False
 
 
 def _acronyms(words):
     """Kısaltmalar (CIMMYT, UAV). Başlığın çoğu büyük harfse (ör. 'GROWING TOGETHER') kısaltma sayılmaz."""
-    import re
     upper = [w for w in words if w.isupper()]
     if words and len(upper) * 2 > len(words):
         return []
@@ -64,7 +134,6 @@ def _acronyms(words):
 
 def query_for(gap):
     """Ürün (Türkçe) + gelişmeye özgü terimler + Türkiye. Terim yoksa ürün + konu + Türkiye (seo_phrase)."""
-    import re
     from app.comparison.draft import seo_phrase
     from app.comparison.gaps import PRODUCT_TR
     title = gap.get("development_title") or ""
@@ -99,16 +168,12 @@ def _labels(path=AGROVOC_FILE):
 
 
 def world_query(gap, lang, labels=None):
-    """AGROVOC ürün adı (o dilde) + başlıktaki İngilizce teknik terimler. Kurulamazsa None (aranmaz)."""
-    import re
+    """AGROVOC ürün adı (o dilde) + sözlükteki tarım terimleri/kısaltmalar. Eşleşme yoksa None (rastgele kelime alınmaz)."""
     labels = _labels() if labels is None else labels
     subjects = gap.get("subjects") or []
     product = labels.get((subjects[0], lang)) if subjects else None
     words = re.findall(r"[A-Za-z][A-Za-z\-]+", gap.get("development_title") or "")
     terms = list(dict.fromkeys(_acronyms(words)[:2] + [w.lower() for w in words if w.lower() in TERMS_TR]))[:3]
-    if lang == "en" and product and not terms:
-        # Başlık zaten İngilizce: sözlük terimi yoksa başlığın anlamlı kelimeleri (ürün adı ve sayılar hariç) kullanılır.
-        terms = [w.lower() for w in words if len(w) > 3 and w.lower() not in EN_STOP and w.lower() not in product.split()][:3]
     if not product or not terms:
         return None
     return " ".join([product, *terms])
@@ -119,19 +184,17 @@ def country_tld(domain_name):
     return last if len(last) == 2 and last.isalpha() else None
 
 
-def world_candidates(payload, limit=PER_GAP):
-    """Türkiye dışı adaylar: .tr alan adı alınmaz; alan adı başına tek sonuç; yalnızca http(s)."""
+def world_candidates(payload, limit=PER_GAP, filters=None):
+    """Türkiye dışı adaylar: kara liste ve ilgililikten geçer; .tr alınmaz; alan adı başına tek sonuç; yalnız http(s)."""
     return [{**{k: r[k] for k in ("url", "domain", "title", "snippet", "engines")}, "country_tld": country_tld(r["domain"])}
-            for r in candidates(payload, limit=50) if not r["turkish_domain"]][:limit]
+            for r in candidates(payload, limit=50, filters=filters) if not r["turkish_domain"]][:limit]
 
 
 def recently_searched(archive, hours=72):
     """Hazinede son `hours` saatte adayı kaydedilmiş eksikler (yeniden aranmaz)."""
     if not archive or not Path(archive).exists():
         return set()
-    from contextlib import closing
     from datetime import datetime, timedelta, timezone
-    import duckdb
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y%m%dT%H%M%SZ")
     from app.consistency import open_archive_db
     with open_archive_db(str(archive), read_only=True) as db:
@@ -163,8 +226,8 @@ def _engine(name):
     return name if ENGINE_NAME.fullmatch(name) else None
 
 
-def tally(payload, stats):
-    """Bir SearXNG yanıtını motor başına sayar: sonuç getiren, cevap vermeyen (nedeniyle). stats yerinde güncellenir."""
+def tally(payload, stats, breaker_state=None, now=None):
+    """Bir SearXNG yanıtını motor başına sayar ve varsa ortak devre kesiciyi (app/oz_onarim.py) günceller."""
     payload = payload if isinstance(payload, dict) else {}
     seen = set()
     for r in payload.get("results", []) or []:
@@ -177,6 +240,7 @@ def tally(payload, stats):
     for e in seen:
         stats[e]["sorgu_yaniti"] += 1
     down = []
+    down_reasons = []
     for row in payload.get("unresponsive_engines", []) or []:
         name, reason = (row + [None, None])[:2] if isinstance(row, list) else (row, None)
         e = _engine(name)
@@ -187,21 +251,38 @@ def tally(payload, stats):
         r = str(reason or "bilinmiyor")[:60]
         s["nedenler"][r] = s["nedenler"].get(r, 0) + 1
         down.append(e)
+        down_reasons.append((e, r))
+    if breaker_state is not None:
+        from app import oz_onarim
+        for e in seen:
+            oz_onarim.motor_durumu_guncelle(breaker_state, e, basarili=True, simdi=now)
+        for e, r in down_reasons:
+            oz_onarim.motor_durumu_guncelle(breaker_state, e, basarili=False, neden=r, simdi=now)
     return down
 
 
-def search_measured(query, stats, fetcher=None, base=SEARX, lang="tr"):
-    """Ölçümlü arama: sonuçsuz kalırsa bir kez yedek motorlarla (cevap vermeyenler hariç) yeniden aranır.
-    Dönüş: (yanıt, kullanılan yol). Bağlantı hatası çağırana gider (SearXNG kapalı: 'unavailable')."""
-    payload = search(query, fetcher, base, lang=lang)
-    down = tally(payload, stats)
+def _tripped_engines(breaker_state, now=None):
+    if not breaker_state:
+        return set()
+    from app import oz_onarim
+    return {e for e in breaker_state
+            if oz_onarim.motor_devre_karari(breaker_state, e, simdi=now)["eylem"] == "devre_kesik"}
+
+
+def search_measured(query, stats, fetcher=None, base=SEARX, lang="tr", breaker_state=None, now=None):
+    """Ölçümlü arama: ortak devre kesici (app/oz_onarim.py) açık olan motorlar atlanır; sonuçsuz kalırsa yedek denenir."""
+    tripped = _tripped_engines(breaker_state, now=now)
+    initial_engines = [e for e in FALLBACK_ENGINES if e not in tripped] if tripped else None
+    payload = search(query, fetcher, base, engines=initial_engines, lang=lang)
+    down = tally(payload, stats, breaker_state=breaker_state, now=now)
     if (payload or {}).get("results"):
         return payload, "ilk"
-    yedek = [e for e in FALLBACK_ENGINES if e not in down]
+    tripped = _tripped_engines(breaker_state, now=now)
+    yedek = [e for e in FALLBACK_ENGINES if e not in down and e not in tripped]
     if not yedek:
         return payload, "ilk (yedek motor kalmadı)"
     payload2 = search(query, fetcher, base, engines=yedek, lang=lang)
-    tally(payload2, stats)
+    tally(payload2, stats, breaker_state=breaker_state, now=now)
     return payload2, "yedek: " + ",".join(yedek)
 
 
@@ -219,8 +300,9 @@ def domain(url):
     return host.removeprefix("www.")
 
 
-def candidates(payload, limit=PER_GAP):
-    """Türkiye alan adları (.tr) önce; aynı alan adından tek sonuç; yalnızca http(s) adresleri."""
+def candidates(payload, limit=PER_GAP, filters=None):
+    """Önce kara liste + konu ilgililiği elemesi, SONRA .tr önceliği; alan adı başına tek sonuç; yalnız http(s)."""
+    f = load_filters() if filters is None else filters
     seen, rows = set(), []
     for r in payload.get("results", []):
         url = r.get("url") or ""
@@ -229,9 +311,13 @@ def candidates(payload, limit=PER_GAP):
         d = domain(url)
         if not d or d in seen:
             continue
+        title = (r.get("title") or "")[:200]
+        snippet = (r.get("content") or "")[:300]
+        if is_blocked(url, f) or not is_relevant(url, title, snippet, f):
+            continue
         seen.add(d)
-        rows.append({"url": url, "domain": d, "title": (r.get("title") or "")[:200],
-                     "snippet": (r.get("content") or "")[:300], "engines": r.get("engines", [])[:5],
+        rows.append({"url": url, "domain": d, "title": title,
+                     "snippet": snippet, "engines": r.get("engines", [])[:5],
                      "turkish_domain": d.endswith(".tr")})
     rows.sort(key=lambda r: not r["turkish_domain"])
     return rows[:limit]
@@ -248,13 +334,13 @@ def run(output, fetcher=None, base=SEARX, archive=None, langs=None):
     langs = langs_for() if langs is None else langs
     labels, world, world_error = _labels(), [], None
     gaps = json.loads((p / "gaps-report.json").read_text())["gaps"]
-    items, status, error, stats, queries = [], "ok", None, {}, 0
+    items, status, error, stats, queries, breaker_state = [], "ok", None, {}, 0, {}
     recent = recently_searched(archive)  # önceki aramalar hazinede: tekrar aranmaz
     for g in select([g for g in gaps if g["id"] not in recent]):
         query = query_for(g)
         try:
             queries += 1
-            payload, path = search_measured(query, stats, fetcher, base)
+            payload, path = search_measured(query, stats, fetcher, base, breaker_state=breaker_state)
             rows = candidates(payload)
         except Exception as e:  # SearXNG kapalı ya da yanıt bozuk: sonuçsuzluk "karşılık yok" sayılmaz
             status, error = "unavailable", f"{type(e).__name__}: {str(e)[:200]}"
@@ -267,13 +353,17 @@ def run(output, fetcher=None, base=SEARX, archive=None, langs=None):
                 continue
             try:
                 queries += 1
-                wp, wpath = search_measured(wq, stats, fetcher, base, lang=lang)
+                wp, wpath = search_measured(wq, stats, fetcher, base, lang=lang, breaker_state=breaker_state)
             except Exception as e:  # dünya araması düşerse Türkiye araması etkilenmez; hata kaydedilir
                 world_error = f"{type(e).__name__}: {str(e)[:200]}"
                 break
             world.append({"gap_id": g["id"], "lang": lang, "query": wq, "path": wpath, "results": world_candidates(wp)})
+    from app import oz_onarim
+    devre_kesici = {e: oz_onarim.motor_devre_karari(breaker_state, e) for e in sorted(breaker_state)
+                    if oz_onarim.motor_devre_karari(breaker_state, e)["eylem"] == "devre_kesik"}
     report = {"status": status, "error": error, "note": NOTE, "searched": len(items), "reused": len(recent),
               "engines": engine_summary(stats, queries),
+              "devre_kesici": devre_kesici,
               "fallback_used": sum(i["path"].startswith("yedek") for i in items + world),
               "world": world, "world_langs": langs, "world_error": world_error, "world_note": WORLD_NOTE,
               "world_candidates": sum(len(w["results"]) for w in world),

@@ -104,3 +104,25 @@ def test_bekci_gecmis_okunamazsa_tetikler_ve_kaydeder(tmp_path):
     assert gw.kick(r, tmp_path / "k.json", token="t", now=NOW, opener=lambda u, b: sent.append(u) or 204,
                    kosu_getir=bozuk) == ["Server sync"]
     assert "karar alınamadı" in r["oz_onarim"]["Server sync"]["neden"]
+
+def test_motor_engeli_imzalari_taninir():
+    for msg in ("CAPTCHA required", "Access Denied", "HTTP 403 Forbidden", "HTTP 429 Too Many Requests", "too many requests"):
+        t = oz.teshis(msg)
+        assert t["imza"] == "motor_engeli" and t["tur"] == "gecici", msg
+
+
+def test_motor_devre_kesici_soguma_ve_iyilesme():
+    durum = {}
+    ayar = {**AYAR, "motor_soguma_saniye": 600}
+    # CAPTCHA / access denied doğrudan devreyi açar
+    k = oz.motor_durumu_guncelle(durum, "google", basarili=False, neden="CAPTCHA", simdi=1000.0, ayar=ayar)
+    assert k["eylem"] == "devre_kesik"
+    d1 = oz.motor_devre_karari(durum, "google", simdi=1200.0, ayar=ayar)
+    assert d1["eylem"] == "devre_kesik" and d1["kalan_saniye"] == 400.0 and d1["imza"] == "motor_engeli"
+    # Soğuma süresi dolunca yeniden denenir
+    d2 = oz.motor_devre_karari(durum, "google", simdi=1601.0, ayar=ayar)
+    assert d2["eylem"] == "kullan"
+    # Başarı gelince devre kendiliğinden kapanır
+    oz.motor_durumu_guncelle(durum, "google", basarili=True, simdi=1605.0, ayar=ayar)
+    d3 = oz.motor_devre_karari(durum, "google", simdi=1610.0, ayar=ayar)
+    assert d3["eylem"] == "kullan" and d3["ardisik_hata"] == 0
