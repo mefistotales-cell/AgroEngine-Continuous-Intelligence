@@ -689,7 +689,68 @@ def coverage(inv=None, closures=None, rejected=()):
             "not": "Kapanmış sayılan eksik yalnız insan doğrulamalıdır; motor denetimi en çok 'kismi' yazar."}
 
 
-def run(output, db_path=None, curated=None, reviewed=None, day=None):
+def from_cozum_kesfi(output, en_cok_gorev=5):
+    """kuyruk_kesfi (app.cozum_kesfi) çıktılarından doğrulanmış https:// aday çözümleri bilgi hazinesine dönüştürür.
+
+    Yalnız en az bir çözüm cümlesi ve geçerli https:// kaynağı olan kayıtlar alınır; doğrulama düzeyi
+    'künye' olarak işaretlenir (tam metin ve Türkiye saha doğrulaması yapılmadan kesin kanıt sayılmaz).
+    """
+    kok = Path(output) / "kuyruk-kesfi"
+    if not kok.is_dir():
+        return []
+    out = []
+    for yol in sorted(kok.glob("*/cozum-kesfi.json")):
+        try:
+            veri = json.loads(yol.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(veri, dict):
+            continue
+        gorev_id = yol.parent.name[:64]
+        konu = str(veri.get("konu") or "")[:120]
+        urun = str(veri.get("urun") or "")[:80]
+        il = str(veri.get("il") or "-")[:80]
+        eklenen = 0
+        for a in veri.get("adaylar") or []:
+            if eklenen >= en_cok_gorev or not isinstance(a, dict):
+                continue
+            cozumler = a.get("cozumler") or []
+            if not cozumler:
+                continue
+            kaynaklar = []
+            doi = str(a.get("doi") or "").strip()
+            if doi and not doi.startswith(("http://", "https://")):
+                kaynaklar.append(f"https://doi.org/{doi}")
+            for u in [a.get("url")] + list(a.get("acik_kopyalar") or []):
+                u_str = str(u or "").strip()
+                if u_str.startswith("https://") and u_str not in kaynaklar:
+                    kaynaklar.append(u_str)
+            kaynaklar = kaynaklar[:5]
+            if not kaynaklar:
+                continue
+            baslik = str(a.get("baslik") or "").strip()[:300]
+            if not baslik:
+                continue
+            ilk_cozum = str((cozumler[0] or {}).get("cumle") if isinstance(cozumler[0], dict) else cozumler[0])[:400]
+            subjects = [s for s in (urun, konu) if s]
+            olculmus = sum(1 for c in cozumler if isinstance(c, dict) and c.get("tur") == "olculmus_etki")
+            anahtar = f"kesif:{doi or str(a.get('anahtar') or baslik)[:80]}|{gorev_id}"
+            payload = {
+                "title": baslik,
+                "subjects": subjects or ["tarım"],
+                "finding": ilk_cozum or "aday çözüm özeti",
+                "location": il or "-",
+                "design": "aday çözüm özeti (cozum_kesfi)",
+                "verification": "künye",
+                "gorev_id": gorev_id,
+                "measured_effects": olculmus,
+            }
+            out.append(entry("research", anahtar, payload, kaynaklar, origin="science"))
+            eklenen += 1
+    return out
+
+
+def run(output, db_path=None, curated=None, reviewed=None, day=None, kesif_besle=False):
     p = Path(output)
     day = day or date.today().isoformat()
     load = lambda name: json.loads((p / name).read_text()) if (p / name).exists() else None
@@ -702,6 +763,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
         + from_citations(load("agris-seed.json")) \
+        + from_cozum_kesfi(p) \
         + from_agtech() + from_feed() + from_field_trials() + from_gap_research() + from_market()
     closures, rejected = from_closures(load("gap-closures.json"))
     gap_research = from_gap_research()
@@ -718,6 +780,22 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None):
         (p / "bilgi-kapsami.json").write_text(json.dumps(cov, ensure_ascii=False, indent=2))
         (p / "eksik-sirasi.json").write_text(json.dumps(queue(inv, latest(db_path or p / "research.duckdb", ["gap_closure"])),
                                                         ensure_ascii=False, indent=2))
+    kesif_kayitlari = from_cozum_kesfi(p)
+    if kesif_besle or kesif_kayitlari:
+        proje_adaylari = [
+            {"key": e["key"], "title": e["payload"]["title"], "subjects": e["payload"]["subjects"],
+             "measured_effects": e["payload"].get("measured_effects", 0), "sources": e["sources"],
+             "dogrulama": "aday"}
+            for e in kesif_kayitlari if e["payload"].get("measured_effects", 0) > 0
+        ][:20]
+        ogren_rapor = {
+            "kesif_aday_sayisi": len(kesif_kayitlari),
+            "proje_taslak_adaylari": proje_adaylari,
+            "knowledge_inserted": result.get("inserted", 0),
+            "knowledge_updated": result.get("updated", 0),
+            "publish_enabled": False,
+        }
+        (p / "ogren-uret.json").write_text(json.dumps(ogren_rapor, ensure_ascii=False, indent=2), encoding="utf-8")
     (p / "knowledge-report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     print(json.dumps(result, ensure_ascii=False))
     return result
@@ -729,8 +807,9 @@ def main(argv=None):
     a.add_argument("--db")
     a.add_argument("--curated", default="config/knowledge_entries.json")
     a.add_argument("--reviewed", default="reviewed-evidence")
+    a.add_argument("--kesif-besle", action="store_true", help="kuyruk_kesfi adaylarını bilgi hazinesine işleyip ogren-uret.json yaz")
     args = a.parse_args(argv)
-    return run(args.output, args.db, args.curated, args.reviewed)
+    return run(args.output, args.db, args.curated, args.reviewed, kesif_besle=args.kesif_besle)
 
 
 if __name__ == "__main__":
