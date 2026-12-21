@@ -21260,5 +21260,23 @@
     "discovery_method": "api",
     "access_note": "TAGEM/TOB hakemli dergisi (21 Aralık 2026): OpenAlex kaynak kaydı S4210175741, ISSN-L 2148-8770 (canlı doğrulama HTTP 200, MAREM Eğirdir hakemli dergisi; son 365 günde 10 makale). Haftalık (pazartesi) okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir.",
     "okuma_gunu": "pazartesi"
+  },
+  {
+    "name": "Strateji ve Bütçe Başkanlığı Faaliyet Raporları (sp.gov.tr — TOB/TAGEM)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.sp.gov.tr/kurum/tarim-ve-orman-bakanligi/",
+    "topics": [
+      "policy",
+      "production",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": "https://www.sp.gov.tr/faaliyet_raporu/feed/",
+    "enabled": true,
+    "filter": "agri_only",
+    "discovery_method": "rss",
+    "access_note": "21 Aralık 2026 alternatif resmî portal taraması: robots.txt izinli (yalnız /wp-admin/ kapalı), RSS /faaliyet_raporu/feed/ ve WP medya arşivi HTTP 200; 2014–2025 TOB/GTHB İdare Faaliyet Raporları (TAGEM bölümleri ve 2023 17/17 gösterge doğrulaması dahil) canlı doğrulandı."
   }
 ]
