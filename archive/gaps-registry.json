@@ -20406,7 +20406,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -20424,7 +20424,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agee.2026.110848",
+          "url": "https://doi.org/10.1016/j.agee.2026.110848",
+          "title": "Short-term spatial vegetation legacies and clustered dung-deposition patterns following sheep grazing in temporary grasslands within integrated crop-livestock systems",
+          "year": 2026,
+          "venue": "Agriculture, Ecosystems &amp; Environment",
+          "authors": [
+            "Kambiré, Sami Joseph",
+            "Bughin, Arthur",
+            "Dossogne, Gaëlle",
+            "Desjardins, Alex",
+            "Philippart, Julien",
+            "Colinet, Gilles",
+            "Beckers, Yves",
+            "Bastin, Jean-François",
+            "Taofic, Alabi",
+            "De Clerck, Caroline",
+            "Bindelle, Jérôme"
+          ],
+          "cited_by": 0,
+          "term_overlap": 19,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242020102"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "0db74e11b56bb5ad",
@@ -20445,7 +20474,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -20463,7 +20492,27 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.smallrumres.2026.107946",
+          "url": "https://doi.org/10.1016/j.smallrumres.2026.107946",
+          "title": "Breeding objectives, trait preferences, and selection criteria of stud Kalahari Red Goat breeders in South Africa: A participatory ranking study towards selection index development",
+          "year": 2026,
+          "venue": "Small Ruminant Research",
+          "authors": [
+            "Nkgapele, Katlego Precious",
+            "Tada, Obert"
+          ],
+          "cited_by": 0,
+          "term_overlap": 18,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0921448826002464/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7240558462"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "106f8013cbc29ca2",
@@ -20545,7 +20594,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -20563,7 +20612,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/vetsci13121399",
+          "url": "https://doi.org/10.3390/vetsci13121399",
+          "title": "Synergistic Nutritional Regulation in Poultry: Combining Black Soldier Fly (Hermetia illucens) with Natural Feed Additives to Optimize Growth Performance, Gut Health, and Sustainable Production",
+          "year": 2026,
+          "venue": "Veterinary Sciences",
+          "authors": [
+            "El-Sabrout, Karim",
+            "Yıldırım, Arda",
+            "Buonaiuto, Giovanni"
+          ],
+          "cited_by": 0,
+          "term_overlap": 20,
+          "open_access": "https://www.mdpi.com/2306-7381/13/12/1399/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252734486"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "16b25d894f7f96e1",
@@ -20814,7 +20884,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -20832,7 +20902,37 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s11250-026-05522-8",
+          "url": "https://doi.org/10.1007/s11250-026-05522-8",
+          "title": "Retrospective study on bovine neurological disorders in central Argentina",
+          "year": 2026,
+          "venue": "Tropical Animal Health and Production",
+          "authors": [
+            "Marrón, Yolanda",
+            "Fernández Tovo, Martina",
+            "Fiorentino, María Andrea",
+            "Verna, Andrea",
+            "Poo, Juan",
+            "Lloberas, Mercedes",
+            "Recalt, Verónica",
+            "Scioli, Valeria",
+            "García, Juan A.",
+            "Morrell, Eleonora",
+            "Miqueo, Evangelina",
+            "Cantón, Germán"
+          ],
+          "cited_by": 0,
+          "term_overlap": 6,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250351578"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "23eb2619d7893eab",
@@ -21123,13 +21223,14 @@
         "rice"
       ],
       "evidence": [
-        "https://doi.org/10.1007/s42729-026-03774-9"
+        "https://doi.org/10.1007/s42729-026-03774-9",
+        "https://doi.org/10.1016/j.agee.2021.107320"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -21147,7 +21248,29 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agee.2021.107320",
+          "url": "https://doi.org/10.1016/j.agee.2021.107320",
+          "title": "Replacing nitrogen fertilizer with nitrogen-fixing cyanobacteria reduced nitrogen leaching in red soil paddy fields",
+          "year": 2021,
+          "venue": "Agriculture, Ecosystems &amp; Environment",
+          "authors": [
+            "Song, Xuening",
+            "Zhang, Jinli",
+            "Peng, Chengrong",
+            "Li, Dunhai"
+          ],
+          "cited_by": 82,
+          "term_overlap": 6,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3128169832"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "3d82ef096ea9b443",
@@ -21231,7 +21354,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -21249,7 +21372,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.psj.2026.108252",
+          "url": "https://doi.org/10.1016/j.psj.2026.108252",
+          "title": "Research note: Energy values of hemp heart fines for broiler chickens determined using the regression method",
+          "year": 2026,
+          "venue": "Poultry Science",
+          "authors": [
+            "Oluwayemi, Samuel O",
+            "Alagbe, Emmanuel Oluwabukunmi",
+            "Aderibigbe, Ayodeji Simeon"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0032579126018894/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250365204"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4902dbf64d254d4e",
@@ -21331,7 +21475,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -21349,7 +21493,29 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1108/jadee-06-2026-0493",
+          "url": "https://doi.org/10.1108/jadee-06-2026-0493",
+          "title": "Credit, community and choice of technology: a joint estimation of hybrid rice adoption among Indonesian smallholders",
+          "year": 2026,
+          "venue": "Journal of Agribusiness in Developing and Emerging Economies",
+          "authors": [
+            "Drajat, Dena",
+            "Hartono, Djoni",
+            "Widyawati, Diah",
+            "Wisana, I Dewa Gede Karma"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252843230"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4d7068bd05ebbe8b",
@@ -21436,7 +21602,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -21454,7 +21620,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.lwt.2026.120383",
+          "url": "https://doi.org/10.1016/j.lwt.2026.120383",
+          "title": "Integrated physicochemical-sensory-chemometric profiling reveals oleic acid and umami response as candidate non-texture indicators of consumer acceptability in lamb meat from a novel hybrid sheep breed",
+          "year": 2026,
+          "venue": "LWT",
+          "authors": [
+            "Quan, Kai",
+            "Han, Haoyuan",
+            "Liu, Kun",
+            "Wei, Caihong",
+            "Wang, Huihua",
+            "Jin, Meilin",
+            "Sun, Wei",
+            "Shi, Huibin",
+            "Wang, Shanhe",
+            "Li, Jun"
+          ],
+          "cited_by": 0,
+          "term_overlap": 22,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0023643826013952/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252558678"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4fd2b350035ae65c",
@@ -21945,7 +22139,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -21963,7 +22157,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.animal.2026.102054",
+          "url": "https://doi.org/10.1016/j.animal.2026.102054",
+          "title": "Phase-stratified genome-wide association study reveals recurrent and phase-restricted association signals for egg weight and egg shape index in Wuhua Yellow chickens",
+          "year": 2026,
+          "venue": "animal",
+          "authors": [
+            "Li, W.",
+            "Jie, L.",
+            "Qiu, Z.",
+            "Zhang, M.",
+            "Peng, D.",
+            "Ming, S.",
+            "Weng, Z.",
+            "Xu, Y.",
+            "Du, B.",
+            "Huang, X."
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S1751731126003010/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252549886"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6625a99aaac1cb73",
@@ -22132,7 +22354,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -22150,7 +22372,30 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.prevetmed.2026.107103",
+          "url": "https://doi.org/10.1016/j.prevetmed.2026.107103",
+          "title": "A qualitative study exploring perceptions of disease risk and management practices among backyard poultry keepers in Ontario, Canada",
+          "year": 2026,
+          "venue": "Preventive Veterinary Medicine",
+          "authors": [
+            "Murray, Breanne S.",
+            "Greer, Amy L.",
+            "Grant, Lauren E.",
+            "Paphitis, Katherine",
+            "Spence, Kelsey L."
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://doi.org/10.1016/j.prevetmed.2026.107103",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7248815669"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6c2df2452c37de31",
@@ -22491,7 +22736,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -22509,7 +22754,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/foods15244585",
+          "url": "https://doi.org/10.3390/foods15244585",
+          "title": "Fruit Wood and Beech Smoking of Chicken Breast: An Exploratory Comparative Assessment of Antioxidant, Physicochemical, Microbiological, and Sensory Quality",
+          "year": 2026,
+          "venue": "Foods",
+          "authors": [
+            "Anchidin, Bianca-Georgiana",
+            "Manoliu, Diana-Remina",
+            "Stoica, Florina",
+            "Ciobanu, Marius-Mihai",
+            "Ciobotaru, Mihai Cătălin",
+            "Boișteanu, Paul-Corneliu"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": "https://www.mdpi.com/2304-8158/15/24/4585/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252890408"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8c0c686151fefa6b",
@@ -23381,7 +23650,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -23399,7 +23668,29 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.anifeedsci.2026.117158",
+          "url": "https://doi.org/10.1016/j.anifeedsci.2026.117158",
+          "title": "Sudangrass companion cropping enhances rumen fiber characteristics, in vitro predicted total-tract fiber digestibility and estimated milk production potential in a perennial forage-evaluation model",
+          "year": 2026,
+          "venue": "Animal Feed Science and Technology",
+          "authors": [
+            "Thevakumaran, S.",
+            "Baurhoo, B.",
+            "Seguin, P.",
+            "Duggavathi, R."
+          ],
+          "cited_by": 0,
+          "term_overlap": 20,
+          "open_access": "https://doi.org/10.2139/ssrn.6303749",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7131409968"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b680c1ba83360a1c",
@@ -25656,7 +25947,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -25674,7 +25965,26 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.2020826",
+          "url": "https://doi.org/10.3389/fpls.2026.2020826",
+          "title": "County land cover composition and tea production stability under compound heat and rainfall deficits in Zhejiang, China",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Fang, Zhengyang"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.2020826/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252940765"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d8ddade8d95ba77b",
