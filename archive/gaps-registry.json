@@ -6395,7 +6395,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -6437,7 +6437,39 @@
           "last_seen": "20261221T045731Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/nph.71819",
+          "url": "https://doi.org/10.1111/nph.71819",
+          "title": "Soybean flowering repressor E1 links photoperiod to isoflavonoid biosynthesis and metabolic allocation for latitudinal adaptation",
+          "year": 2026,
+          "venue": "New Phytologist",
+          "authors": [
+            "Liu, Xiulin",
+            "Wang, Tianqi",
+            "Song, Chengyang",
+            "Yan, Zhu",
+            "Yue, Tiantian",
+            "Song, Bailong",
+            "Zhu, Yaxi",
+            "Rong, Xuan",
+            "Luo, Qianyi",
+            "Zong, Li",
+            "Qin, Guochen",
+            "Feng, Lingyang",
+            "Deng, Xing Wang",
+            "Luo, Xiao"
+          ],
+          "cited_by": 0,
+          "term_overlap": 11,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252596238"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "0efc6086b95da38c",
@@ -7549,13 +7581,15 @@
         "grape"
       ],
       "evidence": [
-        "https://doi.org/10.1111/1750-3841.71681"
+        "https://doi.org/10.1007/s10341-026-02014-9",
+        "https://doi.org/10.1111/1750-3841.71681",
+        "https://doi.org/10.3390/antiox13091132"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -7573,7 +7607,79 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/1750-3841.71681",
+          "url": "https://doi.org/10.1111/1750-3841.71681",
+          "title": "From Sensory Perception to Purchase Intention: Consumer Evaluation of Vitis labrusca Grape Juices From Different Cultivars Under Two Vineyard Training Systems",
+          "year": 2026,
+          "venue": "Journal of Food Science",
+          "authors": [
+            "Amorim, Katiúcia Alves",
+            "Galdino, Maria Laura Silva",
+            "da Silva, Luíz Guilherme Malaquias",
+            "Norberto, Paulo Márcio",
+            "Candido, Geraldo de Sousa",
+            "de Carvalho, Carolina Valeriano",
+            "Gonçalves, Emerson Dias"
+          ],
+          "cited_by": 0,
+          "term_overlap": 17,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1750-3841.71681",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7243823856"
+        },
+        {
+          "doi": "10.1007/s10341-026-02014-9",
+          "url": "https://doi.org/10.1007/s10341-026-02014-9",
+          "title": "Influence of Vineyard Training Systems on Postharvest Quality, Bioactive Compounds, and Sensory Acceptance of Vitis labrusca Grape Juices",
+          "year": 2026,
+          "venue": "Applied Fruit Science",
+          "authors": [
+            "Alves Amorim, Katiúcia",
+            "Malaquias da Silva, Luíz Guilherme",
+            "Silva Galdino, Maria Laura",
+            "Norberto, Paulo Márcio",
+            "de Sousa Candido, Geraldo",
+            "de Carvalho, Carolina Valeriano",
+            "Dias Gonçalves, Emerson"
+          ],
+          "cited_by": 2,
+          "term_overlap": 8,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7204176513"
+        },
+        {
+          "doi": "10.3390/antiox13091132",
+          "url": "https://doi.org/10.3390/antiox13091132",
+          "title": "Polyphenolic Profile and Antioxidant Activity of Whole Grape Juices from Vitis labrusca and Brazilian Hybrid Grapes in Two Training Systems",
+          "year": 2024,
+          "venue": "Antioxidants",
+          "authors": [
+            "Domingues Neto, Francisco José",
+            "Pimentel Junior, Adilson",
+            "Borges, Cristine Vanz",
+            "Rodrigues, João Domingos",
+            "Figueira, Ricardo",
+            "Moura, Mara Fernandes",
+            "Minatel, Igor Otavio",
+            "Nunes, Aline",
+            "Lima, Giuseppina Pace Pereira",
+            "Tecchio, Marco Antonio"
+          ],
+          "cited_by": 21,
+          "term_overlap": 7,
+          "open_access": "https://www.mdpi.com/2076-3921/13/9/1132/pdf?version=1726737432",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4402643481"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "203990385961b13f",
@@ -8714,7 +8820,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -8732,7 +8838,37 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.plaphy.2026.112062",
+          "url": "https://doi.org/10.1016/j.plaphy.2026.112062",
+          "title": "Overexpression of IbDREB1d enhances anthocyanin accumulation in sweet potato via transcriptional regulation of flavonoid pathway genes",
+          "year": 2026,
+          "venue": "Plant Physiology and Biochemistry",
+          "authors": [
+            "Li, Guoliang",
+            "Xu, Yongqing",
+            "Lin, Zhaomiao",
+            "Zhang, Hong",
+            "Qiu, Yongxiang",
+            "Xie, Sai",
+            "Xu, Guochun",
+            "Li, Huawei",
+            "Ji, Rongchang",
+            "Luo, Wenbin",
+            "Tang, Hao",
+            "Qiu, Sixin"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S098194282601048X/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7213462431"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "3bd3c1099033f258",
@@ -10134,7 +10270,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -10152,7 +10288,32 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.postharvbio.2026.114956",
+          "url": "https://doi.org/10.1016/j.postharvbio.2026.114956",
+          "title": "Volatile organic compounds from a novel Paenibacillus huanghuaensis TY11 inhibit tomato postharvest black spot disease through dual regulation of tomato defense response and Alternaria alternata metabolism",
+          "year": 2026,
+          "venue": "Postharvest Biology and Technology",
+          "authors": [
+            "Zhou, Tingting",
+            "Wang, Tianyu",
+            "Su, Ziwei",
+            "Qi, Huan",
+            "Wang, Jidong",
+            "Zhang, Hui",
+            "Zhang, Ji"
+          ],
+          "cited_by": 0,
+          "term_overlap": 21,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252824008"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "5201d1be654e7e9b",
@@ -12974,7 +13135,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -12992,7 +13153,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/pbi.70807",
+          "url": "https://doi.org/10.1111/pbi.70807",
+          "title": "Natural Variation in SM1 Improves Seed Methionine and Protein Content in Soybean",
+          "year": 2026,
+          "venue": "Plant Biotechnology Journal",
+          "authors": [
+            "Liu, Shu",
+            "Wu, Minyi",
+            "Zhou, Shulan",
+            "Zeng, Peichun",
+            "Yao, Yushuang",
+            "Zhang, Chunyu",
+            "Hou, Xingliang",
+            "Li, Xiaoming"
+          ],
+          "cited_by": 0,
+          "term_overlap": 9,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/pbi.70807",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7247627072"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "7a3f654c69be9c2e",
@@ -13340,7 +13527,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -13358,7 +13545,29 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agrformet.2026.111687",
+          "url": "https://doi.org/10.1016/j.agrformet.2026.111687",
+          "title": "Soybean yield responses to ENSO in South America",
+          "year": 2026,
+          "venue": "Agricultural and Forest Meteorology",
+          "authors": [
+            "Nóia-Júnior, Rogério de S",
+            "Christo, Bruno Fardim",
+            "Schwerz, Felipe",
+            "Dias, Henrique Boriolo"
+          ],
+          "cited_by": 0,
+          "term_overlap": 6,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252449317"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "83dbb49e2ec24e66",
@@ -15742,7 +15951,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -15760,7 +15969,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.eja.2026.128417",
+          "url": "https://doi.org/10.1016/j.eja.2026.128417",
+          "title": "Model-driven assessment of potato yield, water productivity, and divergent carbon outcomes under soil matric potential-based film-mulched drip irrigation across Northern China",
+          "year": 2026,
+          "venue": "European Journal of Agronomy",
+          "authors": [
+            "Liu, Qiaoling",
+            "Zhao, Jianyu",
+            "Xu, Kai",
+            "Dai, Jialu",
+            "Tang, Yongqi",
+            "Qin, Yuxiao",
+            "Suo, Feiya",
+            "Wang, Fengxin"
+          ],
+          "cited_by": 0,
+          "term_overlap": 22,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252952481"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b92a5a34d9c96e23",
@@ -21135,7 +21370,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -21153,7 +21388,34 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.smallrumres.2026.107960",
+          "url": "https://doi.org/10.1016/j.smallrumres.2026.107960",
+          "title": "Biodetoxification of castorbean meal by lactic acid fermentation as an alternative to alkaline treatment for sheep feeding: A preliminary study",
+          "year": 2026,
+          "venue": "Small Ruminant Research",
+          "authors": [
+            "Alessi, Karine Cláudia",
+            "Oliveira, Marcia Rodrigues Carvalho",
+            "Stotzer, Erika Sbeguen",
+            "Sousa, Danielly da Silva",
+            "Cordeiro, Poliana Oliveira",
+            "Liesenfeld, Indiara Patrícia Martins",
+            "Soares, Suziane Rodrigues",
+            "Torres, Rodrigo de Nazaré dos Santos",
+            "Oliveira, André Soares de"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0921448826002609/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7247583775"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "4da5615a2c4bdc23",
@@ -21722,7 +21984,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -21740,7 +22002,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.livsci.2026.106095",
+          "url": "https://doi.org/10.1016/j.livsci.2026.106095",
+          "title": "Forage sources influence ruminal and cecal fermentation and methane production in dairy calves",
+          "year": 2026,
+          "venue": "Livestock Science",
+          "authors": [
+            "Soares, Letícia Carolina Bortolanza",
+            "Rodrigues, Paulo Henrique Mazza",
+            "Junior, Flávio Perna",
+            "Pires, Alexandre Vaz",
+            "de Toledo, Ariany Faria",
+            "Ribeiro, Pedro Henrique Cavalcante",
+            "Machado, Leticia de Mattos",
+            "Santos, Giovanna Rodrigues",
+            "Bittar, Carla Maris Machado",
+            "Polizel, Daniel Montanher"
+          ],
+          "cited_by": 0,
+          "term_overlap": 10,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252666984"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "69f00294110d02b9",
@@ -22694,7 +22984,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -22712,7 +23002,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.eja.2026.128450",
+          "url": "https://doi.org/10.1016/j.eja.2026.128450",
+          "title": "Data-driven nitrogen recommendations for oat (Avena sativa L.) production across Canada",
+          "year": 2026,
+          "venue": "European Journal of Agronomy",
+          "authors": [
+            "Wen, Guoqi",
+            "Ma, Bao-Luo",
+            "Hadinezhad, Mehri",
+            "Pageau, Denis",
+            "Hall, Mike",
+            "Mollison, Brett A.",
+            "Semach, Greg",
+            "Kubota, Hiroshi",
+            "Mountain, Nathan",
+            "Yan, Weikai"
+          ],
+          "cited_by": 0,
+          "term_overlap": 10,
+          "open_access": "https://doi.org/10.1016/j.eja.2026.128450",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7253015165"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "9dcb740efc4c4697",
@@ -22831,7 +23149,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -22849,7 +23167,34 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/jas/skag388",
+          "url": "https://doi.org/10.1093/jas/skag388",
+          "title": "Impact of oxygen-enriched water consumption on intake, ruminal fermentation, microbial communities, digestibility, and gas flux in beef cattle fed a forage-based die",
+          "year": 2026,
+          "venue": "Journal of Animal Science",
+          "authors": [
+            "Wharton, Catie G",
+            "Paula, Eduardo M",
+            "Sitorski, Leonardo",
+            "Da Costa, Bianca G",
+            "Maureira, Fidel",
+            "Brooke, Charles",
+            "Engle, Terry",
+            "Place, Sara E",
+            "de J Vargas, Juan"
+          ],
+          "cited_by": 0,
+          "term_overlap": 18,
+          "open_access": "https://academic.oup.com/jas/advance-article-pdf/doi/10.1093/jas/skag388/74458859/skag388.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242599711"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "aef4a83859c38aa8",
@@ -22933,7 +23278,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -22951,7 +23296,32 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/ani16244051",
+          "url": "https://doi.org/10.3390/ani16244051",
+          "title": "Forage Biomass, Milk Production, and Subclinical Mastitis Prevalence Under Traditional and Improved Grazing Systems in the Colombian Amazon",
+          "year": 2026,
+          "venue": "Animals",
+          "authors": [
+            "Montoya, Alejandro",
+            "Sotelo, Mauricio-Efren",
+            "Ortiz, Juan-Gabriel",
+            "Rivera, Viviana",
+            "Velasco-Bolaños, Juan",
+            "Marin, Alejandra",
+            "Arango, Jacobo"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": "https://www.mdpi.com/2076-2615/16/24/4051/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252859736"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b510665d29c40821",
@@ -24870,7 +25240,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -24888,7 +25258,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.livsci.2026.106092",
+          "url": "https://doi.org/10.1016/j.livsci.2026.106092",
+          "title": "Concentration-dependent effects of eugenyl acetate on redox status, oocyte maturation, and embryonic development in bovine in vitro embryo production",
+          "year": 2026,
+          "venue": "Livestock Science",
+          "authors": [
+            "Rodrigues, Ana Lívia Rocha",
+            "Aquino, Leonardo Vitorino Costa de",
+            "Nsamo, Brenna Barbosa",
+            "Santos, Maria Valéria de Oliveira",
+            "Pereira, Antonia Beatriz Mendonça",
+            "Silva, Vinícius Dantas da",
+            "Pereira, Ana Lucia Fernandes",
+            "Sanchez, Deisy Johana Diaz",
+            "Bertini, Luciana Medeiros",
+            "Pereira, Alexsandra Fernandes"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S1871141326002088/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7241623337"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d0bc7a2d82610338",
@@ -25031,7 +25429,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -25049,7 +25447,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.jafr.2026.103524",
+          "url": "https://doi.org/10.1016/j.jafr.2026.103524",
+          "title": "Ammonia and methane emission values from a naturally ventilated dairy barn: an evaluation of a low-cost wireless sensor network for gaseous measurements",
+          "year": 2026,
+          "venue": "Journal of Agriculture and Food Research",
+          "authors": [
+            "Macartan, Benjamin P.",
+            "Connolly, Shaun",
+            "Curran, Thomas P.",
+            "Krol, Dominika J.",
+            "Coorevits, Kobe",
+            "Amon, Barbara",
+            "Dragoni, Federico",
+            "Sahu, Harsh",
+            "Umar, Wajid",
+            "Janke, David"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2666154326008951/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7213447736"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d3606eed44019223",
