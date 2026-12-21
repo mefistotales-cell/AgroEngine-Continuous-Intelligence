@@ -2,7 +2,7 @@
 
 Sunucu motorunu baştan sona kontrol eder (cycle.sh tazeliği, server_sync sağlığı,
 kaynak çekimi başarı oranı ve devre kesici, bayat kilit dosyaları, disk/veri sağlığı
-ve publish_enabled=false değişmezi).
+ve fail-closed publish_enabled=false değişmezi).
 
 Güvenli Seviye-1/2 otomatik düzeltmeler (--heal):
 - Bayat kilit temizliği: YALNIZCA PID ölü VE yaş eşiği aşılmışsa kilit dosyasını kaldırır.
@@ -12,7 +12,13 @@ Güvenli Seviye-1/2 otomatik düzeltmeler (--heal):
   onarım kuyruğu kaydına dönüştürür (otomatik veri silme, git rollback, sır/ayar
   değişikliği ve yayınlama KESİNLİKLE yoktur).
 
-Raporlar sıfır PII ve sıfır sır içerecek şekilde temizlenir; panel tarafından doğrudan okunabilir.
+Çok katmanlı sıfır-PII / sıfır-sır garantisi:
+1. Sabit alan beyaz-listesi (allowlist): ham os.environ, traceback veya bilinmeyen anahtarlar
+   rapora asla akmaz.
+2. Desen + duyarlı ortam değişkeni değer maskelemesi (temizle_metin).
+3. Yazma öncesi zorunlu JSON şema doğrulaması (additionalProperties: false).
+4. Yazma öncesi kesin sızıntı kapısı (rapor_sizinti_denetle): sızıntı yakalarsa diske
+   yazmayı reddeder (SizintiEngeliError).
 """
 
 from __future__ import annotations
@@ -24,15 +30,17 @@ import os
 import re
 import shutil
 import sys
+from collections.abc import Callable, Mapping
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from app import oz_onarim
 
 SCHEMA_SURUMU = "1.0"
 VARSAYILAN_STATE = Path("/var/lib/agroengine")
 VARSAYILAN_APP = Path("/opt/agroengine/app")
+SCHEMA_YOLU = Path(__file__).resolve().parents[1] / "config" / "schemas" / "sistem_denetci_raporu.schema.json"
 
 # Eşikler (saniye / oran / yüzde)
 CYCLE_TAZELIK_ESIK_SN = 6 * 3600       # 4 saatlik zamanlayıcı için 6 saat tazelik eşiği
@@ -45,20 +53,73 @@ DISK_UYARI_YUZDE = 85.0
 DISK_KRITIK_YUZDE = 95.0
 DEVRE_ESIGI = 3
 
-# Sıfır PII / sıfır sır temizleme desenleri
-_EPOSTA_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+# Sıfır PII / sıfır sır desenleri (temizleme ve yazma öncesi sızıntı kapısı için ortak)
+_PEM_RE = re.compile(
+    r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z0-9 ]*PRIVATE KEY-----|$)"
+)
+_JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\b")
+_URL_CRED_RE = re.compile(r"(?i)\b[a-z][a-z0-9+.\-]*://[^\s/:@\"']+:[^\s/@\"']+@[^\s/\"']+")
 _SIR_RE = re.compile(
     r"(?i)(?:bearer\s+[A-Za-z0-9._\-]{8,}|"
     r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{12,}\b|"
+    r"\bgithub_pat_[A-Za-z0-9_]{20,}\b|"
     r"\bsk-[A-Za-z0-9\-_]{12,}\b|"
     r"\bAIza[0-9A-Za-z\-_]{20,}\b|"
+    r"\bcf_[A-Za-z0-9_\-]{12,}\b|"
+    r"\b(?:PANEL_CF_ACCESS_[A-Z0-9_]+|CF-Access-Client-Secret|[A-Z0-9_]+_(?:API_KEY|TOKEN|SECRET|PASSWORD|PRIVATE_KEY))\s*[=:]\s*[^\s,;\"']+|"
     r"(?:api[_-]?key|token|secret|password|passwd|parola)\s*[=:]\s*[^\s,;\"']+)"
 )
-_EV_YOLU_RE = re.compile(r"/(?:home|Users)/[A-Za-z0-9._\-]+")
-_IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+_EPOSTA_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_IBAN_RE = re.compile(r"\bTR\d{2}(?:\s?\d{4}){5}\s?\d{2}\b", flags=re.IGNORECASE)
 _TEL_RE = re.compile(r"(?:\+90|0)\s*5\d{2}[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}")
+_IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+_IPV6_RE = re.compile(
+    r"(?<![A-Za-z0-9:])(?:[0-9a-fA-F]{1,4}:){2,7}[0-9a-fA-F]{1,4}(?![A-Za-z0-9:])|"
+    r"(?<![A-Za-z0-9:])(?:[0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}(?![A-Za-z0-9:])|"
+    r"(?<![A-Za-z0-9:])::(?:[0-9a-fA-F]{1,4}:){0,5}[0-9a-fA-F]{1,4}(?![A-Za-z0-9:])"
+)
+_EV_YOLU_RE = re.compile(r"/(?:home|Users)/[A-Za-z0-9._\-]+")
+_DUYARLI_ENV_AD_RE = re.compile(
+    r"^(?:PANEL_CF_ACCESS_.*|.*_(?:API_KEY|TOKEN|SECRET|PASSWORD|PRIVATE_KEY))$"
+)
+
+_SIZINTI_KURALLARI: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("pem_anahtar", _PEM_RE),
+    ("jwt", _JWT_RE),
+    ("url_kimlik", _URL_CRED_RE),
+    ("sir_anahtar", _SIR_RE),
+    ("eposta", _EPOSTA_RE),
+    ("iban", _IBAN_RE),
+    ("telefon", _TEL_RE),
+    ("ipv4", _IPV4_RE),
+    ("ipv6", _IPV6_RE),
+    ("ev_yolu", _EV_YOLU_RE),
+)
 
 _DURUM_ONCELIK = {"saglikli": 0, "uyari": 1, "kritik": 2}
+_IZINLI_KONTROL_ADLARI = (
+    "cycle",
+    "server_sync",
+    "kaynak_cekimi",
+    "kilit_dosyalari",
+    "disk_ve_veri",
+    "yayin_kilidi",
+)
+
+
+class SizintiEngeliError(ValueError):
+    """Rapor çıktısında PII veya sır sızıntısı yakalandığında diske yazmayı engeller."""
+
+
+def _duyarli_ortam_degerleri(ortam: Mapping[str, str] | None = None) -> list[str]:
+    kaynak = os.environ if ortam is None else ortam
+    degerler: list[str] = []
+    for ad, deger in kaynak.items():
+        if _DUYARLI_ENV_AD_RE.match(str(ad)) and isinstance(deger, str):
+            temiz = deger.strip()
+            if len(temiz) >= 8:
+                degerler.append(temiz)
+    return degerler
 
 
 def _utc_simdi(simdi: datetime | None = None) -> datetime:
@@ -90,28 +151,196 @@ def _ts_parse(deger: str | None) -> datetime | None:
         return None
 
 
-def temizle_metin(metin: Any, limit: int = 240) -> str:
-    """Metindeki olası PII ve sır kalıplarını temizler."""
+def temizle_metin(
+    metin: Any,
+    limit: int = 240,
+    *,
+    ortam: Mapping[str, str] | None = None,
+) -> str:
+    """Metindeki olası PII, sır ve duyarlı ortam değişkeni değerlerini temizler."""
     s = str(metin) if metin is not None else ""
+    for gizli in _duyarli_ortam_degerleri(ortam):
+        if gizli in s:
+            s = s.replace(gizli, "[GIZLI-ORTAM-SIRRI]")
+    s = _PEM_RE.sub("[GIZLI-PEM]", s)
+    s = _JWT_RE.sub("[GIZLI-JWT]", s)
+    s = _URL_CRED_RE.sub("[GIZLI-URL]", s)
     s = _SIR_RE.sub("[GIZLI-SIR]", s)
     s = _EPOSTA_RE.sub("[GIZLI-EPOSTA]", s)
-    s = _EV_YOLU_RE.sub("/home/[KULLANICI]", s)
+    s = _IBAN_RE.sub("[GIZLI-IBAN]", s)
     s = _TEL_RE.sub("[GIZLI-TEL]", s)
-    s = _IP_RE.sub("[GIZLI-IP]", s)
+    s = _EV_YOLU_RE.sub("/home/[KULLANICI]", s)
+    s = _IPV4_RE.sub("[GIZLI-IP]", s)
+    s = _IPV6_RE.sub("[GIZLI-IP]", s)
     s = " ".join(s.split())
     if len(s) > limit:
         s = s[: limit - 3] + "..."
     return s
 
 
-def _temizle_nesne(deger: Any) -> Any:
+def _temizle_nesne(deger: Any, *, ortam: Mapping[str, str] | None = None) -> Any:
     if isinstance(deger, str):
-        return temizle_metin(deger, limit=400)
+        return temizle_metin(deger, limit=400, ortam=ortam)
     if isinstance(deger, list):
-        return [_temizle_nesne(x) for x in deger]
+        return [_temizle_nesne(x, ortam=ortam) for x in deger]
     if isinstance(deger, dict):
-        return {str(k): _temizle_nesne(v) for k, v in deger.items()}
+        return {str(k): _temizle_nesne(v, ortam=ortam) for k, v in deger.items()}
     return deger
+
+
+def rapor_sizinti_denetle(
+    metin: str,
+    *,
+    ortam: Mapping[str, str] | None = None,
+) -> list[str]:
+    """Serileştirilmiş JSON veya Markdown çıktısında kalan PII/sır kalıplarını denetler.
+
+    Sızıntı yoksa boş liste döndürür; varsa yalnızca kategori etiketlerini döndürür
+    (gizli değerlerin kendisini asla loglamaz/döndürmez).
+    """
+    bulunan: list[str] = []
+    for gizli in _duyarli_ortam_degerleri(ortam):
+        if gizli in metin:
+            bulunan.append("ortam_degiskeni_sirri")
+            break
+    for etiket, desen in _SIZINTI_KURALLARI:
+        if desen.search(metin):
+            bulunan.append(etiket)
+    return bulunan
+
+
+def rapor_sema_dogrula(rapor: dict[str, Any], schema_path: Path = SCHEMA_YOLU) -> None:
+    """Raporu JSON şemasına (additionalProperties: false) karşı zorunlu olarak doğrular."""
+    if not isinstance(rapor, dict):
+        raise ValueError("Rapor bir JSON nesnesi (dict) olmalıdır.")
+    if rapor.get("publish_enabled") is not False:
+        raise ValueError("publish_enabled=false değişmezi ihlal edildi.")
+    if rapor.get("pii_icermiyor") is not True:
+        raise ValueError("pii_icermiyor=true değişmezi ihlal edildi.")
+
+    if schema_path.exists():
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        try:
+            import jsonschema  # type: ignore
+
+            jsonschema.Draft202012Validator(schema).validate(rapor)
+            return
+        except ImportError:
+            pass
+
+    # jsonschema kurulu değilse çekirdek yapısal kapı
+    gerekli = {
+        "schema_surumu",
+        "uretildi_utc",
+        "mod",
+        "genel_durum",
+        "publish_enabled",
+        "pii_icermiyor",
+        "kontroller",
+        "uygulanan_onarimlar",
+        "onarim_kuyrugu",
+        "ozet_sayilar",
+    }
+    if set(rapor.keys()) != gerekli:
+        raise ValueError("Rapor kök alanları şema beyaz-listesiyle uyuşmuyor.")
+
+
+def _guvenli_metrik_suz(deger: Any, *, derinlik: int = 0, ortam: Mapping[str, str] | None = None) -> Any:
+    """Metrikler sözlüğüne yalnızca sadeleştirilmiş temel tiplerin girmesine izin verir."""
+    if deger is None or isinstance(deger, (bool, int, float)):
+        return deger
+    if isinstance(deger, str):
+        return temizle_metin(deger, limit=200, ortam=ortam)
+    if derinlik >= 2:
+        return temizle_metin(deger, limit=120, ortam=ortam)
+    if isinstance(deger, list):
+        return [_guvenli_metrik_suz(x, derinlik=derinlik + 1, ortam=ortam) for x in deger[:30]]
+    if isinstance(deger, dict):
+        return {
+            temizle_metin(k, limit=64, ortam=ortam): _guvenli_metrik_suz(
+                v, derinlik=derinlik + 1, ortam=ortam
+            )
+            for k, v in list(deger.items())[:30]
+        }
+    return temizle_metin(deger, limit=120, ortam=ortam)
+
+
+def _rapor_allowlist_suz(
+    ham_rapor: dict[str, Any],
+    *,
+    ortam: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
+    """Yalnızca şemada izin verilen sabit alanları (allowlist) seri hâle getirir."""
+    kontroller_out: dict[str, Any] = {}
+    ham_kontroller = ham_rapor.get("kontroller") or {}
+    for ad in _IZINLI_KONTROL_ADLARI:
+        k = ham_kontroller.get(ad) or {}
+        durum = k.get("durum") if k.get("durum") in _DURUM_ONCELIK else "kritik"
+        kontroller_out[ad] = {
+            "durum": durum,
+            "ozet": temizle_metin(k.get("ozet") or "Özet yok.", limit=300, ortam=ortam),
+            "metrikler": _guvenli_metrik_suz(k.get("metrikler") or {}, ortam=ortam),
+            "bulgular": [
+                temizle_metin(b, limit=300, ortam=ortam)
+                for b in (k.get("bulgular") or [])[:30]
+            ],
+        }
+
+    onarimlar_out: list[dict[str, Any]] = []
+    for o in (ham_rapor.get("uygulanan_onarimlar") or [])[:100]:
+        onarimlar_out.append(
+            {
+                "seviye": 1 if o.get("seviye") == 1 else 2,
+                "islem": str(o.get("islem")),
+                "hedef": temizle_metin(o.get("hedef") or "bilinmiyor", limit=160, ortam=ortam),
+                "sonuc": str(o.get("sonuc") or "hata"),
+                "zaman_utc": str(o.get("zaman_utc") or ""),
+                "aciklama": temizle_metin(o.get("aciklama") or "", limit=300, ortam=ortam),
+                "karantina_yolu": (
+                    temizle_metin(o["karantina_yolu"], limit=160, ortam=ortam)
+                    if o.get("karantina_yolu") is not None
+                    else None
+                ),
+            }
+        )
+
+    kuyruk_out: list[dict[str, Any]] = []
+    for k in (ham_rapor.get("onarim_kuyrugu") or [])[:100]:
+        kuyruk_out.append(
+            {
+                "id": temizle_metin(k.get("id") or "bilinmiyor", limit=80, ortam=ortam),
+                "seviye": 3,
+                "modul": temizle_metin(k.get("modul") or "bilinmiyor", limit=80, ortam=ortam),
+                "kaynak": temizle_metin(k.get("kaynak") or "bilinmiyor", limit=120, ortam=ortam),
+                "kok_neden": temizle_metin(k.get("kok_neden") or "", limit=240, ortam=ortam),
+                "onerilen_duzeltme": temizle_metin(
+                    k.get("onerilen_duzeltme") or "", limit=240, ortam=ortam
+                ),
+                "oncelik": k.get("oncelik") if k.get("oncelik") in ("yuksek", "orta", "dusuk") else "orta",
+                "otomatik_degil": True,
+            }
+        )
+
+    durumlar = [v["durum"] for v in kontroller_out.values()]
+    genel = _en_kotu_durum(*durumlar)
+    return {
+        "schema_surumu": SCHEMA_SURUMU,
+        "uretildi_utc": str(ham_rapor.get("uretildi_utc") or _iso_utc(_utc_simdi())),
+        "mod": "heal" if ham_rapor.get("mod") == "heal" else "check",
+        "genel_durum": genel,
+        "publish_enabled": False,
+        "pii_icermiyor": True,
+        "kontroller": kontroller_out,
+        "uygulanan_onarimlar": onarimlar_out,
+        "onarim_kuyrugu": kuyruk_out,
+        "ozet_sayilar": {
+            "saglikli_kontrol": sum(1 for d in durumlar if d == "saglikli"),
+            "uyari_kontrol": sum(1 for d in durumlar if d == "uyari"),
+            "kritik_kontrol": sum(1 for d in durumlar if d == "kritik"),
+            "uygulanan_onarim": len(onarimlar_out),
+            "seviye3_kuyruk": len(kuyruk_out),
+        },
+    }
 
 
 def _goreli_etiket(yol: Path, kok: Path) -> str:
@@ -121,14 +350,42 @@ def _goreli_etiket(yol: Path, kok: Path) -> str:
         return yol.name
 
 
-def _atomik_json_yaz(yol: Path, veri: Any) -> None:
+def _atomik_metin_yaz(yol: Path, metin: str) -> None:
     yol.parent.mkdir(parents=True, exist_ok=True)
     gecici = yol.with_name(f".{yol.name}.tmp")
-    gecici.write_text(
-        json.dumps(veri, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    gecici.write_text(metin, encoding="utf-8")
     os.replace(gecici, yol)
+
+
+def _atomik_json_yaz(yol: Path, veri: Any) -> None:
+    _atomik_metin_yaz(yol, json.dumps(veri, ensure_ascii=False, indent=2) + "\n")
+
+
+def raporu_guvenli_yaz(
+    rapor: dict[str, Any],
+    *,
+    json_yol: Path | None = None,
+    md_yol: Path | None = None,
+    ortam: Mapping[str, str] | None = None,
+) -> tuple[str, str]:
+    """Raporu şema + sızıntı kapısından geçirir; yalnız ikisi de geçerse diske yazar."""
+    rapor_sema_dogrula(rapor)
+    json_metin = json.dumps(rapor, ensure_ascii=False, indent=2) + "\n"
+    md_metin = markdown_ozet(rapor)
+
+    json_sizinti = rapor_sizinti_denetle(json_metin, ortam=ortam)
+    md_sizinti = rapor_sizinti_denetle(md_metin, ortam=ortam)
+    tum_sizinti = sorted(set(json_sizinti + md_sizinti))
+    if tum_sizinti:
+        raise SizintiEngeliError(
+            f"Rapor çıktısında PII/sır sızıntısı yakalandı, diske yazım engellendi: {', '.join(tum_sizinti)}"
+        )
+
+    if json_yol is not None:
+        _atomik_metin_yaz(json_yol, json_metin)
+    if md_yol is not None:
+        _atomik_metin_yaz(md_yol, md_metin)
+    return json_metin, md_metin
 
 
 def _json_oku(yol: Path) -> tuple[Any | None, str | None]:
@@ -283,7 +540,7 @@ def _kontrol_cycle(
             "bulgular": bulgular,
         }
 
-    if hb is None:
+    if hb is None or not isinstance(hb, dict):
         durum = "kritik"
         bulgular.append("heartbeat.json bulunamadı; cycle.sh henüz çalışmamış veya durum klasörü eksik.")
         kuyruk.append(
@@ -397,7 +654,7 @@ def _kontrol_server_sync(
             "bulgular": bulgular,
         }
 
-    if paket is None:
+    if paket is None or not isinstance(paket, dict):
         durum = "uyari"
         bulgular.append("export/latest.json henüz oluşturulmamış.")
         return {
@@ -801,63 +1058,135 @@ def _kontrol_disk_ve_veri(
     }
 
 
+def _yayin_kilidi_dosya_denetle(
+    yol: Path,
+    etiket: str,
+    modul: str,
+    id_onek: str,
+    zorunlu: bool,
+    bulgular: list[str],
+    kuyruk: list[dict[str, Any]],
+) -> bool | None:
+    """Tek bir JSON dosyasında publish_enabled === False (fail-closed) doğrular.
+
+    Returns: True (doğrulandı), False (KRİTİK ihlal/eksik/bozuk), None (isteğe bağlı dosya yok).
+    """
+    if not yol.exists():
+        if not zorunlu:
+            return None
+        bulgular.append(f"KRİTİK: {etiket} bulunamadı; publish_enabled=false doğrulanamadı (fail-closed).")
+        kuyruk.append(
+            _kuyruk_ogesi(
+                f"{id_onek}-eksik",
+                modul,
+                etiket,
+                f"{etiket} eksik olduğu için publish_enabled=false kilidi doğrulanamadı.",
+                f"{etiket} dosyasının varlığını ve publish_enabled=false alanını doğrulayın.",
+                "yuksek",
+            )
+        )
+        return False
+
+    veri, hata = _json_oku(yol)
+    if hata or not isinstance(veri, dict):
+        bulgular.append(f"KRİTİK: {etiket} okunamadı veya geçersiz JSON; publish_enabled doğrulanamadı.")
+        kuyruk.append(
+            _kuyruk_ogesi(
+                f"{id_onek}-bozuk",
+                modul,
+                etiket,
+                f"{etiket} bozuk/okunamayan JSON içeriyor; yayın kilidi doğrulanamadı.",
+                f"{etiket} dosyasını onarın ve publish_enabled=false değerini doğrulayın.",
+                "yuksek",
+            )
+        )
+        return False
+
+    if "publish_enabled" not in veri:
+        bulgular.append(f"KRİTİK: {etiket} içinde 'publish_enabled' alanı eksik (fail-closed).")
+        kuyruk.append(
+            _kuyruk_ogesi(
+                f"{id_onek}-alan-eksik",
+                modul,
+                etiket,
+                f"{etiket} dosyasında publish_enabled anahtarı eksik.",
+                f"{etiket} çıktısına/yapılandırmasına açıkça publish_enabled: false ekleyin.",
+                "yuksek",
+            )
+        )
+        return False
+
+    deger = veri["publish_enabled"]
+    if type(deger) is not bool or deger is not False:
+        tip_adi = type(deger).__name__
+        bulgular.append(
+            f"KRİTİK İHLAL: {etiket} içinde publish_enabled tam olarak bool False değil (tip={tip_adi})."
+        )
+        kuyruk.append(
+            _kuyruk_ogesi(
+                f"{id_onek}-ihlali",
+                modul,
+                etiket,
+                f"{etiket} içinde publish_enabled=false değişmezi bozulmuş (tip={tip_adi}).",
+                f"{etiket} içinde publish_enabled değerini kesin olarak false (boolean) yapın.",
+                "yuksek",
+            )
+        )
+        return False
+
+    return True
+
+
 def _kontrol_yayin_kilidi(
     state: Path,
     app_dir: Path | None,
     kuyruk: list[dict[str, Any]],
 ) -> dict[str, Any]:
+    """Fail-closed yayın kilidi denetimi: eksik, bozuk, tip hatalı veya True değer her durumda KRİTİK."""
     bulgular: list[str] = []
-    durum = "saglikli"
     kontroller_ok: dict[str, bool] = {}
 
     if app_dir is not None:
-        res_cfg = app_dir / "config" / "research.json"
-        if res_cfg.exists():
-            veri, hata = _json_oku(res_cfg)
-            if hata or not isinstance(veri, dict):
-                durum = "kritik"
-                kontroller_ok["config_research"] = False
-                bulgular.append("config/research.json okunamadı; publish_enabled doğrulanamadı.")
-            elif veri.get("publish_enabled") is not False:
-                durum = "kritik"
-                kontroller_ok["config_research"] = False
-                bulgular.append("KRİTİK İHLAL: config/research.json içinde publish_enabled false değil!")
-                kuyruk.append(
-                    _kuyruk_ogesi(
-                        "yayin-kilidi-config-ihlali",
-                        "config/research.json",
-                        "publish_enabled",
-                        "config/research.json içinde publish_enabled=false değişmezi bozulmuş.",
-                        "publish_enabled değerini derhal false olarak doğrulayın ve PR ile düzeltin.",
-                        "yuksek",
-                    )
-                )
-            else:
-                kontroller_ok["config_research"] = True
+        sonuc_cfg = _yayin_kilidi_dosya_denetle(
+            app_dir / "config" / "research.json",
+            "config/research.json",
+            "config/research.json",
+            "yayin-kilidi-config",
+            zorunlu=True,
+            bulgular=bulgular,
+            kuyruk=kuyruk,
+        )
+        kontroller_ok["config_research"] = bool(sonuc_cfg)
 
-    hb, hb_hata = _json_oku(state / "heartbeat.json")
-    if not hb_hata and isinstance(hb, dict) and "publish_enabled" in hb:
-        if hb.get("publish_enabled") is not False:
-            durum = "kritik"
-            kontroller_ok["heartbeat"] = False
-            bulgular.append("KRİTİK İHLAL: heartbeat.json içinde publish_enabled false değil!")
-            kuyruk.append(
-                _kuyruk_ogesi(
-                    "yayin-kilidi-heartbeat-ihlali",
-                    "scripts/server/cycle.sh",
-                    "heartbeat.json",
-                    "heartbeat.json publish_enabled=false değişmezini taşımıyor.",
-                    "cycle.sh nabız çıktısını inceleyin.",
-                    "yuksek",
-                )
-            )
-        else:
-            kontroller_ok["heartbeat"] = True
+    sonuc_hb = _yayin_kilidi_dosya_denetle(
+        state / "heartbeat.json",
+        "heartbeat.json",
+        "scripts/server/cycle.sh",
+        "yayin-kilidi-heartbeat",
+        zorunlu=True,
+        bulgular=bulgular,
+        kuyruk=kuyruk,
+    )
+    kontroller_ok["heartbeat"] = bool(sonuc_hb)
 
+    sonuc_kuyruk = _yayin_kilidi_dosya_denetle(
+        state / "denetci_onarim_kuyrugu.json",
+        "denetci_onarim_kuyrugu.json",
+        "app/sistem_denetci.py",
+        "yayin-kilidi-kuyruk",
+        zorunlu=False,
+        bulgular=bulgular,
+        kuyruk=kuyruk,
+    )
+    if sonuc_kuyruk is not None:
+        kontroller_ok["onarim_kuyrugu"] = bool(sonuc_kuyruk)
+
+    hepsi_ok = bool(kontroller_ok) and all(kontroller_ok.values())
+    durum = "saglikli" if hepsi_ok else "kritik"
     ozet = (
-        "publish_enabled=false değişmezi doğrulandı."
+        "publish_enabled=false değişmezi tüm noktalarda doğrulandı."
         if durum == "saglikli"
-        else "KRİTİK: publish_enabled=false değişmezinde ihlal veya okuma hatası var."
+        else "KRİTİK: publish_enabled=false değişmezi eksik, bozuk veya ihlal edilmiş (fail-closed)."
     )
     return {
         "durum": durum,
@@ -874,8 +1203,11 @@ def _olay_kaydet(state: Path, olay: dict[str, Any]) -> None:
     try:
         olay_yol = state / "denetci-olaylar.jsonl"
         olay_yol.parent.mkdir(parents=True, exist_ok=True)
+        satir = json.dumps(_temizle_nesne(olay), ensure_ascii=False)
+        if rapor_sizinti_denetle(satir):
+            return
         with olay_yol.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(_temizle_nesne(olay), ensure_ascii=False) + "\n")
+            fh.write(satir + "\n")
     except OSError:
         pass
 
@@ -1026,6 +1358,7 @@ def denetle(
     cycle_esik_sn: int = CYCLE_TAZELIK_ESIK_SN,
     sync_esik_sn: int = SYNC_TAZELIK_ESIK_SN,
     kilit_esik_sn: int = KILIT_YAS_ESIK_SN,
+    ortam: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """AgroEngine sunucu durumunu denetler; heal=True ise güvenli Seviye-1/2 onarım uygular."""
     state_yol = Path(state)
@@ -1053,48 +1386,35 @@ def denetle(
         )
 
     kuyruk_tekil = _kuyrugu_tekillestir(kuyruk)
-    if heal and state_yol.exists() and state_yol.is_dir():
-        _atomik_json_yaz(
-            state_yol / "denetci_onarim_kuyrugu.json",
-            _temizle_nesne(
-                {
-                    "uretildi_utc": _iso_utc(simdi_dt),
-                    "publish_enabled": False,
-                    "kayitlar": kuyruk_tekil,
-                }
-            ),
-        )
-
-    kontroller = {
-        "cycle": cycle_k,
-        "server_sync": sync_k,
-        "kaynak_cekimi": kaynak_k,
-        "kilit_dosyalari": kilit_k,
-        "disk_ve_veri": disk_k,
-        "yayin_kilidi": yayin_k,
-    }
-    durumlar = [k["durum"] for k in kontroller.values()]
-    genel = _en_kotu_durum(*durumlar)
-
-    rapor = {
+    ham_rapor = {
         "schema_surumu": SCHEMA_SURUMU,
         "uretildi_utc": _iso_utc(simdi_dt),
         "mod": "heal" if heal else "check",
-        "genel_durum": genel,
-        "publish_enabled": False,
-        "pii_icermiyor": True,
-        "kontroller": kontroller,
+        "kontroller": {
+            "cycle": cycle_k,
+            "server_sync": sync_k,
+            "kaynak_cekimi": kaynak_k,
+            "kilit_dosyalari": kilit_k,
+            "disk_ve_veri": disk_k,
+            "yayin_kilidi": yayin_k,
+        },
         "uygulanan_onarimlar": uygulanan,
         "onarim_kuyrugu": kuyruk_tekil,
-        "ozet_sayilar": {
-            "saglikli_kontrol": sum(1 for d in durumlar if d == "saglikli"),
-            "uyari_kontrol": sum(1 for d in durumlar if d == "uyari"),
-            "kritik_kontrol": sum(1 for d in durumlar if d == "kritik"),
-            "uygulanan_onarim": len(uygulanan),
-            "seviye3_kuyruk": len(kuyruk_tekil),
-        },
     }
-    return _temizle_nesne(rapor)
+    rapor = _rapor_allowlist_suz(ham_rapor, ortam=ortam)
+    rapor_sema_dogrula(rapor)
+
+    if heal and state_yol.exists() and state_yol.is_dir():
+        kuyruk_veri = {
+            "uretildi_utc": _iso_utc(simdi_dt),
+            "publish_enabled": False,
+            "kayitlar": rapor["onarim_kuyrugu"],
+        }
+        kuyruk_metin = json.dumps(kuyruk_veri, ensure_ascii=False, indent=2) + "\n"
+        if not rapor_sizinti_denetle(kuyruk_metin, ortam=ortam):
+            _atomik_metin_yaz(state_yol / "denetci_onarim_kuyrugu.json", kuyruk_metin)
+
+    return rapor
 
 
 def markdown_ozet(rapor: dict[str, Any]) -> str:
@@ -1162,27 +1482,19 @@ def main(argv: list[str] | None = None) -> int:
     heal = bool(args.heal)
     state_yol = Path(args.state)
     rapor = denetle(state_yol, app_dir=args.app_dir, heal=heal)
-    md = markdown_ozet(rapor)
 
     out_yol: Path | None = Path(args.out) if args.out else (
         state_yol / "sistem_denetci_raporu.json" if heal and state_yol.is_dir() else None
     )
-    if out_yol is not None:
-        _atomik_json_yaz(out_yol, rapor)
-
     md_yol: Path | None = Path(args.md_out) if args.md_out else (
         state_yol / "sistem_denetci_raporu.md" if heal and state_yol.is_dir() else None
     )
-    if md_yol is not None:
-        md_yol.parent.mkdir(parents=True, exist_ok=True)
-        gecici = md_yol.with_name(f".{md_yol.name}.tmp")
-        gecici.write_text(md, encoding="utf-8")
-        os.replace(gecici, md_yol)
+    json_metin, md_metin = raporu_guvenli_yaz(rapor, json_yol=out_yol, md_yol=md_yol)
 
     if args.report_md:
-        sys.stdout.write(md)
+        sys.stdout.write(md_metin)
     elif out_yol is None:
-        sys.stdout.write(json.dumps(rapor, ensure_ascii=False, indent=2) + "\n")
+        sys.stdout.write(json_metin)
 
     if args.fail_on_critical and rapor["genel_durum"] == "kritik":
         return 2

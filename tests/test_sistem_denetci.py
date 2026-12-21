@@ -342,3 +342,134 @@ def test_cli_check_heal_report_md_ve_denetci_sh(tmp_path: Path, capsys):
     yazilan = json.loads((state / "sistem_denetci_raporu.json").read_text(encoding="utf-8"))
     jsonschema.validate(yazilan, _schema())
     assert yazilan["publish_enabled"] is False
+
+
+@pytest.mark.parametrize(
+    "senaryo,hedef,icerik",
+    [
+        ("config_alan_eksik", "config", json.dumps({"mode": "pilot"})),
+        ("config_true", "config", json.dumps({"publish_enabled": True})),
+        ("config_str_false", "config", json.dumps({"publish_enabled": "false"})),
+        ("config_int_zero", "config", json.dumps({"publish_enabled": 0})),
+        ("config_null", "config", json.dumps({"publish_enabled": None})),
+        ("config_bozuk", "config", "{bozuk-config"),
+        ("config_eksik_dosya", "config_sil", ""),
+        ("heartbeat_alan_eksik", "heartbeat", json.dumps({"ts": "20261221T150000Z", "status": "ok", "failed": ""})),
+        ("heartbeat_true", "heartbeat", json.dumps({"ts": "20261221T150000Z", "status": "ok", "failed": "", "publish_enabled": True})),
+        ("heartbeat_str_false", "heartbeat", json.dumps({"ts": "20261221T150000Z", "status": "ok", "failed": "", "publish_enabled": "false"})),
+        ("heartbeat_int_zero", "heartbeat", json.dumps({"ts": "20261221T150000Z", "status": "ok", "failed": "", "publish_enabled": 0})),
+        ("heartbeat_null", "heartbeat", json.dumps({"ts": "20261221T150000Z", "status": "ok", "failed": "", "publish_enabled": None})),
+        ("heartbeat_bozuk", "heartbeat", "{bozuk-hb"),
+        ("heartbeat_eksik_dosya", "heartbeat_sil", ""),
+    ],
+)
+def test_publish_enabled_fail_closed_tum_senaryolar(tmp_path: Path, senaryo: str, hedef: str, icerik: str):
+    state, app_dir = _hazirla_saglikli_state(tmp_path)
+    cfg = app_dir / "config" / "research.json"
+    hb = state / "heartbeat.json"
+
+    if hedef == "config":
+        cfg.write_text(icerik, encoding="utf-8")
+    elif hedef == "config_sil":
+        cfg.unlink()
+    elif hedef == "heartbeat":
+        hb.write_text(icerik, encoding="utf-8")
+    elif hedef == "heartbeat_sil":
+        hb.unlink()
+
+    rapor = sistem_denetci.denetle(state, app_dir=app_dir, heal=False, simdi=SIMDI)
+    jsonschema.validate(rapor, _schema())
+    assert rapor["kontroller"]["yayin_kilidi"]["durum"] == "kritik", senaryo
+    assert rapor["genel_durum"] == "kritik", senaryo
+    assert rapor["publish_enabled"] is False
+    assert any(k["id"].startswith("yayin-kilidi-") for k in rapor["onarim_kuyrugu"]), senaryo
+
+
+def test_cok_katmanli_gercekci_sizinti_temizligi_ve_yazma_kapisi(tmp_path: Path):
+    state, app_dir = _hazirla_saglikli_state(tmp_path)
+    sahte_ortam = {
+        "PANEL_CF_ACCESS_SERVICE_CLIENT_ID": "cf-client-id-gizli-99887766",
+        "OPENALEX_API_KEY": "openalex-secret-value-55443322",
+        "CLOUDFLARE_API_TOKEN": "cf-token-value-1122334455",
+    }
+    sahte_jwt = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+    sahte_pem = "-----BEGIN PRIVATE KEY----- MIIEvQIBADANBgkqhkiG9w0BAQEF -----END PRIVATE KEY-----"
+    coklu_hata = (
+        f"JWT={sahte_jwt} PEM={sahte_pem} "
+        "URL=https://editor:SuperParola99@panel.example.org/api "
+        "Bearer tok_abcdef1234567890 github_pat_11ABCDEF1234567890123456 "
+        "cf_1234567890abcdef1234 "
+        "IBAN TR33 0006 1005 1978 6457 8413 26 "
+        "TEL +90 532 987 65 43 EPOSTA ali.veli@tarim.example.com "
+        "IPV4 10.24.8.12 IPV6 2001:0db8:85a3::8a2e:0370:7334 "
+        "ENV1 cf-client-id-gizli-99887766 ENV2 openalex-secret-value-55443322 "
+        "ENV3 cf-token-value-1122334455"
+    )
+    (state / "server_sync_status.json").write_text(
+        json.dumps({"error": coklu_hata}), encoding="utf-8"
+    )
+
+    rapor = sistem_denetci.denetle(
+        state, app_dir=app_dir, heal=True, simdi=SIMDI, ortam=sahte_ortam
+    )
+    json_out = state / "guvenli_rapor.json"
+    md_out = state / "guvenli_rapor.md"
+    json_metin, md_metin = sistem_denetci.raporu_guvenli_yaz(
+        rapor, json_yol=json_out, md_yol=md_out, ortam=sahte_ortam
+    )
+    assert json_out.exists() and md_out.exists()
+    assert sistem_denetci.rapor_sizinti_denetle(json_metin, ortam=sahte_ortam) == []
+    assert sistem_denetci.rapor_sizinti_denetle(md_metin, ortam=sahte_ortam) == []
+
+    yasak_parcalar = [
+        sahte_jwt,
+        "BEGIN PRIVATE KEY",
+        "SuperParola99",
+        "tok_abcdef1234567890",
+        "github_pat_11ABCDEF1234567890123456",
+        "cf_1234567890abcdef1234",
+        "TR33 0006 1005 1978 6457 8413 26",
+        "987 65 43",
+        "ali.veli@tarim.example.com",
+        "10.24.8.12",
+        "2001:0db8:85a3::8a2e:0370:7334",
+        "cf-client-id-gizli-99887766",
+        "openalex-secret-value-55443322",
+        "cf-token-value-1122334455",
+    ]
+    for metin in (json_metin, md_metin):
+        for parca in yasak_parcalar:
+            assert parca not in metin, f"Sızıntı kaldı: {parca}"
+
+
+def test_yazma_kapisi_sizinti_ve_ekstra_sema_alanini_diske_yazmadan_engeller(tmp_path: Path):
+    state, app_dir = _hazirla_saglikli_state(tmp_path)
+    rapor = sistem_denetci.denetle(state, app_dir=app_dir, heal=False, simdi=SIMDI)
+
+    # 1. Şemaya aykırı ekstra alan (additionalProperties: false) -> yazım engellenmeli
+    ekstra = json.loads(json.dumps(rapor))
+    ekstra["ham_ortam"] = {"SECRET": "abc"}
+    hedef_ekstra = state / "yazilmamali_ekstra.json"
+    with pytest.raises(Exception):
+        sistem_denetci.raporu_guvenli_yaz(ekstra, json_yol=hedef_ekstra)
+    assert not hedef_ekstra.exists()
+
+    # 2. Doğrudan enjekte edilen ham PII/JWT/env sırrı -> SizintiEngeliError, diske yazılmaz
+    sizintili = json.loads(json.dumps(rapor))
+    sizintili["kontroller"]["cycle"]["ozet"] = "Hata: gizli.kisi@ornek.com"
+    hedef_sizinti = state / "yazilmamali_sizinti.json"
+    with pytest.raises(sistem_denetci.SizintiEngeliError):
+        sistem_denetci.raporu_guvenli_yaz(sizintili, json_yol=hedef_sizinti)
+    assert not hedef_sizinti.exists()
+
+    # 3. Ortam değişkeni değer sızıntısı -> SizintiEngeliError, diske yazılmaz
+    env_sizinti = json.loads(json.dumps(rapor))
+    env_sizinti["kontroller"]["cycle"]["ozet"] = "Deger my-live-cf-secret-778899"
+    hedef_env = state / "yazilmamali_env.json"
+    with pytest.raises(sistem_denetci.SizintiEngeliError):
+        sistem_denetci.raporu_guvenli_yaz(
+            env_sizinti,
+            json_yol=hedef_env,
+            ortam={"PANEL_CF_ACCESS_SERVICE_CLIENT_SECRET": "my-live-cf-secret-778899"},
+        )
+    assert not hedef_env.exists()
