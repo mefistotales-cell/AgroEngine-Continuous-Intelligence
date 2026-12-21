@@ -49,9 +49,9 @@
     "https://arastirma.tarimorman.gov.tr/"
    ],
    "belge_kokleri": [],
-   "bilinen_erisim": "olculmedi",
-   "kanit": "TEPGE ve TAGEM bu portalın alt yollarıdır; enstitüler portaldaki ilk yol bölümlerinden keşfedilir.",
-   "not": ""
+   "bilinen_erisim": "robots_yasagi",
+   "kanit": "Canlı ölçüm 21 Ara 2026: https://arastirma.tarimorman.gov.tr/robots.txt HTTP 200, 'User-agent: * Disallow: /'.",
+   "not": "Portal robots.txt genel kullanıcı aracına kapalı; engel aşılmaz. TAGEM ve bağlı enstitülerin sürekli yayın akışı global_sources.json içindeki OpenAlex (openalex_kurum / openalex_dergi) kanallarından gelir."
   },
   {
    "id": "tagem",
@@ -264,6 +264,156 @@
    "bilinen_erisim": "olculmedi",
    "kanit": "Web araması 14 Ara 2026: arastirma.tarimorman.gov.tr/cukurovataem/Sayfalar/Detay.aspx (Tarihçe sayfası); kutu ölçümünde bağlantı zaman aşımı",
    "not": "SharePoint; robots yalnız /_layouts/, /_vti_bin/, /_catalogs/ yollarını kapatır."
+  },
+  {
+   "id": "tagem-bahridagdas",
+   "ad": "Bahri Dağdaş Uluslararası Tarımsal Araştırma Enstitüsü (Konya)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/bahridagdas"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/bahridagdas/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/bahridagdas",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-gktaem",
+   "ad": "Geçit Kuşağı Tarımsal Araştırma Enstitüsü (Eskişehir)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/gktaem"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/gktaem/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/gktaem",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-gaptaem",
+   "ad": "GAP Tarımsal Araştırma Enstitüsü (Şanlıurfa)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/gaptaem"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/gaptaem/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/gaptaem",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-toprakgubre",
+   "ad": "Toprak, Gübre ve Su Kaynakları Merkez Araştırma Enstitüsü (Ankara)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/toprakgubre"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/toprakgubre/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/toprakgubre",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-manisabagcilik",
+   "ad": "Manisa Bağcılık Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/manisabagcilik"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/manisabagcilik/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/manisabagcilik",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-datae",
+   "ad": "Doğu Anadolu Tarımsal Araştırma Enstitüsü (Erzurum)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/datae"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/datae/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/datae",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-tokatarastirma",
+   "ad": "Orta Karadeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü (Tokat)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/tokatarastirma"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/tokatarastirma/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/tokatarastirma",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-afistik",
+   "ad": "Antepfıstığı Araştırma Enstitüsü (Gaziantep)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/afistik"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/afistik/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/afistik",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-incir",
+   "ad": "İncir Araştırma Enstitüsü (Aydın)",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/incir"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/incir/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/incir",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
+  },
+  {
+   "id": "tagem-aricilik",
+   "ad": "Ordu Arıcılık Araştırma Enstitüsü",
+   "tur": "enstitu",
+   "ust": "tagem",
+   "adresler": [
+    "https://arastirma.tarimorman.gov.tr/aricilik"
+   ],
+   "belge_kokleri": [
+    "https://arastirma.tarimorman.gov.tr/aricilik/Belgeler/"
+   ],
+   "bilinen_erisim": "olculmedi",
+   "kanit": "Resmî portal alt yolu doğrulandı (21 Ara 2026): https://arastirma.tarimorman.gov.tr/aricilik",
+   "not": "TAGEM'e bağlı araştırma enstitüsü; robots.txt izin verdiğinde sunucuda ölçülür, engel aşılmaz."
   },
   {
    "id": "vetkontrol-pendik",
@@ -1135,7 +1285,7 @@
  },
  "okuma_protokolu": {
   "aciklama": "Kurum okuma protokolü (14 Aralık 2026). Sunucu tarayıcısı robots.txt'ye uyar, kimlik taklidi yapmaz, engel ve CAPTCHA aşmaz, TLS doğrulamasını kapatmaz; aynı alan adına en çok saniyede bir istek gönderir. Robots yasağı ya da istemci engeli olan değerli belgeler tarayici_belgeleri listesine yazılır ve kutudaki tarayıcıyla tek tek indirilir. DergiPark için toplu tarama yapılmaz (robots.txt yorumundaki kullanım ilkesi); künyeler tob_openalex ile gelir.",
-  "istek_araligi_sn": 1.0,
+  "istek_araligi_sn": 1,
   "sharepoint_en_az_baglanti": 5,
   "derin_sayfa_siniri": 6,
   "derin_anahtar_sozcukler": [

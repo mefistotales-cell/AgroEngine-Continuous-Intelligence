@@ -215,14 +215,26 @@ def build_item(source,day,link,title,stamp,summary):
     item=intake(dict(url=link,publisher=source["name"],title=title,published=published,region=source["region"],topic=classification["topic"],language=source["language"],topic_review_required=True),day)
     item["date_confidence"]=confidence
     return {**item,**classification,**classify(title,summary,source["region"],source.get("topics",[]))}
+def _gizle_api_hata(e, gizliler):
+    from app import dis_kaynak_erisim
+    if isinstance(e, urllib.error.HTTPError):
+        return urllib.error.HTTPError(
+            dis_kaynak_erisim.gizle(e.url, gizliler), e.code,
+            dis_kaynak_erisim.gizle(e.msg, gizliler), e.hdrs, None)
+    return RuntimeError(dis_kaynak_erisim.gizle(f"{type(e).__name__}: {e}", gizliler))
 def read_api(source,day,hosts):
     """Resmî JSON API kanalı (app.api_kanallari); robots API alan adında denetlenir, engel aşılmaz."""
-    from app import api_kanallari, robots_gate
+    from app import api_kanallari, dis_kaynak_erisim, robots_gate
     url=api_kanallari.istek(source["api"],day,source)
     host=urllib.parse.urlsplit(url).hostname
     rp=robots_gate.rules_for(url,fetch_robots)
     if not rp.can_fetch(AGENT,url):raise ValueError("robots disallows API: "+rp.reason)
-    raw,_=fetch(url,hosts|{host},accept=api_kanallari.ACCEPT_JSON)
+    istek_url=dis_kaynak_erisim.openalex_url(url)
+    try:
+        raw,_=fetch(istek_url,hosts|{host},accept=api_kanallari.ACCEPT_JSON)
+    except Exception as e:
+        gizliler=[dis_kaynak_erisim.anahtar("OPENALEX_API_KEY"),dis_kaynak_erisim.anahtar("OPENALEX_MAILTO")]
+        raise _gizle_api_hata(e, gizliler) from None
     out=[]
     for r in api_kanallari.satirlar(source["api"],raw):
         try:
