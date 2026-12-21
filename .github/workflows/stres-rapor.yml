@@ -34,7 +34,9 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts
           seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
-          if [ -n "$FINGERPRINT" ] && [ "$seen" != "$FINGERPRINT" ]; then echo "::error::parmak izi uyuşmuyor"; exit 1; fi
+          # Parmak izi zorunlu (denetim B05). Bu iş test dalını çıkardığı için denetim betiğe değil, satır içine yazılır.
+          if [ -z "$FINGERPRINT" ]; then echo "::error::GitHub Secrets eksik: SERVER_HOST_FINGERPRINT; bağlanılmadı"; exit 1; fi
+          if [ "$seen" != "$FINGERPRINT" ]; then echo "::error::parmak izi uyuşmuyor; bağlanılmadı"; exit 1; fi
       - name: Raporları oku (yalnızca okuma, en çok 20 MB)
         run: |
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no -o StrictHostKeyChecking=yes \

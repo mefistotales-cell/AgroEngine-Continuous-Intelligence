@@ -84,9 +84,8 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts
           seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
-          if [ -n "$FINGERPRINT" ] && [ "$seen" != "$FINGERPRINT" ]; then
-            echo "::error::Sunucu parmak izi beklenenle uyuşmuyor; bağlanılmadı."; exit 1
-          fi
+          # Parmak izi zorunlu (denetim B05): sır boşsa ya da ssh-keyscan ile eşleşmezse bağlanılmaz (server-bootstrap ile aynı).
+          SEEN="$seen" python3 scripts/server/check_host_fingerprint.py || exit 1
       - name: Sunucu paketini oku (yalnızca okuma)
         env:
           MAX_GZ: '30000000'
