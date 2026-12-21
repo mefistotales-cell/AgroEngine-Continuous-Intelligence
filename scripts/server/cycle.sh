@@ -222,6 +222,7 @@ fi
 step auto_inventory "$PY" -m app.auto_inventory \
   --sources "$APP/config/global_sources.json" \
   --archive "$OUT/research.duckdb" \
+  --tuik-archive "$STATE/tuik.duckdb" \
   --run-out "$OUT" \
   --knowledge-file "$APP/config/knowledge_entries.json" \
   --reviewed-dir "$APP/reviewed-evidence" \
