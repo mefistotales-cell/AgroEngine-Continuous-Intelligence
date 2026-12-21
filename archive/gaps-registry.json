@@ -6297,7 +6297,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -6339,7 +6339,42 @@
           "last_seen": "20261221T063820Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.atech.2026.102833",
+          "url": "https://doi.org/10.1016/j.atech.2026.102833",
+          "title": "Multi-Sensor phenotyping of drought in six nordic spring wheat cultivars: Complementarity, redundancy and links to yield",
+          "year": 2026,
+          "venue": "Smart Agricultural Technology",
+          "authors": [
+            "Sánchez-Virosta, Álvaro",
+            "Antala, Michal",
+            "Halem, Zoe",
+            "Merrington, Alexander",
+            "Abdelmajeed, Abdallah Yussuf Ali",
+            "Nelle, Moritz",
+            "Petrovic, Bojana",
+            "Mihai, Laura",
+            "Werfeli, Mike",
+            "Stephen, Steena",
+            "Bouras, El Houssaine",
+            "El-Mejjaouy, Yousra",
+            "Lillemo, Morten",
+            "Dieseth, Jon Arne",
+            "Kefauver, Shawn Carlisle",
+            "Rastogi, Anshu",
+            "Shafiee, Sahameh"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://doi.org/10.1016/j.atech.2026.102833",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7248868157"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "0ce7a741260b2120",
@@ -6423,7 +6458,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -6465,7 +6500,31 @@
           "last_seen": "20261221T063820Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s42729-026-03756-x",
+          "url": "https://doi.org/10.1007/s42729-026-03756-x",
+          "title": "Effects of partial substitution of organic fertilizer with slow-release fertilizer on yield, nitrogen use efficiency and soil health in fresh waxy maize",
+          "year": 2026,
+          "venue": "Journal of Soil Science and Plant Nutrition",
+          "authors": [
+            "Wang, Zihan",
+            "Qiu, Wen",
+            "Guo, Jian",
+            "Chen, Guoqing",
+            "Li, Guanghao",
+            "Lu, Dalei"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7247644458"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "0f3f08836a7d40d3",
@@ -6642,7 +6701,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -6684,7 +6743,32 @@
           "last_seen": "20261221T081811Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.2023650",
+          "url": "https://doi.org/10.3389/fpls.2026.2023650",
+          "title": "Preharvest regulation of tomato fruit quality through source–sink coordination: physiological mechanisms, evidence limits and production trade-offs",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Wei, Hongbo",
+            "Kang, Shaohui",
+            "Zhang, Chi",
+            "Liu, Sichao",
+            "Nie, Lanchun",
+            "Li, Qingyun",
+            "Wang, Xin-Xin"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.2023650/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252886378"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "11d35aadc6e52aec",
@@ -7259,7 +7343,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -7301,7 +7385,32 @@
           "last_seen": "20261221T081811Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agsy.2026.105076",
+          "url": "https://doi.org/10.1016/j.agsy.2026.105076",
+          "title": "Enhancing cropping intensity in Central Brazil through an irrigated soybean-upland rice-common beans sequence",
+          "year": 2026,
+          "venue": "Agricultural Systems",
+          "authors": [
+            "Quiloango-Chimarro, Carlos Alberto",
+            "Coelho, Rubens Duarte",
+            "Heinemann, Alexandre Bryan",
+            "Dias, Henrique Boriolo",
+            "da Matta, David Henriques",
+            "Santos, Marcos Vinício Cesario Dos",
+            "Hoogenboom, Gerrit"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://doi.org/10.1016/j.agsy.2026.105076",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7241975567"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "1ca7b79d4a235dd3",
@@ -7485,7 +7594,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -7520,7 +7629,32 @@
           "last_seen": "20261221T081811Z"
         }
       ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.cropro.2026.107994",
+          "url": "https://doi.org/10.1016/j.cropro.2026.107994",
+          "title": "Interactions between red crown rot and soybean cyst nematode in soybean under greenhouse and field conditions",
+          "year": 2026,
+          "venue": "Crop Protection",
+          "authors": [
+            "Ruiz, Andres F.",
+            "Alessio, Florencia I.",
+            "Paredes, Juan A.",
+            "Brugo Carivali, M. Florencia",
+            "Sulleiman, Rashid",
+            "Schroeder, Nathan E.",
+            "Camiletti, Boris X."
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://doi.org/10.1016/j.cropro.2026.107994",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242644165"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "216e089bb5995a2f",
@@ -10531,7 +10665,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -10549,7 +10683,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s11250-026-05546-0",
+          "url": "https://doi.org/10.1007/s11250-026-05546-0",
+          "title": "Condensed tannins combined with soybean lecithin improve nutrient digestibility, intestinal function, bone strength, and meat oxidative stability in Eimeria-challenged broilers",
+          "year": 2026,
+          "venue": "Tropical Animal Health and Production",
+          "authors": [
+            "Ranna, Lucas Ferreira",
+            "Bengala, Violeta Andre Macie",
+            "Jeque, Célia Carlos Joaquim",
+            "António, Alexandre Manuel",
+            "Toniazzo, Gabrieli",
+            "Junior, Nilton Rohloff",
+            "Calderano, Arele Arlindo",
+            "Poletti, Bruna",
+            "Andrade, Thiago dos Santos",
+            "Eyng, Cinthia",
+            "Nunes, Ricardo Vianna"
+          ],
+          "cited_by": 0,
+          "term_overlap": 18,
+          "open_access": "https://link.springer.com/content/pdf/10.1007/s11250-026-05546-0.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250334464"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "595aa1af5b79dfdd",
@@ -10672,7 +10835,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -10690,7 +10853,36 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.fochx.2026.104971",
+          "url": "https://doi.org/10.1016/j.fochx.2026.104971",
+          "title": "Residue levels, dissipation, processing factors and risk assessment of pesticides in citrus from field to table",
+          "year": 2026,
+          "venue": "Food Chemistry: X",
+          "authors": [
+            "Li, Kailong",
+            "Zhang, Zhuo",
+            "Chen, Wuying",
+            "Wang, Miao",
+            "Yu, Simin",
+            "Chen, Yue",
+            "Luo, Xiangwen",
+            "Xiong, Hao",
+            "Shi, Xiaobin",
+            "Liu, Yong",
+            "Zhang, Deyong"
+          ],
+          "cited_by": 0,
+          "term_overlap": 11,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2590157526014926/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250714426"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "5fac3defe2a31704",
@@ -11032,7 +11224,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -11050,7 +11242,29 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.jfca.2026.109756",
+          "url": "https://doi.org/10.1016/j.jfca.2026.109756",
+          "title": "Distillation amplifies fermentation-derived flavor differentiation: Untargeted metabolomics reveals the aroma superiority of Ningxia indigenous yeasts in grape spirit productions",
+          "year": 2026,
+          "venue": "Journal of Food Composition and Analysis",
+          "authors": [
+            "Bi, Jingying",
+            "Wang, Huiyan",
+            "Bai, Wenhong",
+            "Qin, Yi"
+          ],
+          "cited_by": 0,
+          "term_overlap": 17,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0889157526008999/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7244336683"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "666480bb534ee619",
@@ -11858,7 +12072,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -11876,7 +12090,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.afres.2026.102974",
+          "url": "https://doi.org/10.1016/j.afres.2026.102974",
+          "title": "Chitosan–gelatin cryogels coated with black grape peel anthocyanins as sustainable colorimetric sensors for food spoilage and acid–base vapors",
+          "year": 2026,
+          "venue": "Applied Food Research",
+          "authors": [
+            "Gosavi, Ishan Sachin",
+            "Bagga, Rahul",
+            "Sinha, Priyesh",
+            "Ghosh, Rudra Nath",
+            "Prathiksha, Joyline",
+            "Castelino, Darrel",
+            "Koundinya, Sahishnu",
+            "Madaiah, Ponnamma Mandeda",
+            "Namboothiri, Pramod K",
+            "Peter, Mathew"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2772502226013089/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7117356659"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "6accffa1ad769df9",
@@ -13551,7 +13793,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -13569,7 +13811,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.compag.2026.112742",
+          "url": "https://doi.org/10.1016/j.compag.2026.112742",
+          "title": "Intelligent leaf branch pruning decision for tomato pruning robots based on fruit cluster maturity grading and fruiting branch topological matching",
+          "year": 2026,
+          "venue": "Computers and Electronics in Agriculture",
+          "authors": [
+            "Wang, Dezhi",
+            "Zhang, Yongnian",
+            "Wang, Xiaochan",
+            "Shi, Yinyan",
+            "Wang, Lei",
+            "Zhang, Xiaolei",
+            "Wang, Qingyu",
+            "Xu, Zhen",
+            "Huang, Huixing",
+            "Akter, Anjuman"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252611283"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "9137ed2b725bc2e3",
@@ -14906,7 +15176,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -14924,7 +15194,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agsy.2026.105122",
+          "url": "https://doi.org/10.1016/j.agsy.2026.105122",
+          "title": "Region-specific maize yield responses to controlled-release nitrogen fertilizer under different hydrological years: An APSIM-based analysis across China",
+          "year": 2026,
+          "venue": "Agricultural Systems",
+          "authors": [
+            "Li, Ximeng",
+            "Gu, Xiaobo",
+            "Zhang, Yuanling",
+            "Yin, Haowei",
+            "Du, Yadan",
+            "Jiang, Gengmin",
+            "Sun, Shikun",
+            "Cai, Huanjie"
+          ],
+          "cited_by": 0,
+          "term_overlap": 18,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252408228"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b30745cdcd0d3c85",
@@ -15485,7 +15781,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -15503,7 +15799,30 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.sajb.2026.12.023",
+          "url": "https://doi.org/10.1016/j.sajb.2026.12.023",
+          "title": "Selection of advanced white-fleshed sweetpotato (Ipomoea batatas L.) genotypes for root yield, quality and terminal moisture stress tolerance under field condition in Ethiopia",
+          "year": 2026,
+          "venue": "South African Journal of Botany",
+          "authors": [
+            "Benti, Gebisa",
+            "Mohammed, Wassu",
+            "Woldetsadik, Kebede",
+            "Gurmu, Fekadu",
+            "Keno, Temesgen"
+          ],
+          "cited_by": 0,
+          "term_overlap": 19,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252705882"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "ba7c8743e97f9d96",
@@ -15687,7 +16006,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -15705,7 +16024,33 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.aquaculture.2026.744808",
+          "url": "https://doi.org/10.1016/j.aquaculture.2026.744808",
+          "title": "Complete replacement of soybean meal with cottonseed protein concentrate improves feeding, growth and gut microbiota in a new gibel carp clone",
+          "year": 2026,
+          "venue": "Aquaculture",
+          "authors": [
+            "Zhang, Zhimin",
+            "Gao, Jiankun",
+            "Jia, Jinglu",
+            "Liu, Haokun",
+            "Jin, Junyan",
+            "Han, Dong",
+            "Yang, Yong",
+            "Xie, Shouqi"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250375302"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "c255bf5b81fa9ecd",
@@ -17309,7 +17654,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -17327,7 +17672,35 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/tpj.71285",
+          "url": "https://doi.org/10.1111/tpj.71285",
+          "title": "GmSYP81 enhances alkaline stress tolerance in soybean by coordinating ion homeostasis and ROS scavenging",
+          "year": 2026,
+          "venue": "The Plant Journal",
+          "authors": [
+            "Wang, Mingjing",
+            "Zheng, Huanbin",
+            "Zhang, Wei",
+            "Lu, Qing",
+            "Xiang, Fengning",
+            "Li, Weiqiang",
+            "Liang, Zhengwei",
+            "Li, Fenglan",
+            "Feng, Xianzhong",
+            "Yin, Xiaojian"
+          ],
+          "cited_by": 0,
+          "term_overlap": 11,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/tpj.71285",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252629282"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "f12b68b5b314e51c",
