@@ -120,7 +120,7 @@
     "feed_url": null,
     "enabled": false,
     "last_error": "failed: HTTP 403",
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "AgWeb",
@@ -286,7 +286,7 @@
     "feed_url": null,
     "enabled": false,
     "last_error": "robots: HTTP 403",
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "RealAgriculture",
@@ -392,11 +392,11 @@
       "market",
       "technology"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "failed: invalid XML",
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://globorural.globo.com/rss/globorural",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss"
   },
   {
     "name": "Canal Rural",
@@ -426,11 +426,13 @@
       "trade",
       "production"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news",
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://noticiasagricolas.com.br/",
+    "liste_deseni": "^/eventos/[^?]+$"
   },
   {
     "name": "INTA",
@@ -489,18 +491,18 @@
     "region": "Güney Amerika",
     "language": "es",
     "kind": "official",
-    "homepage": "https://odepa.gob.cl/",
+    "homepage": "https://www.odepa.gob.cl/",
     "topics": [
       "production",
       "market",
       "trade",
       "consumption"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "robots: redirect outside publisher",
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://www.odepa.gob.cl/feed",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss"
   },
   {
     "name": "INIA Uruguay",
@@ -535,7 +537,7 @@
     "feed_url": null,
     "enabled": false,
     "last_error": "no_feed_discovered",
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Eurostat",
@@ -625,11 +627,13 @@
       "finance",
       "machinery"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "sitemap_no_dated_news",
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://fwi.co.uk/",
+    "liste_deseni": "^/news/[^?]+$"
   },
   {
     "name": "Agriland",
@@ -659,11 +663,13 @@
       "feed",
       "technology"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
-    "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.foodagribusiness.world/dairy",
+    "liste_deseni": "^/dairy/[^?]+$"
   },
   {
     "name": "All About Feed",
@@ -676,11 +682,13 @@
       "technology",
       "market"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
-    "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.foodagribusiness.world/feed",
+    "liste_deseni": "^/feed/[^?]+$"
   },
   {
     "name": "Future Farming",
@@ -855,7 +863,7 @@
     "feed_url": null,
     "enabled": false,
     "last_error": "failed: HTTP 403",
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "TÜİK",
@@ -872,7 +880,8 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "last_error": "robots: redirect outside publisher"
+    "last_error": "robots: redirect outside publisher",
+    "access_note": "2026-12-21 denetim: sunucu zaman aşımına uğruyor; açık RSS/API/OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Tarım ve Orman Bakanlığı",
@@ -927,16 +936,16 @@
     "region": "Türkiye",
     "language": "tr",
     "kind": "official",
-    "homepage": "https://tcmb.gov.tr/",
+    "homepage": "https://www.tcmb.gov.tr/",
     "topics": [
       "finance",
       "economics"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "last_error": "no_feed_discovered",
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/RSS/Veriler",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss"
   },
   {
     "name": "TAGEM",
@@ -964,17 +973,20 @@
     "region": "Türkiye",
     "language": "tr",
     "kind": "official",
-    "homepage": "https://www.dsi.gov.tr/",
+    "homepage": "https://openalex.org/I4405259662",
     "topics": [
       "production",
       "policy",
       "inputs"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "last_error": "sunucu keşfi bekleniyor (13 Ara 2026)",
-    "access_note": "Devlet Su İşleri; sulama, baraj doluluk ve su yönetimi duyuruları. Liste adresi sunucu keşfiyle (app.kaynak_kesfi) belirlenecek."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4405259662, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405259662",
+    "okuma_gunu": "sali"
   },
   {
     "name": "Ulusal Süt Konseyi",
@@ -1071,7 +1083,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Ministry of Agriculture and Rural Affairs', I4210151987); mükerrer çekimi önlemek için pasif bırakıldı.",
     "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
   },
   {
@@ -1088,7 +1100,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı.",
     "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
   },
   {
@@ -1175,7 +1187,7 @@
     "feed_url": null,
     "enabled": false,
     "last_error": "robots: HTTP 404",
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Farmers Weekly South Africa",
@@ -1379,7 +1391,7 @@
     "feed_url": null,
     "enabled": false,
     "last_error": "robots: DNS failure",
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "World Bank",
@@ -16772,15 +16784,18 @@
     "region": "Dünya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://wahis.woah.org",
+    "homepage": "https://openalex.org/I918117844",
     "topics": [
       "livestock"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
-    "okuma_gunu": "cumartesi"
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I918117844, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "okuma_gunu": "sali",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I918117844"
   },
   {
     "name": "ABD Tarım Bakanlığı (USDA) basın açıklamaları",
@@ -16812,7 +16827,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "ABD USDA Çiftçi Hizmetleri Ajansı (FSA)",
@@ -16893,29 +16908,37 @@
     "region": "Kanada",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.grainscanada.gc.ca",
+    "homepage": "https://openalex.org/I4390039375",
     "topics": [
       "crops",
       "trade"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4390039375, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4390039375",
+    "okuma_gunu": "carsamba"
   },
   {
     "name": "Meksika Tarım ve Kırsal Kalkınma Bakanlığı (SADER)",
     "region": "Güney Amerika",
     "language": "es",
     "kind": "official",
-    "homepage": "https://www.gob.mx/agricultura",
+    "homepage": "https://openalex.org/I2801438301",
     "topics": [
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I2801438301, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I2801438301",
+    "okuma_gunu": "persembe"
   },
   {
     "name": "Meksika SENASICA",
@@ -16932,7 +16955,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Meksika Tarım-Gıda Bilgi Servisi (SIAP)",
@@ -16948,7 +16971,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Meksika INIFAP",
@@ -16964,7 +16987,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('INIFAP', I4210086193); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Guatemala Tarım Bakanlığı (MAGA)",
@@ -16978,7 +17001,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Honduras Tarım ve Hayvancılık Bakanlığı (SAG)",
@@ -16990,10 +17013,11 @@
       "livestock",
       "policy"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://sag.gob.hn/feed/",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss"
   },
   {
     "name": "El Salvador Tarım ve Hayvancılık Bakanlığı (MAG)",
@@ -17039,7 +17063,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Kosta Rika SENASA",
@@ -17050,10 +17074,13 @@
     "topics": [
       "livestock"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.senasa.go.cr",
+    "liste_deseni": "^/informacion/noticias/[^?]+$"
   },
   {
     "name": "Panama Tarımsal Kalkınma Bakanlığı (MIDA)",
@@ -17082,7 +17109,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Küba Tarım Bakanlığı (MINAG)",
@@ -17093,10 +17120,11 @@
     "topics": [
       "policy"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://www.minag.gob.cu/feed/",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss"
   },
   {
     "name": "Orta Amerika Bölgesel Tarım Sağlığı Örgütü (OIRSA)",
@@ -17111,7 +17139,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Karayip Tarımsal Araştırma Enstitüsü (CARDI)",
@@ -17206,10 +17234,13 @@
     "topics": [
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama (2. tur): SAGyP resmî haber liste sayfası robots uyumlu ve 4 güncel öğeyle etkinleştirildi.",
+    "liste_url": "https://www.argentina.gob.ar/economia/agricultura",
+    "liste_deseni": "^/noticias/[^?]+$",
+    "discovery_method": "liste"
   },
   {
     "name": "Arjantin SENASA",
@@ -17224,7 +17255,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı.",
     "okuma_gunu": "cumartesi"
   },
   {
@@ -17240,7 +17271,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Arjantin Buenos Aires Tahıl Borsası",
@@ -17256,7 +17287,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Arjantin Rosario Ticaret Borsası (BCR)",
@@ -17274,7 +17305,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Arjantin Cañuelas Hayvan Pazarı (MAG)",
@@ -17289,7 +17320,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Şili Tarım Bakanlığı",
@@ -17322,7 +17353,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Uruguay Hayvancılık, Tarım ve Balıkçılık Bakanlığı (MGAP)",
@@ -17359,7 +17390,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Uruguay Ulusal Süt Enstitüsü (INALE)",
@@ -17389,10 +17420,13 @@
       "livestock",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.mag.gov.py",
+    "liste_deseni": "^/index\\.php/noticias/[^?]+$"
   },
   {
     "name": "Paraguay Ulusal Hayvan Kalitesi ve Sağlığı Servisi (SENACSA)",
@@ -17415,14 +17449,18 @@
     "region": "Güney Amerika",
     "language": "es",
     "kind": "official",
-    "homepage": "https://www.senave.gov.py",
+    "homepage": "https://openalex.org/I4405258187",
     "topics": [
       "crops"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4405258187, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405258187",
+    "okuma_gunu": "cuma"
   },
   {
     "name": "Paraguay İstatistik Enstitüsü (INE)",
@@ -17437,7 +17475,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Bolivya Ulusal Tarım Sağlığı ve Gıda Güvenliği Servisi (SENASAG)",
@@ -17454,7 +17492,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Bolivya İstatistik Enstitüsü (INE)",
@@ -17516,7 +17554,7 @@
     "region": "Güney Amerika",
     "language": "es",
     "kind": "official",
-    "homepage": "https://www.gob.pe/inei/",
+    "homepage": "https://www.inei.gob.pe",
     "topics": [
       "production",
       "science"
@@ -17524,7 +17562,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 doğrulama: inei.gob.pe -> gob.pe/inei/ taşındı (200 OK); resmî RSS/site haritası bulunamadığından incelemede kalır; 21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 doğrulama: inei.gob.pe -> gob.pe/inei/ taşındı (200 OK); resmî RSS/site haritası bulunamadığından incelemede kalır; 21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Ekvador Tarım ve Hayvancılık Bakanlığı",
@@ -17539,7 +17577,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Ekvador Agrocalidad",
@@ -17570,10 +17608,12 @@
       "production",
       "science"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://www.ecuadorencifras.gob.ec/feed/",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Kolombiya Tarım ve Kırsal Kalkınma Bakanlığı",
@@ -17587,7 +17627,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Kolombiya Tarım Enstitüsü (ICA)",
@@ -17623,7 +17663,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Venezuela Bütünleşik Tarım Sağlığı Enstitüsü (INSAI)",
@@ -17639,7 +17679,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Guyana Tarım Bakanlığı",
@@ -17753,7 +17793,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Paraguay Tarım Teknolojisi Enstitüsü (IPTA)",
@@ -17769,7 +17809,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Bolivya Tarım ve Ormancılık Yenilik Enstitüsü (INIAF)",
@@ -17843,7 +17883,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('AGROSAVIA', I4210131753); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Venezuela Ulusal Tarım Araştırma Enstitüsü (INIA)",
@@ -17867,18 +17907,21 @@
     "region": "Güney Amerika",
     "language": "en",
     "kind": "research",
-    "homepage": "https://alliancebioversityciat.org",
+    "homepage": "https://openalex.org/I64492213",
     "topics": [
       "feed",
       "finance",
       "technology",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
-    "okuma_gunu": "carsamba"
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I64492213, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "okuma_gunu": "cumartesi",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I64492213"
   },
   {
     "name": "Amerikalar Arası Tarım İşbirliği Enstitüsü (IICA)",
@@ -17923,10 +17966,13 @@
     "topics": [
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://agriculture.ec.europa.eu/media/news_en",
+    "liste_deseni": "^/media/news/[^?]+$"
   },
   {
     "name": "Avrupa Komisyonu DG AGRI tarım ve gıda ticaret izleme",
@@ -17939,10 +17985,13 @@
       "trade",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://agriculture.ec.europa.eu/international/agricultural-trade/trade-and-international-policy-analysis_en",
+    "liste_deseni": "^/media/news/[^?]+$"
   },
   {
     "name": "Avrupa Komisyonu basın odası",
@@ -17956,7 +18005,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Avrupa Hastalık Önleme ve Kontrol Merkezi (ECDC)",
@@ -17990,7 +18039,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı.",
     "okuma_gunu": "persembe"
   },
   {
@@ -18042,7 +18091,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "AB Gıda ve Yem Hızlı Uyarı Sistemi (RASFF Window)",
@@ -18057,7 +18106,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı.",
     "okuma_gunu": "cumartesi"
   },
   {
@@ -18073,7 +18122,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı.",
     "okuma_gunu": "cumartesi"
   },
   {
@@ -18155,7 +18204,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Fransa FranceAgriMer",
@@ -18169,7 +18218,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Fransa Agreste",
@@ -18180,10 +18229,13 @@
     "topics": [
       "production"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://agreste.agriculture.gouv.fr",
+    "liste_deseni": "^/agreste\\-web/disaron/[^?]+$"
   },
   {
     "name": "Fransa ANSES",
@@ -18210,15 +18262,19 @@
     "region": "Avrupa",
     "language": "nl",
     "kind": "official",
-    "homepage": "https://www.rijksoverheid.nl/lvvn",
+    "homepage": "https://openalex.org/I1343858860",
     "topics": [
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I1343858860, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1343858860",
+    "okuma_gunu": "pazar"
   },
   {
     "name": "Hollanda Agrimatie (Wageningen Economic Research)",
@@ -18235,7 +18291,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (baglanti_hatasi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (baglanti_hatasi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Wageningen University & Research', I913481162); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Hollanda Gıda ve Ürün Güvenliği Otoritesi (NVWA)",
@@ -18285,10 +18341,14 @@
       "livestock",
       "production"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "filter": "agri_only",
+    "liste_url": "https://www.cbs.nl",
+    "liste_deseni": "^/nl\\-nl/nieuws/[^?]+$"
   },
   {
     "name": "Belçika Gıda Zinciri Güvenliği Ajansı (FAVV-AFSCA)",
@@ -18304,7 +18364,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Belçika Flandre Tarım ve Balıkçılık Dairesi",
@@ -18331,10 +18391,14 @@
     "topics": [
       "production"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama (2. tur): Statbel resmî İngilizce haber liste sayfası (agri_only) etkinleştirildi.",
+    "liste_url": "https://statbel.fgov.be/en/news",
+    "liste_deseni": "^/en/news/[^?]+$",
+    "discovery_method": "liste",
+    "filter": "agri_only"
   },
   {
     "name": "Lüksemburg Tarım Bakanlığı",
@@ -18345,26 +18409,33 @@
     "topics": [
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://agriculture.public.lu",
+    "liste_deseni": "^/de/aktuelles/[^?]+$"
   },
   {
     "name": "İrlanda Tarım, Gıda ve Denizcilik Bakanlığı (DAFM)",
     "region": "Avrupa",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/",
+    "homepage": "https://openalex.org/I4210089065",
     "topics": [
       "livestock",
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210089065, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210089065",
+    "okuma_gunu": "pazartesi"
   },
   {
     "name": "İrlanda Bord Bia",
@@ -18379,7 +18450,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "İrlanda CSO",
@@ -18390,10 +18461,14 @@
     "topics": [
       "production"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "filter": "agri_only",
+    "liste_url": "https://www.cso.ie",
+    "liste_deseni": "^/en/csolatestnews/[^?]+$"
   },
   {
     "name": "Birleşik Krallık Hayvan ve Bitki Sağlığı Ajansı (APHA)",
@@ -18424,26 +18499,33 @@
       "market",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.blw.admin.ch",
+    "liste_deseni": "^/de/newnsb/[^?]+$"
   },
   {
     "name": "İsviçre Federal Gıda Güvenliği ve Veterinerlik Dairesi (BLV)",
     "region": "Avrupa",
     "language": "de",
     "kind": "official",
-    "homepage": "https://www.blv.admin.ch",
+    "homepage": "https://openalex.org/I4210105614",
     "topics": [
       "livestock",
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210105614, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210105614",
+    "okuma_gunu": "sali"
   },
   {
     "name": "İsviçre Agroscope",
@@ -18458,7 +18540,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Agroscope', I4210139035); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Avusturya Tarım Bakanlığı (BMLUK)",
@@ -18472,7 +18554,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Avusturya AGES",
@@ -18508,7 +18590,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Avusturya Statistik Austria",
@@ -18522,23 +18604,27 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "İtalya Tarım, Gıda Egemenliği ve Ormancılık Bakanlığı (MASAF)",
     "region": "Avrupa",
     "language": "it",
     "kind": "official",
-    "homepage": "https://www.masaf.gov.it",
+    "homepage": "https://openalex.org/I4210113036",
     "topics": [
       "finance",
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210113036, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210113036",
+    "okuma_gunu": "carsamba"
   },
   {
     "name": "İtalya ISMEA",
@@ -18552,7 +18638,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "İtalya Telematik Ticaret Borsası (BMTI)",
@@ -18640,7 +18726,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "İspanya İstatistik Enstitüsü (INE)",
@@ -18655,7 +18741,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Portekiz Planlama ve Politika Dairesi (GPP)",
@@ -18667,10 +18753,11 @@
       "market",
       "policy"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://feeds.feedburner.com/GppRSS",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss"
   },
   {
     "name": "Portekiz Gıda ve Veterinerlik Genel Müdürlüğü (DGAV)",
@@ -18701,25 +18788,31 @@
     "topics": [
       "production"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://www.ine.pt/ine/rssfeed_dst.jsp?lang=PT",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama (2. tur): Portekiz INE resmî RSS akışı HTTP 200 ve 20 güncel öğeyle (agri_only) etkinleştirildi.",
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Yunanistan Kırsal Kalkınma ve Gıda Bakanlığı",
     "region": "Avrupa",
     "language": "el",
     "kind": "official",
-    "homepage": "https://www.minagric.gr",
+    "homepage": "https://openalex.org/I2800057246",
     "topics": [
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I2800057246, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I2800057246",
+    "okuma_gunu": "persembe"
   },
   {
     "name": "Yunanistan ELGO-DIMITRA",
@@ -18734,7 +18827,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Hellenic Agricultural Organization - DIMITRA', I4405257300); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Yunanistan ELSTAT",
@@ -18748,7 +18841,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Kıbrıs Tarım, Kırsal Kalkınma ve Çevre Bakanlığı",
@@ -18763,7 +18856,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "KKTC Tarım ve Doğal Kaynaklar Bakanlığı",
@@ -18777,7 +18870,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Malta Tarım, Balıkçılık ve Hayvan Hakları Bakanlığı",
@@ -18792,7 +18885,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Danimarka Gıda, Tarım ve Balıkçılık Bakanlığı",
@@ -18807,23 +18900,27 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Danimarka Gıda Dairesi (Fødevarestyrelsen)",
     "region": "Avrupa",
     "language": "da",
     "kind": "official",
-    "homepage": "https://foedevarestyrelsen.dk",
+    "homepage": "https://openalex.org/I4405269173",
     "topics": [
       "livestock",
       "finance",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4405269173, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4405269173",
+    "okuma_gunu": "cuma"
   },
   {
     "name": "Danimarka İstatistik (DST)",
@@ -18837,7 +18934,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Danimarka Landbrug & Fødevarer",
@@ -18848,10 +18945,13 @@
     "topics": [
       "market"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://lf.dk",
+    "liste_deseni": "^/aktuelt/nyheder/[^?]+$"
   },
   {
     "name": "İsveç Tarım Kurulu (Jordbruksverket)",
@@ -18886,22 +18986,26 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Swedish Veterinary Agency', I1330204332); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Finlandiya Tarım ve Ormancılık Bakanlığı",
     "region": "Avrupa",
     "language": "fi",
     "kind": "official",
-    "homepage": "https://mmm.fi",
+    "homepage": "https://openalex.org/I4210153464",
     "topics": [
       "finance",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210153464, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210153464",
+    "okuma_gunu": "cumartesi"
   },
   {
     "name": "Finlandiya Gıda Otoritesi (Ruokavirasto)",
@@ -18935,7 +19039,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Norveç Gıda Güvenliği Otoritesi (Mattilsynet)",
@@ -18986,7 +19090,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Letonya Tarım Bakanlığı",
@@ -19000,7 +19104,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Letonya Gıda ve Veterinerlik Servisi (PVD)",
@@ -19015,7 +19119,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Litvanya Tarım Bakanlığı",
@@ -19029,7 +19133,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Litvanya Devlet Gıda ve Veterinerlik Servisi (VMVT)",
@@ -19044,22 +19148,26 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Polonya Tarım ve Kırsal Kalkınma Bakanlığı",
     "region": "Avrupa",
     "language": "pl",
     "kind": "official",
-    "homepage": "https://www.gov.pl/web/rolnictwo",
+    "homepage": "https://openalex.org/I1288435858",
     "topics": [
       "market",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I1288435858, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I1288435858",
+    "okuma_gunu": "pazar"
   },
   {
     "name": "Polonya Baş Veteriner Müfettişliği (GIW)",
@@ -19136,7 +19244,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Slovakya Devlet Veterinerlik ve Gıda İdaresi (ŠVPS)",
@@ -19159,17 +19267,21 @@
     "region": "Avrupa",
     "language": "en",
     "kind": "official",
-    "homepage": "https://portal.nebih.gov.hu",
+    "homepage": "https://openalex.org/I3019793860",
     "topics": [
       "livestock",
       "crops",
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I3019793860, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I3019793860",
+    "okuma_gunu": "pazartesi"
   },
   {
     "name": "Macaristan Tarım Ekonomisi Enstitüsü (AKI)",
@@ -19217,10 +19329,13 @@
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.gov.si/drzavni-organi/ministrstva/ministrstvo-za-kmetijstvo-gozdarstvo-in-prehrano/",
+    "liste_deseni": "^/novice/[^?]+$"
   },
   {
     "name": "Hırvatistan Tarım Bakanlığı",
@@ -19234,7 +19349,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Romanya Tarım ve Kırsal Kalkınma Bakanlığı (MADR)",
@@ -19268,7 +19383,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (robots_http_503): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (robots_http_503): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: sunucu HTTP 5xx hatası veriyor; açık RSS/API/OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Romanya İstatistik (INS)",
@@ -19282,7 +19397,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (robots_http_503): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (robots_http_503): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: sunucu HTTP 5xx hatası veriyor; açık RSS/API/OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Bulgaristan Tarım ve Gıda Bakanlığı",
@@ -19294,10 +19409,13 @@
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://www.mzh.government.bg",
+    "liste_deseni": "^/bg/press\\-center/[^?]+$"
   },
   {
     "name": "Bulgaristan Gıda Güvenliği Ajansı (BFSA)",
@@ -19313,7 +19431,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Bulgaristan İstatistik (NSI)",
@@ -19327,7 +19445,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_429): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_429): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Ukrayna Tarım Politikası ve Gıda Bakanlığı",
@@ -19343,7 +19461,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Moldova Tarım ve Gıda Sanayii Bakanlığı (MAIA)",
@@ -19374,7 +19492,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 2. tur denetim: sunucu eksik ara sertifika (Let's Encrypt YE2) gönderiyor ve kök CA sistem güven deposunda doğrulanmadı; açık OpenAlex alternatifi yok."
   },
   {
     "name": "Kuzey Makedonya Tarım, Ormancılık ve Su İşleri Bakanlığı",
@@ -19386,10 +19504,13 @@
       "finance",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama (2. tur): MZSV resmî haber liste sayfası 8 güncel öğeyle etkinleştirildi.",
+    "liste_url": "https://www.mzsv.gov.mk/mk-MK/odnosi-so-javnost/novosti",
+    "liste_deseni": "^/mk-MK/odnosi-so-javnost/novosti/[^?]+$",
+    "discovery_method": "liste"
   },
   {
     "name": "Arnavutluk Tarım ve Kırsal Kalkınma Bakanlığı",
@@ -19403,7 +19524,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Kosova Tarım, Ormancılık ve Kırsal Kalkınma Bakanlığı",
@@ -19415,10 +19536,11 @@
       "finance",
       "policy"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://mbpzhr.rks-gov.net/feed/",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss"
   },
   {
     "name": "AB Ortak Araştırma Merkezi (JRC) MARS bülteni",
@@ -19497,7 +19619,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (robots_http_302): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (robots_http_302): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Thünen Institute', I4210093792); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Almanya Leibniz Tarım Mühendisliği ve Biyoekonomi Enstitüsü (ATB)",
@@ -19526,17 +19648,21 @@
     "region": "Avrupa",
     "language": "de",
     "kind": "research",
-    "homepage": "https://www.ipk-gatersleben.de",
+    "homepage": "https://openalex.org/I4210127902",
     "topics": [
       "crops",
       "finance",
       "technology",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210127902, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210127902",
+    "okuma_gunu": "sali"
   },
   {
     "name": "Almanya Çiftlik Hayvanları Biyolojisi Araştırma Enstitüsü (FBN)",
@@ -19594,7 +19720,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('CIRAD', I131077856); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Fransa Arvalis",
@@ -19691,7 +19817,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Instituut voor Landbouw en Visserijonderzoek', I4210145253); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Belçika VIB",
@@ -19719,17 +19845,21 @@
     "region": "Avrupa",
     "language": "en",
     "kind": "research",
-    "homepage": "https://vet.ed.ac.uk/roslin/",
+    "homepage": "https://openalex.org/I133960621",
     "topics": [
       "livestock",
       "finance",
       "technology",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 doğrulama: alan adı ed.ac.uk/roslin -> vet.ed.ac.uk/roslin/ taşındı (200 OK); resmî RSS/site haritası bulunamadığından incelemede kalır; 21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I133960621, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I133960621",
+    "okuma_gunu": "carsamba"
   },
   {
     "name": "Birleşik Krallık Pirbright Enstitüsü",
@@ -19805,7 +19935,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('BOKU University Vienna', I92869138); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "İtalya IZS Venezie",
@@ -19830,16 +19960,20 @@
     "region": "Avrupa",
     "language": "es",
     "kind": "research",
-    "homepage": "https://www.inia.csic.es",
+    "homepage": "https://openalex.org/I4210106474",
     "topics": [
       "finance",
       "technology",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210106474, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210106474",
+    "okuma_gunu": "persembe"
   },
   {
     "name": "İspanya IRTA",
@@ -19937,7 +20071,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Agricultural Research Institute', I4405260578); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Danimarka Aarhus Üniversitesi Agroekoloji",
@@ -19994,7 +20128,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Swedish University of Agricultural Sciences', I298625061); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Norveç Veteriner Enstitüsü",
@@ -20078,7 +20212,7 @@
     "region": "Avrupa",
     "language": "en",
     "kind": "research",
-    "homepage": "https://www.vurv.cz",
+    "homepage": "https://openalex.org/I144280042",
     "topics": [
       "crops",
       "production",
@@ -20086,10 +20220,14 @@
       "technology",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_455): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I144280042, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I144280042",
+    "okuma_gunu": "cuma"
   },
   {
     "name": "Slovenya Tarım Enstitüsü (KIS)",
@@ -20133,32 +20271,40 @@
     "region": "Avrupa",
     "language": "en",
     "kind": "research",
-    "homepage": "https://www.agriacad.bg",
+    "homepage": "https://openalex.org/I4210163436",
     "topics": [
       "finance",
       "technology",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210163436, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210163436",
+    "okuma_gunu": "cumartesi"
   },
   {
     "name": "Sırbistan BioSense Enstitüsü",
     "region": "Avrupa",
     "language": "en",
     "kind": "research",
-    "homepage": "https://biosens.rs",
+    "homepage": "https://openalex.org/I4210154960",
     "topics": [
       "finance",
       "technology",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210154960, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210154960",
+    "okuma_gunu": "pazar"
   },
   {
     "name": "Ukrayna Ulusal Tarım Bilimleri Akademisi (NAAS)",
@@ -20174,7 +20320,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('National Academy of Agrarian Sciences of Ukraine', I4210087072); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Estonya Yaşam Bilimleri Üniversitesi",
@@ -20199,16 +20345,20 @@
     "region": "Avrupa",
     "language": "en",
     "kind": "research",
-    "homepage": "https://www.lammc.lt",
+    "homepage": "https://openalex.org/I4210154491",
     "topics": [
       "finance",
       "technology",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210154491, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210154491",
+    "okuma_gunu": "pazartesi"
   },
   {
     "name": "Çin hükümeti İngilizce portalı",
@@ -20222,7 +20372,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Çin Ticaret Bakanlığı (MOFCOM)",
@@ -20255,7 +20405,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "China Daily",
@@ -20267,10 +20417,14 @@
       "policy",
       "production"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "filter": "agri_only",
+    "liste_url": "https://www.chinadaily.com.cn/business",
+    "liste_deseni": "^/a/[^?]+$"
   },
   {
     "name": "Japonya Ulusal Tarım ve Gıda Araştırma Örgütü (NARO)",
@@ -20323,54 +20477,66 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Rural Development Administration Korea', I2800443534); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Güney Kore Hayvan ve Bitki Karantina Ajansı (APQA)",
     "region": "Asya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.apqa.go.kr/",
+    "homepage": "https://openalex.org/I4210160954",
     "topics": [
       "livestock",
       "crops",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 doğrulama: alan adı qia.go.kr -> apqa.go.kr/ taşındı; robots.txt ana sayfaya izin vermediğinden incelemede kalır; 21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210160954, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210160954",
+    "okuma_gunu": "sali"
   },
   {
     "name": "Tayvan Tarım Bakanlığı",
     "region": "Asya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.moa.gov.tw",
+    "homepage": "https://openalex.org/I26359584",
     "topics": [
       "livestock",
       "crops",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I26359584, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I26359584",
+    "okuma_gunu": "carsamba"
   },
   {
     "name": "Hindistan Tarım ve Çiftçi Refahı Bakanlığı",
     "region": "Asya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://agriwelfare.gov.in",
+    "homepage": "https://openalex.org/I4210105197",
     "topics": [
       "production",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210105197, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210105197",
+    "okuma_gunu": "persembe"
   },
   {
     "name": "Hindistan Hayvancılık ve Süt Dairesi (DAHD)",
@@ -20384,7 +20550,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Hindistan Agmarknet",
@@ -20399,7 +20565,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: HTTP 403 erişim kısıtı; açık RSS/Atom, liste veya OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Pakistan Ulusal Gıda Güvenliği ve Araştırma Bakanlığı",
@@ -20417,7 +20583,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Pakistan Tarım Araştırma Konseyi (PARC)",
@@ -20432,7 +20598,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Pakistan Agricultural Research Council', I2799809383); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Bangladeş Tarım Yayım Dairesi (DAE)",
@@ -20446,7 +20612,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Bangladeş Tarım Araştırma Enstitüsü (BARI)",
@@ -20461,7 +20627,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Bangladesh Agricultural Research Institute', I80738882); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Vietnam Tarım ve Çevre Bakanlığı (MAE)",
@@ -20475,7 +20641,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: sunucu zaman aşımına uğruyor; açık RSS/API/OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Vietnam Tarım ve Çevre gazetesi (İngilizce)",
@@ -20489,7 +20655,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Tayland Tarım ve Kooperatifler Bakanlığı (MOAC)",
@@ -20514,14 +20680,18 @@
     "region": "Asya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://dld.go.th",
+    "homepage": "https://openalex.org/I4210149622",
     "topics": [
       "livestock"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210149622, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210149622",
+    "okuma_gunu": "cuma"
   },
   {
     "name": "Tayland Tarım Ekonomisi Ofisi (OAE)",
@@ -20537,7 +20707,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (robots_engeli): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (robots_engeli): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: robots.txt engeli (aşılmaz) ve açık RSS/API/OpenAlex alternatifi yok; çözülemez."
   },
   {
     "name": "Endonezya Tarım Bakanlığı",
@@ -20570,7 +20740,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 2. tur denetim: GlobalSign ECC 2018 ara sertifikasıyla TLS zinciri tamamlandı ancak sunucu HTTP 500 döndü; açık OpenAlex alternatifi yok."
   },
   {
     "name": "Malezya Tarımsal Araştırma ve Geliştirme Enstitüsü (MARDI)",
@@ -20585,21 +20755,25 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('MARDI', I72600253); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Filipinler Tarım Bakanlığı",
     "region": "Asya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.da.gov.ph",
+    "homepage": "https://openalex.org/I4210130121",
     "topics": [
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210130121, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210130121",
+    "okuma_gunu": "cumartesi"
   },
   {
     "name": "Uluslararası Pirinç Araştırma Enstitüsü (IRRI), Filipinler",
@@ -20615,7 +20789,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('IRRI', I162210093); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Dünya Sebze Merkezi (WorldVeg), Tayvan",
@@ -20668,7 +20842,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Özbekistan Tarım Bakanlığı",
@@ -20683,7 +20857,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Azerbaycan Tarım Bakanlığı",
@@ -20697,7 +20871,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Gürcistan Çevre Koruma ve Tarım Bakanlığı",
@@ -20712,22 +20886,26 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "İsrail Tarım ve Gıda Güvenliği Bakanlığı",
     "region": "Asya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.gov.il/en/departments/ministry_of_agriculture_and_rural_development",
+    "homepage": "https://openalex.org/I4210159495",
     "topics": [
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210159495, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210159495",
+    "okuma_gunu": "pazar"
   },
   {
     "name": "Suudi Arabistan Çevre, Su ve Tarım Bakanlığı (MEWA)",
@@ -20742,7 +20920,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "BAE İklim Değişikliği ve Çevre Bakanlığı (MOCCAE)",
@@ -20758,7 +20936,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Ürdün Tarım Bakanlığı",
@@ -20772,7 +20950,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Lübnan Tarım Bakanlığı",
@@ -20786,7 +20964,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "İran Tarım Cihad Bakanlığı",
@@ -20800,7 +20978,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Mısır Tarım Araştırma Merkezi (ARC)",
@@ -20816,7 +20994,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Egypt Agricultural Research Center', I4210165448); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Fas Tarım Bakanlığı",
@@ -20832,7 +21010,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Fas Ulusal Gıda Güvenliği Ofisi (ONSSA)",
@@ -20870,22 +21048,26 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('INRA Maroc', I1314251682); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Tunus Tarım Bakanlığı",
     "region": "Afrika",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.agriculture.tn",
+    "homepage": "https://openalex.org/I4210160802",
     "topics": [
       "crops",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I4210160802, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I4210160802",
+    "okuma_gunu": "pazartesi"
   },
   {
     "name": "Cezayir Tarım ve Kırsal Kalkınma Bakanlığı",
@@ -20909,15 +21091,19 @@
     "region": "Afrika",
     "language": "en",
     "kind": "official",
-    "homepage": "https://agriculture.gov.ng",
+    "homepage": "https://openalex.org/I2802019066",
     "topics": [
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (ssl_hata): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I2802019066, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I2802019066",
+    "okuma_gunu": "sali"
   },
   {
     "name": "Gana Gıda ve Tarım Bakanlığı (MoFA)",
@@ -21003,7 +21189,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (robots_engeli): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (robots_engeli): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('KALRO', I4210098278); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Etiyopya Tarım Bakanlığı",
@@ -21036,7 +21222,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Ethiopian Institute of Agricultural Research', I49595703); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Tanzanya Tarım Bakanlığı",
@@ -21086,7 +21272,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Agricultural Research Council South Africa', I4210151505); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Güney Afrika Narenciye Yetiştiricileri Birliği (CGA)",
@@ -21197,16 +21383,19 @@
     "region": "Okyanusya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.mpi.govt.nz",
+    "homepage": "https://openalex.org/I262074209",
     "topics": [
       "livestock",
       "policy"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
-    "okuma_gunu": "cumartesi"
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: OpenAlex kurum kanalı (I262074209, tarım/biyoloji alanı) HTTP 200 ile etkinleştirildi.",
+    "okuma_gunu": "carsamba",
+    "discovery_method": "api",
+    "api": "openalex_kurum",
+    "openalex_kurum": "I262074209"
   },
   {
     "name": "Yeni Zelanda İstatistik (Stats NZ)",
@@ -21220,7 +21409,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı.",
     "okuma_gunu": "cumartesi"
   },
   {
@@ -21239,7 +21428,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (http_403): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: kurum OpenAlex üzerinden zaten aktif ('Plant & Food Research', I1320288732); mükerrer çekimi önlemek için pasif bırakıldı."
   },
   {
     "name": "Yeni Zelanda Beef + Lamb NZ",
@@ -21250,10 +21439,13 @@
     "topics": [
       "livestock"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: resmî tarihli haber/yayın liste sayfası (robots uyumlu) ile etkinleştirildi.",
+    "discovery_method": "liste",
+    "liste_url": "https://beeflambnz.com",
+    "liste_deseni": "^/index%2Ephp/news/[^?]+$"
   },
   {
     "name": "Pasifik Topluluğu (SPC) Arazi Kaynakları",
@@ -21282,7 +21474,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (zaman_asimi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "Papua Yeni Gine Ulusal Tarım Araştırma Enstitüsü (NARI)",
@@ -21309,10 +21501,11 @@
     "topics": [
       "consumption"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "status": "ok",
+    "feed_url": "https://www.fao.org/feeds/fao-newsroom-rss",
+    "enabled": true,
+    "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
+    "discovery_method": "rss"
   },
   {
     "name": "FAO Gıda Fiyat Endeksi",
@@ -21327,7 +21520,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı."
   },
   {
     "name": "Dünya Hayvan Sağlığı Örgütü (WOAH)",
@@ -21341,7 +21534,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı.",
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: makine okunur RSS/Atom, tarihli haber sitemap, liste sayfası veya açık OpenAlex kanalı bulunamadı.",
     "okuma_gunu": "cumartesi"
   },
   {
@@ -21358,7 +21551,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı."
+    "access_note": "21 Aralık 2026 canlı denetim (akis_bulunamadi): alt-sistem onarım kuyruğuna (config/onarim_kuyrugu.json) alındı. | 2026-12-21 denetim: TLS/sertifika hatası (doğrulama kapatılmaz); geçerli HTTPS/www veya açık OpenAlex alternatifi bulunamadı."
   },
   {
     "name": "TAGEM · Zirai Mücadele Merkez Araştırma Enstitüsü (ZMMAE)",
