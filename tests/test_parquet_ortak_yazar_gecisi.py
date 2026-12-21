@@ -3,6 +3,7 @@
 Eski archive/research.duckdb data dalında geri dönüş kopyası olarak kalır; çalışma kopyası 90 MB'ı aşsa da
 data dalına yalnız Parquet yazılır; 90 MB üstü / WAL'lı / yarım dosya data-kapisi ile reddedilir.
 """
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -31,8 +32,10 @@ def _git(cwd, *args):
 
 
 def _cli(*args, cwd=KOK):
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONSAFEPATH")}
+    env["PYTHONPATH"] = str(KOK)
     return subprocess.run([sys.executable, "-P", "-m", "app.hazine_store", *map(str, args)], cwd=cwd,
-                          capture_output=True, text=True, timeout=180)
+                          env=env, capture_output=True, text=True, timeout=180)
 
 
 def _db(path, ek=0, onek="r"):
