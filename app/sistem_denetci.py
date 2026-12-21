@@ -37,6 +37,7 @@ from typing import Any
 
 from app import oz_onarim
 
+V2_KATMAN = "Ortak orchestrator"
 SCHEMA_SURUMU = "1.0"
 VARSAYILAN_STATE = Path("/var/lib/agroengine")
 VARSAYILAN_APP = Path("/opt/agroengine/app")
@@ -756,10 +757,9 @@ def _kaynak_durumlarini_oku(state: Path) -> tuple[list[dict[str, Any]], str]:
     db_yol = state / "research.duckdb"
     if db_yol.exists() and db_yol.stat().st_size > 0:
         try:
-            import duckdb  # type: ignore
+            from app.consistency import open_archive_db
 
-            con = duckdb.connect(str(db_yol), read_only=True)
-            try:
+            with open_archive_db(db_yol, read_only=True) as con:
                 tablolar = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
                 if "server_source_status" in tablolar:
                     son_ts = con.execute("SELECT MAX(ts) FROM server_source_status").fetchone()[0]
@@ -772,8 +772,6 @@ def _kaynak_durumlarini_oku(state: Path) -> tuple[list[dict[str, Any]], str]:
                             {"name": r[0], "status": r[1], "error": r[2], "items": r[3]}
                             for r in satirlar
                         ], "research.duckdb:server_source_status"
-            finally:
-                con.close()
         except Exception:
             pass
 
