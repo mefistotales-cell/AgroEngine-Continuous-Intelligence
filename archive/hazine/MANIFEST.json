@@ -35,7 +35,7 @@
    }
   },
   "research": {
-   "guncelleme": "2026-12-21T20:01:29Z",
+   "guncelleme": "2026-12-21T20:02:37Z",
    "tablolar": {
     "analysis_queue": {
      "bayt": 87158,
@@ -178,11 +178,11 @@
      "satir": 18533
     },
     "review_queue_listings": {
-     "bayt": 29164,
+     "bayt": 30032,
      "ddl": "CREATE TABLE review_queue_listings(\"identity\" VARCHAR, listed_on DATE, PRIMARY KEY(\"identity\", listed_on));",
      "dosya": "research/review_queue_listings.parquet",
-     "ozet": "75cf410ccd106523d3782c5fc048dff37e366e6bd2c3b81fb8a484ba5b882cab",
-     "satir": 758
+     "ozet": "6fd9362fe5903c983bf7add863f504e480d8caeb59c872e8fe97276e675d9f9d",
+     "satir": 782
     },
     "run_ledger": {
      "bayt": 51377,
