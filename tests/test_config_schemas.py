@@ -92,3 +92,16 @@ def test_scenario_assumptions_require_currency_period_source():
     del bad["assumptions"]["0123456789abcdef"]["scenario"]["currency"]
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(bad, schema)
+
+
+def test_sistem_denetci_raporu_schema_valid_and_blocks_publish():
+    from app import sistem_denetci
+
+    schema = load(ROOT / "config" / "schemas" / "sistem_denetci_raporu.schema.json")
+    jsonschema.Draft202012Validator.check_schema(schema)
+    sample = sistem_denetci.denetle(ROOT / "olmayan-gecici-denetci-klasoru", heal=False)
+    jsonschema.validate(sample, schema)
+    bad = json.loads(json.dumps(sample))
+    bad["publish_enabled"] = True
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(bad, schema)

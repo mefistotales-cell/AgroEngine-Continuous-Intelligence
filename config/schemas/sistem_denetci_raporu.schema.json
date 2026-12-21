@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgroEngine Üst-Denetçi (Supervisor) Sağlık ve Onarım Raporu",
+  "description": "Sunucu motorunu baştan sona kontrol eden, güvenli Seviye-1/2 onarımları kaydeden ve Seviye-3 onarım kuyruğu üreten sıfır-PII rapor şeması. publish_enabled her zaman false olmalıdır.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_surumu",
+    "uretildi_utc",
+    "mod",
+    "genel_durum",
+    "publish_enabled",
+    "pii_icermiyor",
+    "kontroller",
+    "uygulanan_onarimlar",
+    "onarim_kuyrugu",
+    "ozet_sayilar"
+  ],
+  "properties": {
+    "schema_surumu": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "uretildi_utc": {
+      "type": "string",
+      "minLength": 10
+    },
+    "mod": {
+      "type": "string",
+      "enum": [
+        "check",
+        "heal"
+      ]
+    },
+    "genel_durum": {
+      "type": "string",
+      "enum": [
+        "saglikli",
+        "uyari",
+        "kritik"
+      ]
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "pii_icermiyor": {
+      "const": true
+    },
+    "kontroller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cycle",
+        "server_sync",
+        "kaynak_cekimi",
+        "kilit_dosyalari",
+        "disk_ve_veri",
+        "yayin_kilidi"
+      ],
+      "properties": {
+        "cycle": {
+          "$ref": "#/$defs/kontrol_sonucu"
+        },
+        "server_sync": {
+          "$ref": "#/$defs/kontrol_sonucu"
+        },
+        "kaynak_cekimi": {
+          "$ref": "#/$defs/kontrol_sonucu"
+        },
+        "kilit_dosyalari": {
+          "$ref": "#/$defs/kontrol_sonucu"
+        },
+        "disk_ve_veri": {
+          "$ref": "#/$defs/kontrol_sonucu"
+        },
+        "yayin_kilidi": {
+          "$ref": "#/$defs/kontrol_sonucu"
+        }
+      }
+    },
+    "uygulanan_onarimlar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seviye",
+          "islem",
+          "hedef",
+          "sonuc",
+          "zaman_utc",
+          "aciklama"
+        ],
+        "properties": {
+          "seviye": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ]
+          },
+          "islem": {
+            "type": "string",
+            "enum": [
+              "bayat_kilit_temizlendi",
+              "devre_kesici_tetiklendi",
+              "bozuk_dosya_karantinaya_kopyalandi"
+            ]
+          },
+          "hedef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sonuc": {
+            "type": "string",
+            "enum": [
+              "uygulandi",
+              "atlandi",
+              "hata"
+            ]
+          },
+          "zaman_utc": {
+            "type": "string",
+            "minLength": 10
+          },
+          "aciklama": {
+            "type": "string"
+          },
+          "karantina_yolu": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "onarim_kuyrugu": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "seviye",
+          "modul",
+          "kaynak",
+          "kok_neden",
+          "onerilen_duzeltme",
+          "oncelik",
+          "otomatik_degil"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "seviye": {
+            "type": "integer",
+            "const": 3
+          },
+          "modul": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kaynak": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kok_neden": {
+            "type": "string",
+            "minLength": 1
+          },
+          "onerilen_duzeltme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "oncelik": {
+            "type": "string",
+            "enum": [
+              "yuksek",
+              "orta",
+              "dusuk"
+            ]
+          },
+          "otomatik_degil": {
+            "const": true
+          }
+        }
+      }
+    },
+    "ozet_sayilar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "saglikli_kontrol",
+        "uyari_kontrol",
+        "kritik_kontrol",
+        "uygulanan_onarim",
+        "seviye3_kuyruk"
+      ],
+      "properties": {
+        "saglikli_kontrol": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uyari_kontrol": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kritik_kontrol": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uygulanan_onarim": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seviye3_kuyruk": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "kontrol_sonucu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "durum",
+        "ozet",
+        "metrikler",
+        "bulgular"
+      ],
+      "properties": {
+        "durum": {
+          "type": "string",
+          "enum": [
+            "saglikli",
+            "uyari",
+            "kritik"
+          ]
+        },
+        "ozet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metrikler": {
+          "type": "object"
+        },
+        "bulgular": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
