@@ -1307,7 +1307,7 @@ def nihai_rapor(y, o, erken=False):
           f"- Gerçek görev bitiren motor: {len(gercek)}/23; görev almayan: {', '.join(m['motor'] for m in mp if m['durum'] == 'gorev_yok') or 'yok'}",
           f"- Test veritabanı büyümesi (satır): {buyume if buyume is not None else 'ölçülemedi'}; doğrulanmış bilimsel bilgi: ölçülmedi (doğrulama editör işidir)",
           f"- Yapay zekâ çağrıları: {json.dumps(yz, ensure_ascii=False) if yz else 'kayıt yok ya da okunamadı'}",
-          "- Gerçek API maliyeti: DeepSeek bakiyesi bu raporda okunmaz; çağrı sayısı yukarıda (günlük 60 sınırı ve 2 USD tabanı değişmedi).",
+          "- Gerçek API maliyeti: DeepSeek bakiyesi bu raporda okunmaz; çağrı sayısı yukarıda (günlük 300 sınırı ve 2 USD tabanı).",
           f"- Bellek nedeniyle durdurulan görev: {sum(r['durum'] == 'durduruldu' for r in gor)}; veri kaybı: test veritabanı {'var' if y.db.exists() else 'yok'}, saatlik arşiv kopyaları s/arsiv",
           f"- 100 görev sınavı: {'EXAM_100.md' if sinav else 'koşulmadı'}",
           "", "## Motorlar", "",
