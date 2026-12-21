@@ -165,6 +165,15 @@
   .session-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
   #auth-section.authed .session-note{display:none}
 
+  /* Taslak İçe Aktar (.json / .md) kutusu */
+  .import-box{background:#f8fafc;border:1px dashed var(--line-strong);border-radius:10px;padding:12px 14px;margin:10px 0 14px}
+  .import-box h3{margin:0 0 6px;font-size:14px}
+  .import-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .import-box input[type="file"]{width:auto;max-width:100%;padding:5px 8px;background:#fff;margin:0}
+  .import-box textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;margin-top:8px}
+  .import-status{margin:8px 0 0;font-size:13px;padding:7px 10px;border-radius:8px;display:none}
+  .import-status.ok{display:block;background:#dcfce7;color:#14532d;border:1px solid #86efac}
+  .import-status.err{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
   @media (prefers-reduced-motion:reduce){.tabs{transition:none}}
 </style>
 </head>
@@ -343,8 +352,21 @@
   <section id="tab-editor-workspace" class="panel-view">
     <h2>Editör Çalışma Alanı</h2>
     <p><small>Kaynak verilerinden taslak oluşturun, başlık/özet/kategori ve Türkiye-Çukurova değerlendirmesini düzenleyip onaya gönderin. Onaylanmış içerikler doğrudan değiştirilemez.</small></p>
+    <div id="draft-import-box" class="import-box" aria-label="Taslak İçe Aktar">
+      <h3>Taslak İçe Aktar (.json / .md)</h3>
+      <p><small>Doğrulanmış JSON veya Markdown araştırma taslağını seçin ya da aşağıya yapıştırın. Yalnız form alanlarını doldurur; dış yayın kapalıdır (<code>publish_enabled=false</code>).</small></p>
+      <div class="import-row">
+        <input type="file" id="ed-import-file" accept=".json,.md,.markdown,application/json,text/markdown,text/plain">
+        <button type="button" id="ed-import-parse" class="secondary">Formu Doldur</button>
+        <button type="button" id="ed-import-save">İçe Aktar ve Taslak Kaydet</button>
+        <button type="button" id="ed-import-clear" class="secondary">Kutuyu Temizle</button>
+      </div>
+      <textarea id="ed-import-text" rows="3" placeholder="İsteğe bağlı: .json veya .md içeriğini doğrudan buraya yapıştırın (en fazla 512 KB)"></textarea>
+      <div id="ed-import-status" class="import-status" role="status" aria-live="polite"></div>
+    </div>
     <form id="editor-form">
       <input type="hidden" name="id" id="ed-id">
+      <input type="hidden" name="source_verification_note" id="ed-verification-note">
       <div class="grid">
         <label>Başlık<input name="title" id="ed-title" required></label>
         <label>Ülke<input name="country" id="ed-country" placeholder="örn. Türkiye, Brezilya"></label>
@@ -863,6 +885,7 @@ async function loadEditorWorkspace() {
         $('ed-verification').value = item.source_verification;
         $('ed-summary').value = item.summary;
         $('ed-tr-eval').value = item.tr_cukurova_eval;
+        if ($('ed-verification-note')) $('ed-verification-note').value = item.source_verification_note || '';
       };
       const submitBtn = el('button', 'Onaya Gönder');
       submitBtn.onclick = () => run(async () => {
@@ -1020,7 +1043,214 @@ $('logout-btn').onclick = () => run(async () => {
   msg('Oturum kapatıldı.');
 });
 
-$('ed-reset').onclick = () => { $('editor-form').reset(); $('ed-id').value = ''; };
+const DRAFT_IMPORT_MAX_BYTES = 512 * 1024; // 512 KB
+const DRAFT_ALLOWED_SCREENS = new Set(['overview','dunyadan','sources','production_livestock','diseases_early_warning','climate','markets','research']);
+const DRAFT_ALLOWED_VERIF = new Set(['bekliyor','dogrulandi','uyari','basarisiz']);
+const DRAFT_ALLOWED_FIELDS = new Set(['title','country','source_org','source_url','published_date','category','screen','source_verification','source_verification_note','summary','tr_cukurova_eval','note']);
+const DRAFT_FIELD_LIMITS = { title: 300, country: 100, source_org: 240, source_url: 500, published_date: 32, category: 80, source_verification_note: 1000, summary: 200000, tr_cukurova_eval: 8000, note: 500 };
+
+function sanitizeDraftText(v, maxLen) {
+  if (v === undefined || v === null) return '';
+  const s = String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+  return maxLen && s.length > maxLen ? s.slice(0, maxLen) : s;
+}
+
+function sanitizeDraftUrl(v) {
+  const s = sanitizeDraftText(v, DRAFT_FIELD_LIMITS.source_url);
+  if (!s) return '';
+  try {
+    const u = new URL(s);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+    return u.href;
+  } catch { return ''; }
+}
+
+function sanitizeDraftDate(v) {
+  const s = sanitizeDraftText(v, DRAFT_FIELD_LIMITS.published_date);
+  const m = s.match(/^\d{4}-\d{2}-\d{2}/);
+  return m ? m[0] : '';
+}
+
+function parseDraftImport(rawText, fileName) {
+  if (typeof rawText !== 'string' || !rawText.trim()) throw new Error('İçe aktarılacak taslak içeriği boş.');
+  const byteLen = new TextEncoder().encode(rawText).length;
+  if (byteLen > DRAFT_IMPORT_MAX_BYTES) {
+    throw new Error('Taslak boyutu 512 KB sınırını aşıyor (' + Math.ceil(byteLen / 1024) + ' KB).');
+  }
+  const trimmed = rawText.replace(/^\uFEFF/, '').trim();
+  const lowerName = String(fileName || '').toLowerCase();
+  const isJson = lowerName.endsWith('.json') || (!lowerName.endsWith('.md') && !lowerName.endsWith('.markdown') && trimmed.startsWith('{'));
+  if (isJson) {
+    let obj;
+    try { obj = JSON.parse(trimmed); }
+    catch { throw new Error('Geçersiz JSON biçimi.'); }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      throw new Error('JSON kökü nesne olmalıdır.');
+    }
+    const meta = (obj._meta && typeof obj._meta === 'object' && !Array.isArray(obj._meta)) ? obj._meta : null;
+    if (meta && meta.publish_enabled === true) {
+      throw new Error('Güvenlik kuralı: publish_enabled=true olan taslaklar içe aktarılamaz.');
+    }
+    const src = (obj.payload && typeof obj.payload === 'object' && !Array.isArray(obj.payload)) ? obj.payload : obj;
+    if (src.publish_enabled === true) {
+      throw new Error('Güvenlik kuralı: publish_enabled=true olan taslaklar içe aktarılamaz.');
+    }
+    if (src.status !== undefined && !['', 'taslak', 'yeni_kayit'].includes(String(src.status).trim().toLowerCase())) {
+      throw new Error('Yalnızca taslak veya yeni_kayit durumundaki kayıtlar içe aktarılabilir.');
+    }
+    const ignored = Object.keys(src).filter(k => !DRAFT_ALLOWED_FIELDS.has(k) && k !== 'status' && k !== 'publish_enabled' && k !== '_meta');
+    const title = sanitizeDraftText(src.title, DRAFT_FIELD_LIMITS.title);
+    if (!title) throw new Error('Taslak JSON içinde zorunlu "title" (başlık) alanı bulunamadı.');
+    const rawUrl = sanitizeDraftText(src.source_url, DRAFT_FIELD_LIMITS.source_url);
+    const safeUrl = sanitizeDraftUrl(rawUrl);
+    if (rawUrl && !safeUrl) throw new Error('Kaynak URL yalnızca http:// veya https:// olabilir.');
+    const screen = DRAFT_ALLOWED_SCREENS.has(String(src.screen || '').trim().toLowerCase())
+      ? String(src.screen).trim().toLowerCase() : 'research';
+    const verif = DRAFT_ALLOWED_VERIF.has(String(src.source_verification || '').trim().toLowerCase())
+      ? String(src.source_verification).trim().toLowerCase() : 'bekliyor';
+    return {
+      format: 'json',
+      ignoredKeys: ignored,
+      fields: {
+        title,
+        country: sanitizeDraftText(src.country, DRAFT_FIELD_LIMITS.country),
+        source_org: sanitizeDraftText(src.source_org, DRAFT_FIELD_LIMITS.source_org),
+        source_url: safeUrl,
+        published_date: sanitizeDraftDate(src.published_date),
+        category: sanitizeDraftText(src.category, DRAFT_FIELD_LIMITS.category),
+        screen,
+        source_verification: verif,
+        source_verification_note: sanitizeDraftText(src.source_verification_note, DRAFT_FIELD_LIMITS.source_verification_note),
+        summary: sanitizeDraftText(src.summary, DRAFT_FIELD_LIMITS.summary),
+        tr_cukurova_eval: sanitizeDraftText(src.tr_cukurova_eval, DRAFT_FIELD_LIMITS.tr_cukurova_eval),
+        note: sanitizeDraftText(src.note, DRAFT_FIELD_LIMITS.note) || 'Taslak JSON içe aktarıldı (publish_enabled=false)',
+      },
+    };
+  }
+  // Markdown (.md) ayrıştırma
+  const lines = trimmed.split(/\r?\n/);
+  const h1 = lines.find(l => /^#\s+.+/.test(l));
+  const title = sanitizeDraftText(h1 ? h1.replace(/^#\s+/, '') : (fileName || '').replace(/\.(md|markdown|txt)$/i, ''), DRAFT_FIELD_LIMITS.title);
+  if (!title) throw new Error('Markdown taslakta # Başlık satırı bulunamadı.');
+  const spotMatch = trimmed.match(/^\*\*Spot:\*\*\s*(.+)$/m);
+  const urlMatch = trimmed.match(/https?:\/\/[^\s)>|\]`"'<>]+/);
+  const safeUrl = urlMatch ? sanitizeDraftUrl(urlMatch[0].replace(/[.,;]+$/, '')) : '';
+  const dateMatch = trimmed.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+  const cukurovaCands = lines.filter(l => /çukurova/i.test(l) && l.trim().length > 40 && !/^\s*\|/.test(l));
+  const cukurovaLine = cukurovaCands.find(l => /^\s*(\d+\.\s*)?\*\*Çukurova/i.test(l)) || cukurovaCands[0] || '';
+  const lower = trimmed.toLowerCase();
+  let category = 'araştırma';
+  if (/\b(yem|rasyon|hayvancılık|süt sığır|besi)\b/i.test(lower)) category = 'hayvancılık';
+  else if (/\b(sulama|kuraklık|yeraltı suyu|havza|eto)\b/i.test(lower)) category = 'sulama';
+  else if (/\b(toprak|gübre|organik madde)\b/i.test(lower)) category = 'toprak';
+  else if (/\b(iklim|don|sıcaklık)\b/i.test(lower)) category = 'iklim';
+  const summaryBody = spotMatch ? ('Spot: ' + spotMatch[1].trim() + '\n\n---\n\n' + trimmed) : trimmed;
+  return {
+    format: 'markdown',
+    ignoredKeys: [],
+    fields: {
+      title,
+      country: /türkiye/i.test(trimmed) ? 'Türkiye' : '',
+      source_org: /agroengine/i.test(trimmed) ? 'AgroEngine arşivi' : '',
+      source_url: safeUrl,
+      published_date: dateMatch ? dateMatch[1] : '',
+      category,
+      screen: 'research',
+      source_verification: 'bekliyor',
+      source_verification_note: '',
+      summary: sanitizeDraftText(summaryBody, DRAFT_FIELD_LIMITS.summary),
+      tr_cukurova_eval: sanitizeDraftText(cukurovaLine, DRAFT_FIELD_LIMITS.tr_cukurova_eval),
+      note: 'Markdown taslak içe aktarıldı (publish_enabled=false)',
+    },
+  };
+}
+
+function setImportStatus(text, isErr) {
+  const box = $('ed-import-status');
+  if (!box) return;
+  box.textContent = text || '';
+  box.className = text ? ('import-status ' + (isErr ? 'err' : 'ok')) : 'import-status';
+}
+
+function applyImportedDraft(parsed) {
+  const f = parsed.fields;
+  $('ed-id').value = '';
+  $('ed-title').value = f.title;
+  $('ed-country').value = f.country;
+  $('ed-source-org').value = f.source_org;
+  $('ed-source-url').value = f.source_url;
+  $('ed-published-date').value = f.published_date;
+  $('ed-category').value = f.category;
+  $('ed-screen').value = f.screen;
+  $('ed-verification').value = f.source_verification;
+  if ($('ed-verification-note')) $('ed-verification-note').value = f.source_verification_note || '';
+  $('ed-summary').value = f.summary;
+  $('ed-tr-eval').value = f.tr_cukurova_eval;
+  $('ed-note').value = f.note;
+  const warn = parsed.ignoredKeys.length ? (' · İzin dışı alanlar yok sayıldı: ' + parsed.ignoredKeys.join(', ')) : '';
+  setImportStatus('Taslak forma aktarıldı (' + parsed.format.toUpperCase() + ', durum: taslak, yayın kapalı).' + warn, false);
+}
+
+async function readDraftInput() {
+  const fileInput = $('ed-import-file');
+  const file = fileInput && fileInput.files && fileInput.files[0];
+  if (file) {
+    if (file.size > DRAFT_IMPORT_MAX_BYTES) {
+      throw new Error('Dosya boyutu 512 KB sınırını aşıyor (' + Math.ceil(file.size / 1024) + ' KB).');
+    }
+    const text = await file.text();
+    return { text, name: file.name };
+  }
+  return { text: ($('ed-import-text') ? $('ed-import-text').value : ''), name: '' };
+}
+
+if ($('ed-import-file')) {
+  $('ed-import-file').addEventListener('change', async () => {
+    try {
+      const { text, name } = await readDraftInput();
+      if (!text.trim()) return;
+      applyImportedDraft(parseDraftImport(text, name));
+    } catch (err) { setImportStatus(err.message, true); }
+  });
+}
+if ($('ed-import-parse')) {
+  $('ed-import-parse').onclick = async () => {
+    try {
+      const { text, name } = await readDraftInput();
+      applyImportedDraft(parseDraftImport(text, name));
+    } catch (err) { setImportStatus(err.message, true); }
+  };
+}
+if ($('ed-import-save')) {
+  $('ed-import-save').onclick = () => run(async () => {
+    try {
+      const { text, name } = await readDraftInput();
+      const parsed = parseDraftImport(text, name);
+      applyImportedDraft(parsed);
+      const payload = { ...parsed.fields, status: 'taslak' };
+      await api('/api/rbac/contents', 'POST', payload);
+      $('editor-form').reset();
+      $('ed-id').value = '';
+      if ($('ed-verification-note')) $('ed-verification-note').value = '';
+      if ($('ed-import-file')) $('ed-import-file').value = '';
+      if ($('ed-import-text')) $('ed-import-text').value = '';
+      await loadEditorWorkspace();
+      setImportStatus('Taslak başarıyla kaydedildi (durum: taslak, yayın kapalı).', false);
+    } catch (err) {
+      setImportStatus(err.message, true);
+      throw err;
+    }
+  });
+}
+if ($('ed-import-clear')) {
+  $('ed-import-clear').onclick = () => {
+    if ($('ed-import-file')) $('ed-import-file').value = '';
+    if ($('ed-import-text')) $('ed-import-text').value = '';
+    setImportStatus('', false);
+  };
+}
+
+$('ed-reset').onclick = () => { $('editor-form').reset(); $('ed-id').value = ''; if ($('ed-verification-note')) $('ed-verification-note').value = ''; };
 $('editor-form').onsubmit = e => {
   e.preventDefault();
   run(async () => {
