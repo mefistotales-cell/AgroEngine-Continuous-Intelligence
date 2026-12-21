@@ -4081,25 +4081,25 @@
       "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/207270",
-          "domain": "dergipark.org.tr",
-          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "url": "https://www.aa.com.tr/tr/ekonomi/diyarbakirda-soya-ekim-alani-bir-yilda-9-binden-33-bin-dekara-yukseldi/3377896",
+          "domain": "aa.com.tr",
+          "title": "Diyarbakır'da soya ekim alanı bir yılda 9 binden 33 bin dekara yükseldi",
           "turkish_domain": true,
-          "last_seen": "20261218T153521Z"
+          "last_seen": "20261221T164841Z"
         },
         {
-          "url": "https://www.bantb.org.tr/dosyalar/soyatarimibandirma.pdf",
-          "domain": "bantb.org.tr",
-          "title": "marmara bölgesinde soya tarımı",
+          "url": "https://www.cicektarim.com.tr/urunler/soya-fasulyesi",
+          "domain": "cicektarim.com.tr",
+          "title": "Soya Fasulyesi — Yağlı Tohumlar - Çiçek Tarım",
           "turkish_domain": true,
-          "last_seen": "20261218T153521Z"
+          "last_seen": "20261221T164841Z"
         },
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
           "domain": "secertarim.com.tr",
           "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261218T153521Z"
+          "last_seen": "20261221T164841Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -11428,6 +11428,118 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "663a237dd410850c",
+      "agrovoc": [
+        "c_806"
+      ],
+      "type": "practice_absent",
+      "title": "IITA, CATAS advance discussions on joint banana and cassava research collaboration — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "banana"
+      ],
+      "evidence": [
+        "https://doi.org/10.1270/jsbbs.18180",
+        "https://www.cgiar.org/news-events/news/iita-catas-advance-discussions-joint-banana-and-cassava-research-collaboration"
+      ],
+      "evidence_publishers": [
+        "cgiar.org",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.cgiar.org/news-events/news/iita-catas-advance-discussions-joint-banana-and-cassava-research-collaboration",
+      "development_title": "IITA, CATAS advance discussions on joint banana and cassava research collaboration",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "IITA, CATAS advance discussions on joint banana and cassava research collaboration"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/muzun-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T133843Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/muzun-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T133843Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/muzun-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Muzun Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T133843Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1270/jsbbs.18180",
+          "url": "https://doi.org/10.1270/jsbbs.18180",
+          "title": "Cassava breeding and agronomy in Asia: 50 years of history and future directions",
+          "year": 2020,
+          "venue": "Breeding Science",
+          "authors": [
+            "Malik, Al Imran",
+            "Kongsil, Pasajee",
+            "Nguyễn, Vũ Anh",
+            "Ou, Wenjun",
+            "Sholihin",
+            "Srean, Pao",
+            "Sheela, MN",
+            "Becerra López-Lavalle, Luis Augusto",
+            "Utsumi, Yoshinori",
+            "Lu, Cheng",
+            "Kittipadakul, Piya",
+            "Nguyễn, Hữu Hỷ",
+            "Ceballos, Hernan",
+            "Nguyễn, Trọng Hiển",
+            "Selvaraj Gomez, Michael",
+            "Aiemnaka, Pornsak",
+            "Labarta, Ricardo",
+            "Chen, Songbi",
+            "Amawan, Suwaluk",
+            "Sok, Sophearith",
+            "Youabee, Laothao",
+            "Seki, Motoaki",
+            "Tokunaga, Hiroki",
+            "Wang, Wenquan",
+            "Li, Kaimian",
+            "Nguyễn, Hai Anh",
+            "Nguyễn, Văn Đồng",
+            "Hàm, Lê Huy",
+            "Ishitani, Manabu"
+          ],
+          "cited_by": 162,
+          "term_overlap": 2,
+          "open_access": "https://www.jstage.jst.go.jp/article/jsbbs/70/2/70_18180/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3010010041"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "666480bb534ee619",
       "agrovoc": [
         "c_14477"
@@ -16758,6 +16870,92 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "ce4f1b5d630e20a9",
+      "agrovoc": [
+        "c_1641"
+      ],
+      "type": "practice_absent",
+      "title": "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/nu17162715",
+        "https://www.citrusaustralia.com.au/latest-news/100-juice-is-not-a-soft-drink-citrus-industry-responds-to-draft-dietary-guidelines/"
+      ],
+      "evidence_publishers": [
+        "citrusaustralia.com.au",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.citrusaustralia.com.au/latest-news/100-juice-is-not-a-soft-drink-citrus-industry-responds-to-draft-dietary-guidelines/",
+      "development_title": "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines",
+      "development_region": "Okyanusya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/portakalin-faydalari-nelerdir",
+          "domain": "medipol.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? Portakal Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/portakalin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? Vitamin ve Mineral Kaynağı",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/portakalin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/nu17162715",
+          "url": "https://doi.org/10.3390/nu17162715",
+          "title": "Consumption of 100% Juice and Diluted 100% Juice Is Associated with Better Compliance with Dietary Guidelines for Americans: Analyses of NHANES 2017–2023",
+          "year": 2025,
+          "venue": "Nutrients",
+          "authors": [
+            "Gazan, Rozenn",
+            "Maillot, Matthieu",
+            "Drewnowski, Adam"
+          ],
+          "cited_by": 1,
+          "term_overlap": 5,
+          "open_access": "https://www.mdpi.com/2072-6643/17/16/2715/pdf?version=1755785470",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4413396412"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "d28d76ad0ee357d2",
       "agrovoc": [
         "c_12332"
@@ -21302,6 +21500,123 @@
       "last_seen": "2026-12-21"
     },
     {
+      "id": "3ddf52bcad5ad2bc",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Phytase found to help chickens better utilize feed during heat stress — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/ani13122043",
+        "https://doi.org/10.36380/jwpr.2026.16",
+        "https://www.feedstuffs.com/poultry/phytase-found-to-help-chickens-better-utilize-feed-during-heat-stress"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "feedstuffs.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.feedstuffs.com/poultry/phytase-found-to-help-chickens-better-utilize-feed-during-heat-stress",
+      "development_title": "Phytase found to help chickens better utilize feed during heat stress",
+      "development_region": "ABD",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Phytase found to help chickens better utilize feed during heat stress"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.migros.com.tr/et-tavuk-balik-c-3",
+          "domain": "migros.com.tr",
+          "title": "Et, Tavuk ve Balık Ürünleri - Migros",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/pembenar/galeri/tavuk-cinsleri-ve-ozellikleri-nelerdir-tavuk-cesitleri-ve-isimleri-6548218",
+          "domain": "milliyet.com.tr",
+          "title": "Tavuk Cinsleri ve Özellikleri Nelerdir? Tavuk Çeşitleri ve İsimleri",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        },
+        {
+          "url": "https://tr.wikipedia.org/wiki/Tavuk",
+          "domain": "tr.wikipedia.org",
+          "title": "Tavuk - Vikipedi",
+          "turkish_domain": false,
+          "last_seen": "20261221T144720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/ani13122043",
+          "url": "https://doi.org/10.3390/ani13122043",
+          "title": "Impact of Phytase Supplementation on Meat Quality of Heat-Stressed Broilers",
+          "year": 2023,
+          "venue": "Animals",
+          "authors": [
+            "Maynard, Clay J.",
+            "Maynard, Craig W.",
+            "Mullenix, Garrett J.",
+            "Ramser, Alison",
+            "Greene, Elizabeth S.",
+            "Bedford, Mike R.",
+            "Dridi, Sami"
+          ],
+          "cited_by": 25,
+          "term_overlap": 2,
+          "open_access": "https://www.mdpi.com/2076-2615/13/12/2043/pdf?version=1687314740",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4381512120"
+        },
+        {
+          "doi": "10.36380/jwpr.2026.16",
+          "url": "https://doi.org/10.36380/jwpr.2026.16",
+          "title": "Effects of Bacillus amyloliquefaciens and phytase Administration on Growth Performance and Organ Weights in Broiler Chickens During the Hot-Humid Season",
+          "year": 2026,
+          "venue": "Journal of World's Poultry Research",
+          "authors": [
+            "Zakari, Friday Ocheja",
+            "Okoro, Promise",
+            "Agweche, Onuche Shalom",
+            "Idoga, Enokela Shaibu",
+            "Oladipo, Olusola Olalekan",
+            "Jonathan, Kolawole Bamidele",
+            "Adaji, Ocholi Gideon",
+            "Emennaa, Paulinus",
+            "Sati, Nancy",
+            "Uchendu, Chidiebere",
+            "Aluwong, Tagang"
+          ],
+          "cited_by": 0,
+          "term_overlap": 4,
+          "open_access": "https://doi.org/10.36380/jwpr.2026.16",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7169921271"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "42220418ac9fa894",
       "type": "practice_absent",
       "title": "Dünyada feed konusunda dairy gelişmesi; Türkiye karşılığı bulunamadı",
@@ -23488,6 +23803,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "a8c587b16e57e503",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Produire un lait riche avec des prim'holsteins sans bouder le volume — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://www.lafranceagricole.fr/alimentation-des-bovins-laitiers/article/906054/produire-un-lait-riche-avec-des-prim-holsteins-sans-bouder-le-volume"
+      ],
+      "evidence_publishers": [
+        "lafranceagricole.fr"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.lafranceagricole.fr/alimentation-des-bovins-laitiers/article/906054/produire-un-lait-riche-avec-des-prim-holsteins-sans-bouder-le-volume",
+      "development_title": "Produire un lait riche avec des prim'holsteins sans bouder le volume",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Produire un lait riche avec des prim'holsteins sans bouder le volume"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://devo.com.tr/kategori/posterler",
+          "domain": "devo.com.tr",
+          "title": "Okul Posterleri ve Eğitim Afişleri · Tüm Dersler | Devo",
+          "turkish_domain": true,
+          "last_seen": "20261221T133843Z"
+        },
+        {
+          "url": "https://abaliogluyem.com.tr/urun-kategori/sut-yemleri",
+          "domain": "abaliogluyem.com.tr",
+          "title": "Süt Yemleri - Abalıoğlu Yem",
+          "turkish_domain": true,
+          "last_seen": "20261221T123627Z"
+        },
+        {
+          "url": "https://emekyem.com.tr/sut-yemleri/",
+          "domain": "emekyem.com.tr",
+          "title": "Süt Yemleri - Emek Yem",
+          "turkish_domain": true,
+          "last_seen": "20261221T123627Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "aef4a83859c38aa8",
@@ -26463,7 +26841,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 299,
+    "practice_absent": 303,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
