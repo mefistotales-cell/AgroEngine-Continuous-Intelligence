@@ -1,5 +1,6 @@
 name: VPS DB fark ve yedek provası
-# Yalnızca elle tetiklenir (workflow_dispatch). Zamanlama, push veya PR tetikleyicisi yoktur.
+# VPS işlemi yalnızca elle tetiklenir (workflow_dispatch). pull_request yalnız ilgili 4 dosyada statik betik denetimini
+# (bash -n, shellcheck, yasak komut taraması) çalıştırır; PR'da SSH anahtarı/VPS sırrı kullanılmaz, VPS'e bağlanılmaz. Zamanlama veya push yoktur.
 # Ana (main) veya data dallarına yazmaz; agroengine-cycle servisini durdurmaz veya yeniden başlatmaz.
 # 1) baglanti-ve-envanter: salt okunur bağlantı, servis/timer ve dosya meta verisi (DB açılmaz/kopyalanmaz).
 # 2) tablo-fark-raporu: yazıcı boşta ve WAL yokken salt okunur tablo/satır/hash envanteri + origin/data fark raporu.
@@ -26,12 +27,18 @@ on:
         required: false
         default: ""
         type: string
+  pull_request:
+    paths:
+      - .github/workflows/vps-db-fark-ve-yedek.yml
+      - scripts/vps_db_fark_ve_yedek.sh
+      - scripts/compare_duckdb_inventory.py
+      - tests/test_vps_db_fark_ve_yedek.py
 
 permissions:
   contents: read
 
 concurrency:
-  group: vps-db-fark-ve-yedek
+  group: vps-db-fark-ve-yedek-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -61,7 +68,9 @@ jobs:
 
   vps-db-calistir:
     name: vps-db-calistir
-    needs: vps-db-betik-denetimi
+    # PR'da tamamen atlanır: SSH anahtarı ve VPS sırları yalnız elle tetiklemede kullanılır.
+    if: github.event_name == 'workflow_dispatch'
+    needs: [vps-db-betik-denetimi]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

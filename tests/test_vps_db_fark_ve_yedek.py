@@ -22,6 +22,12 @@ ROOT = Path(__file__).resolve().parents[1]
 WF_PATH = ROOT / ".github/workflows/vps-db-fark-ve-yedek.yml"
 SCRIPT_PATH = ROOT / "scripts/vps_db_fark_ve_yedek.sh"
 COMPARE_PATH = ROOT / "scripts/compare_duckdb_inventory.py"
+PR_PATHS = [
+    ".github/workflows/vps-db-fark-ve-yedek.yml",
+    "scripts/vps_db_fark_ve_yedek.sh",
+    "scripts/compare_duckdb_inventory.py",
+    "tests/test_vps_db_fark_ve_yedek.py",
+]
 FORBIDDEN_SYSTEMCTL = re.compile(r"systemctl\s+(stop|restart|start|disable|enable)\b")
 
 FAKE = r'''#!/usr/bin/env bash
@@ -103,7 +109,9 @@ def _create_sample_db(db_path: Path, *, livestock_rows: int = 3, news_rows: int 
 def test_workflow_contract_and_pinned_shas():
     wf = yaml.safe_load(WF_PATH.read_text(encoding="utf-8"))
     on_block = wf.get("on", wf.get(True))
-    assert set(on_block.keys()) == {"workflow_dispatch"}
+    assert set(on_block.keys()) == {"workflow_dispatch", "pull_request"}
+    assert on_block["pull_request"]["paths"] == PR_PATHS
+    assert set(on_block["pull_request"]) == {"paths"}
     inputs = on_block["workflow_dispatch"]["inputs"]
     assert inputs["mod"]["default"] == "baglanti-ve-envanter"
     assert inputs["mod"]["options"] == ["baglanti-ve-envanter", "tablo-fark-raporu", "yedek-ve-geri-yukleme-provasi"]
@@ -315,3 +323,28 @@ def test_compare_duckdb_inventory_cli_and_diff(tmp_path: Path):
     md = out_md.read_text(encoding="utf-8")
     assert "Canlı VPS vs" in md and "live_only_tbl" in md and "git_only_tbl" in md
     assert "mutlak olarak engellemez" in md
+
+
+def test_pr_lint_job_runs_shellcheck_without_secrets_or_ssh():
+    wf = yaml.safe_load(WF_PATH.read_text(encoding="utf-8"))
+    job = wf["jobs"]["vps-db-betik-denetimi"]
+    assert "if" not in job  # hem pull_request hem workflow_dispatch'te çalışır
+    assert job["permissions"] == {"contents": "read"}
+    dumped = yaml.safe_dump(job)
+    assert "secrets." not in dumped and "ssh" not in dumped.lower().replace("shellcheck", "")
+    run = "\n".join(s.get("run", "") for s in job["steps"])
+    assert "bash -n scripts/vps_db_fark_ve_yedek.sh" in run
+    assert "shellcheck -S warning scripts/vps_db_fark_ve_yedek.sh" in run
+    assert "systemctl (stop|restart|start|disable|enable)" in run and "/var/lib/agroengine" in run
+
+
+def test_vps_job_only_on_workflow_dispatch():
+    wf = yaml.safe_load(WF_PATH.read_text(encoding="utf-8"))
+    job = wf["jobs"]["vps-db-calistir"]
+    assert job["if"] == "github.event_name == 'workflow_dispatch'"
+    assert job["needs"] == ["vps-db-betik-denetimi"]
+    # SSH/sır kullanan tüm işler yalnız elle tetiklemede çalışır
+    for job_id, j in wf["jobs"].items():
+        if "secrets." in yaml.safe_dump(j):
+            assert j.get("if") == "github.event_name == 'workflow_dispatch'", job_id
+    assert "github.event_name" in wf["concurrency"]["group"] and wf["concurrency"]["cancel-in-progress"] is False
