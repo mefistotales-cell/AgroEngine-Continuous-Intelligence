@@ -1,14 +1,14 @@
 {
   "day": "2026-12-21",
   "status_counts": {
-    "aday": 35852,
+    "aday": 35959,
     "künye": 536,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 28897,
+      "aday": 28948,
       "künye": 536,
       "doğrulandı": 0,
       "editör onaylı": 9
@@ -35,7 +35,7 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 1688
+      "aday": 1744
     }
   },
   "metrics": {
@@ -154,18 +154,18 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 237,
-    "cycle_success_rate": 94.0,
-    "_cycles": 83,
+    "cycle_success_rate": 91.8,
+    "_cycles": 85,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
     "numeric_period_unit": 98.7,
     "duplicate_rate": 0.44,
-    "duplicate_rate_eski_yontem": 0.24,
+    "duplicate_rate_eski_yontem": 0.25,
     "duplicate_detail": {
-      "satır": 596362,
-      "tekil": 593738,
-      "mükerrer": 2624,
+      "satır": 596409,
+      "tekil": 593782,
+      "mükerrer": 2627,
       "çelişkili_anahtar": 989,
       "çelişkiler": [
         {
@@ -411,11 +411,11 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 20028,
-          "tekil": 19868,
-          "mükerrer": 160,
+          "satır": 20075,
+          "tekil": 19912,
+          "mükerrer": 163,
           "çelişkili anahtar": 0,
-          "oran": 0.8
+          "oran": 0.81
         },
         "livestock_records": {
           "satır": 18792,
@@ -764,7 +764,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 94.0,
+      "value": 91.8,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
