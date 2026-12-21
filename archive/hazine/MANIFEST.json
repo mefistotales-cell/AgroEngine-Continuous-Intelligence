@@ -2,7 +2,7 @@
  "surum": 1,
  "veritabanlari": {
   "research": {
-   "guncelleme": "2026-12-21T10:15:20Z",
+   "guncelleme": "2026-12-21T10:17:43Z",
    "tablolar": {
     "analysis_queue": {
      "bayt": 71165,
@@ -145,11 +145,11 @@
      "satir": 18526
     },
     "review_queue_listings": {
-     "bayt": 27710,
+     "bayt": 28646,
      "ddl": "CREATE TABLE review_queue_listings(\"identity\" VARCHAR, listed_on DATE, PRIMARY KEY(\"identity\", listed_on));",
      "dosya": "research/review_queue_listings.parquet",
-     "ozet": "1f0bdcc9e4471ea9bfabe030bd0899f2626b9de803e4db7cc16ba443985af340",
-     "satir": 714
+     "ozet": "1cbcc70be80b6a2b16a8c1d5179ff1c5e281f4b36f667e2d5f115f3a5c8af02e",
+     "satir": 740
     },
     "run_ledger": {
      "bayt": 48573,
