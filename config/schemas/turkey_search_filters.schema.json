@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Türkiye ve dünya arama aday filtreleri (kara liste ve konu ilgililiği)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aciklama",
+    "kara_liste",
+    "kara_liste_yol_onekleri",
+    "izinli_tarim_alanlari",
+    "ilgili_terimler",
+    "tam_kelime_terimler"
+  ],
+  "properties": {
+    "aciklama": {
+      "type": "string",
+      "minLength": 10
+    },
+    "kara_liste": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hastane_saglik",
+        "market_perakende",
+        "yemek_tarifi",
+        "harita",
+        "viki_sozluk",
+        "video",
+        "sosyal_medya"
+      ],
+      "properties": {
+        "hastane_saglik": {
+          "$ref": "#/$defs/domainList"
+        },
+        "market_perakende": {
+          "$ref": "#/$defs/domainList"
+        },
+        "yemek_tarifi": {
+          "$ref": "#/$defs/domainList"
+        },
+        "harita": {
+          "$ref": "#/$defs/domainList"
+        },
+        "viki_sozluk": {
+          "$ref": "#/$defs/domainList"
+        },
+        "video": {
+          "$ref": "#/$defs/domainList"
+        },
+        "sosyal_medya": {
+          "$ref": "#/$defs/domainList"
+        }
+      }
+    },
+    "kara_liste_yol_onekleri": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9.-]+/[a-z0-9._/-]+$"
+      }
+    },
+    "izinli_tarim_alanlari": {
+      "$ref": "#/$defs/domainList"
+    },
+    "ilgili_terimler": {
+      "type": "array",
+      "minItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "tam_kelime_terimler": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    }
+  },
+  "$defs": {
+    "domainList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$"
+      }
+    }
+  }
+}
