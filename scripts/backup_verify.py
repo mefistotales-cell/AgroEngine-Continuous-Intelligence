@@ -14,8 +14,13 @@ denetlenir.
 """
 import hashlib
 import json
+import os
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
+
+KOK = Path(__file__).resolve().parents[1]
 
 # Ana arşivde bulunması beklenen çekirdek tablolar (yalnız belge; sayım bütün tabloları kapsar).
 TABLES = ("intake_versions", "intake_sightings", "knowledge_entries", "run_ledger", "model_usage",
@@ -24,6 +29,12 @@ MAIN_DB = "research.duckdb"
 # data dalının archive/ klasöründeki ek arşivler: TÜİK SDMX gözlemleri ve tutarlılık kontrolleri.
 EXTRA_DBS = ("tuik.duckdb", "consistency.duckdb")
 FILES = (MAIN_DB, *EXTRA_DBS, "gaps-registry.json")
+# Parquet 2. adım PR-3: PR-1 (#542) sonrası data dalındaki yetkili arşiv archive/hazine/ (MANIFEST.json + tablo başına
+# Parquet). Eski research.duckdb donmuş geri dönüş kopyasıdır; manifest varsa yedek doğrulaması Parquet'ten kurulan
+# research üzerinden yapılır, böylece donmuş dosya yedeği sessizce eski gösteremez.
+HAZINE = "hazine"
+HAZINE_MANIFEST = "MANIFEST.json"
+PARQUET_ANAHTAR = "research@parquet"
 
 
 def sha256(path):
@@ -97,14 +108,106 @@ def compare_profiles(name, expected, got):
     return problems
 
 
+def hazine_var(folder):
+    """Yedek klasöründe Parquet hazine manifesti var mı."""
+    return (Path(folder) / HAZINE / HAZINE_MANIFEST).is_file()
+
+
+def hazine_dosyalari(folder):
+    """hazine/ altındaki bütün dosyaların klasöre göreli yolları (sıralı)."""
+    kok = Path(folder) / HAZINE
+    return sorted(p.relative_to(folder).as_posix() for p in kok.rglob("*") if p.is_file())
+
+
+def _reddedilen_hazine_dosyalari(folder):
+    kok = Path(folder) / HAZINE
+    kotu = []
+    for p in kok.rglob("*"):
+        if p.is_symlink():
+            kotu.append(p.relative_to(folder).as_posix())
+        elif p.is_file() and p.name != HAZINE_MANIFEST and p.suffix != ".parquet":
+            kotu.append(p.relative_to(folder).as_posix())
+    return sorted(kotu)
+
+
+# research dışında Parquet'e taşınan veritabanları (#546: tuik). Manifestte varsa yetkili kaynak Parquet'tir; data
+# dalındaki aynı adlı .duckdb donmuş geri dönüş kopyasıdır ve yalnız dosya özetiyle denetlenir.
+EK_PARQUET = ("tuik", "consistency")
+
+
+def parquet_kur(folder, hedef, ad="research"):
+    """Yedekteki hazine/ içinden `ad` DuckDB'sini hazine_store kur ile kurar (satır ve içerik özeti doğrulanır)."""
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONSAFEPATH")}
+    env["PYTHONPATH"] = str(KOK)
+    r = subprocess.run([sys.executable, "-m", "app.hazine_store", "kur", str(Path(folder) / HAZINE), str(hedef),
+                        "--ad", ad], cwd=str(KOK), env=env, capture_output=True, text=True, timeout=900)
+    if r.returncode != 0 or not Path(hedef).is_file():
+        raise SystemExit(f"Parquet hazineden {ad} kurulamadı: " + (r.stderr.strip() or r.stdout.strip())[-800:])
+    return r.stdout.strip()
+
+
+def parquet_research_kur(folder, hedef):
+    return parquet_kur(folder, hedef, "research")
+
+
+def ek_parquet_adlari(folder):
+    """Hazine manifestinde bulunan, research dışındaki Parquet veritabanları (ör. tuik)."""
+    try:
+        m = json.loads((Path(folder) / HAZINE / HAZINE_MANIFEST).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [ad for ad in EK_PARQUET if ad in (m.get("veritabanlari") or {})]
+
+
+def _ek_parquet_profili(folder, ad):
+    with tempfile.TemporaryDirectory(prefix="yedek-parquet-kur-") as d:
+        hedef = Path(d) / f"{ad}.duckdb"
+        parquet_kur(folder, hedef, ad)
+        prof = profile(hedef)
+    if not prof:
+        raise SystemExit(f"Parquet hazineden kurulan {ad} boş")
+    return prof
+
+
+def _parquet_profili(folder):
+    with tempfile.TemporaryDirectory(prefix="yedek-parquet-kur-") as d:
+        hedef = Path(d) / "research.duckdb"
+        parquet_research_kur(folder, hedef)
+        prof = profile(hedef)
+        tabs = counts(hedef)
+    if not prof:
+        raise SystemExit("Parquet hazineden kurulan research boş")
+    return prof, tabs
+
+
 def manifest(folder):
     folder = Path(folder)
+    parquet = hazine_var(folder)
     files = {name: sha256(folder / name) for name in FILES if (folder / name).exists()}
-    if MAIN_DB not in files:
+    if parquet:
+        kotu = _reddedilen_hazine_dosyalari(folder)
+        if kotu:
+            raise SystemExit("hazine/ altında beklenmeyen dosya ya da sembolik bağ: " + ", ".join(kotu))
+        for rel in hazine_dosyalari(folder):
+            files[rel] = sha256(folder / rel)
+    elif (folder / HAZINE).exists():
+        raise SystemExit(f"{HAZINE}/ var ama {HAZINE}/{HAZINE_MANIFEST} yok; yarım Parquet hazine yedeklenmez")
+    if MAIN_DB not in files and not parquet:
         raise SystemExit(f"{MAIN_DB} yok")
-    data = {"files": files, "tables": counts(folder / MAIN_DB),
+    data = {"files": files,
             "databases": {name: counts(folder / name) for name in EXTRA_DBS if name in files},
             "profiles": {name: profile(folder / name) for name in (MAIN_DB, *EXTRA_DBS) if name in files}}
+    if parquet:
+        # Yetkili kaynak: Parquet'ten kurulan research. Eski research.duckdb varsa yalnız dosya özetiyle yedekte kalır.
+        prof, tabs = _parquet_profili(folder)
+        data["parquet"] = {"research": True, "eski_research_duckdb": MAIN_DB in files}
+        data["profiles"][PARQUET_ANAHTAR] = prof
+        data["tables"] = tabs
+        for ad in ek_parquet_adlari(folder):  # #546: tuik de Parquet'ten yedeklenir ve doğrulanır
+            data["parquet"][ad] = True
+            data["profiles"][f"{ad}@parquet"] = _ek_parquet_profili(folder, ad)
+    else:
+        data["tables"] = counts(folder / MAIN_DB)
     bad = [p for name, prof in data["profiles"].items() for t, v in prof.items()
            for p in (f"{name}/{t}: {k['type']} {k['columns']} {k['duplicates']} mükerrer"
                      for k in v["keys"] if k["duplicates"])]
@@ -123,25 +226,83 @@ def verify(folder):
     missing = [n for n in expected["files"] if not (folder / n).exists()]
     problems = [f"{n}: geri yüklemede yok" for n in missing]
     problems += [f"{n}: özet tutmuyor" for n, h in expected["files"].items() if n not in missing and sha256(folder / n) != h]
-    got = counts(folder / MAIN_DB)
-    problems += [f"{t}: {got.get(t, 0)} < {n}" for t, n in expected["tables"].items() if got.get(t, 0) < n]
-    if expected["tables"].get("intake_versions", 0) == 0:
-        problems.append("arşiv boş")
-    databases = {}
-    for name, tables in expected.get("databases", {}).items():  # eski manifestlerde bu alan yok
-        if name in missing:
-            continue
-        databases[name] = counts(folder / name)
-        problems += [f"{name}/{t}: {databases[name].get(t, 0)} < {n}" for t, n in tables.items()
-                     if databases[name].get(t, 0) < n]
-    for name, prof in expected.get("profiles", {}).items():  # eski manifestlerde bu alan yok
-        if name not in missing:
+    parquet = bool(expected.get("parquet", {}).get("research"))
+    if parquet and not hazine_var(folder):
+        problems.append(f"{HAZINE}/{HAZINE_MANIFEST}: yedek manifestinde Parquet hazine var ama geri yüklemede yok")
+    if hazine_var(folder) and not parquet:
+        problems.append(f"{HAZINE}/{HAZINE_MANIFEST}: geri yüklemede var ama yedek manifesti Parquet doğrulaması içermiyor")
+    if hazine_var(folder):
+        problems += [f"{rel}: yedek manifestinde yok" for rel in hazine_dosyalari(folder) if rel not in expected["files"]]
+    ana = None
+    gecici = None
+    if parquet:
+        if hazine_var(folder):
+            gecici = tempfile.TemporaryDirectory(prefix="yedek-parquet-kur-")
+            ana = Path(gecici.name) / "research.duckdb"
+            try:
+                parquet_research_kur(folder, ana)
+            except SystemExit as e:
+                problems.append(str(e))
+                ana = None
+    elif MAIN_DB not in missing and (folder / MAIN_DB).exists():
+        ana = folder / MAIN_DB
+    else:
+        problems.append(f"{MAIN_DB}: geri yüklemede yok")
+    try:
+        got = counts(ana) if ana is not None else {}
+        problems += [f"{t}: {got.get(t, 0)} < {n}" for t, n in expected["tables"].items() if got.get(t, 0) < n]
+        if ana is not None and expected["tables"].get("intake_versions", 0) == 0:
+            problems.append("arşiv boş")
+        if parquet and ana is not None:
+            beklenen = expected.get("profiles", {}).get(PARQUET_ANAHTAR)
+            if beklenen is None:
+                problems.append(f"{PARQUET_ANAHTAR}: yedek manifestinde profil yok")
+            else:
+                problems += compare_profiles(PARQUET_ANAHTAR, beklenen, profile(ana))
+                problems += [f"{PARQUET_ANAHTAR}/{t}: manifestte olmayan tablo" for t in sorted(set(profile(ana)) - set(beklenen))]
+        for ad, var in (expected.get("parquet") or {}).items():  # research dışındaki Parquet veritabanları (#546)
+            if ad in ("research", "eski_research_duckdb") or not var:
+                continue
+            anahtar = f"{ad}@parquet"
+            if not hazine_var(folder):
+                continue  # yukarıda zaten sorun olarak yazıldı
+            with tempfile.TemporaryDirectory(prefix="yedek-parquet-kur-") as d:
+                hedef = Path(d) / f"{ad}.duckdb"
+                try:
+                    parquet_kur(folder, hedef, ad)
+                except SystemExit as e:
+                    problems.append(str(e))
+                    continue
+                beklenen = expected.get("profiles", {}).get(anahtar)
+                if beklenen is None:
+                    problems.append(f"{anahtar}: yedek manifestinde profil yok")
+                    continue
+                gelen = profile(hedef)
+                problems += compare_profiles(anahtar, beklenen, gelen)
+                problems += [f"{anahtar}/{t}: manifestte olmayan tablo" for t in sorted(set(gelen) - set(beklenen))]
+        databases = {}
+        for name, tables in expected.get("databases", {}).items():  # eski manifestlerde bu alan yok
+            if name in missing:
+                continue
+            databases[name] = counts(folder / name)
+            problems += [f"{name}/{t}: {databases[name].get(t, 0)} < {n}" for t, n in tables.items()
+                         if databases[name].get(t, 0) < n]
+        for name, prof in expected.get("profiles", {}).items():  # eski manifestlerde bu alan yok
+            if name == PARQUET_ANAHTAR or name.endswith("@parquet") or name in missing:
+                continue
+            if (expected.get("parquet") or {}).get(name.removesuffix(".duckdb")) and name != MAIN_DB:
+                continue  # Parquet'e taşınmış veritabanının donmuş .duckdb kopyası: yalnız dosya özeti denetlenir
+            if parquet and name == MAIN_DB:
+                continue  # donmuş eski research.duckdb: yalnız dosya özeti denetlenir, yetkili kaynak değildir
             problems += compare_profiles(name, prof, profile(folder / name))
-    print(json.dumps({"restored_tables": got, "restored_databases": databases, "problems": problems},
-                     ensure_ascii=False))
-    if problems:
-        raise SystemExit("Geri yükleme doğrulanamadı: " + "; ".join(problems))
-    return got
+        print(json.dumps({"kaynak": "parquet" if parquet else "eski_duckdb", "restored_tables": got,
+                          "restored_databases": databases, "problems": problems}, ensure_ascii=False))
+        if problems:
+            raise SystemExit("Geri yükleme doğrulanamadı: " + "; ".join(problems))
+        return got
+    finally:
+        if gecici is not None:
+            gecici.cleanup()
 
 
 if __name__ == "__main__":
