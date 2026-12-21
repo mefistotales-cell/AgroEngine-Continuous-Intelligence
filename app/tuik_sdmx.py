@@ -20,6 +20,8 @@ import csv
 import hashlib
 import io
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -39,13 +41,37 @@ def config():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 
 
+TRANSIENT_HTTP_CODES = {429, 500, 502, 503, 504}
+
+
+def _urlopen_retry(req, timeout, read_limit=None, retries=2, sleep=time.sleep, opener_fn=None):
+    """Geçici ağ/TLS el sıkışma zaman aşımı ve 429/5xx yanıtlarında sınırlı geri çekilmeyle yeniden dener.
+    TLS doğrulaması her zaman açıktır (app.tls.urlopen); 401/403/404 yeniden denenmez."""
+    from app import tls
+    call = opener_fn or tls.urlopen
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            with call(req, timeout=timeout) as r:
+                return r.read() if read_limit is None else r.read(read_limit)
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in TRANSIENT_HTTP_CODES or attempt >= retries:
+                raise
+        except (TimeoutError, urllib.error.URLError, OSError) as e:
+            last = e
+            if attempt >= retries:
+                raise
+        sleep(1.5 * (attempt + 1))
+    raise last  # pragma: no cover
+
+
 def token(api_key, opener=None):
     body = urllib.parse.urlencode({"grant_type": "password", "client_id": "nsi-ws-consumer", "api_key": api_key}).encode()
     if opener:
         return opener("token", body)
     req = urllib.request.Request(TOKEN_URL, data=body, headers={"User-Agent": AGENT})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        tok = json.loads(r.read()).get("access_token")
+    tok = json.loads(_urlopen_retry(req, timeout=30)).get("access_token")
     if not tok:
         raise PermissionError("erişim belirteci alınamadı")
     return tok
@@ -59,22 +85,39 @@ def list_flows(tok, opener=None):
     else:
         req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Authorization": "Bearer " + tok,
                                                    "Accept": "application/vnd.sdmx.structure+json;version=1.0"})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            raw = r.read(30_000_000)
+        raw = _urlopen_retry(req, timeout=120, read_limit=30_000_000)
     flows = json.loads(raw)["data"]["dataflows"]
     return [(f["id"], (f.get("names") or {}).get("tr") or f.get("name") or f["id"]) for f in flows]
 
 
+def _token_boundary_pattern(keywords):
+    """Sözcük/belirteç başında eşleşen desen (ör. ET_ yalnız ayrı belirteçse; FAALIYET_/IKAMET_/INTERNET_ eşleşmez)."""
+    import re
+    parts = [re.escape(k) for k in keywords if k]
+    return re.compile(r"(?:^|[^A-Za-z0-9ÇĞİÖŞÜçğıöşü])(?:" + "|".join(parts) + r")", re.I)
+
+
 def discover(flows, cfg):
-    """Tarımla ilgili bütün erişilebilir akışlar: ad ya da kimlikte anahtar sözcük geçenler (yapılandırmadakiler hariç),
-    en çok max_flows. Tür 'auto' (fiyat/ücret/endeks/üretim ayrımı yapılmaz; doğrulanmış sayıya katılmaz)."""
+    """Tarımla ilgili bütün erişilebilir akışlar: ad ya da kimlikte sözcük başından anahtar sözcük geçen ve
+    dışlama listesine takılmayanlar (yapılandırmadakiler hariç), en çok max_flows. Tür 'auto' (fiyat/ücret/
+    endeks/üretim ayrımı yapılmaz; doğrulanmış sayıya katılmaz)."""
     import re
     d = cfg.get("discover") or {}
-    if not d:
+    if not d or not d.get("keywords"):
         return []
-    pattern = re.compile("|".join(d["keywords"]), re.I)
+    pattern = _token_boundary_pattern(d["keywords"])
+    excludes = d.get("exclude_keywords") or []
+    ex_pattern = re.compile("|".join(re.escape(k) for k in excludes if k), re.I) if excludes else None
     known = {f["id"] for f in cfg["flows"]}
-    out = [{"id": fid, "label": name, "kind": "auto"} for fid, name in flows if fid not in known and pattern.search(f"{fid} {name}")]
+    out = []
+    for fid, name in flows:
+        if fid in known:
+            continue
+        hay = f"{fid} {name}"
+        if ex_pattern and ex_pattern.search(hay):
+            continue
+        if pattern.search(hay):
+            out.append({"id": fid, "label": name, "kind": "auto"})
     return sorted(out, key=lambda f: f["id"])[: d.get("max_flows", 40)]
 
 
@@ -83,8 +126,7 @@ def fetch_csv(flow, start, tok, opener=None):
     if opener:
         return url, opener(url, None)
     req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": CSV_ACCEPT, "Authorization": "Bearer " + tok})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return url, r.read(60_000_000)
+    return url, _urlopen_retry(req, timeout=180, read_limit=60_000_000)
 
 
 def parse(raw, spec, url, accessed, limit):
@@ -204,8 +246,20 @@ def collect(state, key_file=KEY_FILE, opener=None, today=None, sleep=None, clock
                 report.setdefault("kesildi", []).append(fid)
         except Exception as e:
             report["errors"].append(f"{fid}: {type(e).__name__}: {getattr(e, 'code', '')}")
+    zero_row_flows = sorted(fid for fid, info in report["flows"].items() if not (info.get("rows") or 0))
+    report["checked_at"] = now
+    report["expected_flows"] = len(specs)
+    report["ok_flows"] = len(report["flows"])
+    report["zero_row_flows"] = zero_row_flows
+    report["error_count"] = len(report["errors"])
+    if zero_row_flows:
+        report.setdefault("warnings", []).append(f"sıfır satırlı akışlar: {', '.join(zero_row_flows)}")
     if report["errors"]:
         report["status"] = "kısmi" if report["flows"] else "erişilemedi"
+    elif zero_row_flows:
+        report["status"] = "kısmi" if len(zero_row_flows) < len(report["flows"]) else "boş_yanıt"
+    elif not report["flows"]:
+        report["status"] = "boş_yanıt"
     _write(state, report, meta, observations)
     print("TUIK_SDMX " + json.dumps(report, ensure_ascii=False))
     return report

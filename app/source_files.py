@@ -13,6 +13,7 @@ Yalnız HTTPS; izinli alan adı ve robots.txt denetimi çağıran modülündür 
 from app.consistency import open_archive_db
 import hashlib
 import json
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -38,11 +39,17 @@ def _now():
     return datetime.now(timezone.utc).isoformat(timespec="minutes")
 
 
-def fetch(url, meta=None, opener=None, cache_dir=None, agent="AgroEngineResearch", max_bytes=40_000_000, timeout=60):
+TRANSIENT_HTTP_CODES = {429, 502, 503, 504}
+
+
+def fetch(url, meta=None, opener=None, cache_dir=None, agent="AgroEngineResearch", max_bytes=40_000_000, timeout=60,
+          retries=2, sleep=time.sleep):
     """→ {"status": "yeni" | "değişti" | "değişmedi", "data": bytes | None, "meta": kayıt}.
 
     "değişmedi" durumunda data, yerel arşivde dosya varsa oradan okunur; yoksa None (çağıran işlemeyi atlar).
-    opener(url, headers) → (http_status, headers, bytes) testler içindir."""
+    opener(url, headers) → (http_status, headers, bytes) testler içindir.
+    Geçici ağ/TLS el sıkışma zaman aşımı ve 429/502/503/504 yanıtlarında sınırlı geri çekilmeyle yeniden dener;
+    TLS doğrulaması her zaman açıktır (app.tls.urlopen)."""
     if not str(url).startswith("https://"):
         raise ValueError("HTTPS adres gerekli")
     meta = dict(meta or {})
@@ -54,15 +61,23 @@ def fetch(url, meta=None, opener=None, cache_dir=None, agent="AgroEngineResearch
     if opener:
         code, resp_headers, data = opener(url, headers)
     else:
+        from app import tls
         req = urllib.request.Request(url, headers=headers)
-        try:
-            from app import tls
-            with tls.urlopen(req, timeout=timeout) as r:
-                code, resp_headers, data = r.status, dict(r.headers), r.read(max_bytes + 1)
-        except urllib.error.HTTPError as e:
-            if e.code != 304:
-                raise
-            code, resp_headers, data = 304, dict(e.headers or {}), b""
+        for attempt in range(retries + 1):
+            try:
+                with tls.urlopen(req, timeout=timeout) as r:
+                    code, resp_headers, data = r.status, dict(r.headers), r.read(max_bytes + 1)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 304:
+                    code, resp_headers, data = 304, dict(e.headers or {}), b""
+                    break
+                if e.code not in TRANSIENT_HTTP_CODES or attempt >= retries:
+                    raise
+            except (TimeoutError, urllib.error.URLError, OSError):
+                if attempt >= retries:
+                    raise
+            sleep(1.5 * (attempt + 1))
     now = _now()
     cached = _cached(cache_dir, meta.get("sha256"), url)
     if code == 304:

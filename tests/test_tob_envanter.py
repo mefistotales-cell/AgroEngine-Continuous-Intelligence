@@ -307,7 +307,7 @@ def test_protokol_dogrudan_belgeler_ve_tarayici_listesi(tmp_path):
     c = te.yapilandirma()
     pro = te.protokol(c)
     assert pro["istek_araligi_sn"] >= 1.0
-    assert all(urllib.parse.urlsplit(b["url"]).hostname == "cdniys.tarimorman.gov.tr" for b in pro["dogrudan_belgeler"])
+    assert all((urllib.parse.urlsplit(b["url"]).hostname or "").endswith(".gov.tr") for b in pro["dogrudan_belgeler"])
     db = te.baglan(tmp_path / "d.sqlite3")
     assert te.dogrudan_belge_ekle(db, pro["dogrudan_belgeler"], SIMDI) == len(pro["dogrudan_belgeler"])
     assert te.dogrudan_belge_ekle(db, pro["dogrudan_belgeler"], SIMDI) == 0

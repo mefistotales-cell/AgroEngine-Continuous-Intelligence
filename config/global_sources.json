@@ -2825,10 +2825,10 @@
     "status": "ok",
     "feed_url": null,
     "enabled": true,
-    "liste_url": "https://www.tigem.gov.tr/",
+    "liste_url": "https://www.tigem.gov.tr/Haber",
     "liste_deseni": "^/Haber/Detay/[0-9a-fA-F-]+$",
     "discovery_method": "liste",
-    "access_note": "Tarım İşletmeleri Genel Müdürlüğü. Akış yok; ana sayfa haber bağlantıları, tarih sayfada düz metin (gorunur_tarih). 13 Ara 2026: 2 tarihli haber."
+    "access_note": "Tarım İşletmeleri Genel Müdürlüğü. robots.txt HTTP 404 (RFC 9309: izinli); /Haber listesi (50+ bağlantı), tarih sayfada düz metin (gorunur_tarih)."
   },
   {
     "name": "Ticaret Bakanlığı",
