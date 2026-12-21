@@ -152,6 +152,15 @@ step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-ara
 # kaynak × dil deneyim belleğine yazılır, boş dönen kaynak sonraki denemelerde geri sıraya düşer. Süre bütçesi 600 sn.
 step kuyruk_uret bash -c 'shopt -s nullglob; exec "$0" -m app.arastirma_kuyrugu uret --db "$1" --kayit "$2"/derin-arastirma/*/kayit.json' "$PY" "$STATE/arastirma-kuyrugu.sqlite3" "$OUT"
 step kuyruk_kesfi timeout 400 "$PY" -m app.cozum_kesfi --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --sahip sunucu --en-cok 3 --butce-sn 240 -n 5 --metin-ust 3 --out "$OUT/kuyruk-kesfi"
+# Öğren → Üret halkası (otonom): kuyruk_kesfi ile bulunan doğrulanmış https:// aday çözümleri bilgi hazinesine
+# (knowledge_entries, verification=künye) işler ve AI taslak adımına güncel bağlam sağlar. Yayın yok.
+step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed "$APP/reviewed-evidence" --kesif-besle
+# Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek → Claude sırası, bütçeli, publish_enabled=false).
+# /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
+step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,openrouter}" \
+  MODEL_USAGE_DB="$OUT/research.duckdb" DRAFT_TIME_BUDGET_S="${DRAFT_TIME_BUDGET_S:-180}" \
+  "$PY" -m app.comparison.draft "$OUT" --knowledge "$OUT/research.duckdb" --reviewed "$APP/reviewed-evidence" --queue "$OUT/research.duckdb"
+step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
 step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
@@ -184,6 +193,9 @@ step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"
+# Öz-onarım (Seviye 1+2): üst üste hata veren adım ve arama motorlarını soğuma penceresine alır, düzelince geri açar,
+# bilinen hata imzalarını teşhis eder. Veri silme/geri alma ve yayın ASLA yoktur.
+step oz_onarim "$PY" -m app.oz_onarim "$OUT" --durum "$STATE/oz-onarim-durum.json" --adimlar "$RUN/steps.txt" --log "$RUN/log.txt"
 # TÜİK resmî SDMX servisi (kullanıcının API anahtarıyla, salt okur; değişmeyen akış yeniden ayrıştırılmaz).
 if [ -r /etc/agroengine/tuik-api-key ]; then
   step tuik_sdmx "$PY" -m app.tuik_sdmx --state "$STATE"

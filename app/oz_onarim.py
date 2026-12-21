@@ -12,7 +12,10 @@ Bu modül yalnız karar verir; ağ erişimi ve yazma yoktur (test edilebilir).
 """
 from __future__ import annotations
 
+import argparse
+from datetime import datetime, timezone
 import json
+import sys
 import re
 import time
 from pathlib import Path
@@ -151,3 +154,143 @@ def motor_devre_karari(durum, motor, simdi=None, ayar=None):
     neden = "soğuma süresi doldu; motor yeniden denenir" if k["eylem"] == "devre_kesik" else "motor sağlıklı"
     return {"eylem": "kullan", "ardisik_hata": k["ardisik_hata"], "kalan_saniye": 0.0,
             "neden": neden, "imza": kayit.get("son_imza")}
+
+
+def _durum_oku(yol):
+    try:
+        veri = json.loads(Path(yol).read_text(encoding="utf-8"))
+        if isinstance(veri, dict):
+            return {"adimlar": dict(veri.get("adimlar") or {}), "motorlar": dict(veri.get("motorlar") or {})}
+    except (OSError, ValueError):
+        pass
+    return {"adimlar": {}, "motorlar": {}}
+
+
+def _durum_yaz(yol, veri):
+    p = Path(yol)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(p)
+
+
+def _adimlari_oku(adimlar_yol):
+    """steps.txt satırlarından (durum, ad) çiftleri: ok / FAIL / skip."""
+    if not adimlar_yol or not Path(adimlar_yol).exists():
+        return []
+    out = []
+    for line in Path(adimlar_yol).read_text(encoding="utf-8", errors="replace").splitlines():
+        parts = line.strip().split()
+        if len(parts) >= 2 and parts[0] in ("ok", "FAIL", "skip"):
+            out.append((parts[0], parts[1]))
+    return out
+
+
+def _log_kuyruk(log_yol, en_cok_bayt=32768):
+    if not log_yol or not Path(log_yol).exists():
+        return ""
+    p = Path(log_yol)
+    try:
+        data = p.read_bytes()
+        return data[-en_cok_bayt:].decode("utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+def sunucu_dongusu(out, durum_yol, adimlar_yol=None, log_yol=None, simdi=None, ayar=None):
+    """Sunucu döngüsü sonunda Seviye 1+2 öz-onarım: adım ve arama motoru devre kesicisi + hata teşhisi.
+
+    Üst üste hata veren adım/motorları soğuma penceresine alır, başarıda devreyi otomatik kapatır.
+    Veri silme, geri alma, sır/yapılandırma değişikliği ve yayın ASLA yapmaz.
+    """
+    simdi = time.time() if simdi is None else float(simdi)
+    ayar = ayar or ayar_yukle()
+    out_dir = Path(out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    durum = _durum_oku(durum_yol)
+    log_metin = _log_kuyruk(log_yol)
+    genel_teshis = teshis(log_metin) if log_metin else None
+
+    adimlar = _adimlari_oku(adimlar_yol)
+    duzelen_adimlar = []
+    basarisiz_adimlar = []
+    for d, ad in adimlar:
+        if d == "skip" or ad == "oz_onarim":
+            continue
+        onceki = motor_devre_karari(durum["adimlar"], ad, simdi=simdi, ayar=ayar)
+        if d == "ok":
+            motor_durumu_guncelle(durum["adimlar"], ad, basarili=True, simdi=simdi, ayar=ayar)
+            if onceki["ardisik_hata"] > 0 or onceki["eylem"] == "devre_kesik":
+                duzelen_adimlar.append(ad)
+        elif d == "FAIL":
+            basarisiz_adimlar.append(ad)
+            neden = (genel_teshis or {}).get("alinti") or f"{ad} adımı başarısız"
+            motor_durumu_guncelle(durum["adimlar"], ad, basarili=False, neden=neden, simdi=simdi, ayar=ayar)
+
+    duzelen_motorlar = []
+    ts_yol = out_dir / "turkey-search.json"
+    if ts_yol.exists():
+        try:
+            ts_veri = json.loads(ts_yol.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            ts_veri = {}
+        for motor, ist in (ts_veri.get("engines") or {}).items():
+            if not isinstance(ist, dict):
+                continue
+            onceki = motor_devre_karari(durum["motorlar"], motor, simdi=simdi, ayar=ayar)
+            basarili = int(ist.get("sorgu_yaniti") or 0) > 0 or int(ist.get("cevapsiz") or 0) == 0
+            nedenler = ist.get("nedenler") or {}
+            neden = ", ".join(sorted(nedenler)[:3]) if isinstance(nedenler, dict) and nedenler else "cevapsız motor"
+            motor_durumu_guncelle(durum["motorlar"], motor, basarili=basarili,
+                                  neden=None if basarili else neden, simdi=simdi, ayar=ayar)
+            if basarili and (onceki["ardisik_hata"] > 0 or onceki["eylem"] == "devre_kesik"):
+                duzelen_motorlar.append(motor)
+
+    _durum_yaz(durum_yol, durum)
+
+    acik_adimlar = {ad: motor_devre_karari(durum["adimlar"], ad, simdi=simdi, ayar=ayar)
+                    for ad in sorted(durum["adimlar"])
+                    if motor_devre_karari(durum["adimlar"], ad, simdi=simdi, ayar=ayar)["eylem"] == "devre_kesik"}
+    acik_motorlar = {m: motor_devre_karari(durum["motorlar"], m, simdi=simdi, ayar=ayar)
+                     for m in sorted(durum["motorlar"])
+                     if motor_devre_karari(durum["motorlar"], m, simdi=simdi, ayar=ayar)["eylem"] == "devre_kesik"}
+
+    teshisler = []
+    if basarisiz_adimlar and genel_teshis and genel_teshis["imza"] != "bilinmiyor":
+        teshisler.append({k: genel_teshis[k] for k in ("imza", "tur", "neden", "oneri")})
+
+    rapor = {
+        "ts": datetime.fromtimestamp(simdi, tz=timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+        "etkin": bool(ayar.get("etkin", True)),
+        "duzey": "Seviye 1+2 (devre kesici + teşhis; otomatik veri silme ve yayın yok)",
+        "incelenen_adim": sum(1 for d, a in adimlar if d != "skip" and a != "oz_onarim"),
+        "basarisiz_adimlar": sorted(set(basarisiz_adimlar)),
+        "devre_kesik_adimlar": acik_adimlar,
+        "devre_kesik_motorlar": acik_motorlar,
+        "duzelen_adimlar": sorted(set(duzelen_adimlar)),
+        "duzelen_motorlar": sorted(set(duzelen_motorlar)),
+        "teshisler": teshisler,
+        "veri_silme": False,
+        "publish_enabled": False,
+    }
+    (out_dir / "oz-onarim.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
+    return rapor
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="Sunucu döngüsü Seviye 1+2 öz-onarım ve devre kesici (veri silme/yayın yok)")
+    p.add_argument("output", help="Döngü çıktı klasörü ($OUT)")
+    p.add_argument("--durum", required=True, help="Kalıcı devre kesici durum dosyası ($STATE/oz-onarim-durum.json)")
+    p.add_argument("--adimlar", help="Döngü adım günlüğü ($RUN/steps.txt)")
+    p.add_argument("--log", help="Döngü hata günlüğü ($RUN/log.txt)")
+    args = p.parse_args(argv)
+    rapor = sunucu_dongusu(args.output, args.durum, adimlar_yol=args.adimlar, log_yol=args.log)
+    print(json.dumps({"devre_kesik_adim": len(rapor["devre_kesik_adimlar"]),
+                      "devre_kesik_motor": len(rapor["devre_kesik_motorlar"]),
+                      "duzelen": len(rapor["duzelen_adimlar"]) + len(rapor["duzelen_motorlar"]),
+                      "teshis": len(rapor["teshisler"]), "publish_enabled": False}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
