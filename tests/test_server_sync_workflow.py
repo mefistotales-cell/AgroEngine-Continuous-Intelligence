@@ -101,7 +101,10 @@ def test_each_archive_database_is_under_the_size_guard():
                   "server-sync:target-progress-sonrasi",
                   "server-sync:livestock-sonrasi"):
         assert "--no-enforce" in _cagri(text, stage), stage
-    assert text.count("app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research") == 2
+    # data-kapisi: sync işinde tuik.duckdb varsa research ve tuik Parquet'i birlikte zorunlu (#546), yoksa yalnız research;
+    # livestock-archive işinde yalnız research. Üç çağrının hepsi research Parquet'ini zorunlu tutar.
+    assert text.count("app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research") == 3
+    assert text.count("data-kapisi memory-data/archive --parquet-zorunlu research --parquet-zorunlu tuik") == 1
     assert text.index("eski-yerinde memory-data/archive --ad research") < text.index("data-kapisi memory-data/archive")
     # 90.000.000 bayt sınırı korunur; iş akışı sınırı yükselten --limit geçmez
     assert consistency.HARD_SIZE_LIMIT == 90_000_000

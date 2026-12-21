@@ -70,7 +70,12 @@ jobs:
       - name: Çalışma kopyasını aç (server-sync; Parquet manifest varsa ondan, yoksa eski DuckDB'den)
         # PR-1 ortak yazar geçişi: Parquet + MANIFEST.json tek yetkili arşivdir. Eski archive/research.duckdb data
         # dalında geri dönüş kopyası olarak dokunulmadan kalır; burada yalnız yerel çalışma kopyası hazırlanır.
-        run: python -m app.hazine_store calisma-ac memory-data/archive --ad research
+        # tuik.duckdb de aynı sözleşmeyle Parquet'e taşındı (21 Aralık 2026: 84,9 MB, 90 MB sınırına yakındı).
+        run: |
+          python -m app.hazine_store calisma-ac memory-data/archive --ad research
+          if [ -f memory-data/archive/tuik.duckdb ]; then
+            python -m app.hazine_store calisma-ac memory-data/archive --ad tuik
+          fi
 
       - name: Anahtarı ve sunucu kimliğini hazırla
         env:
@@ -168,7 +173,7 @@ jobs:
               --out memory-data/archive/target-progress.json --markdown memory-data/archive/TARGET_PROGRESS.md
           python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:target-progress-sonrasi-sikistirma-oncesi \
               --required research.duckdb --required consistency.duckdb --optional tuik.duckdb --no-enforce
-          python -m app.consistency shrink --archive memory-data/archive/research.duckdb
+          python -m app.consistency shrink --archive memory-data/archive/research.duckdb --no-enforce
           python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:target-progress-sonrasi \
               --required research.duckdb --required consistency.duckdb --optional tuik.duckdb --no-enforce
       - name: tutarlılık incelemesi (editör issue'su; liste boşsa kapanır)
@@ -204,14 +209,25 @@ jobs:
         run: |
           python -m app.hazine_store parquet-yaz memory-data/archive --ad research
           python -m app.hazine_store gecis-dogrula memory-data/archive --ad research
+          if [ -f memory-data/archive/tuik.duckdb ]; then
+            python -m app.hazine_store parquet-yaz memory-data/archive --ad tuik
+            python -m app.hazine_store gecis-dogrula memory-data/archive --ad tuik
+          fi
 
       - name: Eski research.duckdb geri dönüş kopyasına döndürülür (server-sync; data dalına yeniden yazılmaz)
         if: ${{ !inputs.kuru_calisma && github.ref == 'refs/heads/main' }}
-        run: python -m app.hazine_store eski-yerinde memory-data/archive --ad research
+        run: |
+          python -m app.hazine_store eski-yerinde memory-data/archive --ad research
+          python -m app.hazine_store eski-yerinde memory-data/archive --ad tuik
 
       - name: data yazım kapısı (server-sync; 90 MB üstü, WAL ve yarım dosya data dalına gitmez)
         if: ${{ !inputs.kuru_calisma && github.ref == 'refs/heads/main' }}
-        run: python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research
+        run: |
+          if [ -f memory-data/archive/tuik.duckdb ]; then
+            python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research --parquet-zorunlu tuik
+          else
+            python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research
+          fi
 
       - name: data dalına yaz ve doğrula
         # Yalnız main (denetim B08, 17 Aralık 2026). 16 Aralık'ta birleşmemiş bir dalın sync'i çalıştı; yazmayı yalnız
@@ -221,8 +237,8 @@ jobs:
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          # PR-1: research.duckdb eklenmez (geri dönüş kopyası); research Parquet + MANIFEST.json olarak yazılır.
-          for f in archive/consistency.duckdb archive/tuik.duckdb archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
+          # PR-1: research.duckdb ve tuik.duckdb eklenmez (geri dönüş kopyaları); ikisi de Parquet + MANIFEST.json olarak yazılır.
+          for f in archive/consistency.duckdb archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           if [ -d archive/hazine ]; then git add -A archive/hazine; fi
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Server sync ${GITHUB_RUN_ID}"
@@ -238,7 +254,7 @@ jobs:
           fi
           if [ -f archive/tuik.duckdb ]; then
             git show FETCH_HEAD:archive/tuik.duckdb > ../remote-tuik.duckdb
-            cmp archive/tuik.duckdb ../remote-tuik.duckdb
+            cmp archive/tuik.duckdb ../remote-tuik.duckdb  # geri dönüş kopyası değişmedi
           fi
 
   livestock-archive:
