@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kendi kendini düzeltme (öz onarım) ayarları",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["aciklama", "etkin", "devre_esigi", "izlenen_olaylar", "izlenen_dal"],
+  "properties": {
+    "aciklama": {"type": "string", "minLength": 10},
+    "etkin": {"type": "boolean"},
+    "devre_esigi": {"type": "integer", "minimum": 2, "maximum": 10},
+    "izlenen_olaylar": {"type": "array", "minItems": 1, "uniqueItems": true,
+                        "items": {"enum": ["schedule", "workflow_dispatch", "workflow_run", "push"]}},
+    "izlenen_dal": {"const": "main"}
+  }
+}
