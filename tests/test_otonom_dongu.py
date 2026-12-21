@@ -178,3 +178,108 @@ def test_server_sync_carries_autonomous_reports(tmp_path):
     assert status["ai_drafts"]["publish_enabled"] is False
     assert status["analysis_queue"]["pending"] == 0
     assert status["ogren_uret"]["kesif_aday_sayisi"] == 2
+
+def test_oz_onarim_zero_query_engine_does_not_false_positive_recover(tmp_path):
+    """Hiç sorgu çalıştırmayan motor (sorgu=0, sorgu_yaniti=0, cevapsiz=0) hatalı pozitif ile iyileşmiş sayılmaz."""
+    out = tmp_path / "pilot-output"
+    out.mkdir()
+    durum = tmp_path / "oz-onarim-durum.json"
+    steps = tmp_path / "steps.txt"
+    steps.write_text("ok turkey_search\n", encoding="utf-8")
+
+    # Önce bing CAPTCHA ile devre kesiciye girer
+    (out / "turkey-search.json").write_text(
+        json.dumps({"engines": {"bing": {"sorgu": 2, "sorgu_yaniti": 0, "cevapsiz": 2, "nedenler": {"captcha": 2}}}}),
+        encoding="utf-8",
+    )
+    r1 = oz.sunucu_dongusu(out, durum, adimlar_yol=steps, simdi=2000.0)
+    assert "bing" in r1["devre_kesik_motorlar"]
+
+    # Sonraki döngüde bing hiç sorgu çalıştırmadı (sorgu=0, cevapsiz=0): devre açık kalmalı, duzelen olmamalı
+    (out / "turkey-search.json").write_text(
+        json.dumps({"engines": {"bing": {"sorgu": 0, "sorgu_yaniti": 0, "cevapsiz": 0, "nedenler": {}}}}),
+        encoding="utf-8",
+    )
+    r2 = oz.sunucu_dongusu(out, durum, adimlar_yol=steps, simdi=2100.0)
+    assert "bing" in r2["devre_kesik_motorlar"]
+    assert "bing" not in r2["duzelen_motorlar"]
+
+    # Sorgu çalıştı ama yanıt 0 geldiyse (sorgu=2, sorgu_yaniti=0, cevapsiz=0) yine iyileşmiş sayılmaz
+    (out / "turkey-search.json").write_text(
+        json.dumps({"engines": {"bing": {"sorgu": 2, "sorgu_yaniti": 0, "cevapsiz": 0, "nedenler": {}}}}),
+        encoding="utf-8",
+    )
+    r3 = oz.sunucu_dongusu(out, durum, adimlar_yol=steps, simdi=2150.0)
+    assert "bing" in r3["devre_kesik_motorlar"]
+    assert "bing" not in r3["duzelen_motorlar"]
+
+    # Gerçek sorgu yanıt verdiğinde (sorgu=2, sorgu_yaniti=2, cevapsiz=0) devre kapanır ve iyileşme kaydedilir
+    (out / "turkey-search.json").write_text(
+        json.dumps({"engines": {"bing": {"sorgu": 2, "sorgu_yaniti": 2, "cevapsiz": 0, "nedenler": {}}}}),
+        encoding="utf-8",
+    )
+    r4 = oz.sunucu_dongusu(out, durum, adimlar_yol=steps, simdi=2200.0)
+    assert "bing" not in r4["devre_kesik_motorlar"]
+    assert "bing" in r4["duzelen_motorlar"]
+
+
+def test_cycle_sh_step_actually_skips_in_cooldown_and_retries_after_expiry(tmp_path):
+    """cycle.sh içindeki step() soğuma süresindeki adımı gerçekten atlar, soğuma bitince yeniden çalıştırır."""
+    import sys
+
+    out = tmp_path / "pilot-output"
+    out.mkdir()
+    durum = tmp_path / "oz-onarim-durum.json"
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    steps_in = tmp_path / "prev-steps.txt"
+    steps_in.write_text("FAIL tob_erisim\n", encoding="utf-8")
+
+    # 3 ardışık hatayla tob_erisim devresini aç (soğuma: simdi + 900 sn)
+    now_ts = 1_800_000_000.0
+    for i in range(3):
+        oz.sunucu_dongusu(out, durum, adimlar_yol=steps_in, simdi=now_ts + i)
+
+    # CLI --adim-kontrol soğuma sırasında 42, kritik adımda 0, soğuma bitince 0 döner
+    assert oz.main(["--durum", str(durum), "--adim-kontrol", "tob_erisim", "--simdi", str(now_ts + 100)]) == oz.DEVRE_ATLA_CIKIS
+    assert oz.main(["--durum", str(durum), "--adim-kontrol", "baseline", "--simdi", str(now_ts + 100)]) == 0
+    assert oz.main(["--durum", str(durum), "--adim-kontrol", "tob_erisim", "--simdi", str(now_ts + 2000)]) == 0
+
+    # Gerçek cycle.sh step() gövdesini bash ile çalıştır:
+    # 1) Şu an gelecekte biten soğuma (time.time() + 600) → komut ÇALIŞMAMALI
+    import time
+    real_now = time.time()
+    for i in range(3):
+        oz.sunucu_dongusu(out, durum, adimlar_yol=steps_in, simdi=real_now - 10 + i)
+
+    cycle_text = CYCLE.read_text(encoding="utf-8")
+    m_start = cycle_text.index("step() {")
+    m_end = cycle_text.index("\n# periyot ", m_start)
+    step_fn = cycle_text[m_start:m_end]
+
+    marker = tmp_path / "ran.flag"
+    script_skip = f"""set -uo pipefail
+PY={sys.executable!r}
+RUN={str(run_dir)!r}
+OZ_DURUM={str(durum)!r}
+failed=()
+cd {str(ROOT)!r}
+{step_fn}
+step tob_erisim touch {str(marker)!r}
+"""
+    p1 = subprocess.run(["bash", "-c", script_skip], capture_output=True, text=True, check=False)
+    assert p1.returncode == 0, p1.stderr
+    assert not marker.exists(), "Soğuma süresindeki adım gerçekten çalıştırıldı!"
+    steps_out = (run_dir / "steps.txt").read_text(encoding="utf-8")
+    assert "skip tob_erisim (oz_onarim: devre_kesik" in steps_out
+
+    # 2) Soğuma süresini geçmişe çek → step() komutu yeniden çalıştırmalı
+    durum_data = json.loads(durum.read_text(encoding="utf-8"))
+    durum_data["adimlar"]["tob_erisim"]["devre_acik_kadar"] = real_now - 10.0
+    durum.write_text(json.dumps(durum_data), encoding="utf-8")
+
+    p2 = subprocess.run(["bash", "-c", script_skip], capture_output=True, text=True, check=False)
+    assert p2.returncode == 0, p2.stderr
+    assert marker.exists(), "Soğuma bittikten sonra adım yeniden çalışmadı!"
+    steps_out2 = (run_dir / "steps.txt").read_text(encoding="utf-8")
+    assert "ok tob_erisim" in steps_out2

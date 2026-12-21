@@ -25,9 +25,18 @@ OUT="$RUN/pilot-output"
 mkdir -p "$OUT"
 cd "$APP"
 
+OZ_DURUM="$STATE/oz-onarim-durum.json"
 failed=()
-step() {  # step <ad> <komut...>: hata zinciri durdurmaz, kaydedilir
-  local name=$1; shift
+step() {  # step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hata zinciri durdurmaz, kaydedilir
+  local name=$1 neden rc; shift
+  if [ -f "$OZ_DURUM" ] && [ "$name" != "oz_onarim" ]; then
+    neden=$("$PY" -m app.oz_onarim --durum "$OZ_DURUM" --adim-kontrol "$name" 2>/dev/null); rc=$?
+    if [ "$rc" -eq 42 ]; then
+      echo "skip $name (oz_onarim: ${neden:-devre_kesik})" >>"$RUN/steps.txt"
+      echo "oz_onarim: $name atlandı (${neden:-devre_kesik})" >>"$RUN/log.txt"
+      return 0
+    fi
+  fi
   if "$@" >>"$RUN/log.txt" 2>&1; then echo "ok $name" >>"$RUN/steps.txt"
   else echo "FAIL $name" >>"$RUN/steps.txt"; failed+=("$name"); fi
 }
@@ -195,7 +204,7 @@ step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --ko
 step github_watch "$PY" -m app.github_watch "$OUT"
 # Öz-onarım (Seviye 1+2): üst üste hata veren adım ve arama motorlarını soğuma penceresine alır, düzelince geri açar,
 # bilinen hata imzalarını teşhis eder. Veri silme/geri alma ve yayın ASLA yoktur.
-step oz_onarim "$PY" -m app.oz_onarim "$OUT" --durum "$STATE/oz-onarim-durum.json" --adimlar "$RUN/steps.txt" --log "$RUN/log.txt"
+step oz_onarim "$PY" -m app.oz_onarim "$OUT" --durum "$OZ_DURUM" --adimlar "$RUN/steps.txt" --log "$RUN/log.txt"
 # TÜİK resmî SDMX servisi (kullanıcının API anahtarıyla, salt okur; değişmeyen akış yeniden ayrıştırılmaz).
 if [ -r /etc/agroengine/tuik-api-key ]; then
   step tuik_sdmx "$PY" -m app.tuik_sdmx --state "$STATE"

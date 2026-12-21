@@ -237,8 +237,15 @@ def sunucu_dongusu(out, durum_yol, adimlar_yol=None, log_yol=None, simdi=None, a
         for motor, ist in (ts_veri.get("engines") or {}).items():
             if not isinstance(ist, dict):
                 continue
+            sorgu = int(ist.get("sorgu") or 0)
+            yanit = int(ist.get("sorgu_yaniti") or 0)
+            cevapsiz = int(ist.get("cevapsiz") or 0)
+            # Hiç sorgu çalıştırılmadıysa (sorgu=0, yanıt=0, cevapsız=0) motor denenmemiştir:
+            # hatalı pozitif iyileşme yazılmaz, mevcut devre/soğuma durumu korunur.
+            if sorgu <= 0 and yanit <= 0 and cevapsiz <= 0:
+                continue
             onceki = motor_devre_karari(durum["motorlar"], motor, simdi=simdi, ayar=ayar)
-            basarili = int(ist.get("sorgu_yaniti") or 0) > 0 or int(ist.get("cevapsiz") or 0) == 0
+            basarili = yanit > 0 and cevapsiz == 0
             nedenler = ist.get("nedenler") or {}
             neden = ", ".join(sorted(nedenler)[:3]) if isinstance(nedenler, dict) and nedenler else "cevapsız motor"
             motor_durumu_guncelle(durum["motorlar"], motor, basarili=basarili,
@@ -277,14 +284,36 @@ def sunucu_dongusu(out, durum_yol, adimlar_yol=None, log_yol=None, simdi=None, a
     return rapor
 
 
+DEVRE_ATLA_CIKIS = 42
+KRITIK_ADIMLAR = frozenset({"baseline", "outbox_ack", "oz_onarim", "run_ledger", "motor_sayim"})
+
+
+def adim_atlanmali(durum_yol, adim, simdi=None, ayar=None):
+    """cycle.sh step() öncesi devre kesici denetimi: adım soğuma süresindeyse 'devre_kesik' döner."""
+    if adim in KRITIK_ADIMLAR or not durum_yol or not Path(durum_yol).exists():
+        return {"eylem": "kullan", "ardisik_hata": 0, "kalan_saniye": 0.0, "neden": "adım çalıştırılır", "imza": None}
+    durum = _durum_oku(durum_yol)
+    return motor_devre_karari(durum["adimlar"], adim, simdi=simdi, ayar=ayar)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Sunucu döngüsü Seviye 1+2 öz-onarım ve devre kesici (veri silme/yayın yok)")
-    p.add_argument("output", help="Döngü çıktı klasörü ($OUT)")
+    p.add_argument("output", nargs="?", help="Döngü çıktı klasörü ($OUT)")
     p.add_argument("--durum", required=True, help="Kalıcı devre kesici durum dosyası ($STATE/oz-onarim-durum.json)")
+    p.add_argument("--adim-kontrol", help="Belirtilen adım soğumadaysa çıkış kodu 42 ile atlama sinyali verir")
+    p.add_argument("--simdi", type=float, help="Testler için isteğe bağlı unix zaman damgası")
     p.add_argument("--adimlar", help="Döngü adım günlüğü ($RUN/steps.txt)")
     p.add_argument("--log", help="Döngü hata günlüğü ($RUN/log.txt)")
     args = p.parse_args(argv)
-    rapor = sunucu_dongusu(args.output, args.durum, adimlar_yol=args.adimlar, log_yol=args.log)
+    if args.adim_kontrol:
+        k = adim_atlanmali(args.durum, args.adim_kontrol, simdi=args.simdi)
+        if k["eylem"] == "devre_kesik":
+            print(f"devre_kesik ({k['kalan_saniye']}s kaldı; {k['neden']})")
+            return DEVRE_ATLA_CIKIS
+        return 0
+    if not args.output:
+        p.error("output klasörü veya --adim-kontrol gerekli")
+    rapor = sunucu_dongusu(args.output, args.durum, adimlar_yol=args.adimlar, log_yol=args.log, simdi=args.simdi)
     print(json.dumps({"devre_kesik_adim": len(rapor["devre_kesik_adimlar"]),
                       "devre_kesik_motor": len(rapor["devre_kesik_motorlar"]),
                       "duzelen": len(rapor["duzelen_adimlar"]) + len(rapor["duzelen_motorlar"]),
