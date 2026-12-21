@@ -52,14 +52,23 @@ class RobotsRedirect(urllib.request.HTTPRedirectHandler):
         newurl=https_upgrade(newurl);u=urllib.parse.urlsplit(newurl)
         if u.scheme!="https" or u.username or u.password:raise ValueError("robots.txt https dışına yönleniyor")
         return super().redirect_request(req,fp,code,msg,headers,newurl)
-def fetch_robots(url):
+def fetch_robots(url,retries=2,sleep=None):
+    import time
     from app import tls
     u=urllib.parse.urlsplit(url)
     if u.scheme!="https" or u.path!="/robots.txt":raise ValueError("Yalnız https robots.txt")
     opener=urllib.request.build_opener(RobotsRedirect(),tls.handler())
     req=urllib.request.Request(url,headers={"User-Agent":AGENT,"Accept":"text/plain,*/*;q=0.5"})
-    with opener.open(req,timeout=TIMEOUT) as r:
-        return r.read(ROBOTS_MAX),r.url
+    pause=sleep or time.sleep
+    for attempt in range(retries+1):
+        try:
+            with opener.open(req,timeout=TIMEOUT) as r:
+                return r.read(ROBOTS_MAX),r.url
+        except urllib.error.HTTPError:
+            raise
+        except (TimeoutError,urllib.error.URLError,OSError):
+            if attempt>=retries:raise
+            pause(1.0*(attempt+1))
 # Accept başlığı: başlıksız istek bazı WAF'larda 403 alıyordu (Drovers index.rss: başlıksız 403, başlıkla 200).
 # Ajan adı değişmez; tarayıcı taklidi yoktur.
 ACCEPT_FEED="application/rss+xml,application/atom+xml,application/xml;q=0.9,text/xml;q=0.9,*/*;q=0.5"

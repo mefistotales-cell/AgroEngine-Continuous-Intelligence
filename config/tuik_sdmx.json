@@ -1,5 +1,5 @@
 {
-  "note": "TÜİK SDMX akışları (nsiws.tuik.gov.tr, kullanıcının API anahtarıyla). Listelenenler her döngüde; ayrıca tarımla ilgili bütün erişilebilir akışlar otomatik bulunur (discover). Bitkisel üretim tabloları serviste yok: portal ve MEDAS tabloları editör indirir (app/official_tables.py).",
+  "note": "TÜİK SDMX akışları (nsiws.tuik.gov.tr, kullanıcının API anahtarıyla). Listelenen tarım/hayvancılık/fiyat/makine akışları her döngüde öncelikle çekilir; ayrıca tarımla ilgili erişilebilir ek akışlar sözcük sınırı ve dışlama listesiyle otomatik bulunur (discover). Bitkisel üretim tabloları serviste yok: portal ve MEDAS tabloları editör indirir (app/official_tables.py).",
   "start_period": "2019",
   "max_rows_per_flow": 20000,
   "citation": "Kaynak: TÜİK, {label} (SDMX akışı {flow}); erişim {date}.",
@@ -30,33 +30,90 @@
       "kind": "producer_price"
     },
     {
+      "id": "DF_TARIM_URUNLERI_UFE_DEGISIM_V1",
+      "label": "Tarım ürünleri üretici fiyat endeksi ve değişim oranları",
+      "kind": "producer_price"
+    },
+    {
+      "id": "DF_TARIM_URUNLERI_GRUP_MADDE_ENDEKS_TAORBA_V2",
+      "label": "Tarım ürünleri ÜFE grup ve madde endeksi",
+      "kind": "producer_price"
+    },
+    {
       "id": "DF_SUT_URUNLERI_YILLIK_V2",
       "label": "Süt ve süt ürünleri (yıllık)",
       "kind": "dairy"
+    },
+    {
+      "id": "DF_SUT_URUNLERI_AYLIK_V2",
+      "label": "Süt ve süt ürünleri (aylık)",
+      "kind": "dairy"
+    },
+    {
+      "id": "DF_ORGANIK_SUT",
+      "label": "Organik süt üretimi",
+      "kind": "dairy"
+    },
+    {
+      "id": "DF_KUMES_HAYVANCILIK_URUN_V1",
+      "label": "Kümes hayvancılığı ürünleri (et, yumurta)",
+      "kind": "poultry"
+    },
+    {
+      "id": "DF_KUMES_HAYVANCILIK_KULUCKAHANE",
+      "label": "Kümes hayvancılığı kuluçkahane istatistikleri",
+      "kind": "poultry"
+    },
+    {
+      "id": "DF_TARIM_MAK_TRAKTOR",
+      "label": "Traktör sayıları",
+      "kind": "machinery"
+    },
+    {
+      "id": "DF_TARIM_BICERDOVER_YAS_GRUP",
+      "label": "Biçerdöver yaş grupları",
+      "kind": "machinery"
+    },
+    {
+      "id": "DF_TARMSAL_ALET",
+      "label": "Tarımsal alet ve makine sayıları",
+      "kind": "machinery"
     }
   ],
   "discover": {
     "keywords": [
       "TARIM",
       "TARIMSAL",
+      "TARMSAL",
       "BITKISEL",
+      "BITKI",
       "HAYVAN",
+      "KUMES",
       "SUT",
       "YUMURTA",
-      "ET_",
+      "KIRMIZI_ET",
+      "KANATLI",
+      "YEM",
+      "ARICILIK",
       "SU_URUN",
       "ORMAN",
+      "ORGANIK",
+      "SULAMA",
+      "TOHUM",
       "GUBRE",
       "ILAC",
       "TRAKTOR",
+      "BICERDOVER",
       "CIFTCI",
       "ISGUCU_TARIM",
       "tarım",
       "tarımsal",
       "bitkisel",
       "hayvan",
+      "kümes",
       "süt",
       "yumurta",
+      "kırmızı et",
       "su ürün",
       "orman",
       "gübre",
@@ -65,8 +122,37 @@
       "agricultur",
       "crop",
       "livestock",
+      "poultry",
       "milk",
+      "dairy",
       "fishery"
+    ],
+    "exclude_keywords": [
+      "ATIK",
+      "BELEDIYE",
+      "BIYOTEKNOLOJI",
+      "BR_FAALIYET",
+      "BUY_GRUP",
+      "COCUK",
+      "CEVRESEL",
+      "DIS_TICARET",
+      "EGITIM",
+      "EKONOMIK_FAALIYET",
+      "GENEL_DEVLET",
+      "GUVEN_ENDEKS",
+      "HIZMET_URETIM",
+      "INTERNET",
+      "INTIHAR",
+      "NEET",
+      "ISGUCU_MALIYET",
+      "MOTORLU",
+      "TRAFIK",
+      "TASIT",
+      "HUFE",
+      "KONUT",
+      "UFE_SANAYI",
+      "YIUFE",
+      "YDUFE"
     ],
     "max_flows": 40
   }
