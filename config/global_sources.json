@@ -22050,5 +22050,225 @@
     "filter": "agri_only",
     "discovery_method": "rss",
     "access_note": "21 Aralık 2026 alternatif resmî portal taraması: robots.txt izinli (yalnız /wp-admin/ kapalı), RSS /faaliyet_raporu/feed/ ve WP medya arşivi HTTP 200; 2014–2025 TOB/GTHB İdare Faaliyet Raporları (TAGEM bölümleri ve 2023 17/17 gösterge doğrulaması dahil) canlı doğrulandı."
+  },
+  {
+    "name": "Livestock Studies (eski adı Lalahan Hayvancılık Araştırma Enstitüsü Dergisi)",
+    "region": "Türkiye",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210201190",
+    "topics": [
+      "livestock",
+      "feed",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "1016-877X",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026): OpenAlex kaynak kaydı S4210201190, ISSN-L 1016-877X, canlı sorguyla doğrulandı; Lalahan HMAE dergisinin yeni adı: DergiPark lahaed adresi livestockstudies'e yönleniyor, ISSN 1016-877X aynı. Eski OpenAlex kaydı S4306518028'e 2023'ten beri yayın gelmiyor. Son 365 günde 19 makale. Haftalık okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Meat Science",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S9483105",
+    "topics": [
+      "livestock",
+      "consumption",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0309-1740",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026): OpenAlex kaynak kaydı S9483105, ISSN-L 0309-1740, canlı sorguyla doğrulandı; Elsevier BV; et kalitesi ve tüketici tercihi; son 365 günde 180 makale. Haftalık okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Appetite",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S126804734",
+    "topics": [
+      "consumption",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0195-6663",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026): OpenAlex kaynak kaydı S126804734, ISSN-L 0195-6663, canlı sorguyla doğrulandı; Elsevier BV; tüketici davranışı ve beslenme alışkanlıkları; son 365 günde 337 makale. Haftalık okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Food Quality and Preference",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S194662844",
+    "topics": [
+      "consumption",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0950-3293",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026): OpenAlex kaynak kaydı S194662844, ISSN-L 0950-3293, canlı sorguyla doğrulandı; Elsevier BV; tüketici tercihi; son 365 günde 305 makale. Haftalık okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "British Food Journal",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S99313352",
+    "topics": [
+      "consumption",
+      "market",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "0007-070X",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026): OpenAlex kaynak kaydı S99313352, ISSN-L 0007-070X, canlı sorguyla doğrulandı; Emerald Publishing; gıda pazarı ve tüketici; son 365 günde 332 makale. Haftalık okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Applied Economic Perspectives and Policy",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://openalex.org/S4210201861",
+    "topics": [
+      "consumption",
+      "economics",
+      "policy",
+      "science"
+    ],
+    "status": "ok",
+    "feed_url": null,
+    "enabled": true,
+    "api": "openalex_dergi",
+    "issn": "2040-5790",
+    "discovery_method": "api",
+    "okuma_gunu": "pazartesi",
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026): OpenAlex kaynak kaydı S4210201861, ISSN-L 2040-5790, canlı sorguyla doğrulandı; Wiley; gıda talebi ve fiyat politikası; son 365 günde 99 makale. Haftalık okunur; son 30 günün makale künyeleri; künyedir, bulgu değildir; ücretli tam metne erişilmez."
+  },
+  {
+    "name": "Et ve Süt Kurumu (ESK)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://www.esk.gov.tr/",
+    "topics": [
+      "livestock",
+      "market",
+      "production",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026), canlı denetim: site erişilebilir (HTTP 200). RSS/Atom ve site haritası yok (/feed ve /sitemap.xml HTTP 500). Okunabilir sayfalar: /tr/13378/Haberler, /tr/10731/Duyurular, /tr/11861/Fiyatlarimiz (karkas geri alım ve ithal besilik sığır fiyat listeleri), /tr/14425/Raporlar. Haber ve menü sayfaları aynı /tr/<sayı>/<başlık> biçiminde olduğu için güvenilir liste_deseni yazılamadı; haber sayfalarında tarih çoğunlukla işaretli değil. robots.txt Crawl-Delay 7. Çiğ süt referans fiyatı ve et alım fiyatı için kilit kaynak. Doğrulanmadan sayı girilmez (AGENTS kural 7)."
+  },
+  {
+    "name": "Beyaz Et Sanayicileri ve Damızlıkçıları Birliği (BESD-BİR)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.besd-bir.org/tr/",
+    "topics": [
+      "livestock",
+      "production",
+      "consumption",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026), canlı denetim: site erişilebilir (HTTP 200). RSS, site haritası ve WP-JSON yok (404). Haber listesi /tr/haberler; haber ve menü sayfaları aynı /tr/<başlık> biçiminde olduğu için güvenilir liste_deseni yazılamadı. İstatistik sayfası /tr/statistikler (kanatlı eti üretim, tüketim, ihracat). Doğrulanmadan sayı girilmez (AGENTS kural 7)."
+  },
+  {
+    "name": "Yumurta Üreticileri Merkez Birliği (YUM-BİR)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "industry",
+    "homepage": "https://www.yumbir.org/",
+    "topics": [
+      "livestock",
+      "production",
+      "consumption",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026), canlı denetim: bulut ortamından bağlantı karşı tarafça kesiliyor (connection reset); yurt dışı IP engeli olabilir, sunucudan denenmeli. Yumurta üretim, tüketim ve ihracatı. Doğrulanmadan sayı girilmez (AGENTS kural 7)."
+  },
+  {
+    "name": "TEPGE ürün raporları (Durum ve Tahmin)",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://arastirma.tarimorman.gov.tr/tepge",
+    "topics": [
+      "consumption",
+      "production",
+      "market",
+      "economics"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026), canlı denetim: bulut ortamından bağlantı karşı tarafça kesiliyor (connection reset); sunucudan denenmeli. Ürün bazında arz dengesi ve kişi başı tüketim. TEPGE dergisi ayrı kayıtta (S4387997923). Doğrulanmadan sayı girilmez (AGENTS kural 7)."
+  },
+  {
+    "name": "FAO Gıda Dengesi Tabloları (FBS)",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.fao.org/faostat/en/#data/FBS",
+    "topics": [
+      "consumption",
+      "production",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026), canlı denetim: toplu dosya erişilebilir ve doğrulandı: bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip (61,7 MB, 15 Aralık 2026 sürümü). Türkiye (alan kodu 223) için 2010–2024, 102 kalemde kişi başı tüketim (kg/yıl). Açık veri hattına (app/open_data.py) eklenmesi ayrı PR. Doğrulanmadan sayı girilmez (AGENTS kural 7)."
+  },
+  {
+    "name": "OECD-FAO Tarım Görünümü",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.agri-outlook.org/",
+    "topics": [
+      "consumption",
+      "production",
+      "market",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Tüketim ve hayvancılık kaynak eki (21 Aralık 2026), canlı denetim: site otomatik isteğe HTTP 403 veriyor (bot koruması); engel aşılmaz. Veri OECD veri portalından indirilebilir olabilir; lisans ve indirme yolu doğrulanmalı. 10 yıllık tüketim ve üretim projeksiyonu. Doğrulanmadan sayı girilmez (AGENTS kural 7)."
   }
 ]
