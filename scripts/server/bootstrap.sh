@@ -604,6 +604,9 @@ kurallar = {
     "PANEL_CF_ACCESS_ADMIN_EMAIL": r"[a-z0-9._%+'-]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}",
     "PANEL_CF_ACCESS_ADMIN_USERNAME": r"[^\s=]{3,64}",
     "PANEL_CF_ACCESS_ADMIN_NAME": r"[^\r\n=]{1,120}",
+    # İsteğe bağlı Service Token istemci kimliği (sır değil; gizli anahtar panel.env'e yazılmaz).
+    # app/panel_cf_access.py gibi büyük/küçük harf duyarsız; boş değer yalnız Service Token yolunu kapatır.
+    "PANEL_CF_ACCESS_SERVICE_CLIENT_ID": r"(?:[A-Fa-f0-9]{32}\.[Aa][Cc][Cc][Ee][Ss][Ss])?",
 }
 degerler = {}
 hata = []

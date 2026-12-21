@@ -2,14 +2,14 @@
   "aciklama": "AgroEngine alt-sistem kaynak onarım kuyruğu: çekilemeyen veya pasif kalan her kaynak kök nedeni, hedef modülü ve güvenli düzeltme önerisiyle kaydedilir (sıfır PII).",
   "publish_enabled": false,
   "guncelleme_tarihi": "2026-12-21",
-  "toplam_gorev": 180,
+  "toplam_gorev": 179,
   "kok_neden_ozeti": {
     "ssl_hata": 27,
     "akis_bulunamadi": 116,
     "http_403": 24,
     "manuel_inceleme_bekliyor": 4,
     "zaman_asimi": 4,
-    "robots_engeli": 3,
+    "robots_engeli": 2,
     "http_5xx": 2
   },
   "gorevler": [
@@ -1970,20 +1970,6 @@
       "oncelik": "orta",
       "kanit": "akis_bulunamadi",
       "onerilen_duzeltme": "Ana sayfada RSS/Atom/WP-JSON bulunamadı: kurum için sitemap_intake, liste_deseni veya OpenAlex kurum kanalı (topics.field.id:11) tanımlayın.",
-      "durum": "acik",
-      "tespit_tarihi": "2026-12-21"
-    },
-    {
-      "kaynak_adi": "TAGEM",
-      "alan_adi": "arastirma.tarimorman.gov.tr",
-      "region": "Türkiye",
-      "kind": "research",
-      "kok_neden": "robots_engeli",
-      "seviye": "seviye_3",
-      "hedef_modul": "app/robots_gate.py",
-      "oncelik": "orta",
-      "kanit": "robots_engeli (paralel PR kapsamında izleniyor)",
-      "onerilen_duzeltme": "robots.txt taramayı yasaklıyor: site kuralına uyulur; kurumun açık OpenAlex, OAI-PMH, API veya izinli RSS alt alanını araştırın.",
       "durum": "acik",
       "tespit_tarihi": "2026-12-21"
     },
