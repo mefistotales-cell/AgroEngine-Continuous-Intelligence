@@ -365,3 +365,19 @@ def test_cycle_sh_kancasi_ve_dashboard_baglantisi():
     html = (REPO_ROOT / "app" / "dashboard.html").read_text(encoding="utf-8")
     assert "auto-inventory-wrap" in html
     assert "renderAutoInventory" in html
+
+
+def test_arsivdeki_tum_kayitlar_okunur_ve_sira_kararlidir(tmp_path: Path):
+    """5.000 kayıt sınırı kaldırıldı (21 Aralık 2026): envanter arşivdeki her bilgi kaydını, her çalışmada aynı
+    sırayla okur; aksi halde kayıtların bir kısmı hiç görülmez ve fark (delta) hesabı yanlış yeni/pasif üretir."""
+    arsiv = tmp_path / "research.duckdb"
+    with duckdb.connect(str(arsiv)) as db:
+        db.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, recorded VARCHAR)")
+        db.execute(
+            "INSERT INTO knowledge_entries SELECT 'research', 'k' || i, 'd' || i, '2026-12-21' "
+            "FROM range(7000) t(i) ORDER BY random()"
+        )
+    a = auto_inventory._collect_from_archive(arsiv)
+    b = auto_inventory._collect_from_archive(arsiv)
+    assert len(a) == 7000
+    assert a == b

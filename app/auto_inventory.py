@@ -541,7 +541,7 @@ def _collect_from_archive(archive_path: Path | None) -> list[tuple[str, dict[str
                 cols = [r[1] for r in db.execute("PRAGMA table_info('knowledge_entries')").fetchall()]
                 want = [c for c in ("kind", "key", "digest", "payload", "recorded", "sources") if c in cols]
                 if want:
-                    rows = db.execute(f"SELECT {', '.join(want)} FROM knowledge_entries LIMIT 5000").fetchall()
+                    rows = db.execute(f"SELECT {', '.join(want)} FROM knowledge_entries ORDER BY ALL").fetchall()
                     for row in rows:
                         rec = dict(zip(want, row, strict=False))
                         if isinstance(rec.get("payload"), str):
@@ -569,7 +569,7 @@ def _collect_from_archive(archive_path: Path | None) -> list[tuple[str, dict[str
                 cols = [r[1] for r in db.execute("PRAGMA table_info('intake_versions')").fetchall()]
                 want = [c for c in ("identity", "digest", "payload", "first_seen") if c in cols]
                 if want:
-                    rows = db.execute(f"SELECT {', '.join(want)} FROM intake_versions LIMIT 5000").fetchall()
+                    rows = db.execute(f"SELECT {', '.join(want)} FROM intake_versions ORDER BY ALL").fetchall()
                     for row in rows:
                         rec = dict(zip(want, row, strict=False))
                         if isinstance(rec.get("payload"), str):
@@ -592,7 +592,7 @@ def _collect_from_archive(archive_path: Path | None) -> list[tuple[str, dict[str
                 cols = [r[1] for r in db.execute("PRAGMA table_info('open_data_records')").fetchall()]
                 want = [c for c in ("source", "kind", "region", "period", "recorded", "key", "id") if c in cols]
                 if want:
-                    rows = db.execute(f"SELECT {', '.join(want)} FROM open_data_records LIMIT 5000").fetchall()
+                    rows = db.execute(f"SELECT {', '.join(want)} FROM open_data_records ORDER BY ALL").fetchall()
                     for row in rows:
                         rec = dict(zip(want, row, strict=False))
                         res = classify_incoming_record(
@@ -610,7 +610,7 @@ def _collect_from_archive(archive_path: Path | None) -> list[tuple[str, dict[str
                 cols = [r[1] for r in db.execute("PRAGMA table_info('source_files')").fetchall()]
                 want = [c for c in ("url", "sha256", "last_modified") if c in cols]
                 if want:
-                    rows = db.execute(f"SELECT {', '.join(want)} FROM source_files LIMIT 5000").fetchall()
+                    rows = db.execute(f"SELECT {', '.join(want)} FROM source_files ORDER BY ALL").fetchall()
                     for row in rows:
                         rec = dict(zip(want, row, strict=False))
                         res = classify_incoming_record(
