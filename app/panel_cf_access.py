@@ -1,10 +1,12 @@
 """Cloudflare Access parolasız yönetici girişi (isteğe bağlı, PANEL_CF_ACCESS_ENABLED=1).
 
-Tarayıcı Cloudflare Access'ten geçince istek tünel üzerinden panele gelir ve Cloudflare
-'Cf-Access-Jwt-Assertion' başlığını ekler. Bu modül o JWT'yi kriptografik olarak doğrular:
-RS256 imzası takım alan adının JWKS anahtarlarıyla (https://<takım>/cdn-cgi/access/certs)
-denetlenir; aud, iss, exp/nbf ve email denetlenir. 'Cf-Access-Authenticated-User-Email'
-başlığı tek başına hiçbir zaman kimlik sayılmaz.
+Tarayıcı ya da yetkili servis (Service Token) Cloudflare Access'ten geçince istek tünel
+üzerinden panele gelir ve Cloudflare 'Cf-Access-Jwt-Assertion' başlığını ekler. Bu modül o
+JWT'yi kriptografik olarak doğrular: RS256 imzası takım alan adının JWKS anahtarlarıyla
+(https://<takım>/cdn-cgi/access/certs) denetlenir; aud, iss, exp/nbf ve email (veya isteğe
+bağlı PANEL_CF_ACCESS_SERVICE_CLIENT_ID tanımlıysa email içermeyen Service Token JWT'sinde
+common_name) denetlenir. 'Cf-Access-Authenticated-User-Email' ya da 'CF-Access-Client-Id'
+başlıkları tek başına hiçbir zaman kimlik sayılmaz.
 
 Yalnız standart kütüphane kullanılır (base64, hashlib, hmac, json, urllib); yeni bağımlılık yok.
 """
@@ -44,6 +46,7 @@ _TEAM_DOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.cloudflare
 _AUD_RE = re.compile(r"^[A-Za-z0-9_-]{8,256}$")
 _EMAIL_RE = re.compile(r"^[a-z0-9._%+'-]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}$")
 _USERNAME_RE = re.compile(r"^[^\s]{3,64}$")
+_SERVICE_CLIENT_ID_RE = re.compile(r"^[a-f0-9]{32}\.access$")
 
 # RSASSA-PKCS1-v1_5 DigestInfo öneki (SHA-256), RFC 8017
 _SHA256_DIGEST_INFO_PREFIX = bytes.fromhex("3031300d060960864801650304020105000420")
@@ -60,6 +63,7 @@ class CfAccessConfig:
     admin_email: str
     admin_username: str
     admin_name: str
+    service_client_id: str = ""
 
     @property
     def issuer(self) -> str:
@@ -84,6 +88,7 @@ def load_config() -> CfAccessConfig | None:
     email = os.getenv("PANEL_CF_ACCESS_ADMIN_EMAIL", "").strip().lower()
     username = os.getenv("PANEL_CF_ACCESS_ADMIN_USERNAME", "").strip().lower() or DEFAULT_ADMIN_USERNAME
     name = os.getenv("PANEL_CF_ACCESS_ADMIN_NAME", "").strip() or DEFAULT_ADMIN_NAME
+    service_client_id = os.getenv("PANEL_CF_ACCESS_SERVICE_CLIENT_ID", "").strip().lower()
     if not _TEAM_DOMAIN_RE.fullmatch(team):
         return None
     if not _AUD_RE.fullmatch(aud):
@@ -92,7 +97,9 @@ def load_config() -> CfAccessConfig | None:
         return None
     if not _USERNAME_RE.fullmatch(username) or len(name) > 120:
         return None
-    return CfAccessConfig(team, aud, email, username, name)
+    if service_client_id and not _SERVICE_CLIENT_ID_RE.fullmatch(service_client_id):
+        service_client_id = ""  # geçersiz isteğe bağlı değer yalnız Service Token yolunu kapatır
+    return CfAccessConfig(team, aud, email, username, name, service_client_id)
 
 
 def _b64url_decode(segment: str) -> bytes:
@@ -293,18 +300,37 @@ def verify_assertion(
     if iat is not None and t + CLOCK_LEEWAY_SECONDS < iat:
         raise CfAccessError("JWT gelecekte üretilmiş")
     email = claims.get("email")
-    if not isinstance(email, str) or not email.strip():
-        raise CfAccessError("email yok")
-    return claims
+    if isinstance(email, str) and email.strip():
+        return claims
+    if email is not None and not (isinstance(email, str) and not email.strip()):
+        raise CfAccessError("email geçersiz")  # metin olmayan email Service Token yoluna düşmez
+    if config.service_client_id:
+        common_name = claims.get("common_name")
+        if not isinstance(common_name, str) or not common_name.strip():
+            raise CfAccessError("email veya common_name yok")
+        if not hmac.compare_digest(common_name.strip().lower().encode(), config.service_client_id.encode()):
+            raise CfAccessError("common_name eşleşmiyor")
+        return claims
+    raise CfAccessError("email yok")
 
 
 def verified_admin_email(token: str, config: CfAccessConfig, **kwargs: Any) -> str | None:
-    """Doğrulanmış JWT'nin e-postası yönetici e-postasıyla eşleşirse küçük harfli e-postayı döner; yoksa None."""
+    """Doğrulanmış JWT'nin e-postası yönetici e-postasıyla ya da (ayarlıysa) Service Token common_name
+    alanı PANEL_CF_ACCESS_SERVICE_CLIENT_ID ile eşleşirse küçük harfli yönetici e-postasını döner; yoksa None."""
     try:
         claims = verify_assertion(token, config, **kwargs)
     except CfAccessError:
         return None
-    email = str(claims["email"]).strip().lower()
-    if not hmac.compare_digest(email.encode(), config.admin_email.encode()):
-        return None
-    return email
+    raw_email = claims.get("email")
+    if isinstance(raw_email, str) and raw_email.strip():
+        email = raw_email.strip().lower()
+        if not hmac.compare_digest(email.encode(), config.admin_email.encode()):
+            return None
+        return email
+    if config.service_client_id:
+        raw_cn = claims.get("common_name")
+        if isinstance(raw_cn, str) and raw_cn.strip():
+            cn = raw_cn.strip().lower()
+            if hmac.compare_digest(cn.encode(), config.service_client_id.encode()):
+                return config.admin_email
+    return None
