@@ -29,6 +29,7 @@ import urllib.parse
 import urllib.request
 
 from app import agtech_records, knowledge
+from app.hafiza import Hafiza
 from app.analysis_queue import Queue
 from app.comparison.draft import NUMBER, forms
 from app.comparison.decision import QUESTIONS
@@ -54,9 +55,14 @@ SISTEM_CIKARIM = (
     '"ulke": "denendiği ülke ya da bilinmiyor", "kullanim_alani": "...", "tur_urun": "bitki ya da hayvan türü", '
     '"saha_denemesi": "saha/sera/laboratuvar; özette yazıyorsa", "kanit_duzeyi": "...", '
     '"turkiye_uygunlugu": "Türkiye ve Çukurova koşullarına uygunluk; dayanağı özetteyse", "belirsizlikler": "...", '
-    '"olumsuz_sonuclar": "özette varsa", "sonuclar": [{"iddia": "...", "sayi": "özette geçen sayı", "birim": "..."}]}\n'
+    '"olumsuz_sonuclar": "özette varsa", "sonuclar": [{"iddia": "...", "sayi": "özette geçen sayı", "birim": "..."}], '
+    '"onceki_ile_iliski": {"durum": "yeni|destekliyor|celisiyor|tekrar", "ilgili": ["onceki_bilgi içindeki anahtar"], '
+    '"aciklama": "yeni bilgi öncekilerin üstüne ne koyuyor ya da neyle çelişiyor"}}\n'
     "Yenilik: yeni bir teknoloji, yöntem, uygulama, çeşit, ürün ya da yönetim biçimi; yalnız gözlem/tanım çalışması "
-    "yenilik değildir. Bilinmeyen alan için \"bilinmiyor\" yaz. Türkçe yaz.\nAlan listesi:\n%s"
+    "yenilik değildir. Bilinmeyen alan için \"bilinmiyor\" yaz. Türkçe yaz.\n"
+    "onceki_bilgi: sistemin hafızasındaki ilgili eski kayıtlar ve editör düzeltmeleri. Yeni bilgiyi bunlarla karşılaştır; "
+    "aynı yenilik zaten kayıtlıysa durum \"tekrar\" yaz. Editör düzeltmelerine uy. Önceki bilgideki sayıları yalnız "
+    "aynen aktarabilirsin.\nAlan listesi:\n%s"
 )
 SISTEM_ONERI = (
     "Sen Türkiye tarımı için karar destek taslağı hazırlıyorsun. Sana bir yenilik kaydı ve kaynak özeti verilecek. "
@@ -73,14 +79,14 @@ def _sayilar(metin: str) -> set[str]:
 
 
 def kaynaksiz_sayilar(cikti, kaynak_metin: str) -> list[str]:
-    """Çıktıdaki, kaynak metinde geçmeyen sayılar (alan no gibi yapı alanları hariç)."""
+    """Çıktıdaki, kaynak metinde geçmeyen sayılar (alan no ve ilgili kayıt anahtarları gibi yapı alanları hariç)."""
     izinli = _sayilar(kaynak_metin)
     bulunan: set[str] = set()
 
     def gez(d, anahtar=""):
         if isinstance(d, dict):
             for k, v in d.items():
-                if k not in ("alan_no", "yenilik"):
+                if k not in ("alan_no", "yenilik", "ilgili"):  # yapı alanları ve kayıt anahtarları sayı değildir
                     gez(v, k)
         elif isinstance(d, list):
             for v in d:
@@ -140,10 +146,26 @@ def _json(metin: str):
     return v if isinstance(v, dict) else None
 
 
-def cikar(aday: dict, ozet: dict, rota) -> dict:
+ONCEKI_TURLER = ("technology", "research", "recommendation_outcome", "production_cost", "market_price", "investment",
+                 "institutional_gap", "gap_closure", "development")
+
+
+def onceki_bilgi(hafiza: Hafiza | None, aday: dict, ozet: dict, limit: int = 6) -> dict:
+    """Hafızadan ilgili eski kayıtlar ve editör düzeltmeleri (yeni bilgi bunların üstüne konur)."""
+    if hafiza is None:
+        return {"kayitlar": [], "editor_duzeltmeleri": []}
+    p = aday.get("payload") or {}
+    sorgu = " ".join([ozet.get("baslik") or p.get("title") or "", " ".join(p.get("subjects") or [])])
+    kayitlar = hafiza.cagir(sorgu, ONCEKI_TURLER, limit=limit, haric=[aday["key"], f"yenilik|{aday['key']}"])
+    return {"kayitlar": [{k: x[k] for k in ("anahtar", "tur_adi", "ozet", "kaynaklar")} for x in kayitlar],
+            "editor_duzeltmeleri": hafiza.duzeltmeler(limit=8)}
+
+
+def cikar(aday: dict, ozet: dict, rota, onceki: dict | None = None) -> dict:
     alanlar = "\n".join(f"{i}. {a}" for i, a in enumerate(agtech_records.areas(), 1))
     sistem = SISTEM_CIKARIM % (agtech_records.AREA_COUNT, alanlar)
-    yuk = json.dumps({"baslik": ozet["baslik"] or aday["payload"].get("title"), "ozet": ozet["ozet"]}, ensure_ascii=False)
+    yuk = json.dumps({"baslik": ozet["baslik"] or aday["payload"].get("title"), "ozet": ozet["ozet"],
+                      "onceki_bilgi": onceki or {"kayitlar": [], "editor_duzeltmeleri": []}}, ensure_ascii=False)
     sonuc = _json(rota(yuk, system=sistem, validate=lambda t: _json(t) is not None))
     if sonuc is None:
         raise RuntimeError("model JSON vermedi")
@@ -188,10 +210,25 @@ def kayit_olustur(aday: dict, cikti: dict, ozet: dict) -> dict:
     return agtech_records.technology_record(ham)
 
 
-def isle(aday: dict, ozet: dict, rota, oneri: bool = True) -> dict:
-    """Tek aday: çıkarım + kaynak bağı + (uygunsa) öneri. Dönüş: sonuç sözlüğü (hata fırlatırsa kuyruğa alınır)."""
-    cikti = cikar(aday, ozet, rota)
-    kaynak_metin = f"{ozet['baslik']} {ozet['ozet']}"
+ILISKI_DURUMLARI = ("yeni", "destekliyor", "celisiyor", "tekrar")
+
+
+def iliski(cikti: dict, onceki: dict) -> dict:
+    """Modelin söylediği önceki bilgiyle ilişki; yalnız hafızadan verilen anahtarlar kabul edilir."""
+    ham = cikti.get("onceki_ile_iliski") if isinstance(cikti.get("onceki_ile_iliski"), dict) else {}
+    durum = str(ham.get("durum") or "").strip().lower()
+    verilen = {k["anahtar"] for k in onceki.get("kayitlar", [])}
+    ilgili = [str(a) for a in (ham.get("ilgili") or []) if str(a) in verilen][:6]
+    return {"durum": durum if durum in ILISKI_DURUMLARI else "yeni", "ilgili": ilgili,
+            "aciklama": str(ham.get("aciklama") or "")[:500], "hafizadan_bakilan": len(verilen)}
+
+
+def isle(aday: dict, ozet: dict, rota, oneri: bool = True, hafiza: Hafiza | None = None) -> dict:
+    """Tek aday: hafıza + çıkarım + kaynak bağı + (uygunsa) öneri. Hata fırlatırsa kuyruğa alınır."""
+    onceki = onceki_bilgi(hafiza, aday, ozet)
+    cikti = cikar(aday, ozet, rota, onceki)
+    # Kaynak bağı: özet + hafızadan verilen kayıtların metni (onlar da kaynaklıdır)
+    kaynak_metin = f"{ozet['baslik']} {ozet['ozet']} " + " ".join(k["ozet"] for k in onceki["kayitlar"])
     if not cikti.get("yenilik"):
         return {"yenilik": False, "neden": str(cikti.get("neden") or "")[:300]}
     disari = kaynaksiz_sayilar(cikti, kaynak_metin)
@@ -199,7 +236,10 @@ def isle(aday: dict, ozet: dict, rota, oneri: bool = True) -> dict:
         raise ValueError(f"özette geçmeyen sayı: {', '.join(disari[:8])}")
     kayit = kayit_olustur(aday, cikti, ozet)
     sonuclar = [s for s in (cikti.get("sonuclar") or []) if isinstance(s, dict)][:10]
-    sonuc = {"yenilik": True, "kayit": kayit, "sonuclar": sonuclar, "cukurova": cukurova_ilgili(cikti, ozet)}
+    sonuc = {"yenilik": True, "kayit": kayit, "sonuclar": sonuclar, "cukurova": cukurova_ilgili(cikti, ozet),
+             "iliski": iliski(cikti, onceki)}
+    if sonuc["iliski"]["durum"] == "tekrar" and sonuc["iliski"]["ilgili"]:
+        sonuc["cukurova"] = False  # aynı yenilik zaten kayıtlı: yeni öneri üretilmez, ilişki yazılır
     if oneri and sonuc["cukurova"]:
         o = oneri_uret(kayit, ozet, rota)
         disari = kaynaksiz_sayilar(o, kaynak_metin)
@@ -214,7 +254,7 @@ def hazine_kaydi(aday: dict, sonuc: dict) -> dict:
     payload = {"name": k["name"], "description": k["problem"], "countries": [k["country"]],
                "stage": "TRL bilinmiyor" if k["trl"] == agtech_records.UNKNOWN else f"TRL {k['trl']}",
                "record": k, "sonuclar": sonuc["sonuclar"], "kaynak_arastirma": aday["key"],
-               "cukurova_ilgisi": sonuc["cukurova"]}
+               "cukurova_ilgisi": sonuc["cukurova"], "onceki_ile_iliski": sonuc.get("iliski") or {}}
     if sonuc.get("oneri"):
         payload["oneri_taslagi"] = sonuc["oneri"]
     return knowledge.entry("technology", f"yenilik|{aday['key']}", payload, aday["sources"], KAYNAK)
@@ -227,6 +267,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
     kuyruk = Queue.load(kuyruk_db) if kuyruk_db else Queue()
     islenmis = {t["subject"] for t in kuyruk.tasks.values() if t.get("kind") == "yenilik" and t.get("status") in ("done", "needs_editor")}
     secilen = adaylar(hazine_db, islenmis, en_cok)
+    hafiza = Hafiza.ac(hazine_db) if secilen else None  # bir kez kurulur (~1 sn), her adayda çağrılır
     basla, kayitlar, rapor = time.monotonic(), [], {"aday": len(secilen), "yenilik": 0, "yenilik_degil": 0, "oneri": 0,
                                                      "ozet_yok": 0, "hata": 0, "bekleyen": 0, "sure_doldu": 0}
     for aday in secilen:
@@ -248,7 +289,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
             rapor["bekleyen"] += 1
             continue
         try:
-            sonuc = isle(aday, ozet, rota)
+            sonuc = isle(aday, ozet, rota, hafiza=hafiza)
         except ValueError as e:  # kaynak bağı ya da şema: kalite hatası
             kuyruk.fail("yenilik", aday["key"], girdi, str(e)[:300], error_kind="quality")
             rapor["hata"] += 1
@@ -264,6 +305,8 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
             kayitlar.append(hazine_kaydi(aday, sonuc))
             rapor["yenilik"] += 1
             rapor["oneri"] += 1 if sonuc.get("oneri") else 0
+            rapor.setdefault("iliski", {}).setdefault(sonuc["iliski"]["durum"], 0)
+            rapor["iliski"][sonuc["iliski"]["durum"]] += 1
         else:
             rapor["yenilik_degil"] += 1
     if kayitlar:

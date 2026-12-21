@@ -139,3 +139,59 @@ def test_kaynaksiz_sayi_denetimi_turkce_ve_ingilizce_bicimleri_tanir():
     assert yt.kaynaksiz_sayilar({"a": "yüzde 38", "alan_no": 7}, "reduced by 38 percent") == []
     assert yt.kaynaksiz_sayilar({"a": "3.482 ton"}, "3,482 tonnes") == []
     assert yt.kaynaksiz_sayilar({"a": "45"}, "38") == ["45"]
+
+
+def _onceki_hazine(tmp_path):
+    """Hazinede bir araştırma + aynı konuda önceden kayıtlı bir teknoloji."""
+    db = _hazine(tmp_path)
+    eski = knowledge.entry("technology", "agtech-pilot-07",
+                           {"name": "Pamukta damla sulama pilotu", "description": "Karık sulamada su kaybı",
+                            "countries": ["Türkiye"], "stage": "TRL bilinmiyor"}, ["https://ornek.org/pilot"], "agtech")
+    knowledge.store(db, [eski], "2026-12-20")
+    return db
+
+
+def _kayitci(*cevaplar):
+    """Modele giden yükleri saklayan sahte rota."""
+    sira, yukler = list(cevaplar), []
+
+    def rota(yuk, system=None, validate=None):
+        yukler.append(json.loads(yuk))
+        metin = json.dumps(sira.pop(0), ensure_ascii=False)
+        assert validate(metin)
+        return metin
+    rota.yukler = yukler
+    return rota
+
+
+def test_once_hafizaya_bakar_iliski_yazar_uydurma_anahtari_atar(tmp_path):
+    db = _onceki_hazine(tmp_path)
+    cikti = {**CIKTI, "onceki_ile_iliski": {"durum": "destekliyor", "ilgili": ["agtech-pilot-07", "uydurma-anahtar"],
+                                            "aciklama": "Pilotun sonucunu saha verisiyle destekliyor"}}
+    rota = _kayitci(cikti, ONERI)
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=rota, opener=_opener())
+    verilen = [k["anahtar"] for k in rota.yukler[0]["onceki_bilgi"]["kayitlar"]]
+    assert "agtech-pilot-07" in verilen, "model önce hafızadaki eski kaydı görür"
+    p = [e for e in knowledge.latest(db, kinds=["technology"]) if e["origin"] == yt.KAYNAK][0]["payload"]
+    assert p["onceki_ile_iliski"]["durum"] == "destekliyor"
+    assert p["onceki_ile_iliski"]["ilgili"] == ["agtech-pilot-07"], "hafızada olmayan anahtar yazılmaz"
+    assert rapor["iliski"] == {"destekliyor": 1}
+
+
+def test_ayni_yenilik_tekrarsa_yeni_oneri_uretilmez(tmp_path):
+    db = _onceki_hazine(tmp_path)
+    cikti = {**CIKTI, "onceki_ile_iliski": {"durum": "tekrar", "ilgili": ["agtech-pilot-07"], "aciklama": "aynı yöntem"}}
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=_kayitci(cikti), opener=_opener())
+    assert rapor["oneri"] == 0 and rapor["iliski"] == {"tekrar": 1}
+
+
+def test_hafizadaki_kaynakli_sayi_aktarilabilir(tmp_path):
+    db = _hazine(tmp_path)
+    eski = knowledge.entry("technology", "agtech-pilot-09",
+                           {"name": "Damla sulama pamuk 2024", "description": "verim 4200 kg/da ölçüldü",
+                            "countries": ["Türkiye"], "stage": "TRL bilinmiyor"}, ["https://ornek.org/p9"], "agtech")
+    knowledge.store(db, [eski], "2026-12-20")
+    cikti = {**CIKTI, "onceki_ile_iliski": {"durum": "destekliyor", "ilgili": ["agtech-pilot-09"],
+                                            "aciklama": "Önceki pilotta 4200 kg/da ölçülmüştü"}}
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=_kayitci(cikti, ONERI), opener=_opener())
+    assert rapor["yenilik"] == 1 and rapor["hata"] == 0, "hafızadan gelen kaynaklı sayı uydurma sayılmaz"
