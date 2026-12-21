@@ -17421,7 +17421,7 @@
     "region": "Güney Amerika",
     "language": "es",
     "kind": "official",
-    "homepage": "https://www.inei.gob.pe",
+    "homepage": "https://www.gob.pe/inei/",
     "topics": [
       "production",
       "science"
@@ -17429,7 +17429,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+    "access_note": "21 Aralık 2026 doğrulama: inei.gob.pe -> gob.pe/inei/ taşındı (200 OK); resmî RSS/site haritası bulunamadığından incelemede kalır."
   },
   {
     "name": "Ekvador Tarım ve Hayvancılık Bakanlığı",
@@ -17942,15 +17942,16 @@
     "region": "Avrupa",
     "language": "de",
     "kind": "official",
-    "homepage": "https://www.bmel.de",
+    "homepage": "https://www.bmleh.de/",
     "topics": [
       "policy",
       "consumption"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+    "status": "ok",
+    "feed_url": "https://www.bmleh.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_NeueBeitraege.xml",
+    "enabled": true,
+    "access_note": "21 Aralık 2026 canlı doğrulama: alan adı bmel.de -> bmleh.de taşındı; resmî RSS akışı 200 OK ve 22 öğe ile doğrulandı.",
+    "discovery_method": "rss"
   },
   {
     "name": "Almanya Tarım ve Gıda Federal Dairesi (BLE)",
@@ -18886,14 +18887,15 @@
     "region": "Avrupa",
     "language": "pl",
     "kind": "official",
-    "homepage": "https://stat.gov.pl",
+    "homepage": "https://new.stat.gov.pl/",
     "topics": [
       "production"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+    "status": "ok",
+    "feed_url": "https://new.stat.gov.pl/rss.xml",
+    "enabled": true,
+    "access_note": "21 Aralık 2026 canlı doğrulama: stat.gov.pl -> new.stat.gov.pl yönleniyor; resmî RSS akışı 200 OK ve 4 öğe ile doğrulandı.",
+    "discovery_method": "rss"
   },
   {
     "name": "Çekya Tarım Bakanlığı (eAGRI)",
@@ -18914,14 +18916,15 @@
     "region": "Avrupa",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.svscr.cz",
+    "homepage": "https://svs.gov.cz/",
     "topics": [
       "livestock"
     ],
-    "status": "manual_review",
-    "feed_url": null,
-    "enabled": false,
-    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+    "status": "ok",
+    "feed_url": "https://svs.gov.cz/feed",
+    "enabled": true,
+    "access_note": "21 Aralık 2026 canlı doğrulama: alan adı svscr.cz -> svs.gov.cz taşındı; resmî RSS akışı 200 OK ve 10 öğe ile doğrulandı.",
+    "discovery_method": "rss"
   },
   {
     "name": "Slovakya Tarım ve Kırsal Kalkınma Bakanlığı",
@@ -19474,7 +19477,7 @@
     "region": "Avrupa",
     "language": "en",
     "kind": "research",
-    "homepage": "https://www.ed.ac.uk/roslin",
+    "homepage": "https://vet.ed.ac.uk/roslin/",
     "topics": [
       "livestock",
       "finance",
@@ -19484,7 +19487,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+    "access_note": "21 Aralık 2026 doğrulama: alan adı ed.ac.uk/roslin -> vet.ed.ac.uk/roslin/ taşındı (200 OK); resmî RSS/site haritası bulunamadığından incelemede kalır."
   },
   {
     "name": "Birleşik Krallık Pirbright Enstitüsü",
@@ -19694,7 +19697,7 @@
     "region": "Avrupa",
     "language": "da",
     "kind": "research",
-    "homepage": "https://www.seges.dk",
+    "homepage": "https://segesinnovation.dk/",
     "topics": [
       "livestock",
       "finance",
@@ -19704,7 +19707,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+    "access_note": "21 Aralık 2026 doğrulama: alan adı seges.dk -> segesinnovation.dk/ taşındı; robots.txt ana sayfaya izin vermediğinden incelemede kalır."
   },
   {
     "name": "İsveç Tarım Bilimleri Üniversitesi (SLU)",
@@ -20035,7 +20038,7 @@
     "region": "Asya",
     "language": "en",
     "kind": "official",
-    "homepage": "https://www.qia.go.kr",
+    "homepage": "https://www.apqa.go.kr/",
     "topics": [
       "livestock",
       "crops",
@@ -20044,7 +20047,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+    "access_note": "21 Aralık 2026 doğrulama: alan adı qia.go.kr -> apqa.go.kr/ taşındı; robots.txt ana sayfaya izin vermediğinden incelemede kalır."
   },
   {
     "name": "Tayvan Tarım Bakanlığı",
@@ -20319,15 +20322,17 @@
     "region": "Asya",
     "language": "en",
     "kind": "research",
-    "homepage": "https://avrdc.org",
+    "homepage": "https://www.worldveg.org/",
     "topics": [
       "crops",
       "science"
     ],
-    "status": "manual_review",
+    "status": "ok",
     "feed_url": null,
-    "enabled": false,
-    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+    "enabled": true,
+    "access_note": "21 Aralık 2026 canlı doğrulama: alan adı avrdc.org -> worldveg.org taşındı; resmî WordPress JSON API (wp_json) 200 OK ve 7 öğe ile doğrulandı.",
+    "api": "wp_json",
+    "discovery_method": "api"
   },
   {
     "name": "Uluslararası Yarı Kurak Tropikler Bitki Araştırma Enstitüsü (ICRISAT), Hindistan",
