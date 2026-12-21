@@ -13,7 +13,7 @@ def test_order_requires_explicit_permission_and_never_promotes_claude():
     assert mr.order(env | {"PAID_PROVIDERS": "deepseek"}) == ["deepseek", "groq"]  # editör kararı (11 Aralık): DeepSeek ilk
     assert mr.order(env | {"PAID_PROVIDERS": "deepseek,claude"}) == ["deepseek", "groq"]  # Claude yazmaya alınmaz
     assert mr.order({"GROQ_API_KEY": "x", "PAID_PROVIDERS": "deepseek"}) == ["groq"]  # anahtar yoksa yok
-    assert mr.limits({})["deepseek"] == 60 and mr.limits({"MODEL_DAILY_LIMITS": "deepseek=5"})["deepseek"] == 5
+    assert mr.limits({})["deepseek"] == 300 and mr.limits({"MODEL_DAILY_LIMITS": "deepseek=5"})["deepseek"] == 5
 
 
 def _bakiye(usd, uygun=True):
@@ -53,7 +53,7 @@ def test_call_returns_json_and_balance_read_once(monkeypatch):
 
 def test_spend_audit_allows_budgeted_deepseek_within_daily_limit():
     sa = pytest.importorskip("scripts.spend_audit")
-    rows = [("2026-12-12", "deepseek", "deepseek-chat", True)] * 60 + [("2026-12-12", "groq", "m", True)]
+    rows = [("2026-12-12", "deepseek", "deepseek-chat", True)] * 300 + [("2026-12-12", "groq", "m", True)]
     r = sa.audit(rows, "2026-12-08")
     assert r["billable_calls"] == [] and r["status"] == "bütçeli ücretli çağrı"
     r = sa.audit(rows + [("2026-12-12", "deepseek", "deepseek-chat", False)], "2026-12-08")
