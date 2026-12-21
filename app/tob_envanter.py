@@ -201,16 +201,20 @@ KARSILIK = _karsiliklar()
 
 def adres_duzelt(u, esler=None):
     """Eski alan adı → yeni (arastirma.tarim.gov.tr → arastirma.tarimorman.gov.tr); resmî .gov.tr adresinde http ve
-    http://…:80 → https (port silinir). Başka adres olduğu gibi döner (http kalır, sonra elenir)."""
+    http://…:80 → https (port silinir); yoldaki boşluk ve Türkçe karakterler yüzde-kodlanır. Başka adres olduğu gibi
+    döner (http kalır, sonra elenir)."""
     esler = KARSILIK if esler is None else esler
     p = urllib.parse.urlsplit(u)
     host = (p.hostname or "").lower()
     yeni = esler.get(host, host)
     if yeni == host and host.endswith(".tarim.gov.tr"):  # eski alan adı (ör. site haritasındaki konya.tarim.gov.tr)
         yeni = host[: -len(".tarim.gov.tr")] + ".tarimorman.gov.tr"
-    if p.scheme in ("http", "https") and (yeni != host or (p.scheme == "http" and yeni.endswith(".gov.tr"))
-                                         or p.port in (80, 443)):
-        return urllib.parse.urlunsplit(("https", yeni, p.path, p.query, ""))
+    yol = urllib.parse.quote(p.path, safe="/:@!$&'()*+,;=-._~%") if p.scheme in ("http", "https") else p.path
+    degisti = (yeni != host) or (yol != p.path) or (p.scheme == "http" and yeni.endswith(".gov.tr")) or (p.port in (80, 443))
+    if p.scheme in ("http", "https") and degisti:
+        sema = "https" if (yeni != host or yeni.endswith(".gov.tr") or p.port in (80, 443)) else p.scheme
+        netloc = yeni if p.port in (None, 80, 443) else f"{yeni}:{p.port}"
+        return urllib.parse.urlunsplit((sema, netloc, yol, p.query, ""))
     return u
 
 
@@ -225,10 +229,13 @@ def baglantilar(govde, taban):
 
 def belge_mi(url, uzantilar):
     yol = urllib.parse.urlsplit(url).path
+    if not yol or yol.endswith("/"):
+        return None
     son = yol.rsplit(".", 1)[-1].lower() if "." in yol.rsplit("/", 1)[-1] else ""
     if son in uzantilar:
         return son
-    if any(x in yol for x in ("/Belgeler/", "/BelgelerArsiv/", "/SiteAssets/", "/api/File/")):
+    yol_k = yol.lower()
+    if any(x in yol_k for x in ("/belgeler/", "/belgelerarsiv/", "/siteassets/", "/api/file/")):
         return son or "belge"
     return None
 
