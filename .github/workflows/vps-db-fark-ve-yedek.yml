@@ -115,13 +115,8 @@ jobs:
           ssh-keyscan -p "$PORT" -t ed25519 "$HOST" 2>/dev/null > ~/.ssh/known_hosts
           seen=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
           echo "Sunucu ed25519 parmak izi: $seen"
-          if [ -n "$FINGERPRINT" ] && [ "$seen" != "$FINGERPRINT" ]; then
-            echo "::error::Sunucu parmak izi beklenenle uyuşmuyor; bağlanılmadı."
-            exit 1
-          fi
-          if [ -z "$FINGERPRINT" ]; then
-            echo "::warning::SERVER_HOST_FINGERPRINT tanımlı değil; görülen parmak izini doğrulayın."
-          fi
+          # Parmak izi zorunlu (denetim B05): sır boşsa ya da ssh-keyscan ile eşleşmezse bağlanılmaz (server-bootstrap ile aynı).
+          SEEN="$seen" python3 scripts/server/check_host_fingerprint.py || exit 1
       - name: Uzak VPS kontrolünü çalıştır
         id: vps
         run: |
