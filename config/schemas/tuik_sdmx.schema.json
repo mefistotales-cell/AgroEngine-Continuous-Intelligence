@@ -53,6 +53,8 @@
               "producer_price",
               "dairy",
               "crop_production",
+              "poultry",
+              "machinery",
               "auto"
             ]
           },
@@ -90,6 +92,13 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 100
+        },
+        "exclude_keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
         }
       }
     }
