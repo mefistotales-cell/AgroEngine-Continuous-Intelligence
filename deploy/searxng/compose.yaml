@@ -1,9 +1,10 @@
 # SearXNG (çok dilli meta arama) — AgroEngine sunucusu, V10-C.
 # Yalnızca 127.0.0.1'e bağlanır: Docker yayınladığı portlarda ufw'yu atladığı için dışarıya açık port YOK.
+# İmaj sürüm etiketi ve Docker Hub çoklu mimari SHA-256 özetiyle sabitlenmiştir (hareketli etiket kullanılmaz).
 # Kurulum ve doğrulama: scripts/server/bootstrap.sh → services adımı.
 services:
   searxng:
-    image: ${SEARXNG_IMAGE:-docker.io/searxng/searxng:latest}
+    image: ${SEARXNG_IMAGE:-docker.io/searxng/searxng:2026.12.20-7338ddb46@sha256:2b47da01dfc34514f5ccd2f1e20e0577393ab357647e1aeeef3154b8b34275e7}
     container_name: agroengine-searxng
     restart: unless-stopped
     ports:
