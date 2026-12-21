@@ -12,7 +12,11 @@ APP=/opt/agroengine/app
 STATE=/var/lib/agroengine
 ARCHIVE="$STATE/research.duckdb"
 PY="/opt/agroengine/venv/bin/python"
-ARCHIVE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/research.duckdb"
+# Parquet 2. adım PR-2: hazine `data` dalındaki archive/ klasöründen tazelenir. Önce archive/hazine/MANIFEST.json denenir;
+# varsa Parquet dosyaları indirilip `hazine_store kur` ile yerel DuckDB kurulur ve doğrulanır. Manifest 404 ise (ilk Parquet
+# yazımından önce) eski archive/research.duckdb indirilir. Ayrıntı: scripts/server/hazine_indir.py.
+ARCHIVE_BASE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive"
+HAZINE_INDIR="$APP/scripts/server/hazine_indir.py"
 EXPORT="$STATE/export/latest.json"
 KEEP_RUNS=12
 TS=$(date -u +%Y%m%dT%H%M%SZ)
@@ -49,11 +53,12 @@ refresh_archive() {
   local attempt rc
   for attempt in 1 2 3; do
     rm -f "$OUT/research.duckdb"
-    curl -fsSL --max-time 180 --max-filesize 90000000 -o "$OUT/research.duckdb" "$ARCHIVE_URL"; rc=$?
+    # İndirici hedefe yalnız kurulum ve doğrulama başarılıysa yazar; hatada $OUT/research.duckdb oluşmaz/değişmez.
+    "$PY" "$HAZINE_INDIR" --taban-url "$ARCHIVE_BASE_URL" --hedef "$OUT/research.duckdb" --ad research; rc=$?
     if [ "$rc" -eq 0 ] && valid_archive "$OUT/research.duckdb"; then
       echo "archive_refresh: deneme $attempt başarılı" >>"$RUN/log.txt"; return 0
     fi
-    echo "archive_refresh: deneme $attempt başarısız (curl çıkış $rc$([ "$rc" -eq 0 ] && echo ', dosya geçersiz'))" >>"$RUN/log.txt"
+    echo "archive_refresh: deneme $attempt başarısız (indirici çıkış $rc$([ "$rc" -eq 0 ] && echo ', dosya geçersiz'))" >>"$RUN/log.txt"
     [ "$rc" -eq 63 ] && return 1  # dosya boyut sınırını aşıyor: yeniden denemek işe yaramaz
     [ "$attempt" -lt 3 ] && sleep $((attempt * 30))
   done
