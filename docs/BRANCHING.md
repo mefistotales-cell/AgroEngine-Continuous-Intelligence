@@ -55,7 +55,7 @@ Ek ayar: **Settings → General → Pull Requests → "Automatically delete head
 
 ## Yayın kapısı (editör, 16 Aralık 2026)
 
-`main`'e birleştirme ve sunucuya kurulum ancak bir GitHub yayını (release) çıktıktan sonra yapılır. Sıra: yayın yayımlanır, editör bilgilendirilir, editör onaylar, sunucu o yayın etiketine eşitlenir ve ancak ondan sonra kurulur. Yayından önce birleştirme ve kurulum yoktur. İş akışı dosyalarının çalışma mantığı bu notla değişmez; kapı editör onayındadır.
+`main`'e birleştirme ve sunucuya kurulum ancak bir GitHub yayını (release) çıktıktan sonra yapılır. Sıra: yayın yayımlanır, editör bilgilendirilir, editör onaylar, sunucu o yayın etiketine eşitlenir ve ancak ondan sonra kurulur. Yayından önce birleştirme ve kurulum yoktur. İş akışı dosyalarının çalışma mantığı bu notla değişmez; kapı editör onayındadır. **İş akışına bağlı (21 Aralık 2026):** Server bootstrap `deploy` adımı `scripts/server/yayin_kapisi.py` geçmeden çalışmaz. Koşullar: `release` alanı bir kod yayını etiketi (`v…` veya `surum-…`; `archive-*`, `veri-*` veri yayınları kurulamaz); bu etiketle yayımlanmış GitHub yayını var (taslak ve ön sürüm değil); etiketin commit'i `main`'de; editör onayı olarak `confirm` alanına etiket adı aynen yazılmış. Sunucu `main`'in ucuna değil, etiketin commit'ine kurulur. Bir koşul tutmazsa ya da GitHub API'ye ulaşılamazsa sunucuya hiçbir şey gönderilmez (anahtarlar dahil).
 
 ## Kayıt atlanmaz (editör, 16 Aralık 2026)
 

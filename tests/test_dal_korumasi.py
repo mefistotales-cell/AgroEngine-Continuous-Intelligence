@@ -103,7 +103,7 @@ def test_anahtar_kuran_ve_yazan_adimlar_main_kosullu():
     assert "github.ref == 'refs/heads/main'" in calistir and "'check'" in calistir and "'status'" in calistir
 
 
-def _betik_secimi(tmp_path, step, ref):
+def _betik_secimi(tmp_path, step, ref, yayin_sha=""):
     """'Adımı çalıştır' parçasını sahte ssh ile çalıştırır; sunucuya hangi betiğin gideceğini döndürür."""
     run = _adim(_adimlar("server-bootstrap.yml", "run"), "Adımı çalıştır")["run"]
     (tmp_path / "scripts/server").mkdir(parents=True)
@@ -112,9 +112,9 @@ def _betik_secimi(tmp_path, step, ref):
     (tmp_path / "main-kod/scripts/server/bootstrap.sh").write_text("# MAIN BETIGI\n")
     sahte = tmp_path / "bin"
     sahte.mkdir()
-    (sahte / "ssh").write_text(f'#!/bin/sh\ncat > "{tmp_path}/gonderilen"\n')
+    (sahte / "ssh").write_text(f'#!/bin/sh\nprintf "%s" "$*" > "{tmp_path}/komut"\ncat > "{tmp_path}/gonderilen"\n')
     (sahte / "ssh").chmod(0o755)
-    env = dict(os.environ, STEP=step, REF=ref, PORT="22", USER_NAME="u", HOST="h", GITHUB_SHA="abc",
+    env = dict(os.environ, STEP=step, REF=ref, PORT="22", USER_NAME="u", HOST="h", GITHUB_SHA="abc", YAYIN_SHA=yayin_sha,
                PATH=f"{sahte}{os.pathsep}{os.environ['PATH']}")
     sonuc = subprocess.run(["bash", "-e", "-c", run], cwd=tmp_path, env=env, capture_output=True, text=True)
     gonderilen = (tmp_path / "gonderilen").read_text() if (tmp_path / "gonderilen").exists() else None
@@ -127,7 +127,16 @@ def test_main_disinda_salt_okunur_adim_main_betigini_gonderir(tmp_path, step):
 
 
 def test_main_kendi_betigini_gonderir(tmp_path):
-    assert _betik_secimi(tmp_path, "deploy", MAIN) == (0, "# DAL BETIGI\n")
+    sha = "b" * 40
+    assert _betik_secimi(tmp_path, "deploy", MAIN, yayin_sha=sha) == (0, "# DAL BETIGI\n")
+    # Yayın kapısı: sunucuya main ucu (GITHUB_SHA) değil, yayın etiketinin commit'i kurulur.
+    assert f"DEPLOY_REF={sha} " in (tmp_path / "komut").read_text()
+
+
+@pytest.mark.parametrize("yayin_sha", ["", "abc", "main"])
+def test_yayin_kapisi_commit_vermezse_deploy_hicbir_sey_gondermez(tmp_path, yayin_sha):
+    kod, gonderilen = _betik_secimi(tmp_path, "deploy", MAIN, yayin_sha=yayin_sha)
+    assert kod == 1 and gonderilen is None
 
 
 def test_main_disinda_yazma_adimi_hicbir_betik_gondermez(tmp_path):
