@@ -1,7 +1,7 @@
 """Dağıtık toplama: paket zarfı, giden kutusu, onay, mükerrer önleme, yönlendirme ve hata senaryoları."""
 import gzip
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import pytest
 
@@ -58,7 +58,10 @@ def test_end_to_end_news_dedup_ack_and_rates(tmp_path):
         assert db.execute("SELECT count(*) FROM intake_versions").fetchone()[0] == 2
         assert db.execute("SELECT count(*) FROM server_packages").fetchone()[0] == 2
         assert db.execute("SELECT payload->>'title' FROM intake_versions WHERE identity LIKE '%aa.com.tr%'").fetchone()[0] == "GitHub sürümü"
-        o = tp.oranlar(db)
+        # Kayıt günü test verisinden gelir (2026-12-13); oranlar() son N günü okur. Sabit 7 günlük pencere
+        # 21 Aralık 2026'dan itibaren kaydı dışarıda bırakıp testi tarihe bağlı olarak kırıyordu.
+        gun = db.execute("SELECT min(gun) FROM kaynak_ortam_basari").fetchone()[0]
+        o = tp.oranlar(db, gun_sayisi=max(7, (date.today() - gun).days))
     assert o["TÜİK"]["sunucu"] == {"deneme": 1, "basari": 0, "oran": 0.0, "son_basari": None}
     assert tp.onaylari_uygula(state, archive) == 2 and not list((state / "outbox").glob("*.json.gz"))
 
