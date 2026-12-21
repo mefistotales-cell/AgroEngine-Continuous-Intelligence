@@ -69,7 +69,8 @@ def test_pull_reads_hourly_watch_before_ingest():
     cagri = _cagri(text, "server-sync:ingest-sonrasi")
     assert "--dir memory-data/archive" in cagri
     assert "--required research.duckdb" in cagri
-    assert "--no-enforce" not in cagri
+    # PR-1: çalışma kopyası data dalına yazılmaz; ingest sonrası ölçüm tanısaldır, sınır commit öncesi data-kapisi'nda.
+    assert "--no-enforce" in cagri
 
 
 def test_each_archive_database_is_under_the_size_guard():
@@ -94,11 +95,14 @@ def test_each_archive_database_is_under_the_size_guard():
                   "server-sync:target-progress-oncesi",
                   "server-sync:target-progress-sonrasi-sikistirma-oncesi"):
         assert "--no-enforce" in _cagri(text, stage), stage
-    # Nihai/sıkıştırma sonrası denetimler boyut aşımında durdurur (--no-enforce yok)
+    # PR-1: research çalışma kopyası Parquet'e yazılır ve data dalına gitmez; check-sizes ölçümleri tanısaldır.
+    # 90 MB sınırı, eski research.duckdb geri dönüş kopyasına döndürüldükten sonra data-kapisi ile uygulanır.
     for stage in ("server-sync:ingest-sonrasi",
                   "server-sync:target-progress-sonrasi",
                   "server-sync:livestock-sonrasi"):
-        assert "--no-enforce" not in _cagri(text, stage), stage
+        assert "--no-enforce" in _cagri(text, stage), stage
+    assert text.count("app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research") == 2
+    assert text.index("eski-yerinde memory-data/archive --ad research") < text.index("data-kapisi memory-data/archive")
     # 90.000.000 bayt sınırı korunur; iş akışı sınırı yükselten --limit geçmez
     assert consistency.HARD_SIZE_LIMIT == 90_000_000
     assert not any("--limit" in c for c in cagrilar)

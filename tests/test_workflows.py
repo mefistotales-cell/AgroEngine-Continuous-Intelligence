@@ -90,9 +90,10 @@ def test_birlestirme_boyut_denetiminden_once_sikistirir():
     """persist-memory: eşiği aşan hazine 90 MB denetiminden ÖNCE sıkıştırılır; hata denetimi atlatmaz."""
     wf = (Path(__file__).resolve().parents[1] / ".github/workflows/source-intake.yml").read_text(encoding="utf-8")
     i_sik = wf.index("shrink_if_large(dest)")
-    i_den = wf.index("if dest.stat().st_size > 90_000_000:")
+    # PR-1: 90 MB sınırı çalışma kopyasında değil, eski dosya geri alındıktan sonra data-kapisi'nda uygulanır.
+    i_den = wf.index("app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research")
     assert i_sik < i_den
-    assert "Archive exceeds Git data branch limit" in wf[i_den:i_den + 200]
+    assert wf.index("app.hazine_store eski-yerinde memory-data/archive --ad research") < i_den
 
 
 def test_birlestirme_sikistirma_kayit_korur_ve_tekrar_calismada_degismez(tmp_path):
