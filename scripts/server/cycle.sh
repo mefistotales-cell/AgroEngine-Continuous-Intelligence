@@ -169,6 +169,11 @@ step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries
 step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,openrouter}" \
   MODEL_USAGE_DB="$OUT/research.duckdb" DRAFT_TIME_BUDGET_S="${DRAFT_TIME_BUDGET_S:-180}" \
   "$PY" -m app.comparison.draft "$OUT" --knowledge "$OUT/research.duckdb" --reviewed "$APP/reviewed-evidence" --queue "$OUT/research.duckdb"
+# Yenilik takibi (21 Aralık 2026): hazinedeki araştırmaların özeti OpenAlex'ten alınır; yapay zekâ yenilik kaydı ve
+# Çukurova ilgili olanlara altı soruluk öneri taslağı çıkarır. Her sayı özette geçmelidir. Çalışma başına en çok 15 makale
+# (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
+step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 15 --butce-sn 600
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
