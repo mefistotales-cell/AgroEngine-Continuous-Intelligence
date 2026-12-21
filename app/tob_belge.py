@@ -511,27 +511,57 @@ def baglan(yol):
     return db
 
 
-def bekleyenler(db, simdi, parti):
-    """Henüz işlenmemiş ya da yeniden deneme zamanı gelmiş PDF bağlantıları (ilk görülme sırasıyla). Aynı öncelik
-    grubunda alan adları sırayla karıştırılır; parti tek yayıncıya yığılmaz (her alana ayrı hız sınırı uygulanır)."""
+def _karistir_alan(satirlar):
+    """Aynı öncelik grubunda alan adlarını sırayla karıştırır (tek alan adına yığılma olmaz)."""
     from urllib.parse import urlsplit
-    satirlar = db.execute(
-        "SELECT b.url, b.kaynak_id, b.il, b.metin, "
-        "CASE k.kullanim WHEN 'cc' THEN 0 WHEN 'yalniz_bilgi' THEN 2 ELSE 1 END, "
-        "CASE WHEN k.yil BETWEEN 2010 AND 2029 OR (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' THEN 0 ELSE 1 END "
-        "FROM belge b LEFT JOIN dosya d ON d.url = b.url LEFT JOIN kunye k ON k.url = b.url "
-        "WHERE b.uzanti = 'pdf' AND (d.url IS NULL OR (d.durum <> 'islendi' AND d.durum <> 'degismedi' AND d.sonraki_deneme <= ?)) "
-        # Lisans kuralı (bilim_tam_metin.json): CC lisanslı yayın önce, kurum sitelerinin belgeleri, sonra "yalnız bilgi".
-        # §4: 2010-2026 dönemi önce (künye yılı, adreste ya da bağlantı metninde yıl); eski arşiv de işlenir.
-        "ORDER BY CASE k.kullanim WHEN 'cc' THEN 0 WHEN 'yalniz_bilgi' THEN 2 ELSE 1 END, "
-        "CASE WHEN k.yil BETWEEN 2010 AND 2029 OR (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' THEN 0 ELSE 1 END, "
-        "b.ilk_gorulme, b.url LIMIT ?", (simdi.isoformat(timespec="seconds"), parti * 50)).fetchall()
     sayac, sirali = {}, []
     for i, r in enumerate(satirlar):
         anahtar = (r[4], r[5], urlsplit(r[0]).netloc)
         sayac[anahtar] = sayac.get(anahtar, 0) + 1
         sirali.append(((r[4], r[5], sayac[anahtar], i), r[:4]))
-    return [r for _, r in sorted(sirali)[:parti]]
+    return [r for _, r in sorted(sirali)]
+
+
+def bekleyenler(db, simdi, parti):
+    """Henüz işlenmemiş ya da yeniden deneme zamanı gelmiş PDF bağlantıları (ilk görülme sırasıyla). Aynı öncelik
+    grubunda alan adları sırayla karıştırılır; parti tek yayıncıya yığılmaz (her alana ayrı hız sınırı uygulanır).
+    Kurumsal resmî belgeler (DSİ, TİGEM vb.; k.kullanim IS NULL) binlerce OpenAlex CC yayınının arkasında açlık
+    çekmesin diye parti >= 2 olduğunda her partide en az max(1, parti // 4) kurumsal belge kotası ayrılır."""
+    ts = simdi.isoformat(timespec="seconds")
+    limit = max(parti * 50, 50)
+    where = ("WHERE b.uzanti = 'pdf' AND (d.url IS NULL OR "
+             "(d.durum <> 'islendi' AND d.durum <> 'degismedi' AND d.sonraki_deneme <= ?)) ")
+    sel = ("SELECT b.url, b.kaynak_id, b.il, b.metin, "
+           "CASE k.kullanim WHEN 'cc' THEN 0 WHEN 'yalniz_bilgi' THEN 2 ELSE 1 END, "
+           "CASE WHEN k.yil BETWEEN 2010 AND 2029 OR (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' "
+           "THEN 0 ELSE 1 END "
+           "FROM belge b LEFT JOIN dosya d ON d.url = b.url LEFT JOIN kunye k ON k.url = b.url ")
+    order = ("ORDER BY CASE k.kullanim WHEN 'cc' THEN 0 WHEN 'yalniz_bilgi' THEN 2 ELSE 1 END, "
+             "CASE WHEN k.yil BETWEEN 2010 AND 2029 OR (b.url || ' ' || coalesce(b.metin, '')) GLOB '*20[12][0-9]*' "
+             "THEN 0 ELSE 1 END, b.ilk_gorulme, b.url LIMIT ?")
+    satirlar = db.execute(sel + where + order, (ts, limit)).fetchall()
+    kurum_satir = db.execute(
+        sel + where + "AND k.kullanim IS NULL " + order,
+        (ts, max(parti * 10, 40)),
+    ).fetchall()
+    cc_list = _karistir_alan([r for r in satirlar if r[4] == 0])
+    kurum_list = _karistir_alan(kurum_satir)
+    yalniz_list = _karistir_alan([r for r in satirlar if r[4] == 2])
+    if parti >= 2 and cc_list and kurum_list:
+        kurum_kota = min(len(kurum_list), max(1, parti // 4))
+        cc_kota = min(len(cc_list), parti - kurum_kota)
+        secilen = [cc_list[0]] + kurum_list[:kurum_kota] + cc_list[1:cc_kota]
+        kalan = parti - len(secilen)
+        if kalan > 0:
+            secilen += kurum_list[kurum_kota:kurum_kota + kalan]
+        kalan = parti - len(secilen)
+        if kalan > 0:
+            secilen += cc_list[cc_kota:cc_kota + kalan]
+        kalan = parti - len(secilen)
+        if kalan > 0:
+            secilen += yalniz_list[:kalan]
+        return secilen[:parti]
+    return (cc_list + kurum_list + yalniz_list)[:parti]
 
 
 KUNYE = te.ROOT / "datasets" / "bilim" / "tob_kunyeler.jsonl.gz"
@@ -910,6 +940,28 @@ def on_tarama(db, en_buyuk=10):
             "en_buyuk_tablolar": buyuk, "not": ON_TARAMA_NOTU}
 
 
+ONCELIKLI_KURUMLAR = ("dsi", "tigem", "tmo", "tagem", "tepge", "ogm", "esk", "bugem", "haygem")
+
+
+def kurum_ozeti(db, kurumlar=ONCELIKLI_KURUMLAR):
+    """Öncelikli resmî kurumların belge işleme sağlık özeti: kuyrukta/işlenen/hatalı/sayısal sayıları.
+    Sessiz 0-satır düşüşlerini görünür kılar."""
+    out = {}
+    for kid in kurumlar:
+        kuyruk = db.execute("SELECT count(*) FROM belge WHERE kaynak_id=? AND uzanti='pdf'", (kid,)).fetchone()[0]
+        islendi = db.execute("SELECT count(*) FROM islenen WHERE kaynak_id=?", (kid,)).fetchone()[0]
+        hata = db.execute(
+            "SELECT count(*) FROM belge b JOIN dosya d ON d.url=b.url "
+            "WHERE b.kaynak_id=? AND b.uzanti='pdf' AND d.durum NOT IN ('islendi', 'degismedi')",
+            (kid,),
+        ).fetchone()[0]
+        sayisal = db.execute("SELECT count(*) FROM sayisal WHERE kaynak_id=?", (kid,)).fetchone()[0]
+        if kuyruk or islendi or hata or sayisal or kid in ("dsi", "tigem"):
+            durum = "ok" if islendi > 0 else ("hatali" if hata > 0 else ("kuyrukta" if kuyruk > 0 else "belge_yok"))
+            out[kid] = {"durum": durum, "kuyrukta_pdf": kuyruk, "islenen": islendi, "hatali": hata, "sayisal": sayisal}
+    return out
+
+
 def rapor(db, c, calisma, durum_kb=None):
     import resource
     say = lambda q: db.execute(q).fetchone()[0]  # noqa: E731
@@ -944,6 +996,7 @@ def rapor(db, c, calisma, durum_kb=None):
                                                   f"coalesce(json_extract(alanlar, '$.ayristirici_surumu'), 1) < {AYRISTIRICI_SURUMU}"),
                         "yeniden_isleme_parti": c["belge_isleme"].get("yeniden_isleme_parti", 0),
                         "tablo_basligi_birimi": c["belge_isleme"].get("tablo_basligi_birimi", False)},
+        "kurum_ozet": kurum_ozeti(db),
         "pilotlar": pilot_kanit(db, c["pilotlar"]),
         "kunye": kunye_raporu(db),
         "kaynak_tuketimi": {"cpu_sn": round(ru.ru_utime + ru.ru_stime, 1), "tepe_bellek_mb": round(ru.ru_maxrss / 1024, 1),
