@@ -468,10 +468,17 @@
    "adresler": [
     "https://www.tigem.gov.tr/"
    ],
-   "belge_kokleri": [],
-   "bilinen_erisim": "olculmedi",
-   "kanit": "",
-   "not": ""
+   "belge_kokleri": [
+    "https://www.tigem.gov.tr/Bilgi/Kutuphane",
+    "https://www.tigem.gov.tr/Bilgi/Tohumluk",
+    "https://www.tigem.gov.tr/Bilgi/Damizlik",
+    "https://www.tigem.gov.tr/Bilgi/Fiyatlar",
+    "https://www.tigem.gov.tr/Bilgi/Istatistikler",
+    "https://www.tigem.gov.tr/Bilgi/Gunluk-Yagislar"
+   ],
+   "bilinen_erisim": "liste_okunabilir",
+   "kanit": "Canlı ölçüm 21 Ara 2026: www.tigem.gov.tr/robots.txt HTTP 404 (RFC 9309: izinli); ana sayfa, /Haber, /Duyuru ve 6 /Bilgi/* belge kökü HTTP 200.",
+   "not": "TİGEM 2025/2024/2023 Hayvancılık ve Tohumculuk Sektör Raporları, İdare Faaliyet Raporları, Sertifikalı Tohumluk ve Damızlık Satış Fiyatları ile günlük yağış dosyaları belge_kokleri ve okuma_protokolu.dogrudan_belgeler üzerinden sürekli izlenir."
   },
   {
    "id": "tmo",
@@ -1196,6 +1203,54 @@
     "url": "https://cdniys.tarimorman.gov.tr/api/File/GetGaleriFile/425/DosyaGaleri/601/2023__yili__kurumsal__mali__durum__ve_beklentiler_raporu.pdf",
     "ne": "DSİ 2023 Yılı Kurumsal Mali Durum ve Beklentiler Raporu",
     "kanit": "Web araması 14 Ara 2026; cdniys robots.txt HTTP 404"
+   },
+   {
+    "kurum": "tigem",
+    "url": "https://www.tigem.gov.tr/Folder/GosterimDetayDosyasi/fed4e5c6-3045-4d54-8544-bc29433a785a.pdf",
+    "ne": "TİGEM 2025 Yılı İdare Faaliyet Raporu",
+    "kanit": "Canlı ölçüm 21 Ara 2026 (/Bilgi/Kutuphane); www.tigem.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
+   },
+   {
+    "kurum": "tigem",
+    "url": "https://www.tigem.gov.tr/Folder/GosterimDetayDosyasi/4201919b-6e2e-412e-afb6-c6469c2ecdde.pdf",
+    "ne": "TİGEM 2025 Yılı Hayvancılık Sektör Raporu",
+    "kanit": "Canlı ölçüm 21 Ara 2026 (/Bilgi/Kutuphane); www.tigem.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
+   },
+   {
+    "kurum": "tigem",
+    "url": "https://www.tigem.gov.tr/Folder/GosterimDetayDosyasi/5ab6ccd2-e200-4887-a617-f8a2d1420ee5.pdf",
+    "ne": "TİGEM 2025 Yılı Tohumculuk Sektör Raporu",
+    "kanit": "Canlı ölçüm 21 Ara 2026 (/Bilgi/Kutuphane); www.tigem.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
+   },
+   {
+    "kurum": "tigem",
+    "url": "https://www.tigem.gov.tr/Folder/GosterimDetayDosyasi/73a95a9f-db1b-48a5-934a-1381620afc69.pdf",
+    "ne": "TİGEM 2024 Yılı Hayvancılık Sektör Raporu",
+    "kanit": "Canlı ölçüm 21 Ara 2026 (/Bilgi/Kutuphane); www.tigem.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
+   },
+   {
+    "kurum": "tigem",
+    "url": "https://www.tigem.gov.tr/Folder/GosterimDetayDosyasi/5748ae0a-ecd7-4800-88ea-ca16eb92c649.pdf",
+    "ne": "TİGEM 2024 Yılı Tohumculuk Sektör Raporu",
+    "kanit": "Canlı ölçüm 21 Ara 2026 (/Bilgi/Kutuphane); www.tigem.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
+   },
+   {
+    "kurum": "tigem",
+    "url": "https://www.tigem.gov.tr/Folder/GosterimDetayDosyasi/1987e059-1928-456d-b787-d641a538eafe.pdf",
+    "ne": "TİGEM Sertifikalı Tohumluk Fiyatları",
+    "kanit": "Canlı ölçüm 21 Ara 2026 (/Bilgi/Fiyatlar); www.tigem.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
+   },
+   {
+    "kurum": "tigem",
+    "url": "https://www.tigem.gov.tr/Folder/GosterimDetayDosyasi/194d01bc-0cbf-4d6a-95dd-5f1ab4aa537b.pdf",
+    "ne": "TİGEM Damızlık Büyükbaş (Sığır) Satış Fiyatları",
+    "kanit": "Canlı ölçüm 21 Ara 2026 (/Bilgi/Fiyatlar); www.tigem.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
+   },
+   {
+    "kurum": "tigem",
+    "url": "https://www.tigem.gov.tr/Folder/GosterimDetayDosyasi/8f4e5bfe-18a3-4055-8fca-0ffbea669abc.pdf",
+    "ne": "TİGEM Damızlık Küçükbaş Satış Fiyatları",
+    "kanit": "Canlı ölçüm 21 Ara 2026 (/Bilgi/Fiyatlar); www.tigem.gov.tr robots.txt HTTP 404 (RFC 9309: izinli)"
    }
   ],
   "tarayici_belgeleri": [

@@ -421,6 +421,21 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["patent_kanallari"] = bundle.get("patent_kanallari") or (onceki_durum(status_path).get("patent_kanallari"))
     status["tob_erisim"] = bundle.get("tob_erisim") or (onceki_durum(status_path).get("tob_erisim"))
     status["tob_belge"] = bundle.get("tob_belge") or (onceki_durum(status_path).get("tob_belge"))
+    tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
+    if isinstance(tuik_rep, dict):
+        status["tuik_sdmx"] = {
+            "status": tuik_rep.get("status"),
+            "checked_at": tuik_rep.get("checked_at"),
+            "expected_flows": tuik_rep.get("expected_flows"),
+            "ok_flows": tuik_rep.get("ok_flows", len(tuik_rep.get("flows") or {})),
+            "zero_row_flows": tuik_rep.get("zero_row_flows") or [],
+            "error_count": tuik_rep.get("error_count", len(tuik_rep.get("errors") or [])),
+            "errors": (tuik_rep.get("errors") or [])[:5],
+            "warnings": (tuik_rep.get("warnings") or [])[:5],
+            "merged": tuik,
+        }
+    else:
+        status["tuik_sdmx"] = onceki_durum(status_path).get("tuik_sdmx")
     if status_path:
         path = Path(status_path)
         temp = path.with_suffix(".tmp")
