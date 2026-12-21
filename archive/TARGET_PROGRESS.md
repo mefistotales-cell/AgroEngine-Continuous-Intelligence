@@ -2,7 +2,7 @@
 
 Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
 
-Durumlara göre kayıtlar: aday 34666, künye 467, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 34700, künye 467, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -29,11 +29,11 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 2425 / 18526 (%13.09), çelişkili anahtar 973
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-11 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-15 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-17 | en_yuksek → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-11 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-18 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-08 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-09 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-10 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-14 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-16 | en_dusuk → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 34, teknoloji 0; nedenler {'research': {'atıf': 34}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19380
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
@@ -54,7 +54,7 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 4 | yolunda |
 | Maliyet verisi olan il | 1 | 81 (2027-12-07) | 3 | geride |
 | Göstergelerde kapsanan ülke/bölge | 8 | 30 (2027-03-07) | 5 | yolunda |
-| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 97.3 | 98 (2027-01-07) | — | geride |
+| Araştırma döngüsü başarı oranı (son 7 gün, sunucu) | 97.4 | 98 (2027-01-07) | — | geride |
 | Kaynak gösterme (kanıt sözleşmesi uyumu) | 100.0 | 100 (2027-01-07) | — | yolunda |
 | Sayısal verilerde dönem ve birim | 98.7 | 100 (2027-01-07) | — | geride |
 | Mükerrer bilgi oranı | 0.43 | 0.99 (2027-01-07) | — | yolunda |
