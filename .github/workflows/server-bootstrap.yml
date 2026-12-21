@@ -1,6 +1,9 @@
 name: Server bootstrap
 # Yayın kapısı (editör, 16 Aralık 2026): main birleştirmesi ve bu kurulum ancak GitHub yayını
 # çıktıktan, editör bilgilendirilip onayladıktan sonra o yayın etiketine yapılır. Yayından önce yok.
+# Kapı iş akışına bağlıdır (21 Aralık 2026, scripts/server/yayin_kapisi.py): deploy için release alanına
+# yayımlanmış bir kod yayını etiketi (v... / surum-...) yazılır, confirm alanına aynı etiket yazılır (editör
+# onayı); etiket main'de olmalıdır. Sunucu main'in ucuna değil, o etiketin commit'ine kurulur.
 # Kayıt atlanmaz: tarama, sınıflama, motor ataması ve motor devrinde her kayıt tek tek işlenir.
 # Atlanan olursa raporda Atlananlar (neden, sayı); yoksa yok, 0. İşlenen + atlanan = giren.
 # Bu yorum iş akışının adımlarını değiştirmez.
@@ -18,8 +21,12 @@ on:
         default: check
         type: choice
         options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum, bridge-setup, bridge-status, panel-setup, panel-status]
+      release:
+        description: 'deploy: kurulacak yayın etiketi (v... veya surum-...; yayımlanmış, main üzerinde)'
+        required: false
+        default: ''
       confirm:
-        description: 'disable-password için EVET yazın'
+        description: 'disable-password için EVET; deploy için yayın etiketini aynen yazın (editör onayı)'
         required: false
         default: ''
   pull_request:
@@ -86,6 +93,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - name: Yayın kapısı (deploy yalnız yayımlanmış, editörün onayladığı, main'deki yayın etiketine)
+        # Editör kararı 16 Aralık 2026, iş akışına bağlandı 21 Aralık 2026. Kapı kapalıysa anahtarlar dahil
+        # sunucuya hiçbir şey gönderilmez (bu adım bağlantı ve anahtar adımlarından öncedir).
+        id: yayin
+        if: inputs.step == 'deploy'
+        env:
+          RELEASE: ${{ inputs.release }}
+          GH_TOKEN: ${{ github.token }}
+          MAIN_SHA: ${{ github.sha }}
+        run: python3 scripts/server/yayin_kapisi.py
       - name: Sırları denetle
         run: |
           for v in HOST PORT USER_NAME; do
@@ -255,7 +272,17 @@ jobs:
         if: inputs.step != 'dispatch-token' && (github.ref == 'refs/heads/main' || inputs.step == 'check' || inputs.step == 'status')
         env:
           REF: ${{ github.ref }}
+          # deploy: yayın kapısının çözdüğü etiket commit'i; öteki adımlar DEPLOY_REF kullanmaz.
+          YAYIN_SHA: ${{ steps.yayin.outputs.deploy_ref }}
         run: |
+          KURULACAK="$GITHUB_SHA"
+          if [ "$STEP" = "deploy" ]; then
+            # Kapının çıktısı yoksa main'in ucuna düşülmez (fail-closed).
+            if ! printf '%s' "$YAYIN_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "::error::Yayın kapısı commit vermedi; kurulum yapılmadı."; exit 1
+            fi
+            KURULACAK="$YAYIN_SHA"
+          fi
           # Sunucuda root ile çalışacak betik: main'de dalın kendi betiği; main dışında yalnız check/status ve main'in betiği.
           SCRIPT=scripts/server/bootstrap.sh
           if [ "$REF" != "refs/heads/main" ]; then
@@ -264,7 +291,7 @@ jobs:
           echo "Betik: $SCRIPT"
           ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
               -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 "$USER_NAME@$HOST" \
-              "SSH_PORT=$PORT DEPLOY_REF=$GITHUB_SHA bash -s -- $STEP" < "$SCRIPT"
+              "SSH_PORT=$PORT DEPLOY_REF=$KURULACAK bash -s -- $STEP" < "$SCRIPT"
       - name: Şifre kapatıldıktan sonra anahtarla yeniden bağlan
         if: inputs.step == 'disable-password' && github.ref == 'refs/heads/main'
         run: |

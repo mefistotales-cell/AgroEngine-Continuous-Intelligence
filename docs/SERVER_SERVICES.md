@@ -1,6 +1,6 @@
 # Sunucu servisleri (V10-C başlangıcı)
 
-**Yayın kapısı (16 Aralık 2026).** Kurulum (`deploy`) ve sunucunun yayın etiketine çekilmesi ancak GitHub yayını çıktıktan ve editör onayladıktan sonra yapılır. Yayından önce birleştirme ve kurulum yoktur.
+**Yayın kapısı (16 Aralık 2026).** Kurulum (`deploy`) ve sunucunun yayın etiketine çekilmesi ancak GitHub yayını çıktıktan ve editör onayladıktan sonra yapılır. Yayından önce birleştirme ve kurulum yoktur. **İş akışına bağlı (21 Aralık 2026):** Server bootstrap `deploy` adımı `scripts/server/yayin_kapisi.py` geçmeden çalışmaz. Koşullar: `release` alanı bir kod yayını etiketi (`v…` veya `surum-…`; `archive-*`, `veri-*` veri yayınları kurulamaz); bu etiketle yayımlanmış GitHub yayını var (taslak ve ön sürüm değil); etiketin commit'i `main`'de; editör onayı olarak `confirm` alanına etiket adı aynen yazılmış. Sunucu `main`'in ucuna değil, etiketin commit'ine kurulur. Bir koşul tutmazsa ya da GitHub API'ye ulaşılamazsa sunucuya hiçbir şey gönderilmez (anahtarlar dahil).
 
 **Kayıt atlanmaz.** Tarama, sınıflama, motor ataması ve motor devrinde her kayıt tek tek işlenir. Raporda **Atlananlar**: neden ve sayı, yoksa `yok, 0`. İşlenen + atlanan = giren.
 
