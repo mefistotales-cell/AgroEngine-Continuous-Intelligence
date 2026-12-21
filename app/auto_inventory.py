@@ -7,7 +7,7 @@ fark (delta) üretir.
 
 Kurallar:
 - Yalnız katı alan beyaz-listesi (strict allowlist) kullanılır; ham metin,
-  kişisel veri (PII), e-posta, telefon, token, sır veya maliyetlendirme alanı
+  kişisel veri (PII), e-posta, telefon, token veya sır
   asla envantere yazılmaz.
 - Şema doğrulaması (config/schemas/auto_inventory.schema.json) ve PII/sır
   sızıntı kontrolü geçmeden diske yazılmaz (fail-closed).
@@ -62,6 +62,18 @@ RECORD_TYPES = (
     "research_science",
     "agtech",
     "document",
+    # Arşivin tamamı (21 Aralık 2026): her bilgi tablosu envanterdedir.
+    "hayvancilik",
+    "gosterge",
+    "maliyet",
+    "karsilastirma",
+    "capraz_dogrulama",
+    "aday",
+    "fizibilite",
+    "karar",
+    "analiz",
+    "denetim",
+    "tuik_serisi",
 )
 
 RECORD_TYPE_TR = {
@@ -76,7 +88,6 @@ RECORD_TYPE_TR = {
 }
 
 PASSIVE_STATUSES = frozenset({"manual_review", "disabled", "passive", "inactive", "archived", "rejected"})
-EXCLUDED_COST_KINDS = frozenset({"production_cost", "cost", "maliyet", "maliyetlendirme"})
 
 # Sıfır-PII ve sır sızıntı kuralları (fail-closed)
 _PEM_RE = re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")
@@ -102,7 +113,6 @@ _IPV6_RE = re.compile(
     r"(?<![A-Za-z0-9:])::(?:[0-9a-fA-F]{1,4}:){0,5}[0-9a-fA-F]{1,4}(?![A-Za-z0-9:])"
 )
 _EV_YOLU_RE = re.compile(r"/(?:home|Users)/[A-Za-z0-9._\-]+")
-_COST_KEY_RE = re.compile(r"(?i)(?:^cost_|_cost$|^maliyet|maliyetlendirme)")
 
 _SIZINTI_KURALLARI: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("pem_anahtar", _PEM_RE),
@@ -131,14 +141,12 @@ def _find_pii_matches(text: str) -> list[str]:
 
 
 def assert_no_pii_or_secrets(payload: Any) -> None:
-    """Veri yapısında PII, sır veya yasaklı maliyet anahtarı varsa hata fırlatır (fail-closed)."""
+    """Veri yapısında PII ya da sır varsa hata fırlatır (fail-closed)."""
 
     def _walk(node: Any, path: str) -> None:
         if isinstance(node, dict):
             for k, v in node.items():
                 key_str = str(k)
-                if _COST_KEY_RE.search(key_str):
-                    raise InventorySecurityError(f"Yasaklı maliyet anahtarı tespit edildi: {path}.{key_str}")
                 hits = _find_pii_matches(key_str)
                 if hits:
                     raise InventorySecurityError(f"Anahtarda PII/sır tespit edildi ({','.join(hits)}): {path}")
@@ -193,7 +201,7 @@ def _clean_topics(raw_topics: Any) -> list[str]:
     seen: set[str] = set()
     for p in parts:
         cleaned = _clean_token(p, max_len=60, default="")
-        if not cleaned or _COST_KEY_RE.search(cleaned):
+        if not cleaned:
             continue
         low = cleaned.lower()
         if low not in seen:
@@ -232,6 +240,7 @@ def classify_incoming_record(
     default_method: str = UNSPECIFIED,
     default_status: str = "observed",
     canonical_hint: str = "",
+    content_digest: str = "",
 ) -> tuple[str, dict[str, Any]] | None:
     """Ham bir giren kaydı yalnız izinli sınıflandırma alanlarına projekte eder.
 
@@ -241,8 +250,6 @@ def classify_incoming_record(
         raise ValueError(f"Geçersiz record_type: {record_type}")
 
     raw_kind = str(raw.get("kind") or raw.get("category") or raw.get("type") or default_kind).strip()
-    if raw_kind.lower() in EXCLUDED_COST_KINDS or _COST_KEY_RE.search(raw_kind):
-        return None
 
     payload = raw.get("payload") if isinstance(raw.get("payload"), dict) else {}
 
@@ -324,6 +331,7 @@ def classify_incoming_record(
         discovery_method,
         status,
         ingested_at,
+        *((str(content_digest),) if content_digest else ()),
     )
 
     summary = {
@@ -359,9 +367,11 @@ def _collect_from_knowledge_file(path: Path | None) -> list[tuple[str, dict[str,
     for item in entries:
         if not isinstance(item, dict):
             continue
+        ipucu = f"knowledge_entries|{item.get('kind')}|{item.get('key')}" if item.get("kind") and item.get("key") else ""
         res = classify_incoming_record(
             item,
             record_type="knowledge_entry",
+            canonical_hint=ipucu,
             default_source_id="knowledge_entries",
             default_kind="research",
             default_method="curated",
@@ -529,118 +539,240 @@ def _collect_from_extra_dirs(extra_dirs: list[Path]) -> list[tuple[str, dict[str
     return out
 
 
-def _collect_from_archive(archive_path: Path | None) -> list[tuple[str, dict[str, Any]]]:
-    if not archive_path or not archive_path.is_file():
-        return []
+# Arşiv tabloları (research.duckdb). Her bilgi tablosu tek tek tanımlıdır; kimlik tablonun birincil anahtarıdır
+# (arşivin kendi tanımı: ör. knowledge_entries'te aynı adresin farklı içerikli günleri ayrı kayıttır).
+# alan: sınıflandırma alanı -> sütun(lar) (ilk dolu olan). json: JSON metni olarak saklanan sütunlar.
+# ozet: içerik özeti sütunu (yoksa satırın tamamından hesaplanır; içerik değişince kayıt "güncellenen" olur).
+# sira: aynı kimliğin birden çok satırı varsa (sürüm tabloları) ilk okunan son sürümdür.
+ARSIV_TABLOLARI: dict[str, dict[str, Any]] = {
+    "knowledge_entries": {"tur": "knowledge_entry", "kaynak": "archive_knowledge", "kind": "research", "yontem": "archive",
+                          "durum": "verified", "json": ("payload", "sources"), "ozet": "digest",
+                          "alan": {"kind": ("kind",), "recorded": ("recorded",), "sources": ("sources",), "payload": ("payload",)}},
+    "intake_versions": {"tur": "archive_record", "kaynak": "intake_versions", "kind": "news", "yontem": "archive",
+                        "durum": "observed", "kimlik": ("identity",), "json": ("payload",), "ozet": "digest",
+                        "sira": "identity, first_seen DESC, digest",
+                        "alan": {"first_seen": ("first_seen",), "payload": ("payload",)}},
+    "open_data_records": {"tur": "open_data", "kaynak": "open_data_records", "kind": "open_data", "yontem": "api",
+                          "durum": "observed",
+                          "alan": {"source": ("source",), "kind": ("kind",), "region": ("region",), "period": ("period",),
+                                   "recorded": ("recorded",)}},
+    "source_files": {"tur": "document", "kaynak": "source_files", "kind": "document", "yontem": "download",
+                     "durum": "observed", "kimlik": ("url",), "ozet": "sha256",
+                     "alan": {"url": ("url",), "date": ("last_modified",)}},
+    "livestock_records": {"tur": "hayvancilik", "kaynak": "livestock_records", "kind": "hayvancilik", "yontem": "archive",
+                          "durum": "observed", "ozet": "sha256",
+                          "alan": {"url": ("kaynak_url",), "kind": ("tur",), "region": ("ulke", "il"),
+                                   "date": ("yayin_tarihi", "donem", "first_seen"), "status": ("kanit_duzeyi",)}},
+    "indicator_observations": {"tur": "gosterge", "kaynak": "indicator_observations", "kind": "gosterge",
+                               "yontem": "archive", "durum": "observed", "json": ("payload",),
+                               "alan": {"kind": ("metric",), "region": ("region",), "date": ("recorded_at", "period"),
+                                        "payload": ("payload",)}},
+    "indicator_verifications": {"tur": "gosterge", "kaynak": "indicator_verifications", "kind": "gosterge_dogrulama",
+                                "yontem": "archive", "durum": "observed",
+                                "alan": {"source": ("source",), "region": ("region",), "status": ("status",),
+                                         "date": ("last_checked", "period")}},
+    "cost_observations": {"tur": "maliyet", "kaynak": "cost_observations", "kind": "maliyet", "yontem": "archive",
+                          "durum": "observed",
+                          "alan": {"source": ("institution", "source"), "region": ("region",), "status": ("status",),
+                                   "method": ("method",), "date": ("last_seen", "period")}},
+    "comparisons": {"tur": "karsilastirma", "kaynak": "comparisons", "kind": "karsilastirma", "yontem": "archive",
+                    "durum": "observed", "ozet": "digest", "json": ("payload",),
+                    "alan": {"kind": ("type",), "region": ("world_region",), "status": ("status",),
+                             "date": ("recorded_at", "last_seen")}},
+    "cross_verifications": {"tur": "capraz_dogrulama", "kaynak": "cross_verifications", "kind": "capraz_dogrulama",
+                            "yontem": "archive", "durum": "observed",
+                            "alan": {"region": ("region",), "status": ("status",), "method": ("method",),
+                                     "date": ("checked_at", "period")}},
+    "turkey_candidates": {"tur": "aday", "kaynak": "turkey_candidates", "kind": "turkiye_adayi",
+                          "yontem": "arama", "durum": "aday",
+                          "alan": {"url": ("url",), "date": ("last_seen", "first_seen")}, "sabit": {"region": "Türkiye"}},
+    "world_candidates": {"tur": "aday", "kaynak": "world_candidates", "kind": "dunya_adayi", "yontem": "arama",
+                         "durum": "aday",
+                         "alan": {"url": ("url",), "region": ("country_tld",), "language": ("lang",),
+                                  "date": ("last_seen", "first_seen")}},
+    "feasibility_studies": {"tur": "fizibilite", "kaynak": "feasibility_studies", "kind": "fizibilite",
+                            "yontem": "archive", "durum": "observed", "ozet": "digest",
+                            "alan": {"status": ("status",), "date": ("recorded_at",)}},
+    "decisions": {"tur": "karar", "kaynak": "decisions", "kind": "editor_karari", "yontem": "editor",
+                  "durum": "observed", "alan": {"status": ("verdict",), "date": ("decided_at",)}},
+    "analysis_queue": {"tur": "analiz", "kaynak": "analysis_queue", "kind": "analiz", "yontem": "archive",
+                       "durum": "observed",
+                       "alan": {"kind": ("kind",), "status": ("status",), "date": ("updated_at", "created_at")}},
+    "audit_results": {"tur": "denetim", "kaynak": "audit_results", "kind": "orneklem_denetimi", "yontem": "editor",
+                      "durum": "observed", "alan": {"status": ("verdict",), "date": ("recorded_at",)}},
+}
+
+# Bilgi değil, işletim kaydı olan tablolar: envantere kayıt olarak girmez, kapsam raporunda nedeniyle görünür.
+ISLETIM_TABLOLARI: dict[str, str] = {
+    "intake_sightings": "görülme günlüğü (kayıtlar intake_versions'ta)",
+    "livestock_identity": "kimlik eşleme tablosu (kayıtlar livestock_records'ta)",
+    "livestock_versions": "sürüm geçmişi (kayıtlar livestock_records'ta)",
+    "kaynak_ortam_basari": "kaynak erişim istatistiği",
+    "erisim_hafizasi": "kaynak erişim hafızası",
+    "model_usage": "yapay zekâ kullanım günlüğü",
+    "review_queue_listings": "editör kuyruğu listeleme günlüğü",
+    "run_ledger": "döngü defteri",
+    "search_engine_runs": "arama motoru günlüğü",
+    "server_packages": "sunucu paket günlüğü",
+    "server_runs": "sunucu koşu günlüğü",
+    "server_source_status": "kaynak sağlık günlüğü",
+    "source_yield": "kaynak verim istatistiği",
+    "target_progress": "hedef raporu",
+    "cost_doc_progress": "belge işleme ilerlemesi",
+}
+
+# TÜİK (tuik.duckdb, arşivin yanında): ~737 bin gözlem tek tek parmak izine alınmaz; seri düzeyinde envantere girer
+# (her akış, her kaynak/gösterge/ürün serisi bir kayıt). Satır sayıları kapsam raporunda eksiksiz görünür.
+TUIK_SERILERI: dict[str, dict[str, Any]] = {
+    "tuik_flows": {"sql": "SELECT flow AS k1, '' AS k2, kind, status, sha256 AS ozet, last_changed AS tarih, 1 AS n "
+                          "FROM tuik_flows", "kaynak": "tuik_flows"},
+    "tuik_observations": {"sql": "SELECT flow AS k1, series AS k2, any_value(kind) AS kind, 'observed' AS status, "
+                                 "count(*) || ':' || max(period) || ':' || max(last_seen) || ':' || coalesce(sum(try_cast(value AS DOUBLE)), 0) AS ozet, "
+                                 "max(last_seen) AS tarih, count(*) AS n FROM tuik_observations GROUP BY flow, series",
+                          "kaynak": "tuik_sdmx"},
+    "regional_statistics": {"sql": "SELECT source || '|' || metric AS k1, coalesce(product, product_code, '') AS k2, "
+                                   "metric AS kind, 'observed' AS status, "
+                                   "count(*) || ':' || max(year) || ':' || coalesce(sum(try_cast(value AS DOUBLE)), 0) AS ozet, "
+                                   "max(year) AS tarih, count(*) AS n FROM regional_statistics "
+                                   "GROUP BY source, metric, coalesce(product, product_code, '')",
+                            "kaynak": "tuik_medas"},
+}
+
+
+def _tablo_sutunlari(db, tablo: str) -> list[str]:
+    return [r[1] for r in db.execute(f"PRAGMA table_info('{tablo}')").fetchall()]
+
+
+def _birincil_anahtar(db, tablo: str) -> list[str]:
+    for (cols,) in db.execute(
+        "SELECT constraint_column_names FROM duckdb_constraints() "
+        "WHERE table_name = ? AND constraint_type = 'PRIMARY KEY'", [tablo]
+    ).fetchall():
+        return [str(c) for c in cols]
+    return []
+
+
+def _json_coz(deger: Any, bos: Any) -> Any:
+    if isinstance(deger, str):
+        try:
+            return json.loads(deger)
+        except json.JSONDecodeError:
+            return bos
+    return deger if deger is not None else bos
+
+
+def _tablo_oku(db, tablo: str, spec: dict[str, Any], out: list[tuple[str, dict[str, Any]]]) -> int:
+    cols = _tablo_sutunlari(db, tablo)
+    kimlik = [c for c in (spec.get("kimlik") or _birincil_anahtar(db, tablo) or cols) if c in cols]
+    sira = spec.get("sira") or "ALL"
+    rows = db.execute(f'SELECT * FROM "{tablo}" ORDER BY {sira}').fetchall()
+    json_cols = set(spec.get("json") or ())
+    alinan = 0
+    for row in rows:
+        satir = dict(zip(cols, row, strict=False))
+        rec: dict[str, Any] = dict(spec.get("sabit") or {})
+        for hedef, kaynaklar in (spec.get("alan") or {}).items():
+            for c in kaynaklar:
+                v = satir.get(c)
+                if v not in (None, ""):
+                    rec[hedef] = _json_coz(v, {} if c == "payload" else []) if c in json_cols else v
+                    break
+        ozet_col = spec.get("ozet")
+        ozet = satir.get(ozet_col) if ozet_col else None
+        if not ozet:
+            ozet = _sha16(json.dumps(satir, ensure_ascii=False, sort_keys=True, default=str))
+        ipucu = tablo + "|" + "|".join(str(satir.get(c)) for c in kimlik)
+        res = classify_incoming_record(
+            rec,
+            record_type=spec["tur"],
+            default_source_id=spec["kaynak"],
+            default_kind=spec["kind"],
+            default_method=spec["yontem"],
+            default_status=spec["durum"],
+            canonical_hint=ipucu,
+            content_digest=str(ozet),
+        )
+        if res is not None:
+            out.append(res)
+            alinan += 1
+    return alinan
+
+
+def _kapsam_satiri(tablo: str, satir: int, alinan: int, durum: str, neden: str = "") -> dict[str, Any]:
+    return {"tablo": tablo, "satir": int(satir), "alinan": int(alinan), "durum": durum, "neden": neden}
+
+
+def _collect_from_archive_kapsamli(
+    archive_path: Path | None, tuik_path: Path | None = None
+) -> tuple[list[tuple[str, dict[str, Any]]], list[dict[str, Any]]]:
+    """Arşivin her tablosunu okur. Dönüş: (kayıtlar, kapsam). Kapsam her tabloyu hesaba katar: envanterde,
+    seri düzeyinde, işletim kaydı (nedeniyle) ya da tanımsız (yeni tablo: sessizce kaybolmaz, raporda görünür)."""
     out: list[tuple[str, dict[str, Any]]] = []
-    try:
-        with open_archive_db(archive_path, read_only=True) as db:
-            tables = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
-
-            if "knowledge_entries" in tables:
-                cols = [r[1] for r in db.execute("PRAGMA table_info('knowledge_entries')").fetchall()]
-                want = [c for c in ("kind", "key", "digest", "payload", "recorded", "sources") if c in cols]
-                if want:
-                    rows = db.execute(f"SELECT {', '.join(want)} FROM knowledge_entries ORDER BY ALL").fetchall()
-                    for row in rows:
-                        rec = dict(zip(want, row, strict=False))
-                        if isinstance(rec.get("payload"), str):
-                            try:
-                                rec["payload"] = json.loads(rec["payload"])
-                            except json.JSONDecodeError:
-                                rec["payload"] = {}
-                        if isinstance(rec.get("sources"), str):
-                            try:
-                                rec["sources"] = json.loads(rec["sources"])
-                            except json.JSONDecodeError:
-                                rec["sources"] = []
+    kapsam: list[dict[str, Any]] = []
+    if archive_path and archive_path.is_file():
+        try:
+            with open_archive_db(archive_path, read_only=True) as db:
+                for (tablo,) in sorted(db.execute("SHOW TABLES").fetchall()):
+                    n = db.execute(f'SELECT count(*) FROM "{tablo}"').fetchone()[0]
+                    if tablo in ARSIV_TABLOLARI:
+                        alinan = _tablo_oku(db, tablo, ARSIV_TABLOLARI[tablo], out)
+                        kapsam.append(_kapsam_satiri(tablo, n, alinan, "envanterde"))
+                    elif tablo in ISLETIM_TABLOLARI:
+                        kapsam.append(_kapsam_satiri(tablo, n, 0, "isletim_kaydi", ISLETIM_TABLOLARI[tablo]))
+                    else:
+                        kapsam.append(_kapsam_satiri(tablo, n, 0, "tanimsiz", "yeni tablo: envanter tanımı eklenmeli"))
+        except (duckdb.Error, OSError, RuntimeError) as exc:
+            kapsam.append(_kapsam_satiri("research.duckdb", 0, 0, "okunamadi", type(exc).__name__))
+    if tuik_path is None and archive_path is not None:
+        tuik_path = archive_path.with_name("tuik.duckdb")
+    if tuik_path and tuik_path.is_file():
+        try:
+            with open_archive_db(tuik_path, read_only=True) as db:
+                for (tablo,) in sorted(db.execute("SHOW TABLES").fetchall()):
+                    n = db.execute(f'SELECT count(*) FROM "{tablo}"').fetchone()[0]
+                    spec = TUIK_SERILERI.get(tablo)
+                    if not spec:
+                        kapsam.append(_kapsam_satiri(f"tuik.{tablo}", n, 0, "tanimsiz", "yeni TÜİK tablosu"))
+                        continue
+                    alinan = 0
+                    for k1, k2, kind, status, ozet, tarih, _say in db.execute(spec["sql"] + " ORDER BY 1, 2").fetchall():
                         res = classify_incoming_record(
-                            rec,
-                            record_type="knowledge_entry",
-                            default_source_id="archive_knowledge",
-                            default_kind="research",
-                            default_method="archive",
-                            default_status="verified",
-                        )
-                        if res is not None:
-                            out.append(res)
-
-            if "intake_versions" in tables:
-                cols = [r[1] for r in db.execute("PRAGMA table_info('intake_versions')").fetchall()]
-                want = [c for c in ("identity", "digest", "payload", "first_seen") if c in cols]
-                if want:
-                    rows = db.execute(f"SELECT {', '.join(want)} FROM intake_versions ORDER BY ALL").fetchall()
-                    for row in rows:
-                        rec = dict(zip(want, row, strict=False))
-                        if isinstance(rec.get("payload"), str):
-                            try:
-                                rec["payload"] = json.loads(rec["payload"])
-                            except json.JSONDecodeError:
-                                rec["payload"] = {}
-                        res = classify_incoming_record(
-                            rec,
-                            record_type="archive_record",
-                            default_source_id="intake_versions",
-                            default_kind="news",
-                            default_method="archive",
-                            default_status="observed",
-                        )
-                        if res is not None:
-                            out.append(res)
-
-            if "open_data_records" in tables:
-                cols = [r[1] for r in db.execute("PRAGMA table_info('open_data_records')").fetchall()]
-                want = [c for c in ("source", "kind", "region", "period", "recorded", "key", "id") if c in cols]
-                if want:
-                    rows = db.execute(f"SELECT {', '.join(want)} FROM open_data_records ORDER BY ALL").fetchall()
-                    for row in rows:
-                        rec = dict(zip(want, row, strict=False))
-                        res = classify_incoming_record(
-                            rec,
-                            record_type="open_data",
-                            default_source_id="open_data_records",
-                            default_kind="open_data",
+                            {"kind": kind, "status": status, "date": tarih, "region": "Türkiye"},
+                            record_type="tuik_serisi",
+                            default_source_id=spec["kaynak"],
+                            default_kind="tuik",
                             default_method="api",
                             default_status="observed",
+                            canonical_hint=f"tuik.{tablo}|{k1}|{k2}",
+                            content_digest=str(ozet),
                         )
                         if res is not None:
                             out.append(res)
+                            alinan += 1
+                    kapsam.append(_kapsam_satiri(f"tuik.{tablo}", n, alinan, "seri_duzeyinde",
+                                                 f"{n} satır, {alinan} seri olarak"))
+        except (duckdb.Error, OSError, RuntimeError) as exc:
+            kapsam.append(_kapsam_satiri("tuik.duckdb", 0, 0, "okunamadi", type(exc).__name__))
+    return out, kapsam
 
-            if "source_files" in tables:
-                cols = [r[1] for r in db.execute("PRAGMA table_info('source_files')").fetchall()]
-                want = [c for c in ("url", "sha256", "last_modified") if c in cols]
-                if want:
-                    rows = db.execute(f"SELECT {', '.join(want)} FROM source_files ORDER BY ALL").fetchall()
-                    for row in rows:
-                        rec = dict(zip(want, row, strict=False))
-                        res = classify_incoming_record(
-                            rec,
-                            record_type="document",
-                            default_source_id="source_files",
-                            default_kind="document",
-                            default_method="download",
-                            default_status="observed",
-                        )
-                        if res is not None:
-                            out.append(res)
-    except (duckdb.Error, OSError, RuntimeError):
-        return out
-    return out
+
+def _collect_from_archive(archive_path: Path | None) -> list[tuple[str, dict[str, Any]]]:
+    """Geriye dönük: yalnız kayıtlar (TÜİK kardeş dosyası dahil, varsa)."""
+    return _collect_from_archive_kapsamli(archive_path)[0]
 
 
 def _deduplicate_records(
     collected: list[tuple[str, dict[str, Any]]],
 ) -> tuple[dict[str, dict[str, Any]], int]:
+    # Tekrar yalnız aynı kimliktir (kanonik anahtar). Sınıflandırma alanları aynı olan farklı kayıtlar (aynı gün aynı
+    # kaynaktan iki haber) tekrar sayılmaz; parmak izi yalnız değişiklik tespiti (delta) içindir.
     unique: dict[str, dict[str, Any]] = {}
-    seen_fps: set[str] = set()
     duplicates = 0
     for key, rec in collected:
-        fp = rec["fingerprint"]
-        if key in unique or fp in seen_fps:
+        if key in unique:
             duplicates += 1
             continue
         unique[key] = rec
-        seen_fps.add(fp)
     return unique, duplicates
 
 
@@ -725,6 +857,7 @@ def build_auto_inventory(
     extra_dirs: list[Path | str] | None = None,
     previous_snapshot: dict[str, Any] | None = None,
     now_utc: datetime | None = None,
+    tuik_path: Path | str | None = None,
 ) -> dict[str, Any]:
     """Kaynak kataloğu + giren bilgi kayıtlarını tarayıp şemaya uygun tam anlık görüntü üretir."""
     now = now_utc or datetime.now(timezone.utc)
@@ -744,8 +877,13 @@ def build_auto_inventory(
         collected.extend(_collect_from_reviewed_dir(Path(reviewed_dir)))
     if run_out is not None:
         collected.extend(_collect_from_run_out(Path(run_out)))
-    if archive_path is not None:
-        collected.extend(_collect_from_archive(Path(archive_path)))
+    kapsam: list[dict[str, Any]] = []
+    if archive_path is not None or tuik_path is not None:
+        arsiv_kayit, kapsam = _collect_from_archive_kapsamli(
+            Path(archive_path) if archive_path is not None else None,
+            Path(tuik_path) if tuik_path is not None else None,
+        )
+        collected.extend(arsiv_kayit)
     if extra_dirs:
         collected.extend(_collect_from_extra_dirs([Path(d) for d in extra_dirs]))
 
@@ -788,6 +926,7 @@ def build_auto_inventory(
             "bilgi_delta": bilgi_delta,
         },
         "kaynak_envanteri": kaynak_inv,
+        "arsiv_kapsami": kapsam,
         "bilgi_envanteri": {
             "toplam": len(unique_records),
             "kirilimlar": _build_record_breakdowns(unique_records),
@@ -889,6 +1028,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="AgroEngine otonom giren bilgi ve kaynak envanteri")
     ap.add_argument("--sources", default=str(DEFAULT_SOURCES))
     ap.add_argument("--archive", default=None)
+    ap.add_argument("--tuik-archive", default=None, help="tuik.duckdb (verilmezse arşivin yanındaki)")
     ap.add_argument("--run-out", default=None)
     ap.add_argument("--knowledge-file", default=str(DEFAULT_KNOWLEDGE_FILE))
     ap.add_argument("--reviewed-dir", default=str(DEFAULT_REVIEWED_DIR))
@@ -909,6 +1049,7 @@ def main(argv: list[str] | None = None) -> int:
         reviewed_dir=args.reviewed_dir,
         extra_dirs=args.extra_dir,
         previous_snapshot=prev_snap if isinstance(prev_snap, dict) else None,
+        tuik_path=Path(args.tuik_archive) if args.tuik_archive else None,
     )
     validate_snapshot(snapshot)
 

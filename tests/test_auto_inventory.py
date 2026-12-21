@@ -92,7 +92,7 @@ def test_otomatik_siniflandirma_ve_tekillestirme(tmp_path: Path):
                     "sources": ["https://doi.org/10.1234/bugday.2026"],
                     "payload": {"subjects": ["wheat", "irrigation"], "location": "Türkiye", "year": 2026},
                 },
-                # Maliyetlendirme kaydı -> dışlanmalı
+                # Maliyet kaydı -> envantere alınır (editör, 21 Aralık 2026: maliyet verisi dışlanmaz)
                 {
                     "kind": "production_cost",
                     "key": "yem-maliyeti-2026",
@@ -164,7 +164,7 @@ def test_otomatik_siniflandirma_ve_tekillestirme(tmp_path: Path):
     assert snap["pii_icermiyor"] is True
     assert snap["toplam_kaynak"] == 2
     assert snap["aktif_kaynak"] == 2
-    assert snap["toplam_bilgi_kaydi"] == 4  # 1 knowledge + 1 intake_news + 1 reviewed + 1 archive (maliyet hariç)
+    assert snap["toplam_bilgi_kaydi"] == 5  # 2 knowledge (biri maliyet) + 1 intake_news + 1 reviewed + 1 archive
     assert snap["tekillestirilen_tekrar"] == 2
     assert snap["delta"]["ilk_kosu"] is True
 
@@ -173,7 +173,8 @@ def test_otomatik_siniflandirma_ve_tekillestirme(tmp_path: Path):
     assert "kopyalanmamalıdır" not in raw_dump
     assert "Ham haber içeriği" not in raw_dump
     assert "ali@ornek.com" not in raw_dump
-    assert "production_cost" not in raw_dump
+    assert "production_cost" in raw_dump  # tür olarak sınıflandırılır; değeri (12500) yazılmaz
+    assert "12500" not in raw_dump
 
 
 def test_delta_hesabi_yeni_guncellenen_pasiflesen(tmp_path: Path):
@@ -292,15 +293,15 @@ def test_pii_ve_sir_sizintisi_yazimi_engeller_fail_closed(tmp_path: Path, bad_va
     assert not out_path.exists()
 
 
-def test_maliyet_anahtari_ve_publish_true_reddedilir(tmp_path: Path):
+def test_sema_disi_alan_ve_publish_true_reddedilir(tmp_path: Path):
     src_path = _write_json(tmp_path / "sources.json", _sample_sources())
     snap = auto_inventory.build_auto_inventory(sources_path=src_path)
     out_path = tmp_path / "red.json"
 
-    bad_cost = json.loads(json.dumps(snap))
-    bad_cost["cost_summary"] = 100
-    with pytest.raises(auto_inventory.InventorySecurityError):
-        auto_inventory.write_snapshot(bad_cost, out_path)
+    sema_disi = json.loads(json.dumps(snap))
+    sema_disi["cost_summary"] = 100
+    with pytest.raises(jsonschema.ValidationError):
+        auto_inventory.write_snapshot(sema_disi, out_path)
     assert not out_path.exists()
 
     bad_pub = json.loads(json.dumps(snap))
@@ -381,3 +382,66 @@ def test_arsivdeki_tum_kayitlar_okunur_ve_sira_kararlidir(tmp_path: Path):
     b = auto_inventory._collect_from_archive(arsiv)
     assert len(a) == 7000
     assert a == b
+
+
+def _arsiv_kur(yol: Path) -> None:
+    with duckdb.connect(str(yol)) as db:
+        db.execute("CREATE TABLE livestock_records (kayit_id VARCHAR PRIMARY KEY, kaynak_url VARCHAR, yayin_tarihi VARCHAR, "
+                   "ulke VARCHAR, tur VARCHAR, deger DOUBLE, sha256 VARCHAR)")
+        db.execute("INSERT INTO livestock_records VALUES ('h1','https://www.fao.org/a','2026-12-01','Türkiye','sığır',1.0,'s1'),"
+                   "('h2','https://www.fao.org/a','2026-12-01','Türkiye','sığır',2.0,'s2')")
+        db.execute("CREATE TABLE cost_observations (source VARCHAR, product VARCHAR, label VARCHAR, period VARCHAR, unit VARCHAR, "
+                   "value DOUBLE, institution VARCHAR, region VARCHAR, status VARCHAR, PRIMARY KEY (source, product, label, period, unit))")
+        db.execute("INSERT INTO cost_observations VALUES ('tepge','pamuk','gübre','2026','TL/da',840.0,'TEPGE','Adana','aday')")
+        db.execute("CREATE TABLE comparisons (id VARCHAR, digest VARCHAR, type VARCHAR, status VARCHAR, recorded_at VARCHAR, "
+                   "PRIMARY KEY (id, digest))")
+        db.execute("INSERT INTO comparisons VALUES ('k1','d1','verim','dogrulandi','2026-12-20')")
+        db.execute("CREATE TABLE server_runs (ts VARCHAR, status VARCHAR)")
+        db.execute("INSERT INTO server_runs VALUES ('20261221T000000Z','ok')")
+        db.execute("CREATE TABLE yepyeni_tablo (a INTEGER)")
+        db.execute("INSERT INTO yepyeni_tablo VALUES (1)")
+    with duckdb.connect(str(yol.with_name("tuik.duckdb"))) as db:
+        db.execute("CREATE TABLE tuik_observations (flow VARCHAR, kind VARCHAR, series VARCHAR, period VARCHAR, value DOUBLE, "
+                   "last_seen VARCHAR)")
+        db.execute("INSERT INTO tuik_observations SELECT 'f1','fiyat','s' || (i % 3), '2026-' || i, i, '2026-12-21' FROM range(30) t(i)")
+
+
+def test_arsivin_her_tablosu_kapsam_raporunda_ve_maliyet_dahil(tmp_path: Path):
+    arsiv = tmp_path / "research.duckdb"
+    _arsiv_kur(arsiv)
+    snap = auto_inventory.build_auto_inventory(sources_path=_write_json(tmp_path / "s.json", _sample_sources()), archive_path=arsiv)
+    auto_inventory.validate_snapshot(snap)
+    kapsam = {k["tablo"]: k for k in snap["arsiv_kapsami"]}
+    assert kapsam["livestock_records"] == {"tablo": "livestock_records", "satir": 2, "alinan": 2, "durum": "envanterde", "neden": ""}
+    assert kapsam["cost_observations"]["alinan"] == 1 and kapsam["cost_observations"]["durum"] == "envanterde"
+    assert kapsam["comparisons"]["alinan"] == 1
+    assert kapsam["server_runs"]["durum"] == "isletim_kaydi" and kapsam["server_runs"]["neden"]
+    assert kapsam["yepyeni_tablo"]["durum"] == "tanimsiz", "yeni tablo sessizce kaybolmaz"
+    assert kapsam["tuik.tuik_observations"] == {"tablo": "tuik.tuik_observations", "satir": 30, "alinan": 3,
+                                                "durum": "seri_duzeyinde", "neden": "30 satır, 3 seri olarak"}
+    turler = {r["record_type"] for r in snap["bilgi_envanteri"]["son_kayitlar"]}
+    assert {"hayvancilik", "maliyet", "karsilastirma", "tuik_serisi"} <= turler
+    assert snap["toplam_bilgi_kaydi"] == 2 + 1 + 1 + 3
+    dokum = json.dumps(snap, ensure_ascii=False)
+    assert "840" not in dokum, "değer envantere yazılmaz, yalnız sınıflandırma"
+
+
+def test_siniflari_ayni_farkli_kayitlar_tekrar_sayilmaz(tmp_path: Path):
+    """Aynı gün aynı kaynaktan iki farklı kayıt (h1, h2) ayrı kalır; tekrar yalnız aynı kimliktir."""
+    arsiv = tmp_path / "research.duckdb"
+    _arsiv_kur(arsiv)
+    kayitlar = auto_inventory._collect_from_archive(arsiv)
+    tekil, tekrar = auto_inventory._deduplicate_records(kayitlar + kayitlar[:1])
+    assert len(tekil) == len(kayitlar) and tekrar == 1
+
+
+def test_icerik_degisince_guncellenen_sayilir(tmp_path: Path):
+    arsiv = tmp_path / "research.duckdb"
+    _arsiv_kur(arsiv)
+    kaynak = _write_json(tmp_path / "s.json", _sample_sources())
+    once = auto_inventory.build_auto_inventory(sources_path=kaynak, archive_path=arsiv)
+    with duckdb.connect(str(arsiv)) as db:
+        db.execute("UPDATE livestock_records SET deger = 9.0, sha256 = 's1-yeni' WHERE kayit_id = 'h1'")
+    sonra = auto_inventory.build_auto_inventory(sources_path=kaynak, archive_path=arsiv, previous_snapshot=once)
+    d = sonra["delta"]["bilgi_delta"]
+    assert d["guncellenen"] == 1 and d["yeni_eklenen"] == 0 and d["pasiflesen"] == 0

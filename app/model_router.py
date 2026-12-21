@@ -25,7 +25,7 @@ from app import model_draft as md
 # Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini (kota) geçici
 # olarak devre dışı; MODEL_ORDER ile yeniden eklenebilir. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
 # DeepSeek (ücretli, ön ödemeli 12 USD; pilot dönemi): editör kararıyla (11 Aralık 2026) İLK sırada. Yalnız
-# PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ve günlük 60 çağrı sınırı ayrıca uygulanır,
+# PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ve günlük 300 çağrı sınırı (21 Aralık 2026'ya dek 60) ayrıca uygulanır,
 # sınır dolunca ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
 # Mistral varsayılan sıradan çıkarıldı (11 Aralık 2026, editör): hesap bütün modellerde HTTP 402 veriyor;
 # MODEL_ORDER ile yeniden eklenebilir.
@@ -37,7 +37,9 @@ PAID = {"claude", "deepseek"}
 # verilmedikçe hiç çağrılmaz.
 BILLABLE = PAID | {"ollama", "sambanova"}
 DEFAULT_PAID_DAILY_LIMIT = 10
-DEFAULT_DAILY_LIMIT = {"deepseek": 60}
+# Editör kararı (21 Aralık 2026, "sıfır harcamayı esnet; sistem her şeyi yapsın"): günlük 60 → 300 çağrı. 2 USD bakiye
+# tabanı değişmedi: taban altında istek yok, sıra ücretsiz sağlayıcılara geçer; hesap sıfırlanmaz.
+DEFAULT_DAILY_LIMIT = {"deepseek": 300}
 
 
 # Claude "yönetici" rolündedir: yazma ve sınıflandırma yapmaz, yalnızca son bağımsız denetimi yapar (günlük bütçeyle).
