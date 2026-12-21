@@ -30,6 +30,8 @@ from app import model_draft as md
 # Mistral varsayılan sıradan çıkarıldı (11 Aralık 2026, editör): hesap bütün modellerde HTTP 402 veriyor;
 # MODEL_ORDER ile yeniden eklenebilir.
 DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
+# Otonom sunucu döngüsü sırası (editör kararı, 21 Aralık 2026): DeepSeek → Claude, ardından ücretsiz yedekler.
+AUTONOMOUS_ORDER = ("deepseek", "claude", "groq", "openrouter")
 PAID = {"claude", "deepseek"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.
@@ -78,6 +80,16 @@ RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
 def providers():
     return {"claude": md.claude, "gemini": md.gemini, "groq": md.groq, "sambanova": md.sambanova, "openrouter": md.openrouter, "ollama": md.ollama, "mistral": md.mistral,
             "deepseek": md.deepseek}
+
+
+def autonomous_order(env=None):
+    """Otonom döngü sağlayıcı sırası: MODEL_ORDER verilmediyse DeepSeek → Claude → ücretsiz yedekler.
+
+    Anahtar ya da maliyet izni yoksa boş/yedek liste döner (asla çökmez)."""
+    base_env = dict(os.environ if env is None else env)
+    if not base_env.get("MODEL_ORDER"):
+        base_env["MODEL_ORDER"] = ",".join(AUTONOMOUS_ORDER)
+    return order(base_env)
 
 
 def order(env=None):

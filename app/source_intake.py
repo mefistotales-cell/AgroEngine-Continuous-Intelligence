@@ -1,5 +1,5 @@
 """Bounded RSS/Atom discovery for registered public publishers."""
-import json, re, urllib.request, urllib.parse
+import json, re, threading, time, urllib.error, urllib.request, urllib.parse
 from html.parser import HTMLParser
 from html.entities import name2codepoint
 from concurrent.futures import ThreadPoolExecutor
@@ -213,19 +213,54 @@ def _gizle_api_hata(e, gizliler):
             dis_kaynak_erisim.gizle(e.url, gizliler), e.code,
             dis_kaynak_erisim.gizle(e.msg, gizliler), e.hdrs, None)
     return RuntimeError(dis_kaynak_erisim.gizle(f"{type(e).__name__}: {e}", gizliler))
+_API_LOCK=threading.Lock()
+_API_LAST={}
+_API_HOST_INTERVAL={"api.openalex.org":0.25}
+_API_MAX_ATTEMPTS=3
+_API_RETRY_CAP=30.0
+def _api_pace(host,sleep=time.sleep,clock=time.monotonic):
+    """Aynı API alan adına eşzamanlı 8 işçiyle yığılmayı önler (ör. OpenAlex 429)."""
+    interval=_API_HOST_INTERVAL.get(host,0.0)
+    if interval<=0:return
+    with _API_LOCK:
+        now=clock()
+        last=_API_LAST.get(host)
+        wait=(interval-(now-last)) if last is not None else 0.0
+        if wait>0:
+            sleep(wait)
+            now=clock()
+        _API_LAST[host]=now
+def _fetch_api(url,hosts,accept,host,fetch_fn=None,sleep=time.sleep,clock=time.monotonic,gizliler=()):
+    """API isteği: alan adına göre hız sınırı ve HTTP 429/503 için sınırlı Retry-After geri çekilmesi.
+    Günlük kota tükendiyse (Retry-After > 30 sn) döngüyü kilitlemeden hızlı başarısız olur; hata metninden anahtar silinir."""
+    from app import dis_kaynak_erisim
+    fn=fetch_fn or fetch
+    for attempt in range(_API_MAX_ATTEMPTS):
+        _api_pace(host,sleep=sleep,clock=clock)
+        try:
+            return fn(url,hosts,accept=accept)
+        except urllib.error.HTTPError as e:
+            if e.code in (429,503) and attempt<_API_MAX_ATTEMPTS-1:
+                ra=dis_kaynak_erisim.retry_after(e.headers.get("Retry-After") if e.headers is not None else None)
+                if ra is not None and ra>_API_RETRY_CAP:
+                    raise _gizle_api_hata(urllib.error.HTTPError(e.url,e.code,f"{e.msg} (Retry-After {int(ra)}s > {int(_API_RETRY_CAP)}s)",e.hdrs,None),gizliler) from None
+                sleep(ra if ra is not None else min(2**attempt,8))
+                continue
+            raise _gizle_api_hata(e,gizliler) from None
+        except Exception as e:
+            raise _gizle_api_hata(e,gizliler) from None
+    raise ValueError("API deneme sınırı aşıldı")
 def read_api(source,day,hosts):
-    """Resmî JSON API kanalı (app.api_kanallari); robots API alan adında denetlenir, engel aşılmaz."""
+    """Resmî JSON API kanalı (app.api_kanallari); robots API alan adında denetlenir, engel aşılmaz.
+    OpenAlex kanalları tanımlıysa OPENALEX_API_KEY/OPENALEX_MAILTO ve hız sınırını kullanır; anahtar rapora yazılmaz."""
     from app import api_kanallari, dis_kaynak_erisim, robots_gate
     url=api_kanallari.istek(source["api"],day,source)
     host=urllib.parse.urlsplit(url).hostname
     rp=robots_gate.rules_for(url,fetch_robots)
     if not rp.can_fetch(AGENT,url):raise ValueError("robots disallows API: "+rp.reason)
-    istek_url=dis_kaynak_erisim.openalex_url(url)
-    try:
-        raw,_=fetch(istek_url,hosts|{host},accept=api_kanallari.ACCEPT_JSON)
-    except Exception as e:
-        gizliler=[dis_kaynak_erisim.anahtar("OPENALEX_API_KEY"),dis_kaynak_erisim.anahtar("OPENALEX_MAILTO")]
-        raise _gizle_api_hata(e, gizliler) from None
+    req_url=dis_kaynak_erisim.openalex_url(url) if host==dis_kaynak_erisim.OPENALEX_HOST else url
+    gizliler=[v for v in (dis_kaynak_erisim.anahtar("OPENALEX_API_KEY"),dis_kaynak_erisim.anahtar("OPENALEX_MAILTO")) if v] if host==dis_kaynak_erisim.OPENALEX_HOST else ()
+    raw,_=_fetch_api(req_url,hosts|{host},accept=api_kanallari.ACCEPT_JSON,host=host,gizliler=gizliler)
     out=[]
     for r in api_kanallari.satirlar(source["api"],raw):
         try:

@@ -333,7 +333,8 @@
       "role": "Taslak ve bağımsız denetim",
       "kind": "yapay-zeka",
       "runs_on": [
-        "github"
+        "github",
+        "server"
       ],
       "status": "aktif",
       "inputs": [
@@ -389,7 +390,8 @@
       "role": "Yapay zekâ sağlayıcı sırası, kota, geçiş",
       "kind": "yapay-zeka",
       "runs_on": [
-        "github"
+        "github",
+        "server"
       ],
       "status": "aktif",
       "inputs": [],
