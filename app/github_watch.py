@@ -23,6 +23,8 @@ from app.schedule_limits import GITHUB_LIMITS_H
 REPO = "mefistotales-cell/AgroEngine-Continuous-Intelligence"
 API = f"https://api.github.com/repos/{REPO}/actions/workflows/{{file}}/runs?status=success&per_page=30"
 DATA_COMMITS = f"https://api.github.com/repos/{REPO}/commits?sha=data&per_page=50"
+# Öz onarım devre kesicisi için durumdan bağımsız son koşular (başarılı, başarısız, süren).
+RUNS_ALL = f"https://api.github.com/repos/{REPO}/actions/workflows/{{file}}/runs?branch=main&per_page=15"
 # Tazelik, hangi olayla başlatıldığına bakılmaksızın gerçek işin son başarıyla yapıldığı zamandır:
 #  - kaynak okuma: hafızanın (data dalı) son "Archive research run" kaydı; kapı işinin atladığı çalışmalar sayılmaz
 #  - eşitleme ve sağlık kontrolü: zamanlanmış, elle ya da başka iş akışıyla başlatılmış son başarılı çalışma
@@ -96,8 +98,16 @@ def dispatch(name, token, opener=None):
         return r.status
 
 
-def kick(result, state_file, token=None, now=None, opener=None):
-    """Gecikmiş iş akışlarını başlatır (anahtar varsa). Her iş akışı en çok KICK_EVERY_H saatte bir."""
+def son_kosular(name):
+    """Bir iş akışının main üzerindeki son koşuları (yeniden eskiye; herkese açık API, anahtar gerekmez)."""
+    return fetch(RUNS_ALL.format(file=FILES[name])).get("workflow_runs", [])
+
+
+def kick(result, state_file, token=None, now=None, opener=None, kosu_getir=None):
+    """Gecikmiş iş akışlarını başlatır (anahtar varsa). Her iş akışı en çok KICK_EVERY_H saatte bir.
+
+    Öz onarım (Seviye 1, app/oz_onarim.py): tetiklemeden önce son koşulara bakılır; bir koşu sürüyorsa beklenir,
+    iş üst üste `devre_esigi` kez düştüyse tetiklenmez (devre kesici) ve neden `result["oz_onarim"]`a yazılır."""
     now = now or datetime.now(timezone.utc)
     if token is None:
         try:
@@ -118,13 +128,13 @@ def kick(result, state_file, token=None, now=None, opener=None):
         lock.close()
         return []
     try:
-        return _kick(result, state_file, token, now, opener)
+        return _kick(result, state_file, token, now, opener, kosu_getir)
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
 
 
-def _kick(result, state_file, token, now, opener):
+def _kick(result, state_file, token, now, opener, kosu_getir=None):
     try:
         last = json.loads(Path(state_file).read_text())
     except (OSError, ValueError):
@@ -136,6 +146,17 @@ def _kick(result, state_file, token, now, opener):
         # Başarısız tetikleme last'a yazılmaz; pencere dolmaz, sonraki bakış yeniden dener.
         if prev and (now - _parse(prev)).total_seconds() < KICK_EVERY_H * 3600:
             continue
+        # Sahte tetikleyiciyle (opener) koşu geçmişi verilmemişse eski davranış korunur; gerçekte API'den okunur.
+        getir = kosu_getir or (son_kosular if opener is None else None)
+        if getir is not None:
+            from app import oz_onarim
+            try:
+                k = oz_onarim.karar(getir(name))
+            except Exception as e:  # geçmiş okunamazsa erişilebilirlik korunur: tetiklenir, durum kaydedilir
+                k = {"eylem": "tetikle", "ardisik_hata": None, "neden": f"karar alınamadı: {type(e).__name__}", "son": None}
+            result.setdefault("oz_onarim", {})[name] = k
+            if k["eylem"] != "tetikle":
+                continue
         try:
             dispatch(name, token, opener)
             last[name] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -158,7 +179,7 @@ def main():
         state = Path("/var/lib/agroengine")  # kalıcı: döngü klasörleri her çalışmada yenidir
         kick(result, (state if state.is_dir() else out) / "github-kick.json")
     (out / "github-watch.json").write_text(json.dumps(result, ensure_ascii=False))
-    print("GITHUB_WATCH " + json.dumps({k: result[k] for k in ("status", "stale", "kicked", "kick", "kick_errors", "error")
+    print("GITHUB_WATCH " + json.dumps({k: result[k] for k in ("status", "stale", "kicked", "kick", "kick_errors", "oz_onarim", "error")
                                         if k in result}, ensure_ascii=False))
 
 

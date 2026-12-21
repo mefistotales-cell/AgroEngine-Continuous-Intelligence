@@ -17,6 +17,7 @@ CONFIGS.append("mza_read_bridge")
 
 CONFIGS.append("motor_sozlesmesi")
 CONFIGS.append("sinif_sozlugu")
+CONFIGS.append("oz_onarim")
 
 @pytest.mark.parametrize("name", CONFIGS)
 def test_config_matches_schema(name):

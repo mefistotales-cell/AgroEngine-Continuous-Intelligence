@@ -1,0 +1,7 @@
+{
+  "aciklama": "Kendi kendini düzeltme (editör onayı, 21 Aralık 2026). Seviye 1: yalnız güvenli ve geri alınabilir işlemler otomatik; aynı iş üst üste düşerse yeniden tetikleme durur (devre kesici) ve neden kaydedilir. Seviye 2: teşhis ve öneri, düzeltme editör onayıyla. Seviye 3 (birleştirme, veri silme/geri alma, sunucu yapılandırması, sırlar, yayın) hiçbir zaman otomatik değildir. etkin=false: mekanizma kapalı, bekçi eski davranışına (yalnız tazelik) döner.",
+  "etkin": true,
+  "devre_esigi": 3,
+  "izlenen_olaylar": ["schedule", "workflow_dispatch", "workflow_run"],
+  "izlenen_dal": "main"
+}
