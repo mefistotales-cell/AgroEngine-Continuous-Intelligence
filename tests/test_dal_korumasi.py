@@ -55,6 +55,8 @@ YAZMA = {
     "stres-durum": "salt okur; kullanıcı kararıyla main dışında izinli değil",
     "bridge-setup": "/etc/agroengine/mza-read.env, cloudflared.env ve cloudflare-ingress.env yazar",
     "bridge-status": "salt okur; kullanıcı kararıyla (19 Aralık 2026) şimdilik main dışında izinli değil",
+    "panel-setup": "/etc/agroengine/panel.env yazar, agroengine-panel kullanıcısı ve birimi, servis başlatma",
+    "panel-status": "salt okur; bridge-status gibi main dışında izinli değil",
 }
 
 
