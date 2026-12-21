@@ -10,6 +10,8 @@
 #   status           — servis, zamanlayıcı, son kalp atışı ve kesintisiz çalışma kaydı
 #   bridge-setup     — salt okunur MZA köprüsü (127.0.0.1:8788). 8765 ve 8888 açılmaz; mevcut servisler durmaz
 #   bridge-status    — anlık görüntü yaşı, mza-read ve cloudflared (yalnız okur; sır yazdırılmaz)
+#   panel-setup      — panel (127.0.0.1:8790; ayrı kullanıcı agroengine-panel; yayın yok). Önce deploy ve bridge-setup
+#   panel-status     — panel birimi, yerel /health, dinleme ve yönetici sayısı (yalnız okur; parola yazdırılmaz)
 # Her adım tekrar çalıştırılabilir (idempotent). SSH portu SSH_PORT ile verilir (varsayılan 22666).
 set -euo pipefail
 
@@ -512,6 +514,89 @@ bridge_status() {
   ss -tlnH | awk '$4 ~ /:(8788|8765|8888)$/' || true
 }
 
+panel_env_denetle() {
+  f=/etc/agroengine/panel.env
+  [ -s "$f" ] || { echo "HATA: panel.env yok (iş akışı PANEL_PUBLIC_ORIGIN'den yazar)" >&2; exit 1; }
+  [ "$(stat -c %a "$f")" = "600" ] || { echo "HATA: panel.env kipi 0600 değil" >&2; exit 1; }
+  # Birimdeki güvenlik ayarlarını ortam dosyası ezemesin: yalnız PANEL_PUBLIC_ORIGIN kabul edilir.
+  if grep -vE '^(#.*|PANEL_PUBLIC_ORIGIN=https://[a-z0-9.-]+)$' "$f" | grep -q .; then
+    echo "HATA: panel.env yalnız PANEL_PUBLIC_ORIGIN=https://<alan> içerebilir" >&2; exit 1
+  fi
+  grep -qE '^PANEL_PUBLIC_ORIGIN=https://[a-z0-9.-]+$' "$f" || { echo "HATA: PANEL_PUBLIC_ORIGIN yok" >&2; exit 1; }
+}
+
+panel_setup() {
+  id agroengine >/dev/null 2>&1 || { echo "HATA: önce deploy" >&2; exit 1; }
+  birim=/opt/agroengine/app/deploy/systemd/agroengine-panel.service
+  [ -f "$birim" ] || { echo "HATA: bu sürüm sunucuda yok; önce panelli sürümü deploy edin" >&2; exit 1; }
+  [ -f /var/lib/agroengine/snapshot/research-readonly.duckdb ] || { echo "HATA: anlık görüntü yok; önce bridge-setup" >&2; exit 1; }
+  panel_env_denetle
+  say "Panel kullanıcısı (agroengine-panel; döngü kullanıcısı panel veritabanını okuyamaz)"
+  id agroengine-panel >/dev/null 2>&1 || useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin agroengine-panel
+  usermod -a -G agroengine agroengine-panel
+  install -m 644 "$birim" /etc/systemd/system/agroengine-panel.service
+  if grep -E -- '0\.0\.0\.0|8765|8888|ADMIN_TOKEN=[^0]' /etc/systemd/system/agroengine-panel.service; then
+    echo "HATA: panel birimi yasak adres, port ya da anahtar içeriyor" >&2; exit 1
+  fi
+  py=/opt/agroengine/venv/bin/python
+  [ -x "$py" ] || py=python3
+  # Panel kuralı tünelde yoksa da geçer (panel yalnız yerelde açılır); varsa alan adlı ve 8790 olmalı.
+  if ! "$py" /opt/agroengine/app/scripts/server/mza_tunnel_ingress.py; then
+    echo "HATA: tünel girişi doğrulanamadı; panel başlatılmadı" >&2; exit 1
+  fi
+  systemctl daemon-reload
+  systemctl enable agroengine-panel.service
+  systemctl restart agroengine-panel.service
+  say "Yerel doğrulama (127.0.0.1:8790)"
+  ok=0
+  for _ in $(seq 1 20); do
+    if python3 -c '
+import json, sys, urllib.request
+with urllib.request.urlopen("http://127.0.0.1:8790/health", timeout=5) as r:
+    b = json.loads(r.read().decode())
+sys.exit(0 if b.get("publish_enabled") is False and b.get("rbac_enabled") is True else 3)
+' 2>/dev/null; then ok=1; break; fi
+    sleep 1
+  done
+  [ "$ok" -eq 1 ] || { echo "HATA: panel /health doğrulanamadı" >&2; systemctl stop agroengine-panel.service || true; exit 1; }
+  if ss -tlnH 'sport = :8790' | awk '{print $4}' | grep -vqE '^127\.0\.0\.1:8790$'; then
+    echo "HATA: 8790 yalnız 127.0.0.1 olmalı; panel durduruldu" >&2
+    systemctl stop agroengine-panel.service || true
+    exit 1
+  fi
+  panel_yonetici_sayisi
+  echo "panel kuruldu: yalnız yerel (127.0.0.1:8790). Dışarıdan erişim Cloudflare Access ile açılır."
+}
+
+panel_yonetici_sayisi() {
+  db=/var/lib/agroengine-panel/panel_rbac.sqlite3
+  if [ -f "$db" ]; then
+    n=$(runuser -u agroengine-panel -- python3 - "$db" 2>/dev/null <<'SAYIM' || echo "?"
+import sqlite3, sys
+con = sqlite3.connect("file:" + sys.argv[1] + "?mode=ro", uri=True)
+print(con.execute("SELECT count(*) FROM users WHERE role = 'yonetici' AND is_active = 1").fetchone()[0])
+SAYIM
+)
+  else
+    n=0
+  fi
+  echo "etkin_yonetici=$n"
+  if [ "$n" = "0" ]; then
+    echo "İlk yönetici yok. Sunucuda SSH ile (parola sorulur, hiçbir yere yazılmaz):"
+    echo "  cd /opt/agroengine/app && sudo -u agroengine-panel env PANEL_RBAC_DB=$db /opt/agroengine/venv/bin/python -m app.panel_rbac ilk-yonetici --kullanici <ad> --ad-soyad '<Ad Soyad>'"
+  fi
+}
+
+panel_status() {
+  say "agroengine-panel.service"
+  systemctl is-active agroengine-panel.service || true
+  systemctl status agroengine-panel.service --no-pager -n 0 2>&1 | head -8 || true
+  if [ -s /etc/agroengine/panel.env ]; then echo "panel.env: var"; else echo "panel.env: yok"; fi
+  say "Dinleme"
+  ss -tlnH 'sport = :8790' || true
+  panel_yonetici_sayisi
+}
+
 case "$STEP" in
   check) check ;;
   harden) harden ;;
@@ -526,5 +611,7 @@ case "$STEP" in
   stres-durum) stres_durum ;;
   bridge-setup) bridge_setup ;;
   bridge-status) bridge_status ;;
-  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status | bridge-setup | bridge-status)" >&2; exit 2 ;;
+  panel-setup) panel_setup ;;
+  panel-status) panel_status ;;
+  *) echo "Bilinmeyen adım: $STEP (check | harden | disable-password | prune-ports | deploy | services | status | bridge-setup | bridge-status | panel-setup | panel-status)" >&2; exit 2 ;;
 esac

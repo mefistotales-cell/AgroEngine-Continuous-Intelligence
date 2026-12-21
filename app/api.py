@@ -49,14 +49,37 @@ def _cookie_secure(request: Request) -> bool:
 
 
 def _legacy_admin_token_allowed() -> bool:
-    """Üretimde statik X-Admin-Token kullanımını açık yapılandırmayla sınırlandırır."""
+    """Statik X-Admin-Token varsayılan KAPALI; yalnız ALLOW_LEGACY_ADMIN_TOKEN=1 açar (üretimde açılmaz).
+
+    Ayar unutulduğunda statik anahtar tam yönetici yetkisi vermesin diye kapı kapalı başlar (#554 incelemesi).
+    """
     explicit = os.getenv("ALLOW_LEGACY_ADMIN_TOKEN", "").strip().lower()
-    if explicit in {"0", "false", "no"}:
+    if explicit not in {"1", "true", "yes"}:
         return False
-    if explicit in {"1", "true", "yes"}:
-        return True
     env_mode = (os.getenv("PANEL_ENV") or os.getenv("AGRO_ENV") or "").strip().lower()
     return env_mode not in {"prod", "production"}
+
+
+_YEREL_VEKIL = frozenset({"127.0.0.1", "::1"})
+
+
+def _client_ip(request: Request) -> str:
+    """Hız sınırı için istemci adresi. Cloudflare tüneli arkasında her istek 127.0.0.1'den gelir; o zaman
+    CF-Connecting-IP yalnız PANEL_TRUST_CF=1 iken ve istek yerel vekilden geldiğinde kullanılır."""
+    dogrudan = request.client.host if request.client else "unknown"
+    if dogrudan in _YEREL_VEKIL and os.getenv("PANEL_TRUST_CF", "0").strip().lower() in {"1", "true", "yes"}:
+        cf = request.headers.get("cf-connecting-ip", "").strip()
+        if cf and len(cf) <= 64 and all(c in "0123456789abcdefABCDEF:." for c in cf):
+            return cf
+    return dogrudan
+
+
+def _beklenen_koken(request: Request) -> str:
+    """CSRF köken denetimi: PANEL_PUBLIC_ORIGIN (ör. https://panel.alan) varsa o; yoksa Host başlığı."""
+    genel = os.getenv("PANEL_PUBLIC_ORIGIN", "").strip().rstrip("/")
+    if genel:
+        return urlsplit(genel).netloc.lower()
+    return (request.headers.get("host") or request.url.netloc or "").strip().lower()
 
 
 def _extract_session_token(request: Request) -> tuple[str, str]:
@@ -73,7 +96,7 @@ def _verify_csrf(request: Request, expected_csrf: str) -> None:
     if request.method.upper() not in _MUTATING_METHODS:
         return
     # 1. Origin / Referer varsa aynı kaynak (same-origin) doğrulaması
-    req_host = (request.headers.get("host") or request.url.netloc or "").strip().lower()
+    req_host = _beklenen_koken(request)
     for hdr_name in ("origin", "referer"):
         hdr_val = request.headers.get(hdr_name, "").strip()
         if hdr_val:
@@ -156,7 +179,7 @@ def health():
 def api_login(payload: dict[str, Any], request: Request, response: Response):
     username = str(payload.get("username") or "")
     password = str(payload.get("password") or "")
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)
     result = _call_rbac(
         panel_rbac.authenticate_and_create_session,
         username,

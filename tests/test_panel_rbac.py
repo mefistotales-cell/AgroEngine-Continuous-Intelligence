@@ -112,6 +112,7 @@ def rbac_env(tmp_path, monkeypatch):
     db_file = tmp_path / "panel_rbac_test.sqlite3"
     monkeypatch.setenv("PANEL_RBAC_DB", str(db_file))
     monkeypatch.setenv("ADMIN_TOKEN", "test-admin-token-0123456789abcdef")
+    monkeypatch.setenv("ALLOW_LEGACY_ADMIN_TOKEN", "1")  # statik anahtar artık varsayılan kapalı
 
     # Başlangıç kullanıcıları (izole test veritabanı)
     panel_rbac.create_user(
@@ -788,8 +789,13 @@ def test_19_static_admin_token_restricted_in_production_and_env_gate(rbac_env, m
     client = rbac_env["client"]
     hdr = {"X-Admin-Token": rbac_env["admin_token"]}
 
-    # Varsayılan test ortamında çalışır
+    # Açık izinle (fixture: ALLOW_LEGACY_ADMIN_TOKEN=1) test ortamında çalışır
     assert client.get("/api/auth/me", headers=hdr).status_code == 200
+
+    # Varsayılan KAPALI: izin değişkeni yoksa statik anahtar reddedilir (401)
+    monkeypatch.delenv("ALLOW_LEGACY_ADMIN_TOKEN", raising=False)
+    assert client.get("/api/auth/me", headers=hdr).status_code == 401
+    monkeypatch.setenv("ALLOW_LEGACY_ADMIN_TOKEN", "1")
 
     # PANEL_ENV=production iken açık izin olmadan reddedilir (401)
     monkeypatch.setenv("PANEL_ENV", "production")

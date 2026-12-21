@@ -214,6 +214,17 @@ def verify_password(password: str, stored_hash: str) -> bool:
     return hmac.compare_digest(dk, expected)
 
 
+_DUMMY_HASH: str | None = None
+
+
+def _dummy_hash() -> str:
+    """Kayıtsız kullanıcı adında da scrypt çalışsın diye sahte özet (zamanlamayla kullanıcı adı yoklanamaz)."""
+    global _DUMMY_HASH
+    if _DUMMY_HASH is None:
+        _DUMMY_HASH = hash_password(secrets.token_urlsafe(24))
+    return _DUMMY_HASH
+
+
 def _hash_token(raw_token: str) -> str:
     return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
@@ -479,6 +490,17 @@ def list_users(actor: Actor) -> list[dict[str, Any]]:
     return [_user_public(r) for r in rows]
 
 
+def _son_yonetici_korumasi(con: sqlite3.Connection, row: sqlite3.Row) -> None:
+    """Etkin son yönetici rolünden düşürülemez ya da pasifleştirilemez: panel yöneticisiz kalmaz."""
+    if row["role"] != "yonetici" or not row["is_active"]:
+        return
+    digerleri = con.execute(
+        "SELECT count(*) FROM users WHERE role = 'yonetici' AND is_active = 1 AND id != ?", (row["id"],)
+    ).fetchone()[0]
+    if digerleri == 0:
+        raise RbacError(409, "Son etkin yönetici rolünden düşürülemez veya pasifleştirilemez; önce başka bir yönetici ekleyin")
+
+
 def update_user_role(actor: Actor, username: str, new_role: str, reason: str = "") -> dict[str, Any]:
     require_role(actor, ("yonetici",))
     uname = _clean_username(username)
@@ -489,6 +511,8 @@ def update_user_role(actor: Actor, username: str, new_role: str, reason: str = "
         if not row:
             raise RbacError(404, f"Kullanıcı bulunamadı: {uname}")
         old_role = row["role"]
+        if validated_role != "yonetici":
+            _son_yonetici_korumasi(con, row)
         con.execute("UPDATE users SET role = ?, updated_at = ? WHERE username = ?", (validated_role, now, uname))
         revoked = con.execute(
             "UPDATE sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL",
@@ -516,6 +540,8 @@ def set_user_active(actor: Actor, username: str, is_active: bool, reason: str = 
         row = con.execute("SELECT * FROM users WHERE username = ?", (uname,)).fetchone()
         if not row:
             raise RbacError(404, f"Kullanıcı bulunamadı: {uname}")
+        if not is_active:
+            _son_yonetici_korumasi(con, row)
         old_state = "aktif" if row["is_active"] else "pasif"
         new_state = "aktif" if is_active else "pasif"
         con.execute(
@@ -655,7 +681,8 @@ def authenticate_and_create_session(
             raise RbacError(429, "Çok fazla başarısız giriş denemesi. Lütfen daha sonra tekrar deneyin.")
 
         row = con.execute("SELECT * FROM users WHERE username = ?", (uname,)).fetchone()
-        if not row or not verify_password(password, row["password_hash"]):
+        parola_dogru = verify_password(password, row["password_hash"] if row else _dummy_hash())
+        if not row or not parola_dogru:
             con.execute(
                 "INSERT INTO login_attempts (client_key, username, attempted_at, success) VALUES (?, ?, ?, 0)",
                 (ckey, uname, now_iso),
@@ -1152,6 +1179,11 @@ def approve_content(
             raise RbacError(409, f"Yalnızca 'Onay bekliyor' durumundaki içerik onaylanabilir (mevcut: {cur_status})")
 
         verification = _validate_verification(source_verification) if source_verification else row["source_verification"]
+        ayar = con.execute(
+            "SELECT value_json FROM system_settings WHERE key = 'require_source_verification_for_approval'"
+        ).fetchone()
+        if ayar and json.loads(ayar["value_json"]) is True and verification != "dogrulandi":
+            raise RbacError(409, "Onay için kaynak doğrulaması zorunlu: doğrulama sonucu 'dogrulandi' olmalı")
         now = _iso_utc()
         con.execute(
             """
@@ -1446,3 +1478,80 @@ def _user_public(row: sqlite3.Row) -> dict[str, Any]:
         "updated_at": row["updated_at"],
         "created_by": row["created_by"],
     }
+
+
+# --- İlk yönetici kurulumu (yalnız sunucuda, etkileşimli) ---
+
+
+def ilk_yonetici_olustur(*, username: str, full_name: str, password: str) -> dict[str, Any]:
+    """Panelde etkin yönetici yokken ilk yöneticiyi kurar; varsa reddeder (sonrası panelden yapılır).
+
+    Denetim ve ekleme aynı işlemdedir: iki eşzamanlı kurulumdan yalnız biri geçer.
+    """
+    uname = _clean_username(username)
+    fname = str(full_name or "").strip()
+    if not fname:
+        raise RbacError(422, "Ad soyad zorunludur")
+    pw_hash = hash_password(password)
+    now = _iso_utc()
+    uid = uuid.uuid4().hex
+    with rbac_db() as con:
+        con.execute("BEGIN IMMEDIATE")
+        if con.execute("SELECT 1 FROM users WHERE role = 'yonetici' AND is_active = 1").fetchone():
+            raise RbacError(409, "Etkin bir yönetici zaten var; yeni yöneticiyi panelden ekleyin")
+        if con.execute("SELECT 1 FROM users WHERE username = ?", (uname,)).fetchone():
+            raise RbacError(409, f"Kullanıcı zaten mevcut: {uname}")
+        con.execute(
+            """
+            INSERT INTO users (id, username, full_name, role, password_hash, is_active, created_at, updated_at, created_by)
+            VALUES (?, ?, ?, 'yonetici', ?, 1, ?, ?, 'bootstrap')
+            """,
+            (uid, uname, fname, pw_hash, now, now),
+        )
+        _record_audit(
+            con,
+            actor=None,
+            action_type="user_create",
+            content_id=f"user:{uname}",
+            new_state="yonetici",
+            reason=f"İlk yönetici kuruldu ({fname}); sunucuda etkileşimli komut",
+            actor_username_override="bootstrap",
+            actor_role_override="yonetici",
+        )
+        row = con.execute("SELECT * FROM users WHERE id = ?", (uid,)).fetchone()
+    return _user_public(row)
+
+
+def _cli(argv: list[str] | None = None) -> int:
+    import argparse
+    import getpass
+    import sys
+
+    ap = argparse.ArgumentParser(prog="python -m app.panel_rbac")
+    alt = ap.add_subparsers(dest="komut", required=True)
+    ilk = alt.add_parser("ilk-yonetici", help="Etkin yönetici yokken ilk yöneticiyi kurar (parola sorulur)")
+    ilk.add_argument("--kullanici", required=True)
+    ilk.add_argument("--ad-soyad", required=True)
+    a = ap.parse_args(argv)
+    if a.komut == "ilk-yonetici":
+        # Parola argüman ya da ortam değişkeni olarak alınmaz: kabuk geçmişine ve süreç listesine düşmez.
+        if not sys.stdin.isatty():
+            print("HATA: parola yalnız etkileşimli terminalden alınır", file=sys.stderr)
+            return 2
+        p1 = getpass.getpass("Parola: ")
+        p2 = getpass.getpass("Parola (tekrar): ")
+        if p1 != p2:
+            print("HATA: parolalar eşleşmiyor", file=sys.stderr)
+            return 1
+        try:
+            u = ilk_yonetici_olustur(username=a.kullanici, full_name=a.ad_soyad, password=p1)
+        except RbacError as e:
+            print(f"HATA: {e.message}", file=sys.stderr)
+            return 1
+        print(f"İlk yönetici kuruldu: {u['username']} ({db_path()})")
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(_cli())

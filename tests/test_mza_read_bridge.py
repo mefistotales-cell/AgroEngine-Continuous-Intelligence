@@ -326,7 +326,7 @@ def test_bootstrap_actions_are_additive_and_secret_safe():
     assert "cat /etc/agroengine/cloudflared.env" not in status
     assert "systemctl stop" not in status and "systemctl restart" not in status
     assert "bridge-setup" in WORKFLOW and "bridge-status" in WORKFLOW
-    assert "options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum, bridge-setup, bridge-status]" in WORKFLOW
+    assert "options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum, bridge-setup, bridge-status, panel-setup, panel-status]" in WORKFLOW
     assert 'echo "$MZA_READ_TOKEN"' not in WORKFLOW and 'echo "$CF_TUNNEL_TOKEN"' not in WORKFLOW
     assert "mza_bridge_env.py read" in WORKFLOW and "mza_bridge_env.py tunnel" in WORKFLOW
     assert "chmod 600" in WORKFLOW

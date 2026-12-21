@@ -1,0 +1,48 @@
+[Unit]
+Description=AgroEngine paneli (127.0.0.1:8790; yayın yok; docs/PANEL_CANLIYA_ALMA.md)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+# Ayrı kullanıcı: döngü süreçleri (agroengine) panelin kullanıcı ve oturum veritabanını okuyamaz.
+# agroengine grubu yalnız salt okunur anlık görüntüyü okumak için.
+User=agroengine-panel
+Group=agroengine-panel
+SupplementaryGroups=agroengine
+WorkingDirectory=/opt/agroengine/app
+# Ortam dosyasında yalnız PANEL_PUBLIC_ORIGIN bulunur; panel-setup başka anahtarı reddeder.
+EnvironmentFile=/etc/agroengine/panel.env
+Environment=PANEL_ENV=production
+Environment=ALLOW_LEGACY_ADMIN_TOKEN=0
+Environment=DISABLE_LEGACY_WORKFLOW=1
+Environment=PANEL_COOKIE_SECURE=1
+Environment=PANEL_TRUST_CF=1
+Environment=PUBLISH_BRIDGE=off
+Environment=PANEL_RBAC_DB=/var/lib/agroengine-panel/panel_rbac.sqlite3
+Environment=WORKFLOW_DB=/var/lib/agroengine-panel/workflow.sqlite3
+Environment=RESEARCH_DB=/var/lib/agroengine-panel/workflow-research.duckdb
+Environment=AGROENGINE_RESEARCH_DB=/var/lib/agroengine/snapshot/research-readonly.duckdb
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/agroengine/venv/bin/uvicorn app.api:app --host 127.0.0.1 --port 8790 --workers 1 --no-server-header
+Restart=on-failure
+RestartSec=5s
+StateDirectory=agroengine-panel
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/var/lib/agroengine/snapshot
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

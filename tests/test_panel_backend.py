@@ -250,7 +250,7 @@ class PanelBackendTests(unittest.TestCase):
         self.assertNotIn(ADMIN, res.text)
 
     def test_panel_endpoints_require_auth(self):
-        with patch.dict(os.environ, {"ADMIN_TOKEN": ADMIN}, clear=False):
+        with patch.dict(os.environ, {"ADMIN_TOKEN": ADMIN, "ALLOW_LEGACY_ADMIN_TOKEN": "1"}, clear=False):
             for path in (
                 "/api/panel/overview",
                 "/api/panel/dunyadan",
@@ -268,7 +268,7 @@ class PanelBackendTests(unittest.TestCase):
             empty_dir = Path(td) / "missing-archive"
             missing_sources = Path(td) / "missing-sources.json"
             env = {
-                "ADMIN_TOKEN": ADMIN,
+                "ADMIN_TOKEN": ADMIN, "ALLOW_LEGACY_ADMIN_TOKEN": "1",
                 "AGROENGINE_ARCHIVE_DIR": str(empty_dir),
                 "AGROENGINE_RESEARCH_DB": "",
                 "AGROENGINE_GLOBAL_SOURCES": str(missing_sources),
@@ -304,7 +304,7 @@ class PanelBackendTests(unittest.TestCase):
             root = Path(td)
             db_path, sources_path = self._seed_fixture(root)
             env = {
-                "ADMIN_TOKEN": ADMIN,
+                "ADMIN_TOKEN": ADMIN, "ALLOW_LEGACY_ADMIN_TOKEN": "1",
                 "AGROENGINE_ARCHIVE_DIR": str(root),
                 "AGROENGINE_RESEARCH_DB": "",
                 "AGROENGINE_GLOBAL_SOURCES": str(sources_path),
@@ -374,7 +374,7 @@ class PanelBackendTests(unittest.TestCase):
                 db.execute(
                     "INSERT INTO open_data_records VALUES ('borsa','Adana pamuk fiyat yağış',31.5,TIMESTAMP '2026-12-20 12:00:00')"
                 )
-            env = {"ADMIN_TOKEN": ADMIN, "AGROENGINE_ARCHIVE_DIR": str(root), "AGROENGINE_RESEARCH_DB": ""}
+            env = {"ADMIN_TOKEN": ADMIN, "ALLOW_LEGACY_ADMIN_TOKEN": "1", "AGROENGINE_ARCHIVE_DIR": str(root), "AGROENGINE_RESEARCH_DB": ""}
             with patch.dict(os.environ, env, clear=False):
                 for yol in ("/api/panel/climate", "/api/panel/markets", "/api/panel/research", "/api/panel/overview"):
                     r = _req("GET", yol)
@@ -388,7 +388,7 @@ class PanelBackendTests(unittest.TestCase):
             root = Path(td)
             (root / "research.duckdb").write_bytes(b"NOT_A_VALID_DUCKDB_FILE")
             env = {
-                "ADMIN_TOKEN": ADMIN,
+                "ADMIN_TOKEN": ADMIN, "ALLOW_LEGACY_ADMIN_TOKEN": "1",
                 "AGROENGINE_ARCHIVE_DIR": str(root),
                 "AGROENGINE_RESEARCH_DB": "",
                 "AGROENGINE_GLOBAL_SOURCES": str(root / "missing-sources.json"),
