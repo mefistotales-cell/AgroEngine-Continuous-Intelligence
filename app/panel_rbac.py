@@ -1522,6 +1522,57 @@ def ilk_yonetici_olustur(*, username: str, full_name: str, password: str) -> dic
     return _user_public(row)
 
 
+def cf_access_yonetici_actor(*, username: str, full_name: str, email: str) -> Actor:
+    """Doğrulanmış Cloudflare Access yönetici kimliğini panel yöneticisine bağlar.
+
+    Etkin yönetici yoksa ilk yöneticiyi kurar (BEGIN IMMEDIATE, kullanılamaz rastgele parola karması,
+    denetim kaydı 'cf_access_bootstrap'). Etkin yönetici varsa yalnız yapılandırılmış kullanıcı adı
+    etkin bir yöneticiyse o kullanıcı döner; rol yükseltilmez, pasif hesap açılmaz.
+    Çağıran, JWT'yi önceden kriptografik olarak doğrulamış olmalıdır.
+    """
+    uname = _clean_username(username)
+    fname = str(full_name or "").strip() or uname
+    mail = str(email or "").strip().lower()
+    with rbac_db() as con:
+        con.execute("BEGIN IMMEDIATE")
+        etkin = con.execute("SELECT count(*) FROM users WHERE role = 'yonetici' AND is_active = 1").fetchone()[0]
+        row = con.execute("SELECT * FROM users WHERE username = ?", (uname,)).fetchone()
+        if etkin == 0:
+            if row is not None:
+                raise RbacError(403, "Cloudflare Access yöneticisi panelde eşleşen etkin yönetici bulamadı")
+            now = _iso_utc()
+            uid = uuid.uuid4().hex
+            # Parolayla giriş yapılamaz: kimsenin bilmediği rastgele parola karmalanır.
+            pw_hash = hash_password(secrets.token_urlsafe(48))
+            con.execute(
+                """
+                INSERT INTO users (id, username, full_name, role, password_hash, is_active, created_at, updated_at, created_by)
+                VALUES (?, ?, ?, 'yonetici', ?, 1, ?, ?, 'cf_access_bootstrap')
+                """,
+                (uid, uname, fname, pw_hash, now, now),
+            )
+            _record_audit(
+                con,
+                actor=None,
+                action_type="cf_access_bootstrap",
+                content_id=f"user:{uname}",
+                new_state="yonetici",
+                reason=f"İlk yönetici doğrulanmış Cloudflare Access kimliğiyle kuruldu ({fname}; {mail}); parolasız hesap",
+                actor_username_override="cf_access",
+                actor_role_override="yonetici",
+            )
+            row = con.execute("SELECT * FROM users WHERE id = ?", (uid,)).fetchone()
+        elif row is None or row["role"] != "yonetici" or not row["is_active"]:
+            raise RbacError(403, "Cloudflare Access yöneticisi panelde eşleşen etkin yönetici bulamadı")
+        return Actor(
+            user_id=row["id"],
+            username=row["username"],
+            full_name=row["full_name"],
+            role="yonetici",
+            auth_type="cf_access",
+        )
+
+
 def _cli(argv: list[str] | None = None) -> int:
     import argparse
     import getpass

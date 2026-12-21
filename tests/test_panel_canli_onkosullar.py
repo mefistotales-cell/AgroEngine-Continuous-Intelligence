@@ -148,7 +148,7 @@ def test_bootstrap_panel_adimlari_ve_ortam_dosyasi_tek_anahtar():
     kurulum = BOOT[BOOT.index("panel_setup() {"):BOOT.index("panel_yonetici_sayisi() {")]
     assert "panel_env_denetle" in kurulum and "mza_tunnel_ingress.py" in kurulum
     assert "127\\.0\\.0\\.1:8790" in kurulum and "systemctl stop agroengine-panel.service" in kurulum
-    assert "PANEL_PUBLIC_ORIGIN=https://[a-z0-9.-]+" in BOOT
+    assert '"PANEL_PUBLIC_ORIGIN": r"https://[a-z0-9.-]+"' in BOOT  # panel.env: köken + isteğe bağlı PANEL_CF_ACCESS_*
     # İlk yönetici parolası iş akışından geçmez; yalnız sunucuda etkileşimli komut önerilir
     assert "ilk-yonetici" in BOOT and "getpass" not in WF and "ilk-yonetici" not in WF
 

@@ -248,17 +248,56 @@ jobs:
             echo "uzak tünel doğrulama bilgisi sağlanmadı"
           fi
       - name: Panel ortamını sunucuya yaz (panel-setup)
-        # Sır değil: yalnız panelin genel adresi (depo değişkeni PANEL_PUBLIC_ORIGIN, ör. https://panel.alan).
+        # Sır değil: panelin genel adresi (depo değişkeni PANEL_PUBLIC_ORIGIN, ör. https://panel.alan) ve isteğe bağlı
+        # Cloudflare Access parolasız yönetici girişi (PANEL_CF_ACCESS_*). Access ayarları yalnız
+        # PANEL_CF_ACCESS_ENABLED=1 iken yazılır; değerler biçim denetiminden geçer, ssh standart girdisinden gider.
         # Birimdeki güvenlik ayarlarını ezemesin diye dosyada başka satır olmaz; bootstrap.sh de denetler.
         if: inputs.step == 'panel-setup' && github.ref == 'refs/heads/main'
         env:
           PANEL_PUBLIC_ORIGIN: ${{ vars.PANEL_PUBLIC_ORIGIN }}
+          PANEL_CF_ACCESS_ENABLED: ${{ vars.PANEL_CF_ACCESS_ENABLED }}
+          PANEL_CF_ACCESS_TEAM_DOMAIN: ${{ vars.PANEL_CF_ACCESS_TEAM_DOMAIN }}
+          PANEL_CF_ACCESS_AUD: ${{ vars.PANEL_CF_ACCESS_AUD }}
+          PANEL_CF_ACCESS_ADMIN_EMAIL: ${{ vars.PANEL_CF_ACCESS_ADMIN_EMAIL }}
+          PANEL_CF_ACCESS_ADMIN_USERNAME: ${{ vars.PANEL_CF_ACCESS_ADMIN_USERNAME }}
+          PANEL_CF_ACCESS_ADMIN_NAME: ${{ vars.PANEL_CF_ACCESS_ADMIN_NAME }}
         run: |
           set -euo pipefail
           if ! printf '%s' "$PANEL_PUBLIC_ORIGIN" | grep -Eq '^https://[a-z0-9.-]+$'; then
             echo "::error::Depo değişkeni PANEL_PUBLIC_ORIGIN yok ya da geçersiz (https://<alan>)"; exit 1
           fi
-          printf 'PANEL_PUBLIC_ORIGIN=%s\n' "$PANEL_PUBLIC_ORIGIN" | ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes \
+          satirlar=("PANEL_PUBLIC_ORIGIN=$PANEL_PUBLIC_ORIGIN")
+          cf=$(printf '%s' "$PANEL_CF_ACCESS_ENABLED" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+          if [ "$cf" = "1" ] || [ "$cf" = "true" ] || [ "$cf" = "yes" ]; then
+            takim=$(printf '%s' "$PANEL_CF_ACCESS_TEAM_DOMAIN" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+            takim=${takim#https://}; takim=${takim%/}
+            eposta=$(printf '%s' "$PANEL_CF_ACCESS_ADMIN_EMAIL" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+            kullanici=$(printf '%s' "$PANEL_CF_ACCESS_ADMIN_USERNAME" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+            ad=$(printf '%s' "$PANEL_CF_ACCESS_ADMIN_NAME" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+            aud=$(printf '%s' "$PANEL_CF_ACCESS_AUD" | tr -d '[:space:]')
+            printf '%s' "$takim" | grep -Eq '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.cloudflareaccess\.com$' \
+              || { echo "::error::PANEL_CF_ACCESS_TEAM_DOMAIN yok ya da geçersiz (<takım>.cloudflareaccess.com)"; exit 1; }
+            printf '%s' "$aud" | grep -Eq '^[A-Za-z0-9_-]{8,256}$' \
+              || { echo "::error::PANEL_CF_ACCESS_AUD yok ya da geçersiz"; exit 1; }
+            printf '%s' "$eposta" | grep -Eq "^[a-z0-9._%+'-]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}$" \
+              || { echo "::error::PANEL_CF_ACCESS_ADMIN_EMAIL yok ya da geçersiz"; exit 1; }
+            satirlar+=("PANEL_CF_ACCESS_ENABLED=1" "PANEL_CF_ACCESS_TEAM_DOMAIN=$takim" "PANEL_CF_ACCESS_AUD=$aud" "PANEL_CF_ACCESS_ADMIN_EMAIL=$eposta")
+            if [ -n "$kullanici" ]; then
+              printf '%s' "$kullanici" | grep -Eq '^[^[:space:]=]{3,64}$' \
+                || { echo "::error::PANEL_CF_ACCESS_ADMIN_USERNAME geçersiz"; exit 1; }
+              satirlar+=("PANEL_CF_ACCESS_ADMIN_USERNAME=$kullanici")
+            fi
+            if [ -n "$ad" ]; then
+              printf '%s' "$ad" | grep -Eq '^[^[:cntrl:]=]{1,120}$' \
+                || { echo "::error::PANEL_CF_ACCESS_ADMIN_NAME geçersiz"; exit 1; }
+              satirlar+=("PANEL_CF_ACCESS_ADMIN_NAME=$ad")
+            fi
+            echo "Cloudflare Access parolasız yönetici girişi: açık"
+          else
+            satirlar+=("PANEL_CF_ACCESS_ENABLED=0")
+            echo "Cloudflare Access parolasız yönetici girişi: kapalı (PANEL_CF_ACCESS_ENABLED depo değişkeni 1 değil)"
+          fi
+          printf '%s\n' "${satirlar[@]}" | ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes \
               -o PasswordAuthentication=no -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
               'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/panel.env.new && chmod 600 /etc/agroengine/panel.env.new && mv -f /etc/agroengine/panel.env.new /etc/agroengine/panel.env && echo panel-ortami-kuruldu'
       - name: main'deki bootstrap.sh (main dışı salt okunur adım)

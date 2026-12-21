@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import HTMLResponse
 
-from app import panel_backend, panel_rbac
+from app import panel_backend, panel_cf_access, panel_rbac
 from app.core import CONFIG
 from app.panel_rbac import Actor, RbacError
 from app.workflow import audit, export_archive, ingest, records, transition
@@ -115,8 +115,53 @@ def _verify_csrf(request: Request, expected_csrf: str) -> None:
         raise HTTPException(403, "CSRF doğrulaması başarısız: geçersiz veya eksik X-CSRF-Token")
 
 
+def _verify_cf_access_request_origin(request: Request) -> None:
+    """Access kimliğiyle gelen yazma isteklerinde CSRF: tarayıcı Access çerezini (CF_Authorization) kendiliğinden
+    gönderir. Bu yüzden Origin/Referer aynı kaynak olmalı ve başka bir siteden gelen istek (Sec-Fetch-Site)
+    reddedilir. Panel arayüzü aynı kaynaktan JSON gönderir; Origin/Referer hiç yoksa yalnız JSON gövde kabul edilir."""
+    if request.method.upper() not in _MUTATING_METHODS:
+        return
+    req_host = _beklenen_koken(request)
+    kaynak_goruldu = False
+    for hdr_name in ("origin", "referer"):
+        hdr_val = request.headers.get(hdr_name, "").strip()
+        if hdr_val:
+            kaynak_goruldu = True
+            if urlsplit(hdr_val).netloc.lower() != req_host:
+                raise HTTPException(403, "CSRF doğrulaması başarısız: farklı kaynak (Origin/Referer)")
+    site = request.headers.get("sec-fetch-site", "").strip().lower()
+    if site and site not in {"same-origin", "none"}:
+        raise HTTPException(403, "CSRF doğrulaması başarısız: istek başka bir siteden geldi")
+    if not kaynak_goruldu:
+        ctype = request.headers.get("content-type", "").split(";")[0].strip().lower()
+        if ctype != "application/json":
+            raise HTTPException(403, "CSRF doğrulaması başarısız: kaynak bilgisi yok")
+
+
+def _cf_access_actor(request: Request) -> Actor | None:
+    """Doğrulanmış Cloudflare Access JWT'si yapılandırılmış yönetici e-postasına aitse yönetici Actor döner."""
+    config = panel_cf_access.load_config()
+    if config is None:
+        return None
+    assertion = request.headers.get(panel_cf_access.ASSERTION_HEADER, "").strip()
+    if not assertion:
+        return None
+    email = panel_cf_access.verified_admin_email(assertion, config)
+    if email is None:
+        return None
+    try:
+        actor = panel_rbac.cf_access_yonetici_actor(
+            username=config.admin_username, full_name=config.admin_name, email=email
+        )
+    except RbacError as exc:
+        raise HTTPException(exc.status_code, exc.message) from None
+    _verify_cf_access_request_origin(request)
+    return actor
+
+
 def auth(request: Request) -> Actor:
-    """Hem RBAC oturum belirtecini (Bearer / HttpOnly çerez+CSRF) hem kısıtlanabilir X-Admin-Token anahtarını doğrular."""
+    """RBAC oturum belirtecini (Bearer / HttpOnly çerez+CSRF), doğrulanmış Cloudflare Access yönetici JWT'sini
+    (özellik açıksa) ve kısıtlanabilir X-Admin-Token anahtarını doğrular."""
     session_token, source = _extract_session_token(request)
     if session_token:
         resolved = panel_rbac.resolve_session_details(session_token)
@@ -125,7 +170,15 @@ def auth(request: Request) -> Actor:
             if source == "cookie":
                 _verify_csrf(request, expected_csrf)
             return actor
+        # Süresi dolmuş/iptal edilmiş çerez Access yöneticisini kilitlemesin; JWT yine de doğrulanır.
+        cf_actor = _cf_access_actor(request)
+        if cf_actor is not None:
+            return cf_actor
         raise HTTPException(401, "Geçersiz veya süresi dolmuş oturum")
+
+    cf_actor = _cf_access_actor(request)
+    if cf_actor is not None:
+        return cf_actor
 
     x_admin_token = request.headers.get("x-admin-token", "")
     token = os.getenv("ADMIN_TOKEN", "")
