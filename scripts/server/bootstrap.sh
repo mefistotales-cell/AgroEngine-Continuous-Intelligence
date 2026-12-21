@@ -169,7 +169,8 @@ stres_durdur() {
 }
 
 REPO_URL="https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence.git"
-ARCHIVE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/research.duckdb"
+# Parquet 2. adım PR-2: önce archive/hazine/MANIFEST.json + Parquet (kur ile kurulum), manifest 404 ise eski research.duckdb.
+ARCHIVE_BASE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive"
 
 deploy() {
   REF="${DEPLOY_REF:?DEPLOY_REF gerekli (commit)}"
@@ -217,7 +218,10 @@ deploy() {
   chmod 755 /opt/agroengine/app/scripts/server/cycle.sh
   say "Arşiv (ilk kurulumda data dalından)"
   if [ ! -f /var/lib/agroengine/research.duckdb ]; then
-    curl -fsSL --max-filesize 90000000 -o /var/lib/agroengine/research.duckdb "$ARCHIVE_URL" || echo "arşiv indirilemedi; boş başlanır"
+    # İndirici geçici dosyaya kurar ve doğrular; yalnız başarıda hedefe atomik taşır. Hatada yarım dosya kalmaz.
+    /opt/agroengine/venv/bin/python /opt/agroengine/app/scripts/server/hazine_indir.py \
+      --taban-url "$ARCHIVE_BASE_URL" --hedef /var/lib/agroengine/research.duckdb --ad research \
+      || { rm -f /var/lib/agroengine/research.duckdb; echo "arşiv indirilemedi; boş başlanır"; }
     chown agroengine:agroengine /var/lib/agroengine/research.duckdb 2>/dev/null || true
   fi
   ls -la /var/lib/agroengine/research.duckdb 2>/dev/null || true
