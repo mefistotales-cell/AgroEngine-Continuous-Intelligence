@@ -431,3 +431,44 @@ def test_dashboard_fmttime_reads_compact_server_timestamps():
     assert "Invalid Date" not in "\n".join(cikti)
     assert cikti[0] == cikti[1] and cikti[0].endswith("TSİ") and "11:18:11" in cikti[0]
     assert cikti[2] == "bozuk" and cikti[3] == "Veri yok"
+
+
+def test_get_sources_keeps_latest_status_case_insensitively_beyond_1000(tmp_path, monkeypatch):
+    import duckdb
+    from app import panel_backend
+
+    db_path = tmp_path / "research.duckdb"
+    with duckdb.connect(str(db_path)) as db:
+        db.execute("CREATE TABLE server_source_status (ts VARCHAR, name VARCHAR, status VARCHAR, error VARCHAR, items INTEGER)")
+        rows = [("20261221T140000Z", f"Source {i}", "ok", "", 1) for i in range(1100)]
+        # Newer run has Source 0 as ok, older run had Source 0 as failed
+        rows.append(("20261221T120000Z", "Source 0", "failed", "HTTP Error 429", 0))
+        db.executemany("INSERT INTO server_source_status VALUES (?,?,?,?,?)", rows)
+
+    sources_path = tmp_path / "global_sources.json"
+    sources_path.write_text(
+        json.dumps(
+            [
+                {
+                    "name": f"Source {i}",
+                    "region": "Dünya",
+                    "language": "en",
+                    "kind": "official",
+                    "homepage": f"https://example{i}.org/",
+                    "topics": ["crops"],
+                    "status": "ok",
+                    "feed_url": f"https://example{i}.org/feed",
+                    "enabled": True,
+                }
+                for i in range(1100)
+            ]
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("AGROENGINE_ARCHIVE_DIR", str(tmp_path))
+    monkeypatch.setenv("AGROENGINE_RESEARCH_DB", str(db_path))
+    monkeypatch.setenv("AGROENGINE_GLOBAL_SOURCES", str(sources_path))
+
+    res = panel_backend.get_sources(limit=10)
+    assert res["summary"]["failed"] == 0
+    assert res["summary"]["active"] == 1100
