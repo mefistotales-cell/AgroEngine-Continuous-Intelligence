@@ -113,6 +113,39 @@ def _research_db_path() -> Path:
     return _archive_dir() / "research.duckdb"
 
 
+def _load_auto_inventory_summary(sources_path: Path) -> dict[str, Any]:
+    """Canlı otonom giren-bilgi envanteri özetini diskten okur; yoksa salt-okunur dinamik üretir."""
+    from app import auto_inventory
+
+    candidates: list[Path] = []
+    env_path = os.environ.get("AGROENGINE_AUTO_INVENTORY", "").strip()
+    if env_path:
+        candidates.append(Path(env_path))
+    arch = _archive_dir()
+    candidates.extend([
+        arch / "auto-inventory-summary.json",
+        arch / "auto-inventory.json",
+        Path("/var/lib/agroengine/auto-inventory.json"),
+    ])
+    for path in candidates:
+        data, _ = _read_json_file(path)
+        if isinstance(data, dict) and data.get("publish_enabled") is False:
+            try:
+                auto_inventory.assert_no_pii_or_secrets(data)
+            except auto_inventory.InventorySecurityError:
+                continue
+            if "bilgi_kirilimlari" in data:
+                return data
+            if "bilgi_envanteri" in data:
+                return auto_inventory.extract_panel_summary(data)
+    return auto_inventory.build_live_summary(
+        sources_path=sources_path,
+        archive_path=_research_db_path(),
+        knowledge_file=REPO_ROOT / "config" / "knowledge_entries.json",
+        reviewed_dir=REPO_ROOT / "reviewed-evidence",
+    )
+
+
 def _global_sources_path() -> Path:
     override = os.environ.get("AGROENGINE_GLOBAL_SOURCES", "").strip()
     if override:
@@ -596,6 +629,7 @@ def get_sources(
         "by_discovery_method": by_method,
         "by_language": dict(Counter(s["language"] or "belirtilmemiş" for s in enriched).most_common()),
         "classification": classification,
+        "auto_inventory": _load_auto_inventory_summary(_global_sources_path()),
     }
 
     filtered: list[dict[str, Any]] = []

@@ -212,6 +212,18 @@ else
   echo "skip tuik_sdmx (anahtar yok)" >>"$RUN/steps.txt"
 fi
 
+# Otonom giren-bilgi ve kaynak envanteri: yeni kaynak ve bilgi kayıtlarını elle müdahalesiz sınıflandırır,
+# fark (delta) üretir, şema ve sıfır-PII kontrolü geçmezse yazmaz (publish_enabled=false).
+step auto_inventory "$PY" -m app.auto_inventory \
+  --sources "$APP/config/global_sources.json" \
+  --archive "$OUT/research.duckdb" \
+  --run-out "$OUT" \
+  --knowledge-file "$APP/config/knowledge_entries.json" \
+  --reviewed-dir "$APP/reviewed-evidence" \
+  --prev "$STATE/auto-inventory.json" \
+  --json-out "$STATE/auto-inventory.json" \
+  --summary-out "$OUT/auto-inventory-summary.json"
+
 # Arşiv yalnızca hafıza adımı başarılıysa ve dosya geçerliyse güncellenir (atomik değişim).
 if [ -f "$OUT/research.duckdb" ] && ! printf '%s\n' "${failed[@]:-}" | grep -qx research_memory; then
   if "$PY" -c 'import duckdb,sys; c=duckdb.connect(sys.argv[1],read_only=True); assert {"intake_versions","intake_sightings"} <= {r[0] for r in c.execute("SHOW TABLES").fetchall()}' "$OUT/research.duckdb"; then
