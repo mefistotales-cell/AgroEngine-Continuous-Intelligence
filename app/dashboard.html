@@ -71,13 +71,13 @@
 <main>
   <section id="auth-section">
     <div class="filters">
-      <label>Kullanıcı adı<input id="login-username" autocomplete="username" placeholder="örn. editor1"></label>
-      <label>Parola<input id="login-password" type="password" autocomplete="current-password" placeholder="Parola"></label>
+      <label class="pw-login">Kullanıcı adı<input id="login-username" autocomplete="username" placeholder="örn. editor1"></label>
+      <label class="pw-login">Parola<input id="login-password" type="password" autocomplete="current-password" placeholder="Parola"></label>
       <div>
         <button id="login-btn">Oturum Aç</button>
         <button id="logout-btn" class="secondary hidden">Çıkış Yap</button>
       </div>
-      <label>Yönetici anahtarı (geriye dönük)<input id="token" type="password" autocomplete="off" placeholder="X-Admin-Token"></label>
+      <label class="pw-login">Yönetici anahtarı (geriye dönük)<input id="token" type="password" autocomplete="off" placeholder="X-Admin-Token"></label>
       <div>
         <button id="load">Bağlan / Yenile</button>
         <button id="archive" class="secondary hidden" data-roles="yonetici">DuckDB arşivine aktar</button>
@@ -649,8 +649,13 @@ function applyRoleVisibility() {
     node.classList.toggle('hidden', !role || !allowed.includes(role));
   });
   $('logout-btn').classList.toggle('hidden', !currentUser || currentUser.auth_type !== 'session');
+  // Cloudflare Access ile parolasız giren yöneticide parola formu gösterilmez.
+  const cfAccess = !!currentUser && currentUser.auth_type === 'cf_access';
+  document.querySelectorAll('.pw-login').forEach(node => node.classList.toggle('hidden', cfAccess));
+  $('login-btn').classList.toggle('hidden', cfAccess);
   if (currentUser) {
-    $('session-badge').textContent = 'Aktif kullanıcı: ' + currentUser.full_name + ' (@' + currentUser.username + ') · Rol: ' + currentUser.role_label;
+    $('session-badge').textContent = 'Aktif kullanıcı: ' + currentUser.full_name + ' (@' + currentUser.username + ') · Rol: ' + currentUser.role_label
+      + (currentUser.auth_type === 'cf_access' ? ' · Giriş: Cloudflare Access (parolasız)' : '');
   } else {
     $('session-badge').textContent = 'Oturum açılmadı — yönetim ve iş akışı ekranları kimlik doğrulaması gerektirir.';
   }

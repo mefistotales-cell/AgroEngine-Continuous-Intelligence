@@ -589,11 +589,47 @@ panel_env_denetle() {
   f=/etc/agroengine/panel.env
   [ -s "$f" ] || { echo "HATA: panel.env yok (iş akışı PANEL_PUBLIC_ORIGIN'den yazar)" >&2; exit 1; }
   [ "$(stat -c %a "$f")" = "600" ] || { echo "HATA: panel.env kipi 0600 değil" >&2; exit 1; }
-  # Birimdeki güvenlik ayarlarını ortam dosyası ezemesin: yalnız PANEL_PUBLIC_ORIGIN kabul edilir.
-  if grep -vE '^(#.*|PANEL_PUBLIC_ORIGIN=https://[a-z0-9.-]+)$' "$f" | grep -q .; then
-    echo "HATA: panel.env yalnız PANEL_PUBLIC_ORIGIN=https://<alan> içerebilir" >&2; exit 1
-  fi
-  grep -qE '^PANEL_PUBLIC_ORIGIN=https://[a-z0-9.-]+$' "$f" || { echo "HATA: PANEL_PUBLIC_ORIGIN yok" >&2; exit 1; }
+  # Birimdeki güvenlik ayarlarını ortam dosyası ezemesin: yalnız PANEL_PUBLIC_ORIGIN ve isteğe bağlı,
+  # biçimi sıkı denetlenen PANEL_CF_ACCESS_* satırları kabul edilir (sır değildir).
+  python3 - "$f" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+kurallar = {
+    "PANEL_PUBLIC_ORIGIN": r"https://[a-z0-9.-]+",
+    "PANEL_CF_ACCESS_ENABLED": r"[01]",
+    "PANEL_CF_ACCESS_TEAM_DOMAIN": r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.cloudflareaccess\.com",
+    "PANEL_CF_ACCESS_AUD": r"[A-Za-z0-9_-]{8,256}",
+    "PANEL_CF_ACCESS_ADMIN_EMAIL": r"[a-z0-9._%+'-]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}",
+    "PANEL_CF_ACCESS_ADMIN_USERNAME": r"[^\s=]{3,64}",
+    "PANEL_CF_ACCESS_ADMIN_NAME": r"[^\r\n=]{1,120}",
+}
+degerler = {}
+hata = []
+for no, satir in enumerate(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines(), 1):
+    if not satir.strip() or satir.startswith("#"):
+        continue
+    anahtar, esittir, deger = satir.partition("=")
+    if not esittir or anahtar not in kurallar:
+        hata.append(f"satır {no}: izin verilmeyen anahtar")
+        continue
+    if anahtar in degerler:
+        hata.append(f"satır {no}: {anahtar} yinelenmiş")
+    if re.fullmatch(kurallar[anahtar], deger) is None:
+        hata.append(f"satır {no}: {anahtar} biçimi geçersiz")
+    degerler[anahtar] = deger
+if "PANEL_PUBLIC_ORIGIN" not in degerler:
+    hata.append("PANEL_PUBLIC_ORIGIN yok")
+if degerler.get("PANEL_CF_ACCESS_ENABLED") == "1":
+    for zorunlu in ("PANEL_CF_ACCESS_TEAM_DOMAIN", "PANEL_CF_ACCESS_AUD", "PANEL_CF_ACCESS_ADMIN_EMAIL"):
+        if zorunlu not in degerler:
+            hata.append(f"PANEL_CF_ACCESS_ENABLED=1 ama {zorunlu} yok")
+if hata:
+    sys.stderr.write("HATA: panel.env: " + "; ".join(hata) + "\n")
+    raise SystemExit(1)
+print("panel.env uygun; cf_access=" + ("acik" if degerler.get("PANEL_CF_ACCESS_ENABLED") == "1" else "kapali"))
+PY
 }
 
 panel_setup() {
@@ -665,6 +701,11 @@ panel_status() {
   systemctl is-active agroengine-panel.service || true
   systemctl status agroengine-panel.service --no-pager -n 0 2>&1 | head -8 || true
   if [ -s /etc/agroengine/panel.env ]; then echo "panel.env: var"; else echo "panel.env: yok"; fi
+  if [ -s /etc/agroengine/panel.env ] && grep -qx 'PANEL_CF_ACCESS_ENABLED=1' /etc/agroengine/panel.env; then
+    echo "cf_access=acik (doğrulanmış Cloudflare Access JWT ile parolasız yönetici girişi)"
+  else
+    echo "cf_access=kapali"
+  fi
   say "Dinleme"
   ss -tlnH 'sport = :8790' || true
   say "cloudflared.service"

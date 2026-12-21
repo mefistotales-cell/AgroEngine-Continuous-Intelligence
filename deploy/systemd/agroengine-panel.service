@@ -11,7 +11,7 @@ User=agroengine-panel
 Group=agroengine-panel
 SupplementaryGroups=agroengine
 WorkingDirectory=/opt/agroengine/app
-# Ortam dosyasında yalnız PANEL_PUBLIC_ORIGIN bulunur; panel-setup başka anahtarı reddeder.
+# Ortam dosyasında PANEL_PUBLIC_ORIGIN ve isteğe bağlı PANEL_CF_ACCESS_* bulunur; panel-setup başka anahtarı reddeder.
 EnvironmentFile=/etc/agroengine/panel.env
 Environment=PANEL_ENV=production
 Environment=ALLOW_LEGACY_ADMIN_TOKEN=0
