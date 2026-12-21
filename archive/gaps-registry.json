@@ -1146,25 +1146,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
-          "domain": "abholding.com.tr",
-          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261217T014140Z"
+          "last_seen": "20261221T081811Z"
         },
         {
-          "url": "https://www.basakekolojik.com.tr/patates-yetistiriciligi-nasil-yapilir/",
-          "domain": "basakekolojik.com.tr",
-          "title": "Patates Yetiştiriciliği Nasıl Yapılır? | Başak Ekolojik",
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261217T014140Z"
+          "last_seen": "20261221T081811Z"
         },
         {
-          "url": "https://www.dha.com.tr/ekonomi/laysin-patates-tarlalarinda-1-000i-askin-toprak-sesi-kaydi-gerceklestirildi-2997973",
-          "domain": "dha.com.tr",
-          "title": "Lay's'in patates tarlalarında 1.000'i aşkın toprak sesi kaydı ... - DHA",
+          "url": "https://www.patates.net.tr/",
+          "domain": "patates.net.tr",
+          "title": "Patates",
           "turkish_domain": true,
-          "last_seen": "20261217T014140Z"
+          "last_seen": "20261221T081811Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -5667,7 +5667,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
@@ -5777,25 +5777,25 @@
       "last_seen": "2026-12-17",
       "possible_turkey_counterparts": [
         {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261214T032624Z"
-        },
-        {
-          "url": "https://tarsustb.tobb.org.tr/Portals/58/dokuman/2023%20Soya%20%C3%9Cr%C3%BCn%20Raporu.pdf",
-          "domain": "tarsustb.tobb.org.tr",
-          "title": "PDF SOYA ÜRÜN RAPORU - tarsustb.tobb.org.tr",
-          "turkish_domain": true,
-          "last_seen": "20261214T032624Z"
+          "last_seen": "20261221T045731Z"
         },
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
           "domain": "secertarim.com.tr",
           "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261214T032624Z"
+          "last_seen": "20261221T045731Z"
+        },
+        {
+          "url": "https://www.tarimorman.gov.tr/BUGEM/TTSM/Belgeler/Tescil/Teknik%20Talimatlar/End%C3%BCstri%20Bitkileri/soya.pdf",
+          "domain": "tarimorman.gov.tr",
+          "title": "soya.pdf - Tarım Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261221T045731Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -5827,6 +5827,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "045dd306e55d3ae7",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "Cotton yield, yield components and their stability in intercrops: Relationships and trade-offs from a six-year field trial — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.eja.2026.128448"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.eja.2026.128448",
+      "development_title": "Cotton yield, yield components and their stability in intercrops: Relationships and trade-offs from a six-year field trial",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Cotton yield, yield components and their stability in intercrops: Relationships and trade-offs from a six-year field trial"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.tripadvisor.com.tr/Attractions-g8454801-Activities-Hamnoy_Moskenes_Municipality_Moskenesoy_Lofoten_Islands_Nordland_Northern_Norway.html",
+          "domain": "tripadvisor.com.tr",
+          "title": "Hamnoy’da gezilecek EN İYİ 5 yer (2026) - Tripadvisor",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/pub/teksmuh/article/960758",
+          "domain": "dergipark.org.tr",
+          "title": "DÜNYA VE TÜRKİYE'DE PAMUK ÜRETİM EKONOMİSİ - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261221T045731Z"
+        },
+        {
+          "url": "https://ticaret.gov.tr/data/5d41e59913b87639ac9e02e8/d0e2b9c79234684ad29baf256a0e7dce.pdf",
+          "domain": "ticaret.gov.tr",
+          "title": "PAMUK RAPORU - Ticaret Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261221T045731Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "05d2941290c23ae4",
@@ -6073,28 +6136,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
-          "url": "https://arastirma.tarimorman.gov.tr/patates/BelgelerArsiv/Belgeler/e%C4%9Fitim-yay%C4%B1m/Kongre%20Kitab%C4%B1.pdf",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "PDF Türk İyede Patates Üret İmi̇, Sorunlari Ve Çözüm Öner",
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261221T063820Z"
         },
         {
-          "url": "https://avesis.atauni.edu.tr/dosya?id=0c2e394b-2c0b-41b4-8f3f-7b338a5c6a91",
-          "domain": "avesis.atauni.edu.tr",
-          "title": "Türki̇ye'De Patates Üreti̇mi̇,",
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261221T063820Z"
         },
         {
-          "url": "https://dergipark.org.tr/tr/pub/sduzfd/issue/62754/762335",
-          "domain": "dergipark.org.tr",
-          "title": "Türkiye'de Patates Üretimi, İhracatı ve Destekleme Politikalarının ...",
+          "url": "https://www.patates.net.tr/",
+          "domain": "patates.net.tr",
+          "title": "Patates",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261221T063820Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -6251,6 +6314,156 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7252048985"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "119cc456050a0242",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Preharvest regulation of tomato fruit quality through source–sink coordination: physiological mechanisms, evidence limits and production trade-offs — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fpls.2026.2023650"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3389/fpls.2026.2023650",
+      "development_title": "Preharvest regulation of tomato fruit quality through source–sink coordination: physiological mechanisms, evidence limits and production trade-offs",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Preharvest regulation of tomato fruit quality through source–sink coordination: physiological mechanisms, evidence limits and production trade-offs"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/domatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Domatesin Faydaları Nelerdir? Domates Kaç Kalori?",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/domatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Domatesin Faydaları Nelerdir? Domates Tüketimi Ne İşe Yarar?",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.medicana.com.tr/domatesin-faydalari-nelerdir-gunde-kac-domates-yemeli/blog/23469",
+          "domain": "medicana.com.tr",
+          "title": "Domatesin faydaları nelerdir? Günde kaç domates yemeli?",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "11d35aadc6e52aec",
+      "agrovoc": [
+        "c_1641"
+      ],
+      "type": "practice_absent",
+      "title": "Structure–function relationship of structurally homologous citrus flavonoids as Pickering stabilizers: Glycosylation effect and cyclodextrin regulation — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.foodchem.2026.152713"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.foodchem.2026.152713",
+      "development_title": "Structure–function relationship of structurally homologous citrus flavonoids as Pickering stabilizers: Glycosylation effect and cyclodextrin regulation",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Structure–function relationship of structurally homologous citrus flavonoids as Pickering stabilizers: Glycosylation effect and cyclodextrin regulation"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/portakalin-faydalari-nelerdir",
+          "domain": "medipol.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? Portakal Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T063820Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/portakalin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? Vitamin ve Mineral Kaynağı",
+          "turkish_domain": true,
+          "last_seen": "20261221T063820Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/portakalin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T063820Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.foodchem.2026.152713",
+          "url": "https://doi.org/10.1016/j.foodchem.2026.152713",
+          "title": "Structure–function relationship of structurally homologous citrus flavonoids as Pickering stabilizers: Glycosylation effect and cyclodextrin regulation",
+          "year": 2026,
+          "venue": "Food Chemistry",
+          "authors": [
+            "Hu, Lanlan",
+            "Lu, Jiahui",
+            "Fang, Yiwen",
+            "Liu, Benguo",
+            "Jia, Yangyang",
+            "Geng, Sheng"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252837743"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -6552,6 +6765,92 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "1a3a9e84f8fb2e6c",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "View planning for grape harvesting based on behavior cloning with automatic data generation and action revision under occlusion — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.compag.2026.112770"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.compag.2026.112770",
+      "development_title": "View planning for grape harvesting based on behavior cloning with automatic data generation and action revision under occlusion",
+      "development_region": "Dünya",
+      "development_published": "2026-12-15",
+      "world_titles": [
+        "View planning for grape harvesting based on behavior cloning with automatic data generation and action revision under occlusion"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/uzumun-faydalari-nelerdir",
+          "domain": "medipol.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Üzüm Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/kuru-uzum-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Kuru Üzüm Faydaları Nelerdir? Besin Değerleri ve Sağlığa Etkileri",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/uzum-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Çeşitleri ve Besin Değerleri",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.compag.2026.112770",
+          "url": "https://doi.org/10.1016/j.compag.2026.112770",
+          "title": "View planning for grape harvesting based on behavior cloning with automatic data generation and action revision under occlusion",
+          "year": 2026,
+          "venue": "Computers and Electronics in Agriculture",
+          "authors": [
+            "Yi, Tao",
+            "Zhang, Dongbo",
+            "Yin, Feng",
+            "Luo, Lufeng",
+            "Ou, Fang"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252426437"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "1a85223cbbc402ba",
       "agrovoc": [
         "c_14477"
@@ -6633,6 +6932,71 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "1c71614adf46e1ea",
+      "agrovoc": [
+        "c_14477",
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Enhancing cropping intensity in Central Brazil through an irrigated soybean-upland rice-common beans sequence — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "rice",
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agsy.2026.105076"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.agsy.2026.105076",
+      "development_title": "Enhancing cropping intensity in Central Brazil through an irrigated soybean-upland rice-common beans sequence",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Enhancing cropping intensity in Central Brazil through an irrigated soybean-upland rice-common beans sequence"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arabakarsilastirma.com.tr/blog/hibrit-arac-ne-demek",
+          "domain": "arabakarsilastirma.com.tr",
+          "title": "Hibrit Araç Ne Demek? MHEV, HEV ve PHEV Farkları",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.avis.com.tr/suruculer-icin-pratik-bilgiler/hibrit-araba-nedir-nasil-calisir-ve-avantajlari-nelerdir",
+          "domain": "avis.com.tr",
+          "title": "Hibrit Araba Nedir? Nasıl Çalışır? | Avis",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.otopratik.com.tr/faydali-bilgiler/elektrikli-arac/hibrit-araba-nedir",
+          "domain": "otopratik.com.tr",
+          "title": "Hibrit Araba Nedir, Nasıl Çalışır? | Otopratik",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "1ca7b79d4a235dd3",
@@ -6757,6 +7121,62 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "203990385961b13f",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Interactions between red crown rot and soybean cyst nematode in soybean under greenhouse and field conditions — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.cropro.2026.107994"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.cropro.2026.107994",
+      "development_title": "Interactions between red crown rot and soybean cyst nematode in soybean under greenhouse and field conditions",
+      "development_region": "Dünya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Interactions between red crown rot and soybean cyst nematode in soybean under greenhouse and field conditions"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://support.google.com/youtube/answer/7682560?hl=en",
+          "domain": "support.google.com",
+          "title": "YouTube Creator Awards",
+          "turkish_domain": false,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.zhihu.com/topic/19550532",
+          "domain": "zhihu.com",
+          "title": "YouTube公司 - 知乎",
+          "turkish_domain": false,
+          "last_seen": "20261221T081811Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "216e089bb5995a2f",
@@ -7256,6 +7676,69 @@
       "last_seen": "2026-12-21"
     },
     {
+      "id": "2a14fa10bdc5f86b",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "New procedure for irrigation volume quantification using uncalibrated soil water content sensors. Validation in sprinkler-irrigated maize — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agwat.2026.111018"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.agwat.2026.111018",
+      "development_title": "New procedure for irrigation volume quantification using uncalibrated soil water content sensors. Validation in sprinkler-irrigated maize",
+      "development_region": "Dünya",
+      "development_published": "2026-12-14",
+      "world_titles": [
+        "New procedure for irrigation volume quantification using uncalibrated soil water content sensors. Validation in sprinkler-irrigated maize"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://islamansiklopedisi.org.tr/misir",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "MISIR - TDV İslâm Ansiklopedisi",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/tatil/misir-hakkinda-bilgiler-misir-bayragi-anlami-2026-nufusu-baskenti-para-birimi-ve-saat-farki-6300324",
+          "domain": "milliyet.com.tr",
+          "title": "Mısır Hakkında Bilgiler; Mısır Bayrağı Anlamı, 2026 ... - Milliyet",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.tripadvisor.com.tr/Attractions-g294200-Activities-Egypt.html",
+          "domain": "tripadvisor.com.tr",
+          "title": "Mısır’da gezilecek EN İYİ 10 yer (2026) - Tripadvisor",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "32b202e975f30e14",
       "agrovoc": [
         "c_14477"
@@ -7522,6 +8005,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "346526b5525e91b8",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Physical and Chemical Characteristics of Fat From Different Tissues Obtained by Pigs Fed Diets With a Partial to Total Replacement of Soybean Meal With Spirulina Powder — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/jpn.70131"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1111/jpn.70131",
+      "development_title": "Physical and Chemical Characteristics of Fat From Different Tissues Obtained by Pigs Fed Diets With a Partial to Total Replacement of Soybean Meal With Spirulina Powder",
+      "development_region": "Dünya",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "Physical and Chemical Characteristics of Fat From Different Tissues Obtained by Pigs Fed Diets With a Partial to Total Replacement of Soybean Meal With Spirulina Powder"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://ebysweb.belediye.gov.tr/",
+          "domain": "ebysweb.belediye.gov.tr",
+          "title": "Belediye - Ebys v2",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://taskopru.bel.tr/v1/",
+          "domain": "taskopru.bel.tr",
+          "title": "Taşköprü Belediyesi (KASTAMONU) - Resmi Web Sitesi",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.antalya.bel.tr/Content/UserFiles/Files/Birimler_Mevzuatlar_Yeni/R04-Tasinmazlarin_DegisikliklerinIslenmisHali.pdf",
+          "domain": "antalya.bel.tr",
+          "title": "ANTALYA BÜYÜKŞEHİR BELEDİYESİ TAŞINMAZLARININ İDARESİ …",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "3495524ad33dfce7",
       "agrovoc": [
         "c_12332",
@@ -7624,6 +8170,126 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-09",
       "last_seen": "2026-12-09"
+    },
+    {
+      "id": "35fa4f52964057b0",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Overexpression of IbDREB1d enhances anthocyanin accumulation in sweet potato via transcriptional regulation of flavonoid pathway genes — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.plaphy.2026.112062"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.plaphy.2026.112062",
+      "development_title": "Overexpression of IbDREB1d enhances anthocyanin accumulation in sweet potato via transcriptional regulation of flavonoid pathway genes",
+      "development_region": "Dünya",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Overexpression of IbDREB1d enhances anthocyanin accumulation in sweet potato via transcriptional regulation of flavonoid pathway genes"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "3bd3c1099033f258",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Assessing Variability in Carbohydrate Composition and Hydration Properties of U.S. Soybean Meal Sources through Dimensionality Reduction — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1093/jas/skag409"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1093/jas/skag409",
+      "development_title": "Assessing Variability in Carbohydrate Composition and Hydration Properties of U.S. Soybean Meal Sources through Dimensionality Reduction",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Assessing Variability in Carbohydrate Composition and Hydration Properties of U.S. Soybean Meal Sources through Dimensionality Reduction"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://support.google.com/youtube/answer/9158808?hl=es-419&co=GENIE.Platform%3DDesktop",
+          "domain": "support.google.com",
+          "title": "Obtén un descuento para estudiantes de YouTube Premium o …",
+          "turkish_domain": false,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.zhihu.com/question/1903231775980913051",
+          "domain": "zhihu.com",
+          "title": "如何在中国大陆用「合法」的方式观看到youtube上面的「有价值」的 …",
+          "turkish_domain": false,
+          "last_seen": "20261221T081811Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1093/jas/skag409",
+          "url": "https://doi.org/10.1093/jas/skag409",
+          "title": "Assessing Variability in Carbohydrate Composition and Hydration Properties of U.S. Soybean Meal Sources through Dimensionality Reduction",
+          "year": 2026,
+          "venue": "Journal of Animal Science",
+          "authors": [
+            "Lima, Gustavo F R",
+            "Vander Werff, Nathan W",
+            "Lau, Stephanie E",
+            "Hansen, Seth R",
+            "Edwards, Jessie A",
+            "Rosero, David S",
+            "Petry, Amy L"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://academic.oup.com/jas/advance-article-pdf/doi/10.1093/jas/skag409/75124846/skag409.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252711277"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "3c2f932fb22f421c",
@@ -8351,7 +9017,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -8463,7 +9129,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -8570,6 +9236,141 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7242420282"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "4a4087ebb1986f99",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Ancient grapes, new hope for Georgia’s wine industry — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://www.farmersweekly.co.za/agri-business/agribusinesses/ancient-grapes-new-hope-for-georgias-wine-industry/"
+      ],
+      "evidence_publishers": [
+        "farmersweekly.co.za"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.farmersweekly.co.za/agri-business/agribusinesses/ancient-grapes-new-hope-for-georgias-wine-industry/",
+      "development_title": "Ancient grapes, new hope for Georgia’s wine industry",
+      "development_region": "Afrika",
+      "development_published": "2026-12-20",
+      "world_titles": [
+        "Ancient grapes, new hope for Georgia’s wine industry"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/uzumun-faydalari-nelerdir",
+          "domain": "medipol.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Üzüm Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/kuru-uzum-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Kuru Üzüm Faydaları Nelerdir? Besin Değerleri ve Sağlığa Etkileri",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/uzum-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Çeşitleri ve Besin Değerleri",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "4d10bc3fc98bdee1",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "The GmNAC181 ‐ GmPHO1.11 module enhances salt tolerance by coordinating phosphate translocation and Na + /K + homeostasis in soybean — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/tpj.71272"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1111/tpj.71272",
+      "development_title": "The GmNAC181 ‐ GmPHO1.11 module enhances salt tolerance by coordinating phosphate translocation and Na + /K + homeostasis in soybean",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "The GmNAC181 ‐ GmPHO1.11 module enhances salt tolerance by coordinating phosphate translocation and Na + /K + homeostasis in soybean"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/tpj.71272",
+          "url": "https://doi.org/10.1111/tpj.71272",
+          "title": "The GmNAC181 ‐ GmPHO1.11 module enhances salt tolerance by coordinating phosphate translocation and Na + /K + homeostasis in soybean",
+          "year": 2026,
+          "venue": "The Plant Journal",
+          "authors": [
+            "Zhou, Miaomiao",
+            "Tan, Zigui",
+            "Ding, Shuaiwen",
+            "Wei, Qianqian",
+            "Wang, Yongjie",
+            "Wang, Jiaolin",
+            "Chen, Jianxin",
+            "Wang, Xiaodi",
+            "Li, Kexue",
+            "Han, Zhaofen",
+            "Li, Gangtao",
+            "Zhang, Senlei",
+            "Li, Dexiao",
+            "Liu, Mengjuan",
+            "Wang, Youning"
+          ],
+          "cited_by": 0,
+          "term_overlap": 11,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/tpj.71272",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250404365"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -8791,6 +9592,68 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "5201d1be654e7e9b",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Multi-scale physiological and metabolic responses of soybean to nano-zinc oxide under PEG-simulated drought: From molecular regulation to spatial metabolic remodeling — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.indcrop.2026.124997"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.indcrop.2026.124997",
+      "development_title": "Multi-scale physiological and metabolic responses of soybean to nano-zinc oxide under PEG-simulated drought: From molecular regulation to spatial metabolic remodeling",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Multi-scale physiological and metabolic responses of soybean to nano-zinc oxide under PEG-simulated drought: From molecular regulation to spatial metabolic remodeling"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.indcrop.2026.124997",
+          "url": "https://doi.org/10.1016/j.indcrop.2026.124997",
+          "title": "Multi-scale physiological and metabolic responses of soybean to nano-zinc oxide under PEG-simulated drought: From molecular regulation to spatial metabolic remodeling",
+          "year": 2026,
+          "venue": "Industrial Crops and Products",
+          "authors": [
+            "Wang, Xiyue",
+            "Yi, Zirui",
+            "Jiang, Wei",
+            "Liu, Lijun",
+            "Dong, Shoukun"
+          ],
+          "cited_by": 0,
+          "term_overlap": 17,
+          "open_access": "https://doi.org/10.1016/j.indcrop.2026.124997",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252701175"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "52527a212433f675",
       "agrovoc": [
         "c_12332"
@@ -8916,6 +9779,13 @@
       "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
+          "url": "https://gs.yandex.com.tr/search?text=DiziPAL",
+          "domain": "gs.yandex.com.tr",
+          "title": "DiziPAL — Yandex: 2 bin sonuç bulundu",
+          "turkish_domain": true,
+          "last_seen": "20261221T081811Z"
+        },
+        {
           "url": "https://abp.com.tr/sektorler/kuruyemis-uretimi-ve-isleme/",
           "domain": "abp.com.tr",
           "title": "Kuruyemiş Üretimi ve İşleme – ABP | Tahıl, Un, Gıda, Yem Kalite ...",
@@ -8926,13 +9796,6 @@
           "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
           "domain": "tyhm.cu.edu.tr",
           "title": "Yerfıstığı Yetiştiriciliği",
-          "turkish_domain": true,
-          "last_seen": "20261216T230355Z"
-        },
-        {
-          "url": "https://www.aa.com.tr/tr/ekonomi/yer-fistiginin-kabugu-da-degerlendiriliyor/988985",
-          "domain": "aa.com.tr",
-          "title": "Yer fıstığının kabuğu da değerlendiriliyor - Anadolu Ajansı",
           "turkish_domain": true,
           "last_seen": "20261216T230355Z"
         }
@@ -9035,6 +9898,173 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "5403c652854260cd",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "The Cotton (Gossypium hirsutum) Microbiome: From Discovery to Engineering for Sustainable Production — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/plants15244026"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/plants15244026",
+      "development_title": "The Cotton (Gossypium hirsutum) Microbiome: From Discovery to Engineering for Sustainable Production",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "The Cotton (Gossypium hirsutum) Microbiome: From Discovery to Engineering for Sustainable Production"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "54b90a8632b078d4",
+      "agrovoc": [
+        "c_1641"
+      ],
+      "type": "practice_absent",
+      "title": "Identification and characterization of a multifunctional citrus seed protein-derived peptide with limonin-associated sensor-response-modulating and cellular activities — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.fbio.2026.110767"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.fbio.2026.110767",
+      "development_title": "Identification and characterization of a multifunctional citrus seed protein-derived peptide with limonin-associated sensor-response-modulating and cellular activities",
+      "development_region": "Dünya",
+      "development_published": "2026-12-14",
+      "world_titles": [
+        "Identification and characterization of a multifunctional citrus seed protein-derived peptide with limonin-associated sensor-response-modulating and cellular activities"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.fbio.2026.110767",
+          "url": "https://doi.org/10.1016/j.fbio.2026.110767",
+          "title": "Identification and characterization of a multifunctional citrus seed protein-derived peptide with limonin-associated sensor-response-modulating and cellular activities",
+          "year": 2026,
+          "venue": "Food Bioscience",
+          "authors": [
+            "Xia, Aonan",
+            "Xu, Xiaozhong",
+            "Sun, Ying",
+            "Li, Yi",
+            "Zhang, Yue",
+            "Chen, Shuangyang",
+            "Cao, Xuedan"
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7251649803"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "56a7dc9112594f64",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Brassinolide amplifies gibberellin's positive regulation of the VvDELLA1–VvSCL32–VvIQD12 module to promote grape berry elongation and enlargement — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.plaphy.2026.112086"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.plaphy.2026.112086",
+      "development_title": "Brassinolide amplifies gibberellin's positive regulation of the VvDELLA1–VvSCL32–VvIQD12 module to promote grape berry elongation and enlargement",
+      "development_region": "Dünya",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "Brassinolide amplifies gibberellin's positive regulation of the VvDELLA1–VvSCL32–VvIQD12 module to promote grape berry elongation and enlargement"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.plaphy.2026.112086",
+          "url": "https://doi.org/10.1016/j.plaphy.2026.112086",
+          "title": "Brassinolide amplifies gibberellin's positive regulation of the VvDELLA1–VvSCL32–VvIQD12 module to promote grape berry elongation and enlargement",
+          "year": 2026,
+          "venue": "Plant Physiology and Biochemistry",
+          "authors": [
+            "Liang, Jin-Jun",
+            "Wu, Yi-Jun",
+            "Luo, Xin",
+            "Xia, Cong-Cong",
+            "Li, Xue-Ke",
+            "Zhang, Peng-Fei",
+            "Wen, Peng-Fei"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0981942826010727/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7223037970"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "595aa1af5b79dfdd",
       "type": "practice_absent",
       "title": "Rindes que superan hasta 40% al promedio histórico y lotes de 50 quintales: en qué provincia la cosecha de trigo sorprende pese a la demora — Türkiye karşılığı bulunamadı",
@@ -9135,6 +10165,45 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "5f87bf78768e59fd",
+      "agrovoc": [
+        "c_1641"
+      ],
+      "type": "practice_absent",
+      "title": "Residue levels, dissipation, processing factors and risk assessment of pesticides in citrus from field to table — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.fochx.2026.104971"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.fochx.2026.104971",
+      "development_title": "Residue levels, dissipation, processing factors and risk assessment of pesticides in citrus from field to table",
+      "development_region": "Dünya",
+      "development_published": "2026-12-12",
+      "world_titles": [
+        "Residue levels, dissipation, processing factors and risk assessment of pesticides in citrus from field to table"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "5fac3defe2a31704",
@@ -9305,7 +10374,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://agriline.com.tr/-/patates-tarim-makineleri--c258",
@@ -9393,6 +10462,69 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "633d24381eb5fea8",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Venturi-induced droplet formation and spray drift: Effects of nozzle configuration and adjuvant chemistry in soybean spraying — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.biosystemseng.2026.104660"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.biosystemseng.2026.104660",
+      "development_title": "Venturi-induced droplet formation and spray drift: Effects of nozzle configuration and adjuvant chemistry in soybean spraying",
+      "development_region": "Dünya",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Venturi-induced droplet formation and spray drift: Effects of nozzle configuration and adjuvant chemistry in soybean spraying"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.biosystemseng.2026.104660",
+          "url": "https://doi.org/10.1016/j.biosystemseng.2026.104660",
+          "title": "Venturi-induced droplet formation and spray drift: Effects of nozzle configuration and adjuvant chemistry in soybean spraying",
+          "year": 2026,
+          "venue": "Biosystems Engineering",
+          "authors": [
+            "Liu, Changxi",
+            "Lv, Hongliang",
+            "Sun, Hao",
+            "Shi, Hang",
+            "Li, Qingda",
+            "Hu, Jun"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242453524"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "666480bb534ee619",
@@ -10245,6 +11377,72 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "6b12d24aaed787e6",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "Improving soil water-salinity distribution and regulating cotton growth and yield formation through saline water furrow irrigation — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.eja.2026.128436"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.eja.2026.128436",
+      "development_title": "Improving soil water-salinity distribution and regulating cotton growth and yield formation through saline water furrow irrigation",
+      "development_region": "Dünya",
+      "development_published": "2026-11-30",
+      "world_titles": [
+        "Improving soil water-salinity distribution and regulating cotton growth and yield formation through saline water furrow irrigation"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.eja.2026.128436",
+          "url": "https://doi.org/10.1016/j.eja.2026.128436",
+          "title": "Improving soil water-salinity distribution and regulating cotton growth and yield formation through saline water furrow irrigation",
+          "year": 2026,
+          "venue": "European Journal of Agronomy",
+          "authors": [
+            "Tang, Shuo",
+            "Dang, Hongkai",
+            "Zheng, Chunlian",
+            "Li, Xiaobin",
+            "Cao, Caiyun",
+            "Yu, Ziyang",
+            "Liu, Dan",
+            "Zhang, Anqi",
+            "Zhang, Junpeng"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7241601886"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "6c3a90d9cc83a00f",
       "agrovoc": [
         "c_aad037e4"
@@ -10597,7 +11795,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://lgseeds.com.tr/misir-bitkisinde-gubreleme",
@@ -10731,6 +11929,67 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7242145958"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "74048ac827e9a93b",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Co-inoculation of soybean (Glycine max L. Merr.) with Bradyrhizobium japonicum and plant growth-promoting bacteria enhances tissue nitrogen accumulation, yield and seed quality under temperate climatic conditions — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fpls.2026.2038229"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3389/fpls.2026.2038229",
+      "development_title": "Co-inoculation of soybean (Glycine max L. Merr.) with Bradyrhizobium japonicum and plant growth-promoting bacteria enhances tissue nitrogen accumulation, yield and seed quality under temperate climatic conditions",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Co-inoculation of soybean (Glycine max L. Merr.) with Bradyrhizobium japonicum and plant growth-promoting bacteria enhances tissue nitrogen accumulation, yield and seed quality under temperate climatic conditions"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.2038229",
+          "url": "https://doi.org/10.3389/fpls.2026.2038229",
+          "title": "Co-inoculation of soybean (Glycine max L. Merr.) with Bradyrhizobium japonicum and plant growth-promoting bacteria enhances tissue nitrogen accumulation, yield and seed quality under temperate climatic conditions",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Jamil, Yasha",
+            "Arshad, Usama",
+            "Skipitytė, Raminta",
+            "Toleikiene, Monika"
+          ],
+          "cited_by": 0,
+          "term_overlap": 22,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.2038229/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252706083"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -10927,7 +12186,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -10992,7 +12251,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.antalyaborsa.org.tr/_fm/221-202205312205471.pdf",
@@ -11150,6 +12409,45 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "81d960feedb3c0a4",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Soybean yield responses to ENSO in South America — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agrformet.2026.111687"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.agrformet.2026.111687",
+      "development_title": "Soybean yield responses to ENSO in South America",
+      "development_region": "Dünya",
+      "development_published": "2026-12-15",
+      "world_titles": [
+        "Soybean yield responses to ENSO in South America"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "83dbb49e2ec24e66",
@@ -11564,6 +12862,45 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "8bf181ed7d53a00e",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Intelligent leaf branch pruning decision for tomato pruning robots based on fruit cluster maturity grading and fruiting branch topological matching — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.compag.2026.112742"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.compag.2026.112742",
+      "development_title": "Intelligent leaf branch pruning decision for tomato pruning robots based on fruit cluster maturity grading and fruiting branch topological matching",
+      "development_region": "Dünya",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "Intelligent leaf branch pruning decision for tomato pruning robots based on fruit cluster maturity grading and fruiting branch topological matching"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "9137ed2b725bc2e3",
@@ -12014,6 +13351,45 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "9b271a115a47b253",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "Mepiquat chloride application strategies under temporary shading: Cotton growth, carbohydrate concentrations, and yield — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.fcr.2026.110835"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.fcr.2026.110835",
+      "development_title": "Mepiquat chloride application strategies under temporary shading: Cotton growth, carbohydrate concentrations, and yield",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Mepiquat chloride application strategies under temporary shading: Cotton growth, carbohydrate concentrations, and yield"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "9c4495df194d7af8",
@@ -12599,7 +13975,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -12760,6 +14136,84 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "b25126c12127df53",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Region-specific maize yield responses to controlled-release nitrogen fertilizer under different hydrological years: An APSIM-based analysis across China — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agsy.2026.105122"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.agsy.2026.105122",
+      "development_title": "Region-specific maize yield responses to controlled-release nitrogen fertilizer under different hydrological years: An APSIM-based analysis across China",
+      "development_region": "Dünya",
+      "development_published": "2026-12-15",
+      "world_titles": [
+        "Region-specific maize yield responses to controlled-release nitrogen fertilizer under different hydrological years: An APSIM-based analysis across China"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "b30745cdcd0d3c85",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "‘Nada me deu mais prazer na vida do que a criação da Embrapa’, disse Eliseu Alves quando se aposentou — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.canalrural.com.br/nacional/nada-me-deu-mais-prazer-na-vida-do-que-a-criacao-da-embrapa-disse-eliseu-alves-quando-se-aposentou/"
+      ],
+      "evidence_publishers": [
+        "canalrural.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.canalrural.com.br/nacional/nada-me-deu-mais-prazer-na-vida-do-que-a-criacao-da-embrapa-disse-eliseu-alves-quando-se-aposentou/",
+      "development_title": "‘Nada me deu mais prazer na vida do que a criação da Embrapa’, disse Eliseu Alves quando se aposentou",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-20",
+      "world_titles": [
+        "‘Nada me deu mais prazer na vida do que a criação da Embrapa’, disse Eliseu Alves quando se aposentou"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "b5f8a5b42da8261b",
       "agrovoc": [
         "c_3359"
@@ -12821,6 +14275,70 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "b6442b71429b1204",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Genome-wide association analysis reveals genomic regions associated with post-emergence metribuzin tolerance in soybean (Glycine max) — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1186/s12870-026-10584-9"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1186/s12870-026-10584-9",
+      "development_title": "Genome-wide association analysis reveals genomic regions associated with post-emergence metribuzin tolerance in soybean (Glycine max)",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Genome-wide association analysis reveals genomic regions associated with post-emergence metribuzin tolerance in soybean (Glycine max)"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1186/s12870-026-10584-9",
+          "url": "https://doi.org/10.1186/s12870-026-10584-9",
+          "title": "Genome-wide association analysis reveals genomic regions associated with post-emergence metribuzin tolerance in soybean (Glycine max)",
+          "year": 2026,
+          "venue": "BMC Plant Biology",
+          "authors": [
+            "Zhou, Lichun",
+            "Ali, Abdaal",
+            "Shamim, Mohammad Jan",
+            "Schroeder, Zoe V.",
+            "Vieira, Caio Canella",
+            "Lee, Dongho",
+            "Revolinski, Samuel"
+          ],
+          "cited_by": 1,
+          "term_overlap": 15,
+          "open_access": "https://doi.org/10.1186/s12870-026-10584-9",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4414259165"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b79c39f020e0ff61",
@@ -13132,6 +14650,152 @@
       ],
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-21"
+    },
+    {
+      "id": "b80e2d51b28ec99c",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Model-driven assessment of potato yield, water productivity, and divergent carbon outcomes under soil matric potential-based film-mulched drip irrigation across Northern China — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.eja.2026.128417"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.eja.2026.128417",
+      "development_title": "Model-driven assessment of potato yield, water productivity, and divergent carbon outcomes under soil matric potential-based film-mulched drip irrigation across Northern China",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Model-driven assessment of potato yield, water productivity, and divergent carbon outcomes under soil matric potential-based film-mulched drip irrigation across Northern China"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "ba7c8743e97f9d96",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Short enhancer sequences from cowpea and soybean increase expression of Calvin cycle genes — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/tpj.71273"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1111/tpj.71273",
+      "development_title": "Short enhancer sequences from cowpea and soybean increase expression of Calvin cycle genes",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Short enhancer sequences from cowpea and soybean increase expression of Calvin cycle genes"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "beb2af18b67d143d",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Marker-assisted development of high-protein soybean lines through introgression of a wild-derived POWR1 allele — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fpls.2026.1951690"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3389/fpls.2026.1951690",
+      "development_title": "Marker-assisted development of high-protein soybean lines through introgression of a wild-derived POWR1 allele",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Marker-assisted development of high-protein soybean lines through introgression of a wild-derived POWR1 allele"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.1951690",
+          "url": "https://doi.org/10.3389/fpls.2026.1951690",
+          "title": "Marker-assisted development of high-protein soybean lines through introgression of a wild-derived POWR1 allele",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Ren, Jinxing",
+            "Han, Shuqin",
+            "Luo, Wei",
+            "Liu, Cheng",
+            "Qin, Liang",
+            "He, Jianbo",
+            "Liu, Fangdong",
+            "Li, Ning",
+            "Zhang, Fengkai",
+            "Gai, Junyi",
+            "Wang, Wubin"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1951690/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252682091"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "beca22ef33038aa3",
@@ -13478,7 +15142,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-21",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.jia.2026.10.022",
@@ -13993,6 +15657,71 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "e10dd5a57e6f5af8",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Integrated transcriptomic and metabolomic analysis reveals variety-specific regulation of pigment accumulation during fruit development in tomato with contrasting colors — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.scienta.2026.115393"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.scienta.2026.115393",
+      "development_title": "Integrated transcriptomic and metabolomic analysis reveals variety-specific regulation of pigment accumulation during fruit development in tomato with contrasting colors",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Integrated transcriptomic and metabolomic analysis reveals variety-specific regulation of pigment accumulation during fruit development in tomato with contrasting colors"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.scienta.2026.115393",
+          "url": "https://doi.org/10.1016/j.scienta.2026.115393",
+          "title": "Integrated transcriptomic and metabolomic analysis reveals variety-specific regulation of pigment accumulation during fruit development in tomato with contrasting colors",
+          "year": 2026,
+          "venue": "Scientia Horticulturae",
+          "authors": [
+            "Shao, Jianlong",
+            "Han, Jingyi",
+            "Li, Moyan",
+            "Shi, Xiaopu",
+            "Cai, Jian",
+            "Luo, Dan",
+            "Zhang, Xing",
+            "Zhu, Youcheng"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S030442382600782X/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7170593531"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "e4be2f09ec9ab23a",
       "agrovoc": [
         "c_7805"
@@ -14030,7 +15759,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://dogruhaber.com.tr/domates-tariminda-devrim",
@@ -14106,6 +15835,45 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "e70ae28e762cf19e",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Laboratory and field efficacy of a ChinNPV-based biological insecticide for control of Chrysodeixis includens in soybean — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.cropro.2026.107998"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.cropro.2026.107998",
+      "development_title": "Laboratory and field efficacy of a ChinNPV-based biological insecticide for control of Chrysodeixis includens in soybean",
+      "development_region": "Dünya",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "Laboratory and field efficacy of a ChinNPV-based biological insecticide for control of Chrysodeixis includens in soybean"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "e745066a60b5e57a",
       "agrovoc": [
         "c_13551"
@@ -14142,7 +15910,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -14205,7 +15973,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/34238",
@@ -14268,7 +16036,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-19",
+      "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
@@ -14293,6 +16061,84 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "edb687db2293c1be",
+      "agrovoc": [
+        "c_11368"
+      ],
+      "type": "practice_absent",
+      "title": "High-yield protein-glutaminase production enables deamidation-induced colloidal and functional modification of peanut protein for hot acidic coffee — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "peanut"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.foodhyd.2026.113745"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.foodhyd.2026.113745",
+      "development_title": "High-yield protein-glutaminase production enables deamidation-induced colloidal and functional modification of peanut protein for hot acidic coffee",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "High-yield protein-glutaminase production enables deamidation-induced colloidal and functional modification of peanut protein for hot acidic coffee"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "edca41d13911450b",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "GmSYP81 enhances alkaline stress tolerance in soybean by coordinating ion homeostasis and ROS scavenging — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/tpj.71285"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1111/tpj.71285",
+      "development_title": "GmSYP81 enhances alkaline stress tolerance in soybean by coordinating ion homeostasis and ROS scavenging",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "GmSYP81 enhances alkaline stress tolerance in soybean by coordinating ion homeostasis and ROS scavenging"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "f12b68b5b314e51c",
@@ -14603,6 +16449,67 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7236333537"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "fd417273cf3bfaee",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Coupling irrigation and nitrogen management to enhance yield stability and sustainability of spring soybean under future climate scenarios — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.fcr.2026.110817"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.fcr.2026.110817",
+      "development_title": "Coupling irrigation and nitrogen management to enhance yield stability and sustainability of spring soybean under future climate scenarios",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Coupling irrigation and nitrogen management to enhance yield stability and sustainability of spring soybean under future climate scenarios"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.fcr.2026.110817",
+          "url": "https://doi.org/10.1016/j.fcr.2026.110817",
+          "title": "Coupling irrigation and nitrogen management to enhance yield stability and sustainability of spring soybean under future climate scenarios",
+          "year": 2026,
+          "venue": "Field Crops Research",
+          "authors": [
+            "Zhang, Lei",
+            "Wang, Hongbo",
+            "Hu, Xiaotao",
+            "Wang, Xingpeng"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7241945654"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -16684,6 +18591,45 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "0db74e11b56bb5ad",
+      "agrovoc": [
+        "c_3324"
+      ],
+      "type": "practice_absent",
+      "title": "Breeding objectives, trait preferences, and selection criteria of stud Kalahari Red Goat breeders in South Africa: A participatory ranking study towards selection index development — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "goat"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.smallrumres.2026.107946"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.smallrumres.2026.107946",
+      "development_title": "Breeding objectives, trait preferences, and selection criteria of stud Kalahari Red Goat breeders in South Africa: A participatory ranking study towards selection index development",
+      "development_region": "Dünya",
+      "development_published": "2026-11-28",
+      "world_titles": [
+        "Breeding objectives, trait preferences, and selection criteria of stud Kalahari Red Goat breeders in South Africa: A participatory ranking study towards selection index development"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "106f8013cbc29ca2",
       "agrovoc": [],
       "type": "practice_absent",
@@ -16743,6 +18689,43 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "16b25d894f7f96e1",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "A Preliminary Study on the Fungal Microbiota Associated with Hazelnut Kernels Damaged by Halyomorpha halys — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "hazelnut"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/horticulturae12121594"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/horticulturae12121594",
+      "development_title": "A Preliminary Study on the Fungal Microbiota Associated with Hazelnut Kernels Damaged by Halyomorpha halys",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "A Preliminary Study on the Fungal Microbiota Associated with Hazelnut Kernels Damaged by Halyomorpha halys"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "17aef82962f5bcb6",
@@ -17277,6 +19260,45 @@
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
     },
     {
+      "id": "4673a7a457a604c8",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Research note: Energy values of hemp heart fines for broiler chickens determined using the regression method — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.psj.2026.108252"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.psj.2026.108252",
+      "development_title": "Research note: Energy values of hemp heart fines for broiler chickens determined using the regression method",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Research note: Energy values of hemp heart fines for broiler chickens determined using the regression method"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "4902dbf64d254d4e",
       "agrovoc": [],
       "type": "practice_absent",
@@ -17336,6 +19358,123 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "4d1e5e6c473b6b79",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Credit, community and choice of technology: a joint estimation of hybrid rice adoption among Indonesian smallholders — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1108/jadee-06-2026-0493"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1108/jadee-06-2026-0493",
+      "development_title": "Credit, community and choice of technology: a joint estimation of hybrid rice adoption among Indonesian smallholders",
+      "development_region": "Dünya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Credit, community and choice of technology: a joint estimation of hybrid rice adoption among Indonesian smallholders"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "4d7068bd05ebbe8b",
+      "agrovoc": [
+        "c_7030"
+      ],
+      "type": "practice_absent",
+      "title": "Biodetoxification of castorbean meal by lactic acid fermentation as an alternative to alkaline treatment for sheep feeding: A preliminary study — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "sheep"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.smallrumres.2026.107960"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.smallrumres.2026.107960",
+      "development_title": "Biodetoxification of castorbean meal by lactic acid fermentation as an alternative to alkaline treatment for sheep feeding: A preliminary study",
+      "development_region": "Dünya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Biodetoxification of castorbean meal by lactic acid fermentation as an alternative to alkaline treatment for sheep feeding: A preliminary study"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "4da5615a2c4bdc23",
+      "agrovoc": [
+        "c_7030"
+      ],
+      "type": "practice_absent",
+      "title": "Integrated physicochemical-sensory-chemometric profiling reveals oleic acid and umami response as candidate non-texture indicators of consumer acceptability in lamb meat from a novel hybrid sheep breed — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "sheep"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.lwt.2026.120383"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.lwt.2026.120383",
+      "development_title": "Integrated physicochemical-sensory-chemometric profiling reveals oleic acid and umami response as candidate non-texture indicators of consumer acceptability in lamb meat from a novel hybrid sheep breed",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Integrated physicochemical-sensory-chemometric profiling reveals oleic acid and umami response as candidate non-texture indicators of consumer acceptability in lamb meat from a novel hybrid sheep breed"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "4fd2b350035ae65c",
@@ -17808,6 +19947,84 @@
       "last_seen": "2026-12-21"
     },
     {
+      "id": "659349363451359e",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Phase-stratified genome-wide association study reveals recurrent and phase-restricted association signals for egg weight and egg shape index in Wuhua Yellow chickens — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.animal.2026.102054"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.animal.2026.102054",
+      "development_title": "Phase-stratified genome-wide association study reveals recurrent and phase-restricted association signals for egg weight and egg shape index in Wuhua Yellow chickens",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Phase-stratified genome-wide association study reveals recurrent and phase-restricted association signals for egg weight and egg shape index in Wuhua Yellow chickens"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "6625a99aaac1cb73",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Forage sources influence ruminal and cecal fermentation and methane production in dairy calves — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.livsci.2026.106095"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.livsci.2026.106095",
+      "development_title": "Forage sources influence ruminal and cecal fermentation and methane production in dairy calves",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Forage sources influence ruminal and cecal fermentation and methane production in dairy calves"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "69f00294110d02b9",
       "agrovoc": [],
       "type": "practice_absent",
@@ -17887,6 +20104,45 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "6aceebd7338e9846",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "A qualitative study exploring perceptions of disease risk and management practices among backyard poultry keepers in Ontario, Canada — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.prevetmed.2026.107103"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.prevetmed.2026.107103",
+      "development_title": "A qualitative study exploring perceptions of disease risk and management practices among backyard poultry keepers in Ontario, Canada",
+      "development_region": "Dünya",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "A qualitative study exploring perceptions of disease risk and management practices among backyard poultry keepers in Ontario, Canada"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "6c2df2452c37de31",
@@ -18209,6 +20465,84 @@
       "last_seen": "2026-12-17"
     },
     {
+      "id": "80df3ba1cb824bb2",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Fruit Wood and Beech Smoking of Chicken Breast: An Exploratory Comparative Assessment of Antioxidant, Physicochemical, Microbiological, and Sensory Quality — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/foods15244585"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/foods15244585",
+      "development_title": "Fruit Wood and Beech Smoking of Chicken Breast: An Exploratory Comparative Assessment of Antioxidant, Physicochemical, Microbiological, and Sensory Quality",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Fruit Wood and Beech Smoking of Chicken Breast: An Exploratory Comparative Assessment of Antioxidant, Physicochemical, Microbiological, and Sensory Quality"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "8c0c686151fefa6b",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Research note: An engineered guide RNA scaffold can enhance CRISPR/Cas9 genome editing efficiency in chicken cells — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.psj.2026.108247"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.psj.2026.108247",
+      "development_title": "Research note: An engineered guide RNA scaffold can enhance CRISPR/Cas9 genome editing efficiency in chicken cells",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Research note: An engineered guide RNA scaffold can enhance CRISPR/Cas9 genome editing efficiency in chicken cells"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "8e1aeaf9e19eeeb2",
       "agrovoc": [
         "c_4826"
@@ -18272,6 +20606,45 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "96ca63517bf5d536",
+      "agrovoc": [
+        "c_7030"
+      ],
+      "type": "practice_absent",
+      "title": "Genetic Markers for Sheep Meat Production and Quality Traits: A Systematic Review and Evidence-Weighted Prioritization of 50 Genome-Wide Association Studies — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "sheep"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/ani16244039"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/ani16244039",
+      "development_title": "Genetic Markers for Sheep Meat Production and Quality Traits: A Systematic Review and Evidence-Weighted Prioritization of 50 Genome-Wide Association Studies",
+      "development_region": "Dünya",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Genetic Markers for Sheep Meat Production and Quality Traits: A Systematic Review and Evidence-Weighted Prioritization of 50 Genome-Wide Association Studies"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "96d35d5b6a3f59d1",
       "agrovoc": [
         "c_1391"
@@ -18333,6 +20706,47 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "99d8cd6b7e0e3b8d",
+      "agrovoc": [
+        "c_3324",
+        "c_7030"
+      ],
+      "type": "practice_absent",
+      "title": "Tissue changes in sheep and goats fed diets containing forage cactus genotypes grown in northeast Brazil: A mini-review — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "goat",
+        "sheep"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.smallrumres.2026.107959"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.smallrumres.2026.107959",
+      "development_title": "Tissue changes in sheep and goats fed diets containing forage cactus genotypes grown in northeast Brazil: A mini-review",
+      "development_region": "Dünya",
+      "development_published": "2026-12-05",
+      "world_titles": [
+        "Tissue changes in sheep and goats fed diets containing forage cactus genotypes grown in northeast Brazil: A mini-review"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "9a61314b97dbdc35",
@@ -18546,6 +20960,43 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "9c5c9b2b307d1271",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "Data-driven nitrogen recommendations for oat (Avena sativa L.) production across Canada — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "oats"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.eja.2026.128450"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.eja.2026.128450",
+      "development_title": "Data-driven nitrogen recommendations for oat (Avena sativa L.) production across Canada",
+      "development_region": "Dünya",
+      "development_published": "2026-12-19",
+      "world_titles": [
+        "Data-driven nitrogen recommendations for oat (Avena sativa L.) production across Canada"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "9dcb740efc4c4697",
       "type": "practice_absent",
       "title": "Northwest Florida Beef Cattle Conference & Trade Show – Wednesday, February 10, 2027 — Türkiye karşılığı bulunamadı",
@@ -18644,6 +21095,45 @@
       "last_seen": "2026-12-08"
     },
     {
+      "id": "a44cfc232cb3c4a0",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Impact of oxygen-enriched water consumption on intake, ruminal fermentation, microbial communities, digestibility, and gas flux in beef cattle fed a forage-based die — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1093/jas/skag388"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1093/jas/skag388",
+      "development_title": "Impact of oxygen-enriched water consumption on intake, ruminal fermentation, microbial communities, digestibility, and gas flux in beef cattle fed a forage-based die",
+      "development_region": "Dünya",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "Impact of oxygen-enriched water consumption on intake, ruminal fermentation, microbial communities, digestibility, and gas flux in beef cattle fed a forage-based die"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
       "id": "aef4a83859c38aa8",
       "agrovoc": [
         "c_1391"
@@ -18705,6 +21195,123 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "b4d559e1eb97c9b1",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Forage Biomass, Milk Production, and Subclinical Mastitis Prevalence Under Traditional and Improved Grazing Systems in the Colombian Amazon — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/ani16244051"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/ani16244051",
+      "development_title": "Forage Biomass, Milk Production, and Subclinical Mastitis Prevalence Under Traditional and Improved Grazing Systems in the Colombian Amazon",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Forage Biomass, Milk Production, and Subclinical Mastitis Prevalence Under Traditional and Improved Grazing Systems in the Colombian Amazon"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "b5c74183be6cfd67",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Sudangrass companion cropping enhances rumen fiber characteristics, in vitro predicted total-tract fiber digestibility and estimated milk production potential in a perennial forage-evaluation model — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.anifeedsci.2026.117158"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.anifeedsci.2026.117158",
+      "development_title": "Sudangrass companion cropping enhances rumen fiber characteristics, in vitro predicted total-tract fiber digestibility and estimated milk production potential in a perennial forage-evaluation model",
+      "development_region": "Dünya",
+      "development_published": "2026-12-07",
+      "world_titles": [
+        "Sudangrass companion cropping enhances rumen fiber characteristics, in vitro predicted total-tract fiber digestibility and estimated milk production potential in a perennial forage-evaluation model"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "b680c1ba83360a1c",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Role of intraventricular injection of irisin on food intake regulation in layer-type chicken: role of the NPY receptors — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.1080/00071668.2026.2763526"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1080/00071668.2026.2763526",
+      "development_title": "Role of intraventricular injection of irisin on food intake regulation in layer-type chicken: role of the NPY receptors",
+      "development_region": "Dünya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Role of intraventricular injection of irisin on food intake regulation in layer-type chicken: role of the NPY receptors"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "b683e4d844f5b723",
@@ -20461,7 +23068,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-21",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.psj.2026.108239",
@@ -20486,6 +23093,45 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "d093a49e8929b6ac",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Concentration-dependent effects of eugenyl acetate on redox status, oocyte maturation, and embryonic development in bovine in vitro embryo production — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.livsci.2026.106092"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.livsci.2026.106092",
+      "development_title": "Concentration-dependent effects of eugenyl acetate on redox status, oocyte maturation, and embryonic development in bovine in vitro embryo production",
+      "development_region": "Dünya",
+      "development_published": "2026-11-30",
+      "world_titles": [
+        "Concentration-dependent effects of eugenyl acetate on redox status, oocyte maturation, and embryonic development in bovine in vitro embryo production"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "d0bc7a2d82610338",
@@ -20770,6 +23416,43 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "d7dd484939f8d83d",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "County land cover composition and tea production stability under compound heat and rainfall deficits in Zhejiang, China — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "tea"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fpls.2026.2020826"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3389/fpls.2026.2020826",
+      "development_title": "County land cover composition and tea production stability under compound heat and rainfall deficits in Zhejiang, China",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "County land cover composition and tea production stability under compound heat and rainfall deficits in Zhejiang, China"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     },
     {
       "id": "d8ddade8d95ba77b",
@@ -21201,7 +23884,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 221,
+    "practice_absent": 275,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
