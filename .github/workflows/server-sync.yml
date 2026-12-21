@@ -76,6 +76,10 @@ jobs:
           if [ -f memory-data/archive/tuik.duckdb ]; then
             python -m app.hazine_store calisma-ac memory-data/archive --ad tuik
           fi
+          # consistency.duckdb de Parquet'e taşındı (21 Aralık 2026, mimari doğrulama: üç veri kümesi de Parquet).
+          if [ -f memory-data/archive/consistency.duckdb ]; then
+            python -m app.hazine_store calisma-ac memory-data/archive --ad consistency
+          fi
 
       - name: Anahtarı ve sunucu kimliğini hazırla
         env:
@@ -213,20 +217,27 @@ jobs:
             python -m app.hazine_store parquet-yaz memory-data/archive --ad tuik
             python -m app.hazine_store gecis-dogrula memory-data/archive --ad tuik
           fi
+          if [ -f memory-data/archive/consistency.duckdb ]; then
+            python -m app.hazine_store parquet-yaz memory-data/archive --ad consistency
+            python -m app.hazine_store gecis-dogrula memory-data/archive --ad consistency
+          fi
 
       - name: Eski research.duckdb geri dönüş kopyasına döndürülür (server-sync; data dalına yeniden yazılmaz)
         if: ${{ !inputs.kuru_calisma && github.ref == 'refs/heads/main' }}
         run: |
           python -m app.hazine_store eski-yerinde memory-data/archive --ad research
           python -m app.hazine_store eski-yerinde memory-data/archive --ad tuik
+          python -m app.hazine_store eski-yerinde memory-data/archive --ad consistency
 
       - name: data yazım kapısı (server-sync; 90 MB üstü, WAL ve yarım dosya data dalına gitmez)
         if: ${{ !inputs.kuru_calisma && github.ref == 'refs/heads/main' }}
         run: |
+          # consistency.duckdb (donmuş kopya) varsa consistency Parquet'i de zorunlu.
+          CONS=""; if [ -f memory-data/archive/consistency.duckdb ]; then CONS="--parquet-zorunlu consistency"; fi
           if [ -f memory-data/archive/tuik.duckdb ]; then
-            python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research --parquet-zorunlu tuik
+            python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research --parquet-zorunlu tuik $CONS
           else
-            python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research
+            python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research $CONS
           fi
 
       - name: data dalına yaz ve doğrula
@@ -237,8 +248,8 @@ jobs:
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          # PR-1: research.duckdb ve tuik.duckdb eklenmez (geri dönüş kopyaları); ikisi de Parquet + MANIFEST.json olarak yazılır.
-          for f in archive/consistency.duckdb archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
+          # research.duckdb, tuik.duckdb ve consistency.duckdb eklenmez (donmuş geri dönüş kopyaları); üçü de Parquet + MANIFEST.json.
+          for f in archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
           if [ -d archive/hazine ]; then git add -A archive/hazine; fi
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Server sync ${GITHUB_RUN_ID}"
@@ -250,7 +261,7 @@ jobs:
           cmp archive/hazine/MANIFEST.json ../remote-hazine-manifest.json
           if [ -f archive/consistency.duckdb ]; then
             git show FETCH_HEAD:archive/consistency.duckdb > ../remote-consistency.duckdb
-            cmp archive/consistency.duckdb ../remote-consistency.duckdb
+            cmp archive/consistency.duckdb ../remote-consistency.duckdb  # geri dönüş kopyası değişmedi
           fi
           if [ -f archive/tuik.duckdb ]; then
             git show FETCH_HEAD:archive/tuik.duckdb > ../remote-tuik.duckdb
