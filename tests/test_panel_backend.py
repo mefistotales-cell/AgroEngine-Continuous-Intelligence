@@ -354,6 +354,35 @@ class PanelBackendTests(unittest.TestCase):
                 self.assertTrue(sh["mza_snapshot"]["ready"])
 
 
+    def test_timestamp_columns_do_not_break_climate_and_markets(self):
+        """Yerel canlı test (21 Aralık 2026): gerçek arşivde TIMESTAMP sütunu json.dumps'ı kırıyor, ekran 500 veriyordu."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            db_path = root / "research.duckdb"
+            with open_archive_db(db_path, read_only=False) as db:
+                db.execute(
+                    "CREATE TABLE indicator_observations (indicator VARCHAR, region VARCHAR, value DOUBLE, "
+                    "unit VARCHAR, observed_at TIMESTAMP, source VARCHAR, last_seen TIMESTAMP)"
+                )
+                db.execute(
+                    "INSERT INTO indicator_observations VALUES ('zirai_don_riski','Adana',-2.5,'C',"
+                    "TIMESTAMP '2026-12-19 06:00:00','ERA5-Land',TIMESTAMP '2026-12-21 09:00:00')"
+                )
+                db.execute(
+                    "CREATE TABLE open_data_records (dataset VARCHAR, title VARCHAR, value DOUBLE, fetched_at TIMESTAMP)"
+                )
+                db.execute(
+                    "INSERT INTO open_data_records VALUES ('borsa','Adana pamuk fiyat yağış',31.5,TIMESTAMP '2026-12-20 12:00:00')"
+                )
+            env = {"ADMIN_TOKEN": ADMIN, "AGROENGINE_ARCHIVE_DIR": str(root), "AGROENGINE_RESEARCH_DB": ""}
+            with patch.dict(os.environ, env, clear=False):
+                for yol in ("/api/panel/climate", "/api/panel/markets", "/api/panel/research", "/api/panel/overview"):
+                    r = _req("GET", yol)
+                    self.assertEqual(r.status_code, 200, f"{yol}: {r.text[:200]}")
+                iklim = _req("GET", "/api/panel/climate").json()
+                self.assertTrue(iklim["has_data"])
+                self.assertIn("2026-12-19", iklim["items"][0]["observed_at"])
+
     def test_corrupt_db_handled_without_500(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -381,3 +410,24 @@ class PanelBackendTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_dashboard_fmttime_reads_compact_server_timestamps():
+    """Yerel canlı test (21 Aralık 2026): server_runs.ts '20261221T081811Z' biçiminde; panel 'Invalid Date' gösteriyordu."""
+    import re
+    import shutil
+    import subprocess
+
+    import pytest
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node yok")
+    html = (Path(__file__).resolve().parents[1] / "app/dashboard.html").read_text(encoding="utf-8")
+    fn = re.search(r"function fmtTime\(iso\) \{.*?\n\}", html, re.S).group(0)
+    kod = fn + "\nfor (const v of ['20261221T081811Z','2026-12-21T08:18:11Z','bozuk',''])" \
+                "console.log(fmtTime(v));"
+    cikti = subprocess.run([node, "-e", kod], capture_output=True, text=True, check=True).stdout.splitlines()
+    assert "Invalid Date" not in "\n".join(cikti)
+    assert cikti[0] == cikti[1] and cikti[0].endswith("TSİ") and "11:18:11" in cikti[0]
+    assert cikti[2] == "bozuk" and cikti[3] == "Veri yok"

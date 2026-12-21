@@ -650,7 +650,7 @@ def get_climate(
         if db is not None:
             if "indicator_observations" in names:
                 for row in _fetch_dicts(db, "indicator_observations", limit=400):
-                    text = json.dumps(row, ensure_ascii=False).lower()
+                    text = json.dumps(row, ensure_ascii=False, default=str).lower()
                     if any(tok in text for tok in CLIMATE_TOKENS):
                         items.append(
                             {
@@ -665,7 +665,7 @@ def get_climate(
                         )
             if "open_data_records" in names:
                 for row in _fetch_dicts(db, "open_data_records", limit=400):
-                    text = json.dumps(row, ensure_ascii=False).lower()
+                    text = json.dumps(row, ensure_ascii=False, default=str).lower()
                     if any(tok in text for tok in CLIMATE_TOKENS):
                         items.append(
                             {
@@ -757,7 +757,7 @@ def get_markets(
                     )
             if "open_data_records" in names:
                 for row in _fetch_dicts(db, "open_data_records", limit=300):
-                    text = json.dumps(row, ensure_ascii=False).lower()
+                    text = json.dumps(row, ensure_ascii=False, default=str).lower()
                     if any(tok in text for tok in MARKET_TOKENS):
                         items.append(
                             {

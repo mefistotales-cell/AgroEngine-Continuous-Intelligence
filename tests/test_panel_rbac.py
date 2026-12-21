@@ -826,3 +826,14 @@ def test_20_expired_session_pruning_preserves_audit(rbac_env):
     # Denetim kayıtları korunmuş ve temizlik işlemi de kaydedilmiş olmalı
     audits = client.get("/api/rbac/audit", headers=_auth_headers(admin_tok)).json()["items"]
     assert any(a["action_type"] == "sessions_prune" for a in audits)
+
+
+def test_duplicate_content_id_returns_409_not_500(rbac_env):
+    """Yerel canlı test (21 Aralık 2026): istemcinin verdiği kimlik çakışınca sunucu 500 veriyordu."""
+    client = rbac_env["client"]
+    tok = rbac_env["login"]("editor1", "EditorPass!2026")["token"]
+    ilk = client.post("/api/rbac/contents", headers=_auth_headers(tok), json={**_sample_content(), "id": "cnt_sabit"})
+    assert ilk.status_code == 200
+    ikinci = client.post("/api/rbac/contents", headers=_auth_headers(tok), json={**_sample_content(), "id": "cnt_sabit"})
+    assert ikinci.status_code == 409
+    assert "zaten kullanılıyor" in ikinci.json()["detail"]

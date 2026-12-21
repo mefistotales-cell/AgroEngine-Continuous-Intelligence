@@ -303,9 +303,11 @@ function el(tag, text, cls) {
 
 function fmtTime(iso) {
   if (!iso) return 'Veri yok';
-  try {
-    return new Date(iso).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' TSİ';
-  } catch { return String(iso); }
+  // Sunucu döngüsü zamanı bitişik yazar (20261221T081811Z); Date bunu okuyamaz, önce ISO'ya çevrilir.
+  const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(String(iso));
+  const d = new Date(m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z` : iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }) + ' TSİ';
 }
 
 function card(label, value) {

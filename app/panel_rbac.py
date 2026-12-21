@@ -975,6 +975,9 @@ def create_content(actor: Actor, payload: dict[str, Any]) -> dict[str, Any]:
     ingested_at = str(payload.get("ingested_at") or now).strip()
 
     with rbac_db() as con:
+        # İstemci kimlik verebilir; çakışma 500 değil 409 döner (yerel canlı test, 21 Aralık 2026).
+        if con.execute("SELECT 1 FROM contents WHERE id = ?", (cid,)).fetchone():
+            raise RbacError(409, f"İçerik kimliği zaten kullanılıyor: {cid}")
         con.execute(
             """
             INSERT INTO contents (
