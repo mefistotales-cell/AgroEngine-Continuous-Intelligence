@@ -281,27 +281,43 @@ def read_once(source,day):
     except Exception as e:return {"name":source["name"],"status":"failed","feed_url":feed,"error":str(e)[:200],"items":[]}
 YONLENDIRME_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/server-status.json"
 def sunucu_durumu(url=YONLENDIRME_URL,simdi=None,getir=None):
-    """(yönlendirme, sunucu adayları): server-sync'in data dalına yazdığı server-status.json. Yalnız GitHub'da; dosya
-    alınamaz, bozuk ya da 24 saatten eskiyse ({}, {}) döner ve GitHub her kaynağı okur (yalnız sunucu kesintisinde acil yedek;
-    bilgi akışı kopmaz). Sunucu ilkesinde (`ilke: sunucu`) GitHub hiçbir kaynağı sorgulamaz (`*` anahtarı)."""
+    """(yönlendirme, sunucu adayları): server-sync'in data dalına yazdığı server-status.json.
+
+    Editör kararı (21 Aralık 2026): toplama yalnız sunucuda; GitHub geliştirme ve yayın yeridir, hiçbir koşulda kaynak
+    sorgulamaz. GitHub'da her kaynak sunucuya yönlenir (`*` anahtarı). server-status.json taze ise sunucunun okuduğu
+    adaylar işlenir. Dosya 24 saatten eski, bozuk ya da alınamıyorsa da GitHub kaynak okumaz (eski "acil yedek"
+    kaldırıldı): o turda sunucudan aday gelmez, durum `sunucu_durumu.bayat` ile ve `::warning::` ile görünür kılınır,
+    raporda kaynaklar "sunucu_sonucu_bilinmiyor" sayılır. Sunucuda (GITHUB_ACTIONS yok) yönlendirme yoktur, sunucu
+    kaynakları kendisi okur."""
     import os
-    if os.environ.get("GITHUB_ACTIONS")!="true" or os.environ.get("AGROENGINE_YONLENDIRME")=="0":return {},{}
+    sunucu_durumu.bayat=None
+    if os.environ.get("GITHUB_ACTIONS")!="true":return {},{}
+    hepsi={"*":"sunucu"}
     try:
         raw=(getir or (lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":AGENT}),timeout=20).read(12_000_000)))(url)
         d=json.loads(raw);y=d.get("kaynak_yonlendirme") or {}
         sunucu_durumu.saglik=d.get("server_sources") if isinstance(d.get("server_sources"),dict) else None
         now=simdi or datetime.now(timezone.utc)
         t=datetime.strptime(y["uretildi"],"%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
-        if (now-t).total_seconds()>24*3600:return {},{}
-        yon={k:v for k,v in (y.get("kaynaklar") or {}).items() if v in ("sunucu","github")}
-        if y.get("ilke")=="sunucu":
-            # Sunucu ilkesi: GitHub kaynak sorgulamaz, yalnız sunucunun okuduğunu işler ve yayınlar (data dalı).
-            yon={**{k:"sunucu" for k in yon},"*":"sunucu"}
+        yas=(now-t).total_seconds()/3600
+        if yas>24:
+            sunucu_durumu.saglik=None
+            return _bayat(f"server-status.json {yas:.1f} saat eski (sınır 24 saat)",hepsi)
+        yon={**{k:"sunucu" for k in (y.get("kaynaklar") or {})},**hepsi}
         adaylar={}
         for c in (d.get("sunucu_adaylari") or {}).get("adaylar") or []:
-            if isinstance(c,dict) and yon.get(c.get("publisher"),yon.get("*"))=="sunucu":adaylar.setdefault(c["publisher"],[]).append(c)
+            if isinstance(c,dict) and c.get("publisher"):adaylar.setdefault(c["publisher"],[]).append(c)
         return yon,adaylar
-    except Exception:return {},{}
+    except Exception as e:
+        sunucu_durumu.saglik=None
+        return _bayat(f"server-status.json okunamadı: {type(e).__name__}",hepsi)
+sunucu_durumu.bayat=None
+sunucu_durumu.saglik=None
+def _bayat(neden,hepsi):
+    sunucu_durumu.bayat=neden
+    print(f"::warning::Sunucu durumu güncel değil ({neden}). GitHub kaynak okumaz; bu turda sunucudan aday gelmedi. "
+          "Server sync ve sunucu döngüsü denetlenmeli.",flush=True)
+    return dict(hepsi),{}
 def yonlendirme(url=YONLENDIRME_URL,simdi=None,getir=None):
     return sunucu_durumu(url,simdi,getir)[0]
 def sunucudan(adaylar,day):
