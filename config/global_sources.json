@@ -1041,7 +1041,7 @@
     "status": "manual_review",
     "feed_url": null,
     "enabled": false,
-    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): www.moa.gov.cn robots yasak; english.moa.gov.cn robots izinli",
+    "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): www.moa.gov.cn robots yasak; english.moa.gov.cn robots izinli; MARA çift kayıt uzlaştırması (21 Aralık 2026): Çince ana site (https://www.moa.gov.cn) ve İngilizce site (https://english.moa.gov.cn/) aynı kurum (Çin Tarım ve Köy İşleri Bakanlığı — MARA) olarak bu kayıtta birleştirildi.",
     "last_error": "no_feed_discovered (adres düzeltildi, akış bekleniyor)"
   },
   {
@@ -16713,5 +16713,4306 @@
     "discovery_method": "rss",
     "access_note": "Küresel 1000 Aşama 6 (13 Aralık 2026): üçüncü turdaki HTTP 429 (istek sınırı) geçiciydi; yavaş yeniden denemede robots.txt izinli akış okundu, read_once ile doğrulandı, son 30 günde 3 öğe (1 tarım terimli başlık), en yeni 2026-12-08. Savunuculuk kuruluşu: açıklamaları bağımsız araştırma verisi değildir.",
     "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "WOAH WAHIS",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://wahis.woah.org",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "ABD Tarım Bakanlığı (USDA) basın açıklamaları",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.usda.gov/about-usda/news/press-releases",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "ABD USDA Dış Tarım Servisi GAIN raporları",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://gain.fas.usda.gov",
+    "topics": [
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "ABD USDA Çiftçi Hizmetleri Ajansı (FSA)",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.fsa.usda.gov",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "AgriLife Today (Texas A&M)",
+    "region": "ABD",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://agrilifetoday.tamu.edu",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "USDA APHIS",
+    "region": "ABD",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.aphis.usda.gov",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Kanada Gıda Denetim Ajansı (CFIA)",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://inspection.canada.ca",
+    "topics": [
+      "livestock",
+      "crops",
+      "finance",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kanada Tahıl Komisyonu",
+    "region": "Kanada",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.grainscanada.gc.ca",
+    "topics": [
+      "crops",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Meksika Tarım ve Kırsal Kalkınma Bakanlığı (SADER)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.gob.mx/agricultura",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Meksika SENASICA",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.gob.mx/senasica",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Meksika Tarım-Gıda Bilgi Servisi (SIAP)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.gob.mx/siap",
+    "topics": [
+      "market",
+      "production",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Meksika INIFAP",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.gob.mx/inifap",
+    "topics": [
+      "livestock",
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Guatemala Tarım Bakanlığı (MAGA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.maga.gob.gt",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Honduras Tarım ve Hayvancılık Bakanlığı (SAG)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://sag.gob.hn",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "El Salvador Tarım ve Hayvancılık Bakanlığı (MAG)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.mag.gob.sv",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kosta Rika Tarım ve Hayvancılık Bakanlığı (MAG)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.mag.go.cr",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kosta Rika Fitosanitasyon Servisi (SFE)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.sfe.go.cr",
+    "topics": [
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kosta Rika SENASA",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.senasa.go.cr",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Panama Tarımsal Kalkınma Bakanlığı (MIDA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://mida.gob.pa",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Dominik Cumhuriyeti Tarım Bakanlığı",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://agricultura.gob.do",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Küba Tarım Bakanlığı (MINAG)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.minag.gob.cu",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Orta Amerika Bölgesel Tarım Sağlığı Örgütü (OIRSA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.oirsa.org",
+    "topics": [
+      "livestock",
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Karayip Tarımsal Araştırma Enstitüsü (CARDI)",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.cardi.org",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Brezilya Tarım ve Hayvancılık Bakanlığı (MAPA)",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "official",
+    "homepage": "https://www.gov.br/agricultura/pt-br/assuntos/noticias",
+    "topics": [
+      "livestock",
+      "crops",
+      "trade",
+      "finance",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Brezilya ABPA",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "industry",
+    "homepage": "https://abpa-br.org",
+    "topics": [
+      "livestock",
+      "trade",
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Brezilya ABIEC",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "industry",
+    "homepage": "https://www.abiec.com.br",
+    "topics": [
+      "livestock",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Agência Brasil",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "media",
+    "homepage": "https://agenciabrasil.ebc.com.br",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Arjantin SAGyP",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.argentina.gob.ar/economia/agricultura",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Arjantin SENASA",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.argentina.gob.ar/senasa",
+    "topics": [
+      "livestock",
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Arjantin İstatistik Enstitüsü (INDEC)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.indec.gob.ar",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Arjantin Buenos Aires Tahıl Borsası",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "industry",
+    "homepage": "https://www.bolsadecereales.com",
+    "topics": [
+      "crops",
+      "market",
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Arjantin Rosario Ticaret Borsası (BCR)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "industry",
+    "homepage": "https://www.bcr.com.ar",
+    "topics": [
+      "livestock",
+      "crops",
+      "market",
+      "trade",
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Arjantin Cañuelas Hayvan Pazarı (MAG)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "industry",
+    "homepage": "https://www.mercadoagroganadero.com.ar",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Şili Tarım Bakanlığı",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.minagri.gob.cl",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Şili İstatistik Enstitüsü (INE)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.ine.gob.cl",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Uruguay Hayvancılık, Tarım ve Balıkçılık Bakanlığı (MGAP)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.gub.uy/ministerio-ganaderia-agricultura-pesca/",
+    "topics": [
+      "livestock",
+      "production",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Uruguay Ulusal Et Enstitüsü (INAC)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.inac.uy",
+    "topics": [
+      "livestock",
+      "market",
+      "trade",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Uruguay Ulusal Süt Enstitüsü (INALE)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.inale.org",
+    "topics": [
+      "livestock",
+      "market",
+      "production",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Paraguay Tarım ve Hayvancılık Bakanlığı (MAG)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.mag.gov.py",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Paraguay Ulusal Hayvan Kalitesi ve Sağlığı Servisi (SENACSA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.senacsa.gov.py",
+    "topics": [
+      "livestock",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Paraguay Ulusal Bitki ve Tohum Kalitesi Servisi (SENAVE)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.senave.gov.py",
+    "topics": [
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Paraguay İstatistik Enstitüsü (INE)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.ine.gov.py",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bolivya Ulusal Tarım Sağlığı ve Gıda Güvenliği Servisi (SENASAG)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.senasag.gob.bo",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bolivya İstatistik Enstitüsü (INE)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.ine.gob.bo",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Peru Tarımsal Kalkınma ve Sulama Bakanlığı (MIDAGRI)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.gob.pe/midagri",
+    "topics": [
+      "technology",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Peru Ulusal Tarım Sağlığı Servisi (SENASA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.gob.pe/senasa",
+    "topics": [
+      "livestock",
+      "crops",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Peru İstatistik Enstitüsü (INEI)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.inei.gob.pe",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Ekvador Tarım ve Hayvancılık Bakanlığı",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.agricultura.gob.ec",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Ekvador Agrocalidad",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.agrocalidad.gob.ec",
+    "topics": [
+      "livestock",
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Ekvador İstatistik Enstitüsü (INEC)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.ecuadorencifras.gob.ec",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kolombiya Tarım ve Kırsal Kalkınma Bakanlığı",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.minagricultura.gov.co",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kolombiya Tarım Enstitüsü (ICA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.ica.gov.co",
+    "topics": [
+      "livestock",
+      "crops",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kolombiya İstatistik Dairesi (DANE)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.dane.gov.co",
+    "topics": [
+      "market",
+      "production",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Venezuela Bütünleşik Tarım Sağlığı Enstitüsü (INSAI)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.insai.gob.ve",
+    "topics": [
+      "livestock",
+      "crops",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Guyana Tarım Bakanlığı",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriculture.gov.gy",
+    "topics": [
+      "livestock",
+      "finance",
+      "science",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Surinam Tarım, Hayvancılık ve Balıkçılık Bakanlığı (LVV)",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://gov.sr/ministeries/ministerie-van-landbouw-veeteelt-visserij/",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Brezilya Fundecitrus",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "research",
+    "homepage": "https://www.fundecitrus.com.br",
+    "topics": [
+      "crops",
+      "production",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Brezilya Campinas Tarım Enstitüsü (IAC)",
+    "region": "Güney Amerika",
+    "language": "pt",
+    "kind": "research",
+    "homepage": "https://www.iac.sp.gov.br",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Şili Tarımsal Yenilik Vakfı (FIA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.fia.cl",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Uruguay Plan Agropecuario",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.planagropecuario.org.uy",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Paraguay Tarım Teknolojisi Enstitüsü (IPTA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.ipta.gov.py",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bolivya Tarım ve Ormancılık Yenilik Enstitüsü (INIAF)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.iniaf.gob.bo",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Peru Ulusal Tarım Yenilik Enstitüsü (INIA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.gob.pe/inia",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Ekvador Tarımsal Araştırma Enstitüsü (INIAP)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.iniap.gob.ec",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Kolombiya AGROSAVIA",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.agrosavia.co",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Venezuela Ulusal Tarım Araştırma Enstitüsü (INIA)",
+    "region": "Güney Amerika",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.inia.gob.ve",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bioversity-CIAT İttifakı, Cali",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://alliancebioversityciat.org",
+    "topics": [
+      "feed",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Amerikalar Arası Tarım İşbirliği Enstitüsü (IICA)",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://iica.int",
+    "topics": [
+      "science",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Pan Amerikan Şap Merkezi (PANAFTOSA)",
+    "region": "Güney Amerika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.paho.org/en/panaftosa",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avrupa Komisyonu DG AGRI haberleri",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriculture.ec.europa.eu/media/news_en",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avrupa Komisyonu DG AGRI tarım ve gıda ticaret izleme",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriculture.ec.europa.eu/international/agricultural-trade/trade-and-international-policy-analysis_en",
+    "topics": [
+      "livestock",
+      "trade",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avrupa Komisyonu basın odası",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://ec.europa.eu/commission/presscorner/home/en",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avrupa Hastalık Önleme ve Kontrol Merkezi (ECDC)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ecdc.europa.eu",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "CORDIS",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://cordis.europa.eu/news",
+    "topics": [
+      "finance",
+      "science",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "İspanya Tarım, Balıkçılık ve Gıda Bakanlığı (MAPA)",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.mapa.gob.es/es/prensa/ultimas-noticias",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avrupa ve Akdeniz Bitki Koruma Örgütü (EPPO)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://gd.eppo.int",
+    "topics": [
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "AB Hayvan Hastalığı Bilgi Sistemi (ADIS)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://food.ec.europa.eu/animals/animal-diseases/animal-disease-information-system-adis_en",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "AB Gıda ve Yem Hızlı Uyarı Sistemi (RASFF Window)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://webgate.ec.europa.eu/rasff-window/screen/search",
+    "topics": [
+      "feed",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Copa-Cogeca",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://copa-cogeca.eu",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Almanya Tarım, Gıda ve Yurt Bakanlığı (BMLEH)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.bmel.de",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Almanya Tarım ve Gıda Federal Dairesi (BLE)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.ble.de",
+    "topics": [
+      "market",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Almanya Friedrich-Loeffler Enstitüsü (FLI)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://www.fli.de",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Almanya İstatistik Dairesi (Destatis)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.destatis.de",
+    "topics": [
+      "market",
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fransa Tarım Bakanlığı",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "official",
+    "homepage": "https://agriculture.gouv.fr",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fransa FranceAgriMer",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "official",
+    "homepage": "https://www.franceagrimer.fr",
+    "topics": [
+      "market"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fransa Agreste",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "official",
+    "homepage": "https://agreste.agriculture.gouv.fr",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fransa ANSES",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "official",
+    "homepage": "https://www.anses.fr",
+    "topics": [
+      "livestock",
+      "crops",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hollanda Tarım, Balıkçılık, Gıda Güvenliği ve Doğa Bakanlığı (LVVN)",
+    "region": "Avrupa",
+    "language": "nl",
+    "kind": "official",
+    "homepage": "https://www.rijksoverheid.nl/lvvn",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hollanda Agrimatie (Wageningen Economic Research)",
+    "region": "Avrupa",
+    "language": "nl",
+    "kind": "research",
+    "homepage": "https://www.agrimatie.nl",
+    "topics": [
+      "livestock",
+      "market",
+      "economics",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hollanda Gıda ve Ürün Güvenliği Otoritesi (NVWA)",
+    "region": "Avrupa",
+    "language": "nl",
+    "kind": "official",
+    "homepage": "https://www.nvwa.nl",
+    "topics": [
+      "livestock",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hollanda RVO",
+    "region": "Avrupa",
+    "language": "nl",
+    "kind": "official",
+    "homepage": "https://www.rvo.nl",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hollanda CBS",
+    "region": "Avrupa",
+    "language": "nl",
+    "kind": "official",
+    "homepage": "https://www.cbs.nl",
+    "topics": [
+      "livestock",
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Belçika Gıda Zinciri Güvenliği Ajansı (FAVV-AFSCA)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.favv-afsca.be",
+    "topics": [
+      "livestock",
+      "finance",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Belçika Flandre Tarım ve Balıkçılık Dairesi",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://lv.vlaanderen.be",
+    "topics": [
+      "market",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Belçika Statbel",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://statbel.fgov.be",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Lüksemburg Tarım Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriculture.public.lu",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İrlanda Tarım, Gıda ve Denizcilik Bakanlığı (DAFM)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/",
+    "topics": [
+      "livestock",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İrlanda Bord Bia",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.bordbia.ie",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İrlanda CSO",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.cso.ie",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Birleşik Krallık Hayvan ve Bitki Sağlığı Ajansı (APHA)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.gov.uk/government/organisations/animal-and-plant-health-agency",
+    "topics": [
+      "livestock",
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İsviçre Federal Tarım Dairesi (BLW)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.blw.admin.ch",
+    "topics": [
+      "market",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İsviçre Federal Gıda Güvenliği ve Veterinerlik Dairesi (BLV)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.blv.admin.ch",
+    "topics": [
+      "livestock",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İsviçre Agroscope",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://www.agroscope.admin.ch",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avusturya Tarım Bakanlığı (BMLUK)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.bmluk.gv.at",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avusturya AGES",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.ages.at",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avusturya AMA",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.ama.at",
+    "topics": [
+      "market",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avusturya Statistik Austria",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "official",
+    "homepage": "https://www.statistik.at",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İtalya Tarım, Gıda Egemenliği ve Ormancılık Bakanlığı (MASAF)",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "official",
+    "homepage": "https://www.masaf.gov.it",
+    "topics": [
+      "finance",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İtalya ISMEA",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "official",
+    "homepage": "https://www.ismeamercati.it",
+    "topics": [
+      "market"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İtalya Telematik Ticaret Borsası (BMTI)",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "industry",
+    "homepage": "https://www.bmti.it",
+    "topics": [
+      "livestock",
+      "crops",
+      "feed",
+      "market",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İtalya ISTAT",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "official",
+    "homepage": "https://www.istat.it",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İtalya CREA",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "research",
+    "homepage": "https://www.crea.gov.it",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İtalya Sağlık Bakanlığı veterinerlik",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "official",
+    "homepage": "https://www.salute.gov.it",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İtalya CLAL",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "industry",
+    "homepage": "https://www.clal.it",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İspanya İstatistik Enstitüsü (INE)",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "official",
+    "homepage": "https://www.ine.es",
+    "topics": [
+      "production",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Portekiz Planlama ve Politika Dairesi (GPP)",
+    "region": "Avrupa",
+    "language": "pt",
+    "kind": "official",
+    "homepage": "https://www.gpp.pt",
+    "topics": [
+      "market",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Portekiz Gıda ve Veterinerlik Genel Müdürlüğü (DGAV)",
+    "region": "Avrupa",
+    "language": "pt",
+    "kind": "official",
+    "homepage": "https://www.dgav.pt",
+    "topics": [
+      "livestock",
+      "crops",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Portekiz INE",
+    "region": "Avrupa",
+    "language": "pt",
+    "kind": "official",
+    "homepage": "https://www.ine.pt",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Yunanistan Kırsal Kalkınma ve Gıda Bakanlığı",
+    "region": "Avrupa",
+    "language": "el",
+    "kind": "official",
+    "homepage": "https://www.minagric.gr",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Yunanistan ELGO-DIMITRA",
+    "region": "Avrupa",
+    "language": "el",
+    "kind": "research",
+    "homepage": "https://www.elgo.gr",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Yunanistan ELSTAT",
+    "region": "Avrupa",
+    "language": "el",
+    "kind": "official",
+    "homepage": "https://www.statistics.gr",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kıbrıs Tarım, Kırsal Kalkınma ve Çevre Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.moa.gov.cy",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "KKTC Tarım ve Doğal Kaynaklar Bakanlığı",
+    "region": "Avrupa",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://tarim.gov.ct.tr",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Malta Tarım, Balıkçılık ve Hayvan Hakları Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriculture.gov.mt",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Danimarka Gıda, Tarım ve Balıkçılık Bakanlığı",
+    "region": "Avrupa",
+    "language": "da",
+    "kind": "official",
+    "homepage": "https://fvm.dk",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Danimarka Gıda Dairesi (Fødevarestyrelsen)",
+    "region": "Avrupa",
+    "language": "da",
+    "kind": "official",
+    "homepage": "https://foedevarestyrelsen.dk",
+    "topics": [
+      "livestock",
+      "finance",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Danimarka İstatistik (DST)",
+    "region": "Avrupa",
+    "language": "da",
+    "kind": "official",
+    "homepage": "https://www.dst.dk",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Danimarka Landbrug & Fødevarer",
+    "region": "Avrupa",
+    "language": "da",
+    "kind": "industry",
+    "homepage": "https://lf.dk",
+    "topics": [
+      "market"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İsveç Tarım Kurulu (Jordbruksverket)",
+    "region": "Avrupa",
+    "language": "sv",
+    "kind": "official",
+    "homepage": "https://jordbruksverket.se",
+    "topics": [
+      "livestock",
+      "market",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İsveç Ulusal Veteriner Enstitüsü (SVA)",
+    "region": "Avrupa",
+    "language": "sv",
+    "kind": "research",
+    "homepage": "https://www.sva.se",
+    "topics": [
+      "livestock",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Finlandiya Tarım ve Ormancılık Bakanlığı",
+    "region": "Avrupa",
+    "language": "fi",
+    "kind": "official",
+    "homepage": "https://mmm.fi",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Finlandiya Gıda Otoritesi (Ruokavirasto)",
+    "region": "Avrupa",
+    "language": "fi",
+    "kind": "official",
+    "homepage": "https://www.ruokavirasto.fi",
+    "topics": [
+      "livestock",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Norveç Tarım ve Gıda Bakanlığı",
+    "region": "Avrupa",
+    "language": "no",
+    "kind": "official",
+    "homepage": "https://www.regjeringen.no/no/dep/lmd/",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Norveç Gıda Güvenliği Otoritesi (Mattilsynet)",
+    "region": "Avrupa",
+    "language": "no",
+    "kind": "official",
+    "homepage": "https://www.mattilsynet.no",
+    "topics": [
+      "livestock",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İzlanda Gıda ve Veterinerlik Otoritesi (MAST)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.mast.is",
+    "topics": [
+      "livestock",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Estonya Bölgesel İşler ve Tarım Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.agri.ee/en",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Letonya Tarım Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.zm.gov.lv",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Letonya Gıda ve Veterinerlik Servisi (PVD)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.pvd.gov.lv",
+    "topics": [
+      "livestock",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Litvanya Tarım Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://zum.lrv.lt",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Litvanya Devlet Gıda ve Veterinerlik Servisi (VMVT)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://vmvt.lt",
+    "topics": [
+      "livestock",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Polonya Tarım ve Kırsal Kalkınma Bakanlığı",
+    "region": "Avrupa",
+    "language": "pl",
+    "kind": "official",
+    "homepage": "https://www.gov.pl/web/rolnictwo",
+    "topics": [
+      "market",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Polonya Baş Veteriner Müfettişliği (GIW)",
+    "region": "Avrupa",
+    "language": "pl",
+    "kind": "official",
+    "homepage": "https://www.wetgiw.gov.pl",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Polonya İstatistik (GUS)",
+    "region": "Avrupa",
+    "language": "pl",
+    "kind": "official",
+    "homepage": "https://stat.gov.pl",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Çekya Tarım Bakanlığı (eAGRI)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://eagri.cz",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Çekya Devlet Veterinerlik İdaresi (SVS)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.svscr.cz",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Slovakya Tarım ve Kırsal Kalkınma Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.mpsr.sk",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Slovakya Devlet Veterinerlik ve Gıda İdaresi (ŠVPS)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.svps.sk",
+    "topics": [
+      "livestock",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Macaristan Ulusal Gıda Zinciri Güvenliği Dairesi (NÉBIH)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://portal.nebih.gov.hu",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Macaristan Tarım Ekonomisi Enstitüsü (AKI)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.aki.gov.hu",
+    "topics": [
+      "market",
+      "economics",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Macaristan İstatistik (KSH)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ksh.hu",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Slovenya Tarım, Ormancılık ve Gıda Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.gov.si/drzavni-organi/ministrstva/ministrstvo-za-kmetijstvo-gozdarstvo-in-prehrano/",
+    "topics": [
+      "finance",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hırvatistan Tarım Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://poljoprivreda.gov.hr",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Romanya Tarım ve Kırsal Kalkınma Bakanlığı (MADR)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.madr.ro",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Romanya Ulusal Sanitasyon Veterinerlik ve Gıda Güvenliği Otoritesi (ANSVSA)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.ansvsa.ro",
+    "topics": [
+      "livestock",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Romanya İstatistik (INS)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://insse.ro",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bulgaristan Tarım ve Gıda Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.mzh.government.bg",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bulgaristan Gıda Güvenliği Ajansı (BFSA)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://bfsa.egov.bg",
+    "topics": [
+      "livestock",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bulgaristan İstatistik (NSI)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.nsi.bg",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Ukrayna Tarım Politikası ve Gıda Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://minagro.gov.ua",
+    "topics": [
+      "trade",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Moldova Tarım ve Gıda Sanayii Bakanlığı (MAIA)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://maia.gov.md",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Sırbistan Tarım, Ormancılık ve Su İşleri Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.minpolj.gov.rs",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kuzey Makedonya Tarım, Ormancılık ve Su İşleri Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.mzsv.gov.mk",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Arnavutluk Tarım ve Kırsal Kalkınma Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://bujqesia.gov.al",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kosova Tarım, Ormancılık ve Kırsal Kalkınma Bakanlığı",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://mbpzhr.rks-gov.net",
+    "topics": [
+      "finance",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "AB Ortak Araştırma Merkezi (JRC) MARS bülteni",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://joint-research-centre.ec.europa.eu/scientific-activities/crop-monitoring-and-yield-forecasting_en",
+    "topics": [
+      "production",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "AB Ortak Tarım Politikası Ağı (EU CAP Network)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://eu-cap-network.ec.europa.eu",
+    "topics": [
+      "finance",
+      "technology",
+      "science",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "persembe"
+  },
+  {
+    "name": "Almanya Julius Kühn Enstitüsü (JKI)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://www.julius-kuehn.de",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Almanya Thünen Enstitüsü",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://www.thuenen.de",
+    "topics": [
+      "livestock",
+      "economics",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Almanya Leibniz Tarım Mühendisliği ve Biyoekonomi Enstitüsü (ATB)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://www.atb-potsdam.de",
+    "topics": [
+      "economics",
+      "finance",
+      "machinery",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Almanya IPK Gatersleben",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://www.ipk-gatersleben.de",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Almanya Çiftlik Hayvanları Biyolojisi Araştırma Enstitüsü (FBN)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://www.fbn-dummerstorf.de",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Almanya KTBL",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://www.ktbl.de",
+    "topics": [
+      "economics",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fransa CIRAD",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "research",
+    "homepage": "https://www.cirad.fr",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fransa Arvalis",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "research",
+    "homepage": "https://www.arvalis.fr",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "carsamba"
+  },
+  {
+    "name": "Fransa Hayvancılık Enstitüsü (Idele)",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "research",
+    "homepage": "https://idele.fr",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fransa IFIP",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "research",
+    "homepage": "https://ifip.asso.fr",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fransa CTIFL",
+    "region": "Avrupa",
+    "language": "fr",
+    "kind": "research",
+    "homepage": "https://www.ctifl.fr",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Belçika ILVO",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://ilvo.vlaanderen.be",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Belçika VIB",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://vib.be",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Birleşik Krallık Roslin Enstitüsü",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.ed.ac.uk/roslin",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Birleşik Krallık Pirbright Enstitüsü",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.pirbright.ac.uk",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Birleşik Krallık NIAB",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.niab.com",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İsviçre Organik Tarım Araştırma Enstitüsü (FiBL)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.fibl.org",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avusturya Doğal Kaynaklar ve Yaşam Bilimleri Üniversitesi (BOKU)",
+    "region": "Avrupa",
+    "language": "de",
+    "kind": "research",
+    "homepage": "https://boku.ac.at",
+    "topics": [
+      "finance",
+      "technology",
+      "science",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İtalya IZS Venezie",
+    "region": "Avrupa",
+    "language": "it",
+    "kind": "research",
+    "homepage": "https://www.izsvenezie.it",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İspanya INIA-CSIC",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://www.inia.csic.es",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İspanya IRTA",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.irta.cat",
+    "topics": [
+      "finance",
+      "technology",
+      "science",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İspanya Valensiya Tarım Araştırma Enstitüsü (IVIA)",
+    "region": "Avrupa",
+    "language": "es",
+    "kind": "research",
+    "homepage": "https://ivia.gva.es",
+    "topics": [
+      "crops",
+      "production",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Portekiz INIAV",
+    "region": "Avrupa",
+    "language": "pt",
+    "kind": "research",
+    "homepage": "https://www.iniav.pt",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Yunanistan Benaki Fitopatoloji Enstitüsü",
+    "region": "Avrupa",
+    "language": "el",
+    "kind": "research",
+    "homepage": "https://www.bpi.gr",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kıbrıs Tarımsal Araştırma Enstitüsü",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.ari.gov.cy",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Danimarka Aarhus Üniversitesi Agroekoloji",
+    "region": "Avrupa",
+    "language": "da",
+    "kind": "research",
+    "homepage": "https://agro.au.dk",
+    "topics": [
+      "crops",
+      "production",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Danimarka SEGES Innovation",
+    "region": "Avrupa",
+    "language": "da",
+    "kind": "research",
+    "homepage": "https://www.seges.dk",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İsveç Tarım Bilimleri Üniversitesi (SLU)",
+    "region": "Avrupa",
+    "language": "sv",
+    "kind": "research",
+    "homepage": "https://www.slu.se",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Norveç Veteriner Enstitüsü",
+    "region": "Avrupa",
+    "language": "no",
+    "kind": "research",
+    "homepage": "https://www.vetinst.no",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Norveç Yaşam Bilimleri Üniversitesi (NMBU)",
+    "region": "Avrupa",
+    "language": "no",
+    "kind": "research",
+    "homepage": "https://www.nmbu.no",
+    "topics": [
+      "livestock",
+      "crops",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Polonya Toprak Bilimi ve Bitki Yetiştirme Enstitüsü (IUNG-PIB)",
+    "region": "Avrupa",
+    "language": "pl",
+    "kind": "research",
+    "homepage": "https://www.iung.pl",
+    "topics": [
+      "crops",
+      "inputs",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Polonya Ulusal Veterinerlik Araştırma Enstitüsü (PIWet-PIB)",
+    "region": "Avrupa",
+    "language": "pl",
+    "kind": "research",
+    "homepage": "https://www.piwet.pulawy.pl",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Çekya Bitki Üretimi Araştırma Enstitüsü (VÚRV)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.vurv.cz",
+    "topics": [
+      "crops",
+      "production",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Slovenya Tarım Enstitüsü (KIS)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.kis.si",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Romanya Tarım ve Ormancılık Bilimleri Akademisi (ASAS)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.asas.ro",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bulgaristan Tarım Akademisi",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.agriacad.bg",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Sırbistan BioSense Enstitüsü",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://biosens.rs",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Ukrayna Ulusal Tarım Bilimleri Akademisi (NAAS)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://naas.gov.ua",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Estonya Yaşam Bilimleri Üniversitesi",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.emu.ee",
+    "topics": [
+      "livestock",
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Litvanya Tarım ve Ormancılık Araştırma Merkezi (LAMMC)",
+    "region": "Avrupa",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.lammc.lt",
+    "topics": [
+      "finance",
+      "technology",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Çin hükümeti İngilizce portalı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://english.www.gov.cn",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Çin Ticaret Bakanlığı (MOFCOM)",
+    "region": "Asya",
+    "language": "zh",
+    "kind": "official",
+    "homepage": "https://www.mofcom.gov.cn",
+    "topics": [
+      "livestock",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Xinhua İngilizce",
+    "region": "Asya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://english.news.cn",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "China Daily",
+    "region": "Asya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://www.chinadaily.com.cn/business",
+    "topics": [
+      "policy",
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Japonya Ulusal Tarım ve Gıda Araştırma Örgütü (NARO)",
+    "region": "Asya",
+    "language": "ja",
+    "kind": "research",
+    "homepage": "https://www.naro.go.jp",
+    "topics": [
+      "crops",
+      "finance",
+      "technology",
+      "science",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Güney Kore Tarım, Gıda ve Köy İşleri Bakanlığı (MAFRA)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.mafra.go.kr",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Güney Kore Kırsal Kalkınma İdaresi (RDA)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.rda.go.kr",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Güney Kore Hayvan ve Bitki Karantina Ajansı (APQA)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.qia.go.kr",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Tayvan Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.moa.gov.tw",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hindistan Tarım ve Çiftçi Refahı Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriwelfare.gov.in",
+    "topics": [
+      "production",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hindistan Hayvancılık ve Süt Dairesi (DAHD)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://dahd.gov.in",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Hindistan Agmarknet",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agmarknet.gov.in",
+    "topics": [
+      "livestock",
+      "market"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Pakistan Ulusal Gıda Güvenliği ve Araştırma Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://mnfsr.gov.pk",
+    "topics": [
+      "crops",
+      "finance",
+      "science",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Pakistan Tarım Araştırma Konseyi (PARC)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.parc.gov.pk",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bangladeş Tarım Yayım Dairesi (DAE)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://dae.gov.bd",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Bangladeş Tarım Araştırma Enstitüsü (BARI)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://bari.gov.bd",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Vietnam Tarım ve Çevre Bakanlığı (MAE)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://mae.gov.vn",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Vietnam Tarım ve Çevre gazetesi (İngilizce)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "media",
+    "homepage": "https://van.nongnghiepmoitruong.vn",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Tayland Tarım ve Kooperatifler Bakanlığı (MOAC)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.moac.go.th",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Tayland Hayvancılık Geliştirme Dairesi (DLD)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://dld.go.th",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Tayland Tarım Ekonomisi Ofisi (OAE)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.oae.go.th",
+    "topics": [
+      "market",
+      "production",
+      "economics"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Endonezya Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.pertanian.go.id",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Malezya Tarım ve Gıda Güvenliği Bakanlığı (KPKM)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.kpkm.gov.my",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Malezya Tarımsal Araştırma ve Geliştirme Enstitüsü (MARDI)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.mardi.gov.my",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Filipinler Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.da.gov.ph",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Uluslararası Pirinç Araştırma Enstitüsü (IRRI), Filipinler",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.irri.org",
+    "topics": [
+      "crops",
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Dünya Sebze Merkezi (WorldVeg), Tayvan",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://avrdc.org",
+    "topics": [
+      "crops",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Uluslararası Yarı Kurak Tropikler Bitki Araştırma Enstitüsü (ICRISAT), Hindistan",
+    "region": "Asya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.icrisat.org",
+    "topics": [
+      "crops",
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kazakistan Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.gov.kz/memleket/entities/moa",
+    "topics": [
+      "crops",
+      "trade",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Özbekistan Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agro.uz",
+    "topics": [
+      "crops",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Azerbaycan Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agro.gov.az",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Gürcistan Çevre Koruma ve Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://mepa.gov.ge",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İsrail Tarım ve Gıda Güvenliği Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.gov.il/en/departments/ministry_of_agriculture_and_rural_development",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Suudi Arabistan Çevre, Su ve Tarım Bakanlığı (MEWA)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.mewa.gov.sa",
+    "topics": [
+      "trade",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "BAE İklim Değişikliği ve Çevre Bakanlığı (MOCCAE)",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.moccae.gov.ae",
+    "topics": [
+      "trade",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Ürdün Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.moa.gov.jo",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Lübnan Tarım Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.agriculture.gov.lb",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "İran Tarım Cihad Bakanlığı",
+    "region": "Asya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.maj.ir",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026): 'adres kontrol edilir' notuyla eklendi; URL, erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Mısır Tarım Araştırma Merkezi (ARC)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.arc.sci.eg",
+    "topics": [
+      "crops",
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fas Tarım Bakanlığı",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.agriculture.gov.ma",
+    "topics": [
+      "crops",
+      "trade",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fas Ulusal Gıda Güvenliği Ofisi (ONSSA)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.onssa.gov.ma",
+    "topics": [
+      "livestock",
+      "crops",
+      "trade",
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fas Ulusal Tarım Araştırma Enstitüsü (INRA)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.inra.org.ma",
+    "topics": [
+      "trade",
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Tunus Tarım Bakanlığı",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.agriculture.tn",
+    "topics": [
+      "crops",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Cezayir Tarım ve Kırsal Kalkınma Bakanlığı",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://madr.gov.dz",
+    "topics": [
+      "crops",
+      "trade",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Nijerya Tarım ve Gıda Güvenliği Bakanlığı",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://agriculture.gov.ng",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Gana Gıda ve Tarım Bakanlığı (MoFA)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://mofa.gov.gh",
+    "topics": [
+      "policy",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "AfricaRice (Afrika)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.africarice.org",
+    "topics": [
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Batı ve Orta Afrika Tarım Araştırma Konseyi (CORAF)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.coraf.org",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kenya Tarım ve Hayvancılık Bakanlığı",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://kilimo.go.ke",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Kenya Tarım ve Hayvancılık Araştırma Örgütü (KALRO)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.kalro.org",
+    "topics": [
+      "livestock",
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Etiyopya Tarım Bakanlığı",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.moa.gov.et",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Etiyopya Tarım Araştırma Enstitüsü (EIAR)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.eiar.gov.et",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Tanzanya Tarım Bakanlığı",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.kilimo.go.tz",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Uganda Tarım, Hayvancılık ve Balıkçılık Bakanlığı",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.agriculture.go.ug",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Güney Afrika Tarım Araştırma Konseyi (ARC)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.arc.agric.za",
+    "topics": [
+      "livestock",
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Güney Afrika Narenciye Yetiştiricileri Birliği (CGA)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://www.cga.co.za",
+    "topics": [
+      "crops",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Afrika Birliği Hayvan Kaynakları Bürosu (AU-IBAR)",
+    "region": "Afrika",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.au-ibar.org",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Avustralya Tarım, Balıkçılık ve Ormancılık Bakanlığı (DAFF)",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.agriculture.gov.au",
+    "topics": [
+      "market",
+      "production",
+      "finance",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avustralya İstatistik Bürosu (ABS)",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.abs.gov.au",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Avustralya Tahıl Araştırma ve Geliştirme Kurumu (GRDC)",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://grdc.com.au",
+    "topics": [
+      "crops",
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Avustralya Citrus Australia",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://citrusaustralia.com.au",
+    "topics": [
+      "crops",
+      "trade"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Yeni Zelanda Birincil Sektörler Bakanlığı (MPI)",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.mpi.govt.nz",
+    "topics": [
+      "livestock",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Yeni Zelanda İstatistik (Stats NZ)",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.stats.govt.nz",
+    "topics": [
+      "production"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Yeni Zelanda Biyoekonomi Bilim Enstitüsü",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.bioeconomyscience.co.nz",
+    "topics": [
+      "livestock",
+      "crops",
+      "economics",
+      "science",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Yeni Zelanda Beef + Lamb NZ",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "industry",
+    "homepage": "https://beeflambnz.com",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Pasifik Topluluğu (SPC) Arazi Kaynakları",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://lrd.spc.int",
+    "topics": [
+      "crops"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Fiji Tarım Bakanlığı",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.agriculture.gov.fj",
+    "topics": [
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Papua Yeni Gine Ulusal Tarım Araştırma Enstitüsü (NARI)",
+    "region": "Okyanusya",
+    "language": "en",
+    "kind": "research",
+    "homepage": "https://www.nari.gov.pg",
+    "topics": [
+      "finance",
+      "science"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "FAO haber odası",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.fao.org/newsroom/en",
+    "topics": [
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "FAO Gıda Fiyat Endeksi",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+    "topics": [
+      "market",
+      "consumption"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
+  },
+  {
+    "name": "Dünya Hayvan Sağlığı Örgütü (WOAH)",
+    "region": "Dünya",
+    "language": "en",
+    "kind": "official",
+    "homepage": "https://www.woah.org",
+    "topics": [
+      "livestock"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor.",
+    "okuma_gunu": "cumartesi"
+  },
+  {
+    "name": "Sağlık Bakanlığı Seyahat Sağlığı",
+    "region": "Türkiye",
+    "language": "tr",
+    "kind": "official",
+    "homepage": "https://seyahatsagligi.saglik.gov.tr",
+    "topics": [
+      "livestock",
+      "crops",
+      "policy"
+    ],
+    "status": "manual_review",
+    "feed_url": null,
+    "enabled": false,
+    "access_note": "Dünya tarım ve hayvancılık tarama talimatı (18 Aralık 2026) kapsamında eklendi; erişim ve akış doğrulaması bekleniyor."
   }
 ]
