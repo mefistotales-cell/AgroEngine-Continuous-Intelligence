@@ -22799,7 +22799,7 @@
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -22817,7 +22817,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.psj.2026.108247",
+          "url": "https://doi.org/10.1016/j.psj.2026.108247",
+          "title": "Research note: An engineered guide RNA scaffold can enhance CRISPR/Cas9 genome editing efficiency in chicken cells",
+          "year": 2026,
+          "venue": "Poultry Science",
+          "authors": [
+            "Jung, Kyung Min",
+            "Lee, Hyeyoung",
+            "Kim, Jin Lee",
+            "Wells, Kevin D",
+            "Prather, Randall S",
+            "Lee, Kiho"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0032579126018845/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250393883"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8e1aeaf9e19eeeb2",
@@ -23605,13 +23629,14 @@
         "cattle"
       ],
       "evidence": [
-        "https://doi.org/10.1007/s11250-026-05467-y"
+        "https://doi.org/10.1007/s11250-026-05467-y",
+        "https://doi.org/10.35381/r.k.v5i9.625"
       ],
       "evidence_publishers": [
         "doi.org"
       ],
       "evidence_domains": 1,
-      "confidence": "düşük",
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
@@ -23629,7 +23654,29 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-21",
+      "scientific_evidence": [
+        {
+          "doi": "10.35381/r.k.v5i9.625",
+          "url": "https://doi.org/10.35381/r.k.v5i9.625",
+          "title": "Study of the Outbreaks of Bovine Rabies Occurrence in Orellana, Ecuador the 2012-2018 period",
+          "year": 2020,
+          "venue": "Revista Arbitrada Interdisciplinaria Koinonía",
+          "authors": [
+            "Guamán-Rivera, Santiago Alexander",
+            "Castro-Guamán, Walter Efraín",
+            "González-Marcillo, Raúl Lorenzo",
+            "Guerrero-Pincay, Ángela Edith"
+          ],
+          "cited_by": 2,
+          "term_overlap": 2,
+          "open_access": "https://fundacionkoinonia.com.ve/ojs/index.php/revistakoinonia/article/download/625/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3034416790"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "b5c74183be6cfd67",
