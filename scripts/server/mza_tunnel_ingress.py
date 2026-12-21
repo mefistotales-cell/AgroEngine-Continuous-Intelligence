@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tünel girişi. Yalnız http://127.0.0.1:8788, isteğe bağlı panel (http://127.0.0.1:8790, alan adıyla) ve sonda
+"""Tünel girişi. Panel (http://127.0.0.1:8790, alan adıyla) ve/veya isteğe bağlı http://127.0.0.1:8788, sonda
 http_status:404. Başka servis durdurur. Panel kuralı docs/PANEL_CANLIYA_ALMA.md Aşama 3'tür (21 Aralık 2026).
 
 Yerel /etc/cloudflared/config.yml yoksa Cloudflare API'den okunur (GET). İkisi de yoksa durur.
@@ -40,12 +40,21 @@ def kurallari_denetle(ingress):
         if not isinstance(kural, dict) or not isinstance(kural.get("service"), str):
             raise SystemExit("HATA: ingress kuralı geçersiz")
         servis = kural["service"]
-        if "8765" in servis or "8888" in servis:
-            raise SystemExit("HATA: ingress 8765 veya 8888 içeriyor")
+        if "8765" in servis or "8888" in servis or "0.0.0.0" in servis:
+            raise SystemExit("HATA: ingress 8765, 8888 veya 0.0.0.0 içeriyor")
         servisler.append(servis)
-    if servisler not in ([IZINLI_SERVIS, CATCHALL], [IZINLI_SERVIS, PANEL_SERVIS, CATCHALL]):
+    # İzinli: panel (8790) ve/veya isteğe bağlı köprü (8788), her biri en çok bir kez, sonda 404.
+    # Yalnız AgroEngine kararı (21 Aralık 2026): panel tek başına, köprü kuralı olmadan da geçer.
+    govde = servisler[:-1]
+    if (
+        not servisler
+        or servisler[-1] != CATCHALL
+        or not govde
+        or len(set(govde)) != len(govde)
+        or any(x not in (IZINLI_SERVIS, PANEL_SERVIS) for x in govde)
+    ):
         raise SystemExit(
-            "HATA: ingress yalnız http://127.0.0.1:8788, isteğe bağlı http://127.0.0.1:8790 ve http_status:404 olabilir"
+            "HATA: ingress yalnız http://127.0.0.1:8790 ve/veya http://127.0.0.1:8788 ve sonda http_status:404 olabilir"
         )
     for kural in ingress[:-1]:
         if kural["service"] == PANEL_SERVIS and not kural.get("hostname"):
