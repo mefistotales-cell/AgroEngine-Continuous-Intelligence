@@ -29,11 +29,11 @@ Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satı
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 2425 / 18526 (%13.09), çelişkili anahtar 973
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-11 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-15 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-17 | en_yuksek → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-11 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-18 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-08 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-09 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-10 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-14 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-16 | en_dusuk → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 35, teknoloji 0; nedenler {'research': {'atıf': 35}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19380
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
