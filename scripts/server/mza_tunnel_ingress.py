@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tünel girişi. Yalnız http://127.0.0.1:8788 ve sonda http_status:404. Başka servis durdurur.
+"""Tünel girişi. Yalnız http://127.0.0.1:8788, isteğe bağlı panel (http://127.0.0.1:8790, alan adıyla) ve sonda
+http_status:404. Başka servis durdurur. Panel kuralı docs/PANEL_CANLIYA_ALMA.md Aşama 3'tür (21 Aralık 2026).
 
 Yerel /etc/cloudflared/config.yml yoksa Cloudflare API'den okunur (GET). İkisi de yoksa durur.
 Jeton günlüğe yazılmaz. Cloudflare'a yazılmaz.
@@ -16,6 +17,7 @@ from pathlib import Path
 import yaml
 
 IZINLI_SERVIS = "http://127.0.0.1:8788"
+PANEL_SERVIS = "http://127.0.0.1:8790"
 CATCHALL = "http_status:404"
 YEREL_VARSAYILAN = Path("/etc/cloudflared/config.yml")
 ORTAM_VARSAYILAN = Path("/etc/agroengine/cloudflare-ingress.env")
@@ -41,8 +43,13 @@ def kurallari_denetle(ingress):
         if "8765" in servis or "8888" in servis:
             raise SystemExit("HATA: ingress 8765 veya 8888 içeriyor")
         servisler.append(servis)
-    if servisler != [IZINLI_SERVIS, CATCHALL]:
-        raise SystemExit("HATA: ingress yalnız http://127.0.0.1:8788 ve http_status:404 olabilir")
+    if servisler not in ([IZINLI_SERVIS, CATCHALL], [IZINLI_SERVIS, PANEL_SERVIS, CATCHALL]):
+        raise SystemExit(
+            "HATA: ingress yalnız http://127.0.0.1:8788, isteğe bağlı http://127.0.0.1:8790 ve http_status:404 olabilir"
+        )
+    for kural in ingress[:-1]:
+        if kural["service"] == PANEL_SERVIS and not kural.get("hostname"):
+            raise SystemExit("HATA: panel kuralı (8790) ayrı bir alan adıyla tanımlanmalı")
     son = ingress[-1]
     if son.get("hostname") or son.get("path"):
         raise SystemExit("HATA: catch-all kuralı yalnız http_status:404 olmalı")

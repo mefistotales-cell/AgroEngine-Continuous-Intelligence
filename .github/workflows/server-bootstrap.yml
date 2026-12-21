@@ -13,11 +13,11 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | ai-anahtar | stres-baslat | stres-durdur | stres-durum | bridge-setup | bridge-status'
+        description: 'check | harden | disable-password | prune-ports | deploy | services | status | dispatch-token | ai-anahtar | stres-baslat | stres-durdur | stres-durum | bridge-setup | bridge-status | panel-setup | panel-status'
         required: true
         default: check
         type: choice
-        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum, bridge-setup, bridge-status]
+        options: [check, harden, disable-password, prune-ports, deploy, services, status, dispatch-token, ai-anahtar, stres-baslat, stres-durdur, stres-durum, bridge-setup, bridge-status, panel-setup, panel-status]
       confirm:
         description: 'disable-password için EVET yazın'
         required: false
@@ -204,6 +204,20 @@ jobs:
           else
             echo "uzak tünel doğrulama bilgisi sağlanmadı"
           fi
+      - name: Panel ortamını sunucuya yaz (panel-setup)
+        # Sır değil: yalnız panelin genel adresi (depo değişkeni PANEL_PUBLIC_ORIGIN, ör. https://panel.alan).
+        # Birimdeki güvenlik ayarlarını ezemesin diye dosyada başka satır olmaz; bootstrap.sh de denetler.
+        if: inputs.step == 'panel-setup' && github.ref == 'refs/heads/main'
+        env:
+          PANEL_PUBLIC_ORIGIN: ${{ vars.PANEL_PUBLIC_ORIGIN }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$PANEL_PUBLIC_ORIGIN" | grep -Eq '^https://[a-z0-9.-]+$'; then
+            echo "::error::Depo değişkeni PANEL_PUBLIC_ORIGIN yok ya da geçersiz (https://<alan>)"; exit 1
+          fi
+          printf 'PANEL_PUBLIC_ORIGIN=%s\n' "$PANEL_PUBLIC_ORIGIN" | ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes \
+              -o PasswordAuthentication=no -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/panel.env.new && chmod 600 /etc/agroengine/panel.env.new && mv -f /etc/agroengine/panel.env.new /etc/agroengine/panel.env && echo panel-ortami-kuruldu'
       - name: main'deki bootstrap.sh (main dışı salt okunur adım)
         if: github.ref != 'refs/heads/main' && (inputs.step == 'check' || inputs.step == 'status')
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
