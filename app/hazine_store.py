@@ -21,9 +21,11 @@ Bu modül iş akışlarına 14 Aralık 2026 13.50 TSİ'den sonra, ayrı PR'larla
     python -m app.hazine_store dogrula ARŞİV.duckdb KLASÖR [--ad research]
 """
 import argparse
+import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -347,6 +349,290 @@ def meta_kapsam(db):
     return sonuc
 
 
+# --- Parquet geçiş yardımcıları (adım 2, PR-1) -------------------------------------------------------------
+# #277/#297 sözleşmesinin (yaz/kur/dogrula/sorgu_karsilastir) üstüne iş akışlarının ihtiyaç duyduğu ince katman:
+# çift biçimli okuma (Parquet varsa ondan, yoksa eski DuckDB), gidiş-dönüşlü Parquet yazımı, geçiş doğrulaması ve
+# data dalına 90 MB üstü / WAL'lı / yarım dosya yazılmasını engelleyen kapı. Hiçbir iş akışına bağlı değildir.
+#
+#     python -m app.hazine_store hazirla ARCHIVE_DIZINI HEDEF.duckdb [--ad research] [--kaynak otomatik|parquet|duckdb]
+#                                          [--eski-ile-karsilastir]
+#     python -m app.hazine_store parquet-yaz ARCHIVE_DIZINI [--ad research]
+#     python -m app.hazine_store gecis-dogrula ARCHIVE_DIZINI [--ad research ...]
+#     python -m app.hazine_store data-kapisi ARCHIVE_DIZINI [--parquet-zorunlu research ...]
+HAZINE_ALT = "hazine"
+VERITABANLARI = ("research", "consistency", "tuik")
+DATA_DOSYA_SINIRI = 90_000_000  # bayt; app.consistency.HARD_SIZE_LIMIT ile aynı (Git data dalı üst sınırı)
+KAYNAKLAR = ("otomatik", "parquet", "duckdb")
+
+
+class GecisHatasi(RuntimeError):
+    """Geçiş sözleşmesi ihlali: işlem durur, mevcut dosyalar değişmez."""
+
+
+def hazine_klasoru(arsiv_dizini):
+    return Path(arsiv_dizini) / HAZINE_ALT
+
+
+def eski_duckdb(arsiv_dizini, ad):
+    return Path(arsiv_dizini) / f"{_ad(ad)}.duckdb"
+
+
+def parquet_var(arsiv_dizini, ad):
+    """Manifest bu veritabanını içeriyor mu (dosyaların bütünlüğü `kur` sırasında ayrıca doğrulanır)."""
+    ad = _ad(ad)
+    klasor = hazine_klasoru(arsiv_dizini)
+    if not (klasor / MANIFEST).exists():
+        return False
+    return ad in manifest_oku(klasor).get("veritabanlari", {})
+
+
+def _sha256(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for blok in iter(lambda: f.read(1 << 20), b""):
+            h.update(blok)
+    return h.hexdigest()
+
+
+def _fsync_dosya(p):
+    fd = os.open(p, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _fsync_dizin(p):
+    fd = os.open(p, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _wal_denetle(db_yolu):
+    wal = Path(str(db_yolu) + ".wal")
+    if wal.exists():
+        raise GecisHatasi(f"{Path(db_yolu).name}: yanında {wal.name} var (checkpoint edilmemiş yazım); işlem durdu")
+
+
+def _tablolari_olc(db_yolu):
+    with _baglan(db_yolu, read_only=True) as db:
+        return {t: ozet(db, t)[0] for t, _ in tablolar(db)}
+
+
+def _kopyala_dogrula(kaynak, gecici):
+    shutil.copyfile(kaynak, gecici)
+    if _sha256(kaynak) != _sha256(gecici):
+        raise GecisHatasi(f"{Path(kaynak).name}: kopya SHA-256 kaynağıyla tutmuyor")
+
+
+def hazirla(arsiv_dizini, hedef, ad="research", kaynak="otomatik", eski_ile_karsilastir=False):
+    """Çalışma DuckDB'sini hazırlar. Dönüş: kullanılan kaynak, tablo/satır sayısı, karşılaştırma sonucu."""
+    if kaynak not in KAYNAKLAR:
+        raise ValueError(f"beklenmeyen kaynak: {kaynak!r}")
+    ad = _ad(ad)
+    hedef = Path(hedef)
+    eski = eski_duckdb(arsiv_dizini, ad)
+    var_parquet = parquet_var(arsiv_dizini, ad)
+    secim = ("parquet" if var_parquet else "duckdb") if kaynak == "otomatik" else kaynak
+    if secim == "parquet" and not var_parquet:
+        raise GecisHatasi(f"{ad}: Parquet hazine yok ({hazine_klasoru(arsiv_dizini)})")
+    if secim == "duckdb" and not eski.is_file():
+        raise FileNotFoundError(f"{ad}: eski arşiv yok ({eski})")
+    if hedef.exists() or Path(str(hedef) + ".wal").exists():
+        raise FileExistsError(f"hedef zaten var, dokunulmadı: {hedef}")
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    gecici = hedef.with_name(f".{hedef.name}.hazirlaniyor")
+    _tmp_temizle([gecici])
+    sonuc = {"ad": ad, "kaynak": secim, "eski_ile_karsilastirma": None}
+    try:
+        if secim == "parquet":
+            kurulan = kur(hazine_klasoru(arsiv_dizini), gecici, ad)
+            if eski_ile_karsilastir and eski.is_file():
+                _wal_denetle(eski)
+                fark = sorgu_karsilastir(eski, gecici)
+                if fark:
+                    raise GecisHatasi(f"{ad}: Parquet hazine eski DuckDB ile tutmuyor: " + "; ".join(fark[:10]))
+                sonuc["eski_ile_karsilastirma"] = "ayni"
+            sonuc.update({"tablo": kurulan["tablo"], "satir": kurulan["satir"]})
+        else:
+            _wal_denetle(eski)
+            _kopyala_dogrula(eski, gecici)
+            olcu = _tablolari_olc(gecici)
+            sonuc.update({"tablo": len(olcu), "satir": sum(olcu.values())})
+        if Path(str(gecici) + ".wal").exists():
+            raise GecisHatasi(f"{ad}: geçici DuckDB yanında WAL kaldı")
+        _fsync_dosya(gecici)
+        if hedef.exists():  # kurulum sırasında hedef oluştuysa üzerine yazma
+            raise FileExistsError(f"hedef zaten var, dokunulmadı: {hedef}")
+        os.replace(gecici, hedef)
+        _fsync_dizin(hedef.parent)
+    except BaseException:
+        _tmp_temizle([gecici])
+        raise
+    return sonuc
+
+
+def calisma_ac(arsiv_dizini, ad="research"):
+    """Yazıcı iş başı: archive/<ad>.duckdb yolunu çalışma kopyası yapar.
+
+    Parquet manifest bu veritabanını içeriyorsa çalışma kopyası Parquet'ten kur ile kurulur ve yerel eski dosyanın
+    yerine geçer (data dalındaki eski dosya değişmez). Manifest yoksa (ilk çalışma) eski DuckDB yerinde kalır.
+    Commit öncesinde eski dosya eski_yerinde ile git HEAD'deki geri dönüş kopyasına döndürülür."""
+    ad = _ad(ad)
+    hedef = eski_duckdb(arsiv_dizini, ad)
+    if parquet_var(arsiv_dizini, ad):
+        gecici = hedef.with_name(f".{hedef.name}.calisma")
+        _tmp_temizle([gecici])
+        try:
+            kurulan = kur(hazine_klasoru(arsiv_dizini), gecici, ad)
+            if Path(str(gecici) + ".wal").exists():
+                raise GecisHatasi(f"{ad}: kurulan çalışma kopyası yanında WAL kaldı")
+            _fsync_dosya(gecici)
+            Path(str(hedef) + ".wal").unlink(missing_ok=True)
+            os.replace(gecici, hedef)
+            _fsync_dizin(hedef.parent)
+        except BaseException:
+            _tmp_temizle([gecici])
+            raise
+        return {"ad": ad, "kaynak": "parquet", "tablo": kurulan["tablo"], "satir": kurulan["satir"]}
+    if not hedef.is_file():
+        raise FileNotFoundError(f"{ad}: Parquet manifest de eski arşiv de yok ({hedef})")
+    _wal_denetle(hedef)
+    olcu = _tablolari_olc(hedef)
+    return {"ad": ad, "kaynak": "duckdb", "tablo": len(olcu), "satir": sum(olcu.values())}
+
+
+def eski_yerinde(arsiv_dizini, ad="research"):
+    """Commit öncesi: archive/<ad>.duckdb git HEAD'deki (data dalındaki) geri dönüş kopyasına döndürülür.
+
+    Çalışma kopyası bu yolda değişmiş olabilir; kalıcı hâli Parquet'e yazıldıktan sonra eski dosya geri alınır,
+    böylece eski DuckDB data dalına yeniden yazılmaz ve 90 MB üstü çalışma kopyası commit'e girmez."""
+    import subprocess
+    ad = _ad(ad)
+    base = Path(arsiv_dizini)
+    hedef = eski_duckdb(base, ad)
+    kok = subprocess.run(["git", "-C", str(base), "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if kok.returncode != 0:
+        raise GecisHatasi(f"{base}: git deposu değil; eski DuckDB geri alınamaz")
+    ust = Path(kok.stdout.strip()).resolve()
+    rel = hedef.resolve().relative_to(ust).as_posix()
+    var = subprocess.run(["git", "-C", str(ust), "cat-file", "-e", f"HEAD:{rel}"], capture_output=True)
+    Path(str(hedef) + ".wal").unlink(missing_ok=True)
+    if var.returncode != 0:
+        hedef.unlink(missing_ok=True)
+        return {"ad": ad, "durum": "HEAD_YOK_KALDIRILDI"}
+    gecici = hedef.with_name(f".{hedef.name}.eski")
+    with open(gecici, "wb") as f:
+        r = subprocess.run(["git", "-C", str(ust), "show", f"HEAD:{rel}"], stdout=f)
+    if r.returncode != 0:
+        gecici.unlink(missing_ok=True)
+        raise GecisHatasi(f"{rel}: HEAD'den okunamadı")
+    os.replace(gecici, hedef)
+    _fsync_dizin(hedef.parent)
+    return {"ad": ad, "durum": "HEAD_GERI_ALINDI", "bayt": hedef.stat().st_size}
+
+
+def parquet_yaz(arsiv_dizini, ad="research"):
+    """Eski DuckDB'den Parquet hazineyi yazar (eski dosyaya yazmaz) ve gidiş-dönüşle doğrular."""
+    ad = _ad(ad)
+    eski = eski_duckdb(arsiv_dizini, ad)
+    if not eski.is_file():
+        raise FileNotFoundError(f"{ad}: eski arşiv yok ({eski})")
+    _wal_denetle(eski)
+    klasor = hazine_klasoru(arsiv_dizini)
+    klasor.mkdir(parents=True, exist_ok=True)
+    once_sha = _sha256(eski)
+    yazilan = yaz(eski, klasor, ad)
+    fark = dogrula(eski, klasor, ad)
+    if fark:
+        raise GecisHatasi(f"{ad}: Parquet hazine kaynakla tutmuyor: " + "; ".join(fark[:10]))
+    deneme = klasor / f".{ad}.gidis-donus.duckdb"
+    _tmp_temizle([deneme])
+    try:
+        kurulan = kur(klasor, deneme, ad)
+        fark = sorgu_karsilastir(eski, deneme)
+    finally:
+        _tmp_temizle([deneme])
+    if fark:
+        raise GecisHatasi(f"{ad}: gidiş-dönüş kaynakla tutmuyor: " + "; ".join(fark[:10]))
+    if _sha256(eski) != once_sha:
+        raise GecisHatasi(f"{ad}: kaynak DuckDB yazım sırasında değişti")
+    boyutlar = {p.relative_to(klasor).as_posix(): p.stat().st_size for p in sorted(klasor.rglob("*")) if p.is_file()}
+    buyuk = {k: v for k, v in boyutlar.items() if v > DATA_DOSYA_SINIRI}
+    if buyuk:
+        raise GecisHatasi(f"{ad}: 90 MB üstü Parquet dosyası: {buyuk}")
+    return {"ad": ad, "yazilan": yazilan["yazilan"], "ayni": len(yazilan["ayni"]),
+            "kaldirilan": yazilan["kaldirilan"], "tablo": kurulan["tablo"], "satir": kurulan["satir"],
+            "parquet_bayt": sum(v for k, v in boyutlar.items() if k.endswith(".parquet")),
+            "en_buyuk_dosya_bayt": max(boyutlar.values()) if boyutlar else 0,
+            "kaynak_bayt": eski.stat().st_size}
+
+
+def gecis_dogrula(arsiv_dizini, adlar=VERITABANLARI):
+    """Her veritabanı için Parquet hazine ile eski DuckDB'yi karşılaştırır (yalnız okur). Dönüş: ad -> rapor."""
+    rapor = {}
+    for ad in adlar:
+        ad = _ad(ad)
+        eski = eski_duckdb(arsiv_dizini, ad)
+        if not parquet_var(arsiv_dizini, ad):
+            rapor[ad] = {"durum": "PARQUET_YOK", "eski_duckdb": eski.is_file()}
+            continue
+        if not eski.is_file():
+            rapor[ad] = {"durum": "ESKI_DUCKDB_YOK"}
+            continue
+        klasor = hazine_klasoru(arsiv_dizini)
+        deneme = klasor / f".{ad}.gecis-dogrula.duckdb"
+        _tmp_temizle([deneme])
+        try:
+            kurulan = kur(klasor, deneme, ad)
+            fark = dogrula(eski, klasor, ad) + sorgu_karsilastir(eski, deneme)
+        finally:
+            _tmp_temizle([deneme])
+        rapor[ad] = {"durum": "AYNI" if not fark else "FARKLI", "tablo": kurulan["tablo"], "satir": kurulan["satir"],
+                     "fark": fark}
+    return rapor
+
+
+def data_kapisi(arsiv_dizini, *, sinir=DATA_DOSYA_SINIRI, parquet_zorunlu=()):
+    """data dalına yazılacak arşiv dizinini denetler. Dönüş: dosya raporları; ihlalde GecisHatasi."""
+    base = Path(arsiv_dizini)
+    if not base.is_dir():
+        raise GecisHatasi(f"arşiv dizini yok: {base}")
+    raporlar, ihlaller = [], []
+    for p in sorted(base.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(base).as_posix()
+        boyut = p.stat().st_size
+        durum = "OK"
+        if boyut > sinir:
+            durum = "SINIR_USTU"
+        elif p.name.endswith(".duckdb.wal"):
+            durum = "WAL_VAR"
+        elif ".atomic-replace.journal.json" in p.name:
+            durum = "YARIM_ATOMIK_ISLEM"
+        elif p.name.endswith((".yaziliyor", ".onceki", ".kuruluyor", ".hazirlaniyor")):
+            durum = "YARIM_PARQUET_YAZIMI"
+        raporlar.append({"dosya": rel, "bayt": boyut, "durum": durum})
+        if durum != "OK":
+            ihlaller.append(f"file={rel} bytes={boyut} limit={sinir} status={durum}")
+    for ad in parquet_zorunlu:
+        if not parquet_var(base, ad):
+            ihlaller.append(f"file={HAZINE_ALT}/{MANIFEST} status=PARQUET_YOK ad={ad}")
+            continue
+        kayit = manifest_oku(hazine_klasoru(base))["veritabanlari"][ad]["tablolar"]
+        for t, k in sorted(kayit.items()):
+            if not (hazine_klasoru(base) / k["dosya"]).is_file():
+                ihlaller.append(f"file={HAZINE_ALT}/{k['dosya']} status=PARQUET_DOSYASI_YOK tablo={t}")
+    for r in raporlar:
+        print("DATA_KAPISI", json.dumps(r, ensure_ascii=False))
+    if ihlaller:
+        raise GecisHatasi("data yazım kapısı reddetti: " + "; ".join(ihlaller))
+    return raporlar
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="komut", required=True)
@@ -367,7 +653,54 @@ def main(argv=None):
     k2.add_argument("b")
     mk = sub.add_parser("meta", help="13 üst veri alanının tablo başına kapsamı (JSON)")
     mk.add_argument("arsiv", nargs="+")
+    h = sub.add_parser("hazirla", help="geçiş: çalışma DuckDB'sini Parquet'ten (yoksa eski DuckDB'den) hazırlar")
+    h.add_argument("arsiv_dizini")
+    h.add_argument("hedef")
+    h.add_argument("--ad", default="research")
+    h.add_argument("--kaynak", choices=KAYNAKLAR, default="otomatik")
+    h.add_argument("--eski-ile-karsilastir", action="store_true")
+    ca = sub.add_parser("calisma-ac", help="geçiş: yazıcı iş başı; çalışma kopyasını Parquet'ten (yoksa eski DuckDB'den) açar")
+    ca.add_argument("arsiv_dizini")
+    ca.add_argument("--ad", default="research")
+    ey = sub.add_parser("eski-yerinde", help="geçiş: commit öncesi eski DuckDB'yi git HEAD'deki geri dönüş kopyasına döndürür")
+    ey.add_argument("arsiv_dizini")
+    ey.add_argument("--ad", default="research")
+    py = sub.add_parser("parquet-yaz", help="geçiş: <arşiv>/<ad>.duckdb'den <arşiv>/hazine Parquet'ini yazar ve doğrular")
+    py.add_argument("arsiv_dizini")
+    py.add_argument("--ad", default="research")
+    gd = sub.add_parser("gecis-dogrula", help="geçiş: Parquet hazine ile eski DuckDB aynı mı (yalnız okur)")
+    gd.add_argument("arsiv_dizini")
+    gd.add_argument("--ad", action="append", default=[])
+    dk = sub.add_parser("data-kapisi", help="geçiş: data dalına gidecek dizinde 90 MB üstü/WAL/yarım dosya var mı")
+    dk.add_argument("arsiv_dizini")
+    dk.add_argument("--sinir", type=int, default=DATA_DOSYA_SINIRI)
+    dk.add_argument("--parquet-zorunlu", action="append", default=[])
     a = ap.parse_args(argv)
+    if a.komut in ("hazirla", "calisma-ac", "eski-yerinde", "parquet-yaz", "gecis-dogrula", "data-kapisi"):
+        try:
+            if a.komut == "hazirla":
+                print("HAZINE_HAZIRLA", json.dumps(hazirla(a.arsiv_dizini, a.hedef, a.ad, a.kaynak,
+                                                         a.eski_ile_karsilastir), ensure_ascii=False))
+                return 0
+            if a.komut == "calisma-ac":
+                print("HAZINE_CALISMA_AC", json.dumps(calisma_ac(a.arsiv_dizini, a.ad), ensure_ascii=False))
+                return 0
+            if a.komut == "eski-yerinde":
+                print("HAZINE_ESKI_YERINDE", json.dumps(eski_yerinde(a.arsiv_dizini, a.ad), ensure_ascii=False))
+                return 0
+            if a.komut == "parquet-yaz":
+                print("HAZINE_PARQUET_YAZ", json.dumps(parquet_yaz(a.arsiv_dizini, a.ad), ensure_ascii=False))
+                return 0
+            if a.komut == "gecis-dogrula":
+                out = gecis_dogrula(a.arsiv_dizini, tuple(a.ad) or VERITABANLARI)
+                print("HAZINE_GECIS_DOGRULA", json.dumps(out, ensure_ascii=False))
+                return 1 if any(v["durum"] == "FARKLI" for v in out.values()) else 0
+            data_kapisi(a.arsiv_dizini, sinir=a.sinir, parquet_zorunlu=tuple(a.parquet_zorunlu))
+            print("HAZINE_DATA_KAPISI", json.dumps({"durum": "OK"}, ensure_ascii=False))
+            return 0
+        except (GecisHatasi, FileExistsError, FileNotFoundError, ValueError) as e:
+            print(f"::error::{type(e).__name__}: {e}", file=sys.stderr)
+            return 1
     if a.komut == "karsilastir":
         fark = sorgu_karsilastir(a.a, a.b)
         print("HAZINE_KARSILASTIR", json.dumps({"fark": fark}, ensure_ascii=False))

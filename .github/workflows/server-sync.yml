@@ -67,6 +67,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 'duckdb>=1.1,<2'
+      - name: Çalışma kopyasını aç (server-sync; Parquet manifest varsa ondan, yoksa eski DuckDB'den)
+        # PR-1 ortak yazar geçişi: Parquet + MANIFEST.json tek yetkili arşivdir. Eski archive/research.duckdb data
+        # dalında geri dönüş kopyası olarak dokunulmadan kalır; burada yalnız yerel çalışma kopyası hazırlanır.
+        run: python -m app.hazine_store calisma-ac memory-data/archive --ad research
+
       - name: Anahtarı ve sunucu kimliğini hazırla
         env:
           SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
@@ -131,8 +136,10 @@ jobs:
           fi
           python -m app.server_sync ingest bundle.json --archive memory-data/archive/research.duckdb \
               --status memory-data/archive/server-status.json
+          # PR-1: çalışma kopyası Parquet'ten kurulur ve 90 MB'ı aşabilir; data dalına yalnız Parquet yazılır.
+          # Boyut burada tanısaldır; commit öncesi data-kapisi eski dosya geri alındıktan sonra sınırı uygular.
           python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:ingest-sonrasi \
-              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
+              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb --no-enforce
       - name: editör örneklem denetimi (haftalık issue, kapanan kararlar hazineye)
         if: ${{ !inputs.kuru_calisma }}
         env:
@@ -164,7 +171,7 @@ jobs:
               --required research.duckdb --required consistency.duckdb --optional tuik.duckdb --no-enforce
           python -m app.consistency shrink --archive memory-data/archive/research.duckdb
           python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:target-progress-sonrasi \
-              --required research.duckdb --required consistency.duckdb --optional tuik.duckdb
+              --required research.duckdb --required consistency.duckdb --optional tuik.duckdb --no-enforce
       - name: tutarlılık incelemesi (editör issue'su; liste boşsa kapanır)
         if: ${{ !inputs.kuru_calisma }}
         env:
@@ -191,6 +198,22 @@ jobs:
         env:
           REF: ${{ github.ref }}
         run: echo "::warning::data dalına yazılmadı; yalnız main yazabilir (bu çalıştırma $REF). Kuru çalışma."
+      - name: Parquet yaz ve doğrula (server-sync; research çalışma kopyası -> archive/hazine)
+        # DuckDB yazımları ve shrink bittikten sonra: yalnız değişen tablolar yazılır, gidiş-dönüş doğrulanır.
+        # Hata olursa iş durur ve data dalına hiçbir şey yazılmaz (eski Parquet hazine_store.yaz ile korunur).
+        if: ${{ !inputs.kuru_calisma && github.ref == 'refs/heads/main' }}
+        run: |
+          python -m app.hazine_store parquet-yaz memory-data/archive --ad research
+          python -m app.hazine_store gecis-dogrula memory-data/archive --ad research
+
+      - name: Eski research.duckdb geri dönüş kopyasına döndürülür (server-sync; data dalına yeniden yazılmaz)
+        if: ${{ !inputs.kuru_calisma && github.ref == 'refs/heads/main' }}
+        run: python -m app.hazine_store eski-yerinde memory-data/archive --ad research
+
+      - name: data yazım kapısı (server-sync; 90 MB üstü, WAL ve yarım dosya data dalına gitmez)
+        if: ${{ !inputs.kuru_calisma && github.ref == 'refs/heads/main' }}
+        run: python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research
+
       - name: data dalına yaz ve doğrula
         # Yalnız main (denetim B08, 17 Aralık 2026). 16 Aralık'ta birleşmemiş bir dalın sync'i çalıştı; yazmayı yalnız
         # o dalın kendi kuru çalışma kodu önlemişti. Sınır: workflow_dispatch bu dosyayı tetiklenen daldan okur.
@@ -199,13 +222,17 @@ jobs:
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          for f in archive/research.duckdb archive/consistency.duckdb archive/tuik.duckdb archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
+          # PR-1: research.duckdb eklenmez (geri dönüş kopyası); research Parquet + MANIFEST.json olarak yazılır.
+          for f in archive/consistency.duckdb archive/tuik.duckdb archive/server-status.json archive/target-progress.json archive/TARGET_PROGRESS.md; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if [ -d archive/hazine ]; then git add -A archive/hazine; fi
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Server sync ${GITHUB_RUN_ID}"
           timeout 90s git push origin HEAD:refs/heads/data
           timeout 60s git fetch --depth=1 origin refs/heads/data
           git show FETCH_HEAD:archive/research.duckdb > ../remote.duckdb
-          cmp archive/research.duckdb ../remote.duckdb
+          cmp archive/research.duckdb ../remote.duckdb  # geri dönüş kopyası değişmedi
+          git show FETCH_HEAD:archive/hazine/MANIFEST.json > ../remote-hazine-manifest.json
+          cmp archive/hazine/MANIFEST.json ../remote-hazine-manifest.json
           if [ -f archive/consistency.duckdb ]; then
             git show FETCH_HEAD:archive/consistency.duckdb > ../remote-consistency.duckdb
             cmp archive/consistency.duckdb ../remote-consistency.duckdb
@@ -234,6 +261,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 'duckdb>=1.1,<2'
+      - name: Çalışma kopyasını aç (livestock; Parquet manifest varsa ondan, yoksa eski DuckDB'den)
+        # PR-1 ortak yazar geçişi: Parquet + MANIFEST.json tek yetkili arşivdir. Eski archive/research.duckdb data
+        # dalında geri dönüş kopyası olarak dokunulmadan kalır; burada yalnız yerel çalışma kopyası hazırlanır.
+        run: python -m app.hazine_store calisma-ac memory-data/archive --ad research
+
       - name: Yedeği kaydet ve aktarımı doğrula
         run: |
           archive=memory-data/archive/research.duckdb
@@ -258,18 +290,37 @@ jobs:
           print({"aktarim": first, "tekrar": second, "arsiv": summary})
           PY
           python -m app.consistency check-sizes --dir memory-data/archive --stage server-sync:livestock-sonrasi \
-              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
+              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb --no-enforce
+      - name: Parquet yaz ve doğrula (livestock; research çalışma kopyası -> archive/hazine)
+        # DuckDB yazımları ve shrink bittikten sonra: yalnız değişen tablolar yazılır, gidiş-dönüş doğrulanır.
+        # Hata olursa iş durur ve data dalına hiçbir şey yazılmaz (eski Parquet hazine_store.yaz ile korunur).
+        if: github.ref == 'refs/heads/main'
+        run: |
+          python -m app.hazine_store parquet-yaz memory-data/archive --ad research
+          python -m app.hazine_store gecis-dogrula memory-data/archive --ad research
+
+      - name: Eski research.duckdb geri dönüş kopyasına döndürülür (livestock; data dalına yeniden yazılmaz)
+        if: github.ref == 'refs/heads/main'
+        run: python -m app.hazine_store eski-yerinde memory-data/archive --ad research
+
+      - name: data yazım kapısı (livestock; 90 MB üstü, WAL ve yarım dosya data dalına gitmez)
+        if: github.ref == 'refs/heads/main'
+        run: python -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research
+
       - name: data dalına yaz ve doğrula
         if: github.ref == 'refs/heads/main'  # ikinci katman (iş koşuluna ek)
         working-directory: memory-data
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          git add archive/research.duckdb
+          # PR-1: research.duckdb eklenmez (geri dönüş kopyası); research Parquet + MANIFEST.json olarak yazılır.
+          if [ -d archive/hazine ]; then git add -A archive/hazine; fi
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Livestock archive import ${GITHUB_RUN_ID}"
           timeout 90s git push origin HEAD:refs/heads/data
           timeout 60s git fetch --depth=1 origin refs/heads/data
           git show FETCH_HEAD:archive/research.duckdb > "$RUNNER_TEMP/research-remote.duckdb"
           cmp archive/research.duckdb "$RUNNER_TEMP/research-remote.duckdb"
+          git show FETCH_HEAD:archive/hazine/MANIFEST.json > "$RUNNER_TEMP/remote-hazine-manifest.json"
+          cmp archive/hazine/MANIFEST.json "$RUNNER_TEMP/remote-hazine-manifest.json"
           git rev-parse HEAD

@@ -355,12 +355,10 @@ def test_source_intake_is_akisi_sikistirma_oncesi_sonrasi_kayit_ve_aciklayici_ha
     i_pre = wf.index('stage="persist-memory:sikistirma-oncesi"')
     i_shrink = wf.index("shrink_if_large(dest)")
     i_post = wf.index('stage="persist-memory:sikistirma-sonrasi"')
-    i_limit = wf.index("if dest.stat().st_size > 90_000_000:")
+    # PR-1: sabit 90 MB reddi çalışma kopyasından kaldırıldı; sınır data-kapisi ile commit öncesi uygulanır.
+    i_limit = wf.index("app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research")
     assert i_pre < i_shrink < i_post < i_limit
-    hata_blok = wf[i_limit:i_limit + 320]
-    assert "Archive exceeds Git data branch limit; migrate to object storage" in hata_blok
-    assert "file={dest.name}" in hata_blok
-    assert "bytes={dest.stat().st_size}" in hata_blok
+    assert "if dest.stat().st_size > 90_000_000:" not in wf
     assert "--stage source-intake:editorial-queue-sonrasi" in wf
 
 
@@ -381,10 +379,12 @@ def test_source_intake_son_denetim_analiz_ozetinden_sonra_commit_oncesi_calisir(
     i_commit = adlar.index("Commit and push archive")
     assert "app.analysis_queue" in steps[i_ozet]["run"]
     assert i_merge < i_ozet < i_son < i_commit
-    assert i_commit == i_son + 1  # son denetim ile commit/push arasında adım yok
+    # PR-1: son denetim ile commit arasında Parquet yazımı, eski dosyayı geri alma ve data-kapisi vardır.
+    assert [s.get("name", "").split(" (")[0] for s in steps[i_son + 1:i_commit]] == [
+        "Parquet yaz ve doğrula", "Eski research.duckdb geri dönüş kopyasına döndürülür", "data yazım kapısı"]
     denetim = steps[i_son]["run"]
     assert "check-sizes" in denetim
-    assert "--no-enforce" not in denetim  # zorunlu (enforce) denetim
+    assert "--no-enforce" in denetim  # PR-1: çalışma kopyası ölçümü tanısaldır; sınır data-kapisi'nda
     assert "--limit" not in denetim  # varsayılan 90_000_000 bayt sınırı
     for dosya in ("research.duckdb", "consistency.duckdb", "tuik.duckdb"):
         assert dosya in denetim
@@ -444,7 +444,7 @@ def test_source_intake_memory_data_check_sizes_cagrilari_app_golgelemesine_karsi
     assert ed_adim.get("name") == "Commit successful queue history"
     assert ed[1:5] == ["-P", "-m", "app.consistency", "check-sizes"]
     assert ed[ed.index("--dir") + 1] == "archive"
-    assert "--no-enforce" not in ed and "--limit" not in ed
+    assert "--no-enforce" in ed and "--limit" not in ed  # PR-1: sınır aynı adımda data-kapisi ile uygulanır
     for bayrak, dosya in (("--required", "research.duckdb"), ("--optional", "consistency.duckdb"),
                           ("--optional", "tuik.duckdb")):
         assert any(ed[i] == bayrak and ed[i + 1] == dosya for i in range(len(ed) - 1)), (bayrak, dosya)
@@ -512,12 +512,15 @@ def test_memory_data_app_golgelemesi_eski_cagriyi_dusurur_duzeltilmis_cagrilar_g
     yer = _calistir(["-P", "-c", "import app.consistency as c; print(c.__file__)"], memory, "../queue-code")
     assert Path(yer.stdout.strip()).resolve() == (KOK / "app" / "consistency.py").resolve()
 
-    # 4) Düzeltilmiş çağrılar zorunlu denetimi hâlâ uygular (90 MB üstü -> != 0).
+    # 4) PR-1: check-sizes çağrıları tanısaldır (90 MB üstü raporlanır, durdurmaz); zorunlu sınır data-kapisi'nda.
     _seyrek_dosya(memory / "archive" / "research.duckdb", c.HARD_SIZE_LIMIT + 1)
     for argv, cwd, pp in ((son_argv, kok, "queue-code"), (ed_argv, memory, "../queue-code")):
         r = _calistir(argv[1:], cwd, pp)
-        assert r.returncode != 0, argv
-        assert "file=research.duckdb" in r.stderr and "SINIR_USTU" in r.stderr
+        assert r.returncode == 0, argv
+        assert "SINIR_USTU" in r.stdout
+    r = _calistir(["-P", "-m", "app.hazine_store", "data-kapisi", "memory-data/archive"], kok, "queue-code")
+    assert r.returncode != 0
+    assert "file=research.duckdb" in r.stderr and "SINIR_USTU" in r.stderr
 
 
 # 6 — Takip düzeltmeleri: dolu gerçek WAL, 2. denemede başarı, gerçek deneme sayısı, WAL temizleme hatası, uyarı ----

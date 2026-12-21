@@ -116,8 +116,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -f memory-data/archive/research.duckdb ]; then
-            cp memory-data/archive/research.duckdb pilot-output/research.duckdb
+          if [ -f memory-data/archive/hazine/MANIFEST.json ] || [ -f memory-data/archive/research.duckdb ]; then
+            # PR-1: Parquet + MANIFEST.json yetkili arşivdir; manifest yoksa (ilk çalışma) eski DuckDB kopyalanır.
+            rm -f pilot-output/research.duckdb
+            python -m app.hazine_store hazirla memory-data/archive pilot-output/research.duckdb --ad research
             python -c 'import duckdb; c=duckdb.connect("pilot-output/research.duckdb",read_only=True); assert {"intake_versions","intake_sightings"} <= {r[0] for r in c.execute("SHOW TABLES").fetchall()}; c.close()'
             echo '{"status":"restored_from_data_branch"}' > pilot-output/memory-restore.json
           elif [ "$GITHUB_EVENT_NAME" != pull_request ]; then
@@ -262,6 +264,12 @@ jobs:
           python-version: '3.11'
       - name: Install archive dependency
         run: python -m pip install --disable-pip-version-check --timeout 15 --retries 2 'duckdb>=1.1,<2'
+      - name: Çalışma kopyasını aç (Parquet manifest varsa ondan, yoksa eski DuckDB'den)
+        # PR-1 ortak yazar geçişi (server-sync ile aynı sözleşme): Parquet + MANIFEST.json tek yetkili arşivdir.
+        # Eski archive/research.duckdb data dalında geri dönüş kopyası olarak kalır; commit öncesi geri alınır.
+        env:
+          PYTHONPATH: queue-code
+        run: python -P -m app.hazine_store calisma-ac memory-data/archive --ad research
       - name: Merge research versions without overwriting previous data
         env:
           PYTHONPATH: queue-code
@@ -347,11 +355,9 @@ jobs:
               optional=("consistency.duckdb", "tuik.duckdb"),
               enforce=False,
           )
-          if dest.stat().st_size > 90_000_000:
-              raise RuntimeError(
-                  f"Archive exceeds Git data branch limit; migrate to object storage "
-                  f"(stage=persist-memory:sikistirma-sonrasi, file={dest.name}, bytes={dest.stat().st_size})"
-              )
+          # PR-1: çalışma kopyası data dalına yazılmaz (yalnız Parquet + MANIFEST.json yazılır), bu yüzden 90 MB
+          # sınırı burada uygulanmaz. Commit öncesi data-kapisi, eski dosya geri alındıktan sonra sınırı uygular.
+          print({"calisma_kopyasi_bayt": dest.stat().st_size})
           PY
           python -c 'import duckdb; c=duckdb.connect("memory-data/archive/research.duckdb",read_only=True); names={r[0] for r in c.execute("SHOW TABLES").fetchall()}; print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("intake_versions","intake_sightings","knowledge_entries","indicator_observations","analysis_queue") if t in names}); c.close()'
       - name: Bekleyen analiz özeti
@@ -367,14 +373,34 @@ jobs:
         env:
           PYTHONPATH: queue-code
         run: |
+          # PR-1: çalışma kopyası 90 MB'ı aşabilir (data dalına yazılmaz); sınır commit öncesi data-kapisi'nda.
           python -P -m app.consistency check-sizes --dir memory-data/archive --stage persist-memory:son-denetim \
-              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
+              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb --no-enforce
+      - name: Parquet yaz ve doğrula (persist-memory; research çalışma kopyası -> archive/hazine)
+        if: github.ref == 'refs/heads/main'
+        env:
+          PYTHONPATH: queue-code
+        run: |
+          python -P -m app.hazine_store parquet-yaz memory-data/archive --ad research
+          python -P -m app.hazine_store gecis-dogrula memory-data/archive --ad research
+      - name: Eski research.duckdb geri dönüş kopyasına döndürülür (persist-memory; data dalına yeniden yazılmaz)
+        if: github.ref == 'refs/heads/main'
+        env:
+          PYTHONPATH: queue-code
+        run: python -P -m app.hazine_store eski-yerinde memory-data/archive --ad research
+      - name: data yazım kapısı (persist-memory; 90 MB üstü, WAL ve yarım dosya data dalına gitmez)
+        if: github.ref == 'refs/heads/main'
+        env:
+          PYTHONPATH: queue-code
+        run: python -P -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research
       - name: Commit and push archive
+        if: github.ref == 'refs/heads/main'
         working-directory: memory-data
         run: |
           git config user.name 'agroengine-memory[bot]'
           git config user.email 'agroengine-memory@users.noreply.github.com'
-          git add archive/research.duckdb
+          # PR-1: research.duckdb eklenmez (geri dönüş kopyası); research Parquet + MANIFEST.json olarak yazılır.
+          if [ -d archive/hazine ]; then git add -A archive/hazine; fi
           if [ -f ../incoming/gaps-report.json ]; then
             cp ../incoming/gaps-report.json archive/gaps-registry.json
             git add archive/gaps-registry.json
@@ -389,9 +415,15 @@ jobs:
         working-directory: memory-data
         run: |
           timeout 60s git fetch --depth=1 origin refs/heads/data
-          git show FETCH_HEAD:archive/research.duckdb > ../remote-archive.duckdb
-          cmp archive/research.duckdb ../remote-archive.duckdb
-          python -c 'import duckdb; c=duckdb.connect("../remote-archive.duckdb",read_only=True); print({"remote_versions":c.execute("SELECT count(*) FROM intake_versions").fetchone()[0],"remote_sightings":c.execute("SELECT count(*) FROM intake_sightings").fetchone()[0]}); c.close()'
+          if git cat-file -e FETCH_HEAD:archive/research.duckdb 2>/dev/null; then
+            git show FETCH_HEAD:archive/research.duckdb > ../remote-archive.duckdb
+            cmp archive/research.duckdb ../remote-archive.duckdb  # geri dönüş kopyası değişmedi
+          fi
+          git show FETCH_HEAD:archive/hazine/MANIFEST.json > ../remote-hazine-manifest.json
+          cmp archive/hazine/MANIFEST.json ../remote-hazine-manifest.json
+          rm -f ../remote-parquet.duckdb
+          (cd .. && PYTHONPATH="queue-code${PYTHONPATH:+:$PYTHONPATH}" python -P -m app.hazine_store kur memory-data/archive/hazine remote-parquet.duckdb --ad research)
+          python -c 'import duckdb; c=duckdb.connect("../remote-parquet.duckdb",read_only=True); print({"remote_versions":c.execute("SELECT count(*) FROM intake_versions").fetchone()[0],"remote_sightings":c.execute("SELECT count(*) FROM intake_sightings").fetchone()[0]}); c.close()'
       - name: Update daily editorial issue
         if: github.ref == 'refs/heads/main'
         id: editorial_issue
@@ -399,10 +431,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PYTHONPATH: queue-code
         run: |
-          cp memory-data/archive/research.duckdb incoming/research.duckdb
+          rm -f incoming/research.duckdb
+          python -P -m app.hazine_store hazirla memory-data/archive incoming/research.duckdb --ad research
           python -m app.review_queue incoming --apply
       - name: Commit successful queue history
-        if: steps.editorial_issue.outcome == 'success'
+        if: steps.editorial_issue.outcome == 'success' && github.ref == 'refs/heads/main'
         working-directory: memory-data
         env:
           PYTHONPATH: ../queue-code
@@ -410,15 +443,24 @@ jobs:
           cp ../incoming/research.duckdb archive/research.duckdb
           # Aynı memory-data/app gölgelemesi: -P çalışma dizinini sys.path'e koymaz, app ../queue-code'dan çözülür.
           python -P -m app.consistency check-sizes --dir archive --stage source-intake:editorial-queue-sonrasi \
-              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb
-          git add archive/research.duckdb
+              --required research.duckdb --optional consistency.duckdb --optional tuik.duckdb --no-enforce
+          (cd .. && PYTHONPATH="queue-code${PYTHONPATH:+:$PYTHONPATH}" python -P -m app.hazine_store parquet-yaz memory-data/archive --ad research)
+          (cd .. && PYTHONPATH="queue-code${PYTHONPATH:+:$PYTHONPATH}" python -P -m app.hazine_store gecis-dogrula memory-data/archive --ad research)
+          (cd .. && PYTHONPATH="queue-code${PYTHONPATH:+:$PYTHONPATH}" python -P -m app.hazine_store eski-yerinde memory-data/archive --ad research)
+          (cd .. && PYTHONPATH="queue-code${PYTHONPATH:+:$PYTHONPATH}" python -P -m app.hazine_store data-kapisi memory-data/archive --parquet-zorunlu research)
+          # PR-1: research.duckdb eklenmez (geri dönüş kopyası); research Parquet + MANIFEST.json olarak yazılır.
+          if [ -d archive/hazine ]; then git add -A archive/hazine; fi
           if ! git diff --cached --quiet; then
             git commit -m "Record editorial queue run ${GITHUB_RUN_ID}"
             timeout 90s git push origin HEAD:refs/heads/data
           fi
           timeout 60s git fetch --depth=1 origin refs/heads/data
-          git show FETCH_HEAD:archive/research.duckdb > ../remote-queue-archive.duckdb
-          cmp archive/research.duckdb ../remote-queue-archive.duckdb
+          if git cat-file -e FETCH_HEAD:archive/research.duckdb 2>/dev/null; then
+            git show FETCH_HEAD:archive/research.duckdb > ../remote-queue-archive.duckdb
+            cmp archive/research.duckdb ../remote-queue-archive.duckdb  # geri dönüş kopyası değişmedi
+          fi
+          git show FETCH_HEAD:archive/hazine/MANIFEST.json > ../remote-queue-manifest.json
+          cmp archive/hazine/MANIFEST.json ../remote-queue-manifest.json
       - name: Update weekly gaps issue
         if: github.ref == 'refs/heads/main'
         continue-on-error: true
