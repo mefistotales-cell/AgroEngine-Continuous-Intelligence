@@ -242,6 +242,10 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["tob_erisim"] = son_kesif(state, beats, "tob-erisim.json")
     bundle["tob_belge"] = son_kesif(state, beats, "tob-belge.json")
     bundle["devir_matrisi"] = son_kesif(state, beats, "devir-matrisi.json")
+    bundle["ai_drafts"] = son_kesif(state, beats, "drafts-report.json")
+    bundle["analysis_queue"] = son_kesif(state, beats, "analysis-queue.json")
+    bundle["oz_onarim"] = son_kesif(state, beats, "oz-onarim.json")
+    bundle["ogren_uret"] = son_kesif(state, beats, "ogren-uret.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -421,6 +425,10 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["patent_kanallari"] = bundle.get("patent_kanallari") or (onceki_durum(status_path).get("patent_kanallari"))
     status["tob_erisim"] = bundle.get("tob_erisim") or (onceki_durum(status_path).get("tob_erisim"))
     status["tob_belge"] = bundle.get("tob_belge") or (onceki_durum(status_path).get("tob_belge"))
+    status["ai_drafts"] = bundle.get("ai_drafts") or (onceki_durum(status_path).get("ai_drafts"))
+    status["analysis_queue"] = bundle.get("analysis_queue") or (onceki_durum(status_path).get("analysis_queue"))
+    status["oz_onarim"] = bundle.get("oz_onarim") or (onceki_durum(status_path).get("oz_onarim"))
+    status["ogren_uret"] = bundle.get("ogren_uret") or (onceki_durum(status_path).get("ogren_uret"))
     tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
     if isinstance(tuik_rep, dict):
         status["tuik_sdmx"] = {
