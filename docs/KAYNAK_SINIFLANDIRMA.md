@@ -7,79 +7,79 @@ Aktif = `enabled: true`, Manuel inceleme = `enabled: false`. Yayın kapalıdır 
 ## Özet
 
 - Toplam kaynak: **1212**
-- Aktif: **1033**
-- Manuel inceleme: **179**
+- Aktif: **1095**
+- Manuel inceleme: **117**
 
 ## Kaynak türü
 
 | Değer | Toplam | Aktif | Manuel inceleme |
 |---|---:|---:|---:|
-| Araştırma / akademik (`research`) | 723 | 688 | 35 |
-| Resmi kurum (`official`) | 294 | 169 | 125 |
-| Tarım medyası (`media`) | 121 | 110 | 11 |
-| Sektör / birlik (`industry`) | 74 | 66 | 8 |
+| Araştırma / akademik (`research`) | 723 | 696 | 27 |
+| Resmi kurum (`official`) | 294 | 215 | 79 |
+| Tarım medyası (`media`) | 121 | 116 | 5 |
+| Sektör / birlik (`industry`) | 74 | 68 | 6 |
 
 ## Bölge
 
 | Değer | Toplam | Aktif | Manuel inceleme |
 |---|---:|---:|---:|
-| Avrupa | 332 | 249 | 83 |
-| Dünya | 260 | 255 | 5 |
-| Asya | 147 | 114 | 33 |
-| Türkiye | 146 | 142 | 4 |
-| Güney Amerika | 110 | 74 | 36 |
+| Avrupa | 332 | 283 | 49 |
+| Dünya | 260 | 257 | 3 |
+| Asya | 147 | 121 | 26 |
+| Türkiye | 146 | 144 | 2 |
+| Güney Amerika | 110 | 86 | 24 |
 | ABD | 86 | 84 | 2 |
-| Afrika | 74 | 65 | 9 |
-| Okyanusya | 43 | 38 | 5 |
-| Kanada | 14 | 12 | 2 |
+| Afrika | 74 | 67 | 7 |
+| Okyanusya | 43 | 40 | 3 |
+| Kanada | 14 | 13 | 1 |
 
 ## Konu alanı (çoklu etiket)
 
 | Değer | Toplam | Aktif | Manuel inceleme |
 |---|---:|---:|---:|
-| science | 753 | 709 | 44 |
-| livestock | 601 | 543 | 58 |
-| crops | 575 | 546 | 29 |
-| policy | 220 | 145 | 75 |
-| technology | 138 | 114 | 24 |
-| market | 121 | 92 | 29 |
-| finance | 113 | 68 | 45 |
-| production | 95 | 60 | 35 |
-| consumption | 70 | 33 | 37 |
-| economics | 55 | 48 | 7 |
-| trade | 49 | 33 | 16 |
-| machinery | 37 | 33 | 4 |
-| feed | 30 | 26 | 4 |
-| inputs | 22 | 21 | 1 |
+| science | 753 | 718 | 35 |
+| livestock | 601 | 562 | 39 |
+| crops | 575 | 556 | 19 |
+| policy | 220 | 176 | 44 |
+| technology | 138 | 125 | 13 |
+| market | 121 | 100 | 21 |
+| finance | 113 | 84 | 29 |
+| production | 95 | 72 | 23 |
+| consumption | 70 | 47 | 23 |
+| economics | 55 | 49 | 6 |
+| trade | 49 | 37 | 12 |
+| machinery | 37 | 34 | 3 |
+| feed | 30 | 29 | 1 |
+| inputs | 22 | 22 | 0 |
 
 ## Veri çekim kanalı
 
 | Değer | Toplam | Aktif | Manuel inceleme |
 |---|---:|---:|---:|
-| API (`api`) | 663 | 663 | 0 |
-| RSS (`rss`) | 322 | 322 | 0 |
-| belirtilmemiş | 182 | 3 | 179 |
-| liste | 39 | 39 | 0 |
+| API (`api`) | 694 | 694 | 0 |
+| RSS (`rss`) | 332 | 332 | 0 |
+| belirtilmemiş | 120 | 3 | 117 |
+| liste | 60 | 60 | 0 |
 | Haber site haritası (`news_sitemap`) | 6 | 6 | 0 |
 
 ## Dil
 
 | Değer | Toplam | Aktif | Manuel inceleme |
 |---|---:|---:|---:|
-| en | 877 | 775 | 102 |
-| tr | 146 | 141 | 5 |
-| es | 72 | 37 | 35 |
-| de | 21 | 12 | 9 |
-| pt | 21 | 17 | 4 |
-| fr | 18 | 14 | 4 |
-| it | 12 | 8 | 4 |
-| pl | 8 | 7 | 1 |
-| da | 7 | 3 | 4 |
-| nl | 7 | 4 | 3 |
-| el | 5 | 2 | 3 |
+| en | 877 | 809 | 68 |
+| tr | 146 | 143 | 3 |
+| es | 72 | 47 | 25 |
+| de | 21 | 15 | 6 |
+| pt | 21 | 21 | 0 |
+| fr | 18 | 15 | 3 |
+| it | 12 | 9 | 3 |
+| pl | 8 | 8 | 0 |
+| da | 7 | 5 | 2 |
+| nl | 7 | 6 | 1 |
+| el | 5 | 3 | 2 |
 | no | 5 | 4 | 1 |
 | sv | 4 | 2 | 2 |
-| fi | 3 | 2 | 1 |
+| fi | 3 | 3 | 0 |
 | ja | 3 | 3 | 0 |
 | zh | 2 | 1 | 1 |
 | ru | 1 | 1 | 0 |
@@ -88,8 +88,8 @@ Aktif = `enabled: true`, Manuel inceleme = `enabled: false`. Yayın kapalıdır 
 
 | Değer | Toplam | Aktif | Manuel inceleme |
 |---|---:|---:|---:|
-| Aktif (`active`) | 1033 | 1033 | 0 |
-| Manuel inceleme (`manual_review`) | 179 | 0 | 179 |
+| Aktif (`active`) | 1095 | 1095 | 0 |
+| Manuel inceleme (`manual_review`) | 117 | 0 | 117 |
 
 ## Çapraz özet: tür × bölge
 
