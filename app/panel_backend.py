@@ -516,6 +516,7 @@ def get_sources(
     discovery_method: str = "",
     status: str = "",
     q: str = "",
+    language: str = "",
     limit: int = 25,
     offset: int = 0,
 ) -> dict[str, Any]:
@@ -581,6 +582,9 @@ def get_sources(
     by_region = dict(Counter(s["region"] for s in enriched).most_common())
     by_topic = dict(Counter(t for s in enriched for t in s["topics"]).most_common(20))
     by_method = dict(Counter(s["discovery_method"] or "belirtilmemiş" for s in enriched).most_common())
+    from app import source_inventory
+
+    classification = source_inventory.build_inventory(sources)
     summary = {
         "total": len(enriched),
         "active": sum(1 for s in enriched if s["effective_status"] == "active"),
@@ -590,6 +594,8 @@ def get_sources(
         "by_region": by_region,
         "by_topic": by_topic,
         "by_discovery_method": by_method,
+        "by_language": dict(Counter(s["language"] or "belirtilmemiş" for s in enriched).most_common()),
+        "classification": classification,
     }
 
     filtered: list[dict[str, Any]] = []
@@ -603,6 +609,8 @@ def get_sources(
         if discovery_method and discovery_method.lower() != item["discovery_method"].lower():
             continue
         if status and status.lower() not in (item["effective_status"].lower(), item["config_status"].lower()):
+            continue
+        if language and language.lower() != (item["language"] or "belirtilmemiş").lower():
             continue
         blob = " ".join([item["name"], item["region"], str(item["country"] or ""), " ".join(item["topics"]), item["homepage"]])
         if not _match_text(blob, q):

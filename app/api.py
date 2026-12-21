@@ -632,6 +632,7 @@ def panel_sources(
     discovery_method: str = Query(default="", max_length=80),
     status: str = Query(default="", max_length=40),
     q: str = Query(default="", max_length=160),
+    language: str = Query(default="", max_length=20),
     limit: int = Query(default=25, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ):
@@ -642,6 +643,7 @@ def panel_sources(
         discovery_method=discovery_method,
         status=status,
         q=q,
+        language=language,
         limit=limit,
         offset=offset,
     )

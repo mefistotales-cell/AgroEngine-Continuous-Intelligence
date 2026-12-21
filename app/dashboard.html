@@ -263,11 +263,19 @@
       <label>Arama<input id="sources-q" placeholder="Kaynak adı, URL, konu..."></label>
       <label>Bölge<input id="sources-region" placeholder="örn. ABD, Avrupa, Türkiye"></label>
       <label>Konu<input id="sources-topic" placeholder="örn. market, climate"></label>
+      <label>Tür<select id="sources-kind"><option value="">Tümü</option></select></label>
+      <label>Kanal<select id="sources-method"><option value="">Tümü</option></select></label>
+      <label>Dil<select id="sources-language"><option value="">Tümü</option></select></label>
       <label>Durum<select id="sources-status"><option value="">Tümü</option><option value="active">Aktif</option><option value="disabled">Kapalı</option><option value="failed">Başarısız</option><option value="manual_review">İnceleme</option></select></label>
       <button id="sources-apply">Filtrele</button>
     </div>
     <div class="meta-bar" id="sources-meta"></div>
     <div class="grid" id="sources-cards"></div>
+    <details id="sources-inventory-wrap" open>
+      <summary>Kaynak sınıflandırma envanteri (tıkla, filtrele)</summary>
+      <div id="sources-inventory"></div>
+      <button id="sources-clear" type="button">Filtreleri temizle</button>
+    </details>
     <div class="wf-strip" id="wf-sources"></div>
     <div id="sources-body"></div>
     <div class="pager" id="sources-pager"></div>
@@ -595,6 +603,9 @@ async function loadSources() {
     region: $('sources-region').value.trim(),
     topic: $('sources-topic').value.trim(),
     status: $('sources-status').value,
+    kind: $('sources-kind').value,
+    discovery_method: $('sources-method').value,
+    language: $('sources-language').value,
     limit: '25',
     offset: String(offsets.sources)
   });
@@ -614,6 +625,66 @@ async function loadSources() {
     d.items.map(s => [s.id, s.name, s.region, (s.topics || []).join(', '), s.discovery_method, s.effective_status])
   ));
   renderPager('sources-pager', 'sources', d.total, d.limit, loadSources);
+  renderInventory(d.summary.classification);
+}
+
+const INV_TR = {research:'Araştırma / akademik', official:'Resmi kurum', media:'Tarım medyası', industry:'Sektör / birlik', listing:'Liste / sayfa akışı', news_sitemap:'Haber site haritası', active:'Aktif', manual_review:'Manuel inceleme', 'belirtilmemiş':'Kanalı belirtilmemiş'};
+const INV_DIMS = [
+  ['kind', 'Tür', 'sources-kind'],
+  ['region', 'Bölge', 'sources-region'],
+  ['topics', 'Konu', 'sources-topic'],
+  ['discovery_method', 'Veri çekim kanalı', 'sources-method'],
+  ['language', 'Dil', 'sources-language'],
+  ['status', 'Durum', null]
+];
+function fillSelect(id, rows, current) {
+  const sel = $(id);
+  sel.replaceChildren(new Option('Tümü', ''));
+  for (const r of rows) sel.append(new Option((INV_TR[r.value] || r.value) + ' (' + r.total + ')', r.value));
+  if (current && ![...sel.options].some(o => o.value === current)) sel.append(new Option(current, current));
+  sel.value = current || '';
+}
+function renderInventory(inv) {
+  const box = $('sources-inventory');
+  if (!inv) { box.replaceChildren(emptyState('Envanter özeti yok.')); return; }
+  const bd = inv.breakdowns || {};
+  fillSelect('sources-kind', bd.kind || [], $('sources-kind').value);
+  fillSelect('sources-method', bd.discovery_method || [], $('sources-method').value);
+  fillSelect('sources-language', bd.language || [], $('sources-language').value);
+  box.replaceChildren();
+  const head = el('p', 'Tüm kaynak listesi: ' + inv.total + ' toplam, ' + inv.active + ' aktif, ' + inv.manual_review + ' manuel inceleme. Sayılar filtreden etkilenmez; bir değere tıklayınca liste ona göre süzülür.');
+  box.append(head);
+  for (const [dim, title, target] of INV_DIMS) {
+    const block = el('div', null, 'inv-block');
+    block.append(el('strong', title));
+    const list = el('div', null, 'inv-chips');
+    list.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px';
+    for (const r of (bd[dim] || [])) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'inv-chip';
+      b.textContent = (INV_TR[r.value] || r.value) + ': ' + r.total + ' (' + r.active + ' aktif)';
+      b.title = r.manual_review + ' manuel inceleme';
+      const field = target ? $(target) : null;
+      const cur = field ? field.value.trim() : $('sources-status').value;
+      const match = dim === 'status' ? r.value === 'manual_review' ? cur === 'disabled' : cur === 'active' : cur.toLowerCase() === r.value.toLowerCase();
+      if (match) b.setAttribute('aria-pressed', 'true');
+      b.onclick = () => {
+        if (dim === 'status') {
+          const v = r.value === 'manual_review' ? 'disabled' : 'active';
+          $('sources-status').value = $('sources-status').value === v ? '' : v;
+        } else if (target === 'sources-region' || target === 'sources-topic') {
+          field.value = field.value.trim().toLowerCase() === r.value.toLowerCase() ? '' : r.value;
+        } else {
+          field.value = field.value === r.value ? '' : r.value;
+        }
+        offsets.sources = 0; run(loadSources);
+      };
+      list.append(b);
+    }
+    block.append(list);
+    box.append(block);
+  }
 }
 
 async function loadClimate() {
@@ -772,6 +843,11 @@ $('load').onclick = () => run(loadActive);
 $('archive').onclick = () => run(async () => msg(JSON.stringify(await api('/archive', 'POST', {}))));
 $('dunyadan-apply').onclick = () => { offsets.dunyadan = 0; run(loadDunyadan); };
 $('sources-apply').onclick = () => { offsets.sources = 0; run(loadSources); };
+$('sources-clear').onclick = () => {
+  for (const id of ['sources-q', 'sources-region', 'sources-topic', 'sources-status', 'sources-kind', 'sources-method', 'sources-language']) $(id).value = '';
+  offsets.sources = 0; run(loadSources);
+};
+for (const id of ['sources-kind', 'sources-method', 'sources-language']) $(id).onchange = () => { offsets.sources = 0; run(loadSources); };
 $('climate-apply').onclick = () => { offsets.climate = 0; run(loadClimate); };
 $('markets-apply').onclick = () => { offsets.markets = 0; run(loadMarkets); };
 $('research-apply').onclick = () => { offsets.research = 0; run(loadResearch); };
