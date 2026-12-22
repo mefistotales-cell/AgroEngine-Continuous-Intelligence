@@ -35,7 +35,6 @@ from app.yenilik_takibi import _json, kaynaksiz_sayilar
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 BICIM = "anlati-1"  # yazı biçimi kuyruk anahtarına girer: biçim değişince eski biçimdeki yazılar yeniden yazılır
 EN_AZ_YAZI, EN_COK_YAZI, EN_AZ_BOLUM, EN_COK_TUR = 2500, 9000, 200, 3
-EN_COK_BAKIS = 3  # bir turda ön bakış ve asıl denetim birlikte
 BASLIK_SINIRI = (20, 160)
 TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sayısı: üstündeyse aynı bilgi yineleniyordur
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
@@ -440,14 +439,13 @@ def _denetle(y, kaynaklar, notlar, denetci, yazar, rota) -> dict:
     """Bağımsız denetim; parçalı yazıda bütün parçaların ortak kararı."""
     out = {}
     for metin, kanit in _denetim_parcalari(y, kaynaklar):
-        on = out.get("on_bakis")
         d = independent_review({"draft": metin}, {"facts": notlar}, kanit, reviewer=denetci, writer=yazar, system=DENETIM,
                                en_cok_kaynak=20, rota=rota, cikti=DENETIM_CIKTI)
         if d["verdict"] == "yapılamadı":
             return d
         kotu = {out.get("verdict"), d["verdict"]} & {"düzeltilmeli"}
         out = {**d, "verdict": "düzeltilmeli" if kotu else "uygun", "issues": out.get("issues", []) + d["issues"],
-               "cumleler": out.get("cumleler", []) + d.get("cumleler", []), **({"on_bakis": True} if on or d.get("on_bakis") else {})}
+               "cumleler": out.get("cumleler", []) + d.get("cumleler", [])}
     return {k: v for k, v in out.items() if v or k != "cumleler"}
 
 
@@ -525,22 +523,15 @@ def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, biti
             uslup, sorunlar = sorunlar, []
         ai_kopru.bildir(rota, not sorunlar, sorunlar)
         if not sorunlar:
-            giderilen: list[str] = []
-            for _ in range(EN_COK_BAKIS):
-                denetim = _denetle(y, kaynaklar, notlar, denetci, yazar, rota)
-                if denetim["verdict"] == "yapılamadı" and not not_configured(denetim.get("reason", "")):
-                    raise YaziBekliyor("bağımsız denetim yapılamadı: " + denetim.get("reason", ""), simdiki())
-                gosterilen, on_bakis = denetim.pop("cumleler", []), denetim.pop("on_bakis", False)
-                duzeldi = False
-                if denetim["verdict"] == "düzeltilmeli" and gosterilen:
-                    # Denetçi yalnız hatalı cümleleri bildirir; hepsi yazıdan çıkınca geriye onun hata bulmadığı metin kalır.
-                    yeni, atilan = _cumle_at(y, gosterilen)
-                    if len(atilan) >= len(gosterilen) >= len(denetim["issues"]) and azsa(yeni, atilan, tur):
-                        giderilen, duzeldi = [*giderilen, *denetim["issues"]], True
-                        denetim = {**denetim, "verdict": "uygun", "issues": []}
-                if not (on_bakis and duzeldi):  # ön bakışta düzelen yazıyı asıl denetçi (Claude) de görür
-                    break
-            denetim = {**denetim, **({"giderilen": giderilen} if giderilen else {})}
+            denetim = _denetle(y, kaynaklar, notlar, denetci, yazar, rota)
+            if denetim["verdict"] == "yapılamadı" and not not_configured(denetim.get("reason", "")):
+                raise YaziBekliyor("bağımsız denetim yapılamadı: " + denetim.get("reason", ""), simdiki())
+            gosterilen = denetim.pop("cumleler", [])
+            if denetim["verdict"] == "düzeltilmeli" and gosterilen:
+                # Denetçi yalnız hatalı cümleleri bildirir; hepsi yazıdan çıkınca geriye onun hata bulmadığı metin kalır.
+                yeni, atilan = _cumle_at(y, gosterilen)
+                if len(atilan) >= len(gosterilen) >= len(denetim["issues"]) and azsa(yeni, atilan, tur):
+                    denetim = {**denetim, "verdict": "uygun", "issues": [], "giderilen": denetim["issues"]}
             if denetim["verdict"] != "düzeltilmeli" or not denetim["issues"]:
                 return {"yazi": y, "denetim": denetim, "tur": tur, "cikan": cikan, "uslup": uslup}
             sorunlar = denetim["issues"]

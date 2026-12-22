@@ -25,8 +25,8 @@ from app import model_draft as md
 # Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini (kota) geçici
 # olarak devre dışı; MODEL_ORDER ile yeniden eklenebilir. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
 # DeepSeek (ücretli, ön ödemeli 12 USD; pilot dönemi): editör kararıyla (11 Aralık 2026) İLK sırada. Yalnız
-# PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ve günlük 300 çağrı sınırı (21 Aralık 2026'ya dek 60) ayrıca uygulanır,
-# sınır dolunca ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
+# PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ayrıca uygulanır,
+# taban altında ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
 # Mistral varsayılan sıradan çıkarıldı (11 Aralık 2026, editör): hesap bütün modellerde HTTP 402 veriyor;
 # MODEL_ORDER ile yeniden eklenebilir.
 DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
@@ -36,10 +36,8 @@ PAID = {"claude", "deepseek"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.
 BILLABLE = PAID | {"ollama", "sambanova"}
-DEFAULT_PAID_DAILY_LIMIT = 10
-# Editör kararı (21 Aralık 2026, "sıfır harcamayı esnet; sistem her şeyi yapsın"): günlük 60 → 300 çağrı. 2 USD bakiye
-# tabanı değişmedi: taban altında istek yok, sıra ücretsiz sağlayıcılara geçer; hesap sıfırlanmaz.
-DEFAULT_DAILY_LIMIT = {"deepseek": 300}
+# Günlük çağrı sınırı yok (editör kararı, 22 Aralık 2026: "10 limiti kaldır", "sınır koyma, hiçbirine"). İstenirse MODEL_DAILY_LIMITS ile konur.
+# DeepSeek'in 2 USD bakiye tabanı ayrı bir korumadır ve durur (app/model_draft.py).
 
 
 # Claude "yönetici" rolündedir: yazma ve sınıflandırma yapmaz, yalnızca son bağımsız denetimi yapar (günlük bütçeyle).
@@ -58,7 +56,7 @@ def review_order(env=None):
     Sıfır harcama kipinde bile Claude'a yalnızca bu rolde ve günlük bütçe içinde izin verilir."""
     env = os.environ if env is None else env
     free = order(env)
-    # Maliyet izni: editör 22 Aralık 2026'da Claude'un kullanılmasını istedi; günlük çağrı sınırı (DEFAULT_PAID_DAILY_LIMIT) değişmedi.
+    # Maliyet izni: editör 22 Aralık 2026'da Claude'un kullanılmasını istedi ve günlük sınırı kaldırdı.
     allowed = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("1", "true", "evet", "yes", "on")
     if not allowed or not env.get(KEYS[REVIEWER][0]):
         return free
@@ -129,9 +127,9 @@ def paid_allowed(env=None):
 
 
 def limits(env=None):
-    """Günlük çağrı sınırları. Ücretli sağlayıcıya, açıkça başka değer verilmedikçe varsayılan bütçe uygulanır."""
+    """Günlük çağrı sınırları: yalnız MODEL_DAILY_LIMITS ile açıkça konanlar; varsayılan sınır yok."""
     env = os.environ if env is None else env
-    out = {name: DEFAULT_DAILY_LIMIT.get(name, DEFAULT_PAID_DAILY_LIMIT) for name in PAID}
+    out: dict[str, int] = {}
     for part in (env.get("MODEL_DAILY_LIMITS") or "").split(","):
         if "=" in part:
             name, value = part.split("=", 1)
@@ -226,22 +224,10 @@ IKINCI_BAKIS = ("\nBu metni başka biri yazdı; sen onu savunmuyorsun. Her cüml
                 "hatalı say.")
 
 
-def ucretsiz_goz(yazar) -> bool:
-    """Claude'dan önce yazan sağlayıcının ikinci bakışı mı? Claude'un günlük çağrısı azdır; kusuru belli yazıya harcanmaz."""
-    sira = review_order()
-    return sira[:1] == [REVIEWER] and yazar in sira and yazar != REVIEWER
-
-
-def ikinci_bakis(sor, yuk, system, validate, yazar) -> str:
-    return sor(yuk, system=(system or "") + IKINCI_BAKIS, validate=validate, _names=[yazar])
-
-
-def denet(sor, yuk, system, validate, yazar=None, yazi=True) -> tuple[str, bool]:
+def denet(sor, yuk, system, validate, yazar=None) -> tuple[str, bool]:
     """Yazıyı denetletir. Dönüş: (cevap, bağımsız mı). Önce yazandan farklı sağlayıcı; yoksa ya da cevap vermiyorsa yazan sağlayıcı, yazıyı
-    görmemiş yeni bir oturumda ve daha sıkı yönergeyle bakar. Bu durum gizlenmez: karara "bagimsiz: false" yazılır, editör görür.
-    yazi=False: ara iş (yayın okuma, havuz sonucu). Claude'a gitmez; onun günlük çağrısı okura çıkan yazıların denetimine kalır (22 Aralık
-    2026: on çağrının onu yayın okumaya gitti, dört yazının hiçbirini Claude görmedi)."""
-    sira = [n for n in review_order() if yazi or n != REVIEWER]
+    görmemiş yeni bir oturumda ve daha sıkı yönergeyle bakar. Bu durum gizlenmez: karara "bagimsiz: false" yazılır, editör görür."""
+    sira = review_order()
     baska = [n for n in sira if n != yazar]
     if baska or yazar not in sira:
         try:
@@ -249,7 +235,7 @@ def denet(sor, yuk, system, validate, yazar=None, yazi=True) -> tuple[str, bool]
         except RuntimeError:
             if yazar not in sira:
                 raise
-    return ikinci_bakis(sor, yuk, system, validate, yazar), False
+    return sor(yuk, system=(system or "") + IKINCI_BAKIS, validate=validate, _names=[yazar]), False
 
 
 def _valid(text):

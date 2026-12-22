@@ -195,7 +195,7 @@ step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -
 # Araştırma havuzu (22 Aralık 2026): yapay zekâ konu ister, motor konu başına onlarca yayın toplar, iki sağlayıcı yayınları bağımsız
 # okur; nedenleriyle öneri, makale ve haber malzemesi çıkar. Boşa giden arama değiştirilip sürdürülür. Yayın yok.
 step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.arastirma_havuzu "$OUT" \
-  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 3 --butce-sn 500
+  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 50 --butce-sn 500
 # Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek → Claude sırası, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
 step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,openrouter}" \
@@ -205,18 +205,18 @@ step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,o
 # çözebileceği sorun, uygulanışı) çıkarır. Her sayı özette geçmelidir. Çalışma başına en çok 15 makale
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
 step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
-  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 15 --butce-sn 600
+  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600
 # Çözüm üretici (22 Aralık 2026 editör yönü): config/sorunlar.json içindeki her çiftçi sorunu için hazinedeki bulgulardan
 # neden, çözüm ve proje; bilmediği noktayı araştırma kuyruğuna yazar, cevap gelince yazıyı yeniler. Yayın yok.
 step cozum_uretici timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 3 --butce-sn 500
+  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
 step yazi_masasi timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --incelenen "$APP/reviewed-evidence" --en-cok 5 --butce-sn 500
+  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.

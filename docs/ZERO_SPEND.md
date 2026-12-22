@@ -17,11 +17,11 @@
 ## Kodda (varsayılan AÇIK)
 - `ZERO_SPEND` girilmezse sıfır harcama kipi açıktır. Ücretlendirilebilir sağlayıcılar (Claude, Ollama bulut) `MODEL_ORDER` ya da `MODEL_PROVIDER` ile istense bile **hiç çağrılmaz** (`app/model_router.py`, `BILLABLE`).
 - OpenRouter: otomatik seçim yalnızca fiyatı 0 olan modeli alır; `OPENROUTER_MODEL` elle girilirse ":free" ile bitmesi zorunludur, aksi hâlde istek gönderilmez.
-- **Claude yönetici rolündedir:** yazma, sınıflandırma, olay eşleştirme ve bilimsel ilgi denetimini yalnızca ücretsiz modeller yapar. Claude yalnızca **en sondaki bağımsız denetimi** yapar (`review_order`), günlük bütçe içinde (varsayılan 10 çağrı; `MODEL_DAILY_LIMITS=claude=N`). Bütçe dolarsa son denetim yazandan farklı ücretsiz modele düşer. Tamamen kapatmak: `CLAUDE_REVIEW=0`.
+- **Claude yönetici rolündedir:** yazma, sınıflandırma, olay eşleştirme ve bilimsel ilgi denetimini yalnızca ücretsiz modeller yapar. Claude yalnızca **en sondaki bağımsız denetimi** yapar (`review_order`), günlük çağrı sınırı olmadan (editör, 22 Aralık 2026; istenirse `MODEL_DAILY_LIMITS=claude=N`). Sınır konur ve dolarsa son denetim yazandan farklı ücretsiz modele düşer. Tamamen kapatmak: `CLAUDE_REVIEW=0`.
 - Claude'u yazma sırasına da almak için `ZERO_SPEND=0` girilir; bu bilinçli bir karardır.
 
 ## Denetim
-- `scripts/spend_audit.py` + `health-check.yml` (`spend` işi): data dalındaki arşivde `model_usage` tablosunu okur. `ZERO_SPEND_SINCE` (varsayılan 2026-12-08) sonrasında Ollama bulut çağrısı ya da günlük son denetim bütçesini aşan Claude çağrısı (başarısız deneme dahil) işi kırmızı yapar. OpenRouter'da ":free" ile bitmeyen model adı uyarıdır.
+- `scripts/spend_audit.py` + `health-check.yml` (`spend` işi): data dalındaki arşivde `model_usage` tablosunu okur. `ZERO_SPEND_SINCE` (varsayılan 2026-12-08) sonrasında Ollama bulut çağrısı işi kırmızı yapar. OpenRouter'da ":free" ile bitmeyen model adı uyarıdır.
 - Öncesindeki Claude çağrıları raporda geçmiş olarak gösterilir.
 
 ## Hesap tarafında (kod bunu göremez, editör doğrular)
@@ -53,7 +53,7 @@ Claude bu listeyle yazmaya alınmaz.
 
 **Harcama sınırları (kodda).**
 - Bakiye tabanı: her çalışmada ilk çağrıdan önce hesap bakiyesi okunur (`/user/balance`). Bakiye `DEEPSEEK_MIN_BALANCE_USD`'nin (varsayılan 2 USD) altındaysa ya da okunamıyorsa hiç istek gönderilmez. 12 USD'nin en çok ~10 USD'si harcanır. Fiyat tablosu koda yazılmadı: harcama bakiyeden izlenir.
-- Günlük sınır: 60 çağrı (`MODEL_DAILY_LIMITS=deepseek=N` ile değişir).
+- Günlük çağrı sınırı yok (editör, 22 Aralık 2026; istenirse `MODEL_DAILY_LIMITS=deepseek=N` ile konur).
 - Denetim: `scripts/spend_audit.py` DeepSeek çağrısını günlük sınır içinde "bütçeli ücretli çağrı" sayar. Sınırı aşan her çağrı ihlaldir (health-check kırmızı). Ollama ve SambaNova çağrısı yine ihlaldir.
 
 **Doğrulanmamış.** Bu oturumun ağı `api.deepseek.com`'a erişemiyor; bakiye ve sohbet uç noktaları canlı denenmedi. Bakiye okunamazsa sistem kapalı kalır (istek gitmez). İlk gerçek çalışmanın `model_usage` kaydı ve iş akışı günlüğü ile doğrulanacak.
@@ -79,5 +79,5 @@ Claude bu listeyle yazmaya alınmaz.
 - **Çağrı koşulları:** DeepSeek yalnız `PAID_PROVIDERS=deepseek` ve anahtar birlikte varsa çağrılır. Biri yoksa sıra Groq ile başlar.
 - **Harcama sınırları:**
   - Bakiye 2 USD tabanının altındaysa ya da okunamıyorsa istek gönderilmez.
-  - Günde en çok 60 çağrı yapılır; sınır dolunca ücretsizlere geçilir.
+  - Günlük çağrı sınırı yoktur (editör, 22 Aralık 2026).
 - **Ne zaman devreye girer:** Anahtarın iş akışlarına geçmesi #310 ile, dondurma bittikten sonra (14 Aralık 13.50 TSİ) yapılır. O zamana kadar davranış değişmez.

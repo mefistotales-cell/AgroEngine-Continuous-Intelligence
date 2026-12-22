@@ -107,7 +107,7 @@ def test_openrouter_free_model_only():
 
 
 def test_paid_provider_has_default_daily_budget(monkeypatch):
-    assert r.limits({})["claude"] == r.DEFAULT_PAID_DAILY_LIMIT
+    assert r.limits({}) == {}  # editör kararı: hiçbir sağlayıcıda günlük çağrı sınırı yok
     assert r.limits({"MODEL_DAILY_LIMITS": "claude=50"})["claude"] == 50
 
 
@@ -267,25 +267,3 @@ def test_denetci_once_baska_saglayici_yoksa_yazanin_ikinci_bakisi(monkeypatch, s
     assert r.denet(sor, {}, "yönerge", None, "deepseek") == beklenen
     assert "savunmuyorsun" in yonerge["deepseek"] if "deepseek" in yonerge else True
 
-
-def _denetim_kur(monkeypatch, on_karar):
-    monkeypatch.setattr(r, "review_order", lambda env=None: ["claude", "deepseek"])
-    soranlar = []
-
-    def sor(yuk, system=None, validate=None, _names=(), exclude=()):
-        ad = [n for n in _names if n not in exclude][0]
-        soranlar.append(ad)
-        return json.dumps(on_karar if ad == "deepseek" else {"verdict": "uygun", "issues": []})
-    monkeypatch.setattr(r, "route", sor)
-    return soranlar
-
-
-@pytest.mark.parametrize("on_karar, yazi, soranlar, bagimsiz", [
-    ({"verdict": "uygun", "issues": []}, True, ["deepseek", "claude"], None),
-    ({"verdict": "düzeltilmeli", "issues": ["hata"]}, True, ["deepseek"], False),  # kusuru belli yazı Claude'a gitmez
-    ({"verdict": "uygun", "issues": []}, False, ["deepseek"], False)])  # ara iş Claude'un günlük çağrısını yemez
-def test_claude_yalniz_on_bakistan_gecen_yaziyi_denetler(monkeypatch, on_karar, yazi, soranlar, bagimsiz):
-    from app.comparison.draft import independent_review
-    cagri = _denetim_kur(monkeypatch, on_karar)
-    d = independent_review({"draft": "x"}, {}, {"sources": []}, writer="deepseek", yazi=yazi)
-    assert cagri == soranlar and d.get("bagimsiz") is bagimsiz and d["verdict"] == on_karar["verdict"]

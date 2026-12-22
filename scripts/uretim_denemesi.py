@@ -35,7 +35,7 @@ def main(argv=None):
     onceki = {k: t.get("updated_at") for k, t in Queue.load(a.hazine).tasks.items()}
     isler = {"talep": lambda: talep_masasi.calistir(out, a.hazine, out / "talep-durum.json", out / "havuz-durum.json", out / "gorevler.sqlite3", out / "talepler",
                                                     out / "sorunlar.json"),
-             "havuz": lambda: arastirma_havuzu.calistir(out, a.hazine, a.hazine, out / "havuz-durum.json", en_cok_toplama=a.en_cok, en_cok_konu=a.en_cok, butce_s=a.butce_sn),
+             "havuz": lambda: arastirma_havuzu.calistir(out, a.hazine, a.hazine, out / "havuz-durum.json", en_cok_toplama=min(a.en_cok, 12), en_cok_konu=a.en_cok, butce_s=a.butce_sn),
              "cozum": lambda: cozum_uretici.calistir(out, a.hazine, a.hazine, None, en_cok=a.en_cok, butce_s=a.butce_sn),
              "yazi": lambda: yazi_masasi.calistir(out, a.hazine, a.hazine, en_cok=a.en_cok, butce_s=a.butce_sn)}
     rapor = {}

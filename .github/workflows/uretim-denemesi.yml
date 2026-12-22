@@ -9,7 +9,7 @@ on:
         default: talep,havuz,cozum,yazi
       en_cok:
         description: Motor başına en çok iş
-        default: '3'
+        default: '20'
   push:  # geçici: birleştirmeden önce kaldırılır
     branches: [ai/claude/talep-masasi]
 permissions:
@@ -48,7 +48,7 @@ jobs:
           MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
           ZERO_SPEND: ${{ vars.ZERO_SPEND }}
           MOTORLAR: ${{ inputs.motorlar || 'talep,havuz,cozum,yazi' }}
-          EN_COK: ${{ inputs.en_cok || '3' }}
+          EN_COK: ${{ inputs.en_cok || '20' }}
         run: python scripts/uretim_denemesi.py deneme/hazine.duckdb deneme/cikti --motorlar "$MOTORLAR" --en-cok "$EN_COK"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()

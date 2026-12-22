@@ -331,7 +331,7 @@ def oku(konu: dict, yayinlar: list[dict], rota, denetci=None) -> list[dict]:
         # okuyucuya hiç ulaşmıyordu (22 Aralık 2026: gerçek yayınlarla ölçüm: 20 yayının 2-5'i kalıyor). Eksik cevap bir kez daha istenir.
         for deneme in range(2):
             try:
-                diger, eksik = _okuma_coz(ikinci(istek, system=OKU, validate=gecerli) if denetci else model_router.denet(ikinci, istek, OKU, gecerli, yazar, yazi=False)[0], obek,
+                diger, eksik = _okuma_coz(ikinci(istek, system=OKU, validate=gecerli) if denetci else model_router.denet(ikinci, istek, OKU, gecerli, yazar)[0], obek,
                                            alinti_sart=False)
             except RuntimeError as h:  # tek okuyucuyla sayım yapılmaz; nedeni raporda görünür
                 raise RuntimeError("bağımsız ikinci okuyucu cevap vermedi: " + _acik(h)) from None
@@ -459,7 +459,7 @@ def uret(konu: dict, secilen: list[dict], h: dict, rota, denetci=None, onceki: d
             kanit = {"sources": [{"url": s["kaynak"], "excerpt": f"{s['baslik']} ({s['ulke']}, {s['yil']}): " + " ".join(s["cumleler"])} for s in secilen]}
             taslak = {k: y[k] for k in ("sonuc", "nedenler", "oneriler", "turkiye", "yenilik", "gelistirme", "malzeme")}
             denetim = independent_review({"draft": json.dumps(taslak, ensure_ascii=False)}, {"facts": {"sayim": yuk["sayim"], "onceki_sonuc": yuk["onceki_sonuc"]}},
-                                         kanit, reviewer=denetci, writer=yazar, system=DENETIM, en_cok_kaynak=EN_COK_YAYIN, rota=rota, yazi=False)
+                                         kanit, reviewer=denetci, writer=yazar, system=DENETIM, en_cok_kaynak=EN_COK_YAYIN, rota=rota)
             gosterilen = denetim.pop("cumleler", [])
             if denetim["verdict"] == "düzeltilmeli" and len(gosterilen) >= len(denetim["issues"]):
                 # Denetçi yalnız hatalı cümleleri bildirir; hepsi çıkınca geriye onun hata bulmadığı metin kalır.

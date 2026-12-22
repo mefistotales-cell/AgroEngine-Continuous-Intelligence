@@ -87,7 +87,8 @@ class Kopru:
         """Yeni işe başlanabilir mi? gereken: işin olağan çağrı sayısı. Başlamış iş yarıda kesilmez."""
         simdi, sinir = self.saat(), model_router.limits()
         ucretli = [s for s in model_router.order() if s in model_router.PAID]
-        if not ucretli or simdi.hour >= self.ayar["ortak_saat"]:
+        # Pay, günlük sınırı motorlara böler; sınırı olmayan sağlayıcı varsa bölünecek bir şey yoktur (editör, 22 Aralık 2026: "sınır koyma").
+        if not ucretli or any(s not in sinir for s in ucretli) or simdi.hour >= self.ayar["ortak_saat"]:
             return True
         if all(s in sinir and model_router.used_today(s, simdi.date().isoformat()) >= sinir[s] for s in ucretli):
             return True  # günlük sınır doldu: pay beklemek anlamsız, ücretsiz modeller denenir
