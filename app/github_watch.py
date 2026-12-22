@@ -178,6 +178,10 @@ def main():
     if "--kick" in sys.argv:
         state = Path("/var/lib/agroengine")  # kalıcı: döngü klasörleri her çalışmada yenidir
         kick(result, (state if state.is_dir() else out) / "github-kick.json")
+        # Üst denetçinin özeti bu dosyayla taşınır: iş akışı bu dosyayı döngü paketinden ayrı çeker; döngü takılıp
+        # paket yazılamasa da denetçinin uyarısı durum dosyasına ulaşır.
+        from app import sistem_denetci
+        result["sistem_denetci"] = sistem_denetci.rapor_ozeti(out.resolve().parent)
     (out / "github-watch.json").write_text(json.dumps(result, ensure_ascii=False))
     print("GITHUB_WATCH " + json.dumps({k: result[k] for k in ("status", "stale", "kicked", "kick", "kick_errors", "oz_onarim", "error")
                                         if k in result}, ensure_ascii=False))

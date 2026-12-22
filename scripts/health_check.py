@@ -64,6 +64,7 @@ def evaluate(runs, data_commit_time, now):
 
 MAX_SERVER_SILENCE_H = _limits.MAX_SERVER_SILENCE_H  # 4 saatlik döngü + bir kaçırma payı (app/schedule_limits.py)
 MAX_SYNC_AGE_H = 6        # paket 2 saatte bir okunur
+MAX_DENETCI_AGE_H = 3     # üst denetçi saatte bir çalışır
 MAX_BEKCI_AGE_H = 12      # bekçi her döngünün son adımıdır; susması ayrıca sorundur
 
 
@@ -119,7 +120,34 @@ def server_problems(status, now):
             out.append(f"Motor bekçisi {stamp_hours(bekci['ts'], now):.0f} saattir rapor vermedi; motorların kusuru şu an izlenmiyor.")
         else:  # P3 yalnız panelde görünür
             out += [b["cumle"] for b in bekci.get("bulgular") or [] if b.get("oncelik") in ("P0", "P1", "P2") and b.get("cumle")]
-    return out
+    return out + denetci_problems(status.get("sistem_denetci"), now)
+
+
+def denetci_problems(denetci, now):
+    """Üst denetçi (döngüden bağımsız, saatte bir): kritik kontrol ya da susan denetçi. Rapor yaşı, özetin sunucuda alındığı
+    ana (`okundu`) göre ölçülür; özetin kendisi de tazelenmiyorsa eşitleme payı eklenerek şimdiye göre."""
+    if not isinstance(denetci, dict):  # henüz kurulmadı
+        return []
+    uretildi, okundu = iso(denetci.get("uretildi_utc")), iso(denetci.get("okundu"))
+    if uretildi is None:
+        return ["Üst denetçi rapor vermedi ya da raporu okunamıyor (agroengine-denetci.timer)."]
+    yas = (now - uretildi).total_seconds() / 3600
+    if (okundu and (okundu - uretildi).total_seconds() / 3600 > MAX_DENETCI_AGE_H) or yas > MAX_DENETCI_AGE_H + MAX_SYNC_AGE_H:
+        return [f"Üst denetçinin son raporu {yas:.0f} saat önce (beklenen en çok {MAX_DENETCI_AGE_H} saat); "
+                "döngünün takılması şu an dışarıdan izlenmiyor (agroengine-denetci.timer)."]
+    if denetci.get("genel_durum") != "kritik":
+        return []
+    kritik = [k for k in (denetci.get("kontroller") or {}).values() if k.get("durum") == "kritik"]
+    return ["Üst denetçi kritik durum bildirdi: "
+            + (" ".join((k.get("bulgular") or [k.get("ozet") or ""])[0] for k in kritik) or "ayrıntı yok")]
+
+
+def iso(metin):
+    try:
+        t = datetime.fromisoformat(str(metin).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
 class GitHub:

@@ -41,6 +41,7 @@ V2_KATMAN = "Ortak orchestrator"
 SCHEMA_SURUMU = "1.0"
 VARSAYILAN_STATE = Path("/var/lib/agroengine")
 VARSAYILAN_APP = Path("/opt/agroengine/app")
+RAPOR_DOSYASI = "sistem_denetci_raporu.json"
 SCHEMA_YOLU = Path(__file__).resolve().parents[1] / "config" / "schemas" / "sistem_denetci_raporu.schema.json"
 
 # Eşikler (saniye / oran / yüzde)
@@ -397,6 +398,24 @@ def _json_oku(yol: Path) -> tuple[Any | None, str | None]:
         return json.loads(yol.read_text(encoding="utf-8")), None
     except (OSError, ValueError) as exc:
         return None, temizle_metin(f"{type(exc).__name__}: {exc}", limit=160)
+
+
+def rapor_ozeti(state: Path | str, simdi: datetime | None = None) -> dict[str, Any]:
+    """Son raporun durum dosyasına giden kısa özeti. `okundu`, özetin alındığı andır: rapor yaşı buna göre ölçülür,
+    böylece GitHub'ın eşitleme gecikmesi denetçinin susması sanılmaz. Rapor yoksa ya da bozuksa `uretildi_utc` boştur."""
+    rapor, _ = _json_oku(Path(state) / RAPOR_DOSYASI)
+    rapor = rapor if isinstance(rapor, dict) else {}
+    kontroller = rapor.get("kontroller") if isinstance(rapor.get("kontroller"), dict) else {}
+    return {
+        "okundu": _iso_utc(_utc_simdi(simdi)),
+        "uretildi_utc": rapor.get("uretildi_utc"),
+        "genel_durum": rapor.get("genel_durum"),
+        "kontroller": {ad: {"durum": k.get("durum"), "ozet": k.get("ozet"), "bulgular": (k.get("bulgular") or [])[:3]}
+                       for ad, k in kontroller.items() if isinstance(k, dict)},
+        "onarimlar": [{k: o.get(k) for k in ("islem", "hedef", "sonuc", "zaman_utc")}
+                      for o in (rapor.get("uygulanan_onarimlar") or [])[:10]],
+        "sayilar": rapor.get("ozet_sayilar"),
+    }
 
 
 def pid_yasiyor_mu(pid: int) -> bool:
@@ -1482,7 +1501,7 @@ def main(argv: list[str] | None = None) -> int:
     rapor = denetle(state_yol, app_dir=args.app_dir, heal=heal)
 
     out_yol: Path | None = Path(args.out) if args.out else (
-        state_yol / "sistem_denetci_raporu.json" if heal and state_yol.is_dir() else None
+        state_yol / RAPOR_DOSYASI if heal and state_yol.is_dir() else None
     )
     md_yol: Path | None = Path(args.md_out) if args.md_out else (
         state_yol / "sistem_denetci_raporu.md" if heal and state_yol.is_dir() else None
