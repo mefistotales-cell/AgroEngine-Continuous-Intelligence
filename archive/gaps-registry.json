@@ -5366,6 +5366,91 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "d672c6a78beedefd",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.35887/2305-2538-2026-4-48-55",
+        "https://www.potatopro.com/news/2026/fry-and-bake-unveils-india-built-steam-peeler-potato-processors-after-plant-trials"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "potatopro.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatopro.com/news/2026/fry-and-bake-unveils-india-built-steam-peeler-potato-processors-after-plant-trials",
+      "development_title": "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials",
+      "development_region": "Dünya",
+      "development_published": "2026-12-20",
+      "world_titles": [
+        "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261222T041748Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "turkish_domain": true,
+          "last_seen": "20261222T041748Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
+          "turkish_domain": true,
+          "last_seen": "20261222T041748Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.35887/2305-2538-2026-4-48-55",
+          "url": "https://doi.org/10.35887/2305-2538-2026-4-48-55",
+          "title": "ENERGY-EFFICIENT MODES FOR CLEANING PLANT RAW MATERIALS FROM PEELING WITH STEAM IN AN AUTOMATED SYSTEM",
+          "year": 2026,
+          "venue": "SCIENCE IN THE CENTRAL RUSSIA",
+          "authors": [
+            "Shchegolkov, Alexander",
+            "Klitinov, Vitaly"
+          ],
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.35887/2305-2538-2026-4-48-55",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7204931362"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "d71d5e3140bd5399",
       "agrovoc": [
         "c_12926"
@@ -9550,6 +9635,81 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "37f8250ed58b7dc6",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "Trait-selected endophytic and rhizosphere-competent actinobacteria improve tomato salt tolerance in greenhouse trials — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.isci.2026.118188"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.isci.2026.118188",
+      "development_title": "Trait-selected endophytic and rhizosphere-competent actinobacteria improve tomato salt tolerance in greenhouse trials",
+      "development_region": "Asya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Trait-selected endophytic and rhizosphere-competent actinobacteria improve tomato salt tolerance in greenhouse trials"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://forum.lowyat.net/topic/5580272",
+          "domain": "forum.lowyat.net",
+          "title": "WhatsApp malware - Lowyat.NET",
+          "turkish_domain": false,
+          "last_seen": "20261222T052230Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.isci.2026.118188",
+          "url": "https://doi.org/10.1016/j.isci.2026.118188",
+          "title": "Trait-selected endophytic and rhizosphere-competent actinobacteria improve tomato salt tolerance in greenhouse trials",
+          "year": 2026,
+          "venue": "iScience",
+          "authors": [
+            "Alyassi, Ayesha A.",
+            "Purayil, Gouthaman P.",
+            "Alblooshi, Shayma Y.",
+            "Almheiri, Maryam A.",
+            "Alshamsi, Noura W.",
+            "Almaazmi, Fatima M.",
+            "El-Tarabily, Khaled A.",
+            "AbuQamar, Synan F."
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://doi.org/10.1016/j.isci.2026.118188",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242504853"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "3bd3c1099033f258",
       "agrovoc": [
         "c_14477"
@@ -9629,6 +9789,62 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "3c2dd880d3c2ae48",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Você sabia? Um único país produz 83% da uva-passa consumida no Brasil — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://globorural.globo.com/agricultura/hortifruti/noticia/2026/12/voce-sabia-um-unico-pais-produz-83percent-da-uva-passa-consumida-no-brasil.ghtml"
+      ],
+      "evidence_publishers": [
+        "globo.com"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://globorural.globo.com/agricultura/hortifruti/noticia/2026/12/voce-sabia-um-unico-pais-produz-83percent-da-uva-passa-consumida-no-brasil.ghtml",
+      "development_title": "Você sabia? Um único país produz 83% da uva-passa consumida no Brasil",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "Você sabia? Um único país produz 83% da uva-passa consumida no Brasil"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.real.com.tr/uzum-nedir/",
+          "domain": "real.com.tr",
+          "title": "Üzüm Nedir? Çeşitleri, Özellikleri ve Faydaları Nelerdir? | REAL",
+          "turkish_domain": true,
+          "last_seen": "20261222T085036Z"
+        },
+        {
+          "url": "https://wikifarmer.com/library/tr/article/uzum-ve-asma-hakkinda-ilginc-bilgiler",
+          "domain": "wikifarmer.com",
+          "title": "Üzüm ve Asma Hakkında İlginç Bilgiler - Wikifarmer",
+          "turkish_domain": false,
+          "last_seen": "20261222T085036Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "3c2f932fb22f421c",
@@ -11587,6 +11803,69 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "552f9d5cb1b40008",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Juros altos por mais tempo e PIB de 2027 em 0,7% — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/juros-altos-por-mais-tempo-e-pib-de-2027-em-0-7-_522682.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/juros-altos-por-mais-tempo-e-pib-de-2027-em-0-7-_522682.html",
+      "development_title": "Juros altos por mais tempo e PIB de 2027 em 0,7%",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "Juros altos por mais tempo e PIB de 2027 em 0,7%"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://islamansiklopedisi.org.tr/misir",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "MISIR - TDV İslâm Ansiklopedisi",
+          "turkish_domain": true,
+          "last_seen": "20261222T074235Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/tatil/misir-hakkinda-bilgiler-misir-bayragi-anlami-2026-nufusu-baskenti-para-birimi-ve-saat-farki-6300324",
+          "domain": "milliyet.com.tr",
+          "title": "Mısır Hakkında Bilgiler; Mısır Bayrağı Anlamı, 2026 ... - Milliyet",
+          "turkish_domain": true,
+          "last_seen": "20261222T074235Z"
+        },
+        {
+          "url": "https://www.tripadvisor.com.tr/Attractions-g294200-Activities-Egypt.html",
+          "domain": "tripadvisor.com.tr",
+          "title": "Mısır’da gezilecek EN İYİ 10 yer (2026) - Tripadvisor",
+          "turkish_domain": true,
+          "last_seen": "20261222T074235Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "56a7dc9112594f64",
@@ -17344,7 +17623,31 @@
           "openalex": "https://openalex.org/W7252952481"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261222T102020Z"
+        },
+        {
+          "url": "https://wikifarmer.com/library/tr/article/patates",
+          "domain": "wikifarmer.com",
+          "title": "Patates - Wikifarmer",
+          "turkish_domain": false,
+          "last_seen": "20261222T102020Z"
+        },
+        {
+          "url": "https://www.yemeksepeti.com/restaurant/yc6w/patates-yc6w",
+          "domain": "yemeksepeti.com",
+          "title": "Patate's Menü, Fiyatları, Online Sipariş Ankara - Yemeksepeti",
+          "turkish_domain": false,
+          "last_seen": "20261222T102020Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "b92a5a34d9c96e23",
@@ -18364,91 +18667,6 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
-    },
-    {
-      "id": "d672c6a78beedefd",
-      "agrovoc": [
-        "c_13551"
-      ],
-      "type": "practice_absent",
-      "title": "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "potato"
-      ],
-      "evidence": [
-        "https://doi.org/10.35887/2305-2538-2026-4-48-55",
-        "https://www.potatopro.com/news/2026/fry-and-bake-unveils-india-built-steam-peeler-potato-processors-after-plant-trials"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "potatopro.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.potatopro.com/news/2026/fry-and-bake-unveils-india-built-steam-peeler-potato-processors-after-plant-trials",
-      "development_title": "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials",
-      "development_region": "Dünya",
-      "development_published": "2026-12-20",
-      "world_titles": [
-        "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
-          "domain": "medipol.com.tr",
-          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
-          "turkish_domain": true,
-          "last_seen": "20261222T041748Z"
-        },
-        {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
-          "turkish_domain": true,
-          "last_seen": "20261222T041748Z"
-        },
-        {
-          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
-          "domain": "medicalpark.com.tr",
-          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
-          "turkish_domain": true,
-          "last_seen": "20261222T041748Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.35887/2305-2538-2026-4-48-55",
-          "url": "https://doi.org/10.35887/2305-2538-2026-4-48-55",
-          "title": "ENERGY-EFFICIENT MODES FOR CLEANING PLANT RAW MATERIALS FROM PEELING WITH STEAM IN AN AUTOMATED SYSTEM",
-          "year": 2026,
-          "venue": "SCIENCE IN THE CENTRAL RUSSIA",
-          "authors": [
-            "Shchegolkov, Alexander",
-            "Klitinov, Vitaly"
-          ],
-          "cited_by": 0,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.35887/2305-2538-2026-4-48-55",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7204931362"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d763a983802d376a",
@@ -21115,6 +21333,90 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "7d5e1799d6b82e63",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Will 2027 bring cattle herd expansion? — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/agr.70184",
+        "https://www.beefmagazine.com/market-news/will-2027-bring-cattle-herd-expansion-"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefmagazine.com/market-news/will-2027-bring-cattle-herd-expansion-",
+      "development_title": "Will 2027 bring cattle herd expansion?",
+      "development_region": "Dünya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Will 2027 bring cattle herd expansion?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
+          "domain": "emekyem.com.tr",
+          "title": "Büyükbaş Yemleri - Emek Yem",
+          "turkish_domain": true,
+          "last_seen": "20261222T011011Z"
+        },
+        {
+          "url": "https://kayseriyem.com.tr/sigir-besi-konsantre-yemi",
+          "domain": "kayseriyem.com.tr",
+          "title": "Sığır Besi Konsantre Yemi | Kayseri Yem A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261222T011011Z"
+        },
+        {
+          "url": "https://www.ankarayem.com.tr/soylum-sigir-besi-yemi-50.html",
+          "domain": "ankarayem.com.tr",
+          "title": "Soylum Sığır Besi Yemi - Ankara Yem",
+          "turkish_domain": true,
+          "last_seen": "20261222T011011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/agr.70184",
+          "url": "https://doi.org/10.1002/agr.70184",
+          "title": "Culling the Capital Stock: Asset Specificity and the Margins of Herd Liquidation in China's Beef Cattle Sector",
+          "year": 2026,
+          "venue": "Agribusiness",
+          "authors": [
+            "Zhao, Kai"
+          ],
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7225759296"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "817c883d799aeb4e",
       "agrovoc": [
         "c_4826"
@@ -22211,7 +22513,24 @@
           "openalex": "https://openalex.org/W7252068987"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.sekerbank.com.tr/",
+          "domain": "sekerbank.com.tr",
+          "title": "Şekerbank | Bireysel, Tarım ve KOBİ Bankacılığı",
+          "turkish_domain": true,
+          "last_seen": "20261222T102020Z"
+        },
+        {
+          "url": "https://bilgisozlugu.com/detay/seker-nedir-nasil-uretilir-faydalari-ve-zararlari-nelerdir-2664.html",
+          "domain": "bilgisozlugu.com",
+          "title": "Şeker nedir? Nasıl üretilir? Faydaları ve zararları nelerdir?",
+          "turkish_domain": false,
+          "last_seen": "20261222T102020Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "0c4c629b1f3d0ca7",
@@ -22847,7 +23166,17 @@
           "openalex": "https://openalex.org/W7250351578"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.akbrella.com.tr/geri-donusum-kutulari",
+          "domain": "akbrella.com.tr",
+          "title": "Geri Dönüşüm Kutusu ve Sıfır Atık Seti Fiyatları | Akbrella",
+          "turkish_domain": true,
+          "last_seen": "20261222T102020Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "23eb2619d7893eab",
@@ -24677,7 +25006,31 @@
           "openalex": "https://openalex.org/W7241651947"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.esk.gov.tr/tr/11005/Etci-Koyun-Irklari",
+          "domain": "esk.gov.tr",
+          "title": "Etçi Koyun Irkları - Kırmızı Et - Et ve Süt Kurumu",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/egitim/koyun-irklari-nelerdir-isimleri-ve-ozellikleri-ile-koyun-turleri-cesitleri-6723466",
+          "domain": "milliyet.com.tr",
+          "title": "Koyun Irkları Nelerdir? İsimleri Ve Özellikleri İle Koyun Türleri ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://www.sabah.com.tr/tarim/hayvancilik/koyun-irklari-ve-ozellikleri-turkiyede-yetisen-en-iyi-yerli-koyun-cesitleri-5931232",
+          "domain": "sabah.com.tr",
+          "title": "Koyun Irkları ve Özellikleri - Türkiye’deki En Verimli Yerli Koyun ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "7a8c7c6b6e19b631",
@@ -24715,90 +25068,6 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17"
-    },
-    {
-      "id": "7d5e1799d6b82e63",
-      "agrovoc": [
-        "c_1391"
-      ],
-      "type": "practice_absent",
-      "title": "Will 2027 bring cattle herd expansion? — Türkiye karşılığı bulunamadı",
-      "topic": "feed",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.1002/agr.70184",
-        "https://www.beefmagazine.com/market-news/will-2027-bring-cattle-herd-expansion-"
-      ],
-      "evidence_publishers": [
-        "beefmagazine.com",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.beefmagazine.com/market-news/will-2027-bring-cattle-herd-expansion-",
-      "development_title": "Will 2027 bring cattle herd expansion?",
-      "development_region": "Dünya",
-      "development_published": "2026-12-21",
-      "world_titles": [
-        "Will 2027 bring cattle herd expansion?"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
-          "domain": "emekyem.com.tr",
-          "title": "Büyükbaş Yemleri - Emek Yem",
-          "turkish_domain": true,
-          "last_seen": "20261222T011011Z"
-        },
-        {
-          "url": "https://kayseriyem.com.tr/sigir-besi-konsantre-yemi",
-          "domain": "kayseriyem.com.tr",
-          "title": "Sığır Besi Konsantre Yemi | Kayseri Yem A.Ş",
-          "turkish_domain": true,
-          "last_seen": "20261222T011011Z"
-        },
-        {
-          "url": "https://www.ankarayem.com.tr/soylum-sigir-besi-yemi-50.html",
-          "domain": "ankarayem.com.tr",
-          "title": "Soylum Sığır Besi Yemi - Ankara Yem",
-          "turkish_domain": true,
-          "last_seen": "20261222T011011Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1002/agr.70184",
-          "url": "https://doi.org/10.1002/agr.70184",
-          "title": "Culling the Capital Stock: Asset Specificity and the Margins of Herd Liquidation in China's Beef Cattle Sector",
-          "year": 2026,
-          "venue": "Agribusiness",
-          "authors": [
-            "Zhao, Kai"
-          ],
-          "cited_by": 0,
-          "term_overlap": 2,
-          "open_access": null,
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7225759296"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "80df3ba1cb824bb2",
@@ -25247,6 +25516,96 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "98d427d4cf6f5509",
+      "agrovoc": [
+        "c_823"
+      ],
+      "type": "practice_absent",
+      "title": "Effects of Ultrasound Treatment on Nutritional Composition, Physicochemical and Sensory Properties, Flavor Profiles, and Starch Digestibility of Hull-Less Barley Composite Biscuits — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "barley"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/foods15244636"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/foods15244636",
+      "development_title": "Effects of Ultrasound Treatment on Nutritional Composition, Physicochemical and Sensory Properties, Flavor Profiles, and Starch Digestibility of Hull-Less Barley Composite Biscuits",
+      "development_region": "Asya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Effects of Ultrasound Treatment on Nutritional Composition, Physicochemical and Sensory Properties, Flavor Profiles, and Starch Digestibility of Hull-Less Barley Composite Biscuits"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.arpa.net.tr/",
+          "domain": "arpa.net.tr",
+          "title": "ARPA",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://www.polatliborsa.org.tr/fiyat-endeksleri/arpa/",
+          "domain": "polatliborsa.org.tr",
+          "title": "Arpa – Polatlı Ticaret Borsası",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://www.turib.com.tr/arpa-fiyatlari/",
+          "domain": "turib.com.tr",
+          "title": "Arpa Fiyatları - Arpa Endeksi - Arpa Fiyatı",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/foods15244636",
+          "url": "https://doi.org/10.3390/foods15244636",
+          "title": "Effects of Ultrasound Treatment on Nutritional Composition, Physicochemical and Sensory Properties, Flavor Profiles, and Starch Digestibility of Hull-Less Barley Composite Biscuits",
+          "year": 2026,
+          "venue": "Foods",
+          "authors": [
+            "Guo, Ziyuan",
+            "Yang, Jiachen",
+            "Fan, Luyu",
+            "Li, Daotong",
+            "Yin, Haoting",
+            "Wang, Fangneng",
+            "Mei, Li",
+            "Li, Xiang",
+            "Deng, Xiaoqing"
+          ],
+          "cited_by": 0,
+          "term_overlap": 17,
+          "open_access": "https://doi.org/10.3390/foods15244636",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7166161865"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "98e47d81d67c84af",
       "agrovoc": [
         "c_6145"
@@ -25499,7 +25858,24 @@
           "openalex": "https://openalex.org/W2991170883"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://nohut.com.tr/",
+          "domain": "nohut.com.tr",
+          "title": "Nohut Nedir? Besin Değerleri ve Sağlığa Faydaları",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://www.nohut.net.tr/",
+          "domain": "nohut.net.tr",
+          "title": "NOHUT",
+          "turkish_domain": true,
+          "last_seen": "20261222T115621Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "9b4bcf14dd9fe7a9",
@@ -27951,6 +28327,72 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "cf0e42184bf67ba9",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Design and testing of a UAV-based precision granular fertilizer delivery system for rice — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fpls.2026.2020362"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3389/fpls.2026.2020362",
+      "development_title": "Design and testing of a UAV-based precision granular fertilizer delivery system for rice",
+      "development_region": "Asya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Design and testing of a UAV-based precision granular fertilizer delivery system for rice"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.2020362",
+          "url": "https://doi.org/10.3389/fpls.2026.2020362",
+          "title": "Design and testing of a UAV-based precision granular fertilizer delivery system for rice",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Liu, Yuzhou",
+            "Zhou, Hongyang",
+            "Chen, Yingxi",
+            "Cheng, Luping",
+            "Chen, Chunling",
+            "Yu, Huiduo",
+            "Li, Ji",
+            "Muhammad, Zia Ul Haq",
+            "Yao, Weixiang"
+          ],
+          "cited_by": 0,
+          "term_overlap": 10,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.2020362/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7253823289"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "d093a49e8929b6ac",
       "agrovoc": [
         "c_1391"
@@ -28775,6 +29217,67 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "f9b208f43c83d43f",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Genetic Regulation of Flowering Time caused by Diverse Responses to Photoperiod in Sri Lankan Traditional Rice — Türkiye karşılığı bulunamadı",
+      "topic": "policy",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s12042-026-09511-x"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1007/s12042-026-09511-x",
+      "development_title": "Genetic Regulation of Flowering Time caused by Diverse Responses to Photoperiod in Sri Lankan Traditional Rice",
+      "development_region": "Okyanusya",
+      "development_published": "2026-12-05",
+      "world_titles": [
+        "Genetic Regulation of Flowering Time caused by Diverse Responses to Photoperiod in Sri Lankan Traditional Rice"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s12042-026-09511-x",
+          "url": "https://doi.org/10.1007/s12042-026-09511-x",
+          "title": "Genetic Regulation of Flowering Time caused by Diverse Responses to Photoperiod in Sri Lankan Traditional Rice",
+          "year": 2026,
+          "venue": "Tropical Plant Biology",
+          "authors": [
+            "Rathnathunga, Elpitiya Udari Uvindhya",
+            "Senanayake, Gamini",
+            "Seneweera, Saman",
+            "Geekiyanage, Sudarshanee"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7243672284"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "f9bc96d7cc6a060a",
       "agrovoc": [
         "c_3652"
@@ -28927,7 +29430,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 321,
+    "practice_absent": 327,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
