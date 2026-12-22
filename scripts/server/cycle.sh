@@ -236,6 +236,12 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   periyot varsayim 24 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.varsayim "$OUT" --tuik "$STATE/tuik.duckdb" \
     --hazine "$OUT/research.duckdb" --durum "$STATE/varsayimlar.json" --kesif "$STATE/kesif-motoru.json"
 fi
+# Neden motoru (22 Aralık 2026; ayda bir, docs/NEDEN_ARASTIRMASI.md): TÜİK'teki 55 toplu değişimi betimler, kaynaklı kanıtı değerlendirir.
+# Sonuç $STATE/neden/cause.duckdb içindedir; hafızaya yalnız G3/G4 ve neden-sonuç alıntılı açıklama girer. Tutarlılık dosyası indirilemezse
+# il listesi "ölçülemedi" kalır, kanıt değerlendirmesi yine yapılır. Yapay zekâ ve yayın yok; mgm.gov.tr'ye istek gitmez.
+periyot neden_motoru 720 timeout 600 bash -c 'mkdir -p "$1/neden"; "$0" "$3" --taban-url "$4" --hedef "$1/neden/consistency.duckdb" --ad consistency || echo "tutarlılık dosyası indirilemedi"
+  exec "$0" -m app.neden_motoru "$2" --hazine "$2/research.duckdb" --klasor "$1/neden" --tuik "$1/tuik.duckdb"' \
+  "$PY" "$STATE" "$OUT" "$HAZINE_INDIR" "$ARCHIVE_BASE_URL"
 # Hafıza raporu (22 Aralık 2026, editör isteği; günde bir): son gün, hafta ve ayda kaç kaynak, bilgi, destekli bulgu, ilişki,
 # hata; hafıza büyüdü mü? Biten her haftanın raporu saklanır. Yalnız okur, yapay zekâ kullanmaz.
 periyot hafiza_raporu 24 "$PY" -m app.hafiza_raporu "$OUT" --arsiv "$OUT/research.duckdb" --gecmis "$STATE/hafiza-raporlari.json"

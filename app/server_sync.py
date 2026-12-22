@@ -149,7 +149,7 @@ RAPORLAR = {
     "tob_belge": "tob-belge.json", "devir_matrisi": "devir-matrisi.json", "ai_drafts": "drafts-report.json",
     "analysis_queue": "analysis-queue.json", "oz_onarim": "oz-onarim.json", "ogren_uret": "ogren-uret.json",
     "soru_taramasi": "soru-taramasi.json", "sorun_avcisi": "sorun-avcisi.json", "cozum_uretici": "cozum-uretici.json",
-    "kesif_motoru": "kesif-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json",
+    "kesif_motoru": "kesif-motoru.json", "neden_motoru": "neden-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json",
     "motor_bekcisi": "motor-bekcisi.json", "varsayim": "varsayim.json",
 }
 
