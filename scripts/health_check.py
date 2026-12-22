@@ -6,6 +6,7 @@ Denetlenenler:
   - `data` dalındaki son araştırma hafızası kaydının yaşı
   - Bekleyen analiz kuyruğu (`data` dalı, archive/analysis-queue.json): 48 saatten uzun süredir yapay zekâ bekleyen
     ya da model çıktısı üst üste denetimden geçtiği için editör bekleyen analizler
+  - Sunucu dosyalarının son yedeği (`sunucu-yedek-*` yayını, .github/workflows/sunucu-yedegi.yml): 50 saatten eskiyse
   - Sunucudaki motor bekçisinin bulguları (app/motor_bekcisi.py) ve bekçinin susup susmadığı
 Sorun varsa "Sistem sağlığı" issue'su açılır; sorun listesi değişmedikçe yeni yorum yazılmaz, yalnız sayılar tazelenir. Sorun
 kalmayınca issue kapatılır.
@@ -31,6 +32,7 @@ TITLE = "Sistem sağlığı uyarısı"
 MAX_CONSECUTIVE_FAILURES = 2
 MAX_SUCCESS_AGE_H = 9      # 4 saatlik zamanlama + bir kaçırma payı
 MAX_DATA_AGE_H = 12
+MAX_YEDEK_AGE_H = 50       # sunucu yedeği günlüktür; bir gün kaçırma payı
 
 
 def hours_since(stamp, now):
@@ -60,6 +62,15 @@ def evaluate(runs, data_commit_time, now):
         problems.append(f"Araştırma hafızası {hours_since(data_commit_time, now):.0f} saattir güncellenmedi "
                         f"(beklenen en çok {MAX_DATA_AGE_H} saat).")
     return problems
+
+
+def yedek_problems(etiketler, now):
+    """Son sunucu yedeğinin yaşı; zaman etiketin içindedir (sunucu-yedek-YYYYAAGG-SSDD)."""
+    zaman = sorted(m.group(1) for m in (re.fullmatch(r"sunucu-yedek-(\d{8}-\d{4})", str(e)) for e in etiketler) if m)
+    if not zaman:
+        return ["Sunucu dosyalarının yedeği bulunamadı (sunucu-yedegi.yml)."]
+    yas = (now - datetime.strptime(zaman[-1], "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)).total_seconds() / 3600
+    return [f"Sunucu dosyalarının son yedeği {yas:.0f} saat önce alındı (sunucu-yedegi.yml)."] if yas > MAX_YEDEK_AGE_H else []
 
 
 MAX_SERVER_SILENCE_H = _limits.MAX_SERVER_SILENCE_H  # 4 saatlik döngü + bir kaçırma payı (app/schedule_limits.py)
@@ -180,6 +191,9 @@ class GitHub:
             return None
         return commit["commit"]["committer"]["date"]
 
+    def yayin_etiketleri(self):
+        return [r.get("tag_name") for r in self.request("GET", "/releases?per_page=100")]
+
     def archive_json(self, path):
         """data dalındaki JSON dosyası; yoksa None.
 
@@ -255,6 +269,7 @@ def main():
     from app.analysis_queue import problems as queue_problems
     problems += queue_problems(api.queue_report() or {})
     problems += server_problems(api.server_status(), now)
+    problems += yedek_problems(api.yayin_etiketleri(), now)
     run_url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{REPO}/actions/runs/{os.environ.get('GITHUB_RUN_ID')}"
     action = report(api, problems, now, run_url)
     print(json.dumps({"problems": problems, "action": action}, ensure_ascii=False))
