@@ -2,6 +2,7 @@
 
 Denetlenenler:
   - Kaynak okuma iş akışının main üzerindeki son çalışmaları: üst üste başarısızlık
+  - Süre sınırında yarıda kesilen okuma (GitHub bunu "cancelled" yazar) ve süresi sınıra yaklaşan iş
   - Son başarılı çalışmanın yaşı (her 4 saatte bir çalışması beklenir)
   - `data` dalındaki son araştırma hafızası kaydının yaşı
   - Bekleyen analiz kuyruğu (`data` dalı, archive/analysis-queue.json): 48 saatten uzun süredir yapay zekâ bekleyen
@@ -62,6 +63,27 @@ def evaluate(runs, data_commit_time, now):
         problems.append(f"Araştırma hafızası {hours_since(data_commit_time, now):.0f} saattir güncellenmedi "
                         f"(beklenen en çok {MAX_DATA_AGE_H} saat).")
     return problems
+
+
+OKUMA_ISLERI = ("intake", "kod-testi")
+OKUMA_SINIR_DK = 20        # source-intake.yml timeout-minutes (tests/test_health_check.py eşitliği denetler)
+OKUMA_UYARI_ORANI = 0.8
+
+
+def okuma_problems(calismalar):
+    """calismalar: en yeniden eskiye, her çalışmanın işleri [{name, conclusion, dakika}].
+
+    22 Aralık 2026: süre sınırında kesilen 16 çalışma "cancelled" sayılıp atlandığı için hiç uyarı üretmedi. Sırada beklerken
+    yerini yenisine bırakan çalışmanın işi yoktur, sayılmaz; hafıza taze olduğu için okuma yapmayan çalışma da sayılmaz."""
+    out = []
+    for ad in OKUMA_ISLERI:
+        isler = [i for c in calismalar for i in c if i["name"] == ad and i["conclusion"] in ("success", "failure", "cancelled") and i["dakika"] > 0]
+        kesilen = sum(i["conclusion"] == "cancelled" for i in isler[:5])
+        if kesilen >= MAX_CONSECUTIVE_FAILURES:
+            out.append(f"Kaynak okumanın `{ad}` işi son {len(isler[:5])} çalışmanın {kesilen} tanesinde yarıda kesildi (süre sınırı {OKUMA_SINIR_DK} dakika).")
+        elif isler and isler[0]["conclusion"] == "success" and isler[0]["dakika"] >= OKUMA_UYARI_ORANI * OKUMA_SINIR_DK:
+            out.append(f"Kaynak okumanın `{ad}` işi süre sınırına yaklaştı: {isler[0]['dakika']:.0f} / {OKUMA_SINIR_DK} dakika.")
+    return out
 
 
 def yedek_problems(etiketler, now):
@@ -184,6 +206,16 @@ class GitHub:
         data = self.request("GET", f"/actions/workflows/{WORKFLOW}/runs?branch=main&status=completed&per_page=10")
         return data.get("workflow_runs", [])
 
+    def okuma_isleri(self, runs):
+        """Her çalışmanın işleri ve süreleri (dakika)."""
+        out = []
+        for r in runs:
+            isler = self.request("GET", f"/actions/runs/{int(r['id'])}/jobs?per_page=30").get("jobs", [])
+            out.append([{"name": i["name"], "conclusion": i.get("conclusion"),
+                         "dakika": hours_since(i["started_at"], datetime.fromisoformat(i["completed_at"].replace("Z", "+00:00"))) * 60
+                         if i.get("started_at") and i.get("completed_at") else 0} for i in isler])
+        return out
+
     def data_commit_time(self):
         try:
             commit = self.request("GET", "/commits/data")
@@ -264,7 +296,9 @@ def report(api, problems, now, run_url):
 def main():
     api = GitHub(os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY"))
     now = datetime.now(timezone.utc)
-    problems = evaluate(api.runs(), api.data_commit_time(), now)
+    runs = api.runs()
+    problems = evaluate(runs, api.data_commit_time(), now)
+    problems += okuma_problems(api.okuma_isleri(runs))
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from app.analysis_queue import problems as queue_problems
     problems += queue_problems(api.queue_report() or {})

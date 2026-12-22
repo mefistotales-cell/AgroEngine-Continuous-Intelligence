@@ -28,6 +28,33 @@ def test_cancelled_runs_ignored():
     assert health.evaluate([run("cancelled", 1), run("success", 2)], "2026-12-07T10:00:00Z", NOW) == []
 
 
+def _is(conclusion, dakika, ad="intake"):
+    return [{"name": ad, "conclusion": conclusion, "dakika": dakika}]
+
+
+def test_sure_sinirinda_kesilen_okuma_uyari_verir():
+    """22 Aralık 2026: 7 çalışmadan 5'i 20. dakikada kesildi, denetim "cancelled" diye atladı."""
+    gun = [_is("cancelled", 20.3), _is("cancelled", 20.3), _is("cancelled", 20.3), _is("success", 19), _is("cancelled", 20.3)]
+    assert health.okuma_problems(gun) == ["Kaynak okumanın `intake` işi son 5 çalışmanın 4 tanesinde yarıda kesildi (süre sınırı 20 dakika)."]
+    assert health.okuma_problems([_is("cancelled", 20.3), _is("success", 9), _is("success", 9)]) == []  # tek kesinti uyarı değildir
+
+
+def test_sirada_bekleyip_yerini_birakan_ve_atlanan_calisma_sayilmaz():
+    assert health.okuma_problems([[], _is("cancelled", 0), _is("skipped", 0), _is("cancelled", 0), _is("success", 9)]) == []
+
+
+def test_sure_sinirina_yaklasan_is_once_haber_verir():
+    assert "süre sınırına yaklaştı: 17 / 20" in health.okuma_problems([_is("success", 17), _is("success", 9)])[0]
+    assert "`kod-testi`" in health.okuma_problems([_is("success", 16.5, "kod-testi")])[0]
+    assert health.okuma_problems([_is("success", 9), _is("success", 17)]) == []  # yalnız son durum
+
+
+def test_denetlenen_sinir_is_akisiyla_ayni():
+    import yaml
+    isler = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/source-intake.yml").read_text(encoding="utf-8"))["jobs"]
+    assert [isler[a]["timeout-minutes"] for a in health.OKUMA_ISLERI] == [health.OKUMA_SINIR_DK] * 2
+
+
 def test_stale_or_missing_data_branch():
     assert any("13 saattir" in p for p in health.evaluate([run("success", 1)], "2026-12-06T23:00:00Z", NOW))
     assert any("bulunamadı" in p for p in health.evaluate([run("success", 1)], None, NOW))
