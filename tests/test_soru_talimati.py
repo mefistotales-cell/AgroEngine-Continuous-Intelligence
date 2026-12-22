@@ -46,7 +46,7 @@ def test_yontem_cumlesi_bulgu_sayilmaz_soruya_degen_cumle_one_gelir():
 def test_depodaki_sonuclar_tutarli():
     ozet = json.loads((st.VERI / "ozet.json").read_text(encoding="utf-8"))
     k = st.kayitlar()
-    assert sum(ozet["durum"].values()) == st.SORU_SAYISI and len(k) == ozet["bulgu"] and ozet["publish_enabled"] is False
+    assert sum(ozet["durum"].values()) == st.SORU_SAYISI + st.SEBEP_SONUC_SAYISI and "aranmadı" not in ozet["durum"] and len(k) == ozet["bulgu"] and ozet["publish_enabled"] is False
     assert len({x["key"] for x in k}) == len(k) and all(x["payload"]["verification"] == "künye" for x in k)
 
 
@@ -57,7 +57,7 @@ def test_derle_hazineye_girer_ve_cozum_yazisini_besler(tmp_path):
     (ham / "kol-0.jsonl").write_text(json.dumps({"no": q["no"], "aday": [
         _aday("Pepper: " + q["arama"], cumle=f"Result: {q['arama']} changed by 20%.")]}) + "\n")
     ozet = st.derle(ham, tmp_path / "veri")
-    assert ozet["durum"] == {"var": 1, "aranmadı": st.SORU_SAYISI - 1} and ozet["bulgu"] == 1
+    assert ozet["durum"] == {"var": 1, "aranmadı": st.SORU_SAYISI + st.SEBEP_SONUC_SAYISI - 1} and ozet["bulgu"] == 1
     (k,) = st.kayitlar(tmp_path / "veri")
     assert k["payload"]["verification"] == "künye" and k["sources"] == ["https://doi.org/10.1/x"]
     db = tmp_path / "h.duckdb"
@@ -70,7 +70,7 @@ def test_derle_hazineye_girer_ve_cozum_yazisini_besler(tmp_path):
 
 
 def test_tara_kaldigi_yerden_surer(tmp_path, monkeypatch):
-    monkeypatch.setattr(st, "sorular", lambda: [{"no": i, "soru": "s?", "arama": "a"} for i in (1, 2, 3)])
+    monkeypatch.setattr(st, "tum_sorular", lambda: [{"no": i, "soru": "s?", "arama": "a"} for i in (1, 2, 3)])
     aranan = []
 
     def ara(ist, q, t, yildan=2005):
@@ -103,3 +103,39 @@ def test_gunluk_hic_arayamazsa_adim_basarisiz(tmp_path, monkeypatch):
     monkeypatch.setattr(st, "ara", ara)
     with pytest.raises(SystemExit):
         st.gunluk(tmp_path / "o", tmp_path / "h.duckdb", date(2026, 12, 23), istemci=object())
+
+
+def test_sebep_sonuc_iki_bin_tekil_ve_dort_alan():
+    q = st.sebep_sonuc_sorulari()
+    hepsi = st.tum_sorular()
+    assert len(q) == st.SEBEP_SONUC_SAYISI and [x["no"] for x in hepsi] == list(range(1, len(hepsi) + 1))
+    assert len({x["soru"] for x in hepsi}) == len(hepsi)
+    assert {x["grup"] for x in q} == {"il-ürün", "hayvancılık", "teknoloji", "makine-tesisat"}
+    assert all(x["soru"].endswith("?") and "{" not in x["soru"] + x["arama"] + x.get("yedek", "") for x in q)
+    assert [st._da(x) for x in ("Konya", "Mersin", "Yozgat", "Tokat", "Iğdır", "Muş", "Bitlis")] == [
+        "Konya'da", "Mersin'de", "Yozgat'ta", "Tokat'ta", "Iğdır'da", "Muş'ta", "Bitlis'te"]
+
+
+def test_yerel_bulgu_yoksa_genel_neden_bir_kez_aranir(monkeypatch):
+    q = next(x for x in st.sebep_sonuc_sorulari() if x.get("yedek"))
+    aranan, bellek = [], {}
+
+    def ara(ist, s, t, yildan=2005):
+        aranan.append(s["arama"])
+        return [_aday(s["arama"], s["arama"], cumle=f"{s['arama']} fell by 20%")] if s["arama"] == q["yedek"] else []
+    monkeypatch.setattr(st, "ara", ara)
+    for _ in 1, 2:
+        assert st.ara_ele(None, q, None, bellek=bellek)[0]["bulgu"]
+    assert aranan == [q["arama"], q["yedek"], q["arama"]]
+
+
+def test_il_urun_sinyalleri():
+    from scripts import il_urun_konulari as iu
+    seri = lambda f: {y: (f(y), 1000, 1000) for y in range(2013, 2026)}
+    ulke = seri(lambda y: 1000)
+    adlar = lambda s: [x[0] for x in iu.sinyaller(s, ulke)]
+    assert adlar(seri(lambda y: 1000)) == ["verim_duraklama"]
+    assert adlar(seri(lambda y: 1000 - 30 * (y - 2013))) == ["verim_dususu", "verim_acigi"]
+    assert adlar({y: (1000 if y < 2020 else 300, 1000 if y < 2020 else 300, 1000 if y < 2020 else 300) for y in range(2013, 2026)}) == [
+        "verim_duraklama", "alan_kaybi"]
+    assert adlar({2013: (1, 1, 1)}) == []

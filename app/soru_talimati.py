@@ -4,7 +4,11 @@
 üretilir (bitki, hayvan, su ürünleri, arıcılık, genel konular). Aynı yapılandırma her zaman aynı 5.000 soruyu verir.
 
   tara   : her soru OpenAlex'te bir kez aranır (kaldığı yerden sürer).
-  gunluk : sunucu her gün sıradaki 200 soruyu yeni yayınlar için arar, bulguyu hazineye yazar (5.000 soru 25 günde döner).
+  gunluk : sunucu her gün sıradaki 280 soruyu yeni yayınlar için arar, bulguyu hazineye yazar (7.000 soru 25 günde döner).
+
+Sebep-sonuç konuları (editör isteği, 22 Aralık 2026): `config/sebep_sonuc.json` ile 2.000 soru daha (no 5001-7000). 988'i TÜİK
+il-ürün verisindeki gerçek değişimden seçilir (`scripts/il_urun_konulari.py`), kalanı hayvancılık, teknoloji, makine ve tesisat.
+İl-ürün sorusu önce o ilin adıyla aranır; bulgu yoksa ürünün genel nedeni aranır.
   derle  : sıkı ölçüyle elenir ve `datasets/soru_talimati/` altına yazılır: bulgular.jsonl.gz, ozet.json.
   kayitlar: bulgular bilgi hazinesi kaydı olur (app/knowledge.py). Doğrulama düzeyi "künye": özet cümlesidir, tam metin
             okunmamıştır; doğrulanmış bilgi sayılmaz. Yayın yok.
@@ -12,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
@@ -26,7 +31,9 @@ V2_KATMAN = "Veri toplama"
 ROOT = Path(__file__).resolve().parents[1]
 AYAR = ROOT / "config" / "soru_talimati.json"
 VERI = ROOT / "datasets" / "soru_talimati"
-SORU_SAYISI, ORAN, SORU_BASI, GUNLUK = 5000, 0.6, 2, 200
+SEBEP_SONUC = ROOT / "config" / "sebep_sonuc.json"
+SORU_SAYISI, SEBEP_SONUC_SAYISI, ORAN, SORU_BASI, GUNLUK = 5000, 2000, 0.6, 2, 280
+SADE = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
 TURKIYE = re.compile(r"turk(ey|iye|ish)\b|türkiye|anatolia|çukurova", re.I)
 
 
@@ -60,6 +67,45 @@ def sorular(ayar=None) -> list[dict]:
                 out.append({"no": len(out) + 1, "tur": tur, "soru": s, "arama": x, "grup": g["ad"], "urun": en, "sorun": None,
                             "capa": None if g["ad"] == "genel" else re.escape(en).replace(r"\ ", r"[\s-]+")})
     return out
+
+
+def _da(ad):
+    """Bulunma eki: Konya'da, Mersin'de, Yozgat'ta, Tokat'ta."""
+    unlu = [h for h in ad.lower() if h in "aıoueiöü"][-1]
+    return f"{ad}'{'t' if ad[-1] in 'fstkçşhp' else 'd'}{'a' if unlu in 'aıou' else 'e'}"
+
+
+def sebep_sonuc_sorulari() -> list[dict]:
+    a = json.loads(SEBEP_SONUC.read_text(encoding="utf-8"))
+    kacis = lambda en: re.escape(en).replace(r"\ ", r"[\s-]+")
+    out = []
+
+    def ekle(tur, soru, arama, grup, urun, capa=None, **ek):
+        out.append({"no": SORU_SAYISI + len(out) + 1, "tur": tur, "soru": soru, "arama": arama, "grup": grup, "urun": urun,
+                    "sorun": None, "capa": capa, **ek})
+    en = {u[0]: u[1] for u in a["urunler"]}
+    with open(VERI / "il_urun_konulari.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            e = en[r["urun"]]
+            soru, yerel, genel = a["sinyaller"][r["sinyal"]]
+            # Dal adı iki sözcüklüyse yayın çoğu kez yalnız ürün adını kullanır (sweet cherry → cherry).
+            ekle("turkiye", soru.replace("{I}", _da(r["il"])).replace("{u}", r["urun"]),
+                 yerel.replace("{e}", e).replace("{il}", r["il"].translate(SADE)), "il-ürün", e, kacis(e),
+                 yedek=genel.replace("{e}", e), veri={k: r[k] for k in ("il", "sinyal", "eski", "yeni")})
+    for ad, e in a["hayvanlar"]:
+        for nad, nen in a["hayvan_nedenleri"]:
+            for ead, een in a["hayvan_etkileri"]:
+                ekle("neden", f"{_bas(ad)} {nad} {ead} nasıl etkiliyor, nedeni ne?", f"{e} {nen} {een}", "hayvancılık", e, kacis(e))
+    for grup, liste, kalip in (("teknoloji", "teknolojiler", "teknoloji_kaliplari"),
+                               ("makine-tesisat", "makine_tesisat", "makine_tesisat_kaliplari")):
+        for ad, e in a[liste]:
+            for tur, soru, arama in a[kalip]:
+                ekle(tur, soru.replace("{U}", _bas(ad)), arama.replace("{e}", e), grup, e)
+    return out
+
+
+def tum_sorular() -> list[dict]:
+    return sorular() + sebep_sonuc_sorulari()
 
 
 def ele(q, adaylar) -> list[dict]:
@@ -102,26 +148,38 @@ def ara(ist, q, t, yildan=2005) -> list[dict]:
             if k["baslik"] and not dersler.dislama_eslesmesi(f"{k['baslik']} {k['ozet'] or ''}")]
 
 
+def ara_ele(ist, q, t, yildan=2005, bellek=None) -> list[dict]:
+    """Arar ve eler. İl-ürün sorusunda yerel bulgu yoksa genel neden aranır; aynı genel arama bellekten gelir."""
+    elenen = ele(q, ara(ist, q, t, yildan))
+    if q.get("yedek") and not any(a["bulgu"] for a in elenen):
+        bellek = {} if bellek is None else bellek
+        if q["yedek"] not in bellek:
+            bellek[q["yedek"]] = ara(ist, {**q, "arama": q["yedek"]}, t, yildan)
+        elenen = ele({**q, "arama": q["yedek"], "tur": "neden"}, bellek[q["yedek"]]) or elenen
+    return elenen
+
+
 def tara(out, kol=4, istemci=None):
     """Aranmamış soruları OpenAlex'te arar; her kol ayrı dosyaya yazar. Erişilemeyen soru yazılmaz, sonraki koşuda denenir."""
     from app import cozum_kesfi, multilingual_pilot as mp
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     biten = {d["no"] for d in _oku(out)}
-    kalan = [q for q in sorular() if q["no"] not in biten]
+    kalan = [q for q in tum_sorular() if q["no"] not in biten]
 
     def is_(k):
-        ist, t, hata = istemci or mp.Istemci(), cozum_kesfi.terimler(), 0
+        ist, t, hata, bellek = istemci or mp.Istemci(), cozum_kesfi.terimler(), 0, {}
         with open(out / f"kol-{k}.jsonl", "a", encoding="utf-8") as f:
             for q in kalan[k::kol]:
                 try:
-                    adaylar = ara(ist, q, t)
+                    adaylar = ara_ele(ist, q, t, bellek=bellek) if q.get("yedek") else ara(ist, q, t)
                 except (mp.Erisilemedi, ValueError, KeyError, TypeError):
                     hata += 1
                     if hata > 20:
                         break
                     continue
-                f.write(json.dumps({"no": q["no"], "aday": adaylar}, ensure_ascii=False) + "\n")
+                f.write(json.dumps({"no": q["no"], "aday": adaylar, **({"elendi": True} if q.get("yedek") else {})},
+                                   ensure_ascii=False) + "\n")
         return hata
     with ThreadPoolExecutor(kol) as p:
         return {"aranan": len(kalan), "hata": sum(p.map(is_, range(kol)))}
@@ -145,13 +203,13 @@ def _bulgu_ekle(bulgular, q, elenen):
 
 def derle(out, veri=VERI) -> dict:
     """Ham aramalardan soru başına en iyi iki bulgu. Özet saklanmaz; yalnız kısa alıntı ve kaynak."""
-    ham = {d["no"]: d["aday"] for d in _oku(out)}
+    ham = {d["no"]: d for d in _oku(out)}
     say, tur, grup, bulgular, cevapsiz = Counter(), {}, {}, {}, []
-    for q in sorular():
+    for q in tum_sorular():
         if q["no"] not in ham:
             say["aranmadı"] += 1
             continue
-        elenen = ele(q, ham[q["no"]])
+        elenen = ham[q["no"]]["aday"] if ham[q["no"]].get("elendi") else ele(q, ham[q["no"]]["aday"])
         d = durum(elenen)
         say[d] += 1
         tur.setdefault(q["tur"], Counter())[d] += 1
@@ -159,7 +217,7 @@ def derle(out, veri=VERI) -> dict:
         if d in ("zayıf", "yok"):
             cevapsiz.append(q["no"])
         _bulgu_ekle(bulgular, q, elenen)
-    ozet = {"soru": SORU_SAYISI, "durum": dict(say), "tur": {k: dict(v) for k, v in tur.items()},
+    ozet = {"soru": SORU_SAYISI + SEBEP_SONUC_SAYISI, "durum": dict(say), "tur": {k: dict(v) for k, v in tur.items()},
             "grup": {k: dict(v) for k, v in grup.items()}, "bulgu": len(bulgular), "yayin": len({k[1] for k in bulgular}),
             "cevapsiz": cevapsiz, "publish_enabled": False}
     veri = Path(veri)
@@ -175,7 +233,7 @@ def kayitlar(veri=VERI) -> list[dict]:
     yol = Path(veri) / "bulgular.jsonl.gz"
     if not yol.exists():
         return []
-    return _kayda([json.loads(x) for x in gzip.decompress(yol.read_bytes()).decode("utf-8").splitlines()], sorular())
+    return _kayda([json.loads(x) for x in gzip.decompress(yol.read_bytes()).decode("utf-8").splitlines()], tum_sorular())
 
 
 def _kayda(bulgular, liste) -> list[dict]:
@@ -197,12 +255,12 @@ def _kayda(bulgular, liste) -> list[dict]:
     return out
 
 
-def gunluk(out, hazine_db, gun=None, adet=GUNLUK, istemci=None, butce_sn=480) -> dict:
+def gunluk(out, hazine_db, gun=None, adet=GUNLUK, istemci=None, butce_sn=720) -> dict:
     """Sıradaki soruları bu yılın ve geçen yılın yayınlarında arar; hazinede olmayan bulguyu ekler."""
     import time
     from app import cozum_kesfi, knowledge, multilingual_pilot as mp
     gun = gun or datetime.now(timezone.utc).date()
-    liste, basla = sorular(), time.monotonic()
+    liste, basla, bellek = tum_sorular(), time.monotonic(), {}
     ilk = (gun - date(2026, 12, 23)).days * adet % len(liste)
     ist, t = istemci or mp.Istemci(), cozum_kesfi.terimler()
     r, bulgular = {"gun": gun.isoformat(), "ilk_soru": ilk + 1, "aranan": 0, "bulgulu": 0, "hata": 0, "yeni_bulgu": 0,
@@ -211,7 +269,7 @@ def gunluk(out, hazine_db, gun=None, adet=GUNLUK, istemci=None, butce_sn=480) ->
         if time.monotonic() - basla > butce_sn or r["hata"] >= 10:
             break
         try:
-            elenen = ele(q, ara(ist, q, t, yildan=gun.year - 1))
+            elenen = ara_ele(ist, q, t, gun.year - 1, bellek)
         except (mp.Erisilemedi, ValueError, KeyError, TypeError):
             r["hata"] += 1
             continue
@@ -238,7 +296,7 @@ def main(argv=None):
     p.add_argument("--kol", type=int, default=4)
     a = p.parse_args(argv)
     if a.komut == "say":
-        r = dict(Counter(q["grup"] for q in sorular()))
+        r = dict(Counter(q["grup"] for q in tum_sorular()))
     elif a.komut == "gunluk":
         r = gunluk(a.out, a.hazine)
     else:

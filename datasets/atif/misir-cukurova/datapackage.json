@@ -1,0 +1,110 @@
+{
+  "ad": "Çukurova'da mısır: üretim, su dengesi ve kaynak doğrulama",
+  "surum": "0.1.0",
+  "durum": "taslak",
+  "doi": null,
+  "yazarlar": [],
+  "uzman_onayi": null,
+  "lisans": null,
+  "publish_enabled": false,
+  "eksikler": [
+    "yazar adları",
+    "uzman onayı",
+    "paket lisansı (editör kararı)",
+    "DOI"
+  ],
+  "kaynaklar": [
+    {
+      "ad": "TÜİK MEDAS bitkisel üretim istatistikleri",
+      "url": "https://biruni.tuik.gov.tr/medas/",
+      "lisans": "TÜİK Yasal Uyarı: kaynak gösterilerek izin gerekmeksizin yeniden kullanım",
+      "tablolar": [
+        "uretim.csv",
+        "capraz_dogrulama.csv"
+      ]
+    },
+    {
+      "ad": "FAOSTAT QCL",
+      "url": "https://www.fao.org/faostat/en/#data/QCL",
+      "lisans": "CC BY 4.0 (FAO İstatistik Veri Tabanı Kullanım Şartları)",
+      "tablolar": [
+        "capraz_dogrulama.csv"
+      ]
+    },
+    {
+      "ad": "USDA FAS PSD Online",
+      "url": "https://apps.fas.usda.gov/psdonline/",
+      "lisans": "ABD federal kurum verisi; sürüm 1.0 öncesi koşul sayfası yeniden okunacak",
+      "tablolar": [
+        "capraz_dogrulama.csv"
+      ]
+    },
+    {
+      "ad": "Copernicus C3S AgERA5 v2.0 referans buharlaşma",
+      "url": "https://doi.org/10.24381/cds.6c68c9bb",
+      "lisans": "CC BY (CDS lisansı)",
+      "tablolar": [
+        "su_dengesi.csv"
+      ]
+    },
+    {
+      "ad": "CHIRPS v3.0 yağış",
+      "url": "https://www.chc.ucsb.edu/data/chirps3",
+      "lisans": "CC BY 4.0",
+      "tablolar": [
+        "su_dengesi.csv"
+      ]
+    }
+  ],
+  "tablolar": [
+    {
+      "dosya": "uretim.csv",
+      "satir": 225,
+      "sutunlar": [
+        "il",
+        "plaka",
+        "yil",
+        "urun",
+        "ekilen_alan_da",
+        "hasat_alani_da",
+        "uretim_t",
+        "verim_kg_da",
+        "verim_hesap_kg_da",
+        "verim_tutarli"
+      ],
+      "sha256": "249597938af601c2e29c239779b8560822628f5f3dc029d620efcd4b7a9d59d6"
+    },
+    {
+      "dosya": "su_dengesi.csv",
+      "satir": 264,
+      "sutunlar": [
+        "il",
+        "plaka",
+        "yil",
+        "ay",
+        "yagis_mm",
+        "et0_mm",
+        "et0_eksi_yagis_mm"
+      ],
+      "sha256": "ab40258efe5ca51030415d9cce8ac52e9df743e1eb8921d1edf8e12d65d59cf8"
+    },
+    {
+      "dosya": "capraz_dogrulama.csv",
+      "satir": 75,
+      "sutunlar": [
+        "olcu",
+        "yil",
+        "birim",
+        "durum",
+        "uyusan_deger",
+        "yayincilar",
+        "kokenler",
+        "sapma_yuzde",
+        "tolerans_yuzde",
+        "aciklama",
+        "neden"
+      ],
+      "sha256": "9361c1c689e27caf35cc60284308112c73a3e629a140552b682ff6e449ca8428"
+    }
+  ]
+}
