@@ -537,6 +537,7 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
         sira = [g[n] for n in range(max(map(len, gruplar), default=0)) for g in gruplar if n < len(g)]
         # Yapay zekânın bütün tabloya bakıp istediği konu, kendiliğinden biriken konuların arkasında beklemez: birer birer alınır.
         istenen, oteki = [i for i in sira if d["konular"][i]["isteyen"] == ISTEYEN], [i for i in sira if d["konular"][i]["isteyen"] != ISTEYEN]
+        istenen.sort(key=lambda i: not d["konular"][i].get("fikir"))  # kendi sonuçlarını birleştiren fikir önce sınanır
         return [x[n] for n in range(max(len(istenen), len(oteki))) for x in (istenen, oteki) if n < len(x)]
     tum = {e["key"]: bool(e["payload"].get("geri_cekildi")) for e in knowledge.latest(hazine_db, kinds=["research"], include_withdrawn=True)} if Path(hazine_db).exists() else {}
     kuyrukta = sirali(lambda k: k["durum"] == "aranacak" or _yenilenecek(k, gun))
