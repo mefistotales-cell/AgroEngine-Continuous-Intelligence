@@ -115,6 +115,13 @@ def sinifla(cumle: str) -> tuple[str | None, str]:
     return "bulgu", ""
 
 
+def kararsiz(cumle: str) -> bool:
+    """Kapıdan geçti ama sınırda: sonuç işareti yok ya da eleyen bir kalıp da var. Bağımsız yargıca önce bunlar sorulur."""
+    c = " ".join((cumle or "").split())
+    return sinifla(c)[0] == "bulgu" and (not (SONUC.search(c) or DEGER.search(c))
+                                         or any(k.search(c) for k in (AMAC, DUZEN, YONTEM, DENEME, GENEL)))
+
+
 def sec(cozumler) -> dict | None:
     """Bir yayının aday cümlelerinden hafızaya yazılacak olanı: kapıdan geçen ilk sonuç cümlesi, yoksa ilk öneri, yoksa None."""
     gecen = [(c, s) for c in cozumler or [] if isinstance(c, dict) and (s := sinifla(c.get("cumle"))[0])]

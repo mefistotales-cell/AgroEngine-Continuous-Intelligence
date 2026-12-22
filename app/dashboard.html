@@ -845,6 +845,8 @@ async function loadHealth() {
     card('Son Başarılı Koşu', d.last_successful_run ? fmtTime(d.last_successful_run) : 'Veri yok'),
     card('Hata Oranı', d.error_rate === null ? 'Ölçülmedi' : (d.error_rate * 100).toFixed(1) + '%'),
     card('Veri Gecikmesi', d.data_lag_hours === null ? 'Ölçülmedi' : d.data_lag_hours + ' saat'),
+    card('Bilgi Bekçisi', !d.bilgi_bekcisi ? 'Veri yok' : d.bilgi_bekcisi.sinav !== 'geçti' ? 'Sınav ' + d.bilgi_bekcisi.sinav
+      : d.bilgi_bekcisi.olcum.bilgi + ' bilgi, ' + d.bilgi_bekcisi.insan_gerekli + ' insan gerekli'),
     card('Kayıtlı Motor', d.registered_engines_count),
     card('MZA Snapshot', d.mza_snapshot.ready ? 'Hazır' : 'Hazır değil'),
     card('Motor Bekçisi', !d.motor_bekcisi ? 'Veri yok' : d.motor_bekcisi.bulgu ? d.motor_bekcisi.bulgu + ' kusur' : 'Kusur yok')
@@ -852,6 +854,11 @@ async function loadHealth() {
   const body = $('health-body');
   body.replaceChildren();
   (d.warnings || []).forEach(w => body.append(el('div', w, 'warn-box')));
+  const insan = (d.bilgi_bekcisi || {}).insan_listesi || [];
+  if (insan.length) {
+    body.append(el('h3', 'İnsan gerekli (bilgi bekçisi)'));
+    body.append(renderTable(['Kayıt', 'Neden'], insan.map(x => [x.konu, x.neden])));
+  }
   const ai = (d.motor_bekcisi || {}).yapay_zeka || [];
   if (ai.length) {
     body.append(el('h3', 'Yapay zekâ ve motorlar (son 7 gün)'));

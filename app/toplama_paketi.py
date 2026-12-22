@@ -78,7 +78,9 @@ TABLO_TURLERI = {"knowledge_entries": "bilimsel", "indicator_observations": "ist
                  "livestock_versions": "hayvancilik", "livestock_identity": "hayvancilik", "source_files": "belge",
                  # Sunucunun yapay zekâ çağrıları, kaynak verimi, kusur geçmişi ve motor ölçümü: harcama denetimi, sessiz
                  # kaynak alarmı, kusur hazinesi ve motor bekçisi arşivden okur.
-                 "model_usage": "istatistik", "source_yield": "istatistik", "defect_log": "istatistik", "motor_olcum": "istatistik"}
+                 "model_usage": "istatistik", "source_yield": "istatistik", "defect_log": "istatistik", "motor_olcum": "istatistik",
+                 # Bilgi bekçisinin onarımları, günlük ölçümü ve yargıç kararları (app/bilgi_bekcisi.py): geri çekmenin gerekçesi arşivde kalır.
+                 "bilgi_onarim": "istatistik", "bilgi_olcum": "istatistik", "bilgi_yargi": "istatistik"}
 # Aynı anahtarın satırı sonradan değişen tablo: arşivdeki eskiyse yeni gelen onu tazeler (değer: karşılaştırılan zaman sütunu).
 TAZELENEN = {"source_files": "last_seen", "cost_doc_progress": "updated"}
 TABLO_SINIRI = 50_000  # paket başına satır; aşılırsa bölünür

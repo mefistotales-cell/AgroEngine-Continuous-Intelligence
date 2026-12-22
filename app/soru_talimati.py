@@ -33,6 +33,7 @@ AYAR = ROOT / "config" / "soru_talimati.json"
 VERI = ROOT / "datasets" / "soru_talimati"
 SEBEP_SONUC = ROOT / "config" / "sebep_sonuc.json"
 SORU_SAYISI, SEBEP_SONUC_SAYISI, ORAN, SORU_BASI, GUNLUK = 5000, 2000, 0.6, 2, 280
+EN_COK_GUNLUK = 560  # üretim düşünce bilgi bekçisi (app/bilgi_bekcisi.py) günlük soruyu buraya kadar çıkarır
 SADE = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
 TURKIYE = re.compile(r"turk(ey|iye|ish)\b|türkiye|anatolia|çukurova", re.I)
 
@@ -256,17 +257,36 @@ def _kayda(bulgular, liste) -> list[dict]:
     return out
 
 
+def kota(yol, gun: date) -> int:
+    """Bilgi bekçisinin yazdığı günlük soru sayısı; dosya yoksa, bozuksa ya da iki günden eskiyse olağan sayı."""
+    try:
+        k = json.loads(Path(yol).read_text(encoding="utf-8"))
+        taze = 0 <= (gun - date.fromisoformat(k["gun"])).days <= 2
+        return min(EN_COK_GUNLUK, max(GUNLUK, int(k["adet"]))) if taze else GUNLUK
+    except (OSError, ValueError, KeyError, TypeError):
+        return GUNLUK
+
+
+def gunun_sorulari(liste, gun: date, adet=GUNLUK) -> tuple[int, list]:
+    """(ilk sıra, sorular). Olağan sıra her gün en çok GUNLUK ilerler; fazlası listenin öbür yarısından gelir, yarının sorusu bugün harcanmaz."""
+    adim = min(adet, GUNLUK)
+    ilk = (gun - date(2026, 12, 23)).days * adim % len(liste)
+    ek = (ilk + len(liste) // 2) % len(liste)
+    cift = liste + liste
+    return ilk, cift[ilk:ilk + adim] + cift[ek:ek + max(0, adet - GUNLUK)]
+
+
 def gunluk(out, hazine_db, gun=None, adet=GUNLUK, istemci=None, butce_sn=720) -> dict:
     """Sıradaki soruları bu yılın ve geçen yılın yayınlarında arar; hazinede olmayan bulguyu ekler."""
     import time
     from app import cozum_kesfi, knowledge, multilingual_pilot as mp
     gun = gun or datetime.now(timezone.utc).date()
     liste, basla, bellek = tum_sorular(), time.monotonic(), {}
-    ilk = (gun - date(2026, 12, 23)).days * adet % len(liste)
+    ilk, sorulacak = gunun_sorulari(liste, gun, adet)
     ist, t = istemci or mp.Istemci(), cozum_kesfi.terimler()
-    r, bulgular = {"gun": gun.isoformat(), "ilk_soru": ilk + 1, "aranan": 0, "bulgulu": 0, "hata": 0, "yeni_bulgu": 0,
+    r, bulgular = {"gun": gun.isoformat(), "ilk_soru": ilk + 1, "kota": adet, "aranan": 0, "bulgulu": 0, "hata": 0, "yeni_bulgu": 0,
                    "publish_enabled": False}, {}
-    for q in (liste + liste)[ilk:ilk + adet]:
+    for q in sorulacak:
         if time.monotonic() - basla > butce_sn or r["hata"] >= 10:
             break
         try:
@@ -296,11 +316,12 @@ def main(argv=None):
     p.add_argument("--hazine", help="gunluk: bilgi hazinesi (research.duckdb)")
     p.add_argument("--out", default="soru-talimati")
     p.add_argument("--kol", type=int, default=4)
+    p.add_argument("--kota", help="gunluk: bilgi bekçisinin yazdığı günlük soru sayısı dosyası")
     a = p.parse_args(argv)
     if a.komut == "say":
         r = dict(Counter(q["grup"] for q in tum_sorular()))
     elif a.komut == "gunluk":
-        r = gunluk(a.out, a.hazine)
+        r = gunluk(a.out, a.hazine, adet=kota(a.kota, datetime.now(timezone.utc).date()) if a.kota else GUNLUK)
     else:
         r = tara(a.out, a.kol) if a.komut == "tara" else derle(a.out)
         r.pop("cevapsiz", None)
