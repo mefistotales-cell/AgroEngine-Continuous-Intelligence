@@ -1,0 +1,4 @@
+{
+  "aciklama": "Hazineden bilerek çıkarılacak kayıtlar için editör izni (app/azalma_kapisi.py). İzin yoksa önceki arşivdeki bir kaydı taşımayan arşiv yazılmaz. Olağan temizlik için gerekmez: onu temizlik_kaydi tablosu açıklar. Süresi geçen izin sayılmaz.",
+  "izinler": []
+}
