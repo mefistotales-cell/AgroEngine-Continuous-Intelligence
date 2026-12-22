@@ -64,22 +64,29 @@ def title_words(item):
 
 def same_story(a,b):
     """Same headline from two publishers; Jaccard over title words."""
-    x,y=title_words(a),title_words(b)
-    return bool(x and y) and len(x&y)/len(x|y)>=0.8
+    return same_words(title_words(a),title_words(b))
+
+def same_words(x,y):
+    # Boyları çok ayrı iki küme 0,8'e ulaşamaz: kesişim hesaplanmadan elenir.
+    if not x or not y or min(len(x),len(y))<0.8*max(len(x),len(y)):return False
+    ortak=len(x&y)
+    return ortak/(len(x)+len(y)-ortak)>=0.8
 
 def select(ordered,items,excluded):
     """Türkiye gets at least 12 of 20 slots, world at most 8; same story from other publishers is folded."""
     candidates=[]; seen=set(); merged={}; folded_ids=[]; fairs=[]
+    sozcukler=[]  # candidates ile aynı sırada; başlık bir kez bölünür (22 Aralık 2026: her çiftte yeniden bölmek 132 sn sürüyordu)
     for rank in ordered:
         item=items[rank["url"]]; identity=canonical(item["url"])
         if identity in excluded or identity in seen or not editorial_relevance(item) or technical_notice(item):continue
         seen.add(identity)
         if detect_fair(item):
             fairs.append((rank,item,identity)); continue
-        twin=next((c for c in candidates if same_story(c[1],item)),None)
+        soz=title_words(item)
+        twin=next((c for c,s in zip(candidates,sozcukler) if same_words(s,soz)),None)
         if twin:
             merged.setdefault(twin[2],[]).append(item); folded_ids.append(identity); continue
-        candidates.append((rank,item,identity))
+        candidates.append((rank,item,identity)); sozcukler.append(soz)
     turkey=[c for c in candidates if c[1]["region"]=="Türkiye"]
     world=[c for c in candidates if c[1]["region"]!="Türkiye"]
     # World news never exceeds its 8 slots; unused world slots go to Türkiye.

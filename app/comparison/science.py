@@ -132,15 +132,23 @@ def crossref_check(doi, title, fetcher=None):
         work = get_json("https://api.crossref.org/works/" + urllib.parse.quote(doi), fetcher).get("message", {})
     except Exception as e:
         return {"ok": False, "reason": f"Crossref'te bulunamadı: {type(e).__name__}"}
-    cr_title = " ".join(work.get("title") or [])
-    a, b = words(cr_title), words(title)
-    if not a or len(a & b) / max(1, len(a | b)) < 0.5:
+    if not baslik_tutuyor(work, title):
         return {"ok": False, "reason": "Crossref başlığı eşleşmiyor"}
     try:
         notices = get_json("https://api.crossref.org/works?" + urllib.parse.urlencode({"filter": f"updates:{doi}", "rows": "5"}), fetcher)
         types = {u.get("type") for it in notices.get("message", {}).get("items", []) for u in it.get("update-to", [])}
     except Exception:
         types = set()
+    return crossref_karar(work, types)
+
+
+def baslik_tutuyor(work, title):
+    a, b = words(" ".join(work.get("title") or [])), words(title)
+    return bool(a) and len(a & b) / max(1, len(a | b)) >= 0.5
+
+
+def crossref_karar(work, types):
+    """Künyesi bulunan yayının kararı: geri çekilmişse alınmaz. Tek tek ve toplu denetim aynı kararı verir."""
     if {"retraction", "removal", "withdrawal"} & types:
         return {"ok": False, "reason": "geri çekilmiş"}
     return {"ok": True, "venue": (work.get("container-title") or [None])[0], "publisher": work.get("publisher"),
@@ -148,14 +156,43 @@ def crossref_check(doi, title, fetcher=None):
             "corrected": "correction" in types or "erratum" in types}
 
 
-CITATION_LIMIT = 120  # çalışma başına en çok bu kadar DOI (Crossref'e saygı; kalanı sonraki çalışmada)
+CITATION_LIMIT = 400  # çalışma başına en çok bu kadar DOI (Crossref'e saygı; kalanı sonraki çalışmada)
+KUNYE_OBEK, KUNYE_BUTCE_S = 20, 90  # bir istekte sorulan DOI (Crossref 40'lık süzgeci 429 ile geri çevirdi, 22 Aralık 2026); bütün tamamlamanın süre sınırı
 
 
-def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None):
+KUNYE_ARA_S, KUNYE_YENIDEN_S, KUNYE_DENEME = 3, 8, 3  # öbek arası; hız sınırında bekleme; bir öbeğin en çok denemesi
+
+
+def crossref_toplu(dois, fetcher=None):
+    """DOI → (Crossref kaydı, bildirim türleri): iki istekte bir öbek. Crossref'in döndürmediği DOI sonuçta yoktur.
+
+    Bildirimler eksiksiz okunamazsa hata verir: geri çekilmiş yayın "temiz" sayılmaz, öbek sonraki çalışmaya kalır."""
+    def sor(alan, satir, secim):
+        cevap = get_json("https://api.crossref.org/works?" + urllib.parse.urlencode(
+            {"filter": ",".join(f"{alan}:{d}" for d in dois), "rows": str(satir), "select": secim}), fetcher).get("message") or {}
+        return cevap.get("items") or [], cevap.get("total-results") or 0
+    isler = {str(w.get("DOI") or "").lower(): w for w in sor("doi", len(dois), "DOI,title,author,container-title,publisher")[0]}
+    if not isler:
+        return {}
+    bildirimler, toplam = sor("updates", 500, "DOI,update-to")
+    if toplam > len(bildirimler):
+        raise ValueError("Crossref bildirimleri eksik geldi")
+    turler = {}
+    for b in bildirimler:
+        for u in b.get("update-to") or []:
+            turler.setdefault(str(u.get("DOI") or "").lower(), set()).add(u.get("type"))
+    return {d: (isler[d.lower()], turler.get(d.lower(), set())) for d in dois if d.lower() in isler}
+
+
+def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None, butce_s=KUNYE_BUTCE_S):
     """Hazinedeki bilim kayıtlarından en son sürümünde yazar alanı hiç olmayanlar (yazar eklenmeden önce yazılmış künyeler)
     aynı Crossref denetiminden (başlık eşleşmesi, geri çekme) geçirilip yazarlarıyla yeni sürüm olarak döner. Eski sürüm silinmez
     (knowledge.store yalnız ekler). Crossref yazar vermezse kayıt boş yazar listesiyle sürümlenir: yeniden sorulmaz, eksik künye
-    kalır. Denetimden geçmeyen (geri çekilmiş, başlık tutmayan, erişilemeyen) kayda dokunulmaz, nedeni raporlanır."""
+    kalır. Denetimden geçmeyen (geri çekilmiş, başlık tutmayan, erişilemeyen) kayda dokunulmaz, nedeni raporlanır.
+
+    DOI'ler öbek öbek sorulur; öbekte dönmeyen DOI tek tek denenir. Sıra her saat değişir: hiç geçmeyen kayıtlar baştaki yeri
+    tutup kalanını bekletmez. Süre dolunca durur (22 Aralık 2026: 6.655 yazarsız kayıtta tek tek sorgu çalışma başına 7-8 dakika
+    sürdü, `intake` işini süre sınırına götürdü)."""
     out = {"entries": [], "checked": 0, "completed": 0, "no_authors": 0, "failed": {}, "remaining": 0, "publish_enabled": False}
     if not archive or not Path(archive).exists():
         return out
@@ -172,16 +209,49 @@ def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None):
         p = json.loads(payload) if isinstance(payload, str) else payload
         if "authors" not in p and p.get("doi") and p.get("title"):
             todo.append((key, p, json.loads(sources) if isinstance(sources, str) else sources))
-    checks = {}
+    saat = time.strftime("%Y%m%d%H", time.gmtime())
+    todo.sort(key=lambda t: hashlib.sha256((saat + t[1]["doi"].lower()).encode()).hexdigest())
+    basliklar = {}
+    for _, p, _ in todo:
+        basliklar.setdefault(p["doi"], p["title"])
+    checks, basla, sira = {}, time.monotonic(), list(basliklar)[:limit]
+    ara = pause if pause is not None else (0 if fetcher else 0.3)  # Crossref'e nazik hız: geçici ret azalır
+    obek_ara = pause if pause is not None else (0 if fetcher else KUNYE_ARA_S)
+    sure = lambda: time.monotonic() - basla < butce_s
+    for i in range(0, len(sira), KUNYE_OBEK):
+        if not sure():
+            break
+        obek = sira[i:i + KUNYE_OBEK]
+        if i and obek_ara:
+            time.sleep(obek_ara)
+        toplu = [d for d in obek if "," not in d]  # virgül süzgeç ayırıcısıdır
+        try:
+            for deneme in range(1, KUNYE_DENEME + 1):
+                try:
+                    bulunan = crossref_toplu(toplu, fetcher) if toplu else {}
+                    break
+                except Exception as h:  # hız sınırı gelip geçicidir (ölçüldü): beklenip aynı öbek yeniden denenir
+                    if getattr(h, "code", None) != 429 or deneme == KUNYE_DENEME or not sure():
+                        raise
+                    time.sleep(KUNYE_YENIDEN_S * deneme if pause is None and not fetcher else 0)
+        except Exception as h:
+            if getattr(h, "code", None) != 400:  # hız sınırı ya da ağ: zorlanmaz, kalan kayıtlar sonraki çalışmada
+                out["error"] = f"{type(h).__name__}: {str(h)[:160]}"
+                break
+            bulunan = {}  # öbekteki bir DOI bozuk: tek tek sorulur
+        for doi in obek:
+            if doi in bulunan:
+                work, types = bulunan[doi]
+                checks[doi] = crossref_karar(work, types) if baslik_tutuyor(work, basliklar[doi]) else {"ok": False, "reason": "Crossref başlığı eşleşmiyor"}
+            elif sure():
+                if ara:
+                    time.sleep(ara)
+                checks[doi] = crossref_check(doi, basliklar[doi], fetcher)
     for key, p, sources in todo:
         doi = p["doi"]
         if doi not in checks:
-            if len(checks) >= limit:
-                out["remaining"] += 1
-                continue
-            if checks and (pause if pause is not None else (0 if fetcher else 0.3)):
-                time.sleep(pause if pause is not None else 0.3)  # Crossref'e nazik hız: geçici ret azalır
-            checks[doi] = crossref_check(doi, p["title"], fetcher)
+            out["remaining"] += 1
+            continue
         c = checks[doi]
         out["checked"] += 1
         if not c["ok"]:
