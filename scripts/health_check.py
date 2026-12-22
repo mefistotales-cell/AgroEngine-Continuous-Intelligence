@@ -114,6 +114,9 @@ def server_problems(status, now):
     recent = status.get("recent_statuses") or []
     if len(recent) >= 2 and recent[-2:] == ["degraded", "degraded"]:
         out.append("Sunucunun son iki çalışması 'degraded': başarısız adımlar " + ", ".join(latest.get("failed") or []) + ".")
+    bilgi = status.get("bilgi_bekcisi") or {}
+    if bilgi.get("ts") and stamp_hours(bilgi["ts"], now) <= MAX_BEKCI_AGE_H:  # susan döngüyü yukarıdaki satırlar bildirir
+        out += [b["cumle"] for b in bilgi.get("bulgular") or [] if b.get("oncelik") in ("P0", "P1", "P2") and b.get("cumle")]
     bekci = status.get("motor_bekcisi") or {}
     if bekci.get("ts"):
         if stamp_hours(bekci["ts"], now) > MAX_BEKCI_AGE_H:

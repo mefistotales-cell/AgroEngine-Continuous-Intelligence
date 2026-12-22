@@ -835,6 +835,9 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None, kesif_besle
     cekilen = geri_cekilenler()
     from app import soru_talimati
     entries += yeni_olanlar(hazine, soru_talimati.kayitlar())
+    # Sistemin geri çektiği kayıt, motoru onu değişmiş biçimde yeniden üretse de (ör. kapı sürümü artınca) geri çekilmiş kalır.
+    cekilen = set(cekilen) | {(e["kind"], e["key"]) for e in latest(hazine, ["research"], include_withdrawn=True)
+                              if e["origin"] == "science" and e["payload"].get("geri_cekildi")}
     entries = [e for e in entries if (e["kind"], e["key"]) not in cekilen and not konu_kapisi.konu_disi(e)] + from_withdrawals(hazine)
     konu_cekilen, konu_raporu = konu_kapisi.geri_cek(hazine, day)
     result = {**store(hazine, entries + konu_cekilen + closures, day), "konu_kapisi": konu_raporu}

@@ -64,6 +64,7 @@ ADIM_MOTOR = {
     "soru_taramasi": ["bilimsel", "arge_proje"],
     "kunye_okuyucu": ["bilimsel", "bilgi_dogrulama"],
     "ogren_uret": ["ortak_ogrenme", "kalici_hafiza"],
+    "bilgi_bekcisi": ["bilgi_dogrulama", "kalici_hafiza"],
     "ai_draft": ["turkiye_uyarlama"],
     "yenilik_takibi": ["tarim_teknoloji", "ortak_ogrenme"],
     "cozum_uretici": ["arge_proje", "turkiye_uyarlama"],
@@ -96,7 +97,7 @@ ADIM_ADI = {
     "soru_taramasi": "Günlük soru taraması", "kunye_okuyucu": "Yayın özetlerinin okunması", "ogren_uret": "Öğrenilenlerin hafızaya yazılması", "ai_draft": "Yapay zekâ taslağı",
     "yenilik_takibi": "Yenilik takibi", "cozum_uretici": "Çözüm üretici", "yazi_masasi": "Yazı masası",
     "analysis_queue": "Yapay zekâ iş kuyruğu", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "hafiza_raporu": "Hafıza raporu",
-    "oz_onarim": "Kendini onarma", "auto_inventory": "Otomatik envanter", "motor_bekcisi": "Motor bekçisi",
+    "oz_onarim": "Kendini onarma", "auto_inventory": "Otomatik envanter", "motor_bekcisi": "Motor bekçisi", "bilgi_bekcisi": "Bilgi bekçisi",
 }
 
 
