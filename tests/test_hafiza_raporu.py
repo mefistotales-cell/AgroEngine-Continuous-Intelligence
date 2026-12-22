@@ -3,6 +3,7 @@ from datetime import date
 import json
 
 import duckdb
+import pytest
 
 from app import hafiza_raporu as hr, panel_backend, panel_besleme
 
@@ -36,7 +37,7 @@ def test_alti_soru_kayittan_cevaplanir(tmp_path):
     h = hr.rapor(_arsiv(tmp_path), date(2026, 12, 21))["hafta"]
     assert (h["bas"], h["son"], h["olculen_gun"]) == ("2026-12-14", "2026-12-20", 7)
     assert h["kaynak"] == {"okunan": 2, "ilk_kez": 1, "yeni_belge": 0}
-    assert h["bilgi"] == {"yeni": 2, "kendi_bulgusu": 0, "haber": 1, "kunye": 2}, "künye ve geri çekilen kayıt bilgi değildir; sürüm ikinci kez sayılmaz"
+    assert h["bilgi"] == {"yeni": 2, "kendi_bulgusu": 0, "haber": 1, "olculmus": 1, "kunye": 1, "geri_cekilen": 1}, "sürüm ikinci kez sayılmaz"
     assert h["destek"] == {"doi": 1, "cok_kaynak": 0, "destekli": 1, "dogrulanan_toplam": None, "dogrulanan_artis": None}
     assert h["iliski"] == {"konu_bagi": 1, "yazili": 1}
     assert h["sureklilik"] == {"dongu": 4, "hatasiz": 2, "hatali": 2, "hatadan_donus": 1, "en_uzun_ara_saat": 96.0}
@@ -73,3 +74,37 @@ def test_panel_raporu_gosterir_bozuk_arsivde_dusmez(tmp_path, monkeypatch):
     assert panel_besleme.hafiza() is None
     monkeypatch.setattr(panel_backend, "_research_db_path", lambda: tmp_path / "yok.duckdb")
     assert panel_besleme.hafiza() is None
+
+
+def _bilgi(tmp_path, *satirlar):
+    db = tmp_path / "b.duckdb"
+    c = duckdb.connect(str(db))
+    c.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, sources JSON, origin VARCHAR, recorded DATE)")
+    for i, (anahtar, gun, payload) in enumerate(satirlar):
+        c.execute("INSERT INTO knowledge_entries VALUES ('research', ?, ?, ?, ?, 'science', ?)",
+                  [anahtar, str(i), json.dumps({"revision": i, **payload}), json.dumps(["https://doi.org/" + payload.get("doi", "10.1/a")]), gun])
+    c.close()
+    return db
+
+
+def test_sonradan_okunan_kunye_okundugu_gun_yeni_bilgidir(tmp_path):
+    db = _bilgi(tmp_path, ("k", "2026-12-10", {"doi": "10.1/A", "finding": "künye: okunmadı"}),
+                ("k", "2026-12-20", {"doi": "10.1/A", "finding": "Verim %12 arttı"}),
+                ("baska-soru", "2026-12-20", {"doi": "10.1/a", "finding": "Verim %12 arttı"}))
+    r = hr.rapor(db, date(2026, 12, 21))
+    assert r["gun"]["bilgi"]["yeni"] == 1 and r["okunmayi_bekleyen"] == 0, "aynı DOI tek yayındır"
+    assert hr.rapor(db, date(2026, 12, 11))["gun"]["bilgi"]["kunye"] == 0, "okunan yayın artık künye değildir"
+
+
+def test_geri_cekilen_bilgi_dusulur(tmp_path):
+    db = _bilgi(tmp_path, ("k", "2026-12-18", {"finding": "Yanlış cümle"}), ("k", "2026-12-20", {"finding": "Yanlış cümle", "geri_cekildi": True}))
+    g = hr.rapor(db, date(2026, 12, 21))["gun"]
+    assert g["bilgi"]["geri_cekilen"] == 1 and g["buyume"] == {"once": 0, "sonra": 0}
+
+
+@pytest.mark.parametrize("onceki, bugunku, sonuc", [
+    ([1, 1, 1], (2, 2), "ilerledi"), ([1, 1, 1], (2, 0), "çoğaldı, ölçülmüş oranı düştü"), ([3, 3, 3], (1, 1), "geriledi"),
+    ([1, 1, 1], (1, 1), "değişmedi"), ([0, 9, 0], (1, 1), "ilerledi"), ([0, 0, 0], (0, 0), "üretim yok"), ([], (4, 4), "kıyaslanacak dönem yok")])
+def test_gun_onceki_gunlerle_kiyaslanir(onceki, bugunku, sonuc):
+    d = lambda n, olc: {"gun": 1, "olculen_gun": 1, "bilgi": {"yeni": n, "olculmus": olc}, "destek": {"destekli": n}}
+    assert hr.kiyasla(d(*bugunku), [d(n, n) for n in onceki])["sonuc"] == sonuc

@@ -572,7 +572,11 @@ function hafizaRaporu(r) {
       satir('Yeni belge', x => x.kaynak.yeni_belge),
       satir('Bulgusu yazılı yeni bilgi', x => x.bilgi.yeni),
       satir('Bunun sistemin kendi bulgusu', x => x.bilgi.kendi_bulgusu),
-      satir('Kaynağı DOI ya da en az iki site', x => x.destek.destekli),
+      satir('Kaynağı DOI ya da en az iki site (kanıtlı)', x => x.destek.destekli),
+      satir('Önceki dönemde kanıtlı', x => x.kiyas.onceki_kanitli),
+      satir('Ölçülmüş bulgu oranı', x => x.kiyas.olculmus_yuzde === null ? null : '%' + x.kiyas.olculmus_yuzde),
+      satir('Önceki döneme göre', x => x.kiyas.sonuc),
+      satir('Hatalı bulunup geri çekilen', x => x.bilgi.geri_cekilen),
       satir('Bağımsız doğrulanan artışı', x => x.destek.dogrulanan_artis),
       satir('Önceki bilgiyle konu bağı', x => x.iliski.konu_bagi),
       satir('Gerekçesi yazılı ilişki', x => x.iliski.yazili),
@@ -580,6 +584,7 @@ function hafizaRaporu(r) {
       satir('Hafızadaki bilgi', x => x.buyume.once + ' → ' + x.buyume.sonra),
       satir('Sonuç', x => x.sonuc)
     ]),
+    el('p', 'Bulunmuş ama okunmamış yayın: ' + r.okunmayi_bekleyen + '. Son gün, önceki 7 günün ortancasıyla kıyaslanır.'),
     el('h3', '12 bilgi üretim çıktısı'),
     renderTable(['Çıktı', 'Son gün', 'Son 7 gün', 'Son 30 gün', 'Biten hafta'],
       Object.keys(r.hafta.uretim).map(k => satir(k, x => x.uretim[k] === null ? 'Henüz yok' : x.uretim[k])))];
