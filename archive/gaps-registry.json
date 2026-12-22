@@ -1479,6 +1479,91 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "3e6786dffc41c116",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/agec.12693",
+        "https://news.agrofy.com.ar/noticia/217254/se-complico-brasil-soja-lidera-ganancias-toca-maximos-mas-dos-meses"
+      ],
+      "evidence_publishers": [
+        "agrofy.com.ar",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://news.agrofy.com.ar/noticia/217254/se-complico-brasil-soja-lidera-ganancias-toca-maximos-mas-dos-meses",
+      "development_title": "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
+          "domain": "piyasa.stb.org.tr",
+          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.tarimorman.gov.tr/BUGEM/TTSM/Belgeler/Tescil/Teknik%20Talimatlar/End%C3%BCstri%20Bitkileri/soya.pdf",
+          "domain": "tarimorman.gov.tr",
+          "title": "soya.pdf - Tarım Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/agec.12693",
+          "url": "https://doi.org/10.1111/agec.12693",
+          "title": "The impact of Brazil on global grain dynamics: A study on cross‐market volatility spillovers",
+          "year": 2022,
+          "venue": "Agricultural Economics",
+          "authors": [
+            "Avileis, Felipe G.",
+            "Mallory, Mindy L."
+          ],
+          "cited_by": 7,
+          "term_overlap": 3,
+          "open_access": "https://arxiv.org/pdf/2104.12706",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3134136054"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "45e41d3a2d7547fb",
       "type": "practice_absent",
       "title": "From zinc-rich wheat varieties to healthier diets: Strengthening Nepal’s biofortified wheat value chain — Türkiye karşılığı bulunamadı",
@@ -5865,28 +5950,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
           "domain": "medipol.com.tr",
           "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261218T043020Z"
+          "last_seen": "20261222T041748Z"
         },
         {
           "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
           "domain": "acibadem.com.tr",
           "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261218T043020Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://www.patates.net.tr/",
-          "domain": "patates.net.tr",
-          "title": "Patates",
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
           "turkish_domain": true,
-          "last_seen": "20261218T043020Z"
+          "last_seen": "20261222T041748Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -6021,6 +6106,115 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7241953112"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "00913fa19bf2fe55",
+      "agrovoc": [
+        "c_8373"
+      ],
+      "type": "practice_absent",
+      "title": "Impact of Mealworm (Tenebrio molitor) and House Cricket (Acheta domesticus) Powder Incorporation on the Physicochemical, Mechanical and Sensory Properties of Wheat Tortillas — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/app16052396",
+        "https://doi.org/10.3390/pr14243993"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/pr14243993",
+      "development_title": "Impact of Mealworm (Tenebrio molitor) and House Cricket (Acheta domesticus) Powder Incorporation on the Physicochemical, Mechanical and Sensory Properties of Wheat Tortillas",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-08",
+      "world_titles": [
+        "Impact of Mealworm (Tenebrio molitor) and House Cricket (Acheta domesticus) Powder Incorporation on the Physicochemical, Mechanical and Sensory Properties of Wheat Tortillas"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/4103406",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Buğday Üretim Miktarının Geleceğini Tahmin Etmede ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://haber.sol.org.tr/haber/kuzuyu-kurda-emanet-eden-duzen-devletin-bugday-stoklari-neden-ozel-sirketlerin-depolarinda",
+          "domain": "haber.sol.org.tr",
+          "title": "Kuzuyu kurda emanet eden düzen: Devletin buğday stokları neden ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/siyaset/13-bin-100-ton-bugday-nerede-yeni-parti-den-o-sirketle-ilgili-soru-onergesi-2565162",
+          "domain": "cumhuriyet.com.tr",
+          "title": "13 bin 100 ton buğday nerede? YENİ Parti'den o şirketle ilgili soru ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/pr14243993",
+          "url": "https://doi.org/10.3390/pr14243993",
+          "title": "Impact of Mealworm (Tenebrio molitor) and House Cricket (Acheta domesticus) Powder Incorporation on the Physicochemical, Mechanical and Sensory Properties of Wheat Tortillas",
+          "year": 2026,
+          "venue": "Processes",
+          "authors": [
+            "Szulc, Karolina",
+            "Kwiatkowska, Milena",
+            "Ciurzyńska, Agnieszka",
+            "Karwacka, Magdalena",
+            "Janowicz, Monika",
+            "Galus, Sabina"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": "https://doi.org/10.3390/pr14243993",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7248872999"
+        },
+        {
+          "doi": "10.3390/app16052396",
+          "url": "https://doi.org/10.3390/app16052396",
+          "title": "Tostadas (Crispy Corn Tortillas) Enriched with Acheta domesticus: Physicochemical and Sensory Evaluation",
+          "year": 2026,
+          "venue": "Applied Sciences",
+          "authors": [
+            "Cruz-López, Salvador Osvaldo",
+            "Velasco-Noriega, Ángel",
+            "Escalona-Buendía, Héctor Bernado",
+            "Domínguez-Soberanes, Julieta",
+            "Martínez-Arellano, Isadora",
+            "Álvarez-Cisneros, Yenizey Merit"
+          ],
+          "cited_by": 1,
+          "term_overlap": 5,
+          "open_access": "https://www.mdpi.com/2076-3417/16/5/2396/pdf?version=1772616236",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7133130784"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -6540,7 +6734,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
@@ -6954,6 +7148,13 @@
       "last_seen": "2026-12-17",
       "possible_turkey_counterparts": [
         {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261222T063743Z"
+        },
+        {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
           "domain": "abholding.com.tr",
           "title": "Patates Yetiştirme - Anadolu Birlik Holding",
@@ -6964,13 +7165,6 @@
           "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
           "domain": "hektas.com.tr",
           "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
-          "turkish_domain": true,
-          "last_seen": "20261216T191511Z"
-        },
-        {
-          "url": "https://kudaka.gov.tr/assets/upload/dosyalar/erzurum-ili-dondurulmus-parmak-patates-uretim-ve-paketlemetesisi-fizibilite-raporu.pdf",
-          "domain": "kudaka.gov.tr",
-          "title": "ERZURUM İLİ DONDURULMUŞ PARMAK PATATES ÜRETİM VE ...",
           "turkish_domain": true,
           "last_seen": "20261216T191511Z"
         }
@@ -9478,6 +9672,13 @@
       "last_seen": "2026-12-17",
       "possible_turkey_counterparts": [
         {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261222T063743Z"
+        },
+        {
           "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
           "domain": "abholding.com.tr",
           "title": "Patates Yetiştirme - Anadolu Birlik Holding",
@@ -9488,13 +9689,6 @@
           "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
           "domain": "hektas.com.tr",
           "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
-          "turkish_domain": true,
-          "last_seen": "20261216T191511Z"
-        },
-        {
-          "url": "https://kudaka.gov.tr/assets/upload/dosyalar/erzurum-ili-dondurulmus-parmak-patates-uretim-ve-paketlemetesisi-fizibilite-raporu.pdf",
-          "domain": "kudaka.gov.tr",
-          "title": "ERZURUM İLİ DONDURULMUŞ PARMAK PATATES ÜRETİM VE ...",
           "turkish_domain": true,
           "last_seen": "20261216T191511Z"
         }
@@ -9733,91 +9927,6 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7252861496"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "3e6786dffc41c116",
-      "agrovoc": [
-        "c_14477"
-      ],
-      "type": "practice_absent",
-      "title": "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses — Türkiye karşılığı bulunamadı",
-      "topic": "crops",
-      "metric": null,
-      "subjects": [
-        "soy"
-      ],
-      "evidence": [
-        "https://doi.org/10.1111/agec.12693",
-        "https://news.agrofy.com.ar/noticia/217254/se-complico-brasil-soja-lidera-ganancias-toca-maximos-mas-dos-meses"
-      ],
-      "evidence_publishers": [
-        "agrofy.com.ar",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://news.agrofy.com.ar/noticia/217254/se-complico-brasil-soja-lidera-ganancias-toca-maximos-mas-dos-meses",
-      "development_title": "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses",
-      "development_region": "Güney Amerika",
-      "development_published": "2026-12-21",
-      "world_titles": [
-        "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
-          "domain": "piyasa.stb.org.tr",
-          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
-          "turkish_domain": true,
-          "last_seen": "20261221T221720Z"
-        },
-        {
-          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
-          "domain": "secertarim.com.tr",
-          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
-          "turkish_domain": true,
-          "last_seen": "20261221T221720Z"
-        },
-        {
-          "url": "https://www.tarimorman.gov.tr/BUGEM/TTSM/Belgeler/Tescil/Teknik%20Talimatlar/End%C3%BCstri%20Bitkileri/soya.pdf",
-          "domain": "tarimorman.gov.tr",
-          "title": "soya.pdf - Tarım Bakanlığı",
-          "turkish_domain": true,
-          "last_seen": "20261221T221720Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1111/agec.12693",
-          "url": "https://doi.org/10.1111/agec.12693",
-          "title": "The impact of Brazil on global grain dynamics: A study on cross‐market volatility spillovers",
-          "year": 2022,
-          "venue": "Agricultural Economics",
-          "authors": [
-            "Avileis, Felipe G.",
-            "Mallory, Mindy L."
-          ],
-          "cited_by": 7,
-          "term_overlap": 3,
-          "open_access": "https://arxiv.org/pdf/2104.12706",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3134136054"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -10359,28 +10468,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
-          "domain": "abholding.com.tr",
-          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T063743Z"
         },
         {
-          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
-          "domain": "hektas.com.tr",
-          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://kudaka.gov.tr/assets/upload/dosyalar/erzurum-ili-dondurulmus-parmak-patates-uretim-ve-paketlemetesisi-fizibilite-raporu.pdf",
-          "domain": "kudaka.gov.tr",
-          "title": "ERZURUM İLİ DONDURULMUŞ PARMAK PATATES ÜRETİM VE ...",
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -12008,28 +12117,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://agriline.com.tr/-/patates-tarim-makineleri--c258",
-          "domain": "agriline.com.tr",
-          "title": "Satılık Patates Tarım Makinesi Fiyatları | Agriline Türkiye",
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T063743Z"
         },
         {
-          "url": "https://nevagro.com.tr/tr",
-          "domain": "nevagro.com.tr",
-          "title": "Nevagro Tarım Limited Şirketi | Patates Ekim Makinesi | Patates Söküm ...",
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://www.dedetarim.com.tr/category/patates-ekme-makinalari/",
-          "domain": "dedetarim.com.tr",
-          "title": "Patates Ekme Makinaları | Dede Tarım Makinaları İmalatı",
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -12243,7 +12352,31 @@
           "openalex": "https://openalex.org/W7244336683"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://acikerisim.ege.edu.tr/items/b4c9e023-7378-46c2-9f4d-8ab80c1249db",
+          "domain": "acikerisim.ege.edu.tr",
+          "title": "Organik ve Konvansiyonel Üzüm Yetiştiriciliği Yöntemlerinin ...",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/107-organik.uzum.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ORGANİK ÜZÜM YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://bhi.nku.edu.tr/basinyonetim/resim/images/editorresimleri/522/files/u7.pdf",
+          "domain": "bhi.nku.edu.tr",
+          "title": "Manisa Ve İzmir İllerinde Geleneksel ve Organik Çekirdeksiz Kuru ...",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "666480bb534ee619",
@@ -13097,7 +13230,31 @@
           "openalex": "https://openalex.org/W7117356659"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/uzumun-faydalari-nelerdir",
+          "domain": "medipol.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Üzüm Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/kuru-uzum-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Kuru Üzüm Faydaları Nelerdir? Besin Değerleri ve Sağlığa Etkileri",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/uzum-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Çeşitleri ve Besin Değerleri",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "6accffa1ad769df9",
@@ -13226,7 +13383,17 @@
           "openalex": "https://openalex.org/W7241601886"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.reddit.com/r/cybersecurity/top/",
+          "domain": "reddit.com",
+          "title": "r/cybersecurity - Reddit",
+          "turkish_domain": false,
+          "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "6c0f7171681d2cd5",
@@ -13291,7 +13458,31 @@
           "openalex": "https://openalex.org/W7250206989"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "6c3a90d9cc83a00f",
@@ -13649,25 +13840,25 @@
       "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://lgseeds.com.tr/misir-bitkisinde-gubreleme",
-          "domain": "lgseeds.com.tr",
-          "title": "MISIR BİTKİSİNDE GÜBRELEME - Mısır - Limagrain Tohum",
+          "url": "https://islamansiklopedisi.org.tr/misir",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "MISIR - TDV İslâm Ansiklopedisi",
           "turkish_domain": true,
-          "last_seen": "20261216T230355Z"
+          "last_seen": "20261221T232343Z"
         },
         {
-          "url": "https://proverim.com.tr/misir-icin-mikrobiyal-gubre",
-          "domain": "proverim.com.tr",
-          "title": "Mısır için Mikrobiyal Gübre - Proverim",
+          "url": "https://www.milliyet.com.tr/tatil/misir-hakkinda-bilgiler-misir-bayragi-anlami-2026-nufusu-baskenti-para-birimi-ve-saat-farki-6300324",
+          "domain": "milliyet.com.tr",
+          "title": "Mısır Hakkında Bilgiler; Mısır Bayrağı Anlamı, 2026 ... - Milliyet",
           "turkish_domain": true,
-          "last_seen": "20261216T230355Z"
+          "last_seen": "20261221T232343Z"
         },
         {
-          "url": "https://www.cropscience.bayer.com.tr/turkiye/tarim-haberleri/misir-gubreleme.html",
-          "domain": "cropscience.bayer.com.tr",
-          "title": "Mısır Gübreleme - Bayer Crop Science Türkiye",
+          "url": "https://www.tripadvisor.com.tr/Attractions-g294200-Activities-Egypt.html",
+          "domain": "tripadvisor.com.tr",
+          "title": "Mısır’da gezilecek EN İYİ 10 yer (2026) - Tripadvisor",
           "turkish_domain": true,
-          "last_seen": "20261216T230355Z"
+          "last_seen": "20261221T232343Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -13843,7 +14034,17 @@
           "openalex": "https://openalex.org/W7252706083"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://forum.spaarinformatie.nl/",
+          "domain": "forum.spaarinformatie.nl",
+          "title": "Forum SpaarInformatie | Sparen | SpaarRente | SpaarBanken | En meer",
+          "turkish_domain": false,
+          "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "74e88ca221d9180a",
@@ -13997,7 +14198,31 @@
           "openalex": "https://openalex.org/W7247627072"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://demirhan.com.tr/urunler/raysiz-kapi/",
+          "domain": "demirhan.com.tr",
+          "title": "Raysız Sürgülü Kapı | Raysız Bahçe Kapısı - Demirhan Panel Çit",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://www.demirhanotomatikkapi.com.tr/",
+          "domain": "demirhanotomatikkapi.com.tr",
+          "title": "Demirhan Otomatik Kapı Sistemleri – Bariyer – İnegöl – Bursa",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://yandex.com.tr/maps/org/demirhan_otomotiv/128250910203/",
+          "domain": "yandex.com.tr",
+          "title": "Demirhan Otomotiv, otomobil parçaları imalatı, Tatlıkuyu ... - Yandex",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "7a3f654c69be9c2e",
@@ -14170,25 +14395,25 @@
       "last_seen": "2026-12-21",
       "possible_turkey_counterparts": [
         {
+          "url": "https://www.migros.com.tr/et-tavuk-balik-c-3",
+          "domain": "migros.com.tr",
+          "title": "Et, Tavuk ve Balık Ürünleri - Migros",
+          "turkish_domain": true,
+          "last_seen": "20261222T041748Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/pembenar/galeri/tavuk-cinsleri-ve-ozellikleri-nelerdir-tavuk-cesitleri-ve-isimleri-6548218",
+          "domain": "milliyet.com.tr",
+          "title": "Tavuk Cinsleri ve Özellikleri Nelerdir? Tavuk Çeşitleri ve İsimleri",
+          "turkish_domain": true,
+          "last_seen": "20261222T041748Z"
+        },
+        {
           "url": "https://www.antalyaborsa.org.tr/_fm/221-202205312205471.pdf",
           "domain": "antalyaborsa.org.tr",
           "title": "KAZ YETİŞTİRİCİLİĞİ - Antalya Ticaret Borsası",
           "turkish_domain": true,
           "last_seen": "20261217T054542Z"
-        },
-        {
-          "url": "https://www.yem.org.tr/DosyaMerkezi/Dergi/yem%20magazin%20say%C4%B1%20103/103.pdf",
-          "domain": "yem.org.tr",
-          "title": "23-26 NİSAN 2026 - TÜRKİYE YEM SANAYİCİLERİ BİRLİĞİ",
-          "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
-        },
-        {
-          "url": "https://halktv.com.tr/turkiye/tavuk-vebasi-turkiyeye-sicradi-bir-ilde-tavuk-ve-yumurta-yasaklandi-1064878h",
-          "domain": "halktv.com.tr",
-          "title": "Tavuk vebası Türkiye'ye sıçradı: Bir ilde tavuk ve yumurta yasaklandı",
-          "turkish_domain": true,
-          "last_seen": "20261217T042058Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -14256,7 +14481,31 @@
           "openalex": "https://openalex.org/W7252416025"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/avokado-nedir-faydalari-ve-besin-degerleri-nelerdir/",
+          "domain": "acibadem.com.tr",
+          "title": "Avokado Nedir? Avokado Faydaları Nelerdir? - Acıbadem Sağlık Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/avokado-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Avokado Faydaları Nelerdir? Avokado Nasıl Yenir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://www.medikalakademi.com.tr/avokado-nedir-nasil-yenir-avakadonun-faydalari-nelerdir/",
+          "domain": "medikalakademi.com.tr",
+          "title": "Avakadonun faydaları nelerdir? Avokado nasıl yenir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "818b2dd6f9650017",
@@ -14385,7 +14634,31 @@
           "openalex": "https://openalex.org/W7252449317"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://accounts.google.com/InteractiveLogin?service=youtube",
+          "domain": "accounts.google.com",
+          "title": "YouTube - Google Accounts",
+          "turkish_domain": false,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://movies.youtube.com/",
+          "domain": "movies.youtube.com",
+          "title": "Movies & TV - YouTube",
+          "turkish_domain": false,
+          "last_seen": "20261221T232343Z"
+        },
+        {
+          "url": "https://music.youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ",
+          "domain": "music.youtube.com",
+          "title": "YouTube",
+          "turkish_domain": false,
+          "last_seen": "20261221T232343Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "83dbb49e2ec24e66",
@@ -14800,6 +15073,147 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "8bb9f5538c9f80a1",
+      "agrovoc": [
+        "c_1926"
+      ],
+      "type": "practice_absent",
+      "title": "A Model for Cotton Emergence Based on Thirty Years of Seed Treatment Trials Conducted by the National Cotton Seed Treatment Committee — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "cotton"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.cropro.2022.106059",
+        "https://doi.org/10.1094/phyto-04-26-0137-r",
+        "https://doi.org/10.56454/btin7241"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1094/phyto-04-26-0137-r",
+      "development_title": "A Model for Cotton Emergence Based on Thirty Years of Seed Treatment Trials Conducted by the National Cotton Seed Treatment Committee",
+      "development_region": "ABD",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "A Model for Cotton Emergence Based on Thirty Years of Seed Treatment Trials Conducted by the National Cotton Seed Treatment Committee"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://agrova.com.tr/c-92",
+          "domain": "agrova.com.tr",
+          "title": "C 92 - Ürünler",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://pakmil.com.tr/",
+          "domain": "pakmil.com.tr",
+          "title": "Pakmil Yağ ve Pamuk Sanayi İşletmeleri A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://www.antbirlik.com.tr/?page_id=973",
+          "domain": "antbirlik.com.tr",
+          "title": "Pamuk - Antbirlik",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1094/phyto-04-26-0137-r",
+          "url": "https://doi.org/10.1094/phyto-04-26-0137-r",
+          "title": "A Model for Cotton Emergence Based on Thirty Years of Seed Treatment Trials Conducted by the National Cotton Seed Treatment Committee",
+          "year": 2026,
+          "venue": "Phytopathology®",
+          "authors": [
+            "Noel, Z. A.",
+            "Allen, T. W.",
+            "Bragg, M.",
+            "Bayles, M.",
+            "Bissonette, K.",
+            "Faske, T.",
+            "Floyd, C. A.",
+            "Isakeit, T. S.",
+            "Kelly, H.",
+            "Kemerait, R.",
+            "Kirkpatrick, T.",
+            "Lawrence, K.",
+            "Price, P.",
+            "Roggenkamp, E.",
+            "Rojas, A.",
+            "Rothrock, C.",
+            "Small, I.",
+            "Spurlock, T.",
+            "Strayer Scherer, A.",
+            "Wheeler, T.",
+            "Wilkerson, T. H."
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7211994093"
+        },
+        {
+          "doi": "10.56454/btin7241",
+          "url": "https://doi.org/10.56454/btin7241",
+          "title": "Potential Interaction of Pre-emergence Herbicides and the Efficacy of Insecticide and Fungicide Seed Treatments in Cotton",
+          "year": 2017,
+          "venue": "Journal of Cotton Science",
+          "authors": [
+            "Vineyard, Cory J.",
+            "Kelly, Heather",
+            "Steckel, Larry",
+            "Stewart, Scott"
+          ],
+          "cited_by": 4,
+          "term_overlap": 3,
+          "open_access": "https://www.cotton.org/journal/2017-21/4/upload/JCS21-284.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4312423690"
+        },
+        {
+          "doi": "10.1016/j.cropro.2022.106059",
+          "url": "https://doi.org/10.1016/j.cropro.2022.106059",
+          "title": "Effects of plant density, seed spacing, and seed treatment on thrips injury to cotton",
+          "year": 2022,
+          "venue": "Crop Protection",
+          "authors": [
+            "Krob, Jessica L.",
+            "Stewart, Scott D.",
+            "Brown, Sebe A."
+          ],
+          "cited_by": 9,
+          "term_overlap": 3,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S0261219422001557/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4288969790"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "8bf181ed7d53a00e",
@@ -16024,28 +16438,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
-          "domain": "abholding.com.tr",
-          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
-          "domain": "hektas.com.tr",
-          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
-          "domain": "konyaseker.com.tr",
-          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -16435,6 +16849,123 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4414259165"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "b65800cd8dcc68cb",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Canopy Cover and Soil Background Influence In-Season Nitrogen Recommendations from Proximal, UAV, and Satellite Sensor Platforms in Irrigated Maize — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/agronomy13081994",
+        "https://doi.org/10.3390/rs18244279"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/rs18244279",
+      "development_title": "Canopy Cover and Soil Background Influence In-Season Nitrogen Recommendations from Proximal, UAV, and Satellite Sensor Platforms in Irrigated Maize",
+      "development_region": "ABD",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Canopy Cover and Soil Background Influence In-Season Nitrogen Recommendations from Proximal, UAV, and Satellite Sensor Platforms in Irrigated Maize"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/2348989",
+          "domain": "dergipark.org.tr",
+          "title": "Tarımda Drone Kullanımı ve Geleceği Use of Drones in Agriculture ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/tarimda-drone-kullanimi-ve-tarimsal-drone-teknolojileri",
+          "domain": "hektas.com.tr",
+          "title": "Tarımda Drone Kullanımı ve Tarımsal Drone Teknolojileri - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://techagriculture.com.tr/tarla-bitkileri/misir",
+          "domain": "techagriculture.com.tr",
+          "title": "Mısır (dane) - TechAgriculture",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/rs18244279",
+          "url": "https://doi.org/10.3390/rs18244279",
+          "title": "Canopy Cover and Soil Background Influence In-Season Nitrogen Recommendations from Proximal, UAV, and Satellite Sensor Platforms in Irrigated Maize",
+          "year": 2026,
+          "venue": "Remote Sensing",
+          "authors": [
+            "Jakhar, Amrinder",
+            "Lacerda, Lorena N.",
+            "Ortiz, Brenda V.",
+            "Cabrera, Miguel L.",
+            "Vellidis, George",
+            "Roth, Richard T.",
+            "Virk, Simerjeet",
+            "Bastos, Leonardo M."
+          ],
+          "cited_by": 0,
+          "term_overlap": 15,
+          "open_access": "https://www.mdpi.com/2072-4292/18/24/4279/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250328706"
+        },
+        {
+          "doi": "10.3390/agronomy13081994",
+          "url": "https://doi.org/10.3390/agronomy13081994",
+          "title": "Improving Nitrogen Status Diagnosis and Recommendation of Maize Using UAV Remote Sensing Data",
+          "year": 2023,
+          "venue": "Agronomy",
+          "authors": [
+            "Liang, Jiaxing",
+            "Ren, Wei",
+            "Liu, Xiaoyang",
+            "Zha, Hainie",
+            "Wu, Xian",
+            "He, Chunkang",
+            "Sun, Junli",
+            "Zhu, Mimi",
+            "Mi, Guohua",
+            "Chen, Fanjun",
+            "Miao, Yuxin",
+            "Pan, Qingchun"
+          ],
+          "cited_by": 23,
+          "term_overlap": 4,
+          "open_access": "https://www.mdpi.com/2073-4395/13/8/1994/pdf?version=1690511851",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4385346746"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -17835,6 +18366,91 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "d672c6a78beedefd",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.35887/2305-2538-2026-4-48-55",
+        "https://www.potatopro.com/news/2026/fry-and-bake-unveils-india-built-steam-peeler-potato-processors-after-plant-trials"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "potatopro.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatopro.com/news/2026/fry-and-bake-unveils-india-built-steam-peeler-potato-processors-after-plant-trials",
+      "development_title": "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials",
+      "development_region": "Dünya",
+      "development_published": "2026-12-20",
+      "world_titles": [
+        "Fry and Bake Unveils India-Built Steam Peeler for Potato Processors After Plant Trials"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261222T041748Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
+          "turkish_domain": true,
+          "last_seen": "20261222T041748Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
+          "turkish_domain": true,
+          "last_seen": "20261222T041748Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.35887/2305-2538-2026-4-48-55",
+          "url": "https://doi.org/10.35887/2305-2538-2026-4-48-55",
+          "title": "ENERGY-EFFICIENT MODES FOR CLEANING PLANT RAW MATERIALS FROM PEELING WITH STEAM IN AN AUTOMATED SYSTEM",
+          "year": 2026,
+          "venue": "SCIENCE IN THE CENTRAL RUSSIA",
+          "authors": [
+            "Shchegolkov, Alexander",
+            "Klitinov, Vitaly"
+          ],
+          "cited_by": 0,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.35887/2305-2538-2026-4-48-55",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7204931362"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "d763a983802d376a",
       "agrovoc": [
         "c_14477"
@@ -18659,28 +19275,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
-          "domain": "abholding.com.tr",
-          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
-          "domain": "hektas.com.tr",
-          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
-          "domain": "konyaseker.com.tr",
-          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -18722,28 +19338,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/34238",
-          "domain": "dergipark.org.tr",
-          "title": "Türkiya Ziraatında Patatesin Önemi, Yeri ve Gelişme İmkanları ...",
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
           "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
           "domain": "acibadem.com.tr",
           "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://www.patates.net.tr/",
-          "domain": "patates.net.tr",
-          "title": "Patates",
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -18785,28 +19401,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://abholding.com.tr/tr/icerik/detay/2253/patates-yetistirme",
-          "domain": "abholding.com.tr",
-          "title": "Patates Yetiştirme - Anadolu Birlik Holding",
+          "url": "https://medipol.com.tr/saglik-rehberi/patates-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Patatesin Faydaları ve Besin Değerleri | Medipol Sağlık Grubu",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://hektas.com.tr/blog/patates-yetistiriciligine-dair-her-sey-patates-nasil-yetistirilir",
-          "domain": "hektas.com.tr",
-          "title": "Patates Yetiştiriciliğine Dair Her Şey: Patates Nasıl Yetiştirilir? - Hektaş",
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/patatesin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Patates Nelere İyi Gelir, Faydaları Nelerdir?",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         },
         {
-          "url": "https://konyaseker.com.tr/Upload/Files/patates.pdf",
-          "domain": "konyaseker.com.tr",
-          "title": "bitkisel üretim çiftçi rehberi - Konya Şeker",
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/patatesin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Patatesin Faydaları Nelerdir? Patates Suyu ve Diyeti",
           "turkish_domain": true,
-          "last_seen": "20261217T054542Z"
+          "last_seen": "20261222T041748Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -19350,6 +19966,95 @@
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "fd95a26b35c58043",
+      "agrovoc": [
+        "c_3359"
+      ],
+      "type": "practice_absent",
+      "title": "Evolving advisory roles in perennial crop sectors: practices, tools, and challenges of viticulture and fruit production advisors in France — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "grape"
+      ],
+      "evidence": [
+        "https://doi.org/10.1080/1389224x.2026.2775299"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1080/1389224x.2026.2775299",
+      "development_title": "Evolving advisory roles in perennial crop sectors: practices, tools, and challenges of viticulture and fruit production advisors in France",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-10",
+      "world_titles": [
+        "Evolving advisory roles in perennial crop sectors: practices, tools, and challenges of viticulture and fruit production advisors in France"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://acikerisim.ege.edu.tr/items/b4c9e023-7378-46c2-9f4d-8ab80c1249db",
+          "domain": "acikerisim.ege.edu.tr",
+          "title": "Organik ve Konvansiyonel Üzüm Yetiştiriciliği Yöntemlerinin ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/107-organik.uzum.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ORGANİK ÜZÜM YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://bhi.nku.edu.tr/basinyonetim/resim/images/editorresimleri/522/files/u7.pdf",
+          "domain": "bhi.nku.edu.tr",
+          "title": "Manisa Ve İzmir İllerinde Geleneksel ve Organik Çekirdeksiz Kuru ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1080/1389224x.2026.2775299",
+          "url": "https://doi.org/10.1080/1389224x.2026.2775299",
+          "title": "Evolving advisory roles in perennial crop sectors: practices, tools, and challenges of viticulture and fruit production advisors in France",
+          "year": 2026,
+          "venue": "The Journal of Agricultural Education and Extension",
+          "authors": [
+            "Batard, Solène",
+            "Bussiere, Claire",
+            "Dernat, Sylvain",
+            "Dufils, Arnaud",
+            "Renaud-Gentié, Christel",
+            "Rosies, Blandine",
+            "Sigwalt, Annie",
+            "Alaphilippe, Aude"
+          ],
+          "cited_by": 0,
+          "term_overlap": 14,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250233434"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "ffd916e550c2aad8",
@@ -21987,6 +22692,95 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "1eea3baddd2277e6",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Potassium Carbonate and Weak–Acid Antimicrobials in Cooked Chicken: I. Meat Quality and Sensory Evaluation — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.22175/mmb.26539"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.22175/mmb.26539",
+      "development_title": "Potassium Carbonate and Weak–Acid Antimicrobials in Cooked Chicken: I. Meat Quality and Sensory Evaluation",
+      "development_region": "ABD",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Potassium Carbonate and Weak–Acid Antimicrobials in Cooked Chicken: I. Meat Quality and Sensory Evaluation"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/3077839",
+          "domain": "dergipark.org.tr",
+          "title": "Hayvancılık İşletmelerinde Teknoloji Kullanımı ve Ekonomik Verimlilik",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://veriportali.tuik.gov.tr/tr/press/58060",
+          "domain": "veriportali.tuik.gov.tr",
+          "title": "Kümes Hayvancılığı Üretimi - Ekim 2026 - Veri Portalı - TÜİK",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://www.comu.edu.tr/haber-23554.html",
+          "domain": "comu.edu.tr",
+          "title": "BroBot - ÇOMÜ | Çanakkale Onsekiz Mart Üniversitesi",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.22175/mmb.26539",
+          "url": "https://doi.org/10.22175/mmb.26539",
+          "title": "Potassium Carbonate and Weak–Acid Antimicrobials in Cooked Chicken: I. Meat Quality and Sensory Evaluation",
+          "year": 2026,
+          "venue": "Meat and Muscle Biology",
+          "authors": [
+            "Jarvis, Tessa",
+            "Rowe, Clinton",
+            "Campano, Stephen G.",
+            "Smith, Sawyer Wyatt",
+            "Zhang, Xue",
+            "Bodmer, Jocelyn",
+            "Crist, Courtney",
+            "Schilling, M. Wes"
+          ],
+          "cited_by": 0,
+          "term_overlap": 11,
+          "open_access": "https://doi.org/10.22175/mmb.26539",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7236782687"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "23bd567f75ffaaf9",
       "agrovoc": [
         "c_1391"
@@ -23242,6 +24036,90 @@
       "last_seen": "2026-12-22"
     },
     {
+      "id": "5f8efff7f2deb71a",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "Hazelnut Production and Commercialization Pathways in the Midwest and Eastern United States — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "hazelnut"
+      ],
+      "evidence": [
+        "https://doi.org/10.21273/horttech06034-26"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.21273/horttech06034-26",
+      "development_title": "Hazelnut Production and Commercialization Pathways in the Midwest and Eastern United States",
+      "development_region": "ABD",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Hazelnut Production and Commercialization Pathways in the Midwest and Eastern United States"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/26692",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Fındık Alanlarının Coğrafi Dağılışı ve Üretimi - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://fiskobirlik.com.tr/tr/Findik-Yetistiriciligi",
+          "domain": "fiskobirlik.com.tr",
+          "title": "Fındık Yetiştiriciliği | FİSKOBİRLİK GENEL MÜDÜRLÜĞÜ",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/findik-yetistiriciligine-dair-her-sey-findik-nasil-yetistirilir",
+          "domain": "hektas.com.tr",
+          "title": "Fındık Yetiştiriciliğine Dair Her Şey: Fındık Nasıl Yetiştirilir? - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.21273/horttech06034-26",
+          "url": "https://doi.org/10.21273/horttech06034-26",
+          "title": "Hazelnut Production and Commercialization Pathways in the Midwest and Eastern United States",
+          "year": 2026,
+          "venue": "HortTechnology",
+          "authors": [
+            "Caruthers, Andria",
+            "Borrero, Hernán",
+            "Skevas, Theodoros",
+            "Revord, Ronald S.",
+            "Molnar, Thomas J."
+          ],
+          "cited_by": 0,
+          "term_overlap": 8,
+          "open_access": "https://doi.org/10.21273/horttech06034-26",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250376419"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "659349363451359e",
       "agrovoc": [
         "c_6145"
@@ -23839,6 +24717,90 @@
       "last_seen": "2026-12-17"
     },
     {
+      "id": "7d5e1799d6b82e63",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "Will 2027 bring cattle herd expansion? — Türkiye karşılığı bulunamadı",
+      "topic": "feed",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1002/agr.70184",
+        "https://www.beefmagazine.com/market-news/will-2027-bring-cattle-herd-expansion-"
+      ],
+      "evidence_publishers": [
+        "beefmagazine.com",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.beefmagazine.com/market-news/will-2027-bring-cattle-herd-expansion-",
+      "development_title": "Will 2027 bring cattle herd expansion?",
+      "development_region": "Dünya",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Will 2027 bring cattle herd expansion?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
+          "domain": "emekyem.com.tr",
+          "title": "Büyükbaş Yemleri - Emek Yem",
+          "turkish_domain": true,
+          "last_seen": "20261222T011011Z"
+        },
+        {
+          "url": "https://kayseriyem.com.tr/sigir-besi-konsantre-yemi",
+          "domain": "kayseriyem.com.tr",
+          "title": "Sığır Besi Konsantre Yemi | Kayseri Yem A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261222T011011Z"
+        },
+        {
+          "url": "https://www.ankarayem.com.tr/soylum-sigir-besi-yemi-50.html",
+          "domain": "ankarayem.com.tr",
+          "title": "Soylum Sığır Besi Yemi - Ankara Yem",
+          "turkish_domain": true,
+          "last_seen": "20261222T011011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1002/agr.70184",
+          "url": "https://doi.org/10.1002/agr.70184",
+          "title": "Culling the Capital Stock: Asset Specificity and the Margins of Herd Liquidation in China's Beef Cattle Sector",
+          "year": 2026,
+          "venue": "Agribusiness",
+          "authors": [
+            "Zhao, Kai"
+          ],
+          "cited_by": 0,
+          "term_overlap": 2,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7225759296"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "80df3ba1cb824bb2",
       "agrovoc": [
         "c_6145"
@@ -23960,6 +24922,161 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7250393883"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "8d98386ed98089a1",
+      "agrovoc": [
+        "c_4826"
+      ],
+      "type": "practice_absent",
+      "title": "Effects of Milk or Yogurt Supplementation on Bone Health, Body Composition, and Gut Microbiota in Canadian Young Adults: Protocol for a Three-Arm Parallel-Group Randomized Controlled Trial — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "dairy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.ebiom.2021.103284",
+        "https://doi.org/10.1016/j.foodres.2025.117364",
+        "https://doi.org/10.2196/101497"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.2196/101497",
+      "development_title": "Effects of Milk or Yogurt Supplementation on Bone Health, Body Composition, and Gut Microbiota in Canadian Young Adults: Protocol for a Three-Arm Parallel-Group Randomized Controlled Trial",
+      "development_region": "ABD",
+      "development_published": "2026-11-25",
+      "world_titles": [
+        "Effects of Milk or Yogurt Supplementation on Bone Health, Body Composition, and Gut Microbiota in Canadian Young Adults: Protocol for a Three-Arm Parallel-Group Randomized Controlled Trial"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://veriportali.tuik.gov.tr/tr/press/58076/metadata",
+          "domain": "veriportali.tuik.gov.tr",
+          "title": "Süt ve Süt Ürünleri Üretimi - Mayıs 2026 - Veri Portalı - TÜİK",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://www.bizimtoptan.com.tr/sarkuteri-kahvaltilik/sut-ve-sut-urunleri",
+          "domain": "bizimtoptan.com.tr",
+          "title": "Süt ve Süt Ürünleri & Fiyatları | Bizim Toptan Market",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://www.migros.com.tr/sut-c-6c",
+          "domain": "migros.com.tr",
+          "title": "Süt Çeşitleri ve Fiyatları - Migros",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.2196/101497",
+          "url": "https://doi.org/10.2196/101497",
+          "title": "Effects of Milk or Yogurt Supplementation on Bone Health, Body Composition, and Gut Microbiota in Canadian Young Adults: Protocol for a Three-Arm Parallel-Group Randomized Controlled Trial",
+          "year": 2026,
+          "venue": "JMIR Research Protocols",
+          "authors": [
+            "Uzair, Sidra Aftab",
+            "Monroy-Valle, Michele",
+            "Shafiee, Mojtaba",
+            "Longworth, Zoe L",
+            "Karbin, Karim",
+            "Saha, Monidipa",
+            "Sharifan, Payam",
+            "Chilibeck, Philip D",
+            "Clarke, Sandra T",
+            "Lepp, Dion",
+            "Ramdath, D Dan",
+            "Erlandson, Marta C",
+            "Lane, Ginny",
+            "Baxter-Jones, Adam D G",
+            "Terranegra, Annalisa",
+            "Siqueira, Walter Luiz",
+            "Vatanparast, Hassan"
+          ],
+          "cited_by": 0,
+          "term_overlap": 21,
+          "open_access": "https://doi.org/10.2196/101497",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7214581485"
+        },
+        {
+          "doi": "10.1016/j.foodres.2025.117364",
+          "url": "https://doi.org/10.1016/j.foodres.2025.117364",
+          "title": "Fermented probiotic dairy products with buriti and orange byproducts enhance gut and bone health",
+          "year": 2025,
+          "venue": "Food Research International",
+          "authors": [
+            "Graça, Juliana S.",
+            "Sachinelli, Lucas D.S.",
+            "Tobar, Natália",
+            "Guadagnini, Dioze",
+            "Cabral, Lucélia",
+            "Noronha, Melline F.",
+            "Coutinho, Luiz L.",
+            "Cazarin, Cínthia B.B.",
+            "Bogusz-Junior, Stanislau",
+            "Belangero, William D.",
+            "Brunetto, Sergio Q.",
+            "Pimentel, Tatiana C.",
+            "Saad, Mario J.A.",
+            "Sant'Ana, Anderson S."
+          ],
+          "cited_by": 8,
+          "term_overlap": 3,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4413389202"
+        },
+        {
+          "doi": "10.1016/j.ebiom.2021.103284",
+          "url": "https://doi.org/10.1016/j.ebiom.2021.103284",
+          "title": "Multi-omics analyses reveal relationships among dairy consumption, gut microbiota and cardiometabolic health",
+          "year": 2021,
+          "venue": "eBioMedicine",
+          "authors": [
+            "Shuai, Menglei",
+            "Zuo, Luo-Shi-Yuan",
+            "Miao, Zelei",
+            "Gou, Wanglong",
+            "Xu, Fengzhe",
+            "Jiang, Zengliang",
+            "Ling, Chu-wen",
+            "Fu, Yuanqing",
+            "Xiong, Feng",
+            "Chen, Yu-ming",
+            "Zheng, Ju-Sheng"
+          ],
+          "cited_by": 65,
+          "term_overlap": 3,
+          "open_access": "https://www.thelancet.com/article/S2352396421000773/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3138331009"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -24674,7 +25791,31 @@
           "openalex": "https://openalex.org/W7242599711"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/pub/ijaws/article/1052823",
+          "domain": "dergipark.org.tr",
+          "title": "Türkiye'de Sığır Yetiştiricilerinin Irk Tercihleri ve Nedenleri - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://haber.sol.org.tr/haber/hayvancilikta-da-disa-bagimliyiz-turkiye-canli-sigir-ithalatinda-dunya-sampiyonu-400276",
+          "domain": "haber.sol.org.tr",
+          "title": "Hayvancılıkta da dışa bağımlıyız: Türkiye, canlı sığır ithalatında ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        },
+        {
+          "url": "https://tuketbir.org.tr/duyurular/2026-yili-ithal-besilik-sigir-satisi-ve-kesimlik-sigir-temini-hakkinda-duyuru/90",
+          "domain": "tuketbir.org.tr",
+          "title": "2026 Yılı İthal Besilik Sığır Satışı ve Kesimlik Sığır Temini Hakkında ...",
+          "turkish_domain": true,
+          "last_seen": "20261222T002011Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "a8c587b16e57e503",
@@ -25072,21 +26213,21 @@
           "domain": "okuldisiogrenme.eba.gov.tr",
           "title": "Tarım Kredi Süt Fabrikası | ODÖO - Okul Dışı Öğrenme Ortamları",
           "turkish_domain": true,
-          "last_seen": "20261218T205334Z"
+          "last_seen": "20261222T011011Z"
         },
         {
           "url": "https://tarimkredi.org.tr/",
           "domain": "tarimkredi.org.tr",
           "title": "Tarım Kredi",
           "turkish_domain": true,
-          "last_seen": "20261218T205334Z"
+          "last_seen": "20261222T011011Z"
         },
         {
           "url": "https://www.tksut.com.tr/",
           "domain": "tksut.com.tr",
           "title": "Tarım Kredi Süt A.Ş.",
           "turkish_domain": true,
-          "last_seen": "20261218T205334Z"
+          "last_seen": "20261222T011011Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -26913,7 +28054,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/tr/pub/gbad/article/870224",
@@ -27786,7 +28927,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 312,
+    "practice_absent": 321,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
