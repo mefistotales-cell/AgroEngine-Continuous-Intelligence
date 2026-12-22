@@ -4,6 +4,8 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 
+import pytest
+
 from app import arastirma_kuyrugu as aq, cozum_kesfi, cozum_uretici as cu, knowledge, makale, multilingual_pilot as mp, panel_besleme as pb
 from app.analysis_queue import Queue
 from tests.ornek_yazi import UYGUN, yazi
@@ -116,3 +118,28 @@ def test_ozel_arama_sozlugun_yerine_gecer(monkeypatch):
     monkeypatch.setattr(mp, "SAGLAYICILAR", {"crossref": ara})
     r = cozum_kesfi.kesfet("soru", "fiyat_dususu", "pepper", istemci=object(), metin_ust=0, arama=ARAMA)
     assert sorgu == [ARAMA] and [a["doi"] for a in r["adaylar"]] == ["10.1/a"]
+
+
+def test_cumle_icindeki_kaynak_numarasi_sayi_iddiasi_sayilmaz(tmp_path):
+    """Sunucuda üç çözümlemenin üçü "Bulgularda geçmeyen sayı: 1, 10, 11, 12" diye reddedildi; hepsi bulgu numarasıydı."""
+    db = _hazine(tmp_path)
+    y = _cevap()
+    y["nedenler"][1].update(aciklama="Bulgu 1 ve 3'e göre tek alıcı fiyatı düşürüyor (Bulgu 2). Depo eksikliği bunu ağırlaştırıyor [2-3].", kaynak=[])
+    y["proje"]["adimlar"] = ["1. Grubu kur", "2) Depoyu kirala [2]"]
+    r, cagri = _calis(tmp_path, db, y)
+    assert r["cozum"] == 1 and len(cagri) == 1, "düzeltme istenmez"
+    n = cagri.yazi[0]["notlar"]
+    assert n["nedenler"][1] == {"ad": "Tek alıcı", "aciklama": "Bulgu göre tek alıcı fiyatı düşürüyor. Depo eksikliği bunu ağırlaştırıyor.", "dayanak": [1, 2, 3]}
+    assert n["ornek_proje"]["adimlar"] == ["Grubu kur", "Depoyu kirala"]
+
+
+@pytest.mark.parametrize("cumle", ["Verim 14 kat arttı.", "Bulgu 9 bunu gösteriyor.", "Kayıp azaldı [12].", "Bulgu 2,5 kat artış gösteriyor.",
+                                   "Bulgular 3 % artış veriyor.", "Depo 2 ay yetiyor.", "3 numaralı parsel verimli."])
+def test_gosterim_olmayan_ya_da_olmayan_bulguyu_gosteren_sayi_yine_reddedilir(cumle):
+    y = cu.kaynaklari_ayir(_cevap(ciftci_ne_yapabilir=[cumle]), 3)
+    assert any(s.startswith("Bulgularda geçmeyen sayı") for s in cu.suzgec(y, [{}] * 3, "{}")), y["ciftci_ne_yapabilir"]
+
+
+def test_sirasi_tutmayan_adim_numarasi_atilmaz():
+    y = cu.kaynaklari_ayir(_cevap(ciftci_ne_yapabilir=["5. sulamadan sonra gübre verir"]), 3)
+    assert y["ciftci_ne_yapabilir"] == ["5. sulamadan sonra gübre verir"]
