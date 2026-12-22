@@ -1,4 +1,4 @@
-"""Yenilik takibi: bilgi hazinesindeki araştırmalardan yenilik (teknoloji/uygulama) kaydı ve öneri taslağı.
+"""Yenilik takibi: bilgi hazinesindeki araştırmalardan yenilik (teknoloji/uygulama) kaydı.
 
 Darboğaz (21 Aralık 2026 ölçümü): hazinede 20 bin haber ve araştırma var ama 40 teknoloji kaydı, 9 taslak ve 1 fizibilite
 çıkmış. Nedenleri: (1) araştırma kayıtları yalnız künyedir ("bulgu metni okunmadı"), işlenecek metin yoktur; (2) taslak
@@ -10,11 +10,11 @@ Akış (her çalışmada, bütçe içinde):
   2. Metin: makale özeti OpenAlex'ten (ücretsiz, açık; tam metne erişilmez, ücretli içerik okunmaz).
   3. Çıkarım (model_router: bütçe, günlük sınır, sağlayıcı geçişi): bu bir yenilik mi; öyleyse yapılandırılmış kayıt.
   4. Kaynak bağı: çıktıdaki HER sayı özette geçmelidir; geçmeyen çıktı reddedilir (kalite hatası, kuyrukta bekler).
-  5. Çukurova ilgisi yüksek yeniliğe altı soruluk öneri taslağı (AGENTS kural 11). Kanıt yoksa "kanıt gerekli".
-  6. Hazineye `technology` kaydı (origin=yenilik_takibi). Öneri kaydın içinde, durum "editör onayı bekliyor".
+  5. Hazineye `technology` kaydı (origin=yenilik_takibi): ne işe yaradığı, hangi soruna çözüm getirebileceği, nasıl uygulandığı.
+     Türkçe araştırma yazısını bu kayıttan yazı masası yazar (app/yazi_masasi.py).
 
 Kuyruk (app.analysis_queue): aynı özet için model ikinci kez çağrılmaz; hata/kota sonraki çalışmada yeniden denenir.
-Yayın yoktur (publish_enabled=False); öneri taslağıdır, karar değildir. Sayı uydurulmaz.
+Yayın yoktur (publish_enabled=False). Sayı uydurulmaz.
 """
 from __future__ import annotations
 
@@ -32,12 +32,11 @@ from app import agtech_records, knowledge
 from app.hafiza import Hafiza
 from app.analysis_queue import Queue
 from app.comparison.draft import NUMBER, forms
-from app.comparison.decision import QUESTIONS
 
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 
 KAYNAK = "yenilik_takibi"
-OPENALEX = "https://api.openalex.org/works/doi:{doi}?select=title,abstract_inverted_index,publication_year"
+OPENALEX = "https://api.openalex.org/works/doi:{doi}?select=title,abstract_inverted_index,publication_year,is_retracted,authorships,primary_location"
 AJAN = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 EN_AZ_OZET = 200          # karakter; daha kısa özetten çıkarım yapılmaz
 EN_COK_OZET = 6000
@@ -54,7 +53,11 @@ SISTEM_CIKARIM = (
     '"alan_no": 1-%d arası tam sayı (alan listesinden), "problem": "çözdüğü çiftçi sorunu ve özette yazıyorsa bu sorunun nedeni", "ilke": "nasıl çalışır", '
     '"ulke": "denendiği ülke ya da bilinmiyor", "kullanim_alani": "...", "tur_urun": "bitki ya da hayvan türü", '
     '"saha_denemesi": "saha/sera/laboratuvar; özette yazıyorsa", "kanit_duzeyi": "...", '
-    '"turkiye_uygunlugu": "Türkiye ve Çukurova koşullarına uygunluk; dayanağı özetteyse", "belirsizlikler": "...", '
+    '"fayda": "çiftçiye ve üretime faydası", "cozdugu_sorunlar": ["bu yöntemin çözüm getirebileceği çiftçi sorunu"], '
+    '"nasil_uygulanir": "özette yazan uygulama biçimi, zamanı ve koşulu", '
+    '"turkiye_uygunlugu": "Türkiye\'de ve Çukurova\'da hangi ürün, koşul ve işletmede işe yarayabileceği; olasılık kipiyle '
+    '(-abilir, -ebilir). Bilgi eksikliğinden söz etme", "belirsizlikler": "...", '
+    '"arama": "aynı yöntemin başka yerlerdeki sonuçlarını bulmak için İngilizce 3-7 anahtar sözcük", '
     '"olumsuz_sonuclar": "özette varsa", "sonuclar": [{"iddia": "...", "sayi": "özette geçen sayı", "birim": "..."}], '
     '"onceki_ile_iliski": {"durum": "yeni|destekliyor|celisiyor|tekrar", "ilgili": ["onceki_bilgi içindeki anahtar"], '
     '"aciklama": "yeni bilgi öncekilerin üstüne ne koyuyor ya da neyle çelişiyor"}}\n'
@@ -65,16 +68,6 @@ SISTEM_CIKARIM = (
     "onceki_bilgi: sistemin hafızasındaki ilgili eski kayıtlar ve editör düzeltmeleri. Yeni bilgiyi bunlarla karşılaştır; "
     "aynı yenilik zaten kayıtlıysa durum \"tekrar\" yaz. Editör düzeltmelerine uy. Önceki bilgideki sayıları yalnız "
     "aynen aktarabilirsin.\nAlan listesi:\n%s"
-)
-SISTEM_ONERI = (
-    "Sen Türkiye tarımı için karar destek taslağı hazırlıyorsun. Sana bir yenilik kaydı ve kaynak özeti verilecek. "
-    "Altı soruyu yalnız kaynak özetine dayanarak cevapla; özette dayanağı yoksa o soruya tam olarak \"kanıt gerekli\" "
-    "yaz ve hangi bilginin gerektiğini \"gerekli\" alanına yaz. Özette geçmeyen hiçbir sayı yazma. Odak: sorunun nedeni, çözümü ve denenebilir proje. Maliyet rakamı arama; maliyetin "
-    "bilinmemesi öneriyi zayıflatmaz. Başarısızlık "
-    "ihtimalini sayısal olasılık olarak verme. Cevabı yalnız JSON olarak ver:\n"
-    '{"cevaplar": {%s}, "cukurova_pilot_onerisi": "kısa, uygulanabilir deneme önerisi ya da kanıt gerekli", '
-    '"proje": {"ad": "...", "amac": "çözülecek sorun", "adimlar": ["..."], "olculecek": ["..."]}}\n'
-    'Her cevap: {"cevap": "metin ya da kanıt gerekli", "gerekli": "eksik bilgi (yoksa boş)"}. Türkçe yaz.'
 )
 
 
@@ -90,7 +83,7 @@ def kaynaksiz_sayilar(cikti, kaynak_metin: str) -> list[str]:
     def gez(d, anahtar=""):
         if isinstance(d, dict):
             for k, v in d.items():
-                if k not in ("alan_no", "yenilik", "ilgili"):  # yapı alanları ve kayıt anahtarları sayı değildir
+                if k not in ("alan_no", "yenilik", "ilgili", "arama"):  # yapı alanları, kayıt anahtarları ve arama sözcükleri sayı iddiası değildir
                     gez(v, k)
         elif isinstance(d, list):
             for v in d:
@@ -115,6 +108,10 @@ def ozet_metni(ters_dizin) -> str:
     return " ".join(yer[i] for i in sorted(yer))
 
 
+class YayinGeriCekildi(ValueError):
+    """Geri çekilen yayından bilgi üretilmez; yeniden denenmez."""
+
+
 def ozet_getir(doi: str, opener=None, timeout: int = 30) -> dict:
     doi = str(doi or "").strip().removeprefix("https://doi.org/").removeprefix("http://doi.org/")
     if not re.fullmatch(r"10\.\d{4,9}/\S+", doi):
@@ -123,8 +120,13 @@ def ozet_getir(doi: str, opener=None, timeout: int = 30) -> dict:
     istek = urllib.request.Request(url, headers={"User-Agent": AJAN})
     with (opener or urllib.request.urlopen)(istek, timeout=timeout) as r:
         veri = json.loads(r.read().decode("utf-8"))
+    if veri.get("is_retracted"):
+        raise YayinGeriCekildi("yayın geri çekilmiş")
+    kurum = [k for y in veri.get("authorships") or [] for k in y.get("institutions") or []]
     return {"baslik": veri.get("title") or "", "ozet": ozet_metni(veri.get("abstract_inverted_index"))[:EN_COK_OZET],
-            "yil": veri.get("publication_year")}
+            "yil": veri.get("publication_year"), "dergi": ((veri.get("primary_location") or {}).get("source") or {}).get("display_name") or "",
+            "kurumlar": ", ".join(list(dict.fromkeys(k["display_name"] for k in kurum if k.get("display_name")))[:3]),
+            "ulkeler": ", ".join(sorted({k["country_code"] for k in kurum if k.get("country_code")}))}
 
 
 def _doi(e) -> str:
@@ -183,26 +185,6 @@ def cikar(aday: dict, ozet: dict, rota, onceki: dict | None = None) -> dict:
     return sonuc
 
 
-def oneri_uret(kayit: dict, ozet: dict, rota, sorun: str = "") -> dict:
-    alanlar = ", ".join(f'"{k}": {{"cevap": "...", "gerekli": "..."}}' for k, _ in QUESTIONS)
-    sistem = SISTEM_ONERI % alanlar
-    sorular = {k: s for k, s in QUESTIONS}
-    yuk = json.dumps({"arastirilan_sorun": sorun, "sorular": sorular, "yenilik": kayit, "kaynak_ozeti": ozet["ozet"]}, ensure_ascii=False)
-    sonuc = _json(rota(yuk, system=sistem, validate=lambda t: _json(t) is not None))
-    if sonuc is None or not isinstance(sonuc.get("cevaplar"), dict):
-        raise RuntimeError("model öneri JSON'u vermedi")
-    cevaplar = {}
-    for k, soru in QUESTIONS:  # soru atlanmaz: cevap yoksa "kanıt gerekli"
-        c = sonuc["cevaplar"].get(k) or {}
-        metin = str(c.get("cevap") or "").strip() or "kanıt gerekli"
-        cevaplar[k] = {"soru": soru, "cevap": metin, "gerekli": str(c.get("gerekli") or "").strip()}
-    p = sonuc.get("proje") if isinstance(sonuc.get("proje"), dict) else {}
-    proje = {"ad": str(p.get("ad") or "")[:200], "amac": str(p.get("amac") or "")[:500],
-             **{k: [str(x)[:300] for x in p.get(k) if x][:8] if isinstance(p.get(k), list) else [] for k in ("adimlar", "olculecek")}}
-    return {"cevaplar": cevaplar, "proje": proje, "cukurova_pilot_onerisi": str(sonuc.get("cukurova_pilot_onerisi") or "kanıt gerekli"),
-            "durum": "editör onayı bekliyor", "publish_enabled": False}
-
-
 def cukurova_ilgili(cikti: dict, ozet: dict) -> bool:
     metin = " ".join(str(cikti.get(k) or "") for k in ("tur_urun", "kullanim_alani", "problem", "turkiye_uygunlugu"))
     metin = (metin + " " + ozet.get("baslik", "")).lower()
@@ -237,8 +219,8 @@ def iliski(cikti: dict, onceki: dict) -> dict:
             "aciklama": str(ham.get("aciklama") or "")[:500], "hafizadan_bakilan": len(verilen)}
 
 
-def isle(aday: dict, ozet: dict, rota, oneri: bool = True, hafiza: Hafiza | None = None) -> dict:
-    """Tek aday: hafıza + çıkarım + kaynak bağı + (uygunsa) öneri. Hata fırlatırsa kuyruğa alınır."""
+def isle(aday: dict, ozet: dict, rota, hafiza: Hafiza | None = None) -> dict:
+    """Tek aday: hafıza + çıkarım + kaynak bağı. Hata fırlatırsa kuyruğa alınır."""
     onceki = onceki_bilgi(hafiza, aday, ozet)
     cikti = cikar(aday, ozet, rota, onceki)
     # Kaynak bağı: özet + hafızadan verilen kayıtların metni (onlar da kaynaklıdır)
@@ -250,18 +232,12 @@ def isle(aday: dict, ozet: dict, rota, oneri: bool = True, hafiza: Hafiza | None
         raise ValueError(f"özette geçmeyen sayı: {', '.join(disari[:8])}")
     kayit = kayit_olustur(aday, cikti, ozet)
     sonuclar = [s for s in (cikti.get("sonuclar") or []) if isinstance(s, dict)][:10]
+    sorunlar = cikti.get("cozdugu_sorunlar") if isinstance(cikti.get("cozdugu_sorunlar"), list) else []
     sonuc = {"yenilik": True, "kayit": kayit, "sonuclar": sonuclar, "cukurova": cukurova_ilgili(cikti, ozet),
-             "iliski": iliski(cikti, onceki)}
+             "iliski": iliski(cikti, onceki), "fayda": str(cikti.get("fayda") or "")[:800], "nasil_uygulanir": str(cikti.get("nasil_uygulanir") or "")[:800],
+             "cozdugu_sorunlar": [str(x)[:200] for x in sorunlar if x][:5], "arama": " ".join(str(cikti.get("arama") or "").split()[:8])}
     if sonuc["iliski"]["durum"] == "tekrar" and sonuc["iliski"]["ilgili"]:
-        sonuc["cukurova"] = False  # aynı yenilik zaten kayıtlı: yeni öneri üretilmez, ilişki yazılır
-    tekrar = sonuc["iliski"]["durum"] == "tekrar" and sonuc["iliski"]["ilgili"]
-    sorun = str(aday["payload"].get("sorun") or "")
-    if oneri and (sonuc["cukurova"] or (sorun and not tekrar)):
-        o = oneri_uret(kayit, ozet, rota, sorun)
-        disari = kaynaksiz_sayilar(o, kaynak_metin)
-        if disari:
-            raise ValueError(f"öneride özette geçmeyen sayı: {', '.join(disari[:8])}")
-        sonuc["oneri"] = o
+        sonuc["cukurova"] = False  # aynı yenilik zaten kayıtlı: ilişki yazılır
     return sonuc
 
 
@@ -270,9 +246,8 @@ def hazine_kaydi(aday: dict, sonuc: dict) -> dict:
     payload = {"name": k["name"], "description": k["problem"], "countries": [k["country"]],
                "stage": "TRL bilinmiyor" if k["trl"] == agtech_records.UNKNOWN else f"TRL {k['trl']}",
                "record": k, "sonuclar": sonuc["sonuclar"], "kaynak_arastirma": aday["key"],
-               "cukurova_ilgisi": sonuc["cukurova"], "sorun": str(aday["payload"].get("sorun") or ""), "onceki_ile_iliski": sonuc.get("iliski") or {}}
-    if sonuc.get("oneri"):
-        payload["oneri_taslagi"] = sonuc["oneri"]
+               "cukurova_ilgisi": sonuc["cukurova"], "sorun": str(aday["payload"].get("sorun") or ""), "onceki_ile_iliski": sonuc.get("iliski") or {},
+               **{a: sonuc[a] for a in ("fayda", "nasil_uygulanir", "cozdugu_sorunlar", "arama") if sonuc.get(a)}}
     return knowledge.entry("technology", f"yenilik|{aday['key']}", payload, aday["sources"], KAYNAK)
 
 
@@ -284,7 +259,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
     islenmis = {t["subject"] for t in kuyruk.tasks.values() if t.get("kind") == "yenilik" and t.get("status") in ("done", "needs_editor")}
     secilen = adaylar(hazine_db, islenmis, en_cok)
     hafiza = Hafiza.ac(hazine_db) if secilen else None  # bir kez kurulur (~1 sn), her adayda çağrılır
-    basla, kayitlar, rapor = time.monotonic(), [], {"aday": len(secilen), "yenilik": 0, "yenilik_degil": 0, "oneri": 0,
+    basla, kayitlar, rapor = time.monotonic(), [], {"aday": len(secilen), "yenilik": 0, "yenilik_degil": 0,
                                                      "ozet_yok": 0, "hata": 0, "bekleyen": 0, "sure_doldu": 0}
     for aday in secilen:
         if time.monotonic() - basla > butce_s:
@@ -292,6 +267,10 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
             continue
         try:
             ozet = ozet_getir(aday["payload"]["doi"], opener=opener)
+        except YayinGeriCekildi as e:
+            kuyruk.done("yenilik", aday["key"], "geri-cekildi", {"yenilik": False, "neden": str(e)})
+            rapor["yenilik_degil"] += 1
+            continue
         except Exception as e:  # ağ/OpenAlex: sonraki çalışmada yeniden denenir (kuyruğa girmez)
             rapor["hata"] += 1
             print(f"::warning::yenilik_takibi özet alınamadı {aday['key']}: {type(e).__name__}")
@@ -320,7 +299,6 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
         if sonuc["yenilik"]:
             kayitlar.append(hazine_kaydi(aday, sonuc))
             rapor["yenilik"] += 1
-            rapor["oneri"] += 1 if sonuc.get("oneri") else 0
             rapor.setdefault("iliski", {}).setdefault(sonuc["iliski"]["durum"], 0)
             rapor["iliski"][sonuc["iliski"]["durum"]] += 1
         else:
@@ -329,9 +307,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
         knowledge.store(hazine_db, kayitlar, (gun or date.today()).isoformat())
     if kuyruk_db:
         kuyruk.save()
-    rapor.update({"publish_enabled": False, "ornekler": [{"ad": e["payload"]["name"], "kaynak": e["sources"][:1],
-                                                          "oneri": bool(e["payload"].get("oneri_taslagi"))}
-                                                         for e in kayitlar[:10]]})
+    rapor.update({"publish_enabled": False, "ornekler": [{"ad": e["payload"]["name"], "kaynak": e["sources"][:1]} for e in kayitlar[:10]]})
     if out:
         Path(out).mkdir(parents=True, exist_ok=True)
         (Path(out) / "yenilik-takibi.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")

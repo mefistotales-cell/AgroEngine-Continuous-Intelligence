@@ -29,7 +29,9 @@ bağımsız bir tarım bilgi kurumu olacak.
 
 1. **Araştır:** motorlar `config/sorunlar.json` sorunlarını arar (`arastirma_kuyrugu`, `cozum_kesfi`).
 2. **Öğren:** bulunan her bilgi kaynağıyla tek yerde, bilgi hazinesinde birikir (`knowledge`, `hafiza`).
-3. **Üret:** yapay zekâ neden, çözüm ve proje yazar (`cozum_uretici`).
+3. **Üret:** yapay zekâ neden, çözüm ve projeyi çözümler (`cozum_uretici`); bundan haber niteliğinde araştırma yazısı çıkar
+   (`makale`, `yazi_masasi`). Yazı soru sormaz, konuları bağlar, uygulanabilirliği araştırır (`uygulanabilirlik`), Türkiye'de faydasını
+   ve uygulanışını anlatır.
 4. **Eksiğini gör:** bilmediği noktayı yeni araştırma görevi yapar, motorlar yeniden çalışır.
 5. **Tamamla:** cevap gelince yazıyı yeniler; ertesi ay önceki çözümün üstüne koyarak ilerler.
 
@@ -41,5 +43,6 @@ bağımsız bir tarım bilgi kurumu olacak.
 
 ## Dürüstlük kuralları
 
-- Kaynaksız sayı yazılmaz. Yapay zekânın kaynaksız çözümü "yapay zekâ önerisi, kanıt gerekli" diye ayrılır.
+- Kaynaksız sayı yazılmaz. Araştırmaya dayanmayan çözüm yazıda olasılık kipiyle geçer; hangileri olduğu editörün doğrulama
+  notunda tek tek yazılır.
 - Kişi ya da şirket adı vererek suçlama yazılmaz.

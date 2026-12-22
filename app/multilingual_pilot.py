@@ -174,7 +174,7 @@ def _kayit(saglayici, doi=None, kimlik=None, baslik="", ozet="", yil=None, dil=N
 
 
 def openalex_ara(ist, sorgu, n=10, dil=None, yildan=2005):
-    f = [f"from_publication_date:{yildan}-01-01", "type:article|review|book-chapter|report"]
+    f = [f"from_publication_date:{yildan}-01-01", "type:article|review|book-chapter|report", "is_retracted:false"]
     if dil:
         f.append(f"language:{dil}")
     url = "https://api.openalex.org/works?" + _up.urlencode(

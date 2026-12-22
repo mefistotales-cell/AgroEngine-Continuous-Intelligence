@@ -4,23 +4,22 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 
-from app import arastirma_kuyrugu as aq, cozum_kesfi, cozum_uretici as cu, knowledge, multilingual_pilot as mp, panel_besleme as pb
+from app import arastirma_kuyrugu as aq, cozum_kesfi, cozum_uretici as cu, knowledge, makale, multilingual_pilot as mp, panel_besleme as pb
 from app.analysis_queue import Queue
+from tests.ornek_yazi import UYGUN, yazi
 
 T0 = datetime(2026, 12, 22, 10, 0, tzinfo=timezone.utc)
-UYGUN = {"verdict": "uygun", "issues": []}
 UZUN = "Üretici ürünü aynı dönemde ve tek alıcıya sattığı için pazarlık gücü zayıf kalıyor. " * 3
 ARAMA = "pepper cooperative storage price"
 
 
 def _cevap(**degis):
     madde = lambda ad, *k: {"ad": ad, "aciklama": UZUN, "kaynak": list(k)}
-    return {"baslik": "Biber çiftçide neden para etmiyor", "kisaca": UZUN, "turkiye_nerede": UZUN, "sonuc": UZUN,
-            "nedenler": [madde("Hasat yığılması", 1), madde("Tek alıcı")],
+    return {"nedenler": [madde("Hasat yığılması", 1), madde("Tek alıcı")],
             "cozumler": [madde("Ortak depo", 2), madde("Sözleşmeli üretim", 3), madde("Köy kurutma birimi")],
             "ciftci_ne_yapabilir": ["Komşularıyla ortak satış yapabilir"], "yetkililerden_istenen": ["Bakanlıktan depo desteği"],
             "proje": {"ad": "Ortak depo", "amac": "Satışı yaymak", "adimlar": ["Grubu kur"], "olculecek": ["Satış fiyatı"]},
-            "riskler": ["Depo boş kalabilir"], "bilinmeyenler": [{"soru": "Ortak depo fiyatı artırıyor mu?", "arama": ARAMA}], **degis}
+            "bilinmeyenler": [{"soru": "Ortak depo fiyatı artırıyor mu?", "arama": ARAMA}], **degis}
 
 
 def _bulgu(i, gorev="sor-biber-para-etmiyor-202612"):
@@ -35,12 +34,16 @@ def _hazine(tmp_path, n=3):
     return db
 
 
-def _calis(tmp_path, db, *cevaplar, denetci=UYGUN):
-    cagri, sira = [], list(cevaplar)
+def _calis(tmp_path, db, *cevaplar, denetci=UYGUN, makaleler=()):
+    """Çözümleme çağrıları `cagri` listesine, yazı çağrıları `cagri.yazi` listesine düşer."""
+    cagri, sira, metin = type("Cagri", (list,), {})(), list(cevaplar), list(makaleler) or [yazi("sorun", kaynak=(1, 2))]
+    cagri.yazi = []
 
     def rota(p, system=None, validate=None):
-        cagri.append(json.loads(p))
-        return json.dumps(sira.pop(0) if len(sira) > 1 else sira[0])
+        coz = system == cu.SISTEM
+        (cagri if coz else cagri.yazi).append(json.loads(p))
+        liste = sira if coz else metin
+        return json.dumps(liste.pop(0) if len(liste) > 1 else liste[0])
     r = cu.calistir(tmp_path / "o", db, db, str(tmp_path / "k.sqlite"), rota=rota, simdi=T0,
                     denetci=lambda payload, system, validate: json.dumps(denetci))
     return r, cagri
@@ -51,11 +54,14 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     r, cagri = _calis(tmp_path, db, _cevap())
     assert r["cozulen"] == ["biber-para-etmiyor"] and r["cozum"] == 1 and r["yeni_arastirma"] == 1 and "yem-pahali-sut" in r["kaynak_bekliyor"]
     s = Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]
-    assert "Köy kurutma birimi" in s["govde"] and cu.ONERI_ETIKETI in s["govde"] and "[2] https://doi.org/" in s["govde"]
-    for b in ("Türkiye nerede, neden ileride değil", "Çiftçi ne yapabilir", "Yetkililerden ne isteniyor", "Henüz bilmediklerimiz"):
-        assert b in s["govde"]
+    assert s["bicim"] == makale.BICIM and "Ortak depo satışı yıla yayıyor" in s["govde"] and "Pepper study 612 " in s["govde"]
+    assert "?" not in s["govde"] and s["oneriler"] == ["Tek alıcı", "Köy kurutma birimi"] and s["cozumler"][0] == "Ortak depo"
+    yuk = cagri.yazi[0]
+    assert [k["tur"] for k in yuk["kaynaklar"]] == ["araştırma bulgusu"] * 3 + ["Türkiye üretimi", "Türkiye iklimi"], "biber haritası eklenir"
+    assert yuk["notlar"]["cozumler"][0]["dayanak"] == [2] and yuk["notlar"]["cozumler"][2]["dayanak"] == cu.ONERI
+    assert "bilinmeyenler" not in yuk["notlar"], "bilinmeyen nokta yazıya değil araştırmaya gider"
     (panel,) = pb.adaylar(db)
-    assert panel["category"] == "Çözüm önerisi" and "Ortak depo" in panel["tr_cukurova_eval"]
+    assert panel["category"] == "Çözüm yazısı" and "yapay zekânın önerdiği maddeler: Tek alıcı; Köy" in panel["source_verification_note"]
     assert _calis(tmp_path, db, _cevap())[0]["guncel"] == 1  # yeni bilgi yoksa yapay zekâ çağrılmaz
 
     g = aq.al(k, "s", T0)  # sistemin kendi sorusu motorlara döndü
@@ -63,7 +69,7 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     knowledge.store(db, [_bulgu(9, g["gorev_id"])], "2026-12-23")
     r, cagri = _calis(tmp_path, db, _cevap())
     assert r["cozum"] == r["yenilenen"] == 1 and r["yeni_arastirma"] == 0  # yazı yenilenir, döngü sonsuza gitmez
-    assert cagri[0]["bulgular"][0]["metin"].endswith("by 38%.") and "Ortak depo" in cagri[0]["onceki_cozum"]
+    assert cagri[0]["bulgular"][0]["metin"].endswith("by 38%.") and "Ortak depo satışı" in cagri[0]["onceki_cozum"]
 
 
 def test_yenileme_basarisizsa_onceki_yazi_unutulmaz(tmp_path):
@@ -82,9 +88,15 @@ def test_bulgu_yetmezse_yapay_zeka_cagrilmaz(tmp_path):
 
 
 def test_uydurma_sayi_ve_kaynak_duzeltmeye_gider(tmp_path):
-    kotu = _cevap(kisaca=UZUN + " Gelir yüzde 77 arttı.", nedenler=[{"ad": "Neden", "aciklama": UZUN, "kaynak": [99]}])
+    kotu = _cevap(nedenler=[{"ad": "Neden", "aciklama": UZUN + " Gelir yüzde 77 arttı.", "kaynak": [99]}])
     r, cagri = _calis(tmp_path, _hazine(tmp_path), kotu, _cevap())
     assert r["cozum"] == 1 and "77" in " ".join(cagri[1]["duzeltmeler"]) and "kaynak numarası" in cagri[1]["duzeltmeler"][0]
+
+
+def test_yazidaki_uydurma_sayi_duzeltmeye_gider_cozumleme_yeniden_yapilmaz(tmp_path):
+    r, cagri = _calis(tmp_path, _hazine(tmp_path), _cevap(),
+                      makaleler=(yazi("sorun", kaynak=(1, 2), ek="Gelir yüzde 77 arttı."), yazi("sorun", kaynak=(1, 2), ek="Depo geliri yüzde 38 artırdı.")))
+    assert r["cozum"] == 1 and len(cagri) == 1 and len(cagri.yazi) == 2 and "77" in cagri.yazi[1]["duzeltmeler"][0]
 
 
 def test_denetci_reddederse_panele_gitmez(tmp_path):

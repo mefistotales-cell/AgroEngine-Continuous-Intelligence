@@ -404,8 +404,8 @@
           <option value="basarisiz">Başarısız</option>
         </select></label>
       </div>
-      <label>İçerik özeti<textarea name="summary" id="ed-summary" rows="3"></textarea></label>
-      <label>Türkiye ve Çukurova açısından değerlendirme<textarea name="tr_cukurova_eval" id="ed-tr-eval" rows="2"></textarea></label>
+      <label>Yazı metni<textarea name="summary" id="ed-summary" rows="14"></textarea></label>
+      <label>Türkiye'de uygulanabilirlik ve fayda<textarea name="tr_cukurova_eval" id="ed-tr-eval" rows="4"></textarea></label>
       <label>Değişiklik notu<input name="note" id="ed-note" placeholder="Kısa düzenleme notu"></label>
       <div>
         <button type="submit">Taslak Kaydet / Güncelle</button>
@@ -1095,8 +1095,8 @@ async function loadApprovalQueue() {
       hdr,
       fg,
       ...(item.source_verification_note ? [el('p', 'Doğrulama notu: ' + item.source_verification_note)] : []),
-      el('p', 'İçerik özeti: ' + (item.summary || '—'), 'cok-satir'),
-      el('p', 'Türkiye ve Çukurova değerlendirmesi: ' + (item.tr_cukurova_eval || '—'), 'cok-satir'),
+      el('p', item.summary || '—', 'cok-satir'),
+      el('p', 'Türkiye\'de uygulanabilirlik ve fayda: ' + (item.tr_cukurova_eval || '—'), 'cok-satir'),
       el('small', 'Önceki sürüm ve değişiklik geçmişi: ' + (item.versions ? item.versions.length + ' sürüm' : '1 sürüm'))
     );
     const actions = el('div', '');
