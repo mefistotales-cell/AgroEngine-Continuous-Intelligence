@@ -17,6 +17,11 @@ saklar. Yapay zekâ kullanmaz, tahmin etmez; ölçüsü olmayan alan boş (None)
                 (app/bulgu_dogrulama.py) dönem içinde ilk kez geçen ve bugün de geçerli olan kendi bulgularımızdır; bulgu yazıldığı
                 gün değil doğrulandığı gün sayılır. `resmi_aciklama`, nedeni resmî belgede yazan açıklamalardır; resmî kaynak
                 kanıttır, ama bağımsız sınav değildir, bu yüzden ayrı durur. Makaleden okunan bulgu buraya girmez: onu biz sınamadık
+                `yanlislanan` = bağımsız sınavdan kalan + tutmayan öngörü + yanlış bulunup geri çekilen. Konu dışı ya da kapsam dışı diye
+                geri çekilen kayıt yanlışlanmış sayılmaz. Hiç yanlışlanmayan bir sistem kendini sınamıyordur; sıfır tek başına iyi değildir
+  kalite      : dönemin yeni bilgisi hangi kaynaktan okundu? Her bilgi en güçlü tek basamakta sayılır: tam metni incelenmiş, resmî kurum,
+                hakemli dergi özeti, DOI'li özet (hakemliği denetlenmedi), ön baskı, öteki. `guclu_yuzde` ilk üç basamağın payıdır.
+                Kendi bulgularımız burada sayılmaz: kaynakları veridir, sınavları `bulgu` alanındadır
   kıyas       : kanıtlı bilgi sayısı ve ölçülmüş bulgu oranı, önceki günlere göre arttı mı? Gün, önceki 7 günün ortancasıyla
                 kıyaslanır (bir günlük toplu yükleme sonraki günleri kötü göstermesin); hafta ve ay, bir önceki dönemle
 
@@ -63,7 +68,7 @@ def _olculmus(payload) -> bool:
 
 
 def _bilgiler(satirlar) -> dict:
-    """Bütün sürümler (kayıt ve sürüm sırasıyla) → {"bilgi", "oneri", "kunye", "cekilen"}. Aynı DOI tek yayındır."""
+    """Bütün sürümler (kayıt ve sürüm sırasıyla) → {"bilgi", "oneri", "kunye", "cekilen", "yanlis"}. Aynı DOI tek yayındır."""
     kayitlar = {}
     for tur, anahtar, gun, payload, kaynak in satirlar:
         p, g = json.loads(payload), _gun(gun)
@@ -75,7 +80,7 @@ def _bilgiler(satirlar) -> dict:
     for (tur, anahtar), k in kayitlar.items():
         doi = str(k["p"].get("doi") or "").lower()
         yayinlar.setdefault(f"doi:{doi}" if doi else f"{tur}|{anahtar}", []).append(k)
-    out = {"bilgi": [], "oneri": [], "kunye": [], "cekilen": []}
+    out = {"bilgi": [], "oneri": [], "kunye": [], "cekilen": [], "yanlis": []}
     for kimlik, grup in yayinlar.items():
         bilgi = [k for k in grup if _bilgi_mi(k["tur"], k["p"])]
         duran = [k for k in grup if not k["p"].get("geri_cekildi")]
@@ -86,20 +91,41 @@ def _bilgiler(satirlar) -> dict:
                 "kaynaklar": [s for k in bilgi for s in k["kaynaklar"]], "olculmus": any(_olculmus(k["p"]) for k in bilgi),
                 "iliski": any((k["p"].get("onceki_ile_iliski") or {}).get("ilgili") for k in bilgi),
                 "kendi": any(k["tur"] == "discovery" for k in bilgi),
+                "kalite": min((_kalite(k["p"], k["kaynaklar"]) for k in bilgi), key=KALITE.index),
                 "resmi": any(k["p"].get("verification") == RESMI_ACIKLAMA for k in bilgi),
                 "soru": sum(len(k["p"].get("questions") or []) for k in bilgi if k["tur"] == "discovery")})
         elif duran:
             out["oneri" if any(k["p"].get("finding_type") == "oneri" for k in duran) else "kunye"].append(min(k["ilk"] for k in duran))
         else:
             out["cekilen"].append(max(k["son"] for k in grup))
+            if not all(KONU_DISI.search(str((k["p"].get("geri_cekme") or {}).get("neden"))) for k in grup):
+                out["yanlis"].append(max(k["son"] for k in grup))
     return out
 
 
+KALITE = ("tam_metin", "resmi", "hakemli_ozet", "doi_ozet", "on_baski", "oteki")  # güçlüden zayıfa
+GUCLU = KALITE[:3]
+RESMI_SITE = re.compile(r"(?:^|\.)(?:gov(?:\.[a-z]{2})?|resmigazete\.gov\.tr|fao\.org|europa\.eu)$")
+# bioRxiv, Preprints.org, Research Square, arXiv, SSRN, OSF, Authorea, EarthArXiv
+ON_BASKI = re.compile(r"(?:https://doi\.org/)?10\.(?:1101/\d|(?:20944|21203|48550|2139|31219|22541|31223)/)", re.I)
+KONU_DISI = re.compile(r"dışı")  # "tarım dışı", "kapsam dışı": kayıt yanlış değildir, yeri burası değildir
 RESMI_ACIKLAMA = "resmî kaynakta yazılı"  # app/neden_motoru.py aciklama_kaydi
 
 
+def _kalite(p, kaynaklar) -> str:
+    if p.get("science_level") in ("B3", "B4", "B5", "B6"):
+        return "tam_metin"
+    if p.get("verification") == RESMI_ACIKLAMA or any(RESMI_SITE.search(s) for s in _siteler(kaynaklar)):
+        return "resmi"
+    doi = str(p.get("doi") or next((k for k in kaynaklar if "doi.org/" in k), ""))
+    if ON_BASKI.match(doi):
+        return "on_baski"
+    return "hakemli_ozet" if str(p.get("design") or "").startswith("hakemli makale") else "doi_ozet" if doi else "oteki"
+
+
 def _dogrulamalar(satirlar) -> dict:
-    """Bütün doğrulama sürümleri (sırayla) → {"gecen": [ilk geçtiği gün], "kalan": [son sonucun günü], "bekleyen": [...]}; son sonuç geçerlidir."""
+    """Bütün doğrulama sürümleri (sırayla) → {"gecen": [ilk geçtiği gün], "kalan": [son sonucun günü], "bekleyen": [...],
+    "ongoru_tuttu": [...], "ongoru_tutmadi": [...]}; son sonuç geçerlidir."""
     son, ilk = {}, {}
     for anahtar, gun, payload in satirlar:
         p = json.loads(payload)
@@ -107,7 +133,8 @@ def _dogrulamalar(satirlar) -> dict:
         if p.get("verdict") == "doğrulandı":
             ilk.setdefault(anahtar, _gun(gun))
     return {"gecen": [ilk[a] for a, (h, _) in son.items() if h == "doğrulandı"], "kalan": [g for h, g in son.values() if h == "doğrulanamadı"],
-            "bekleyen": [g for h, g in son.values() if h == "sınanamadı"]}
+            "bekleyen": [g for h, g in son.values() if h == "sınanamadı"], "ongoru_tuttu": [g for h, g in son.values() if h == "öngörü tuttu"],
+            "ongoru_tutmadi": [g for h, g in son.values() if h == "öngörü tutmadı"]}
 
 
 def _oku(db) -> dict:
@@ -185,7 +212,11 @@ def donem(v, bas: date, son: date) -> dict:
          "destek": {"doi": len(doi), "cok_kaynak": len(cok), "destekli": len(doi | cok), "dogrulanan_toplam": d1,
                     "dogrulanan_artis": d1 - d0 if None not in (d0, d1) else None},
          "bulgu": {"dogrulanmis": say(v["dogrulama"]["gecen"]), "resmi_aciklama": sum(b["resmi"] for b in yeni),
-                   "dogrulanamayan": say(v["dogrulama"]["kalan"]), "sinanamayan": say(v["dogrulama"]["bekleyen"])},
+                   "dogrulanamayan": say(v["dogrulama"]["kalan"]), "sinanamayan": say(v["dogrulama"]["bekleyen"]),
+                   "ongoru_tuttu": say(v["dogrulama"]["ongoru_tuttu"]), "ongoru_tutmadi": say(v["dogrulama"]["ongoru_tutmadi"]),
+                   "yanlislanan": say(v["dogrulama"]["kalan"]) + say(v["dogrulama"]["ongoru_tutmadi"]) + say(v["yanlis"])},
+         "kalite": {**(sayim := {k: sum(b["kalite"] == k for b in disaridan) for k in KALITE}),
+                    "guclu_yuzde": round(100 * sum(sayim[k] for k in GUCLU) / len(disaridan), 1) if disaridan else None},
          "iliski": {"konu_bagi": konu_bagi, "yazili": yazili},
          "sureklilik": _sureklilik(v["dongu"], icinde),
          "buyume": {"once": len(onceki), "sonra": len(onceki) + len(yeni)}}
