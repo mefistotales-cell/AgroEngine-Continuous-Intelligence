@@ -127,8 +127,8 @@ def ele(q, adaylar) -> list[dict]:
             continue
         bulgu = [c for c in a.get("cozumler") or [] if (kok - urun_kok) & _kokler([c["cumle"]])
                  and (SONUC.search(c["cumle"]) or not YONTEM.search(c["cumle"]))]
-        # Soruya en çok değen cümle öne; eşitlikte ölçülmüş etki.
-        bulgu.sort(key=lambda c: (-len(kok & _kokler([c["cumle"]])), c["tur"] != "olculmus_etki"))
+        # Sonuç cümlesi öneriden önce gelir; sonra soruya en çok değen cümle, eşitlikte ölçülmüş etki.
+        bulgu.sort(key=lambda c: (c["tur"] == "oneri", -len(kok & _kokler([c["cumle"]])), c["tur"] != "olculmus_etki"))
         out.append({**a, "bulgu": bulgu})
     olcum = lambda a: sum(c["tur"] == "olculmus_etki" for c in a["bulgu"])
     return sorted(out, key=lambda a: (-olcum(a), -len(a["bulgu"]), -(a.get("yil") or 0), a["anahtar"]))
@@ -196,7 +196,7 @@ def _bulgu_ekle(bulgular, q, elenen):
     for a in [x for x in elenen if x["bulgu"] and x.get("doi")][:SORU_BASI]:
         b = bulgular.setdefault((q["sorun"] or "", a["doi"]), {
             "doi": a["doi"], "baslik": a["baslik"][:300], "yil": a["yil"], "ulkeler": (a["ulkeler"] or [])[:5],
-            "bulgu": a["bulgu"][0]["cumle"][:400], "olculmus": sum(c["tur"] == "olculmus_etki" for c in a["bulgu"]),
+            "bulgu": a["bulgu"][0]["cumle"], "bulgu_turu": a["bulgu"][0]["tur"], "olculmus": sum(c["tur"] == "olculmus_etki" for c in a["bulgu"]),
             "sorular": []})
         b["sorular"].append(q["no"])
 
@@ -237,18 +237,19 @@ def kayitlar(veri=VERI) -> list[dict]:
 
 
 def _kayda(bulgular, liste) -> list[dict]:
-    from app import knowledge
+    from app import bulgu_kapisi, knowledge
     q = {x["no"]: x for x in liste}
     out = []
     for b in bulgular:
         ilk = q[b["sorular"][0]]
         kaynak = f"https://doi.org/{b['doi']}"
-        if not knowledge.valid_source(kaynak):
+        tur = bulgu_kapisi.tur(b["bulgu"], b.get("bulgu_turu", "nitel_etki"))
+        if not knowledge.valid_source(kaynak) or not tur:
             continue
         out.append(knowledge.entry("research", f"talimat:{b['doi']}|{ilk['sorun'] or 'genel'}", {
             "title": b["baslik"], "subjects": sorted({q[n]["urun"] or q[n]["sorun"] for n in b["sorular"]}), "finding": b["bulgu"],
             "location": "Türkiye" if "TR" in b["ulkeler"] else ", ".join(b["ulkeler"]) or "-", "design": "yayın özeti (soru talimatı)",
-            "verification": "künye", "measured_effects": b["olculmus"], "doi": b["doi"], "year": b["yil"],
+            "verification": "künye", "finding_type": tur, "revision": int(bulgu_kapisi.SURUM), "measured_effects": b["olculmus"], "doi": b["doi"], "year": b["yil"],
             "questions": [q[n]["soru"] for n in b["sorular"][:5]],
             **({"gorev_id": f"sor-{ilk['sorun']}-202612-q{ilk['no']:03d}", "sorun": ilk["soru"]} if ilk["sorun"] else {})},
             [kaynak], origin="science"))
@@ -276,7 +277,8 @@ def gunluk(out, hazine_db, gun=None, adet=GUNLUK, istemci=None, butce_sn=720) ->
         r["aranan"] += 1
         r["bulgulu"] += any(a["bulgu"] for a in elenen)
         _bulgu_ekle(bulgular, q, elenen)
-    var = {e["key"] for e in knowledge.latest(hazine_db, kinds=["research"])} if Path(hazine_db).exists() else set()
+    # Geri çekilen kayıt da bilinir: aynı hatalı cümle ertesi gün yeniden eklenmez.
+    var = {e["key"] for e in knowledge.latest(hazine_db, kinds=["research"], include_withdrawn=True)} if Path(hazine_db).exists() else set()
     yeni = [e for e in _kayda(bulgular.values(), liste) if e["key"] not in var]
     if yeni:
         knowledge.store(hazine_db, yeni, gun.isoformat())

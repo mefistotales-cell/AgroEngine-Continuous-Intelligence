@@ -37,7 +37,7 @@ def test_alti_soru_kayittan_cevaplanir(tmp_path):
     h = hr.rapor(_arsiv(tmp_path), date(2026, 12, 21))["hafta"]
     assert (h["bas"], h["son"], h["olculen_gun"]) == ("2026-12-14", "2026-12-20", 7)
     assert h["kaynak"] == {"okunan": 2, "ilk_kez": 1, "yeni_belge": 0}
-    assert h["bilgi"] == {"yeni": 2, "kendi_bulgusu": 0, "haber": 1, "olculmus": 1, "kunye": 1, "geri_cekilen": 1}, "sürüm ikinci kez sayılmaz"
+    assert h["bilgi"] == {"yeni": 2, "kendi_bulgusu": 0, "haber": 1, "olculmus": 1, "oneri": 0, "kunye": 1, "geri_cekilen": 1}, "sürüm ikinci kez sayılmaz"
     assert h["destek"] == {"doi": 1, "cok_kaynak": 0, "destekli": 1, "dogrulanan_toplam": None, "dogrulanan_artis": None}
     assert h["iliski"] == {"konu_bagi": 1, "yazili": 1}
     assert h["sureklilik"] == {"dongu": 4, "hatasiz": 2, "hatali": 2, "hatadan_donus": 1, "en_uzun_ara_saat": 96.0}
@@ -94,6 +94,11 @@ def test_sonradan_okunan_kunye_okundugu_gun_yeni_bilgidir(tmp_path):
     r = hr.rapor(db, date(2026, 12, 21))
     assert r["gun"]["bilgi"]["yeni"] == 1 and r["okunmayi_bekleyen"] == 0, "aynı DOI tek yayındır"
     assert hr.rapor(db, date(2026, 12, 11))["gun"]["bilgi"]["kunye"] == 0, "okunan yayın artık künye değildir"
+
+
+def test_oneri_cumlesi_bilgi_sayilmaz(tmp_path):
+    db = _bilgi(tmp_path, ("k", "2026-12-20", {"finding": "Farmers should apply compost.", "finding_type": "oneri"}))
+    assert {k: v for k, v in hr.rapor(db, date(2026, 12, 21))["gun"]["bilgi"].items() if v} == {"oneri": 1}
 
 
 def test_geri_cekilen_bilgi_dusulur(tmp_path):

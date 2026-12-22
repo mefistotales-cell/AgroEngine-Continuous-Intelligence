@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bulgu_sinavi.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aciklama",
+    "etiketleyen",
+    "yarilar",
+    "alt_sinir",
+    "cumleler"
+  ],
+  "properties": {
+    "aciklama": {
+      "type": "string",
+      "minLength": 20
+    },
+    "etiketleyen": {
+      "type": "string",
+      "minLength": 5
+    },
+    "yarilar": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "alt_sinir": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isabet",
+        "yakalama"
+      ],
+      "properties": {
+        "isabet": {
+          "type": "number",
+          "minimum": 0.9,
+          "maximum": 1
+        },
+        "yakalama": {
+          "type": "number",
+          "minimum": 0.9,
+          "maximum": 1
+        }
+      }
+    },
+    "cumleler": {
+      "type": "array",
+      "minItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "no",
+          "yari",
+          "etiket",
+          "doi",
+          "cumle"
+        ],
+        "properties": {
+          "no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "yari": {
+            "type": "string"
+          },
+          "doi": {
+            "type": "string",
+            "minLength": 5
+          },
+          "etiket": {
+            "enum": [
+              "bulgu",
+              "öneri",
+              "yöntem",
+              "genel",
+              "yarım",
+              "tartışmalı"
+            ]
+          },
+          "cumle": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 700
+          }
+        }
+      }
+    }
+  }
+}

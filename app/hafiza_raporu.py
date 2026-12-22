@@ -47,7 +47,8 @@ def _gun(ts) -> date | None:
 
 
 def _bilgi_mi(tur, payload) -> bool:
-    if payload.get("geri_cekildi"):
+    """Öneri cümlesi (app/bulgu_kapisi.py) çalışmanın sonucu değildir; bilgi sayılmaz."""
+    if payload.get("geri_cekildi") or payload.get("finding_type") == "oneri":
         return False
     return tur != "research" or not str(payload.get("finding") or "künye").lower().startswith("künye")
 
@@ -58,7 +59,7 @@ def _olculmus(payload) -> bool:
 
 
 def _bilgiler(satirlar) -> dict:
-    """Bütün sürümler (kayıt ve sürüm sırasıyla) → {"bilgi", "kunye", "cekilen"}. Aynı DOI tek yayındır."""
+    """Bütün sürümler (kayıt ve sürüm sırasıyla) → {"bilgi", "oneri", "kunye", "cekilen"}. Aynı DOI tek yayındır."""
     kayitlar = {}
     for tur, anahtar, gun, payload, kaynak in satirlar:
         p, g = json.loads(payload), _gun(gun)
@@ -70,7 +71,7 @@ def _bilgiler(satirlar) -> dict:
     for (tur, anahtar), k in kayitlar.items():
         doi = str(k["p"].get("doi") or "").lower()
         yayinlar.setdefault(f"doi:{doi}" if doi else f"{tur}|{anahtar}", []).append(k)
-    out = {"bilgi": [], "kunye": [], "cekilen": []}
+    out = {"bilgi": [], "oneri": [], "kunye": [], "cekilen": []}
     for kimlik, grup in yayinlar.items():
         bilgi = [k for k in grup if _bilgi_mi(k["tur"], k["p"])]
         duran = [k for k in grup if not k["p"].get("geri_cekildi")]
@@ -83,7 +84,7 @@ def _bilgiler(satirlar) -> dict:
                 "kendi": any(k["tur"] == "discovery" for k in bilgi),
                 "soru": sum(len(k["p"].get("questions") or []) for k in bilgi if k["tur"] == "discovery")})
         elif duran:
-            out["kunye"].append(min(k["ilk"] for k in duran))
+            out["oneri" if any(k["p"].get("finding_type") == "oneri" for k in duran) else "kunye"].append(min(k["ilk"] for k in duran))
         else:
             out["cekilen"].append(max(k["son"] for k in grup))
     return out
@@ -158,7 +159,7 @@ def donem(v, bas: date, son: date) -> dict:
                     "ilk_kez": sum(icinde(g) and g > okuma_basi for g in ilk_okuma.values()) if okuma_basi else None,
                     "yeni_belge": say(v["belge"])},
          "bilgi": {"yeni": len(yeni), "kendi_bulgusu": len(kendi), "haber": say(v["haber"]), "olculmus": sum(b["olculmus"] for b in yeni),
-                   "kunye": say(v["kunye"]), "geri_cekilen": say(v["cekilen"])},
+                   "oneri": say(v["oneri"]), "kunye": say(v["kunye"]), "geri_cekilen": say(v["cekilen"])},
          "destek": {"doi": len(doi), "cok_kaynak": len(cok), "destekli": len(doi | cok), "dogrulanan_toplam": d1,
                     "dogrulanan_artis": d1 - d0 if None not in (d0, d1) else None},
          "iliski": {"konu_bagi": konu_bagi, "yazili": yazili},

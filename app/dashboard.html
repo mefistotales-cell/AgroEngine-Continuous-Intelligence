@@ -576,6 +576,7 @@ function hafizaRaporu(r) {
       satir('Önceki dönemde kanıtlı', x => x.kiyas.onceki_kanitli),
       satir('Ölçülmüş bulgu oranı', x => x.kiyas.olculmus_yuzde === null ? null : '%' + x.kiyas.olculmus_yuzde),
       satir('Önceki döneme göre', x => x.kiyas.sonuc),
+      satir('Yalnız önerisi olan yayın (bilgi sayılmaz)', x => x.bilgi.oneri),
       satir('Hatalı bulunup geri çekilen', x => x.bilgi.geri_cekilen),
       satir('Bağımsız doğrulanan artışı', x => x.destek.dogrulanan_artis),
       satir('Önceki bilgiyle konu bağı', x => x.iliski.konu_bagi),
