@@ -43,7 +43,9 @@ def get_json(url, fetcher=None):
         raise ValueError("İzin verilmeyen bilimsel kaynak adresi")
     if fetcher:
         return fetcher(url)
-    from app.dis_kaynak_erisim import anahtar
+    from app.dis_kaynak_erisim import anahtar, openalex_ayrildi, openalex_kalan_yaz
+    if openalex_ayrildi(url):
+        raise RuntimeError("OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi")
     ua = AGENT
     if host == "api.openalex.org":
         mail = anahtar("OPENALEX_MAILTO")
@@ -51,6 +53,7 @@ def get_json(url, fetcher=None):
             ua = f"{AGENT} (mailto:{mail})"
     req = urllib.request.Request(openalex_url(url), headers={"User-Agent": ua, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
+        openalex_kalan_yaz(url, getattr(r, "headers", None))
         raw = r.read(3_000_001)
     if len(raw) > 3_000_000:
         raise ValueError("Yanıt çok büyük")
