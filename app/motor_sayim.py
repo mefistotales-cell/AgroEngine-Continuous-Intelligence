@@ -17,6 +17,7 @@ from app.stres_yurutucu import MOTORLAR
 ADIM_MOTOR = {
     "archive_refresh": ["arsivleme"],
     "baseline": ["arsivleme"],
+    "dongu_hafizasi": ["kalici_hafiza"],
     "outbox_ack": ["arsivleme"],
     "source_intake": ["turkiye_kaynak", "dunya_kaynak"],
     "content_intake": ["turkiye_kaynak"],

@@ -75,7 +75,12 @@ def dogrula(z):
 TABLO_TURLERI = {"knowledge_entries": "bilimsel", "indicator_observations": "istatistik",
                  "indicator_verifications": "istatistik", "open_data_records": "istatistik",
                  "cost_observations": "maliyet", "cost_doc_progress": "maliyet", "livestock_records": "hayvancilik",
-                 "livestock_versions": "hayvancilik", "livestock_identity": "hayvancilik", "source_files": "belge"}
+                 "livestock_versions": "hayvancilik", "livestock_identity": "hayvancilik", "source_files": "belge",
+                 # Sunucunun yapay zekâ çağrıları, kaynak verimi ve kusur geçmişi: harcama denetimi, sessiz kaynak alarmı ve
+                 # kusur hazinesi arşivden okur.
+                 "model_usage": "istatistik", "source_yield": "istatistik", "defect_log": "istatistik"}
+# Aynı anahtarın satırı sonradan değişen tablo: arşivdeki eskiyse yeni gelen onu tazeler (değer: karşılaştırılan zaman sütunu).
+TAZELENEN = {"source_files": "last_seen", "cost_doc_progress": "updated"}
 TABLO_SINIRI = 50_000  # paket başına satır; aşılırsa bölünür
 
 
@@ -270,7 +275,7 @@ def _livestock_birlestir_satirlari_hazirla(db, kayitlar, *, kaynak_arsiv=None):
 
 
 def tablo_birlestir(z, arsiv, *, kaynak_arsiv=None):
-    """Tablo paketini hazinedeki aynı tabloya atomik işlem içinde ekler (INSERT OR IGNORE)."""
+    """Tablo paketini hazinedeki aynı tabloya atomik işlem içinde ekler; var olan satır korunur (TAZELENEN tabloda yenisi kazanır)."""
     ek = z.get("ek") or {}
     t = ek.get("tablo")
     if TABLO_TURLERI.get(t) != z["tur"]:
@@ -292,7 +297,13 @@ def tablo_birlestir(z, arsiv, *, kaynak_arsiv=None):
                 kayitlar = _livestock_birlestir_satirlari_hazirla(db, kayitlar, kaynak_arsiv=kaynak_arsiv)
             once = db.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
             liste = ", ".join(f'"{c}"' for c in cols)
-            db.executemany(f"INSERT OR IGNORE INTO {t} ({liste}) VALUES ({', '.join('?' * len(cols))})",
+            catisma, zaman = "DO NOTHING", TAZELENEN.get(t)
+            if zaman in cols:
+                anahtar = db.execute("SELECT constraint_column_names FROM duckdb_constraints() WHERE table_name = ? "
+                                     "AND constraint_type = 'PRIMARY KEY'", [t]).fetchone()[0]
+                yaz = ", ".join(f'"{c}" = excluded."{c}"' for c in cols if c not in anahtar)
+                catisma = f'DO UPDATE SET {yaz} WHERE excluded."{zaman}" > "{t}"."{zaman}"'
+            db.executemany(f"INSERT INTO {t} ({liste}) VALUES ({', '.join('?' * len(cols))}) ON CONFLICT {catisma}",
                            [[r.get(c) for c in cols] for r in kayitlar])
             if t == "livestock_versions" and "livestock_records" in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
                 unresolved = db.execute(

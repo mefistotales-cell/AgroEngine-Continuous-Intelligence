@@ -115,18 +115,26 @@ def run_record(run_dir, heartbeat):
 
 
 def paketle_tablolar(state, beats, surum):
-    """Recover any saved table differences even when source intake failed in that run."""
+    """Her koşunun tablo farkını paketler: kaynak okuması düşen koşunun da, yarıda kesilip `uptime.log`'a yazılamayan
+    koşunun da (sunucu yeniden başladı, süre doldu). Yarıda kesilen koşu, kendisinden sonra biten bir koşu varsa alınır;
+    dosyası okunamıyorsa olduğu yerde kalır ve öteki paketleri engellemez."""
     from app import toplama_paketi as tp
 
-    for b in beats:
-        ts = str(b.get("ts", ""))
-        if not TS.fullmatch(ts):
-            continue
-        run = Path(b.get("run") or Path(state) / "runs" / ts)
+    kosular = {str(b["ts"]): Path(b.get("run") or Path(state) / "runs" / str(b["ts"]))
+               for b in beats if TS.fullmatch(str(b.get("ts", "")))}
+    yarim = {p.parent.name: p.parent for p in (Path(state) / "runs").glob("*/baseline.duckdb")
+             if TS.fullmatch(p.parent.name) and p.parent.name not in kosular and kosular and p.parent.name < max(kosular)}
+    for ts, run in sorted({**yarim, **kosular}.items()):
         taban, guncel = run / "baseline.duckdb", run / "pilot-output" / "research.duckdb"
         if taban.exists() and guncel.exists():
             gun = datetime.strptime(ts, "%Y%m%dT%H%M%SZ").date().isoformat()
-            tp.tablo_paketleri(state, taban, guncel, ts, gun, surum)
+            try:
+                tp.tablo_paketleri(state, taban, guncel, ts, gun, surum)
+            except Exception as h:  # noqa: BLE001 — yalnız yarıda kesilen koşunun bozuk dosyası hoş görülür
+                if ts not in yarim:
+                    raise
+                print(f"YARIM_KOSU {ts} okunamadı: {type(h).__name__}: {str(h)[:160]}")
+                continue
             taban.unlink()
 
 
@@ -251,6 +259,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["cozum_uretici"] = son_kesif(state, beats, "cozum-uretici.json")
     bundle["kesif_motoru"] = son_kesif(state, beats, "kesif-motoru.json")
     bundle["hafiza_raporu"] = son_kesif(state, beats, "hafiza-raporu.json")
+    bundle["dongu_hafizasi"] = son_kesif(state, beats, "dongu-hafizasi.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -439,6 +448,7 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["kesif_motoru"] = bundle.get("kesif_motoru") or (onceki_durum(status_path).get("kesif_motoru"))
     status["hafiza_raporu"] = bundle.get("hafiza_raporu") or (onceki_durum(status_path).get("hafiza_raporu"))
     status["cozum_uretici"] = bundle.get("cozum_uretici") or (onceki_durum(status_path).get("cozum_uretici"))
+    status["dongu_hafizasi"] = bundle.get("dongu_hafizasi") or (onceki_durum(status_path).get("dongu_hafizasi"))
     tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
     if isinstance(tuik_rep, dict):
         status["tuik_sdmx"] = {
