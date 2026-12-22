@@ -62,6 +62,15 @@ def test_sorular_cevapsizlardan_haftada_bir_ilerler():
     ("oat", None, "oat yield decline Turkey", "Yield decline of soybean after wheat", False),  # üç harfli ürün de aranır
     ("oat", None, "oat yield decline Turkey", "Yield decline of oat on acid soils", True),
     ("electronic ear tag", None, "electronic ear tag investment payback", "Investment in an electronic nose for poultry", False),
+    # 22 Aralık 2026 gerçek koşusunda süzgeçten kaçanlar: ikili kavram ve zayıf sözcük tek başına yetmez
+    ("rice", None, "rice biological control natural enemies", "DGPS Navigation Control System for Rice Transplanter", False),
+    ("rice", None, "rice biological control natural enemies", "Modeling In-Bin Rice Drying Using Natural Air and Controlled Air Drying", False),
+    ("rice", None, "rice biological control natural enemies", "Biological control of rice stem borer", True),
+    ("raspberry", None, "raspberry contract farming income", "Neural-network on farm raspberry: a contract-based methodology", False),
+    ("laying hen", None, "laying hen heat stress economic loss profitability", "Effect of Acclimation on Partitioning of Heat Loss by the Laying Hen", False),
+    ("sour cherry", None, "sour cherry labor requirement mechanization harvest", "Harvesting times and quality of sour cherry", False),
+    ("plum", None, "plum soil salinity yield tolerance", "Long-term response of mature plum trees to salinity", True),
+    ("", "citrus|frost", "citrus frost damage Turkey Mediterranean", "Mechanical Properties of Citrus and Impact Damage", False),
     ("", None, "farm labor shortage mechanization policy", "Labor shortage and mechanization of wheat farms", True),
     ("", None, "farm labor shortage mechanization policy", "Mechanization of wheat farms", False),
 ])

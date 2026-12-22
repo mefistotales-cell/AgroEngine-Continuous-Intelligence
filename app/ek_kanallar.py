@@ -30,6 +30,19 @@ HAFTALIK, SONUC, BUTCE_SN, EN_COK_HATA, EN_COK_ADAY = 40, 10, 300, 3, 120
 GENEL = _kokler(["turkey turkish türkiye farm farms farmer farmers farming producer grower production crop agriculture area region expansion "
                  "effect impact analysis factors study case value rate change comparison performance growth causes country challenges use "
                  "early period estimation management system development research successful reasons abandonment limiting critical"])
+# Sorunun asıl konusu varken tek başına ilgi göstermeyen sözcükler ("grape berry quality", "biological control" sorusunun cevabı değildir)
+ZAYIF = _kokler(["economic loss losses profitability quality natural survey fruit damage fertility reproduction mortality failure yield harvest feed "
+                 "mediterranean income margin share cost"])
+# Tek başına yeten asıl konular; öteki üç ve daha çok sözcüklü soruda iki eşleşme aranır.
+GUCLU = _kokler(["pest disease insect weed postharvest salinity drought frost irrigation climate mycotoxin insurance"])
+# Sözcükleri ayrı ayrı başka anlama gelen ikililer tek kavramdır: "control system" biyolojik mücadele, "neural contract" sözleşmeli tarım değildir.
+BILESIK = {
+    "biological control": r"biological(ly)?[ -](\w+ ){0,2}control|biocontrol|natural enem|parasitoid|predator",
+    "heat stress": r"(heat|thermal)[ -](stress|load|toleran)|hot (climate|weather|condition)|high (ambient )?temperature",
+    "contract farming": r"contract (farm|grow|produc|agric)|contract-farm|outgrower",
+    "remote sensing": r"remote(ly)?[ -]sens|satellite|\buavs?\b|\bdrones?\b|unmanned aerial|hyperspectral|multispectral|\bndvi\b",
+    "precision agriculture": r"precision (agri|farm|irrig|fertil|manag|spray|livestock)|variable[ -]rate|site[ -]specific|smart farm",
+}
 KUNYE = "künye: bulgu metni okunmadı; editör ya da tam metin incelemesi gerekir"
 YAYIN_TURU = frozenset({"journal-article", "proceedings-article", "book-chapter", "report", "posted-content",
                         "Preprint", "JournalArticle", "ConferencePaper", "Report", "Text"})
@@ -60,14 +73,20 @@ def acik_sorular(gun: date, adet=HAFTALIK) -> list[dict]:
 
 
 def ilgili(q, baslik) -> bool:
-    """Başlıkta sorunun ürünü ve en az bir konu sözcüğü geçer; ürünü olmayan soruda iki konu sözcüğü. "Rice production" tek başına
+    """Başlıkta sorunun ürünü ve konusu geçer; ürünü olmayan soruda iki konu sözcüğü. "Rice production" tek başına
     "çiftçi çeltiği neden bırakıyor" sorusunun cevabı değildir."""
-    var = _kokler([baslik])
-    ortak = konu_kokleri(q) & var
-    if not ortak or not konu_kapisi.tarimsal(baslik):
+    konu = konu_kokleri(q)
+    asil = konu - ZAYIF or konu
+    ortak = asil & _kokler([baslik])
+    bilesik = [kalip for ad, kalip in BILESIK.items() if ad in q["arama"].lower()]
+    if bilesik:
+        konusu = any(re.search(kalip, baslik, re.I) for kalip in bilesik)
+    else:
+        konusu = len(ortak) >= (2 if len(asil) >= 3 or not q["urun"] else 1) or bool(q["urun"] and ortak & GUCLU)
+    if not konusu or not konu_kapisi.tarimsal(baslik):
         return False
     if not q["urun"]:
-        return len(ortak) >= 2
+        return not bilesik or len(konu & _kokler([baslik])) >= 2
     if q["capa"]:
         return bool(re.search(rf"(?<![a-z])({q['capa']})", baslik, re.I))
     urun = q["urun"].split()  # üç sözcüğe kadar hepsi, daha uzun adda dörtte üçü ("electronic nose", "electronic ear tag" değildir)
