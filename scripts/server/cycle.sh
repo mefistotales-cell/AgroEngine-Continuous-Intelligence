@@ -248,6 +248,8 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   # Bulgu doğrulama (22 Aralık 2026; günde bir): iki motorun bulgularını başka iklim verisi ve başka yöntemle sınar, kaynağını ve hesabını
   # denetler. Sonuç ayrı kayıttır; bulguyu değiştirmez. Yapay zekâ ve ağ yok.
   periyot bulgu_dogrulama 24 timeout 300 "$PY" -m app.bulgu_dogrulama "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
+  # Öngörü defteri (22 Aralık 2026; günde bir): datasets/ongoru içindeki dondurulmuş tahminleri, o yılın TÜİK il verimi arşive girince puanlar.
+  periyot ongoru_defteri 24 timeout 120 "$PY" -m app.ongoru_defteri puanla "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
 fi
 # Resmî belge okuyucu (22 Aralık 2026; haftada bir): nedeni bilinmeyen toplu değişimler için Bakanlık PDF'lerinde neden cümlesi arar.
 # En çok 8 belge; robots.txt kapısı ve indirme kuralı tob_belge ile aynı. Kanıtı $STATE/neden/resmi-kanit.json içinde tutar, hafızaya yazmaz.
