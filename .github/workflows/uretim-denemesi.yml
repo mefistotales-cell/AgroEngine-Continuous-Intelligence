@@ -87,8 +87,11 @@ jobs:
           YOL: ${{ matrix.model.yol }}
         run: |
           mkdir -p "$RUNNER_TEMP/m" "$RUNNER_TEMP/ls"
-          gh release download -R ggml-org/llama.cpp -p '*-bin-ubuntu-x64.tar.gz' -O "$RUNNER_TEMP/ls.tgz"
-          tar -xzf "$RUNNER_TEMP/ls.tgz" -C "$RUNNER_TEMP/ls"
+          gh api 'repos/ggml-org/llama.cpp/releases?per_page=8' --jq '.[].assets[]|select(.name|test("(ubuntu|linux)";"i") and test("(x64|x86_64|amd64)";"i") and (test("vulkan|cuda|cudart|rocm|hip|sycl|openvino|kompute|arm|s390";"i")|not))|[.name,.browser_download_url]|@tsv' > liste.txt
+          head -5 liste.txt; [ -s liste.txt ] || gh api 'repos/ggml-org/llama.cpp/releases?per_page=2' --jq '.[].assets[].name'
+          U=$(head -1 liste.txt | cut -f2); curl -sSfL --retry 5 -o "$RUNNER_TEMP/ls.pkt" "$U"
+          case "$U" in *.zip) unzip -q "$RUNNER_TEMP/ls.pkt" -d "$RUNNER_TEMP/ls";; *) tar -xf "$RUNNER_TEMP/ls.pkt" -C "$RUNNER_TEMP/ls";; esac
+          find "$RUNNER_TEMP/ls" -name llama-server
           curl -sSfL --retry 5 -o "$RUNNER_TEMP/m/model.gguf" "https://huggingface.co/$YOL"
           df -h / | tail -1; free -g | sed -n 2p; nproc
       - name: Ölçüm
