@@ -8,6 +8,7 @@ kopyadaki `model_usage` ile sayılır, bugünkü harcama aşılmaz.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -62,6 +63,9 @@ def main(argv=None):
     rapor["yazi_sayisi"] = len(yazilar)
     print("\n===== yapay zekâ =====\n" + json.dumps(rapor["yapay_zeka"], ensure_ascii=False, indent=1))
     print("SAĞLAYICI " + json.dumps(model_router.report(), ensure_ascii=False))
+    # Cevap vermeyen sağlayıcının nedeni (anahtar içermez): 22 Aralık 2026'da Gemini 28 çağrının 28'inde sustu, neden çıktıda yoktu.
+    for (ad, hata), n in Counter((u["provider"], u["error"]) for u in model_router.USAGE if not u["ok"]).most_common(10):
+        print(f"SAĞLAYICI HATASI {ad} x{n}: {hata}")
     (out / "uretim-denemesi.json").write_text(json.dumps({**rapor, "yazilar": yazilar}, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 
