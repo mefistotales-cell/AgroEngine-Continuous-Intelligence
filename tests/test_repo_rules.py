@@ -59,7 +59,7 @@ def test_required_check_names_are_unique_across_workflows():
 
 
 def test_pilot_workflows_manual_and_scheduled():
-    for name in ("live-pilot", "browser-smoke", "intelligence-smoke", "memory-smoke", "operations-smoke", "provider-smoke"):
+    for name in ("browser-smoke", "intelligence-smoke", "memory-smoke", "operations-smoke", "provider-smoke"):
         text = (ROOT / f".github/workflows/{name}.yml").read_text()
         assert "workflow_dispatch:" in text and "schedule:" in text, name
         assert "feature/live-pilot" not in text, name

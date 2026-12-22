@@ -1,3 +1,5 @@
+> **Kaldırıldı (22 Aralık 2026, editör kararı).** Bu belgedeki `app/continuous.py` modülü depodan silindi; metin geçmiş kayıt olarak durur.
+
 # AgroEngine v7 — sürekli gelişen araştırma örgüsü
 
 ## Karar ve sınırlar

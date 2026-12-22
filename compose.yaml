@@ -11,14 +11,5 @@ services:
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
-  continuous:
-    build: .
-    command: ["python", "-m", "app.continuous", "--inventory", "/app/data/site/icerik.json", "--loop"]
-    volumes:
-      - research_data:/app/data
-    restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
-    cap_drop: [ALL]
 volumes:
   research_data:
