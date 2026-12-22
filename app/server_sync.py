@@ -4,9 +4,9 @@ Ortak hazine `data` dalındaki research.duckdb'dir. Sunucu GitHub'a yazmaz; her 
 (`export`). GitHub iş akışı (`server-sync.yml`) paketi SSH ile yalnızca okuyarak çeker ve hazineye birleştirir
 (`ingest`). Kaynak okuma çalışması sunucunun bulduğu olası Türkiye karşılıklarını eksiklere ekler (`attach`).
 
-Paket (schema 1): son en çok RUNS_IN_BUNDLE çalışmanın zamanı, durumu, başarısız adımları, adım listesi, Türkiye
+Paket (schema 1): hazineye ulaşmamış bütün çalışmaların (app/calisma_kaydi.py) ve son RUNS_IN_BUNDLE çalışmanın zamanı, durumu, başarısız adımları, adım listesi, Türkiye
 karşılığı adayları; sunucu kodu sürümü ve kaynak ölçüsü (bellek, disk, yük). Birleştirme yinelenebilirdir: aynı
-çalışma iki kez gelirse kayıt çoğalmaz; paket kaçırılırsa sonraki paket son 6 çalışmayı yine taşır.
+çalışma iki kez gelirse kayıt çoğalmaz; aktarma ne kadar durursa dursun ulaşmayan çalışma sonraki pakette yine gelir.
 
 Saatlik bekçi `watch/github-watch.json` dosyasına yazar. Döngü bunu pakete 4 saatte bir kopyalar.
 `server-sync` çekiminde `apply-watch` aynı dosyayı yeniden okur; daha yeni `checked_at` kaydı
@@ -277,13 +277,17 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
                 beats.append(json.loads(line))
             except ValueError:
                 continue
-    runs = [run_record(b.get("run") or state / "runs" / b["ts"], b) for b in beats if TS.match(str(b.get("ts", "")))]
     if code_version is None:
         code_version, version_error = resolve_code_version(version_file, app_dir)
+    from app import calisma_kaydi
+    olcu = resources()
+    runs, kayit_ozeti = calisma_kaydi.bekleyenler(
+        state, state / "research.duckdb", run_record, lambda r: validate({"schema": SCHEMA, "runs": [r]}),
+        RUNS_IN_BUNDLE, code_version, olcu)
     watch = read_watch(state / "watch" / "github-watch.json")  # saatlik bekçi; döngü 4 saatte bir kopyalar
     from app import tuik_sdmx
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
-              "code_version": code_version, "resources": resources(), "runs": runs, "github_watch": watch,
+              "code_version": code_version, "resources": olcu, "runs": runs, "calisma_kaydi": kayit_ozeti, "github_watch": watch,
               "tuik": tuik_sdmx.bundle(state), "publish_enabled": False}
     from app import toplama_paketi as tp
     paketle_tablolar(state, beats, code_version or "")
@@ -391,8 +395,10 @@ def _ingest_locked(bundle, archive, status_path=None):
                 if db.execute("SELECT count(*) FROM server_runs WHERE ts=?", [r["ts"]]).fetchone()[0] == 0:
                     db.execute("INSERT INTO server_runs VALUES (?,?,?,?,?,?,?,?)",
                                [r["ts"], r["status"], json.dumps(r.get("failed") or []), r.get("news_items"),
-                                bundle.get("code_version"), json.dumps(r.get("steps") or [], ensure_ascii=False),
-                                json.dumps(bundle.get("resources") or {}), now])
+                                # Geç gelen çalışmaya paketin sürümü ve ölçüsü yazılmaz; kendi değeri bilinmiyorsa boş kalır.
+                                r.get("code_version") if "code_version" in r else bundle.get("code_version"),
+                                json.dumps(r.get("steps") or [], ensure_ascii=False),
+                                json.dumps((r.get("resources") if "resources" in r else bundle.get("resources")) or {}), now])
                     new_runs += 1
                 for item in ((r.get("turkey_search") or {}).get("items") or []):
                     for res in item.get("results", []):
@@ -459,6 +465,7 @@ def _ingest_locked(bundle, archive, status_path=None):
                                     "sunucuda": sum(1 for v in yon.values() if v == "sunucu")}
     status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
     status["server_outbox"] = bundle.get("kutu")
+    status["calisma_kaydi"] = bundle.get("calisma_kaydi")  # hazineye ulaşmayı bekleyen çalışma sayısı
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
     onceki = onceki_durum(status_path)
     # Üst denetçi döngüden bağımsızdır; özeti saatlik bekçi dosyasıyla gelir (app/github_watch.py), RAPORLAR'da değildir.
