@@ -772,8 +772,9 @@ function renderAutoInventory(ai) {
     ' · Güncellenen: ' + (d.guncellenen ?? 0) +
     ' · Pasifleşen: ' + (d.pasiflesen ?? 0)
   ));
-  const types = (ai.bilgi_kirilimlari && ai.bilgi_kirilimlari.record_type) || [];
-  if (types.length) {
+  const kir = ai.bilgi_kirilimlari || {};
+  for (const types of [kir.alanlar || [], kir.record_type || []]) {
+    if (!types.length) continue;
     const list = el('div', null, 'inv-chips');
     list.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px';
     for (const r of types) {

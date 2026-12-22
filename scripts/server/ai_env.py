@@ -10,8 +10,9 @@ import os
 import re
 import sys
 
-ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "GEMINI_API_KEY"]
+ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"]
 # Sıra ve DeepSeek sınırları GitHub değişkenlerinden alınmaz; sunucuda sabit yazılır (editör, 14 Aralık 2026 15.56 TSİ):
+# 22 Aralık 2026: yazan DeepSeek, denetleyen Claude; Groq ve OpenRouter kodda kapalı (app/model_router.py KAPALI).
 # DeepSeek önce, Groq ikinci, sonra OpenRouter ücretsiz modelleri. DeepSeek günlük 300 çağrı (21 Aralık 2026'ya dek 60) ve 2 USD bakiye tabanı kodda
 # kalır (app/model_router.py); sınır ya da taban dolunca sıra Groq'a geçer. MODEL_PROVIDER yazılmaz (sırayı değiştirir).
 # Dış kaynak anahtarları (yapay zekâ değil; ücretsiz): aynı ortam dosyasına taşınır, yokluğu kurulumu durdurmaz.

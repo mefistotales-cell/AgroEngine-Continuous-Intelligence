@@ -445,3 +445,14 @@ def test_icerik_degisince_guncellenen_sayilir(tmp_path: Path):
     sonra = auto_inventory.build_auto_inventory(sources_path=kaynak, archive_path=arsiv, previous_snapshot=once)
     d = sonra["delta"]["bilgi_delta"]
     assert d["guncellenen"] == 1 and d["yeni_eklenen"] == 0 and d["pasiflesen"] == 0
+
+
+def test_her_giren_bilgi_alanina_gore_siniflanir():
+    """Editör yönü (22 Aralık 2026): "Her giren bilgi envantere girecek ve sınıflanacak"."""
+    from app import alan_siniflama, auto_inventory as ai
+    _, k = ai.classify_incoming_record({"kind": "development", "payload": {"title": "Dairy cow cooling under heat stress"}}, record_type="knowledge_entry")
+    assert alan_siniflama.IKLIM_HAYVAN in k["alanlar"] and "Dairy" not in str(k), "sınıf yazılır, ham başlık envantere girmez"
+    _, ayni = ai.classify_incoming_record({"kind": "development", "payload": {"title": "başka"}}, record_type="knowledge_entry")
+    assert ayni["alanlar"] == [alan_siniflama.YOK] and ayni["fingerprint"] == k["fingerprint"]
+    kirilim = {x["value"]: x["total"] for x in ai._build_record_breakdowns({"a": k, "b": ayni})["alanlar"]}
+    assert kirilim[alan_siniflama.YOK] == 1

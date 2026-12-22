@@ -135,13 +135,14 @@ jobs:
       - name: Yapay zekâ anahtarlarını sunucuya kur (deploy ve ai-anahtar)
         # Editör kararı (14 Aralık 2026): yapay zekâ dahil her şey sunucuda. Anahtarlar ssh'nin standart girdisinden
         # /etc/agroengine/ai.env'e (640 root:agroengine) yazılır; loga yalnız ad listesi düşer.
-        # Ücretli/kapalı sağlayıcılar (Anthropic, Mistral, SambaNova, Ollama) taşınmaz. DeepSeek sınırları kodda kalır.
+        # Kapalı sağlayıcılar (Mistral, SambaNova, Ollama) taşınmaz; Claude yalnız denetim için taşınır (editör, 22 Aralık 2026), günlük sınırı kodda. DeepSeek sınırları kodda kalır.
         if: (inputs.step == 'deploy' || inputs.step == 'ai-anahtar') && github.ref == 'refs/heads/main'
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
           MODEL_ORDER: ${{ vars.MODEL_ORDER }}

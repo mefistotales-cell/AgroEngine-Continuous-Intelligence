@@ -40,7 +40,7 @@ TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sa
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
 AZ_CIKARMA, EN_COK_CIKARMA = 2, 0.2
 USLUP = ("Rapor dili var", '"-mıştır, -maktadır"')  # doğruluk değil üslup kusuru: son turda yazıyı düşürmez, editöre not olur
-DENETIM_BOYU, DENETIM_CIKTI = 9000, 2500  # denetçinin dakikalık kotasına (8.000 token) kesilmeden sığan istek (karakter) ve cevap payı
+DENETIM_BOYU, DENETIM_CIKTI = 20000, 2500  # denetçinin yazıyı kesilmeden okuduğu istek (karakter) ve cevap payı
 OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
 
 BASLIKLAR = {"bulgular": "Kayıtların gösterdiği", "neden": "Sorunun nedenleri", "cozum": "Çözüm", "turkiye": "Türkiye'de uygulanırsa", "uygulama": "Öneriler"}

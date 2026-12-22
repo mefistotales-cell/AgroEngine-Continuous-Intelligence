@@ -298,10 +298,11 @@ def test_uslup_kusuru_son_turda_yaziyi_dusurmez():
     assert len(rota.cagri) == m.EN_COK_TUR and c["uslup"][0].startswith("Rapor dili var")
 
 
-def test_buyuk_yazi_kesilmeden_parca_parca_denetlenir():
+def test_buyuk_yazi_kesilmeden_parca_parca_denetlenir(monkeypatch):
     """İstek dakikalık kotaya sığmayınca yazının kendisi ilk 1.500 karaktere kesiliyor, denetçi okumadığı yazıya karar veriyordu."""
     buyuk = [{**KAYNAK[0], "metin": "Water use fell by 38 percent. " * 120}, KAYNAK[1], {**KAYNAK[0], "no": 3, "metin": "Yield kept. " * 300, "kaynak": "https://doi.org/10.1/c"}]
     y = m.coz(json.dumps(yazi(kaynak=(1, 3))))
+    monkeypatch.setattr(m, "DENETIM_BOYU", 7000)
     parcalar = m._denetim_parcalari(y, buyuk)
     assert len(parcalar) > 1
     birlesik = "\n\n".join(p for p, _ in parcalar)

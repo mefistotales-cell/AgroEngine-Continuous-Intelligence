@@ -42,6 +42,8 @@ def _announce(provider,model):
     LAST_MODEL[provider]=model
     print(json.dumps({"model_provider":provider,"model":model}),flush=True)
 
+HESAP_ADI=re.compile(r" in organization `[^`]*`(?: service tier `[^`]*`)?")
+
 def _post(url,body,headers,timeout=60):
     req=urllib.request.Request(url,data=json.dumps(body).encode(),headers=headers|{"content-type":"application/json"},method="POST")
     try:
@@ -53,7 +55,8 @@ def _post(url,body,headers,timeout=60):
             detail=detail.get("message","") if isinstance(detail,dict) else str(detail)
         except Exception:
             detail=""
-        raise RuntimeError(f"Model çağrısı başarısız: HTTP {e.code} {detail[:200]}".strip()) from None
+        # Kuruluş ve hizmet adı atılır: 200 harflik ileti onlarla doluyor, "try again in 26.6s" bölümü kesiliyordu (22 Aralık 2026).
+        raise RuntimeError(f"Model çağrısı başarısız: HTTP {e.code} {HESAP_ADI.sub('',detail)[:200]}".strip()) from None
     except (OSError,ValueError) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez
         raise RuntimeError(f"Model çağrısı başarısız: {type(e).__name__}") from None
 

@@ -44,15 +44,22 @@ DEFAULT_DAILY_LIMIT = {"deepseek": 300}
 
 # Claude "yönetici" rolündedir: yazma ve sınıflandırma yapmaz, yalnızca son bağımsız denetimi yapar (günlük bütçeyle).
 REVIEWER = "claude"
+# Editör kararı (22 Aralık 2026: "Claude kullan ya da DeepSeek", "Groq kullanma şimdi"): ücretsiz sağlayıcılar kapalı. Aynı günün denemesinde
+# süzgeci geçen dört yazının dördü, denetçi Groq'un kotası dolduğu için beklemişti. MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
+KAPALI = "groq,openrouter"
+
+
+def kapali() -> set[str]:
+    return {n.strip().lower() for n in os.environ.get("MODEL_KAPALI", KAPALI).split(",") if n.strip()}
 
 
 def review_order(env=None):
-    """Son denetim sırası: Claude (anahtar varsa ve CLAUDE_REVIEW=1 ile maliyet izni verildiyse) önce, sonra ücretsizler.
+    """Son denetim sırası: Claude (anahtar varsa; CLAUDE_REVIEW=0 kapatır) önce, sonra ötekiler.
     Sıfır harcama kipinde bile Claude'a yalnızca bu rolde ve günlük bütçe içinde izin verilir."""
     env = os.environ if env is None else env
     free = order(env)
-    # Maliyet izni şartı: Claude denetimi yalnızca CLAUDE_REVIEW=1 (açık izin) girildiyse çalışır.
-    allowed = (env.get("CLAUDE_REVIEW") or "").strip().lower() in ("1", "true", "evet", "yes", "on")
+    # Maliyet izni: editör 22 Aralık 2026'da Claude'un kullanılmasını istedi; günlük çağrı sınırı (DEFAULT_PAID_DAILY_LIMIT) değişmedi.
+    allowed = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("1", "true", "evet", "yes", "on")
     if not allowed or not env.get(KEYS[REVIEWER][0]):
         return free
     return [REVIEWER] + [n for n in free if n != REVIEWER]
@@ -111,7 +118,7 @@ def order(env=None):
     if zero_spend(env):
         izinli = paid_allowed(env)
         names = [n for n in names if n not in BILLABLE or n in izinli]
-    return [n for n in names if any(env.get(k) for k in KEYS[n])]
+    return [n for n in names if n not in kapali() and any(env.get(k) for k in KEYS[n])]
 
 
 def paid_allowed(env=None):
@@ -213,6 +220,24 @@ def record(provider, ok, error=None):
             db.execute("INSERT OR IGNORE INTO model_usage VALUES (?,?,?,?,?,?)",
                        [now.replace(tzinfo=None), row["day"], provider, row["model"], ok, row["error"]])
     return row
+
+
+IKINCI_BAKIS = ("\nBu metni başka biri yazdı; sen onu savunmuyorsun. Her cümleyi kaynağıyla tek tek karşılaştır, dayanağı olmayanı bildir; şüphede kalırsan "
+                "hatalı say.")
+
+
+def denet(sor, yuk, system, validate, yazar=None) -> tuple[str, bool]:
+    """Yazıyı denetletir. Dönüş: (cevap, bağımsız mı). Önce yazandan farklı sağlayıcı; yoksa ya da cevap vermiyorsa yazan sağlayıcı, yazıyı
+    görmemiş yeni bir oturumda ve daha sıkı yönergeyle bakar. Bu durum gizlenmez: karara "bagimsiz: false" yazılır, editör görür."""
+    sira = review_order()
+    baska = [n for n in sira if n != yazar]
+    if baska or yazar not in sira:
+        try:
+            return sor(yuk, system=system, validate=validate, _names=baska or sira, exclude=(yazar,) if yazar else ()), True
+        except RuntimeError:
+            if yazar not in sira:
+                raise
+    return sor(yuk, system=(system or "") + IKINCI_BAKIS, validate=validate, _names=[yazar]), False
 
 
 def _valid(text):

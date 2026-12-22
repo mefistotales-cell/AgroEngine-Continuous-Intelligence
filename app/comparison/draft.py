@@ -314,10 +314,13 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
     from app import ai_kopru, model_router
     sor = rota.denetci() if isinstance(rota, ai_kopru.Kopru) else model_router.route
     writer = writer or model_router.LAST_PROVIDER.get("name")
+    bagimsiz = True
     if reviewer is None:
-        # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı ücretsiz model.
-        reviewer = lambda payload, system, validate: sor(payload, system=system, validate=validate,
-                                                         _names=model_router.review_order(), exclude=(writer,) if writer else ())
+        # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı model; o da yoksa yazan sağlayıcının ikinci bakışı.
+        def reviewer(payload, system, validate):
+            nonlocal bagimsiz
+            metin, bagimsiz = model_router.denet(sor, payload, system, validate, writer)
+            return metin
 
     def valid(text):
         try:
@@ -326,7 +329,7 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
             return False
         return isinstance(data, dict) and data.get("verdict") in ("uygun", "düzeltilmeli") and isinstance(data.get("issues"), list)
 
-    payload = {"draft": result.get("draft", "")[:12000], "brief_facts": brief_doc.get("facts"),
+    payload = {"draft": result.get("draft", "")[:20000], "brief_facts": brief_doc.get("facts"),
                "sources": [{"id": i + 1, "url": s["url"], "excerpt": s["excerpt"][:2000]} for i, s in enumerate(evidence["sources"][:en_cok_kaynak])],
                **({model_draft.CIKTI: cikti} if cikti else {})}
     try:
@@ -335,7 +338,7 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
         return {"verdict": "yapılamadı", "reason": f"{type(e).__name__}: {str(e)[:160]}", "writer": writer}
     cumleler = data.get("sentences") if isinstance(data.get("sentences"), list) else []
     return {"verdict": data["verdict"], "issues": [str(x)[:300] for x in data["issues"][:10]], "writer": writer,
-            "reviewer": model_router.LAST_PROVIDER.get("name"), **({"cumleler": [str(x) for x in cumleler[:10]]} if cumleler else {})}
+            "reviewer": model_router.LAST_PROVIDER.get("name"), **({} if bagimsiz else {"bagimsiz": False}), **({"cumleler": [str(x) for x in cumleler[:10]]} if cumleler else {})}
 
 
 def draft(brief_doc, evidence, provider=None):

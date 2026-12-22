@@ -327,12 +327,12 @@ def oku(konu: dict, yayinlar: list[dict], rota, denetci=None) -> list[dict]:
         if sorun:
             raise ValueError("okuma süzgeçten geçmedi: " + "; ".join(sorun))
         ikinci = denetci or (rota.denetci() if isinstance(rota, ai_kopru.Kopru) else rota)
-        ek = {} if denetci else {"_names": model_router.review_order(), "exclude": (yazar,) if yazar else ()}
         # İstek sözlük olarak gider: sağlayıcı uzun isteği kısaltırken düz metnin yalnız başını bırakıyor, yayınların çoğu ikinci
         # okuyucuya hiç ulaşmıyordu (22 Aralık 2026: gerçek yayınlarla ölçüm: 20 yayının 2-5'i kalıyor). Eksik cevap bir kez daha istenir.
         for deneme in range(2):
             try:
-                diger, eksik = _okuma_coz(ikinci(istek, system=OKU, validate=gecerli, **ek), obek, alinti_sart=False)
+                diger, eksik = _okuma_coz(ikinci(istek, system=OKU, validate=gecerli) if denetci else model_router.denet(ikinci, istek, OKU, gecerli, yazar)[0], obek,
+                                           alinti_sart=False)
             except RuntimeError as h:  # tek okuyucuyla sayım yapılmaz; nedeni raporda görünür
                 raise RuntimeError("bağımsız ikinci okuyucu cevap vermedi: " + _acik(h)) from None
             if not eksik:

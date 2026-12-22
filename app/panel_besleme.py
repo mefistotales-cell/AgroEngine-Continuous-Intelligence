@@ -53,7 +53,8 @@ def _json(deger):
 def _denetim_notu(denetim) -> str:
     d = denetim or {}
     sorunlar = "; ".join(str(x) for x in d.get("issues") or [])
-    return f"Bağımsız yapay zekâ denetimi: {d.get('verdict') or 'yapılmadı'}" + (f" ({sorunlar})" if sorunlar else "") + "."
+    ad = "Yapay zekâ denetimi (yazan sağlayıcının ikinci bakışı, bağımsız değil)" if d.get("bagimsiz") is False else "Bağımsız yapay zekâ denetimi"
+    return f"{ad}: {d.get('verdict') or 'yapılmadı'}" + (f" ({sorunlar})" if sorunlar else "") + "."
 
 
 def _icerik(tur, konu, surum, **alanlar) -> dict:

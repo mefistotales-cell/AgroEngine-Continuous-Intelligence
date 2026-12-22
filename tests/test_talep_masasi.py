@@ -16,7 +16,7 @@ from app.engine_registry import LAYERS
 
 T0 = datetime(2026, 12, 23, 6, 0, tzinfo=timezone.utc)
 KOK = Path(__file__).resolve().parents[1]
-YAYIN = {"tur": "yayin", "ad": "Çiftçi birliklerinde ortak satış", "arama": "farmer cooperative collective marketing income", "boyut": "ekonomi", "neden": "pazarlık gücü"}
+YAYIN = {"tur": "yayin", "ad": "Fiyat riskine karşı vadeli satış", "arama": "futures hedging grain producers", "boyut": "ekonomi", "neden": "pazarlık gücü"}
 SORU = {"tur": "soru", "sorun_id": "biber-para-etmiyor", "soru": "Sözleşmeli üretim biber gelirini nasıl değiştiriyor?", "arama": "contract farming pepper income"}
 SORUN = {"tur": "sorun", "sorun": "Zeytinde verim bir yıl çok, bir yıl neden az?", "konu": "periyodisite", "urun": "olive",
          "neden_sorulari": ["Budama yetersiz mi?"], "cozum_yonleri": ["düzenli budama"]}
@@ -106,3 +106,16 @@ def test_istenen_motor_saatini_beklemez_basarisiz_olursa_istek_kalir(tmp_path):
     (tmp_path / "talepler" / "motor").touch()
     assert kos("periyot motor 24 false") == [] and (tmp_path / "talepler" / "motor").exists()
     assert kos("periyot motor 24 true; periyot motor 24 true") == ["calisti"] and not (tmp_path / "talepler" / "motor").exists()
+
+
+def test_butun_kaynaklari_ve_alanlarin_durumunu_gorur(ortam):
+    """Editör: "Hepsini bilsin 1224 kaynağın"; alanlar tarım, hayvancılık, teknoloji, ekipman, AR-GE, finansman ve iklim."""
+    _, rota = _calis(ortam, YAYIN)
+    kaynaklar = json.loads(tm.KAYNAKLAR.read_text(encoding="utf-8"))
+    gorulen = " ; ".join(rota.yuk["bagli_kaynaklar"].values())
+    assert len(kaynaklar) >= 1224 and all(k["name"] in gorulen for k in kaynaklar) and next(iter(rota.yuk["bagli_kaynaklar"])) == "Türkiye"
+    alan = {a["alan"]: a for a in rota.yuk["alanlar"]}
+    assert len(alan) == 9 and sum(a["bilgi"] for a in alan.values()) >= 1
+    _, rota = _calis(ortam, SORU, simdi=T0 + timedelta(hours=4))
+    finans = next(a for a in rota.yuk["alanlar"] if "finansman" in a["alan"])
+    assert finans["talep"] == 1, "önceki talep hangi alana yapıldıysa orada sayılır"
