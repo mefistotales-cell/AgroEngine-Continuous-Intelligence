@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deneme:
+    if: inputs.motorlar != 'yerel'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -56,3 +57,49 @@ jobs:
           name: uretim-denemesi-${{ github.run_id }}
           retention-days: 14
           path: deneme/cikti
+
+  yerel:
+    # Yerel (anahtarsız, ücretsiz) modellerin denetim ve yazı ölçümü; sır verilmez, hiçbir yere yazmaz.
+    if: inputs.motorlar == 'yerel'
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        kume: ['--yaz', '--zor', '']
+        model:
+          - {ad: qwen3.5-9b, yol: unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf, ek: '{"chat_template_kwargs":{"enable_thinking":false}}'}
+          - {ad: gemma4-12b, yol: google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf, ek: '{"chat_template_kwargs":{"enable_thinking":false}}'}
+          - {ad: gpt-oss-20b, yol: unsloth/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-Q4_K_M.gguf, ek: '{"chat_template_kwargs":{"reasoning_effort":"low"}}'}
+          - {ad: gemma4-26b-moe, yol: unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf, ek: '{"chat_template_kwargs":{"enable_thinking":false}}'}
+          - {ad: qwen3.6-35b-moe, yol: unsloth/Qwen3.6-35B-A3B-GGUF/resolve/main/Qwen3.6-35B-A3B-UD-IQ3_XXS.gguf, ek: '{"chat_template_kwargs":{"enable_thinking":false}}'}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt
+      - name: Model ve çalıştırıcı
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOL: ${{ matrix.model.yol }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/m" "$RUNNER_TEMP/ls"
+          gh release download -R ggml-org/llama.cpp -p '*-bin-ubuntu-x64.tar.gz' -O "$RUNNER_TEMP/ls.tgz"
+          tar -xzf "$RUNNER_TEMP/ls.tgz" -C "$RUNNER_TEMP/ls"
+          curl -sSfL --retry 5 -o "$RUNNER_TEMP/m/model.gguf" "https://huggingface.co/$YOL"
+          df -h / | tail -1; free -g | sed -n 2p; nproc
+      - name: Ölçüm
+        env:
+          AD: ${{ matrix.model.ad }}
+          EK: ${{ matrix.model.ek }}
+          KUME: ${{ matrix.kume }}
+        run: |
+          B=$(find "$RUNNER_TEMP/ls" -name llama-server -type f | head -1)
+          LD_LIBRARY_PATH=$(dirname "$B") "$B" -m "$RUNNER_TEMP/m/model.gguf" -c 8192 -np 1 -t 4 --jinja --host 127.0.0.1 --port 8099 > sunucu.log 2>&1 &
+          for i in $(seq 150); do curl -sf 127.0.0.1:8099/health >/dev/null && break; sleep 2; done
+          curl -sf 127.0.0.1:8099/health || { tail -40 sunucu.log; exit 1; }
+          python scripts/denetci_kiyas.py --adres http://127.0.0.1:8099 --ad "$AD" --dusunme "$EK" $KUME
+          grep -E "eval time" sunucu.log | tail -4; free -m | sed -n 2p

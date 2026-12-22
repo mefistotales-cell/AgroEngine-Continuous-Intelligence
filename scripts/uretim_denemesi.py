@@ -30,7 +30,7 @@ def main(argv=None):
     os.environ["MODEL_USAGE_DB"] = a.hazine
     if a.motorlar == "kiyas":  # denetçi karşılaştırması: hazine okunmaz, yazı üretilmez (scripts/denetci_kiyas.py)
         from scripts import denetci_kiyas
-        return denetci_kiyas.main(["--saglayici", "deepseek", "--zor"])
+        return denetci_kiyas.main(["--saglayici", "deepseek", "--yaz"])
     from app import ai_kopru, arastirma_havuzu, cozum_uretici, model_router, talep_masasi, yazi_masasi
     from app.analysis_queue import Queue
     from contextlib import closing

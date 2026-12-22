@@ -120,7 +120,7 @@ def isler():
 def yerel(adres, sure, dusunme):
     def sor(yuk, system):
         govde = {"messages": [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(yuk, ensure_ascii=False)}],
-                 "temperature": 0, "max_tokens": 2500, "response_format": {"type": "json_object"}, **dusunme}
+                 "temperature": 0, "max_tokens": 4000, "response_format": {"type": "json_object"}, **dusunme}
         istek = urllib.request.Request(adres.rstrip("/") + "/v1/chat/completions", data=json.dumps(govde).encode(), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(istek, timeout=sure) as r:
             d = json.load(r)
@@ -176,6 +176,30 @@ def olc(sor, en_cok=None, zor=False):
             "gecersiz": sum(not s["gecerli"] for s in satir), "ortalama_sn": round(sum(s["sn"] for s in satir) / max(1, len(satir)), 1), "satirlar": satir}
 
 
+YAZI_YONERGE = (
+    "Sen Türkçe yazan bir tarım yazarısın. Verilen numaralı kaynak özetlerine dayanarak çiftçiye seslenen, hikâye gibi akan bir yazı yaz. Sıra: sahne ve sorun, sorunun nedeni, "
+    "çözüm ve denendiği yerdeki sonuç, Türkiye'de uygulanırsa ne beklenir, üreticinin atacağı adımlar. 300-400 sözcük, düz paragraf, başlık ve madde işareti yok. Araştırma bilgisinin sonuna [n] yaz. "
+    "Kaynakta olmayan sayı yazma, birlikteliği neden diye yazma, Türkiye için koşullu konuş. Soru sorma. Cevabı yalnız JSON ver: {\"baslik\": \"...\", \"govde\": \"...\"}.")
+
+
+def yaz(sor):
+    """Yazı sınavı: aynı üç kaynaktan yazı ister; kaynakta olmayan sayıları listeler. Üslup insan gözüyle okunur."""
+    import re
+    ozetler = ["damla", "patlican", "gollevez"]
+    basla = time.monotonic()
+    try:
+        cevap, kullanim = sor({"konu": "Pamukta sulama suyunu azaltmak", "sources": [{"id": i + 1, "excerpt": OZET[o][1]} for i, o in enumerate(ozetler)]}, YAZI_YONERGE)
+        from app.model_draft import _strip_fences
+        d = json.loads(_strip_fences(cevap))
+    except Exception as h:  # sonuç satıra yazılır, ölçüm sürer
+        print(f"YAZI HATASI {type(h).__name__}: {str(h)[:200]}", flush=True)
+        return
+    govde = str(d.get("govde"))
+    kaynak = {x.replace(",", ".") for o in ozetler for x in re.findall(r"\d+(?:[.,]\d+)?", OZET[o][1])}
+    yabanci = sorted({x for x in re.findall(r"\d+(?:[.,]\d+)?", re.sub(r"\[[\d, ]+\]", "", govde)) if x.replace(",", ".") not in kaynak})
+    print(f"YAZI BAŞLA {round(time.monotonic() - basla)} sn, {len(govde.split())} sözcük, giden={kullanim.get('completion_tokens')}, kaynakta olmayan sayı={yabanci}\n{d.get('baslik')}\n{govde}\nYAZI BİTTİ", flush=True)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--saglayici")
@@ -184,10 +208,14 @@ def main(argv=None):
     p.add_argument("--sure", type=int, default=900)
     p.add_argument("--dusunme", default="{}", help="isteğe eklenecek JSON (ör. düşünme düzeyi)")
     p.add_argument("--en-cok", type=int)
+    p.add_argument("--yaz", action="store_true")
     p.add_argument("--zor", action="store_true")
     p.add_argument("--cikti")
     a = p.parse_args(argv)
-    r = olc(bulutta(a.saglayici) if a.saglayici else yerel(a.adres, a.sure, json.loads(a.dusunme)), a.en_cok, a.zor)
+    sor = bulutta(a.saglayici) if a.saglayici else yerel(a.adres, a.sure, json.loads(a.dusunme))
+    if a.yaz:
+        return yaz(sor)
+    r = olc(sor, a.en_cok, a.zor)
     print("KIYAS " + json.dumps({"model": a.ad or a.saglayici, "set": "zor" if a.zor else "kolay", **{k: v for k, v in r.items() if k != "satirlar"}}, ensure_ascii=False))
     if a.cikti:
         Path(a.cikti).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
