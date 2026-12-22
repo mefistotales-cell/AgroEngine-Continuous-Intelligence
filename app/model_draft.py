@@ -177,6 +177,12 @@ def _gemini_list(key):
     try:
         with urllib.request.urlopen(req,timeout=30) as r:
             return json.loads(r.read(5_000_001)).get("models",[])
+    except urllib.error.HTTPError as e:  # kod ve ileti yazılır: 22 Aralık 2026'da 28 çağrı "HTTPError" diye kaldı, nedeni görünmedi
+        try:
+            ileti=str((json.loads(e.read(20_000)).get("error") or {}).get("message") or "")
+        except Exception:
+            ileti=""
+        raise RuntimeError(f"Gemini model listesi alınamadı: HTTP {e.code} {ileti.replace(key,'***')[:200]}".strip()) from None
     except (OSError,ValueError) as e:
         raise RuntimeError(f"Gemini model listesi alınamadı: {type(e).__name__}") from None
 
