@@ -84,6 +84,12 @@ python -m app.cause_evidence validate
 python -m app.cause_evidence reverify
 ```
 
+## Aylık çalışma (22 Aralık 2026)
+
+`app/neden_motoru.py`, sunucu döngüsünde ayda bir çalışır (`periyot neden_motoru 720`). Grupları betimler, kanıtı değerlendirir, ikisini de `$STATE/neden/cause.duckdb` dosyasına yazar. Hafızaya yalnız `açıklandı` olan grup girer: güveni G3 ya da G4 olacak **ve** neden-sonuç alıntısı bulunacak. Kanıtı sonradan yetersiz kalan açıklama silinmez, geri çekilir. `reverify` döngüde çalışmaz.
+
+22 Aralık 2026 koşusu: 55 grubun 54'ünün illeri bulundu; sonraki yıl 28 grupta değişim kalıcı, 9 grupta geri döndü, 2 grupta karışık, 16 grupta ölçülemedi. Kanıtı olan 10 grubun 7'si G1, 3'ü G0. **Hafızaya giren açıklama: 0.** Motor kanıt toplamaz; `config/cause_evidence.json` dosyasına yeni kaynak girmedikçe bu sayı değişmez.
+
 ## Bu dilimde olmayanlar
 
 İklim özeti indirmesi, aday arama, `neden-incelemesi` issue'su ve `neden-arastirmasi` iş akışı yok. `#170` değişmez.

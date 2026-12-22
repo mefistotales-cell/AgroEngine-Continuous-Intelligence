@@ -143,14 +143,52 @@ KESIF_SINIRI = 400_000
 
 # Döngü raporları: durum dosyasındaki ad → çıktı klasöründeki dosya. Buraya yazılmayan rapor sunucudan dışarı çıkmaz.
 RAPORLAR = {
-    "kaynak_kesfi": "kaynak-kesfi.json", "ek_kanallar": "ek-kanallar.json", "hedef_tazeleme": "hedef-tazeleme.json", "kuresel_kesif": "kuresel-kesif.json",
+    "kaynak_kesfi": "kaynak-kesfi.json", "neden_motoru": "neden-motoru.json", "ek_kanallar": "ek-kanallar.json", "hedef_tazeleme": "hedef-tazeleme.json", "kuresel_kesif": "kuresel-kesif.json",
     "onarim_kesfi": "onarim-kesfi.json", "onarim_adaylari": "onarim-adaylari.json", "derin_arastirma": "derin-arastirma.json",
     "v7_dogrulama": "v7-dogrulama.json", "patent_kanallari": "patent-kanallari.json", "tob_erisim": "tob-erisim.json",
-    "tob_belge": "tob-belge.json", "devir_matrisi": "devir-matrisi.json", "ai_drafts": "drafts-report.json",
+    "tob_belge": "tob-belge.json", "devir_matrisi": "devir-matrisi.json", "bilgi_bekcisi": "bilgi-bekcisi.json", "ai_drafts": "drafts-report.json",
     "analysis_queue": "analysis-queue.json", "oz_onarim": "oz-onarim.json", "ogren_uret": "ogren-uret.json",
-    "soru_taramasi": "soru-taramasi.json", "sorun_avcisi": "sorun-avcisi.json", "cozum_uretici": "cozum-uretici.json",
+    "soru_taramasi": "soru-taramasi.json", "kunye_okuyucu": "kunye-okuma.json", "sorun_avcisi": "sorun-avcisi.json", "cozum_uretici": "cozum-uretici.json",
     "kesif_motoru": "kesif-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json",
     "motor_bekcisi": "motor-bekcisi.json", "varsayim": "varsayim.json",
+    "kaynak_arama": "kaynak-arama/ozet.json", "yazi_masasi": "yazi-masasi.json", "yenilik_takibi": "yenilik-takibi.json",
+    "motor_sayim": "motor-sayim.json",
+}
+# Raporu durum dosyasına girmeyen döngü adımı → nedeni. Her adım ya RAPORLAR'da ya buradadır (tests/test_raporsuz_adimlar.py);
+# sonucu hiçbir yere ulaşmayan adım döngüye girmez.
+RAPORSUZ = {
+    "archive_refresh": "dosya taşıma; sonucu adım kaydındadır",
+    "baseline": "dosya taşıma; sonucu adım kaydındadır",
+    "outbox_ack": "dosya taşıma; kutunun durumu `server_outbox` alanındadır",
+    "source_intake": "adaylar ve kaynak durumu sunucu paketiyle gider (paketle_son_calisma)",
+    "content_intake": "ara dosya; research_scoring ve run_ledger okur",
+    "corroboration": "ara dosya; research_scoring okur",
+    "research_scoring": "puanlar inceleme kuyruğuna girer (app/review_queue.py)",
+    "research_memory": "hazineye yazar (intake_versions, intake_sightings)",
+    "match": "ara dosya; events, gaps ve knowledge okur",
+    "events": "ara dosya; gaps okur",
+    "faostat": "ara dosya; gaps ve indicators okur",
+    "gaps": "ara dosya; knowledge ve recommend okur",
+    "indicators": "hazineye yazar (indicator_observations)",
+    "turkey_search": "adaylar pakette her çalışmanın kaydıyla gider (turkey_candidates)",
+    "science": "ara dosya; science_fulltext ve knowledge okur",
+    "science_fulltext": "bulguları knowledge adımı hazineye yazar",
+    "agris": "künyeleri knowledge adımı hazineye yazar",
+    "recommend": "ara dosya; knowledge ve ai_draft okur",
+    "knowledge": "hazineye yazar (knowledge_entries)",
+    "uyari": "hazineye yazar (open_data_records, source_yield)",
+    "piyasa": "hazineye yazar (open_data_records, source_yield)",
+    "acik_veri": "hazineye yazar (open_data_records, source_yield)",
+    "kuyruk_uret": "sunucudaki görev kuyruğuna yazar; kuyruk_kesfi okur",
+    "kuyruk_kesfi": "bulduğu çözümleri ogren_uret hazineye yazar",
+    "ai_draft": "raporu `ai_drafts` adıyla gider",
+    "agtech": "inceleme dosyaları editör içindir; sonucunu knowledge ve motor bekçisi izler",
+    "hazine_duzen": "hazineye yazar (hazine_indeks, hazine_karantina)",
+    "agroengine_orchestrator": "raporu `devir_matrisi` adıyla gider",
+    "run_ledger": "hazineye yazar (run_ledger); panel okur",
+    "github_watch": "raporu `github_schedule` adıyla gider",
+    "tuik_sdmx": "kendi paketi vardır (`tuik_sdmx`)",
+    "auto_inventory": "özeti panel sunucudaki dosyadan okur",
 }
 
 
@@ -409,7 +447,7 @@ def _ingest_locked(bundle, archive, status_path=None):
               **({"code_version_error": bundle["code_version_error"]} if bundle.get("code_version_error") else {}),
               "recent_statuses": [r["status"] for r in sorted(bundle["runs"], key=lambda r: r["ts"])[-3:]],
               # saatlik bekçi daha tazedir; yoksa son döngünün gözlemi
-              "github_schedule": bundle.get("github_watch") or (latest or {}).get("github_watch"),
+              "github_schedule": dict(bundle.get("github_watch") or (latest or {}).get("github_watch") or {}) or None,
               "search_engines": ((latest or {}).get("turkey_search") or {}).get("engines") or None,
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
     status["server_sources"] = news.get("sources")
@@ -423,6 +461,9 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["server_outbox"] = bundle.get("kutu")
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
     onceki = onceki_durum(status_path)
+    # Üst denetçi döngüden bağımsızdır; özeti saatlik bekçi dosyasıyla gelir (app/github_watch.py), RAPORLAR'da değildir.
+    denetci = status["github_schedule"].pop("sistem_denetci", None) if isinstance(status["github_schedule"], dict) else None
+    status["sistem_denetci"] = denetci or onceki.get("sistem_denetci")
     status |= {ad: bundle.get(ad) or onceki.get(ad) for ad in RAPORLAR}  # bu pakette yoksa son bilinen rapor kalır
     tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
     if isinstance(tuik_rep, dict):

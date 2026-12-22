@@ -49,12 +49,15 @@ URETIM = {
     "turkey_search": ("turkey-search.json", "searched", ("candidates",), 12, 1),
     "sorun_avcisi": ("sorun-avcisi.json", "haber", ("yeni", "elenen"), 8, 3),
     "soru_taramasi": ("soru-taramasi.json", "aranan", ("yeni_bulgu",), 3, 2),
+    "kunye_okuyucu": ("kunye-okuma.json", "istenen", ("yanitlanan",), 6, 1),
     "yenilik_takibi": ("yenilik-takibi.json", "aday", ("yenilik", "yenilik_degil", "ozet_yok"), 6, 0.5),
     "cozum_uretici": ("cozum-uretici.json", "aday", ("cozum",), 8, 1),
     "yazi_masasi": ("yazi-masasi.json", "aday", ("yazi",), 8, 1),
     "tob_belge": ("tob-belge.json", "calisma.secilen", ("calisma.islenen",), 12, 1),
     "varsayim": ("varsayim.json", "oneri", ("yeni",), 4, 4),
 }
+# İşi bitiren ama bir bölümü hata veren adımlar: adım → (rapor dosyası, hata listesi, toplam iş).
+KISMI = {"agtech": ("agtech/discovery.json", "errors", "queries")}
 # Hafızaya düzenli yazması beklenen bilgi türleri ve en uzun sessizlik (gün). Listede olmayan tür kendi geçmişiyle ölçülür.
 BEKLENEN_GUN = {"development": 2, "research": 2, "technology": 3}
 TUR_ADI = {"development": "haber ve gelişme", "research": "araştırma", "technology": "yenilik",
@@ -152,7 +155,11 @@ class Baglam:
             ad, _, sn = satir.partition(" ")
             if sn.strip().isdigit() and int(sn) >= 30:
                 sure[ad] = sure.get(ad, 0) + int(sn)
-        return {"uretim": uretim, "arsiv": self._taban_sayimi(), "sure": sure}
+        kismi = {}
+        for adim, (dosya, hata, toplam) in KISMI.items():
+            if self.bu_kosu.get(adim) == "ok" and (r := _oku(self.out / dosya)) is not None and (h := _say(r, hata)) is not None:
+                kismi[adim] = [h, _say(r, toplam) or 0]
+        return {"uretim": uretim, "arsiv": self._taban_sayimi(), "sure": sure, **({"kismi": kismi} if kismi else {})}
 
     def _taban_sayimi(self):
         """Döngü başındaki hazineye bugüne kadar girmiş satır (duran + temizlenen, app/hazine_temizligi.py): yalnız büyür.
@@ -336,6 +343,25 @@ def sifir_uretim(b):
     return out
 
 
+def kismi_hata(b):
+    """Adım 'ok' bitiyor ama işinin bir bölümü üst üste hata veriyor."""
+    out = []
+    for adim in KISMI:
+        seri = []
+        for _, o in b.olcumler:
+            h, toplam = (o.get("kismi") or {}).get(adim) or (None, 0)
+            if h is None:
+                continue
+            if not h:
+                break
+            seri.append((h, toplam))
+        if len(seri) >= ART_ARDA:
+            out.append(bulgu("kismi_hata", adim, "P2", f"{b.ad(adim)} her çalışmada eksik kalıyor.",
+                             f"üst üste {len(seri)} çalışmada hata var; sonuncuda {seri[0][1]} sorgudan {seri[0][0]} tanesi hata verdi",
+                             "Çalışma günlüğündeki sorgu hataları incelenmeli."))
+    return out
+
+
 def uretim_durdu(b):
     """Hafızaya düzenli giren bilgi türü sustu mu?"""
     if "knowledge_entries" not in b.tablolar:
@@ -403,7 +429,7 @@ def yavas_adim(b):
     return out
 
 
-KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim,
+KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, kismi_hata,
             uretim_durdu, sessiz_kaynak, kuyruk, yavas_adim)
 
 

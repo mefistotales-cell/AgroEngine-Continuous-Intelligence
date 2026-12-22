@@ -161,6 +161,7 @@ step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-ara
 # Sorun avcısı (22 Aralık 2026; 6 saatte bir): son 14 günün Türkiye haberlerinden, listede olmayan çiftçi sorununu bulur ve kalıcı
 # listeye ekler. Görev üretimi ve çözüm üretici bu listeyi BULUNAN_SORUNLAR ile okur. Haber kanıt sayılmaz. Yayın yok.
 export BULUNAN_SORUNLAR="$STATE/bulunan-sorunlar.json"
+export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_bekcisi yazar, soru_taramasi okur
 periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.sorun_avcisi "$OUT" --hazine "$OUT/research.duckdb" --liste "$BULUNAN_SORUNLAR"
 # Ek kanallar (22 Aralık 2026; haftada bir): soru taramasının cevap bulamadığı sorular sekiz açık katalogda aranır (yalnız üstveri).
@@ -174,9 +175,16 @@ step kuyruk_uret bash -c 'shopt -s nullglob; exec "$0" -m app.arastirma_kuyrugu 
 step kuyruk_kesfi timeout 400 "$PY" -m app.cozum_kesfi --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --sahip sunucu --en-cok 3 --butce-sn 240 -n 5 --metin-ust 3 --out "$OUT/kuyruk-kesfi"
 # 7.000 soruluk talimat (22 Aralık 2026; günde bir): sıradaki 280 soru yeni yayınlarda aranır, bulgu hazineye künye düzeyinde girer.
 periyot soru_taramasi 24 timeout 900 "$PY" -m app.soru_talimati gunluk --out "$OUT" --hazine "$OUT/research.duckdb"
+# Künye okuyucu (22 Aralık 2026): bulgusu okunmamış yayının özeti OpenAlex'ten okunur, bulgu kapısından geçen cümle aynı kaydın yeni
+# sürümüne yazılır; okunmuş yayınların yedide biri her gün geri çekilme için denetlenir. İş yoksa istek gitmez. Yapay zekâ ve yayın yok.
+step kunye_okuyucu timeout 600 "$PY" -m app.kunye_okuyucu "$OUT" --hazine "$OUT/research.duckdb" --durum "$STATE/kunye-okuyucu.json"
 # Öğren → Üret halkası (otonom): kuyruk_kesfi ile bulunan doğrulanmış https:// aday çözümleri bilgi hazinesine
 # (knowledge_entries, verification=künye) işler ve AI taslak adımına güncel bağlam sağlar. Yayın yok.
 step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed "$APP/reviewed-evidence" --kesif-besle
+# Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, bağımsız yargıç (günde en çok
+# 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
+step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
+  --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
 # Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek → Claude sırası, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
 step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,openrouter}" \
@@ -203,11 +211,10 @@ step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$O
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
 step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
 # Tarım teknolojisi taraması (agtech-research.yml'nin sunucu karşılığı; günde bir): son 30 günün yayınları, editör
-# inceleme dosyaları $OUT/agtech altında. Yayın yok.
-periyot agtech 24 bash -c '"$0" -m app.agtech_discovery "$1/agtech/discovery.json" --since "$(date -u -d "29 days ago" +%F)" && "$0" -m app.agtech_catalog "$1/agtech/discovery.json" "$1/agtech" && "$0" -m app.agtech "$1/agtech"' "$PY" "$OUT"
-# Beş soru (ağsız): teknoloji kaydı ve Türkiye boyutu. Eksik soru kanıt gerekli kalır. Karar dosyası yazılmaz.
-step bes_soru "$PY" -m app.bes_soru "$OUT/bes-soru"
-# Kaynak keşfi (source-discovery.yml'nin sunucu karşılığı; haftada bir): yeni kaynak adayları $OUT/kaynak-arama altında.
+# inceleme dosyaları $OUT/agtech altında. Yeni DOI'ler hazineye künye olarak girer. Tek sorgunun hatası günü düşürmez. Yayın yok.
+periyot agtech 24 bash -c '"$0" -m app.agtech_discovery "$1/agtech/discovery.json" --since "$(date -u -d "29 days ago" +%F)" && "$0" -m app.knowledge --db "$1/research.duckdb" --agtech-kesfi "$1/agtech/discovery.json" && "$0" -m app.agtech_catalog "$1/agtech/discovery.json" "$1/agtech" && "$0" -m app.agtech "$1/agtech"' "$PY" "$OUT"
+# Kaynak keşfi (source-discovery.yml'nin sunucu karşılığı; haftada bir): yeni kaynak adayları $OUT/kaynak-arama altında,
+# özeti sunucu paketiyle panele gelir. Kaynak kendiliğinden açılmaz.
 periyot kaynak_arama 168 "$PY" -m app.source_discovery "$OUT/kaynak-arama"
 # V7 sunucu doğrulaması (haftada bir, salt okur): eksik ürünlerin AGROVOC kavramı ve talimat dergilerinin OpenAlex kaydı;
 # rapor sunucu paketiyle gelir, yapılandırmaya ekleme editör PR'ıyla.
@@ -239,6 +246,12 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   periyot varsayim 24 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.varsayim "$OUT" --tuik "$STATE/tuik.duckdb" \
     --hazine "$OUT/research.duckdb" --durum "$STATE/varsayimlar.json" --kesif "$STATE/kesif-motoru.json"
 fi
+# Neden motoru (22 Aralık 2026; ayda bir, docs/NEDEN_ARASTIRMASI.md): TÜİK'teki 55 toplu değişimi betimler, kaynaklı kanıtı değerlendirir.
+# Sonuç $STATE/neden/cause.duckdb içindedir; hafızaya yalnız G3/G4 ve neden-sonuç alıntılı açıklama girer. Tutarlılık dosyası indirilemezse
+# il listesi "ölçülemedi" kalır, kanıt değerlendirmesi yine yapılır. Yapay zekâ ve yayın yok; mgm.gov.tr'ye istek gitmez.
+periyot neden_motoru 720 timeout 600 bash -c 'mkdir -p "$1/neden"; "$0" "$3" --taban-url "$4" --hedef "$1/neden/consistency.duckdb" --ad consistency || echo "tutarlılık dosyası indirilemedi"
+  exec "$0" -m app.neden_motoru "$2" --hazine "$2/research.duckdb" --klasor "$1/neden" --tuik "$1/tuik.duckdb"' \
+  "$PY" "$STATE" "$OUT" "$HAZINE_INDIR" "$ARCHIVE_BASE_URL"
 # Hafıza raporu (22 Aralık 2026, editör isteği; günde bir): son gün, hafta ve ayda kaç kaynak, bilgi, destekli bulgu, ilişki,
 # hata; hafıza büyüdü mü? Biten her haftanın raporu saklanır. Yalnız okur, yapay zekâ kullanmaz.
 periyot hafiza_raporu 24 "$PY" -m app.hafiza_raporu "$OUT" --arsiv "$OUT/research.duckdb" --gecmis "$STATE/hafiza-raporlari.json"

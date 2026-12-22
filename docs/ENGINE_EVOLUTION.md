@@ -1,3 +1,5 @@
+> **Kaldırıldı (22 Aralık 2026, editör kararı).** Bu belgedeki `app/engine_evolution.py` modülü ve onu çalıştıran `live-pilot.yml` depodan silindi; metin geçmiş kayıt olarak durur.
+
 # Engine Evolution — V7 extension
 
 This is a review-gated registry and routing scaffold, not a live plugin executor. Existing engines and research memory are unchanged. No candidate is installed, verified, or enabled automatically.

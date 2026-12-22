@@ -980,6 +980,7 @@ def get_system_health() -> dict[str, Any]:
     server_runs: list[dict[str, Any]] = []
     ledger_entries: list[dict[str, Any]] = []
     bekci: dict[str, Any] = {}
+    bilgi: dict[str, Any] = {}
     queue_breakdown: dict[str, int] = {}
     resources_last: dict[str, Any] | None = None
     db_mtime = None
@@ -997,6 +998,8 @@ def get_system_health() -> dict[str, Any]:
                 ledger_entries = _fetch_dicts(db, "run_ledger", limit=5)
             if "bekci_raporu" in names:  # motor bekçisinin son raporu (app/motor_bekcisi.py)
                 bekci = json.loads((db.execute("SELECT rapor FROM bekci_raporu ORDER BY kosu DESC LIMIT 1").fetchone() or ["{}"])[0])
+            if "bilgi_raporu" in names:  # bilgi bekçisinin son raporu (app/bilgi_bekcisi.py)
+                bilgi = json.loads((db.execute("SELECT rapor FROM bilgi_raporu ORDER BY ts DESC LIMIT 1").fetchone() or ["{}"])[0])
             if "analysis_queue" in names:
                 cols = _table_cols(db, "analysis_queue")
                 if "status" in cols:
@@ -1027,7 +1030,7 @@ def get_system_health() -> dict[str, Any]:
         warnings.append(f"Son {total_runs} sunucu koşusunun {failed_runs} tanesi başarısız.")
     if not snap["ready"]:
         warnings.append("MZA salt okunur snapshot henüz yapılandırılmadı veya hazır değil.")
-    warnings += [b["cumle"] for b in bekci.get("bulgular") or []]
+    warnings += [b["cumle"] for b in [*(bilgi.get("bulgular") or []), *(bekci.get("bulgular") or [])]]
 
     try:
         engines = engine_registry().get("engines", [])
@@ -1053,6 +1056,7 @@ def get_system_health() -> dict[str, Any]:
         ),
         "last_updated": last_updated,
         "api_status": "ok",
+        "bilgi_bekcisi": {k: bilgi.get(k) for k in ("ts", "sinav", "olcum", "onarim", "insan_gerekli", "insan_listesi")} if bilgi else None,
         "offline_mode": True,
         "db_sizes_bytes": db_sizes,
         "table_row_counts": table_rows,
@@ -1076,6 +1080,7 @@ def get_system_health() -> dict[str, Any]:
                           "denetlenen_kural": bekci["denetlenen_kural"],
                           "yapay_zeka": [{"motor": ADIM_ADI.get(ad, "Bağımsız denetim" if ad == "denetim" else ad), **m}
                                          for ad, m in (bekci.get("yapay_zeka") or {}).get("motorlar", {}).items()]} if bekci else None,
+        "kaynak_arama": (server_status.get("kaynak_arama") or None) if isinstance(server_status, dict) else None,
         "registered_engines_count": len(engines),
         "warnings": warnings,
     }

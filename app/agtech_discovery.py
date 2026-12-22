@@ -8,7 +8,7 @@ import tempfile
 import time
 from datetime import date
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -47,6 +47,19 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 RETRY_429_MAX_SN = 60  # OpenAlex hız sınırı: Retry-After en çok bu kadar beklenir, tek yeniden deneme
+ART_ARDA_429 = 2  # bekleyip yeniden denenen sorguların art arda bu kadarı 429 alırsa kota dolmuştur; kalanı beklemek boşunadır
+
+
+class ErisimEngeli(PermissionError):
+    """Sağlayıcının 401/403/429 cevabı. HTTP kodu `http` alanındadır; `.code` bilerek yoktur (bkz. fetch)."""
+
+    def __init__(self, kod):
+        super().__init__(f"HTTP {kod} erişim veya kota engeli")
+        self.http = kod
+
+
+def _zaman_asimi(exc):
+    return isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError)
 
 
 def _retry_after(exc):
@@ -57,7 +70,7 @@ def _retry_after(exc):
 
 
 def fetch(url, sleep=time.sleep):
-    """api.openalex.org isteği. 429'da Retry-After'a uyup bir kez yeniden dener; 401/403/429 PermissionError olur
+    """api.openalex.org isteği. Geçici hatada (429, 5xx, zaman aşımı) bekleyip bir kez yeniden dener; 401/403/429 PermissionError olur
     ve mesajda HTTP kodu bulunur (stres günlüğü hata sınıfını buradan çıkarır). Anahtar mesaja yazılmaz.
     OPENALEX_MAILTO varsa User-Agent'a eklenir (kibar havuz). Adres günlüğe yazılmaz."""
     from app.dis_kaynak_erisim import anahtar
@@ -71,12 +84,17 @@ def fetch(url, sleep=time.sleep):
             with build_opener(NoRedirect()).open(request, timeout=30) as response:
                 return response.read()
         except HTTPError as exc:
-            if exc.code == 429 and deneme == 1:
+            if deneme == 1 and (exc.code == 429 or exc.code >= 500):
                 sleep(_retry_after(exc))
                 continue
             if exc.code in (401, 403, 429):
                 # .code bilerek eklenmez: robots.txt isteğinde 429/403 "erişilemez" (tümü yasak) kalır, 4xx serbestliğine dönmez.
-                raise PermissionError(f"HTTP {exc.code} erişim veya kota engeli") from exc
+                raise ErisimEngeli(exc.code) from exc
+            raise
+        except (URLError, TimeoutError) as exc:
+            if deneme == 1 and _zaman_asimi(exc):
+                sleep(_retry_after(exc))
+                continue
             raise
 
 
@@ -91,12 +109,14 @@ def save(path, data):
 
 
 def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
+    """Her sorguyu tek tek arar; bir sorgunun hatası ötekileri durdurmaz. Erişim ya da kota engelinde (401, 403, robots,
+    art arda 429) durur. Her durumda o ana kadarki kayıtlar ve hatalar dosyaya yazılır."""
     if not 1 <= limit <= 100:
         raise ValueError("limit 1–100")
     terms = list(QUERIES if terms is None else terms)
     if not terms:
         raise ValueError("sorgu yok")
-    results, errors = {}, []
+    results, errors, kota = {}, [], 0
     for index, term in enumerate(terms, 1):
         params = {
             "filter": "title.search:" + term,
@@ -120,7 +140,7 @@ def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
                 payload = json.loads(ham)
             except (ValueError, TypeError) as exc:
                 errors.append([index, f"{type(exc).__name__}: openalex_yanit_json_degil"])
-                break
+                continue
             if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
                 msg = ""
                 if isinstance(payload, dict):
@@ -132,15 +152,21 @@ def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
                 elif any(k in dusuk for k in ("401", "403", "unauthor", "forbidden", "api key")):
                     kod = "HTTP 403 "
                 errors.append([index, f"{kod}openalex_yanit: {msg or type(payload).__name__}"])
-                break
+                if kod:
+                    break
+                continue
             works = payload["results"]
         except PermissionError as exc:
             errors.append([index, str(exc)])
-            break
+            kota = kota + 1 if getattr(exc, "http", None) == 429 else ART_ARDA_429
+            if kota >= ART_ARDA_429:
+                break
+            continue
         except (OSError, ValueError, KeyError) as exc:
             code = getattr(exc, "code", None)
             errors.append([index, type(exc).__name__ + (f" HTTP {code}" if isinstance(code, int) else "")])
             continue
+        kota = 0
         for work in works:
             if work.get("is_retracted") or not work.get("doi") or not work.get("title"):
                 continue
@@ -177,6 +203,7 @@ def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
             "date": date.today().isoformat(),
             "api": "https://api.openalex.org/works",
             "metadata_license": "CC0",
+            "queries": len(terms),
             "errors": errors,
             "records": list(results.values()),
         },
@@ -185,7 +212,8 @@ def discover(out, limit=100, since=None, terms=None, pause=1, fetch=fetch):
 
 
 def report(errors, out, stream=None):
-    """Hataları günlüğe yazar (stres yürütücüsü sınıfı günlükten çıkarır); hata varsa çıkış kodu 1 kalır."""
+    """Hataları günlüğe yazar (stres yürütücüsü sınıfı günlükten çıkarır); kısmi hatada çıkış 0,
+    hatayla birlikte hiç kayıt yoksa 1. Kısmi hata dosyada da kalır; üst üste gelirse motor bekçisi bildirir."""
     stream = stream or sys.stderr
     try:
         kayit = len(json.loads(Path(out).read_text(encoding="utf8")).get("records", []))
@@ -198,8 +226,7 @@ def report(errors, out, stream=None):
         f"agtech_discovery: {kayit} kayıt, {len(errors)} hata; anahtar {'var' if openalex_anahtar_var() else 'yok'}",
         file=stream,
     )
-    # Hata varken çıkış 1 kalır. Kayıt olsa bile hata gizlenmez.
-    return 1 if errors else 0
+    return 1 if errors and not kayit else 0
 
 
 def main(args):
