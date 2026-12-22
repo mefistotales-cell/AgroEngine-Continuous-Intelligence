@@ -237,14 +237,14 @@ def kayitlar(veri=VERI) -> list[dict]:
 
 
 def _kayda(bulgular, liste) -> list[dict]:
-    from app import bulgu_kapisi, knowledge
+    from app import bulgu_kapisi, knowledge, konu_kapisi
     q = {x["no"]: x for x in liste}
     out = []
     for b in bulgular:
         ilk = q[b["sorular"][0]]
         kaynak = f"https://doi.org/{b['doi']}"
         tur = bulgu_kapisi.tur(b["bulgu"], b.get("bulgu_turu", "nitel_etki"))
-        if not knowledge.valid_source(kaynak) or not tur:
+        if not knowledge.valid_source(kaynak) or not tur or not konu_kapisi.tarimsal(b["baslik"], b["bulgu"]):
             continue
         out.append(knowledge.entry("research", f"talimat:{b['doi']}|{ilk['sorun'] or 'genel'}", {
             "title": b["baslik"], "subjects": sorted({q[n]["urun"] or q[n]["sorun"] for n in b["sorular"]}), "finding": b["bulgu"],

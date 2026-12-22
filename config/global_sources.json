@@ -101,7 +101,8 @@
     "status": "ok",
     "feed_url": "https://www.extension.iastate.edu/rss.xml",
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Successful Farming",
@@ -945,7 +946,8 @@
     "feed_url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Bottom+Menu/Diger/RSS/Veriler",
     "enabled": true,
     "access_note": "2026-12-21 canlı doğrulama: RSS/Atom akışı HTTP 200 ve geçerli öğelerle etkinleştirildi.",
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "TAGEM",
@@ -1154,7 +1156,8 @@
     "status": "ok",
     "feed_url": "https://www.thehindubusinessline.com/feeder/default.rss",
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "ILRI",
@@ -1493,7 +1496,8 @@
     "feed_url": "https://www.crossref.org/blog/index.xml",
     "enabled": true,
     "access_note": "Aşama 4.1 erişim denetimi (13 Aralık 2026): ana sayfa 2 MB'ı aşıyor; blog akışı doğrudan kaydedildi",
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "TarımTürk – Genel",
@@ -2691,7 +2695,8 @@
     "status": "ok",
     "feed_url": "https://mpob.gov.my/feed/",
     "enabled": true,
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Agroinvestor",
@@ -3005,7 +3010,8 @@
     "feed_url": "https://www.samsuntb.org.tr/rss/",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "Türkiye 250 Aşama 2 (13 Aralık 2026): robots.txt izinli, read_once ile doğrulandı. Samsun Ticaret Borsası RSS (borsa haberleri; süzgeçsiz)."
+    "access_note": "Türkiye 250 Aşama 2 (13 Aralık 2026): robots.txt izinli, read_once ile doğrulandı. Samsun Ticaret Borsası RSS (borsa haberleri; süzgeçsiz).",
+    "filter": "agri_only"
   },
   {
     "name": "Ondokuz Mayıs Üniversitesi",
@@ -3281,7 +3287,8 @@
     "liste_url": "https://www.itb.org.tr/",
     "liste_deseni": "^/duyuru-arsivi/[^?]+$",
     "discovery_method": "liste",
-    "access_note": "Türkiye 250 Aşama 2 (13 Aralık 2026): robots.txt izinli, read_once ile doğrulandı. Duyuru arşivi (Emtia Gündemi bülteni dahil); süzgeçsiz (borsa)."
+    "access_note": "Türkiye 250 Aşama 2 (13 Aralık 2026): robots.txt izinli, read_once ile doğrulandı. Duyuru arşivi (Emtia Gündemi bülteni dahil); süzgeçsiz (borsa).",
+    "filter": "agri_only"
   },
   {
     "name": "Turkish Journal of Agriculture and Forestry",
@@ -4532,7 +4539,8 @@
     "api": "wp_json",
     "discovery_method": "api",
     "access_note": "Türkiye 250 meslek kuruluşu (13 Aralık 2026): robots.txt yalnız /wp-admin/ yasak; RSS (/feed/) ana sayfaya yönleniyor (kapalı). WordPress herkese açık yazı listesi /wp-json/wp/v2/posts 200 JSON, en yeni yazı 10 Aralık 2026 (buluttan canlı okuma). Haftalık okunur (cuma; editör talimatı 13 Aralık 2026).",
-    "okuma_gunu": "cuma"
+    "okuma_gunu": "cuma",
+    "filter": "agri_only"
   },
   {
     "name": "İpekyolu Kalkınma Ajansı",
@@ -8024,7 +8032,8 @@
     "enabled": true,
     "discovery_method": "rss",
     "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 9 öğe (0 tarım terimli başlık).",
-    "okuma_gunu": "cumartesi"
+    "okuma_gunu": "cumartesi",
+    "filter": "agri_only"
   },
   {
     "name": "International Olive Council",
@@ -8291,7 +8300,8 @@
     "enabled": true,
     "discovery_method": "rss",
     "access_note": "Küresel 1000 Aşama 2 (13 Aralık 2026): robots.txt izinli; read_once ile akış doğrulandı, son 30 günde 26 öğe (1 tarım terimli başlık).",
-    "okuma_gunu": "cumartesi"
+    "okuma_gunu": "cumartesi",
+    "filter": "agri_only"
   },
   {
     "name": "International Coffee Organization",
@@ -15438,7 +15448,8 @@
     "okuma_gunu": "cuma",
     "sitemap_urls": [
       "https://iifiir.org/sitemaps/news.xml"
-    ]
+    ],
+    "filter": "agri_only"
   },
   {
     "name": "International Trade Centre",
@@ -15455,7 +15466,8 @@
     "enabled": true,
     "discovery_method": "rss",
     "access_note": "Küresel 1000 Aşama 4 (13 Aralık 2026): derin yoklama; robots.txt izinli akış bulundu, read_once ile doğrulandı, son 30 günde 10 öğe (0 tarım terimli başlık).",
-    "okuma_gunu": "cumartesi"
+    "okuma_gunu": "cumartesi",
+    "filter": "agri_only"
   },
   {
     "name": "Senegal ISRA",
@@ -17508,7 +17520,8 @@
     "feed_url": "https://www.ine.gob.bo/index.php/feed/",
     "enabled": true,
     "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Peru Tarımsal Kalkınma ve Sulama Bakanlığı (MIDAGRI)",
@@ -17716,7 +17729,8 @@
     "enabled": true,
     "access_note": "21 Aralık 2026 canlı www geçişi doğrulandı: WordPress JSON API etkinleştirildi.",
     "api": "wp_json",
-    "discovery_method": "api"
+    "discovery_method": "api",
+    "filter": "agri_only"
   },
   {
     "name": "Brezilya Fundecitrus",
@@ -17955,7 +17969,8 @@
     "feed_url": "https://www.paho.org/en/rss.xml",
     "enabled": true,
     "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Avrupa Komisyonu DG AGRI haberleri",
@@ -18190,7 +18205,8 @@
     "feed_url": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml",
     "enabled": true,
     "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Fransa Tarım Bakanlığı",
@@ -18674,7 +18690,8 @@
     "enabled": true,
     "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: WordPress JSON API etkinleştirildi.",
     "api": "wp_json",
-    "discovery_method": "api"
+    "discovery_method": "api",
+    "filter": "agri_only"
   },
   {
     "name": "İtalya CREA",
@@ -20338,7 +20355,8 @@
     "feed_url": "https://www.emu.ee/rss.xml",
     "enabled": true,
     "access_note": "21 Aralık 2026 canlı robots-uyumlu doğrulama: RSS/Atom akışı etkinleştirildi.",
-    "discovery_method": "rss"
+    "discovery_method": "rss",
+    "filter": "agri_only"
   },
   {
     "name": "Litvanya Tarım ve Ormancılık Araştırma Merkezi (LAMMC)",
@@ -21999,7 +22017,8 @@
     "enabled": true,
     "api": "wp_json",
     "discovery_method": "api",
-    "access_note": "21 Aralık 2026 aday doğrulaması (source_candidates): canlı WordPress JSON API eklendi."
+    "access_note": "21 Aralık 2026 aday doğrulaması (source_candidates): canlı WordPress JSON API eklendi.",
+    "filter": "agri_only"
   },
   {
     "name": "AgMIP",
@@ -22031,7 +22050,8 @@
     "feed_url": "https://www.bantb.org.tr/feed/",
     "enabled": true,
     "discovery_method": "rss",
-    "access_note": "21 Aralık 2026 aday doğrulaması (kaynak_adaylari): canlı RSS akışı eklendi."
+    "access_note": "21 Aralık 2026 aday doğrulaması (kaynak_adaylari): canlı RSS akışı eklendi.",
+    "filter": "agri_only"
   },
   {
     "name": "Strateji ve Bütçe Başkanlığı Faaliyet Raporları (sp.gov.tr — TOB/TAGEM)",

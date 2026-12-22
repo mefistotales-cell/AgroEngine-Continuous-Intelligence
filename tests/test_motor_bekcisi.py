@@ -8,7 +8,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from app import ai_kopru, dongu_hafizasi, kusur_kaydi, knowledge, model_router, motor_bekcisi as mb, open_data
+from app import ai_kopru, dongu_hafizasi, hazine_temizligi, kusur_kaydi, knowledge, model_router, motor_bekcisi as mb, open_data
 from app.analysis_queue import Queue
 from app.motor_sayim import ADIM_ADI, ADIM_MOTOR
 
@@ -109,6 +109,33 @@ def test_hazine_azalirsa_acil_uyari(tmp_path):
         s.onceki.write_bytes(s.arsiv.read_bytes())
     assert bulgular["M-arsiv_azaldi-knowledge_entries"]["oncelik"] == "P0"
     assert "5 satırdan 3 satıra" in bulgular["M-arsiv_azaldi-knowledge_entries"]["kanit"]
+
+
+def _hazine(yol, satir, temizlenen=(), durum="tamam"):
+    with duckdb.connect(str(yol)) as db:
+        db.execute("CREATE TABLE knowledge_entries AS SELECT range AS i, 'x' AS kind, 'k' AS key, CURRENT_DATE AS recorded FROM range(%d)" % satir)
+        for n in temizlenen:
+            hazine_temizligi._yaz(db, T0.date().isoformat(), "knowledge_entries", "okuma_kaydi", n, durum)
+
+
+@pytest.mark.parametrize("kalan, uyari", [(40, False), (35, True)])
+def test_temizlenen_satir_kayip_sayilmaz(tmp_path, kalan, uyari):
+    """100 satırın 60'ı temizlendi: 40 kaldıysa kayıp yok, 35 kaldıysa 5 satır açıklanamıyor."""
+    for gun, (satir, temiz) in enumerate(((100, ()), (kalan, (50, 10)))):
+        s = Sunucu(tmp_path / str(gun), T0 + timedelta(days=gun))
+        s.onceki = tmp_path / "ortak.duckdb"
+        s.adimlar("ok archive_refresh")
+        _hazine(s.kosu / "baseline.duckdb", satir, temiz)
+        bulgular, _ = s.calis(mb.arsiv_azaldi)
+        s.onceki.write_bytes(s.arsiv.read_bytes())
+    assert bool(bulgular) is uyari
+
+
+@pytest.mark.parametrize("durum, uyari", [("tamam", False), ("durduruldu", True), ("hata", True)])
+def test_durdurulan_temizlik_bildirilir(s, durum, uyari):
+    _hazine(s.arsiv, 5, (3,), durum)
+    x = s.calis(mb.temizlik_durdu)[0]
+    assert set(x) == ({"M-temizlik_durdu-okuma_kaydi"} if uyari else set())
 
 
 def test_hazine_tazelenemediyse_azaldi_denmez(s):

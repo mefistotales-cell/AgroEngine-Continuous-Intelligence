@@ -1,13 +1,14 @@
 """Kalıcı bilgi birikimi: araştırma her çalışmada sıfırdan başlamasın.
 
 Bilgi türleri tek tabloda, sürümlü ve silinmeyen biçimde saklanır (aynı kayıt değişirse yeni sürüm
-eklenir, eski sürüm korunur). Otomatik beslenenler: Türkiye eksikleri, öneri geçmişi, editör onayları,
-kaynak güvenilirliği. Araştırmayla/elle girilenler (config/knowledge_entries.json): teknoloji, politika ve
+eklenir, eski sürüm korunur). Bilgi olmayan satır (kaynağın okunup okunmadığı, konu dışı haber, kanıtsız otomatik
+taslak) buraya yazılmaz; önceden girmiş olanı app/hazine_temizligi.py temizler. Otomatik beslenenler: ölçülmüş Türkiye
+eksikleri, kanıtlı öneriler, editör onayları, kaynağın ulusal verilerle tutarlılığı. Araştırmayla/elle girilenler (config/knowledge_entries.json): teknoloji, politika ve
 destek, araştırma ve saha denemesi, üretim maliyeti, yatırım, editör düzeltmesi, öneri sonucu.
 Kaynaksız kayıt kabul edilmez (yalnızca sistemin kendi ölçtüğü güvenilirlik ve editör kayıtları hariç).
 Yayın yapmaz.
 """
-from app import bulgu_kapisi
+from app import bulgu_kapisi, konu_kapisi
 from app.consistency import open_archive_db
 import argparse
 import hashlib
@@ -88,7 +89,8 @@ PRODUCT_THEMES = {"hububat": {"wheat", "maize", "barley", "rice", "oats"},
 
 
 def from_intake(intake, comparison=None):
-    """Her tarım/hayvancılık haberi kalıcı 'gelişme' kaydıdır: tema, ürün, bölge ve Türkiye karşılığı."""
+    """Her tarım/hayvancılık haberi kalıcı 'gelişme' kaydıdır: tema, ürün, bölge ve Türkiye karşılığı. Konu dışı ve içeriksiz
+    başlık yazılmaz (app/konu_kapisi.py haber_disi); ham kaydı haber arşivinde (`intake_versions`) durur."""
     from app.category_map import classify_topic
     from app.comparison.match import products
     matched = {r.get("world_url"): bool(r.get("matches")) for r in (comparison or {}).get("matches", [])}
@@ -96,8 +98,10 @@ def from_intake(intake, comparison=None):
     for c in intake.get("candidates", []):
         if not valid_source(c.get("url", "")) or not c.get("title"):
             continue
-        topic = classify_topic(c.get("title"), c.get("summary", ""))
         subjects = sorted(products(c))
+        if konu_kapisi.haber_disi(c["title"], konu_kapisi.kaynak(c.get("publisher")), bool(subjects)):
+            continue
+        topic = classify_topic(c.get("title"), c.get("summary", ""))
         themes = {TOPIC_THEMES.get(topic["topic"], topic["topic"])} if "publisher_fallback" not in topic["topic_reason"] else set()
         themes |= {name for name, keys in PRODUCT_THEMES.items() if keys & set(subjects)}
         payload = {"title": c["title"], "region": c.get("region") or "belirsiz", "themes": sorted(themes) or ["genel tarım"],
@@ -110,8 +114,12 @@ def from_intake(intake, comparison=None):
 
 
 def from_gaps(report):
+    """Ölçülmüş eksikler. 'practice_absent' (haber başlığının Türkiye'de eşi bulunamadı) ölçüm değildir, hafızaya yazılmaz;
+    haberin kendisi 'development' kaydıdır."""
     out = []
     for g in report.get("gaps", []):
+        if g.get("type") == "practice_absent":
+            continue
         payload = {k: g.get(k) for k in ("title", "type", "subjects", "metric", "topic", "turkey_value", "world_value",
                                           "unit", "period", "comparison_world_region", "confidence", "status",
                                           "turkey_value_check", "independence", "agrovoc")}
@@ -138,8 +146,11 @@ def from_science(report):
 
 
 def from_cards(cards):
+    """Öneri kartları. Kanıtı yetersiz kart ve başlık eşleştirmesinden türeyen kart hafızaya yazılmaz."""
     out = []
     for c in cards.get("cards", []):
+        if c["status"] == "öneri için kanıt yetersiz" or c.get("gap_type") == "practice_absent":
+            continue
         goal = (c.get("pilot") or {}).get("success_target")
         payload = {"gap_id": c["gap_id"], "status": c["status"], "outcome": "öneri", "title": c.get("gap_title"),
                    "what": c.get("what"), "who": c.get("who"),
@@ -148,12 +159,10 @@ def from_cards(cards):
     return out
 
 
-def from_sources(intake, gaps_report, day):
-    """Kaynak başına bu çalışmanın ölçümü: erişim sonucu, gelen kayıt sayısı, ulusal veri tutarlılığı."""
+def from_sources(gaps_report, day):
+    """Kaynağın ulusal verilerle tutarlılığı. Kaynağın o gün okunup okunmadığı bilgi değildir; `server_source_status` ve
+    `kaynak_ortam_basari` tablolarında tutulur."""
     out = []
-    for s in intake.get("sources", []):
-        payload = {"source": s["name"], "observed": day, "fetch": s.get("status"), "items": len(s.get("items") or [])}
-        out.append(entry("source_reliability", f"{s['name']}|{day}", payload))
     checks = {}
     for g in gaps_report.get("gaps", []) if gaps_report else []:
         for c in g.get("turkey_corroboration") or []:
@@ -363,11 +372,21 @@ def from_withdrawals(db_path, path=GERI_CEKME_FILE):
         e = mevcut.get((kind, key))
         if not e or e["payload"].get("geri_cekildi"):
             continue
-        payload = {**e["payload"], "geri_cekildi": True, "subjects": ["geri_cekildi"],
-                   "verification": "geri_cekildi", "revision": int(e["payload"].get("revision") or 0) + 1,
-                   "geri_cekme": {"neden": karar["neden"], "kanit": karar["kanit"], "karar": karar["karar"]}}
-        out.append(entry(kind, key, payload, e["sources"], origin=e["origin"]))
+        out.append(geri_cekme_surumu(e, karar["neden"], karar["kanit"], karar["karar"]))
     return out
+
+
+def geri_cekme_surumu(e, neden, kanit, karar):
+    """Kaydın "geri çekildi" sürümü: içerik korunur, okuyucular görmez."""
+    return entry(e["kind"], e["key"], {**e["payload"], "geri_cekildi": True, "subjects": ["geri_cekildi"], "verification": "geri_cekildi",
+                                       "revision": int(e["payload"].get("revision") or 0) + 1,
+                                       "geri_cekme": {"neden": neden, "kanit": kanit, "karar": karar}}, e["sources"], origin=e["origin"])
+
+
+# Her kaydın son sürümü, geri çekilmişler hariç (sütun sırası tablonunki). `latest` ile aynı sıra: gün, revizyon, özet.
+SON_SURUM = ("SELECT * EXCLUDE (sira) FROM (SELECT *, row_number() OVER (PARTITION BY kind, key ORDER BY recorded DESC, "
+             "TRY_CAST(payload->>'revision' AS INTEGER) DESC NULLS LAST, digest) AS sira FROM knowledge_entries) "
+             "WHERE sira = 1 AND coalesce(json_extract_string(payload, '$.geri_cekildi'), 'false') <> 'true'")
 
 
 def latest(db_path, kinds=None, include_withdrawn=False):
@@ -703,6 +722,8 @@ def from_cozum_kesfi(output, en_cok_gorev=5):
             if not secilen:
                 continue
             ilk_cozum = str(secilen["cumle"])[:600]
+            if not konu_kapisi.tarimsal(baslik, ilk_cozum):  # sıradaki aday denensin diye burada elenir
+                continue
             subjects = [s for s in (urun, konu) if s]
             olculmus = sum(1 for c in cozumler if isinstance(c, dict) and c.get("tur") == "olculmus_etki")
             anahtar = f"kesif:{doi or str(a.get('anahtar') or baslik)[:80]}|{gorev_id}"
@@ -743,7 +764,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None, kesif_besle
     comparison = load("comparison-report.json")
     entries = (from_intake(intake, comparison) if intake else []) \
         + (from_gaps(gaps) if gaps else []) + (from_science(gaps) if gaps else []) + (from_cards(cards) if cards else []) \
-        + (from_sources(intake, gaps, day) if intake else []) + from_reviewed(reviewed) + from_curated(curated) \
+        + from_sources(gaps, day) + from_reviewed(reviewed) + from_curated(curated) \
         + from_feedback(load("editor-feedback.json")) \
         + from_citations(merge_science(merge_science(load("science-seed.json"), load("science-citations.json")),
                                        load("science-fulltext.json"))) \
@@ -759,8 +780,9 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None, kesif_besle
     cekilen = geri_cekilenler()
     from app import soru_talimati
     entries += yeni_olanlar(hazine, soru_talimati.kayitlar())
-    entries = [e for e in entries if (e["kind"], e["key"]) not in cekilen] + from_withdrawals(hazine)
-    result = store(hazine, entries + closures, day)
+    entries = [e for e in entries if (e["kind"], e["key"]) not in cekilen and not konu_kapisi.konu_disi(e)] + from_withdrawals(hazine)
+    konu_cekilen, konu_raporu = konu_kapisi.geri_cek(hazine, day)
+    result = {**store(hazine, entries + konu_cekilen + closures, day), "konu_kapisi": konu_raporu}
     inv = inventory()
     if inv:
         cov = coverage(inv, latest(db_path or p / "research.duckdb", ["gap_closure"]), rejected)

@@ -2,7 +2,8 @@
 from defusedxml import ElementTree as ET
 from urllib.parse import urljoin
 from app.research_network import intake
-from app.category_map import classify,classify_topic,is_agricultural
+from app.category_map import classify,classify_topic
+from app.konu_kapisi import tarim_basligi
 
 def local(tag):return tag.split("}")[-1]
 def value(node,key):
@@ -21,7 +22,7 @@ def parse(raw,source,day,date_value):
         news=next((c for c in node if c.tag=="{http://www.google.com/schemas/sitemap-news/0.9}news"),None)
         if news is None:continue
         # Genel haber sitesinde yalnız başlığında tarım terimi geçenler (akış ve liste yollarıyla aynı süzgeç).
-        if source.get("filter")=="agri_only" and not is_agricultural(value(news,"title")):continue
+        if source.get("filter")=="agri_only" and not tarim_basligi(value(news,"title")):continue
         try:
             stamp=date_value(value(news,"publication_date"))
             classification=classify_topic(value(news,"title"),"",source.get("topics",[]))

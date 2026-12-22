@@ -33,7 +33,7 @@ SUNUCUNUN = {"analysis_queue": "updated_at", "erisim_hafizasi": "last_try", "mod
 # Doğrusu arşivdeki hâli olan tablolar: GitHub'daki birleştirme ve denetim işleri yazar.
 ARSIVIN = frozenset({"audit_results", "comparisons", "cross_verifications", "decisions", "feasibility_studies",
                      "intake_sightings", "intake_versions", "kaynak_ortam_basari", "review_queue_listings", "search_engine_runs",
-                     "server_packages", "server_runs", "server_source_status", "target_progress", "turkey_candidates",
+                     "server_packages", "server_runs", "server_source_status", "target_progress", "temizlik_kaydi", "turkey_candidates",
                      "world_candidates"}) | (frozenset(TABLO_TURLERI) - frozenset(SUNUCUNUN))
 
 # Her döngüde sıfırdan hesaplanan özet tabloları (app/hazine_duzen.py, app/motor_bekcisi.py): önceki döngünün satırı

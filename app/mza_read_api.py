@@ -20,6 +20,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 
 from app.consistency import open_archive_db
 from app.engine_registry import registry
+from app.knowledge import SON_SURUM
 
 BIND_HOST = "127.0.0.1"
 BIND_PORT = 8788
@@ -259,9 +260,9 @@ def knowledge(request: Request):
         if "knowledge_entries" not in tables(db):
             raise HTTPException(503, "Bilgi tablosu henüz hazır değil")
         rows = db.execute(
-            """
+            f"""
             SELECT kind, key, digest, payload, sources, origin, recorded
-            FROM knowledge_entries
+            FROM ({SON_SURUM})
             WHERE contains(lower(key || ' ' || CAST(payload AS VARCHAR)), lower(?))
               AND kind NOT IN ('editor_correction', 'source_reliability')
             ORDER BY recorded DESC, key, digest LIMIT ?

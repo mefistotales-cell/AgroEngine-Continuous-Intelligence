@@ -21,6 +21,7 @@ import duckdb
 
 from app.consistency import open_archive_db
 from app.engine_registry import registry as engine_registry
+from app.knowledge import SON_SURUM
 from app.motor_sayim import ADIM_ADI
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -228,6 +229,14 @@ def _fetch_dicts(db, table: str, limit: int = 500) -> list[dict[str, Any]]:
     )
     order_sql = f" ORDER BY {order_col} DESC" if order_col else ""
     rows = db.execute(f"SELECT * FROM {table}{order_sql} LIMIT ?", [limit]).fetchall()
+    return [{c: _decode_json(v) for c, v in zip(cols, row, strict=False)} for row in rows]
+
+
+def _hazine_kayitlari(db, limit: int = 300) -> list[dict[str, Any]]:
+    """Paneldeki listeler: her bilginin son sürümü. Geri çekilmiş bilgi ve işletim kaydı görünmez."""
+    cols = _table_cols(db, "knowledge_entries")
+    rows = db.execute(SON_SURUM + " AND kind NOT IN ('editor_correction', 'source_reliability') ORDER BY recorded DESC, kind, key LIMIT ?",
+                      [limit]).fetchall()
     return [{c: _decode_json(v) for c, v in zip(cols, row, strict=False)} for row in rows]
 
 
@@ -456,10 +465,8 @@ def get_dunyadan(
                         }
                     )
             if "knowledge_entries" in names:
-                for row in _fetch_dicts(db, "knowledge_entries", limit=300):
+                for row in _hazine_kayitlari(db):
                     kind = str(row.get("kind") or "")
-                    if kind in ("editor_correction", "source_reliability"):
-                        continue
                     payload = row.get("payload") if isinstance(row.get("payload"), dict) else {}
                     sources = row.get("sources") if isinstance(row.get("sources"), list) else []
                     title = payload.get("title") or payload.get("name") or row.get("key") or "Başlıksız kayıt"
@@ -879,10 +886,8 @@ def get_research(
         db_mtime = mtime
         if db is not None:
             if "knowledge_entries" in names:
-                for row in _fetch_dicts(db, "knowledge_entries", limit=300):
+                for row in _hazine_kayitlari(db):
                     kind = str(row.get("kind") or "")
-                    if kind in ("editor_correction", "source_reliability"):
-                        continue
                     payload = row.get("payload") if isinstance(row.get("payload"), dict) else {}
                     sources = row.get("sources") if isinstance(row.get("sources"), list) else []
                     items.append(

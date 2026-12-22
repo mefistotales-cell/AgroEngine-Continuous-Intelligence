@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "konu_sinavi.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aciklama",
+    "etiketleyen",
+    "alt_sinir",
+    "yayinlar",
+    "haberler"
+  ],
+  "properties": {
+    "aciklama": {
+      "type": "string",
+      "minLength": 20
+    },
+    "etiketleyen": {
+      "type": "string",
+      "minLength": 5
+    },
+    "alt_sinir": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "yakalama",
+        "koruma"
+      ],
+      "properties": {
+        "yakalama": {
+          "type": "number",
+          "minimum": 0.9,
+          "maximum": 1
+        },
+        "koruma": {
+          "type": "number",
+          "minimum": 0.95,
+          "maximum": 1
+        }
+      }
+    },
+    "yayinlar": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doi",
+          "baslik",
+          "tarim"
+        ],
+        "properties": {
+          "doi": {
+            "type": "string",
+            "pattern": "^10\\."
+          },
+          "baslik": {
+            "type": "string",
+            "minLength": 5
+          },
+          "bulgu": {
+            "type": "string"
+          },
+          "dergi": {
+            "type": "string"
+          },
+          "tarim": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "haberler": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "baslik",
+          "yayinci",
+          "tarim"
+        ],
+        "properties": {
+          "baslik": {
+            "type": "string",
+            "minLength": 5
+          },
+          "yayinci": {
+            "type": "string",
+            "minLength": 2
+          },
+          "tarim": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

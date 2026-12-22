@@ -38,15 +38,14 @@ def test_feeds_from_pipeline_outputs(tmp_path):
                       "turkey_corroboration": [{"source": "https://arastirma.tarimorman.gov.tr/b", "consistency": "tutarlı"}]}]}
     cards = {"cards": [{"gap_id": "g1", "status": "taslak_öneri", "gap_title": "Buğday", "what": "w", "who": ["TAGEM"],
                         "pilot": {"success_target": {"target": "3691.7"}}}]}
-    intake = {"sources": [{"name": "TEPGE", "status": "ok", "items": [1, 2]}, {"name": "X", "status": "failed", "items": []}]}
     rev = tmp_path / "rev"
     rev.mkdir()
     (rev / "g1.json").write_text(json.dumps({"review_status": "reviewed", "sources": [{"url": "https://www.fao.org/a", "excerpt": "e"}]}))
     (rev / "g2.json").write_text(json.dumps({"review_status": "prepared", "sources": []}))
-    kinds = [e["kind"] for e in k.from_gaps(gaps) + k.from_cards(cards) + k.from_sources(intake, gaps, "2026-12-06")
+    kinds = [e["kind"] for e in k.from_gaps(gaps) + k.from_cards(cards) + k.from_sources(gaps, "2026-12-06")
              + k.from_reviewed(rev)]
     assert kinds.count("institutional_gap") == 1 and kinds.count("recommendation_outcome") == 1
-    assert kinds.count("source_reliability") == 3 and kinds.count("editor_correction") == 1
+    assert kinds.count("source_reliability") == 1 and kinds.count("editor_correction") == 1
 
 
 def test_context_selects_related_history_and_track_record():
