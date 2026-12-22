@@ -260,6 +260,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["kesif_motoru"] = son_kesif(state, beats, "kesif-motoru.json")
     bundle["hafiza_raporu"] = son_kesif(state, beats, "hafiza-raporu.json")
     bundle["dongu_hafizasi"] = son_kesif(state, beats, "dongu-hafizasi.json")
+    bundle["motor_bekcisi"] = son_kesif(state, beats, "motor-bekcisi.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -449,6 +450,7 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["hafiza_raporu"] = bundle.get("hafiza_raporu") or (onceki_durum(status_path).get("hafiza_raporu"))
     status["cozum_uretici"] = bundle.get("cozum_uretici") or (onceki_durum(status_path).get("cozum_uretici"))
     status["dongu_hafizasi"] = bundle.get("dongu_hafizasi") or (onceki_durum(status_path).get("dongu_hafizasi"))
+    status["motor_bekcisi"] = bundle.get("motor_bekcisi") or (onceki_durum(status_path).get("motor_bekcisi"))
     tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
     if isinstance(tuik_rep, dict):
         status["tuik_sdmx"] = {

@@ -973,6 +973,7 @@ def get_system_health() -> dict[str, Any]:
     table_rows: dict[str, int] = {}
     server_runs: list[dict[str, Any]] = []
     ledger_entries: list[dict[str, Any]] = []
+    bekci: dict[str, Any] = {}
     queue_breakdown: dict[str, int] = {}
     resources_last: dict[str, Any] | None = None
     db_mtime = None
@@ -988,6 +989,8 @@ def get_system_health() -> dict[str, Any]:
                     resources_last = server_runs[0]["resources"]
             if "run_ledger" in names:
                 ledger_entries = _fetch_dicts(db, "run_ledger", limit=5)
+            if "bekci_raporu" in names:  # motor bekçisinin son raporu (app/motor_bekcisi.py)
+                bekci = json.loads((db.execute("SELECT rapor FROM bekci_raporu ORDER BY kosu DESC LIMIT 1").fetchone() or ["{}"])[0])
             if "analysis_queue" in names:
                 cols = _table_cols(db, "analysis_queue")
                 if "status" in cols:
@@ -1018,6 +1021,7 @@ def get_system_health() -> dict[str, Any]:
         warnings.append(f"Son {total_runs} sunucu koşusunun {failed_runs} tanesi başarısız.")
     if not snap["ready"]:
         warnings.append("MZA salt okunur snapshot henüz yapılandırılmadı veya hazır değil.")
+    warnings += [b["cumle"] for b in bekci.get("bulgular") or []]
 
     try:
         engines = engine_registry().get("engines", [])
@@ -1062,6 +1066,8 @@ def get_system_health() -> dict[str, Any]:
             "count": len(gaps_json) if isinstance(gaps_json, list) else (len(gaps_json.keys()) if isinstance(gaps_json, dict) else None),
         },
         "mza_snapshot": snap,
+        "motor_bekcisi": {"ts": bekci["ts"], "bulgu": len(bekci["bulgular"]), "duzelen": len(bekci["duzelen"]),
+                          "denetlenen_kural": bekci["denetlenen_kural"]} if bekci else None,
         "registered_engines_count": len(engines),
         "warnings": warnings,
     }
