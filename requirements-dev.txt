@@ -1,6 +1,7 @@
 # CI ve yerel geliştirme araçları (üretim bağımlılığı değildir)
 pytest==8.3.4
 pytest-cov==6.0.0
+pytest-xdist==3.9.0
 jsonschema==4.23.0
 ruff==0.16.9
 # B13: iklim betiği testleri (tests/test_chirps_il.py, tests/test_era5land_il.py) numpy ister. Yalnız test bağımlılığıdır;
