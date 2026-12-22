@@ -37,7 +37,7 @@ def test_alti_soru_kayittan_cevaplanir(tmp_path):
     h = hr.rapor(_arsiv(tmp_path), date(2026, 12, 21))["hafta"]
     assert (h["bas"], h["son"], h["olculen_gun"]) == ("2026-12-14", "2026-12-20", 7)
     assert h["kaynak"] == {"okunan": 2, "ilk_kez": 1, "yeni_belge": 0}
-    assert h["bilgi"] == {"yeni": 2, "haber": 1, "olculmus": 1, "kunye": 1, "geri_cekilen": 1}, "sürüm ikinci kez sayılmaz"
+    assert h["bilgi"] == {"yeni": 2, "kendi_bulgusu": 0, "haber": 1, "olculmus": 1, "kunye": 1, "geri_cekilen": 1}, "sürüm ikinci kez sayılmaz"
     assert h["destek"] == {"doi": 1, "cok_kaynak": 0, "destekli": 1, "dogrulanan_toplam": None, "dogrulanan_artis": None}
     assert h["iliski"] == {"konu_bagi": 1, "yazili": 1}
     assert h["sureklilik"] == {"dongu": 4, "hatasiz": 2, "hatali": 2, "hatadan_donus": 1, "en_uzun_ara_saat": 96.0}

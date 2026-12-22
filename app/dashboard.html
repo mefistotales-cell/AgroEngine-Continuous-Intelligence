@@ -571,6 +571,7 @@ function hafizaRaporu(r) {
       satir('İlk kez okunan kaynak', x => x.kaynak.ilk_kez),
       satir('Yeni belge', x => x.kaynak.yeni_belge),
       satir('Bulgusu yazılı yeni bilgi', x => x.bilgi.yeni),
+      satir('Bunun sistemin kendi bulgusu', x => x.bilgi.kendi_bulgusu),
       satir('Kaynağı DOI ya da en az iki site (kanıtlı)', x => x.destek.destekli),
       satir('Önceki dönemde kanıtlı', x => x.kiyas.onceki_kanitli),
       satir('Ölçülmüş bulgu oranı', x => x.kiyas.olculmus_yuzde === null ? null : '%' + x.kiyas.olculmus_yuzde),
