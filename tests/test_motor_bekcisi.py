@@ -8,7 +8,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from app import dongu_hafizasi, kusur_kaydi, knowledge, model_router, motor_bekcisi as mb, open_data
+from app import ai_kopru, dongu_hafizasi, kusur_kaydi, knowledge, model_router, motor_bekcisi as mb, open_data
 from app.analysis_queue import Queue
 from app.motor_sayim import ADIM_ADI, ADIM_MOTOR
 
@@ -130,6 +130,27 @@ def test_gunluk_yapay_zeka_siniri_asilirsa_gorulur(s, monkeypatch):
     s.yaz("CREATE TABLE model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, ok BOOLEAN, error VARCHAR)",
           *[("INSERT INTO model_usage VALUES (?, ?, 'deepseek', 'm', true, NULL)", [T0 - timedelta(minutes=i), T0.date()]) for i in range(3)])
     assert "3 çağrı, sınır 2" in s.calis(mb.gunluk_sinir)[0]["M-gunluk_sinir-deepseek"]["kanit"]
+
+
+def _ai(motor, n, saat, durum="cevap", sonuc=None, neden=()):
+    return [("INSERT INTO ai_cagri VALUES (?, ?, ?, 'deepseek', 'm', 1, ?, ?, 'süzgeç', ?)",
+             [f"{motor}{saat}{sonuc}{durum}{i}", T0 - timedelta(hours=saat), motor, durum, sonuc, json.dumps(list(neden))]) for i in range(n)]
+
+
+def test_yapay_zeka_verimi_ve_kesintisi(s, monkeypatch):
+    from app import panel_backend
+    s.yaz(ai_kopru.DDL, *_ai("yazi_masasi", 18, 30, sonuc="ret", neden=["Kaynaklarda geçmeyen sayı: 45"]), *_ai("yazi_masasi", 4, 30, sonuc="kabul"),
+          *_ai("yenilik_takibi", 25, 30, sonuc="kabul"), *_ai("yenilik_takibi", 5, 2, durum="hata"))
+    b, r = s.calis(mb.yapay_zeka)
+    assert set(b) == {"M-yapay_zeka-kesinti", "M-yapay_zeka-yazi_masasi"} and b["M-yapay_zeka-kesinti"]["oncelik"] == "P1"
+    kanit = b["M-yapay_zeka-yazi_masasi"]["kanit"]
+    assert "22 cevabın 18 tanesi" in kanit and "Kaynaklarda geçmeyen sayı" in kanit
+    assert r["yapay_zeka"]["motorlar"]["yenilik_takibi"]["kabul_yuzde"] == 100
+    monkeypatch.setenv("AGROENGINE_RESEARCH_DB", str(s.arsiv))
+    satir = {m["motor"]: m for m in panel_backend.get_system_health()["motor_bekcisi"]["yapay_zeka"]}
+    assert satir["Yazı masası"]["ret"] == 18 and satir["Yenilik takibi"]["cevapsiz"] == 5
+    s.yaz(*_ai("yazi_masasi", 1, 1, sonuc="kabul"))
+    assert "M-yapay_zeka-kesinti" not in s.calis(mb.yapay_zeka)[0], "tek cevap bile gelse kesinti değildir"
 
 
 def test_kirilgan_ve_surekli_dusen_adim(s):

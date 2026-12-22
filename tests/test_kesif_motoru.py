@@ -116,3 +116,12 @@ def test_rapor_kendi_bulgusunu_ayri_sayar(ortam):
     g = hafiza_raporu.rapor(ortam[2], SIMDI.replace(day=23).date())["gun"]
     assert g["bilgi"]["kendi_bulgusu"] == len(r["bulgular"]) and g["destek"]["destekli"] == 0
     assert g["uretim"]["ilişki keşfi"] == len(r["bulgular"]) and g["uretim"]["yeni araştırma gündemi"] >= 1
+
+
+@pytest.mark.parametrize("olcu, baslik, konu", [
+    ("yağış", "Impacts of temperature and precipitation variability on spring barley", True), ("yağış", "Agricultural drought and barley yields", True),
+    ("yağış", "Fungicide treatments on spring barley grain yield", False), ("yağış", "Awns reduce grain number in rainfed wheat", False),
+    ("sıcaklık", "Heat stress during grain filling", True), ("sıcaklık", "Nitrogen use of winter wheat", False),
+])
+def test_baglantili_yayin_basligi_ayni_iklim_olcusunu_anar(olcu, baslik, konu):
+    assert bool(km.BASLIKTA[olcu].search(baslik)) is konu

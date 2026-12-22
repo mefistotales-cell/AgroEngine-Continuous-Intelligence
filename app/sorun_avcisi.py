@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 import re
 
-from app import arastirma_kuyrugu
+from app import ai_kopru, arastirma_kuyrugu
 from app.consistency import open_archive_db
 from app.cozum_kesfi import _kokler, terimler
 
@@ -95,8 +95,8 @@ def suz(oneri, haber, bilinen, t) -> tuple[dict | None, str]:
 
 
 def calistir(out, hazine_db, liste_yolu, rota=None, simdi=None) -> dict:
-    from app import model_router
     from app.analysis_queue import not_configured
+    rota = ai_kopru.ac("sorun_avcisi", rota)
     simdi, yol, t = simdi or datetime.now(timezone.utc), Path(liste_yolu), terimler()
     kayitli = json.loads(yol.read_text(encoding="utf-8"))["sorunlar"] if yol.exists() else []
     bilinen = json.loads(arastirma_kuyrugu.SORUN_DOSYASI.read_text(encoding="utf-8"))["sorunlar"] + kayitli
@@ -108,8 +108,7 @@ def calistir(out, hazine_db, liste_yolu, rota=None, simdi=None) -> dict:
         yuk = {"haberler": [f"{h['no']}. {h['baslik']}" for h in haber], "bilinen_sorunlar": [b["sorun"] for b in bilinen],
                "izinli_konular": sorted(t["sorunlar"]), "izinli_urunler": sorted(t["urunler"])}
         try:
-            oneriler = coz((rota or model_router.route)(json.dumps(yuk, ensure_ascii=False), system=SISTEM,
-                                                       validate=lambda m: coz(m) is not None))
+            oneriler = coz(rota(json.dumps(yuk, ensure_ascii=False), system=SISTEM, validate=lambda m: coz(m) is not None))
         except RuntimeError as h:
             if not not_configured(str(h)):
                 raise
@@ -125,6 +124,8 @@ def calistir(out, hazine_db, liste_yolu, rota=None, simdi=None) -> dict:
             kayitli.append(kayit)
             bilinen.append(kayit)
             r["yeni"].append(kayit)
+        # Hiç öneri gelmemesi de geçerli cevaptır; önerilerin hepsi elendiyse cevap işe yaramamıştır.
+        ai_kopru.bildir(rota, bool(r["yeni"]) or not r["elenen"], [e["neden"] for e in r["elenen"]])
         if r["yeni"]:
             gecici = yol.with_suffix(".tmp")
             gecici.write_text(json.dumps({"publish_enabled": False, "sorunlar": kayitli}, ensure_ascii=False, indent=1), encoding="utf-8")

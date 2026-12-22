@@ -65,6 +65,25 @@ def test_kod_suzgeci(cumle, beklenen):
     assert beklenen in _sorun(yazi(ek=cumle))
 
 
+NOT = "İkisinin birlikte değişmesi, yağışın bu artışa neden olduğunu tek başına göstermez."
+
+
+@pytest.mark.parametrize("cumle, beklenen", [
+    (NOT, None),
+    ("Bu bir neden-sonuç bulgusu değil, birlikte değişimdir.", None),
+    (NOT + " Nisanı yağışlı geçen yıllarda verim de yüksek çıktı.", None),
+    ("Nisanı yağışlı geçen yıllarda verim de yüksek çıktı.", "neden olmadığını"),
+    (NOT + " Nisan yağmuru arpada verimi artırdı.", "İlişki neden gibi"),
+    (NOT + " Sıcak hava verimi düşürüyor.", "İlişki neden gibi"),
+    (NOT + " Yağış verimi artırabilir.", None),
+    (NOT + " Çözümleme bunu kanıtladı.", "İlişki neden gibi"),
+])
+def test_kesif_yazisinda_iliski_neden_gibi_yazilmaz(cumle, beklenen):
+    s = _sorun(yazi("kesif", ek=cumle), plan="kesif")
+    assert (beklenen in s) if beklenen else s == "", s
+    assert "bir deneme değil" in m.sistem("kesif") and "bir deneme değil" not in m.sistem("arastirma")
+
+
 def test_yapay_zeka_konulu_arastirma_yazilabilir():
     kaynak = [{**KAYNAK[0], "metin": "A deep learning model detected leaf disease."}, KAYNAK[1]]
     assert _sorun(yazi(ek="Yapay zekâ modeli yaprak hastalığını fotoğraftan tanıdı."), kaynak) == ""

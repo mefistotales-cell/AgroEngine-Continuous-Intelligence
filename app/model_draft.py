@@ -29,6 +29,11 @@ SYSTEM='Return only JSON with seo_title (original Turkish title, max 100 charact
 
 LAST_MODEL={}
 
+def _metin(payload):
+    """Motorun hazırladığı JSON metni aynen gider; sözlük burada metne çevrilir. Metni yeniden kodlamak her tırnağı kaçış
+    karakteriyle yazıyor, isteği uzatıyordu."""
+    return payload if isinstance(payload,str) else json.dumps(payload,ensure_ascii=False)
+
 def _announce(provider,model):
     LAST_MODEL[provider]=model
     print(json.dumps({"model_provider":provider,"model":model}),flush=True)
@@ -100,7 +105,7 @@ def claude(payload,system=None):
     model=os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-5-5"
     if not key:raise RuntimeError("Model credentials not configured")
     _announce("claude",model)
-    body={"model":model,"max_tokens":8000,"system":system or SYSTEM,"messages":[{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+    body={"model":model,"max_tokens":8000,"system":system or SYSTEM,"messages":[{"role":"user","content":_metin(payload)}]}
     data=_post("https://api.anthropic.com/v1/messages",body,{"x-api-key":key,"anthropic-version":"2023-06-01"},timeout=150)
     if data.get("stop_reason")=="max_tokens":raise RuntimeError("Claude yanıtı çıktı sınırında kesildi")
     return _strip_fences("\n".join(x["text"] for x in data["content"] if x.get("type")=="text"))
@@ -112,7 +117,7 @@ def gemini(payload,system=None):
     def attempt(model):
         _announce("gemini",model)
         body={"systemInstruction":{"parts":[{"text":system or SYSTEM}]},
-              "contents":[{"role":"user","parts":[{"text":json.dumps(payload,ensure_ascii=False)}]}],
+              "contents":[{"role":"user","parts":[{"text":_metin(payload)}]}],
               "generationConfig":{"responseMimeType":"application/json","maxOutputTokens":8192}}
         data=_post(f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model,safe='-.')}:generateContent",body,{"x-goog-api-key":key},timeout=150)
         try:
@@ -227,7 +232,7 @@ def groq(payload,system=None):
     def attempt(model):
         _announce("groq",model)
         body={"model":model,"max_tokens":GROQ_MAX_OUT,"temperature":0.3,"response_format":{"type":"json_object"},
-              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
         steps=list(SHRINK_STEPS)
         for _ in range(4+len(SHRINK_STEPS)):
             try:
@@ -328,7 +333,7 @@ def sambanova(payload,system=None):
     model=os.environ.get("SAMBANOVA_MODEL") or sambanova_default_model(key)
     _announce("sambanova",model)
     body={"model":model,"max_tokens":8000,"temperature":0.3,
-          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
     data=_post("https://api.sambanova.ai/v1/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=120)
     try:
         return _strip_fences(data["choices"][0]["message"]["content"] or "")
@@ -350,7 +355,7 @@ def openrouter(payload,system=None):
     def attempt(model):
         _announce("openrouter",model)
         body={"model":model,"max_tokens":8000,"temperature":0.3,
-              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
         try:
             data=_post(url,body|{"response_format":{"type":"json_object"}},headers,timeout=120)
         except RuntimeError as e:
@@ -394,7 +399,7 @@ def mistral(payload,system=None):
     def attempt(model):
         _announce("mistral",model)
         body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
-              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+              "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
         data=_post("https://api.mistral.ai/v1/chat/completions",body,headers,timeout=120)
         try:
             text=data["choices"][0]["message"]["content"] or ""
@@ -440,7 +445,7 @@ def deepseek(payload,system=None,get=None,post=None):
     model=os.environ.get("DEEPSEEK_MODEL") or "deepseek-chat"
     _announce("deepseek",model)
     body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
-          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
     data=(post or _post)(DEEPSEEK_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
     try:
         text=data["choices"][0]["message"]["content"] or ""
@@ -459,7 +464,7 @@ def ollama(payload,system=None):
     model=os.environ.get("OLLAMA_MODEL") or ollama_default_model(host,headers)
     _announce("ollama",model)
     body={"model":model,"stream":False,"format":"json","options":{"temperature":0.3},
-          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":json.dumps(payload,ensure_ascii=False)}]}
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
     data=_post(host+"/api/chat",body,headers,timeout=150)
     try:
         return _strip_fences(data["message"]["content"] or "")

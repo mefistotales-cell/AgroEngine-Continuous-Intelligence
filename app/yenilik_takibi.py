@@ -28,7 +28,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from app import agtech_records, knowledge
+from app import agtech_records, ai_kopru, knowledge
 from app.hafiza import Hafiza
 from app.analysis_queue import Queue
 from app.comparison.draft import NUMBER, forms
@@ -67,7 +67,7 @@ SISTEM_CIKARIM = (
     "katkısı yoksa yenilik false yaz. Bilinmeyen alan için \"bilinmiyor\" yaz. Türkçe yaz.\n"
     "onceki_bilgi: sistemin hafızasındaki ilgili eski kayıtlar ve editör düzeltmeleri. Yeni bilgiyi bunlarla karşılaştır; "
     "aynı yenilik zaten kayıtlıysa durum \"tekrar\" yaz. Editör düzeltmelerine uy. Önceki bilgideki sayıları yalnız "
-    "aynen aktarabilirsin.\nAlan listesi:\n%s"
+    "aynen aktarabilirsin. duzeltmeler verilmişse onceki_cevap metnini bunlara göre düzelt.\nAlan listesi:\n%s"
 )
 
 
@@ -173,12 +173,12 @@ def onceki_bilgi(hafiza: Hafiza | None, aday: dict, ozet: dict, limit: int = 6) 
             "editor_duzeltmeleri": hafiza.duzeltmeler(limit=8)}
 
 
-def cikar(aday: dict, ozet: dict, rota, onceki: dict | None = None) -> dict:
+def cikar(aday: dict, ozet: dict, rota, onceki: dict | None = None, duzeltme: dict | None = None) -> dict:
     alanlar = "\n".join(f"{i}. {a}" for i, a in enumerate(agtech_records.areas(), 1))
     sistem = SISTEM_CIKARIM % (agtech_records.AREA_COUNT, alanlar)
     yuk = json.dumps({"baslik": ozet["baslik"] or aday["payload"].get("title"), "ozet": ozet["ozet"],
                       "arastirilan_sorun": aday["payload"].get("sorun") or "",
-                      "onceki_bilgi": onceki or {"kayitlar": [], "editor_duzeltmeleri": []}}, ensure_ascii=False)
+                      "onceki_bilgi": onceki or {"kayitlar": [], "editor_duzeltmeleri": []}, **(duzeltme or {})}, ensure_ascii=False)
     sonuc = _json(rota(yuk, system=sistem, validate=lambda t: _json(t) is not None))
     if sonuc is None:
         raise RuntimeError("model JSON vermedi")
@@ -219,18 +219,36 @@ def iliski(cikti: dict, onceki: dict) -> dict:
             "aciklama": str(ham.get("aciklama") or "")[:500], "hafizadan_bakilan": len(verilen)}
 
 
-def isle(aday: dict, ozet: dict, rota, hafiza: Hafiza | None = None) -> dict:
-    """Tek aday: hafıza + çıkarım + kaynak bağı. Hata fırlatırsa kuyruğa alınır."""
-    onceki = onceki_bilgi(hafiza, aday, ozet)
-    cikti = cikar(aday, ozet, rota, onceki)
-    # Kaynak bağı: özet + hafızadan verilen kayıtların metni (onlar da kaynaklıdır)
-    kaynak_metin = f"{ozet['baslik']} {ozet['ozet']} " + " ".join(k["ozet"] for k in onceki["kayitlar"])
+def _denetle(aday: dict, cikti: dict, ozet: dict, kaynak_metin: str) -> dict | None:
+    """Teknoloji kaydı; yenilik değilse None. Kaynakta geçmeyen sayı ya da şemaya uymayan kayıt ValueError."""
     if not cikti.get("yenilik"):
-        return {"yenilik": False, "neden": str(cikti.get("neden") or "")[:300]}
+        return None
     disari = kaynaksiz_sayilar(cikti, kaynak_metin)
     if disari:
         raise ValueError(f"özette geçmeyen sayı: {', '.join(disari[:8])}")
-    kayit = kayit_olustur(aday, cikti, ozet)
+    return kayit_olustur(aday, cikti, ozet)
+
+
+def isle(aday: dict, ozet: dict, rota, hafiza: Hafiza | None = None) -> dict:
+    """Tek aday: hafıza + çıkarım + kaynak bağı. Hata fırlatırsa kuyruğa alınır."""
+    onceki = onceki_bilgi(hafiza, aday, ozet)
+    # Kaynak bağı: özet + hafızadan verilen kayıtların metni (onlar da kaynaklıdır)
+    kaynak_metin = f"{ozet['baslik']} {ozet['ozet']} " + " ".join(k["ozet"] for k in onceki["kayitlar"])
+    duzeltme = None
+    for son in (False, True):  # geri çevrilen cevap nedeniyle birlikte bir kez düzelttirilir
+        cikti = cikar(aday, ozet, rota, onceki, duzeltme)
+        try:
+            kayit = _denetle(aday, cikti, ozet, kaynak_metin)
+        except ValueError as h:
+            ai_kopru.bildir(rota, False, [str(h)])
+            if son:
+                raise
+            duzeltme = {"onceki_cevap": cikti, "duzeltmeler": [str(h)]}
+        else:
+            ai_kopru.bildir(rota, True)
+            break
+    if kayit is None:
+        return {"yenilik": False, "neden": str(cikti.get("neden") or "")[:300]}
     sonuclar = [s for s in (cikti.get("sonuclar") or []) if isinstance(s, dict)][:10]
     sorunlar = cikti.get("cozdugu_sorunlar") if isinstance(cikti.get("cozdugu_sorunlar"), list) else []
     sonuc = {"yenilik": True, "kayit": kayit, "sonuclar": sonuclar, "cukurova": cukurova_ilgili(cikti, ozet),
@@ -253,8 +271,7 @@ def hazine_kaydi(aday: dict, sonuc: dict) -> dict:
 
 def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, opener=None, gun=None):
     """Bir çalışma. Bütçe dolunca kalan adaylar sonraki çalışmaya kalır."""
-    from app import model_router
-    rota = rota or model_router.route
+    rota = ai_kopru.ac("yenilik_takibi", rota)
     kuyruk = Queue.load(kuyruk_db) if kuyruk_db else Queue()
     islenmis = {t["subject"] for t in kuyruk.tasks.values() if t.get("kind") == "yenilik" and t.get("status") in ("done", "needs_editor")}
     secilen = adaylar(hazine_db, islenmis, en_cok)
@@ -280,7 +297,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=30, butce_s=600, rota=None, 
             kuyruk.done("yenilik", aday["key"], girdi, {"yenilik": False, "neden": "özet yok ya da çok kısa"})
             rapor["ozet_yok"] += 1
             continue
-        if kuyruk.blocked("yenilik", aday["key"], girdi) or kuyruk.cooling("yenilik", aday["key"], girdi) is not None:
+        if kuyruk.blocked("yenilik", aday["key"], girdi) or kuyruk.cooling("yenilik", aday["key"], girdi) is not None or not rota.yeter():
             rapor["bekleyen"] += 1
             continue
         try:

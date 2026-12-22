@@ -105,10 +105,22 @@ def test_ozet_kunyesi_ve_geri_cekilen_yayin(tmp_path):
     assert r["aday"] == 0, "geri çekilen yayın yeniden denenmez"
 
 
+UYDURMA = {**CIKTI, "sonuclar": [{"iddia": "verim", "sayi": "45", "birim": "%"}]}
+
+
+def test_geri_cevrilen_cevap_nedeniyle_birlikte_bir_kez_duzelttirilir(tmp_path):
+    db, sirali, yukler = _hazine(tmp_path), _rota(UYDURMA, CIKTI), []
+
+    def rota(yuk, **ek):
+        yukler.append(json.loads(yuk))
+        return sirali(yuk, **ek)
+    assert yt.calistir(tmp_path / "out", db, db, rota=rota, opener=_opener())["yenilik"] == 1
+    assert "duzeltmeler" not in yukler[0] and "45" in yukler[1]["duzeltmeler"][0] and yukler[1]["onceki_cevap"]["ad"] == CIKTI["ad"]
+
+
 def test_ozette_olmayan_sayi_reddedilir_ve_kuyrukta_bekler(tmp_path):
     db = _hazine(tmp_path)
-    uydurma = {**CIKTI, "sonuclar": [{"iddia": "verim", "sayi": "45", "birim": "%"}]}
-    rapor = yt.calistir(tmp_path / "out", db, db, rota=_rota(uydurma), opener=_opener())
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=_rota(UYDURMA, UYDURMA), opener=_opener())
     assert rapor["yenilik"] == 0 and rapor["hata"] == 1
     assert not [e for e in knowledge.latest(db, kinds=["technology"]) if e["origin"] == yt.KAYNAK]
     from app.analysis_queue import Queue

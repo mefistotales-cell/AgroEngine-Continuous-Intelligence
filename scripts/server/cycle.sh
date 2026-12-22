@@ -231,6 +231,10 @@ step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --ko
 if [ -f "$STATE/tuik.duckdb" ]; then
   periyot kesif_motoru 24 timeout 600 "$PY" -m app.kesif_motoru "$OUT" --tuik "$STATE/tuik.duckdb" \
     --hazine "$OUT/research.duckdb" --durum "$STATE/kesif-motoru.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3"
+  # Varsayım motoru (22 Aralık 2026, editör yönü; günde bir): fikri yapay zekâ yazar (ürün, aylar, beklenen yön), kanıtı bu motor
+  # aynı veride arar. Desteklenen ilişki hafızaya, bütün sonuçlar bir sonraki isteğe döner. Yayın yok.
+  periyot varsayim 24 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.varsayim "$OUT" --tuik "$STATE/tuik.duckdb" \
+    --hazine "$OUT/research.duckdb" --durum "$STATE/varsayimlar.json" --kesif "$STATE/kesif-motoru.json"
 fi
 # Hafıza raporu (22 Aralık 2026, editör isteği; günde bir): son gün, hafta ve ayda kaç kaynak, bilgi, destekli bulgu, ilişki,
 # hata; hafıza büyüdü mü? Biten her haftanın raporu saklanır. Yalnız okur, yapay zekâ kullanmaz.

@@ -11,7 +11,8 @@ Doğruluk sınırı:
   - Yazandan farklı bir model yazıyı kaynakla karşılaştırır; yalnız yanlış araştırma bilgisini ve abartıyı bildirir.
   - Bölümlerin kaynağı ve "yalnız özet okundu" bilgisi yazıda değil, editörün doğrulama notunda durur.
 
-Kullananlar: app/yazi_masasi.py (yenilik araştırmaları) ve app/cozum_uretici.py (çiftçi sorunları). Yayın yoktur.
+Kullananlar: app/yazi_masasi.py (yenilik araştırmaları ve sistemin kendi veri bulguları) ve app/cozum_uretici.py (çiftçi
+sorunları). Yayın yoktur.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ import re
 import time
 
 from app.analysis_queue import not_configured
+from app import ai_kopru, model_router
 from app.comparison.draft import foreign_script, independent_review, sentences
 from app.cozum_kesfi import _kucuk
 from app.yenilik_takibi import _json, kaynaksiz_sayilar
@@ -39,6 +41,14 @@ PLANLAR = {
         "fayda": "Çiftçiye, üretime, suya ve toprağa faydası; hangi sorunlara çözüm getirebileceği",
         "uygulama": "Türkiye'de hangi üründe, hangi illerde, hangi koşulda, kimin eliyle ve hangi adımlarla uygulanabileceği",
     },
+    "kesif": {
+        "arastirma": "Uzun yılların il kayıtlarında hangi ürünün verimi hangi aylardaki hava koşuluyla birlikte değişti; ilişki kaç ilde görüldü, "
+                     "en belirgin olduğu ve tersine döndüğü iller",
+        "isleyis": "Bitkinin o aylarda yaşadığı dönem ve ilişkinin olası açıklaması, olasılık kipiyle",
+        "baglanti": "Bağlantılı araştırmalar: aynı ilişkinin başka ülke, bölge ya da koşuldaki durumu; benzeşen ve ayrılan yanları",
+        "fayda": "Çiftçinin bu bilgiyle hangi kararı daha iyi verebileceği: ekim zamanı, sulama, gübre zamanı, ürün ve çeşit seçimi",
+        "uygulama": "Türkiye'de hangi illerde, hangi koşulda, kimin eliyle ve hangi adımlarla kullanılabileceği",
+    },
     "sorun": {
         "neden": "Sorunun nedenleri zincir halinde: hangi neden hangi sonucu doğuruyor",
         "cozum": "Araştırmaların gösterdiği çözümler ve her birinin hangi nedeni ortadan kaldırdığı",
@@ -47,7 +57,12 @@ PLANLAR = {
         "uygulama": "Türkiye'de hangi adımlarla, kimin eliyle uygulanabileceği ve örnek proje",
     },
 }
-ZORUNLU = {"arastirma": ("arastirma", "fayda", "uygulama"), "sorun": ("neden", "cozum", "uygulama")}
+ZORUNLU = {"arastirma": ("arastirma", "fayda", "uygulama"), "kesif": ("arastirma", "fayda", "uygulama"), "sorun": ("neden", "cozum", "uygulama")}
+EK_KURAL = {"kesif": (
+    "\nBU YAZININ ANA BULGUSU (1 numaralı kaynak) bir deneme değil, il kayıtlarının birlikte çözümlenmesidir. Çözümlemenin hangi kurumların "
+    "kayıtlarıyla yapıldığını söyle. İlişkiyi neden gibi yazma. Yanlış: \"Nisan yağmuru verimi artırdı.\" Doğru: \"Nisanı yağışlı geçen "
+    "yıllarda verim de yüksek çıktı.\" İlişkinin neden olmadığını okura bir cümleyle söyle; sulama, toprak ve çeşit gibi etkenlerin payı ayrıdır.\n")}
+ANA_VERI = "ana veri"  # sistemin kendi çözümlemesinin veri kaynağı: araştırma sayılmaz, kaynakçada her zaman durur
 KAYNAKLI = ("arastirma", "isleyis", "baglanti", "neden", "cozum")  # araştırma bilgisi veren bölümler: kaynaksız olmaz
 
 SISTEM = (
@@ -109,6 +124,11 @@ YAPAY_ZEKA = re.compile(r"yapay zek|artificial intelligence|machine learning|dee
 TURKIYE = re.compile(r"türkiye|çukurova|ülkemiz")
 TURKIYE_HUKUM = re.compile(r"(?:uygulan|kullanıl|yapıl|denen|bilin|üretil)(?:[ıiuü]yor değil|m(?:[ıiuü]yor|[ae][dmyz]))|yaygın değil|bulunmuyor|"
                            r"(?<!\w)henüz(?!\w)|[ae]c[ae](?:k|ğ)t[ıi]r")
+# Keşif yazısında ilişkiyi neden gibi anlatan cümle ("yağış verimi artırdı") ve yazıda bulunması gereken uyarı.
+ILISKI_NOTU = re.compile(r"neden\w*(?:[\s-]\w+){0,5}\s(?:değil|göster(?:mez|miyor)|kanıtla(?:maz|mıyor)|gel(?:mez|miyor))|nedensel|neden-sonuç|tek başına|"
+                         r"yol açtığı\w* (?:göster(?:mez|miyor)|kanıtla(?:maz|mıyor)|anlamına gel(?:mez|miyor))")
+NEDEN_HUKMU = re.compile(r"(?:yağış|yağmur|sıcaklık|sıcak|hava)\w*(?:\s+\w+){0,2}\s+verim\w*\s+(?:art[ıt]r|azalt|düşür|yükselt)(?:dı|di|du|dü|tı|ti|tu|tü|[ıiuü]yor|[ıiuü]r|mış|miş)(?!\w)|"
+                         r"kanıtla(?:dı|nd|r|y)|ispatla")
 OLASILIK = re.compile(r"[ae]bil(?:ir|ecek|mesi|iyor|diği)")
 MADDE = re.compile(r"^\s*(?:[-•*–]|\d+[.)])\s", re.M)
 ABARTI = re.compile(r"mucize|devrim (?:niteliğ|yarat)|çığır aç|kesin çözüm|garanti ed")
@@ -116,7 +136,7 @@ INGILIZCE = re.compile(r"(?<!\w)(?:the|and|with|from|of|study|results)(?!\w)")
 
 
 def sistem(plan: str) -> str:
-    return SISTEM % (", ".join(ZORUNLU[plan]), "\n".join(f"- {t}: {a}." for t, a in PLANLAR[plan].items()))
+    return SISTEM % (", ".join(ZORUNLU[plan]), "\n".join(f"- {t}: {a}." for t, a in PLANLAR[plan].items())) + EK_KURAL.get(plan, "")
 
 
 def coz(metin):
@@ -164,6 +184,12 @@ def suzgec(y, plan: str, kaynaklar: list[dict], notlar: str = "") -> list[str]:
     hukum = [c for c in cumle if TURKIYE.search(_kucuk(c)) and TURKIYE_HUKUM.search(_kucuk(c))]
     if hukum:
         sorun.append("Türkiye hakkında kesin hüküm var; olasılık kipiyle yaz ya da çıkar: " + " | ".join(c[:140] for c in hukum[:3]))
+    if plan == "kesif":
+        hukum = [c for c in cumle if NEDEN_HUKMU.search(_kucuk(c))]
+        if hukum:
+            sorun.append("İlişki neden gibi yazılmış; birlikte değişim olarak anlat: " + " | ".join(c[:140] for c in hukum[:3]))
+        if not ILISKI_NOTU.search(_kucuk(tam)):
+            sorun.append("Bulgunun ilişki olduğunu, neden olmadığını bir cümleyle söyle")
     if "yapay zek" in _kucuk(tam) and not YAPAY_ZEKA.search(" ".join(_kaynak_metni(k) for k in kaynaklar)):
         sorun.append("Yazının nasıl hazırlandığından (yapay zekâ) söz etme")
     if ABARTI.search(_kucuk(tam)):
@@ -207,7 +233,7 @@ def _kaynak_sorunlari(y, kaynaklar, notlar) -> list[str]:
     hepsi = " ".join([*metinler.values(), notlar])
     if any(n not in metinler for b in y["bolumler"] for n in b["kaynak"]):
         sorun.append("Verilmeyen kaynak numarası kullanılmış")
-    yayin = {k["no"] for k in kaynaklar if not k["tur"].startswith("Türkiye") and k["no"] not in y["ilgisiz_kaynak"]}
+    yayin = {k["no"] for k in kaynaklar if not k["tur"].startswith(("Türkiye", ANA_VERI)) and k["no"] not in y["ilgisiz_kaynak"]}
     if len(yayin) > 1 and len(yayin & {n for b in y["bolumler"] for n in b["kaynak"]}) < 2:
         sorun.append("Yazı tek araştırmaya dayanıyor; en az iki araştırmayı birbirine bağla")
     kaynaksiz = [b["ara_baslik"] for b in y["bolumler"] if b["tur"] in KAYNAKLI and not b["kaynak"]]
@@ -221,7 +247,7 @@ def _kaynak_sorunlari(y, kaynaklar, notlar) -> list[str]:
         baska = [s for s in kaynaksiz_sayilar([b["ara_baslik"], b["metin"]], kendi) if s not in uydurma]
         if baska:
             nerede = sorted({n for n, m in metinler.items() if len(kaynaksiz_sayilar(baska, m)) < len(baska)})
-            sorun.append(f"\"{b['ara_baslik']}\" bölümündeki {', '.join(baska[:6])} sayısı bölümün kaynak listesinde yok; "
+            sorun.append(f"Bölümdeki sayı o bölümün kaynak listesinde yok: \"{b['ara_baslik']}\" bölümünde {', '.join(baska[:6])}; "
                          f"{', '.join(map(str, nerede[:4]))} numaralı kaynağı ekle ya da sayıyı çıkar")
     return sorun
 
@@ -242,29 +268,67 @@ def _sayi_metni(notlar) -> str:
     return " ".join(map(_sayi_metni, notlar)) if isinstance(notlar, list) else str(notlar or "")
 
 
-def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None) -> dict:
-    """Yazı üretir; süzgeçten ya da denetimden geçmezse ValueError, sağlayıcı yoksa RuntimeError. bitis (time.monotonic):
-    bu andan sonra yeni düzeltme turu başlamaz; döngü adımı süre sınırında kesilmez."""
+class YaziReddi(ValueError):
+    """Süzgeçten ya da denetimden geçmeyen yazı. kalan: son hâli ve düzeltmeleri; sonraki deneme bunun üstünden sürer."""
+
+    def __init__(self, kalan):
+        super().__init__("yazı denetimden geçmedi: " + "; ".join(kalan["duzeltmeler"]))
+        self.kalan = kalan
+
+
+class YaziBekliyor(RuntimeError):
+    """Süre ya da sağlayıcı yüzünden yarım kalan yazı. duzeltmeler boşsa yazı süzgeçten geçmiştir, yalnız denetimi kalmıştır."""
+
+    def __init__(self, neden, kalan, tur="ai"):
+        super().__init__(neden)
+        self.kalan, self.tur = kalan, tur
+
+
+def kalan_yazi(gorev: dict | None, girdi: str) -> dict | None:
+    """Kuyruktaki görevin yarım kalan yazısı. İki kez üst üste geri çevrilen yazı bırakılır, sonraki deneme baştan yazar."""
+    if not gorev or gorev["input_key"] != girdi or gorev["status"] != "pending":
+        return None
+    kalan = (gorev.get("result") or {}).get("kalan")
+    if not kalan or (gorev["error_kind"] == "quality" and gorev["quality_failures"] % 2 == 0):
+        return None
+    return kalan if coz(json.dumps(kalan["yazi"])) else None
+
+
+def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None) -> dict:
+    """Yazı üretir; geçmezse YaziReddi, sağlayıcı ya da süre yetmezse YaziBekliyor (ilk çağrı hiç cevap vermediyse RuntimeError).
+    bitis (time.monotonic): bu andan sonra yeni düzeltme turu başlamaz. kalan: önceki döngüde yarım kalan yazı (aynı kaynaklarla)."""
     not_metni = _sayi_metni(notlar)
     yuk = {"kaynaklar": [{a: v for a, v in k.items() if a != "kaynak" and v} for k in kaynaklar], "notlar": notlar}
-    sorunlar: list[str] = []
+    y, sorunlar, yazar = (kalan["yazi"], kalan["duzeltmeler"], kalan.get("yazar")) if kalan else (None, [], None)
+
+    def simdiki():
+        return {"yazi": y, "duzeltmeler": sorunlar, "yazar": yazar}
+
     for tur in range(1, EN_COK_TUR + 1):
         if tur > 1 and bitis and time.monotonic() > bitis:
-            raise RuntimeError("süre doldu; yazı sonraki döngüde yeniden denenir: " + "; ".join(sorunlar))
-        y = coz(rota(json.dumps(yuk, ensure_ascii=False), system=sistem(plan), validate=lambda t: coz(t) is not None))
-        if y is None:
-            raise RuntimeError("model yazı JSON'u vermedi")
+            raise YaziBekliyor("süre doldu; yazı sonraki döngüde sürer", simdiki(), "time")
+        if y is None or sorunlar:  # süzgeçten geçmiş yazının yalnız denetimi kaldıysa yeniden yazılmaz
+            istek = {**yuk, "onceki_yazi": y, "duzeltmeler": sorunlar} if y else yuk
+            try:
+                yeni = coz(rota(json.dumps(istek, ensure_ascii=False), system=sistem(plan), validate=lambda t: coz(t) is not None))
+            except RuntimeError as h:
+                raise (YaziBekliyor(str(h), simdiki()) if y else h) from None
+            if yeni is None:
+                raise RuntimeError("model yazı JSON'u vermedi")
+            y, yazar = yeni, model_router.last_provider()
         sorunlar = suzgec(y, plan, kaynaklar, not_metni)
+        ai_kopru.bildir(rota, not sorunlar, sorunlar)
         if not sorunlar:
             taslak = f"{y['baslik']}\n\n{govde(y)}\n\n{y['turkiye_ozeti']}"
-            denetim = independent_review({"draft": taslak}, {"facts": notlar}, _kanit(y, kaynaklar), reviewer=denetci, system=DENETIM, en_cok_kaynak=20)
+            denetim = independent_review({"draft": taslak}, {"facts": notlar}, _kanit(y, kaynaklar), reviewer=denetci, writer=yazar,
+                                         system=DENETIM, en_cok_kaynak=20, rota=rota)
             if denetim["verdict"] == "yapılamadı" and not not_configured(denetim.get("reason", "")):
-                raise RuntimeError("bağımsız denetim yapılamadı: " + denetim.get("reason", ""))
+                raise YaziBekliyor("bağımsız denetim yapılamadı: " + denetim.get("reason", ""), simdiki())
             if denetim["verdict"] != "düzeltilmeli" or not denetim["issues"]:
                 return {"yazi": y, "denetim": denetim, "tur": tur}
             sorunlar = denetim["issues"]
-        yuk = {**yuk, "onceki_yazi": y, "duzeltmeler": sorunlar}
-    raise ValueError("yazı denetimden geçmedi: " + "; ".join(sorunlar))
+            ai_kopru.bildir(rota, False, sorunlar, ai_kopru.DENETCI)
+    raise YaziReddi(simdiki())
 
 
 def kunye(k: dict) -> str:
@@ -277,7 +341,7 @@ def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
     """Kuyruk sonucu: panelin okuduğu alanlar. Yazıda anılan kaynaklar listelenir (hiçbiri anılmadıysa hepsi)."""
     y = cikti["yazi"]
     anilan = {n for b in y["bolumler"] for n in b["kaynak"]}
-    kullanilan = [k for k in kaynaklar if k["no"] in anilan or k["no"] == 1] if anilan else kaynaklar
+    kullanilan = [k for k in kaynaklar if k["no"] in anilan or k["no"] == 1 or k["tur"] == ANA_VERI] if anilan else kaynaklar
     return {"status": "editor_review", "bicim": BICIM, "baslik": y["baslik"],
             "govde": govde(y) + "\n\nKaynaklar\n" + "\n".join(kunye(k) for k in kullanilan), "turkiye": y["turkiye_ozeti"],
             "kaynaklar": list(dict.fromkeys(k["kaynak"] for k in kullanilan)),
