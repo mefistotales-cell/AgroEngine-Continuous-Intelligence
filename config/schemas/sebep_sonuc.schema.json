@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sebep_sonuc.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "note",
+    "publish_enabled",
+    "hayvanlar",
+    "hayvan_nedenleri",
+    "hayvan_etkileri",
+    "teknolojiler",
+    "teknoloji_kaliplari",
+    "makine_tesisat",
+    "makine_tesisat_kaliplari",
+    "urunler",
+    "sinyaller"
+  ],
+  "properties": {
+    "note": {
+      "type": "string"
+    },
+    "publish_enabled": {
+      "const": false
+    },
+    "hayvanlar": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "hayvan_nedenleri": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "hayvan_etkileri": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "teknolojiler": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "makine_tesisat": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "teknoloji_kaliplari": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "makine_tesisat_kaliplari": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "urunler": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "sinyaller": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
