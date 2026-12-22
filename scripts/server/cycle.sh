@@ -245,6 +245,9 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   # aynı veride arar. Desteklenen ilişki hafızaya, bütün sonuçlar bir sonraki isteğe döner. Yayın yok.
   periyot varsayim 24 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.varsayim "$OUT" --tuik "$STATE/tuik.duckdb" \
     --hazine "$OUT/research.duckdb" --durum "$STATE/varsayimlar.json" --kesif "$STATE/kesif-motoru.json"
+  # Bulgu doğrulama (22 Aralık 2026; günde bir): iki motorun bulgularını başka iklim verisi ve başka yöntemle sınar, kaynağını ve hesabını
+  # denetler. Sonuç ayrı kayıttır; bulguyu değiştirmez. Yapay zekâ ve ağ yok.
+  periyot bulgu_dogrulama 24 timeout 300 "$PY" -m app.bulgu_dogrulama "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
 fi
 # Resmî belge okuyucu (22 Aralık 2026; haftada bir): nedeni bilinmeyen toplu değişimler için Bakanlık PDF'lerinde neden cümlesi arar.
 # En çok 8 belge; robots.txt kapısı ve indirme kuralı tob_belge ile aynı. Kanıtı $STATE/neden/resmi-kanit.json içinde tutar, hafızaya yazmaz.
