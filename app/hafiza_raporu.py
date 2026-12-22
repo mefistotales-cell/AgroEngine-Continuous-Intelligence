@@ -146,6 +146,8 @@ def _oku(db) -> dict:
         f"({', '.join(repr(t) for t in BILGI_TURLERI)}) ORDER BY recorded, TRY_CAST(payload->>'revision' AS INTEGER) NULLS FIRST, digest")))}
     v["dogrulama"] = _dogrulamalar(al("knowledge_entries", "SELECT key, recorded, payload FROM knowledge_entries WHERE kind = 'verification' "
                                       "ORDER BY recorded, TRY_CAST(payload->>'revision' AS INTEGER) NULLS FIRST, digest"))
+    v["havuz"] = [_gun(r[0]) for r in al("knowledge_entries", "SELECT min(recorded) FROM knowledge_entries WHERE kind = 'synthesis' GROUP BY key "
+                                       "HAVING NOT bool_or(coalesce(payload->>'geri_cekildi', 'false') = 'true')")]
     for tur, ilk in al("knowledge_entries", "SELECT kind, min(recorded) FROM knowledge_entries "
                                             "WHERE kind IN ('development', 'institutional_gap') GROUP BY kind, key"):
         v["haber" if tur == "development" else "bosluk"].append(_gun(ilk))
@@ -212,7 +214,7 @@ def donem(v, bas: date, son: date) -> dict:
          "destek": {"doi": len(doi), "cok_kaynak": len(cok), "destekli": len(doi | cok), "dogrulanan_toplam": d1,
                     "dogrulanan_artis": d1 - d0 if None not in (d0, d1) else None},
          "bulgu": {"dogrulanmis": say(v["dogrulama"]["gecen"]), "resmi_aciklama": sum(b["resmi"] for b in yeni),
-                   "dogrulanamayan": say(v["dogrulama"]["kalan"]), "sinanamayan": say(v["dogrulama"]["bekleyen"]),
+                   "dogrulanamayan": say(v["dogrulama"]["kalan"]), "sinanamayan": say(v["dogrulama"]["bekleyen"]), "havuz_sonucu": say(v["havuz"]),
                    "ongoru_tuttu": say(v["dogrulama"]["ongoru_tuttu"]), "ongoru_tutmadi": say(v["dogrulama"]["ongoru_tutmadi"]),
                    "yanlislanan": say(v["dogrulama"]["kalan"]) + say(v["dogrulama"]["ongoru_tutmadi"]) + say(v["yanlis"])},
          "kalite": {**(sayim := {k: sum(b["kalite"] == k for b in disaridan) for k in KALITE}),

@@ -127,7 +127,7 @@ def test_dogrulanmis_bulgu_dogrulandigi_gun_sayilir_dusen_sayilmaz(tmp_path):
                   [anahtar, f"v{i}", json.dumps({"verdict": hukum, "revision": i}), gun])
     c.close()
     h = hr.rapor(db, date(2026, 12, 21))["hafta"]
-    assert h["bulgu"] == {"dogrulanmis": 1, "resmi_aciklama": 1, "dogrulanamayan": 1, "sinanamayan": 1, "ongoru_tuttu": 0, "ongoru_tutmadi": 0, "yanlislanan": 1}
+    assert h["bulgu"] == {"dogrulanmis": 1, "resmi_aciklama": 1, "dogrulanamayan": 1, "sinanamayan": 1, "havuz_sonucu": 0, "ongoru_tuttu": 0, "ongoru_tutmadi": 0, "yanlislanan": 1}
     assert h["sonuc"] == "doğrulanmış bulgu üretildi" and h["bilgi"]["yeni"] == 2, "doğrulama kaydı ayrı bilgi sayılmaz"
 
 
