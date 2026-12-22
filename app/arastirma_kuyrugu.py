@@ -386,7 +386,7 @@ def sorun_gorevleri(simdi=None, dosya=SORUN_DOSYASI):
     """Çiftçi sorunları → "neden ve çözüm" görevleri. Ayda bir yeniden açılır ki yeni çözümler izlensin."""
     ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
     return [{"gorev_id": f"sor-{s['id']}-{ay}", "kaynak": "sorun", "kaynak_kimligi": s["id"], "konu": s["konu"],
-             "urun": s["urun"], "kapsam": "Çukurova", "eksik": s["sorun"],
+             "urun": s["urun"], "kapsam": "Türkiye", "eksik": s["sorun"],
              "gerekce": "Nedenler: " + " ".join(s["neden_sorulari"]) + " Çözüm yönleri: " + "; ".join(s["cozum_yonleri"]),
              "oncelik": "P0", "eksiklik": "baslanmadi", "onerilen_kaynaklar": [], "talep_eden": "editor",
              "basari_olcutu": "Sorunun nedenini açıklayan ve denenmiş çözüm gösteren kaynaklı kayıt"}
