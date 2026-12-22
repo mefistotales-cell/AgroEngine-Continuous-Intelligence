@@ -29,9 +29,13 @@ SYSTEM='Return only JSON with seo_title (original Turkish title, max 100 charact
 
 LAST_MODEL={}
 
+CIKTI="_en_cok_cikti"  # istekle gelen çıktı sınırı; modele gitmez. Kısa cevaplı iş dakikalık kotayı boşuna ayırmasın.
+
 def _metin(payload):
     """Motorun hazırladığı JSON metni aynen gider; sözlük burada metne çevrilir. Metni yeniden kodlamak her tırnağı kaçış
     karakteriyle yazıyor, isteği uzatıyordu."""
+    if isinstance(payload,dict):
+        payload={k:v for k,v in payload.items() if k!=CIKTI}
     return payload if isinstance(payload,str) else json.dumps(payload,ensure_ascii=False)
 
 def _announce(provider,model):
@@ -60,6 +64,8 @@ ROTATE=re.compile(r"per day|PerDay|\(TPD\)|\(RPD\)|daily|exceeded your current q
                   r"context length|maximum context|too many tokens|HTTP 404|decommissioned|not found|invalid model|requires a non-empty .tools.|tool choice|not a valid model|no endpoints found|HTTP 402|geçersiz JSON|yanıtında metin yok",re.I)
 OTPM=re.compile(r"output tokens per minute \(OTPM\): Limit (\d+)")
 TPM=re.compile(r"tokens per minute \(TPM\): Limit (\d+), Requested (\d+)")
+# Dakikalık kota o an dolu ("Limit 8000, Used 5462, Requested 6089. Please try again in 26.6s"): her modelin kotası ayrıdır.
+DAKIKALIK=re.compile(r"per minute \([A-Z]+\): Limit \d+, Used \d+",re.I)
 MAX_OUT_CAP=re.compile(r"max_tokens.{0,20}less than or equal to .?(\d+)")
 MAX_MODELS=4
 # Hesap düzeyindeki engeller modele özgü değildir; diğer modeller aynı yanıtı verir (11 Aralık 2026 kaydı: Mistral'de
@@ -67,17 +73,24 @@ MAX_MODELS=4
 ACCOUNT_DAILY=re.compile(r"free-models-per-day",re.I)
 PAYMENT=re.compile(r"HTTP 402\b")
 
-def _rotate(provider,models,attempt):
+def _rotate(provider,models,attempt,yedek=()):
     """models sırasıyla denenir; dönen hata ROTATE ile eşleşirse model bu çalışmada atlanır. Dakikalık hız sınırı
     gibi geçici hatalar yukarı iletilir (yönlendirici bekleyip yeniden dener). Günlük hesap kotası bir kez, ödeme
-    hatası (HTTP 402) üst üste iki kez görülürse sağlayıcının kalan modelleri bu çalışmada denenmez."""
+    hatası (HTTP 402) üst üste iki kez görülürse sağlayıcının kalan modelleri bu çalışmada denenmez.
+    yedek: dakikalık kotası dolan modelin yerine beklemeden denenebilecek, kalitesi ölçülmüş modeller."""
     tried=EXHAUSTED.setdefault(provider,set())
     errors=[]
     payment=0
+    dolu=None
     for model in [m for m in models if m not in tried][:MAX_MODELS]:
+        if dolu and model not in yedek:
+            break
         try:
             return attempt(model)
         except RuntimeError as e:
+            if DAKIKALIK.search(str(e)) and model in yedek:
+                dolu=dolu or e
+                continue
             if not ROTATE.search(str(e)) and not ACCOUNT_DAILY.search(str(e)):
                 raise
             tried.add(model)
@@ -87,6 +100,8 @@ def _rotate(provider,models,attempt):
                 tried.update(models)
                 errors.append("hesap düzeyinde engel: kalan modeller denenmedi")
                 break
+    if dolu:
+        raise dolu  # yönlendirici sağlayıcının söylediği süre kadar bekleyip yeniden dener
     raise RuntimeError(f"{provider}: kullanılabilir model kalmadı — "+(" | ".join(errors) or "hepsi bu çalışmada tükendi"))
 
 def _json_object(text,provider,model):
@@ -234,9 +249,10 @@ def groq(payload,system=None):
     models=[os.environ["GROQ_MODEL"]] if os.environ.get("GROQ_MODEL") else choose_groq_models(_groq_list(key))
     headers={"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"}
     url="https://api.groq.com/openai/v1/chat/completions"
+    cikti=payload.get(CIKTI,GROQ_MAX_OUT) if isinstance(payload,dict) else GROQ_MAX_OUT
     def attempt(model):
         _announce("groq",model)
-        body={"model":model,"max_tokens":GROQ_MAX_OUT,"temperature":0.3,"response_format":{"type":"json_object"},
+        body={"model":model,"max_tokens":cikti,"temperature":0.3,"response_format":{"type":"json_object"},
               "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
         steps=list(SHRINK_STEPS)
         for _ in range(4+len(SHRINK_STEPS)):
@@ -278,7 +294,7 @@ def groq(payload,system=None):
         except (KeyError,IndexError,TypeError):
             raise RuntimeError("Groq yanıtında metin yok") from None
         return _json_object(text,"groq",model)
-    return _rotate("groq",models,attempt)
+    return _rotate("groq",models,attempt,yedek=GROQ_PREFERRED)
 
 # Görev testinde (7 Aralık 2026) 4/4: nemotron-3.5-super-vl:free; 3/4: particle-1:free. OPENROUTER_PREFERRED ile değişir.
 OPENROUTER_PREFERRED=("nvidia/nemotron-3.5-super-vl:free","particle-ai/particle-1:free")

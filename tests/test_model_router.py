@@ -194,3 +194,36 @@ def test_breaker_reads_persisted_history(monkeypatch, tmp_path):
 def test_daily_free_quota_is_not_retried_as_rate_limit():
     assert not r.rate_limited("Model çağrısı başarısız: HTTP 429 Rate limit exceeded: free-models-per-day. Add 10 credits")
     assert r.rate_limited("Model çağrısı başarısız: HTTP 429 Rate limit reached ... tokens per minute")
+
+
+DOLU = "Model çağrısı başarısız: HTTP 429 Rate limit reached on tokens per minute (TPM): Limit 8000, Used 5462, Requested 6089. Please try again in %s."
+
+
+def test_dakikalik_kota_soylenen_sure_kadar_beklenir(monkeypatch):
+    """22 Aralık 2026: bir kez denenip bırakılan denetim yüzünden süzgeci geçmiş yazılar panele ulaşmadı."""
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    beklenen, hatalar = [], [DOLU % "26.6s", DOLU % "850ms", DOLU % "2m5s"]
+    monkeypatch.setattr(r.time, "sleep", beklenen.append)
+
+    def groq(p):
+        if hatalar:
+            raise RuntimeError(hatalar.pop(0))
+        return GOOD
+    assert r.route({}, {"groq": groq}) == GOOD
+    assert beklenen == [27.6, 1.85, r.RETRY_WAIT_S]
+
+
+def test_dakikalik_kotasi_dolan_model_yerine_oteki_beklemeden_denenir():
+    from app import model_draft as md
+    denenen = []
+
+    def dene(model):
+        denenen.append(model)
+        if model != "b":
+            raise RuntimeError(DOLU % "20s")
+        return GOOD
+    md.EXHAUSTED.pop("deneme", None)
+    assert md._rotate("deneme", ["a", "b", "zayif"], dene, yedek=("a", "b")) == GOOD and denenen == ["a", "b"]
+    with pytest.raises(RuntimeError, match="try again in 20s"):
+        md._rotate("deneme", ["a", "zayif"], dene, yedek=("a", "b"))
+    assert "zayif" not in denenen and not md.EXHAUSTED["deneme"], "kalitesi ölçülmemiş modele kayılmaz, model gün boyu elenmez"

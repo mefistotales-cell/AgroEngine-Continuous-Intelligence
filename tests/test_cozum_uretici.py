@@ -8,7 +8,7 @@ import pytest
 
 from app import arastirma_kuyrugu as aq, cozum_kesfi, cozum_uretici as cu, knowledge, makale, multilingual_pilot as mp, panel_besleme as pb
 from app.analysis_queue import Queue
-from tests.ornek_yazi import UYGUN, yazi
+from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 
 T0 = datetime(2026, 12, 22, 10, 0, tzinfo=timezone.utc)
 UZUN = "Üretici ürünü aynı dönemde ve tek alıcıya sattığı için pazarlık gücü zayıf kalıyor. " * 3
@@ -97,7 +97,7 @@ def test_uydurma_sayi_ve_kaynak_duzeltmeye_gider(tmp_path):
 
 def test_yazidaki_uydurma_sayi_duzeltmeye_gider_cozumleme_yeniden_yapilmaz(tmp_path):
     r, cagri = _calis(tmp_path, _hazine(tmp_path), _cevap(),
-                      makaleler=(yazi("sorun", kaynak=(1, 2), ek="Gelir yüzde 77 arttı."), yazi("sorun", kaynak=(1, 2), ek="Depo geliri yüzde 38 artırdı.")))
+                      makaleler=(yazi("sorun", kaynak=(1, 2), ek=COK_UYDURMA), yazi("sorun", kaynak=(1, 2), ek="Depo geliri yüzde 38 artırdı.")))
     assert r["cozum"] == 1 and len(cagri) == 1 and len(cagri.yazi) == 2 and "77" in cagri.yazi[1]["duzeltmeler"][0]
 
 

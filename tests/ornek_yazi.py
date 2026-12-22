@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from app.makale import PLANLAR
 
+# Onarım sınırını aşan uydurma: cümleler çıkarılmaz, yazara geri gider.
+COK_UYDURMA = "Gelir yüzde 77 arttı. Masraf yüzde 78 geriledi. Kuyuların yüzde 79 kadarı doldu."
 UYGUN = {"verdict": "uygun", "issues": []}
 _METIN = {
     "bulgular": "Yıllar yan yana konunca bir düzen belirdi: baharı serin geçen yıllarda başak doldu, sıcak geçen yıllarda cılız kaldı {n}. Fark kıyıda "

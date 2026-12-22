@@ -77,6 +77,7 @@ def last_provider():
     return getattr(_LAST_PROVIDER_LOCAL, "name", None) or LAST_PROVIDER.get("name") or "bilinmiyor"
 
 RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
+EN_COK_BEKLEME = 3  # aynı istek için dakikalık kota en çok bu kadar beklenir
 
 
 def providers():
@@ -222,7 +223,7 @@ def _valid(text):
     return isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("seo_title", "draft"))
 
 
-def route(payload, call=None, _names=None, _retrying=False, system=None, validate=None, exclude=()):
+def route(payload, call=None, _names=None, _retrying=0, system=None, validate=None, exclude=()):
     """Sıradaki ilk çalışan sağlayıcının JSON metnini döndürür; hepsi başarısızsa RuntimeError.
 
     system/validate verilirse taslak dışı görevler (ör. olay eşleştirme) aynı sıra, kota ve geçişle çalışır."""
@@ -256,15 +257,25 @@ def route(payload, call=None, _names=None, _retrying=False, system=None, validat
         LAST_PROVIDER["name"] = name
         _LAST_PROVIDER_LOCAL.name = name
         return text
-    # Dakikalık hız sınırı (günlük kota değil) geçicidir: bir kez bekleyip yalnızca o sağlayıcıları yeniden dene.
-    retry = [n for n, e in failed.items() if rate_limited(e)] if not _retrying else []
+    # Dakikalık hız sınırı (günlük kota değil) geçicidir: sağlayıcının söylediği süre kadar bekleyip yalnızca onlar yeniden denenir.
+    # 22 Aralık 2026: bir kez denenip bırakılıyordu; süzgeci geçmiş dört yazı ve çözüm denetçi kotası yüzünden panele ulaşmadı.
+    retry = [n for n, e in failed.items() if rate_limited(e)] if _retrying < EN_COK_BEKLEME else []
     if retry and RETRY_WAIT_S >= 0:
-        time.sleep(RETRY_WAIT_S)
+        time.sleep(min(bekleme_suresi(failed[n]) for n in retry))
         try:
-            return route(payload, {n: table[n] for n in retry}, _names=retry, _retrying=True, system=system, validate=validate)
+            return route(payload, {n: table[n] for n in retry}, _names=retry, _retrying=_retrying + 1, system=system, validate=validate)
         except RuntimeError as e:
             errors.append(f"yeniden deneme: {e}")
     raise RuntimeError("Tüm sağlayıcılar başarısız — " + " | ".join(errors))
+
+
+def bekleme_suresi(hata: str) -> float:
+    """Sağlayıcının söylediği bekleme ("try again in 26.6s"); söylemiyorsa ya da uzunsa RETRY_WAIT_S."""
+    m = re.search(r"try again in (?:(\d+)m)?\s*(\d+(?:\.\d+)?)(ms|s)\b", hata)
+    if not m:
+        return RETRY_WAIT_S
+    sn = int(m.group(1) or 0) * 60 + float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+    return min(sn + 1, RETRY_WAIT_S)
 
 
 def rate_limited(error):

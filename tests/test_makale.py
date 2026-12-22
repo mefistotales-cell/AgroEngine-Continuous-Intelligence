@@ -10,7 +10,7 @@ import pytest
 
 from app import makale as m
 from app.engine_registry import LAYERS
-from tests.ornek_yazi import UYGUN, yazi
+from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 
 ORNEK = json.loads((Path(__file__).parent / "fixtures" / "makale_ornek.json").read_text(encoding="utf-8"))
 KAYNAK = [{"no": 1, "tur": "ana araştırma", "baslik": "Drip irrigation in cotton", "yil": 2026, "metin": "Water use fell by 38 percent.", "kaynak": "https://doi.org/10.1/a"},
@@ -215,7 +215,7 @@ def _denetci(*kararlar):
 
 
 def test_duzeltme_turu_sorunlari_yazara_verir():
-    rota, denetci = _rota(yazi(ek="Gelir yüzde 77 arttı."), yazi(), yazi()), _denetci(DUZELT, UYGUN)
+    rota, denetci = _rota(yazi(ek=COK_UYDURMA), yazi(), yazi()), _denetci(DUZELT, UYGUN)
     c = m.yaz("arastirma", KAYNAK, {"fayda": "su"}, rota, denetci)
     assert c["tur"] == 3 and c["denetim"]["verdict"] == "uygun"
     assert "77" in rota.cagri[1][0]["duzeltmeler"][0] and rota.cagri[1][0]["onceki_yazi"]["bolumler"]
@@ -237,7 +237,7 @@ def test_saglayici_kesintisi_ve_sure_siniri_yaziyi_bekletir():
         raise RuntimeError("HTTP 429")
     with pytest.raises(RuntimeError, match="bağımsız denetim yapılamadı"):
         m.yaz("arastirma", KAYNAK, {}, _rota(yazi()), kesinti)
-    rota = _rota(yazi(ek="Gelir yüzde 77 arttı."))
+    rota = _rota(yazi(ek=COK_UYDURMA))
     with pytest.raises(RuntimeError, match="süre doldu"):
         m.yaz("arastirma", KAYNAK, {}, rota, _denetci(), bitis=time.monotonic() - 1)
     assert len(rota.cagri) == 1
@@ -254,3 +254,58 @@ def test_notlarin_kaynak_numarasi_sayi_izni_vermez():
     assert "77" not in m._sayi_metni(notlar)
     y = copy.deepcopy(yazi(ek="Gelir yüzde 77 arttı."))
     assert "77" in _sorun(y, notlar=m._sayi_metni(notlar))
+
+
+# --- Onarım: birkaç kusurlu cümle bütün yazıyı düşürmez ------------------------------------------------------------------
+
+@pytest.mark.parametrize("cumle", ["Gelir yüzde 77 arttı.", "Peki bu iş nasıl olur?", "Bu konuda yeterli veri yoktur.", "Yöntem Türkiye'de henüz uygulanmıyor."])
+def test_kusurlu_cumle_cikarilir_yazi_bastan_yazilmaz(cumle):
+    """22 Aralık 2026: tek cümle yüzünden yazı geri çevriliyor, 15 cevabın 12'si çöpe gidiyordu."""
+    rota = _rota(yazi(ek=cumle))
+    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
+    assert len(rota.cagri) == 1 and c["cikan"] == [cumle]
+    kayit = m.sonuc_kaydi(c, KAYNAK)
+    assert cumle not in kayit["govde"] and kayit["cikarilan_cumleler"] == [cumle] and "arktan gelir" in kayit["govde"]
+
+
+def test_onarim_saglam_cumleyi_degistirmez():
+    y = m.coz(json.dumps(yazi()))
+    assert m.onar(y, "arastirma", KAYNAK) == (y, [])
+
+
+def test_sayinin_kaynagi_tekse_numarasi_eklenir():
+    y = m.coz(json.dumps(yazi(ek="Payı yüzde 42 oldu.")))
+    assert "[2]" in m._kaynak_sorunlari(y, KAYNAK, "")[0]
+    yeni, cikan = m.onar(y, "arastirma", KAYNAK)
+    assert not cikan and "Payı yüzde 42 oldu [2]." in yeni["bolumler"][0]["metin"] and yeni["bolumler"][0]["kaynak"] == [1, 2]
+    assert m.suzgec(yeni, "arastirma", KAYNAK) == []
+
+
+def test_denetcinin_gosterdigi_cumle_cikar_gosteremedigi_yazara_gider():
+    hatali = "Fark en çok Nebraska'da açıldı."
+    rota = _rota(yazi(ek=hatali))
+    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci({**DUZELT, "sentences": [hatali]}))
+    assert len(rota.cagri) == 1 and c["cikan"] == [hatali] and c["denetim"]["verdict"] == "uygun" and c["denetim"]["giderilen"] == DUZELT["issues"]
+    rota = _rota(yazi(ek=hatali), yazi())
+    m.yaz("arastirma", KAYNAK, {}, rota, _denetci({**DUZELT, "sentences": ["Yazıda olmayan bir cümle burada duruyor."]}, UYGUN))
+    assert rota.cagri[1][0]["duzeltmeler"] == DUZELT["issues"]
+
+
+def test_uslup_kusuru_son_turda_yaziyi_dusurmez():
+    kuru = yazi(ek="Bu çalışmada su azaldı. Bu makalede hasat korundu. Bu araştırmada masraf geriledi.")
+    rota = _rota(kuru)
+    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
+    assert len(rota.cagri) == m.EN_COK_TUR and c["uslup"][0].startswith("Rapor dili var")
+
+
+def test_buyuk_yazi_kesilmeden_parca_parca_denetlenir():
+    """İstek dakikalık kotaya sığmayınca yazının kendisi ilk 1.500 karaktere kesiliyor, denetçi okumadığı yazıya karar veriyordu."""
+    buyuk = [{**KAYNAK[0], "metin": "Water use fell by 38 percent. " * 120}, KAYNAK[1], {**KAYNAK[0], "no": 3, "metin": "Yield kept. " * 300, "kaynak": "https://doi.org/10.1/c"}]
+    y = m.coz(json.dumps(yazi(kaynak=(1, 3))))
+    parcalar = m._denetim_parcalari(y, buyuk)
+    assert len(parcalar) > 1
+    birlesik = "\n\n".join(p for p, _ in parcalar)
+    assert all(b["metin"] in birlesik for b in y["bolumler"]) and y["giris"] in birlesik and y["sonuc"] in birlesik
+    denetci = _denetci(*[UYGUN] * (len(parcalar) - 1), DUZELT)
+    d = m._denetle(y, buyuk, {}, denetci, "deepseek", None)
+    assert d["verdict"] == "düzeltilmeli" and d["issues"] == DUZELT["issues"] and len(denetci.cagri) == len(parcalar)

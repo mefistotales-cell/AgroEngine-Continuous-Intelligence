@@ -304,11 +304,12 @@ REVIEW_SYSTEM = ("You are an independent reviewer of a Turkish agricultural rese
                  "Return only JSON: {\"verdict\": \"uygun\" or \"düzeltilmeli\", \"issues\": [short Turkish sentences]}.")
 
 
-def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8, rota=None):
+def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8, rota=None, cikti=None):
     """Taslağı yazan modelden farklı bir sağlayıcı denetler (bağımsız doğrulama). Sonuç bilgi amaçlıdır;
     taslak yine editöre gider. Başka sağlayıcı yoksa ya da hata olursa 'yapılamadı' yazılır.
     writer: kuyruktan yeniden denenen denetimde taslağı yazan sağlayıcı (bu çalışmada yazılmadıysa).
     system: denetçinin yönergesi (makalenin denetimi karar notununkinden farklıdır, app/makale.py).
+    cikti: denetçinin cevabı için ayrılan en çok çıktı (dakikalık kotadan düşer).
     rota: yazan motorun köprüsü; denetim çağrısı da onun üzerinden kaydedilir (app/ai_kopru.py)."""
     from app import ai_kopru, model_router
     sor = rota.denetci() if isinstance(rota, ai_kopru.Kopru) else model_router.route
@@ -326,13 +327,15 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
         return isinstance(data, dict) and data.get("verdict") in ("uygun", "düzeltilmeli") and isinstance(data.get("issues"), list)
 
     payload = {"draft": result.get("draft", "")[:12000], "brief_facts": brief_doc.get("facts"),
-               "sources": [{"id": i + 1, "url": s["url"], "excerpt": s["excerpt"][:2000]} for i, s in enumerate(evidence["sources"][:en_cok_kaynak])]}
+               "sources": [{"id": i + 1, "url": s["url"], "excerpt": s["excerpt"][:2000]} for i, s in enumerate(evidence["sources"][:en_cok_kaynak])],
+               **({model_draft.CIKTI: cikti} if cikti else {})}
     try:
         data = json.loads(reviewer(payload, system, valid))
     except Exception as e:
         return {"verdict": "yapılamadı", "reason": f"{type(e).__name__}: {str(e)[:160]}", "writer": writer}
+    cumleler = data.get("sentences") if isinstance(data.get("sentences"), list) else []
     return {"verdict": data["verdict"], "issues": [str(x)[:300] for x in data["issues"][:10]], "writer": writer,
-            "reviewer": model_router.LAST_PROVIDER.get("name")}
+            "reviewer": model_router.LAST_PROVIDER.get("name"), **({"cumleler": [str(x) for x in cumleler[:10]]} if cumleler else {})}
 
 
 def draft(brief_doc, evidence, provider=None):
