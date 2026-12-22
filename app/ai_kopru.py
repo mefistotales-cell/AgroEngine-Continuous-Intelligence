@@ -68,12 +68,20 @@ def dusuk_verim(kabul: int, ret: int) -> bool:
     return kabul + ret >= VERIM_EN_AZ and 100 * kabul < DUSUK_KABUL * (kabul + ret)
 
 
+class SureBitti(RuntimeError):
+    """Adımın süresi doldu: yeni çağrı yapılmaz. Sağlayıcı hatası değildir."""
+
+
 class Kopru:
     """`model_router.route` yerine geçer: kopru(yük, system=…, validate=…) → metin. Sonucu motor `sonuc` ile bildirir."""
 
     def __init__(self, motor: str, rota=None, saat=_simdi, ayar: dict | None = None):
         self.motor, self.rota, self.saat, self.ayar = motor, rota or model_router.route, saat, ayar or paylar()
         self.son, self._dersler = None, None
+        self.son_an: float | None = None  # time.monotonic; bu andan sonra yeni çağrı başlamaz
+
+    def sure_doldu(self) -> bool:
+        return self.son_an is not None and time.monotonic() >= self.son_an
 
     def yeter(self, gereken: int = 1) -> bool:
         """Yeni işe başlanabilir mi? gereken: işin olağan çağrı sayısı. Başlamış iş yarıda kesilmez."""
@@ -94,6 +102,8 @@ class Kopru:
         return acilan(pay, simdi.hour + simdi.minute / 60, self.ayar["acilis_saat"]) - n >= gereken
 
     def __call__(self, yuk, system=None, validate=None, **ek):
+        if self.sure_doldu():
+            raise SureBitti("adımın süresi doldu")
         dersler = self.dersler()
         if system and dersler:
             system += DERS_BASLIGI + "".join(f"- {d}\n" for d in dersler)
@@ -140,7 +150,9 @@ class Kopru:
 
     def denetci(self) -> "Kopru":
         """Aynı işin bağımsız denetçisi; çağrıları ayrı sayılır."""
-        return Kopru(DENETIM, self.rota, self.saat, self.ayar)
+        k = Kopru(DENETIM, self.rota, self.saat, self.ayar)
+        k.son_an = self.son_an
+        return k
 
 
 def sik_hatalar(db, motor: str, simdi=None, en_az: int = DERS_EN_AZ) -> list[str]:

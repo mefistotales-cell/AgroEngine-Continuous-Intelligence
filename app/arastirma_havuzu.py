@@ -42,6 +42,7 @@ TUR, KAYNAK, BICIM = "havuz", "arastirma_havuzu", "havuz-1"
 YILDAN, ARANAN, EN_COK_YAYIN, EN_AZ_YAYIN = 2010, 100, 40, 5
 ORAN = 0.6  # aramanın sözcük köklerinden en az bu kadarı yayında geçer
 EN_COK_ARAMA, YENILE_GUN, ISTEK, OBEK, CUMLE = 4, 90, 8, 20, 5
+KONU_SURE_PAYI = 0.3  # sürenin son bu kadarında yeni konuya başlanmaz: başlayan konu bitsin
 KONU_CAGRISI = 6  # bir konunun olağan çağrısı: iki okuma, yazım, düzeltme (app/ai_kopru.py payı)
 OLUMLU, OLUMSUZ, DEGISMEDI, BELIRSIZ = "olumlu", "olumsuz", "değişmedi", "belirsiz"
 KARAR = {"tutarlı": "yayınların çoğu olumlu", "faydasız": "yayınların çoğu fayda bulmadı", "koşula bağlı": "sonuç koşula göre değişiyor"}
@@ -425,10 +426,13 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
     rota, gun, basla = ai_kopru.ac(KAYNAK, rota), gun or datetime.now(timezone.utc).date(), time.monotonic()
     d, kuyruk = durum_oku(durum_yolu, gun), Queue.load(kuyruk_db)
     r = {"gun": gun.isoformat(), "yeni_konu": 0, "aranan": 0, "yeni_bulgu": 0, "degistirilen_arama": 0, "okunan_konu": 0, "yeni_sonuc": 0, "denetimden_gecmedi": 0,
-         "hata": 0, "hatalar": [], "sonuclar": [], "publish_enabled": False}
+         "yarim_konu": 0, "hata": 0, "hatalar": [], "sonuclar": [], "publish_enabled": False}
     kayitlar = knowledge.latest(hazine_db, kinds=["research", "technology", "development", "synthesis"])
     onceki = {e["key"]: e for e in kayitlar if e["kind"] == "synthesis"}
-    sure = lambda: time.monotonic() - basla < butce_s
+    sure = lambda pay=0.0: time.monotonic() - basla < butce_s * (1 - pay)
+    # Başlamış konu da süreye uyar: süre dolunca yeni çağrı yapılmaz, konu yarım kalır ve sonraki döngüde baştan okunur. 22 Aralık
+    # 2026: süre yalnız konu başlarken bakılıyordu; uzayan konu adımı döngünün kesme sınırına (timeout 800) kadar götürebiliyordu.
+    rota.son_an = basla + butce_s
     ai_var = True
 
     def ai_hatasi(h, nerede):
@@ -496,10 +500,12 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
         try:
             surdur(kimlik)
         except RuntimeError as h:
+            if rota.sure_doldu():
+                break
             ai_hatasi(h, "arama değiştirme")
 
     for kimlik in sirali(lambda k: k["durum"] == "okunacak"):
-        if not ai_var or r["okunan_konu"] >= en_cok_konu or not sure() or not rota.yeter(KONU_CAGRISI):
+        if not ai_var or r["okunan_konu"] >= en_cok_konu or not sure(KONU_SURE_PAYI) or not rota.yeter(KONU_CAGRISI):
             break
         k = d["konular"][kimlik]
         girdi = hashlib.sha256(json.dumps([BICIM, kimlik, k["aramalar"], k["toplandi"]], ensure_ascii=False).encode()).hexdigest()[:20]
@@ -523,6 +529,9 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
             r["hatalar"].append(f"{k['ad']}: {str(hata)[:200]}")
             continue
         except RuntimeError as hata:
+            if rota.sure_doldu():  # sağlayıcı hatası değil: konu sırada kalır, bekletme cezası almaz
+                r["yarim_konu"] += 1
+                break
             kuyruk.fail(TUR, kimlik, girdi, str(hata)[:300], error_kind="ai")
             ai_hatasi(hata, k["ad"])
             continue
