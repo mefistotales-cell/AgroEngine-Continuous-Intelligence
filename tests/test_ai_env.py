@@ -23,7 +23,7 @@ def test_yonlendirici_sirasi_deepseek_groq_openrouter():
     env = {"MODEL_ORDER": "deepseek,groq,openrouter", "PAID_PROVIDERS": "deepseek",
            "DEEPSEEK_API_KEY": "d", "GROQ_API_KEY": "g", "OPENROUTER_API_KEY": "o", "ANTHROPIC_API_KEY": "a"}
     assert mr.order(env)[:3] == ["deepseek", "groq", "openrouter"]
-    assert mr.DEFAULT_DAILY_LIMIT["deepseek"] == 300
+    assert mr.limits(env) == {}  # günlük çağrı sınırı yok (editör, 22 Aralık 2026)
 
 
 def test_saatlik_rapor_saglayici_sayilari():

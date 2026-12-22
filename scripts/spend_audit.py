@@ -1,8 +1,8 @@
 """Kesin sıfır API harcaması denetimi: arşivdeki model_usage tablosundan ücretlendirilebilir çağrıları bulur.
 
-- Claude yalnızca son denetçidir (yönetici rolü): --since sonrasında günde --review-limit çağrıyı aşarsa ihlaldir.
-- DeepSeek ön ödemeli bütçeyle izinlidir (editör, 11 Aralık 2026, pilot dönemi): günlük sınırı (DEFAULT_DAILY_LIMIT)
-  aşan çağrı ihlaldir. Harcamanın üst sınırı ayrıca bakiye tabanıyla koddadır (app.model_draft.deepseek).
+- Claude yalnızca son denetçidir (yönetici rolü): günlük sınırı yoktur; --review-limit verilirse aşan çağrı ihlaldir.
+- DeepSeek ön ödemeli bütçeyle izinlidir (editör, 11 Aralık 2026, pilot dönemi); günlük çağrı sınırı
+  22 Aralık 2026'da kalktı. Harcamanın üst sınırı bakiye tabanıyla koddadır (app.model_draft.deepseek).
 - Diğer ücretlendirilebilir sağlayıcılara (Ollama bulut) --since sonrasında yapılan HER çağrı ihlaldir (çıkış 1).
 - OpenRouter'da ":free" ile bitmeyen model adı uyarıdır (otomatik seçim fiyatı 0 olan modeli seçer; adı yine de kontrol edilir).
 - Groq, Gemini ve SambaNova ücretsiz katmanda çağrılır; hesapta ödeme yöntemi tanımlı değilse harcama oluşamaz.

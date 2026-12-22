@@ -10,8 +10,6 @@ on:
       en_cok:
         description: Motor başına en çok iş
         default: '20'
-  push:  # geçici: birleştirmeden önce kaldırılır
-    branches: [ai/claude/talep-masasi]
 permissions:
   contents: read
 concurrency:
