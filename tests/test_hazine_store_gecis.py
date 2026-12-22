@@ -20,12 +20,12 @@ def _arsiv_dizini(tmp_path, ad="research"):
     d.mkdir()
     with duckdb.connect(str(d / f"{ad}.duckdb")) as db:
         db.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, recorded TIMESTAMPTZ, "
-                   "payload JSON, tags VARCHAR[], meta MAP(VARCHAR, VARCHAR), score DOUBLE, "
+                   "payload JSON, tags VARCHAR[], meta MAP(VARCHAR, VARCHAR), score DOUBLE, origin VARCHAR, "
                    "PRIMARY KEY (kind, key, digest))")
         db.execute("INSERT INTO knowledge_entries VALUES "
-                   "('research', 'a', 'd1', '2026-12-10 10:00:00+03', '{\"x\": 1}', ['yem'], MAP {'k': 'v'}, 1.5), "
-                   "('research', 'b', 'd2', NULL, NULL, [], MAP {}, NULL), "
-                   "('technology', 'c', 'd3', '2026-12-09 00:00:00+00', '[1, 2]', ['a', NULL], MAP {'ü': 'ş'}, -0.25)")
+                   "('research', 'a', 'd1', '2026-12-10 10:00:00+03', '{\"x\": 1}', ['yem'], MAP {'k': 'v'}, 1.5, 'science'), "
+                   "('research', 'b', 'd2', NULL, NULL, [], MAP {}, NULL, NULL), "
+                   "('technology', 'c', 'd3', '2026-12-09 00:00:00+00', '[1, 2]', ['a', NULL], MAP {'ü': 'ş'}, -0.25, 'agtech')")
         db.execute("CREATE TABLE intake_sightings (id BIGINT PRIMARY KEY, seen DATE, ok BOOLEAN, note VARCHAR)")
         db.execute("INSERT INTO intake_sightings SELECT i, DATE '2026-01-01' + i::INTEGER, i % 2 = 0, "
                    "CASE WHEN i % 7 = 0 THEN NULL ELSE 'n' || i END FROM range(500) t(i)")

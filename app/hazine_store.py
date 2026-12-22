@@ -640,6 +640,16 @@ def parquet_yaz(arsiv_dizini, ad="research"):
             "kaynak_bayt": eski.stat().st_size}
 
 
+def temizle(arsiv_dizini, ad="research"):
+    """Bilgi olmayan satırlar kalıcı arşive yazılmaz: `parquet-yaz` komutu yazımdan önce çağırır (app/hazine_temizligi.py)."""
+    calisma = eski_duckdb(arsiv_dizini, _ad(ad))
+    if ad != "research" or not calisma.is_file():
+        return None
+    _wal_denetle(calisma)
+    from app import hazine_temizligi
+    return hazine_temizligi.dene(calisma)
+
+
 def gecis_dogrula(arsiv_dizini, adlar=VERITABANLARI):
     """Her veritabanı için Parquet hazine ile eski DuckDB'yi karşılaştırır (yalnız okur). Dönüş: ad -> rapor."""
     rapor = {}
@@ -759,6 +769,8 @@ def main(argv=None):
                 print("HAZINE_ESKI_YERINDE", json.dumps(eski_yerinde(a.arsiv_dizini, a.ad), ensure_ascii=False))
                 return 0
             if a.komut == "parquet-yaz":
+                if (temizlik := temizle(a.arsiv_dizini, a.ad)) is not None:
+                    print("HAZINE_TEMIZLIK", json.dumps(temizlik, ensure_ascii=False))
                 print("HAZINE_PARQUET_YAZ", json.dumps(parquet_yaz(a.arsiv_dizini, a.ad), ensure_ascii=False))
                 return 0
             if a.komut == "gecis-dogrula":

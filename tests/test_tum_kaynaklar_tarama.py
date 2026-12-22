@@ -239,13 +239,9 @@ def test_birlesik_dongu_ogrenme_hatti_ve_onarim_kuyrugu_uctan_uca(tmp_path):
     assert rapor["onarim_kuyrugu"]["toplam_gorev"] == 1
     assert rapor["onarim_kuyrugu"]["gorevler"][0]["kaynak_adi"] == "Erişilemeyen Kurum"
     assert rapor["ogrenme_gelisme_sayisi"] == 1
-    assert rapor["ogrenme_guvenilirlik_sayisi"] == 3
-    assert rapor["arsive_yazilan_kayit"] >= 4
+    assert rapor["arsive_yazilan_kayit"] == 1  # yalnız haber: kaynağın okunup okunmadığı bilgi değildir
 
-    kayitlar = knowledge.latest(str(db_path))
-    turler = {k["kind"] for k in kayitlar}
-    assert "development" in turler
-    assert "source_reliability" in turler
+    assert {k["kind"] for k in knowledge.latest(str(db_path))} == {"development"}
 
 
 def test_global_sources_ve_onarim_kuyrugu_tam_tutarlilik():

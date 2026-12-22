@@ -5,8 +5,8 @@ Kurallar:
   2. Giren her kayıt alan adı beyaz listesi, tarımsal konu kapsamı ve sıfır PII sınırından geçer.
   3. Çekilemeyen her kaynak app/alt_sistem_onarim.py üzerinden teşhis edilir; Seviye-1/2 güvenli
      onarım uygulanır, kalanlar Seviye-3 onarım kuyruğuna (onarim_kuyrugu) yazılır.
-  4. Doğrulanan kayıtlar ve kaynak güvenilirlik ölçümleri app/knowledge.py öğrenme hattına
-     (development + source_reliability) doğrudan aktarılır.
+  4. Doğrulanan kayıtlar app/knowledge.py öğrenme hattına (development) doğrudan aktarılır. Kaynağın okunup okunmadığı
+     bilgi değildir; hafızaya yazılmaz, raporda ve onarım kuyruğunda durur.
   5. publish_enabled=false; dışa yayın, veri silme veya sır değişikliği yoktur.
 """
 from __future__ import annotations
@@ -210,12 +210,10 @@ def donguyu_calistir(
         "sources": kaynak_durumlari,
     }
     gelisme_kayitlari = knowledge.from_intake(intake_belgesi)
-    guvenilirlik_kayitlari = knowledge.from_sources(intake_belgesi, {}, bugun)
-    tum_ogrenme = gelisme_kayitlari + guvenilirlik_kayitlari
 
     yazilan = 0
-    if db_path is not None and tum_ogrenme:
-        depo_sonuc = knowledge.store(str(db_path), tum_ogrenme, bugun)
+    if db_path is not None and gelisme_kayitlari:
+        depo_sonuc = knowledge.store(str(db_path), gelisme_kayitlari, bugun)
         yazilan = int(depo_sonuc.get("added_versions", 0)) if isinstance(depo_sonuc, dict) else int(depo_sonuc)
 
     return {
@@ -227,6 +225,5 @@ def donguyu_calistir(
         "otomatik_onarilanlar": onarilanlar,
         "onarim_kuyrugu": kuyruk,
         "ogrenme_gelisme_sayisi": len(gelisme_kayitlari),
-        "ogrenme_guvenilirlik_sayisi": len(guvenilirlik_kayitlari),
         "arsive_yazilan_kayit": yazilan,
     }

@@ -22,6 +22,7 @@ CONFIGS.append("turkey_search_filters")
 CONFIGS.append("onarim_kuyrugu")
 CONFIGS.append("bulgu_sinavi")
 CONFIGS.append("ai_paylari")
+CONFIGS.append("konu_sinavi")
 
 @pytest.mark.parametrize("name", CONFIGS)
 def test_config_matches_schema(name):

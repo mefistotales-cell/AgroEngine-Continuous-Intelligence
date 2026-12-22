@@ -1,0 +1,1548 @@
+{
+ "aciklama": "Konu kapısının (app/konu_kapisi.py) sınavı: hazinedeki gerçek yayınlar ve haberler, elle etiketli. Yayınların ilk 29'u konu dışı; sonraki 42'si ilk denemelerde yanlış elenen ya da başka alan sözcüğü taşıyan tarım yayını; gerisi rastgele. Haberlerde yabancı dildeki tarım başlıkları özellikle yer alır. Kapıdan kaçan her yayın ve haber doğru etiketiyle buraya eklenir.",
+ "etiketleyen": "Etiketleri yapay zekâ verdi, uzman onayı yok. Uzman düzeltmesi geldikçe etiket güncellenir.",
+ "alt_sinir": {
+  "yakalama": 0.96,
+  "koruma": 0.98
+ },
+ "yayinlar": [
+  {
+   "doi": "10.1002/wer.70013",
+   "baslik": "Spatial distribution of health risk assessment of a drinking water reservoir exposed to urban agglomeration and industrial lead contamination in Istanbul, Türkiye.",
+   "tarim": false,
+   "dergi": "Water environment research : a research publication of the Water Environment Federation"
+  },
+  {
+   "doi": "10.1016/j.energy.2021.120190",
+   "baslik": "Coherence, extreme risk spillovers, and dynamic linkages between oil and China’s commodity futures markets",
+   "tarim": false,
+   "dergi": "Energy"
+  },
+  {
+   "doi": "10.1016/j.jdsr.2025.12.001",
+   "baslik": "Determining the optimal irrigation activation or agitation techniques for postoperative pain control: A network meta-regression of clinical trials.",
+   "tarim": false,
+   "dergi": "The Japanese dental science review"
+  },
+  {
+   "doi": "10.1016/j.jece.2024.115005",
+   "baslik": "Nitrogen-doped porous carbon supported nickel catalysts for efficient hydrodeoxygenation of lignin-derived vanillin to 2-methoxy-4-methylphenol in ethanol",
+   "tarim": false,
+   "dergi": "Journal of Environmental Chemical Engineering"
+  },
+  {
+   "doi": "10.1093/rfs/hhx051",
+   "baslik": "Risk Management with Supply Contracts",
+   "tarim": false,
+   "dergi": "The Review of Financial Studies"
+  },
+  {
+   "doi": "10.1186/s12903-026-07688-x",
+   "baslik": "Effectiveness of the GentleWave system in root canal disinfection: a systematic review.",
+   "tarim": false,
+   "dergi": "BMC oral health"
+  },
+  {
+   "doi": "10.1186/s12903-026-08289-4",
+   "baslik": "Salivary contamination during implant placement: effects on titanium surface properties and early osseointegration- a systematic review.",
+   "tarim": false,
+   "dergi": "BMC oral health"
+  },
+  {
+   "doi": "10.14218/jcth.2017.00019",
+   "baslik": "Oral Co-administration of Soy-derived Extracts with Alcohol or with Sugar-sweetened Beverages Exerts Liver and Sugar Protective Effects",
+   "tarim": false,
+   "dergi": "Journal of Clinical and Translational Hepatology"
+  },
+  {
+   "doi": "10.25258/ijddt.16.33s.111",
+   "baslik": "FinTech Lending, Credit Constraints and Firm Investment: Evidence from Indian SMEs",
+   "tarim": false,
+   "dergi": "International Journal of Drug Delivery Technology"
+  },
+  {
+   "doi": "10.3390/chemosensors10090367",
+   "baslik": "Nanocomposites of Carbon Quantum Dots and Graphene Quantum Dots: Environmental Applications as Sensors",
+   "tarim": false,
+   "dergi": "Chemosensors"
+  },
+  {
+   "doi": "10.3390/polym18192424",
+   "baslik": "Waste Quartz Sand as a Sustainable Modifier for Bituminous Binders: An Experimental Performance Assessment.",
+   "tarim": false,
+   "dergi": "Polymers"
+  },
+  {
+   "doi": "10.1503/cjs.014025",
+   "baslik": "Sustainability in endoscopy: switching from sterile water to tap water.",
+   "tarim": false,
+   "bulgu": "Introduction of tap water led to a substantial reduction in sterile water usage, from 336 to 192 bottles per month, saving $310.70 per month."
+  },
+  {
+   "doi": "10.2172/3399533",
+   "baslik": "Improving Marine Energy Production Through Commercialization of a Low Cost, Drag-Reducing Slippery Coating (CRADA 679 Abstract)",
+   "tarim": false,
+   "bulgu": "The main technical goal is to design, manufacture, and experimentally validate a new coating that can reduce hydrodynamic skin friction drag by 20%."
+  },
+  {
+   "doi": "10.1002/app5.318",
+   "baslik": "Credit crunch: Chinese infrastructure lending and Lao sovereign debt",
+   "tarim": false,
+   "bulgu": "We outline a range of other options Laos has to reschedule or restructure their sovereign debt, and offer policy targeted recommendations focusing on reforms in the energy sector."
+  },
+  {
+   "doi": "10.1007/s10098-024-02892-1",
+   "baslik": "Policies for aquifer thermal energy storage: international comparison, barriers and recommendations",
+   "tarim": false,
+   "bulgu": "Ten recommendations for ATES policies are derived to address the following areas: legislative and regulatory issues, raising public awareness, ATES’ role in local energy transitions, and social engagement."
+  },
+  {
+   "doi": "10.1016/j.enpol.2019.07.011",
+   "baslik": "Cities and greenhouse gas reduction: Policy makers or policy takers?",
+   "tarim": false,
+   "bulgu": "Using the municipal jurisdiction of Vancouver, Canada as a case study, we integrated an energy-economy model with an urban land-use and infrastructure model to test the possible actions resulting from policies potentially available to this city government in pursuit of its 2050 target of 100 percent"
+  },
+  {
+   "doi": "10.1016/j.rser.2017.05.162",
+   "baslik": "The role of energy technology innovation in reducing greenhouse gas emissions: A case study of Canada",
+   "tarim": false,
+   "bulgu": "To enhance clean energy innovation in Canada and enable success in emissions reductions, we suggest that investments (from research and development to capital expenditures) and regional policies should be aligned with federal commitments, along with clear communication of available financing to attr"
+  },
+  {
+   "doi": "10.1051/rees/2025002",
+   "baslik": "Harnessing solar energy in Nepal: financial viability and barriers to adoption",
+   "tarim": false,
+   "bulgu": "The paper concludes with recommendations for targeted legislative reforms, enhanced subsidy systems, and more public-private collaboration to increase solar adoption."
+  },
+  {
+   "doi": "10.1080/00140139.2020.1834149",
+   "baslik": "Flashing in-curb LEDs and beacons at unsignalized crosswalks and driver’s visual attention to pedestrians during nighttime",
+   "tarim": false,
+   "bulgu": "Driver's visual attention (eye movements) and driving behaviour (kinematic data) were assessed when approaching an experimental crosswalk that included flashing white in-curb LED strips, flashing orange beacons, backlit 'Yield here to pedestrians' vertical signs, and enhanced lighting when a staged "
+  },
+  {
+   "doi": "10.1093/ije/dyi322",
+   "baslik": "Complexity, simplicity, and epidemiology",
+   "tarim": false,
+   "bulgu": "Similarly, McKeown43 has documented the dramatic decline in mortality during the past century from the ‘diseases of poverty’ that were dominant in the 19th century—particularly infectious diseases, respiratory diseases, and accidents, and has argued that the decline can be attributed mainly to impro"
+  },
+  {
+   "doi": "10.1504/ijplap.2021.118891",
+   "baslik": "Artificial intelligence in Bangladesh, its applications in different sectors and relevant challenges for the government: an analysis",
+   "tarim": false,
+   "bulgu": "The paper also suggests the steps to be taken in the use of AI technology to maintain certain aspects i.e., policy, information privacy, security, and regulations."
+  },
+  {
+   "doi": "10.3386/w24196",
+   "baslik": "Artificial Intelligence, Automation and Work",
+   "tarim": false,
+   "bulgu": "But it is counteracted by a productivity effect, resulting from the cost savings generated by automation, which increase the demand for labor in non-automated tasks."
+  },
+  {
+   "doi": "10.3390/su11041206",
+   "baslik": "Solar Energy Development in Pakistan: Barriers and Policy Recommendations",
+   "tarim": false,
+   "bulgu": "And finally, important policy recommendations have been proposed for institutions and government to overcome these barriers and utilize maximum solar energy in the country."
+  },
+  {
+   "doi": "10.3390/su12031012",
+   "baslik": "Greenhouse Gas Emissions Growth in Europe: A Comparative Analysis of Determinants",
+   "tarim": false,
+   "bulgu": "The study found that GDP and final energy intensity are the main drivers for the reduction of GHG emissions in Europe."
+  },
+  {
+   "doi": "10.3390/su16166921",
+   "baslik": "Drivers and Barriers in the Adoption of Green Heating and Cooling Technologies: Policy and Market Implications for Europe",
+   "tarim": false,
+   "bulgu": "The results showed that key barriers, including dependence on fossil fuels, electricity supply challenges, lack of professional know-how, inertia, and concerns over noise and supply security, can be substantially mitigated through strategic policymaking and technological advancements."
+  },
+  {
+   "doi": "10.54660/.ijmrge.2024.5.1.1438-1450",
+   "baslik": "Financial Modeling for EHS Investments: Advancing the Cost-Benefit Analysis of Industrial Hygiene Programs in Preventing Occupational Diseases",
+   "tarim": false,
+   "bulgu": "Preliminary case studies demonstrate the model's ability to quantify the financial benefits of preventative measures in diverse industries, such as manufacturing and healthcare."
+  },
+  {
+   "doi": "10.58702/teyd.1991243",
+   "baslik": "RISING SMOKING PREVALENCE IN TÜRKİYE: IS THERE A PUBLIC POLICY FAILURE?",
+   "tarim": false,
+   "bulgu": "Findings suggest that without addressing the socio-cultural and economic roots of tobacco dependence, integrating regulated alternative products, and ensuring consistent nationwide enforcement, Türkiye’s tobacco control efforts may continue to yield limited results."
+  },
+  {
+   "doi": "10.3390/ma13183984",
+   "baslik": "Piezoelectric Energy Harvester Based on LiNbO3 Thin Films",
+   "tarim": false,
+   "bulgu": "It is found that increasing laser pulse energy from 180 to 220 mJ results in the concentration of charge carriers in LiNbO3 films decreasing from 8.6 × 1015 to 1.0 × 1013 cm-3, with the mobility of charge carriers increasing from 0.43 to 17.4 cm2/(V·s)."
+  },
+  {
+   "doi": "10.1038/s41598-025-94950-x",
+   "baslik": "Spatiotemporal variations in the levels of toxic elements in drinking water of Sivas, Türkiye, and an ecotoxicological risk assessment.",
+   "tarim": false,
+   "dergi": "Scientific reports"
+  },
+  {
+   "doi": "10.1016/j.fufo.2026.101216",
+   "baslik": "Integration of descriptive sensory analysis and large language models for construction of a sensory wheel for sufu (Chinese fermented soybean curd)",
+   "tarim": true,
+   "dergi": "Future Foods"
+  },
+  {
+   "doi": "10.1016/j.psj.2026.106666",
+   "baslik": "Egg-level temperature monitoring and CFD-guided structural optimization improve thermal uniformity and hatch performance in a single-stage tunnel incubator",
+   "tarim": true,
+   "bulgu": "The CFD model reproduced measured temperatures with a maximum absolute deviation of 0.35°C and predicted that transverse trolley orientation could reduce non-uniformity indices to 0.29±0.12%, while the perforated plate reduced them to 0.38±0.14%."
+  },
+  {
+   "doi": "10.1016/j.worlddev.2020.105034",
+   "baslik": "Supermarket procurement and farmgate prices in India",
+   "tarim": true,
+   "bulgu": "These results suggest that the rise of supermarkets can contribute to increased market efficiency with positive effects on farmgate prices and revenues."
+  },
+  {
+   "doi": "10.1079/bjn20051421",
+   "baslik": "Dietary levels of all-trans retinol affect retinoid nuclear receptor expression and skeletal development in European sea bass larvae",
+   "tarim": true,
+   "bulgu": "Larvae fed extreme levels of RA had weights 19 % and 27 % lower than those of the RA50 group."
+  },
+  {
+   "doi": "10.1108/bfj-12-2017-0726",
+   "baslik": "Drivers and barriers to food waste reduction",
+   "tarim": true,
+   "bulgu": "Findings Drivers and barriers to reduce food waste were categorised in societal factors, personal factors and behavioural factors."
+  },
+  {
+   "doi": "10.13031/trans.13229",
+   "baslik": "A Review of In-Canopy and Near-Canopy Sprinkler Irrigation Concepts",
+   "tarim": true,
+   "bulgu": "These systems can reduce evaporative losses by nearly 15%, but they introduce a much greater potential for irrigation non-uniformity and other water losses."
+  },
+  {
+   "doi": "10.15576/asp.fc/192518",
+   "baslik": "Evaluation of The Hydraulic and Field Performance of Center Pivot Irrigation Systems in a Semi-Arid Climate",
+   "tarim": true,
+   "bulgu": "ANOVA revealed that the differences in CU, DU, and AE across treatments were not statistically significant (P = 0.01), though a general trend suggesting improved performance in the 2023/2024 season was noted."
+  },
+  {
+   "doi": "10.1590/1413-7054202246002622",
+   "baslik": "Impacts of reforestation on soil and soil organic carbon losses",
+   "tarim": true,
+   "bulgu": "The results showed that between 2011 and 2019 water erosion was reduced by 27.5%, while carbon losses were reduced by 32.7%."
+  },
+  {
+   "doi": "10.21273/horttech.23.6.760",
+   "baslik": "Costs and Benefits of Implementing Sensor-controlled Irrigation in a Commercial Pot-in-Pot Container Nursery",
+   "tarim": true,
+   "bulgu": "Pricing in a nominal cost for water of $326 per acre-foot ($1 per 1000 gal) increased annualized net savings 9-fold, reducing the payback period to less than 4 months."
+  },
+  {
+   "doi": "10.1038/s41598-023-45203-2",
+   "baslik": "Fuzzy logic control for watering system.",
+   "tarim": true,
+   "dergi": "Scientific reports"
+  },
+  {
+   "doi": "10.3390/s101009337",
+   "baslik": "Design of a horizontal penetrometer for measuring on-the-go soil resistance.",
+   "tarim": true,
+   "dergi": "Sensors (Basel, Switzerland)"
+  },
+  {
+   "doi": "10.3390/su11071935",
+   "baslik": "Rural Credit Constraint and Informal Rural Credit Accessibility in China",
+   "tarim": true,
+   "dergi": "Sustainability"
+  },
+  {
+   "doi": "10.1002/ird.2886",
+   "baslik": "Design of subsurface drainage network with minimum overall cost using Lagrange multiplier optimization",
+   "tarim": true,
+   "bulgu": "The suggested charts for the optimum design of a subsurface drainage system have lower overall costs than using conventional design approaches for pipelines and tube wells."
+  },
+  {
+   "doi": "10.1111/jen.70039",
+   "baslik": "Evaluating Electric Harps and Muzzles to Mitigate the Impact of Vespa velutina nigrithorax at Beehives",
+   "tarim": true,
+   "bulgu": "Using an experimental apiary of 36 hives, we simultaneously evaluated the effectiveness of two mitigation measures—muzzles and electric harps—in reducing the impact of Asian hornets on honey bee colonies."
+  },
+  {
+   "doi": "10.1093/af/vfad016",
+   "baslik": "Insect meals in a circular economy and applications in monogastric diets",
+   "tarim": true,
+   "bulgu": "According to the report, the price of a metric ton of insect protein will decrease from EUR 3,500 to 5,500 during the scale-up phase (2020) to EUR 1,500 to 2,500 during the maturity phase (2030), making insect protein more competitive with conventional protein sources."
+  },
+  {
+   "doi": "10.3382/ps.2010-01113",
+   "baslik": "Litter ammonia generation: Moisture content and organic versus inorganic bedding materials",
+   "tarim": true,
+   "bulgu": "For each bedding type, incremental increases in litter moisture content increased NH(3) volatilization."
+  },
+  {
+   "doi": "10.21608/eajbsa.2023.311332",
+   "baslik": "Seasonal Activities of Lepidosaphes beckii and Its Associated Natural Enemies in Response to Habitat Environment",
+   "tarim": true,
+   "bulgu": "On the contrary, the activities of studied natural enemies were mostly higher in significant values in lemon orchards followed by mandarin and navel orange orchards, respectively."
+  },
+  {
+   "doi": "10.1201/9781003056607-15",
+   "baslik": "Cold Chain Operations in the Caribbean",
+   "tarim": true,
+   "bulgu": "This chapter will highlight the case studies where opportunities existed with cold chain infrastructure and logistics, resulting in the reduction of losses as well as the challenges in successful cold chain implementation."
+  },
+  {
+   "doi": "10.1016/j.heliyon.2023.e19551",
+   "baslik": "Development of a carbon quantum dot-based sensor for the detection of acetylcholinesterase and the organophosphate pesticide",
+   "tarim": true,
+   "dergi": "Heliyon"
+  },
+  {
+   "doi": "10.3390/foods15244585",
+   "baslik": "Fruit Wood and Beech Smoking of Chicken Breast: An Exploratory Comparative Assessment of Antioxidant, Physicochemical, Microbiological, and Sensory Quality",
+   "tarim": true,
+   "dergi": "Foods"
+  },
+  {
+   "doi": "10.1002/agj2.21427",
+   "baslik": "Farmers’ acceptance of robotics and unmanned aerial vehicles: A systematic review",
+   "tarim": true,
+   "bulgu": "Recently, new agricultural technologies have emerged to increase sustainable food production, often referred to as “Agriculture 4.0.” They consist of more advanced precision agriculture technologies, such as sensors, robotics, and unmanned aerial vehicles (UAVs), which can lead to environmental and "
+  },
+  {
+   "doi": "10.1016/j.apenergy.2026.127913",
+   "baslik": "The economic feasibility and farmers’ adoption of battery electric tractors: a systematic literature review",
+   "tarim": true,
+   "bulgu": "A total of 635 studies were retrieved, of which 16 studies were included, covering both techno-economic evaluation and farmer-focused adoption perspectives."
+  },
+  {
+   "doi": "10.12972/kjhst.20160060",
+   "baslik": "Yield Response of Chinese Cabbage to Compost, Gypsum, and Phosphate Treatments under the Saline-sodic Soil Conditions of Reclaimed Tidal Land",
+   "tarim": true,
+   "bulgu": "However, the mean ratio of sodium ion in soil solution (SAR1:5) significantly decreased from 17.3 ± 1.1 in 2013 to 11.2 ± 2.7 in 2014."
+  },
+  {
+   "doi": "10.13031/trans.14115",
+   "baslik": "Effects of Elevated Platform and Robotic Vehicle on Broiler Production, Welfare, and Housing Environment",
+   "tarim": true,
+   "bulgu": "It is concluded that using EP and RV together may improve broiler welfare and activity without compromising their production performance."
+  },
+  {
+   "doi": "10.15421/022158",
+   "baslik": "Serum clinical biochemical markers of Hy-Line W-36 laying hens under the influence of increased stocking densities in cages of multilevel batteries",
+   "tarim": true,
+   "bulgu": "One of such stressors is the increased stocking density of hens, which is also a way of saving resources in egg poultry and is often used by producers to obtain more eggs per 1 m2 of poultry area."
+  },
+  {
+   "doi": "10.17221/349-cjas",
+   "baslik": "The effects of space allowance on egg yield, egg quality and plumage condition of laying hens in battery cages",
+   "tarim": true,
+   "bulgu": "Pecking related mortalities increased in cage densities of 667 cm2 and 500 cm2 per hen compared to the other densities (P < 0.05) while plumage scores were higher in all body parts of hens kept in cages of 2 000 cm2 and 1 000 cm2 densities compared to the higher densities."
+  },
+  {
+   "doi": "10.3390/agriengineering8120525",
+   "baslik": "Cotton-Harvesting Machines: Bibliometric Analysis and Investigation of Cotton-Lock Retention on Spindles",
+   "tarim": true,
+   "dergi": "AgriEngineering"
+  },
+  {
+   "doi": "10.1038/s41467-022-31122-9",
+   "baslik": "Solving groundwater depletion in India while achieving food security",
+   "tarim": true,
+   "bulgu": "Using over a century of daily climate data and recent spatially detailed economic, crop yield, and related parameters, we use an optimization model to show that by shifting the geographies where crops are procured from and grown, the government's procurement targets could be met on average even with"
+  },
+  {
+   "doi": "10.1093/af/vfy031",
+   "baslik": "Heat stress: physiology of acclimation and adaptation",
+   "tarim": true,
+   "bulgu": "The effect of acute heat stress on dairy cow feed intake is shown in Figure 2, which demonstrates a decrease in feed intake as the thermal environment increased from a temperature humidity index (THI) of 57–72."
+  },
+  {
+   "doi": "10.1787/3151e4ca-en",
+   "baslik": "Concentration and market power in the food chain",
+   "tarim": true,
+   "bulgu": "Concerns about market power and competition in the agri-food sector are widespread, with commentators regularly suggesting that farmers are in a structurally weaker position than other actors, who therefore benefit at their expense."
+  },
+  {
+   "doi": "10.55730/1300-011x.2034",
+   "baslik": "Alternative Treatments to Methyl Bromide in the Eastern Mediterranean Region of Turkey",
+   "tarim": true,
+   "bulgu": "Farmers' awareness to the alternative applications to MB increasing from 3% to 13%, and that MB is an ozone depleting fumigant over the same period rose from 7% to 13%."
+  },
+  {
+   "doi": "10.5937/wbjae2602161m",
+   "baslik": "A conceptual low-cost virtual fencing system using readily available technology",
+   "tarim": true,
+   "bulgu": "The cost reduction is substantial: the cost was reduced by 71.4% - 78.2% for cattle in the first year, and by 83.6% - 84.2% over the first five years."
+  },
+  {
+   "doi": "10.1111/j.1574-0862.2009.00434.x",
+   "baslik": "The impact of migration on rural poverty and inequality: a case study in China",
+   "tarim": true,
+   "bulgu": "In contrast to many studies that suggest that the increasing share of nonfarm income in total income widens inequality, this article offers support for the hypothesis that migration tends to have egalitarian effects on rural income for three reasons: (1) migration is rational self‐selection—farmers "
+  },
+  {
+   "doi": "10.2166/aqua.2025.014",
+   "baslik": "Economic viability of irrigation canal lining in Upper Egypt: a benefit-cost analysis for sustainable water management",
+   "tarim": true,
+   "bulgu": "The benefit-cost ratio (BCR) exceeds 1.0, ranging from 1.99 to 4.02, indicating strong economic viability."
+  },
+  {
+   "doi": "10.3390/en14144340",
+   "baslik": "Comparison of Energy Consumption of Cereal Grain Dryer Powered by LPG and Hard Coal in Polish Conditions",
+   "tarim": true,
+   "bulgu": "According to the approach presented in this paper, the S428.CS construction powered by LPG gas had an energy consumption that was 6.14% lower than the DT2532 dryer construction, which used hard coal."
+  },
+  {
+   "doi": "10.1016/j.agrformet.2020.108038",
+   "baslik": "Effects of the El Niño Southern Oscillation phenomenon and sowing dates on soybean yield and on the occurrence of extreme weather events in southern Brazil",
+   "tarim": true,
+   "dergi": "Agricultural and Forest Meteorology"
+  },
+  {
+   "doi": "10.1002/csc2.20170",
+   "baslik": "Heritability and genetic gains for iron and zinc concentration in diploid potato",
+   "tarim": true,
+   "bulgu": "Selected iron‐ and zinc‐dense genotypes with high, positive general combining ability were identified for use in an interploidy (4x–2x) breeding scheme aimed at increasing the iron and zinc contents of stable, high‐yielding disease and stress‐resistant varieties."
+  },
+  {
+   "doi": "10.15740/has/ijppht/8.2/99-103",
+   "baslik": "Studies on physical and bio-chemical analysis of value added products developed from tamarind pulp",
+   "tarim": true,
+   "bulgu": "Further development of these value added products from tamarind pulp to an industrial status was recommended."
+  },
+  {
+   "doi": "10.1021/acs.energyfuels.0c00790",
+   "baslik": "Valorization of Food Waste via Torrefaction: Effect of Food Waste Type on the Characteristics of Torrefaction Products",
+   "tarim": true,
+   "bulgu": "Torrefaction is found to greatly decrease the O/C and H/C molar ratios and increase the higher heating value (HHV) of torrefied food waste, especially for leftover rice."
+  },
+  {
+   "doi": "10.7441/joc.2017.04.06",
+   "baslik": "THE ROLE OF BIOFUELS IN FOOD COMMODITY PRICES VOLATILITY AND LAND USE",
+   "tarim": true,
+   "dergi": "Journal of Competitiveness"
+  },
+  {
+   "doi": "10.1016/j.foodchem.2026.149979",
+   "baslik": "Auxiliary fermentation with Pediococcus acidilactici C1 reshapes flavor formation in sufu: An integrated metagenomic, flavoromic and non-targeted metabolomic deciphering",
+   "tarim": true,
+   "dergi": "Food Chemistry"
+  },
+  {
+   "doi": "10.1016/j.lwt.2026.120345",
+   "baslik": "Trypsin incorporation differentially modulates carvacrol retention and the biofilm-removal performance of spray-dried lecithin–maltodextrin microcapsules",
+   "tarim": true,
+   "dergi": "LWT"
+  },
+  {
+   "doi": "10.1371/journal.pone.0237337",
+   "baslik": "Mobile phone use is associated with higher smallholder agricultural productivity in Tanzania, East Africa",
+   "tarim": true,
+   "bulgu": "Further, many farmers report that mobile phone use increases agricultural profits (67% of respondents) and decreases the costs (50%) and time investments (47%) of farming."
+  },
+  {
+   "doi": "10.1016/j.jfp.2025.100582",
+   "baslik": "Aflatoxin Contamination and Aflatoxin-producing Strain Screening in Dried Red Chili Peppers From Different Origins",
+   "tarim": true,
+   "bulgu": "Therefore, the findings of this study suggest that long-term storage of dried chili peppers should be conducted at temperatures below 25 °C or above 37 °C to mitigate the problem of AF contamination exceeding the levels allowed by the standards, providing new insights for the prevention and control "
+  },
+  {
+   "doi": "10.18805/ijare.a-419",
+   "baslik": "Physiological seed quality in relation to maturity stage in two pepper (Capsicum annuum L.) cultivars",
+   "tarim": true,
+   "bulgu": "Also, the seeds extracted from Legon 18 had higher viability than BAG 14/001 at all maturity stages."
+  },
+  {
+   "doi": "10.3390/ani14152202",
+   "baslik": "Quantification of the Environmental Impact of Feeding Yeast Probiotic Saccharomyces cerevisiae Actisaf Sc 47 in Dairy Cow: A Life Cycle Assessment Approach",
+   "tarim": true,
+   "bulgu": "On average, the production of 1 kg of fat- and protein-corrected milk by using Actisaf Sc 47 was shown to improve environmental impacts compared to control."
+  },
+  {
+   "doi": "10.3389/fpls.2026.1940378",
+   "baslik": "Radiation source–associated transcriptomic responses to gamma ray and electron beam irradiation in soybean roots",
+   "tarim": true,
+   "dergi": "Frontiers in Plant Science"
+  },
+  {
+   "doi": "10.1002/agj2.21204",
+   "baslik": "Yield estimation of summer maize based on multi‐source remote‐sensing data",
+   "tarim": true,
+   "bulgu": "The accuracy of the yield estimation model constructed based on STNLFFM NDVI (mean absolute percentage error [MAPE] = 5.47%, −13.74% ≤ relative error [RE] ≤0.12%) was significantly higher than that of the model based on MODIS NDVI (MAPE = 15.65%, −19.67% ≤ RE ≤ 20.88%), indicating that the use of sp"
+  },
+  {
+   "doi": "10.56093/ijas.v90i8.105963",
+   "baslik": "Nutrient acquisition and fruit quality of Ponkan mandarin in response to AMF inoculation",
+   "tarim": true,
+   "bulgu": "Our study, hence, suggested that mixed culture of AMF inoculation, played an important role in quality production of Pokan mandarin as a viable biofertilizer use option."
+  },
+  {
+   "doi": "10.3168/jds.2023-23436",
+   "baslik": "Dairy cow longevity and farm economic performance: Evidence from Swedish dairy farms",
+   "tarim": true,
+   "bulgu": "The study was based on a unique and detailed dataset from Swedish dairy agriculture, where herd-management data from the national dairy herd recording scheme were combined with farm-level economic variables from the Swedish Farm Accountancy Survey, for a total of 1,959 observations from 2010 to 2018"
+  },
+  {
+   "doi": "10.1007/s00271-026-01115-3",
+   "baslik": "Rootstock-specific responses of ‘Rojo Brillante’ persimmon grafted onto Diospyros lotus and Diospyros virginiana to irrigation dose and planting layout, with implications for water status, fruit abscission and irrigation water productivity",
+   "tarim": true,
+   "bulgu": "Yield was largely unaffected by increasing irrigation dose, and D."
+  },
+  {
+   "doi": "10.1590/s1413-70542014000600002",
+   "baslik": "Influence of three rootstocks on yield and commercial quality of \"Italian Sweet\" pepper",
+   "tarim": true,
+   "bulgu": "The presence of Blossom end rot (BER) in the assessed fruits also showed significant differences between the different treatments, with the fruits from plants grafted onto Tresor showing a higher proportion of BER and the fruits coming from plants grafted onto AR40 showing the lowest proportion."
+  },
+  {
+   "doi": "10.3389/fpls.2015.01073",
+   "baslik": "The Persimmon 9-lipoxygenase Gene DkLOX3 Plays Positive Roles in Both Promoting Senescence and Enhancing Tolerance to Abiotic Stress",
+   "tarim": true,
+   "bulgu": "Arabidopsis DkLOX3 overexpression (DkLOX3-OX) transgenic lines were found to be more tolerant to osmotic stress with higher germination rate and root growth than wild-type."
+  },
+  {
+   "doi": "10.3390/su12093555",
+   "baslik": "Dealing with Water Scarcity and Salinity: Adoption of Water Efficient Technologies and Management Practices by California Avocado Growers",
+   "tarim": true,
+   "dergi": "Sustainability"
+  },
+  {
+   "doi": "10.25675/3.022590",
+   "baslik": "Beef cattle maternal and terminal economic selection indices",
+   "tarim": true,
+   "bulgu": "Also, varying economic variables had small effect on selection index of maternal system with correlations among objectives more than 0.80."
+  },
+  {
+   "doi": "10.1080/01904167.2021.1884711",
+   "baslik": "Impact of zinc and boron foliar application on fruit yield, nutritional quality and oil content of three pomegranate (Punica granatum L.) cultivars",
+   "tarim": true,
+   "bulgu": "In conclusion, foliar sprays of either zinc sulfate (0.30%) or boric acid (0.25%) could enhance the economic yield while zinc sulfate was superior in improving the nutritional quality and boric acid in increasing the seed oil content of pomegranate fruit in semiarid region."
+  },
+  {
+   "doi": "10.1590/1678-69712017/administracao.v18n6p201-223",
+   "baslik": "LIQUIDITY COSTS IN EMERGING CORN FUTURES MARKETS",
+   "tarim": true,
+   "dergi": "RAM. Revista de Administração Mackenzie"
+  },
+  {
+   "doi": "10.1002/jsfa.7895",
+   "baslik": "Deficit irrigation reduces postharvest rib pinking in wholehead Iceberg lettuce, but at the expense of head fresh weight",
+   "tarim": true,
+   "bulgu": "Withholding irrigation for a period of 2 or 3 weeks in the middle or end of the growth period significantly reduced rib pinking compared to well-watered controls."
+  },
+  {
+   "doi": "10.21597/jist.1997491",
+   "baslik": "Pest and Beneficial Arthropod Species in Peach Orchards, Seasonal Occurrence of Important Pest Species, and Their Damage Symptoms in Erzincan Province",
+   "tarim": true,
+   "bulgu": "Among the pest species identified, Grapholita (Aspila) molesta (Busck), Anarsia lineatella Zeller, Ceratitis capitata (Wiedemann), and Hyalopterus pruni (Geoffroy) were considered as the most economically important pest species."
+  },
+  {
+   "doi": "10.21273/hortsci13828-18",
+   "baslik": "Hairy Vetch and Livestock Compost Improve Soil Carbon and Nitrogen, and Fresh-market Tomato Yield",
+   "tarim": true,
+   "bulgu": "When compared with baseline stocks (initial soil C and N stocks before the initiation of the examination), soil C stock increased by 3%, 2.8%, 2.6% in the HV treatment, the compost treatment, and the HV and compost treatment, respectively."
+  },
+  {
+   "doi": "10.1002/aepp.13108",
+   "baslik": "Milk Income over Feed Cost Margin, Margin Protection Program, and Farm Finances for a Sample of Wisconsin Dairies in 2000–2017",
+   "tarim": true,
+   "bulgu": "These findings suggest that, for sample farms, a policy that targets IOFC margin might reduce downside risk of net farm income."
+  },
+  {
+   "doi": "10.1093/jisesa/iew063",
+   "baslik": "Impact of Pesticide Resistance on Toxicity and Tolerance of Hostplant Phytochemicals in Amyelois Transitella(Lepidoptera: Pyralidae)",
+   "tarim": true,
+   "bulgu": "Our results suggest that, while P450-mediated pesticide resistance enhances tolerance of certain phytochemicals in this species, it is only one of multiple biochemical adaptations associated with acquiring novel hostplants."
+  },
+  {
+   "doi": "10.1002/rob.22510",
+   "baslik": "A Smart Camera With Integrated Deep Learning Processing for Disease Detection in Open Field Crops of Grape, Apple, and Carrot",
+   "tarim": true,
+   "bulgu": "Detections from the CNN served as input to a Decision Support System (DSS), to precisely locate and quantify the disease, so that appropriate and timely application of plant protection products could be recommended."
+  },
+  {
+   "doi": "10.3329/ijarit.v9i2.45413",
+   "baslik": "Economics of small scale commercial banana farming in tangail district of Bangladesh",
+   "tarim": true,
+   "bulgu": "The finding of cost-benefit analysis reveals that banana farming is a profitable activity in Bangladesh as the estimated cost of production was lower than the return in the selected study areas."
+  },
+  {
+   "doi": "10.21273/horttech04451-20",
+   "baslik": "Mechanical Thinning of Mandarins with a Branch Shaker",
+   "tarim": true,
+   "bulgu": "The use of a branch shaker could be recommended for thinning operations to increase efficiency, reduce labor costs, and obtain larger and higher-quality fruit."
+  },
+  {
+   "doi": "10.3390/vetsci12121148",
+   "baslik": "The Effects of Sage (&lt;i&gt;Salvia officinalis&lt;/i&gt; L.) Leaf Powder Supplementation in Broiler Diets on Performance, Gut Health, and Meat Quality.",
+   "tarim": true,
+   "dergi": "Veterinary sciences"
+  },
+  {
+   "doi": "10.5713/ajas.18.0108",
+   "baslik": "Effects of transport stress on physiological responses and milk production in lactating dairy cows",
+   "tarim": true,
+   "bulgu": "Lymphocyte numbers in the TG were significantly (p<0.05) higher than those of the NTG at 48 h post-transport."
+  },
+  {
+   "doi": "10.33545/26631067.2025.v7.i6a.317",
+   "baslik": "Effect of integrated nutrient management practices on growth, yield and quality of broccoli (Brassica oleracea L. var. italica)",
+   "tarim": true,
+   "bulgu": "The results revelled that during experiment use of different integrated nutrient on growth, yield and quality of broccoli its effect among all treatments T10 (75% RDF + 25% N through Vermicompost + PSB @3kg/ha) was found to significantly increase growth, yield and quality of parameters, yield as wel"
+  },
+  {
+   "doi": "10.1016/j.anifeedsci.2025.116257",
+   "baslik": "Probiotic-inoculated biochar as a feed additive for dairy sheep: Effect on apparent digestibility, microbial protein supply, methane emissions and productive performance",
+   "tarim": true,
+   "bulgu": "Sheep fed inoculated biochar showed similar DM intake but increased apparent digestibility of DM (P = 0.014) and neutral detergent fibre (P = 0.003) compared to CTR-fed sheep."
+  },
+  {
+   "doi": "10.1080/09712119.2016.1141778",
+   "baslik": "The effects of dried pistachio (Pistachio vera L.) by-product addition on corn silage fermentation and in vitro methane production",
+   "tarim": true,
+   "bulgu": "Addition of all levels of pistachio PB decreased (P < 0.05) gas production (from 251.70 to 196.76 ml/g dry matter (DM)), in vitro organic matter digestibility (from 70.26% to 61.62%) and metabolizable energy (from 9.69% to 8.27 MJ/kg DM) values."
+  },
+  {
+   "doi": "10.3390/agronomy13020529",
+   "baslik": "Promoting Strawberry (Fragaria × ananassa) Stress Resistance, Growth, and Yield Using Native Bacterial Biostimulants",
+   "tarim": true,
+   "bulgu": "fragariae infection or salinity) conditions, allowing the selection of strains of Pseudomonas fluorescens, Stenotrophomonas rhizophila, and Agrobacterium rubi whose application showed a significant increase in plant growth and fruit production (up to seven-fold), even under stress conditions, and th"
+  },
+  {
+   "doi": "10.3390/agronomy12020477",
+   "baslik": "Effect of Eucalyptus-Wood-Based Compost Application Rates on Avocado (Persea americana Mill) Foliar Nutrient Content and Fruit Yield",
+   "tarim": true,
+   "bulgu": "Results: Leaf N, P, K, Ca, Mg, Fe, Mn, Na, Cu, and Zn, fruit yield and size distribution (%) were significantly (p < 0.05) affected by compost quantity and proportionally increased with application rates in each year."
+  },
+  {
+   "doi": "10.3389/fpls.2016.01813",
+   "baslik": "Genome-Editing Technologies for Enhancing Plant Disease Resistance",
+   "tarim": true,
+   "bulgu": "One of the greatest challenges for agricultural science in the 21st century is to improve yield stability through the progressive development of superior cultivars."
+  },
+  {
+   "doi": "10.47278/journal.ijvs/2024.246",
+   "baslik": "Epidemiological Surveillance of Zoonotic Intestinal Parasites in Beef and Dairy Cattle in a Central Area of Northeastern Thailand",
+   "tarim": true,
+   "dergi": "International Journal of Veterinary Science"
+  },
+  {
+   "doi": "10.3389/fenvs.2015.00052",
+   "baslik": "Costs and benefits of satellite-based tools for irrigation management",
+   "tarim": true,
+   "bulgu": "This paper presents the results of a collaborative work with farmers and a cost-benefit analysis of geospatial technologies applied to irrigation water management in a semi-arid agricultural area in Lower Austria."
+  },
+  {
+   "doi": "10.3389/fpls.2020.613760",
+   "baslik": "Effect of Different Rates of Nitrogen Fertilization on Crop Yield, Soil Properties and Leaf Physiological Attributes in Banana Under Subtropical Regions of China",
+   "tarim": true,
+   "bulgu": "The N rate of 352 g N per plant (N352) was recommended to reduce excess N input while maintaining the higher yield for local farmers' banana planting."
+  },
+  {
+   "doi": "10.18805/lrf-674",
+   "baslik": "Evaluation of Dry Bean Cultivars in Turkey for Resistance against Common Bacterial Blight Disease",
+   "tarim": true,
+   "bulgu": "Methods: In this study, 16 dry bean cultivars comprising eight widely grown dry bean varieties, six improved and promising genotypes and two known CBB susceptible varieties, were evaluated for their reaction to the CBB in a completely randomized design with three replications."
+  },
+  {
+   "doi": "10.3389/fsufs.2025.1641946",
+   "baslik": "Impact of credit constraints on the development quality of new agricultural business entities: evidence from Jiangsu Province, China",
+   "tarim": true,
+   "dergi": "Frontiers in Sustainable Food Systems"
+  },
+  {
+   "doi": "10.1080/09064710701827782",
+   "baslik": "Screening of barley landraces by direct selection for crop improvement",
+   "tarim": true,
+   "bulgu": "One line was identified which significantly out-yielded the local landrace in all of the testing years and had a higher average yield than the check genotypes."
+  },
+  {
+   "doi": "10.33865/ijcrt.008.01.1623",
+   "baslik": "Cotton-mungbean intercropping; a climate smart strategy for sustainable cotton production in South Punjab, Pakistan",
+   "tarim": true,
+   "dergi": "International Journal of Cotton Research and Technology"
+  },
+  {
+   "doi": "10.33545/26174693.2025.v9.i11sg.6279",
+   "baslik": "Comparative evaluation of wheat harvesting technologies for smallholder farms in West Champaran, Bihar: Economic and field performance assessment",
+   "tarim": true,
+   "bulgu": "The results highlight the economic and ergonomic benefits of mechanized wheat harvesting technologies for smallholder farmers in Bihar and provide a strong rationale for policy and extension support to facilitate their adoption and scale-up."
+  },
+  {
+   "doi": "10.70818/ijbass.2026.v07i02.00113",
+   "baslik": "Farm-Size Heterogeneity and Profitability in Broiler Production: An Illustrative Simulation Framework for Dinajpur District, Bangladesh",
+   "tarim": true,
+   "bulgu": "Medium-scale operations have the highest benefit-cost ratio (adjusted for an internal cost-accounting discrepancy in the original data) of the three size-classes, and feed and training are the most important positive associates of output, whereas the combined effect of feed-price and heat-stress sho"
+  },
+  {
+   "doi": "10.1016/j.compag.2025.110927",
+   "baslik": "Artificial intelligence in agriculture: ethics, impact possibilities, and pathways for policy",
+   "tarim": true,
+   "bulgu": "In conclusion, the study proposes policy frameworks aimed at mitigating associated risks and addressing emerging ethical and governance challenges, while optimizing the socio-economic and environmental benefits of AI in agri-food systems."
+  },
+  {
+   "doi": "10.1186/s12711-019-0477-3",
+   "baslik": "Management of lethal recessive alleles in beef cattle through the use of mate selection software",
+   "tarim": true,
+   "bulgu": "As the number of essential loci with LOF alleles increased, especially when some were present at relatively high minor allele frequencies, embryonic losses increased, and profit was maximized by genotyping 10 to 20% of a herd and using that information to reduce these losses."
+  },
+  {
+   "doi": "10.21273/hortsci15984-21",
+   "baslik": "Responses of Garlic Quality and Yields to Various Types and Rates of Potassium Fertilizer Applications",
+   "tarim": true,
+   "bulgu": "Applying the same rate of K fertilizer in the form of K 2 SO 4 in isolation increased the garlic yield by only 0.1% to 22.5% when compared with KCl fertilizer."
+  },
+  {
+   "doi": "10.1016/j.heliyon.2025.e42574",
+   "baslik": "Integrated Pest Management techniques in a Kinnow mandarin (Citrus reticulata Blanco) orchard with an emphasis on yield improvement",
+   "tarim": true,
+   "bulgu": "The spray of 1 % starch and dipping infected fruits in a bleaching solution @ 0.1 % reduced the severity of sooty mould disease."
+  },
+  {
+   "doi": "10.32571/ijct.1847670",
+   "baslik": "Effect of Soil and Foliar Application of Boron on Physicochemical Properties of Maize",
+   "tarim": true,
+   "bulgu": "Boron fertilizer should be applied to the soil as a basal dose along with foliar application to achieve the maximum grain yield and optimum quality properties in maize."
+  },
+  {
+   "doi": "10.1016/j.agsy.2025.104306",
+   "baslik": "Strategic use of index-based frost insurance to reduce financial risk and improve income stability for wheat producers in Australia",
+   "tarim": true,
+   "bulgu": "Based on the integration of the Agricultural Production Systems sIMulator (APSIM) modelling framework and index insurance structures for 22 frost-affected farms over 40 years in Australia's wheat growing regions, we (i) determined the optimal sowing date and potential yield benefits, (ii) estimated "
+  },
+  {
+   "doi": "10.3382/ps.2008-00494",
+   "baslik": "Effect of aflatoxin culture on intestinal function and nutrient loss in laying hens",
+   "tarim": true,
+   "bulgu": "Similarly, specific activity of the intestinal disaccharidase, maltase, increased quadratically by feeding up to 1.2 mg/kg of AFLA and declined at 2.5 mg/kg of AFLA (P <or= 0.022)."
+  },
+  {
+   "doi": "10.12714/egejfas.38.2.14",
+   "baslik": "Effects of total replacement of dietary fish oil by vegetable oils on growth performance, nutritional quality and fatty acid profiles of rainbow trout (Oncorhynchus mykiss) at optimum and high temperature conditions",
+   "tarim": true,
+   "bulgu": "In particular, while the survival rate of the groups fed with vegetable oil-based diets at optimum temperature and then fed only fish oil remained 100%, this rate decreased to 54.17±1.39% in the control group."
+  },
+  {
+   "doi": "10.33545/2618060x.2025.v8.i3c.5147",
+   "baslik": "Impact of mechanical harvesting on grain damage and storability of rice",
+   "tarim": true,
+   "bulgu": "Reducing combine speed to 2.5 km/h cut grain damage to 5.8% and storage loss to 11.2%, offering a practical compromise between efficiency and grain quality."
+  },
+  {
+   "doi": "10.55730/1300-0128.2514",
+   "baslik": "The Effects of Planting Time and Combination on the Nutrient Composition and Digestible Dry Matter Yield of Four Mixtures of Vetch Varieties Intercropped with Barley",
+   "tarim": true,
+   "bulgu": "It can be concluded that all of the mixtures of vetch intercropped with barley had significantly higher digestible DM and CP yield when planted on 7 October 2003."
+  },
+  {
+   "doi": "10.3390/jmse10030443",
+   "baslik": "Seasonal Pattern of the Effect of Slurry Ice during Catching and Transportation on Quality and Shelf Life of Gilthead Sea Bream",
+   "tarim": true,
+   "bulgu": "The partial replacement of conventional flake ice with slurry ice improved the quality and extended the shelf life of fish at 0 °C by 2–7 days."
+  },
+  {
+   "doi": "10.1017/s1751731116000331",
+   "baslik": "Pasture intake and milk production of dairy cows rotationally grazing on multi-species swards",
+   "tarim": true,
+   "bulgu": "Higher milk production (+0.8 kg/day), milk solids production (+0.04 kg/day) and pasture DM intake (+1.5 kg DM/day) were observed for MSS than for mixed swards."
+  },
+  {
+   "doi": "10.1007/s11947-025-04075-2",
+   "baslik": "Characterization of Insect Damage, Physical and Thermal Properties of Off-Ground Harvested Almonds and Their Components as Influenced by Harvest Time",
+   "tarim": true,
+   "bulgu": "Off-ground harvesting reduced infestation by 52% compared to conventional methods, demonstrating significant quality and safety advantages."
+  },
+  {
+   "doi": "10.3389/fmicb.2026.1913067",
+   "baslik": "Unexpected enrichment of antibiotic resistance genes in recirculating aquaculture effluents of rainbow trout (Oncorhynchus mykiss): microbial community assembly and mobile genetic elements as key drivers",
+   "tarim": true,
+   "bulgu": "These findings indicate that conventional water-quality indicators alone are insufficient to evaluate resistance-associated genetic pollution in engineered aquaculture systems, and that ARGs, MGEs, microbial community structure, and species-ARG/MGE association patterns should be integrated into futu"
+  },
+  {
+   "doi": "10.3382/ps.2009-00400",
+   "baslik": "Financial effects of the highly pathogenic avian influenza outbreaks on the Turkish broiler producers",
+   "tarim": true,
+   "bulgu": "The research revealed that the contracted broiler producers lost on average 1.38 cycles of production and their management fee reduced by 14.7% in 8 mo after the outbreaks."
+  },
+  {
+   "doi": "10.3390/agronomy15061403",
+   "baslik": "Intensify or Alleviate? Measurement of the Impact of China’s Facility Agriculture on Greenhouse Gas Emissions: Comparative Analysis Based on Cucumber Industry",
+   "tarim": true,
+   "bulgu": "The results show that the average total greenhouse gas emissions (4572.67 kgCE·hm−2) from China’s facility cucumber production system are significantly higher than those from traditional open-field production methods (8712.86 kgCE·hm−2), with net greenhouse gas emissions from facility cucumber culti"
+  },
+  {
+   "doi": "10.1038/s41598-019-44567-8",
+   "baslik": "Differing responses in milk composition from introducing rapeseed and naked oats to conventional and organic dairy diets",
+   "tarim": true,
+   "bulgu": "For milk fat, benefits of organic rather than conventional management (+39% PUFA, +24% long chain omega-3 and +12% conjugated linoleic acid (CLA)) appear complementary to those from feeding rape (+43% MUFA, +10% PUFA, +40% CLA), combining to produce milk 16% lower SFA and higher in MUFA (43%), PUFA "
+  },
+  {
+   "doi": "10.17113/ftb.64.02.26.9031",
+   "baslik": "Date Fruits and Their Products for Almond Beverage Fortification: Assessment of Beverages and Resulting Residues",
+   "tarim": true,
+   "bulgu": "Results and conclusions: The addition of date-based ingredients to almonds significantly reduced the extraction yields of beverages, with the reduction being least significant in syrup, moderate in Deglet Nour and Besser Helou varieties, and most significant in date powder."
+  },
+  {
+   "doi": "10.1007/s10658-024-02822-3",
+   "baslik": "Influence of ‘Candidatus Liberibacter solanacearum’ infection on carrot root weight in Germany",
+   "tarim": true,
+   "bulgu": "No economically relevant losses of carrot yield were reported by farmers participating in this study."
+  },
+  {
+   "doi": "10.33249/2663-2144-2020-88-3-96-105",
+   "baslik": "MODERN METHODS OF NUTRITION ANALYSIS AND CORRECTION FOR DAIRY COWS IN HIGH-PERFORMANCE HERDS",
+   "tarim": true,
+   "bulgu": "It will allow to reduce the cost of the nutrition and increase the milk productivity of cows up to 3 kg per 1 cow and, as a consequence, to generate additional profit up to 34 UAH per 1 cow."
+  },
+  {
+   "doi": "10.3390/su15086804",
+   "baslik": "Effect of Selenium on Growth, Physio-Biochemical and Yield Traits of Lettuce under Limited Water Regimes",
+   "tarim": true,
+   "bulgu": "The results revealed that increasing water deficit stress linearly reduced plant growth and biomass by reducing relative water content (19.49%) and chlorophyll contents (23.95%) through increased electrolyte leakage (20.67%)."
+  },
+  {
+   "doi": "10.5194/aab-69-251-2026",
+   "baslik": "Enhancement of productive performance, nutrient digestibility, and meat quality in broilers subjected to cyclic heat stress via different organic and inorganic chromium concentrations.",
+   "tarim": true,
+   "dergi": "Archives animal breeding"
+  },
+  {
+   "doi": "10.33545/26180723.2026.v9.i3h.3441",
+   "baslik": "Correlation analysis of NDVI with remote sensing–based vegetation indices for sesame crop monitoring",
+   "tarim": true,
+   "bulgu": "In the present study, NDVI was correlated with several remote sensing–based vegetation indices, including the Soil Adjusted Vegetation Index (SAVI), Enhanced Vegetation Index (EVI), Leaf Area Index (LAI), Difference Vegetation Index (DVI), Green Difference Vegetation Index (GDVI), Transformed Differ"
+  },
+  {
+   "doi": "10.3390/vetsci13121399",
+   "baslik": "Synergistic Nutritional Regulation in Poultry: Combining Black Soldier Fly (Hermetia illucens) with Natural Feed Additives to Optimize Growth Performance, Gut Health, and Sustainable Production",
+   "tarim": true,
+   "dergi": "Veterinary Sciences"
+  },
+  {
+   "doi": "10.3390/agriengineering7060180",
+   "baslik": "Machine Learning for Precision Agriculture: Predicting Persimmon Peak Harvest Dates and Yield Using Meteorological Data",
+   "tarim": true,
+   "bulgu": "The effectiveness of these models was evaluated using root mean square error, demonstrating an improvement in prediction accuracy of up to 20% with the inclusion of elevation data, illustrating their capability to effectively capture yield variations across different orchards."
+  },
+  {
+   "doi": "10.1071/ea05221",
+   "baslik": "An evaluation of the yield and quality of oat–legume and ryegrass–legume mixtures and legume monocultures harvested at three stages of growth for silage",
+   "tarim": true,
+   "bulgu": "A later harvest at anthesis when yield is higher would produce a silage of sufficient quality for production feeding from an oat–large seeded legume mixture with a legume content of 0.50."
+  },
+  {
+   "doi": "10.24843/mip.2023.v26.i01.p10",
+   "baslik": "THE COEFFICIENT OF VARIATION AND PERFORMANCE OF THE PRODUCTION CHARACTERISTICS OF THE ETTAWA CROSSBREED (PE) GOAT IN JEMBRANA REGENCY, BALI PROVINCE",
+   "tarim": true,
+   "bulgu": "The results showed that the performance of female PE goats in the age group I0; I1; and I2 is higher than the Indonesian National Standard (SNI 7352.1:2015), regarding Ettawa Crossbreed goats."
+  },
+  {
+   "doi": "10.3390/insects14010028",
+   "baslik": "The Efficacy of Biological Control for the Suppression of the Pea Aphid (Acyrthosiphon Pisum): Does the Resistance of Alfalfa Cultivars Matter?",
+   "tarim": true,
+   "bulgu": "The functional contribution of top-down suppression was higher than the bottom-up process, with natural enemies significantly suppressing aphid populations, regardless of the resistance level of different alfalfa cultivars."
+  },
+  {
+   "doi": "10.31497/zrzyxb.20250710",
+   "baslik": "The impact of geographical indication usage on farmers' perception of ecosystem services: A test based on PSM model",
+   "tarim": true,
+   "bulgu": "In the context of insufficient research on the impact of geographical indications on ecosystem protection, research on the perception effect of geographical indications on ecosystem services can serve as supplementary content to enrich the protection effect of geographical indications."
+  },
+  {
+   "doi": "10.2134/agronj2008.0194x",
+   "baslik": "Seeding Rate and Planting Arrangement Effects on Growth and Weed Suppression of a Legume‐Oat Cover Crop for Organic Vegetable Systems",
+   "tarim": true,
+   "bulgu": "Increasing SR increased oat and legume DM early in the season, but did not affect final cover crop DM that ranged from 7 to 12 Mg ha−1."
+  },
+  {
+   "doi": "10.51470/plantarchives.2024.v24.no.1.058",
+   "baslik": "IMPACT OF NEW INSECTICIDE MOLECULES ON INSECT PESTS OF POMEGRANATE AND THEIR EFFECT ON PREDATORS",
+   "tarim": true,
+   "bulgu": "The Sulfoxaflor 3.7% + Bifenthrin 11.2% SC w/w @ 37+114 g.a.i/ha was on par with Cyantraniliprole 10.26% OD with higher pest population reduction over control in different pests viz., thrips (91.17%), aphids (91.68%) and lower fruit damage (7.25%)."
+  },
+  {
+   "doi": "10.13057/biodiv/d261038",
+   "baslik": "Resilience of wild and cultivated bitter melon (Momordica charantia) under deficit irrigation in Vietnam",
+   "tarim": true,
+   "bulgu": "Dry fruit yield was sustained at 65% FC in both accessions (~185 g plant-¹ wild, ~178 g plant-1 cultivated) without significant reduction from full irrigation, while severe deficit (50% FC) caused moderate yield decline in the wild (~22%) and substantial losses in the cultivated type (~50%)."
+  },
+  {
+   "doi": "10.21776/ub.industria.2022.011.01.5",
+   "baslik": "Analysis of Storage and Packaging Conditions on Physicochemical Characteristics of Eggplant (Solanum melongena L.)",
+   "tarim": true,
+   "bulgu": "The results indicate that storage at cold temperatures (±8 °C) can inhibit metabolic processes, so there is a decrease in protein and carbohydrate content due to lower respiration processes than eggplant stored at room temperature (±27 °C)."
+  },
+  {
+   "doi": "10.21608/jpp.2014.64846",
+   "baslik": "GROWTH, YIELD AND FRUIT QUALITY OF EGGPLANT (Solanum melongena L.) AS AFFECTED BY IRRIGATION INTERVALS AND FOLIAR APPLICATION OF SOME ANTITRANSPIRANTS.",
+   "tarim": true,
+   "bulgu": "The foliar application of antitranspirants, significantly enhance fruit quality compared with control treatment except acidity in the 1st season."
+  },
+  {
+   "doi": "10.1590/1983-21252023v36n407rc",
+   "baslik": "Lettuce and arugula production in intercropping and organic fertilization",
+   "tarim": true,
+   "bulgu": "Higher growth and yield of the intercropped species were observed when the intercrop received 60 t ha-1 of cattle manure."
+  },
+  {
+   "doi": "10.1186/s40066-018-0190-4",
+   "baslik": "Sesame sowing date and insecticide application frequency to control sesame webworm Antigastra catalaunalis (Duponchel) in Humera, Northern Ethiopia",
+   "tarim": true,
+   "bulgu": "Planting sesame early on the onset of rainfall followed with two application of insecticide at 2 and 4 weeks after emergence was found economical and optimum management option for controlling A."
+  },
+  {
+   "doi": "10.1094/php-2006-0405-01-rs",
+   "baslik": "Suppression of Fusarium Wilt of Watermelon Enhanced by Hairy Vetch Green Manure and Partial Cultivar Resistance",
+   "tarim": true,
+   "bulgu": "Either the soil-incorporated hairy vetch winter cover crop or the MR cultivar was effective in reducing wilt incidence, promoting plant vine growth, and increasing fruit yield."
+  },
+  {
+   "doi": "10.53518/mjavl.1910992",
+   "baslik": "Effects of Different Postharvest Treatments on Storability and Fruit Quality of ‘Angeleno’ Plum",
+   "tarim": true,
+   "bulgu": "During storage, fruit respiration caused changes in the internal atmosphere composition of MAP packages; oxygen concentration decreased from 20.8% to 10.1%, while carbon dioxide concentration increased from 0.04% to 7.5%."
+  },
+  {
+   "doi": "10.1017/s1751731112001383",
+   "baslik": "Measures to improve dairy cow foot health: consequences for farmer income and dairy cow welfare",
+   "tarim": true,
+   "bulgu": "Cost-effective measures are: improving lying surface (mattress and bedding, €7 and €1/cow per year, respectively), reducing stocking density (break even) and performing additional foot trimming (€1/cow per year)."
+  },
+  {
+   "doi": "10.3390/plants15213253",
+   "baslik": "Deficit Irrigation Strategies in Almond Orchards: A Review of the Effects on Yield, Physiology, Nut Quality, Economics, and Remote Sensing",
+   "tarim": true,
+   "bulgu": "Overall, the evidence indicates that DI can substantially reduce irrigation water use while maintaining acceptable yields and, under specific conditions, improving kernel quality."
+  }
+ ],
+ "haberler": [
+  {
+   "baslik": "Clima hoy en Neuquén, el pronóstico del tiempo para este 12 diciembre 2026",
+   "yayinci": "Infocampo",
+   "tarim": false
+  },
+  {
+   "baslik": "Clima Hoy en Córdoba, el pronóstico del tiempo para este 14 diciembre 2026",
+   "yayinci": "Infocampo",
+   "tarim": false
+  },
+  {
+   "baslik": "Editorial Board",
+   "yayinci": "Journal of Stored Products Research",
+   "tarim": false
+  },
+  {
+   "baslik": "Newsletter 213",
+   "yayinci": "Crop Protection",
+   "tarim": false
+  },
+  {
+   "baslik": "Rhinoptera neglecta",
+   "yayinci": "Australian National University",
+   "tarim": false
+  },
+  {
+   "baslik": "Euclichthys robertsi",
+   "yayinci": "Commonwealth Scientific and Industrial Research Organisation",
+   "tarim": false
+  },
+  {
+   "baslik": "Schuettea woodwardi",
+   "yayinci": "University of Auckland",
+   "tarim": false
+  },
+  {
+   "baslik": "Retraction of “Screening for the Biochemical Profile and Biological Activity in Cephalotaxus and Taxus Collected from North-Eastern Himalayas”",
+   "yayinci": "ACS Agricultural Science & Technology",
+   "tarim": false
+  },
+  {
+   "baslik": "Correction to ‘Microclimate drives demographic compensation in a narrow endemic tropical species’",
+   "yayinci": "New Phytologist",
+   "tarim": false
+  },
+  {
+   "baslik": "Corrigendum to “Forest growth in Central China: Rapid recovery from short-term drought but persistent suppression after prolonged drought” [Forest Ecol. Manag. 610 (2026) 123675]",
+   "yayinci": "Forest Ecology and Management",
+   "tarim": false
+  },
+  {
+   "baslik": "Gold rebounds from two-week low as markets assess Fed rate outlook",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": false
+  },
+  {
+   "baslik": "IndiGo cancels flights amid Microsoft services outage",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": false
+  },
+  {
+   "baslik": "Govt rolls back mandatory SIM-binding rule for WhatsApp, other messaging apps",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": false
+  },
+  {
+   "baslik": "Nifty Prediction Today – December 17, 2026: Nifty futures: Key support under test",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": false
+  },
+  {
+   "baslik": "Stocks to watch, Dec 22: BEML, Lupin, Strides Pharma, Welspun Corp",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": false
+  },
+  {
+   "baslik": "India bonds tread water; oil rally keeps traders wary",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": false
+  },
+  {
+   "baslik": "Three trade deals open up markets worth over $1 trillion in labour-intensive sectors: Goyal",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": false
+  },
+  {
+   "baslik": "Editorial. Cloud control",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": false
+  },
+  {
+   "baslik": "Dört proje için ÇED süreci başladı",
+   "yayinci": "Yeşil Ekonomi",
+   "tarim": false
+  },
+  {
+   "baslik": "Cumhurbaşkanlığı yeni bir GES yatırımı yapacak",
+   "yayinci": "Yeşil Ekonomi",
+   "tarim": false
+  },
+  {
+   "baslik": "Konut Fiyat Endeksi (Kasım 2026)",
+   "yayinci": "TCMB",
+   "tarim": false
+  },
+  {
+   "baslik": "Ödemeler Dengesi İstatistikleri (Ekim 2026)",
+   "yayinci": "TCMB",
+   "tarim": false
+  },
+  {
+   "baslik": "Haftalık Para ve Banka İstatistikleri",
+   "yayinci": "TCMB",
+   "tarim": false
+  },
+  {
+   "baslik": "Tom Isenhart",
+   "yayinci": "Iowa State Extension",
+   "tarim": false
+  },
+  {
+   "baslik": "Bill Crumpton",
+   "yayinci": "Iowa State Extension",
+   "tarim": false
+  },
+  {
+   "baslik": "Shraddha Yadav",
+   "yayinci": "Estonya Yaşam Bilimleri Üniversitesi",
+   "tarim": false
+  },
+  {
+   "baslik": "Routine maintenance work on 11 December 2026",
+   "yayinci": "Copernicus Data Space Ecosystem",
+   "tarim": false
+  },
+  {
+   "baslik": "Upgrade of Identity services [17.12.2026]",
+   "yayinci": "Copernicus Data Space Ecosystem",
+   "tarim": false
+  },
+  {
+   "baslik": "EN-FR Translation Intern",
+   "yayinci": "International Institute of Refrigeration",
+   "tarim": false
+  },
+  {
+   "baslik": "Empleo Julio 2026",
+   "yayinci": "Ekvador İstatistik Enstitüsü (INEC)",
+   "tarim": false
+  },
+  {
+   "baslik": "Tahkim Kurulu'ndan Galatasaray'a ret",
+   "yayinci": "Anadolu Ajansı Ekonomi – Tarım süzgeci",
+   "tarim": false
+  },
+  {
+   "baslik": "2026 Türkiye Motosiklet Federasyonu Şampiyonlar Ödül Töreni, İstanbul'da düzenlendi",
+   "yayinci": "Anadolu Ajansı Ekonomi – Tarım süzgeci",
+   "tarim": false
+  },
+  {
+   "baslik": "Granman Aluku bespreekt knelpunten met minister Huur",
+   "yayinci": "Surinam Tarım, Hayvancılık ve Balıkçılık Bakanlığı (LVV)",
+   "tarim": false
+  },
+  {
+   "baslik": "Zahl der Suizide 2025 in nahezu allen Altersgruppen gestiegen",
+   "yayinci": "Almanya İstatistik Dairesi (Destatis)",
+   "tarim": false
+  },
+  {
+   "baslik": "Forze di Lavoro - dati longitudinali a 12 mesi",
+   "yayinci": "İtalya ISTAT",
+   "tarim": false
+  },
+  {
+   "baslik": "BORSAMIZ’DAN SAMSUN VALİSİ SAYIN ORHAN TAVLI’YA ZİYARET…",
+   "yayinci": "Samsun Ticaret Borsası",
+   "tarim": false
+  },
+  {
+   "baslik": "Our 2026 annual report: connecting more of the scholarly record",
+   "yayinci": "Crossref",
+   "tarim": false
+  },
+  {
+   "baslik": "Meslektaşımızı Tebrik Ederiz",
+   "yayinci": "Türk Veteriner Hekimleri Birliği",
+   "tarim": false
+  },
+  {
+   "baslik": "Majlis Anugerah Kecemerlangan MPOB 2026",
+   "yayinci": "MPOB",
+   "tarim": false
+  },
+  {
+   "baslik": "Lespesia tiboshartae Fleming & Wood 2026, sp. nov.",
+   "yayinci": "Agriculture and Agri-Food Canada (CA)",
+   "tarim": false
+  },
+  {
+   "baslik": "Three new species of Dictyota (Dictyotales, Phaeophyceae) from Japan: An integrative taxonomic study",
+   "yayinci": "Kyushu University",
+   "tarim": false
+  },
+  {
+   "baslik": "Dolphins Over the West Florida Shelf: Ranging, Habitat Use, and Dive Patterns",
+   "yayinci": "Aarhus University",
+   "tarim": false
+  },
+  {
+   "baslik": "Cardiac safety evaluation of risperidone and Salix mucronata in ketamine-induced Sprague–Dawley rats",
+   "yayinci": "University of Pretoria",
+   "tarim": false
+  },
+  {
+   "baslik": "Heterogeneity in inhibition of genetically diverse dengue virus strains by Wolbachia",
+   "yayinci": "University of Melbourne",
+   "tarim": false
+  },
+  {
+   "baslik": "Postbiotic-induced oxidative and endoplasmic reticulum stress drives tumor-selective apoptosis in hepatocellular carcinoma",
+   "yayinci": "Ankara Üniversitesi",
+   "tarim": false
+  },
+  {
+   "baslik": "Maternal Influences on Infant Gut Microbiome and Health",
+   "yayinci": "University of Western Australia",
+   "tarim": false
+  },
+  {
+   "baslik": "How to name a fossil: A practical guide to the International Code of Nomenclature for algae, fungi, and plants (Madrid Code) for authors and editors",
+   "yayinci": "University of Bonn",
+   "tarim": false
+  },
+  {
+   "baslik": "Cephalopod brain expansion is driven by neurogenic organs outside the central nervous system",
+   "yayinci": "Harvard University",
+   "tarim": false
+  },
+  {
+   "baslik": "Niedokrwistość loch przed wyproszeniem. Problem dotyczy blisko 40 proc. badanych zwierząt",
+   "yayinci": "Agropolska",
+   "tarim": true
+  },
+  {
+   "baslik": "Σε διάσωση της εγχώριας παραγωγής ροδιού προσβλέπει επένδυση ΣΕΚΕ",
+   "yayinci": "Agronews GR",
+   "tarim": true
+  },
+  {
+   "baslik": "Agriculture de conservation des sols : quels diagnostics de sol réaliser avant de se lancer ?",
+   "yayinci": "Réussir",
+   "tarim": true
+  },
+  {
+   "baslik": "Wisconsin Corn Promotion Board Election Open",
+   "yayinci": "Morning Ag Clips",
+   "tarim": true
+  },
+  {
+   "baslik": "Un rapprochement possible entre Smag et MesParcelles",
+   "yayinci": "Terre-net",
+   "tarim": true
+  },
+  {
+   "baslik": "Kavurmada indirim fiyattan mı yapıldı, etten mi? Et ve Süt Kurumu’nun indirimli kavurmasına tüketiciden tepki!",
+   "yayinci": "Tarımdan Haber",
+   "tarim": true
+  },
+  {
+   "baslik": "Belchim Crop Protection Expands Portfolio with BELTHOS XB Insecticide",
+   "yayinci": "AgriBusiness Global",
+   "tarim": true
+  },
+  {
+   "baslik": "Reprograman tractores y cosechadoras para sumar potencia y ahorrar combustible: cómo funciona y cuánto cuesta el chiptuning agrícola",
+   "yayinci": "Agrofy News",
+   "tarim": true
+  },
+  {
+   "baslik": "Besiciler dikkat: 14 Aralık’a kadar imza atmayanın hakkı yanıyor!",
+   "yayinci": "Tarımdan Haber",
+   "tarim": true
+  },
+  {
+   "baslik": "Sojazüchtung: Zehn Jahre Kooperation in Bayern",
+   "yayinci": "agrarzeitung",
+   "tarim": true
+  },
+  {
+   "baslik": "Status Yellow wind warning extended to Cork and Waterford",
+   "yayinci": "Agriland",
+   "tarim": true
+  },
+  {
+   "baslik": "Frente fria traz risco de tempestade severa e granizo a MS na quarta (9/12)",
+   "yayinci": "Agrolink",
+   "tarim": true
+  },
+  {
+   "baslik": "Managing cull cows for profitability",
+   "yayinci": "Beef Magazine",
+   "tarim": true
+  },
+  {
+   "baslik": "EU milk deliveries fall 1.1% in October as Germany records growth",
+   "yayinci": "Dairy News",
+   "tarim": true
+  },
+  {
+   "baslik": "Passage à la nouvelle cotation des œufs : les questions les plus fréquentes",
+   "yayinci": "Réussir",
+   "tarim": true
+  },
+  {
+   "baslik": "Chilean cherry exporters face an uncertain season",
+   "yayinci": "FreshPlaza",
+   "tarim": true
+  },
+  {
+   "baslik": "Soja cai em Chicago nesta sexta-feira",
+   "yayinci": "Agrolink",
+   "tarim": true
+  },
+  {
+   "baslik": "New Zealand strengthens dominance in UK lamb import space",
+   "yayinci": "Agriland",
+   "tarim": true
+  },
+  {
+   "baslik": "Maize price surge threatens shutdowns at grain-based ethanol plants; industry seeks govt intervention",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": true
+  },
+  {
+   "baslik": "U.S. red meat exports gain ground in October",
+   "yayinci": "Beef Magazine",
+   "tarim": true
+  },
+  {
+   "baslik": "Aardappeltelers kritisch op voorrang verwerkingsvoorwaarden",
+   "yayinci": "Nieuwe Oogst",
+   "tarim": true
+  },
+  {
+   "baslik": "Nova regra sobre resíduos de defensivos pode afetar abastecimento de alimentos na UE, diz Farsul",
+   "yayinci": "Globo Rural",
+   "tarim": true
+  },
+  {
+   "baslik": "India opens raw sugar import, to regulate through permits",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": true
+  },
+  {
+   "baslik": "Bodinayakanur traders join cardamom auction boycott",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": true
+  },
+  {
+   "baslik": "India’s wheat planting trails 10% even as rabi sowing deficit narrows to 7%",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": true
+  },
+  {
+   "baslik": "Juvenile fishing costs Keralam marine fisheries sector ₹360 crore annually: CMFRI study",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": true
+  },
+  {
+   "baslik": "Coconut oil, copra prices drop amid weak demand and rising inventory",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": true
+  },
+  {
+   "baslik": "3F Oil organises paddy-to-oil palm conversion training",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": true
+  },
+  {
+   "baslik": "Farmers seek full disclosure of India-US trade deal, threaten protests",
+   "yayinci": "The Hindu BusinessLine",
+   "tarim": true
+  },
+  {
+   "baslik": "Apfelernte 2026: Mit 915 500 Tonnen drittniedrigste Ernte der vergangenen zehn Jahre",
+   "yayinci": "Almanya İstatistik Dairesi (Destatis)",
+   "tarim": true
+  },
+  {
+   "baslik": "CENSO AGROPECUARIO 2026: INE SUPERVISA EN TERRENO EL TRABAJO DE LAS BRIGADAS EN PORONGO Y WARNES",
+   "yayinci": "Bolivya İstatistik Enstitüsü (INE)",
+   "tarim": true
+  },
+  {
+   "baslik": "From the surface to the roots: Copernicus expands soil moisture monitoring worldwide",
+   "yayinci": "Copernicus Data Space Ecosystem",
+   "tarim": true
+  },
+  {
+   "baslik": "1.350 Ton Narenciye Satış İhalesi",
+   "yayinci": "İzmir Ticaret Borsası",
+   "tarim": true
+  },
+  {
+   "baslik": "Sakarya Kaynarca’da Yaşanan Hayvan Ölümleri Tüm Yönleriyle Aydınlatılmalıdır",
+   "yayinci": "Türk Veteriner Hekimleri Birliği",
+   "tarim": true
+  },
+  {
+   "baslik": "Eurostat veri güncellemesi: TAG00122 — Olives by production",
+   "yayinci": "Eurostat",
+   "tarim": true
+  },
+  {
+   "baslik": "Le chicon, l'endive du Nord",
+   "yayinci": "Fransa Tarım Bakanlığı",
+   "tarim": true
+  },
+  {
+   "baslik": "Änderungen bei den Direktzahlungen",
+   "yayinci": "Lüksemburg Tarım Bakanlığı",
+   "tarim": true
+  },
+  {
+   "baslik": "Por primera vez el MIDA contará con drones inteligentes para el control de plagas en beneficio de los productores",
+   "yayinci": "Panama Tarımsal Kalkınma Bakanlığı (MIDA)",
+   "tarim": true
+  },
+  {
+   "baslik": "Evaluation of organic-based alternative rhizobial carriers for chickpea: growth chamber and field studies",
+   "yayinci": "NSW Department of Primary Industries and Regional Development",
+   "tarim": true
+  },
+  {
+   "baslik": "Groundwater Monitoring Data from 53 Countries in the Upgraded GGMN",
+   "yayinci": "IGRAC",
+   "tarim": true
+  },
+  {
+   "baslik": "Komunikat dotyczący stwierdzenia ogniska rzekomego pomoru drobiu (ND) u drobiu",
+   "yayinci": "Polonya Baş Veteriner Müfettişliği (GIW)",
+   "tarim": true
+  },
+  {
+   "baslik": "武部農林水産大臣の国内出張について",
+   "yayinci": "MAFF Japan",
+   "tarim": true
+  },
+  {
+   "baslik": "Evidence of recent declines in flower flies (Diptera: Syrphidae) across North America",
+   "yayinci": "Agriculture and Agri-Food Canada (CA)",
+   "tarim": true
+  },
+  {
+   "baslik": "Fick nog av biogasjätten – bygger egen anläggning",
+   "yayinci": "ATL",
+   "tarim": true
+  },
+  {
+   "baslik": "The NRT1.1 Transceptor: Balancing Nitrate Sensing, Stress Adaptation, and Crop Nitrogen Use Efficiency",
+   "yayinci": "Plant Cell & Environment",
+   "tarim": true
+  },
+  {
+   "baslik": "Preharvest melatonin and γ-aminobutyric acid prime antioxidant defences and modulate postharvest quality of fresh figs",
+   "yayinci": "Journal of Agriculture and Food Research",
+   "tarim": true
+  },
+  {
+   "baslik": "Hydrema var banebrydende med en fusion af hjullæsser og gravemaskine",
+   "yayinci": "LandbrugsAvisen",
+   "tarim": true
+  },
+  {
+   "baslik": "Valorization of date palm biomass in the Arabian Peninsula: A sustainable approach for environmental remediation",
+   "yayinci": "United Arab Emirates University",
+   "tarim": true
+  },
+  {
+   "baslik": "Upcycling Pomegranate Peel into a Polyphenol-Rich Spray-Dried Extract: An Exploratory Assessment of Growth-Inhibitory Responses in Staphylococcus aureus and Yeast Isolates",
+   "yayinci": "CREA",
+   "tarim": true
+  },
+  {
+   "baslik": "Reference Intervals for Plasma Trace Element Concentrations in European Shorthair Cats",
+   "yayinci": "Animals",
+   "tarim": true
+  },
+  {
+   "baslik": "SMXL6 /7/8 governs rhizosphere microbiome assembly for resistance to bacterial wilt",
+   "yayinci": "Utrecht University",
+   "tarim": true
+  },
+  {
+   "baslik": "First report of pogostemon alphacytorhabdovirus 1 in pepper in Indonesia",
+   "yayinci": "Seoul National University",
+   "tarim": true
+  },
+  {
+   "baslik": "Effects of Intradermal injection with Peptidoglycan on the Inflammatory Response in Turkeys",
+   "yayinci": "University of Arkansas",
+   "tarim": true
+  },
+  {
+   "baslik": "Shifting thermophilic anaerobic digestion from 55 °C to 50 °C improved biomethane recovery from rice straw",
+   "yayinci": "Tohoku University",
+   "tarim": true
+  },
+  {
+   "baslik": "Brazil’s Soybean and Corn Outlook: What to Expect in 2027",
+   "yayinci": "Farmdoc",
+   "tarim": true
+  },
+  {
+   "baslik": "Circular Resource Integration and Multidimensional Sustainability in Smallholder Farming: Evidence from Integrated Fish–Poultry–Vegetable Systems in Ethiopia",
+   "yayinci": "Leibniz Centre for Agricultural Landscape Research",
+   "tarim": true
+  },
+  {
+   "baslik": "Consumer Responses to Inflation: Implications for US Household Food Waste",
+   "yayinci": "Ohio State University",
+   "tarim": true
+  },
+  {
+   "baslik": "Warwickshire: Understanding challenges to your herd's fertility",
+   "yayinci": "AHDB",
+   "tarim": true
+  },
+  {
+   "baslik": "Five ways to cut slurry costs by managing rainwater",
+   "yayinci": "AHDB",
+   "tarim": true
+  },
+  {
+   "baslik": "Bayraktar, Nevşehir heyetini kabul etti",
+   "yayinci": "Türkiye Ziraat Odaları Birliği",
+   "tarim": true
+  },
+  {
+   "baslik": "Los regalos de Navidad «envenenados» del Parlamento Europeo a los agricultores",
+   "yayinci": "ASAJA",
+   "tarim": true
+  },
+  {
+   "baslik": "TFI Celebrates Historic Passage of Permitting Reform",
+   "yayinci": "The Fertilizer Institute",
+   "tarim": true
+  },
+  {
+   "baslik": "Fra mark og stald til julebordet",
+   "yayinci": "Danimarka Landbrug & Fødevarer",
+   "tarim": true
+  },
+  {
+   "baslik": "Gräver ner batteri för att torka spannmål",
+   "yayinci": "ATL",
+   "tarim": true
+  },
+  {
+   "baslik": "Smalt overskud hos en af landets største maskinhandlere – men går ind i 2027 i bedre form",
+   "yayinci": "LandbrugsAvisen",
+   "tarim": true
+  },
+  {
+   "baslik": "Χρήση πόρων ΚΑΠ για ενεργειακό κόστους αγροτών προτείνει η ΕΕ",
+   "yayinci": "Agronews GR",
+   "tarim": true
+  },
+  {
+   "baslik": "Używany ciągnik Fendt 412 Vario – czy warto postawić na niemiecką konstrukcję?",
+   "yayinci": "Top Agrar Polska",
+   "tarim": true
+  },
+  {
+   "baslik": "Zimą cielęta są szczególnie narażone na infekcje. Jak ograniczyć ryzyko?",
+   "yayinci": "Top Agrar Polska",
+   "tarim": true
+  },
+  {
+   "baslik": "Speciaal team moet sierteelt weerbaar maken tegen cybercrime",
+   "yayinci": "Nieuwe Oogst",
+   "tarim": true
+  },
+  {
+   "baslik": "Weideprämie im Bundesrat: Nick rechnet mit Blockade",
+   "yayinci": "agrarzeitung",
+   "tarim": true
+  },
+  {
+   "baslik": "Bez zapłaty za produkty rolne – tylu rolników dostanie pomoc",
+   "yayinci": "Agropolska",
+   "tarim": true
+  },
+  {
+   "baslik": "YONGʻOQ SHIRALARI (APHIDOIDEA) POPIULYATSIYALARINING VERTIKAL MINTAQAVIY TARQALISH QONUNIYATLARI VA BIOEKOLOGIK XUSUSIYATLARI",
+   "yayinci": "Ferghana State University",
+   "tarim": true
+  },
+  {
+   "baslik": "Прогнозування чисельності ключових фітофагів багаторічних бобових трав на основі аналого-статистичного моделювання в умовах Полтавської області",
+   "yayinci": "Poltava State Agrarian University",
+   "tarim": true
+  },
+  {
+   "baslik": "Declara libre de mosca del mediterráneo (Ceratitis capitata W.) el área regulada que indica. Campaña Bosque San Carlos 7,2 Km.",
+   "yayinci": "SAG Chile",
+   "tarim": true
+  },
+  {
+   "baslik": "Second Commercial HLB Find Doesn’t Change California’s Playbook",
+   "yayinci": "The Packer",
+   "tarim": true
+  },
+  {
+   "baslik": "Torn Between Food and Bills: Is Nutrition Assistance Enough for Food-Insecure Families with Young Children?",
+   "yayinci": "OpenAlex",
+   "tarim": true
+  },
+  {
+   "baslik": "Mısır’da inşa edilecek 1.500 MWh’lik depolama projeleri finansman sağladı",
+   "yayinci": "Yeşil Ekonomi",
+   "tarim": false
+  },
+  {
+   "baslik": "Su Kısıtı Uygulamaları Altında Farklı Silajlık Mısır Çeşitlerinin Kuru Ot Verimi ile Bazı Agronomik Özellikleri",
+   "yayinci": "Bursa Uludağ Üniversitesi",
+   "tarim": true
+  }
+ ]
+}

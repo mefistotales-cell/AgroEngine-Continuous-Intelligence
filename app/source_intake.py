@@ -9,7 +9,8 @@ from pathlib import Path
 from defusedxml import ElementTree as ET
 from app.research_network import registry,intake
 from app.site_memory import canonical,inspect,read_inventory
-from app.category_map import classify,classify_topic,is_agricultural
+from app.category_map import classify,classify_topic
+from app.konu_kapisi import tarim_basligi
 from app.sitemap_intake import discover as discover_sitemap
 
 KNOWN={"USDA NASS":"https://www.nass.usda.gov/rss/news.xml","FAOSTAT":"https://www.fao.org/feeds/fao-newsroom-rss",
@@ -203,7 +204,7 @@ EUROSTAT_TARIM=re.compile(r"^(APRO|AACT|AEI|AGR|EF|ORG|TAG\d|FOOD|SDG_02)[A-Z0-9
 def build_item(source,day,link,title,stamp,summary):
     """Akış ve API öğesi için ortak yol: süzgeç, sınıflandırma, tarih penceresi (intake). Süzgeçten geçmezse None."""
     # General news feeds contribute only explicitly agricultural headlines.
-    if source.get("filter")=="agri_only" and not is_agricultural(title):return None
+    if source.get("filter")=="agri_only" and not tarim_basligi(title):return None
     if source.get("filter")=="eurostat_tarim":
         # Eurostat veri seti güncelleme akışı: yalnız tarım veri setleri (kod öneki); başlık kod + veri seti adı
         m=EUROSTAT_TARIM.match(title)

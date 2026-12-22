@@ -618,6 +618,7 @@ ISLETIM_TABLOLARI: dict[str, str] = {
     "server_source_status": "kaynak sağlık günlüğü",
     "source_yield": "kaynak verim istatistiği",
     "target_progress": "hedef raporu",
+    "temizlik_kaydi": "hazine temizliği günlüğü",
     "cost_doc_progress": "belge işleme ilerlemesi",
 }
 
