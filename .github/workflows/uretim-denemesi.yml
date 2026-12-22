@@ -5,13 +5,13 @@ on:
   workflow_dispatch:
     inputs:
       motorlar:
-        description: havuz, cozum, yazi (virgülle)
-        default: havuz,cozum,yazi
+        description: talep, havuz, cozum, yazi (virgülle)
+        default: talep,havuz,cozum,yazi
       en_cok:
         description: Motor başına en çok iş
         default: '3'
   push:  # geçici: birleştirmeden önce kaldırılır
-    branches: [ai/claude/dunya-kapsami]
+    branches: [ai/claude/talep-masasi]
 permissions:
   contents: read
 concurrency:
@@ -47,7 +47,7 @@ jobs:
           MODEL_ORDER: ${{ vars.MODEL_ORDER }}
           MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
           ZERO_SPEND: ${{ vars.ZERO_SPEND }}
-          MOTORLAR: ${{ inputs.motorlar || 'havuz,cozum,yazi' }}
+          MOTORLAR: ${{ inputs.motorlar || 'talep,havuz,cozum,yazi' }}
           EN_COK: ${{ inputs.en_cok || '3' }}
         run: python scripts/uretim_denemesi.py deneme/hazine.duckdb deneme/cikti --motorlar "$MOTORLAR" --en-cok "$EN_COK"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

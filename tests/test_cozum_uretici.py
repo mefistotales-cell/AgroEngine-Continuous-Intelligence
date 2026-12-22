@@ -143,3 +143,12 @@ def test_gosterim_olmayan_ya_da_olmayan_bulguyu_gosteren_sayi_yine_reddedilir(cu
 def test_sirasi_tutmayan_adim_numarasi_atilmaz():
     y = cu.kaynaklari_ayir(_cevap(ciftci_ne_yapabilir=["5. sulamadan sonra gübre verir"]), 3)
     assert y["ciftci_ne_yapabilir"] == ["5. sulamadan sonra gübre verir"]
+
+
+def test_talep_masasinin_one_aldigi_sorun_once_cozulur(tmp_path, monkeypatch):
+    from app import cozum_uretici as cu
+    sira = []
+    monkeypatch.setattr(cu, "bulgular", lambda s, *a: (sira.append(s["id"]), ([], set()))[1])
+    son = [s["id"] for s in cu.arastirma_kuyrugu.tum_sorunlar()][-1]
+    cu.calistir(None, _hazine(tmp_path), tmp_path / "k.duckdb", rota=lambda *a, **k: "", oncelik=[son])
+    assert sira[0] == son

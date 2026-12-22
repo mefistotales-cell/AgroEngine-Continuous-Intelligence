@@ -2,6 +2,7 @@
   "note": "Araştırma havuzunun başlangıç konuları ve amaçları (app/arastirma_havuzu.py). Yeni konuyu yapay zekâ ve önceki sonuçların eksikleri ekler; buradaki liste ilk itiştir. arama: İngilizce akademik arama.",
   "publish_enabled": false,
   "amaclar": {
+    "acik": "Türkiye tarım ve hayvancılığının herhangi bir sorununu çözebilecek her şey; konu sınırı yok",
     "cozum": "Türkiye'deki çiftçi ve hayvancının sorununa çözüm",
     "maliyet": "Gübre, su, yakıt, enerji ve ilaç giderini düşüren uygulama ve malzeme",
     "kolaylik": "İşi kolaylaştıran, işçilik yükünü azaltan teknoloji ve makine",
@@ -14,7 +15,8 @@
     "iklim": "İklimsel: sıcaklık, yağış, don, kuraklık ve sıcak stresi",
     "uretim": "Üretimsel: verim, bakım, besleme ve yetiştirme düzeni",
     "teknik": "Teknik: uygulama yöntemi, doz, zaman ve malzeme",
-    "teknoloji": "Teknolojik: makine, sensör, otomasyon ve yazılım"
+    "teknoloji": "Teknolojik: makine, sensör, otomasyon ve yazılım",
+    "ekonomi": "Ekonomik ve toplumsal: pazar, örgütlenme, sözleşme, finansman, sigorta, eğitim ve politika"
   },
   "konular": [
     ["cozum", "iklim", "Mısırda kısıntılı sulama", "deficit irrigation maize yield"],

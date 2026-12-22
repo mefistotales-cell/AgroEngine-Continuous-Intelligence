@@ -233,7 +233,8 @@ def ek_gorevler(sorun, ay, bilinmeyenler) -> list[dict]:
     return out
 
 
-def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, rota=None, denetci=None, simdi=None) -> dict:
+def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, rota=None, denetci=None, simdi=None, oncelik=()) -> dict:
+    """oncelik: talep masasının öne aldığı sorunlar (app/talep_masasi.py)."""
     rota = ai_kopru.ac("cozum_uretici", rota)
     ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
     kuyruk = Queue.load(kuyruk_db)
@@ -245,7 +246,7 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
     basla, ek = time.monotonic(), []
     # Önce hiç çözülmemiş ya da en eski çözülen sorun: liste sırasında arkada kalan aç kalmaz.
     sira = {s["id"]: i for i, s in enumerate(sorunlar)}
-    sorunlar.sort(key=lambda s: (str((kuyruk.get(TUR, s["id"]) or {}).get("updated_at") or ""), sira[s["id"]]))
+    sorunlar.sort(key=lambda s: (s["id"] not in oncelik, str((kuyruk.get(TUR, s["id"]) or {}).get("updated_at") or ""), sira[s["id"]]))
     for s in sorunlar:
         bulgu, cevaplanan = bulgular(s, kayitlar, hafiza)
         if len(bulgu) < EN_AZ_BULGU:
@@ -306,8 +307,10 @@ def main(argv=None):
     p.add_argument("--gorevler", help="araştırma kuyruğu (sqlite)")
     p.add_argument("--en-cok", type=int, default=3)
     p.add_argument("--butce-sn", type=int, default=500)
+    p.add_argument("--talepler", help="talep masasının durum dosyası")
     a = p.parse_args(argv)
-    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.gorevler, a.en_cok, a.butce_sn), ensure_ascii=False))
+    oncelik = json.loads(Path(a.talepler).read_text(encoding="utf-8"))["oncelik"] if a.talepler and Path(a.talepler).exists() else ()
+    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.gorevler, a.en_cok, a.butce_sn, oncelik=oncelik), ensure_ascii=False))
 
 
 if __name__ == "__main__":

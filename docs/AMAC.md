@@ -12,6 +12,10 @@ Editör yönü, 22 Aralık 2026. Bütün motorlar, yapay zekâ adımları ve yaz
 her yerinde aranır; Türkiye'nin hangi bölgesinde nasıl işe yarayacağı yazılır. Hiçbir bölgeye sıralamada öncelik verilmez.
 Yazıda ülke ya da bölge karşılaştırması yapılmaz; uygulanabilirlik anlatılır: nerede, kim, nasıl.
 
+**Ezber değil, araştırma (editör yönü, 22 Aralık 2026).** İnsan genel cevabı herhangi bir yapay zekâya sorup alabilir; bunun için bu sisteme gerek
+yoktur. Yapay zekâ burada kendi sorusunu sorar, cevabı için motorlardan araştırma ve veri ister (`app/talep_masasi.py`), gelen sonuçtan yeni neden ve
+yeni çözüm çıkarır. Değer, sistemin topladığı kaynaklı bulguların bir araya gelmesindedir. Konu listesi kapalı değildir.
+
 ## Uzun vadeli hedef: başvuru kurumu
 
 Editör yönü, 22 Aralık 2026. AgroEngine üniversitelerin, bankaların, kamunun ve çiftçinin başvurduğu, kaynak gösterebildiği

@@ -67,8 +67,21 @@ def _liste(v, en_cok):
     return [str(x).strip()[:160] for x in v if isinstance(x, str) and x.strip()][:en_cok] if isinstance(v, list) else []
 
 
-def suz(oneri, haber, bilinen, t) -> tuple[dict | None, str]:
-    """Kod süzgeci: (kayıt, "") ya da (None, ret nedeni)."""
+def kaydet(liste_yolu, yeni: list[dict]) -> bool:
+    """Sorunları kalıcı listeye ekler; liste dolacaksa hiçbirini eklemez."""
+    yol = Path(liste_yolu)
+    kayitli = json.loads(yol.read_text(encoding="utf-8"))["sorunlar"] if yol.exists() else []
+    if len(kayitli) + len(yeni) > TOPLAM_SINIR:
+        return False
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    gecici = yol.with_suffix(".tmp")
+    gecici.write_text(json.dumps({"publish_enabled": False, "sorunlar": kayitli + yeni}, ensure_ascii=False, indent=1), encoding="utf-8")
+    gecici.replace(yol)
+    return True
+
+
+def suz(oneri, haber, bilinen, t, haber_sart=True) -> tuple[dict | None, str]:
+    """Kod süzgeci: (kayıt, "") ya da (None, ret nedeni). haber_sart: öneri iki yayıncının haberine dayanmalı (talep masasında aranmaz)."""
     if not isinstance(oneri, dict):
         return None, "biçim"
     sorun = str(oneri.get("sorun") or "").strip()
@@ -81,7 +94,7 @@ def suz(oneri, haber, bilinen, t) -> tuple[dict | None, str]:
         return None, "konu ya da ürün listede yok"
     nolar = oneri.get("haberler") if isinstance(oneri.get("haberler"), list) else []
     dayanak = [haber[n - 1] for n in dict.fromkeys(x for x in nolar if type(x) is int) if 1 <= n <= len(haber)]
-    if len({h["yayinci"] for h in dayanak}) < 2:
+    if haber_sart and len({h["yayinci"] for h in dayanak}) < 2:
         return None, "iki farklı yayıncı yok"
     kok = _kokler([sorun]) - SORU_SOZCUKLERI
     for b in bilinen:
@@ -127,9 +140,7 @@ def calistir(out, hazine_db, liste_yolu, rota=None, simdi=None) -> dict:
         # Hiç öneri gelmemesi de geçerli cevaptır; önerilerin hepsi elendiyse cevap işe yaramamıştır.
         ai_kopru.bildir(rota, bool(r["yeni"]) or not r["elenen"], [e["neden"] for e in r["elenen"]])
         if r["yeni"]:
-            gecici = yol.with_suffix(".tmp")
-            gecici.write_text(json.dumps({"publish_enabled": False, "sorunlar": kayitli}, ensure_ascii=False, indent=1), encoding="utf-8")
-            gecici.replace(yol)
+            kaydet(yol, r["yeni"])
         r["toplam"] = len(kayitli)
     Path(out).mkdir(parents=True, exist_ok=True)
     (Path(out) / "sorun-avcisi.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")

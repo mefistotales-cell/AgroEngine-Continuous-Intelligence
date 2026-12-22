@@ -100,6 +100,8 @@ SISTEM = (
     "- Kaynak cümlesini çevirip aktarma, kendi cümlenle anlat. notlar içinde \"öneri\" diye işaretlenen madde araştırma sonucu değildir; "
     "yalnız olasılık kipiyle ve araştırmaya mal etmeden yaz.\n"
     "KAPSAM\n"
+    "- Ezber yazma: herkesin bildiği genel öğütle yer doldurma. Yazıyı değerli kılan, kaynaklardaki somut bulgudur: ne yapıldı, ne değişti, neden işe "
+    "yaradı ve bundan Türkiye için hangi yeni çözüm çıkar.\n"
     "- Çözümü dünyanın neresinde denenmişse oradan al; anlatı o yerde işe yarayan uygulamadan Türkiye'de nasıl yapılacağına ilerler.\n"
     "- Karşılaştırma yapma: ülkeleri, bölgeleri ve illeri yan yana koyma, sıralama; Türkiye'yi başka ülkelerle kıyaslama, geride ya da önde deme.\n"
     "- Türkiye'yi tek bir yöreyle anlatma; yöntemin uyduğu farklı bölge ve illeri kaynaktaki üretim ve yağış bilgisine göre an.\n"

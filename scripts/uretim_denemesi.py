@@ -22,18 +22,20 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("hazine", help="hazinenin geçici kopyası (duckdb)")
     p.add_argument("cikti")
-    p.add_argument("--motorlar", default="havuz,cozum,yazi")
+    p.add_argument("--motorlar", default="talep,havuz,cozum,yazi")
     p.add_argument("--en-cok", type=int, default=3)
     p.add_argument("--butce-sn", type=int, default=480)
     a = p.parse_args(argv)
     os.environ["MODEL_USAGE_DB"] = a.hazine
-    from app import ai_kopru, arastirma_havuzu, cozum_uretici, model_router, yazi_masasi
+    from app import ai_kopru, arastirma_havuzu, cozum_uretici, model_router, talep_masasi, yazi_masasi
     from app.analysis_queue import Queue
     from contextlib import closing
     out = Path(a.cikti)
     out.mkdir(parents=True, exist_ok=True)
     onceki = {k: t.get("updated_at") for k, t in Queue.load(a.hazine).tasks.items()}
-    isler = {"havuz": lambda: arastirma_havuzu.calistir(out, a.hazine, a.hazine, out / "havuz-durum.json", en_cok_toplama=a.en_cok, en_cok_konu=a.en_cok, butce_s=a.butce_sn),
+    isler = {"talep": lambda: talep_masasi.calistir(out, a.hazine, out / "talep-durum.json", out / "havuz-durum.json", out / "gorevler.sqlite3", out / "talepler",
+                                                    out / "sorunlar.json"),
+             "havuz": lambda: arastirma_havuzu.calistir(out, a.hazine, a.hazine, out / "havuz-durum.json", en_cok_toplama=a.en_cok, en_cok_konu=a.en_cok, butce_s=a.butce_sn),
              "cozum": lambda: cozum_uretici.calistir(out, a.hazine, a.hazine, None, en_cok=a.en_cok, butce_s=a.butce_sn),
              "yazi": lambda: yazi_masasi.calistir(out, a.hazine, a.hazine, en_cok=a.en_cok, butce_s=a.butce_sn)}
     rapor = {}
