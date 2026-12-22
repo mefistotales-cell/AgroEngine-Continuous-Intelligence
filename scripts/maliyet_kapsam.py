@@ -1,5 +1,5 @@
 """81 il × ürün maliyet kapsam matrisi (V2 §5, kabul 4). Yeni motor değildir: her hücre mevcut maliyet motorunun
-(`app.agroengine_hesap.calculate`) sonucundan, üretim durumu mevcut pazar matrisinden (`datasets/pazar/il_urun_pazar_matrisi.csv`,
+(`app.agroengine_hesap.calculate`) sonucundan, üretim durumu TÜİK üretim matrisinden (`datasets/pazar/il_urun_uretim_matrisi.csv`,
 TÜİK MEDAS) okunur. Hiçbir değer tahmin edilmez; eksik kalem sıfır yazılmaz, nedeni sınıflanır.
 
     python scripts/maliyet_kapsam.py [--out datasets/maliyet]
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app import agroengine_hesap as ah  # noqa: E402
 
-PAZAR = ROOT / "datasets" / "pazar" / "il_urun_pazar_matrisi.csv"
+URETIM = ROOT / "datasets" / "pazar" / "il_urun_uretim_matrisi.csv"
 ILLER = ROOT / "config" / "il_merkezleri.json"
 OUT = ROOT / "datasets" / "maliyet"
 # Hayvansal ürünlerde bitkisel yedi bileşen (gübre, mazot, ilaç, tohum, işçilik, sulama, kira) tanımlı değildir; eksik değil "uygulanmaz".
@@ -47,12 +47,12 @@ def neden(reasons):
     return next((cls for key, cls in NEDEN if key in txt), "diger")
 
 
-def pazar(path=PAZAR):
+def uretim_matrisi(path=URETIM):
     return {(r["il"], r["urun_anahtari"]): r for r in csv.DictReader(open(path, encoding="utf-8"))}
 
 
 def uretim(pz, il, key):
-    """(durum, yıl, ton). Pazar matrisinde kaydı olmayan ürün 'tuik_kaydi_yok' olur, sıfır üretim sayılmaz."""
+    """(durum, yıl, ton). Üretim matrisinde kaydı olmayan ürün 'tuik_kaydi_yok' olur, sıfır üretim sayılmaz."""
     if key in HAYVANSAL:
         return "hayvansal_medas_bitkisel_degil", "", ""
     subs = ALT_URUN.get(key)
@@ -90,9 +90,9 @@ def satir(data, il, plaka, key, katalog, pz, names):
             "karisik_fiyat_yili": "evet" if r["mixed_price_years"] else ("hayır" if pr else "")}
 
 
-def build(data=None, pazar_path=PAZAR, iller_path=ILLER):
+def build(data=None, uretim_path=URETIM, iller_path=ILLER):
     data = data if data is not None else ah.load()
-    pz = pazar(pazar_path)
+    pz = uretim_matrisi(uretim_path)
     iller = json.loads(Path(iller_path).read_text(encoding="utf-8"))["iller"]
     cat = ah.crop_keys()
     concepts = json.loads(Path(ah.CROPS_PATH).read_text(encoding="utf-8")).get("concepts", {})
@@ -132,7 +132,7 @@ def main(argv=None):
         w = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    srcs = {str(p.relative_to(ROOT)): sha(p) for p in (PAZAR, ILLER, ah.PATH, ah.PRICES_PATH, ah.CONV_PATH, Path(ah.CROPS_PATH))}
+    srcs = {str(p.relative_to(ROOT)): sha(p) for p in (URETIM, ILLER, ah.PATH, ah.PRICES_PATH, ah.CONV_PATH, Path(ah.CROPS_PATH))}
     s = ozet(rows, srcs)
     (out / "il_urun_maliyet_ozeti.json").write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: s[k] for k in ("satir", "il", "urun", "sinif", "uretimi_olan_katalog_hucresi", "uretimi_olan_sinif")}, ensure_ascii=False))

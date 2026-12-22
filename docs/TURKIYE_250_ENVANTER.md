@@ -1,9 +1,9 @@
 # Türkiye 250 kaynak bilgi ağı: envanter (Aşama 1)
 
 Bu dosya `scripts/turkiye_250_sayim.py` ile üretilir; elle düzenlenmez. Hedef listesi `config/turkiye_250.json`.
-Sunucu durumu: data dalı `archive/server-status.json`, 20261213T090545Z.
+Sunucu durumu: data dalı `archive/server-status.json`, 20261222T074130Z.
 
-Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıtlı ama sunucuda okunamayan **4**, kanalı olmayan **119**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
+Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **114**, kayıtlı ama sunucuda okunamayan **9**, kanalı olmayan **123**. Kalan 4 kurum resmî listelerden doğrulanarak seçilecek.
 
 | Kategori | Hedef | Listede | Kanalda | Sunucuda okunamadı | Eksik |
 |---|---|---|---|---|---|
@@ -11,34 +11,34 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıt
 | Tarımsal araştırma enstitüleri | 30 | 26 | 0 | 0 | 26 |
 | Üniversiteler | 35 | 35 | 35 | 0 | 0 |
 | Bilimsel dergiler | 30 | 30 | 30 | 0 | 0 |
-| Ticaret borsaları | 35 | 35 | 9 | 0 | 26 |
+| Ticaret borsaları | 35 | 35 | 5 | 0 | 30 |
 | İl tarım müdürlükleri | 25 | 25 | 0 | 0 | 25 |
-| Kalkınma ajansları | 15 | 15 | 10 | 0 | 5 |
-| Üretici birlikleri ve kooperatifler | 15 | 15 | 6 | 0 | 9 |
-| Tarım teknolojisi kuruluşları | 10 | 10 | 3 | 0 | 7 |
+| Kalkınma ajansları | 15 | 15 | 7 | 3 | 5 |
+| Üretici birlikleri ve kooperatifler | 15 | 15 | 5 | 1 | 9 |
+| Tarım teknolojisi kuruluşları | 10 | 10 | 2 | 1 | 7 |
 | Meslek kuruluşları | 10 | 10 | 5 | 0 | 5 |
 | Tarımsal haber ve ekonomi kaynakları | 20 | 20 | 12 | 0 | 8 |
-| **Toplam** | 250 | 246 | 123 | 4 | 119 |
+| **Toplam** | 250 | 246 | 114 | 9 | 123 |
 
 ## Merkezi kamu kurumları
 
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
-| Tarım ve Orman Bakanlığı | sunucuda okunamadı | Tarım ve Orman Bakanlığı |
+| Tarım ve Orman Bakanlığı | kanalda | Tarım ve Orman Bakanlığı |
 | TÜİK | kanalda | TÜİK, tuik_sdmx |
-| TAGEM | sunucuda okunamadı | TAGEM |
+| TAGEM | kanalda | TAGEM |
 | TEPGE | eksik | - |
-| DSİ | sunucuda okunamadı | DSİ |
+| DSİ | kanalda | DSİ |
 | MGM | kanalda | mgm, mgm_zirai |
-| TMO | sunucuda okunamadı | TMO |
-| TİGEM | kanalda | TİGEM |
+| TMO | kanalda | TMO |
+| TİGEM | sunucuda okunamadı | TİGEM |
 | TKDK | kanalda | TKDK |
-| TÜBİTAK | kanalda | TÜBİTAK |
+| TÜBİTAK | sunucuda okunamadı | TÜBİTAK |
 | KOSGEB | eksik | - |
 | Et ve Süt Kurumu | eksik | - |
 | TCMB | kanalda | TCMB |
 | TARSİM | eksik | - |
-| TÜRİB | kanalda | TÜRİB |
+| TÜRİB | sunucuda okunamadı | TÜRİB |
 | Ticaret Bakanlığı | kanalda | Ticaret Bakanlığı |
 | Sanayi ve Teknoloji Bakanlığı | eksik | - |
 | Enerji ve Tabii Kaynaklar Bakanlığı | eksik | - |
@@ -48,7 +48,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıt
 | Resmî Gazete | kanalda | Resmî Gazete |
 | TÜRKPATENT | kanalda | TÜRKPATENT |
 | Orman Genel Müdürlüğü | eksik | - |
-| YÖK | kanalda | YÖK |
+| YÖK | sunucuda okunamadı | YÖK |
 
 ## Tarımsal araştırma enstitüleri
 
@@ -160,11 +160,11 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıt
 
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
-| Adana Ticaret Borsası | kanalda | adanatb |
-| Gaziantep Ticaret Borsası | kanalda | gtb |
-| Polatlı Ticaret Borsası | kanalda | ptb |
+| Adana Ticaret Borsası | eksik | - |
+| Gaziantep Ticaret Borsası | eksik | - |
+| Polatlı Ticaret Borsası | eksik | - |
 | Konya Ticaret Borsası | eksik | - |
-| Mersin Ticaret Borsası | kanalda | mtb |
+| Mersin Ticaret Borsası | eksik | - |
 | Tarsus Ticaret Borsası | eksik | - |
 | Şanlıurfa Ticaret Borsası | eksik | - |
 | Diyarbakır Ticaret Borsası | kanalda | Diyarbakır Ticaret Borsası |
@@ -230,7 +230,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıt
 
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
-| Çukurova Kalkınma Ajansı | kanalda | Çukurova Kalkınma Ajansı |
+| Çukurova Kalkınma Ajansı | sunucuda okunamadı | Çukurova Kalkınma Ajansı |
 | Doğu Akdeniz Kalkınma Ajansı | kanalda | Doğu Akdeniz Kalkınma Ajansı |
 | Karacadağ Kalkınma Ajansı | kanalda | Karacadağ Kalkınma Ajansı |
 | İpekyolu Kalkınma Ajansı | kanalda | İpekyolu Kalkınma Ajansı |
@@ -238,11 +238,11 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıt
 | Ahiler Kalkınma Ajansı | kanalda | Ahiler Kalkınma Ajansı |
 | Orta Anadolu Kalkınma Ajansı | eksik | - |
 | Batı Akdeniz Kalkınma Ajansı | kanalda | Batı Akdeniz Kalkınma Ajansı |
-| Güney Ege Kalkınma Ajansı | kanalda | Güney Ege Kalkınma Ajansı |
+| Güney Ege Kalkınma Ajansı | sunucuda okunamadı | Güney Ege Kalkınma Ajansı |
 | Zafer Kalkınma Ajansı | kanalda | Zafer Kalkınma Ajansı |
 | İzmir Kalkınma Ajansı | kanalda | İzmir Kalkınma Ajansı |
 | Trakya Kalkınma Ajansı | eksik | - |
-| Güney Marmara Kalkınma Ajansı | kanalda | Güney Marmara Kalkınma Ajansı |
+| Güney Marmara Kalkınma Ajansı | sunucuda okunamadı | Güney Marmara Kalkınma Ajansı |
 | Orta Karadeniz Kalkınma Ajansı | eksik | - |
 | Kuzeydoğu Anadolu Kalkınma Ajansı | eksik | - |
 
@@ -252,7 +252,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıt
 |---|---|---|
 | Türkiye Tarım Kredi Kooperatifleri | eksik | - |
 | Ulusal Süt Konseyi | kanalda | Ulusal Süt Konseyi |
-| TÜSEDAD | kanalda | TÜSEDAD |
+| TÜSEDAD | sunucuda okunamadı | TÜSEDAD |
 | SETBİR | kanalda | SETBİR |
 | TÜRKİYEM-BİR | eksik | - |
 | BESD-BİR | eksik | - |
@@ -270,7 +270,7 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıt
 
 | Kurum | Durum | Kayıt / kanal |
 |---|---|---|
-| TARMAKBİR | kanalda | TARMAKBİR |
+| TARMAKBİR | sunucuda okunamadı | TARMAKBİR |
 | TÜBİTAK MAM | kanalda | TÜBİTAK MAM |
 | TÜBİTAK BİLGEM | eksik | - |
 | TÜBİTAK TEYDEB | eksik | - |
@@ -325,10 +325,32 @@ Hedef **250**, talimatta adı geçen **246** kurum, kanalı olan **123**, kayıt
 
 Kayıtta Türkiye bölgesinde olup hedef listesinde karşılığı olmayanlar (sayıma girmez, silinmez):
 
+- Anadolu Ege Tarımsal Araştırma Enstitüsü Dergisi
+- Bandırma Ticaret Borsası
+- Beyaz Et Sanayicileri ve Damızlıkçıları Birliği (BESD-BİR)
 - DergiPark ağırlıklı Türkçe tarım makaleleri (OpenAlex)
+- Et ve Süt Kurumu (ESK)
+- Etlik Veteriner Mikrobiyoloji Dergisi
+- Livestock Studies (eski adı Lalahan Hayvancılık Araştırma Enstitüsü Dergisi)
 - MTA
+- Meyve Bilimi (MAREM)
 - OpenAlex Türkiye tarım makaleleri
 - SGK
+- Sağlık Bakanlığı Seyahat Sağlığı
+- Strateji ve Bütçe Başkanlığı Faaliyet Raporları (sp.gov.tr — TOB/TAGEM)
+- TAGEM · Alata Bahçe Kültürleri Araştırma Enstitüsü
+- TAGEM · Atatürk Bahçe Kültürleri Merkez Araştırma Enstitüsü (Yalova)
+- TAGEM · Doğu Akdeniz Geçit Kuşağı Tarımsal Araştırma Enstitüsü (DAGTEM)
+- TAGEM · Ege Tarımsal Araştırma Enstitüsü (ETAE)
+- TAGEM · Gıda ve Yem Kontrol Merkez Araştırma Enstitüsü (Bursa)
+- TAGEM · Karadeniz Tarımsal Araştırma Enstitüsü (KTAE)
+- TAGEM · Koyunculuk Araştırma Enstitüsü
+- TAGEM · Su Ürünleri Merkez Araştırma Enstitüsü (SUMAE)
+- TAGEM · Zirai Mücadele Merkez Araştırma Enstitüsü (ZMMAE)
+- TEPGE ürün raporları (Durum ve Tahmin)
+- Tarım Ekonomisi Araştırmaları Dergisi (TEPGE)
+- Yeşil Ekonomi
+- Yumurta Üreticileri Merkez Birliği (YUM-BİR)
 
 ## Ek hedef: il ve ilçe ziraat odaları
 

@@ -90,8 +90,6 @@ def kaynaklari_oku(cfg, kok):
             continue
         if kaynak["tur"] == "fiyat_json":
             kayitlar.extend(_fiyatlar(yol, kaynak))
-        elif kaynak["tur"] == "borsa_csv":
-            kayitlar.extend(_borsa(yol, kaynak))
         elif kaynak["tur"] == "ekim_json":
             kayitlar.extend(_ekim(yol, kaynak))
         elif kaynak["tur"] == "yem_csv":
@@ -113,22 +111,6 @@ def _fiyatlar(yol, kaynak):
             "kaynak": adres.get(p.get("document")) or str(p.get("document") or kaynak["yol"]),
             "dosya": kaynak["yol"],
         })
-    return out
-
-
-def _borsa(yol, kaynak):
-    out = []
-    with Path(yol).open(encoding="utf-8", newline="") as fh:
-        for satir in csv.DictReader(fh):
-            deger = _sayi(satir.get("ortalama"))
-            if deger is None:
-                deger = _sayi(satir.get("en_az"))
-            out.append({
-                "motor": kaynak["motor"], "sinif": kaynak["sinif"], "anahtar": satir.get("kayit_id") or "",
-                "urun": satir.get("urun_bultendeki") or "", "il": satir.get("il") or "il_yok",
-                "alan": "fiyat", "deger": deger, "birim": satir.get("para_birimi") or "",
-                "kaynak": satir.get("kaynak_url") or kaynak["yol"], "dosya": kaynak["yol"],
-            })
     return out
 
 

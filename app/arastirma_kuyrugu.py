@@ -85,7 +85,6 @@ ENVANTER_BAGI = (
     ("ekonomi", "yılı farklı", "eko-09"),
     ("su", "sulama ücreti", "su-06"),
     ("su", "ETc yok", "su-09"),
-    ("pazar", "borsa fiyatı", "paz-01"),
     ("yem", "enerji değeri", "yem-01"),
     ("thi", "THI", "ikl-11"),
     ("don", "don–ekim", "ikl-07"),

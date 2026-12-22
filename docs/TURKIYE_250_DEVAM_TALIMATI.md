@@ -51,7 +51,7 @@ Sunucuda doğrulanan veriler (13 Aralık 2026, `open_data_records`):
 | Liste sayfası | `liste_url` + `liste_deseni` (`app/liste_okuyucu`) | Haber bağlantıları sayfada ve sayfalarda makine okunur tarih varsa |
 | API | `api` (`app/api_kanallari.py`) | OpenAlex, TCMB vb. |
 | Dergi | `api: openalex_dergi` + `issn` + `okuma_gunu: pazartesi` | Haftalık dergi okuması, DOI ile tekilleştirme |
-| Açık veri ayrıştırıcı | `app/open_data.py` (`borsa`, `uyari`) | Bülten, PDF, XML: sayısal seri (fiyat, yağış) |
+| Açık veri ayrıştırıcı | `app/open_data.py` (`uyari`, `piyasa`) | Bülten, PDF, XML, API: sayısal seri (yağış, AB piyasa fiyatı) |
 | Sunucu keşfi | `config/kaynak_adaylari.json` + `app/kaynak_kesfi.py` | Buluttan açılmayan kurumlar. Günde bir kez sunucuda çalışır |
 
 Ek kurallar:
@@ -124,11 +124,8 @@ Ek kurallar:
 
 ## 5. Kategori kategori sonraki adımlar
 
-**1. Borsa (30 eksik).** En çok sayısal değer burada.
-- Önce Mersin TB (`mersintb.org.tr`, robots serbest): `/bulten/GUNLUK_BULTEN` ve `/bulten/AYLIK_BULTEN` için `app/open_data.py` içine borsa ayrıştırıcısı.
-  - Gaziantep, Polatlı ve Adana ayrıştırıcılarını örnek al.
-  - `source_files` ETag/SHA değişim denetimi korunur.
-- Ardından DNS hatası veren 10 borsanın doğru alan adlarını TOBB listesinden bul, adaylara ekle, sunucu keşfi sonucuna bak.
+**1. Borsa (30 eksik).** Yalnız borsaların haber ve rapor sayfaları okunur. Günlük fiyat bültenleri bu depoya girmez: okuyucuları ve arşivi Çukurova Defteri deposundadır (editör kararı, 22 Aralık 2026).
+- DNS hatası veren 10 borsanın doğru alan adlarını TOBB listesinden bul, adaylara ekle, sunucu keşfi sonucuna bak.
 
 **2. Araştırma enstitüsü (26 eksik, 4 ad boş).**
 - Resmî TAGEM enstitü listesinden boş 4 adı doldur.

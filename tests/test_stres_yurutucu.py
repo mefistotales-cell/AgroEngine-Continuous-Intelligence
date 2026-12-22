@@ -152,7 +152,7 @@ def test_yapilandirma_motorlari_kapsar():
     ad = {g["ad"]: g for g in cfg["gorevler"]}
     assert ad["kaynak_kesfi"]["aralik_dk"] == 24 * 60
     assert ad["kuresel_kesif"]["aralik_dk"] == 24 * 60
-    assert ad["borsa"]["aralik_dk"] == 24 * 60
+    assert "borsa" not in ad  # borsa bültenleri Çukurova Defteri deposunda okunur
     assert ad["piyasa"]["aralik_dk"] == 7 * 24 * 60
     assert ad["derin_arastirma"]["aralik_dk"] == 24 * 60 and ad["derin_arastirma"]["kilitler"] == []
     assert ad["agris"]["aralik_dk"] == 7 * 24 * 60

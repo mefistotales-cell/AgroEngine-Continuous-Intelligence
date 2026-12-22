@@ -112,7 +112,6 @@ Eksik türleri, yedi soruda toplam ve bilgi hazinesini büyütme önceliği sır
 | Maliyet kalemi miktarı | 14 | İl × ürün gübre, mazot, ilaç, tohum ve işçilik kullanım miktarı |
 | Maliyet kalemi fiyatı | 8 | Kaynaklı il girdi fiyatı |
 | DSİ ürün/birlik sulama ücreti | 8 | Sulama birliği tarifeleri |
-| İl borsa işlem fiyatı | 7 | Borsa bülteni (TL/kg, işlem görmüş) |
 | Teknoloji pilotu | 7 | Eşleşen saha/proje tasarımı |
 | Yem besin değeri | 7 | Enerji ve protein kaydı |
 | Don–ekim takvimi | 6 | Çok yıllık ürünlerde çiçeklenme takvimi |
@@ -120,4 +119,4 @@ Eksik türleri, yedi soruda toplam ve bilgi hazinesini büyütme önceliği sır
 | Maliyet kataloğu | 4 | İncir ve Antep fıstığı maliyet kalemleri |
 | Maliyet miktar/fiyat yılı uyuşmuyor | 3 | Aynı yıla ait miktar ve fiyat |
 
-Hiçbir soruda brüt marj üretilmedi. Engel her soruda aynı üçlü: tam maliyet kalemleri, kg/da verim ve il işlem fiyatı.
+Hiçbir soruda brüt marj üretilmedi. Engel her soruda aynıydı: tam maliyet kalemleri ve kg/da verim yoktu. Fiyat olarak TÜİK'in Türkiye geneli üretici fiyatı kullanılır; borsa ve hal fiyatı bu depoda tutulmaz (22 Aralık 2026, Çukurova Defteri deposuna taşındı).

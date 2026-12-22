@@ -38,7 +38,6 @@ ADIM_MOTOR = {
     "kuresel_kesif": ["dunya_kaynak", "cok_dilli"],
     "onarim_kesfi": ["dunya_kaynak"],
     "onarim_adaylari": ["turkiye_kaynak"],
-    "borsa": ["tarim_istatistik"],
     "uyari": ["iklim"],
     "piyasa": ["tarim_istatistik"],
     "hedef_tazeleme": ["turkiye_kaynak"],

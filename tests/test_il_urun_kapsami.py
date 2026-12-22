@@ -1,14 +1,13 @@
-"""il-urun-kapsami: borsa fiyatları, hal kapsamı, 81 il matrisi ve hazine bağlantısı (ağsız)."""
+"""81 il × ürün üretim kapsamı (yalnız TÜİK) ve depo sınırı: borsa ve hal fiyatı AgroEngine'de tutulmaz."""
 import csv
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
 PAZAR = KOK / "datasets" / "pazar"
-FIYAT = list(csv.DictReader(open(PAZAR / "borsa_fiyatlari.csv", encoding="utf-8")))
-HAL = list(csv.DictReader(open(PAZAR / "hal_urun_kapsami.csv", encoding="utf-8")))
-MATRIS = list(csv.DictReader(open(PAZAR / "il_urun_pazar_matrisi.csv", encoding="utf-8")))
+MATRIS = list(csv.DictReader(open(PAZAR / "il_urun_uretim_matrisi.csv", encoding="utf-8")))
 RAPOR = json.loads((PAZAR / "il_urun_kapsami.json").read_text(encoding="utf-8"))
 
 
@@ -19,54 +18,9 @@ def _betik():
     return m
 
 
-def test_kayit_kimligi_tekil_ve_kaynak_https():
-    ids = [r["kayit_id"] for r in FIYAT]
-    assert len(ids) == len(set(ids)) and FIYAT
-    assert all(r["kaynak_url"].startswith("https://") and len(r["kaynak_sha256"]) == 64 for r in FIYAT)
-
-
-def test_islem_yok_sifir_fiyat_degil():
-    for r in FIYAT:
-        if r["islem_durumu"] == "islem_yok":
-            assert r["en_az"] == r["en_cok"] == r["ortalama"] == ""
-        else:
-            assert float(r["en_az"]) > 0 and float(r["en_cok"]) >= float(r["en_az"])
-    assert any(r["islem_durumu"] == "islem_yok" for r in FIYAT)
-
-
-def test_birim_kaynakta_yazmiyorsa_kanit_gerekli_ve_adet_bag_yok():
-    for r in FIYAT:
-        if "kanit_gerekli" in (r["para_birimi"], r["miktar_birimi"]):
-            assert r["birim"] == "kanit_gerekli"
-        else:
-            assert r["birim"] == f'{r["para_birimi"]}/{r["miktar_birimi"]}'
-        assert not any(u in r["miktar_birimi"] for u in ("adet", "bağ"))
-
-
-def test_fiyat_siniflari_ayri_ve_yan_urun_bugday_sayilmaz():
-    m = _betik()
-    assert m.sinif("Buğday kepeği") == ("", "yan_urun")
-    assert m.sinif("Buğday aşur.paketli") == ("", "islenmis")
-    assert m.sinif("Çiğit (Roll.Mak.Top %5 Emp.)") == ("", "yan_urun")
-    assert m.sinif("STANDART DIŞI MISIR") == ("maize", "tahil")
-    assert m.sinif("Roll. Çuk. Std. 1B (51-52R)") == ("cotton", "lif")
-    assert {r["fiyat_sinifi"] for r in FIYAT} >= {"salon_satis", "tmo_alim", "sozlesmeli_geri_alim"}
-
-
-def test_hal_olcu_birimi_addan_ve_fiyat_alinmaz():
-    assert {r["olcu_birimi"] for r in HAL} == {"kg", "adet", "bağ"}
-    for r in HAL:
-        ad = r["urun_bultendeki"].lower()
-        if "(adet)" in ad:
-            assert r["olcu_birimi"] == "adet"
-        if "(bağ)" in ad:
-            assert r["olcu_birimi"] == "bağ"
-        assert r["fiyat"] == "alinmadi"
-        assert not (r["urun_bultendeki"].startswith("Mısır") and r["urun_anahtari"] == "maize")
-
-
 def test_matris_81_il_ve_uretim_durumu_tutarli():
     assert len({r["il"] for r in MATRIS}) == 81
+    assert len({(r["il"], r["urun_anahtari"]) for r in MATRIS}) == len(MATRIS)
     for r in MATRIS:
         if r["uretim_durumu"] == "uretim_var":
             assert float(r["tuik_uretim_ton"]) > 0
@@ -75,37 +29,23 @@ def test_matris_81_il_ve_uretim_durumu_tutarli():
         assert "e+" not in r["tuik_uretim_ton"] + r["ekilen_alan_da"]
 
 
-def test_tuik_kod_karsilastirmasi_ve_cukurova_defteri_ayri():
+def test_dosyalar_tuik_verisinden_yeniden_uretilir(tmp_path):
+    _betik().main(["--cikti", str(tmp_path)])
+    for ad in ("il_urun_uretim_matrisi.csv", "il_urun_kapsami.json"):
+        assert (tmp_path / ad).read_bytes() == (PAZAR / ad).read_bytes(), ad
+
+
+def test_kaydi_olmayan_il_urun_sifir_yazilmaz():
+    m = _betik()
+    r = m.matris("2025", {("A", "wheat"): {"uretim_ton": 5.0}, ("B", "wheat"): {"ekilen_alan_da": 2.5}, ("C", "wheat"): {}})
+    assert [(x["il"], x["tuik_uretim_ton"], x["uretim_durumu"]) for x in r] == [
+        ("A", "5", "uretim_var"), ("B", "", "tuik_tablosunda_yok")]  # C: hiçbir göstergesi yok, satır yok
+
+
+def test_tuik_kod_karsilastirmasi_ve_eksik_hayvan_sayisi():
     t = RAPOR["tuik_kod_karsilastirma"]
     assert (t["paket_kod"], t["ortak"], len(t["yalniz_pakette"])) == (99, 96, 3)
-    assert "AgroEngine veri kapsamı değildir" in RAPOR["cukurova_defteri_icerik_kapsami"]["not"]
     assert RAPOR["hayvansal"]["eksik"] == "hay-11"
-    assert set(RAPOR["borsa_paket_ozet"]) <= {"ayni", "farkli", "dogrulanamadi", "hazinede_var"}
-
-
-def test_hazineye_mukerrersiz_girer(tmp_path):
-    from app import knowledge
-    e = knowledge.from_market()
-    assert len(e) == len(FIYAT) and {x["kind"] for x in e} == {"market_price"}
-    db = tmp_path / "k.duckdb"
-    knowledge.store(db, e, "2026-12-10")
-    knowledge.store(db, knowledge.from_market(), "2026-12-11")
-    import duckdb
-    n = duckdb.connect(str(db)).execute("SELECT count(*) FROM knowledge_entries WHERE kind='market_price'").fetchone()[0]
-    assert n == len(FIYAT)
-
-
-def test_bozuk_satir_hazineye_girmez(tmp_path):
-    from app import knowledge
-    p = tmp_path / "f.csv"
-    satir = dict(FIYAT[0])
-    sifir = dict(satir, kayit_id="x1", islem_durumu="islem_var", en_az="0", en_cok="0")
-    yok_fiyatli = dict(satir, kayit_id="x2", islem_durumu="islem_yok", en_az="5", en_cok="5")
-    with open(p, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, list(satir))
-        w.writeheader()
-        w.writerows([sifir, yok_fiyatli])
-    assert knowledge.from_market(p) == []
 
 
 def test_agrovoc_belirsiz_adlar_dislanir():
@@ -115,3 +55,31 @@ def test_agrovoc_belirsiz_adlar_dislanir():
     assert len(AGROVOC) == 23  # maliyet motoru kapsamı: editör kararı olmadan genişletilmez
     assert {normalize(x) for x in ("thé", "Té", "Tè", "chá", "Tee", "tea", "Ceci", "Linse", "lentille", "damasco")} <= AGROVOC_EXCLUDE
     assert len(RAPOR["agrovoc_aday_kavramlar"]["kavramlar"]) == 9
+
+
+# --- Depo sınırı (AGENTS.md madde 13; editör kararı, 22 Aralık 2026) -----------------------------------------------------
+BULTEN = re.compile(r"adanatb\.org\.tr/(category/)?bultenler|gtb\.org\.tr/(gunluk-bulten|salon-satis)|bulten\.polatliborsa|"
+                    r"mersintb\.org\.tr/(SecilenTarih|bulten)|step borsa\b", re.I)
+
+
+def test_borsa_ve_hal_fiyati_toplayan_kod_ve_veri_yok():
+    """Borsa bülteni okuyan kod ya da borsa/hal fiyat dosyası bu depoya geri gelmez; yeri Çukurova Defteri deposudur."""
+    kod = [p for d in ("app", "scripts") for p in (KOK / d).rglob("*") if p.suffix in (".py", ".sh")]
+    assert len(kod) > 100
+    assert [str(p.relative_to(KOK)) for p in kod if BULTEN.search(p.read_text(encoding="utf-8", errors="replace"))] == []
+    assert sorted(p.name for p in PAZAR.iterdir()) == [
+        "il_urun_kapsami.json", "il_urun_uretim_matrisi.csv", "tuik_uretici_fiyat_aylik.csv", "tuik_uretici_fiyat_manifest.json"]
+
+
+def test_borsa_kaydi_etkin_hafizada_kalmaz(tmp_path):
+    """Arşivdeki eski borsa kaydı silinmez ama editör kararıyla geri çekilir: araştırma onu görmez."""
+    from app import knowledge
+    cekilen = [key for (kind, key) in knowledge.geri_cekilenler() if kind == "market_price"]
+    assert len(cekilen) == 46
+    db = tmp_path / "k.duckdb"
+    p = {"product": "wheat", "market": "Örnek", "date": "2026-12-09", "unit": "TL/kg", "price_class": "salon_satis", "trade_status": "islem_var"}
+    knowledge.store(db, [knowledge.entry("market_price", cekilen[0], p, ["https://ornek.org/b"], origin="curated")], "2026-12-11")
+    assert len(knowledge.latest(db, ["market_price"])) == 1
+    knowledge.store(db, knowledge.from_withdrawals(db), "2026-12-22")
+    assert knowledge.latest(db, ["market_price"]) == []
+    assert len(knowledge.latest(db, ["market_price"], include_withdrawn=True)) == 1  # sürümü tabloda durur

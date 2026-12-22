@@ -46,7 +46,7 @@ Tarama, sınıflama, motor ataması ve devirde her kayıt tek tek işlenir. Atla
 
 Döngü artık indeks kuyruğunu boşuna işaretlemez. `devir` depodaki kayıtları sözleşmeye göre tüketir:
 
-- Ekonomik veri: `config/agroengine_girdi_fiyatlari.json` ve `datasets/pazar/borsa_fiyatlari.csv` fiyatı ortak muhakeme ve agtech'e gider.
+- Ekonomik veri: `config/agroengine_girdi_fiyatlari.json` fiyatı ortak muhakeme ve agtech'e gider.
 - Bölgesel takvim: `config/ekim_dikim_takvimi.json` ekim penceresi ortak muhakeme, hayvancılık ve ekonomik veriye gider. Hayvancılık yalnız yem dosyasındaki adla eşleşen ürünü kullanır.
 - Hayvancılık: `datasets/hayvancilik/yem_besin_degerleri.csv` ölçülmüş besin değeri ekonomik veriye gider. Talep miktarı bu dosyada yoktur; `olculemedi` yazılır.
 

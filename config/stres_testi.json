@@ -525,36 +525,6 @@
    "il_kapsami": "il_kayitta"
   },
   {
-   "ad": "borsa",
-   "motorlar": [
-    "tarim_istatistik",
-    "ekonomik_hesap"
-   ],
-   "tur": "ag",
-   "gundem_alani": "diger",
-   "kilitler": [
-    "db"
-   ],
-   "aralik_dk": 1440,
-   "zaman_asimi_sn": 900,
-   "komut": [
-    "{PY}",
-    "-m",
-    "app.open_data",
-    "borsa",
-    "--archive",
-    "{DB}",
-    "--out",
-    "{OUT}/open-data",
-    "--son",
-    "{DUR}/borsa-son.json"
-   ],
-   "gundem_neden": "diger_konulari:pazar",
-   "kaynak": "app.open_data",
-   "kapsam": "ticaret_borsasi",
-   "il_kapsami": "kaynak_listesi"
-  },
-  {
    "ad": "uyari",
    "motorlar": [
     "iklim"
