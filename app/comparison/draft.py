@@ -316,7 +316,7 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
     writer = writer or model_router.LAST_PROVIDER.get("name")
     bagimsiz = True
     if reviewer is None:
-        # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı model; o da yoksa yazan sağlayıcının ikinci bakışı.
+        # Son denetim: önce denetçi (model_router.DENETCILER), yoksa yazandan farklı model; o da yoksa yazan sağlayıcının ikinci bakışı.
         def reviewer(payload, system, validate):
             nonlocal bagimsiz
             metin, bagimsiz = model_router.denet(sor, payload, system, validate, writer)

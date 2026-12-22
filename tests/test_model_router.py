@@ -20,7 +20,7 @@ def clean(monkeypatch):
 def test_order_uses_only_configured_and_preferred_first(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "g")
     monkeypatch.setenv("GROQ_API_KEY", "q")
-    assert r.order() == ["groq"]  # Gemini geçici olarak varsayılan sırada değil (kota)
+    assert r.order() == ["gemini", "groq"]
     assert r.order({"GEMINI_API_KEY": "g", "GROQ_API_KEY": "q", "MODEL_ORDER": "groq,gemini"}) == ["groq", "gemini"]
     monkeypatch.setenv("ANTHROPIC_API_KEY", "c")
     assert "claude" not in r.order()  # sıfır harcama varsayılan açık
@@ -120,12 +120,11 @@ def test_zero_spend_default_blocks_billable_even_when_requested(monkeypatch):
     assert r.order(env | {"ZERO_SPEND": "0", "MODEL_PROVIDER": "claude"})[0] == "claude"
 
 
-def test_claude_is_manager_only_final_review():
+def test_denetci_gemini_sonra_claude_yazmaz():
     env = {"ANTHROPIC_API_KEY": "c", "GROQ_API_KEY": "q", "GEMINI_API_KEY": "g"}
-    assert "claude" not in r.order(env)              # yazma ve sınıflandırma: yalnızca ücretsizler
-    assert "gemini" not in r.order(env)
-    assert r.review_order(env | {"CLAUDE_REVIEW": "0"}) == ["groq"]
-    assert r.review_order(env) == ["claude", "groq"]  # izinle son denetim Claude
+    assert r.order(env) == ["gemini", "groq"]        # Claude yazmaz
+    assert r.review_order(env | {"CLAUDE_REVIEW": "0"}) == ["gemini", "groq"]
+    assert r.review_order(env) == ["gemini", "claude", "groq"]  # kapalı değilse Claude, Gemini'nin arkasında denetler
     assert r.review_order({"GROQ_API_KEY": "q"}) == ["groq"]
 
 
@@ -248,8 +247,29 @@ def test_bekleme_suresi_uzun_hesap_adiyla_kesilmez(monkeypatch):
 def test_editorun_kapattigi_saglayici_hicbir_sirada_yok(monkeypatch):
     monkeypatch.delenv("MODEL_KAPALI")
     env = {"ANTHROPIC_API_KEY": "c", "GROQ_API_KEY": "q", "OPENROUTER_API_KEY": "o", "DEEPSEEK_API_KEY": "d", "PAID_PROVIDERS": "deepseek",
-           "MODEL_ORDER": "deepseek,groq,openrouter"}
-    assert r.order(env) == ["deepseek"] and r.review_order(env) == ["claude", "deepseek"]
+           "GEMINI_API_KEY": "g", "MODEL_ORDER": "deepseek,groq,openrouter"}
+    assert r.order(env) == ["deepseek"] and r.review_order(env) == ["gemini", "deepseek"], "Claude kapalı (kredisi bitti): denetçi Gemini"
+    assert r.autonomous_order({k: v for k, v in env.items() if k != "MODEL_ORDER"}) == ["deepseek", "gemini"]
+
+
+@pytest.mark.parametrize("kota, bekler", [("GenerateRequestsPerMinutePerProjectPerModel-FreeTier", True), ("GenerateRequestsPerDayPerProjectPerModel-FreeTier", False)])
+def test_gemini_dakikalik_sinirda_beklenir_gunlukte_sonraki_modele_gecilir(monkeypatch, kota, bekler):
+    """Gemini iki sınırda da "exceeded your current quota" der; dakikalık dolunca model bütün adım boyunca atlanıyordu."""
+    import io
+    import urllib.error
+    from app import model_draft as md
+    govde = {"error": {"code": 429, "message": "You exceeded your current quota, please check your plan and billing details.", "details": [
+        {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [{"quotaId": kota}]},
+        {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "22s"}]}}
+
+    def ac(*a, **k):
+        raise urllib.error.HTTPError("https://ornek.test", 429, "x", {}, io.BytesIO(json.dumps(govde).encode()))
+    monkeypatch.setattr(md.urllib.request, "urlopen", ac)
+    with pytest.raises(RuntimeError) as h:
+        md._post("https://ornek.test", {}, {})
+    hata = str(h.value)
+    assert r.rate_limited(hata) is bekler and bool(md.ROTATE.search(hata)) is not bekler
+    assert not bekler or r.bekleme_suresi(hata) == 23
 
 
 @pytest.mark.parametrize("sira, claude_calisir, beklenen", [

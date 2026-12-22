@@ -454,3 +454,18 @@ def test_groq_request_too_large_shrinks_input_before_rotating(monkeypatch):
     payload = {"evidence": {"sources": [{"excerpt": "kelime " * 2000}]}}
     assert _json.loads(md.groq(payload))["draft"] == "D"
     assert len(sizes) == 2 and sizes[1] < sizes[0]
+
+
+def test_gemini_liste_hatasi_kodu_ve_nedeni_yazar_anahtari_yazmaz(monkeypatch):
+    import io
+    import json
+    import urllib.error
+    import pytest
+    from app import model_draft
+
+    def ac(*a, **k):
+        raise urllib.error.HTTPError("https://ornek.test", 400, "x", {}, io.BytesIO(json.dumps({"error": {"message": "API key not valid: gizli-deger"}}).encode()))
+    monkeypatch.setattr(model_draft.urllib.request, "urlopen", ac)
+    with pytest.raises(RuntimeError) as h:
+        model_draft.gemini_models("gizli-deger")
+    assert "HTTP 400 API key not valid" in str(h.value) and "gizli-deger" not in str(h.value)

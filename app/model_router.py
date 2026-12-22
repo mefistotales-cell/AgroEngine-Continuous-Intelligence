@@ -1,6 +1,6 @@
 """Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota.
 
-- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan DEFAULT_ORDER (deepseek, groq, openrouter, claude).
+- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan DEFAULT_ORDER (deepseek, gemini, groq, openrouter, claude).
   Ollama varsayılan sırada değildir (bulut kredisi gerekir, 4 GB sunucuda yerel model çalışmaz);
   MODEL_ORDER ya da MODEL_PROVIDER ile açıkça seçilebilir.
   MODEL_PROVIDER verilirse o sağlayıcı başa alınır; diğerleri yedek kalır.
@@ -22,16 +22,16 @@ from app import model_draft as md
 
 # Ücretsiz modeller önce; Claude (ücretli) yalnızca ücretsizler başarısız olunca ve günlük bütçe içinde.
 # SambaNova artık ödeme yöntemi istiyor (HTTP 402, 7 Aralık 2026): ücretlendirilebilir sayılır, varsayılan sırada değil.
-# Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini (kota) geçici
-# olarak devre dışı; MODEL_ORDER ile yeniden eklenebilir. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
+# Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini
+# 22 Aralık 2026'da geri alındı: DeepSeek'in denetçisi ve yazımda yedeği. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
 # DeepSeek (ücretli, ön ödemeli 12 USD; pilot dönemi): editör kararıyla (11 Aralık 2026) İLK sırada. Yalnız
 # PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ayrıca uygulanır,
 # taban altında ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
 # Mistral varsayılan sıradan çıkarıldı (11 Aralık 2026, editör): hesap bütün modellerde HTTP 402 veriyor;
 # MODEL_ORDER ile yeniden eklenebilir.
-DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
-# Otonom sunucu döngüsü sırası (editör kararı, 21 Aralık 2026): DeepSeek → Claude, ardından ücretsiz yedekler.
-AUTONOMOUS_ORDER = ("deepseek", "claude", "groq", "openrouter")
+DEFAULT_ORDER = ("deepseek", "gemini", "groq", "openrouter", "claude")
+# Otonom sunucu döngüsü sırası (editör kararı, 22 Aralık 2026): DeepSeek → Gemini, ardından açılırsa ötekiler.
+AUTONOMOUS_ORDER = ("deepseek", "gemini", "claude", "groq", "openrouter")
 PAID = {"claude", "deepseek"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.
@@ -40,11 +40,12 @@ BILLABLE = PAID | {"ollama", "sambanova"}
 # DeepSeek'in 2 USD bakiye tabanı ayrı bir korumadır ve durur (app/model_draft.py).
 
 
-# Claude "yönetici" rolündedir: yazma ve sınıflandırma yapmaz, yalnızca son bağımsız denetimi yapar (günlük bütçeyle).
-REVIEWER = "claude"
-# Editör kararı (22 Aralık 2026: "Claude kullan ya da DeepSeek", "Groq kullanma şimdi"): ücretsiz sağlayıcılar kapalı. Aynı günün denemesinde
-# süzgeci geçen dört yazının dördü, denetçi Groq'un kotası dolduğu için beklemişti. MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
-KAPALI = "groq,openrouter"
+# Denetçiler yazandan önce denenir, sırayla. Editör kararı (22 Aralık 2026): "Claude bitmiş, kullanma; DeepSeek ve Gemini'ye geç." Yazan DeepSeek,
+# denetleyen Gemini. Claude'un kredisi yüklenince MODEL_KAPALI'dan çıkarmak yeter: Gemini'nin arkasında yine denetler, yazmaz.
+DENETCILER = ("gemini", "claude")
+# Kapalı sağlayıcılar hiç çağrılmaz. Groq ve OpenRouter: "Groq kullanma şimdi" (22 Aralık 2026; denetçi Groq'un kotası dolduğu için dört yazı
+# beklemişti). MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
+KAPALI = "groq,openrouter,claude"
 
 
 def kapali() -> set[str]:
@@ -52,15 +53,11 @@ def kapali() -> set[str]:
 
 
 def review_order(env=None):
-    """Son denetim sırası: Claude (anahtar varsa; CLAUDE_REVIEW=0 kapatır) önce, sonra ötekiler.
-    Sıfır harcama kipinde bile Claude'a yalnızca bu rolde ve günlük bütçe içinde izin verilir."""
+    """Son denetim sırası: anahtarı olan ve kapalı olmayan denetçiler, sonra ötekiler. CLAUDE_REVIEW=0 Claude'u ayrıca kapatır."""
     env = os.environ if env is None else env
-    free = order(env)
-    # Maliyet izni: editör 22 Aralık 2026'da Claude'un kullanılmasını istedi ve günlük sınırı kaldırdı.
-    allowed = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("1", "true", "evet", "yes", "on")
-    if not allowed or not env.get(KEYS[REVIEWER][0]):
-        return free
-    return [REVIEWER] + [n for n in free if n != REVIEWER]
+    claude_olur = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("1", "true", "evet", "yes", "on")
+    once = [n for n in DENETCILER if env.get(KEYS[n][0]) and n not in kapali() and (n != "claude" or claude_olur)]
+    return once + [n for n in order(env) if n not in once]
 
 
 def zero_spend(env=None):
@@ -91,7 +88,7 @@ def providers():
 
 
 def autonomous_order(env=None):
-    """Otonom döngü sağlayıcı sırası: MODEL_ORDER verilmediyse DeepSeek → Claude → ücretsiz yedekler.
+    """Otonom döngü sağlayıcı sırası: MODEL_ORDER verilmediyse DeepSeek → Gemini → ötekiler.
 
     Anahtar ya da maliyet izni yoksa boş/yedek liste döner (asla çökmez)."""
     base_env = dict(os.environ if env is None else env)
