@@ -24,7 +24,7 @@ import statistics
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from app import ai_kopru, dongu_hafizasi, kusur_kaydi
+from app import ai_kopru, dongu_hafizasi, hazine_temizligi, kusur_kaydi
 from app.consistency import open_archive_db
 from app.motor_sayim import ADIM_ADI, adim_satirlari
 
@@ -56,7 +56,7 @@ URETIM = {
     "varsayim": ("varsayim.json", "oneri", ("yeni",), 4, 4),
 }
 # Hafızaya düzenli yazması beklenen bilgi türleri ve en uzun sessizlik (gün). Listede olmayan tür kendi geçmişiyle ölçülür.
-BEKLENEN_GUN = {"development": 2, "research": 2, "source_reliability": 2, "technology": 3}
+BEKLENEN_GUN = {"development": 2, "research": 2, "technology": 3}
 TUR_ADI = {"development": "haber ve gelişme", "research": "araştırma", "technology": "yenilik",
            "source_reliability": "kaynak güvenilirliği", "institutional_gap": "kurumsal eksik",
            "recommendation_outcome": "öneri sonucu"}
@@ -155,13 +155,15 @@ class Baglam:
         return {"uretim": uretim, "arsiv": self._taban_sayimi(), "sure": sure}
 
     def _taban_sayimi(self):
-        """Döngü başındaki hazinenin satır sayıları; hazine tazelenemediyse boş (yerel kopya karşılaştırılmaz)."""
+        """Döngü başındaki hazineye bugüne kadar girmiş satır (duran + temizlenen, app/hazine_temizligi.py): yalnız büyür.
+        Hazine tazelenemediyse boş (yerel kopya karşılaştırılmaz)."""
         taban = self.kosu_dizini / "baseline.duckdb"
         if self.bu_kosu.get("archive_refresh") != "ok" or not taban.is_file():
             return {}
         with open_archive_db(str(taban), read_only=True) as t:
             var = {r[0] for r in t.execute("SHOW TABLES").fetchall()}
-            return {x: t.execute(f'SELECT count(*) FROM "{x}"').fetchone()[0] for x in BUYUYEN if x in var}
+            temiz = hazine_temizligi.temizlenen(t)
+            return {x: t.execute(f'SELECT count(*) FROM "{x}"').fetchone()[0] + temiz.get(x, 0) for x in BUYUYEN if x in var}
 
     def _olcum_gecmisi(self):
         """En yeniden eskiye [(koşu, ölçüm)], bu koşu başta."""
@@ -206,7 +208,7 @@ def tanimsiz_tablo(b):
 
 
 def arsiv_azaldi(b):
-    """Hazine yalnız büyür. Bir tablonun satırı önceki döngüdekinden azsa kayıt kaybolmuştur."""
+    """Hazine yalnız büyür. Bir tablonun satırı (temizlenenler dahil) önceki döngüdekinden azsa kayıt kaybolmuştur."""
     onceki = next((o["arsiv"] for k, o in b.olcumler[1:] if o.get("arsiv")), None)
     if not onceki or not b.olcum["arsiv"]:
         return []
@@ -218,6 +220,16 @@ def arsiv_azaldi(b):
                              f"{n} satırdan {simdi if simdi is not None else 0} satıra indi",
                              "Son yedekle karşılaştırılmalı; yazan iş durdurulup kayıp satırlar geri alınmalı."))
     return out
+
+
+def temizlik_durdu(b):
+    """Hazine temizliği GitHub'daki arşiv yazımında çalışır; durduğunu ya da hata verdiğini kendi kaydından okuruz."""
+    if "temizlik_kaydi" not in b.tablolar:
+        return []
+    return [bulgu("temizlik_durdu", sinif, "P2", "Bilgi hazinesinin gereksiz kayıt temizliği yapılamadı.", neden,
+                  "app/konu_kapisi.py kuralı ve son eklenen kaynaklar incelenmeli.") for sinif, neden in b.db.execute(
+                      "SELECT sinif, any_value(neden) FROM temizlik_kaydi WHERE durum <> 'tamam' AND gun >= ? GROUP BY sinif ORDER BY sinif",
+                      [b.simdi.date() - timedelta(days=2)]).fetchall()]
 
 
 def tekrar_is(b):
@@ -391,7 +403,7 @@ def yavas_adim(b):
     return out
 
 
-KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim,
+KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim,
             uretim_durdu, sessiz_kaynak, kuyruk, yavas_adim)
 
 
