@@ -708,6 +708,11 @@ def data_kapisi(arsiv_dizini, *, sinir=DATA_DOSYA_SINIRI, parquet_zorunlu=()):
                 ihlaller.append(f"file={HAZINE_ALT}/{k['dosya']} status=PARQUET_DOSYASI_YOK tablo={t}")
     for r in raporlar:
         print("DATA_KAPISI", json.dumps(r, ensure_ascii=False))
+    if not ihlaller and (hazine_klasoru(base) / MANIFEST).exists():  # bozuk dizinde kayıt karşılaştırılmaz
+        from app import azalma_kapisi
+        azalma = azalma_kapisi.denetle(hazine_klasoru(base))
+        print("AZALMA_KAPISI", json.dumps(azalma, ensure_ascii=False))
+        ihlaller += azalma_kapisi.ihlaller(azalma)
     if ihlaller:
         raise GecisHatasi("data yazım kapısı reddetti: " + "; ".join(ihlaller))
     return raporlar
@@ -751,7 +756,7 @@ def main(argv=None):
     gd = sub.add_parser("gecis-dogrula", help="geçiş: Parquet hazine ile eski DuckDB aynı mı (yalnız okur)")
     gd.add_argument("arsiv_dizini")
     gd.add_argument("--ad", action="append", default=[])
-    dk = sub.add_parser("data-kapisi", help="geçiş: data dalına gidecek dizinde 90 MB üstü/WAL/yarım dosya var mı")
+    dk = sub.add_parser("data-kapisi", help="geçiş: data dalına gidecek dizinde 90 MB üstü/WAL/yarım dosya ya da eksilen kayıt var mı")
     dk.add_argument("arsiv_dizini")
     dk.add_argument("--sinir", type=int, default=DATA_DOSYA_SINIRI)
     dk.add_argument("--parquet-zorunlu", action="append", default=[])
