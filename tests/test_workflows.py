@@ -25,6 +25,17 @@ def test_live_network_steps_guarded_on_pull_request():
     assert len(fast) == 1 and "tests/test_category_classifier.py" in fast[0]["run"] and "curl" not in fast[0]["run"]
 
 
+def test_tam_test_ayri_iste_ve_arsiv_yazimi_onu_bekler():
+    """Testler okumanın süresini yemez; test geçmeden ya da okuma bitmeden arşive yazılmaz."""
+    isler = WF["jobs"]
+    tam = [ad for ad, i in isler.items() for s in i["steps"] if s.get("run", "").strip() == "python -m pytest -q"]
+    assert tam == ["kod-testi"]
+    assert set(isler["persist-memory"]["needs"]) == {"intake", "kod-testi"}
+    assert not any(k in isler["persist-memory"]["if"] for k in ("always()", "failure()", "cancelled()"))
+    assert not any(s.get("continue-on-error") for s in isler["kod-testi"]["steps"]) and not isler["kod-testi"].get("continue-on-error")
+    assert "needs.gate.outputs.run == 'true'" in isler["kod-testi"]["if"] and isler["kod-testi"]["permissions"] == {"contents": "read"}
+
+
 def test_required_check_name_unchanged():
     assert "intake" in WF["jobs"]
 
