@@ -10,6 +10,8 @@ on:
       en_cok:
         description: Motor başına en çok iş
         default: '3'
+  push:  # geçici: birleştirmeden önce kaldırılır
+    branches: [ai/claude/dunya-kapsami]
 permissions:
   contents: read
 concurrency:
