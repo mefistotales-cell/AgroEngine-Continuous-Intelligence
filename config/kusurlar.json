@@ -702,7 +702,9 @@
       },
       "oncelik": "P1",
       "durum": "düzeltiliyor",
-      "duzeltme_pr": [],
+      "duzeltme_pr": [
+        595
+      ],
       "regresyon_testi": [
         "tests/test_dongu_hafizasi.py::test_kuyruktaki_is_ertesi_dongude_yeniden_yapilmaz",
         "tests/test_dongu_hafizasi.py::test_gunluk_yapay_zeka_siniri_donguler_arasinda_sayilir",
@@ -739,7 +741,9 @@
       },
       "oncelik": "P2",
       "durum": "düzeltiliyor",
-      "duzeltme_pr": [],
+      "duzeltme_pr": [
+        595
+      ],
       "regresyon_testi": [
         "tests/test_dongu_hafizasi.py::test_paket_dosya_kaydini_tazeler_eskisiyle_geri_almaz"
       ],
