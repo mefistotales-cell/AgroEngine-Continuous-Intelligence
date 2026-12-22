@@ -1,4 +1,5 @@
-"""İlk parti kanıtı: alıntı zorunlu, açıklandı yalnız G3/G4, ağ yok."""
+"""Grup kanıtı: alıntı zorunlu, açıklandı yalnız G3/G4 ya da nedeni yazan resmî belge, ağ yok."""
+import copy
 import json
 from pathlib import Path
 
@@ -10,26 +11,30 @@ from app import cause_evidence as ce
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_batch_is_sourced_and_not_explained():
+def test_batch_is_sourced_and_explained_only_by_official_documents():
     data = ce.load()
     schema = json.loads((ROOT / "config/schemas/cause_evidence.schema.json").read_text(encoding="utf-8"))
     jsonschema.validate(data, schema)
     assert ce.problems(data) == []
     done = ce.evaluate(data)
     by_key = {g["group_key"]: g for g in done["groups"]}
-    assert len(by_key) == 10
-    assert all(g["durum"] != "açıklandı" for g in done["groups"])
-    assert by_key["yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş"]["sentence"] == "Neden bilinmiyor."
+    assert len(by_key) == 21
+    acik = [g for g in done["groups"] if g["durum"] == "açıklandı"]
+    assert len(acik) == 15 and {g["dayanak"] for g in acik} == {"resmî kaynak"}
+    # Resmî belge güveni yükseltmez; cümle bağımsız ölçüm iddia etmez, alıntıyı ve yerini taşır.
+    assert all(g["confidence"] == "G1" and "ölçülmedi" in g["sentence"] and "«" in g["sentence"] and g["kaynaklar"] for g in acik)
+    kiraz = by_key["yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş"]
+    assert "Ek-2, sıra 10: «Kiraz»" in kiraz["sentence"] and "Vişne" not in kiraz["sentence"] and len(kiraz["kaynaklar"]) == 2
     kayisi = by_key["yaygin:2025:01_24_23_00_01:crop_production:Ton:düşüş"]
-    assert kayisi["confidence"] == "G1" and kayisi["etiket"] == ce.CAUSAL_ONLY and kayisi["durum"] != "açıklandı"
-    assert all(g["etiket"] == "" for k, g in by_key.items() if k != kayisi["group_key"])
-    seftali = by_key["yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş"]
-    assert seftali["durum"] == "aday" and seftali["confidence"] == "G1"
-    assert "kanıt yetersiz" in seftali["sentence"] and "Aday neden" not in seftali["sentence"]
+    assert kayisi["durum"] == "açıklandı" and not any("mgm.gov.tr" in u for u in kayisi["kaynaklar"])  # bağlam alıntısı kaynak sayılmaz
+    assert all(g["etiket"] == "" for g in by_key.values())
+    mercimek = by_key["yaygin:2025:lentil:crop_production:Ton:düşüş"]
+    assert mercimek["durum"] == "aday" and "kanıt yetersiz" in mercimek["sentence"] and "Aday neden" not in mercimek["sentence"]
     assert all(g["g3"] == "kanıt yetersiz" for g in done["groups"])  # katı G3: hiçbir grupta iki bağımsız K1 yok
     arpa = by_key["yaygin:2025:barley:crop_yield:Kg_Dekar:düşüş"]
     # Katı kural: yıl, ürün ve ölçü aynı alıntıda olmalı; eskiden aynı adresteki alıntılar birleşip G2 veriyordu.
-    assert arpa["confidence"] == "G1" and arpa["durum"] == "aday" and arpa["sentence"].startswith("Öngörü")
+    # Neden ABD ve FAO belgelerinden gelir; TMO öngörüsü cümleye girmez.
+    assert arpa["confidence"] == "G1" and arpa["durum"] == "açıklandı" and "öngörülüyor" not in arpa["sentence"]
     assert by_key["yaygin:2025:lentil:crop_production:Ton:düşüş"]["confidence"] == "G1"
     for key in (
         "yaygin:2022:barley:crop_yield:Kg_Dekar:artış",
@@ -121,6 +126,9 @@ def test_sources_are_not_combined_across_quotes():
 def test_no_cause_sentence_without_causality_evidence():
     data = ce.load()
     group = data["batch"][0]  # kiraz 2025
+    data["evidence"] = [e for e in data["evidence"] if e["id"] not in ("e-karar-10396", "e-usda-kiraz")]
+    for row in data["links"]:
+        row["evidence_ids"] = [i for i in row["evidence_ids"] if i in {e["id"] for e in data["evidence"]}]
     data["evidence"] += [
         _ev("e-test-a", "mgm", "K1", quote="2025 yılında kiraz üretimi yüzde 30 azaldı.", retrieved_at="2026-12-09",
             source_id="x", publisher="Test A", locator="s. 1", doc_date="2025"),
@@ -140,6 +148,56 @@ def test_no_cause_sentence_without_causality_evidence():
         assert done["durum"] == "açıklandı" and done["sentence"].startswith("Aday neden kaynaktan.")
     finally:
         ce.problems = _no_catalog
+
+
+DON = {"group_key": "yaygin:2025:x:crop_production:Ton:düşüş", "year": "2025", "tokens": ["armut", "pear"], "metric_tokens": ["üretim", "production"]}
+
+
+def _resmi(quote, ekler=None, group=DON, yayimci="resmi-gazete", **kw):
+    row = {**_ev("r", "resmi-gazete", "K2", quote=quote, nedensellik=True, source_id="s"), **kw, **({"ekler": ekler} if ekler else {})}
+    return bool(ce.resmi_neden([row], group, {"s": yayimci}))
+
+
+def test_official_document_explains_only_when_it_states_product_year_cause_and_effect():
+    tam = "2025 yılında zirai don nedeniyle armut ürünleri hasar gördü."
+    assert _resmi(tam)
+    assert _resmi("2025 yılında zirai don nedeniyle EK-2 ürünlerinde hasar tespit edildi.", [{"locator": "Ek-2", "quote": "Armut"}])
+    for eksik in ("2025 yılında zirai don nedeniyle ayva ürünleri hasar gördü.", "Zirai don nedeniyle armut ürünleri hasar gördü.",
+                  "2025 yılında armut ürünleri hasar gördü.", "2025 yılında armut bahçelerinde zirai don görüldü.",
+                  "2025 yılında uygun yağış nedeniyle armut üretimi arttı."):
+        assert not _resmi(eksik), eksik
+
+
+def test_official_path_refuses_news_forecast_context_and_unofficial_publishers():
+    tam = "2025 yılında zirai don nedeniyle armut ürünleri hasar gördü."
+    assert not _resmi(tam, yayimci="turk-tarim-orman-dergisi")
+    for alan in ({"news": True}, {"ongoru": True}, {"stance": "bağlam"}, {"stance": "çürütür"}, {"nedensellik": False}, {"primary": False}):
+        assert not _resmi(tam, **alan), alan
+
+
+def test_relative_year_needs_the_heading_of_the_same_document():
+    alinti = "Turkey production is projected to rise as it recovers from last year’s frost damage."
+    assert _resmi(alinti, [{"locator": "başlık", "quote": "2026/27 Fresh Pear Highlights"}], yayimci="usda-fas")
+    assert not _resmi(alinti, [{"locator": "başlık", "quote": "2025/26 Fresh Pear Highlights"}], yayimci="usda-fas")
+    assert not _resmi(alinti, yayimci="usda-fas")
+    # "pear" sözcük başında aranır: "appear" ürün adı sayılmaz.
+    assert not _resmi("In 2025 frost damage did not appear to reduce production.", yayimci="usda-fas")
+
+
+def test_crop_damage_does_not_explain_sown_area():
+    alan = {**DON, "group_key": "yaygin:2025:x:harvested_area:Dekar:düşüş", "metric_tokens": ["alan"]}
+    assert not _resmi("2025 yılında zirai don nedeniyle armut ürünleri hasar gördü.", group=alan)
+
+
+def test_extra_quote_is_bounded_and_reverified():
+    data = copy.deepcopy(ce.load())
+    ev = next(e for e in data["evidence"] if e["id"] == "e-usda-armut")
+    metin = ev["quote"] + " " + ev["ekler"][0]["quote"]
+    tek = {**data, "evidence": [ev]}
+    assert ce.reverify(tek, lambda u: metin)[0]["verification"] == "doğrulandı"
+    assert ce.reverify(tek, lambda u: ev["quote"])[0]["verification"] == "reddedildi"
+    ev["ekler"][0]["quote"] = "x" * 201
+    assert any("ek alıntı" in p for p in ce.problems(data))
 
 
 def test_class_belongs_to_the_document_not_the_publisher():

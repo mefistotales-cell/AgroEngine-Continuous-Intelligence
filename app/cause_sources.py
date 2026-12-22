@@ -42,6 +42,7 @@ LOCKED_RULES = {
     "ai_writes_causes": False,
     "quote_max_chars": 400,
     "explained_confidence": ["G3", "G4"],
+    "official_cause_explains": True,  # editör kararı, 22 Aralık 2026
     "news_max_confidence": "G1",
     "no_source_sentence": "neden bilinmiyor",
     "data_definition_always_candidate": True,
