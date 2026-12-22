@@ -258,14 +258,15 @@ SAGLAYICILAR = {"openalex": openalex_ara, "europepmc": europepmc_ara, "crossref"
 
 
 def openalex_doi(ist, dois):
-    """DOI listesi → {doi: normalize kayıt} (özet, dil, ülke, açık kopya tamamlamak için). 50'lik gruplar."""
+    """DOI listesi → {doi: normalize kayıt} (özet, dil, ülke, açık kopya tamamlamak ve geri çekilmeyi görmek
+    için). 50'lik gruplar."""
     out = {}
     dois = [d for d in dict.fromkeys(d.lower() for d in dois if d)]
     for i in range(0, len(dois), 50):
         url = "https://api.openalex.org/works?" + _up.urlencode(
             {"filter": "doi:" + "|".join(dois[i:i + 50]), "per-page": 50,
              "select": "id,doi,title,language,publication_year,open_access,abstract_inverted_index,authorships,"
-                       "primary_location,locations,best_oa_location"}, safe=":,|/")
+                       "primary_location,locations,best_oa_location,is_retracted"}, safe=":,|/")
         for w in ist.json(url).get("results", []):
             loc = w.get("primary_location") or {}
             kop = [x.get("landing_page_url") or x.get("pdf_url") for x in w.get("locations") or [] if x.get("is_oa")]
@@ -275,5 +276,5 @@ def openalex_doi(ist, dois):
                        (loc.get("source") or {}).get("display_name"),
                        [c for a in w.get("authorships") or [] for c in a.get("countries") or []], [x for x in kop if x])
             if k["doi"]:
-                out[k["doi"]] = k
+                out[k["doi"]] = {**k, "geri_cekildi": bool(w.get("is_retracted"))}
     return out
