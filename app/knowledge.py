@@ -7,6 +7,7 @@ destek, araştırma ve saha denemesi, üretim maliyeti, yatırım, editör düze
 Kaynaksız kayıt kabul edilmez (yalnızca sistemin kendi ölçtüğü güvenilirlik ve editör kayıtları hariç).
 Yayın yapmaz.
 """
+from app import bulgu_kapisi
 from app.consistency import open_archive_db
 import argparse
 import hashlib
@@ -739,14 +740,19 @@ def from_cozum_kesfi(output, en_cok_gorev=5):
             baslik = str(a.get("baslik") or "").strip()[:300]
             if not baslik:
                 continue
-            ilk_cozum = str((cozumler[0] or {}).get("cumle") if isinstance(cozumler[0], dict) else cozumler[0])[:400]
+            secilen = bulgu_kapisi.sec(cozumler)
+            if not secilen:
+                continue
+            ilk_cozum = str(secilen["cumle"])[:600]
             subjects = [s for s in (urun, konu) if s]
             olculmus = sum(1 for c in cozumler if isinstance(c, dict) and c.get("tur") == "olculmus_etki")
             anahtar = f"kesif:{doi or str(a.get('anahtar') or baslik)[:80]}|{gorev_id}"
             payload = {
                 "title": baslik,
                 "subjects": subjects or ["tarım"],
-                "finding": ilk_cozum or "aday çözüm özeti",
+                "finding": ilk_cozum,
+                "finding_type": bulgu_kapisi.tur(ilk_cozum, secilen.get("tur") or "nitel_etki"),
+                "revision": int(bulgu_kapisi.SURUM),  # aynı gün yazılan eski kapı sürümünün önüne geçer
                 "location": il or "-",
                 "design": "aday çözüm özeti (cozum_kesfi)",
                 "verification": "künye",

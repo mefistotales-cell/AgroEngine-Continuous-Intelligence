@@ -89,7 +89,7 @@ def test_gunluk_sirayla_doner_ve_yalniz_yeni_bulguyu_yazar(tmp_path, monkeypatch
 
     def ara(ist, q, t, yildan=2005):
         aranan.append((q["no"], yildan))
-        return [_aday(q["arama"], q["arama"], cumle=f"{q['arama']} rose by 20%", ulkeler=["TR"])]
+        return [_aday(q["arama"], q["arama"], cumle=f"Response to {q['arama']} rose by 20%", ulkeler=["TR"])]
     monkeypatch.setattr(st, "ara", ara)
     r = st.gunluk(tmp_path / "o", db, date(2026, 12, 23), adet=2, istemci=object())
     assert r["aranan"] == 2 and r["yeni_bulgu"] == 1 and aranan == [(1, 2025), (2, 2025)]
