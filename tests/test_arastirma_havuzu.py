@@ -110,6 +110,52 @@ def test_iki_okuyucu_ayri_karar_verirse_yayin_sayilmaz(kur):
     assert (h["okunan"], h["yayin"], h["okuyucular_uyusmadi"]) == (7, 6, 1)
 
 
+def test_ikinci_okuyucu_yayinlarin_tamamini_gorur_eksik_cevap_sessiz_gecmez(kur):
+    """İstek düz metin gittiği için sağlayıcı uzun isteği ilk 1.500 karaktere kesiyordu: 20 yayının 2-5'i kalıyordu."""
+    calis, _, db, _ = kur
+    from app.model_draft import shrink
+    kesen = Model()
+    r = calis(Model(), lambda p, *a, **ek: kesen(shrink(p, 1500), *a, **ek))
+    assert r["yeni_sonuc"] == 1 and len(kesen.yuk["oku"][0]["yayinlar"]) == 7
+    assert r["okumalar"] == [{"konu": "Mısırda kısıntılı sulama", "okunan": 7, "sayilan": 7, "uyusmadi": 0, "ilk_okuyucu": {"olumlu": 7}, "ikinci_okuyucu": {"olumlu": 7}}]
+
+
+def test_hazineye_ulasmayan_yayin_kotu_arama_sayilmaz(kur):
+    """22 Aralık 2026: 40 yayını kayıtlı konu okuyucuya 0 yayınla ulaştı; "az yayın" sayılıp iyi çalışan araması değiştirildi."""
+    calis, _, db, durum = kur
+    assert calis(Model(), Model(), en_cok_konu=0)["yeni_bulgu"] == 7 and _konu(durum)["durum"] == "okunacak"
+    db.unlink()                                                                  # sonraki döngü eşitlemeden önceki hazineyle başlar
+    m = Model()
+    r = calis(m, Model(), en_cok_toplama=0)
+    assert r["eksik_hazine"] == [{"konu": "Mısırda kısıntılı sulama", "kayitli": 7, "ulasan": 0}]
+    assert (r["degistirilen_arama"], r["okunan_konu"]) == (0, 0) and not m.yuk.get("oku")
+    assert _konu(durum)["aramalar"] == ["deficit irrigation maize yield"] and _konu(durum)["durum"] == "aranacak"
+    r = calis(Model(), Model())                                                  # aynı aramayla toplar ve bu kez okur
+    assert (r["yeni_bulgu"], r["yeni_sonuc"], r["eksik_hazine"]) == (7, 1, [])
+
+
+def test_kisaltma_json_metninin_sonunu_atmaz():
+    from app.model_draft import shrink
+    istek = {"yayinlar": [{"no": i, "cumleler": ["Yield rose. " * 200]} for i in range(20)]}
+    kisa = json.loads(shrink(json.dumps(istek), 700))
+    assert [y["no"] for y in kisa["yayinlar"]] == list(range(20)) and all(len(y["cumleler"][0]) <= 702 for y in kisa["yayinlar"])
+    assert shrink("{bozuk " + "a " * 800, 700).endswith("…")
+
+
+def test_ikinci_okuyucunun_eksik_cevabi_bir_kez_daha_istenir_sonra_gorunur(kur):
+    calis, _, db, _ = kur
+    az = Model(okuma=lambda p: {"yayinlar": _okuma(p)["yayinlar"][:2]})
+    r = calis(Model(), az)
+    assert r["denetimden_gecmedi"] == 1 and "7 yayının yalnız 2 tanesine" in r["hatalar"][0] and len(az.yuk["oku"]) == 2 and _sentez(db) == []
+
+
+def test_ikinci_okuyucunun_alintisindaki_fark_oyu_dusurmez(kur):
+    calis, _, db, _ = kur
+    farkli = Model(okuma=lambda p: {"yayinlar": [{**y, "alinti": "verim arttı"} for y in _okuma(p)["yayinlar"]]})
+    calis(Model(), farkli)
+    assert _sentez(db)[0]["payload"]["measures"]["yayin"] == 7 and all("significantly" in s["quote"] for s in _sentez(db)[0]["payload"]["studies"])
+
+
 def test_ikinci_saglayici_yoksa_sonuc_yazilmaz_nedeni_gorunur(kur):
     calis, _, db, _ = kur
     r = calis(Model(), Model(okuma=lambda p: RuntimeError(ah.NOT_CONFIGURED)))

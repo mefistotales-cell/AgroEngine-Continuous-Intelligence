@@ -43,12 +43,12 @@ AYAR = Path(__file__).resolve().parents[1] / "config" / "arastirma_havuzu.json"
 TUR, KAYNAK, BICIM = "havuz", "arastirma_havuzu", "havuz-1"
 YILDAN, ARANAN, EN_COK_YAYIN, EN_AZ_YAYIN = 2010, 100, 40, 5
 ORAN = 0.6  # aramanın sözcük köklerinden en az bu kadarı yayında geçer
-EN_COK_ARAMA, YENILE_GUN, ISTEK, OBEK, CUMLE = 4, 90, 8, 20, 5
+EN_COK_ARAMA, YENILE_GUN, ISTEK, OBEK, CUMLE = 4, 90, 8, 10, 5
 YENI_ESIK, YENI_ORAN, OGREN_GUN = 3, 0.1, 7  # biten konuyu yeniden açan yeni yayın sayısı, okunanlara oranı ve en kısa ara
 YENI_YER = 10  # yayın sınırı dolu konuda okunmamış yayınlara ayrılan yer: yeni bilgi eskinin arkasında beklemesin
 YENILEME_PAYI = 1  # her çalışmada yenilenen konuya ayrılan yer; ötekiler hiç okunmamış konularındır
 KONU_SURE_PAYI = 0.3  # sürenin son bu kadarında yeni konuya başlanmaz: başlayan konu bitsin
-KONU_CAGRISI = 6  # bir konunun olağan çağrısı: iki okuma, yazım, düzeltme (app/ai_kopru.py payı)
+KONU_CAGRISI = 10  # bir konunun olağan çağrısı: 40 yayının iki okuması, yazım, düzeltme (app/ai_kopru.py payı)
 OLUMLU, OLUMSUZ, DEGISMEDI, BELIRSIZ = "olumlu", "olumsuz", "değişmedi", "belirsiz"
 KARAR = {"tutarlı": "yayınların çoğu olumlu", "faydasız": "yayınların çoğu fayda bulmadı", "koşula bağlı": "sonuç koşula göre değişiyor"}
 ETIKET = "yayın özetlerinin karşılaştırması; tam metin okunmadı"
@@ -276,8 +276,9 @@ def aramayi_degistir(konu: dict, basliklar: list[str], rota) -> str | None:
 
 # --- 3 okuma ve sayım -----------------------------------------------------------------------------------------------------------
 
-def _okuma_coz(metin, yayinlar: list[dict]):
-    """({no: karar}, sorunlar). Alıntısı yayında aynen geçmeyen karar sayılmaz."""
+def _okuma_coz(metin, yayinlar: list[dict], alinti_sart: bool = True):
+    """({no: karar}, sorunlar). Alıntısı yayında aynen geçmeyen karar sayılmaz. İkinci okuyucunun yalnız kararı kullanılır (kayda giren
+    alıntı ilk okuyucunundur ve denetlenmiştir): onun alıntısındaki küçük fark oyunu düşürmez."""
     v = _json(metin)
     if not v or not isinstance(v.get("yayinlar"), list):
         return None
@@ -289,7 +290,7 @@ def _okuma_coz(metin, yayinlar: list[dict]):
         yon = x.get("yon") if x["ilgili"] else BELIRSIZ
         if yon in (OLUMLU, OLUMSUZ, DEGISMEDI):
             alinti = _tek(x.get("alinti") or "").strip(" .…\"")
-            if len(alinti) < 15 or not any(alinti.lower() in _tek(c).lower() for c in yayinlar[no - 1]["cumleler"]):
+            if alinti_sart and (len(alinti) < 15 or not any(alinti.lower() in _tek(c).lower() for c in yayinlar[no - 1]["cumleler"])):
                 bozuk += 1
                 continue
             out[no] = {"yon": yon, "alinti": alinti}
@@ -306,8 +307,9 @@ def oku(konu: dict, yayinlar: list[dict], rota, denetci=None) -> list[dict]:
     out = []
     for bas in range(0, len(yayinlar), OBEK):
         obek = yayinlar[bas:bas + OBEK]
-        yuk = json.dumps({"konu": konu["ad"], "arama": konu["aramalar"][-1],
-                          "yayinlar": [{"no": i, "baslik": y["baslik"], "cumleler": y["cumleler"]} for i, y in enumerate(obek, 1)]}, ensure_ascii=False)
+        istek = {"konu": konu["ad"], "arama": konu["aramalar"][-1],
+                 "yayinlar": [{"no": i, "baslik": y["baslik"], "cumleler": y["cumleler"]} for i, y in enumerate(obek, 1)]}
+        yuk = json.dumps(istek, ensure_ascii=False)
         gecerli = lambda t: _okuma_coz(t, obek) is not None
         for deneme in range(2):
             ilk, sorun = _okuma_coz(rota(yuk, system=OKU, validate=gecerli), obek)
@@ -319,14 +321,22 @@ def oku(konu: dict, yayinlar: list[dict], rota, denetci=None) -> list[dict]:
             raise ValueError("okuma süzgeçten geçmedi: " + "; ".join(sorun))
         ikinci = denetci or (rota.denetci() if isinstance(rota, ai_kopru.Kopru) else rota)
         ek = {} if denetci else {"_names": model_router.review_order(), "exclude": (yazar,) if yazar else ()}
-        try:
-            diger, _ = _okuma_coz(ikinci(yuk, system=OKU, validate=gecerli, **ek), obek)
-        except RuntimeError as h:  # tek okuyucuyla sayım yapılmaz; nedeni raporda görünür
-            raise RuntimeError("bağımsız ikinci okuyucu cevap vermedi: " + _acik(h)) from None
+        # İstek sözlük olarak gider: sağlayıcı uzun isteği kısaltırken düz metnin yalnız başını bırakıyor, yayınların çoğu ikinci
+        # okuyucuya hiç ulaşmıyordu (22 Aralık 2026: gerçek yayınlarla ölçüm: 20 yayının 2-5'i kalıyor). Eksik cevap bir kez daha istenir.
+        for deneme in range(2):
+            try:
+                diger, eksik = _okuma_coz(ikinci(istek, system=OKU, validate=gecerli, **ek), obek, alinti_sart=False)
+            except RuntimeError as h:  # tek okuyucuyla sayım yapılmaz; nedeni raporda görünür
+                raise RuntimeError("bağımsız ikinci okuyucu cevap vermedi: " + _acik(h)) from None
+            if not eksik:
+                break
+        if eksik:
+            raise ValueError(f"ikinci okuyucu {len(obek)} yayının yalnız {len(diger)} tanesine karar verdi")
         for i, y in enumerate(obek, 1):
             a, b = ilk.get(i), diger.get(i)
             ayni = bool(a and b and a["yon"] == b["yon"])
-            out.append({**y, "yon": a["yon"] if ayni else BELIRSIZ, "alinti": a["alinti"] if ayni else "", "uyusmadi": bool(a and b and not ayni)})
+            out.append({**y, "yon": a["yon"] if ayni else BELIRSIZ, "alinti": a["alinti"] if ayni else "", "uyusmadi": bool(a and b and not ayni),
+                        "oylar": [x["yon"] if x else "karar yok" for x in (a, b)]})
     return out
 
 
@@ -450,8 +460,8 @@ def _yenilenecek(k: dict, gun: date) -> bool:
 def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12, en_cok_konu=3, butce_s=500, rota=None, denetci=None, istemci=None, gun=None) -> dict:
     rota, gun, basla = ai_kopru.ac(KAYNAK, rota), gun or datetime.now(timezone.utc).date(), time.monotonic()
     d, kuyruk = durum_oku(durum_yolu, gun), Queue.load(kuyruk_db)
-    r = {"gun": gun.isoformat(), "yeni_konu": 0, "aranan": 0, "yeni_bulgu": 0, "degistirilen_arama": 0, "yeniden_acilan": 0, "okunan_konu": 0, "yeni_sonuc": 0, "denetimden_gecmedi": 0,
-         "yarim_konu": 0, "hata": 0, "hatalar": [], "sonuclar": [], "publish_enabled": False}
+    r = {"gun": gun.isoformat(), "yeni_konu": 0, "aranan": 0, "yeni_bulgu": 0, "degistirilen_arama": 0, "eksik_hazine": [], "yeniden_acilan": 0, "okunan_konu": 0, "yeni_sonuc": 0, "denetimden_gecmedi": 0,
+         "yarim_konu": 0, "hata": 0, "hatalar": [], "okumalar": [], "sonuclar": [], "publish_enabled": False}
     kayitlar = knowledge.latest(hazine_db, kinds=["research", "technology", "development", "synthesis"])
     onceki = {e["key"]: e for e in kayitlar if e["kind"] == "synthesis"}
     sure = lambda pay=0.0: time.monotonic() - basla < butce_s * (1 - pay)
@@ -538,14 +548,22 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
     for kimlik in ilk_kez[:ayrilan] + yenilenen[:YENILEME_PAYI] + ilk_kez[ayrilan:] + yenilenen[YENILEME_PAYI:]:
         if not ai_var or r["okunan_konu"] >= en_cok_konu or not sure(KONU_SURE_PAYI) or not rota.yeter(KONU_CAGRISI):
             break
-        k = d["konular"][kimlik]
+        k, gelen = d["konular"][kimlik], havuz(kimlik, d["konular"][kimlik], kayitlar)
+        if len(gelen) < EN_AZ_YAYIN <= k.get("yayin", 0):
+            # Toplanmış yayın hazinede yok: arama kötü değil, kayıt ulaşmamış. Arama değişmez, konu aynı aramayla yeniden toplanır.
+            # 22 Aralık 2026: üç konuda 40 yayın kayıtlıyken okuyucuya 0-1 yayın ulaştı, "az yayın" sayılıp aramaları değiştirildi.
+            r["eksik_hazine"].append({"konu": k["ad"], "kayitli": k["yayin"], "ulasan": len(gelen)})
+            k["durum"] = "aranacak"
+            continue
         girdi = hashlib.sha256(json.dumps([BICIM, kimlik, k["aramalar"], k["toplandi"], *([k["yenileme"], k.get("okundugu_gun")] if k.get("yenileme") else [])], ensure_ascii=False).encode()).hexdigest()[:20]
         if kuyruk.blocked(TUR, kimlik, girdi) or kuyruk.cooling(TUR, kimlik, girdi) is not None:
             continue
         r["okunan_konu"] += 1
         try:
-            okunan = oku(k, havuz(kimlik, k, kayitlar), rota, denetci)
+            okunan = oku(k, gelen, rota, denetci)
             h = hesapla(okunan)
+            r["okumalar"].append({"konu": k["ad"], "okunan": h["okunan"], "sayilan": h["yayin"], "uyusmadi": h["okuyucular_uyusmadi"],
+                                  **{ad: dict(Counter(y["oylar"][i] for y in okunan)) for i, ad in enumerate(("ilk_okuyucu", "ikinci_okuyucu"))}})
             k.setdefault("okundu", {}).update({y["doi"]: y["yon"] != BELIRSIZ for y in okunan})
             if h["yayin"] < EN_AZ_YAYIN:
                 k["durum"] = "az yayın"
