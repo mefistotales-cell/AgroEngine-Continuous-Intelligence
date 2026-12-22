@@ -675,6 +675,80 @@
       "editor_onayi": null,
       "kapanis_tarihi": null,
       "tekrar_durumu": "izleniyor"
+    },
+    {
+      "kimlik": "K-021",
+      "baslik": "Sunucu kendi çalışma kayıtlarını her döngüde unutuyor",
+      "tespit_tarihi": "2026-12-22",
+      "surum": "8825e4d",
+      "motor": "yenilik_takibi",
+      "arastirma": null,
+      "veri": "20261222T052230Z ve 20261222T063743Z döngüleri: ikisi de aynı 15 yenilik adayını işledi; hazinede 9 anahtar için 14 kayıt; erisim_hafizasi 0 satır; source_yield son satır 13 Aralık 2026",
+      "beklenen": "Yapay zekâ kuyruğu, günlük çağrı sayacı, erişim hafızası, kaynak verimi, kusur geçmişi ve çalışma defteri bir sonraki döngüde bilinir",
+      "gerceklesen": "Her döngü arşivin kopyasıyla başladığı için sunucunun yazdığı satırlar kayboldu; aynı iş yeniden yapıldı, günlük çağrı sınırı döngü başına sayıldı",
+      "tekrar_uretme": "İki ardışık döngünün server-status.json analysis_queue sayılarını karşılaştır: ikinci döngüde yenilik:done birincinin üstüne eklenmiyor",
+      "kok_neden": "Yapay zekâ motorları 21 Aralık 2026'da GitHub'dan sunucuya taşındı; yazdıkları tablolar ne paketlendi ne de sonraki döngüye taşındı. Yeni tablonun kalıcılığını soran bir denetim yoktu",
+      "etkilenen_motorlar": [
+        "yenilik_takibi",
+        "cozum_uretici",
+        "yazi_masasi",
+        "model_router",
+        "erisim_onarim",
+        "run_ledger"
+      ],
+      "etki": {
+        "bilimsel": "Aynı aday yeniden değerlendirildi, yeni adaya sıra gelmedi",
+        "ekonomik": "Aynı yapay zekâ çağrısı yeniden ödendi; günlük sınır etkisizdi"
+      },
+      "oncelik": "P1",
+      "durum": "düzeltiliyor",
+      "duzeltme_pr": [],
+      "regresyon_testi": [
+        "tests/test_dongu_hafizasi.py::test_kuyruktaki_is_ertesi_dongude_yeniden_yapilmaz",
+        "tests/test_dongu_hafizasi.py::test_gunluk_yapay_zeka_siniri_donguler_arasinda_sayilir",
+        "tests/test_dongu_hafizasi.py::test_arsive_yazan_her_tablo_siniflandi",
+        "tests/test_dongu_hafizasi.py::test_dongu_hafizayi_tabandan_once_devralir"
+      ],
+      "yeniden_dogrulama": {
+        "sonuc": "bekliyor"
+      },
+      "editor_onayi": null,
+      "kapanis_tarihi": null,
+      "tekrar_durumu": "izleniyor"
+    },
+    {
+      "kimlik": "K-022",
+      "baslik": "Dosya değişim kaydı arşivde güncellenmiyor",
+      "tespit_tarihi": "2026-12-22",
+      "surum": "8825e4d",
+      "motor": "source_files",
+      "arastirma": null,
+      "veri": "source_files: 16 satırın 15'inde ilk ve son görülme aynı; 133 pakette gelen 304 satırın 289'u yok sayıldı",
+      "beklenen": "Aynı dosya yeniden okununca son görülme, ETag ve özet arşivde tazelenir",
+      "gerceklesen": "Birleştirme var olan adresin satırını atladı; değişmeyen dosya her döngüde yeniden indirildi",
+      "tekrar_uretme": "Aynı adresi iki ayrı günde paketle, app.toplama_paketi.tablo_birlestir ile işle ve last_seen sütununu oku",
+      "kok_neden": "tablo_birlestir bütün tablolarda INSERT OR IGNORE kullanıyordu; satırı sonradan değişen tablo için kural yoktu",
+      "etkilenen_motorlar": [
+        "open_data",
+        "source_files",
+        "tuik_sdmx"
+      ],
+      "etki": {
+        "bilimsel": "Yok",
+        "ekonomik": "Gereksiz indirme ve ayrıştırma"
+      },
+      "oncelik": "P2",
+      "durum": "düzeltiliyor",
+      "duzeltme_pr": [],
+      "regresyon_testi": [
+        "tests/test_dongu_hafizasi.py::test_paket_dosya_kaydini_tazeler_eskisiyle_geri_almaz"
+      ],
+      "yeniden_dogrulama": {
+        "sonuc": "bekliyor"
+      },
+      "editor_onayi": null,
+      "kapanis_tarihi": null,
+      "tekrar_durumu": "izleniyor"
     }
   ]
 }

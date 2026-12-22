@@ -143,14 +143,16 @@ def record(output, db_path, run_id=None):
     import duckdb
     summary, failed = summarize(output)
     run_id = run_id or os.environ.get("GITHUB_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%d%H%M%S")
+    # Aynı ortamın geçmişi: GitHub kaynak okumaz (başarısız listesi hep boş); sunucunun geçmişine karışırsa sürekli düşen
+    # kaynak hiç görünmez, motor katkısı da iki ayrı kopyanın farkını sayar.
+    gecmis = f"FROM run_ledger WHERE run_id <> ? AND {'' if run_id.startswith('local-') else 'NOT '}starts_with(run_id, 'local-') ORDER BY ts DESC"
     with open_archive_db(str(db_path)) as db:
         db.execute(DDL)
-        history = [json.loads(r[0]) for r in db.execute(
-            "SELECT failed_sources FROM run_ledger WHERE run_id <> ? ORDER BY ts DESC LIMIT ?", [run_id, DEGRADED_AFTER]).fetchall()]
+        history = [json.loads(r[0]) for r in db.execute(f"SELECT failed_sources {gecmis} LIMIT ?", [run_id, DEGRADED_AFTER]).fetchall()]
         summary["degraded_sources"] = degraded(history, failed)
         # Motor kaydı: hazine sayımı, motor başına katkı (önceki çalışmaya göre) ve kanıt sözleşmesi uyumu.
         from app import engine_registry
-        previous = db.execute("SELECT summary FROM run_ledger WHERE run_id <> ? ORDER BY ts DESC LIMIT 1", [run_id]).fetchone()
+        previous = db.execute(f"SELECT summary {gecmis} LIMIT 1", [run_id]).fetchone()
         prev_counts = json.loads(previous[0]).get("store_counts") if previous else None
         summary["store_counts"] = engine_registry.store_counts(db)
         summary["engine_contributions"] = engine_registry.contributions(summary["store_counts"], prev_counts)

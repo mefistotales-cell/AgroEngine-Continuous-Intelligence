@@ -81,7 +81,12 @@ else
   [ -f "$ARCHIVE" ] && cp "$ARCHIVE" "$OUT/research.duckdb"
 fi
 # Yerel hazineye düşüldüğünde de toplayıcıların yeni satırları için aynı tabanı sakla.
+# Döngü hafızası (22 Aralık 2026): yapay zekâ kuyruğu, günlük çağrı sayacı, erişim hafızası, dosya değişim kaydı, kaynak
+# verimi ve çalışma defteri yalnız sunucuda üretilir; önceki döngüden devralınmazsa her döngü sıfırdan başlar. Tabandan
+# önce çalışır: devralınan satır yeni sayılmaz, ikinci kez paketlenmez.
 if [ -f "$OUT/research.duckdb" ]; then
+  step dongu_hafizasi "$PY" -m app.dongu_hafizasi "$OUT/research.duckdb" --onceki "$ARCHIVE" --kosular "$STATE/runs" --kosu "$RUN" --rapor "$OUT/dongu-hafizasi.json"
+  export AGROENGINE_ARSIV="$OUT/research.duckdb"  # bilinen iyi adres onarımı (app/erisim_onarim) bu kopyayı okur
   step baseline cp "$OUT/research.duckdb" "$RUN/baseline.duckdb"
 else
   step baseline "$PY" -c 'import duckdb, sys; duckdb.connect(sys.argv[1]).close()' "$RUN/baseline.duckdb"
