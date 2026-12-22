@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -1114,7 +1114,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3389/fspas.2021.747821",
@@ -2265,8 +2265,120 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "turkey_pdf_check": "doğrulandı"
+    },
+    {
+      "id": "663a237dd410850c",
+      "agrovoc": [
+        "c_806"
+      ],
+      "type": "practice_absent",
+      "title": "IITA, CATAS advance discussions on joint banana and cassava research collaboration — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "banana"
+      ],
+      "evidence": [
+        "https://doi.org/10.1270/jsbbs.18180",
+        "https://www.cgiar.org/news-events/news/iita-catas-advance-discussions-joint-banana-and-cassava-research-collaboration"
+      ],
+      "evidence_publishers": [
+        "cgiar.org",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.cgiar.org/news-events/news/iita-catas-advance-discussions-joint-banana-and-cassava-research-collaboration",
+      "development_title": "IITA, CATAS advance discussions on joint banana and cassava research collaboration",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "IITA, CATAS advance discussions on joint banana and cassava research collaboration"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/muzun-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T133843Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/muzun-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T133843Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/muzun-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Muzun Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T133843Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1270/jsbbs.18180",
+          "url": "https://doi.org/10.1270/jsbbs.18180",
+          "title": "Cassava breeding and agronomy in Asia: 50 years of history and future directions",
+          "year": 2020,
+          "venue": "Breeding Science",
+          "authors": [
+            "Malik, Al Imran",
+            "Kongsil, Pasajee",
+            "Nguyễn, Vũ Anh",
+            "Ou, Wenjun",
+            "Sholihin",
+            "Srean, Pao",
+            "Sheela, MN",
+            "Becerra López-Lavalle, Luis Augusto",
+            "Utsumi, Yoshinori",
+            "Lu, Cheng",
+            "Kittipadakul, Piya",
+            "Nguyễn, Hữu Hỷ",
+            "Ceballos, Hernan",
+            "Nguyễn, Trọng Hiển",
+            "Selvaraj Gomez, Michael",
+            "Aiemnaka, Pornsak",
+            "Labarta, Ricardo",
+            "Chen, Songbi",
+            "Amawan, Suwaluk",
+            "Sok, Sophearith",
+            "Youabee, Laothao",
+            "Seki, Motoaki",
+            "Tokunaga, Hiroki",
+            "Wang, Wenquan",
+            "Li, Kaimian",
+            "Nguyễn, Hai Anh",
+            "Nguyễn, Văn Đồng",
+            "Hàm, Lê Huy",
+            "Ishitani, Manabu"
+          ],
+          "cited_by": 162,
+          "term_overlap": 2,
+          "open_access": "https://www.jstage.jst.go.jp/article/jsbbs/70/2/70_18180/_pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3010010041"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "67b967853778f7f6",
@@ -2726,7 +2838,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -3432,7 +3544,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://mku.edu.tr/departments/124/news-post/15799",
@@ -4078,28 +4190,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
-          "url": "https://www.aa.com.tr/tr/ekonomi/diyarbakirda-soya-ekim-alani-bir-yilda-9-binden-33-bin-dekara-yukseldi/3377896",
-          "domain": "aa.com.tr",
-          "title": "Diyarbakır'da soya ekim alanı bir yılda 9 binden 33 bin dekara yükseldi",
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
           "turkish_domain": true,
-          "last_seen": "20261221T164841Z"
+          "last_seen": "20261221T175014Z"
         },
         {
-          "url": "https://www.cicektarim.com.tr/urunler/soya-fasulyesi",
-          "domain": "cicektarim.com.tr",
-          "title": "Soya Fasulyesi — Yağlı Tohumlar - Çiçek Tarım",
+          "url": "https://www.aa.com.tr/tr/bilim-teknoloji/anadolunun-kirac-topraklarinda-verimi-artiran-5-cesit-yerli-soya-tohumu-gelistirildi/3793318",
+          "domain": "aa.com.tr",
+          "title": "Anadolu'nun kıraç topraklarında verimi artıran 5 çeşit yerli soya ...",
           "turkish_domain": true,
-          "last_seen": "20261221T164841Z"
+          "last_seen": "20261221T175014Z"
         },
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
           "domain": "secertarim.com.tr",
           "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
           "turkish_domain": true,
-          "last_seen": "20261221T164841Z"
+          "last_seen": "20261221T175014Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -4917,6 +5029,92 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "ce4f1b5d630e20a9",
+      "agrovoc": [
+        "c_1641"
+      ],
+      "type": "practice_absent",
+      "title": "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "citrus"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/nu17162715",
+        "https://www.citrusaustralia.com.au/latest-news/100-juice-is-not-a-soft-drink-citrus-industry-responds-to-draft-dietary-guidelines/"
+      ],
+      "evidence_publishers": [
+        "citrusaustralia.com.au",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.citrusaustralia.com.au/latest-news/100-juice-is-not-a-soft-drink-citrus-industry-responds-to-draft-dietary-guidelines/",
+      "development_title": "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines",
+      "development_region": "Okyanusya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/portakalin-faydalari-nelerdir",
+          "domain": "medipol.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? Portakal Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/portakalin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? Vitamin ve Mineral Kaynağı",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/portakalin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/nu17162715",
+          "url": "https://doi.org/10.3390/nu17162715",
+          "title": "Consumption of 100% Juice and Diluted 100% Juice Is Associated with Better Compliance with Dietary Guidelines for Americans: Analyses of NHANES 2017–2023",
+          "year": 2025,
+          "venue": "Nutrients",
+          "authors": [
+            "Gazan, Rozenn",
+            "Maillot, Matthieu",
+            "Drewnowski, Adam"
+          ],
+          "cited_by": 1,
+          "term_overlap": 5,
+          "open_access": "https://www.mdpi.com/2072-6643/17/16/2715/pdf?version=1755785470",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4413396412"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d009c69c4f05c800",
@@ -5774,7 +5972,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -5864,7 +6062,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -5955,7 +6153,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.tripadvisor.com.tr/Attractions-g8454801-Activities-Hamnoy_Moskenes_Municipality_Moskenesoy_Lofoten_Islands_Nordland_Northern_Norway.html",
@@ -6003,6 +6201,96 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7250361691"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "05b8dcd6637ad04d",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Integrated Metagenomic and Metabolomic Profiling Reveals Microbial Correlates of Volatile Flavor Compounds in Fermented Soybean Products — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/fermentation12120585"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3390/fermentation12120585",
+      "development_title": "Integrated Metagenomic and Metabolomic Profiling Reveals Microbial Correlates of Volatile Flavor Compounds in Fermented Soybean Products",
+      "development_region": "Dünya",
+      "development_published": "2026-12-11",
+      "world_titles": [
+        "Integrated Metagenomic and Metabolomic Profiling Reveals Microbial Correlates of Volatile Flavor Compounds in Fermented Soybean Products"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/207270",
+          "domain": "dergipark.org.tr",
+          "title": "ARIMA Modeli ile Türkiye Soya Üretim ve İthalat Projeksiyonu",
+          "turkish_domain": true,
+          "last_seen": "20261221T045731Z"
+        },
+        {
+          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
+          "domain": "piyasa.stb.org.tr",
+          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "turkish_domain": true,
+          "last_seen": "20261221T045731Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261221T045731Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/fermentation12120585",
+          "url": "https://doi.org/10.3390/fermentation12120585",
+          "title": "Integrated Metagenomic and Metabolomic Profiling Reveals Microbial Correlates of Volatile Flavor Compounds in Fermented Soybean Products",
+          "year": 2026,
+          "venue": "Fermentation",
+          "authors": [
+            "Zhang, Xin-Yuan",
+            "Qin, Feng-Xian",
+            "Zhao, Shou-Cheng",
+            "Yang, Jun",
+            "Ren, Ming-Yue",
+            "He, Miao",
+            "Li, Tie-Zhu",
+            "Sheng, Qiu-Shuang",
+            "Xu, Hong-Yan"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://doi.org/10.3390/fermentation12120585",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7250377180"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -6315,7 +6603,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://abp.com.tr/bugday/",
@@ -6413,7 +6701,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
@@ -6508,7 +6796,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://islamansiklopedisi.org.tr/misir",
@@ -6751,7 +7039,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.acibadem.com.tr/saglikli-yasam/domatesin-faydalari/",
@@ -6839,7 +7127,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/portakalin-faydalari-nelerdir",
@@ -7014,6 +7302,92 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "14b67bbbc3d0cd83",
+      "agrovoc": [
+        "c_806"
+      ],
+      "type": "practice_absent",
+      "title": "Studies on the Influence of Foliar and Bunch Sprays of Urea, Sulphate of Potash and Banana Sakthi on the Yield and Quality of Banana cv. ‘Ney Poovan’ (AB) — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "banana"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s10341-026-02095-6",
+        "https://doi.org/10.9734/jabb/2026/v29i13532"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1007/s10341-026-02095-6",
+      "development_title": "Studies on the Influence of Foliar and Bunch Sprays of Urea, Sulphate of Potash and Banana Sakthi on the Yield and Quality of Banana cv. ‘Ney Poovan’ (AB)",
+      "development_region": "Dünya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "Studies on the Influence of Foliar and Bunch Sprays of Urea, Sulphate of Potash and Banana Sakthi on the Yield and Quality of Banana cv. ‘Ney Poovan’ (AB)"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/muzun-faydalari",
+          "domain": "medipol.com.tr",
+          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T063820Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/muzun-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T063820Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/muzun-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Muzun Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T063820Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.9734/jabb/2026/v29i13532",
+          "url": "https://doi.org/10.9734/jabb/2026/v29i13532",
+          "title": "Synergistic Effect of Foliar Spray of Sulphate of Potash and Nano Urea on Yield and Quality of Banana",
+          "year": 2026,
+          "venue": "Journal of Advances in Biology &amp; Biotechnology",
+          "authors": [
+            "Kumari, Priyanka",
+            "Mandal, Goutam",
+            "Choudhary, Rishikant",
+            "Kumar, Uday"
+          ],
+          "cited_by": 2,
+          "term_overlap": 8,
+          "open_access": "https://journaljabb.com/index.php/JABB/article/download/3532/9356",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7124295501"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "16c853234e98f256",
@@ -7222,7 +7596,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://medipol.com.tr/saglik-rehberi/uzumun-faydalari-nelerdir",
@@ -7311,25 +7685,25 @@
       "last_seen": "2026-12-17",
       "possible_turkey_counterparts": [
         {
-          "url": "https://arastirma.tarimorman.gov.tr/ttae/Sayfalar/Detay.aspx?SayfaId=60",
-          "domain": "arastirma.tarimorman.gov.tr",
-          "title": "Soya ve Tarımı (Yazar: Dr. Metin Babaoğlu)",
+          "url": "http://dogadergi.ksu.edu.tr/tr/pub/article/691990",
+          "domain": "dogadergi.ksu.edu.tr",
+          "title": "Ana Ürün Olarak Yetiştirilen Bazı Soya Fasulyesi (Glycine max. (L ...",
           "turkish_domain": true,
-          "last_seen": "20261214T032624Z"
+          "last_seen": "20261221T211057Z"
         },
         {
-          "url": "https://www.lezzet.com.tr/lezzetten-haberler/soya-nedir-soya-urunleri-nelerdir",
-          "domain": "lezzet.com.tr",
-          "title": "Soya Nedir, Soya Ürünleri Nelerdir? - Lezzet",
+          "url": "https://abp.com.tr/soya-cesitleri/",
+          "domain": "abp.com.tr",
+          "title": "Soya Çeşitleri – ABP | Tahıl, Un, Gıda, Yem Kalite Kontrol ve Analiz ...",
           "turkish_domain": true,
-          "last_seen": "20261214T032624Z"
+          "last_seen": "20261221T211057Z"
         },
         {
-          "url": "https://www.medicalpark.com.tr/saglik-rehberi/soya-fasulyesi",
-          "domain": "medicalpark.com.tr",
-          "title": "Soya Fasulyesi Nedir? Faydaları, Besin Değeri ve Zararları",
+          "url": "https://dergipark.org.tr/en/download/article-file/3080289",
+          "domain": "dergipark.org.tr",
+          "title": "Soya Çeşitlerinin Çukurova Koşullarında II. Ürün Olarak Verim ve ...",
           "turkish_domain": true,
-          "last_seen": "20261214T032624Z"
+          "last_seen": "20261221T211057Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -7393,7 +7767,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://arabakarsilastirma.com.tr/blog/hibrit-arac-ne-demek",
@@ -7518,28 +7892,28 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://cukobirlik.com.tr/sayfa/yer-fistigi-yetistiriciligi",
           "domain": "cukobirlik.com.tr",
           "title": "Yer Fıstığı Yetiştiriciliği - Çukobirlik",
           "turkish_domain": true,
-          "last_seen": "20261216T191511Z"
+          "last_seen": "20261221T211057Z"
         },
         {
           "url": "https://dergipark.org.tr/en/download/article-file/223192",
           "domain": "dergipark.org.tr",
           "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261216T191511Z"
+          "last_seen": "20261221T211057Z"
         },
         {
           "url": "https://www.dogaka.gov.tr/dogu-akdeniz/osmaniye/yer-fistigi-isleme-sektoru",
           "domain": "dogaka.gov.tr",
           "title": "Yer Fıstığı İşleme Sektörü | T.C. Doğu Akdeniz Kalkınma Ajansı",
           "turkish_domain": true,
-          "last_seen": "20261216T191511Z"
+          "last_seen": "20261221T211057Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -7607,7 +7981,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1111/1750-3841.71681",
@@ -7679,7 +8053,31 @@
           "openalex": "https://openalex.org/W4402643481"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/107-organik.uzum.pdf",
+          "domain": "arastirma.tarimorman.gov.tr",
+          "title": "ORGANİK ÜZÜM YETİŞTİRİCİLİĞİ",
+          "turkish_domain": true,
+          "last_seen": "20261221T211057Z"
+        },
+        {
+          "url": "https://uzumlidas.com.tr/",
+          "domain": "uzumlidas.com.tr",
+          "title": "Tariş Üzüm Tarım Ürünleri Lisanslı Depoculuk AŞ.",
+          "turkish_domain": true,
+          "last_seen": "20261221T211057Z"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/bilim-teknoloji/uzum-baglarinda-verim-ve-kaliteyi-artiracak-otonom-robot-gelistirildi/3800262",
+          "domain": "aa.com.tr",
+          "title": "Üzüm bağlarında verim ve kaliteyi artıracak otonom robot geliştirildi",
+          "turkish_domain": true,
+          "last_seen": "20261221T211057Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "203990385961b13f",
@@ -7718,7 +8116,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://support.google.com/youtube/answer/7682560?hl=en",
@@ -7849,6 +8247,69 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "225f67d420c9b729",
+      "agrovoc": [
+        "c_12332"
+      ],
+      "type": "practice_absent",
+      "title": "Milho: recesso de fim de ano reduz a movimentação no mercado — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "maize"
+      ],
+      "evidence": [
+        "https://www.agrolink.com.br/noticias/milho--recesso-de-fim-de-ano-reduz-a-movimentacao-no-mercado_522683.html"
+      ],
+      "evidence_publishers": [
+        "agrolink.com.br"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.agrolink.com.br/noticias/milho--recesso-de-fim-de-ano-reduz-a-movimentacao-no-mercado_522683.html",
+      "development_title": "Milho: recesso de fim de ano reduz a movimentação no mercado",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Milho: recesso de fim de ano reduz a movimentação no mercado"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/pub/tarekoder/article/315313",
+          "domain": "dergipark.org.tr",
+          "title": "Tohum, Kimyasal Gübre ve İlaç Kullanımı Açısından Mısır ...",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/misirda-bitki-besleme-nasil-olmali",
+          "domain": "hektas.com.tr",
+          "title": "Mısırda Bitki Besleme Nasıl Olmalı? Gübreleme Rehberi | Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://sumiagro.com.tr/urunler",
+          "domain": "sumiagro.com.tr",
+          "title": "Sumi Agro Türkiye Ürünlerimiz",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "236edaba7bcb8ff8",
       "type": "indicator_behind",
       "title": "Bitkisel verim (portakal, 2022): Türkiye 26687.7 kg/ha; Yunanistan 30452.8 kg/ha",
@@ -7912,7 +8373,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "2379bd368076790d",
@@ -8257,7 +8718,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "2a14fa10bdc5f86b",
@@ -8296,7 +8757,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://islamansiklopedisi.org.tr/misir",
@@ -8648,7 +9109,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://ebysweb.belediye.gov.tr/",
@@ -8838,7 +9299,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.plaphy.2026.112062",
@@ -8868,7 +9329,31 @@
           "openalex": "https://openalex.org/W7213462431"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://atam.gov.tr/wp-content/uploads/2023/06/ATAM_HT-3.pdf",
+          "domain": "atam.gov.tr",
+          "title": "TÜRKİYE'DE TARIM POLİTİKALARI VE ÜLKE EKONOMİSİNE ...",
+          "turkish_domain": true,
+          "last_seen": "20261221T211057Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/799110",
+          "domain": "dergipark.org.tr",
+          "title": "türkiye'de uygulanan tarım politikalarının yeniden yapılanması",
+          "turkish_domain": true,
+          "last_seen": "20261221T211057Z"
+        },
+        {
+          "url": "https://www.tbmm.gov.tr/Haber/chp-den-yeni-bir-tarim-politikasi-u-20221130163551",
+          "domain": "tbmm.gov.tr",
+          "title": "chp'den yeni bir tarım politikası uygulanması önerisi - TBMM",
+          "turkish_domain": true,
+          "last_seen": "20261221T211057Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "3bd3c1099033f258",
@@ -8907,7 +9392,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://support.google.com/youtube/answer/9158808?hl=es-419&co=GENIE.Platform%3DDesktop",
@@ -9203,7 +9688,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -9248,6 +9733,91 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7252861496"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "3e6786dffc41c116",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1111/agec.12693",
+        "https://news.agrofy.com.ar/noticia/217254/se-complico-brasil-soja-lidera-ganancias-toca-maximos-mas-dos-meses"
+      ],
+      "evidence_publishers": [
+        "agrofy.com.ar",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://news.agrofy.com.ar/noticia/217254/se-complico-brasil-soja-lidera-ganancias-toca-maximos-mas-dos-meses",
+      "development_title": "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses",
+      "development_region": "Güney Amerika",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "¿Se complicó en Brasil? La soja lidera las ganancias y toca máximos de más de dos meses"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
+          "domain": "piyasa.stb.org.tr",
+          "title": "Soya Tarım Ürünleri Piyasaları Raporu – Temmuz 2026",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.tarimorman.gov.tr/BUGEM/TTSM/Belgeler/Tescil/Teknik%20Talimatlar/End%C3%BCstri%20Bitkileri/soya.pdf",
+          "domain": "tarimorman.gov.tr",
+          "title": "soya.pdf - Tarım Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1111/agec.12693",
+          "url": "https://doi.org/10.1111/agec.12693",
+          "title": "The impact of Brazil on global grain dynamics: A study on cross‐market volatility spillovers",
+          "year": 2022,
+          "venue": "Agricultural Economics",
+          "authors": [
+            "Avileis, Felipe G.",
+            "Mallory, Mindy L."
+          ],
+          "cited_by": 7,
+          "term_overlap": 3,
+          "open_access": "https://arxiv.org/pdf/2104.12706",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W3134136054"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -9677,7 +10247,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -9937,7 +10507,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/bagcilik",
@@ -10000,7 +10570,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1111/tpj.71272",
@@ -10033,7 +10603,31 @@
           "openalex": "https://openalex.org/W7250404365"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.cicektarim.com.tr/urunler/soya-fasulyesi",
+          "domain": "cicektarim.com.tr",
+          "title": "Soya Fasulyesi — Yağlı Tohumlar - Çiçek Tarım",
+          "turkish_domain": true,
+          "last_seen": "20261221T201433Z"
+        },
+        {
+          "url": "https://www.secertarim.com.tr/ActivitiesDetail.aspx?FaaliyetID=16",
+          "domain": "secertarim.com.tr",
+          "title": "SOYA - Seçer Tarım Gıda Yağ Sanayi ve Ticaret A.Ş",
+          "turkish_domain": true,
+          "last_seen": "20261221T201433Z"
+        },
+        {
+          "url": "https://www.tarimorman.gov.tr/BUGEM/TTSM/Belgeler/Tescil/Teknik%20Talimatlar/End%C3%BCstri%20Bitkileri/soya.pdf",
+          "domain": "tarimorman.gov.tr",
+          "title": "soya.pdf - Tarım Bakanlığı",
+          "turkish_domain": true,
+          "last_seen": "20261221T201433Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "4d91a6c6327b3d65",
@@ -10288,7 +10882,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.postharvbio.2026.114956",
@@ -10313,7 +10907,31 @@
           "openalex": "https://openalex.org/W7252824008"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://bhi.nku.edu.tr/basinyonetim/resim/images/editorresimleri/2177/files/Belg%C3%BCzer%20ve%20ark.pdf",
+          "domain": "bhi.nku.edu.tr",
+          "title": "Tokat İlinde Domates Bakteriyel Solgunluk Hastalığı'nın (Clavibacter ...",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/tr/download/article-file/172279",
+          "domain": "dergipark.org.tr",
+          "title": "Domates lekeli solgunluk virüsü (TSWV)'nün Tarımsal Ürünlerde ...",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/domates-zararlilari-ve-hastaliklari-ile-mu-cadele",
+          "domain": "hektas.com.tr",
+          "title": "Domates Hastalıkları ve Zararlıları: Belirtileri ve Mücadele | Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "5201d1be654e7e9b",
@@ -10352,7 +10970,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.indcrop.2026.124997",
@@ -10373,6 +10991,114 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7252701175"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "http://dacd.artvin.edu.tr/tr/download/article-file/2837566",
+          "domain": "dacd.artvin.edu.tr",
+          "title": "Kuraklık ve Sıcak Hava Dalgasının Tarımsal Üretim Üzerine Etkileri",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://acikerisim.uludag.edu.tr/server/api/core/bitstreams/38a06752-2431-4e12-9646-6a48e77252f8/content",
+          "domain": "acikerisim.uludag.edu.tr",
+          "title": "SOYA FASULYESİNİN SU-VERİM İLİŞKİLERİ",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/187624",
+          "domain": "dergipark.org.tr",
+          "title": "SOYADA KURAKLIK STRESİ Cüneyt ÇIRAK O.M.Ü. Ziraat Fakültesi ...",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "523b377ddbc796c5",
+      "agrovoc": [
+        "c_8373"
+      ],
+      "type": "practice_absent",
+      "title": "Development of diatomite-based phosphate fertilizers to increase phosphorus and silicon uptake by wheat grown in a calcareous soil — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "wheat"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fpls.2026.1958363"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3389/fpls.2026.1958363",
+      "development_title": "Development of diatomite-based phosphate fertilizers to increase phosphorus and silicon uptake by wheat grown in a calcareous soil",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Development of diatomite-based phosphate fertilizers to increase phosphorus and silicon uptake by wheat grown in a calcareous soil"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/en/download/article-file/118975",
+          "domain": "dergipark.org.tr",
+          "title": "Buğday Tarımında Farklı Toprak İşleme Sistemlerinin ... - DergiPark",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://haber.sol.org.tr/haber/bakan-yumaklidan-calinan-bugday-aciklamasi-ciftcinin-tmonun-kamunun-zarari-yok-417458",
+          "domain": "haber.sol.org.tr",
+          "title": "Bakan Yumaklı'dan çalınan buğday açıklaması: 'Çiftçinin, TMO'nun ...",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://todab.org.tr/files/BUGDAY%20VE%20ARPA%20TARIMI/B%C3%B6l%C3%BCm%201-2.pdf",
+          "domain": "todab.org.tr",
+          "title": "buğday ve arpanın iklim ve toprak istekleri - TODAB",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3389/fpls.2026.1958363",
+          "url": "https://doi.org/10.3389/fpls.2026.1958363",
+          "title": "Development of diatomite-based phosphate fertilizers to increase phosphorus and silicon uptake by wheat grown in a calcareous soil",
+          "year": 2026,
+          "venue": "Frontiers in Plant Science",
+          "authors": [
+            "Özkılıç, Dilek",
+            "Demir, Ömer Faruk",
+            "Saltalı, Kadir"
+          ],
+          "cited_by": 0,
+          "term_overlap": 13,
+          "open_access": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2026.1958363/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252879445"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -10658,7 +11384,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3390/plants15244026",
@@ -10677,7 +11403,17 @@
           "openalex": "https://openalex.org/W7252728848"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.oysho.com/pt/",
+          "domain": "oysho.com",
+          "title": "OYSHO Portugal | Desporto e Tempos Livres | Site Oficial®",
+          "turkish_domain": false,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "54b90a8632b078d4",
@@ -10780,7 +11516,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.plaphy.2026.112086",
@@ -10805,7 +11541,31 @@
           "openalex": "https://openalex.org/W7223037970"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/uzumun-faydalari-nelerdir",
+          "domain": "medipol.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Üzüm Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/kuru-uzum-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Kuru Üzüm Faydaları Nelerdir? Besin Değerleri ve Sağlığa Etkileri",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/uzum-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Üzümün Faydaları Nelerdir? Çeşitleri ve Besin Değerleri",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "584c8dd2d7b80859",
@@ -10844,7 +11604,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1007/s11250-026-05546-0",
@@ -10873,7 +11633,17 @@
           "openalex": "https://openalex.org/W7250334464"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://support.google.com/youtubemusic/?hl=en",
+          "domain": "support.google.com",
+          "title": "YouTube Music Help",
+          "turkish_domain": false,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "595aa1af5b79dfdd",
@@ -11014,7 +11784,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.fochx.2026.104971",
@@ -11043,7 +11813,31 @@
           "openalex": "https://openalex.org/W7250714426"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://medipol.com.tr/saglik-rehberi/portakalin-faydalari-nelerdir",
+          "domain": "medipol.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? Portakal Neye İyi Gelir?",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.acibadem.com.tr/saglikli-yasam/portakalin-faydalari/",
+          "domain": "acibadem.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? Vitamin ve Mineral Kaynağı",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.medicalpark.com.tr/saglik-rehberi/portakalin-faydalari",
+          "domain": "medicalpark.com.tr",
+          "title": "Portakalın Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
+          "turkish_domain": true,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "5fac3defe2a31704",
@@ -11084,7 +11878,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/pub/agricultureatauni/article/1557016",
@@ -11277,7 +12071,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://piyasa.stb.org.tr/rapor.php?slug=urun-raporu-soya-2026-07",
@@ -11340,7 +12134,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.biosystemseng.2026.104660",
@@ -11364,7 +12158,31 @@
           "openalex": "https://openalex.org/W7242453524"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://spankbang.com/8004u/video/seegasm",
+          "domain": "spankbang.com",
+          "title": "Seegasm: Blowjob, Cowgirl & Missonary Gay Porn - SpankBang",
+          "turkish_domain": false,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.boyfriend.tv/tags/seegasm/",
+          "domain": "boyfriend.tv",
+          "title": "Seegasm Gay Porn Videos | BoyFriendTV",
+          "turkish_domain": false,
+          "last_seen": "20261221T221720Z"
+        },
+        {
+          "url": "https://www.boyfriendtv.org/playlists/10434454/",
+          "domain": "boyfriendtv.org",
+          "title": "SEEGASM | BoyFriendTV",
+          "turkish_domain": false,
+          "last_seen": "20261221T221720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "63a8d125cb128976",
@@ -11403,7 +12221,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.jfca.2026.109756",
@@ -11423,118 +12241,6 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7244336683"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "663a237dd410850c",
-      "agrovoc": [
-        "c_806"
-      ],
-      "type": "practice_absent",
-      "title": "IITA, CATAS advance discussions on joint banana and cassava research collaboration — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "banana"
-      ],
-      "evidence": [
-        "https://doi.org/10.1270/jsbbs.18180",
-        "https://www.cgiar.org/news-events/news/iita-catas-advance-discussions-joint-banana-and-cassava-research-collaboration"
-      ],
-      "evidence_publishers": [
-        "cgiar.org",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.cgiar.org/news-events/news/iita-catas-advance-discussions-joint-banana-and-cassava-research-collaboration",
-      "development_title": "IITA, CATAS advance discussions on joint banana and cassava research collaboration",
-      "development_region": "Dünya",
-      "development_published": "2026-12-18",
-      "world_titles": [
-        "IITA, CATAS advance discussions on joint banana and cassava research collaboration"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://medipol.com.tr/saglik-rehberi/muzun-faydalari",
-          "domain": "medipol.com.tr",
-          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
-          "turkish_domain": true,
-          "last_seen": "20261221T133843Z"
-        },
-        {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/muzun-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Muzun Faydaları Nelerdir? Muz Neye İyi Gelir?",
-          "turkish_domain": true,
-          "last_seen": "20261221T133843Z"
-        },
-        {
-          "url": "https://www.medicalpark.com.tr/saglik-rehberi/muzun-faydalari",
-          "domain": "medicalpark.com.tr",
-          "title": "Muzun Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
-          "turkish_domain": true,
-          "last_seen": "20261221T133843Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1270/jsbbs.18180",
-          "url": "https://doi.org/10.1270/jsbbs.18180",
-          "title": "Cassava breeding and agronomy in Asia: 50 years of history and future directions",
-          "year": 2020,
-          "venue": "Breeding Science",
-          "authors": [
-            "Malik, Al Imran",
-            "Kongsil, Pasajee",
-            "Nguyễn, Vũ Anh",
-            "Ou, Wenjun",
-            "Sholihin",
-            "Srean, Pao",
-            "Sheela, MN",
-            "Becerra López-Lavalle, Luis Augusto",
-            "Utsumi, Yoshinori",
-            "Lu, Cheng",
-            "Kittipadakul, Piya",
-            "Nguyễn, Hữu Hỷ",
-            "Ceballos, Hernan",
-            "Nguyễn, Trọng Hiển",
-            "Selvaraj Gomez, Michael",
-            "Aiemnaka, Pornsak",
-            "Labarta, Ricardo",
-            "Chen, Songbi",
-            "Amawan, Suwaluk",
-            "Sok, Sophearith",
-            "Youabee, Laothao",
-            "Seki, Motoaki",
-            "Tokunaga, Hiroki",
-            "Wang, Wenquan",
-            "Li, Kaimian",
-            "Nguyễn, Hai Anh",
-            "Nguyễn, Văn Đồng",
-            "Hàm, Lê Huy",
-            "Ishitani, Manabu"
-          ],
-          "cited_by": 162,
-          "term_overlap": 2,
-          "open_access": "https://www.jstage.jst.go.jp/article/jsbbs/70/2/70_18180/_pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W3010010041"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -12227,7 +12933,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "69b56ca2056fc726",
@@ -12363,7 +13069,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.afres.2026.102974",
@@ -12493,7 +13199,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.eja.2026.128436",
@@ -12559,7 +13265,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.sajb.2026.12.009",
@@ -12940,7 +13646,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://lgseeds.com.tr/misir-bitkisinde-gubreleme",
@@ -13115,7 +13821,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3389/fpls.2026.2038229",
@@ -13265,7 +13971,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1111/pbi.70807",
@@ -13524,7 +14230,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3390/jof12120944",
@@ -13657,7 +14363,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.agrformet.2026.111687",
@@ -14132,7 +14838,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.compag.2026.112742",
@@ -14464,7 +15170,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "94c93ad5e968a188",
@@ -14612,7 +15318,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.foodcont.2026.112864",
@@ -14710,7 +15416,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.fcr.2026.110835",
@@ -15383,7 +16089,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "http://manisatb.org.tr/UserFiles/Download/Pamuk-Sektoru--2025-2026-Sezonlari-Degerlendirme-Raporu.pdf",
@@ -15515,7 +16221,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.agsy.2026.105122",
@@ -15706,7 +16412,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1186/s12870-026-10584-9",
@@ -16042,7 +16748,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "b80e2d51b28ec99c",
@@ -16081,7 +16787,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.eja.2026.128417",
@@ -16146,7 +16852,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.sajb.2026.12.023",
@@ -16208,7 +16914,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1111/tpj.71273",
@@ -16268,7 +16974,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3389/fpls.2026.1951690",
@@ -16371,7 +17077,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.aquaculture.2026.744808",
@@ -16436,7 +17142,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1007/s42729-026-03764-x",
@@ -16500,7 +17206,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.pestbp.2026.107448",
@@ -16682,7 +17388,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1007/s11694-026-04929-z",
@@ -16748,7 +17454,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/207270",
@@ -16870,92 +17576,6 @@
       "last_seen": "2026-12-07"
     },
     {
-      "id": "ce4f1b5d630e20a9",
-      "agrovoc": [
-        "c_1641"
-      ],
-      "type": "practice_absent",
-      "title": "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "citrus"
-      ],
-      "evidence": [
-        "https://doi.org/10.3390/nu17162715",
-        "https://www.citrusaustralia.com.au/latest-news/100-juice-is-not-a-soft-drink-citrus-industry-responds-to-draft-dietary-guidelines/"
-      ],
-      "evidence_publishers": [
-        "citrusaustralia.com.au",
-        "doi.org"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.citrusaustralia.com.au/latest-news/100-juice-is-not-a-soft-drink-citrus-industry-responds-to-draft-dietary-guidelines/",
-      "development_title": "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines",
-      "development_region": "Okyanusya",
-      "development_published": "2026-12-04",
-      "world_titles": [
-        "100% juice is not a soft drink: Citrus industry responds to draft dietary guidelines"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://medipol.com.tr/saglik-rehberi/portakalin-faydalari-nelerdir",
-          "domain": "medipol.com.tr",
-          "title": "Portakalın Faydaları Nelerdir? Portakal Neye İyi Gelir?",
-          "turkish_domain": true,
-          "last_seen": "20261221T144720Z"
-        },
-        {
-          "url": "https://www.acibadem.com.tr/saglikli-yasam/portakalin-faydalari/",
-          "domain": "acibadem.com.tr",
-          "title": "Portakalın Faydaları Nelerdir? Vitamin ve Mineral Kaynağı",
-          "turkish_domain": true,
-          "last_seen": "20261221T144720Z"
-        },
-        {
-          "url": "https://www.medicalpark.com.tr/saglik-rehberi/portakalin-faydalari",
-          "domain": "medicalpark.com.tr",
-          "title": "Portakalın Faydaları Nelerdir? - Medical Park Hastaneler Grubu",
-          "turkish_domain": true,
-          "last_seen": "20261221T144720Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.3390/nu17162715",
-          "url": "https://doi.org/10.3390/nu17162715",
-          "title": "Consumption of 100% Juice and Diluted 100% Juice Is Associated with Better Compliance with Dietary Guidelines for Americans: Analyses of NHANES 2017–2023",
-          "year": 2025,
-          "venue": "Nutrients",
-          "authors": [
-            "Gazan, Rozenn",
-            "Maillot, Matthieu",
-            "Drewnowski, Adam"
-          ],
-          "cited_by": 1,
-          "term_overlap": 5,
-          "open_access": "https://www.mdpi.com/2072-6643/17/16/2715/pdf?version=1755785470",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4413396412"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
       "id": "d28d76ad0ee357d2",
       "agrovoc": [
         "c_12332"
@@ -16993,7 +17613,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.jia.2026.10.022",
@@ -17188,7 +17808,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://arastirma.tarimorman.gov.tr/yalovabahce/BelgelerArsiv/Belgeler/Yayinlar/107-organik.uzum.pdf",
@@ -17213,6 +17833,73 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "d763a983802d376a",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "GmbHLH18 negatively regulates tolerance to salt and alkaline stresses and directly represses the transcription of GmPOD16 in soybean — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.stress.2026.101642"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.stress.2026.101642",
+      "development_title": "GmbHLH18 negatively regulates tolerance to salt and alkaline stresses and directly represses the transcription of GmPOD16 in soybean",
+      "development_region": "Dünya",
+      "development_published": "2026-12-03",
+      "world_titles": [
+        "GmbHLH18 negatively regulates tolerance to salt and alkaline stresses and directly represses the transcription of GmPOD16 in soybean"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.stress.2026.101642",
+          "url": "https://doi.org/10.1016/j.stress.2026.101642",
+          "title": "GmbHLH18 negatively regulates tolerance to salt and alkaline stresses and directly represses the transcription of GmPOD16 in soybean",
+          "year": 2026,
+          "venue": "Plant Stress",
+          "authors": [
+            "Li, Hongxia",
+            "Qin, Zhen",
+            "Dou, Xueli",
+            "Wang, Enze",
+            "Zhang, Xiangchi",
+            "Zeng, Kai",
+            "Ge, You",
+            "Zhang, Hengbin",
+            "Zhan, Yong",
+            "Wang, Yan"
+          ],
+          "cited_by": 0,
+          "term_overlap": 12,
+          "open_access": "https://www.sciencedirect.com/science/article/pii/S2667064X26004203/pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242166286"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "d7812e5e03a18230",
@@ -17484,7 +18171,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.postharvbio.2026.114942",
@@ -17507,6 +18194,125 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7250406185"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "debe612648d6a866",
+      "agrovoc": [
+        "c_14477"
+      ],
+      "type": "practice_absent",
+      "title": "Assessment of genetically modified soybean COR23134 (application GMFF‐2023‐21132) — Türkiye karşılığı bulunamadı",
+      "topic": "crops",
+      "metric": null,
+      "subjects": [
+        "soy"
+      ],
+      "evidence": [
+        "https://doi.org/10.1080/21645698.2025.2572186",
+        "https://doi.org/10.2903/j.efsa.2026.11016"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.2903/j.efsa.2026.11016",
+      "development_title": "Assessment of genetically modified soybean COR23134 (application GMFF‐2023‐21132)",
+      "development_region": "Dünya",
+      "development_published": "2026-12-01",
+      "world_titles": [
+        "Assessment of genetically modified soybean COR23134 (application GMFF‐2023‐21132)"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "scientific_evidence": [
+        {
+          "doi": "10.2903/j.efsa.2026.11016",
+          "url": "https://doi.org/10.2903/j.efsa.2026.11016",
+          "title": "Assessment of genetically modified soybean COR23134 (application GMFF‐2023‐21132)",
+          "year": 2026,
+          "venue": "EFSA Journal",
+          "authors": [
+            "EFSA Panel on Genetically Modified Organisms (GMO)",
+            "Casacuberta, Josep",
+            "Barro, Francisco",
+            "Braeuning, Albert",
+            "de Maagd, Ruud",
+            "Epstein, Michelle M.",
+            "Frenzel, Thomas",
+            "Gallois, Jean‐Luc",
+            "Koning, Frits",
+            "Messéan, Antoine",
+            "Moreno, F. Javier",
+            "Nogué, Fabien",
+            "Savoini, Giovanni",
+            "Schulman, Alan H.",
+            "Tebbe, Christoph",
+            "Veromann, Eve",
+            "Ardizzone, Michele",
+            "De Sanctis, Giacomo",
+            "Fernandez Dumont, Antonio",
+            "Gennaro, Andrea",
+            "Ruiz, José Ángel Gómez",
+            "Goumperis, Tilemachos",
+            "Jacchia, Sara",
+            "Kagkli, Dafni",
+            "Lenzi, Paolo",
+            "Lewandowska, Aleksandra",
+            "Martín Camargo, Ana",
+            "Neri, Franco Maria",
+            "Raffaello, Tommaso",
+            "Ferrari, Arianna",
+            "Rodrigues, Marta"
+          ],
+          "cited_by": 0,
+          "term_overlap": 9,
+          "open_access": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.2903/j.efsa.2026.11016",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7242294787"
+        },
+        {
+          "doi": "10.1080/21645698.2025.2572186",
+          "url": "https://doi.org/10.1080/21645698.2025.2572186",
+          "title": "Environmental risk assessment of the Cry1B.34.1, Cry1B.61.1, and IPD083Cb proteins to non-target organisms",
+          "year": 2025,
+          "venue": "GM Crops &amp; Food",
+          "authors": [
+            "Iboyi, Joseph E.",
+            "Boeckman, Chad J.",
+            "LeRoy, Kristine",
+            "Ballou, Stephen L.",
+            "Bruyere, Reba J.",
+            "Sá, Verissimo G. de",
+            "Gunderson, Timothy",
+            "Huang, Emily",
+            "Linderblood, Christopher",
+            "Olson, Taylor",
+            "O’Neill, Bridget F.",
+            "Parsons, Josh J.",
+            "Sandmann, Mathew",
+            "Stolte, Brian",
+            "Wang, Yiwei"
+          ],
+          "cited_by": 4,
+          "term_overlap": 2,
+          "open_access": "https://www.tandfonline.com/doi/pdf/10.1080/21645698.2025.2572186?needAccess=true",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4415297139"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -17608,7 +18414,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.scienta.2026.115393",
@@ -17674,7 +18480,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://dogruhaber.com.tr/domates-tariminda-devrim",
@@ -17786,7 +18592,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.cropro.2026.107998",
@@ -18042,7 +18848,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.foodhyd.2026.113745",
@@ -18105,7 +18911,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1111/tpj.71285",
@@ -18210,7 +19016,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "f3873712fa35c6ae",
@@ -18485,7 +19291,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.fcr.2026.110817",
@@ -19021,6 +19827,123 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W4414412631"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "3ddf52bcad5ad2bc",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Phytase found to help chickens better utilize feed during heat stress — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.3390/ani13122043",
+        "https://doi.org/10.36380/jwpr.2026.16",
+        "https://www.feedstuffs.com/poultry/phytase-found-to-help-chickens-better-utilize-feed-during-heat-stress"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "feedstuffs.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.feedstuffs.com/poultry/phytase-found-to-help-chickens-better-utilize-feed-during-heat-stress",
+      "development_title": "Phytase found to help chickens better utilize feed during heat stress",
+      "development_region": "ABD",
+      "development_published": "2026-12-21",
+      "world_titles": [
+        "Phytase found to help chickens better utilize feed during heat stress"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.migros.com.tr/et-tavuk-balik-c-3",
+          "domain": "migros.com.tr",
+          "title": "Et, Tavuk ve Balık Ürünleri - Migros",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/pembenar/galeri/tavuk-cinsleri-ve-ozellikleri-nelerdir-tavuk-cesitleri-ve-isimleri-6548218",
+          "domain": "milliyet.com.tr",
+          "title": "Tavuk Cinsleri ve Özellikleri Nelerdir? Tavuk Çeşitleri ve İsimleri",
+          "turkish_domain": true,
+          "last_seen": "20261221T144720Z"
+        },
+        {
+          "url": "https://tr.wikipedia.org/wiki/Tavuk",
+          "domain": "tr.wikipedia.org",
+          "title": "Tavuk - Vikipedi",
+          "turkish_domain": false,
+          "last_seen": "20261221T144720Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/ani13122043",
+          "url": "https://doi.org/10.3390/ani13122043",
+          "title": "Impact of Phytase Supplementation on Meat Quality of Heat-Stressed Broilers",
+          "year": 2023,
+          "venue": "Animals",
+          "authors": [
+            "Maynard, Clay J.",
+            "Maynard, Craig W.",
+            "Mullenix, Garrett J.",
+            "Ramser, Alison",
+            "Greene, Elizabeth S.",
+            "Bedford, Mike R.",
+            "Dridi, Sami"
+          ],
+          "cited_by": 25,
+          "term_overlap": 2,
+          "open_access": "https://www.mdpi.com/2076-2615/13/12/2043/pdf?version=1687314740",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4381512120"
+        },
+        {
+          "doi": "10.36380/jwpr.2026.16",
+          "url": "https://doi.org/10.36380/jwpr.2026.16",
+          "title": "Effects of Bacillus amyloliquefaciens and phytase Administration on Growth Performance and Organ Weights in Broiler Chickens During the Hot-Humid Season",
+          "year": 2026,
+          "venue": "Journal of World's Poultry Research",
+          "authors": [
+            "Zakari, Friday Ocheja",
+            "Okoro, Promise",
+            "Agweche, Onuche Shalom",
+            "Idoga, Enokela Shaibu",
+            "Oladipo, Olusola Olalekan",
+            "Jonathan, Kolawole Bamidele",
+            "Adaji, Ocholi Gideon",
+            "Emennaa, Paulinus",
+            "Sati, Nancy",
+            "Uchendu, Chidiebere",
+            "Aluwong, Tagang"
+          ],
+          "cited_by": 0,
+          "term_overlap": 4,
+          "open_access": "https://doi.org/10.36380/jwpr.2026.16",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7169921271"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -20622,7 +21545,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.agee.2026.110848",
@@ -20690,7 +21613,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.smallrumres.2026.107946",
@@ -20810,7 +21733,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3390/vetsci13121399",
@@ -20868,7 +21791,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "17aef82962f5bcb6",
@@ -21100,7 +22023,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1007/s11250-026-05522-8",
@@ -21446,7 +22369,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.agee.2021.107320",
@@ -21497,124 +22420,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-21"
-    },
-    {
-      "id": "3ddf52bcad5ad2bc",
-      "agrovoc": [
-        "c_6145"
-      ],
-      "type": "practice_absent",
-      "title": "Phytase found to help chickens better utilize feed during heat stress — Türkiye karşılığı bulunamadı",
-      "topic": "science",
-      "metric": null,
-      "subjects": [
-        "poultry"
-      ],
-      "evidence": [
-        "https://doi.org/10.3390/ani13122043",
-        "https://doi.org/10.36380/jwpr.2026.16",
-        "https://www.feedstuffs.com/poultry/phytase-found-to-help-chickens-better-utilize-feed-during-heat-stress"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "feedstuffs.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.feedstuffs.com/poultry/phytase-found-to-help-chickens-better-utilize-feed-during-heat-stress",
-      "development_title": "Phytase found to help chickens better utilize feed during heat stress",
-      "development_region": "ABD",
-      "development_published": "2026-12-21",
-      "world_titles": [
-        "Phytase found to help chickens better utilize feed during heat stress"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://www.migros.com.tr/et-tavuk-balik-c-3",
-          "domain": "migros.com.tr",
-          "title": "Et, Tavuk ve Balık Ürünleri - Migros",
-          "turkish_domain": true,
-          "last_seen": "20261221T144720Z"
-        },
-        {
-          "url": "https://www.milliyet.com.tr/pembenar/galeri/tavuk-cinsleri-ve-ozellikleri-nelerdir-tavuk-cesitleri-ve-isimleri-6548218",
-          "domain": "milliyet.com.tr",
-          "title": "Tavuk Cinsleri ve Özellikleri Nelerdir? Tavuk Çeşitleri ve İsimleri",
-          "turkish_domain": true,
-          "last_seen": "20261221T144720Z"
-        },
-        {
-          "url": "https://tr.wikipedia.org/wiki/Tavuk",
-          "domain": "tr.wikipedia.org",
-          "title": "Tavuk - Vikipedi",
-          "turkish_domain": false,
-          "last_seen": "20261221T144720Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.3390/ani13122043",
-          "url": "https://doi.org/10.3390/ani13122043",
-          "title": "Impact of Phytase Supplementation on Meat Quality of Heat-Stressed Broilers",
-          "year": 2023,
-          "venue": "Animals",
-          "authors": [
-            "Maynard, Clay J.",
-            "Maynard, Craig W.",
-            "Mullenix, Garrett J.",
-            "Ramser, Alison",
-            "Greene, Elizabeth S.",
-            "Bedford, Mike R.",
-            "Dridi, Sami"
-          ],
-          "cited_by": 25,
-          "term_overlap": 2,
-          "open_access": "https://www.mdpi.com/2076-2615/13/12/2043/pdf?version=1687314740",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4381512120"
-        },
-        {
-          "doi": "10.36380/jwpr.2026.16",
-          "url": "https://doi.org/10.36380/jwpr.2026.16",
-          "title": "Effects of Bacillus amyloliquefaciens and phytase Administration on Growth Performance and Organ Weights in Broiler Chickens During the Hot-Humid Season",
-          "year": 2026,
-          "venue": "Journal of World's Poultry Research",
-          "authors": [
-            "Zakari, Friday Ocheja",
-            "Okoro, Promise",
-            "Agweche, Onuche Shalom",
-            "Idoga, Enokela Shaibu",
-            "Oladipo, Olusola Olalekan",
-            "Jonathan, Kolawole Bamidele",
-            "Adaji, Ocholi Gideon",
-            "Emennaa, Paulinus",
-            "Sati, Nancy",
-            "Uchendu, Chidiebere",
-            "Aluwong, Tagang"
-          ],
-          "cited_by": 0,
-          "term_overlap": 4,
-          "open_access": "https://doi.org/10.36380/jwpr.2026.16",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W7169921271"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "last_seen": "2026-12-22"
     },
     {
       "id": "42220418ac9fa894",
@@ -21687,7 +22493,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.psj.2026.108252",
@@ -21869,7 +22675,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.smallrumres.2026.107960",
@@ -21935,7 +22741,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.lwt.2026.120383",
@@ -22433,7 +23239,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "659349363451359e",
@@ -22472,7 +23278,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.animal.2026.102054",
@@ -22539,7 +23345,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.livsci.2026.106095",
@@ -22687,7 +23493,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.prevetmed.2026.107103",
@@ -23069,7 +23875,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3390/foods15244585",
@@ -23132,7 +23938,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.psj.2026.108247",
@@ -23258,7 +24064,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "96d35d5b6a3f59d1",
@@ -23324,6 +24130,72 @@
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
+      "id": "98e47d81d67c84af",
+      "agrovoc": [
+        "c_6145"
+      ],
+      "type": "practice_absent",
+      "title": "Compared with N-P-K and Urea Chemical Fertilizers and Poultry Litter, Fruit Extracts Offer a Viable Alternative as a Biofertilizer for Sustainable Sweet Orange Production — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "poultry"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s10341-026-02112-8"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1007/s10341-026-02112-8",
+      "development_title": "Compared with N-P-K and Urea Chemical Fertilizers and Poultry Litter, Fruit Extracts Offer a Viable Alternative as a Biofertilizer for Sustainable Sweet Orange Production",
+      "development_region": "Dünya",
+      "development_published": "2026-12-18",
+      "world_titles": [
+        "Compared with N-P-K and Urea Chemical Fertilizers and Poultry Litter, Fruit Extracts Offer a Viable Alternative as a Biofertilizer for Sustainable Sweet Orange Production"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s10341-026-02112-8",
+          "url": "https://doi.org/10.1007/s10341-026-02112-8",
+          "title": "Compared with N-P-K and Urea Chemical Fertilizers and Poultry Litter, Fruit Extracts Offer a Viable Alternative as a Biofertilizer for Sustainable Sweet Orange Production",
+          "year": 2026,
+          "venue": "Applied Fruit Science",
+          "authors": [
+            "Wédjangnon, Adigla Appolinaire",
+            "Dossou, Justin",
+            "Azongnidé, Gbèdotchitché Gwladys",
+            "Tchétangni, Anselme Yénakpon",
+            "Kuiga Sourou, Bienvenue Nawan",
+            "Houêtchégnon, Towanou",
+            "Houèdokoho, Freddy",
+            "Allagbé, Cedrick-Freddy",
+            "Ouinsavi, Christine A. I. Nougbodé"
+          ],
+          "cited_by": 0,
+          "term_overlap": 16,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W7252840954"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "99d8cd6b7e0e3b8d",
       "agrovoc": [
         "c_3324",
@@ -23362,7 +24234,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "9a61314b97dbdc35",
@@ -23470,7 +24342,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1080/10942912.2022.2087674",
@@ -23610,7 +24482,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.eja.2026.128450",
@@ -23775,7 +24647,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1093/jas/skag388",
@@ -23841,7 +24713,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://devo.com.tr/kategori/posterler",
@@ -23967,7 +24839,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3390/ani16244051",
@@ -24032,7 +24904,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.35381/r.k.v5i9.625",
@@ -24093,7 +24965,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.anifeedsci.2026.117158",
@@ -24154,7 +25026,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "b683e4d844f5b723",
@@ -24193,7 +25065,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "possible_turkey_counterparts": [
         {
           "url": "https://okuldisiogrenme.eba.gov.tr/mekan-detay/tarim-kredi-sut-fabrikasi-586",
@@ -25809,7 +26681,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-21"
+      "last_seen": "2026-12-22"
     },
     {
       "id": "c63561296267033e",
@@ -25911,7 +26783,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.psj.2026.108239",
@@ -25974,7 +26846,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.livsci.2026.106092",
@@ -26163,7 +27035,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.jafr.2026.103524",
@@ -26390,7 +27262,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
       "scientific_evidence": [
         {
           "doi": "10.3389/fpls.2026.2020826",
@@ -26570,6 +27442,79 @@
       "last_seen": "2026-12-07",
       "superseded_on": "2026-12-07",
       "superseded_reason": "Konu+ürün toplaması; somut gelişme eksikleriyle değiştirildi"
+    },
+    {
+      "id": "efeeb520fc5a8eaf",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Decoding low-nitrogen regulation of photosynthetic machinery and electron transport in contrasting rice varieties — Türkiye karşılığı bulunamadı",
+      "topic": "machinery",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.plantsci.2026.113651",
+        "https://doi.org/10.3390/plants14101465"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1016/j.plantsci.2026.113651",
+      "development_title": "Decoding low-nitrogen regulation of photosynthetic machinery and electron transport in contrasting rice varieties",
+      "development_region": "Dünya",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "Decoding low-nitrogen regulation of photosynthetic machinery and electron transport in contrasting rice varieties"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "scientific_evidence": [
+        {
+          "doi": "10.3390/plants14101465",
+          "url": "https://doi.org/10.3390/plants14101465",
+          "title": "Response of Photosynthesis and Chlorophyll Fluorescence to Nitrogen Changes in Rice with Different Nitrogen Use Efficiencies",
+          "year": 2025,
+          "venue": "Plants",
+          "authors": [
+            "Qi, Zexin",
+            "Xu, Chen",
+            "Tang, Rui",
+            "Zhang, Qiang",
+            "Sun, Wenzheng",
+            "Guan, Chenglong",
+            "Wang, Ye",
+            "Zhang, Mengru",
+            "Ding, Jiale",
+            "Zhang, Yuankai",
+            "Yang, Hong",
+            "Yang, Ying",
+            "Liu, Xiaolong",
+            "Zhang, Zhian",
+            "Ling, Fenglou"
+          ],
+          "cited_by": 20,
+          "term_overlap": 3,
+          "open_access": "https://www.mdpi.com/2223-7747/14/10/1465/pdf?version=1747215926",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4410368144"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "f42c668c0c02d3e3",
@@ -26841,7 +27786,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 303,
+    "practice_absent": 312,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
