@@ -1,18 +1,145 @@
 {
-  "note": "İlk parti 10 grubun kanıtı. Alıntılar 8 Aralık 2026’da indirilen metinde birebir arandı. Yapay zekâ neden yazmaz. Açıklandı yalnız G3/G4. Veri/tanım her grupta adaydır. Kaynak yoksa cümle Neden bilinmiyor.",
-  "checked": "2026-12-08",
+  "note": "İlk parti 10 grubun ve 22 Aralık 2026’da eklenen 11 grubun kanıtı. Alıntılar indirilen metinde birebir arandı; Karar 10396 sayfaları görüntüden okundu. Yapay zekâ neden yazmaz. Açıklandı: G3/G4 ya da nedeni yazan resmî belge (editör kararı). Veri/tanım her grupta adaydır. Kaynak yoksa cümle Neden bilinmiyor.",
+  "checked": "2026-12-22",
   "publish_enabled": false,
   "batch": [
-    {"group_key": "yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş", "year": "2025", "tokens": ["kiraz"], "metric_tokens": ["üretim"]},
+    {"group_key": "yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş", "year": "2025", "tokens": ["kiraz", "cherry"], "metric_tokens": ["üretim"]},
     {"group_key": "yaygin:2025:01_24_23_00_01:crop_production:Ton:düşüş", "year": "2025", "tokens": ["kayısı"], "metric_tokens": ["üretim"]},
-    {"group_key": "yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş", "year": "2025", "tokens": ["şeftali"], "metric_tokens": ["üretim"]},
+    {"group_key": "yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş", "year": "2025", "tokens": ["şeftali", "peach"], "metric_tokens": ["üretim"]},
     {"group_key": "yaygin:2010:01_19_10_12_00:crop_production:Ton:artış", "year": "2010", "tokens": ["yonca"], "metric_tokens": ["üretim"]},
     {"group_key": "yaygin:2010:01_19_10_13_00:crop_production:Ton:artış", "year": "2010", "tokens": ["korunga"], "metric_tokens": ["üretim"]},
-    {"group_key": "yaygin:2025:barley:crop_yield:Kg_Dekar:düşüş", "year": "2025", "tokens": ["arpa"], "metric_tokens": ["verim"]},
+    {"group_key": "yaygin:2025:barley:crop_yield:Kg_Dekar:düşüş", "year": "2025", "tokens": ["arpa", "barley"], "metric_tokens": ["verim", "yield"]},
     {"group_key": "yaygin:2025:lentil:crop_production:Ton:düşüş", "year": "2025", "tokens": ["mercimek"], "metric_tokens": ["üretim"]},
     {"group_key": "yaygin:2022:barley:crop_yield:Kg_Dekar:artış", "year": "2022", "tokens": ["arpa"], "metric_tokens": ["verim"]},
     {"group_key": "yaygin:2020:01_19_10_31_00:harvested_area:Dekar:artış", "year": "2020", "tokens": ["bezelye"], "metric_tokens": ["alan", "hasat"]},
-    {"group_key": "yaygin:2022:sunflower:crop_production:Ton:artış", "year": "2022", "tokens": ["ayçiçeği", "ayçiçek"], "metric_tokens": ["üretim"]}
+    {"group_key": "yaygin:2022:sunflower:crop_production:Ton:artış", "year": "2022", "tokens": ["ayçiçeği", "ayçiçek"], "metric_tokens": ["üretim"]},
+    {
+      "group_key": "yaygin:2025:01_24_24_00_02:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "vişne"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2025:01_24_26_00_00:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "nektarin",
+        "nectarine"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2025:01_24_27_00_00:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "erik"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2025:01_24_21_00_00:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "armut",
+        "pear"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2025:01_24_22_00_00:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "ayva"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2025:01_25_31_00_00:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "badem"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2025:01_25_35_00_00:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "ceviz"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2025:apple:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "elma",
+        "apple"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2025:grape:crop_production:Ton:düşüş",
+      "year": "2025",
+      "tokens": [
+        "üzüm",
+        "grape"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2008:barley:crop_production:Ton:düşüş",
+      "year": "2008",
+      "tokens": [
+        "arpa",
+        "barley"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    },
+    {
+      "group_key": "yaygin:2014:01_25_35_00_00:crop_production:Ton:düşüş",
+      "year": "2014",
+      "tokens": [
+        "ceviz",
+        "walnut"
+      ],
+      "metric_tokens": [
+        "üretim",
+        "production"
+      ]
+    }
   ],
   "evidence": [
     {
@@ -191,25 +318,465 @@
       "locator": "Geçmiş Yıl Revizyonları",
       "stance": "bağlam",
       "quote": "Tarımsal Girdi Fiyat İstatistikleri 2024 Temel yıl, sınıflama, tanım ve kapsam değişiklikleri Ana revizyon yapıldı."
+    },
+    {
+      "id": "e-karar-10396",
+      "source_id": "rg-karar-10396",
+      "source_url": "https://www.resmigazete.gov.tr/eskiler/2025/09/20250914-8.pdf",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2025-09-14",
+      "publisher": "Resmî Gazete",
+      "origin_id": "resmi-gazete",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "Madde 1",
+      "stance": "destekler",
+      "quote": "1/2/2025 tarihinden 13/4/2025 tarihine kadar (bu tarihler dâhil) EK-1’de yer alan illerde meydana gelen zirai don nedeniyle EK-2’de yer alan ürünlerinde %20 ve üzeri oranda hasar tespit edilen çiftçilerin",
+      "ekler": [
+        {
+          "locator": "Ek-2, sıra 2",
+          "quote": "Armut"
+        },
+        {
+          "locator": "Ek-2, sıra 3",
+          "quote": "Ayva"
+        },
+        {
+          "locator": "Ek-2, sıra 4",
+          "quote": "Badem"
+        },
+        {
+          "locator": "Ek-2, sıra 5",
+          "quote": "Ceviz"
+        },
+        {
+          "locator": "Ek-2, sıra 6",
+          "quote": "Elma"
+        },
+        {
+          "locator": "Ek-2, sıra 7",
+          "quote": "Erik"
+        },
+        {
+          "locator": "Ek-2, sıra 9",
+          "quote": "Kayısı"
+        },
+        {
+          "locator": "Ek-2, sıra 10",
+          "quote": "Kiraz"
+        },
+        {
+          "locator": "Ek-2, sıra 14",
+          "quote": "Şeftali/ Nektarin"
+        },
+        {
+          "locator": "Ek-2, sıra 15",
+          "quote": "Üzüm"
+        },
+        {
+          "locator": "Ek-2, sıra 16",
+          "quote": "Vişne"
+        }
+      ]
+    },
+    {
+      "id": "e-karar-2008-13881",
+      "source_id": "rg-karar-2008-13881",
+      "source_url": "https://www.resmigazete.gov.tr/eskiler/2008/07/20080719-2.htm",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2008-07-19",
+      "publisher": "Resmî Gazete",
+      "origin_id": "resmi-gazete",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "Madde 4 (1)",
+      "stance": "destekler",
+      "quote": "2008 yılı ilkbahar dönemindeki kuraklık nedeniyle, ekli listedeki il ve ilçelerde bu Karar kapsamındaki ürünleri % 30 ve üzeri zarar gördüğü il/ilçe hasar tespit komisyonlarınca belirlenen",
+      "ekler": [
+        {
+          "locator": "Madde 2 (1) d",
+          "quote": "Kuru alanlarda üretimi yapılan buğday, arpa, mercimek, nohut, fiğ, burçak ve mürdümük ekiliş ve ürünlerini"
+        }
+      ]
+    },
+    {
+      "id": "e-usda-kiraz",
+      "source_id": "usda-sert-cekirdekli-2026",
+      "source_url": "https://apps.fas.usda.gov/psdonline/circulars/stonefruit.pdf",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2026-09",
+      "publisher": "ABD Tarım Bakanlığı (USDA FAS)",
+      "origin_id": "usda-fas",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "s. 3",
+      "stance": "destekler",
+      "quote": "Turkey’s production is projected up nearly 250 percent from last year’s heavily frost-damaged crop to a record 1.0 million tons.",
+      "ekler": [
+        {
+          "locator": "s. 3, başlık",
+          "quote": "2026/27 Fresh Cherry Highlights"
+        }
+      ]
+    },
+    {
+      "id": "e-usda-seftali",
+      "source_id": "usda-sert-cekirdekli-2026",
+      "source_url": "https://apps.fas.usda.gov/psdonline/circulars/stonefruit.pdf",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2026-09",
+      "publisher": "ABD Tarım Bakanlığı (USDA FAS)",
+      "origin_id": "usda-fas",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "s. 4",
+      "stance": "destekler",
+      "quote": "Turkey’s production is also forecast to rebound after last year’s frost damage and nearly double to a record 1.2 million tons.",
+      "ekler": [
+        {
+          "locator": "s. 4, başlık",
+          "quote": "2026/27 Fresh Peach and Nectarine Highlights"
+        }
+      ]
+    },
+    {
+      "id": "e-usda-elma",
+      "source_id": "usda-elma-uzum-armut-2026",
+      "source_url": "https://apps.fas.usda.gov/psdonline/circulars/fruit.pdf",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2026-12",
+      "publisher": "ABD Tarım Bakanlığı (USDA FAS)",
+      "origin_id": "usda-fas",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "s. 3",
+      "stance": "destekler",
+      "quote": "Turkey production is also forecast to recover from last year’s frost damage and is projected to nearly double to 4.5 million tons.",
+      "ekler": [
+        {
+          "locator": "s. 3, başlık",
+          "quote": "2026/27 Fresh Apple Highlights"
+        }
+      ]
+    },
+    {
+      "id": "e-usda-armut",
+      "source_id": "usda-elma-uzum-armut-2026",
+      "source_url": "https://apps.fas.usda.gov/psdonline/circulars/fruit.pdf",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2026-12",
+      "publisher": "ABD Tarım Bakanlığı (USDA FAS)",
+      "origin_id": "usda-fas",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "s. 4",
+      "stance": "destekler",
+      "quote": "Turkey production is projected to rise more than 40 percent to 640,000 tons as it recovers from last year’s frost damage.",
+      "ekler": [
+        {
+          "locator": "s. 4, başlık",
+          "quote": "2026/27 Fresh Pear Highlights"
+        }
+      ]
+    },
+    {
+      "id": "e-usda-uzum",
+      "source_id": "usda-elma-uzum-armut-2026",
+      "source_url": "https://apps.fas.usda.gov/psdonline/circulars/fruit.pdf",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2026-12",
+      "publisher": "ABD Tarım Bakanlığı (USDA FAS)",
+      "origin_id": "usda-fas",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "s. 5",
+      "stance": "destekler",
+      "quote": "Turkey production is forecast up 50 percent to 2.4 million tons on favorable weather after last year’s frost damage.",
+      "ekler": [
+        {
+          "locator": "s. 5, başlık",
+          "quote": "2026/27 Fresh Table Grape Highlights"
+        }
+      ]
+    },
+    {
+      "id": "e-usda-arpa",
+      "source_id": "usda-tahil-tu2026-0004",
+      "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Update_Ankara_Turkiye_TU2026-0004",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2026-01-30",
+      "publisher": "ABD Tarım Bakanlığı (USDA FAS)",
+      "origin_id": "usda-fas",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "s. 4, Barley",
+      "stance": "destekler",
+      "quote": "Due to lower-than-expected barley yields resulting from dry weather conditions throughout the growing season",
+      "ekler": [
+        {
+          "locator": "s. 4, aynı cümlenin devamı",
+          "quote": "Post is slashing its MY 2025/26 production forecast sharply lower"
+        }
+      ]
+    },
+    {
+      "id": "e-fao-arpa",
+      "source_id": "fao-giews-turkiye-arsivi",
+      "source_url": "https://www.fao.org/giews/countrybrief/country/TUR/pdf_archive/TUR_Archive.pdf",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2025",
+      "publisher": "FAO GIEWS",
+      "origin_id": "fao",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "s. 7, 2025 notu",
+      "stance": "destekler",
+      "quote": "production is early estimated at 19.6 million tonnes of wheat and 7.5 million tonnes of barley, about 3 and 6 percent, respectively, below the average. Yields have been affected by dry weather conditions, particularly in the key producing regions of Central Anatolia",
+      "ekler": [
+        {
+          "locator": "s. 7, başlık",
+          "quote": "Near-average cereal production estimated in 2025"
+        }
+      ]
+    },
+    {
+      "id": "e-usda-ceviz-2014",
+      "source_id": "usda-kabuklu-2014",
+      "source_url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Tree+Nuts+Annual_Ankara_Turkey_10-16-2014.pdf",
+      "retrieved_at": "2026-12-22",
+      "doc_date": "2014-10-16",
+      "publisher": "ABD Tarım Bakanlığı (USDA FAS)",
+      "origin_id": "usda-fas",
+      "kanit_sinifi": "K2",
+      "nedensellik": true,
+      "primary": true,
+      "news": false,
+      "locator": "s. 7, Walnut",
+      "stance": "destekler",
+      "quote": "The production was severely affected due to frost in late March and April 2014 and an abnormal drought throughout Turkey in MY 2014",
+      "ekler": [
+        {
+          "locator": "s. 7, başlık",
+          "quote": "WALNUT Production"
+        }
+      ]
     }
   ],
   "links": [
-    {"id": "h-kiraz-iklim", "group_key": "yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş", "category": "iklim", "subtype": "don", "evidence_ids": ["e-mgm-don", "e-mgm-afet-don"]},
+    {"id": "h-kiraz-iklim", "group_key": "yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş", "category": "iklim", "subtype": "don", "evidence_ids": ["e-mgm-don", "e-mgm-afet-don", "e-karar-10396", "e-usda-kiraz"]},
     {"id": "h-kiraz-veri", "group_key": "yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []},
-    {"id": "h-kayisi-iklim", "group_key": "yaygin:2025:01_24_23_00_01:crop_production:Ton:düşüş", "category": "iklim", "subtype": "don", "evidence_ids": ["e-mgm-don", "e-mgm-kayisi"]},
+    {"id": "h-kayisi-iklim", "group_key": "yaygin:2025:01_24_23_00_01:crop_production:Ton:düşüş", "category": "iklim", "subtype": "don", "evidence_ids": ["e-mgm-don", "e-mgm-kayisi", "e-karar-10396"]},
     {"id": "h-kayisi-veri", "group_key": "yaygin:2025:01_24_23_00_01:crop_production:Ton:düşüş", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []},
-    {"id": "h-seftali-iklim", "group_key": "yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş", "category": "iklim", "subtype": "don", "evidence_ids": ["e-mgm-don"]},
+    {"id": "h-seftali-iklim", "group_key": "yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş", "category": "iklim", "subtype": "don", "evidence_ids": ["e-mgm-don", "e-karar-10396", "e-usda-seftali"]},
     {"id": "h-seftali-uretim", "group_key": "yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş", "category": "ekonomi", "subtype": "uretim", "evidence_ids": ["e-bulten-seftali"]},
     {"id": "h-seftali-veri", "group_key": "yaygin:2025:01_24_25_00_00:crop_production:Ton:düşüş", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []},
     {"id": "h-yonca-veri", "group_key": "yaygin:2010:01_19_10_12_00:crop_production:Ton:artış", "category": "veri_tanim", "subtype": "aday", "evidence_ids": ["e-sura-yem", "e-tuik-revizyon"]},
     {"id": "h-korunga-veri", "group_key": "yaygin:2010:01_19_10_13_00:crop_production:Ton:artış", "category": "veri_tanim", "subtype": "aday", "evidence_ids": ["e-sura-yem", "e-tuik-revizyon"]},
-    {"id": "h-arpa-2025-iklim", "group_key": "yaygin:2025:barley:crop_yield:Kg_Dekar:düşüş", "category": "iklim", "subtype": "kuraklik", "evidence_ids": ["e-mgm-kurak", "e-tmo-yagis"]},
+    {"id": "h-arpa-2025-iklim", "group_key": "yaygin:2025:barley:crop_yield:Kg_Dekar:düşüş", "category": "iklim", "subtype": "kuraklik", "evidence_ids": ["e-mgm-kurak", "e-tmo-yagis", "e-usda-arpa", "e-fao-arpa"]},
     {"id": "h-arpa-2025-verim", "group_key": "yaygin:2025:barley:crop_yield:Kg_Dekar:düşüş", "category": "ekonomi", "subtype": "verim", "evidence_ids": ["e-tmo-yagis", "e-tmo-verim", "e-bulten-arpa"]},
     {"id": "h-arpa-2025-veri", "group_key": "yaygin:2025:barley:crop_yield:Kg_Dekar:düşüş", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []},
     {"id": "h-mercimek-uretim", "group_key": "yaygin:2025:lentil:crop_production:Ton:düşüş", "category": "ekonomi", "subtype": "uretim", "evidence_ids": ["e-bulten-arpa", "e-bulten-mercimek"]},
     {"id": "h-mercimek-veri", "group_key": "yaygin:2025:lentil:crop_production:Ton:düşüş", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []},
     {"id": "h-arpa-2022-veri", "group_key": "yaygin:2022:barley:crop_yield:Kg_Dekar:artış", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []},
     {"id": "h-bezelye-veri", "group_key": "yaygin:2020:01_19_10_31_00:harvested_area:Dekar:artış", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []},
-    {"id": "h-aycicegi-veri", "group_key": "yaygin:2022:sunflower:crop_production:Ton:artış", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []}
+    {"id": "h-aycicegi-veri", "group_key": "yaygin:2022:sunflower:crop_production:Ton:artış", "category": "veri_tanim", "subtype": "aday", "evidence_ids": []},
+    {
+      "id": "h-visne-iklim",
+      "group_key": "yaygin:2025:01_24_24_00_02:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396"
+      ]
+    },
+    {
+      "id": "h-visne-veri",
+      "group_key": "yaygin:2025:01_24_24_00_02:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-nektarin-iklim",
+      "group_key": "yaygin:2025:01_24_26_00_00:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396",
+        "e-usda-seftali"
+      ]
+    },
+    {
+      "id": "h-nektarin-veri",
+      "group_key": "yaygin:2025:01_24_26_00_00:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-erik-iklim",
+      "group_key": "yaygin:2025:01_24_27_00_00:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396"
+      ]
+    },
+    {
+      "id": "h-erik-veri",
+      "group_key": "yaygin:2025:01_24_27_00_00:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-armut-iklim",
+      "group_key": "yaygin:2025:01_24_21_00_00:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396",
+        "e-usda-armut"
+      ]
+    },
+    {
+      "id": "h-armut-veri",
+      "group_key": "yaygin:2025:01_24_21_00_00:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-ayva-iklim",
+      "group_key": "yaygin:2025:01_24_22_00_00:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396"
+      ]
+    },
+    {
+      "id": "h-ayva-veri",
+      "group_key": "yaygin:2025:01_24_22_00_00:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-badem-iklim",
+      "group_key": "yaygin:2025:01_25_31_00_00:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396"
+      ]
+    },
+    {
+      "id": "h-badem-veri",
+      "group_key": "yaygin:2025:01_25_31_00_00:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-ceviz-iklim",
+      "group_key": "yaygin:2025:01_25_35_00_00:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396"
+      ]
+    },
+    {
+      "id": "h-ceviz-veri",
+      "group_key": "yaygin:2025:01_25_35_00_00:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-elma-iklim",
+      "group_key": "yaygin:2025:apple:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396",
+        "e-usda-elma"
+      ]
+    },
+    {
+      "id": "h-elma-veri",
+      "group_key": "yaygin:2025:apple:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-uzum-iklim",
+      "group_key": "yaygin:2025:grape:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-karar-10396",
+        "e-usda-uzum"
+      ]
+    },
+    {
+      "id": "h-uzum-veri",
+      "group_key": "yaygin:2025:grape:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-arpa-2008-iklim",
+      "group_key": "yaygin:2008:barley:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "kuraklık",
+      "evidence_ids": [
+        "e-karar-2008-13881"
+      ]
+    },
+    {
+      "id": "h-arpa-2008-veri",
+      "group_key": "yaygin:2008:barley:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    },
+    {
+      "id": "h-ceviz-2014-iklim",
+      "group_key": "yaygin:2014:01_25_35_00_00:crop_production:Ton:düşüş",
+      "category": "iklim",
+      "subtype": "don",
+      "evidence_ids": [
+        "e-usda-ceviz-2014"
+      ]
+    },
+    {
+      "id": "h-ceviz-2014-veri",
+      "group_key": "yaygin:2014:01_25_35_00_00:crop_production:Ton:düşüş",
+      "category": "veri_tanim",
+      "subtype": "aday",
+      "evidence_ids": []
+    }
   ]
 }

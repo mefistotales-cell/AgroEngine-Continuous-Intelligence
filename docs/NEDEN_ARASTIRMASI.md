@@ -16,7 +16,7 @@ Güven tavanı, o kaydın yalnız başına çıkabileceği en yüksek düzeydir.
 | Haber, ikincil kaynak veya belirli belge olmayan kapı | G1 |
 | Tek birincil belge | G2 |
 
-"Açıklandı" yalnız G3 (iki köken-bağımsız birincil kaynak) veya G4 (editör onayı) sayılır. G3 bu dilimde üretilmez. `origins_differ` iki köken kimliğinin ayrı olup olmadığına bakar; alıntı ve eşleşme yokken True, neden kuruldu demek değildir. `dogrulanmadi` köken çifte girmez. `same_origin_as` ile bağlanan kökler ayrı sayılmaz.
+"Açıklandı" G3 (iki köken-bağımsız birincil kaynak), G4 (editör onayı) ya da aşağıdaki resmî kaynak yoluyla olur. G3 bu dilimde üretilmez. `origins_differ` iki köken kimliğinin ayrı olup olmadığına bakar; alıntı ve eşleşme yokken True, neden kuruldu demek değildir. `dogrulanmadi` köken çifte girmez. `same_origin_as` ile bağlanan kökler ayrı sayılmaz.
 
 **Katı G3 (9 Aralık 2026, talimat madde 3, seçenek b).** Her kanıt iki alan taşır: `kanit_sinifi` ve `nedensellik`.
 - **K1:** Aynı ölçünün bağımsız sayısal kanıtı.
@@ -29,6 +29,15 @@ Güven tavanı, o kaydın yalnız başına çıkabileceği en yüksek düzeydir.
 - **Eksik etiketi:** Nedensellik alıntısı var ama sayısal destek G2'ye ulaşmıyorsa grup "nedensellik kanıtı var, sayısal destek yok" etiketini alır. Bu bir hüküm değildir; editöre neyin eksik olduğunu gösterir. Bu partide 2025 kayısı bu etiketi taşıyor.
 - **Sınıf belgeye verilir, yayımcıya değil:** Bakanlık bülteni TÜİK sayısını aktarıyorsa K3 sayılır. Kendi ölçümünü veriyorsa (ör. il müdürlüğünün yerinde hasar tespiti) o belge ayrıca sınıflandırılır: K1 olur ve köken ölçen birimdir.
 - **Bu partide sonuç:** Bakanlık bültenleri TÜİK sayısını aktardığı için K3 sayıldı; TMO alıntıları da dergide yeniden yayımlandığı için K3. Katı kural sonucu 2025 arpa verimi ile 2025 mercimek G2'den G1'e indi, çünkü yıl ile ölçü ayrı alıntılardaydı. Hiçbir grupta G3 yok.
+
+**Resmî kaynak yolu (22 Aralık 2026, editör kararı: "resmî kaynaklar kanıt sayılsın").** G3 bir neden için fazla sıkıydı: Türkiye üretimini TÜİK'ten bağımsız ölçen ikinci kurum yok denecek kadar az. Artık nedeni resmî bir belge açıkça yazıyorsa grup "açıklandı" sayılır. Koşulların hepsi kodda denetlenir (`cause_evidence.resmi_neden`):
+- **Yayımcı:** Resmî Gazete, Tarım ve Orman Bakanlığı, TEPGE, TMO, MGM, TÜİK, USDA FAS ya da FAO. Haber, dergi, birlik ve şirket metni bu yola girmez.
+- **Olay ve etki aynı alıntıda** geçer ("don nedeniyle … hasar"); etkinin yönü grubun yönüyle aynıdır.
+- **Ürün ve yıl** alıntıda ya da aynı belgenin başlığında veya ek listesinde yazar (`ekler` alanı; o da birebir alıntıdır). Belge "geçen yılki" diyorsa yıl, başlıktaki pazarlama yılından okunur.
+- **Öngörü** nedeni kanıtlamaz. Belgedeki öngörü sayısı kanıta alınmaz.
+- **Ürün hasarı ekim alanını açıklamaz.** Alan grubu için alıntıda alan sözcüğü aranır.
+
+Bu yol güven düzeyini yükseltmez (grup G1 kalır). Kayıt `dayanak: resmî kaynak` taşır ve cümle "Resmî kaynakla açıklandı; değişimin ne kadarının bu nedenden geldiği ölçülmedi." diye biter. "İki bağımsız ölçümle doğrulandı" demek için G3 gerekir; o kural değişmedi. USDA FAS sayılarının öngörü sayılması kararı da (9 Aralık 2026) geçerlidir; yalnız belgenin neden cümlesi kullanılır.
 
 Köken notları (ihtiyat, `config/source_provenance.json` ile aynı çizgi):
 
@@ -86,9 +95,13 @@ python -m app.cause_evidence reverify
 
 ## Aylık çalışma (22 Aralık 2026)
 
-`app/neden_motoru.py`, sunucu döngüsünde ayda bir çalışır (`periyot neden_motoru 720`). Grupları betimler, kanıtı değerlendirir, ikisini de `$STATE/neden/cause.duckdb` dosyasına yazar. Hafızaya yalnız `açıklandı` olan grup girer: güveni G3 ya da G4 olacak **ve** neden-sonuç alıntısı bulunacak. Kanıtı sonradan yetersiz kalan açıklama silinmez, geri çekilir. `reverify` döngüde çalışmaz.
+`app/neden_motoru.py`, sunucu döngüsünde ayda bir çalışır (`periyot neden_motoru 720`). Grupları betimler, kanıtı değerlendirir, ikisini de `$STATE/neden/cause.duckdb` dosyasına yazar. Hafızaya yalnız `açıklandı` olan grup girer: ya güveni G3/G4 olacak ve neden-sonuç alıntısı bulunacak ya da nedeni resmî bir belge yazacak. Kanıtı sonradan yetersiz kalan açıklama silinmez, geri çekilir. `reverify` döngüde çalışmaz.
 
-22 Aralık 2026 koşusu: 55 grubun 54'ünün illeri bulundu; sonraki yıl 28 grupta değişim kalıcı, 9 grupta geri döndü, 2 grupta karışık, 16 grupta ölçülemedi. Kanıtı olan 10 grubun 7'si G1, 3'ü G0. **Hafızaya giren açıklama: 0.** Motor kanıt toplamaz; `config/cause_evidence.json` dosyasına yeni kaynak girmedikçe bu sayı değişmez.
+22 Aralık 2026 koşusu: 55 grubun 54'ünün illeri bulundu; sonraki yıl 28 grupta değişim kalıcı, 9 grupta geri döndü, 2 grupta karışık, 16 grupta ölçülemedi. Kanıtı olan 10 grubun 7'si G1, 3'ü G0. **Hafızaya giren açıklama: 0.**
+
+Aynı gün resmî kaynak yolu ve 10 yeni kanıt eklendi: kanıtı olan grup 21, **hafızaya giren açıklama 15.** 2025 zirai donu: kiraz, vişne, kayısı, şeftali, nektarin, erik, armut, ayva, badem, ceviz, elma, üzüm (Karar 10396). 2025 arpa verimi: kurak hava (USDA, FAO). 2008 arpa: kuraklık (Karar 2008/13881). 2014 ceviz: don ve kuraklık (USDA).
+
+Açıklanmayan altı grup: 2025 mercimek (düşüş belli, nedeni yazan resmî belge bulunamadı), 2010 yonca ve korunga, 2022 arpa ve ayçiçeği, 2020 yemlik bezelye. 2025 zerdali Karar 10396 listesinde yok; kayısıyla aynı sayılmadı. 2022 ayçiçeği için USDA cümlesi öngörü olduğu için alınmadı. Kalan 34 grup için kanıt aranmadı.
 
 ## Bu dilimde olmayanlar
 

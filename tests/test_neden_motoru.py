@@ -1,4 +1,4 @@
-"""Neden motoru: yalnız açıklanan (G3/G4 ve neden-sonuç alıntılı) grup hafızaya girer (ağ yok)."""
+"""Neden motoru: yalnız açıklanan grup (G3/G4 ya da nedeni yazan resmî belge) hafızaya girer (ağ yok)."""
 import copy
 from datetime import date
 from pathlib import Path
@@ -23,9 +23,17 @@ def _calis(h, veri=None, gun=GUN):
     return nm.calistir(h.parent / "out", h, h.parent / "neden", gun=gun, veri=veri)
 
 
-def _g3(monkeypatch, nedensel=True):
-    """İki bağımsız kökenli sayısal kanıt ve bir neden-sonuç alıntısı bulunan veri; öteki dokuz grup değişmez."""
+def _resmisiz():
+    """Resmî neden belgesi bulunmayan veri: G3 yolu tek başına denenir."""
     veri = copy.deepcopy(ce.load())
+    for e in veri["evidence"]:
+        e["nedensellik"] = False
+    return veri
+
+
+def _g3(monkeypatch, nedensel=True):
+    """İki bağımsız kökenli sayısal kanıt ve bir neden-sonuç alıntısı bulunan veri; öteki gruplar değişmez."""
+    veri = _resmisiz()
     grup = veri["batch"][0]
     bag = next(b for b in veri["links"] if b["group_key"] == grup["group_key"] and b["evidence_ids"])
     ornek = next(e for e in veri["evidence"] if e["id"] == bag["evidence_ids"][0])
@@ -37,10 +45,20 @@ def _g3(monkeypatch, nedensel=True):
     return veri, grup["group_key"]
 
 
-def test_bugunku_kanitla_hafizaya_hicbir_aciklama_girmez(h):
+def test_resmi_belgenin_yazdigi_neden_hafizaya_girer(h):
     r = _calis(h)
-    assert (r["grup"], r["kanitli_grup"], r["aciklanan"], r["yazilan"]) == (55, 10, 0, 0) and set(r["guven"]) <= {"G0", "G1", "G2"}
-    assert len(r["eksik"]) == 10 and knowledge.latest(h) == []
+    assert (r["grup"], r["kanitli_grup"], r["aciklanan"], r["yazilan"]) == (55, 21, 15, 15) and set(r["guven"]) <= {"G0", "G1", "G2"}
+    assert r["dayanak"] == {"resmî kaynak": 15} and len(r["eksik"]) == 6
+    kayitlar = {e["key"]: e for e in knowledge.latest(h, ["research"])}
+    kiraz = kayitlar["neden:yaygin:2025:01_24_24_00_01:crop_production:Ton:düşüş"]
+    assert len(kayitlar) == 15 and kiraz["payload"]["verification"] == "resmî kaynakta yazılı" and "zirai don nedeniyle" in kiraz["payload"]["finding"]
+    assert all(e["sources"] and "ölçülmedi" in e["payload"]["finding"] for e in kayitlar.values())
+
+
+def test_kanitsiz_gruptan_hafizaya_aciklama_girmez(h):
+    r = _calis(h, _resmisiz())
+    assert (r["kanitli_grup"], r["aciklanan"], r["yazilan"], r["dayanak"]) == (21, 0, 0, {}) and len(r["eksik"]) == 21
+    assert knowledge.latest(h) == []
     assert (h.parent / "neden" / "cause.duckdb").exists() and r["publish_enabled"] is False
 
 
@@ -68,10 +86,10 @@ def test_neden_sonuc_alintisi_yoksa_g3_de_girmez(h, monkeypatch):
 def test_kaniti_yetersiz_kalan_aciklama_silinmez_geri_cekilir(h, monkeypatch):
     veri, anahtar = _g3(monkeypatch)
     _calis(h, veri)
-    r = _calis(h, gun=date(2027, 1, 22))
+    r = _calis(h, _resmisiz(), date(2027, 1, 22))
     assert r["geri_cekilen"] == 1 and knowledge.latest(h) == []
     (e,) = knowledge.latest(h, include_withdrawn=True)
-    assert e["payload"]["geri_cekildi"] is True and _calis(h, gun=date(2027, 2, 22))["geri_cekilen"] == 0
+    assert e["payload"]["geri_cekildi"] is True and _calis(h, _resmisiz(), date(2027, 2, 22))["geri_cekilen"] == 0
     assert _calis(h, veri, date(2027, 3, 22))["yazilan"] == 1 and len(knowledge.latest(h)) == 1  # yeniden kanıtlanırsa döner
 
 

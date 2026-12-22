@@ -1,7 +1,9 @@
 """İlk parti (10 grup) kanıt kayıtları.
 
 Alıntı kaynaktan birebir doğrulanmadan durmaz. Güven kodla kurulur.
-Açıklandı yalnız G3 veya G4. Haber en çok G1. Veri/tanım her grupta adaydır.
+Açıklandı iki yolla olur: G3/G4 (iki bağımsız ölçüm ve neden alıntısı) ya da resmî kaynak (editör kararı,
+22 Aralık 2026): resmî kurumun belgesi ürünü, yılı, nedeni ve etkiyi yazıyorsa. İkinci yol güveni yükseltmez;
+cümle "resmî kaynakla açıklandı" der. Haber en çok G1. Veri/tanım her grupta adaydır.
 Kaynak yoksa cümle "Neden bilinmiyor." Ağ yalnız `reverify` komutunda; CI çağırmaz.
 Tablo `cause.duckdb` içine yazılır, `research.duckdb` içine yazılmaz.
 
@@ -43,9 +45,14 @@ def _in_quote(needle, quote):
     return needle.casefold() in quote.casefold()
 
 
+def _urun_gecer(group, text):
+    """Ürün adı sözcük başında aranır: "appear" içindeki "pear" sayılmaz."""
+    return any(re.search(r"\b" + re.escape(token.casefold()), text.casefold()) for token in group["tokens"])
+
+
 def match_quote(quote, group):
     year = "tam" if group["year"] in quote else "yok"
-    product = "tam" if any(_in_quote(token, quote) for token in group["tokens"]) else "yok"
+    product = "tam" if _urun_gecer(group, quote) else "yok"
     metric = "tam" if any(_in_quote(token, quote) for token in group["metric_tokens"]) else "yok"
     region = "kismi" if _in_quote("türkiye", quote) or _in_quote("turkiye", quote) else "yok"
     return {"yil": year, "urun": product, "bolge": region, "olcu": metric}
@@ -101,6 +108,64 @@ def assess(rows, group):
             "g3": "G3" if best == "G3" else "kanıt yetersiz", "etiket": label}
 
 
+# Resmî kaynak yolu (editör kararı, 22 Aralık 2026). Yayımcı kimlikleri `config/cause_sources.json` kataloğundadır.
+RESMI_YAYIMCI = frozenset({"resmi-gazete", "tarim-orman-bakanligi", "tepge", "tmo", "mgm", "tuik", "usda-fas", "fao"})
+_OLAY = re.compile(r"\b(?:don(?:u|un|dan|lar\w*)?\b(?!['’]t)|kurakl\w*|yağış\w*|sel\b|dolu\b|frost\w*|drought\w*|dry\b|rain\w*|weather)", re.I)
+_HASAR = r"hasar|zarar|damage"
+_ETKI = {"düşüş": re.compile(rf"\b(?:{_HASAR}|azal|düş|gerile|kayıp|kayb|lower|depress|declin|reduc|affected|loss)", re.I),
+         "artış": re.compile(r"\b(?:arttı|artış|artar|yüksel|rekor|increas|record|higher)", re.I)}
+_GECEN_YIL = re.compile(r"last year['’]s|geçen yılki", re.I)
+
+
+def _yil_tamam(alinti, ekler, yil):
+    """Belge "geçen yılki" diyorsa yılı aynı belgenin kendi başlığı verir ("2026/27" → 2025). Yoksa yıl açıkça yazılı olmalı."""
+    if _GECEN_YIL.search(alinti):
+        return any(f"{int(yil) + 1}/{(int(yil) + 2) % 100:02d}" in e["quote"] for e in ekler)
+    return yil in alinti or any(yil in e["quote"] for e in ekler)
+
+
+def resmi_neden(rows, group, yayimci=None):
+    """Nedeni resmî belgede yazan kanıtlar: [(satır, kullanılan ekler)].
+
+    Belge resmî kurumun olacak; haber, öngörü ya da çürüten alıntı olmayacak. Olay ve etki aynı alıntıda geçecek,
+    etkinin yönü grubun yönüyle aynı olacak. Ürün ve yıl alıntıda ya da **aynı belgenin** başlığında/ek listesinde
+    (`ekler`) yazacak. Ekilen alan için alan sözcüğü aranır: ürün hasarı ekim kararını açıklamaz.
+    """
+    if yayimci is None:
+        yayimci = {s["id"]: s["publisher_id"] for s in load_sources()["sources"]}
+    yon, olcu, sonuc = group["group_key"].rsplit(":", 1)[-1], group["group_key"].split(":")[-3], []
+    for row in rows:
+        if (yayimci.get(row.get("source_id")) not in RESMI_YAYIMCI or not row.get("nedensellik") or not row.get("primary")
+                or row.get("news") or row.get("ongoru") or row["stance"] != "destekler"):
+            continue
+        alinti, ekler = row["quote"], row.get("ekler") or []
+        if not _OLAY.search(alinti) or yon not in _ETKI or not _ETKI[yon].search(alinti):
+            continue
+        olculu = any(_in_quote(t, alinti) for t in group["metric_tokens"])
+        if not olculu and (olcu == "harvested_area" or not re.search(_HASAR, alinti, re.I)):
+            continue
+        urunlu = [e for e in ekler if _urun_gecer(group, e["quote"])]
+        if not (_urun_gecer(group, alinti) or urunlu) or not _yil_tamam(alinti, ekler, group["year"]):
+            continue
+        # Cümlede yalnız işe yarayan ekler görünür: önce ürünü, sonra (hâlâ eksikse) yılı veren.
+        ek = [] if _urun_gecer(group, alinti) else urunlu[:1]
+        if not _yil_tamam(alinti, ek, group["year"]):
+            ek = ek + [e for e in ekler if _yil_tamam(alinti, [e], group["year"])][:1]
+        sonuc.append((row, ek))
+    return sonuc
+
+
+def resmi_cumle(kanitlar, guven):
+    """Cümle yalnız belgede yazanı aktarır; payı ölçülmemiş etkiye sayı ya da kesinlik eklemez."""
+    parca = []
+    for row, ekler in kanitlar:
+        ek = "".join(f" [{e['locator']}: «{e['quote']}»]" for e in ekler)
+        parca.append(f"{row['publisher']}, {row['locator']}: «{row['quote']}»{ek} (erişim {row['retrieved_at']})")
+    kac = "Resmî kaynak nedeni yazıyor" if len({r["origin_id"] for r, _ in kanitlar}) == 1 else "Ayrı resmî kaynaklar nedeni yazıyor"
+    return (f"{kac}. Kaynak: {'; '.join(parca)}. Güven: {guven}. Resmî kaynakla açıklandı; "
+            "değişimin ne kadarının bu nedenden geldiği ölçülmedi.")
+
+
 def _level_for(rows, group):
     got = assess(rows, group)
     return got["level"], got["destek"]
@@ -129,6 +194,8 @@ def problems(data):
         src = sources.get(ev.get("source_id"))
         if src is None or src.get("url") != url:
             out.append(f"{ev.get('id')}: katalog adresi")
+        if any(not 1 <= len(e.get("quote") or "") <= 200 or not e.get("locator") for e in ev.get("ekler") or []):
+            out.append(f"{ev.get('id')}: ek alıntı 1–200 karakter ve yeri yazılı")
         if ev.get("news") and ev.get("primary"):
             out.append(f"{ev.get('id')}: haber birincil sayılmaz")
         if ev.get("stance") not in {"destekler", "çürütür", "bağlam"}:
@@ -138,8 +205,8 @@ def problems(data):
         if not isinstance(ev.get("nedensellik"), bool):
             out.append(f"{ev.get('id')}: nedensellik evet/hayır")
     batch = data.get("batch") or []
-    if len(batch) != 10:
-        out.append("ilk parti 10 grup")
+    if not 10 <= len(batch) <= len(ranking):
+        out.append("parti en az 10, en çok sıralamadaki grup sayısı kadar")
     keys = [row.get("group_key") for row in batch]
     if len(keys) != len(set(keys)):
         out.append("grup anahtarı tekil")
@@ -160,6 +227,7 @@ def evaluate(data):
     if problems(data):
         raise ValueError("\n".join(problems(data)))
     by_id = {ev["id"]: ev for ev in data["evidence"]}
+    yayimci = {row["id"]: row["publisher_id"] for row in load_sources()["sources"]}
     groups = []
     hypotheses = []
     evidence_rows = []
@@ -186,7 +254,8 @@ def evaluate(data):
         if LEVEL[overall["level"]] > LEVEL[best]:
             best = overall["level"]
         explained = best in {"G3", "G4"} and bool(overall["nedensellik"])
-        if explained:
+        resmi = [] if explained else resmi_neden(list(all_rows.values()), group, yayimci)
+        if explained or resmi:
             durum = "açıklandı"
         elif any_destek:
             durum = "aday"
@@ -200,7 +269,9 @@ def evaluate(data):
                     quote, publisher, locator, retrieved = ev["quote"], ev["publisher"], ev["locator"], ev["retrieved_at"]
                     if _supports(ev["quote"], group, ev["stance"]):
                         break
-        if durum == "neden bilinmiyor":
+        if resmi:
+            sentence = resmi_cumle(resmi, best)
+        elif durum == "neden bilinmiyor":
             sentence = "Neden bilinmiyor."
         else:
             tail = "Açıklandı." if explained else "Açıklandı sayılmaz."
@@ -221,8 +292,10 @@ def evaluate(data):
                               "digest": digest})
         groups.append({"group_key": group["group_key"], "confidence": best, "durum": durum, "sentence": sentence,
                        "k1": overall["k1"], "k2": overall["k2"], "nedensellik": overall["nedensellik"],
+                       "dayanak": "bağımsız ölçüm" if explained else "resmî kaynak" if resmi else "",
+                       "kaynaklar": sorted({r["source_url"] for r, _ in resmi} if resmi else {r["source_url"] for r in all_rows.values()}),
                        "g3": "G3" if best in {"G3", "G4"} else "kanıt yetersiz",
-                       "etiket": CAUSAL_ONLY if overall["nedensellik"] and LEVEL[best] < LEVEL["G2"] else ""})
+                       "etiket": CAUSAL_ONLY if overall["nedensellik"] and LEVEL[best] < LEVEL["G2"] and not resmi else ""})
     return {"groups": groups, "hypotheses": hypotheses, "evidence_rows": evidence_rows}
 
 
@@ -242,7 +315,7 @@ def reverify(data, fetch):
             verification = "metin çıkarılamadı"
         elif state != "ok":
             verification = "erişilemedi"
-        elif normalize(ev["quote"]) in normalize(payload):
+        elif all(normalize(q) in normalize(payload) for q in [ev["quote"], *(e["quote"] for e in ev.get("ekler") or [])]):
             verification = "doğrulandı"
         else:
             verification = "reddedildi"
