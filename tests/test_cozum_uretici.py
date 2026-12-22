@@ -49,7 +49,7 @@ def _calis(tmp_path, db, *cevaplar, denetci=UYGUN):
 def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     db, k = _hazine(tmp_path), str(tmp_path / "k.sqlite")
     r, cagri = _calis(tmp_path, db, _cevap())
-    assert r["cozum"] == 1 and r["yeni_arastirma"] == 1 and "yem-pahali-sut" in r["kaynak_bekliyor"]
+    assert r["cozulen"] == ["biber-para-etmiyor"] and r["cozum"] == 1 and r["yeni_arastirma"] == 1 and "yem-pahali-sut" in r["kaynak_bekliyor"]
     s = Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]
     assert "Köy kurutma birimi" in s["govde"] and cu.ONERI_ETIKETI in s["govde"] and "[2] https://doi.org/" in s["govde"]
     for b in ("Türkiye nerede, neden ileride değil", "Çiftçi ne yapabilir", "Yetkililerden ne isteniyor", "Henüz bilmediklerimiz"):
@@ -66,6 +66,16 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     assert cagri[0]["bulgular"][0]["metin"].endswith("by 38%.") and "Ortak depo" in cagri[0]["onceki_cozum"]
 
 
+def test_yenileme_basarisizsa_onceki_yazi_unutulmaz(tmp_path):
+    db = _hazine(tmp_path)
+    _calis(tmp_path, db, _cevap())
+    g = aq.al(str(tmp_path / "k.sqlite"), "s", T0)
+    knowledge.store(db, [_bulgu(9, g["gorev_id"])], "2026-12-23")
+    r, _ = _calis(tmp_path, db, _cevap(), denetci={"verdict": "düzeltilmeli", "issues": ["abartı"]})
+    assert r["denetimden_gecmedi"] == 1 and r["cozulen"] == ["biber-para-etmiyor"]
+    assert "Ortak depo" in Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]["govde"]
+
+
 def test_bulgu_yetmezse_yapay_zeka_cagrilmaz(tmp_path):
     r, cagri = _calis(tmp_path, _hazine(tmp_path, 2), _cevap())
     assert r["cozum"] == 0 and cagri == [] and "biber-para-etmiyor" in r["kaynak_bekliyor"]
@@ -80,7 +90,7 @@ def test_uydurma_sayi_ve_kaynak_duzeltmeye_gider(tmp_path):
 def test_denetci_reddederse_panele_gitmez(tmp_path):
     db = _hazine(tmp_path)
     r, _ = _calis(tmp_path, db, _cevap(), denetci={"verdict": "düzeltilmeli", "issues": ["abartı"]})
-    assert r["cozum"] == 0 and r["denetimden_gecmedi"] == 1 and pb.adaylar(db) == []
+    assert r["cozum"] == 0 and r["denetimden_gecmedi"] == 1 and pb.adaylar(db) == [] and r["cozulen"] == []
 
 
 def test_ozel_arama_sozlugun_yerine_gecer(monkeypatch):

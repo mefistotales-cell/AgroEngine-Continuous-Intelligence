@@ -53,6 +53,19 @@ def test_yonetici_onaylar_reddedilen_ve_silinen_geri_gelmez(tmp_path):
     assert pb.besle(db)["eklenen"] == 0
 
 
+def test_cozum_hedefi_gelen_ve_onayli_sorunu_sayar(tmp_path):
+    db = _arsiv(tmp_path)
+    k = Queue.load(db)
+    for s in ("biber", "mazot"):
+        k.done("cozum", s, "g1", {"status": "editor_review", "baslik": s, "govde": "m", "kaynaklar": ["https://doi.org/10.1/x"]})
+    k.save()
+    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 0, "onayli": 0}
+    pb.besle(db)
+    kimlik = next(c["id"] for c in panel_rbac.get_approval_queue(YONETICI) if c["title"] == "biber")
+    panel_rbac.approve_content(YONETICI, kimlik, source_verification="dogrulandi")
+    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 2, "onayli": 1}
+
+
 def test_acik_kayit_siniri_kalani_sirada_tutar(tmp_path):
     db = _arsiv(tmp_path, 4)
     r = pb.besle(db, acik_sinir=2)

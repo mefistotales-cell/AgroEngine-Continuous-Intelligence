@@ -299,7 +299,7 @@ def _factory(db, names, m, today, archive=None):
     çelişkilidir. Tanım farkı (hasat alanı serisi yok) doğrulanmış sayılmaz."""
     m["a2_independent_verified"] = (db.execute("SELECT count(*) FROM cross_verifications WHERE status = 'doğrulandı'").fetchone()[0]
                                     if "cross_verifications" in names else 0)
-    m["a1_consistent_records"] = None  # bilgi amaçlı; A1 hedefi kapsamdır (editör kararı, 8 Aralık 2026)
+    m["a1_consistent_records"] = None  # 5.000 hedefinin ölçüsü (editör kararı, 22 Aralık 2026)
     m["a1_review"] = {}
     m["a1_cell_coverage_pct"] = m["a1_province_coverage_pct"] = m["a1_product_coverage_pct"] = None
     m["a1_province_threshold_count"] = m["a1_product_threshold_count"] = m["a1_coverage_threshold"] = None
@@ -349,6 +349,16 @@ def _factory(db, names, m, today, archive=None):
         m["b_approved_drafts_week"] = len(seen)
 
 
+def cozulen_sorun(archive):
+    """Denetimden geçmiş neden–çözüm–proje yazısı olan çiftçi sorunu sayısı (app/cozum_uretici.py). Yazılar sunucudadır;
+    sayı, sunucu paketiyle gelen server-status.json dosyasından okunur. Dosya ya da alan yoksa None: ölçülmüyor."""
+    try:
+        durum = json.loads((Path(archive).parent / "server-status.json").read_text(encoding="utf-8"))
+        return len(set(durum["cozum_uretici"]["cozulen"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def evaluate(measured, targets, today):
     """Her metrik için sıradaki kilometre taşı, beklenen hız ve durum (yolunda / geride / ölçülmüyor)."""
     start = date.fromisoformat(targets["start"])
@@ -383,6 +393,7 @@ def report(db, targets=None, today=None, previous=None, archive=None):
     targets = targets or json.loads(TARGETS.read_text(encoding="utf-8"))
     today = today or datetime.now(timezone.utc).date()
     measured = measure(db, today, archive=archive)
+    measured["metrics"]["solved_problems"] = cozulen_sorun(archive)
     rows = evaluate(measured, targets, today)
     growth = None
     if previous:
@@ -392,7 +403,8 @@ def report(db, targets=None, today=None, previous=None, archive=None):
     return {"day": today.isoformat(), "status_counts": measured["status_counts"], "by_table": measured["by_table"],
             "metrics": measured["metrics"], "targets": rows, "growth_7d": growth,
             "not_measured": targets["not_measured"], "approval_pace": editor_approval_pace(db, today),
-            "rule": "Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.",
+            "rule": "Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; "
+                    "'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.",
             "publish_enabled": False}
 
 
@@ -442,7 +454,7 @@ def _a1_coverage_text(metrics):
         lead += "."
     records = metrics.get("a1_consistent_records")
     shown = records if records is not None else "—"
-    return f"{lead} Kayıt sayısı (bilgi, hedef değil): {shown}"
+    return f"{lead} Kayıt sayısı (5.000 hedefinin ölçüsü; iki kaynaklı doğrulama değildir): {shown}"
 
 
 def _kayit_lines(m):

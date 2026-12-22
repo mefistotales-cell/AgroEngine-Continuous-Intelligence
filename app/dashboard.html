@@ -559,7 +559,10 @@ function setMeta(id, data) {
 async function loadOverview() {
   const d = await api('/api/panel/overview');
   setMeta('overview-meta', d);
+  const hedef = d.cozum_hedefi;
   $('overview-cards').replaceChildren(
+    card('Çözüm Yazısı Gelen Sorun', hedef.yazi + ' / ' + hedef.sorun),
+    card('Onayladığın Çözüm', hedef.onayli + ' / ' + hedef.sorun),
     card('Toplam Kaynak', d.total_sources),
     card('Aktif Kaynak', d.active_sources),
     card('Başarısız Kaynak', d.failed_sources === null ? 'Ölçülmedi' : d.failed_sources),

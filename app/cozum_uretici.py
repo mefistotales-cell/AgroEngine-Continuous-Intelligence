@@ -248,11 +248,11 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
         try:
             cikti = uret(s, bulgu, rota, denetci, onceki=(eski.get("govde") or "")[:6000])
         except ValueError as h:
-            kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="quality")
+            kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="quality", partial=eski or None)
             rapor["denetimden_gecmedi"] += 1
             continue
         except RuntimeError as h:
-            if kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="ai") is None:
+            if kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="ai", partial=eski or None) is None:
                 rapor["bekleyen"] += 1
                 break  # sağlayıcı tanımlı değil
             rapor["hata"] += 1
@@ -262,6 +262,10 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
         rapor["yenilenen"] += 1 if eski else 0
         if not bu_ay:  # ayda bir kez yeni soru: döngü sonsuza gitmez
             ek += ek_gorevler(s, ay, cikti["yazi"]["bilinmeyenler"])
+    # Hedef ölçüsü (config/targets.json, solved_problems): denetimden geçmiş yazısı olan sorunlar. Yenileme denemesi başarısız
+    # olursa önceki yazı görevde kalır, sorun yeniden "çözülmemiş" sayılmaz.
+    rapor["cozulen"] = sorted(s["id"] for s in sorunlar
+                              if ((kuyruk.get(TUR, s["id"]) or {}).get("result") or {}).get("status") == "editor_review")
     kuyruk.save()
     if gorev_db and ek:
         rapor["yeni_arastirma"] = arastirma_kuyrugu.uret(gorev_db, ek, simdi)["yeni"]

@@ -126,7 +126,8 @@ def test_factory_three_numbers_and_weekly_drafts(tmp_path):
     assert targets["a1_cell_coverage_pct"]["target"] == 100 and targets["a2_independent_verified"]["target"] == 300
     assert targets["a1_province_coverage_pct"]["target"] == 100 and targets["a1_product_coverage_pct"]["target"] == 100
     assert "a1_province_threshold_count" not in targets and "a1_product_threshold_count" not in targets
-    assert "a1_consistent_records" not in targets  # kayıt sayısı bilgi amaçlı, hedef değil
+    assert targets["a1_consistent_records"]["target"] == 5000  # editör kararı, 22 Aralık 2026
+    assert targets["solved_problems"]["target"] == 31 and targets["solved_problems"]["value"] is None  # sunucu özeti yok: ölçülmüyor
     assert targets["b_approved_drafts_week"]["status"] == "geride"  # 1 < 10
 
 
@@ -183,3 +184,18 @@ def test_cost_products_exclude_forecasts_and_split_turkey(tmp_path):
     assert m["cost_products_forecast_only"] == 1 and m["cost_products_turkey"] == 2
     assert m["cost_products_historical"] == 0
     db.close()
+
+
+def test_cozulen_sorun_sunucu_ozetinden_okunur(tmp_path):
+    arsiv = tmp_path / "research.duckdb"
+    assert tp.cozulen_sorun(None) is None and tp.cozulen_sorun(arsiv) is None
+    (tmp_path / "server-status.json").write_text(json.dumps({"cozum_uretici": None}))
+    assert tp.cozulen_sorun(arsiv) is None
+    (tmp_path / "server-status.json").write_text(json.dumps({"cozum_uretici": {"cozulen": ["a", "b"]}}))
+    assert tp.cozulen_sorun(arsiv) == 2
+
+
+def test_cozum_hedefi_sorun_listesiyle_ayni():
+    from app.arastirma_kuyrugu import SORUN_DOSYASI
+    hedef = next(m for m in json.loads(tp.TARGETS.read_text(encoding="utf-8"))["metrics"] if m["id"] == "solved_problems")
+    assert set(hedef["targets"].values()) == {len(json.loads(SORUN_DOSYASI.read_text(encoding="utf-8"))["sorunlar"])}
