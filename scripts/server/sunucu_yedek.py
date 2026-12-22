@@ -18,6 +18,7 @@ Kurallar:
 
 Betik tek dosyadır, depodan başka modül kullanmaz: sunucuya kurulum beklemeden çalışır.
 """
+import gzip
 import hashlib
 import json
 import os
@@ -226,7 +227,8 @@ def topla(ad, akis, kaynak=None):
     gecici = Path(tempfile.mkdtemp(prefix="agroengine-yedek-", dir="/var/tmp" if os.path.isdir("/var/tmp") else None))
     try:
         m = hazirla(ad, kaynak or KAYNAK[ad], gecici)
-        with tarfile.open(fileobj=akis, mode="w|gz", compresslevel=6) as t:
+        # tarfile'ın akış kipinde sıkıştırma düzeyi Python 3.12'den önce verilemez; gzip ayrı açılır.
+        with gzip.GzipFile(fileobj=akis, mode="wb", compresslevel=6, mtime=0) as g, tarfile.open(fileobj=g, mode="w|") as t:
             t.add(gecici, arcname=".")
         return m
     finally:
