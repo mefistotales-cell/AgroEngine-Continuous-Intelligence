@@ -49,6 +49,7 @@ URETIM = {
     "turkey_search": ("turkey-search.json", "searched", ("candidates",), 12, 1),
     "sorun_avcisi": ("sorun-avcisi.json", "haber", ("yeni", "elenen"), 8, 3),
     "soru_taramasi": ("soru-taramasi.json", "aranan", ("yeni_bulgu",), 3, 2),
+    "kunye_okuyucu": ("kunye-okuma.json", "istenen", ("yanitlanan",), 6, 1),
     "yenilik_takibi": ("yenilik-takibi.json", "aday", ("yenilik", "yenilik_degil", "ozet_yok"), 6, 0.5),
     "cozum_uretici": ("cozum-uretici.json", "aday", ("cozum",), 8, 1),
     "yazi_masasi": ("yazi-masasi.json", "aday", ("yazi",), 8, 1),
