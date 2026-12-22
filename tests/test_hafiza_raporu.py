@@ -127,5 +127,37 @@ def test_dogrulanmis_bulgu_dogrulandigi_gun_sayilir_dusen_sayilmaz(tmp_path):
                   [anahtar, f"v{i}", json.dumps({"verdict": hukum, "revision": i}), gun])
     c.close()
     h = hr.rapor(db, date(2026, 12, 21))["hafta"]
-    assert h["bulgu"] == {"dogrulanmis": 1, "resmi_aciklama": 1, "dogrulanamayan": 1, "sinanamayan": 1}
+    assert h["bulgu"] == {"dogrulanmis": 1, "resmi_aciklama": 1, "dogrulanamayan": 1, "sinanamayan": 1, "ongoru_tuttu": 0, "ongoru_tutmadi": 0, "yanlislanan": 1}
     assert h["sonuc"] == "doğrulanmış bulgu üretildi" and h["bilgi"]["yeni"] == 2, "doğrulama kaydı ayrı bilgi sayılmaz"
+
+
+def test_yanlislanan_sinavdan_kalan_tutmayan_ongoru_ve_yanlis_kayittir_konu_disi_degildir(tmp_path):
+    cek = lambda neden: {"finding": "x", "geri_cekildi": True, "geri_cekme": {"neden": neden}}
+    db = _bilgi(tmp_path, ("a", "2026-12-16", {"doi": "10.1/a", **cek("yayın geri çekilmiş")}), ("b", "2026-12-16", {"doi": "10.1/b", **cek("tarım dışı konu")}))
+    c = duckdb.connect(str(db))
+    for anahtar, hukum in (("s", "doğrulanamadı"), ("o1", "öngörü tutmadı"), ("o2", "öngörü tuttu")):
+        c.execute("INSERT INTO knowledge_entries VALUES ('verification', ?, 'v', ?, '[]', 'x', DATE '2026-12-17')", [anahtar, json.dumps({"verdict": hukum})])
+    c.close()
+    h = hr.rapor(db, date(2026, 12, 21))["hafta"]
+    assert (h["bulgu"]["yanlislanan"], h["bulgu"]["ongoru_tuttu"], h["bulgu"]["dogrulanmis"], h["bilgi"]["geri_cekilen"]) == (3, 1, 0, 2)
+
+
+@pytest.mark.parametrize("payload, kaynak, beklenen", [
+    ({"science_level": "B3", "doi": "10.1/a"}, "https://doi.org/10.1/a", "tam_metin"),
+    ({"verification": "resmî kaynakta yazılı"}, "https://x.org/a", "resmi"),
+    ({}, "https://www.resmigazete.gov.tr/a", "resmi"), ({}, "https://apps.fas.usda.gov/a", "resmi"), ({}, "https://gov.example.com/a", "oteki"),
+    ({"design": "hakemli makale (Crossref doğrulandı)", "doi": "10.1016/a"}, "https://doi.org/10.1016/a", "hakemli_ozet"),
+    ({"doi": "10.1016/a"}, "https://doi.org/10.1016/a", "doi_ozet"), ({}, "https://doi.org/10.21203/rs.3.rs-1", "on_baski"),
+    ({"doi": "10.1101/2026.01.02.123"}, "https://doi.org/10.1101/2026.01.02.123", "on_baski"), ({"doi": "10.1101/gr.1"}, "https://doi.org/10.1101/gr.1", "doi_ozet")])
+def test_kaynak_basamagi(payload, kaynak, beklenen):
+    assert hr._kalite(payload, [kaynak]) == beklenen
+
+
+def test_kalite_dagilimi_yalniz_disaridan_okunani_sayar(tmp_path):
+    db = _bilgi(tmp_path, ("a", "2026-12-16", {"doi": "10.1/a", "finding": "Verim %5 arttı", "design": "hakemli makale"}),
+                ("b", "2026-12-16", {"doi": "10.1/b", "finding": "Verim %6 arttı"}))
+    c = duckdb.connect(str(db))
+    c.execute("INSERT INTO knowledge_entries VALUES ('discovery', 'k', 'v', ?, '[\"https://data.tuik.gov.tr\"]', 'kesif_motoru', DATE '2026-12-16')", [json.dumps({"finding": "f"})])
+    c.close()
+    k = hr.rapor(db, date(2026, 12, 21))["hafta"]["kalite"]
+    assert k == {"tam_metin": 0, "resmi": 0, "hakemli_ozet": 1, "doi_ozet": 1, "on_baski": 0, "oteki": 0, "guclu_yuzde": 50.0}
