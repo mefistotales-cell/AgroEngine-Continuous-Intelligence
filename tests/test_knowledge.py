@@ -247,8 +247,11 @@ def test_withdrawal_config_cites_editor_decision_and_existing_keys_format():
     kararlar = k.geri_cekilenler()
     assert kararlar, "geri çekme kaydı boş"
     for (kind, key), r in kararlar.items():
-        assert kind == "research" and key.startswith("doi:" + r["doi"] + "|")
-        assert r["karar"]["editor"] and r["neden"].startswith("tarım dışı")
+        assert r["karar"]["editor"]
+        if kind == "market_price":  # borsa fiyatları Çukurova Defteri deposuna taşındı
+            assert r["neden"].startswith("kapsam dışı") and key in r["kanit"] and "yayin/veri/pazar/" in r["kanit"]
+            continue
+        assert kind == "research" and key.startswith("doi:" + r["doi"] + "|") and r["neden"].startswith("tarım dışı")
 
 
 def test_bil07_query_excludes_dental_and_clinical_terms():

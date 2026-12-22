@@ -70,19 +70,21 @@ def test_economics_computed_only_with_full_cost_yield_and_kg_price():
                 "eksik": [], "kaynaklar": [], "uyari": []}
 
     def pazar(es, data):
-        f = {"islem": "islem_var", "para": "TL", "birim": "TL/kg", "en_az": 10.0, "en_cok": 11.0, "url": "https://x",
-             "tarih": "2026-12-09"}
-        return {"bulgu": {"Adana": {"maize": {"fiyatlar": [f]}}}, "eksik": [], "kaynaklar": [], "uyari": []}
+        f = {"madde": "Mısır", "birim": "TL/kg", "son_donem": "2026-11", "son_deger": 11.0, "son12_min": 10.0, "son12_max": 11.0,
+             "son12_kayit_donem": ["2025-12", "2026-11"], "bir_yil_once": None}
+        return {"bulgu": {}, "ulusal": {"maize": {"maize": f}}, "eksik": [], "kaynaklar": [], "uyari": []}
     soru = dict(SORU, iller=["Adana"], motorlar=["ekonomi", "uretim", "pazar"])
     k = ay.arastir(soru, motor=dict(ay.MOTOR, ekonomi=ekonomi, uretim=uretim, pazar=pazar), simdi=SIMDI)
     r = k["sonuc"]["ekonomi"]["sonuclar"]["Adana/maize"]
     assert r["hesaplandi"] and r["gelir_tl_da"] == [12000.0, 13200.0]
     assert r["brut_marj_tl_da"] == [2000.0, 4200.0] and r["basabas_fiyat_tl_kg"] == [7.5, 8.3333]
     assert r["duyarlilik_verim_eksi10_brut_marj"] == [800.0, 2880.0]
-    # fiyat birimi kanıtlanmamışsa hesap yok
+    assert r["fiyat_turu"] == "Türkiye geneli aylık üretici fiyatı (il fiyatı değil)" and r["fiyat_kaynagi"] == "TÜİK, Mısır"
+    assert "TL/da (fiyat: Türkiye geneli aylık üretici fiyatı (il fiyatı değil)); başabaş" in k["rapor"]["markdown"]
+    # fiyat TL/kg değilse hesap yok
     def pazar2(es, data):
         d = pazar(es, data)
-        d["bulgu"]["Adana"]["maize"]["fiyatlar"][0]["birim"] = "kanit_gerekli"
+        d["ulusal"]["maize"]["maize"]["birim"] = "TL/adet"
         return d
     k2 = ay.arastir(soru, motor=dict(ay.MOTOR, ekonomi=ekonomi, uretim=uretim, pazar=pazar2), simdi=SIMDI)
     assert k2["sonuc"]["ekonomi"]["sonuclar"]["Adana/maize"]["hesaplandi"] is False

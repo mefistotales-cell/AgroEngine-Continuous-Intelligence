@@ -251,7 +251,7 @@ deploy() {
   KURULUM_TAMAM=0
   trap kurulum_sonu EXIT
   say "Paketler"
-  # poppler-utils: pdftotext (Adana Ticaret Borsası günlük işlem PDF'leri; app.open_data)
+  # poppler-utils: pdftotext (MGM Zirai Meteoroloji Bülteni PDF'i; app.open_data)
   apt-get -y -q install git python3-venv curl poppler-utils
   say "Servis kullanıcısı ve klasörler (yönetici yetkisi yok)"
   id agroengine >/dev/null 2>&1 || useradd --system --home-dir /var/lib/agroengine --shell /usr/sbin/nologin agroengine

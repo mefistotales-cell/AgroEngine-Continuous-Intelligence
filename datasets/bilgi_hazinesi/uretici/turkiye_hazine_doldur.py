@@ -127,16 +127,7 @@ for x in g["prices"]:
         Güvenilirlik="Resmî istatistik (TÜİK)" if tuik else f"{d['label']}; {d['kind']}",
         Doğrulama_durumu="Belgede birebir okundu (AgroEngine)", Not=(x.get("note") or "") + f" Alıntı: «{x['quote'][:200]}»")
 
-# 5) Ürün fiyat — ticaret borsası bültenleri (birincil kaynak)
-for x in rd("datasets/pazar/borsa_fiyatlari.csv"):
-    for col, lab in (("en_az", "en az"), ("en_cok", "en çok"), ("ortalama", "ortalama")):
-        if x[col] in ("", None): continue
-        birim = None if x["birim"] == "kanit_gerekli" else x["birim"]
-        add("Ürün fiyat", x["il"], İlçe_veya_alt_bölge="İl geneli", Yıl=int(x["bulten_tarihi"][:4]), Ürün=x["urun_bultendeki"],
-            Kalite=f"{x['fiyat_sinifi']} — bültende {lab}", Pazar=f"{x['kurum']} (bülten {x['bulten_tarihi']})", Fiyat=num(x[col]), Para_birimi=x["para_birimi"], Birim=birim,
-            Kaynak_URL=x["kaynak_url"], Belge_sayfası=f"Bülten tarihi {x['bulten_tarihi']}; SHA-256 {x['kaynak_sha256'][:16]}…",
-            Erişim_tarihi=x["erisim_tarihi"], Kaynak_lisansı="Belirtilmemiş (kurum bülteni)", Güvenilirlik="Birincil kaynak (resmî kurum bülteni)",
-            Doğrulama_durumu="Birincil kaynakta okundu", Not=f"Bültendeki metin: «{x['deger_metni']}». {x['aciklama']}".strip())
+# 5) (boş) Ticaret borsası fiyatları Çukurova Defteri deposuna taşındı (22 Aralık 2026)
 
 # 6) Meteoroloji istasyon
 TAGEM_URL = "doğrulanmadı (TAGEM–DSİ 2017 PDF, editör yüklemesi; SHA-256 1c3033d3…)"

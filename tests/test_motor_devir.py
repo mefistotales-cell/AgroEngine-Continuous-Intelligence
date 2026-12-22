@@ -8,7 +8,6 @@ from app.motor_devir import ZORUNLU_KENAR, kos
 def _kok(tmp_path):
     kok = tmp_path / "kok"
     (kok / "config").mkdir(parents=True)
-    (kok / "datasets" / "pazar").mkdir(parents=True)
     (kok / "datasets" / "hayvancilik").mkdir(parents=True)
     (kok / "config" / "agroengine_girdi_fiyatlari.json").write_text(json.dumps({
         "documents": [{"id": "d1", "url": "https://ornek.example/fiyat"}],
@@ -17,13 +16,6 @@ def _kok(tmp_path):
             "value": 11400, "unit": "TL/ton", "region": "Adana",
         }],
     }), encoding="utf-8")
-    with (kok / "datasets" / "pazar" / "borsa_fiyatlari.csv").open("w", encoding="utf-8", newline="") as fh:
-        yaz = csv.DictWriter(fh, fieldnames=["kayit_id", "il", "urun_bultendeki", "ortalama", "en_az", "para_birimi", "kaynak_url"])
-        yaz.writeheader()
-        yaz.writerow({"kayit_id": "b1", "il": "Adana", "urun_bultendeki": "Ayçiçeği", "ortalama": "", "en_az": "32.5",
-                      "para_birimi": "TL", "kaynak_url": "https://ornek.example/borsa"})
-        yaz.writerow({"kayit_id": "b2", "il": "Adana", "urun_bultendeki": "Buğday", "ortalama": "", "en_az": "",
-                      "para_birimi": "TL", "kaynak_url": "https://ornek.example/borsa"})
     (kok / "config" / "ekim_dikim_takvimi.json").write_text(json.dumps({
         "kaynaklar": [{"id": "tkk_csyc_2025", "url": "https://ornek.example/ekim"}],
         "tkk": [

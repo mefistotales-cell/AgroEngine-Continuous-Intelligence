@@ -196,7 +196,7 @@
 
 ## 6. P3 — Pazar ve politika
 
-- **paz-01:** aynı ürün-tarih-il için üretici, hal ve perakende fiyatı. Borsa fiyatı şu an yalnız 3 ilde. — **S**
+- **paz-01:** üretici, hal ve perakende fiyatı arasındaki farkın nedenleri. Günlük borsa ve hal fiyatı toplanmaz; Çukurova Defteri deposunun işidir (22 Aralık 2026). — **S**
 - **paz-02…09:** HS6 ticaret, ihracat pazarları, arz-kullanım dengesi, soğuk hava ve lisanslı depo kapasitesi, lojistik, hasat sonrası kayıp, fiyat makası. — **S**
 - **pol-01…09:** destek tarihçesi; il ve ürün bazlı destekler; TARSİM; kredi; kooperatif; AB ve diğer ülke modelleri. 9 kalemin hepsi başlanmadı. — **S**
 

@@ -49,7 +49,6 @@ Yürütücü eksiği genel bir envanter eksiğine karşılık geliyorsa (`ENVANT
 | Kira ya da işçilik fiyatı | eko-03 |
 | Girdi fiyatı yok ya da yılı farklı | eko-09 |
 | DSİ sulama ücreti | su-06 |
-| Borsa fiyatı | paz-01 |
 | Yem enerji değeri | yem-01 |
 | Günlük THI | ikl-11 |
 | Don ile ekim takvimi | ikl-07 |

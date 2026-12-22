@@ -314,11 +314,6 @@
    "neden": "yem_gorevi"
   },
   {
-   "gorev": "borsa",
-   "motor": "ekonomik_veri",
-   "neden": "borsa_gorevi"
-  },
-  {
    "gorev": "piyasa",
    "motor": "ekonomik_veri",
    "neden": "piyasa_gorevi"
@@ -496,13 +491,6 @@
    "sinif": "uretim_maliyeti",
    "yol": "config/agroengine_girdi_fiyatlari.json",
    "tur": "fiyat_json"
-  },
-  {
-   "id": "borsa",
-   "motor": "ekonomik_veri",
-   "sinif": "borsa_fiyat",
-   "yol": "datasets/pazar/borsa_fiyatlari.csv",
-   "tur": "borsa_csv"
   },
   {
    "id": "ekim",

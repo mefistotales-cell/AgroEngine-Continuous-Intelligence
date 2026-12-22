@@ -138,9 +138,6 @@ step onarim_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --basarisiz "$OUT/research.du
 # Resmî alternatif kanallar (günde bir, salt okur): taşınan alan adı, haber ajansı alt alanı, www ya da dil sürümü
 # (config/kaynak_onarim_adaylari.json). 403/402 ve robots yasağı için başka uç denenmez.
 step onarim_adaylari "$PY" -m app.kaynak_kesfi "$OUT" --adaylar config/kaynak_onarim_adaylari.json --dosya onarim-adaylari.json --okuma --son "$STATE/onarim-adaylari-son.json"
-# Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
-# open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
-step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"
 # MGM günlük tahmin ve uyarı bülteni + aylık Zirai Meteoroloji Bülteni (salt okur, her döngü; ETag değişmediyse
 # ayrıştırılmaz): uyarı metinleri ve aylık yağış/sıcaklık
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle GitHub'a gelir.

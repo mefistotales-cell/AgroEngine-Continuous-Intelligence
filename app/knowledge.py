@@ -290,47 +290,6 @@ def from_field_trials(path=FIELD_TRIAL_FILE):
     return out
 
 
-MARKET_FILE = Path(__file__).resolve().parents[1] / "datasets" / "pazar" / "borsa_fiyatlari.csv"
-TRADE_STATUS = {"islem_var", "islem_yok", "liste_fiyati"}
-
-
-def from_market(path=MARKET_FILE):
-    """Borsa ve kamu kurumu fiyatları (datasets/pazar/borsa_fiyatlari.csv; scripts/il_urun_kapsami.py, birincil kaynakta
-    okunan değerler): her satır bir 'market_price' kaydıdır. Para ve miktar birimi kaynakta ne yazıyorsa odur, yazmıyorsa
-    'kanit_gerekli'; birimler (kg, adet, bağ, litre) birbirine çevrilmez. İşlem olmayan satır fiyatsız taşınır, sıfır yazılmaz.
-    Fiyat sınıfları (salon satış, serbest piyasa, TÜRİB, TMO alım, sözleşmeli geri alım) ayrı tutulur. Okunamazsa adım durmaz."""
-    import csv
-    try:
-        with open(path, encoding="utf-8") as f:
-            rows = list(csv.DictReader(f))
-    except (OSError, csv.Error) as e:
-        print(f"::warning::Borsa fiyatları okunamadı: {type(e).__name__}")
-        return []
-    out = []
-    for r in rows:
-        try:
-            if r["islem_durumu"] not in TRADE_STATUS:
-                continue
-            if r["islem_durumu"] == "islem_yok" and (r["en_az"] or r["en_cok"] or r["ortalama"]):
-                continue  # işlem yokken fiyat taşıyan satır bozuktur
-            if r["islem_durumu"] != "islem_yok" and not (float(r["en_az"]) > 0 and float(r["en_cok"]) >= float(r["en_az"])):
-                continue
-            payload = {"product": r["urun_anahtari"] or r["urun_bultendeki"], "product_label": r["urun_bultendeki"],
-                       "product_class": r["urun_sinifi"], "market": r["kurum"], "region": r["il"], "market_type": r["pazar_turu"],
-                       "date": r["bulten_tarihi"], "price_class": r["fiyat_sinifi"], "trade_status": r["islem_durumu"],
-                       "min": r["en_az"] or None, "max": r["en_cok"] or None, "mean": r["ortalama"] or None,
-                       "value_text": r["deger_metni"], "currency": r["para_birimi"], "quantity_unit": r["miktar_birimi"],
-                       "unit": r["birim"], "volume": r["islem_miktari"] or None, "volume_unit": r["islem_miktari_birimi"] or None,
-                       "transactions": r["islem_sayisi"] or None, "measurement": r["olcum_turu"], "evidence": r["kanit_duzeyi"],
-                       "verification": r["dogrulama"], "source_sha256": r["kaynak_sha256"], "accessed": r["erisim_tarihi"],
-                       "note": r["aciklama"] or None, "subjects": [r["urun_anahtari"]] if r["urun_anahtari"] else [],
-                       "record_id": r["kayit_id"]}
-            out.append(entry("market_price", r["kayit_id"], payload, [r["kaynak_url"]], origin="curated"))
-        except (KeyError, ValueError, TypeError):
-            continue
-    return out
-
-
 def from_feedback(doc):
     """Taslak issue'larındaki editör kararları (app.comparison.editor_feedback çıktısı)."""
     if not doc:
@@ -783,7 +742,7 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None, kesif_besle
                                        load("science-fulltext.json"))) \
         + from_citations(load("agris-seed.json")) \
         + from_cozum_kesfi(p) \
-        + from_agtech() + from_feed() + from_field_trials() + from_gap_research() + from_market()
+        + from_agtech() + from_feed() + from_field_trials() + from_gap_research()
     closures, rejected = from_closures(load("gap-closures.json"))
     gap_research = from_gap_research()
     if gap_research:  # kalıcı araştırma turları: motorun ilerleme kaydı her çalışmada aynı (değişmezse yeni sürüm yok)

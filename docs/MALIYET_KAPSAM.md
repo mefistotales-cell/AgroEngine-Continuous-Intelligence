@@ -1,6 +1,6 @@
 # 81 il × ürün maliyet kapsam matrisi (11 Aralık 2026)
 
-V2 talimatı §5, kabul ölçütü 4. Matris yeni bir motor değildir. Her hücre mevcut maliyet motorunun (`app.agroengine_hesap.calculate`) sonucudur; üretim durumu mevcut pazar matrisinden (`datasets/pazar/il_urun_pazar_matrisi.csv`, TÜİK MEDAS) okunur. Çıktı "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)" etiketlidir: il kapsam sayımına ve siteye bağlanmaz (testle denetlenir).
+V2 talimatı §5, kabul ölçütü 4. Matris yeni bir motor değildir. Her hücre mevcut maliyet motorunun (`app.agroengine_hesap.calculate`) sonucudur; üretim durumu TÜİK üretim matrisinden (`datasets/pazar/il_urun_uretim_matrisi.csv`, TÜİK MEDAS) okunur. Çıktı "AgroEngine hesabı (resmî değil, türetilmiş, iç analiz)" etiketlidir: il kapsam sayımına ve siteye bağlanmaz (testle denetlenir).
 
 ```
 python scripts/maliyet_kapsam.py   # datasets/maliyet/il_urun_maliyet_kapsami.csv ve il_urun_maliyet_ozeti.json

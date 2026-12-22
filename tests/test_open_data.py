@@ -115,142 +115,14 @@ def test_persist_report_and_silent_source(tmp_path):
     assert "Sessiz kaynak" in od.render(r)
 
 
-ATB_METIN = """                               11 ARALIK 2026 – GÜNLÜK İŞLEM FİYATLARI
-             Ürün Adı                        En Düşük (TL)                  En Yüksek (TL)
-Buğday (1.Sınıf Serbest Piyasa Fiyatı)    İşlem gerçekleşmemiştir        İşlem gerçekleşmemiştir
-Mısır (1.Sınıf Serbest Piyasa Fiyatı)             14,700                         15,500
- Ayçiçeği (40 Rand. Serbest Piyasa
-                                                  32,500                         33,500
-               Fiyatı)
-          Soya Fasulyesi                     27,000 – 28,000                28,000 – 29,000
-             Kütlü Pamuk
-                                                  38,000                         39,500
-     (40 Rand. Makine Toplama)
-      Roll. Çuk. Std. Eks.(41R)                   95,000                         96,000
-                             2026 TMO BUĞDAY ALIM FİYATLARI
-     Ekmeklik Buğday (1.Sınıf)              16,750                               16,750
-"""
-
-
-def test_parse_adanatb_belgedeki_gibi():
-    rows = od.parse_adanatb(ATB_METIN, "https://adanatb.org.tr/wp-content/uploads/2026/12/11122026.pdf", "2026-12-13")
-    got = {(r["series"], r["value"]) for r in rows}
-    assert ("Serbest piyasa|Mısır (1.Sınıf Serbest Piyasa Fiyatı)|en_dusuk", "14,700") in got
-    assert ("Serbest piyasa|Ayçiçeği (40 Rand. Serbest Piyasa Fiyatı)|en_yuksek", "33,500") in got   # bölünmüş ad birleşir
-    assert ("Serbest piyasa|Soya Fasulyesi|en_dusuk", "27,000 – 28,000") in got                        # aralık olduğu gibi
-    assert ("Serbest piyasa|Kütlü Pamuk (40 Rand. Makine Toplama)|en_dusuk", "38,000") in got
-    assert ("2026 TMO BUĞDAY ALIM FİYATLARI|Ekmeklik Buğday (1.Sınıf)|en_yuksek", "16,750") in got
-    assert not any("Buğday (1.Sınıf Serbest" in s for s, _ in got)                                    # işlem yok: kayıt değil
-    assert len(rows) == 12 and {r["period"] for r in rows} == {"2026-12-11"} and {r["region"] for r in rows} == {"Adana"}
-    assert {r["subject"] for r in rows} == {"maize", "sunflower", "soy", "cotton", "wheat"}
-    assert all(r["unit"].startswith("TL (belgede ölçü birimi yazmıyor") for r in rows)                   # birim tahmin edilmez
-    assert od.parse_adanatb(ATB_METIN.replace("11 ARALIK 2026", "tarihsiz"), "u", "d") == []           # tarih yoksa kayıt yok
-
-
-def test_collect_adanatb_akis_sayfa_pdf(monkeypatch):
-    robots_gate.clear()
-    feed = b"""<?xml version="1.0"?><rss version="2.0"><channel>
-<item><title>11.12.2026</title><link>https://adanatb.org.tr/bultenler/gunluk-islem/11-12-2026/?utm_source=rss</link></item>
-<item><title>yabanci</title><link>https://baska.org/bultenler/gunluk-islem/x/</link></item></channel></rss>"""
-    sayfa = b'<a href="https://adanatb.org.tr/wp-content/uploads/2026/12/11122026.pdf">PDF</a>'
-    istek = []
-
-    def opener(url, headers):
-        istek.append(url)
-        if url.endswith("robots.txt"):
-            return 200, {}, b"User-agent: *\nDisallow:\n"
-        if headers.get("If-None-Match") == '"p"':
-            return 304, {}, b""
-        if url == od.ADANATB_FEED:
-            return 200, {}, feed
-        if url.endswith("/11-12-2026/"):
-            return 200, {}, sayfa
-        return 200, {"ETag": '"p"'}, b"%PDF-1.6"
-    monkeypatch.setattr(od, "pdf_metni", lambda raw: ATB_METIN)
-    rep = od.collect("adanatb", opener=opener)
-    assert rep["status"] == "ok" and len(rep["records"]) == 12 and rep["file_status"] == "1 PDF"
-    assert not any("baska.org" in u or "utm_source" in u for u in istek)
-    pdf = "https://adanatb.org.tr/wp-content/uploads/2026/12/11122026.pdf"
-    monkeypatch.setattr("app.source_files.load_meta", lambda a: {pdf: rep["files"][0]})
-    again = od.collect("adanatb", archive="x", opener=opener)
-    assert again["records"] == []                                                                  # değişmeyen PDF ayrıştırılmaz
-
-
-GTB_SAYFA = """<h3> 11.12.2026 -  Günlük Bülten Endeksi</h3><table><tr><th>Ürün Adı</th><th>En Az</th></tr>
-<tr><td>BUĞDAY</td><td>17,635</td><td>17,906</td><td>17,887</td><td>4.078.500</td><td>KG</td><td>72.954.168,000</td>
-<td>HTS HAZIR TACİR SATIŞI</td><td>2</td><td>Günlük İstatistik</td></tr>
-<tr><td>ANTEP FIS.(SIRA İÇ)</td><td>1,175</td><td>1,175</td><td>1,175</td><td>1.000</td><td>KG</td><td>1.175.000,000</td>
-<td>HTS HAZIR TACİR SATIŞI</td><td>1</td><td>Günlük İstatistik</td></tr>
-<tr><td>BUZAĞI (DİŞİ)</td><td>40,750</td><td>87,800</td><td>79,233</td><td>21</td><td>ADET</td><td>1.663.900,000</td>
-<td>HMS HAZIR MÜSTAHSİL SATIŞI</td><td>3</td><td>Günlük İstatistik</td></tr>
-<tr><td>UYUŞMAYAN</td><td>5,000</td><td>5,000</td><td>5,000</td><td>10</td><td>KG</td><td>999.000,000</td>
-<td>HMS</td><td>1</td><td>x</td></tr></table>"""
-PTB_JSON = {"Bulten": [
-    {"UrunAdi": "HUBUBAT", "MinFiyat": "0", "MaxFiyat": "0", "OrtFiyat": "0", "Miktar": "1107000", "IslTut": "19970059",
-     "Satis": "HMS", "Birimi": "Kg"},
-    {"UrunAdi": "KIRMIZI EKMEKLİK BUĞDAY (2.DERECE)", "MinFiyat": "19,96", "MaxFiyat": "19,96", "OrtFiyat": "19,96",
-     "Miktar": "31000", "IslTut": "618760", "Satis": "HMS", "Birimi": "Kg"}]}
-
-
-def _deger(rows, seri):
-    return next((r["value"], r["unit"]) for r in rows if r["series"] == seri)
-
-
-def test_borsa_fiyati_satis_tutariyla_dogrulanir():
-    assert od.fiyat_okumasi("17,887", "4.078.500", "72.954.168,000") == "ondalık"
-    assert od.fiyat_okumasi("79,233", "21", "1.663.900,000") == "binlik"       # aynı biçim, başka anlam
-    assert od.fiyat_okumasi("5,000", "10", "999.000,000") is None
-    rows = od.parse_gtb(GTB_SAYFA, "u", "2026-12-13")
-    assert {r["period"] for r in rows} == {"2026-12-11"} and {r["region"] for r in rows} == {"Gaziantep"}
-    assert _deger(rows, "BUĞDAY|HTS HAZIR TACİR SATIŞI|ortalama") == ("17.887", "TL/KG (satış tutarıyla doğrulandı)")
-    assert _deger(rows, "ANTEP FIS.(SIRA İÇ)|HTS HAZIR TACİR SATIŞI|ortalama")[0] == "1175"
-    assert _deger(rows, "BUZAĞI (DİŞİ)|HMS HAZIR MÜSTAHSİL SATIŞI|ortalama") == ("79233", "TL/ADET (satış tutarıyla doğrulandı)")
-    v, b = _deger(rows, "UYUŞMAYAN|HMS|ortalama")
-    assert v == "5,000" and "doğrulanamadı" in b                                  # tahmin yok: yazıldığı gibi
-    assert _deger(rows, "BUZAĞI (DİŞİ)|HMS HAZIR MÜSTAHSİL SATIŞI|miktar") == ("21", "ADET")
-    assert od.parse_gtb(GTB_SAYFA.replace("11.12.2026", "x"), "u", "d") == []
-
-
-def test_polatli_json_grup_toplamlari_atlanir():
-    rows = od.parse_ptb(PTB_JSON, "2026-12-11", "u", "2026-12-13")
-    assert {r["series"].split("|")[0] for r in rows} == {"KIRMIZI EKMEKLİK BUĞDAY (2.DERECE)"}
-    assert _deger(rows, "KIRMIZI EKMEKLİK BUĞDAY (2.DERECE)|HMS|ortalama") == ("19.96", "TL/KG (satış tutarıyla doğrulandı)")
-    assert {r["region"] for r in rows} == {"Ankara (Polatlı)"} and {r["subject"] for r in rows} == {"wheat"}
-
-
-def test_borsa_gunde_bir_okunur_ve_arsive_yazilir(tmp_path, monkeypatch):
+def test_okumasi_birakilan_kaynak_sessiz_alarmi_uretmez(tmp_path):
+    """Arşivde eski satırı olan ama artık okunmayan kaynak (borsa okuması siteye taşındı) her gün alarm açmaz."""
     pytest.importorskip("duckdb")
-    robots_gate.clear()
-    istek = []
-
-    def opener(url, headers):
-        istek.append(url)
-        if url.endswith("robots.txt"):
-            return 404, {}, b""
-        if "gtb.org.tr" in url:
-            return 200, {}, GTB_SAYFA.encode()
-        if "polatliborsa" in url:
-            return 200, {}, json.dumps(PTB_JSON if "11.12.2026" in url else {"Bulten": []}).encode()
-        raise OSError("adanatb kapalı")                                            # bir borsa erişilemez
-    a, son = tmp_path / "a.duckdb", tmp_path / "borsa-son.json"
-    t0 = datetime(2026, 12, 13, 8, tzinfo=timezone.utc)
-    r = od.borsa(a, tmp_path / "o", son, now=t0, opener=opener)
-    assert r["adanatb"]["durum"] == "erişilemedi" and r["gtb"]["new"] == 20 and r["ptb"]["new"] == 5
-    assert son.exists()
-    n = len(istek)
-    assert od.borsa(a, tmp_path / "o", son, now=t0 + timedelta(hours=5), opener=opener) is None and len(istek) == n
-    again = od.borsa(a, tmp_path / "o", son, now=t0 + timedelta(hours=25), opener=opener)
-    assert again["gtb"]["new"] == 0 and again["ptb"]["new"] == 0                 # tekrar kayıt yok
-
-
-def test_borsalar_hic_okunamazsa_damga_yazilmaz(tmp_path):
-    robots_gate.clear()
-
-    def opener(url, headers):
-        raise OSError("ağ yok")
-    son = tmp_path / "s.json"
-    od.borsa(tmp_path / "a.duckdb", None, son, now=datetime(2026, 12, 13, tzinfo=timezone.utc), opener=opener)
-    assert not son.exists()                                                        # sonraki döngü yeniden dener
+    t0 = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    a = tmp_path / "a.duckdb"
+    for kaynak in ("birakilan", "psd"):
+        od.persist({"source": kaynak, "run_at": t0.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "records": [], "note": ""}, a)
+    assert od.report(a, now=t0 + timedelta(days=9))["silent"] == ["psd"]
 
 
 MGM_XML = ("﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><SOA><Kemo><Tarih>13.12.2026</Tarih><YayinNo>1039</YayinNo>"
@@ -335,46 +207,6 @@ def test_parse_mgm_zirai_bolge_sayisi_tutmazsa_bolge_degeri_yok():
     assert not [r for r in rows if r["measure"] == "aylık yağış" and r["region"] != "Türkiye"]   # yanlış bölgeye yazmaz
     assert len([r for r in rows if r["measure"] == "aylık ortalama sıcaklık"]) == 8        # sıcaklık bölümü etkilenmez
     assert od.parse_mgm_zirai("künyesiz metin", "2026-12-13") == []
-
-MTB_PARCA = """<input type="submit" onclick="Export('11-12-2026')" value="PDF" />
-<table><tr><th>Ürün Cinsi</th><th>En Az</th></tr>
-<tr><td colspan="4"><b>BAKLİYAT VE MAMULLERİ</b></td><td><b>4,33 TL</b></td><td><b>135,53 TL</b></td><td><b>30,15 TL</b></td>
-<td><b>11.985.567,00</b></td><td><b></b></td><td><b>361.339.041,43 TL</b></td><td><b></b></td><td><b>216</b></td></tr>
-<tr class=" "><td colspan="4"><b>&nbsp;&nbsp;BEZELYE KEPEĞİ </b></td><td><b>9,75 TL</b></td><td><b>11,6 TL</b></td>
-<td><b>10,35 TL</b></td><td><b>64.080,00</b></td><td><b>Kg</b></td><td><b>662.927,00 TL</b></td><td><b>TAC&#x130;R</b></td>
-<td><b>3</b></td></tr>
-<tr class=" text-success"><td colspan="4"><b>GENEL TOPLAM</b></td><td><b></b></td><td><b></b></td><td><b></b></td>
-<td><b>31.362.809,00 Toplam</b></td><td><b></b></td><td><b>756.852.673,87 TL</b></td><td><b></b></td><td><b></b></td></tr></table>"""
-
-
-def test_mersin_yalniz_yaprak_satir_ve_belge_tarihi():
-    from datetime import date
-    rows = od.parse_mtb(MTB_PARCA, date(2026, 12, 11), "u", "2026-12-13")
-    assert {r["series"].split("|")[0] for r in rows} == {"BEZELYE KEPEĞİ"}          # grup ve genel toplam atlanır
-    assert _deger(rows, "BEZELYE KEPEĞİ|TACİR|ortalama") == ("10.35", "TL/KG (satış tutarıyla doğrulandı)")
-    assert _deger(rows, "BEZELYE KEPEĞİ|TACİR|miktar") == ("64080.00", "KG")
-    assert {r["region"] for r in rows} == {"Mersin"} and {r["period"] for r in rows} == {"2026-12-11"}
-    assert od.parse_mtb(MTB_PARCA, date(2026, 12, 12), "u", "d") == []                # belge tarihi istenen gün değil
-
-
-def test_mersin_post_robots_ve_alan_denetimi():
-    robots_gate.clear()
-    istek = []
-
-    def opener(url, headers):
-        istek.append((url, headers.get("X-Yontem")))
-        return (404, {}, b"") if url.endswith("robots.txt") else (200, {}, MTB_PARCA.encode())
-    assert od._post("https://mersintb.org.tr/SecilenTarih/11-12-2026", od.HOSTS["mtb"], opener) == MTB_PARCA.encode()
-    assert ("https://mersintb.org.tr/SecilenTarih/11-12-2026", "POST") in istek
-    with pytest.raises(ValueError):
-        od._post("https://baska.example/SecilenTarih/11-12-2026", od.HOSTS["mtb"], opener)
-    robots_gate.clear()
-
-    def yasak(url, headers):
-        return (200, {}, b"User-agent: *\nDisallow: /") if url.endswith("robots.txt") else (200, {}, b"x")
-    with pytest.raises(PermissionError):
-        od._post("https://mersintb.org.tr/SecilenTarih/11-12-2026", od.HOSTS["mtb"], yasak)
-
 
 AB_TAHIL = [{"memberStateCode": "IT", "memberStateName": "Italy", "beginDate": "30/11/2026", "endDate": "06/12/2026",
              "price": "€235,00", "unit": "TONNES", "weekNumber": 23, "productName": "Milling wheat", "marketName": "Firenze",

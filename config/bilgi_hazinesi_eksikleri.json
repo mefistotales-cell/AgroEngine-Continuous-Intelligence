@@ -942,10 +942,9 @@
      "aday_kaynaklar": [
       "USK yem fiyat grafikleri",
       "TÜRKİYEM-BİR",
-      "ticaret borsaları",
       "TÜİK Tarım-GFE"
      ],
-     "sonraki_adim": "USK serisine borsa fiyatları eklenmesi.",
+     "sonraki_adim": "USK serisine TÜİK Tarım-GFE yem endeksinin eklenmesi.",
      "mevcut_kismi_kapsam": "USK yem fiyatları (hayvancılık arşivi)"
     },
     {
@@ -2032,8 +2031,8 @@
      "pr": []
     },
     {
-     "ne": "Birincil kaynakta okunan borsa ve kurum fiyatları: 46 kayıt (Adana TB, Gaziantep TB, Polatlı TB, ESK karkas geri alım), 9-10 Aralık 2026; birim kaynakta yazılan kadar, eksik kısım kanit_gerekli. 81 il × ürün × pazar matrisi (TÜİK MEDAS 2025 üretim/alan + borsa + hal)",
-     "yer": "datasets/pazar/, scripts/il_urun_kapsami.py, knowledge market_price",
+     "ne": "81 il × ürün TÜİK MEDAS üretim ve alan matrisi (2025). Borsa ve hal fiyatı burada tutulmaz: Çukurova Defteri deposundadır (editör kararı, 22 Aralık 2026)",
+     "yer": "datasets/pazar/, scripts/il_urun_kapsami.py",
      "pr": []
     }
    ],
@@ -2043,17 +2042,17 @@
    "eksikler": [
     {
      "id": "paz-01",
-     "konu": "Üretici, toptancı (hal) ve perakende fiyatları aynı ürün-tarih-il için",
+     "konu": "Üreticinin eline geçen fiyat ile toptancı (hal) ve perakende fiyatı arasındaki farkın büyüklüğü ve nedenleri",
      "durum": "kismi",
      "gereken_kanit_sinifi": "resmi_istatistik",
      "aday_kaynaklar": [
-      "Hal Kayıt Sistemi",
-      "belediye hal bültenleri",
-      "TÜİK TÜFE madde fiyatları"
+      "TÜİK TÜFE madde fiyatları",
+      "fiyat farkı ve pazarlama marjı araştırmaları (DergiPark, OpenAlex)",
+      "TEPGE pazar raporları"
      ],
-     "sonraki_adim": "Hal fiyatı için tarihli ve kaynak adresli bülten gerekli: Hal Kayıt Sistemi ya da belediye hal sayfaları (Adana, Antalya, Mersin) ortam izniyle. Çukurova Defteri hal listesinde tarih ve adres yok, adet/bağ satırları TL/kg sütununda; fiyat alınmadı. Perakende (TÜFE madde) için TÜİK erişimi kapalı. Mersin TB bu ortamdan yanıt vermedi.",
-     "mevcut_kismi_kapsam": "TÜİK producer_price; datasets/pazar/borsa_fiyatlari.csv (borsa salon/serbest piyasa, 4 kurum, 2 il günü); hal ürün listesi yalnız kapsam (fiyat yok)",
-     "not": "10 Aralık 2026: il-urun-kapsami paketinin 54 borsa satırından 13'ü birincil kaynakla aynı, 1'i hazinede zaten var (USK), 40'ı doğrulanamadı (sayfa başka tarihi gösteriyor, adres yanıt vermiyor ya da kalem adreste yok). Durum kismi kalır: aynı ürün-tarih-il için üretici + hal + perakende üçlüsü yok."
+     "sonraki_adim": "Marj ve aracı zinciri araştırmalarını okuyup ürün başına nedenleri çıkarmak. Günlük borsa ve hal fiyatı toplanmaz: Çukurova Defteri deposunun işidir. Perakende (TÜFE madde) için TÜİK erişimi kapalı.",
+     "mevcut_kismi_kapsam": "TÜİK producer_price (Türkiye geneli aylık üretici fiyatı)",
+     "not": "Borsa ve hal kayıtları 22 Aralık 2026'da Çukurova Defteri deposuna taşındı (tarimdapusula-brecete, yayin/veri/)."
     },
     {
      "id": "paz-02",
@@ -2166,8 +2165,8 @@
      "gereken_kanit_sinifi": "karma",
      "aday_kaynaklar": [
       "TÜİK",
-      "Hal Kayıt Sistemi",
-      "TZOB fiyat farkı açıklamaları"
+      "TZOB fiyat farkı açıklamaları",
+      "pazarlama marjı araştırmaları"
      ],
      "sonraki_adim": "Aynı ürün-dönem eşleşmesi olmadan hesap yok."
     },
@@ -2177,8 +2176,7 @@
      "durum": "kismi",
      "gereken_kanit_sinifi": "resmi_istatistik",
      "aday_kaynaklar": [
-      "TÜİK producer_price aylık",
-      "hal fiyatları"
+      "TÜİK producer_price aylık"
      ],
      "sonraki_adim": "Mevcut seriden mevsimsellik çıkarımı (hesap, ayrı etiket).",
      "mevcut_kismi_kapsam": "TÜİK SDMX"
