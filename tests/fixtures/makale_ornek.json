@@ -1,0 +1,110 @@
+{
+ "aciklama": "Elle yazılmış örnek: kaynak metinleri yayın özetlerinin kısa anlatımıdır (test için).",
+ "kaynaklar": [
+  {
+   "no": 1,
+   "tur": "ana araştırma",
+   "baslik": "Precision Nitrogen Management in Maize and Cotton: Canopy-Sensor-Guided Variable-Rate Application",
+   "yil": 2026,
+   "metin": "Review of nitrogen (N) management in maize and cotton. Much of the applied N is lost as nitrate leaching and erosion, which pollutes groundwater. Maize needs N before the V8 stage, keeps taking it up from V10 to V14 and after silking. Cotton N uptake peaks between 49 and 71 days after planting. Active canopy sensors give a real-time diagnosis of N need; algorithms turn the readings into field-specific rates. Raising N from 240 to 340 kg ha-1 adds 33% nitrate leaching. Wet seasons and heavy irrigation make the losses worse; drip fertigation, plastic mulch and alternating furrow irrigation reduce leaching. For cotton, sensor data match lint yield well (R2 = 0.80). (Birim karşılığı: hektara 240 kg = dekara 24 kg; hektara 340 kg = dekara 34 kg.)",
+   "kaynak": "https://doi.org/10.71317/kjard.2.12.2026.1303"
+  },
+  {
+   "no": 2,
+   "tur": "bağlantılı araştırma",
+   "baslik": "In-season optical sensor-based variable-rate nitrogen management in maize production: a meta-analysis",
+   "yil": 2026,
+   "dergi": "Precision Agriculture",
+   "ulkeler": "AR, US",
+   "metin": "Meta-analysis of 25 studies and 235 paired comparisons up to February 2026. Sensor-based variable-rate N reduced total N rate by 18%, raised partial factor productivity of N by 22% and profit by 6%; grain yield did not change. Profit was significant in all six market scenarios and grew with the N to maize price ratio. Benefits were greatest when pre-plant N was absent or at most 12 kg N ha-1. (Birim karşılığı: hektara 12 kg = dekara 1,2 kg.)",
+   "kaynak": "https://doi.org/10.1007/s11119-026-10447-1"
+  },
+  {
+   "no": 3,
+   "tur": "bağlantılı araştırma",
+   "baslik": "Active crop canopy sensors improve nitrogen use efficiency in dryland maize",
+   "yil": 2026,
+   "dergi": "Frontiers in Agronomy",
+   "ulkeler": "US",
+   "metin": "Field trials on nine non-irrigated maize sites in eastern Nebraska, 2019-2020. Sensor-based management cut N by 38.7 kg N ha-1 on average without a yield penalty in 77% of the sites; 35% of the sites showed a profit advantage over the grower treatment. (Birim karşılığı: hektara 38,7 kg = dekara 3,87 kg.)",
+   "kaynak": "https://doi.org/10.3389/fagro.2025.1722488"
+  },
+  {
+   "no": 4,
+   "tur": "bağlantılı araştırma",
+   "baslik": "On-Farm variable rate nitrogen management in irrigated potato",
+   "yil": 2025,
+   "dergi": "Precision Agriculture",
+   "ulkeler": "US",
+   "metin": "Ten site-years in irrigated potato fields near Grace, Idaho. Fields were divided into low, average and high N zones by yield goal, soil and previous crop. In zones with high yield potential total yield rose by 4.6 Mg ha-1; in low potential zones lower N rates did not reduce yield. (Birim karşılığı: hektara 4,6 ton = dekara 460 kg.)",
+   "kaynak": "https://doi.org/10.1007/s11119-025-10255-z"
+  },
+  {
+   "no": 5,
+   "tur": "Türkiye üretimi",
+   "baslik": "TÜİK bitkisel üretim istatistikleri: mısır",
+   "yil": 2025,
+   "metin": "Türkiye'de 2025 yılında 8,5 milyon ton mısır üretildi. Üretimdeki paylarıyla önde gelen iller: Konya yüzde 22, Şanlıurfa yüzde 13, Adana yüzde 12, Eskişehir yüzde 6, Mardin yüzde 6. Çukurova illerinin (Adana, Mersin, Osmaniye, Hatay) toplam payı yüzde 20.",
+   "kaynak": "https://data.tuik.gov.tr"
+  },
+  {
+   "no": 6,
+   "tur": "Türkiye iklimi",
+   "baslik": "CHIRPS v3.0 yağış normali",
+   "yil": "1991-2020",
+   "metin": "Tarım alanlarına düşen uzun yıllar ortalaması yıllık yağış: Konya 428 mm, Şanlıurfa 461 mm, Adana 751 mm.",
+   "kaynak": "https://doi.org/10.15780/G2JQ0P"
+  }
+ ],
+ "yazi": {
+  "baslik": "Mısırda azotu sensör ayarladı: gübre yüzde 18 azaldı, verim korundu",
+  "giris": "Mısır tarlasında azotlu gübrenin dozunu bitkinin rengini okuyan bir sensör belirlediğinde gübre kullanımı yüzde 18 azaldı, verim düşmedi ve çiftçinin kazancı yüzde 6 arttı. Sonuç tek bir tarladan değil, 25 araştırmadaki 235 karşılaştırmanın birlikte incelenmesinden geliyor. Toprağa verilen azotun önemli bir bölümü bitkiye ulaşmadan yıkanıp yeraltı suyuna karıştığı için bu fark hem çiftçinin cebini hem de içilen suyu ilgilendiriyor.",
+  "bolumler": [
+   {
+    "tur": "arastirma",
+    "ara_baslik": "Aynı verim, daha az gübre",
+    "kaynak": [
+     1,
+     2
+    ],
+    "metin": "Araştırmacılar, sensörle ayarlanan gübrelemeyi tarlanın her yerine aynı dozun verildiği alışılmış gübrelemeyle karşılaştırdı. Sensör kullanılan tarlalarda verilen her kilo azotun karşılığında alınan ürün yüzde 22 arttı; tane verimi ise değişmedi. Kazanç, incelenen altı piyasa koşulunun hepsinde korundu ve gübre mısıra göre pahalılaştıkça büyüdü.\n\nEn yüksek yarar, ekimden önce hiç azot verilmeyen ya da dekara en çok 1,2 kilogram verilen tarlalarda görüldü. Gübreyi baştan yüklemek yerine sezona yaymak, sensörün karar verebileceği bir pay bırakıyor."
+   },
+   {
+    "tur": "isleyis",
+    "ara_baslik": "Bitkinin rengi gübre ihtiyacını gösteriyor",
+    "kaynak": [
+     1
+    ],
+    "metin": "Yöntemin merkezinde, bitki örtüsüne ışık gönderip geri yansıyan ışığı ölçen aktif sensörler var. Azotu yeterli olan bitki ile azota aç kalan bitki ışığı farklı yansıtır. Hesaplama yazılımı bu farkı tarlanın her noktası için ayrı bir doza çevirir ve gübre dağıtıcısı ilerlerken miktarı değiştirir.\n\nZamanlama da buna uygun. Mısır, sekiz yapraklı dönemden önce azot ister, on yapraklı dönemden on dört yapraklı döneme kadar ve püskülden sonra almayı sürdürür. Pamukta ise azot alımı ekimden sonraki 49. ile 71. günler arasında en yüksek düzeye çıkar. İki bitkide de gübrenin bir bölümü sezon içine kaldığında doz, bitkinin o günkü hâline göre ayarlanabiliyor."
+   },
+   {
+    "tur": "baglanti",
+    "ara_baslik": "Kurak mısırdan sulu patatese aynı yön",
+    "kaynak": [
+     3,
+     4
+    ],
+    "metin": "Amerika'nın Nebraska eyaletinde yalnız yağmurla yetişen dokuz mısır tarlasındaki deneme bu tabloyu destekliyor. Dekara ortalama 3,87 kilogram azot daha az kullanıldı ve tarlaların yüzde 77'sinde verim kaybı yaşanmadı. Kazanç tarafı ise daha temkinli: sensörlü uygulama tarlaların yüzde 35'inde çiftçinin alışılmış yöntemini geçti. Gübre tasarrufu ile kazanç her tarlada birlikte gelmiyor.\n\nIdaho'da sulanan patates tarlalarında aynı düşünce sensör yerine haritayla uygulandı. Tarla, toprağına ve beklenen verimine göre bölgelere ayrıldı, her bölgeye ayrı doz verildi. Verim gücü yüksek bölgelerde dekara 460 kilogram fazla yumru alındı, verim gücü düşük bölgelerde gübre azaltıldığı hâlde ürün düşmedi. Üç çalışmanın birleştiği nokta açık: aynı tarlanın her yeri aynı gübreyi istemiyor."
+   },
+   {
+    "tur": "fayda",
+    "ara_baslik": "Az gübre, daha temiz su",
+    "kaynak": [
+     1
+    ],
+    "metin": "Bitkinin alamadığı azot verime dönüşmez, suya karışır. İncelenen denemelerde dozun dekara 24 kilogramdan 34 kilograma çıkması nitrat yıkanmasını yüzde 33 artırdı. Yağışlı mevsimler ve aşırı sulama kaybı büyütüyor; damla sulamayla gübreleme ve karıkların sırayla sulanması ise suyun derine kaçmasını azaltıyor.\n\nSensörle doz ayarı bu nedenle iki soruna birden çözüm getirebilir: gübre gideri düşerken yeraltı suyuna karışan nitrat da azalabilir. Sulama düzeniyle birlikte ele alındığında yarar daha da büyüyebilir."
+   },
+   {
+    "tur": "uygulama",
+    "ara_baslik": "Konya'dan Adana'ya sulu mısır ilk aday",
+    "kaynak": [
+     5,
+     6
+    ],
+    "metin": "Türkiye'de 2025 yılında üretilen 8,5 milyon ton mısırın yüzde 22'si Konya'da, yüzde 13'ü Şanlıurfa'da, yüzde 12'si Adana'da yetişti. Yıllık yağışın Konya'da 428, Şanlıurfa'da 461 milimetrede kaldığı bu tarlalarda su ile gübrenin birlikte yönetilmesi yöntemin işini kolaylaştırabilir. Gübresini iki ya da üç seferde veren sulu mısır işletmeleri, sezon içindeki uygulamanın dozunu sensöre bırakarak başlayabilir.\n\nBaşlangıç küçük tutulabilir. Tarlanın bir şeridine bol azot verilip bu şerit ölçü kabul edilebilir; kalan alanın dozu bu şeride bakılarak belirlenebilir. Cihazı tek tek çiftçiler yerine kooperatifler, ziraat odaları ya da gübreleme hizmeti veren işletmeler alıp ortak kullandırabilir. Tarım il müdürlükleri ve araştırma enstitüleri de Çukurova ile Konya Ovası'nda yan yana şeritlerle yerel doz çizelgeleri hazırlayabilir. Pamuk ekilen işletmelerde aynı cihaz ikinci bir ürün için de çalışabilir."
+   }
+  ],
+  "sonuc": "Araştırmaların ortak mesajı gübreyi azaltmaktan çok, doğru yere ve doğru zamanda vermek. Bitkiyi ölçerek verilen azot verimi korurken hem gideri hem de suya karışan kaybı küçültüyor. Konya'da, Şanlıurfa'da ve Çukurova'da sulu mısır yetiştiren işletmeler bu yaklaşımı tek bir tarlada, tek bir şeritle denemeye başlayabilir.",
+  "turkiye_ozeti": "Sensörle doz ayarı, Türkiye'de gübresini birkaç seferde veren sulu mısır işletmelerinde verimi düşürmeden azot giderini azaltabilir. Üretimin yoğunlaştığı Konya, Şanlıurfa ve Adana ilk uygulama alanları olabilir. Cihaz kooperatif ya da ziraat odası eliyle ortak kullanılırsa küçük işletmeler de yararlanabilir. Yöntem, yeraltı suyuna karışan nitratı azaltarak içme suyu kirliliğine de çözüm getirebilir."
+ }
+}

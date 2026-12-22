@@ -194,7 +194,7 @@ def test_arsive_yazan_her_tablo_siniflandi():
         "inceleme_kuyrugu", "islenen", "jobs", "kesif", "kesif_adaylari", "kosu", "kosular", "kunye", "login_attempts", "m", "news",
         "observations", "orchestration_audit", "orchestration_runs", "orchestration_steps", "ortak_bellek", "otomatik_besleme",
         "ozet_bilgi", "profil", "proposals", "records", "regional_statistics", "research", "routes", "sayfa", "sayisal", "series",
-        "sessions", "sinif_gecmisi", "site", "site_versions", "sozluk_onerisi", "system_settings", "t", "tuik_flows",
+        "sessions", "silinen_yazilar", "sinif_gecmisi", "site", "site_versions", "sozluk_onerisi", "system_settings", "t", "tuik_flows",
         "tuik_observations", "users", "yerel"}
     kurulan = {}
     for p in sorted((KOK / "app").rglob("*.py")):

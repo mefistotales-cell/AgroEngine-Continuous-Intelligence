@@ -1,14 +1,16 @@
 """Son halka: yapay zekânın yazdığı ve denetimden geçen yazılar panelin onay kuyruğuna kendiliğinden düşer.
 
 Panel süreci, döngünün arşivinden 15 dakikada bir alınan salt okunur anlık görüntüyü okur (döngü kullanıcısı panel
-veritabanına yazamaz; yetki ayrımı korunur). Kuyruğa giren iki tür:
+veritabanına yazamaz; yetki ayrımı korunur). Kuyruğa yalnız yayımlanabilir araştırma yazısı girer (app/makale.py):
 
-- yazı: analysis_queue, kind=yazi (app/yazi_masasi.py), süzgeç ve bağımsız denetimden geçmiş yenilik yazısı;
-- taslak: analysis_queue, kind=draft, durumu done, sonucu editor_review (kapılardan geçmiş) olan yazı.
+- yazi: hazinedeki bir araştırmanın yazısı (app/yazi_masasi.py);
+- cozum: bir çiftçi sorununun yazısı (app/cozum_uretici.py).
 
 Kurallar: kayıt her zaman "onay_bekliyor" ve kaynak doğrulaması "bekliyor" (çelişki varsa "uyari") girer; hiçbir kayıt
 kendiliğinden onaylanmaz ya da yayımlanmaz. Aynı kayıt bir kez girer: editör reddetse ya da silse de geri gelmez.
 Onay bekleyen otomatik kayıt sayısı sınırlıdır; kalanlar editör kuyruğu boşalttıkça girer (kayıt kaybolmaz).
+Eski soru-cevap biçimindeki otomatik yazılar panelden silinir (editör isteği, 22 Aralık 2026). Onaylanan, yayımlanan ya da editörün
+düzelttiği yazıya ve elle eklenen kayda ilişilmez; silinen metnin kopyası `silinen_yazilar` tablosunda kalır, panelde görünmez.
 """
 from __future__ import annotations
 
@@ -21,7 +23,7 @@ import os
 import threading
 from urllib.parse import urlsplit
 
-from app import hafiza_raporu, panel_backend, panel_rbac
+from app import hafiza_raporu, makale, panel_backend, panel_rbac
 from app.arastirma_kuyrugu import SORUN_DOSYASI
 from app.consistency import open_archive_db
 
@@ -31,8 +33,10 @@ ACIK_SINIR = 50
 ARALIK_SN = 300
 log = logging.getLogger("agroengine.panel_besleme")
 
+SILME_NEDENI = "Editör isteği (22 Aralık 2026): eski soru-cevap biçimindeki yazılar panelden silindi"
 DDL = ("CREATE TABLE IF NOT EXISTS otomatik_besleme (icerik_id TEXT PRIMARY KEY, konu TEXT NOT NULL, "
-       "tur TEXT NOT NULL, eklendi TEXT NOT NULL)")
+       "tur TEXT NOT NULL, eklendi TEXT NOT NULL, bicim TEXT NOT NULL DEFAULT '')",
+       "CREATE TABLE IF NOT EXISTS silinen_yazilar (icerik_id TEXT PRIMARY KEY, silindi TEXT NOT NULL, icerik TEXT NOT NULL)")
 
 
 def etkin() -> bool:
@@ -62,43 +66,25 @@ def _kurum(kaynaklar) -> str:
 
 
 def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "yazi") -> dict | None:
-    """Yazı masasının süzgeç ve bağımsız denetimden geçen yazısı; altı sorunun cevabı yanında gelir."""
+    """Süzgeç ve bağımsız denetimden geçen araştırma yazısı. Başka biçimdeki sonuç panele girmez."""
     kaynaklar = [k for k in sonuc.get("kaynaklar") or [] if isinstance(k, str)]
-    if sonuc.get("status") != "editor_review" or not sonuc.get("govde") or not sonuc.get("baslik") or not kaynaklar:
+    if (not str(sonuc.get("bicim") or "").startswith("makale-") or sonuc.get("status") != "editor_review"
+            or not sonuc.get("govde") or not sonuc.get("baslik") or not kaynaklar):
         return None
-    oneri = sonuc.get("degerlendirme") or {}
-    bolum = []
-    for c in (oneri.get("cevaplar") or {}).values():
-        if isinstance(c, dict):
-            gerekli = f"\n(Gereken bilgi: {c['gerekli']})" if c.get("gerekli") else ""
-            bolum.append(f"{c.get('soru')}\n{c.get('cevap') or 'kanıt gerekli'}{gerekli}")
-    bolum.append(f"Çukurova deneme önerisi: {oneri.get('cukurova_pilot_onerisi') or 'kanıt gerekli'}")
-    proje = oneri.get("proje") or {}
-    if proje.get("adimlar"):
-        bolum.append(f"Proje: {proje.get('ad')}\nAmaç: {proje.get('amac')}\n" + "\n".join(f"- {a}" for a in proje["adimlar"])
-                     + "\nÖlçülecek: " + ", ".join(proje.get("olculecek") or ["kanıt gerekli"]))
     iliski = sonuc.get("iliski") or {}
     celiski = iliski.get("durum") == "celisiyor"
-    dogrulama = f"{_denetim_notu(sonuc.get('denetim'))} Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
-    if celiski:
-        dogrulama = f"Hazinedeki önceki bilgiyle çelişiyor: {iliski.get('aciklama') or 'ayrıntı yok'}. " + dogrulama
+    notlar = [f"Hazinedeki önceki bilgiyle çelişiyor: {iliski.get('aciklama') or 'ayrıntı yok'}."] if celiski else []
+    notlar += [_denetim_notu(sonuc.get("denetim")), makale.OZET_NOTU]
+    if sonuc.get("oneriler"):
+        notlar.append("Araştırmaya dayanmayan, yapay zekânın önerdiği maddeler: " + "; ".join(map(str, sonuc["oneriler"])) + ".")
+    bolum = [f"{b}: {', '.join(k)}" for b, k in sonuc.get("bolum_kaynaklari") or [] if k]
+    if bolum:
+        notlar.append("Bölümlerin kaynağı: " + " | ".join(bolum) + ".")
     return _icerik(tur, anahtar, girdi, title=str(sonuc["baslik"])[:300], country=str(sonuc.get("ulke") or ""),
                    source_org=_kurum(kaynaklar), source_url=kaynaklar[0], published_date=str(sonuc.get("yil") or ""),
-                   category=str(sonuc.get("kategori") or "Yenilik yazısı"), screen="research", summary=sonuc["govde"], tr_cukurova_eval="\n\n".join(bolum),
-                   source_verification="uyari" if celiski else "bekliyor", source_verification_note=dogrulama,
-                   ingested_at=tarih)
-
-
-def taslak_icerigi(eksik: str, girdi: str, sonuc: dict, tarih: str) -> dict | None:
-    kaynaklar = [k for k in sonuc.get("sources") or [] if isinstance(k, str)]
-    if sonuc.get("status") != "editor_review" or not sonuc.get("draft") or not sonuc.get("seo_title") or not kaynaklar:
-        return None
-    return _icerik("taslak", eksik, girdi, title=str(sonuc["seo_title"])[:300], country="", source_org=_kurum(kaynaklar),
-                   source_url=kaynaklar[0], published_date="", category=str(sonuc.get("category") or "Taslak"),
-                   screen="research", summary=f"{sonuc['draft']}\n\nKaynaklar: {', '.join(kaynaklar)}",
-                   tr_cukurova_eval="Taslağın Türkiye ve Çukurova bölümlerinde.", source_verification="bekliyor",
-                   source_verification_note=_denetim_notu(sonuc.get("independent_review")),
-                   ingested_at=tarih)
+                   category=str(sonuc.get("kategori") or "Araştırma yazısı"), screen="research", summary=sonuc["govde"],
+                   tr_cukurova_eval=str(sonuc.get("turkiye") or ""), source_verification="uyari" if celiski else "bekliyor",
+                   source_verification_note=" ".join(notlar), ingested_at=tarih, bicim=sonuc["bicim"])
 
 
 def adaylar(arsiv) -> list[dict]:
@@ -111,11 +97,10 @@ def adaylar(arsiv) -> list[dict]:
         if "analysis_queue" in tablolar:
             for tur, konu, girdi, sonuc, tarih in db.execute(
                     "SELECT kind, subject, input_key, result, updated_at FROM analysis_queue "
-                    "WHERE kind IN ('draft', 'yazi', 'cozum') AND status='done'").fetchall():
+                    "WHERE kind IN ('yazi', 'cozum') AND status='done'").fetchall():
                 sonuc = _json(sonuc)
                 if isinstance(sonuc, dict):
-                    cikti.append(taslak_icerigi(konu, girdi, sonuc, str(tarih)) if tur == "draft"
-                                 else yazi_icerigi(konu, girdi, sonuc, str(tarih), tur))
+                    cikti.append(yazi_icerigi(konu, girdi, sonuc, str(tarih), tur))
     return sorted((c for c in cikti if c), key=lambda c: (c["ingested_at"], c["id"]), reverse=True)
 
 
@@ -123,16 +108,37 @@ ALANLAR = ("id", "title", "country", "source_org", "source_url", "published_date
            "summary", "tr_cukurova_eval", "source_verification", "source_verification_note")
 
 
+def _hazirla(con) -> None:
+    for komut in DDL:
+        con.execute(komut)
+    if "bicim" not in {r[1] for r in con.execute("PRAGMA table_info(otomatik_besleme)")}:  # 22 Aralık 2026 öncesi panel
+        con.execute("ALTER TABLE otomatik_besleme ADD COLUMN bicim TEXT NOT NULL DEFAULT ''")
+
+
+def _eskileri_sil(con) -> int:
+    """Soru-cevap biçimindeki otomatik yazılar silinir; kopyası ve denetim kaydı kalır. Metni değiştirilen (version > 1), onaylanan ve
+    yayımlanan yazı kalır. Silinen yazı `otomatik_besleme` kaydı durduğu için geri gelmez."""
+    eski = con.execute("SELECT c.* FROM otomatik_besleme b JOIN contents c ON c.id = b.icerik_id WHERE b.bicim = '' AND c.version = 1 "
+                       "AND c.status NOT IN ('onaylandi', 'yayimlandi')").fetchall()
+    for r in eski:
+        con.execute("INSERT OR IGNORE INTO silinen_yazilar VALUES (?, ?, ?)", (r["id"], panel_rbac._iso_utc(), json.dumps(dict(r), ensure_ascii=False)))
+        con.execute("DELETE FROM contents WHERE id = ?", (r["id"],))
+        panel_rbac._record_audit(con, actor=BOT, action_type="content_delete", content_id=r["id"], previous_state=r["status"],
+                                 new_state="deleted", reason=SILME_NEDENI)
+    return len(eski)
+
+
 def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
     """Yeni kayıtları onay kuyruğuna ekler. Tekrar çalıştırmak güvenlidir."""
     arsiv = arsiv or panel_backend._research_db_path()
-    rapor = {"eklenen": 0, "zaten_var": 0, "sirada": 0, "publish_enabled": False}
+    rapor = {"eklenen": 0, "zaten_var": 0, "sirada": 0, "silinen": 0, "publish_enabled": False}
     if not os.path.isfile(arsiv):
         return {**rapor, "durum": "arşiv yok"}
     hazir = adaylar(arsiv)
     with panel_rbac.rbac_db() as con:
-        con.execute(DDL)
+        _hazirla(con)
         con.execute("BEGIN IMMEDIATE")
+        rapor["silinen"] = _eskileri_sil(con)
         gorulen = {r[0] for r in con.execute("SELECT icerik_id FROM otomatik_besleme")}
         # Aynı konunun önceki sürümü hâlâ karar bekliyorsa yenisi sırada kalır.
         acik = [r[0] for r in con.execute("SELECT b.konu FROM otomatik_besleme b JOIN contents c ON c.id = b.icerik_id "
@@ -154,7 +160,8 @@ def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
             panel_rbac._save_version(con, satir, BOT, "Yapay zekâ kaydı; otomatik onaya sunuldu")
             panel_rbac._record_audit(con, actor=BOT, action_type="content_auto_submit", content_id=c["id"],
                                      new_state="onay_bekliyor", reason=f"Otomatik besleme: {c['konu']}"[:500])
-            con.execute("INSERT INTO otomatik_besleme VALUES (?, ?, ?, ?)", (c["id"], c["konu"], c["tur"], simdi))
+            con.execute("INSERT INTO otomatik_besleme (icerik_id, konu, tur, eklendi, bicim) VALUES (?, ?, ?, ?, ?)",
+                        (c["id"], c["konu"], c["tur"], simdi, c["bicim"]))
             acik.append(c["konu"])
             rapor["eklenen"] += 1
     return rapor
@@ -164,9 +171,10 @@ def cozum_hedefi() -> dict:
     """Asıl hedef (config/targets.json, solved_problems): kaç çiftçi sorununun yazısı panele geldi, kaçını editör onayladı."""
     toplam = len(json.loads(SORUN_DOSYASI.read_text(encoding="utf-8"))["sorunlar"])
     with panel_rbac.rbac_db() as con:
-        con.execute(DDL)
+        _hazirla(con)
         satirlar = con.execute("SELECT b.konu, c.status FROM otomatik_besleme b LEFT JOIN contents c ON c.id = b.icerik_id "
-                               "WHERE b.tur = 'cozum' AND b.konu NOT LIKE 'cozum|bulunan-%'").fetchall()
+                               "WHERE b.tur = 'cozum' AND b.konu NOT LIKE 'cozum|bulunan-%' "
+                               "AND (b.bicim != '' OR c.id IS NOT NULL)").fetchall()
     return {"sorun": toplam, "yazi": len({k for k, _ in satirlar}),
             "onayli": len({k for k, durum in satirlar if durum in ("onaylandi", "yayimlandi")})}
 
@@ -196,7 +204,7 @@ def _dongu(dur: threading.Event) -> None:
             damga = arsiv.stat().st_mtime_ns if arsiv.is_file() else None
             if damga is not None:
                 rapor = besle(arsiv)
-                if rapor["eklenen"] or damga != son:
+                if rapor["eklenen"] or rapor["silinen"] or damga != son:
                     log.warning("PANEL_BESLEME %s", json.dumps(rapor, ensure_ascii=False))
                 son = damga
         except Exception as e:  # besleme hatası paneli düşürmez; sonraki turda yeniden denenir

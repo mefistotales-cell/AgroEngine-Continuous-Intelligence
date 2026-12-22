@@ -304,10 +304,11 @@ REVIEW_SYSTEM = ("You are an independent reviewer of a Turkish agricultural rese
                  "Return only JSON: {\"verdict\": \"uygun\" or \"düzeltilmeli\", \"issues\": [short Turkish sentences]}.")
 
 
-def independent_review(result, brief_doc, evidence, reviewer=None, writer=None):
+def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8):
     """Taslağı yazan modelden farklı bir sağlayıcı denetler (bağımsız doğrulama). Sonuç bilgi amaçlıdır;
     taslak yine editöre gider. Başka sağlayıcı yoksa ya da hata olursa 'yapılamadı' yazılır.
-    writer: kuyruktan yeniden denenen denetimde taslağı yazan sağlayıcı (bu çalışmada yazılmadıysa)."""
+    writer: kuyruktan yeniden denenen denetimde taslağı yazan sağlayıcı (bu çalışmada yazılmadıysa).
+    system: denetçinin yönergesi (makalenin denetimi karar notununkinden farklıdır, app/makale.py)."""
     from app import model_router
     writer = writer or model_router.LAST_PROVIDER.get("name")
     if reviewer is None:
@@ -324,9 +325,9 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None):
         return isinstance(data, dict) and data.get("verdict") in ("uygun", "düzeltilmeli") and isinstance(data.get("issues"), list)
 
     payload = {"draft": result.get("draft", "")[:12000], "brief_facts": brief_doc.get("facts"),
-               "sources": [{"id": i + 1, "url": s["url"], "excerpt": s["excerpt"][:2000]} for i, s in enumerate(evidence["sources"][:8])]}
+               "sources": [{"id": i + 1, "url": s["url"], "excerpt": s["excerpt"][:2000]} for i, s in enumerate(evidence["sources"][:en_cok_kaynak])]}
     try:
-        data = json.loads(reviewer(payload, REVIEW_SYSTEM, valid))
+        data = json.loads(reviewer(payload, system, valid))
     except Exception as e:
         return {"verdict": "yapılamadı", "reason": f"{type(e).__name__}: {str(e)[:160]}", "writer": writer}
     return {"verdict": data["verdict"], "issues": [str(x)[:300] for x in data["issues"][:10]], "writer": writer,

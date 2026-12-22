@@ -1,6 +1,7 @@
 """Son halka: denetimden geçen yazı onay kuyruğuna bir kez girer; onay ve yayın editörde kalır."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -11,17 +12,22 @@ from app.analysis_queue import Queue
 YONETICI = panel_rbac.Actor("u1", "mustafa", "Yönetici", "yonetici", "session")
 
 
+def _yazi(baslik, **ek):
+    return {"status": "editor_review", "bicim": "makale-1", "baslik": baslik, "govde": "Giriş\n\nAra başlık\nMetin", "turkiye": "Türkiye'de suyu azaltabilir.",
+            "kaynaklar": ["https://doi.org/10.1/x"], "ulke": "Türkiye", "yil": "2026", "denetim": {"verdict": "uygun", "issues": []},
+            "bolum_kaynaklari": [["Ara başlık", ["https://doi.org/10.1/x"]]], **ek}
+
+
 def _arsiv(tmp_path, n=1):
     db = tmp_path / "research.duckdb"
     k = Queue.load(db)
     for i in range(n):
-        k.done("yazi", f"yenilik|{i}", "g1", {
-            "status": "editor_review", "baslik": f"Damla sulama {i}", "govde": "Kısaca\nMetin", "kaynaklar": ["https://doi.org/10.1/x"],
-            "ulke": "Türkiye", "yil": "2026", "denetim": {"verdict": "uygun", "issues": []},
-            "degerlendirme": {"cevaplar": {"a": {"soru": "Maliyet?", "cevap": "kanıt gerekli", "gerekli": "fiyat"}}},
-            "iliski": {"durum": "celisiyor", "aciklama": "eski kayıt ters"} if i == 1 else {}})
-    k.done("draft", "eksik-1", "g1", {"status": "editor_review", "draft": "Uzun taslak", "seo_title": "Taslak başlığı",
+        k.done("yazi", f"yenilik|{i}", "g1", _yazi(f"Damla sulama {i}", iliski={"durum": "celisiyor", "aciklama": "eski kayıt ters"} if i == 1 else {}))
+    # Soru-cevap biçimindeki eski sonuçlar panele girmez.
+    k.done("draft", "eksik-1", "g1", {"status": "editor_review", "draft": "Hangi sorunu çözüyor?", "seo_title": "Taslak başlığı",
                                       "sources": ["https://ec.europa.eu/a"], "category": "dunyadan"})
+    k.done("yazi", "yenilik|eski", "g0", {"status": "editor_review", "baslik": "Eski biçim", "govde": "Sorun ne, neden oluyor\nMetin",
+                                          "kaynaklar": ["https://doi.org/10.1/y"]})
     k.fail("yazi", "yenilik|gecmedi", "g1", "denetimden geçmedi", error_kind="quality")
     k.save()
     return db
@@ -34,22 +40,57 @@ def _panel(tmp_path, monkeypatch):
 
 def test_yazilar_onay_bekler_ve_bir_kez_girer(tmp_path):
     db = _arsiv(tmp_path, 2)
-    assert pb.besle(db)["eklenen"] == 3
+    assert pb.besle(db)["eklenen"] == 2
     kuyruk = {c["title"]: c for c in panel_rbac.get_approval_queue(YONETICI)}
-    assert set(kuyruk) == {"Damla sulama 0", "Damla sulama 1", "Taslak başlığı"}
+    assert set(kuyruk) == {"Damla sulama 0", "Damla sulama 1"}, "yalnız makale biçimindeki yazı girer"
     assert all(c["status"] == "onay_bekliyor" and not c["approver"] for c in kuyruk.values())
-    assert kuyruk["Damla sulama 0"]["source_verification"] == "bekliyor" and "Maliyet?" in kuyruk["Damla sulama 0"]["tr_cukurova_eval"]
+    ilk = kuyruk["Damla sulama 0"]
+    assert ilk["source_verification"] == "bekliyor" and ilk["tr_cukurova_eval"] == "Türkiye'de suyu azaltabilir."
+    assert "Yalnız yayın özetleri okundu" in ilk["source_verification_note"] and "Ara başlık: https://doi.org/10.1/x" in ilk["source_verification_note"]
+    assert "özetleri okundu" not in ilk["summary"], "çalışma notu yazıya girmez"
     assert kuyruk["Damla sulama 1"]["source_verification"] == "uyari"
-    assert pb.besle(db) == {"eklenen": 0, "zaten_var": 3, "sirada": 0, "publish_enabled": False}
+    assert pb.besle(db) == {"eklenen": 0, "zaten_var": 2, "sirada": 0, "silinen": 0, "publish_enabled": False}
+
+
+def _eski_panel():
+    """22 Aralık 2026 öncesinin paneli: besleme tablosunda biçim sütunu yok."""
+    with panel_rbac.rbac_db() as con:
+        con.execute("ALTER TABLE otomatik_besleme DROP COLUMN bicim")
+
+
+def test_eski_bicim_silinir_yeni_yazi_gelir_editorun_kaydina_dokunulmaz(tmp_path):
+    """Editör isteği (22 Aralık 2026): "paneli boşalt, eski yazıları sil"."""
+    db = _arsiv(tmp_path, 4)
+    pb.besle(db)
+    eski = {c["title"]: c["id"] for c in panel_rbac.get_approval_queue(YONETICI)}
+    panel_rbac.approve_content(YONETICI, eski["Damla sulama 1"], source_verification="dogrulandi")
+    panel_rbac.reject_content(YONETICI, eski["Damla sulama 2"], "uygun değil")
+    panel_rbac.request_revision(YONETICI, eski["Damla sulama 3"], "kısalt")
+    panel_rbac.update_content(YONETICI, eski["Damla sulama 3"], {"summary": "Editörün düzelttiği metin"})
+    elle = panel_rbac.create_content(YONETICI, {"title": "Elle eklenen", "source_url": "https://example.org/a", "summary": "m"})
+    _eski_panel()
+    k = Queue.load(db)
+    k.done("yazi", "yenilik|0", "g2", _yazi("Suyu kökün yanına veren tarla"))
+    k.save()
+    r = pb.besle(db)
+    assert (r["silinen"], r["eklenen"]) == (2, 1)
+    durum = {c["title"]: c["status"] for c in panel_rbac.list_contents(YONETICI, include_history=True)}
+    assert durum == {"Damla sulama 1": "onaylandi", "Damla sulama 3": "duzenleniyor", "Elle eklenen": elle["status"],
+                     "Suyu kökün yanına veren tarla": "onay_bekliyor"}
+    with panel_rbac.rbac_db() as con:
+        kopya = {r["icerik_id"]: json.loads(r["icerik"]) for r in con.execute("SELECT * FROM silinen_yazilar")}
+    assert set(kopya) == {eski["Damla sulama 0"], eski["Damla sulama 2"]} and kopya[eski["Damla sulama 0"]]["summary"].startswith("Giriş")
+    assert pb.SILME_NEDENI in str(panel_rbac.list_audit_log(YONETICI, content_id=eski["Damla sulama 0"]))
+    r = pb.besle(db)
+    assert (r["silinen"], r["eklenen"]) == (0, 0), "silinen yazı geri gelmez"
 
 
 def test_yonetici_onaylar_reddedilen_ve_silinen_geri_gelmez(tmp_path):
     db = _arsiv(tmp_path, 2)
     pb.besle(db)
-    a, b, c = [x["id"] for x in panel_rbac.get_approval_queue(YONETICI)]
+    a, b = [x["id"] for x in panel_rbac.get_approval_queue(YONETICI)]
     assert panel_rbac.approve_content(YONETICI, a, source_verification="dogrulandi")["status"] == "onaylandi"
-    panel_rbac.reject_content(YONETICI, b, "uygun değil")
-    panel_rbac.delete_content(YONETICI, c)
+    panel_rbac.delete_content(YONETICI, b)
     assert pb.besle(db)["eklenen"] == 0
 
 
@@ -57,19 +98,24 @@ def test_cozum_hedefi_gelen_ve_onayli_sorunu_sayar(tmp_path):
     db = _arsiv(tmp_path)
     k = Queue.load(db)
     for s in ("biber", "mazot"):
-        k.done("cozum", s, "g1", {"status": "editor_review", "baslik": s, "govde": "m", "kaynaklar": ["https://doi.org/10.1/x"]})
+        k.done("cozum", s, "g1", _yazi(s))
     k.save()
     assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 0, "onayli": 0}
     pb.besle(db)
     kimlik = next(c["id"] for c in panel_rbac.get_approval_queue(YONETICI) if c["title"] == "biber")
     panel_rbac.approve_content(YONETICI, kimlik, source_verification="dogrulandi")
     assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 2, "onayli": 1}
+    _eski_panel()
+    with panel_rbac.rbac_db() as con:
+        pb._hazirla(con)
+        assert pb._eskileri_sil(con) == 2
+    assert pb.cozum_hedefi() == {"sorun": 31, "yazi": 1, "onayli": 1}, "silinen eski biçim hedefe sayılmaz"
 
 
 def test_acik_kayit_siniri_kalani_sirada_tutar(tmp_path):
     db = _arsiv(tmp_path, 4)
     r = pb.besle(db, acik_sinir=2)
-    assert (r["eklenen"], r["sirada"]) == (2, 3)
+    assert (r["eklenen"], r["sirada"]) == (2, 2)
     for c in panel_rbac.get_approval_queue(YONETICI):
         panel_rbac.reject_content(YONETICI, c["id"], "uygun değil")
     assert pb.besle(db, acik_sinir=2)["eklenen"] == 2
@@ -96,4 +142,4 @@ def test_api_acilinca_besleme_baslar(tmp_path, monkeypatch):
                     break
                 await asyncio.sleep(0.1)
     asyncio.run(ac())
-    assert len(panel_rbac.get_approval_queue(YONETICI)) == 2
+    assert len(panel_rbac.get_approval_queue(YONETICI)) == 1

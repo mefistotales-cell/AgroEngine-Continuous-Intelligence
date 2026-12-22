@@ -1,0 +1,241 @@
+"""Uygulanabilirlik araştırması: yöntem başka nerede işe yaradı, Türkiye'de nerede uygulanabilir?
+
+Editör isteği (22 Aralık 2026): yazı "kanıt gerekli" deyip durmasın; araştırmayı anlatsın, uygulanabilirliğini araştırsın,
+faydasını ve hangi soruna çözüm getirebileceğini göstersin, konuları birbirine bağlasın. Bu modül yapay zekâ kullanmaz; yazara
+(app/makale.py) numaralı kaynaklardan bir dosya hazırlar:
+
+  1. Benzer denemeler: aynı yöntemin başka ülke, ürün ve işletmelerdeki sonucu (OpenAlex, Europe PMC; ücretsiz, özet).
+     Sonuç bildirmeyen yayın alınmaz (app/bulgu_kapisi.py).
+  2. Bilgi hazinesi: aynı konudaki, bulgusu bilinen kayıtlar.
+  3. Türkiye ürün haritası: ürünün üretimi, en çok yetiştiği iller (TÜİK, son yıl) ve bu illerin yağışı (CHIRPS, 1991-2020).
+
+Ağ hatası dosyayı durdurmaz; ne bulunduysa yazara o gider. Yayın yoktur.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+import csv
+from functools import lru_cache
+import gzip
+import json
+from pathlib import Path
+import re
+
+from app import bulgu_kapisi, cozum_kesfi
+from app import multilingual_pilot as mp
+
+V2_KATMAN = "Uzman araştırma motorları"
+KOK = Path(__file__).resolve().parents[1]
+MEDAS = KOK / "datasets" / "official" / "medas_il.csv.gz"
+YAGIS = KOK / "datasets" / "iklim" / "chirps_il_normal_1991_2020.csv.gz"
+URUNLER = KOK / "config" / "sebep_sonuc.json"
+TUIK, CHIRPS = "https://data.tuik.gov.tr", "https://doi.org/10.15780/G2JQ0P"
+CUKUROVA = ("Adana", "Mersin", "Osmaniye", "Hatay")
+SAGLAYICILAR = ("openalex", "europepmc")
+EN_COK_BENZER, EN_COK_HAZINE, EN_COK_URUN, METIN_SINIRI, EN_AZ_OZET = 4, 2, 2, 2100, 300
+# config/sebep_sonuc.json listesinde olmayan ürünler (o liste soru üretir; burada yalnız harita için gereken adlar durur).
+EK_URUNLER = (
+    ("üzüm", "grape", ("Sofralık Üzüm, Çekirdekli", "Sofralık Üzüm, Çekirdeksiz", "Kurutmalık Üzüm, Çekirdekli",
+                       "Kurutmalık Üzüm, Çekirdeksiz", "Şaraplık Üzümler")),
+    ("muz", "banana", ("Muz, Plantain Ve Benzerleri",)), ("çilek", "strawberry", ("Çilek",)), ("çay", "tea", ("Çay Yaprakları",)),
+    ("greyfurt", "grapefruit", ("Greyfurt (Altıntop)",)), ("avokado", "avocado", ("Avokado",)), ("kivi", "kiwifruit", ("Kivi",)),
+    ("nektarin", "nectarine", ("Nektarin",)), ("karnabahar", "cauliflower", ("Karnabahar",)), ("brokoli", "broccoli", ("Brokoli",)),
+    ("kabak", "zucchini", ("Kabak (Sakız)",)), ("enginar", "artichoke", ("Enginar",)), ("bamya", "okra", ("Bamya",)),
+    ("mantar", "mushroom", ("Mantar (Kültür)",)), ("sorgum", "sorghum", ("Sorgum (Yeşilot)",)), ("darı", "millet", ("Darı",)),
+    ("karabuğday", "buckwheat", ("Kara Buğday",)), ("haşhaş", "poppy", ("Haşhaş Tohumu",)), ("kimyon", "cumin", ("Kimyon, İşlenmemiş",)),
+    ("kekik", "oregano", ("Kekik, İşlenmemiş",)), ("lavanta", "lavender", ("Lavanta",)), ("keten", "flax", ("Keten Tohumu",)),
+    ("maviyemiş", "blueberry", ("Maviyemiş",)), ("ahududu", "raspberry", ("Ahududu",)), ("keçiboynuzu", "carob", ("Keçiboynuzu (Harnup)",)),
+    ("tatlı patates", "sweet potato", ("Tatlı Patates",)), ("Trabzon hurması", "persimmon", ("Trabzon Hurması (Cennet Elması)",)),
+)
+TURUNCGIL = ("portakal", "mandalina", "limon", "greyfurt")
+GENEL_SOZCUK = frozenset(
+    "about across after among analysis approach approaches assessment based between case challenges characterization comparative "
+    "comparison different during effect effects efficacy evaluation evidence field from impact impacts improve improved improves improving "
+    "increase increases influence integrated into investigation management method methods novel over performance potential production "
+    "properties reduces relationship response responses results review role strategies strategy studies study system systems their "
+    "through toward towards under upon using various with within without".split())
+# "35 to 65 kg N ha-1", "120 kg/ha", "4.6 Mg ha−1": çiftçinin birimi dekardır; çeviriyi kod yapar, model hesap yapmaz.
+_SAYI = r"\d+(?:[.,]\d+)?"
+_HEKTAR = re.compile(rf"((?:{_SAYI}\s*(?:±\s*{_SAYI}\s*)?(?:\([^()\d]{{1,30}}\)\s*)?(?:to|and|or|,|-|–|−|/)?\s*){{1,4}})(kg|t|Mg|tons?|tonnes?)"
+                     r"\s*[·.]?\s*(?:(?:N|P|K|P2O5|K2O)\s*)?(?:/\s*ha\b|ha\s*[-−–]\s*1|ha⁻¹|per\s+hectare)")
+
+
+def arama_metni(baslik: str, en_cok: int = 7) -> str:
+    """İngilizce makale başlığından arama metni: genel sözcükler çıkar, ayırt edici ilk sözcükler kalır."""
+    sozcuk = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z-]{3,}", baslik or "")]
+    return " ".join(list(dict.fromkeys(w for w in sozcuk if w not in GENEL_SOZCUK))[:en_cok])
+
+
+def _sayi(v: float) -> str:
+    return f"{v:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+def dekar_karsiligi(metin: str) -> str:
+    """Metindeki hektar değerlerinin dekar karşılığı: "hektara 35 kg = dekara 3,5 kg". Değer yoksa boş."""
+    out = []
+    for grup, birim in _HEKTAR.findall(metin or ""):
+        carpan = 0.1 if birim == "kg" else 100  # kg/ha → kg/da; t/ha → kg/da
+        for ham in re.findall(_SAYI, re.sub(rf"±\s*{_SAYI}", "", grup)):
+            deger = float(ham.replace(",", "") if re.fullmatch(r"\d{1,3},\d{3}", ham) else ham.replace(",", "."))
+            out.append(f"hektara {_sayi(deger)} {'kg' if birim == 'kg' else 'ton'} = dekara {_sayi(deger * carpan)} kg")
+    return "; ".join(list(dict.fromkeys(out))[:12])
+
+
+@lru_cache(maxsize=1)
+def _urun_listesi() -> tuple:
+    urun = (*(tuple(u) for u in json.loads(URUNLER.read_text(encoding="utf-8"))["urunler"]), *EK_URUNLER)
+    turuncgil = tuple(c for tr, _, cesit in urun if tr in TURUNCGIL for c in cesit)
+    return (*urun, ("narenciye", "citrus", turuncgil))
+
+
+@lru_cache(maxsize=2)
+def _harita(dosya: str) -> dict:
+    """{ürün: {"yil", "toplam", "hasat", "iller": [((il, plaka), ton)]}}: TÜİK il üretimi ve hasat alanı (dekar), her ürünün son yılı."""
+    cesit = defaultdict(list)
+    for tr, _, adlar in _urun_listesi():
+        for c in adlar:
+            cesit[c].append(tr)
+    ham, hasat = defaultdict(lambda: defaultdict(float)), defaultdict(float)
+    with gzip.open(dosya, "rt", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["metric"] in ("crop_production", "harvested_area") and r["value"]:
+                for urun in cesit.get(r["product_name"], ()):
+                    if r["metric"] == "harvested_area":
+                        hasat[urun, int(r["year"])] += float(r["value"])
+                    else:
+                        ham[urun, int(r["year"])][r["province"], int(r["province_code"])] += float(r["value"])
+    out = {}
+    for (urun, yil), il in ham.items():
+        toplam = sum(il.values())
+        if toplam and yil > out.get(urun, {"yil": 0})["yil"]:
+            out[urun] = {"yil": yil, "toplam": toplam, "hasat": hasat[urun, yil], "iller": sorted(il.items(), key=lambda x: (-x[1], x[0]))}
+    return out
+
+
+@lru_cache(maxsize=1)
+def _yagis() -> dict:
+    """{plaka: tarım alanlarına düşen yıllık yağış, mm}."""
+    with gzip.open(YAGIS, "rt", encoding="utf-8") as f:
+        return {int(r["plaka"]): float(r["normal_mm_tarim"]) for r in csv.DictReader(f) if r["ay"] == "0" and r["normal_mm_tarim"]}
+
+
+def urunler(metin: str) -> list[str]:
+    """Metinde adı geçen, Türkiye'de il üretimi bilinen ürünler (Türkçe ya da İngilizce adıyla), geçiş sırasıyla."""
+    m = cozum_kesfi._kucuk(metin)
+    yer = {}
+    for tr, en, _ in _urun_listesi():
+        b = [x.start() for ad in (re.escape(cozum_kesfi._kucuk(tr)), re.escape(en) + "(?:e?s)?")
+             if (x := re.search(rf"(?<!\w){ad}(?!\w)", m))]
+        if b:
+            yer[tr] = (min(b), -len(tr))
+    sirali = sorted(yer, key=yer.get)
+    # "silajlık mısır" geçiyorsa ayrıca "mısır" sayılmaz.
+    return [u for u in sirali if not any(u != o and u in o.split() for o in sirali)]
+
+
+def buyukluk(v: float, birim: str = "ton") -> str:
+    """Yazıda okunacak biçim: 8,5 milyon ton / 84 bin dekar / 950 ton."""
+    if v >= 1_000_000:
+        return f"{v / 1_000_000:.1f}".rstrip("0").rstrip(".").replace(".", ",") + f" milyon {birim}"
+    return f"{v / 1000:.0f} bin {birim}" if v >= 1000 else f"{v:.0f} {birim}"
+
+
+def turkiye_haritasi(metin: str, dosya: Path = MEDAS) -> list[dict]:
+    """Yazının ürünü Türkiye'de nerede yetişiyor: üretim, önde gelen iller, Çukurova'nın payı, bu illerin yağışı."""
+    harita, out, onde_iller = _harita(str(dosya)), [], {}
+    for u in urunler(metin)[:EN_COK_URUN]:
+        h = harita.get(u)
+        if not h:
+            continue
+        pay = [(il, plaka, round(100 * v / h["toplam"])) for (il, plaka), v in h["iller"][:5]]
+        onde = [x for x in pay if x[2] >= 1]
+        onde_iller.update({il: plaka for il, plaka, _ in onde[:3]})
+        cukurova = round(100 * sum(v for (il, _), v in h["iller"] if il in CUKUROVA) / h["toplam"])
+        satir = f"Türkiye'de {h['yil']} yılında {buyukluk(h['toplam'])} {u} üretildi."
+        if h["hasat"]:
+            satir += f" Hasat edilen alan {buyukluk(h['hasat'], 'dekar')}, ortalama verim dekara {1000 * h['toplam'] / h['hasat']:.0f} kilogram."
+        satir += " Üretimdeki paylarıyla önde gelen iller: " + ", ".join(f"{il} yüzde {p}" for il, _, p in onde) + "."
+        if cukurova >= 1:
+            satir += f" Çukurova illerinin ({', '.join(CUKUROVA)}) toplam payı yüzde {cukurova}."
+        out.append({"tur": "Türkiye üretimi", "baslik": f"TÜİK bitkisel üretim istatistikleri: {u}", "yil": h["yil"], "metin": satir, "kaynak": TUIK})
+    yagis = [f"{il} {_yagis()[plaka]:.0f} mm" for il, plaka in onde_iller.items() if plaka in _yagis()]
+    if yagis:
+        out.append({"tur": "Türkiye iklimi", "baslik": "CHIRPS v3.0 yağış normali", "yil": "1991-2020", "kaynak": CHIRPS,
+                    "metin": "Tarım alanlarına düşen uzun yıllar ortalaması yıllık yağış: " + ", ".join(yagis) + "."})
+    return out
+
+
+def _metin(metin: str, sinir: int = 6000) -> str:
+    """Düz metin. Uzunsa cümle sınırından ortası çıkarılır: özetin başı konuyu, sonu sonucu söyler. Hektar değerlerinin dekar
+    karşılığı sona eklenir."""
+    duz = " ".join(cozum_kesfi.duz_metin(metin).split())
+    if len(duz) > sinir:
+        bas, son = duz.rfind(". ", 0, sinir // 3), duz.find(". ", len(duz) - 2 * sinir // 3)
+        duz = f"{duz[:bas + 1]} […] {duz[son + 2:]}" if 0 < bas < son else duz[:sinir]
+    dekar = dekar_karsiligi(duz)
+    return duz + (f" (Birim karşılığı: {dekar}.)" if dekar else "")
+
+
+def ana_arastirma(ozet: dict, adres: str) -> dict:
+    """Yazının konusu olan yayın (yenilik_takibi.ozet_getir çıktısı)."""
+    ek = {k: ozet[k] for k in ("dergi", "kurumlar", "ulkeler") if ozet.get(k)}
+    return {"tur": "ana araştırma", "baslik": ozet["baslik"], "yil": ozet.get("yil"), **ek, "metin": _metin(ozet["ozet"]), "kaynak": adres}
+
+
+def _en_az_ortak(kok: set) -> int:
+    """Yayının konuya yakın sayılması için başlığında geçmesi gereken arama sözcüğü: kısa aramada iki, uzun aramada üç."""
+    return min(3, max(2, len(kok) // 2))
+
+
+def benzer_denemeler(arama: str, istemci=None, haric=(), en_cok: int = EN_COK_BENZER) -> list[dict]:
+    """Aynı yöntemin başka yerdeki sonuçları, başlığı konuya en yakın olan önce. Başlığı konuya uzak kalan ve sonuç bildirmeyen
+    yayın alınmaz."""
+    if len(arama.split()) < 2:
+        return []
+    r = cozum_kesfi.kesfet(arama, "", None, istemci=istemci or mp.Istemci(), saglayicilar=SAGLAYICILAR, n=10, metin_ust=0, arama=arama)
+    kok = cozum_kesfi._kokler([arama])
+    yakin = sorted(((len(kok & cozum_kesfi._kokler([a["baslik"]])), a) for a in r["adaylar"]), key=lambda x: -x[0])
+    out = []
+    for baslikta, a in yakin:
+        adres = f"https://doi.org/{a['doi']}" if a["doi"] else a["url"]
+        if (baslikta < _en_az_ortak(kok) or not adres or adres.lower() in haric or len(a["ozet"] or "") < EN_AZ_OZET
+                or a["ilgi"]["sorun_terimi"] < len(kok) // 2 or not bulgu_kapisi.sec(a["cozumler"])):
+            continue
+        ek = {k: v for k, v in (("dergi", a.get("dergi")), ("ulkeler", ", ".join(a["ulkeler"]))) if v}
+        out.append({"tur": "bağlantılı araştırma", "baslik": a["baslik"], "yil": a["yil"], **ek,
+                    "metin": _metin(a["ozet"], METIN_SINIRI), "kaynak": adres})
+        if len(out) >= en_cok:
+            break
+    return out
+
+
+def hazineden(sorgu: str, hafiza, haric=(), en_cok: int = EN_COK_HAZINE) -> list[dict]:
+    """Hazinedeki ilgili araştırmalardan bulgusu bilinenler: sistemin eski bilgisi yeni yazıya bağlanır."""
+    if hafiza is None or not sorgu:
+        return []
+    kayit, kok = {e["key"]: e for e in hafiza.kayitlar}, cozum_kesfi._kokler([sorgu])
+    out = []
+    for x in hafiza.cagir(sorgu, ("research",), limit=20):
+        p = kayit[x["anahtar"]]["payload"]
+        adres = (x["kaynaklar"] or [""])[0]
+        yakin = len(kok & cozum_kesfi._kokler([p.get("title") or ""])) >= _en_az_ortak(kok)
+        if not adres or adres.lower() in haric or not yakin or not bulgu_kapisi.sinifla(p.get("finding"))[0]:
+            continue
+        out.append({"tur": "bağlantılı araştırma", "baslik": p.get("title") or x["ozet"], "yil": p.get("year"),
+                    "metin": _metin(str(p["finding"]), METIN_SINIRI), "kaynak": adres})
+        if len(out) >= en_cok:
+            break
+    return out
+
+
+def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None) -> list[dict]:
+    """Numaralı kaynaklar: ana araştırma, benzer denemeler, hazinedeki ilgili bilgi, Türkiye'nin üretimi ve iklimi."""
+    gorulen = {str(k["kaynak"]).lower() for k in ana}
+    try:
+        benzer = benzer_denemeler(arama, istemci, gorulen) if arama else []
+    except Exception as h:  # noqa: BLE001 — arama sitesi yanıt vermezse yazı eldeki kaynakla yazılır
+        print(f"::warning::uygulanabilirlik araması yapılamadı: {type(h).__name__}: {str(h)[:160]}")
+        benzer = []
+    gorulen |= {b["kaynak"].lower() for b in benzer}
+    kaynaklar = [*ana, *benzer, *hazineden(arama, hafiza, gorulen), *turkiye_haritasi(urun_metni)]
+    return [{"no": i, **k} for i, k in enumerate(kaynaklar, 1)]

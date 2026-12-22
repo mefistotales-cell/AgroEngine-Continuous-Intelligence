@@ -1,4 +1,4 @@
-"""Yenilik takibi: özet getirme, kaynak bağlı yapay zekâ çıkarımı, öneri taslağı, kuyruk ve hazine kaydı."""
+"""Yenilik takibi: özet getirme, kaynak bağlı yapay zekâ çıkarımı, kuyruk ve hazine kaydı."""
 from __future__ import annotations
 
 import io
@@ -29,11 +29,12 @@ class _Yanit(io.BytesIO):
         return False
 
 
-def _opener(ozet=OZET):
+def _opener(ozet=OZET, **ek):
     def ac(istek, timeout=30):
-        assert "api.openalex.org/works/doi:" in istek.full_url
-        return _Yanit(json.dumps({"title": "Drip irrigation in cotton", "publication_year": 2026,
-                                  "abstract_inverted_index": _ters_dizin(ozet)}).encode())
+        assert "api.openalex.org/works/doi:" in istek.full_url and "is_retracted" in istek.full_url
+        return _Yanit(json.dumps({"title": "Drip irrigation in cotton", "publication_year": 2026, "is_retracted": False,
+                                  "abstract_inverted_index": _ters_dizin(ozet), "primary_location": {"source": {"display_name": "Irrigation Science"}},
+                                  "authorships": [{"institutions": [{"display_name": "Çukurova Üniversitesi", "country_code": "TR"}]}], **ek}).encode())
     return ac
 
 
@@ -52,12 +53,10 @@ CIKTI = {"yenilik": True, "neden": "yeni sulama yöntemi", "ad": "Pamukta toprak
          "problem": "Karık sulamada su kaybı", "ilke": "Suyu kök bölgesine borularla verir", "ulke": "Türkiye",
          "kullanim_alani": "pamuk tarlası", "tur_urun": "pamuk", "saha_denemesi": "iki sezon tarla denemesi",
          "kanit_duzeyi": "saha denemesi", "turkiye_uygunlugu": "Adana'da denendi", "belirsizlikler": "maliyet yok",
-         "olumsuz_sonuclar": "bilinmiyor",
+         "olumsuz_sonuclar": "bilinmiyor", "fayda": "Su ve enerji gideri azalır", "cozdugu_sorunlar": ["Sulama suyu yetersizliği"],
+         "nasil_uygulanir": "Boru ekimden önce serilir", "arama": "subsurface drip irrigation cotton yield",
          "sonuclar": [{"iddia": "su kullanımı azaldı", "sayi": "38", "birim": "%"},
                       {"iddia": "kütlü verimi arttı", "sayi": "12", "birim": "%"}]}
-ONERI = {"cevaplar": {"why_not": {"cevap": "kanıt gerekli", "gerekli": "kurulum maliyeti ve destek bilgisi"},
-                      "farmer_gain": {"cevap": "Su kullanımında yüzde 38 azalma, verimde yüzde 12 artış", "gerekli": ""}},
-         "cukurova_pilot_onerisi": "Adana'da karık ile karşılaştırmalı tarla denemesi"}
 
 
 def _rota(*cevaplar):
@@ -79,21 +78,31 @@ def test_ozet_ters_dizinden_kurulur():
     assert yt.ozet_metni(None) == ""
 
 
-def test_yenilik_hazineye_oneriyle_yazilir_ve_alti_soru_atlanmaz(tmp_path):
+def test_yenilik_hazineye_faydasi_ve_uygulanisiyla_yazilir(tmp_path):
     db = _hazine(tmp_path)
-    rapor = yt.calistir(tmp_path / "out", db, db, rota=_rota(CIKTI, ONERI), opener=_opener(), gun=None)
-    assert rapor["yenilik"] == 1 and rapor["oneri"] == 1 and rapor["publish_enabled"] is False
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=_rota(CIKTI), opener=_opener(), gun=None)
+    assert rapor["yenilik"] == 1 and rapor["publish_enabled"] is False, "makale başına tek yapay zekâ çağrısı"
     tek = [e for e in knowledge.latest(db, kinds=["technology"]) if e["origin"] == yt.KAYNAK]
     assert len(tek) == 1
     p = tek[0]["payload"]
     assert p["record"]["area"] == "Akıllı sulama" and p["record"]["claim_class"].startswith("yapay zekâ")
     assert p["cukurova_ilgisi"] is True and p["sonuclar"][0]["sayi"] == "38"
-    cevaplar = p["oneri_taslagi"]["cevaplar"]
-    assert len(cevaplar) == 6, "altı sorunun hepsi yazılır"
-    assert cevaplar["why_not"]["cevap"] == "kanıt gerekli"
-    assert cevaplar["problem"]["cevap"] == "kanıt gerekli", "modelin atladığı soru 'kanıt gerekli' olur"
-    assert p["oneri_taslagi"]["durum"] == "editör onayı bekliyor"
+    assert (p["fayda"], p["nasil_uygulanir"], p["cozdugu_sorunlar"], p["arama"]) == (
+        CIKTI["fayda"], CIKTI["nasil_uygulanir"], CIKTI["cozdugu_sorunlar"], CIKTI["arama"])
+    assert "oneri_taslagi" not in p, "soru-cevap taslağı üretilmez; yazıyı yazı masası yazar"
     assert tek[0]["sources"] == ["https://doi.org/10.1234/drip.0"]
+
+
+def test_ozet_kunyesi_ve_geri_cekilen_yayin(tmp_path):
+    o = yt.ozet_getir("10.1234/drip.0", opener=_opener())
+    assert (o["dergi"], o["kurumlar"], o["ulkeler"], o["yil"]) == ("Irrigation Science", "Çukurova Üniversitesi", "TR", 2026)
+    db = _hazine(tmp_path)
+
+    def patlar(*a, **k):
+        raise AssertionError("geri çekilen yayın modele gitmez")
+    for _ in range(2):
+        r = yt.calistir(None, db, db, rota=patlar, opener=_opener(is_retracted=True))
+    assert r["aday"] == 0, "geri çekilen yayın yeniden denenmez"
 
 
 def test_ozette_olmayan_sayi_reddedilir_ve_kuyrukta_bekler(tmp_path):
@@ -168,7 +177,7 @@ def test_once_hafizaya_bakar_iliski_yazar_uydurma_anahtari_atar(tmp_path):
     db = _onceki_hazine(tmp_path)
     cikti = {**CIKTI, "onceki_ile_iliski": {"durum": "destekliyor", "ilgili": ["agtech-pilot-07", "uydurma-anahtar"],
                                             "aciklama": "Pilotun sonucunu saha verisiyle destekliyor"}}
-    rota = _kayitci(cikti, ONERI)
+    rota = _kayitci(cikti)
     rapor = yt.calistir(tmp_path / "out", db, db, rota=rota, opener=_opener())
     verilen = [k["anahtar"] for k in rota.yukler[0]["onceki_bilgi"]["kayitlar"]]
     assert "agtech-pilot-07" in verilen, "model önce hafızadaki eski kaydı görür"
@@ -178,11 +187,12 @@ def test_once_hafizaya_bakar_iliski_yazar_uydurma_anahtari_atar(tmp_path):
     assert rapor["iliski"] == {"destekliyor": 1}
 
 
-def test_ayni_yenilik_tekrarsa_yeni_oneri_uretilmez(tmp_path):
+def test_ayni_yenilik_tekrarsa_iliski_yazilir(tmp_path):
     db = _onceki_hazine(tmp_path)
     cikti = {**CIKTI, "onceki_ile_iliski": {"durum": "tekrar", "ilgili": ["agtech-pilot-07"], "aciklama": "aynı yöntem"}}
     rapor = yt.calistir(tmp_path / "out", db, db, rota=_kayitci(cikti), opener=_opener())
-    assert rapor["oneri"] == 0 and rapor["iliski"] == {"tekrar": 1}
+    p = [e for e in knowledge.latest(db, kinds=["technology"]) if e["origin"] == yt.KAYNAK][0]["payload"]
+    assert rapor["iliski"] == {"tekrar": 1} and p["cukurova_ilgisi"] is False
 
 
 def test_hafizadaki_kaynakli_sayi_aktarilabilir(tmp_path):
@@ -193,5 +203,5 @@ def test_hafizadaki_kaynakli_sayi_aktarilabilir(tmp_path):
     knowledge.store(db, [eski], "2026-12-20")
     cikti = {**CIKTI, "onceki_ile_iliski": {"durum": "destekliyor", "ilgili": ["agtech-pilot-09"],
                                             "aciklama": "Önceki pilotta 4200 kg/da ölçülmüştü"}}
-    rapor = yt.calistir(tmp_path / "out", db, db, rota=_kayitci(cikti, ONERI), opener=_opener())
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=_kayitci(cikti), opener=_opener())
     assert rapor["yenilik"] == 1 and rapor["hata"] == 0, "hafızadan gelen kaynaklı sayı uydurma sayılmaz"
