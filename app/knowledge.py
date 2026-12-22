@@ -362,9 +362,10 @@ def store(db_path, entries, day):
             if tekil:
                 satir = [(*k, json.dumps(e["payload"], ensure_ascii=False), json.dumps(e["sources"]), e["origin"])
                          for k, e in tekil.items()]
-                db.execute("INSERT OR IGNORE INTO knowledge_entries SELECT unnest(?::VARCHAR[]), unnest(?::VARCHAR[]), "
-                           "unnest(?::VARCHAR[]), unnest(?::VARCHAR[])::JSON, unnest(?::VARCHAR[])::JSON, unnest(?::VARCHAR[]), "
-                           "?::DATE", [*map(list, zip(*satir)), day])
+                # Satırlar tek JSON metni olarak verilir: liste verilirse DuckDB her öğe için kurulu olmayan pandas'ı arar.
+                db.execute("INSERT OR IGNORE INTO knowledge_entries SELECT s[1], s[2], s[3], s[4]::JSON, s[5]::JSON, s[6], ?::DATE "
+                           "FROM (SELECT unnest(from_json(?::JSON, '[[\"VARCHAR\"]]')) AS s)",
+                           [day, json.dumps(satir, ensure_ascii=False)])
             db.execute("COMMIT")
         except Exception:
             db.execute("ROLLBACK")
