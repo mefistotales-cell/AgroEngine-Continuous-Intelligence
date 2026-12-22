@@ -612,7 +612,8 @@ def analyze(id: str, item: dict):
 
 @app.get("/api/panel/overview", dependencies=[Depends(auth)])
 def panel_overview():
-    return {**panel_backend.get_overview(), "cozum_hedefi": panel_besleme.cozum_hedefi()}
+    return {**panel_backend.get_overview(), "cozum_hedefi": panel_besleme.cozum_hedefi(),
+            "hafiza": panel_besleme.hafiza()}
 
 
 @app.get("/api/panel/dunyadan", dependencies=[Depends(auth)])

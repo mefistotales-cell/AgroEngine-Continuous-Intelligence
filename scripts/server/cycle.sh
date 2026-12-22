@@ -221,6 +221,9 @@ step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" -
 step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator devir --cikti "$OUT" --kosu "$TS" --es-zamanli 5 --bellek "$STATE/ortak-bellek.sqlite" --kok "$APP"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
+# Hafıza raporu (22 Aralık 2026, editör isteği; günde bir): son gün, hafta ve ayda kaç kaynak, bilgi, destekli bulgu, ilişki,
+# hata; hafıza büyüdü mü? Biten her haftanın raporu saklanır. Yalnız okur, yapay zekâ kullanmaz.
+periyot hafiza_raporu 24 "$PY" -m app.hafiza_raporu "$OUT" --arsiv "$OUT/research.duckdb" --gecmis "$STATE/hafiza-raporlari.json"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"
 # Öz-onarım (Seviye 1+2): üst üste hata veren adım ve arama motorlarını soğuma penceresine alır, düzelince geri açar,
