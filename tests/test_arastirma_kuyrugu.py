@@ -232,3 +232,19 @@ def test_cli_plan_ve_kosu(db, tmp_path, capsys):
     gid = aq.yurutucu_gorevleri(_kayit("s1", [EKS_TOHUM]))[0]["gorev_id"]
     assert aq.main(["plan", "--db", db, "--gorev", gid]) == 0
     assert json.loads(capsys.readouterr().out)["deneyim"]["AgroEngine girdi fiyatları"]["basarisiz"] == 1
+
+
+def test_cozum_adayi_bulunan_gorev_siradakini_bekletmez(db):
+    """22 Aralık 2026: çözümü bulunan görev 60 dakika sonra başa dönüyor, her döngü aynı görevler yeniden araştırılıyordu."""
+    aq.uret(db, aq.envanter_gorevleri([_env(f"eko-{i:02}") for i in range(6)]), T0)
+    aday = {"anahtar": "a", "baslik": "b", "yil": 2024, "dil": "en", "url": "https://x.example.org", "acik_erisim": True, "ulkeler": [], "bulan": [], "cozumler": ["c"]}
+    bulundu = {"denemeler": [], "adaylar": [aday], "ozet": {"deneme": 1, "ilgili_yayin": 1, "cozum_cumlesi_olan": 1, "erisilemedi": 0}}
+    alinan, t = [], T0
+    for _ in range(4):
+        for _ in range(2):
+            if g := aq.al(db, "sunucu", t):
+                alinan.append(g["gorev_id"])
+                assert aq.kesif_kaydet(db, g["gorev_id"], "sunucu", bulundu, simdi=t)["durum"] == "processing"
+        t += timedelta(hours=2)
+    assert len(alinan) == len(set(alinan)) == 6, "her görev bir kez araştırılır"
+    assert aq.al(db, "sunucu", T0 + timedelta(days=aq.COZUM_BEKLEME_GUN + 1))["gorev_id"] in alinan, "süre dolunca tazelenir"
