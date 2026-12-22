@@ -70,6 +70,7 @@ BASKA_YAYIN = r"""cancers? carcinom\w* leuk\w*mia lymphoma\w* melanoma\w* tumou?
  drug\ delivery wound\ healing bone\ regeneration osteo\w* arthrit\w* snakebite\w* venom\w* ophthalm\w* glaucoma retinopath\w* radiotherap\w* chemotherap\w* immunotherap\w* anticancer cytotoxic\w* mice rats? wistar murine
  spp?\ nov gen\ nov comb\ nov nom\ nov new\ species new\ genus lectotyp\w* neotyp\w* cretaceous jurassic triassic miocene pliocene pleistocene eocene devonian fossils? dinosaur\w* hominin\w* chiroptera primates? gorilla\w* chimpanzee\w* whales? dolphins? seabirds? penguin\w* sharks? amphibian\w*
  frogs? snakes? lizards? cephalopod\w*"""
+MISIR_ULKESI = re.compile(r"\bM[ıi]s[ıi]r['’`´]\w+")  # "Mısır'da seçim": kesme işaretiyle ek alan ülkedir, bitki değil
 TUR_ADI = re.compile(r"^[A-Z][a-z]{3,} (?:[a-z]{4,}(?: [a-z]{4,})?)$")  # yalnız Latince tür adı: "Girella fimbriata"
 
 
@@ -91,7 +92,8 @@ def _desenler():
 def tarimsal(baslik, bulgu="", dergi="") -> bool:
     """Yayın tarım, hayvancılık, su ürünleri ya da gıda konusunda mı? Dergi adı biliniyorsa o da okunur ("Food Chemistry")."""
     ozgu, genel, baska = _desenler()
-    b, m = normalize(baslik or ""), normalize(f"{baslik or ''} {bulgu or ''}")
+    baslik = MISIR_ULKESI.sub(" ", baslik or "")
+    b, m = normalize(baslik), normalize(f"{baslik} {bulgu or ''}")
     if ozgu.search(b):
         return True
     if baska.search(b):
