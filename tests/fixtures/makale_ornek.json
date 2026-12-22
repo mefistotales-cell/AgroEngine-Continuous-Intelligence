@@ -57,54 +57,40 @@
   }
  ],
  "yazi": {
-  "baslik": "Mısırda azotu sensör ayarladı: gübre yüzde 18 azaldı, verim korundu",
-  "giris": "Mısır tarlasında azotlu gübrenin dozunu bitkinin rengini okuyan bir sensör belirlediğinde gübre kullanımı yüzde 18 azaldı, verim düşmedi ve çiftçinin kazancı yüzde 6 arttı. Sonuç tek bir tarladan değil, 25 araştırmadaki 235 karşılaştırmanın birlikte incelenmesinden geliyor. Toprağa verilen azotun önemli bir bölümü bitkiye ulaşmadan yıkanıp yeraltı suyuna karıştığı için bu fark hem çiftçinin cebini hem de içilen suyu ilgilendiriyor.",
+  "baslik": "Algılayıcı kılavuzlu değişken oranlı azot uygulamasının mısırda azot kullanımı, verim ve kâra etkisi",
+  "oz": "Bu derlemede, bitki örtüsü algılayıcısıyla yönlendirilen değişken oranlı azot uygulamasının mısırda azot kullanımı, tane verimi ve kâra etkisi incelenmiştir. 25 araştırmadaki 235 eşleştirilmiş karşılaştırmada toplam azot miktarı yüzde 18 azalmış, tane verimi değişmemiş, kâr yüzde 6 artmıştır [2]. Sulanmayan mısır ve sulanan patates denemeleri aynı yönde sonuç vermiştir [3, 4]. Yöntemin Türkiye'de sulu mısırda uygulanması hâlinde verim korunurken azot giderinin ve nitrat yıkanmasının azalması beklenir.",
+  "anahtar_kelimeler": [
+   "mısır",
+   "azot yönetimi",
+   "bitki örtüsü algılayıcısı",
+   "değişken oranlı uygulama",
+   "nitrat yıkanması"
+  ],
+  "giris": "Azot, mısır üretiminde verimi belirleyen başlıca besin elementidir; ancak toprağa verilen azotun önemli bir bölümü bitki tarafından alınmadan nitrat olarak yıkanır ve yeraltı suyunu kirletir [1]. Tarlanın her yerine aynı dozun verilmesi, toprak ve bitki gelişimindeki farkları dikkate almadığı için bu kaybı büyütür. Bitkinin azot durumunu gelişme döneminde ölçen algılayıcılar, dozun tarla içinde ihtiyaca göre değiştirilmesine olanak verir. Bu makalenin amacı, yöntemin etkisini araştırma sonuçlarını karşılaştırarak değerlendirmek ve Türkiye'de uygulanması hâlinde beklenen sonuçları ortaya koymaktır.",
   "bolumler": [
    {
-    "tur": "arastirma",
-    "ara_baslik": "Aynı verim, daha az gübre",
-    "kaynak": [
-     1,
-     2
-    ],
-    "metin": "Araştırmacılar, sensörle ayarlanan gübrelemeyi tarlanın her yerine aynı dozun verildiği alışılmış gübrelemeyle karşılaştırdı. Sensör kullanılan tarlalarda verilen her kilo azotun karşılığında alınan ürün yüzde 22 arttı; tane verimi ise değişmedi. Kazanç, incelenen altı piyasa koşulunun hepsinde korundu ve gübre mısıra göre pahalılaştıkça büyüdü.\n\nEn yüksek yarar, ekimden önce hiç azot verilmeyen ya da dekara en çok 1,2 kilogram verilen tarlalarda görüldü. Gübreyi baştan yüklemek yerine sezona yaymak, sensörün karar verebileceği bir pay bırakıyor."
+    "tur": "yontem",
+    "metin": "Değerlendirme dört araştırmaya dayanır. İlki, mısır ve pamukta azot yönetimini ele alan bir derlemedir [1]. İkincisi, Şubat 2026'ya kadar yayımlanan 25 araştırmadaki 235 karşılaştırmayı birleştiren bir meta-analizdir; algılayıcıya dayalı uygulama ile alışılmış uygulama arasındaki fark azot miktarı, tane verimi ve kâr bakımından hesaplanmıştır [2].\n\nÜçüncü araştırma, Nebraska'nın doğusunda 2019 ve 2020 yıllarında sulanmayan dokuz mısır tarlasında yürütülmüştür [3]. Dördüncüsü, Idaho'da sulanan patates tarlalarında on yer-yılını kapsar; tarlalar verim hedefi, toprak ve önceki ürüne göre düşük, orta ve yüksek azot bölgelerine ayrılmıştır [4]."
    },
    {
-    "tur": "isleyis",
-    "ara_baslik": "Bitkinin rengi gübre ihtiyacını gösteriyor",
-    "kaynak": [
-     1
-    ],
-    "metin": "Yöntemin merkezinde, bitki örtüsüne ışık gönderip geri yansıyan ışığı ölçen aktif sensörler var. Azotu yeterli olan bitki ile azota aç kalan bitki ışığı farklı yansıtır. Hesaplama yazılımı bu farkı tarlanın her noktası için ayrı bir doza çevirir ve gübre dağıtıcısı ilerlerken miktarı değiştirir.\n\nZamanlama da buna uygun. Mısır, sekiz yapraklı dönemden önce azot ister, on yapraklı dönemden on dört yapraklı döneme kadar ve püskülden sonra almayı sürdürür. Pamukta ise azot alımı ekimden sonraki 49. ile 71. günler arasında en yüksek düzeye çıkar. İki bitkide de gübrenin bir bölümü sezon içine kaldığında doz, bitkinin o günkü hâline göre ayarlanabiliyor."
+    "tur": "bulgular",
+    "metin": "Algılayıcıya dayalı uygulama toplam azot miktarını yüzde 18 azaltmış, birim azot başına alınan ürünü yüzde 22, kârı yüzde 6 artırmıştır; tane verimi değişmemiştir [2]. Kâr artışı incelenen altı piyasa koşulunun tümünde anlamlı bulunmuş, azotun mısıra göre pahalılaştığı koşullarda büyümüştür [2]. En yüksek yarar, ekim öncesinde hiç azot verilmeyen ya da dekara en çok 1,2 kilogram azot verilen koşullarda elde edilmiştir [2].\n\nNebraska denemelerinde azot kullanımı dekara ortalama 3,87 kilogram azalmış, tarlaların yüzde 77'sinde verim kaybı görülmemiştir; kâr üstünlüğü ise tarlaların yüzde 35'inde sağlanmıştır [3]. Idaho'da verim gücü yüksek bölgelerde toplam yumru verimi dekara 460 kilogram artmış, verim gücü düşük bölgelerde azotun azaltılması verimi düşürmemiştir [4]."
    },
    {
-    "tur": "baglanti",
-    "ara_baslik": "Kurak mısırdan sulu patatese aynı yön",
-    "kaynak": [
-     3,
-     4
-    ],
-    "metin": "Amerika'nın Nebraska eyaletinde yalnız yağmurla yetişen dokuz mısır tarlasındaki deneme bu tabloyu destekliyor. Dekara ortalama 3,87 kilogram azot daha az kullanıldı ve tarlaların yüzde 77'sinde verim kaybı yaşanmadı. Kazanç tarafı ise daha temkinli: sensörlü uygulama tarlaların yüzde 35'inde çiftçinin alışılmış yöntemini geçti. Gübre tasarrufu ile kazanç her tarlada birlikte gelmiyor.\n\nIdaho'da sulanan patates tarlalarında aynı düşünce sensör yerine haritayla uygulandı. Tarla, toprağına ve beklenen verimine göre bölgelere ayrıldı, her bölgeye ayrı doz verildi. Verim gücü yüksek bölgelerde dekara 460 kilogram fazla yumru alındı, verim gücü düşük bölgelerde gübre azaltıldığı hâlde ürün düşmedi. Üç çalışmanın birleştiği nokta açık: aynı tarlanın her yeri aynı gübreyi istemiyor."
+    "tur": "tartisma",
+    "metin": "Sonuçlar, azotun bitkinin alım dönemine göre verilmesiyle açıklanabilir. Mısır azotu sekiz yapraklı dönemden önce ister, on yapraklı dönemden on dört yapraklı döneme kadar ve püskül çıkışından sonra almayı sürdürür [1]. Algılayıcı, yaprağın ışığı yansıtma biçiminden bitkinin azot durumunu anında belirler; hesaplama yöntemi okumayı tarlaya özgü doza çevirir [1]. Böylece azotun bitki almadan toprakta beklediği süre kısalmaktadır.\n\nMeta-analiz ile Nebraska denemeleri azot tasarrufunda birleşmekte, kârda ayrılmaktadır: genel ortalamada kâr artarken sulanmayan tarlaların yalnız bir bölümünde üstünlük görülmüştür [2, 3]. Bu fark, yararın suyun yeterli olduğu ve gübrenin bölünerek verildiği işletmelerde daha düzenli ortaya çıktığını düşündürmektedir. Patates denemesi, aynı ilkenin algılayıcı yerine tarla haritasıyla da işlediğini göstermiştir [4]. Azot dozunun dekara 24 kilogramdan 34 kilograma çıkması nitrat yıkanmasını yüzde 33 artırdığından, doz azaltımının çevresel kazancı da önemlidir [1]."
    },
    {
-    "tur": "fayda",
-    "ara_baslik": "Az gübre, daha temiz su",
-    "kaynak": [
-     1
-    ],
-    "metin": "Bitkinin alamadığı azot verime dönüşmez, suya karışır. İncelenen denemelerde dozun dekara 24 kilogramdan 34 kilograma çıkması nitrat yıkanmasını yüzde 33 artırdı. Yağışlı mevsimler ve aşırı sulama kaybı büyütüyor; damla sulamayla gübreleme ve karıkların sırayla sulanması ise suyun derine kaçmasını azaltıyor.\n\nSensörle doz ayarı bu nedenle iki soruna birden çözüm getirebilir: gübre gideri düşerken yeraltı suyuna karışan nitrat da azalabilir. Sulama düzeniyle birlikte ele alındığında yarar daha da büyüyebilir."
+    "tur": "turkiye",
+    "metin": "Yöntemin Türkiye'de sulu mısırda uygulanması hâlinde verim korunurken azot kullanımının yüzde 18 dolayında azalması, kârın yüzde 6 dolayında artması beklenir [2]. Türkiye'de 2025 yılında üretilen 8,5 milyon ton mısırın yüzde 22'si Konya'da, yüzde 13'ü Şanlıurfa'da, yüzde 12'si Adana'da yetiştirilmiştir [5]; etkinin öncelikle bu illerde görülmesi öngörülür. Tarım alanlarına düşen yıllık yağış Konya'da 428, Şanlıurfa'da 461 milimetredir [6]. Üretimin sulamaya bağlı olduğu bu koşullarda gübrenin bölünerek verilmesi, meta-analizde en yüksek yararın alındığı düzene uygundur.\n\nİlk üretim yılında kazancın gübre giderinde görülmesi beklenir. İzleyen yıllarda dozun düşük kalması, yeraltı suyuna karışan nitratı da azaltır; yöntem bölge ölçeğinde yaygınlaştıkça gübre gideri ve içme suyu kirliliği sorunlarına birlikte çözüm getirebilir. Pamukta algılayıcı verisinin lif verimiyle uyumlu bulunması [1], aynı donanımın Şanlıurfa ve Çukurova'da ikinci bir üründe de kullanılabileceğini göstermektedir."
    },
    {
     "tur": "uygulama",
-    "ara_baslik": "Konya'dan Adana'ya sulu mısır ilk aday",
-    "kaynak": [
-     5,
-     6
-    ],
-    "metin": "Türkiye'de 2025 yılında üretilen 8,5 milyon ton mısırın yüzde 22'si Konya'da, yüzde 13'ü Şanlıurfa'da, yüzde 12'si Adana'da yetişti. Yıllık yağışın Konya'da 428, Şanlıurfa'da 461 milimetrede kaldığı bu tarlalarda su ile gübrenin birlikte yönetilmesi yöntemin işini kolaylaştırabilir. Gübresini iki ya da üç seferde veren sulu mısır işletmeleri, sezon içindeki uygulamanın dozunu sensöre bırakarak başlayabilir.\n\nBaşlangıç küçük tutulabilir. Tarlanın bir şeridine bol azot verilip bu şerit ölçü kabul edilebilir; kalan alanın dozu bu şeride bakılarak belirlenebilir. Cihazı tek tek çiftçiler yerine kooperatifler, ziraat odaları ya da gübreleme hizmeti veren işletmeler alıp ortak kullandırabilir. Tarım il müdürlükleri ve araştırma enstitüleri de Çukurova ile Konya Ovası'nda yan yana şeritlerle yerel doz çizelgeleri hazırlayabilir. Pamuk ekilen işletmelerde aynı cihaz ikinci bir ürün için de çalışabilir."
+    "metin": "Uygulama, gübresini iki ya da üç seferde veren sulu mısır işletmelerinden başlatılabilir. İlk aşamada tarlada yüksek azotlu bir karşılaştırma şeridi oluşturulabilir ve kalan alanın dozu bu şeride göre belirlenebilir. İkinci aşamada hasat edilen ürün ile kullanılan azot, işletmenin alışılmış dozuyla karşılaştırılabilir.\n\nAlgılayıcının kooperatifler, ziraat odaları ya da gübreleme hizmeti veren işletmeler eliyle ortak kullanılması küçük işletmelerin yatırım yükünü azaltabilir. Tarım il müdürlükleri ile araştırma enstitüleri, Konya Ovası ve Çukurova'da yürütülecek şerit denemeleriyle yerel doz çizelgeleri hazırlayabilir."
    }
   ],
-  "sonuc": "Araştırmaların ortak mesajı gübreyi azaltmaktan çok, doğru yere ve doğru zamanda vermek. Bitkiyi ölçerek verilen azot verimi korurken hem gideri hem de suya karışan kaybı küçültüyor. Konya'da, Şanlıurfa'da ve Çukurova'da sulu mısır yetiştiren işletmeler bu yaklaşımı tek bir tarlada, tek bir şeritle denemeye başlayabilir.",
-  "turkiye_ozeti": "Sensörle doz ayarı, Türkiye'de gübresini birkaç seferde veren sulu mısır işletmelerinde verimi düşürmeden azot giderini azaltabilir. Üretimin yoğunlaştığı Konya, Şanlıurfa ve Adana ilk uygulama alanları olabilir. Cihaz kooperatif ya da ziraat odası eliyle ortak kullanılırsa küçük işletmeler de yararlanabilir. Yöntem, yeraltı suyuna karışan nitratı azaltarak içme suyu kirliliğine de çözüm getirebilir."
+  "sonuc": "Algılayıcı kılavuzlu değişken oranlı azot uygulaması, incelenen araştırmalarda verimi düşürmeden azot kullanımını azaltmış ve kârı artırmıştır. Yöntemin Türkiye'de sulu mısır alanlarında uygulanması hâlinde gübre giderinin ve nitrat kirliliğinin birlikte azalması beklenir. Konya, Şanlıurfa ve Adana uygulamanın öncelikli illeridir.",
+  "turkiye_ozeti": "Yöntemin Türkiye'de sulu mısırda uygulanması hâlinde verim korunurken azot kullanımının yüzde 18 dolayında azalması ve kârın artması beklenir. Etkinin öncelikle Konya, Şanlıurfa ve Adana'da görülmesi öngörülür. Algılayıcının kooperatif ya da ziraat odası eliyle ortak kullanılması küçük işletmelerin de yararlanmasını sağlayabilir. Azot dozunun düşmesi yeraltı suyuna karışan nitratı da azaltabilir.",
+  "ilgisiz_kaynak": []
  }
 }

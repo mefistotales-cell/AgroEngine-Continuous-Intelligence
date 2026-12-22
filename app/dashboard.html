@@ -405,7 +405,7 @@
         </select></label>
       </div>
       <label>Yazı metni<textarea name="summary" id="ed-summary" rows="14"></textarea></label>
-      <label>Türkiye'de uygulanabilirlik ve fayda<textarea name="tr_cukurova_eval" id="ed-tr-eval" rows="4"></textarea></label>
+      <label>Türkiye için beklenen sonuçlar<textarea name="tr_cukurova_eval" id="ed-tr-eval" rows="4"></textarea></label>
       <label>Değişiklik notu<input name="note" id="ed-note" placeholder="Kısa düzenleme notu"></label>
       <div>
         <button type="submit">Taslak Kaydet / Güncelle</button>
@@ -1102,7 +1102,7 @@ async function loadApprovalQueue() {
       fg,
       ...(item.source_verification_note ? [el('p', 'Doğrulama notu: ' + item.source_verification_note)] : []),
       el('p', item.summary || '—', 'cok-satir'),
-      el('p', 'Türkiye\'de uygulanabilirlik ve fayda: ' + (item.tr_cukurova_eval || '—'), 'cok-satir'),
+      el('p', 'Türkiye için beklenen sonuçlar: ' + (item.tr_cukurova_eval || '—'), 'cok-satir'),
       el('small', 'Önceki sürüm ve değişiklik geçmişi: ' + (item.versions ? item.versions.length + ' sürüm' : '1 sürüm'))
     );
     const actions = el('div', '');

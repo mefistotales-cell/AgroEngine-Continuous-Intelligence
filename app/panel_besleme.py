@@ -1,7 +1,7 @@
 """Son halka: yapay zekânın yazdığı ve denetimden geçen yazılar panelin onay kuyruğuna kendiliğinden düşer.
 
 Panel süreci, döngünün arşivinden 15 dakikada bir alınan salt okunur anlık görüntüyü okur (döngü kullanıcısı panel
-veritabanına yazamaz; yetki ayrımı korunur). Kuyruğa yalnız yayımlanabilir araştırma yazısı girer (app/makale.py):
+veritabanına yazamaz; yetki ayrımı korunur). Kuyruğa yalnız güncel biçimdeki bilimsel makale girer (app/makale.py):
 
 - yazi: hazinedeki bir araştırmanın yazısı (app/yazi_masasi.py);
 - cozum: bir çiftçi sorununun yazısı (app/cozum_uretici.py).
@@ -66,9 +66,9 @@ def _kurum(kaynaklar) -> str:
 
 
 def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "yazi") -> dict | None:
-    """Süzgeç ve bağımsız denetimden geçen araştırma yazısı. Başka biçimdeki sonuç panele girmez."""
+    """Süzgeç ve bağımsız denetimden geçen bilimsel makale. Başka biçimdeki sonuç panele girmez."""
     kaynaklar = [k for k in sonuc.get("kaynaklar") or [] if isinstance(k, str)]
-    if (not str(sonuc.get("bicim") or "").startswith("makale-") or sonuc.get("status") != "editor_review"
+    if (sonuc.get("bicim") != makale.BICIM or sonuc.get("status") != "editor_review"
             or not sonuc.get("govde") or not sonuc.get("baslik") or not kaynaklar):
         return None
     iliski = sonuc.get("iliski") or {}

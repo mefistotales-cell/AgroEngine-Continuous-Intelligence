@@ -190,7 +190,7 @@ step cozum_uretici timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
   --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --en-cok 3 --butce-sn 500
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
-# haber niteliğinde Türkçe yazı (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
+# bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
 step yazi_masasi timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \

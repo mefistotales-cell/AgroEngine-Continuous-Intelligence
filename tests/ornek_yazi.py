@@ -1,49 +1,53 @@
-"""Testlerin ortak yazısı: kod süzgecinden geçen, sayısız, her konuya uyan makale (model çıktısı yerine)."""
+"""Testlerin ortak yazısı: kod süzgecinden geçen, sayısız, her konuya uyan bilimsel makale (model çıktısı yerine)."""
 from __future__ import annotations
+
+from app.makale import PLANLAR
 
 UYGUN = {"verdict": "uygun", "issues": []}
 _METIN = {
-    "arastirma": "Araştırmacılar suyu kök bölgesine borularla veren düzeni alışılmış karık sulamayla aynı tarlada karşılaştırdı. Bitkiler aynı tarihte "
-                 "ekildi, aynı gübreyi aldı; değişen yalnız suyun toprağa veriliş biçimiydi. Boruyla sulanan parsellerde bitki daha az su tüketti, "
-                 "ürün ise azalmadı. Fark özellikle yazın en sıcak haftalarında belirginleşti.",
-    "isleyis": "Karık sulamada suyun bir bölümü yüzeyden buharlaşır, bir bölümü de köklerin ulaşamadığı derinliğe iner. Boru ise suyu damla damla kökün "
-               "yanına bırakır. Toprak sürekli nemli kalır, ama göllenmez; bitki susuzluk çekmeden daha az suyla yetinir. Gübre de aynı borudan "
-               "verildiğinde bitkinin alabileceği yere ulaşır.",
-    "neden": "Sorun tarladan önce satış düzeninde başlıyor. Ürün aynı haftalarda hasat edildiği için pazara topluca iniyor ve alıcı sayısı az kalıyor. "
-             "Bekletecek yeri olmayan üretici ilk fiyata razı oluyor. Bir sonraki yıl aynı ürünü daha dar alanda ekiyor, bu kez de fiyat yükselip "
-             "tüketiciyi zorluyor.",
-    "cozum": "Araştırmalar depolamanın bu düğümü gevşettiğini gösteriyor. Ürününü ortak depoda bekleten üretici satışı yıla yayabildi ve gelirini artırdı. "
-             "Sözleşmeli üretim ise ekimden önce alıcıyı belli ettiği için fiyattaki sert iniş çıkışı yumuşattı. İki yol birbirini tamamlıyor: biri "
-             "zamanı, öteki alıcıyı güvenceye alıyor. Pazara yayılan ürün tüketicinin ödediği fiyatı da dengeliyor.",
-    "baglanti": "Benzer denemeler başka ülkelerde de aynı yöne işaret ediyor. Kurak bölgede yapılan çalışmada kazanç daha büyük, yağışlı bölgede daha "
-                "küçük çıktı. Koşullar değişse de ortak nokta aynı kaldı: suyu ve ürünü doğru zamanda yöneten işletme daha az kayıp yaşıyor. Bu ayrım, "
-                "yöntemin en çok suyu kıt olan yerlerde işe yaradığını düşündürüyor.",
-    "fayda": "Daha az su çekmek, pompayı daha az çalıştırmak demek. Enerji gideri düşen işletme aynı kuyuyla daha geniş alanı sulayabilir. Yeraltı suyu "
-             "korunduğunda komşu tarlalar da rahatlar. Yaprakların kuru kalması bazı hastalıkların yayılmasını yavaşlatabilir, işçilik de sulama "
-             "döneminde hafifleyebilir. Suyun toprakta dengeli kalması toprağın yapısını da koruyabilir; yüzeyde kabuk bağlamayan tarla sonraki "
-             "ekime daha hazır girebilir.",
-    "uygulama": "Türkiye'de yöntem, suyun kısıtlı olduğu ovalarda tarlasını zaten boruyla sulayan işletmelerden başlayabilir. İlk yıl tarlanın yalnız bir "
-                "bölümü ayrılıp iki yöntem yan yana izlenebilir. Sulama birlikleri ve ziraat odaları boru serme makinesini ortak kullandırabilir; tarım il "
-                "müdürlükleri de gün gün sulama çizelgesi hazırlayabilir. Çukurova'da sıra arası geniş ürünler bu düzene kolay uyum sağlayabilir. "
-                "Sonuç hasatta tartılıp komşu çiftçilerle paylaşıldığında yöntem köyden köye yayılabilir.",
+    "yontem": "İncelenen çalışmada suyu kök bölgesine borularla veren düzen, alışılmış karık sulamayla aynı tarlada karşılaştırılmıştır {n}. Bitkiler aynı "
+              "tarihte ekilmiş ve aynı gübreyi almıştır; değişen yalnız suyun toprağa veriliş biçimidir. Su tüketimi, ürün miktarı ve toprak nemi "
+              "gelişme dönemi boyunca ölçülmüştür {n}. Aynı düzen başka bir bölgede ikinci bir ürünle yinelenmiştir.",
+    "bulgular": "Boruyla sulanan parsellerde su tüketimi azalmış, ürün miktarı değişmemiştir {n}. Fark en çok yazın sıcak haftalarında belirginleşmiştir. "
+                "Benzer denemelerde kurak bölgede kazanç daha büyük, yağışlı bölgede daha küçük bulunmuştur {n}. Koşullar değişse de sonucun yönü aynı "
+                "kalmıştır. Verim kaybı görülmemesi, azalan suyun bitkinin kullanmadığı bölümden geldiğini göstermektedir.",
+    "neden": "Sorun satış düzeninde başlamaktadır: ürün aynı haftalarda hasat edildiği için pazara topluca inmekte ve alıcı sayısı az kalmaktadır {n}. "
+             "Bekletecek yeri olmayan üretici ilk fiyata razı olmaktadır. İzleyen yıl aynı ürün daha dar alanda ekilmekte, bu kez de fiyat yükselip "
+             "tüketiciyi zorlamaktadır {n}.",
+    "cozum": "Araştırmalar depolamanın bu düğümü gevşettiğini göstermektedir. Ürününü ortak depoda bekleten üretici satışı yıla yaymış ve gelirini "
+             "artırmıştır {n}. Sözleşmeli üretim ise ekimden önce alıcıyı belirlediği için fiyattaki dalgalanmayı azaltmıştır {n}. İki yol birbirini "
+             "tamamlamaktadır: biri zamanı, öteki alıcıyı güvenceye almaktadır. Pazara yayılan ürün tüketicinin ödediği fiyatı da dengelemektedir. "
+             "Her iki yol da küçük üreticinin pazarlık gücünü artırmaktadır.",
+    "tartisma": "Karık sulamada suyun bir bölümü yüzeyden buharlaşır, bir bölümü de köklerin ulaşamadığı derinliğe iner. Suyun kök bölgesine azar azar "
+                "verilmesi bu iki kaybı birlikte azaltmaktadır {n}. Benzer denemeler başka ülkelerde de aynı yöne işaret etmektedir {n}. Kazancın "
+                "kurak bölgede büyümesi, yöntemin en çok suyun kıt olduğu yerlerde etkili olduğunu göstermektedir.",
+    "turkiye": "Yöntemin Türkiye'de suyu kısıtlı ovalarda uygulanması hâlinde ürün korunurken sulama suyunun azalması beklenir. Daha az su çekilmesi "
+               "pompa enerjisi giderini düşürebilir; aynı kuyuyla daha geniş alan sulanabilir. Yeraltı suyunun korunması komşu tarlalara da yarar "
+               "sağlayabilir. İlk yıl en belirgin sonuç enerji giderinde görülür; izleyen yıllarda kuyu seviyesindeki düşüşün yavaşlaması beklenir. "
+               "Yöntem yaygınlaştıkça kazanılan suyla ikinci ürün ekilebilir. Etkinin öncelikle sıra arası geniş ürünlerde ve Çukurova'da görülmesi "
+               "öngörülür.",
+    "uygulama": "Uygulama, tarlasını zaten boruyla sulayan işletmelerden başlayabilir. İlk yıl tarlanın bir bölümü ayrılıp iki yöntem yan yana "
+                "izlenebilir. Boru serme makinesi sulama birlikleri ve ziraat odaları eliyle ortak kullandırılabilir; tarım il müdürlükleri gün gün "
+                "sulama çizelgesi hazırlayabilir. Sonucun hasatta tartılması ve komşu üreticilerle paylaşılması yayılımı hızlandırabilir.",
 }
-_PLAN = {**dict.fromkeys(("arastirma", "kesif"), ("arastirma", "isleyis", "baglanti", "fayda", "uygulama")), "sorun": ("neden", "cozum", "baglanti", "fayda", "uygulama")}
-_BASLIK = {"arastirma": "Aynı tarla, daha az su", "isleyis": "Su kökün yanında kalıyor", "neden": "Ürün pazara aynı haftada iniyor",
-           "cozum": "Ortak depo satışı yıla yayıyor", "baglanti": "Kurak bölgede kazanç büyüyor", "fayda": "Pompa daha az çalışıyor",
-           "uygulama": "Boruyla sulayan ovalar ilk aday"}
 
 
 def yazi(plan: str = "arastirma", kaynak=(1,), ek: str = "", **degis) -> dict:
-    """Süzgeçten geçen yazı. ek: ilk bölüme eklenen cümle (ör. sayı denemek için); degis: üst alanları değiştirir."""
-    bolumler = [{"tur": t, "ara_baslik": _BASLIK[t], "metin": _METIN[t] + (" " + ek if ek and i == 0 else ""), "kaynak": list(kaynak)}
-                for i, t in enumerate(_PLAN[plan])]
-    return {"baslik": "Suyu kökün yanına veren tarla daha az su tüketti",
-            "giris": "Suyu tarlanın yüzeyine değil kökün yanına veren düzen, ürünü azaltmadan su tüketimini düşürdü. Kuraklığın sıklaştığı yıllarda bu "
-                     "sonuç, suyu biten kuyuların ve yükselen enerji giderinin karşısına uygulanabilir bir yol koyuyor. Araştırmalar birlikte okunduğunda "
-                     "kazancın nereden geldiği de görülüyor.",
+    """Süzgeçten geçen makale. kaynak: bölümlerde anılan numaralar; ek: ilk bölüme eklenen cümle (ör. sayı denemek için); degis: üst
+    alanları değiştirir."""
+    atif = f"[{', '.join(map(str, kaynak))}]"
+    bolumler = [{"tur": t, "metin": _METIN[t].format(n=atif) + (" " + ek if ek and i == 0 else "")} for i, t in enumerate(PLANLAR[plan])]
+    return {"baslik": "Kök bölgesi sulamasının su tüketimi ve ürün miktarına etkisi",
+            "oz": f"Bu makalede suyun tarla yüzeyi yerine kök bölgesine verilmesinin su tüketimi ve ürün miktarına etkisi incelenmiştir. Yöntem su "
+                  f"tüketimini azaltmış, ürünü düşürmemiştir {atif}. Türkiye'de suyu kısıtlı ovalarda uygulanması hâlinde sulama suyunun ve enerji "
+                  "giderinin azalması beklenir.",
+            "anahtar_kelimeler": ["sulama", "su tüketimi", "kök bölgesi"],
+            "giris": "Sulama suyunun önemli bir bölümü bitkiye ulaşmadan kaybolur. Kuraklığın sıklaştığı yıllarda bu kayıp, azalan yeraltı suyunun ve "
+                     "yükselen enerji giderinin başlıca nedenlerinden biridir. Suyun kök bölgesine verilmesi kaybı azaltan yöntemlerden biridir. Bu "
+                     "makalenin amacı, yöntemin etkisini araştırma sonuçlarını karşılaştırarak ortaya koymaktır.",
             "bolumler": bolumler,
-            "sonuc": "Suyu ve satışı doğru zamanda yönetmek, daha çok girdi kullanmaktan daha etkili olabiliyor. Küçük bir alanda başlayan uygulama, "
-                     "sonuç alındıkça bütün işletmeye yayılabilir.",
-            "turkiye_ozeti": "Yöntem, Türkiye'de suyu kısıtlı ovalarda enerji giderini ve su tüketimini azaltabilir. Tarlasını boruyla sulayan işletmeler "
-                             "küçük bir bölümle başlayabilir. Makinenin sulama birlikleri eliyle ortak kullanılması küçük üreticinin de yararlanmasını "
-                             "sağlayabilir.", **degis}
+            "sonuc": "Suyun ve satışın doğru zamanda yönetilmesi, daha çok girdi kullanmaktan daha etkili olmaktadır. Küçük bir alanda başlayan "
+                     "uygulama, sonuç alındıkça bütün işletmeye yayılabilir. Türkiye'de öncelik, suyun en kıt olduğu ovalara verilebilir.",
+            "turkiye_ozeti": "Yöntemin Türkiye'de suyu kısıtlı ovalarda uygulanması hâlinde enerji giderinin ve su tüketiminin azalması beklenir. Tarlasını "
+                             "boruyla sulayan işletmeler küçük bir bölümle başlayabilir. Makinenin sulama birlikleri eliyle ortak kullanılması küçük "
+                             "üreticinin de yararlanmasını sağlayabilir.", **degis}
