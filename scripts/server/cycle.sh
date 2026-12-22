@@ -164,6 +164,9 @@ export BULUNAN_SORUNLAR="$STATE/bulunan-sorunlar.json"
 export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_bekcisi yazar, soru_taramasi okur
 periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.sorun_avcisi "$OUT" --hazine "$OUT/research.duckdb" --liste "$BULUNAN_SORUNLAR"
+# Ek kanallar (22 Aralık 2026; haftada bir): soru taramasının cevap bulamadığı sorular sekiz açık katalogda aranır (yalnız üstveri).
+# DOI'li yayın hazineye künye olarak girer, veri kümesi raporda aday kalır. Yapay zekâ ve yayın yok.
+periyot ek_kanallar 168 timeout 600 "$PY" -m app.ek_kanallar "$OUT" --hazine "$OUT/research.duckdb"
 # Bulamadığını araştırma (V7 CLC Aşama 4): derin araştırmanın eksikleri ve bilgi hazinesi eksik envanteri görev
 # kuyruğuna alınır; en yüksek puanlı görevler 6 dilde açık kaynaklarda (OpenAlex, Europe PMC, Crossref, DOAJ, Semantic
 # Scholar; robots kapısı, hız sınırı) aranır. Sonuç doğrulanacak aday çözümdür: hazineye ve siteye yazılmaz; denenen
