@@ -149,6 +149,7 @@
   .badge-arsivlendi{background:#f3f4f6;color:#4b5563}
   .wf-strip{margin:12px 0;padding:10px 12px;border-radius:8px;background:#fafbfa;border:1px solid var(--border);font-size:13px}
   .wf-strip:empty{display:none}
+  .cok-satir{white-space:pre-wrap;overflow-wrap:anywhere}
   .queue-card{border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0;background:#fff}
   .field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:13px;margin:8px 0}
   .field-grid div{background:#fafbfa;border:1px solid var(--border);padding:7px 9px;border-radius:6px;overflow-wrap:anywhere}
@@ -1053,8 +1054,9 @@ async function loadApprovalQueue() {
     cardEl.append(
       hdr,
       fg,
-      el('p', 'İçerik özeti: ' + (item.summary || '—')),
-      el('p', 'Türkiye ve Çukurova değerlendirmesi: ' + (item.tr_cukurova_eval || '—')),
+      ...(item.source_verification_note ? [el('p', 'Doğrulama notu: ' + item.source_verification_note)] : []),
+      el('p', 'İçerik özeti: ' + (item.summary || '—'), 'cok-satir'),
+      el('p', 'Türkiye ve Çukurova değerlendirmesi: ' + (item.tr_cukurova_eval || '—'), 'cok-satir'),
       el('small', 'Önceki sürüm ve değişiklik geçmişi: ' + (item.versions ? item.versions.length + ' sürüm' : '1 sürüm'))
     );
     const actions = el('div', '');

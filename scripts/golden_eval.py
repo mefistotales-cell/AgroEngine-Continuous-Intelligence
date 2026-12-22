@@ -48,7 +48,7 @@ def draft_case(case):
             body.append(("Bkz. kaynak [1]. " if case.get("cite", True) else "") +
                         ("" if case.get("omit_no_evidence") else NO_EVIDENCE + ".") + " " + PAD)
     result = {"draft": "\n".join(body), "seo_title": case.get("seo_title", "Buğday verimi: Türkiye ve İtalya")}
-    brief = {"outline": OUTLINE, "decision_support": {"unanswered": ["investment"]}, "seo_required": "buğday",
+    brief = {"outline": OUTLINE, "decision_support": {"unanswered": ["farmer_gain"]}, "seo_required": "buğday",
              "facts": [{"text": EXCERPT}]}
     evidence = {"sources": [{"url": "https://www.fao.org/faostat/", "excerpt": EXCERPT}]}
     problems = check_draft(result, brief, evidence)

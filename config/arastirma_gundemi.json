@@ -1,12 +1,12 @@
 {
- "aciklama": "V7 Geliştirme talimatı 1 §5 ve §6 (14 Aralık 2026): araştırma gündemi ağırlıkları, araştırma kaydının ayrı alanları ve beş farklılaştırıcı programın tanımı. Görev kuyruğu seçicisine bağlıdır (app/arastirma_gundemi.py): alan ağırlığı yalnız eşit öncelik puanlı görevler arasında sıralama ölçütüdür, app.arastirma_kuyrugu.puanla değişmez. Ağırlıklar talimattan alınmıştır, ölçüm değildir. kuyruk_konulari: arastirma_kuyrugu görev konusunun hangi alana düştüğü; anahtar_kelimeler: konusu eşleşmeyen görevlerde eksik metni eşlemesi (isabet yoksa alan boş kalır). Gündem alanı etiketi sabit listedendir: beş alan kimliği, 'diger' (konusu diger_konulari içinde bildirilmiş, ağırlıksız) ve 'belirsiz' (alan belirlenemedi). Boş ya da serbest metin etiket yazılmaz.",
+ "aciklama": "V7 Geliştirme talimatı 1 §5 ve §6 (14 Aralık 2026): araştırma gündemi ağırlıkları, araştırma kaydının ayrı alanları ve beş farklılaştırıcı programın tanımı. Görev kuyruğu seçicisine bağlıdır (app/arastirma_gundemi.py): alan ağırlığı yalnız eşit öncelik puanlı görevler arasında sıralama ölçütüdür, app.arastirma_kuyrugu.puanla değişmez. Ağırlıklar editör yönüdür, ölçüm değildir; 22 Aralık 2026: sistem neden ve çözüm arar, maliyet rakamı toplamak ikincildir (25 → 10). kuyruk_konulari: arastirma_kuyrugu görev konusunun hangi alana düştüğü; anahtar_kelimeler: konusu eşleşmeyen görevlerde eksik metni eşlemesi (isabet yoksa alan boş kalır). Gündem alanı etiketi sabit listedendir: beş alan kimliği, 'diger' (konusu diger_konulari içinde bildirilmiş, ağırlıksız) ve 'belirsiz' (alan belirlenemedi). Boş ya da serbest metin etiket yazılmaz.",
  "publish_enabled": false,
  "kaynak": "AGROENGINE V7 Geliştirme talimatı 1, 14 Aralık 2026, §5-§6",
  "alanlar": [
   {
    "id": "tarim_teknolojisi",
    "ad": "Tarım teknolojisi",
-   "agirlik_yuzde": 25,
+   "agirlik_yuzde": 30,
    "v7_alan": "tarim_teknolojisi",
    "konular": [
     "otonom makineler",
@@ -33,7 +33,7 @@
   {
    "id": "hayvancilik_yem",
    "ad": "Hayvancılık ve yem",
-   "agirlik_yuzde": 25,
+   "agirlik_yuzde": 30,
    "v7_alan": "hayvancilik_yem",
    "konular": [
     "süt robotları",
@@ -62,7 +62,7 @@
   {
    "id": "uretim_maliyetleri",
    "ad": "Üretim maliyetleri",
-   "agirlik_yuzde": 25,
+   "agirlik_yuzde": 10,
    "v7_alan": "ekonomi_piyasa",
    "konular": [
     "dekar başına girdi",
@@ -112,7 +112,7 @@
   {
    "id": "iklim_su_toprak",
    "ad": "İklim, su ve toprak",
-   "agirlik_yuzde": 10,
+   "agirlik_yuzde": 15,
    "v7_alan": null,
    "konular": [
     "su bütçesi",

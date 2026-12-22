@@ -15,8 +15,8 @@ BEKLENEN = ["tarim_teknolojisi", "hayvancilik_yem", "uretim_maliyetleri", "paten
 
 def test_etiket_listesi_sabit_ve_ayri_belirsiz():
     assert g.etiketler() == BEKLENEN
-    assert g.hedef_yuzdeleri() == {"tarim_teknolojisi": 25, "hayvancilik_yem": 25, "uretim_maliyetleri": 25, "patent_arge": 15,
-                                   "iklim_su_toprak": 10}
+    assert g.hedef_yuzdeleri() == {"tarim_teknolojisi": 30, "hayvancilik_yem": 30, "uretim_maliyetleri": 10, "patent_arge": 15,
+                                   "iklim_su_toprak": 15}
     assert g.etiket_gecerli("belirsiz") and not g.etiket_gecerli("") and not g.etiket_gecerli("tarim") and not g.etiket_gecerli(None)
 
 

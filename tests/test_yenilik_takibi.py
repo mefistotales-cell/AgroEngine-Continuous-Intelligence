@@ -91,7 +91,7 @@ def test_yenilik_hazineye_oneriyle_yazilir_ve_alti_soru_atlanmaz(tmp_path):
     cevaplar = p["oneri_taslagi"]["cevaplar"]
     assert len(cevaplar) == 6, "altı sorunun hepsi yazılır"
     assert cevaplar["why_not"]["cevap"] == "kanıt gerekli"
-    assert cevaplar["investment"]["cevap"] == "kanıt gerekli", "modelin atladığı soru 'kanıt gerekli' olur"
+    assert cevaplar["problem"]["cevap"] == "kanıt gerekli", "modelin atladığı soru 'kanıt gerekli' olur"
     assert p["oneri_taslagi"]["durum"] == "editör onayı bekliyor"
     assert tek[0]["sources"] == ["https://doi.org/10.1234/drip.0"]
 

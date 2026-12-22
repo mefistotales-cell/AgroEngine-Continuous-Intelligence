@@ -8,7 +8,7 @@ from app import arastirma_kuyrugu as aq
 from app import knowledge
 
 T0 = datetime(2026, 12, 14, 10, 0, tzinfo=timezone.utc)
-ESKI_SUTUNLAR = {"envanter_onceligi", "veri_eksikligi", "talep", "ekonomik_onem"}
+ESKI_SUTUNLAR = {"envanter_onceligi", "veri_eksikligi", "talep", "sorun_odagi"}
 
 
 def tan(gid, konu, eksik="x", oncelik="P2", eksiklik="kismi"):
@@ -18,11 +18,11 @@ def tan(gid, konu, eksik="x", oncelik="P2", eksiklik="kismi"):
 
 
 def test_konu_eslemesi_ve_agirliklar():
-    assert g.siniflandir("teknoloji")["gundem_puani"] == 25
+    assert g.siniflandir("teknoloji")["gundem_puani"] == 30
     assert g.siniflandir("hayvancilik")["alan"] == "hayvancilik_yem"
     assert g.siniflandir("thi")["alan"] == "hayvancilik_yem"
     assert g.siniflandir("ekonomi")["alan"] == "uretim_maliyetleri"
-    assert g.siniflandir("su") == {"alan": "iklim_su_toprak", "gundem_puani": 10, "program": None, "hasat_sonrasi": False}
+    assert g.siniflandir("su") == {"alan": "iklim_su_toprak", "gundem_puani": 15, "program": None, "hasat_sonrasi": False}
 
 
 def test_eslesmeyen_gorevde_alan_bos_puan_sifir():
@@ -64,14 +64,14 @@ def _siralar(db):
 
 def test_yuksek_puan_gundem_agirligina_yenilmez(tmp_path):
     db = str(tmp_path / "k.sqlite")
-    # c (pazar, P0): gündem 0 ama puanı yüksek; a (su, P3): gündem 10
+    # c (pazar, P0): gündem 0 ama puanı yüksek; a (su, P3): gündem 15
     aq.uret(db, [tan("a", "su", oncelik="P3", eksiklik="devam_ediyor"), tan("c", "pazar", oncelik="P0", eksiklik="baslanmadi")], T0)
     assert aq.al(db, "s1", T0)["gorev_id"] == "c"
 
 
 def test_esit_puanda_gundem_alan_agirligi_siralar(tmp_path):
     db = str(tmp_path / "k.sqlite")
-    # üçü de P2+kismi = aynı puan; politika(0), su(10), teknoloji(25)
+    # üçü de P2+kismi = aynı puan; politika(0), su(15), teknoloji(30)
     aq.uret(db, [tan("a-pazar", "politika"), tan("b-su", "su"), tan("c-tek", "teknoloji")], T0)
     eski, yeni, puan = _siralar(db)
     assert len(set(puan.values())) == 1
@@ -106,7 +106,7 @@ def test_eski_veritabani_gocu_puanlar_degismez(tmp_path):
         assert c.execute("SELECT gundem_alani FROM gorevler").fetchone()[0] is None
         aq.gundem_doldur(c)
         r = c.execute("SELECT puan, gundem_alani, gundem_puani FROM gorevler").fetchone()
-        assert (r["puan"], r["gundem_alani"], r["gundem_puani"]) == (37, "tarim_teknolojisi", 25)
+        assert (r["puan"], r["gundem_alani"], r["gundem_puani"]) == (37, "tarim_teknolojisi", 30)
     with aq.baglan(db) as c:  # ikinci açılış: sütun yeniden eklenmez, hata yok
         assert c.execute("SELECT count(*) FROM gorevler").fetchone()[0] == 1
 

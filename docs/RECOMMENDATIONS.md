@@ -39,7 +39,8 @@ Her kart `decision_support` alanında altı soruyu sırayla cevaplar:
 |---|---|---|
 | Türkiye'de neden uygulanmıyor? | `why_not` {text, source} | Doğrulanacak engel hipotezleri (konuya ve göstergeye göre) ve gereken kaynak türü |
 | Çiftçiye ne kazandırabilir? | `scenario` → düşük/orta/yüksek, birim ve dönemle | "kanıt gerekli: senaryo varsayımı" |
-| Yatırım maliyeti nedir? | `investment` {capex, opex, currency, unit, period, source} + basit geri ödeme (orta senaryo, iskontosuz) | "kanıt gerekli" |
+| Hangi sorunu, hangi nedeni çözüyor? | `problem` {text, source}; gösterge farkında eksik kaydının kendisi | "kanıt gerekli" |
+| _(isteğe bağlı, soru değildir)_ Ekonomik hesap | `investment` {capex, opex, currency, unit, period, source} + basit geri ödeme (orta senaryo, iskontosuz); `economics` alanı | alan hiç yazılmaz, öneri eksik sayılmaz |
 | Hangi kurumlar sorumluluk almalı? | Konu veya gösterge şablonu | Şablon olarak işaretlenir; kurum yetkisi resmi kaynakla doğrulanmalıdır |
 | Çukurova'da nasıl denenebilir? | Çukurova bölgesi + sayısal hedef | Eksik olan bilgi yazılır (hedef ya da bölge) |
 | Başarısız olma ihtimali nedir? | Kanıt durumundan belirsizlik düzeyi (düşük/orta/yüksek) ve gerekçeleri; isteğe bağlı `failure_note` | Sayısal olasılık hiçbir zaman uydurulmaz |

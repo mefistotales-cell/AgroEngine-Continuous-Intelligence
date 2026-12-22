@@ -19,6 +19,8 @@ Environment=DISABLE_LEGACY_WORKFLOW=1
 Environment=PANEL_COOKIE_SECURE=1
 Environment=PANEL_TRUST_CF=1
 Environment=PUBLISH_BRIDGE=off
+# Yapay zekâ önerileri ve taslakları onay kuyruğuna düşer (app/panel_besleme.py); onay ve yayın yine editörde.
+Environment=PANEL_OTOMATIK_BESLEME=1
 Environment=PANEL_RBAC_DB=/var/lib/agroengine-panel/panel_rbac.sqlite3
 Environment=WORKFLOW_DB=/var/lib/agroengine-panel/workflow.sqlite3
 Environment=RESEARCH_DB=/var/lib/agroengine-panel/workflow-research.duckdb

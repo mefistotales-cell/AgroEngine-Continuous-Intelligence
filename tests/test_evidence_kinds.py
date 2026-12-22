@@ -21,7 +21,7 @@ def test_indicator_is_turkey_evidence_not_event():
 
 def test_economic_and_why_not_only_when_answered():
     card = {"decision_support": {
-        "investment": {"status": ANSWERED, "source": ["https://a.example/capex", "https://b.example/price"]},
+        "economics": {"status": ANSWERED, "source": ["https://a.example/capex", "https://b.example/price"]},
         "farmer_gain": {"status": ANSWERED, "source": ["https://b.example/price"]},
         "why_not": {"status": NEEDS}}}
     k = ek.classify({"type": "practice_absent", "evidence": []}, card)

@@ -14,7 +14,7 @@ KAYIT = {**SCHEMA["$defs"]["arastirma_kaydi"], "$defs": SCHEMA["$defs"]}
 
 def test_agirliklar_talimatla_ayni_ve_toplam_100():
     a = {x["id"]: x["agirlik_yuzde"] for x in CFG["alanlar"]}
-    assert a == {"tarim_teknolojisi": 25, "hayvancilik_yem": 25, "uretim_maliyetleri": 25, "patent_arge": 15, "iklim_su_toprak": 10}
+    assert a == {"tarim_teknolojisi": 30, "hayvancilik_yem": 30, "uretim_maliyetleri": 10, "patent_arge": 15, "iklim_su_toprak": 15}
     assert sum(a.values()) == 100
 
 

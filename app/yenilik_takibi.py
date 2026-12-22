@@ -51,7 +51,7 @@ SISTEM_CIKARIM = (
     "özeti verilecek. Yalnız özette yazanı kullan; tahmin, dış bilgi ya da uydurma sayı yazma. Özette geçmeyen hiçbir "
     "sayı yazma. Cevabı yalnız JSON olarak ver:\n"
     '{"yenilik": true|false, "neden": "kısa gerekçe", "ad": "yeniliğin kısa Türkçe adı", '
-    '"alan_no": 1-%d arası tam sayı (alan listesinden), "problem": "çözdüğü sorun", "ilke": "nasıl çalışır", '
+    '"alan_no": 1-%d arası tam sayı (alan listesinden), "problem": "çözdüğü çiftçi sorunu ve özette yazıyorsa bu sorunun nedeni", "ilke": "nasıl çalışır", '
     '"ulke": "denendiği ülke ya da bilinmiyor", "kullanim_alani": "...", "tur_urun": "bitki ya da hayvan türü", '
     '"saha_denemesi": "saha/sera/laboratuvar; özette yazıyorsa", "kanit_duzeyi": "...", '
     '"turkiye_uygunlugu": "Türkiye ve Çukurova koşullarına uygunluk; dayanağı özetteyse", "belirsizlikler": "...", '
@@ -59,7 +59,9 @@ SISTEM_CIKARIM = (
     '"onceki_ile_iliski": {"durum": "yeni|destekliyor|celisiyor|tekrar", "ilgili": ["onceki_bilgi içindeki anahtar"], '
     '"aciklama": "yeni bilgi öncekilerin üstüne ne koyuyor ya da neyle çelişiyor"}}\n'
     "Yenilik: yeni bir teknoloji, yöntem, uygulama, çeşit, ürün ya da yönetim biçimi; yalnız gözlem/tanım çalışması "
-    "yenilik değildir. Bilinmeyen alan için \"bilinmiyor\" yaz. Türkçe yaz.\n"
+    "yenilik değildir. Bir sorunun nedenini açıklayıp çözüm yolu gösteren çalışma da yeniliktir; yalnız maliyet ya da "
+    "fiyat tablosu veren çalışma yenilik değildir. arastirilan_sorun verilmişse çalışmanın o soruna katkısını değerlendir; "
+    "katkısı yoksa yenilik false yaz. Bilinmeyen alan için \"bilinmiyor\" yaz. Türkçe yaz.\n"
     "onceki_bilgi: sistemin hafızasındaki ilgili eski kayıtlar ve editör düzeltmeleri. Yeni bilgiyi bunlarla karşılaştır; "
     "aynı yenilik zaten kayıtlıysa durum \"tekrar\" yaz. Editör düzeltmelerine uy. Önceki bilgideki sayıları yalnız "
     "aynen aktarabilirsin.\nAlan listesi:\n%s"
@@ -67,9 +69,11 @@ SISTEM_CIKARIM = (
 SISTEM_ONERI = (
     "Sen Türkiye tarımı için karar destek taslağı hazırlıyorsun. Sana bir yenilik kaydı ve kaynak özeti verilecek. "
     "Altı soruyu yalnız kaynak özetine dayanarak cevapla; özette dayanağı yoksa o soruya tam olarak \"kanıt gerekli\" "
-    "yaz ve hangi bilginin gerektiğini \"gerekli\" alanına yaz. Özette geçmeyen hiçbir sayı yazma. Başarısızlık "
+    "yaz ve hangi bilginin gerektiğini \"gerekli\" alanına yaz. Özette geçmeyen hiçbir sayı yazma. Odak: sorunun nedeni, çözümü ve denenebilir proje. Maliyet rakamı arama; maliyetin "
+    "bilinmemesi öneriyi zayıflatmaz. Başarısızlık "
     "ihtimalini sayısal olasılık olarak verme. Cevabı yalnız JSON olarak ver:\n"
-    '{"cevaplar": {%s}, "cukurova_pilot_onerisi": "kısa, uygulanabilir deneme önerisi ya da kanıt gerekli"}\n'
+    '{"cevaplar": {%s}, "cukurova_pilot_onerisi": "kısa, uygulanabilir deneme önerisi ya da kanıt gerekli", '
+    '"proje": {"ad": "...", "amac": "çözülecek sorun", "adimlar": ["..."], "olculecek": ["..."]}}\n'
     'Her cevap: {"cevap": "metin ya da kanıt gerekli", "gerekli": "eksik bilgi (yoksa boş)"}. Türkçe yaz.'
 )
 
@@ -123,15 +127,21 @@ def ozet_getir(doi: str, opener=None, timeout: int = 30) -> dict:
             "yil": veri.get("publication_year")}
 
 
+def _doi(e) -> str:
+    return str((e["payload"] or {}).get("doi") or "").lower().removeprefix("https://doi.org/")
+
+
 def adaylar(hazine_db, islenmis: set[str], en_cok: int) -> list[dict]:
-    """DOI'li, henüz yenilik takibinden geçmemiş araştırma kayıtları; en yenisi önce."""
+    """DOI'li, henüz yenilik takibinden geçmemiş araştırma kayıtları; çiftçi sorunu için bulunanlar, sonra en yenisi."""
     out = []
     kayitlar = knowledge.latest(hazine_db, kinds=["research"])
-    kayitlar.sort(key=lambda e: (str(e.get("recorded") or ""), e["key"]), reverse=True)
+    kayitlar.sort(key=lambda e: (bool(e["payload"].get("sorun")), str(e.get("recorded") or ""), e["key"]), reverse=True)
+    gorulen = {_doi(e) for e in kayitlar if e["key"] in islenmis}
     for e in kayitlar:
-        doi = (e["payload"] or {}).get("doi")
-        if not doi or e["key"] in islenmis:
+        doi = _doi(e)
+        if not doi or e["key"] in islenmis or doi in gorulen:
             continue
+        gorulen.add(doi)
         out.append(e)
         if len(out) >= en_cok:
             break
@@ -165,6 +175,7 @@ def cikar(aday: dict, ozet: dict, rota, onceki: dict | None = None) -> dict:
     alanlar = "\n".join(f"{i}. {a}" for i, a in enumerate(agtech_records.areas(), 1))
     sistem = SISTEM_CIKARIM % (agtech_records.AREA_COUNT, alanlar)
     yuk = json.dumps({"baslik": ozet["baslik"] or aday["payload"].get("title"), "ozet": ozet["ozet"],
+                      "arastirilan_sorun": aday["payload"].get("sorun") or "",
                       "onceki_bilgi": onceki or {"kayitlar": [], "editor_duzeltmeleri": []}}, ensure_ascii=False)
     sonuc = _json(rota(yuk, system=sistem, validate=lambda t: _json(t) is not None))
     if sonuc is None:
@@ -172,11 +183,11 @@ def cikar(aday: dict, ozet: dict, rota, onceki: dict | None = None) -> dict:
     return sonuc
 
 
-def oneri_uret(kayit: dict, ozet: dict, rota) -> dict:
+def oneri_uret(kayit: dict, ozet: dict, rota, sorun: str = "") -> dict:
     alanlar = ", ".join(f'"{k}": {{"cevap": "...", "gerekli": "..."}}' for k, _ in QUESTIONS)
     sistem = SISTEM_ONERI % alanlar
     sorular = {k: s for k, s in QUESTIONS}
-    yuk = json.dumps({"sorular": sorular, "yenilik": kayit, "kaynak_ozeti": ozet["ozet"]}, ensure_ascii=False)
+    yuk = json.dumps({"arastirilan_sorun": sorun, "sorular": sorular, "yenilik": kayit, "kaynak_ozeti": ozet["ozet"]}, ensure_ascii=False)
     sonuc = _json(rota(yuk, system=sistem, validate=lambda t: _json(t) is not None))
     if sonuc is None or not isinstance(sonuc.get("cevaplar"), dict):
         raise RuntimeError("model öneri JSON'u vermedi")
@@ -185,7 +196,10 @@ def oneri_uret(kayit: dict, ozet: dict, rota) -> dict:
         c = sonuc["cevaplar"].get(k) or {}
         metin = str(c.get("cevap") or "").strip() or "kanıt gerekli"
         cevaplar[k] = {"soru": soru, "cevap": metin, "gerekli": str(c.get("gerekli") or "").strip()}
-    return {"cevaplar": cevaplar, "cukurova_pilot_onerisi": str(sonuc.get("cukurova_pilot_onerisi") or "kanıt gerekli"),
+    p = sonuc.get("proje") if isinstance(sonuc.get("proje"), dict) else {}
+    proje = {"ad": str(p.get("ad") or "")[:200], "amac": str(p.get("amac") or "")[:500],
+             **{k: [str(x)[:300] for x in p.get(k) if x][:8] if isinstance(p.get(k), list) else [] for k in ("adimlar", "olculecek")}}
+    return {"cevaplar": cevaplar, "proje": proje, "cukurova_pilot_onerisi": str(sonuc.get("cukurova_pilot_onerisi") or "kanıt gerekli"),
             "durum": "editör onayı bekliyor", "publish_enabled": False}
 
 
@@ -240,8 +254,10 @@ def isle(aday: dict, ozet: dict, rota, oneri: bool = True, hafiza: Hafiza | None
              "iliski": iliski(cikti, onceki)}
     if sonuc["iliski"]["durum"] == "tekrar" and sonuc["iliski"]["ilgili"]:
         sonuc["cukurova"] = False  # aynı yenilik zaten kayıtlı: yeni öneri üretilmez, ilişki yazılır
-    if oneri and sonuc["cukurova"]:
-        o = oneri_uret(kayit, ozet, rota)
+    tekrar = sonuc["iliski"]["durum"] == "tekrar" and sonuc["iliski"]["ilgili"]
+    sorun = str(aday["payload"].get("sorun") or "")
+    if oneri and (sonuc["cukurova"] or (sorun and not tekrar)):
+        o = oneri_uret(kayit, ozet, rota, sorun)
         disari = kaynaksiz_sayilar(o, kaynak_metin)
         if disari:
             raise ValueError(f"öneride özette geçmeyen sayı: {', '.join(disari[:8])}")
@@ -254,7 +270,7 @@ def hazine_kaydi(aday: dict, sonuc: dict) -> dict:
     payload = {"name": k["name"], "description": k["problem"], "countries": [k["country"]],
                "stage": "TRL bilinmiyor" if k["trl"] == agtech_records.UNKNOWN else f"TRL {k['trl']}",
                "record": k, "sonuclar": sonuc["sonuclar"], "kaynak_arastirma": aday["key"],
-               "cukurova_ilgisi": sonuc["cukurova"], "onceki_ile_iliski": sonuc.get("iliski") or {}}
+               "cukurova_ilgisi": sonuc["cukurova"], "sorun": str(aday["payload"].get("sorun") or ""), "onceki_ile_iliski": sonuc.get("iliski") or {}}
     if sonuc.get("oneri"):
         payload["oneri_taslagi"] = sonuc["oneri"]
     return knowledge.entry("technology", f"yenilik|{aday['key']}", payload, aday["sources"], KAYNAK)
