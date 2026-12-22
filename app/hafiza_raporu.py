@@ -13,6 +13,10 @@ saklar. Yapay zekâ kullanmaz, tahmin etmez; ölçüsü olmayan alan boş (None)
                 yazdığı ilişki
   5 süreklilik: döngü sayısı, hatalı döngü, hatadan sonra hatasız döngüye dönüş, en uzun ara
   6 büyüme    : hafızadaki tekil bilgi, dönem başı ve sonu
+  bulgu       : asıl ölçü (editör, 22 Aralık 2026): kaç yeni, kaynaklı ve doğrulanmış bulgu üretildi? `dogrulanmis`, bağımsız sınavdan
+                (app/bulgu_dogrulama.py) dönem içinde ilk kez geçen ve bugün de geçerli olan kendi bulgularımızdır; bulgu yazıldığı
+                gün değil doğrulandığı gün sayılır. `resmi_aciklama`, nedeni resmî belgede yazan açıklamalardır; resmî kaynak
+                kanıttır, ama bağımsız sınav değildir, bu yüzden ayrı durur. Makaleden okunan bulgu buraya girmez: onu biz sınamadık
   kıyas       : kanıtlı bilgi sayısı ve ölçülmüş bulgu oranı, önceki günlere göre arttı mı? Gün, önceki 7 günün ortancasıyla
                 kıyaslanır (bir günlük toplu yükleme sonraki günleri kötü göstermesin); hafta ve ay, bir önceki dönemle
 
@@ -82,12 +86,28 @@ def _bilgiler(satirlar) -> dict:
                 "kaynaklar": [s for k in bilgi for s in k["kaynaklar"]], "olculmus": any(_olculmus(k["p"]) for k in bilgi),
                 "iliski": any((k["p"].get("onceki_ile_iliski") or {}).get("ilgili") for k in bilgi),
                 "kendi": any(k["tur"] == "discovery" for k in bilgi),
+                "resmi": any(k["p"].get("verification") == RESMI_ACIKLAMA for k in bilgi),
                 "soru": sum(len(k["p"].get("questions") or []) for k in bilgi if k["tur"] == "discovery")})
         elif duran:
             out["oneri" if any(k["p"].get("finding_type") == "oneri" for k in duran) else "kunye"].append(min(k["ilk"] for k in duran))
         else:
             out["cekilen"].append(max(k["son"] for k in grup))
     return out
+
+
+RESMI_ACIKLAMA = "resmî kaynakta yazılı"  # app/neden_motoru.py aciklama_kaydi
+
+
+def _dogrulamalar(satirlar) -> dict:
+    """Bütün doğrulama sürümleri (sırayla) → {"gecen": [ilk geçtiği gün], "kalan": [son sonucun günü], "bekleyen": [...]}; son sonuç geçerlidir."""
+    son, ilk = {}, {}
+    for anahtar, gun, payload in satirlar:
+        p = json.loads(payload)
+        son[anahtar] = ("cekildi" if p.get("geri_cekildi") else p.get("verdict"), _gun(gun))
+        if p.get("verdict") == "doğrulandı":
+            ilk.setdefault(anahtar, _gun(gun))
+    return {"gecen": [ilk[a] for a, (h, _) in son.items() if h == "doğrulandı"], "kalan": [g for h, g in son.values() if h == "doğrulanamadı"],
+            "bekleyen": [g for h, g in son.values() if h == "sınanamadı"]}
 
 
 def _oku(db) -> dict:
@@ -97,6 +117,8 @@ def _oku(db) -> dict:
     v = {"haber": [], "bosluk": [], **_bilgiler(al("knowledge_entries", (
         "SELECT kind, key, recorded, payload, sources FROM knowledge_entries WHERE kind IN "
         f"({', '.join(repr(t) for t in BILGI_TURLERI)}) ORDER BY recorded, TRY_CAST(payload->>'revision' AS INTEGER) NULLS FIRST, digest")))}
+    v["dogrulama"] = _dogrulamalar(al("knowledge_entries", "SELECT key, recorded, payload FROM knowledge_entries WHERE kind = 'verification' "
+                                      "ORDER BY recorded, TRY_CAST(payload->>'revision' AS INTEGER) NULLS FIRST, digest"))
     for tur, ilk in al("knowledge_entries", "SELECT kind, min(recorded) FROM knowledge_entries "
                                             "WHERE kind IN ('development', 'institutional_gap') GROUP BY kind, key"):
         v["haber" if tur == "development" else "bosluk"].append(_gun(ilk))
@@ -162,6 +184,8 @@ def donem(v, bas: date, son: date) -> dict:
                    "oneri": say(v["oneri"]), "kunye": say(v["kunye"]), "geri_cekilen": say(v["cekilen"])},
          "destek": {"doi": len(doi), "cok_kaynak": len(cok), "destekli": len(doi | cok), "dogrulanan_toplam": d1,
                     "dogrulanan_artis": d1 - d0 if None not in (d0, d1) else None},
+         "bulgu": {"dogrulanmis": say(v["dogrulama"]["gecen"]), "resmi_aciklama": sum(b["resmi"] for b in yeni),
+                   "dogrulanamayan": say(v["dogrulama"]["kalan"]), "sinanamayan": say(v["dogrulama"]["bekleyen"])},
          "iliski": {"konu_bagi": konu_bagi, "yazili": yazili},
          "sureklilik": _sureklilik(v["dongu"], icinde),
          "buyume": {"once": len(onceki), "sonra": len(onceki) + len(yeni)}}
@@ -171,7 +195,7 @@ def donem(v, bas: date, son: date) -> dict:
     if any(b["kendi"] for b in v["bilgi"]):
         uretim["yeni araştırma gündemi"] = sum(b["soru"] for b in kendi)
     r["uretim"] = uretim
-    r["sonuc"] = ("destekli bilgi eklendi" if r["destek"]["destekli"] else "bilgi eklendi, desteği zayıf" if yeni else
+    r["sonuc"] = ("doğrulanmış bulgu üretildi" if r["bulgu"]["dogrulanmis"] else "destekli bilgi eklendi" if r["destek"]["destekli"] else "bilgi eklendi, desteği zayıf" if yeni else
                   "yalnız ham kayıt eklendi" if r["kaynak"]["yeni_belge"] or r["bilgi"]["haber"] else "büyüme yok")
     return r
 
@@ -180,11 +204,12 @@ def kiyasla(simdi: dict, oncekiler: list[dict]) -> dict:
     """Dönem öncekilerden iyi mi? Sayı ile kalite birlikte bakılır: çoğalıp ölçülmüş oranı düşen dönem "ilerledi" sayılmaz."""
     oran = lambda ds: round(100 * sum(d["bilgi"]["olculmus"] for d in ds) / n) if (n := sum(d["bilgi"]["yeni"] for d in ds)) else None
     oncekiler = [d for d in oncekiler if d["olculen_gun"] == d["gun"]]
-    k = {"kanitli": simdi["destek"]["destekli"], "onceki_kanitli": None, "olculmus_yuzde": oran([simdi]), "onceki_olculmus_yuzde": None}
+    k = {"kanitli": simdi["destek"]["destekli"], "onceki_kanitli": None, "onceki_dogrulanmis": None, "olculmus_yuzde": oran([simdi]), "onceki_olculmus_yuzde": None}
     if not oncekiler:
         return {**k, "sonuc": "kıyaslanacak dönem yok"}
     once = k["onceki_kanitli"] = median(d["destek"]["destekli"] for d in oncekiler)
     k["onceki_olculmus_yuzde"] = oran(oncekiler)
+    k["onceki_dogrulanmis"] = median(d["bulgu"]["dogrulanmis"] for d in oncekiler)
     if not k["kanitli"] and not once:
         return {**k, "sonuc": "üretim yok"}
     dustu = None not in (k["olculmus_yuzde"], k["onceki_olculmus_yuzde"]) and k["olculmus_yuzde"] < k["onceki_olculmus_yuzde"]
