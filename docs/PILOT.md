@@ -1,2 +1,4 @@
+> **Kaldırıldı (22 Aralık 2026, editör kararı).** Bu belgedeki `app/live_pilot.py` modülü ve onu çalıştıran `live-pilot.yml` depodan silindi; metin geçmiş kayıt olarak durur.
+
 # Read-only pilot
 Run python -m app.live_pilot pilot-output after installing requirements. Fetches two World Bank indicators and the public site inventory, runs the existing planner and illustrative margin calculation. No external AI providers or real news search yet. Failed network requests are reported explicitly. No publication or production credentials. To run on the server (sunucu), use a separate checkout with an authorized GitHub login and a separate virtual environment. GitHub Actions pilot runs once per push of the pilot branch; artifacts and logs are the evidence. Do not interpret a successful job as successful network sources: inspect report.json.
