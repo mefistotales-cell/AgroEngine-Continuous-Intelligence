@@ -272,8 +272,10 @@ def _jump_index(rows):
     return found
 
 
-def from_archive(archive, ranking_path=None, out=None):
-    """Hazineyi salt okur. Yazılan dosya archive ile aynı klasörde cause.duckdb olur."""
+def from_archive(archive, ranking_path=None, out=None, tuik=None, tutarlilik=None):
+    """Hazineyi salt okur. Yazılan dosya archive ile aynı klasörde cause.duckdb olur.
+
+    `tuik` ve `tutarlilik`: hazineyle aynı klasörde durmayan tuik.duckdb ve consistency.duckdb (sunucu döngüsü)."""
     archive = Path(archive) if archive else None
     if out:
         out = Path(out)
@@ -286,10 +288,13 @@ def from_archive(archive, ranking_path=None, out=None):
     if archive and archive.exists():
         import duckdb
         with open_archive_db(str(archive), read_only=True) as db:
-            series = _read_series(db)
+            series = [] if tuik else _read_series(db)
             national = load_national(db)
         from app.consistency import consistency_file
-        store = consistency_file(archive)
+        if tuik and Path(tuik).exists():
+            with open_archive_db(str(tuik), read_only=True) as db:
+                series = _read_series(db)
+        store = Path(tutarlilik) if tutarlilik else consistency_file(archive)
         if store.exists():
             with open_archive_db(str(store), read_only=True) as db:
                 jumps = stored(db)
