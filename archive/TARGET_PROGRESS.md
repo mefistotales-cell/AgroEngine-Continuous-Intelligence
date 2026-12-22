@@ -2,7 +2,7 @@
 
 Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.
 
-Durumlara göre kayıtlar: aday 42908, künye 7501, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 43015, künye 7512, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -21,20 +21,20 @@ TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 2; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 608823, tekil kayıt 606180, mükerrer 2643 (oran %0.43; eski ölçü %0.18); çelişkili anahtar 989 (iki satır da saklanır, tek kayıt sayılır)
-- mükerrer, knowledge_entries: 179 / 32482 (%0.55), çelişkili anahtar 0
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 608936, tekil kayıt 606293, mükerrer 2643 (oran %0.43; eski ölçü %0.18); çelişkili anahtar 989 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 179 / 32595 (%0.55), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 2457 / 18612 (%13.2), çelişkili anahtar 989
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-08 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-09 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-10 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-14 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-16 | en_dusuk → değerler (tabloda)
-Eksik künye (sayılmaz): bilimsel yayın 6920, teknoloji 0; nedenler {'research': {'atıf': 6920, 'yıl': 10}, 'technology': {}}
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-07 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-18 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-08 | en_yuksek → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-09 | en_yuksek → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-10 | en_yuksek → değerler (tabloda)
+Eksik künye (sayılmaz): bilimsel yayın 6930, teknoloji 0; nedenler {'research': {'atıf': 6930, 'yıl': 20}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19380
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
 
@@ -48,9 +48,9 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | A1 kapsam: 23 ürünün tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 2 | 10 (2027-01-07) | — | geride |
 | Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 83 | 25000 (2027-03-07) | 4167 | geride |
-| Aktif veri kaynağı (son 7 günde okunan alan adı) | 250 | 150 (2027-01-07) | 73 | yolunda |
-| Bilimsel yayın kaydı (künye) | 610 | 1000 (2027-03-07) | 167 | yolunda |
-| Tarımsal teknoloji ve uygulama kaydı | 32 | 250 (2027-03-07) | 42 | geride |
+| Aktif veri kaynağı (son 7 günde okunan alan adı) | 251 | 150 (2027-01-07) | 73 | yolunda |
+| Bilimsel yayın kaydı (künye) | 611 | 1000 (2027-03-07) | 167 | yolunda |
+| Tarımsal teknoloji ve uygulama kaydı | 35 | 250 (2027-03-07) | 42 | geride |
 | Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19380 | 500 (2027-03-07) | 83 | yolunda |
 | Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 332 | 100 (2027-03-07) | 17 | yolunda |
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 4 | yolunda |

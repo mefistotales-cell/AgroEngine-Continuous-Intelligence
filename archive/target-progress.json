@@ -1,15 +1,15 @@
 {
   "day": "2026-12-22",
   "status_counts": {
-    "aday": 42908,
-    "künye": 7501,
+    "aday": 43015,
+    "künye": 7512,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 35697,
-      "künye": 7501,
+      "aday": 35799,
+      "künye": 7512,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,18 +35,18 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 1944
+      "aday": 1949
     }
   },
   "metrics": {
-    "scientific_publications": 610,
-    "technology_records": 32,
-    "scientific_publications_eksik_kunye": 6920,
+    "scientific_publications": 611,
+    "technology_records": 35,
+    "scientific_publications_eksik_kunye": 6930,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 6920,
-        "yıl": 10
+        "atıf": 6930,
+        "yıl": 20
       },
       "technology": {}
     },
@@ -156,9 +156,9 @@
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
-    "active_sources": 250,
+    "active_sources": 251,
     "cycle_success_rate": 94.0,
-    "_cycles": 83,
+    "_cycles": 84,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -166,8 +166,8 @@
     "duplicate_rate": 0.43,
     "duplicate_rate_eski_yontem": 0.18,
     "duplicate_detail": {
-      "satır": 608823,
-      "tekil": 606180,
+      "satır": 608936,
+      "tekil": 606293,
       "mükerrer": 2643,
       "çelişkili_anahtar": 989,
       "çelişkiler": [
@@ -177,80 +177,8 @@
             "adana ticaret borsası",
             "adana",
             "wheat",
-            "2026-12-08",
-            "en_dusuk"
-          ],
-          "değerler": [],
-          "satır": 3
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "adana ticaret borsası",
-            "adana",
-            "wheat",
-            "2026-12-09",
-            "en_dusuk"
-          ],
-          "değerler": [],
-          "satır": 3
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "adana ticaret borsası",
-            "adana",
-            "wheat",
-            "2026-12-10",
-            "en_dusuk"
-          ],
-          "değerler": [],
-          "satır": 3
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "adana ticaret borsası",
-            "adana",
-            "wheat",
-            "2026-12-14",
-            "en_dusuk"
-          ],
-          "değerler": [],
-          "satır": 3
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "adana ticaret borsası",
-            "adana",
-            "wheat",
-            "2026-12-16",
-            "en_dusuk"
-          ],
-          "değerler": [],
-          "satır": 3
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "adana ticaret borsası",
-            "adana",
-            "wheat",
-            "2026-12-21",
-            "en_dusuk"
-          ],
-          "değerler": [],
-          "satır": 3
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "adana ticaret borsası",
-            "adana",
-            "wheat",
             "2026-12-07",
-            "en_yuksek"
+            "en_dusuk"
           ],
           "değerler": [],
           "satır": 4
@@ -262,6 +190,78 @@
             "adana",
             "wheat",
             "2026-12-18",
+            "en_dusuk"
+          ],
+          "değerler": [],
+          "satır": 3
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "wheat",
+            "2026-12-08",
+            "en_yuksek"
+          ],
+          "değerler": [],
+          "satır": 3
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "wheat",
+            "2026-12-09",
+            "en_yuksek"
+          ],
+          "değerler": [],
+          "satır": 3
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "wheat",
+            "2026-12-10",
+            "en_yuksek"
+          ],
+          "değerler": [],
+          "satır": 3
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "wheat",
+            "2026-12-14",
+            "en_yuksek"
+          ],
+          "değerler": [],
+          "satır": 3
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "wheat",
+            "2026-12-16",
+            "en_yuksek"
+          ],
+          "değerler": [],
+          "satır": 3
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "wheat",
+            "2026-12-21",
             "en_yuksek"
           ],
           "değerler": [],
@@ -273,32 +273,8 @@
             "adana ticaret borsası",
             "adana",
             "cotton",
-            "2026-12-07",
-            "en_dusuk"
-          ],
-          "değerler": [],
-          "satır": 4
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "adana ticaret borsası",
-            "adana",
-            "cotton",
-            "2026-12-14",
-            "en_dusuk"
-          ],
-          "değerler": [],
-          "satır": 4
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "adana ticaret borsası",
-            "adana",
-            "cotton",
             "2026-12-08",
-            "en_yuksek"
+            "en_dusuk"
           ],
           "değerler": [],
           "satır": 4
@@ -310,7 +286,7 @@
             "adana",
             "cotton",
             "2026-12-09",
-            "en_yuksek"
+            "en_dusuk"
           ],
           "değerler": [],
           "satır": 4
@@ -322,7 +298,7 @@
             "adana",
             "cotton",
             "2026-12-16",
-            "en_yuksek"
+            "en_dusuk"
           ],
           "değerler": [],
           "satır": 4
@@ -334,6 +310,30 @@
             "adana",
             "cotton",
             "2026-12-21",
+            "en_dusuk"
+          ],
+          "değerler": [],
+          "satır": 4
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "cotton",
+            "2026-12-07",
+            "en_yuksek"
+          ],
+          "değerler": [],
+          "satır": 4
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "adana ticaret borsası",
+            "adana",
+            "cotton",
+            "2026-12-14",
             "en_yuksek"
           ],
           "değerler": [],
@@ -346,7 +346,7 @@
             "adana",
             "maize",
             "2026-12-21",
-            "en_dusuk"
+            "en_yuksek"
           ],
           "değerler": [],
           "satır": 2
@@ -356,12 +356,12 @@
           "anahtar": [
             "avrupa komisyonu tarım-gıda veri portalı",
             "bulgaria",
-            "cows",
-            "2026-11-23/2026-11-29",
+            "heifers",
+            "2026-11-16/2026-11-22",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
-          "satır": 7
+          "satır": 6
         },
         {
           "tablo": "open_data_records",
@@ -369,7 +369,31 @@
             "avrupa komisyonu tarım-gıda veri portalı",
             "bulgaria",
             "heifers",
-            "2026-11-23/2026-11-29",
+            "2026-11-30/2026-12-06",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 6
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "bulgaria",
+            "young bulls",
+            "2026-11-16/2026-11-22",
+            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
+          ],
+          "değerler": [],
+          "satır": 6
+        },
+        {
+          "tablo": "open_data_records",
+          "anahtar": [
+            "avrupa komisyonu tarım-gıda veri portalı",
+            "bulgaria",
+            "young bulls",
+            "2026-11-30/2026-12-06",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
@@ -381,41 +405,17 @@
             "avrupa komisyonu tarım-gıda veri portalı",
             "bulgaria",
             "young cattle",
-            "2026-11-16/2026-11-22",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 4
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "germany",
-            "cows",
             "2026-11-23/2026-11-29",
             "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
           ],
           "değerler": [],
-          "satır": 7
-        },
-        {
-          "tablo": "open_data_records",
-          "anahtar": [
-            "avrupa komisyonu tarım-gıda veri portalı",
-            "germany",
-            "young bulls",
-            "2026-12-07/2026-12-13",
-            "fiziksel piyasa fiyatı; aşama: belirtilmemiş"
-          ],
-          "değerler": [],
-          "satır": 6
+          "satır": 4
         }
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 32482,
-          "tekil": 32303,
+          "satır": 32595,
+          "tekil": 32416,
           "mükerrer": 179,
           "çelişkili anahtar": 0,
           "oran": 0.55
@@ -708,31 +708,31 @@
     {
       "id": "active_sources",
       "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
-      "value": 250,
+      "value": 251,
       "target": 150,
       "due": "2027-01-07",
       "expected_by_now": 73,
-      "percent_of_target": 166.7,
+      "percent_of_target": 167.3,
       "status": "yolunda"
     },
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 610,
+      "value": 611,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 167,
-      "percent_of_target": 61.0,
+      "percent_of_target": 61.1,
       "status": "yolunda"
     },
     {
       "id": "technology_records",
       "name": "Tarımsal teknoloji ve uygulama kaydı",
-      "value": 32,
+      "value": 35,
       "target": 250,
       "due": "2027-03-07",
       "expected_by_now": 42,
-      "percent_of_target": 12.8,
+      "percent_of_target": 14.0,
       "status": "geride"
     },
     {
@@ -838,9 +838,9 @@
   ],
   "growth_7d": {
     "verified_records": 0,
-    "scientific_publications": 416,
-    "technology_records": 12,
-    "active_sources": 82,
+    "scientific_publications": 417,
+    "technology_records": 15,
+    "active_sources": 83,
     "cost_products": 0
   },
   "not_measured": [
