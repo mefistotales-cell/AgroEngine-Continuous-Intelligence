@@ -60,6 +60,7 @@ ADIM_MOTOR = {
     "motor_sayim": ["gorev_yonetimi"],
     "github_watch": ["gorev_yonetimi"],
     "tuik_sdmx": ["tarim_istatistik"],
+    "tuik_tazele": ["tarim_istatistik"],
     "sorun_avcisi": ["turkiye_kaynak", "gorev_yonetimi"],
     "soru_taramasi": ["bilimsel", "arge_proje"],
     "kunye_okuyucu": ["bilimsel", "bilgi_dogrulama"],
@@ -97,7 +98,7 @@ ADIM_ADI = {
     "github_watch": "GitHub işleri bekçisi", "tuik_sdmx": "TÜİK verisi", "sorun_avcisi": "Çiftçi sorunu avcısı",
     "soru_taramasi": "Günlük soru taraması", "kunye_okuyucu": "Yayın özetlerinin okunması", "ogren_uret": "Öğrenilenlerin hafızaya yazılması", "ai_draft": "Yapay zekâ taslağı",
     "yenilik_takibi": "Yenilik takibi", "cozum_uretici": "Çözüm üretici", "yazi_masasi": "Yazı masası", "arastirma_havuzu": "Araştırma havuzu",
-    "analysis_queue": "Yapay zekâ iş kuyruğu", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "bulgu_dogrulama": "Bulgu doğrulama", "ongoru_defteri": "Öngörü defteri", "hafiza_raporu": "Hafıza raporu",
+    "analysis_queue": "Yapay zekâ iş kuyruğu", "tuik_tazele": "TÜİK il verisi indirme", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "bulgu_dogrulama": "Bulgu doğrulama", "ongoru_defteri": "Öngörü defteri", "hafiza_raporu": "Hafıza raporu",
     "oz_onarim": "Kendini onarma", "auto_inventory": "Otomatik envanter", "motor_bekcisi": "Motor bekçisi", "bilgi_bekcisi": "Bilgi bekçisi",
 }
 

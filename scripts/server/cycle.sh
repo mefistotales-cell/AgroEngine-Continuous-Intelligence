@@ -240,6 +240,9 @@ step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" -
 step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator devir --cikti "$OUT" --kosu "$TS" --es-zamanli 5 --bellek "$STATE/ortak-bellek.sqlite" --kok "$APP"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
+# TÜİK il verisi (22 Aralık 2026; günde bir): keşif, varsayım, doğrulama ve öngörü motorları $STATE/tuik.duckdb okur. Dosyayı GitHub
+# hazineye yazar, sunucuya getiren adım yoktu; dört motor hiç çalışmadı ve kayda da düşmedi. İndirme başarısızsa eski dosya kalır.
+periyot tuik_tazele 24 timeout 600 "$PY" "$HAZINE_INDIR" --taban-url "$ARCHIVE_BASE_URL" --hedef "$STATE/tuik.duckdb" --ad tuik
 # Keşif motoru (22 Aralık 2026, editör yönü; günde bir): il verimi ile iklim arasındaki ilişkiyi kendi arar, tesadüfe karşı
 # sınar, bulguyu hafızaya, yeni soruyu araştırma kuyruğuna yazar. Yapay zekâ kullanmaz; veri değişmedikçe yeniden hesaplamaz.
 if [ -f "$STATE/tuik.duckdb" ]; then
@@ -254,6 +257,8 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   periyot bulgu_dogrulama 24 timeout 300 "$PY" -m app.bulgu_dogrulama "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
   # Öngörü defteri (22 Aralık 2026; günde bir): datasets/ongoru içindeki dondurulmuş tahminleri, o yılın TÜİK il verimi arşive girince puanlar.
   periyot ongoru_defteri 24 timeout 120 "$PY" -m app.ongoru_defteri puanla "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
+else  # sessiz atlama yok: motor bekçisi ve sunucu kaydı nedenini görür
+  for ad in kesif_motoru varsayim bulgu_dogrulama ongoru_defteri; do echo "skip $ad (tuik.duckdb yok)" >>"$RUN/steps.txt"; done
 fi
 # Resmî belge okuyucu (22 Aralık 2026; haftada bir): nedeni bilinmeyen toplu değişimler için Bakanlık PDF'lerinde neden cümlesi arar.
 # En çok 8 belge; robots.txt kapısı ve indirme kuralı tob_belge ile aynı. Kanıtı $STATE/neden/resmi-kanit.json içinde tutar, hafızaya yazmaz.
