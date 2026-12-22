@@ -2,7 +2,7 @@
 
 Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.
 
-Durumlara göre kayıtlar: aday 42227, künye 600, doğrulandı 68, editör onaylı 15
+Durumlara göre kayıtlar: aday 42279, künye 602, doğrulandı 68, editör onaylı 15
 
 ## Doğrulama fabrikası
 
@@ -17,23 +17,23 @@ Durumlara göre kayıtlar: aday 42227, künye 600, doğrulandı 68, editör onay
 Doğrulandı (çapraz, eski ölçü; A2 ile aynı): 66
 Editör onaylı: 15
 Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): Adana 9222, Adıyaman 6534, Afyonkarahisar 8681, Aksaray 6153, Amasya 7212, Ankara 8991, Antalya 10899, Ardahan 1891, Artvin 6086, Aydın 9799, Ağrı 2718, Balıkesir 10468, Bartın 6116, Batman 4259, Bayburt 2889, Bilecik 7025, Bingöl 3933, Bitlis 4521, Bolu 4707, Burdur 9220, Bursa 9824, Denizli 9738, Diyarbakır 6642, Düzce 5301, Edirne 6795, Elazığ 6352, Erzincan 5486, Erzurum 5709, Eskişehir 8448, Gaziantep 6017, Giresun 6177, Gümüşhane 4264, Hakkari 4850, Hatay 9276, Isparta 8439, Iğdır 3475, Kahramanmaraş 8238, Karabük 5951, Karaman 7050, Kars 2303, Kastamonu 7375, Kayseri 6162, Kilis 4721, Kocaeli 6748, Konya 8728, Kütahya 9434, Kırklareli 6742, Kırıkkale 5075, Kırşehir 6144, Malatya 6140, Manisa 9589, Mardin 5627, Mersin 8850, Muğla 11380, Muş 3592, Nevşehir 6285, Niğde 5538, Ordu 6013, Osmaniye 7019, Rize 4527, Sakarya 6773, Samsun 8240, Siirt 3813, Sinop 6824, Sivas 5595, Tekirdağ 7769, Tokat 7807, Trabzon 5484, Tunceli 3828, Uşak 8920, Van 3795, Yalova 5462, Yozgat 5844, Zonguldak 5322, Çanakkale 8713, Çankırı 5502, Çorum 8127, İstanbul 7150, İzmir 9924, Şanlıurfa 6379, Şırnak 5049
-TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): auto 195874, dairy 1201, input_price_index 5427, labor_wage 844, machinery 732, poultry 1056, producer_price 27909
+TÜİK SDMX serileri (fiyat/ücret/endeks/süt; doğrulanmış sayıya katılmaz): auto 195874, dairy 1201, input_price_index 5499, labor_wage 844, machinery 732, poultry 1056, producer_price 27909
 Çapraz doğrulamada çelişkili değer (bağımsız köken toleransın dışındaysa da; editör incelemesi): 268
 Karşılaştırılamaz (tanım farkı; hasat alanı yok, ekilen alanla kıyaslanmadı; doğrulanmış sayılmaz): 59
 Güncel maliyet verisi olan ürün: aday 6, editör onaylı 0; yalnız tarihsel verisi olan ürün: 0; güncel maliyeti Türkiye kaynaklı ürün: 2; yalnız tahmin dönemi olan ürün (sayılmaz): 3 (fiyat, verim, destek ve endeks maliyet sayılmaz)
-Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 601292, tekil kayıt 598649, mükerrer 2643 (oran %0.44; eski ölçü %0.22); çelişkili anahtar 989 (iki satır da saklanır, tek kayıt sayılır)
-- mükerrer, knowledge_entries: 179 / 24951 (%0.72), çelişkili anahtar 0
+Kayıt tanımı (anahtar: kaynak + il + ürün/tür + dönem + gösterge): satır 601337, tekil kayıt 598694, mükerrer 2643 (oran %0.44; eski ölçü %0.22); çelişkili anahtar 989 (iki satır da saklanır, tek kayıt sayılır)
+- mükerrer, knowledge_entries: 179 / 24996 (%0.72), çelişkili anahtar 0
 - mükerrer, livestock_records: 0 / 18792 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_verifications: 0 / 5 (%0.0), çelişkili anahtar 0
 - mükerrer, indicator_observations: 0 / 2716 (%0.0), çelişkili anahtar 0
 - mükerrer, cost_observations: 7 / 2548 (%0.27), çelişkili anahtar 0
 - mükerrer, regional_statistics: 0 / 533668 (%0.0), çelişkili anahtar 0
 - mükerrer, open_data_records: 2457 / 18612 (%13.2), çelişkili anahtar 989
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-08 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-09 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-10 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-14 | en_dusuk → değerler (tabloda)
-- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-16 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-11 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-15 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | wheat | 2026-12-17 | en_yuksek → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-11 | en_dusuk → değerler (tabloda)
+- çelişki örneği (open_data_records): adana ticaret borsası | adana | cotton | 2026-12-18 | en_dusuk → değerler (tabloda)
 Eksik künye (sayılmaz): bilimsel yayın 40, teknoloji 0; nedenler {'research': {'atıf': 40, 'yıl': 5}, 'technology': {}}
 Hayvancılık kaydı (tekil anahtar): 19380
 Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz): 603 (28 yem, 5 kaynak)
@@ -49,8 +49,8 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | B: son 7 günde editörün onayladığı sağlam taslak (kalite hedefi 10–20/hafta; otomatik onay yok) | 2 | 10 (2027-01-07) | — | geride |
 | Doğrulanmış benzersiz bilgi kaydı (eski bileşik ölçü: doğrulandı + editör onaylı; A1/A2 ayrımından önceki tanım) | 83 | 25000 (2027-03-07) | 4167 | geride |
 | Aktif veri kaynağı (son 7 günde okunan alan adı) | 250 | 150 (2027-01-07) | 73 | yolunda |
-| Bilimsel yayın kaydı (künye) | 589 | 1000 (2027-03-07) | 167 | yolunda |
-| Tarımsal teknoloji ve uygulama kaydı | 27 | 250 (2027-03-07) | 42 | geride |
+| Bilimsel yayın kaydı (künye) | 591 | 1000 (2027-03-07) | 167 | yolunda |
+| Tarımsal teknoloji ve uygulama kaydı | 29 | 250 (2027-03-07) | 42 | geride |
 | Hayvancılık kaydı (tekil ölçüm; hayvan türü ürün/tür alanında) | 19380 | 500 (2027-03-07) | 83 | yolunda |
 | Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış) | 323 | 100 (2027-03-07) | 17 | yolunda |
 | Güncel maliyet verisi olan ürün | 6 | 25 (2027-03-07) | 4 | yolunda |
