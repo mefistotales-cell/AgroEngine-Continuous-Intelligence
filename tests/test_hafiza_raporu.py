@@ -111,5 +111,21 @@ def test_geri_cekilen_bilgi_dusulur(tmp_path):
     ([1, 1, 1], (2, 2), "ilerledi"), ([1, 1, 1], (2, 0), "çoğaldı, ölçülmüş oranı düştü"), ([3, 3, 3], (1, 1), "geriledi"),
     ([1, 1, 1], (1, 1), "değişmedi"), ([0, 9, 0], (1, 1), "ilerledi"), ([0, 0, 0], (0, 0), "üretim yok"), ([], (4, 4), "kıyaslanacak dönem yok")])
 def test_gun_onceki_gunlerle_kiyaslanir(onceki, bugunku, sonuc):
-    d = lambda n, olc: {"gun": 1, "olculen_gun": 1, "bilgi": {"yeni": n, "olculmus": olc}, "destek": {"destekli": n}}
+    d = lambda n, olc: {"gun": 1, "olculen_gun": 1, "bilgi": {"yeni": n, "olculmus": olc}, "destek": {"destekli": n}, "bulgu": {"dogrulanmis": 0}}
     assert hr.kiyasla(d(*bugunku), [d(n, n) for n in onceki])["sonuc"] == sonuc
+
+
+def test_dogrulanmis_bulgu_dogrulandigi_gun_sayilir_dusen_sayilmaz(tmp_path):
+    """Asıl ölçü: okunan makale değil, bağımsız sınavdan geçen kendi bulgumuz."""
+    db = _bilgi(tmp_path, ("makale", "2026-12-16", {"doi": "10.1/m", "finding": "Verim %12 arttı"}),
+                ("neden:1", "2026-12-16", {"doi": "10.1/n", "finding": "Kiraz don nedeniyle azaldı", "verification": "resmî kaynakta yazılı"}))
+    c = duckdb.connect(str(db))
+    for i, (anahtar, gun, hukum) in enumerate([("a", "2026-12-10", "sınanamadı"), ("a", "2026-12-17", "doğrulandı"), ("a", "2026-12-18", "doğrulandı"),
+                                               ("b", "2026-12-15", "doğrulandı"), ("b", "2026-12-19", "doğrulanamadı"),
+                                               ("c", "2026-12-08", "doğrulandı"), ("d", "2026-12-20", "sınanamadı")]):
+        c.execute("INSERT INTO knowledge_entries VALUES ('verification', ?, ?, ?, '[]', 'bulgu_dogrulama', ?)",
+                  [anahtar, f"v{i}", json.dumps({"verdict": hukum, "revision": i}), gun])
+    c.close()
+    h = hr.rapor(db, date(2026, 12, 21))["hafta"]
+    assert h["bulgu"] == {"dogrulanmis": 1, "resmi_aciklama": 1, "dogrulanamayan": 1, "sinanamayan": 1}
+    assert h["sonuc"] == "doğrulanmış bulgu üretildi" and h["bilgi"]["yeni"] == 2, "doğrulama kaydı ayrı bilgi sayılmaz"
