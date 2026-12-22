@@ -148,6 +148,8 @@ def _havuz_konulari(kayitlar: list[dict]) -> list[dict]:
                 continue
             notlar = {"baslik_onerisi": m["baslik"], "sayim": p["finding"], "sonuc": p["result"], "nedenler": [x["metin"] for x in p["reasons"]],
                       "oneriler": [{a: x[a] for a in ("ne", "kim", "nasil", "kazanc")} for x in p["advice"]], "turkiye": p["turkey"]}
+            if p.get("improvement"):  # yazara "öneri" etiketiyle gider: olasılık kipiyle yazılır, araştırmaya mal edilmez
+                notlar["yeni_fikir"] = [{"dayanak": "öneri", **{a: x[a] for a in ("fikir", "neden_daha_iyi", "deneme")}} for x in p["improvement"]]
             out.append({"anahtar": f"havuz|{e['key']}|{i}", "puan": p["measures"]["yayin"], "tarih": str(e["recorded"]), "doi": [], "ana": ana, "notlar": notlar,
                         "arama": p.get("query") or "", "urun_metni": p["title"], "ulke": "Türkiye", "iliski": {}})
     return out

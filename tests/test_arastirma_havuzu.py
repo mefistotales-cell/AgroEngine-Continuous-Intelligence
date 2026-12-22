@@ -347,3 +347,19 @@ def test_dongu_kesme_siniri_adimin_suresinden_genis():
     satir = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8").split("step arastirma_havuzu ")[1][:400]
     kesme, butce = int(re.search(r"timeout (\d+)", satir)[1]), int(re.search(r"--butce-sn (\d+)", satir)[1])
     assert kesme - butce >= 250, "son çağrı (90 sn cevap + 65 sn hız sınırı beklemesi + 90 sn yeniden deneme) sığmalı"
+
+
+def test_yeni_fikir_kaydedilir_sinanir_ve_sonraki_uretime_girer(kur):
+    """Editör yönü (22 Aralık 2026): "Denenmişlerden daha iyi şeyler çıkarmak, öğrenerek, tecrübe ederek"."""
+    calis, _, db, _ = kur
+    fikir = {"fikir": "Kısıntılı sulamayı malçla birleştir", "neden_daha_iyi": "Toprak nemi daha uzun kalabilir", "deneme": "Bir köşede nem ve verim ölçülür",
+             "arama": "deficit irrigation mulch combined maize", "kaynak": [1, 2]}
+    tek = {**fikir, "fikir": "Tek yayına dayanan fikir", "kaynak": [1]}
+    r = calis(Model(sonuc=_sonuc(gelistirme=[fikir, tek])), Model())
+    p = _sentez(db)[0]["payload"]
+    assert [x["fikir"] for x in p["improvement"]] == [fikir["fikir"]] and p["improvement"][0]["status"] == ah.YENI_FIKIR and len(p["improvement"][0]["sources"]) == 2
+    assert r["yeni_sonuc"] == 1 and r["yeni_konu"] >= 1, "fikri sınayan arama yeni konu olur"
+    m = Model()
+    calis(m, Model(), gun=date(2027, 3, 1))
+    calis(m, Model(), gun=date(2027, 3, 25))
+    assert any((y["onceki_sonuc"] or {}).get("improvement") for y in m.yuk["uret"])

@@ -46,6 +46,7 @@ SISTEM = (
     "- Ezber iş isteme: herkesin bildiği genel öğüdü değil, ancak yayınları ve verileri bir araya getirince görülecek nedeni, denenmiş ama Türkiye'ye taşınmamış "
     "çözümü, bir alandan ötekine aktarılabilecek yöntemi ara.\n"
     "- Çözümü dünyanın her yerinde ara; Türkiye'de uygulanabilecek olanı iste.\n"
+    "- Denenmişle yetinme: yeni_fikirler sistemin kendi tasarımlarıdır; onları sınayacak ya da daha iyisine götürecek araştırmayı iste.\n"
     "- Önceki talebin sonucuna göre ilerle: getirdiyse bir adım ilerisini, boş döndüyse başka yoldan iste. Aynı talebi yineleme.\n"
     "- arama: akademik arama için üç-altı İngilizce sözcük, rakamsız.\n"
     "Talep türleri:\n"
@@ -157,6 +158,7 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, gorev_db, istek_dizini, lis
     t_ = terimler()
     yuk = {"sorunlar": [{"id": k, "sorun": s["sorun"], "bulgu": bulgu[k], "cozum": "yazıldı" if k in cozulen else "yok"} for k, s in sorunlar.items()],
            "sonuclar": [f"{e['payload']['title']}: {e['payload']['measures']['karar']}" for e in kayitlar if e["kind"] == "synthesis"][-40:],
+           "yeni_fikirler": [f"{x['fikir']} (sınama: {x['deneme']})" for e in kayitlar if e["kind"] == "synthesis" for x in e["payload"].get("improvement") or []][-20:],
            "gelismeler": [str(e["payload"].get("name") or e["payload"].get("title"))[:120] for e in kayitlar
                           if e["kind"] in ("technology", "development") and str(e["recorded"]) >= yeni_gun][-30:],
            "arastirilan_konular": [f"{k['ad']} ({k['durum']})" for k in havuz["konular"].values()][-60:],

@@ -108,6 +108,7 @@ SISTEM = (
     "UYGULANABİLİRLİK\n"
     "- Okur yazıyı bitirdiğinde ne yapacağını bilmeli: yöntem hangi üründe, hangi illerde, hangi koşulda uygulanır; işe kim başlar, ne gerekir, hangi "
     "sırayla ne yapılır, sonuç nerede görülür. Kaynaktaki uygulama biçimini, zamanını ve koşulunu günlük dille ver.\n"
+    "- notlar içinde yeni_fikir varsa öneriler bölümünde onu anlat: denenmişlerin birleşmesinden doğan yeni yol, neyi iyileştirebilir, küçük alanda nasıl sınanır.\n"
     "- Küçük işletmenin de yapabileceği yolu göster: küçük alanda deneme, ortak makine, birlik ya da kooperatifle uygulama.\n"
     "TÜRKİYE\n"
     "- turkiye bölümü beklenen sonuçla başlar ve sonuçları anlatır: hangi üründe, hangi illerde, ne ölçüde, hangi soruna çözüm. Araştırmada ölçülen "
