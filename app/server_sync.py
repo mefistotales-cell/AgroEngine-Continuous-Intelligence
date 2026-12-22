@@ -145,7 +145,7 @@ KESIF_SINIRI = 400_000
 RAPORLAR = {
     "kaynak_kesfi": "kaynak-kesfi.json", "hedef_tazeleme": "hedef-tazeleme.json", "kuresel_kesif": "kuresel-kesif.json",
     "onarim_kesfi": "onarim-kesfi.json", "onarim_adaylari": "onarim-adaylari.json", "derin_arastirma": "derin-arastirma.json",
-    "v7_dogrulama": "v7-dogrulama.json", "patent_kanallari": "patent-kanallari.json", "tob_erisim": "tob-erisim.json",
+    "v7_dogrulama": "v7-dogrulama.json", "patent_kanallari": "patent-kanallari.json", "ek_kanallar": "ek-kanallar.json", "tob_erisim": "tob-erisim.json",
     "tob_belge": "tob-belge.json", "devir_matrisi": "devir-matrisi.json", "ai_drafts": "drafts-report.json",
     "analysis_queue": "analysis-queue.json", "oz_onarim": "oz-onarim.json", "ogren_uret": "ogren-uret.json",
     "soru_taramasi": "soru-taramasi.json", "sorun_avcisi": "sorun-avcisi.json", "cozum_uretici": "cozum-uretici.json",
