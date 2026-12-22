@@ -109,6 +109,9 @@ def assess(rows, group):
 
 
 # Resmî kaynak yolu (editör kararı, 22 Aralık 2026). Yayımcı kimlikleri `config/cause_sources.json` kataloğundadır.
+# Sunucunun Bakanlık belgelerinden kendisinin bulduğu alıntı (app/resmi_kanit.py) katalogda tek tek yazmaz; alan adı denetlenir.
+OTOMATIK_KAYNAK, OTOMATIK_YAYIMCI = "oto-tarim-orman-bakanligi", "tarim-orman-bakanligi"
+_OTOMATIK_ADRES = re.compile(r"https://(?:[a-z0-9-]+\.)*tarimorman\.gov\.tr/")
 RESMI_YAYIMCI = frozenset({"resmi-gazete", "tarim-orman-bakanligi", "tepge", "tmo", "mgm", "tuik", "usda-fas", "fao"})
 _OLAY = re.compile(r"\b(?:don(?:u|un|dan|lar\w*)?\b(?!['’]t)|kurakl\w*|yağış\w*|sel\b|dolu\b|frost\w*|drought\w*|dry\b|rain\w*|weather)", re.I)
 _HASAR = r"hasar|zarar|damage"
@@ -192,7 +195,10 @@ def problems(data):
         if not re.fullmatch(r"20\d\d-\d\d-\d\d", str(ev.get("retrieved_at") or "")):
             out.append(f"{ev.get('id')}: erişim tarihi")
         src = sources.get(ev.get("source_id"))
-        if src is None or src.get("url") != url:
+        if ev.get("source_id") == OTOMATIK_KAYNAK:
+            if not _OTOMATIK_ADRES.match(url):
+                out.append(f"{ev.get('id')}: otomatik kanıt yalnız Bakanlık alan adından")
+        elif src is None or src.get("url") != url:
             out.append(f"{ev.get('id')}: katalog adresi")
         if any(not 1 <= len(e.get("quote") or "") <= 200 or not e.get("locator") for e in ev.get("ekler") or []):
             out.append(f"{ev.get('id')}: ek alıntı 1–200 karakter ve yeri yazılı")
@@ -227,7 +233,7 @@ def evaluate(data):
     if problems(data):
         raise ValueError("\n".join(problems(data)))
     by_id = {ev["id"]: ev for ev in data["evidence"]}
-    yayimci = {row["id"]: row["publisher_id"] for row in load_sources()["sources"]}
+    yayimci = {row["id"]: row["publisher_id"] for row in load_sources()["sources"]} | {OTOMATIK_KAYNAK: OTOMATIK_YAYIMCI}
     groups = []
     hypotheses = []
     evidence_rows = []

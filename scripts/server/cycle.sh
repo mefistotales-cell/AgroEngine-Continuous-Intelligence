@@ -246,10 +246,13 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   periyot varsayim 24 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.varsayim "$OUT" --tuik "$STATE/tuik.duckdb" \
     --hazine "$OUT/research.duckdb" --durum "$STATE/varsayimlar.json" --kesif "$STATE/kesif-motoru.json"
 fi
-# Neden motoru (22 Aralık 2026; ayda bir, docs/NEDEN_ARASTIRMASI.md): TÜİK'teki 55 toplu değişimi betimler, kaynaklı kanıtı değerlendirir.
-# Sonuç $STATE/neden/cause.duckdb içindedir; hafızaya yalnız G3/G4 ve neden-sonuç alıntılı açıklama girer. Tutarlılık dosyası indirilemezse
+# Resmî belge okuyucu (22 Aralık 2026; haftada bir): nedeni bilinmeyen toplu değişimler için Bakanlık PDF'lerinde neden cümlesi arar.
+# En çok 8 belge; robots.txt kapısı ve indirme kuralı tob_belge ile aynı. Kanıtı $STATE/neden/resmi-kanit.json içinde tutar, hafızaya yazmaz.
+periyot resmi_kanit 168 timeout 700 "$PY" -m app.resmi_kanit "$OUT" --durum "$STATE/tob-erisim.sqlite3" --klasor "$STATE/neden"
+# Neden motoru (22 Aralık 2026; haftada bir, docs/NEDEN_ARASTIRMASI.md): TÜİK'teki 55 toplu değişimi betimler, kaynaklı kanıtı değerlendirir.
+# Sonuç $STATE/neden/cause.duckdb içindedir; hafızaya nedeni resmî belgenin yazdığı ya da G3/G4 düzeyindeki açıklama girer. Tutarlılık dosyası indirilemezse
 # il listesi "ölçülemedi" kalır, kanıt değerlendirmesi yine yapılır. Yapay zekâ ve yayın yok; mgm.gov.tr'ye istek gitmez.
-periyot neden_motoru 720 timeout 600 bash -c 'mkdir -p "$1/neden"; "$0" "$3" --taban-url "$4" --hedef "$1/neden/consistency.duckdb" --ad consistency || echo "tutarlılık dosyası indirilemedi"
+periyot neden_motoru 168 timeout 600 bash -c 'mkdir -p "$1/neden"; "$0" "$3" --taban-url "$4" --hedef "$1/neden/consistency.duckdb" --ad consistency || echo "tutarlılık dosyası indirilemedi"
   exec "$0" -m app.neden_motoru "$2" --hazine "$2/research.duckdb" --klasor "$1/neden" --tuik "$1/tuik.duckdb"' \
   "$PY" "$STATE" "$OUT" "$HAZINE_INDIR" "$ARCHIVE_BASE_URL"
 # Hafıza raporu (22 Aralık 2026, editör isteği; günde bir): son gün, hafta ve ayda kaç kaynak, bilgi, destekli bulgu, ilişki,

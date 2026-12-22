@@ -102,5 +102,5 @@ def test_kanit_dosyasi_bozuksa_hafizaya_dokunulmaz(h):
 
 def test_dongude_reverify_yok():
     dongu = (KOK / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8")
-    assert "periyot neden_motoru 720" in dongu and "reverify" not in dongu
+    assert "periyot neden_motoru 168" in dongu and dongu.index("app.resmi_kanit") < dongu.index("app.neden_motoru") and "reverify" not in dongu
     assert "reverify(" not in Path(nm.__file__).read_text(encoding="utf-8")
