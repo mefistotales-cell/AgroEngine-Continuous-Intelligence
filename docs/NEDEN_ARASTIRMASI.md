@@ -93,15 +93,23 @@ python -m app.cause_evidence validate
 python -m app.cause_evidence reverify
 ```
 
-## Aylık çalışma (22 Aralık 2026)
+## Düzenli çalışma (22 Aralık 2026)
 
-`app/neden_motoru.py`, sunucu döngüsünde ayda bir çalışır (`periyot neden_motoru 720`). Grupları betimler, kanıtı değerlendirir, ikisini de `$STATE/neden/cause.duckdb` dosyasına yazar. Hafızaya yalnız `açıklandı` olan grup girer: ya güveni G3/G4 olacak ve neden-sonuç alıntısı bulunacak ya da nedeni resmî bir belge yazacak. Kanıtı sonradan yetersiz kalan açıklama silinmez, geri çekilir. `reverify` döngüde çalışmaz.
+`app/neden_motoru.py`, sunucu döngüsünde haftada bir çalışır (`periyot neden_motoru 168`). Grupları betimler, kanıtı değerlendirir, ikisini de `$STATE/neden/cause.duckdb` dosyasına yazar. Hafızaya yalnız `açıklandı` olan grup girer: ya güveni G3/G4 olacak ve neden-sonuç alıntısı bulunacak ya da nedeni resmî bir belge yazacak. Kanıtı sonradan yetersiz kalan açıklama silinmez, geri çekilir. `reverify` döngüde çalışmaz.
 
 22 Aralık 2026 koşusu: 55 grubun 54'ünün illeri bulundu; sonraki yıl 28 grupta değişim kalıcı, 9 grupta geri döndü, 2 grupta karışık, 16 grupta ölçülemedi. Kanıtı olan 10 grubun 7'si G1, 3'ü G0. **Hafızaya giren açıklama: 0.**
 
 Aynı gün resmî kaynak yolu ve 10 yeni kanıt eklendi: kanıtı olan grup 21, **hafızaya giren açıklama 15.** 2025 zirai donu: kiraz, vişne, kayısı, şeftali, nektarin, erik, armut, ayva, badem, ceviz, elma, üzüm (Karar 10396). 2025 arpa verimi: kurak hava (USDA, FAO). 2008 arpa: kuraklık (Karar 2008/13881). 2014 ceviz: don ve kuraklık (USDA).
 
 Açıklanmayan altı grup: 2025 mercimek (düşüş belli, nedeni yazan resmî belge bulunamadı), 2010 yonca ve korunga, 2022 arpa ve ayçiçeği, 2020 yemlik bezelye. 2025 zerdali Karar 10396 listesinde yok; kayısıyla aynı sayılmadı. 2022 ayçiçeği için USDA cümlesi öngörü olduğu için alınmadı. Kalan 34 grup için kanıt aranmadı.
+
+## Resmî belge okuyucu (22 Aralık 2026)
+
+`app/resmi_kanit.py`, sunucu döngüsünde haftada bir, neden motorundan hemen önce çalışır (`periyot resmi_kanit 168`; neden motoru da haftada bire alındı). Elle girilen kanıtla açıklanmayan 40 grup için Bakanlık taramasının bulduğu PDF'lerden adı ürüne, yılı olaya uyanları okur (her koşuda en çok 8 belge). Resmî kaynak kuralını geçen cümleyi sayfasıyla `$STATE/neden/resmi-kanit.json` dosyasına yazar; neden motoru bunu elle girilen kanıta ekler.
+
+Cümleyi kimse gözle okumadığı için süzgeç daha sıkıdır: neden bağı açık yazılacak, yıl yalnız olay yılı olacak; beklenti, başka ülke ve hem artışı hem azalışı anlatan cümle alınmaz. Yapay zekâ kullanılmaz. robots.txt yasağı aşılmaz; okunan belgeye 180 gün, okunamayana 14 gün sonra yeniden bakılır.
+
+Bakanlık sitesi geliştirme ortamından bağlantıyı kestiği için gerçek bir TEPGE raporuyla denenmedi. İlk sonuç sunucudaki ilk haftalık koşudan sonra `resmi-kanit.json` raporunda görülür. Yanlış alınan bir alıntı görülürse süzgeç sınavına (`tests/test_resmi_kanit.py`) eklenir.
 
 ## Bu dilimde olmayanlar
 

@@ -1,11 +1,11 @@
-"""Neden motoru: TÜİK verisindeki 55 toplu değişimi betimler ve kaynaklı kanıtı değerlendirir (ayda bir; ağ yok, yapay zekâ yok).
+"""Neden motoru: TÜİK verisindeki 55 toplu değişimi betimler ve kaynaklı kanıtı değerlendirir (haftada bir; ağ yok, yapay zekâ yok).
 
 Kurallar docs/NEDEN_ARASTIRMASI.md içindedir. Üç parça sırayla çalışır:
   app/cause_sources.py  kaynak kataloğu geçerli mi
   app/cause_groups.py   grubun illeri, sonraki yıl geri dönüp dönmediği (hazineden ölçülür, neden değildir)
   app/cause_evidence.py alıntılar yılı, ürünü ve ölçüyü karşılıyor mu; güven düzeyi (G0–G4)
 
-Sonuç ayrı `cause.duckdb` dosyasındadır. Hafızaya yalnız "açıklandı" olan grup girer: ya güveni G3/G4 olacak ve neden-sonuç alıntısı
+Elle girilen kanıta, sunucunun Bakanlık belgelerinde bulduğu alıntılar (app/resmi_kanit.py) eklenir. Sonuç ayrı `cause.duckdb` dosyasındadır. Hafızaya yalnız "açıklandı" olan grup girer: ya güveni G3/G4 olacak ve neden-sonuç alıntısı
 bulunacak ya da nedeni resmî bir belge yazacak (editör kararı, 22 Aralık 2026). Kayıt hangi yolla girdiğini taşır. Kanıtı sonradan yetersiz kalan açıklama silinmez, geri çekilir. Hafızaya giren açıklamayı çözüm üretici
 (app/cozum_uretici.py) öteki araştırma kayıtları gibi kaynağıyla görür. `cause_evidence reverify` burada çağrılmaz: mgm.gov.tr'ye gider.
 
@@ -19,7 +19,7 @@ from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 
-from app import cause_evidence, cause_groups, cause_sources, knowledge
+from app import cause_evidence, cause_groups, cause_sources, knowledge, resmi_kanit
 
 V2_KATMAN = "Uzman araştırma motorları"
 ONEK = "neden:"
@@ -60,7 +60,8 @@ def hafizaya(hazine, gruplar, tanimlar, gun: date) -> dict:
 
 def calistir(out, hazine, klasor, tuik=None, gun=None, veri=None) -> dict:
     gun = gun or datetime.now(timezone.utc).date()
-    klasor, veri = Path(klasor), veri or cause_evidence.load()
+    klasor = Path(klasor)
+    veri = resmi_kanit.birlestir(veri or cause_evidence.load(), resmi_kanit.yukle(klasor))
     sorun = cause_sources.problems(cause_sources.load()) + cause_evidence.problems(veri)
     if sorun:
         raise SystemExit("neden motoru: " + "; ".join(sorun[:5]))

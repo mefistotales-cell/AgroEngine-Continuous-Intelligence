@@ -143,7 +143,7 @@ KESIF_SINIRI = 400_000
 
 # Döngü raporları: durum dosyasındaki ad → çıktı klasöründeki dosya. Buraya yazılmayan rapor sunucudan dışarı çıkmaz.
 RAPORLAR = {
-    "kaynak_kesfi": "kaynak-kesfi.json", "neden_motoru": "neden-motoru.json", "hedef_tazeleme": "hedef-tazeleme.json", "kuresel_kesif": "kuresel-kesif.json",
+    "kaynak_kesfi": "kaynak-kesfi.json", "neden_motoru": "neden-motoru.json", "resmi_kanit": "resmi-kanit.json", "hedef_tazeleme": "hedef-tazeleme.json", "kuresel_kesif": "kuresel-kesif.json",
     "onarim_kesfi": "onarim-kesfi.json", "onarim_adaylari": "onarim-adaylari.json", "derin_arastirma": "derin-arastirma.json",
     "v7_dogrulama": "v7-dogrulama.json", "patent_kanallari": "patent-kanallari.json", "tob_erisim": "tob-erisim.json",
     "tob_belge": "tob-belge.json", "devir_matrisi": "devir-matrisi.json", "bilgi_bekcisi": "bilgi-bekcisi.json", "ai_drafts": "drafts-report.json",
