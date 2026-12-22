@@ -86,6 +86,38 @@ def test_dosya_numarali_ve_ag_hatasina_dayanikli(monkeypatch, tmp_path):
         raise OSError("ağ yok")
     monkeypatch.setattr(u.cozum_kesfi, "kesfet", kopuk)
     d = u.dosya(ana, "pamuk", "drip irrigation cotton", Hafiza.ac(db))
-    assert [k["no"] for k in d] == [1, 2, 3, 4]
-    assert [k["tur"] for k in d] == ["ana araştırma", "bağlantılı araştırma", "Türkiye üretimi", "Türkiye iklimi"]
+    assert [k["no"] for k in d] == [1, 2, 3, 4, 5]
+    assert [k["tur"] for k in d] == ["ana araştırma", "bağlantılı araştırma", "Türkiye üretimi", "Türkiye iklimi", "Türkiye senaryosu"]
     assert d[1]["kaynak"] == "https://doi.org/10.5/0", "bulgusu okunmamış künye yazıya girmez"
+    assert d[4]["metin"].startswith("2 numaralı araştırmada pamuk veriminde ölçülen yüzde 9 artış")
+
+
+@pytest.mark.parametrize("metin, baslik, beklenen", [
+    ("Drip irrigation increased cotton yield by 12% compared with furrow irrigation.", "", ("pamuk", 12, 12)),
+    ("Biochar enhanced the cotton lint yield by 8.0–15.8%, 9.3–13.9% in 2013 and 2014.", "", ("pamuk", 8, 15.8)),
+    ("Straw incorporation increased the mean yield by 12% and 25%, respectively.", "Impact of wheat straw", ("buğday", 12, 25)),
+    ("Marketable fruit yields were 20% higher under the cover.", "White plastic in tomato", ("domates", 20, 20)),
+    ("Every 1% increase in rust severity reduced seed yield by 8.4%.", "Yield loss of lentil", None),
+    ("Fertilizer increased maize yield by 30% compared with the unfertilized control.", "", None),
+    ("The treatment increased cotton seed oil yield by 12%.", "", None),
+    ("Compost increased the radish yield by 10%.", "Composting olive mill waste", None),
+    ("The variety raised wheat and barley yield by 10%.", "", None),
+    ("Mulching increased tomato yield by 64%.", "", None),
+    ("Verim yüzde 12 arttı.", "Pamukta damla sulama", None),
+])
+def test_verim_artisi_yalniz_acik_ve_olagan_karsilastirmadan_okunur(metin, baslik, beklenen):
+    e = u.verim_artisi(metin, baslik)
+    assert (tuple(e.values()) if e else None) == beklenen
+
+
+def test_turkiye_senaryosunu_kod_hesaplar():
+    """"Uygulansa ne olur" sorusunun sayısı: araştırmadaki oran Türkiye'nin verimine ve hasat alanına uygulanır."""
+    k = [{"no": 1, "tur": "ana araştırma", "baslik": "Drip irrigation", "metin": "Drip irrigation increased cotton yield by 10%.", "kaynak": "x"}]
+    h = u._harita(str(u.MEDAS))["pamuk"]
+    s = u.turkiye_senaryosu(k, "pamuk")
+    ort = 1000 * h["toplam"] / h["hasat"]
+    assert s["tur"] == "Türkiye senaryosu" and s["kaynak"] == u.TUIK
+    assert f"(dekara {ort:.0f} kilogram) oranlanırsa dekara {ort / 10:.0f} kilogram ek ürün eder" in s["metin"]
+    assert f"toplam üretim artışı {u.buyukluk(h['toplam'] * .01)}, dörtte birine yayılması hâlinde {u.buyukluk(h['toplam'] * .025)} olur" in s["metin"]
+    assert u.turkiye_senaryosu(k, "buğday") is None, "konunun dışındaki ürün için senaryo kurulmaz"
+    assert u.turkiye_senaryosu([{**k[0], "tur": "Türkiye üretimi"}], "pamuk") is None

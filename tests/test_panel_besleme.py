@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from app import panel_besleme as pb, panel_rbac
+from app import makale, panel_besleme as pb, panel_rbac
 from app.analysis_queue import Queue
 
 YONETICI = panel_rbac.Actor("u1", "mustafa", "Yönetici", "yonetici", "session")
 
 
 def _yazi(baslik, **ek):
-    return {"status": "editor_review", "bicim": "makale-1", "baslik": baslik, "govde": "Giriş\n\nAra başlık\nMetin", "turkiye": "Türkiye'de suyu azaltabilir.",
+    return {"status": "editor_review", "bicim": makale.BICIM, "baslik": baslik, "govde": "Giriş\n\nAra başlık\nMetin", "turkiye": "Türkiye'de suyu azaltabilir.",
             "kaynaklar": ["https://doi.org/10.1/x"], "ulke": "Türkiye", "yil": "2026", "denetim": {"verdict": "uygun", "issues": []},
             "bolum_kaynaklari": [["Ara başlık", ["https://doi.org/10.1/x"]]], **ek}
 
@@ -28,6 +28,7 @@ def _arsiv(tmp_path, n=1):
                                       "sources": ["https://ec.europa.eu/a"], "category": "dunyadan"})
     k.done("yazi", "yenilik|eski", "g0", {"status": "editor_review", "baslik": "Eski biçim", "govde": "Sorun ne, neden oluyor\nMetin",
                                           "kaynaklar": ["https://doi.org/10.1/y"]})
+    k.done("yazi", "yenilik|makale-1", "g0", _yazi("Önceki makale biçimi", bicim="makale-1"))
     k.fail("yazi", "yenilik|gecmedi", "g1", "denetimden geçmedi", error_kind="quality")
     k.save()
     return db

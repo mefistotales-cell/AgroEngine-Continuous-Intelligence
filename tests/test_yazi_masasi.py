@@ -1,4 +1,4 @@
-"""Yazı masası: haber değerine göre seçim, uygulanabilirlik dosyası, yazı ve kuyruk (ağ ve model yok)."""
+"""Yazı masası: değerine göre seçim, uygulanabilirlik dosyası, yazı ve kuyruk (ağ ve model yok)."""
 from __future__ import annotations
 
 import json
@@ -47,7 +47,7 @@ def test_yazi_uygulanabilirlik_dosyasiyla_yazilir_ve_tekrar_yazilmaz(tmp_path):
     db = _hazir(tmp_path)
     r, cagri = _calis(db, yazi(ek="Su kullanımı yüzde 38 azaldı."))
     assert r["yazi"] == 1 and r["publish_enabled"] is False
-    assert [k["tur"] for k in cagri[0]["kaynaklar"]] == ["ana araştırma", "Türkiye üretimi", "Türkiye iklimi"], "pamuk haritası dosyada"
+    assert [k["tur"] for k in cagri[0]["kaynaklar"]] == ["ana araştırma", "Türkiye üretimi", "Türkiye iklimi", "Türkiye senaryosu"], "pamuk haritası dosyada"
     notlar = cagri[0]["notlar"]
     assert notlar["fayda"] == CIKTI["fayda"] and notlar["nasil_uygulanir"] == CIKTI["nasil_uygulanir"]
     assert "bilinmiyor" not in json.dumps(notlar, ensure_ascii=False) and "turkey_fit" not in notlar["yenilik"]

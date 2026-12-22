@@ -1,7 +1,7 @@
-"""Yazı masası: hazinedeki araştırmalardan yayımlanabilir, haber niteliğinde Türkçe araştırma yazısı.
+"""Yazı masası: hazinedeki araştırmalardan yayımlanabilir, bilimsel Türkçe makale.
 
 Akış (her çalışmada, süre bütçesi içinde):
-  1. Seçim: haber değeri yüksek araştırma önce (ürün Türkiye'de yetişiyor, tarlada denendi, etkisi ölçüldü, bir çiftçi
+  1. Seçim: değeri yüksek araştırma önce (ürün Türkiye'de yetişiyor, tarlada denendi, etkisi ölçüldü, bir çiftçi
      sorununa bağlı). Yalnız laboratuvar düzeyinde kalan ve genetiği değiştirilmiş ürün anlatan araştırma yazı olmaz: ikisinin de
      çiftçinin bugün uygulayacağı bir karşılığı yoktur (GDO'lu ürün yetiştirmek Türkiye'de yasaktır, 5977 sayılı Kanun).
   2. Uygulanabilirlik araştırması: benzer denemeler, hazinedeki ilgili bilgi, Türkiye üretimi ve iklimi (app/uygulanabilirlik.py).
