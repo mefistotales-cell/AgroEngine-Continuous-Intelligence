@@ -175,8 +175,81 @@ REPO_URL="https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligenc
 # Parquet 2. adım PR-2: önce archive/hazine/MANIFEST.json + Parquet (kur ile kurulum), manifest 404 ise eski research.duckdb.
 ARCHIVE_BASE_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive"
 
+# Kesintisiz kurulum (22 Aralık 2026). Kurulum, sürmekte olan döngünün kodunu değiştirmez: önce zamanlayıcı durur;
+# döngü sürüyorsa kurulum sunucuda ertelenir (agroengine-bekleyen-kurulum birimi) ve döngü bitince kendiliğinden
+# yapılır, iş akışı hatasız döner. Kurulum yarıda kalırsa kod önceki commit'e döner; zamanlayıcı her durumda yeniden açılır.
+KURULUM_DIR="${KURULUM_DIR:-/opt/agroengine/kurulum}"
+BEKLEYEN_UNIT=agroengine-bekleyen-kurulum
+dongu_mesgul() {
+  case "$(systemctl is-active agroengine-cycle.service 2>/dev/null || true)" in
+    active|activating|deactivating|reloading|refreshing) return 0 ;;
+  esac
+  return 1
+}
+zamanlayiciyi_ac() { systemctl start agroengine-cycle.timer >/dev/null 2>&1 || true; }
+kurulum_sonu() {
+  if [ "${KURULUM_TAMAM:-0}" != 1 ] && [ -n "${ONCEKI_KOD:-}" ]; then
+    echo "kurulum yarıda kaldı; kod önceki commit'e döndü: $ONCEKI_KOD"
+    git -C /opt/agroengine/app checkout --quiet --force "$ONCEKI_KOD" || true
+    printf '%s\n' "$ONCEKI_KOD" > /opt/agroengine/CODE_VERSION || true
+  fi
+  zamanlayiciyi_ac
+}
+
+kurulumu_ertele() {
+  local ref="$1"
+  say "Döngü sürüyor; kurulum döngü bitince sunucuda kendiliğinden yapılacak"
+  install -d -m 700 "$KURULUM_DIR"
+  # fetch kod ağacına dokunmaz, çalışan döngüyü etkilemez. Commit yoksa hata burada, iş akışında görünür.
+  git -C /opt/agroengine/app fetch --quiet origin "$ref"
+  # Ertelenen kurulumu da iş akışının çalıştırdığı main betiği yapar.
+  git -C /opt/agroengine/app fetch --quiet origin main
+  git -C /opt/agroengine/app show FETCH_HEAD:scripts/server/bootstrap.sh > "$KURULUM_DIR/bootstrap.sh.yeni"
+  bash -n "$KURULUM_DIR/bootstrap.sh.yeni"
+  mv -f "$KURULUM_DIR/bootstrap.sh.yeni" "$KURULUM_DIR/bootstrap.sh"
+  printf '%s\n' "$ref" > "$KURULUM_DIR/bekleyen-ref"
+  systemctl stop "$BEKLEYEN_UNIT.service" >/dev/null 2>&1 || true
+  systemctl reset-failed "$BEKLEYEN_UNIT.service" >/dev/null 2>&1 || true
+  systemd-run --quiet --unit="$BEKLEYEN_UNIT" --description="AgroEngine bekleyen kurulum" \
+    --setenv=DEPLOY_REF="$ref" --setenv=SSH_PORT="$SSH_PORT" \
+    /bin/bash "$KURULUM_DIR/bootstrap.sh" deploy-bekleyen
+  echo "bekleyen kurulum: $ref (izlemek için status adımı)"
+}
+
+# Ertelenen kurulum (sunucuda agroengine-bekleyen-kurulum birimi çalıştırır; iş akışında seçenek değildir).
+deploy_bekleyen() {
+  local ref="${DEPLOY_REF:?DEPLOY_REF gerekli (commit)}" bas=$SECONDS
+  trap zamanlayiciyi_ac EXIT
+  systemctl stop agroengine-cycle.timer >/dev/null 2>&1 || true
+  echo "döngünün bitmesi bekleniyor: $ref"
+  while dongu_mesgul; do
+    # Döngü en çok 4 saat sürer (TimeoutStartSec); 5 saatte bitmezse kurulum yapılmaz, zamanlayıcı açılır.
+    if [ $((SECONDS - bas)) -gt 18000 ]; then echo "döngü 5 saatte bitmedi; kurulum yapılmadı"; exit 1; fi
+    sleep 30
+  done
+  KURULUM_BEKLE=1 deploy
+  rm -f "$KURULUM_DIR/bekleyen-ref"
+  printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$ref" > "$KURULUM_DIR/son-kurulum"
+}
+
 deploy() {
   REF="${DEPLOY_REF:?DEPLOY_REF gerekli (commit)}"
+  # Zamanlayıcı kurulum boyunca durur; hata olursa da yeniden açılır.
+  trap zamanlayiciyi_ac EXIT
+  systemctl stop agroengine-cycle.timer >/dev/null 2>&1 || true
+  if dongu_mesgul; then
+    if [ "${KURULUM_BEKLE:-0}" = 1 ]; then
+      while dongu_mesgul; do sleep 30; done
+    else
+      kurulumu_ertele "$REF"
+      # Zamanlayıcıyı bekleyen kurulum açar; burada açılırsa yeni döngü kurulumla yarışır.
+      trap - EXIT
+      return 0
+    fi
+  fi
+  ONCEKI_KOD=$(git -C /opt/agroengine/app rev-parse HEAD 2>/dev/null || true)
+  KURULUM_TAMAM=0
+  trap kurulum_sonu EXIT
   say "Paketler"
   # poppler-utils: pdftotext (Adana Ticaret Borsası günlük işlem PDF'leri; app.open_data)
   apt-get -y -q install git python3-venv curl poppler-utils
@@ -237,6 +310,7 @@ deploy() {
   systemctl daemon-reload
   systemctl enable agroengine-cycle.timer && systemctl restart agroengine-cycle.timer  # değişen zamanlayıcı ayarı hemen geçerli
   systemctl enable --now agroengine-watch.timer
+  KURULUM_TAMAM=1
   if [ ! -f /var/lib/agroengine/service-start ]; then
     date -u +%Y-%m-%dT%H:%M:%SZ > /var/lib/agroengine/service-start
     chown agroengine:agroengine /var/lib/agroengine/service-start
@@ -328,6 +402,13 @@ status() {
   cat /var/lib/agroengine/github-kick.json 2>/dev/null && echo || echo "henüz tetikleme yapılmadı"
   say "Servis"
   systemctl status agroengine-cycle.service --no-pager -n 0 2>&1 | head -8 || true
+  say "Kurulum"
+  echo "kod: $(cut -c1-7 /opt/agroengine/CODE_VERSION 2>/dev/null || echo yok)"
+  if [ -s "$KURULUM_DIR/bekleyen-ref" ]; then
+    echo "bekleyen kurulum: $(cut -c1-7 "$KURULUM_DIR/bekleyen-ref") ($(systemctl is-active "$BEKLEYEN_UNIT.service" 2>/dev/null || true))"
+    journalctl -u "$BEKLEYEN_UNIT.service" --no-pager -n 5 -o cat 2>/dev/null || true
+  fi
+  cat "$KURULUM_DIR/son-kurulum" 2>/dev/null || true
   say "Servis başlangıcı (kesintisiz çalışma bu andan sayılır)"
   cat /var/lib/agroengine/service-start 2>/dev/null || echo "kurulmadı"
   say "Son kalp atışları"
@@ -726,6 +807,7 @@ case "$STEP" in
   disable-password) disable_password ;;
   prune-ports) prune_ports ;;
   deploy) deploy ;;
+  deploy-bekleyen) deploy_bekleyen ;;
   services) services ;;
   status) status ;;
   ai-anahtar) ai_durum ;;
