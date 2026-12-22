@@ -31,8 +31,14 @@ def ortam(tmp_path, monkeypatch):
     return tmp_path
 
 
-def _calis(d, *talepler, simdi=T0, hata=None):
+def _calis(d, *talepler, simdi=T0, hata=None, birlesim_hatasi=None):
     def rota(yuk, system=None, validate=None):
+        birlesim = system.startswith(tm.BIRLESTIR)
+        if birlesim:
+            rota.birlesim = json.loads(yuk)
+            if birlesim_hatasi:
+                raise RuntimeError(birlesim_hatasi)
+            return json.dumps({"talepler": [t for t in talepler if isinstance(t, dict) and t.get("tur") == "birlestir"] or [{}]})
         rota.yuk = json.loads(yuk)
         if hata:
             raise RuntimeError(hata)
@@ -137,13 +143,26 @@ def test_kendi_urettiklerini_gorur_ve_birlestirip_yeni_sonuc_ister(ortam):
     """Editör yönü (22 Aralık 2026): "ürettiklerinden farklı sonuçlar çıkarmaya devam etsin"."""
     _ciktilar(ortam / "h.duckdb")
     r, rota = _calis(ortam, BIRLES)
-    gorulen = rota.yuk["urettiklerimiz"]
+    gorulen = rota.birlesim["urettiklerimiz"]
+    assert gorulen == rota.yuk["urettiklerimiz"] and r["birlesim"] == 1
     assert {c["baslik"] for c in gorulen} == {"Az suyla mısır", "Kaba yem açığı"} and [c["no"] for c in gorulen] == ["Ç1", "Ç2"]
     assert next(c["oz"] for c in gorulen if c["tur"] == "yazı").startswith("Su çiçeklenmeye ayrıldı"), "yazının çözüm bölümü taşınır"
     konu = json.loads((ortam / "havuz.json").read_text(encoding="utf-8"))["konular"][r["istenen"][0]["hedef"]]
     assert konu["dayanak"] == ["c1", "y1"] and konu["fikir"] == BIRLES["fikir"] and konu["durum"] == "aranacak" and konu["isteyen"] == arastirma_havuzu.ISTEYEN
     r, rota = _calis(ortam, {**BIRLES, "arama": "sorghum drought feed", "dayanak": ["Ç2", "Ç1"]}, simdi=T0 + timedelta(hours=2))
     assert r["elenen"][0]["neden"] == "bu çıktılar daha önce birleştirildi" and rota.yuk["onceki_talepler"][0]["sonuc"] == "aranacak, 0 yayın"
+    assert rota.birlesim["birlestirilmis"] == [["Az suyla mısır", "Kaba yem açığı"]] or rota.birlesim["birlestirilmis"] == [["Kaba yem açığı", "Az suyla mısır"]]
+
+
+def test_birlestirme_ayri_cagridir_hatasi_talepleri_dusurmez(ortam):
+    """22 Aralık 2026 denemesi: uzun talimatın içinde bir madde iken yapay zekâ 19 çıktıyı gördü, hiçbirini birleştirmedi."""
+    assert "birlestir" not in tm.SISTEM.replace("birlestirilmis", "")
+    r, rota = _calis(ortam, YAYIN)
+    assert not hasattr(rota, "birlesim"), "iki çıktı yokken çağrı harcanmaz"
+    _ciktilar(ortam / "h.duckdb")
+    r, _ = _calis(ortam, {**YAYIN, "arama": "goat milk cheese market"}, BIRLES, simdi=T0 + timedelta(hours=2), birlesim_hatasi="HTTP 500")
+    assert [t["tur"] for t in r["istenen"]] == ["yayin"] and r["birlesim_hatasi"] == "HTTP 500"
+    assert len(json.loads((ortam / "talep.json").read_text(encoding="utf-8"))["talepler"]) == 2
 
 
 @pytest.mark.parametrize("degis, neden", [({"dayanak": ["Ç1", "Ç1"]}, "en az iki"), ({"dayanak": ["Ç1", "Ç99"]}, "en az iki"), ({"dayanak": "Ç1"}, "en az iki"),

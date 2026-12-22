@@ -393,10 +393,11 @@ def test_birlesen_fikir_yayinlarla_sinanir_ve_kayda_girer(kur):
 def test_yapay_zekanin_istedigi_konu_birikenlerin_arkasinda_beklemez(kur, monkeypatch):
     calis, _, _, durum = kur
     d = ah.durum_oku(durum, GUN)
-    for i, ad in enumerate(["soil cover crop", "goat feed barley", "olive pruning timing"]):
-        ah.ekle(d, [{"ad": ad, "arama": ad, "boyut": "iklim"}], "cozum", ah.ISTEYEN if i == 2 else "önceki sonuç", GUN)
+    for i, ad in enumerate(["soil cover crop", "goat feed barley", "olive pruning timing", "silage deficit irrigation"]):
+        ah.ekle(d, [{"ad": ad, "arama": ad, "boyut": "iklim"}], "cozum", ah.ISTEYEN if i > 1 else "önceki sonuç", GUN)
+    d["konular"][list(d["konular"])[-1]].update(fikir="Az suyla silaj", dayanak=["a", "b"], dayanak_basliklari=["A", "B"])
     ah.durum_yaz(durum, d)
     sira = []
     monkeypatch.setattr(ah.mp, "openalex_ara", lambda ist, arama, n, yildan: sira.append(arama) or [])
     calis(Model(), Model())
-    assert sira[0] == "olive pruning timing"
+    assert sira[0] == "silage deficit irrigation" and sira.index("olive pruning timing") == 2, "birleşen fikir en önde, istenen ile biriken dönüşümlü"
