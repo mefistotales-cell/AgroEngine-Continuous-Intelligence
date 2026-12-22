@@ -1,7 +1,6 @@
 """Uygulanabilirlik dosyası: benzer denemeler, hazinedeki bilgi, Türkiye üretimi ve iklimi (ağ yok, gerçek TÜİK verisi)."""
 from __future__ import annotations
 
-import json
 import re
 
 import pytest
@@ -122,17 +121,3 @@ def test_turkiye_senaryosunu_kod_hesaplar():
     assert f"toplam üretim artışı {u.buyukluk(h['toplam'] * .01)}, dörtte birine yayılması hâlinde {u.buyukluk(h['toplam'] * .025)} olur" in s["metin"]
     assert u.turkiye_senaryosu(k, "buğday") is None, "konunun dışındaki ürün için senaryo kurulmaz"
     assert u.turkiye_senaryosu([{**k[0], "tur": "Türkiye üretimi"}], "pamuk") is None
-
-
-def test_dunya_verimi_son_ortak_yildan_ve_dekara(tmp_path):
-    import duckdb
-    db = tmp_path / "h.duckdb"
-    with duckdb.connect(str(db)) as c:
-        c.execute("CREATE TABLE indicator_observations(identity VARCHAR, metric VARCHAR, region VARCHAR, period VARCHAR, payload JSON)")
-        for ulke, yil, deger in (("Türkiye", "2023", 4400), ("ABD", "2023", 2830), ("Mısır", "2023", 3030), ("Türkiye", "2024", 4800), ("ABD", "2024", 2860)):
-            c.execute("INSERT INTO indicator_observations VALUES (?,?,?,?,?)", [ulke + yil, "crop_yield", ulke, yil, json.dumps(
-                {"subject": "cotton", "unit": "kg/ha", "value": str(deger), "source": "https://www.fao.org/faostat/en/#data/QCL?area=1"})])
-    d = u.dunya_verimi("cotton fields", db)
-    assert [k["tur"] for k in d] == ["Dünya verimi"] and d[0]["yil"] == "2023", "üç ülkenin olmadığı yıl kıyaslanmaz"
-    assert d[0]["metin"].endswith("Türkiye dekara 440 kilogram, Mısır dekara 303 kilogram, ABD dekara 283 kilogram.")
-    assert u.dunya_verimi("tea leaves", db) == [] and u.dunya_verimi("cotton", tmp_path / "yok.duckdb") == []

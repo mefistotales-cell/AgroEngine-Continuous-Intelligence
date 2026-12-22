@@ -62,7 +62,7 @@ PLANLAR = {
     },
     "sorun": {
         "neden": "Sorunun nedenleri zincir hâlinde: hangi neden hangi sonucu doğuruyor",
-        "cozum": "Çözümler, denendiği yerde ne değiştirdiği ve her birinin zincirin hangi halkasını kırdığı; aynı sorunu dünyada hangi ülkelerin nasıl aştığı",
+        "cozum": "Çözümler, denendiği yerde ne değiştirdiği ve her birinin zincirin hangi halkasını kırdığı; bunların dünyada işe yaradığı yerde nasıl uygulandığı",
         "turkiye": "Çözümlerin Türkiye'de uygulanması hâlinde üreticide, tüketicide ve üretimde ne olacağı" + _TURKIYE,
         "uygulama": "Çiftçinin, birliğin ve kurumun sırayla atabileceği adımlar ve örnek proje: kim, nereden başlar, ne yapar, ne kazanır",
     },
@@ -100,9 +100,13 @@ SISTEM = (
     "- Kaynak cümlesini çevirip aktarma, kendi cümlenle anlat. notlar içinde \"öneri\" diye işaretlenen madde araştırma sonucu değildir; "
     "yalnız olasılık kipiyle ve araştırmaya mal etmeden yaz.\n"
     "KAPSAM\n"
-    "- Yazı dünyadan başlar, Türkiye'ye varır: yöntem hangi ülkelerde, hangi iklimde işe yaradı, orada ne değişti. Kaynaklarda birden çok ülke varsa en az "
-    "ikisini karşılaştır. \"Dünya verimi\" kaynağı verilmişse Türkiye'nin öteki ülkelere göre yerini bir cümleyle söyle.\n"
-    "- Türkiye'yi tek bir yöreyle anlatma: kaynaktaki üretim payına ve yağışa göre farklı bölge ve illeri an.\n"
+    "- Çözümü dünyanın neresinde denenmişse oradan al; anlatı o yerde işe yarayan uygulamadan Türkiye'de nasıl yapılacağına ilerler.\n"
+    "- Karşılaştırma yapma: ülkeleri, bölgeleri ve illeri yan yana koyma, sıralama; Türkiye'yi başka ülkelerle kıyaslama, geride ya da önde deme.\n"
+    "- Türkiye'yi tek bir yöreyle anlatma; yöntemin uyduğu farklı bölge ve illeri kaynaktaki üretim ve yağış bilgisine göre an.\n"
+    "UYGULANABİLİRLİK\n"
+    "- Okur yazıyı bitirdiğinde ne yapacağını bilmeli: yöntem hangi üründe, hangi illerde, hangi koşulda uygulanır; işe kim başlar, ne gerekir, hangi "
+    "sırayla ne yapılır, sonuç nerede görülür. Kaynaktaki uygulama biçimini, zamanını ve koşulunu günlük dille ver.\n"
+    "- Küçük işletmenin de yapabileceği yolu göster: küçük alanda deneme, ortak makine, birlik ya da kooperatifle uygulama.\n"
     "TÜRKİYE\n"
     "- turkiye bölümü beklenen sonuçla başlar ve sonuçları anlatır: hangi üründe, hangi illerde, ne ölçüde, hangi soruna çözüm. Araştırmada ölçülen "
     "etkiyi Türkiye üretim ve iklim bilgisiyle buluştur. \"Türkiye senaryosu\" kaynağı verilmişse içindeki hesabı kullan.\n"
@@ -154,6 +158,9 @@ EKSIK = re.compile("|".join((
     r"(?:doğrulan|araştırıl|incelen|sınan|kanıtlan)(?:ması gerek|mesi gerek|malı|meli)", r"bilinm(?:iyor|emekte|ez|eyen)|belirsiz(?:dir|liğini koru)|(?<!\w)(?:net|açık|kesin|belli) değil",
     r"(?:araştırma|çalışma|deneme|derleme|makale)\w*\s+(?:\w+\s+)?(?:sınırlılı|kısıtı|kısıtlılı|zayıf yön)", r"varsayım\s*:|(?<!\w)özet(?:te|inde|e göre|ine göre)(?!\w)|tam metin",
     r"(?:verilen|eldeki|bu|numaralı) kaynak(?:lar)?(?:da|a göre)|kaynaklarda (?:yer|geç|bulun|belirt)")))
+# Ülke karşılaştırması yazılmaz (editör yönü, 22 Aralık 2026). Çiftçinin iki yöntemi kendi tarlasında kıyaslaması serbesttir.
+KIYAS = re.compile(r"dünya ortalama|(?:diğer|öteki|başka|gelişmiş|bu|avrupa|komşu) ülkeler\w*\s+(?:göre|kıyasla|karşı|oranla)|"
+                   r"türkiye\w*'?\w*\s+(?:[\w']+\s+){0,4}(?:geride|gerisinde|önünde|ilerisinde|üstünde yer|altında kal)|türkiye\w*'?\w*\s+(?:göre|kıyasla)|dünya(?:da|nın) \w+ sırada")
 YAPAY_ZEKA = re.compile(r"yapay zek|artificial intelligence|machine learning|deep learning|neural network|\bai\b", re.I)
 TURKIYE = re.compile(r"türkiye|çukurova|ülkemiz")
 TURKIYE_HUKUM = re.compile(r"(?:uygulan|kullanıl|yapıl|denen|bilin|üretil|yetiştiril)(?:[ıiuü]yor değil|m(?:[ıiuü]yor|[ae][dmyz]))|yaygın değil|(?:bulun|rastlan)m(?:[ıu]yor|a(?:makta|mış|z|dı))|"
@@ -235,7 +242,7 @@ def tekrarlar(metin: str) -> list[str]:
 def _cumle_onar(c: str, plan: str, izinli: str, onceki: list) -> str:
     """Kusurlu cümle için boş metin, sağlam cümle için kendisi."""
     kucuk, duz = _kucuk(c), atifsiz(c)
-    if ("?" in c or EKSIK.search(kucuk) or INGILIZCE.search(kucuk) or (TURKIYE.search(kucuk) and TURKIYE_HUKUM.search(kucuk))
+    if ("?" in c or EKSIK.search(kucuk) or KIYAS.search(kucuk) or INGILIZCE.search(kucuk) or (TURKIYE.search(kucuk) and TURKIYE_HUKUM.search(kucuk))
             or (plan == "kesif" and NEDEN_HUKMU.search(kucuk)) or kaynaksiz_sayilar([duz], izinli) or tekrarlar("\n".join([*onceki, duz]))[-1:] == [duz]):
         return ""
     onceki.append(duz)
@@ -305,6 +312,9 @@ def suzgec(y, plan: str, kaynaklar: list[dict], notlar: str = "") -> list[str]:
     eksik = [c for c in cumle if EKSIK.search(_kucuk(c))]
     if eksik:
         sorun.append("Kaynak, kanıt, veri ya da araştırma yokluğundan, belirsizlikten veya özetten söz eden cümleyi çıkar: " + " | ".join(c[:140] for c in eksik[:3]))
+    kiyas = [c for c in cumle if KIYAS.search(_kucuk(c))]
+    if kiyas:
+        sorun.append("Ülke karşılaştırması var; karşılaştırmayı çıkar, nasıl uygulanacağını anlat: " + " | ".join(c[:140] for c in kiyas[:3]))
     hukum = [c for c in cumle if TURKIYE.search(_kucuk(c)) and TURKIYE_HUKUM.search(_kucuk(c))]
     if hukum:
         sorun.append("Türkiye hakkında kesin hüküm var; olasılık kipiyle yaz ya da çıkar: " + " | ".join(c[:140] for c in hukum[:3]))
@@ -364,7 +374,7 @@ def _kaynak_sorunlari(y, kaynaklar, notlar) -> list[str]:
     hepsi = " ".join([*metinler.values(), notlar])
     if set(atiflar(govde(y))) - set(metinler):
         sorun.append(f"Verilmeyen kaynak numarası kullanılmış; kaynaklar 1-{len(metinler)} arasında")
-    yayin = {k["no"] for k in kaynaklar if not k["tur"].startswith(("Türkiye", "Dünya", ANA_VERI)) and k["no"] not in y["ilgisiz_kaynak"]}
+    yayin = {k["no"] for k in kaynaklar if not k["tur"].startswith(("Türkiye", ANA_VERI)) and k["no"] not in y["ilgisiz_kaynak"]}
     if len(yayin) > 1 and len(yayin & {n for b in y["bolumler"] for n in b["kaynak"]}) < 2:
         sorun.append("Yazı tek araştırmaya dayanıyor; en az iki araştırmayı birbirine bağla")
     kaynaksiz = [b["tur"] for b in y["bolumler"] if b["tur"] in KAYNAKLI and not b["kaynak"]]
@@ -389,7 +399,7 @@ def _kanit(y, kaynaklar, bolumler=None) -> dict:
     turler = {b["tur"] for b in y["bolumler"]} if bolumler is None else set(bolumler)
     anilan = {1, *(n for b in y["bolumler"] if b["tur"] in turler for n in b["kaynak"])}
     turkiye = bolumler is None or turler & {"turkiye", "uygulama", "bulgular"}
-    parca = [(k, m[i:i + 1900]) for k in kaynaklar if k["no"] in anilan or (turkiye and k["tur"].startswith(("Türkiye", "Dünya")))
+    parca = [(k, m[i:i + 1900]) for k in kaynaklar if k["no"] in anilan or (turkiye and k["tur"].startswith("Türkiye"))
              for m in [_kaynak_metni(k)] for i in range(0, len(m), 1900)]
     return {"sources": [{"url": k["kaynak"], "excerpt": f"[{k['no']}] {m}"} for k, m in parca]}
 

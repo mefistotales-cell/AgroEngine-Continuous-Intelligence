@@ -309,3 +309,10 @@ def test_buyuk_yazi_kesilmeden_parca_parca_denetlenir():
     denetci = _denetci(*[UYGUN] * (len(parcalar) - 1), DUZELT)
     d = m._denetle(y, buyuk, {}, denetci, "deepseek", None)
     assert d["verdict"] == "düzeltilmeli" and d["issues"] == DUZELT["issues"] and len(denetci.cagri) == len(parcalar)
+
+
+@pytest.mark.parametrize("cumle", ["Türkiye bu alanda İspanya'nın gerisinde kaldı.", "Verim öteki ülkelere göre düşük kaldı.", "Bu değer dünya ortalamasını aştı."])
+def test_ulke_karsilastirmasi_yaziya_girmez(cumle):
+    assert "Ülke karşılaştırması" in _sorun(yazi(ek=cumle))
+    yeni, cikan = m.onar(m.coz(json.dumps(yazi(ek=cumle))), "arastirma", KAYNAK)
+    assert cikan == [cumle] and m.suzgec(yeni, "arastirma", KAYNAK) == []

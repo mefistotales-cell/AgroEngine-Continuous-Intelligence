@@ -10,6 +10,7 @@ Editör yönü, 22 Aralık 2026. Bütün motorlar, yapay zekâ adımları ve yaz
 
 **Kapsam (editör yönü, 22 Aralık 2026): dünya geneli ve bütün Türkiye.** Araştırma tek bir ülkeye ya da yöreye bağlanmaz. Çözüm dünyanın
 her yerinde aranır; Türkiye'nin hangi bölgesinde nasıl işe yarayacağı yazılır. Hiçbir bölgeye sıralamada öncelik verilmez.
+Yazıda ülke ya da bölge karşılaştırması yapılmaz; uygulanabilirlik anlatılır: nerede, kim, nasıl.
 
 ## Uzun vadeli hedef: başvuru kurumu
 

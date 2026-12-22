@@ -199,13 +199,13 @@ def notlar(sorun, y) -> dict:
     return {"ciftci_sorunu": sorun["sorun"], **{k: [madde(x) for x in y[k]] for k in LISTELER}, **{k: y[k] for k in MADDELER}, "ornek_proje": y["proje"]}
 
 
-def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None, db=None) -> dict:
+def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None) -> dict:
     """Çözümleme + yazı. Geçmezse ValueError, sağlayıcı ya da süre yetmezse RuntimeError; yarım kalan yazı hatanın `kalan` alanındadır."""
     if kalan:
         ek = {k: kalan[k] for k in ("cozumleme", "kaynaklar")}
     else:
         ek = {"cozumleme": cozumle(sorun, bulgu, rota, onceki),  # bulgu numaraları değişmez, Türkiye bilgisi sona eklenir
-              "kaynaklar": uygulanabilirlik.dosya(bulgu, f"{sorun['urun'] or ''} {sorun['sorun']}", db=db)}
+              "kaynaklar": uygulanabilirlik.dosya(bulgu, f"{sorun['urun'] or ''} {sorun['sorun']}")}
     try:
         return {**makale.yaz("sorun", ek["kaynaklar"], notlar(sorun, ek["cozumleme"]), rota, denetci, bitis, kalan), **ek}
     except (makale.YaziReddi, makale.YaziBekliyor) as h:
@@ -264,7 +264,7 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
         gorev = kuyruk.get(TUR, s["id"]) or {}
         eski = {k: v for k, v in (gorev.get("result") or {}).items() if k != "kalan"}
         try:
-            cikti = uret(s, bulgu, rota, denetci, (eski.get("govde") or "")[:6000], basla + butce_s, makale.kalan_yazi(gorev, girdi), hazine_db)
+            cikti = uret(s, bulgu, rota, denetci, (eski.get("govde") or "")[:6000], basla + butce_s, makale.kalan_yazi(gorev, girdi))
         except ValueError as h:
             kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="quality", partial={**eski, "kalan": getattr(h, "kalan", None)})
             rapor["denetimden_gecmedi"] += 1
