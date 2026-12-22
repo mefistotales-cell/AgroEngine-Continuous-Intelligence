@@ -35,13 +35,15 @@ KINDS = {
     "gap_closure": ("gap_id", "status", "evidence_class", "verification"),
     "market_price": ("product", "market", "date", "unit", "price_class", "trade_status"),
     "discovery": ("title", "subjects", "finding", "evidence", "measures"),
+    "verification": ("title", "finding", "verdict", "checks"),
 }
 KIND_TR = {"technology": "teknoloji", "policy": "politika ve destek", "research": "araştırma / saha denemesi",
            "production_cost": "üretim maliyeti", "investment": "yatırım", "institutional_gap": "Türkiye eksiği",
            "editor_correction": "editör düzeltmesi", "recommendation_outcome": "öneri ve sonucu",
            "source_reliability": "kaynak güvenilirliği", "development": "gelişme (haber)",
            "feed_nutrient": "yem besin değeri", "gap_closure": "eksik kapanışı",
-           "market_price": "borsa ve kurum fiyatı", "discovery": "sistemin kendi bulgusu (veriden)"}
+           "market_price": "borsa ve kurum fiyatı", "discovery": "sistemin kendi bulgusu (veriden)",
+           "verification": "kendi bulgusunun doğrulaması"}
 # Sistem ölçümü ve editör kaydı dış kaynak gerektirmez; diğer her şey kaynaklı olmalı.
 SOURCE_OPTIONAL = {"source_reliability", "editor_correction", "recommendation_outcome"}
 INVESTMENT_OUTCOMES = {"başarılı", "başarısız", "sürüyor", "belirsiz"}
