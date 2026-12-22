@@ -629,9 +629,28 @@
       "varsayılan": 1.0,
       "usda.gov": 5.0
     },
-    "b_approved_drafts_week": 2
+    "b_approved_drafts_week": 2,
+    "solved_problems": null
   },
   "targets": [
+    {
+      "id": "solved_problems",
+      "name": "Asıl hedef: nedeni, çözümü ve projesi yazılıp bağımsız denetimden geçen çiftçi sorunu (31 sorundan)",
+      "value": null,
+      "target": 31,
+      "due": "2027-01-07",
+      "status": "ölçülmüyor (veri yok)"
+    },
+    {
+      "id": "a1_consistent_records",
+      "name": "5.000 hedefi: resmî kaynakla eşleşen ve tutarlı Türkiye kaydı (tek köken; bağımsız doğrulama değildir)",
+      "value": 305119,
+      "target": 5000,
+      "due": "2027-01-07",
+      "expected_by_now": 2419,
+      "percent_of_target": 6102.4,
+      "status": "yolunda"
+    },
     {
       "id": "a2_independent_verified",
       "name": "A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda)",
@@ -824,9 +843,9 @@
   },
   "not_measured": [
     {
-      "id": "solutions",
-      "name": "Uygulanabilir çözüm önerisi",
-      "reason": "Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek."
+      "id": "approved_solutions",
+      "name": "Editörün onayladığı çözüm yazısı",
+      "reason": "Onay kaydı panelin kendi veritabanındadır (döngü kullanıcısı okuyamaz); sayı panelin Genel Bakış ekranında gösterilir."
     },
     {
       "id": "backup_success",
@@ -852,6 +871,6 @@
     "ölçülen haftalık hız (son 7 gün)": 0,
     "uyarı": "ERKEN UYARI: ölçülen haftalık hız 0 < gereken 299.7; 700 hedefi bu hızla tutmaz"
   },
-  "rule": "Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.",
+  "rule": "Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.",
   "publish_enabled": false
 }

@@ -1,6 +1,6 @@
 # Hedef ilerlemesi — 2026-12-22
 
-Hedefe yalnızca 'doğrulandı' ve 'editör onaylı' benzersiz kayıtlar sayılır; aday ve künye ayrı raporlanır.
+Asıl hedef çözülen çiftçi sorunudur. 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı kayıtla ölçülür; 'doğrulandı' ve 'editör onaylı' kayıtlar ayrı satırdadır, aday ve künye hiçbirine sayılmaz.
 
 Durumlara göre kayıtlar: aday 42227, künye 600, doğrulandı 68, editör onaylı 15
 
@@ -8,7 +8,7 @@ Durumlara göre kayıtlar: aday 42227, künye 600, doğrulandı 68, editör onay
 
 **A türü (sayısal resmî veri) — üç sayı ayrı:**
 - A2 doğrulandı (bağımsız iki köken; Türkiye için pratikte USDA PSD): 66 — toleranslar %: varsayılan 1, usda.gov 5
-- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %92.1, 81 ilin %0.0'i, 23 ürünün %0.0'i tam kapsandı. Hücrelerinin en az %90'ı kapsanan il 63, ürün 14. Kayıt sayısı (bilgi, hedef değil): 305119
+- A1 kaynakla eşleşti ve tutarlı — hedef kapsam (81 il × 23 ürün (editör onaylı) × 2015–2025): hücre %92.1, 81 ilin %0.0'i, 23 ürünün %0.0'i tam kapsandı. Hücrelerinin en az %90'ı kapsanan il 63, ürün 14. Kayıt sayısı (5.000 hedefinin ölçüsü; iki kaynaklı doğrulama değildir): 305119
 - Aktarım tutarlılığı (aynı kökenli yayıncılar, ör. FAO–TÜİK; bağımsız köken yoksa; hiçbir hedefe sayılmaz): 310
 - A1 editör incelemesinde (testten kalan / sıçrama işaretli; sayılmaz): tutarlılık testinden kaldı 8, sıçrama işaretli 13162, 3775 grupta
 - A1 test edilemedi (sayılmaz): 186758 (meyve vermeyen ağaç 40021, ekilen alan 55814, sebze 11882, kapsam dışı ürün 65995, kapsam dışı yıl 6422, üçlü eksik 6624)
@@ -40,6 +40,8 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 
 | Hedef | Değer | Hedef (tarih) | Beklenen | Durum |
 |---|---|---|---|---|
+| Asıl hedef: nedeni, çözümü ve projesi yazılıp bağımsız denetimden geçen çiftçi sorunu (31 sorundan) | — | 31 (2027-01-07) | — | ölçülmüyor (veri yok) |
+| 5.000 hedefi: resmî kaynakla eşleşen ve tutarlı Türkiye kaydı (tek köken; bağımsız doğrulama değildir) | 305119 | 5000 (2027-01-07) | 2419 | yolunda |
 | A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda) | 66 | 300 (2027-01-07) | 145 | geride |
 | A1 kapsam: 81 il × 23 ürün (editör onaylı) × 2015–2025 hücrelerinin 'eşleşti ve tutarlı' yüzdesi (üretimi olan hücreler) | 92.1 | 100 (2027-01-07) | — | geride |
 | A1 kapsam: 81 ilin tam kapsanan yüzdesi | 0.0 | 100 (2027-01-07) | — | geride |
@@ -62,7 +64,7 @@ Yem besin değeri kaydı (aday, makale tablolarından; doğrulanmış sayılmaz)
 | Ekonomik fizibilite çalışması (hesaplanan, kaynaklı girdiler) | 1 | 25 (2027-06-07) | 2 | geride |
 
 Ölçülmeyen hedefler:
-- Uygulanabilir çözüm önerisi: Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek.
+- Editörün onayladığı çözüm yazısı: Onay kaydı panelin kendi veritabanındadır (döngü kullanıcısı okuyamaz); sayı panelin Genel Bakış ekranında gösterilir.
 - Haftalık yedekleme başarısı: Sağlık kontrolü raporunda ölçülür (GitHub Releases); hazinede değil.
 
 **Onay hızı (700 hedefi, 2027-01-07):** bu hafta editörün onayladığı kayıt sayısı (son 7 gün, 700 tanımı, tekil): 0
