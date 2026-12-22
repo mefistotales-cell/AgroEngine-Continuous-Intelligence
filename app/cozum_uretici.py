@@ -144,6 +144,9 @@ def suzgec(y, bulgular, kaynak_metin) -> list[str]:
     return sorun
 
 
+ARAMA_ADRESI = re.compile(r"https?://api\.[^?]*/works/?(?:\?.*)?")
+
+
 def _kunye(e):
     p = e["payload"]
     parca = [p.get("title") or p.get("name"), p.get("finding") or p.get("description")]
@@ -159,6 +162,7 @@ def bulgular(sorun, kayitlar, hafiza) -> tuple[list[dict], set[str]]:
     out, gorulen = [], set()
 
     def ekle(metin, kaynaklar, baslik=None, yil=None):
+        kaynaklar = [k for k in kaynaklar if not ARAMA_ADRESI.fullmatch(k)]  # sayım kaydının arama adresi okura kaynak diye gösterilmez
         if len(out) < EN_COK_BULGU and kaynaklar and kaynaklar[0] not in gorulen:
             gorulen.add(kaynaklar[0])
             out.append({"tur": "araştırma bulgusu", "baslik": baslik or "Araştırma", "yil": yil, "metin": metin, "kaynak": kaynaklar[0]})
@@ -169,7 +173,7 @@ def bulgular(sorun, kayitlar, hafiza) -> tuple[list[dict], set[str]]:
             ekle(_kunye(e), e["sources"], e["payload"].get("title"), e["payload"].get("year"))
     sorgu = " ".join([sorun["sorun"], *sorun["cozum_yonleri"]])
     for k in hafiza.cagir(sorgu, ("research", "technology", "policy", "institutional_gap"), limit=8) if dogrudan else []:
-        ekle(k["ozet"], k["kaynaklar"])
+        ekle(k["ozet"], k["kaynaklar"], k.get("baslik"))
     return out, {e["payload"]["gorev_id"] for e in ek}
 
 

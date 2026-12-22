@@ -317,3 +317,9 @@ def test_ulke_karsilastirmasi_yaziya_girmez(cumle):
     assert "Ülke karşılaştırması" in _sorun(yazi(ek=cumle))
     yeni, cikan = m.onar(m.coz(json.dumps(yazi(ek=cumle))), "arastirma", KAYNAK)
     assert cikan == [cumle] and m.suzgec(yeni, "arastirma", KAYNAK) == []
+
+
+def test_cikan_cumleye_baglanan_cumle_de_cikar():
+    y = {"giris": "Gelir yüzde 40 arttı. Bu, yayımın gücünü gösterir. Toprak suyu tutar.", "bolumler": [], "sonuc": "Bu, bir başlangıçtır."}
+    yeni, cikan = m._cikar(y, lambda alan, c: "" if "40" in c else c)
+    assert yeni["giris"] == "Toprak suyu tutar." and yeni["sonuc"] == "Bu, bir başlangıçtır." and len(cikan) == 2

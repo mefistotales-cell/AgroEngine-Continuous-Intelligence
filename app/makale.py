@@ -35,6 +35,7 @@ from app.yenilik_takibi import _json, kaynaksiz_sayilar
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 BICIM = "anlati-1"  # yazı biçimi kuyruk anahtarına girer: biçim değişince eski biçimdeki yazılar yeniden yazılır
 EN_AZ_YAZI, EN_COK_YAZI, EN_AZ_BOLUM, EN_COK_TUR = 2500, 9000, 200, 3
+EN_COK_BAKIS = 3  # bir turda ön bakış ve asıl denetim birlikte
 BASLIK_SINIRI = (20, 160)
 TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sayısı: üstündeyse aynı bilgi yineleniyordur
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
@@ -134,7 +135,7 @@ DENETIM = (
     "describes the results expected if the method were applied in Turkey. Compare the draft with the numbered source excerpts. Report ONLY these errors: (1) a "
     "statement about the research, a number, a place or a crop that the excerpts contradict or do not contain; (2) a result attributed to the wrong "
     "study; (3) a correlation written as a cause, or a laboratory or greenhouse result written as a field result; (4) a definite statement "
-    "about Turkey (current practice, institutional decisions, prices, guaranteed results) that no excerpt supports. Conditional or expected results for "
+    "about Turkey (current practice, institutional decisions, prices, guaranteed results) that no excerpt supports; (5) an invented person, visit, meeting or conversation told as if it happened. Conditional or expected results for "
     "Turkey ('uygulanması hâlinde', 'uygulanırsa', 'beklenir', 'öngörülür', -abilir/-ebilir), how they would develop over the years as the method spreads, and "
     "general explanations of how a method works, scene-setting and everyday farming knowledge are the author's assessment: they are allowed, do not report them. Do not ask for evidence, risks, limitations, "
     "missing information or more detail. "
@@ -252,6 +253,9 @@ def _cumle_onar(c: str, plan: str, izinli: str, onceki: list) -> str:
     return c.replace("!", ".")
 
 
+BAGLI = re.compile(r"(?:Bu,|Bunlar(?:ın|dan|ı)?\b|Bunun\b|Böylece\b|Bu (?:sayede|yüzden|nedenle|sonuç|artış|azalma|fark)\b)")
+
+
 def _cikar(y: dict, islem) -> tuple[dict, list[str]]:
     """Yazının her cümlesini `islem`den geçirir (alan adı, cümle → yeni cümle ya da boş). Dönüş: (yeni yazı, çıkarılan cümleler)."""
     cikan = []
@@ -259,9 +263,12 @@ def _cikar(y: dict, islem) -> tuple[dict, list[str]]:
     def metin(alan, t):
         satirlar = []
         for satir in t.split("\n"):
-            kalan = []
+            kalan, dustu = [], False
             for c in sentences(satir):
                 yeni = islem(alan, c)
+                # Çıkan cümleye "Bu, ..." diye bağlanan cümle ortada kalır, neyi anlattığı bilinmez; o da çıkar.
+                yeni = "" if dustu and BAGLI.match(c) else yeni
+                dustu = not yeni
                 kalan += [yeni] if yeni else []
                 cikan.extend([] if yeni else [atifsiz(c)])
             satirlar.append(" ".join(kalan))
@@ -433,13 +440,14 @@ def _denetle(y, kaynaklar, notlar, denetci, yazar, rota) -> dict:
     """Bağımsız denetim; parçalı yazıda bütün parçaların ortak kararı."""
     out = {}
     for metin, kanit in _denetim_parcalari(y, kaynaklar):
+        on = out.get("on_bakis")
         d = independent_review({"draft": metin}, {"facts": notlar}, kanit, reviewer=denetci, writer=yazar, system=DENETIM,
                                en_cok_kaynak=20, rota=rota, cikti=DENETIM_CIKTI)
         if d["verdict"] == "yapılamadı":
             return d
         kotu = {out.get("verdict"), d["verdict"]} & {"düzeltilmeli"}
         out = {**d, "verdict": "düzeltilmeli" if kotu else "uygun", "issues": out.get("issues", []) + d["issues"],
-               "cumleler": out.get("cumleler", []) + d.get("cumleler", [])}
+               "cumleler": out.get("cumleler", []) + d.get("cumleler", []), **({"on_bakis": True} if on or d.get("on_bakis") else {})}
     return {k: v for k, v in out.items() if v or k != "cumleler"}
 
 
@@ -517,15 +525,22 @@ def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, biti
             uslup, sorunlar = sorunlar, []
         ai_kopru.bildir(rota, not sorunlar, sorunlar)
         if not sorunlar:
-            denetim = _denetle(y, kaynaklar, notlar, denetci, yazar, rota)
-            if denetim["verdict"] == "yapılamadı" and not not_configured(denetim.get("reason", "")):
-                raise YaziBekliyor("bağımsız denetim yapılamadı: " + denetim.get("reason", ""), simdiki())
-            gosterilen = denetim.pop("cumleler", [])
-            if denetim["verdict"] == "düzeltilmeli" and gosterilen:
-                # Denetçi yalnız hatalı cümleleri bildirir; hepsi yazıdan çıkınca geriye onun hata bulmadığı metin kalır.
-                yeni, atilan = _cumle_at(y, gosterilen)
-                if len(atilan) >= len(gosterilen) >= len(denetim["issues"]) and azsa(yeni, atilan, tur):
-                    denetim = {**denetim, "verdict": "uygun", "issues": [], "giderilen": denetim["issues"]}
+            giderilen: list[str] = []
+            for _ in range(EN_COK_BAKIS):
+                denetim = _denetle(y, kaynaklar, notlar, denetci, yazar, rota)
+                if denetim["verdict"] == "yapılamadı" and not not_configured(denetim.get("reason", "")):
+                    raise YaziBekliyor("bağımsız denetim yapılamadı: " + denetim.get("reason", ""), simdiki())
+                gosterilen, on_bakis = denetim.pop("cumleler", []), denetim.pop("on_bakis", False)
+                duzeldi = False
+                if denetim["verdict"] == "düzeltilmeli" and gosterilen:
+                    # Denetçi yalnız hatalı cümleleri bildirir; hepsi yazıdan çıkınca geriye onun hata bulmadığı metin kalır.
+                    yeni, atilan = _cumle_at(y, gosterilen)
+                    if len(atilan) >= len(gosterilen) >= len(denetim["issues"]) and azsa(yeni, atilan, tur):
+                        giderilen, duzeldi = [*giderilen, *denetim["issues"]], True
+                        denetim = {**denetim, "verdict": "uygun", "issues": []}
+                if not (on_bakis and duzeldi):  # ön bakışta düzelen yazıyı asıl denetçi (Claude) de görür
+                    break
+            denetim = {**denetim, **({"giderilen": giderilen} if giderilen else {})}
             if denetim["verdict"] != "düzeltilmeli" or not denetim["issues"]:
                 return {"yazi": y, "denetim": denetim, "tur": tur, "cikan": cikan, "uslup": uslup}
             sorunlar = denetim["issues"]

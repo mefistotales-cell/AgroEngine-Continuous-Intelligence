@@ -166,7 +166,7 @@ def test_ikinci_saglayici_yoksa_sonuc_yazilmaz_nedeni_gorunur(kur):
     ({"sonuc": "Verim yüzde 87 artmıştır."}, "Yayınlarda geçmeyen sayı: 87"),
     ({"nedenler": [{"boyut": "iklim", "metin": "Su azdı.", "kaynak": [99]}]}, "Verilmeyen kaynak numarası"),
     ({"nedenler": [{"boyut": "iklim", "metin": "Su azdı.", "kaynak": []}]}, "en az bir yayına dayanmalı"),
-    ({"turkiye": "Türkiye'de uygulanır mı?"}, "Metinde soru var"),
+    ({"turkiye": "Türkiye'de uygulanır mı?"}, "alanları dolu olmalı"),
     ({"oneriler": _sonuc()["oneriler"][:1]}, "En az iki öneri"),
     ({"malzeme": _sonuc()["malzeme"][:1]}, "bir makale ve bir haber")])
 def test_suzgec_hatali_sonucu_reddeder(kur, degis, neden):
@@ -363,3 +363,12 @@ def test_yeni_fikir_kaydedilir_sinanir_ve_sonraki_uretime_girer(kur):
     calis(m, Model(), gun=date(2027, 3, 1))
     calis(m, Model(), gun=date(2027, 3, 25))
     assert any((y["onceki_sonuc"] or {}).get("improvement") for y in m.yuk["uret"])
+
+
+def test_soru_ve_hatali_cumle_kodla_cikar_bosalan_madde_duser():
+    y = _sonuc(turkiye="Peki Türkiye'de olur mu? Uygulanması hâlinde su giderinin azalması beklenir. Karadeniz çok bulutludur.")
+    y.setdefault("gelistirme", [])
+    y["nedenler"] = [*y["nedenler"], {"boyut": "teknik", "metin": "Bu neden doğru mu?", "kaynak": [1]}]
+    t = ah.cumle_at(y, ["Karadeniz çok bulutludur."])
+    assert t["turkiye"] == "Uygulanması hâlinde su giderinin azalması beklenir." and len(t["nedenler"]) == 1
+    assert not ah._kalan(t, ["Karadeniz çok bulutludur."]) and ah._kalan(y, ["Karadeniz çok bulutludur."])

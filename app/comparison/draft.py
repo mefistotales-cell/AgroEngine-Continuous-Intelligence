@@ -304,22 +304,32 @@ REVIEW_SYSTEM = ("You are an independent reviewer of a Turkish agricultural rese
                  "Return only JSON: {\"verdict\": \"uygun\" or \"düzeltilmeli\", \"issues\": [short Turkish sentences]}.")
 
 
-def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8, rota=None, cikti=None):
+def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8, rota=None, cikti=None, yazi=True):
     """Taslağı yazan modelden farklı bir sağlayıcı denetler (bağımsız doğrulama). Sonuç bilgi amaçlıdır;
     taslak yine editöre gider. Başka sağlayıcı yoksa ya da hata olursa 'yapılamadı' yazılır.
     writer: kuyruktan yeniden denenen denetimde taslağı yazan sağlayıcı (bu çalışmada yazılmadıysa).
     system: denetçinin yönergesi (makalenin denetimi karar notununkinden farklıdır, app/makale.py).
     cikti: denetçinin cevabı için ayrılan en çok çıktı (dakikalık kotadan düşer).
+    yazi: okura çıkacak yazı mı; değilse Claude'a gidilmez (app/model_router.py denet).
     rota: yazan motorun köprüsü; denetim çağrısı da onun üzerinden kaydedilir (app/ai_kopru.py)."""
     from app import ai_kopru, model_router
     sor = rota.denetci() if isinstance(rota, ai_kopru.Kopru) else model_router.route
     writer = writer or model_router.LAST_PROVIDER.get("name")
-    bagimsiz = True
+    bagimsiz, on_bakis = True, False
     if reviewer is None:
         # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı model; o da yoksa yazan sağlayıcının ikinci bakışı.
         def reviewer(payload, system, validate):
-            nonlocal bagimsiz
-            metin, bagimsiz = model_router.denet(sor, payload, system, validate, writer)
+            nonlocal bagimsiz, on_bakis
+            if yazi and model_router.ucretsiz_goz(writer):
+                try:
+                    metin = model_router.ikinci_bakis(sor, payload, system, validate, writer)
+                    karar = json.loads(metin)
+                    if karar["verdict"] == "düzeltilmeli" and karar["issues"]:
+                        bagimsiz, on_bakis = False, True
+                        return metin
+                except RuntimeError:
+                    pass  # ön bakış olmadan da asıl denetçiye gidilir
+            metin, bagimsiz = model_router.denet(sor, payload, system, validate, writer, yazi)
             return metin
 
     def valid(text):
@@ -338,7 +348,7 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
         return {"verdict": "yapılamadı", "reason": f"{type(e).__name__}: {str(e)[:160]}", "writer": writer}
     cumleler = data.get("sentences") if isinstance(data.get("sentences"), list) else []
     return {"verdict": data["verdict"], "issues": [str(x)[:300] for x in data["issues"][:10]], "writer": writer,
-            "reviewer": model_router.LAST_PROVIDER.get("name"), **({} if bagimsiz else {"bagimsiz": False}), **({"cumleler": [str(x) for x in cumleler[:10]]} if cumleler else {})}
+            "reviewer": model_router.LAST_PROVIDER.get("name"), **({} if bagimsiz else {"bagimsiz": False}), **({"on_bakis": True} if on_bakis else {}), **({"cumleler": [str(x) for x in cumleler[:10]]} if cumleler else {})}
 
 
 def draft(brief_doc, evidence, provider=None):

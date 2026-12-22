@@ -152,3 +152,9 @@ def test_talep_masasinin_one_aldigi_sorun_once_cozulur(tmp_path, monkeypatch):
     son = [s["id"] for s in cu.arastirma_kuyrugu.tum_sorunlar()][-1]
     cu.calistir(None, _hazine(tmp_path), tmp_path / "k.duckdb", rota=lambda *a, **k: "", oncelik=[son])
     assert sira[0] == son
+
+
+def test_arama_adresi_ve_basliksiz_kayit_kaynakcaya_girmez():
+    from app import cozum_uretici as cu
+    assert cu.ARAMA_ADRESI.fullmatch("https://api.openalex.org/works") and cu.ARAMA_ADRESI.fullmatch("https://api.openalex.org/works?search=x")
+    assert not cu.ARAMA_ADRESI.fullmatch("https://doi.org/10.1111/agec.12764")

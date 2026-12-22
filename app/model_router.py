@@ -226,10 +226,22 @@ IKINCI_BAKIS = ("\nBu metni başka biri yazdı; sen onu savunmuyorsun. Her cüml
                 "hatalı say.")
 
 
-def denet(sor, yuk, system, validate, yazar=None) -> tuple[str, bool]:
-    """Yazıyı denetletir. Dönüş: (cevap, bağımsız mı). Önce yazandan farklı sağlayıcı; yoksa ya da cevap vermiyorsa yazan sağlayıcı, yazıyı
-    görmemiş yeni bir oturumda ve daha sıkı yönergeyle bakar. Bu durum gizlenmez: karara "bagimsiz: false" yazılır, editör görür."""
+def ucretsiz_goz(yazar) -> bool:
+    """Claude'dan önce yazan sağlayıcının ikinci bakışı mı? Claude'un günlük çağrısı azdır; kusuru belli yazıya harcanmaz."""
     sira = review_order()
+    return sira[:1] == [REVIEWER] and yazar in sira and yazar != REVIEWER
+
+
+def ikinci_bakis(sor, yuk, system, validate, yazar) -> str:
+    return sor(yuk, system=(system or "") + IKINCI_BAKIS, validate=validate, _names=[yazar])
+
+
+def denet(sor, yuk, system, validate, yazar=None, yazi=True) -> tuple[str, bool]:
+    """Yazıyı denetletir. Dönüş: (cevap, bağımsız mı). Önce yazandan farklı sağlayıcı; yoksa ya da cevap vermiyorsa yazan sağlayıcı, yazıyı
+    görmemiş yeni bir oturumda ve daha sıkı yönergeyle bakar. Bu durum gizlenmez: karara "bagimsiz: false" yazılır, editör görür.
+    yazi=False: ara iş (yayın okuma, havuz sonucu). Claude'a gitmez; onun günlük çağrısı okura çıkan yazıların denetimine kalır (22 Aralık
+    2026: on çağrının onu yayın okumaya gitti, dört yazının hiçbirini Claude görmedi)."""
+    sira = [n for n in review_order() if yazi or n != REVIEWER]
     baska = [n for n in sira if n != yazar]
     if baska or yazar not in sira:
         try:
@@ -237,7 +249,7 @@ def denet(sor, yuk, system, validate, yazar=None) -> tuple[str, bool]:
         except RuntimeError:
             if yazar not in sira:
                 raise
-    return sor(yuk, system=(system or "") + IKINCI_BAKIS, validate=validate, _names=[yazar]), False
+    return ikinci_bakis(sor, yuk, system, validate, yazar), False
 
 
 def _valid(text):
