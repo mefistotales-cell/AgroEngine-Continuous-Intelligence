@@ -1,0 +1,265 @@
+"""Motor bekçisi: her döngünün sonunda motorların kusurunu bulur, güvenli olanı onarır, kalanını raporlar."""
+import importlib.util
+import json
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import duckdb
+import pytest
+
+from app import dongu_hafizasi, kusur_kaydi, knowledge, model_router, motor_bekcisi as mb, open_data
+from app.analysis_queue import Queue
+from app.motor_sayim import ADIM_ADI, ADIM_MOTOR
+
+KOK = Path(__file__).resolve().parents[1]
+DONGU = (KOK / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8")
+T0 = datetime(2026, 12, 22, 10, 0)
+ALTYAPI = {"archive_refresh", "baseline", "outbox_ack", "dongu_hafizasi"}  # motor değil, dosya taşıma
+
+
+def _ts(t):
+    return t.strftime("%Y%m%dT%H%M%SZ")
+
+
+class Sunucu:
+    """Sahte sunucu: geçmiş koşular `server_runs` tablosunda, bu koşu klasörde."""
+
+    def __init__(self, kok, simdi=T0):
+        self.simdi, self.kosu = simdi, kok / "runs" / _ts(simdi)
+        self.out = self.kosu / "pilot-output"
+        self.out.mkdir(parents=True)
+        self.arsiv, self.onceki = self.out / "research.duckdb", kok / "onceki.duckdb"
+        self.adimlar("ok motor_bekcisi")
+
+    def adimlar(self, *satirlar):
+        (self.kosu / "steps.txt").write_text("\n".join(satirlar) + "\n", encoding="utf-8")
+
+    def yaz(self, *komutlar, yol=None):
+        with duckdb.connect(str(yol or self.arsiv)) as db:
+            for k in komutlar:
+                db.execute(*k) if isinstance(k, tuple) else db.execute(k)
+
+    def gecmis(self, saat_basi):
+        """{kaç saat önce: [adım satırı]} → server_runs."""
+        self.yaz("CREATE TABLE IF NOT EXISTS server_runs (ts VARCHAR PRIMARY KEY, status VARCHAR, steps JSON)",
+                 *[("INSERT INTO server_runs VALUES (?, 'ok', ?)", [_ts(self.simdi - timedelta(hours=s)), json.dumps(a)])
+                   for s, a in saat_basi.items()])
+
+    def cikti(self, dosya, icerik):
+        (self.out / dosya).write_text(json.dumps(icerik), encoding="utf-8")
+
+    def calis(self, *kurallar):
+        r = mb.calistir(self.out, self.arsiv, self.kosu, onceki=self.onceki, kurallar=kurallar or mb.KURALLAR)
+        return {x["kimlik"]: x for x in r["bulgular"]}, r
+
+
+@pytest.fixture
+def s(tmp_path):
+    return Sunucu(tmp_path)
+
+
+# --- Aynı hatanın geri gelmemesi için kapılar --------------------------------------------------------------------------
+
+def test_yeni_adim_adsiz_ve_motorsuz_eklenemez():
+    adimlar = mb.dongu_adimlari(DONGU)
+    assert len(adimlar) > 50 and adimlar["agtech"] == 24 and adimlar["science"] is None
+    assert set(adimlar) == set(ADIM_ADI), "cycle.sh adımının okunur adı app/motor_sayim.ADIM_ADI içinde yazılmalı"
+    assert set(adimlar) - ALTYAPI <= set(ADIM_MOTOR), "adımın motoru app/motor_sayim.ADIM_MOTOR içinde yazılmalı"
+
+
+def test_yeni_veri_kaynagi_sessizlik_siniri_olmadan_eklenemez():
+    assert set(open_data.HOSTS) == set(mb.SESSIZLIK_GUN) == set(mb.KAYNAK_ADI)
+
+
+def test_bekci_son_adimdir_ve_sure_yazilir():
+    cagrilar = re.findall(r"^\s*(?:step|periyot) (\w+) ", DONGU, re.M)
+    assert cagrilar[-1] == "motor_bekcisi" and DONGU.index("step motor_bekcisi") < DONGU.index("# Arşiv yalnızca hafıza adımı başarılıysa")
+    assert '>>"$RUN/sureler.txt"' in DONGU.split("step() {")[1].split("\n}")[0]
+    assert dongu_hafizasi.SUNUCUNUN["motor_olcum"] is None and "bekci_raporu" in dongu_hafizasi.HESAPLANAN
+
+
+# --- Kurallar ----------------------------------------------------------------------------------------------------------
+
+def test_saglam_dongude_bulgu_yok(s):
+    bulgular, r = s.calis()
+    assert bulgular == {} and r["denetlenen_kural"] == len(mb.KURALLAR) and r["publish_enabled"] is False
+    assert json.loads((s.out / "motor-bekcisi.json").read_text(encoding="utf-8"))["kosu"] == _ts(T0)
+
+
+def test_kopan_hafiza_geri_tasinir_ve_raporlanir(s):
+    q = Queue.load(s.onceki)
+    q.done("yenilik", "doi:1", "g", {"yenilik": True})
+    q.save()
+    Queue.load(s.arsiv).save()
+    (x,) = s.calis()[0].values()
+    assert x["kimlik"] == "M-hafiza_kaybi" and x["onarildi"] and x["kusur"] == "K-021" and "Sistem onardı" in x["cumle"]
+    assert Queue.load(s.arsiv).stored("yenilik", "doi:1", "g") == {"yenilik": True}
+    assert s.calis()[0] == {}
+
+
+def test_hazine_azalirsa_acil_uyari(tmp_path):
+    for gun, n in ((0, 5), (1, 3)):
+        s = Sunucu(tmp_path / str(gun), T0 + timedelta(days=gun))
+        s.onceki = tmp_path / "ortak.duckdb"
+        s.adimlar("ok archive_refresh")
+        s.yaz("CREATE TABLE knowledge_entries AS SELECT range AS i, 'x' AS kind, 'k' AS key, CURRENT_DATE AS recorded FROM range(%d)" % n,
+              yol=s.kosu / "baseline.duckdb")
+        bulgular, _ = s.calis(mb.arsiv_azaldi, mb.hafiza_kaybi)
+        s.onceki.write_bytes(s.arsiv.read_bytes())
+    assert bulgular["M-arsiv_azaldi-knowledge_entries"]["oncelik"] == "P0"
+    assert "5 satırdan 3 satıra" in bulgular["M-arsiv_azaldi-knowledge_entries"]["kanit"]
+
+
+def test_hazine_tazelenemediyse_azaldi_denmez(s):
+    s.adimlar("FAIL archive_refresh")
+    s.yaz("CREATE TABLE knowledge_entries (i INTEGER)", yol=s.kosu / "baseline.duckdb")
+    assert s.calis()[1]["olcum"]["arsiv"] == {}
+
+
+def test_ayni_yenilik_ikinci_kez_uretilirse_gorulur(s):
+    for gun in (T0.date() - timedelta(days=1), T0.date()):
+        knowledge.store(s.arsiv, [knowledge.entry("technology", f"yenilik|{i}", {"name": f"Ad {i} {gun}", "description": "d", "countries": ["TR"], "stage": "s"}, ["https://doi.org/10.1/a"], "yenilik_takibi")
+                                  for i in range(3)], gun.isoformat())
+    x = s.calis(mb.tekrar_is)[0]["M-tekrar_is-technology"]
+    assert x["oncelik"] == "P1" and "3 kaydın 3 tanesi" in x["kanit"]
+
+
+def test_gunluk_yapay_zeka_siniri_asilirsa_gorulur(s, monkeypatch):
+    monkeypatch.setattr(model_router, "limits", lambda *a, **k: {"deepseek": 2})
+    s.yaz("CREATE TABLE model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, ok BOOLEAN, error VARCHAR)",
+          *[("INSERT INTO model_usage VALUES (?, ?, 'deepseek', 'm', true, NULL)", [T0 - timedelta(minutes=i), T0.date()]) for i in range(3)])
+    assert "3 çağrı, sınır 2" in s.calis(mb.gunluk_sinir)[0]["M-gunluk_sinir-deepseek"]["kanit"]
+
+
+def test_kirilgan_ve_surekli_dusen_adim(s):
+    s.adimlar("ok agtech", "FAIL science")
+    s.gecmis({24: ["FAIL agtech", "FAIL science"], 48: ["FAIL agtech", "FAIL science"], 60: ["skip agtech (yeni)", "ok science"]})
+    b = s.calis(mb.adim_kirilgan)[0]
+    assert b["M-adim_kirilgan-agtech"]["oncelik"] == "P2" and "3 denemenin 2 tanesi" in b["M-adim_kirilgan-agtech"]["kanit"]
+    assert b["M-adim_kirilgan-science"]["oncelik"] == "P1" and "3 deneme" in b["M-adim_kirilgan-science"]["kanit"]
+    assert b["M-adim_kirilgan-agtech"]["ne"].startswith("Tarım teknolojisi taraması")
+
+
+def test_uyuyan_adim_yeni_adimi_suclamaz(s):
+    s.gecmis({100: ["ok agtech", "ok science"], 90: ["skip agtech (yeni)", "ok science"], 2: ["skip agtech (devre)", "ok science", "ok kesif_motoru"]})
+    b = s.calis(mb.adim_uykuda)[0]
+    assert set(b) == {"M-adim_uykuda-agtech"} and "18.12.2026 06:00" in b["M-adim_uykuda-agtech"]["kanit"]
+
+
+def test_girdi_alip_cikti_vermeyen_motor(tmp_path):
+    onceki = tmp_path / "ortak.duckdb"
+    for i in range(9):
+        s = Sunucu(tmp_path / str(i), T0 + timedelta(hours=5 * i))
+        s.onceki = onceki
+        s.adimlar("ok cozum_uretici", "ok yazi_masasi")
+        s.cikti("cozum-uretici.json", {"aday": 3, "cozum": 0})
+        s.cikti("yazi-masasi.json", {"aday": 2, "yazi": 1 if i == 4 else 0})
+        b, r = s.calis(mb.sifir_uretim)
+        onceki.write_bytes(s.arsiv.read_bytes())
+        assert bool(b) == (i >= 7)
+    assert set(b) == {"M-sifir_uretim-cozum_uretici"} and r["olcum"]["uretim"]["cozum_uretici"] == [3, 0]
+
+
+def test_susan_bilgi_turu(s):
+    knowledge.store(s.arsiv, [knowledge.entry("research", "r1", {"title": "t", "subjects": ["x"], "finding": "f", "location": "-", "design": "d"},
+                                              ["https://doi.org/10.1/a"], "science")], (T0.date() - timedelta(days=6)).isoformat())
+    assert "6 gündür yeni kayıt yok" in s.calis(mb.uretim_durdu)[0]["M-uretim_durdu-research"]["kanit"]
+
+
+def test_sessiz_kaynak(s):
+    s.yaz(open_data.YIELD_DDL, *[("INSERT INTO source_yield VALUES (?, ?, ?, '', 1, 0, '')", [k, _ts(T0 - timedelta(days=g)), d]) for k, g, d in
+                                 (("psd", 9, "ok"), ("psd", 1, "hata"), ("fao", 9, "ok"), ("eskikaynak", 30, "ok"))])
+    b = s.calis(mb.sessiz_kaynak)[0]
+    assert set(b) == {"M-sessiz_kaynak-psd"} and "13.12.2026" in b["M-sessiz_kaynak-psd"]["kanit"]
+
+
+def test_kuyrukta_biriken_is(s):
+    s.cikti("analysis-queue.json", {"stale_pending": 4, "oldest_pending_hours": 60, "needs_editor": 1, "waiting": []})
+    assert set(s.calis(mb.kuyruk)[0]) == {"M-kuyruk-bekleyen", "M-kuyruk-editor"}
+
+
+def test_yavaslayan_adim_ve_uzun_dongu(s):
+    s.yaz(mb.OLCUM_DDL, *[("INSERT INTO motor_olcum VALUES (?, ?)", [_ts(T0 - timedelta(hours=i)), json.dumps({"uretim": {}, "arsiv": {}, "sure": {"science": 100}})])
+                          for i in range(1, 7)])
+    (s.kosu / "sureler.txt").write_text("science 400\nkisa 3\nagtech 11000\n", encoding="utf-8")
+    b, r = s.calis(mb.yavas_adim)
+    assert set(b) == {"M-yavas_adim-science", "M-yavas_adim-dongu"} and "kisa" not in r["olcum"]["sure"]
+
+
+# --- Raporlama ---------------------------------------------------------------------------------------------------------
+
+def test_kural_hatasi_oteki_kurallari_susturmaz(s):
+    def bozuk(b):
+        raise KeyError("alan")
+    s.cikti("dongu-hafizasi.json", {"tanimsiz": ["yeni_tablo"]})
+    b = s.calis(bozuk, mb.tanimsiz_tablo)[0]
+    assert set(b) == {"M-bekci_hatasi-bozuk", "M-tanimsiz_tablo-yeni_tablo"} and b["M-bekci_hatasi-bozuk"]["oncelik"] == "P1"
+
+
+def test_duzelen_kusur_unutulmaz_yeniden_olusursa_isaretlenir(tmp_path):
+    onceki = tmp_path / "ortak.duckdb"
+    raporlar = []
+    for i, tablolar in enumerate((["t"], ["t"], [], ["t"])):
+        s = Sunucu(tmp_path / str(i), T0 + timedelta(hours=i))
+        s.onceki = onceki
+        s.cikti("dongu-hafizasi.json", {"tanimsiz": tablolar})
+        raporlar.append(s.calis(mb.tanimsiz_tablo))
+        onceki.write_bytes(s.arsiv.read_bytes())
+    (b0, _), (b1, _), (b2, r2), (b3, _) = raporlar
+    k = "M-tanimsiz_tablo-t"
+    assert b0[k]["ilk"] == b1[k]["ilk"] == "2026-12-22T10:00" and not b1[k]["tekrar"] and b1[k]["oncelik"] == "P3"
+    assert b2 == {} and r2["duzelen"] == [k]
+    assert b3[k]["tekrar"] and b3[k]["oncelik"] == "P2" and b3[k]["ilk"] == "2026-12-22T13:00" and "yeniden oluştu" in b3[k]["cumle"]
+    with duckdb.connect(str(onceki)) as db:
+        assert [d for _, d in kusur_kaydi.gecmis(db, mb.KAYNAK)[k]] == ["gözleniyor", "artık gözlenmiyor", "gözleniyor"]
+        kusur_kaydi.esitle(db, {}, kusurlar=[], simdi=T0)  # çalışma defterinin denetçisi bekçinin kaydını kapatmaz
+        assert kusur_kaydi.gecmis(db, mb.KAYNAK)[k][-1][1] == "gözleniyor"
+
+
+def _saglik():
+    spec = importlib.util.spec_from_file_location("health_check", KOK / "scripts" / "health_check.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_github_uyarisi_bekciyi_okur_ve_ayni_sorunu_tekrar_yazmaz(s):
+    h, simdi = _saglik(), T0.replace(tzinfo=timezone.utc)
+    s.cikti("dongu-hafizasi.json", {"tanimsiz": ["t"], "anahtarsiz": ["k"]})
+    _, rapor = s.calis(mb.tanimsiz_tablo)
+    sorun = h.server_problems({"motor_bekcisi": rapor}, simdi)
+    assert len(sorun) == 1 and "'k' tablosu" in sorun[0]  # P3 yalnız panelde
+    assert "rapor vermedi" in h.server_problems({"motor_bekcisi": rapor}, simdi + timedelta(hours=13))[0]
+    assert h.server_problems({}, simdi) == []
+
+    class Api:
+        def __init__(self):
+            self.issue, self.yorum = None, 0
+
+        def open_issue(self):
+            return self.issue
+
+        def ensure_label(self):
+            pass
+
+        def request(self, method, path, payload=None):
+            self.yorum += path.endswith("/comments")
+            if method == "POST" and path == "/issues":
+                self.issue = {"number": 1, **payload}
+            elif method == "PATCH":
+                self.issue |= payload
+    api = Api()
+    assert [h.report(api, p, simdi, "u") for p in (["13 saattir sessiz"], ["14 saattir sessiz"], ["14 saattir sessiz", "yeni"])] == ["opened", "updated", "commented"]
+    assert api.yorum == 1 and "yeni" in api.issue["body"]
+
+
+def test_panel_bekcinin_bulgusunu_gosterir(s, monkeypatch):
+    from app import panel_backend
+    s.cikti("dongu-hafizasi.json", {"tanimsiz": ["yeni_tablo"]})
+    s.calis(mb.tanimsiz_tablo)
+    monkeypatch.setenv("AGROENGINE_RESEARCH_DB", str(s.arsiv))
+    r = panel_backend.get_system_health()
+    assert r["motor_bekcisi"]["bulgu"] == 1 and any("yeni_tablo" in w for w in r["warnings"])
+    s.yaz("DROP TABLE bekci_raporu")
+    assert panel_backend.get_system_health()["motor_bekcisi"] is None

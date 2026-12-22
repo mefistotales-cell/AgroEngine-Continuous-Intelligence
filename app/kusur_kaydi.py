@@ -3,8 +3,9 @@
 İki kaynak:
 - Editör kaydı: `config/kusurlar.json` (V4 §18'in 19 alanı). Değişiklik yalnız PR ile yapılır; şema, düzeltme PR'ı,
   regresyon testi, geçen yeniden doğrulama, editör onayı ve kapanış tarihi olmadan "kapandı" durumunu kabul etmez.
-- Sistemin kendi tespiti: `run_ledger` her çalışmada deterministik kurallarla kusur ADAYI yazar (`adaylar`). Aday kod,
-  yapılandırma ya da doğrulanmış bilgi değiştirmez; editör onaylarsa `config/kusurlar.json`'a PR ile alınır.
+- Sistemin kendi tespiti: `run_ledger` her çalışmada deterministik kurallarla kusur ADAYI yazar (`adaylar`), motor bekçisi
+  (app/motor_bekcisi.py) döngünün sonunda motorların kusurunu yazar. Aday kod, yapılandırma ya da doğrulanmış bilgi
+  değiştirmez; editör onaylarsa `config/kusurlar.json`'a PR ile alınır.
 
 Geçmiş korunur: bir kaydın içeriği değiştiğinde yeni sürüm satırı eklenir, eski satırlar silinmez ya da güncellenmez.
 """
@@ -72,25 +73,42 @@ def _ekle(db, kimlik, kaynak, kayit, simdi):
     return True
 
 
-def esitle(db, summary=None, kusurlar=None, simdi=None):
-    """Editör kaydını ve bu çalışmanın adaylarını defect_log'a yazar; yalnız değişen kayıt yeni sürüm alır.
+def gecmis(db, kaynak):
+    """{kimlik: [(zaman, durum), ...]} eskiden yeniye: kusur ne zaman açıldı, düzeldi mi, yeniden mi oluştu."""
+    db.execute(DDL)
+    out = {}
+    for kimlik, zaman, kayit in db.execute("SELECT kimlik, kaydedildi, kayit FROM defect_log WHERE kaynak=? ORDER BY kimlik, surum",
+                                           [kaynak]).fetchall():
+        out.setdefault(kimlik, []).append((zaman, json.loads(kayit).get("durum")))
+    return out
 
-    Bu çalışmada artık görülmeyen aday silinmez: "artık gözlenmiyor" durumuyla yeni sürüm alır (kapanış değildir)."""
+
+def otomatik_yaz(db, bulunan, kaynak="otomatik", simdi=None):
+    """Bir denetçinin bu çalışmadaki bulgularını yazar; aynı denetçinin artık görmediği kayıt silinmez, "artık gözlenmiyor"
+    durumuyla yeni sürüm alır (kapanış değildir). Değişmeyen kayıt yeni sürüm almaz: ölçüm sayısı kayda yazılmaz."""
+    simdi = simdi or datetime.now(timezone.utc).replace(tzinfo=None)
+    db.execute(DDL)
+    bulunan = {a["kimlik"]: a for a in bulunan}
+    yeni = sum(_ekle(db, k, kaynak, {x: v for x, v in a.items() if x != "kanit"} | {"durum": "gözleniyor"}, simdi) for k, a in bulunan.items())
+    duzelen = []
+    for kimlik, kayit in db.execute("SELECT kimlik, kayit FROM defect_log d WHERE kaynak=? AND surum = "
+                                    "(SELECT max(surum) FROM defect_log e WHERE e.kimlik = d.kimlik) ORDER BY kimlik", [kaynak]).fetchall():
+        son = json.loads(kayit)
+        if kimlik not in bulunan and son.get("durum") != "artık gözlenmiyor":
+            yeni += _ekle(db, kimlik, kaynak, son | {"durum": "artık gözlenmiyor"}, simdi)
+            duzelen.append(kimlik)
+    return {"yeni_surum": yeni, "duzelen": duzelen}
+
+
+def esitle(db, summary=None, kusurlar=None, simdi=None):
+    """Editör kaydını ve bu çalışmanın adaylarını defect_log'a yazar; yalnız değişen kayıt yeni sürüm alır."""
     simdi = simdi or datetime.now(timezone.utc).replace(tzinfo=None)
     db.execute(DDL)
     kusurlar = load()["kusurlar"] if kusurlar is None else kusurlar
     yeni = sum(_ekle(db, k["kimlik"], "editör", k, simdi) for k in kusurlar)
-    bulunan = {a["kimlik"]: a for a in adaylar(summary or {})}
-    for kimlik, a in bulunan.items():
-        yeni += _ekle(db, kimlik, "otomatik", {k: v for k, v in a.items() if k != "kanit"} | {"durum": "gözleniyor"}, simdi)
-    onceki = [r[0] for r in db.execute("SELECT DISTINCT kimlik FROM defect_log WHERE kaynak='otomatik'").fetchall()]
-    for kimlik in onceki:
-        if kimlik in bulunan:
-            continue
-        son = json.loads(db.execute("SELECT kayit FROM defect_log WHERE kimlik=? ORDER BY surum DESC LIMIT 1", [kimlik]).fetchone()[0])
-        if son.get("durum") != "artık gözlenmiyor":
-            yeni += _ekle(db, kimlik, "otomatik", son | {"durum": "artık gözlenmiyor"}, simdi)
-    return {"yeni_surum": yeni, "adaylar": [{"kimlik": a["kimlik"], "oncelik": a["oncelik"], "kanit": a["kanit"]} for a in bulunan.values()]}
+    bulunan = adaylar(summary or {})
+    yeni += otomatik_yaz(db, bulunan, simdi=simdi)["yeni_surum"]
+    return {"yeni_surum": yeni, "adaylar": [{"kimlik": a["kimlik"], "oncelik": a["oncelik"], "kanit": a["kanit"]} for a in bulunan]}
 
 
 def durum(db):

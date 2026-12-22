@@ -28,7 +28,7 @@ cd "$APP"
 OZ_DURUM="$STATE/oz-onarim-durum.json"
 failed=()
 step() {  # step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hata zinciri durdurmaz, kaydedilir
-  local name=$1 neden rc; shift
+  local name=$1 neden rc bas=$SECONDS; shift
   if [ -f "$OZ_DURUM" ] && [ "$name" != "oz_onarim" ]; then
     neden=$("$PY" -m app.oz_onarim --durum "$OZ_DURUM" --adim-kontrol "$name" 2>/dev/null); rc=$?
     if [ "$rc" -eq 42 ]; then
@@ -39,6 +39,7 @@ step() {  # step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hat
   fi
   if "$@" >>"$RUN/log.txt" 2>&1; then echo "ok $name" >>"$RUN/steps.txt"
   else echo "FAIL $name" >>"$RUN/steps.txt"; failed+=("$name"); fi
+  echo "$name $((SECONDS - bas))" >>"$RUN/sureler.txt"  # adım süresi (sn): motor bekçisi yavaşlayan adımı buradan görür
 }
 # periyot <ad> <saat> <komut...>: adım en çok <saat> saatte bir çalışır; damga yalnız başarıda yazılır (hata olursa
 # sonraki döngü yeniden dener). Sunucu ilkesi (13 Aralık 2026): GitHub'daki toplayıcılar sunucuya taşınır.
@@ -256,6 +257,13 @@ step auto_inventory "$PY" -m app.auto_inventory \
   --prev "$STATE/auto-inventory.json" \
   --json-out "$STATE/auto-inventory.json" \
   --summary-out "$OUT/auto-inventory-summary.json"
+
+# Motor bekçisi (22 Aralık 2026, editör isteği): her döngünün sonunda motorların kusurunu arar; kopan hafıza satırını geri
+# taşır, kalanını kusur kaydına, panele ve sunucu paketiyle GitHub uyarısına yazar. Son adımdır, arşiv kopyasından önce
+# çalışır. Veri silmez, yayın yok.
+if [ -f "$OUT/research.duckdb" ]; then
+  step motor_bekcisi "$PY" -m app.motor_bekcisi "$OUT" --arsiv "$OUT/research.duckdb" --onceki "$ARCHIVE" --kosu "$RUN" --kosular "$STATE/runs"
+fi
 
 # Arşiv yalnızca hafıza adımı başarılıysa ve dosya geçerliyse güncellenir (atomik değişim).
 if [ -f "$OUT/research.duckdb" ] && ! printf '%s\n' "${failed[@]:-}" | grep -qx research_memory; then

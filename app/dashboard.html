@@ -846,7 +846,8 @@ async function loadHealth() {
     card('Hata Oranı', d.error_rate === null ? 'Ölçülmedi' : (d.error_rate * 100).toFixed(1) + '%'),
     card('Veri Gecikmesi', d.data_lag_hours === null ? 'Ölçülmedi' : d.data_lag_hours + ' saat'),
     card('Kayıtlı Motor', d.registered_engines_count),
-    card('MZA Snapshot', d.mza_snapshot.ready ? 'Hazır' : 'Hazır değil')
+    card('MZA Snapshot', d.mza_snapshot.ready ? 'Hazır' : 'Hazır değil'),
+    card('Motor Bekçisi', !d.motor_bekcisi ? 'Veri yok' : d.motor_bekcisi.bulgu ? d.motor_bekcisi.bulgu + ' kusur' : 'Kusur yok')
   );
   const body = $('health-body');
   body.replaceChildren();

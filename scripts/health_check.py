@@ -6,11 +6,15 @@ Denetlenenler:
   - `data` dalındaki son araştırma hafızası kaydının yaşı
   - Bekleyen analiz kuyruğu (`data` dalı, archive/analysis-queue.json): 48 saatten uzun süredir yapay zekâ bekleyen
     ya da model çıktısı üst üste denetimden geçtiği için editör bekleyen analizler
-Sorun varsa "Sistem sağlığı" issue'su açılır ya da güncellenir; sorun kalmayınca issue kapatılır.
+  - Sunucudaki motor bekçisinin bulguları (app/motor_bekcisi.py) ve bekçinin susup susmadığı
+Sorun varsa "Sistem sağlığı" issue'su açılır; sorun listesi değişmedikçe yeni yorum yazılmaz, yalnız sayılar tazelenir. Sorun
+kalmayınca issue kapatılır.
 """
 import base64
+import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 import urllib.error
@@ -60,6 +64,7 @@ def evaluate(runs, data_commit_time, now):
 
 MAX_SERVER_SILENCE_H = _limits.MAX_SERVER_SILENCE_H  # 4 saatlik döngü + bir kaçırma payı (app/schedule_limits.py)
 MAX_SYNC_AGE_H = 6        # paket 2 saatte bir okunur
+MAX_BEKCI_AGE_H = 12      # bekçi her döngünün son adımıdır; susması ayrıca sorundur
 
 
 def stamp_hours(ts, now):
@@ -108,6 +113,12 @@ def server_problems(status, now):
     recent = status.get("recent_statuses") or []
     if len(recent) >= 2 and recent[-2:] == ["degraded", "degraded"]:
         out.append("Sunucunun son iki çalışması 'degraded': başarısız adımlar " + ", ".join(latest.get("failed") or []) + ".")
+    bekci = status.get("motor_bekcisi") or {}
+    if bekci.get("ts"):
+        if stamp_hours(bekci["ts"], now) > MAX_BEKCI_AGE_H:
+            out.append(f"Motor bekçisi {stamp_hours(bekci['ts'], now):.0f} saattir rapor vermedi; motorların kusuru şu an izlenmiyor.")
+        else:  # P3 yalnız panelde görünür
+            out += [b["cumle"] for b in bekci.get("bulgular") or [] if b.get("oncelik") in ("P0", "P1", "P2") and b.get("cumle")]
     return out
 
 
@@ -176,13 +187,23 @@ class GitHub:
         return next((i for i in rows if "pull_request" not in i and i["title"] == TITLE), None)
 
 
+def iz(problems):
+    """Sorun listesinin izi: sayılar dışarıda bırakılır ("13 saattir" → "14 saattir" yeni sorun değildir)."""
+    return hashlib.sha256("\n".join(sorted(re.sub(r"\d+(?:[.,]\d+)*", "#", p) for p in problems)).encode()).hexdigest()[:16]
+
+
 def report(api, problems, now, run_url):
-    """Tek issue: sorun varsa aç/güncelle, yoksa kapat. Yapılan işlemi döner."""
+    """Tek issue: sorun varsa aç, listesi değişince yorum yaz, aynıysa yalnız metni tazele, yoksa kapat."""
     issue = api.open_issue()
     if problems:
+        damga = f"<!-- sorun-izi: {iz(problems)} -->"
         body = ("**Kesintisiz çalışma denetimi.** Aşağıdaki sorunlar bulundu:\n\n" + "\n".join(f"- {p}" for p in problems)
-                + f"\n\nDenetim: {now.isoformat(timespec='minutes')} · {run_url}\n\nSorun giderilince bu issue kendiliğinden kapanır.")
+                + f"\n\nDenetim: {now.isoformat(timespec='minutes')} · {run_url}\n\nSorun giderilince bu issue kendiliğinden kapanır.\n{damga}")
         if issue:
+            degisti = damga not in (issue.get("body") or "")
+            api.request("PATCH", f"/issues/{issue['number']}", {"body": body})
+            if not degisti:
+                return "updated"
             api.request("POST", f"/issues/{issue['number']}/comments", {"body": body})
             return "commented"
         api.ensure_label()
