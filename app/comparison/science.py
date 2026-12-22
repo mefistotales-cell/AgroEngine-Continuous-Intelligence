@@ -160,7 +160,7 @@ CITATION_LIMIT = 400  # çalışma başına en çok bu kadar DOI (Crossref'e say
 KUNYE_OBEK, KUNYE_BUTCE_S = 20, 90  # bir istekte sorulan DOI (Crossref 40'lık süzgeci 429 ile geri çevirdi, 22 Aralık 2026); bütün tamamlamanın süre sınırı
 
 
-KUNYE_ARA_S, KUNYE_YENIDEN_S = 3, 15  # öbek arası; hız sınırında bir kez beklenen süre
+KUNYE_ARA_S, KUNYE_YENIDEN_S, KUNYE_DENEME = 3, 8, 3  # öbek arası; hız sınırında bekleme; bir öbeğin en çok denemesi
 
 
 def crossref_toplu(dois, fetcher=None):
@@ -218,7 +218,6 @@ def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None, 
     ara = pause if pause is not None else (0 if fetcher else 0.3)  # Crossref'e nazik hız: geçici ret azalır
     obek_ara = pause if pause is not None else (0 if fetcher else KUNYE_ARA_S)
     sure = lambda: time.monotonic() - basla < butce_s
-    beklendi = False
     for i in range(0, len(sira), KUNYE_OBEK):
         if not sure():
             break
@@ -227,14 +226,14 @@ def complete_citations(archive, fetcher=None, limit=CITATION_LIMIT, pause=None, 
             time.sleep(obek_ara)
         toplu = [d for d in obek if "," not in d]  # virgül süzgeç ayırıcısıdır
         try:
-            try:
-                bulunan = crossref_toplu(toplu, fetcher) if toplu else {}
-            except Exception as h:
-                if getattr(h, "code", None) != 429 or beklendi or not sure():
-                    raise
-                beklendi = True  # hız sınırı: çalışma başına bir kez beklenip denenir
-                time.sleep(KUNYE_YENIDEN_S if pause is None and not fetcher else 0)
-                bulunan = crossref_toplu(toplu, fetcher)
+            for deneme in range(1, KUNYE_DENEME + 1):
+                try:
+                    bulunan = crossref_toplu(toplu, fetcher) if toplu else {}
+                    break
+                except Exception as h:  # hız sınırı gelip geçicidir (ölçüldü): beklenip aynı öbek yeniden denenir
+                    if getattr(h, "code", None) != 429 or deneme == KUNYE_DENEME or not sure():
+                        raise
+                    time.sleep(KUNYE_YENIDEN_S * deneme if pause is None and not fetcher else 0)
         except Exception as h:
             if getattr(h, "code", None) != 400:  # hız sınırı ya da ağ: zorlanmaz, kalan kayıtlar sonraki çalışmada
                 out["error"] = f"{type(h).__name__}: {str(h)[:160]}"

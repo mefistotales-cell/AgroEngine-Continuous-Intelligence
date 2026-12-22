@@ -234,9 +234,9 @@ def test_toplu_kunye_bildirim_eksikse_temiz_saymaz(tmp_path):
     assert not got["entries"] and got["remaining"] == 2 and "eksik geldi" in got["error"]
 
 
-@pytest.mark.parametrize("kod,kalan,istek", [(429, 90, 2), (400, 0, None)])
+@pytest.mark.parametrize("kod,kalan,istek", [(429, 90, 3), (400, 0, None)])
 def test_toplu_kunye_hatasi(tmp_path, kod, kalan, istek):
-    """Hız sınırında bir kez denenip bırakılır; bozuk DOI'li öbek (400) tek tek sorulur."""
+    """Üç kez üst üste hız sınırı gelirse bırakılır; bozuk DOI'li öbek (400) tek tek sorulur."""
     pytest.importorskip("duckdb")
     from urllib.error import HTTPError
     db, istekler = _yazarsiz_arsiv(tmp_path, [f"10.1/n{i}" for i in range(90)]), []
@@ -249,6 +249,22 @@ def test_toplu_kunye_hatasi(tmp_path, kod, kalan, istek):
     got = sc.complete_citations(db, f)
     assert got["remaining"] == kalan and got["completed"] == 90 - kalan
     assert istek is None or len(istekler) == istek
+
+
+def test_gecici_hiz_siniri_calismayi_bosa_cikarmaz(tmp_path):
+    """Her öbeğin ilk isteği 429 alsa da hepsi tamamlanır."""
+    pytest.importorskip("duckdb")
+    from urllib.error import HTTPError
+    db, gorulen = _yazarsiz_arsiv(tmp_path, [f"10.1/n{i}" for i in range(50)]), set()
+    asil = _toplu_crossref([])
+
+    def f(url):
+        if "doi%3A" in url and url not in gorulen:
+            gorulen.add(url)
+            raise HTTPError(url, 429, "x", {}, None)
+        return asil(url)
+    got = sc.complete_citations(db, f)
+    assert got["completed"] == 50 and got["remaining"] == 0 and "error" not in got
 
 
 def test_toplu_kunye_sure_sinirinda_durur(tmp_path):
