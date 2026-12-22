@@ -305,11 +305,15 @@ deploy() {
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-cycle.service /opt/agroengine/app/deploy/systemd/agroengine-cycle.timer /etc/systemd/system/
   # GitHub zamanlayıcı bekçisi: saatte bir; anahtar (/etc/agroengine/github-dispatch.token) varsa gecikmiş işi başlatır
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-watch.service /opt/agroengine/app/deploy/systemd/agroengine-watch.timer /etc/systemd/system/
+  # Üst denetçi: saatte bir, döngüden bağımsız (scripts/server/denetci.sh). Döngü takılsa da durumu görür ve bildirir.
+  install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-denetci.service /opt/agroengine/app/deploy/systemd/agroengine-denetci.timer /etc/systemd/system/
   # 24 saatlik sunucu testi birimi kurulur ama başlatılmaz (Server bootstrap → stres-baslat; docs/STRES_TESTI_24S.md).
   install -m 644 /opt/agroengine/app/deploy/systemd/agroengine-stres.service /etc/systemd/system/
   systemctl daemon-reload
   systemctl enable agroengine-cycle.timer && systemctl restart agroengine-cycle.timer  # değişen zamanlayıcı ayarı hemen geçerli
   systemctl enable --now agroengine-watch.timer
+  systemctl enable --now agroengine-denetci.timer
+  systemctl start --no-block agroengine-denetci.service || true  # ilk rapor, zamanlayıcının ilk saatini beklemesin
   KURULUM_TAMAM=1
   if [ ! -f /var/lib/agroengine/service-start ]; then
     date -u +%Y-%m-%dT%H:%M:%SZ > /var/lib/agroengine/service-start
@@ -393,13 +397,16 @@ services() {
 
 status() {
   say "Zamanlayıcı"
-  systemctl list-timers agroengine-cycle.timer agroengine-watch.timer --no-pager || true
+  systemctl list-timers agroengine-cycle.timer agroengine-watch.timer agroengine-denetci.timer --no-pager || true
   say "GitHub zamanlayıcı bekçisi (anahtarın kendisi yazdırılmaz; yalnızca var/yok)"
   ai_durum
   if [ -f /etc/systemd/system/agroengine-stres.service ]; then stres_durum; fi
   if [ -s /etc/agroengine/github-dispatch.token ]; then echo "tetikleme anahtarı: var"; else echo "tetikleme anahtarı: yok (yalnızca izleniyor)"; fi
   journalctl -u agroengine-watch.service --no-pager -n 40 -o cat 2>/dev/null | grep '^GITHUB_WATCH' | tail -n 3 || echo "bekçi kaydı yok"
   cat /var/lib/agroengine/github-kick.json 2>/dev/null && echo || echo "henüz tetikleme yapılmadı"
+  say "Üst denetçi"
+  head -n 12 /var/lib/agroengine/sistem_denetci_raporu.md 2>/dev/null || echo "denetçi raporu yok"
+  tail -n 2 /var/lib/agroengine/denetci.log 2>/dev/null || true
   say "Servis"
   systemctl status agroengine-cycle.service --no-pager -n 0 2>&1 | head -8 || true
   say "Kurulum"

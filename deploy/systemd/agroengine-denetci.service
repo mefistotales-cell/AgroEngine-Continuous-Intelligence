@@ -1,0 +1,19 @@
+[Unit]
+Description=AgroEngine üst denetçisi (döngüden bağımsız; bayat kilit, devre kesici, bozuk dosya kopyası; veri silmez, ayar değiştirmez)
+
+[Service]
+Type=oneshot
+User=agroengine
+Group=agroengine
+ExecStart=/bin/bash /opt/agroengine/app/scripts/server/denetci.sh
+WorkingDirectory=/opt/agroengine/app
+TimeoutStartSec=2min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/agroengine
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryMax=256M

@@ -409,7 +409,7 @@ def _ingest_locked(bundle, archive, status_path=None):
               **({"code_version_error": bundle["code_version_error"]} if bundle.get("code_version_error") else {}),
               "recent_statuses": [r["status"] for r in sorted(bundle["runs"], key=lambda r: r["ts"])[-3:]],
               # saatlik bekçi daha tazedir; yoksa son döngünün gözlemi
-              "github_schedule": bundle.get("github_watch") or (latest or {}).get("github_watch"),
+              "github_schedule": dict(bundle.get("github_watch") or (latest or {}).get("github_watch") or {}) or None,
               "search_engines": ((latest or {}).get("turkey_search") or {}).get("engines") or None,
               "synced_at": now.strftime("%Y%m%dT%H%M%SZ")}
     status["server_sources"] = news.get("sources")
@@ -423,6 +423,9 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["server_outbox"] = bundle.get("kutu")
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
     onceki = onceki_durum(status_path)
+    # Üst denetçi döngüden bağımsızdır; özeti saatlik bekçi dosyasıyla gelir (app/github_watch.py), RAPORLAR'da değildir.
+    denetci = status["github_schedule"].pop("sistem_denetci", None) if isinstance(status["github_schedule"], dict) else None
+    status["sistem_denetci"] = denetci or onceki.get("sistem_denetci")
     status |= {ad: bundle.get(ad) or onceki.get(ad) for ad in RAPORLAR}  # bu pakette yoksa son bilinen rapor kalır
     tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
     if isinstance(tuik_rep, dict):
