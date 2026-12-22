@@ -216,6 +216,11 @@ SHRINK_STEPS=(1500,700)  # bağlam aşımında uzun metin alanlarının kısalt�
 def shrink(value,limit):
     """Uzun metin alanlarını kısaltır (kaynak alıntıları); yapı, anahtarlar, sayılar ve kısa alanlar korunur."""
     if isinstance(value,str):
+        if len(value)>limit and value[:1] in "{[":  # JSON metni: başı bırakılıp sonu atılmaz, içindeki uzun alanlar kısalır
+            try:
+                return json.dumps(shrink(json.loads(value),limit),ensure_ascii=False)
+            except ValueError:
+                pass
         return value if len(value)<=limit else value[:limit].rsplit(" ",1)[0]+" …"
     if isinstance(value,list):
         return [shrink(v,limit) for v in value]

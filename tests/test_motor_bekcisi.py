@@ -313,6 +313,12 @@ def test_panel_bekcinin_bulgusunu_gosterir(s, monkeypatch):
     assert panel_backend.get_system_health()["motor_bekcisi"] is None
 
 
+def test_toplanan_yayin_okuyucuya_ulasmazsa_bildirilir(s):
+    s.cikti("arastirma-havuzu.json", {"eksik_hazine": [{"konu": "Sağım robotu", "kayitli": 40, "ulasan": 0}]})
+    b = s.calis(mb.eksik_hazine)[0]["M-eksik_hazine-arastirma_havuzu"]
+    assert b["oncelik"] == "P1" and "Sağım robotu: 40 kayıtlı, 0 ulaştı" in json.dumps(b, ensure_ascii=False)
+
+
 def test_ust_uste_kismi_hata_bildirilir(s):
     """Teknoloji taraması kısmi hatada 'ok' biter; üst üste gelirse bekçi söyler."""
     (s.out / "agtech").mkdir()
