@@ -277,7 +277,8 @@ def gunluk(out, hazine_db, gun=None, adet=GUNLUK, istemci=None, butce_sn=720) ->
         r["aranan"] += 1
         r["bulgulu"] += any(a["bulgu"] for a in elenen)
         _bulgu_ekle(bulgular, q, elenen)
-    var = {e["key"] for e in knowledge.latest(hazine_db, kinds=["research"])} if Path(hazine_db).exists() else set()
+    # Geri çekilen kayıt da bilinir: aynı hatalı cümle ertesi gün yeniden eklenmez.
+    var = {e["key"] for e in knowledge.latest(hazine_db, kinds=["research"], include_withdrawn=True)} if Path(hazine_db).exists() else set()
     yeni = [e for e in _kayda(bulgular.values(), liste) if e["key"] not in var]
     if yeni:
         knowledge.store(hazine_db, yeni, gun.isoformat())

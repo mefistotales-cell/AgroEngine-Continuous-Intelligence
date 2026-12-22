@@ -49,7 +49,7 @@ def test_sorun_icin_bulunan_yayin_yenilige_once_girer(tmp_path):
     d = tmp_path / "kuyruk-kesfi" / "sor-biber-para-etmiyor-202612"
     d.mkdir(parents=True)
     (d / "cozum-kesfi.json").write_text(json.dumps({"sorun": "Biber çiftçide neden para etmiyor?", "konu": "fiyat_dususu", "urun": "pepper",
-        "adaylar": [{"doi": "10.1234/biber", "baslik": "Pepper prices", "cozumler": [{"cumle": "Storage helped.", "tur": "oneri"}]}]}))
+        "adaylar": [{"doi": "10.1234/biber", "baslik": "Pepper prices", "cozumler": [{"cumle": "Farmers should store pepper to sell it at higher prices.", "tur": "oneri"}]}]}))
     bulunan = knowledge.from_cozum_kesfi(tmp_path)
     genel = knowledge.entry("research", "doi:z", {"title": "Z", "subjects": ["x"], "finding": "f", "location": "-", "design": "d",
                                                   "doi": "10.1234/z"}, ["https://doi.org/10.1234/z"], "test")
