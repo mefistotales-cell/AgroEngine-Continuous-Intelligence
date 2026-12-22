@@ -213,9 +213,10 @@ class Bekci:
                 karar = "geri çek" if hayir else "geçti" if a == b == {"bulgu": True, "tarim": True} else "insan gerekli"
                 satir.append([yargi_kimligi(e), self.simdi, e["key"], json.dumps({bir[0]: a, iki[0]: b}, ensure_ascii=False), karar])
                 r["ayrisan"] += karar == "insan gerekli"
-                if hayir:
-                    isler.append(self._cek(e, "iki bağımsız yargıç da reddetti", ("cümle bulgu değil" if "bulgu" in hayir else "konu tarım değil")
-                                           + f" ({bir[0]}, {iki[0]}): {e['payload']['finding'][:160]}", "bağımsız yargıç (otomatik)"))
+                if hayir:  # aynı yayının aynı cümlesi başka anahtarda da duruyorsa o da çekilir
+                    kanit = ("cümle bulgu değil" if "bulgu" in hayir else "konu tarım değil") + f" ({bir[0]}, {iki[0]}): {e['payload']['finding'][:160]}"
+                    isler += [self._cek(x, "iki bağımsız yargıç da reddetti", kanit, "bağımsız yargıç (otomatik)")
+                              for x in self.canli() if yargi_kimligi(x) == yargi_kimligi(e)]
             r["sorulan"] += len(grup)
             r["geri_cekilen"] += self.onar("yargic", isler)
             with self.db() as db:

@@ -132,6 +132,16 @@ def test_6_iki_yargic_da_hayir_derse_cekilir_ayrisirsa_insana_kalir(h, monkeypat
     assert r["yargic"]["sorulan"] == 0 and r["insan_gerekli"] == 2 and len(y.cagri) == 2
 
 
+def test_6_ayni_cumlenin_kopyasi_da_cekilir(h, monkeypatch):
+    cumle = "Mulching raised maize yield by 12% over bare soil."
+    kopya = _e(1, cumle)
+    kopya = knowledge.entry("research", "talimat:10.1000/1|misir", kopya["payload"], kopya["sources"], origin="science")
+    h.yaz(_e(1, cumle), kopya, gun="2026-12-21")
+    y = Yargic(monkeypatch, bir={"maize": "bulgu"}, iki={"maize": "bulgu"})
+    r = h.calis(rota=y)["yargic"]
+    assert (r["sorulan"], r["geri_cekilen"]) == (1, 2) and h.canli() == {}
+
+
 def test_6_gunde_en_cok_20_bulgu_once_yeniler_ve_kararsizlar(h, monkeypatch):
     h.yaz(*(_e(f"y{i}", f"Mulching raised maize yield by {i + 10}% over bare soil.") for i in range(30)), gun="2026-12-21")
     sinirda = [f"Rows spaced at {i + 20} cm gave a dense canopy in the second season." for i in range(30)]
