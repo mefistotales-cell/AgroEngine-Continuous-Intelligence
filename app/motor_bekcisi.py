@@ -53,6 +53,7 @@ URETIM = {
     "yenilik_takibi": ("yenilik-takibi.json", "aday", ("yenilik", "yenilik_degil", "ozet_yok"), 6, 0.5),
     "cozum_uretici": ("cozum-uretici.json", "aday", ("cozum",), 8, 1),
     "yazi_masasi": ("yazi-masasi.json", "aday", ("yazi",), 8, 1),
+    "arastirma_havuzu": ("arastirma-havuzu.json", "okunan_konu", ("yeni_sonuc",), 8, 1),
     "tob_belge": ("tob-belge.json", "calisma.secilen", ("calisma.islenen",), 12, 1),
     "varsayim": ("varsayim.json", "oneri", ("yeni",), 4, 4),
 }

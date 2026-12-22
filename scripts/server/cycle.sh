@@ -185,6 +185,10 @@ step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries
 # 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
+# Araştırma havuzu (22 Aralık 2026): yapay zekâ konu ister, motor konu başına onlarca yayın toplar, iki sağlayıcı yayınları bağımsız
+# okur; nedenleriyle öneri, makale ve haber malzemesi çıkar. Boşa giden arama değiştirilip sürdürülür. Yayın yok.
+step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.arastirma_havuzu "$OUT" \
+  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 3 --butce-sn 500
 # Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek → Claude sırası, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
 step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,openrouter}" \

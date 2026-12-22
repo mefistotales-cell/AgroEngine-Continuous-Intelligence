@@ -28,7 +28,7 @@ from app.yenilik_takibi import EN_AZ_OZET, KAYNAK, ozet_getir
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR = "yazi"
 YAZI_CAGRISI = 3  # bir yazının olağan yapay zekâ çağrısı: yazım ve düzeltmeleri (app/ai_kopru.py payı)
-EN_AZ_DEGER, EN_COK_YAYIN, KESIF_PUANI, EN_COK_BAGLI = 3, 3, 7, 4
+EN_AZ_DEGER, EN_COK_YAYIN, KESIF_PUANI, EN_COK_BAGLI, HAVUZ_YAYINI = 3, 3, 7, 4, 8
 KESIF_MOTORLARI = ("kesif_motoru", "varsayim")
 ALANLAR = ("name", "problem", "principle", "use_area", "species", "field_trial", "climate_land", "negative_results")
 BILINMIYOR = re.compile(r"bilinmiyor|özette|belirtilm|yazmıyor|bilgi yok|kanıt gerek")
@@ -129,6 +129,35 @@ def _kesif_konusu(ana: dict, bagli: list[dict]) -> dict:
             "sart": kesif_motoru.BASLIKTA[olcu], "urun_metni": " ".join(urunler), "ulke": "Türkiye", "iliski": {}}
 
 
+def _havuz_konulari(kayitlar: list[dict]) -> list[dict]:
+    """Araştırma havuzunun makale malzemesi (app/arastirma_havuzu.py): karşılaştırılan yayınlar kaynak, sayım ve öneriler not olur."""
+    yayin = {str(e["payload"].get("doi") or "").lower(): e["payload"] for e in kayitlar if e["kind"] == "research"}
+    out = []
+    for e in kayitlar:
+        p = e["payload"]
+        if e["kind"] != "synthesis":
+            continue
+        etki = {s["doi"]: s for s in p["studies"]}
+        for i, m in enumerate(x for x in p.get("material") or [] if x["tur"] == "makale"):
+            doi = [d for d in (k.split("doi.org/", 1)[-1] for k in m["sources"]) if d in etki]
+            doi += [d for d in etki if d not in doi]  # malzemenin dayandığı yayınlar önce, aynı konunun ötekileri sonra
+            ana = [{"tur": "bağlantılı araştırma" if n else "ana araştırma", "baslik": y["title"], "yil": y.get("year"), "ulkeler": y.get("location") or "",
+                    "metin": " ".join(y.get("sentences") or [y["finding"]]), "kaynak": "https://doi.org/" + d}
+                   for n, (d, y) in enumerate([(d, yayin[d]) for d in doi if d in yayin][:HAVUZ_YAYINI])]
+            if len(ana) < 2:
+                continue
+            notlar = {"baslik_onerisi": m["baslik"], "sayim": p["finding"], "sonuc": p["result"], "nedenler": [x["metin"] for x in p["reasons"]],
+                      "oneriler": [{a: x[a] for a in ("ne", "kim", "nasil", "kazanc")} for x in p["advice"]], "turkiye": p["turkey"]}
+            out.append({"anahtar": f"havuz|{e['key']}|{i}", "puan": p["measures"]["yayin"], "tarih": str(e["recorded"]), "doi": [], "ana": ana, "notlar": notlar,
+                        "arama": p.get("query") or "", "urun_metni": p["title"], "ulke": "Türkiye", "iliski": {}})
+    return out
+
+
+def _donusumlu(*listeler) -> list[dict]:
+    """Listelerden birer birer alır: havuz yazıları öteki araştırma yazılarını bekletmez, onlar da havuzu."""
+    return [x[i] for i in range(max(map(len, listeler), default=0)) for x in listeler if i < len(x)]
+
+
 def _ana_kaynaklar(konu: dict, opener) -> list[dict]:
     """Konunun kendi yayınları, özetiyle. Özet yoksa ValueError (yapay zekâ çağrılmaz)."""
     out = list(konu.get("ana") or [])
@@ -145,9 +174,10 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     rota = ai_kopru.ac("yazi_masasi", rota)
     kuyruk = Queue.load(kuyruk_db)
     rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "publish_enabled": False}
-    kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research", "discovery"])
+    kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research", "discovery", "synthesis"])
     konular = _arastirma_konulari(kayitlar) + _taslak_konulari(kuyruk, incelenen) + _kesif_konulari(kayitlar)
-    konular.sort(key=lambda k: (k["puan"], k["tarih"], k["anahtar"]), reverse=True)
+    deger = lambda k: (k["puan"], k["tarih"], k["anahtar"])
+    konular = _donusumlu(sorted(_havuz_konulari(kayitlar), key=deger, reverse=True), sorted(konular, key=deger, reverse=True))
     rapor["konu"] = len(konular)
     hafiza, basla = None, time.monotonic()
     for k in konular:

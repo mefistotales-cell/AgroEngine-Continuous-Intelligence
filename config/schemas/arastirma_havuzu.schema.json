@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["note", "publish_enabled", "amaclar", "boyutlar", "konular"],
+  "additionalProperties": false,
+  "properties": {
+    "note": {"type": "string"},
+    "publish_enabled": {"const": false},
+    "amaclar": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 5}},
+    "boyutlar": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string", "minLength": 5}},
+    "konular": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "array", "minItems": 4, "maxItems": 4,
+        "prefixItems": [{"type": "string"}, {"type": "string"}, {"type": "string", "minLength": 5}, {"type": "string", "pattern": "^[A-Za-z][A-Za-z -]+$"}]}
+    }
+  }
+}

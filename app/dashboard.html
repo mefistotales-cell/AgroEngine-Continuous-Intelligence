@@ -569,6 +569,7 @@ function hafizaRaporu(r) {
       satir('Ölçülen gün', x => x.olculen_gun + ' / ' + x.gun),
       satir('YENİ, KAYNAKLI VE DOĞRULANMIŞ BULGU', x => x.bulgu.dogrulanmis),
       satir('Önceki dönemde doğrulanmış', x => x.kiyas.onceki_dogrulanmis),
+      satir('Yayınları karşılaştırıp öneri çıkardığı konu', x => x.bulgu.havuz_sonucu),
       satir('Nedeni resmî belgede yazan açıklama', x => x.bulgu.resmi_aciklama),
       satir('Yanlışlanan bulgu (sınavdan kalan, tutmayan öngörü, geri çekilen)', x => x.bulgu.yanlislanan),
       satir('Güçlü kaynaktan okunan bilgi oranı', x => x.kalite.guclu_yuzde === null ? null : '%' + x.kalite.guclu_yuzde),
