@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 import gzip
 import json
+import os
 from pathlib import Path
 import re
 
@@ -316,12 +317,11 @@ def main(argv=None):
     p.add_argument("--hazine", help="gunluk: bilgi hazinesi (research.duckdb)")
     p.add_argument("--out", default="soru-talimati")
     p.add_argument("--kol", type=int, default=4)
-    p.add_argument("--kota", help="gunluk: bilgi bekçisinin yazdığı günlük soru sayısı dosyası")
     a = p.parse_args(argv)
     if a.komut == "say":
         r = dict(Counter(q["grup"] for q in tum_sorular()))
     elif a.komut == "gunluk":
-        r = gunluk(a.out, a.hazine, adet=kota(a.kota, datetime.now(timezone.utc).date()) if a.kota else GUNLUK)
+        r = gunluk(a.out, a.hazine, adet=kota(os.environ.get("SORU_KOTASI", ""), datetime.now(timezone.utc).date()))
     else:
         r = tara(a.out, a.kol) if a.komut == "tara" else derle(a.out)
         r.pop("cevapsiz", None)

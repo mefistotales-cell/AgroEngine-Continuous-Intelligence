@@ -224,3 +224,15 @@ def test_panel_ve_saglik_kontrolu_raporu_gosterir(h, monkeypatch, tmp_path):
     simdi = T0.replace(tzinfo=timezone.utc)
     assert health_check.server_problems({"bilgi_bekcisi": r}, simdi) == [r["bulgular"][0]["cumle"]]
     assert health_check.server_problems({"bilgi_bekcisi": r}, simdi + timedelta(hours=20)) == []
+
+
+def test_kota_dosyasini_bekci_yazar_soru_taramasi_ortamdan_okur(monkeypatch, tmp_path):
+    dongu = (bb.Path(bb.__file__).parents[1] / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8")
+    assert dongu.index('export SORU_KOTASI="$STATE/') < dongu.index("app.soru_talimati gunluk") < dongu.index('--kota "$SORU_KOTASI"')
+    yol, istenen = tmp_path / "k.json", []
+    yol.write_text(json.dumps({"gun": datetime.now(timezone.utc).date().isoformat(), "adet": 560}), encoding="utf-8")
+    monkeypatch.setattr(st, "gunluk", lambda out, hazine, adet: istenen.append(adet) or {})
+    for ortam in (str(yol), ""):
+        monkeypatch.setenv("SORU_KOTASI", ortam)
+        st.main(["gunluk", "--hazine", "h.duckdb"])
+    assert istenen == [560, 280]

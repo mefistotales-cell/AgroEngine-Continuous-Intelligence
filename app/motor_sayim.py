@@ -93,10 +93,10 @@ ADIM_ADI = {
     "tob_erisim": "Tarım Bakanlığı kaynak taraması", "tob_belge": "Tarım Bakanlığı belge okuma", "hazine_duzen": "Hazine düzeni",
     "agroengine_orchestrator": "Motorlar arası devir", "run_ledger": "Çalışma defteri", "motor_sayim": "Motor sayımı",
     "github_watch": "GitHub işleri bekçisi", "tuik_sdmx": "TÜİK verisi", "sorun_avcisi": "Çiftçi sorunu avcısı",
-    "soru_taramasi": "Günlük soru taraması", "ogren_uret": "Öğrenilenlerin hafızaya yazılması", "bilgi_bekcisi": "Bilgi bekçisi", "ai_draft": "Yapay zekâ taslağı",
+    "soru_taramasi": "Günlük soru taraması", "ogren_uret": "Öğrenilenlerin hafızaya yazılması", "ai_draft": "Yapay zekâ taslağı",
     "yenilik_takibi": "Yenilik takibi", "cozum_uretici": "Çözüm üretici", "yazi_masasi": "Yazı masası",
     "analysis_queue": "Yapay zekâ iş kuyruğu", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "hafiza_raporu": "Hafıza raporu",
-    "oz_onarim": "Kendini onarma", "auto_inventory": "Otomatik envanter", "motor_bekcisi": "Motor bekçisi",
+    "oz_onarim": "Kendini onarma", "auto_inventory": "Otomatik envanter", "motor_bekcisi": "Motor bekçisi", "bilgi_bekcisi": "Bilgi bekçisi",
 }
 
 

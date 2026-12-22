@@ -161,6 +161,7 @@ step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-ara
 # Sorun avcısı (22 Aralık 2026; 6 saatte bir): son 14 günün Türkiye haberlerinden, listede olmayan çiftçi sorununu bulur ve kalıcı
 # listeye ekler. Görev üretimi ve çözüm üretici bu listeyi BULUNAN_SORUNLAR ile okur. Haber kanıt sayılmaz. Yayın yok.
 export BULUNAN_SORUNLAR="$STATE/bulunan-sorunlar.json"
+export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_bekcisi yazar, soru_taramasi okur
 periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.sorun_avcisi "$OUT" --hazine "$OUT/research.duckdb" --liste "$BULUNAN_SORUNLAR"
 # Bulamadığını araştırma (V7 CLC Aşama 4): derin araştırmanın eksikleri ve bilgi hazinesi eksik envanteri görev
@@ -170,15 +171,14 @@ periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
 step kuyruk_uret bash -c 'shopt -s nullglob; exec "$0" -m app.arastirma_kuyrugu uret --db "$1" --kayit "$2"/derin-arastirma/*/kayit.json' "$PY" "$STATE/arastirma-kuyrugu.sqlite3" "$OUT"
 step kuyruk_kesfi timeout 400 "$PY" -m app.cozum_kesfi --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --sahip sunucu --en-cok 3 --butce-sn 240 -n 5 --metin-ust 3 --out "$OUT/kuyruk-kesfi"
 # 7.000 soruluk talimat (22 Aralık 2026; günde bir): sıradaki 280 soru yeni yayınlarda aranır, bulgu hazineye künye düzeyinde girer.
-periyot soru_taramasi 24 timeout 900 "$PY" -m app.soru_talimati gunluk --out "$OUT" --hazine "$OUT/research.duckdb" \
-  --kota "$STATE/soru-kotasi.json"
+periyot soru_taramasi 24 timeout 900 "$PY" -m app.soru_talimati gunluk --out "$OUT" --hazine "$OUT/research.duckdb"
 # Öğren → Üret halkası (otonom): kuyruk_kesfi ile bulunan doğrulanmış https:// aday çözümleri bilgi hazinesine
 # (knowledge_entries, verification=künye) işler ve AI taslak adımına güncel bağlam sağlar. Yayın yok.
 step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed "$APP/reviewed-evidence" --kesif-besle
 # Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, bağımsız yargıç (günde en çok
 # 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
-  --hazine "$OUT/research.duckdb" --kota "$STATE/soru-kotasi.json"
+  --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
 # Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek → Claude sırası, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
 step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,openrouter}" \
