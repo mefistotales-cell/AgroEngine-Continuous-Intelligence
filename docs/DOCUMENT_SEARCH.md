@@ -1,6 +1,6 @@
 # MZA belge araması
 
-`app.document_search` her araştırma döngüsünde kaynaklı göstergeleri, web önizlemelerini, bilimsel künyeleri ve varsa PDF tablo denetimlerini yerel SQLite FTS5 indeksinde birleştirir. İndeks tamamlanınca atomik olarak değiştirilir. CI çıktısı `document-search.sqlite` dosyasıdır. MZA tüketicisi kayıt kimliğini, kanıt durumunu, özgün adresi, dönem/birim alanlarını ve kaynaktaki konumu okur. Ortak arşive yazmaz. Örneğin:
+Elle çalışan araçtır; döngü çağırmaz (22 Aralık 2026). `app.document_search` kaynaklı göstergeleri, web önizlemelerini, bilimsel künyeleri ve varsa PDF tablo denetimlerini yerel SQLite FTS5 indeksinde birleştirir. İndeks tamamlanınca atomik olarak değiştirilir. Çıktı `document-search.sqlite` dosyasıdır. MZA tüketicisi kayıt kimliğini, kanıt durumunu, özgün adresi, dönem/birim alanlarını ve kaynaktaki konumu okur. Ortak arşive yazmaz. Örneğin:
 
 ```sh
 python -m app.document_search build pilot-output
