@@ -41,7 +41,7 @@ import time as _time
 import urllib.error as _uerr
 import urllib.parse as _up
 import urllib.request as _ureq
-from app.dis_kaynak_erisim import openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
+from app.dis_kaynak_erisim import AYRILAN_USD, openalex_ayrildi, openalex_kalan_yaz, openalex_url  # OPENALEX_API_KEY/OPENALEX_MAILTO yalnız api.openalex.org'a
 
 AGENT = "AgroEngine research (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 ARALIK = {"api.openalex.org": 0.2, "api.crossref.org": 1.0, "www.ebi.ac.uk": 2.0, "doaj.org": 1.0,
@@ -83,6 +83,7 @@ def _ham_get(url, timeout=None, max_bytes=4_000_000):
     timeout = timeout or ZAMAN_ASIMI.get(_up.urlsplit(url).hostname, 45)
     req = _ureq.Request(openalex_url(url), headers={"User-Agent": AGENT, "Accept": KABUL})
     with _ureq.urlopen(req, timeout=timeout) as r:
+        openalex_kalan_yaz(url, getattr(r, "headers", None))
         raw = r.read(max_bytes + 1)
     if len(raw) > max_bytes:
         raise ValueError("yanıt çok büyük")
@@ -107,7 +108,8 @@ def retry_after_sn(deger, varsayilan):
 class Istemci:
     """Robots kapısı + sunucu başına aralık + 429/5xx için sınırlı yeniden deneme. `get(url)` bayt döndürür."""
 
-    def __init__(self, get=None, robots_get=None, sleep=_time.sleep, clock=_time.monotonic):
+    def __init__(self, get=None, robots_get=None, sleep=_time.sleep, clock=_time.monotonic, ayrilan=AYRILAN_USD):
+        self.ayrilan = ayrilan  # OpenAlex'te dokunulmayacak günlük hak (USD); araştırma havuzu 0 verir
         self.get, self.robots_get = get or _ham_get, robots_get or (lambda u: _ham_get(u, max_bytes=500_000))
         self.sleep, self.clock, self.son = sleep, clock, {}
         self.hiz_reddi, self.kesik = {}, {}  # host → üst üste kalıcı 429 sayısı; host → kesicinin açılacağı an
@@ -130,6 +132,8 @@ class Istemci:
             raise Erisilemedi(f"robots.txt doğrulanamadı, temkinli ret: {kurallar.reason}")
         if self.kesik.get(host, -1e9) > self.clock():
             raise Erisilemedi(f"HTTP 429: {host} bu çalıştırmada hız sınırında, istek gönderilmedi (devre kesici)")
+        if openalex_ayrildi(url, self.ayrilan):
+            raise Erisilemedi("OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi")
         for deneme in range(YENIDEN + 1):
             bekle = ARALIK.get(host, 1.0) - (self.clock() - self.son.get(host, -1e9))
             if bekle > 0:
@@ -194,9 +198,9 @@ def openalex_ara(ist, sorgu, n=10, dil=None, yildan=2005):
     return out
 
 
-def crossref_ara(ist, sorgu, n=10, dil=None, yildan=2005):
+def crossref_ara(ist, sorgu, n=10, dil=None, yildan=2005, suzgec=""):
     url = "https://api.crossref.org/works?" + _up.urlencode(
-        {"query.bibliographic": sorgu, "rows": n, "filter": f"from-pub-date:{yildan}-01-01",
+        {"query.bibliographic": sorgu, "rows": n, "filter": f"from-pub-date:{yildan}-01-01{suzgec}",
          "select": "DOI,title,abstract,published,container-title,license"})
     out = []
     for r in ist.json(url).get("message", {}).get("items", []):
@@ -210,8 +214,8 @@ def crossref_ara(ist, sorgu, n=10, dil=None, yildan=2005):
     return out
 
 
-def europepmc_ara(ist, sorgu, n=10, dil=None, yildan=2005):
-    q = f"({sorgu}) AND PUB_YEAR:[{yildan} TO 2100]"
+def europepmc_ara(ist, sorgu, n=10, dil=None, yildan=2005, suzgec=""):
+    q = f"({sorgu}) AND PUB_YEAR:[{yildan} TO 2100]{suzgec}"
     url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + _up.urlencode(
         {"query": q, "resultType": "core", "format": "json", "pageSize": n})
     out = []

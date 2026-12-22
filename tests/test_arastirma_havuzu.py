@@ -25,7 +25,7 @@ def kur(tmp_path, monkeypatch):
     gercek = ah.ayar()
     monkeypatch.setattr(ah, "ayar", lambda yol=None: {**gercek, "konular": [["cozum", "iklim", "Mısırda kısıntılı sulama", "deficit irrigation maize yield"]]})
     monkeypatch.setattr(ah.mp, "openalex_ara", lambda ist, arama, n, yildan: aramalar.get(arama, []))
-    monkeypatch.setattr(ah.mp, "Istemci", lambda: object())
+    monkeypatch.setattr(ah.mp, "Istemci", lambda ayrilan=None: object())
     db, durum = tmp_path / "h.duckdb", tmp_path / "durum.json"
 
     def calis(rota, denetci=None, gun=GUN, **ek):
@@ -401,3 +401,27 @@ def test_yapay_zekanin_istedigi_konu_birikenlerin_arkasinda_beklemez(kur, monkey
     monkeypatch.setattr(ah.mp, "openalex_ara", lambda ist, arama, n, yildan: sira.append(arama) or [])
     calis(Model(), Model())
     assert sira[0] == "silage deficit irrigation" and sira.index("olive pruning timing") == 2, "birleşen fikir en önde, istenen ile biriken dönüşümlü"
+
+
+def test_openalex_geri_cevirince_havuz_oteki_dizinlerden_dolar(kur, monkeypatch):
+    calis, _, db, _ = kur
+
+    def ret(*a, **k):
+        raise ah.mp.Erisilemedi("HTTP 429: 2 yeniden denemeden sonra sürdü")
+    sorulan = {}
+
+    def dizin(ad, yayinlar):
+        return lambda ist, arama, n, yildan, suzgec: sorulan.update({ad: suzgec}) or yayinlar
+    monkeypatch.setattr(ah.mp, "openalex_ara", ret)
+    cekilmis = {**_yayin(9), "baslik": "RETRACTED: Deficit irrigation maize yield trial 9"}
+    monkeypatch.setattr(ah.mp, "europepmc_ara", dizin("europepmc", [_yayin(i) for i in range(1, 5)] + [cekilmis]))
+    monkeypatch.setattr(ah.mp, "crossref_ara", dizin("crossref", [_yayin(i) for i in range(3, 8)]))
+    r = calis(Model(), Model())
+    assert r["yeni_sonuc"] == 1 and r["hata"] == 0 and r["dizin"] == {"europepmc+crossref": 1}
+    dois = [e["payload"]["doi"] for e in knowledge.latest(db, kinds=["research"])]
+    assert sorted(dois) == [f"10.1234/a{i}" for i in range(1, 8)], "iki dizindeki aynı yayın bir kez, geri çekilen hiç"
+    assert "PPR" in sorulan["europepmc"] and "Retracted" in sorulan["europepmc"] and "journal-article" in sorulan["crossref"]
+    monkeypatch.setattr(ah.mp, "europepmc_ara", ret)
+    monkeypatch.setattr(ah.mp, "crossref_ara", ret)
+    with pytest.raises(ah.mp.Erisilemedi):
+        ah._ara(None, "x")

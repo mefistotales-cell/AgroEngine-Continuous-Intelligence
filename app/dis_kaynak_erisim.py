@@ -103,6 +103,30 @@ def openalex_url(url, env=None):
     return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode(q, safe=":,|/")))
 
 
+# OpenAlex'in ücretsiz günlük hakkı 1 USD; her cevap kalanı başlıkta yazar (22 Aralık 2026 ölçümü: süzgeçli liste 0,0001, arama 0,001 USD, tek DOI
+# bedava). Araştırma havuzu dışındaki aramalar son AYRILAN_USD'ye dokunmaz: o gün hak akşama kalmadan bitmiş, havuzun beş aramasının beşi de
+# geri çevrilmişti.
+AYRILAN_USD = 0.25
+KALAN_USD = {}
+
+
+def openalex_kalan_yaz(url, basliklar):
+    """Cevap başlığındaki kalan günlük hakkı bu çalıştırma için saklar; başlık yoksa ya da okunamıyorsa hiçbir şey değişmez."""
+    if urllib.parse.urlsplit(url).hostname != OPENALEX_HOST or basliklar is None:
+        return
+    try:
+        KALAN_USD["openalex"] = float(basliklar.get("X-RateLimit-Remaining-USD"))
+    except (TypeError, ValueError):
+        pass
+
+
+def openalex_ayrildi(url, ayrilan=AYRILAN_USD):
+    """Bu arama gönderilirse havuza ayrılan hak mı harcanır? Yalnız arama sayılır: liste ve tek DOI sorgusu ucuzdur, durdurulmaz."""
+    u = urllib.parse.urlsplit(url)
+    return (u.hostname == OPENALEX_HOST and any(k == "search" or ".search:" in v for k, v in urllib.parse.parse_qsl(u.query))
+            and KALAN_USD.get("openalex", ayrilan) < ayrilan)
+
+
 def openalex_anahtar_var(env=None):
     return anahtar("OPENALEX_API_KEY", env=env) is not None
 

@@ -104,7 +104,8 @@ fi
 # Dağıtık toplama (talimat madde 16): sunucu toplama merkezidir, siteden okumaz. Site içerik listesi yalnız mükerrer
 # kontrolü ve eşleştirme içindir; bunlar GitHub'daki işleme zincirinde yapılır.
 echo "skip inventory (site, toplama yükünden ayrıldı)" >>"$RUN/steps.txt"
-step source_intake "$PY" -m app.source_intake "$OUT"
+# İkinci yol: OpenAlex kanalları günde bir kez okunur, gün içinde saklanan sonuç kullanılır (22 Aralık 2026: günlük hak akşam bitti).
+step source_intake "$PY" -m app.source_intake "$OUT" "$STATE/openalex-gunluk.json"
 step content_intake "$PY" -m app.content_intake "$OUT"
 step corroboration "$PY" -m app.corroboration "$OUT"
 step research_scoring "$PY" -m app.research_scoring "$OUT"
