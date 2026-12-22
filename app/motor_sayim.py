@@ -82,7 +82,7 @@ ADIM_ADI = {
     "outbox_ack": "Paket onayı", "source_intake": "Haber ve kaynak okuma", "content_intake": "Haber metni okuma",
     "corroboration": "Haber doğrulama", "research_scoring": "Haber puanlama", "research_memory": "Araştırma hafızası",
     "match": "Türkiye ve dünya karşılaştırması", "events": "Olay eşleştirme", "faostat": "FAO karşılaştırma verisi",
-    "gaps": "Eksik bulucu", "indicators": "Göstergeler", "turkey_search": "Türkiye karşılığı arama",
+    "gaps": "Eksik bulucu", "indicators": "Göstergeler", "neden_motoru": "Neden motoru", "turkey_search": "Türkiye karşılığı arama",
     "science": "Bilimsel yayın arama", "science_fulltext": "Bilimsel tam metin okuma", "agris": "AGRIS yayın taraması",
     "recommend": "Öneri kartları", "knowledge": "Bilgi hafızasına yazma", "kaynak_kesfi": "Türkiye kaynak keşfi",
     "kuresel_kesif": "Dünya kaynak keşfi", "onarim_kesfi": "Bozuk kaynak onarımı", "onarim_adaylari": "Yedek adres denemesi",
@@ -95,7 +95,7 @@ ADIM_ADI = {
     "github_watch": "GitHub işleri bekçisi", "tuik_sdmx": "TÜİK verisi", "sorun_avcisi": "Çiftçi sorunu avcısı",
     "soru_taramasi": "Günlük soru taraması", "ogren_uret": "Öğrenilenlerin hafızaya yazılması", "ai_draft": "Yapay zekâ taslağı",
     "yenilik_takibi": "Yenilik takibi", "cozum_uretici": "Çözüm üretici", "yazi_masasi": "Yazı masası",
-    "analysis_queue": "Yapay zekâ iş kuyruğu", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "neden_motoru": "Neden motoru", "hafiza_raporu": "Hafıza raporu",
+    "analysis_queue": "Yapay zekâ iş kuyruğu", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "hafiza_raporu": "Hafıza raporu",
     "oz_onarim": "Kendini onarma", "auto_inventory": "Otomatik envanter", "motor_bekcisi": "Motor bekçisi",
 }
 
