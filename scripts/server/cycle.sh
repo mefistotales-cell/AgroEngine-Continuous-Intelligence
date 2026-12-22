@@ -155,12 +155,19 @@ step hedef_tazeleme "$PY" -m app.hedef_tazeleme "$OUT" --son "$STATE/hedef-tazel
 # derin_arastirma_gorevleri o günün pilot sorularını sırayla çalıştırır; arşive ve siteye yazmaz, özet pakete gelir.
 # Kalıcı öğrenme: her koşu önce sunucudaki deneyim belleğini okur (kaçınılacak kaynaklar), sonra kendini ona yazar.
 step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-arastirma-son.json" --arsiv "$OUT/research.duckdb" --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --tob-durum "$STATE/tob-erisim.sqlite3"
+# Sorun avcısı (22 Aralık 2026; 6 saatte bir): son 14 günün Türkiye haberlerinden, listede olmayan çiftçi sorununu bulur ve kalıcı
+# listeye ekler. Görev üretimi ve çözüm üretici bu listeyi BULUNAN_SORUNLAR ile okur. Haber kanıt sayılmaz. Yayın yok.
+export BULUNAN_SORUNLAR="$STATE/bulunan-sorunlar.json"
+periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+  "$PY" -m app.sorun_avcisi "$OUT" --hazine "$OUT/research.duckdb" --liste "$BULUNAN_SORUNLAR"
 # Bulamadığını araştırma (V7 CLC Aşama 4): derin araştırmanın eksikleri ve bilgi hazinesi eksik envanteri görev
 # kuyruğuna alınır; en yüksek puanlı görevler 6 dilde açık kaynaklarda (OpenAlex, Europe PMC, Crossref, DOAJ, Semantic
 # Scholar; robots kapısı, hız sınırı) aranır. Sonuç doğrulanacak aday çözümdür: hazineye ve siteye yazılmaz; denenen
 # kaynak × dil deneyim belleğine yazılır, boş dönen kaynak sonraki denemelerde geri sıraya düşer. Süre bütçesi 600 sn.
 step kuyruk_uret bash -c 'shopt -s nullglob; exec "$0" -m app.arastirma_kuyrugu uret --db "$1" --kayit "$2"/derin-arastirma/*/kayit.json' "$PY" "$STATE/arastirma-kuyrugu.sqlite3" "$OUT"
 step kuyruk_kesfi timeout 400 "$PY" -m app.cozum_kesfi --kuyruk "$STATE/arastirma-kuyrugu.sqlite3" --sahip sunucu --en-cok 3 --butce-sn 240 -n 5 --metin-ust 3 --out "$OUT/kuyruk-kesfi"
+# 5.000 soruluk talimat (22 Aralık 2026; günde bir): sıradaki 200 soru yeni yayınlarda aranır, bulgu hazineye künye düzeyinde girer.
+periyot soru_taramasi 24 timeout 600 "$PY" -m app.soru_talimati gunluk --out "$OUT" --hazine "$OUT/research.duckdb"
 # Öğren → Üret halkası (otonom): kuyruk_kesfi ile bulunan doğrulanmış https:// aday çözümleri bilgi hazinesine
 # (knowledge_entries, verification=künye) işler ve AI taslak adımına güncel bağlam sağlar. Yayın yok.
 step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed "$APP/reviewed-evidence" --kesif-besle
