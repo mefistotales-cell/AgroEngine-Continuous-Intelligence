@@ -106,6 +106,17 @@ def test_sonuc_ayri_kayittir_bulguyu_degistirmez_ve_yinelenmez(tmp_path, monkeyp
     assert bd.calistir(tmp_path, "yok", hazine, date(2026, 12, 23))["yeni_kayit"] == 0
 
 
+def test_eski_sonuca_donus_de_yazilir(tmp_path):
+    seri, iklim, _ = _veri()
+    e, hazine = _kayit(_bulgu(seri, iklim)), tmp_path / "h.duckdb"
+    knowledge.store(hazine, [], "2026-12-22")
+    for gecti, beklenen in ((True, bd.DOGRU), (False, bd.YANLIS), (True, bd.DOGRU), (True, bd.DOGRU)):
+        k = bd.kayit(e, {s: {"gecti": gecti} for s in bd.SINAVLAR})
+        knowledge.store(hazine, bd.degisenler(hazine, [k]), "2026-12-22")
+        assert knowledge.latest(hazine, ["verification"])[0]["payload"]["verdict"] == beklenen
+    assert len(knowledge.surumler(hazine, ["verification"])) == 3
+
+
 def test_bulgu_yoksa_dosya_okunmaz(tmp_path):
     knowledge.store(tmp_path / "h.duckdb", [], "2026-12-22")
     assert bd.calistir(tmp_path, "yok", tmp_path / "h.duckdb", GUN)["bulgu"] == 0

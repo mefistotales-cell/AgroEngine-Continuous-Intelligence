@@ -196,7 +196,19 @@ def kayit(e, sinav) -> dict:
         "title": e["payload"]["title"], "subjects": e["payload"]["subjects"], "verdict": h, "checks": sinav, "bulgu": e["key"],
         "finding": ("Bulgu başka iklim verisi ve başka yöntemle de çıktı; kaynağı ve hesabı tuttu. Verim verisi tek kurumundur (TÜİK). İlişkidir, neden değildir."
                     if h == DOGRU else f"Bulgu şu sınavlardan geçmedi: {', '.join(kalan)}." if h == YANLIS else f"Şu sınavlar için veri yetmedi: {', '.join(kalan)}."),
-        "yontem_surumu": SURUM}, sorted({*e["sources"], ERA5}), origin="bulgu_dogrulama")
+        "yontem_surumu": SURUM, "veri_ozeti": (e["payload"].get("reproduce") or {}).get("veri_ozeti")}, sorted({*e["sources"], ERA5}), origin="bulgu_dogrulama")
+
+
+def degisenler(hazine_db, sonuc) -> list[dict]:
+    """Yalnız sonucu değişen kayıt yazılır. Eski bir sonuca dönüş de yeni sürümdür; sayaç olmasa hazine onu eski kayıt sayıp atlardı."""
+    onceki, out = {e["key"]: e["payload"] for e in knowledge.latest(hazine_db, ["verification"], include_withdrawn=True)}, []
+    for k in sonuc:
+        once = onceki.get(k["key"])
+        if once is None:
+            out.append(k)
+        elif {a: v for a, v in once.items() if a != "revision"} != k["payload"]:
+            out.append(knowledge.entry(k["kind"], k["key"], {**k["payload"], "revision": knowledge.revision(once)}, k["sources"], origin=k["origin"]))
+    return out
 
 
 def calistir(out, tuik_db, hazine_db, gun: date | None = None, iklim_dizin=km.IKLIM, medas=MEDAS) -> dict:
@@ -212,7 +224,8 @@ def calistir(out, tuik_db, hazine_db, gun: date | None = None, iklim_dizin=km.IK
             sonuc.append(kayit(e, {
                 "veri": veri_sinavi(seri, era5, b), "yontem": yontem_sinavi(seri, iklim, b), "kaynak": kaynak_sinavi(e, b, tutarlilik, iklim_dizin),
                 "tekrar": tekrar_sinavi(seri, iklim, b, e["payload"]["years"], (e["payload"].get("reproduce") or {}).get("veri_ozeti") == ozet)}))
-    yeni = knowledge.store(hazine_db, sonuc, gun.isoformat())["added_versions"] if sonuc else 0
+    yazilacak = degisenler(hazine_db, sonuc)
+    yeni = knowledge.store(hazine_db, yazilacak, gun.isoformat())["added_versions"] if yazilacak else 0
     r = {"gun": gun.isoformat(), "bulgu": len(bulgular), "sonuc": dict(Counter(k["payload"]["verdict"] for k in sonuc)), "yeni_kayit": yeni,
          "ayrinti": [{"bulgu": k["payload"]["title"], "sonuc": k["payload"]["verdict"], **{s: k["payload"]["checks"][s] for s in SINAVLAR}} for k in sonuc],
          "sinir": "verim verisi her sınavda TÜİK'indir; doğrulama neden kanıtı değildir", "publish_enabled": False}
