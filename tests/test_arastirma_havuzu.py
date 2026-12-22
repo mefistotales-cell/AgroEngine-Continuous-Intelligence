@@ -211,3 +211,43 @@ def _oku(db):
 
 def test_havuz_yazisi_oteki_yazilarla_donusumlu_siralanir():
     assert yazi_masasi._donusumlu([1, 2, 3], ["a"]) == [1, "a", 2, 3] and yazi_masasi._donusumlu([], []) == []
+
+
+@pytest.mark.parametrize("nerede", ["oku", "uret"])
+def test_sure_dolunca_konu_yarim_kalir_adim_kesilmeden_biter(kur, monkeypatch, nerede):
+    """22 Aralık 2026: v0.7.3'ün ilk çalışmasında adım düştü; başlamış konu süreye bakmıyordu."""
+    calis, _, db, durum = kur
+    simdi = [0.0]
+    monkeypatch.setattr(ah.time, "monotonic", lambda: simdi[0])
+
+    class Yavas(Model):
+        def __call__(self, p, system=None, **ek):
+            cevap = super().__call__(p, system=system, **ek)
+            if len(self.yuk[nerede]) == 1 and simdi[0] < 600:
+                simdi[0] = 600.0
+            return cevap
+    m = Yavas()
+    r = calis(m, butce_s=500)
+    assert (r["yarim_konu"], r["yeni_sonuc"], r["hata"]) == (1, 0, 0), r["hatalar"]
+    assert len(m.yuk[nerede]) == 1 and not m.yuk["denetim"], "süre dolduktan sonra çağrı yapılmaz"
+    assert _konu(durum)["durum"] == "okunacak"
+    simdi[0] = 0.0
+    assert calis(Model(), Model(), butce_s=500)["yeni_sonuc"] == 1, "yarım kalan konu sonraki döngüde baştan okunur"
+
+
+def test_surenin_sonunda_yeni_konuya_baslanmaz(kur, monkeypatch):
+    calis, *_ = kur
+    simdi = [0.0]
+    monkeypatch.setattr(ah.time, "monotonic", lambda: simdi[0])
+    monkeypatch.setattr(ah, "iste", lambda *a: simdi.__setitem__(0, 400.0) or 0)
+    m = Model()
+    r = calis(m, butce_s=500)
+    assert r["yeni_bulgu"] == 7 and r["okunan_konu"] == 0 and not m.yuk["oku"]
+
+
+def test_dongu_kesme_siniri_adimin_suresinden_genis():
+    import re
+    from pathlib import Path
+    satir = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8").split("step arastirma_havuzu ")[1][:400]
+    kesme, butce = int(re.search(r"timeout (\d+)", satir)[1]), int(re.search(r"--butce-sn (\d+)", satir)[1])
+    assert kesme - butce >= 250, "son çağrı (90 sn cevap + 65 sn hız sınırı beklemesi + 90 sn yeniden deneme) sığmalı"
