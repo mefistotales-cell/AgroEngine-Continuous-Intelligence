@@ -1,15 +1,15 @@
 {
   "day": "2026-12-22",
   "status_counts": {
-    "aday": 38556,
-    "künye": 569,
+    "aday": 38611,
+    "künye": 577,
     "doğrulandı": 68,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 31446,
-      "künye": 569,
+      "aday": 31495,
+      "künye": 577,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,11 +35,11 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 1843
+      "aday": 1849
     }
   },
   "metrics": {
-    "scientific_publications": 569,
+    "scientific_publications": 576,
     "technology_records": 20,
     "scientific_publications_eksik_kunye": 35,
     "technology_records_eksik_kunye": 0,
@@ -57,7 +57,7 @@
     "cost_products_historical": 0,
     "cost_products_turkey": 2,
     "cost_products_forecast_only": 3,
-    "comparisons": 314,
+    "comparisons": 323,
     "tuik_series": {
       "auto": 194778,
       "dairy": 86,
@@ -154,8 +154,8 @@
     "cross_incomparable": 59,
     "feasibility_studies": 1,
     "active_sources": 229,
-    "cycle_success_rate": 93.3,
-    "_cycles": 75,
+    "cycle_success_rate": 93.5,
+    "_cycles": 77,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -163,9 +163,9 @@
     "duplicate_rate": 0.44,
     "duplicate_rate_eski_yontem": 0.23,
     "duplicate_detail": {
-      "satır": 597739,
-      "tekil": 595111,
-      "mükerrer": 2628,
+      "satır": 597754,
+      "tekil": 595125,
+      "mükerrer": 2629,
       "çelişkili_anahtar": 989,
       "çelişkiler": [
         {
@@ -411,9 +411,9 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 21405,
-          "tekil": 21241,
-          "mükerrer": 164,
+          "satır": 21420,
+          "tekil": 21255,
+          "mükerrer": 165,
           "çelişkili anahtar": 0,
           "oran": 0.77
         },
@@ -694,11 +694,11 @@
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 569,
+      "value": 576,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 167,
-      "percent_of_target": 56.9,
+      "percent_of_target": 57.6,
       "status": "yolunda"
     },
     {
@@ -724,11 +724,11 @@
     {
       "id": "comparisons",
       "name": "Türkiye–dünya karşılaştırması (kalıcı tablo, aşılmamış)",
-      "value": 314,
+      "value": 323,
       "target": 100,
       "due": "2027-03-07",
       "expected_by_now": 17,
-      "percent_of_target": 314.0,
+      "percent_of_target": 323.0,
       "status": "yolunda"
     },
     {
@@ -764,7 +764,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 93.3,
+      "value": 93.5,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -814,7 +814,7 @@
   ],
   "growth_7d": {
     "verified_records": 0,
-    "scientific_publications": 375,
+    "scientific_publications": 382,
     "technology_records": 0,
     "active_sources": 61,
     "cost_products": 0
