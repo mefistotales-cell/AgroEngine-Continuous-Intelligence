@@ -42,7 +42,7 @@ Her kart `decision_support` alanında altı soruyu sırayla cevaplar:
 | Hangi sorunu, hangi nedeni çözüyor? | `problem` {text, source}; gösterge farkında eksik kaydının kendisi | "kanıt gerekli" |
 | _(isteğe bağlı, soru değildir)_ Ekonomik hesap | `investment` {capex, opex, currency, unit, period, source} + basit geri ödeme (orta senaryo, iskontosuz); `economics` alanı | alan hiç yazılmaz, öneri eksik sayılmaz |
 | Hangi kurumlar sorumluluk almalı? | Konu veya gösterge şablonu | Şablon olarak işaretlenir; kurum yetkisi resmi kaynakla doğrulanmalıdır |
-| Çukurova'da nasıl denenebilir? | Çukurova bölgesi + sayısal hedef | Eksik olan bilgi yazılır (hedef ya da bölge) |
+| Türkiye'nin hangi bölgesinde, nasıl denenebilir? | Çukurova bölgesi + sayısal hedef | Eksik olan bilgi yazılır (hedef ya da bölge) |
 | Başarısız olma ihtimali nedir? | Kanıt durumundan belirsizlik düzeyi (düşük/orta/yüksek) ve gerekçeleri; isteğe bağlı `failure_note` | Sayısal olasılık hiçbir zaman uydurulmaz |
 
 Makale taslağı da bu altı soruyu ayrı bölümler halinde işler. Kanıtı olmayan bir sorunun bölümünde "Bu soru için yeterli kanıt yok" yazılır ve gereken kanıt belirtilir.

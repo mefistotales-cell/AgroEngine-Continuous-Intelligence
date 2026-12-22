@@ -5,7 +5,7 @@ Sorular:
   2. Türkiye'de neden uygulanmıyor?
   3. Çiftçiye ne kazandırabilir?
   4. Hangi kurumlar sorumluluk almalı?
-  5. Çukurova'da nasıl denenebilir?
+  5. Türkiye'nin hangi bölgesinde, nasıl denenebilir?
   6. Başarısız olma ihtimali nedir?
 
 Maliyet zorunlu soru değildir (editör yönü, 22 Aralık 2026): zamana ve yere göre değişir. Kaynaklı hesap varsa "economics"
@@ -22,7 +22,7 @@ QUESTIONS = [
     ("why_not", "Türkiye'de neden uygulanmıyor?"),
     ("farmer_gain", "Çiftçiye ne kazandırabilir?"),
     ("institutions", "Hangi kurumlar sorumluluk almalı?"),
-    ("cukurova_pilot", "Çukurova'da nasıl denenebilir?"),
+    ("cukurova_pilot", "Türkiye'nin hangi bölgesinde, nasıl denenebilir?"),
     ("failure", "Başarısız olma ihtimali nedir?"),
 ]
 ANSWERED = "cevaplandı"

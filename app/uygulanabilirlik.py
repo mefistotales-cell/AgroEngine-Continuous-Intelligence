@@ -8,7 +8,8 @@ faydasını ve hangi soruna çözüm getirebileceğini göstersin, konuları bir
      Sonuç bildirmeyen yayın alınmaz (app/bulgu_kapisi.py).
   2. Bilgi hazinesi: aynı konudaki, bulgusu bilinen kayıtlar.
   3. Türkiye ürün haritası: ürünün üretimi, en çok yetiştiği iller (TÜİK, son yıl) ve bu illerin yağışı (CHIRPS, 1991-2020).
-  4. Türkiye senaryosu: araştırmada ölçülen verim artışı Türkiye'nin ortalama verimine ve hasat alanına oranlanır. Alışılmış
+  4. Dünya verimi: ürünün verimi Türkiye'de ve öteki ülkelerde (FAOSTAT, hazinedeki göstergeler).
+  5. Türkiye senaryosu: araştırmada ölçülen verim artışı Türkiye'nin ortalama verimine ve hasat alanına oranlanır. Alışılmış
      uygulamayla değil gübresiz, susuz ya da işlemsiz parselle karşılaştıran sonuç oranlanmaz: farkı olduğundan büyük gösterir.
 
 Ağ hatası dosyayı durdurmaz; ne bulunduysa yazara o gider. Yayın yoktur.
@@ -26,6 +27,7 @@ import re
 from app import bulgu_kapisi, cozum_kesfi
 from app import multilingual_pilot as mp
 from app.comparison.draft import sentences
+from app.consistency import open_archive_db
 
 V2_KATMAN = "Uzman araştırma motorları"
 KOK = Path(__file__).resolve().parents[1]
@@ -33,9 +35,10 @@ MEDAS = KOK / "datasets" / "official" / "medas_il.csv.gz"
 YAGIS = KOK / "datasets" / "iklim" / "chirps_il_normal_1991_2020.csv.gz"
 URUNLER = KOK / "config" / "sebep_sonuc.json"
 TUIK, CHIRPS = "https://data.tuik.gov.tr", "https://doi.org/10.15780/G2JQ0P"
-CUKUROVA = ("Adana", "Mersin", "Osmaniye", "Hatay")
+FAOSTAT = "https://www.fao.org/faostat/en/#data/QCL"
 ARASTIRMA_TURLERI = ("ana araştırma", "bağlantılı araştırma", "araştırma bulgusu")
 SAGLAYICILAR = ("openalex", "europepmc")
+EN_AZ_ULKE = 3
 EN_COK_BENZER, EN_COK_HAZINE, EN_COK_URUN, METIN_SINIRI, EN_AZ_OZET = 4, 2, 2, 2100, 300
 # config/sebep_sonuc.json listesinde olmayan ürünler (o liste soru üretir; burada yalnız harita için gereken adlar durur).
 EK_URUNLER = (
@@ -162,7 +165,7 @@ def buyukluk(v: float, birim: str = "ton") -> str:
 
 
 def turkiye_haritasi(metin: str, dosya: Path = MEDAS) -> list[dict]:
-    """Yazının ürünü Türkiye'de nerede yetişiyor: üretim, önde gelen iller, Çukurova'nın payı, bu illerin yağışı."""
+    """Yazının ürünü Türkiye'de nerede yetişiyor: üretim, önde gelen iller, bu illerin yağışı."""
     harita, out, onde_iller = _harita(str(dosya)), [], {}
     for u in urunler(metin)[:EN_COK_URUN]:
         h = harita.get(u)
@@ -171,18 +174,42 @@ def turkiye_haritasi(metin: str, dosya: Path = MEDAS) -> list[dict]:
         pay = [(il, plaka, round(100 * v / h["toplam"])) for (il, plaka), v in h["iller"][:5]]
         onde = [x for x in pay if x[2] >= 1]
         onde_iller.update({il: plaka for il, plaka, _ in onde[:3]})
-        cukurova = round(100 * sum(v for (il, _), v in h["iller"] if il in CUKUROVA) / h["toplam"])
         satir = f"Türkiye'de {h['yil']} yılında {buyukluk(h['toplam'])} {u} üretildi."
         if h["hasat"]:
             satir += f" Hasat edilen alan {buyukluk(h['hasat'], 'dekar')}, ortalama verim dekara {1000 * h['toplam'] / h['hasat']:.0f} kilogram."
         satir += " Üretimdeki paylarıyla önde gelen iller: " + ", ".join(f"{il} yüzde {p}" for il, _, p in onde) + "."
-        if cukurova >= 1:
-            satir += f" Çukurova illerinin ({', '.join(CUKUROVA)}) toplam payı yüzde {cukurova}."
         out.append({"tur": "Türkiye üretimi", "baslik": f"TÜİK bitkisel üretim istatistikleri: {u}", "yil": h["yil"], "metin": satir, "kaynak": TUIK})
     yagis = [f"{il} {_yagis()[plaka]:.0f} mm" for il, plaka in onde_iller.items() if plaka in _yagis()]
     if yagis:
         out.append({"tur": "Türkiye iklimi", "baslik": "CHIRPS v3.0 yağış normali", "yil": "1991-2020", "kaynak": CHIRPS,
                     "metin": "Tarım alanlarına düşen uzun yıllar ortalaması yıllık yağış: " + ", ".join(yagis) + "."})
+    return out
+
+
+def dunya_verimi(metin: str, db) -> list[dict]:
+    """Ürünün (ya da sütün) verimi Türkiye'de ve öteki ülkelerde: FAOSTAT'ın hazinedeki son ortak yılı. Üç ülkeden azsa yazılmaz."""
+    if not db or not Path(str(db)).is_file():
+        return []
+    ing = {tr: en for tr, en, _ in _urun_listesi()}
+    konu = [(u, "crop_yield", {"soybean": "soy"}.get(ing[u], ing[u])) for u in urunler(metin)[:EN_COK_URUN]]
+    konu += [("süt", "milk_yield", "dairy")] if re.search(r"(?<!\w)(?:süt|dairy|milk)", cozum_kesfi._kucuk(metin)) else []
+    with open_archive_db(str(db), read_only=True) as con:
+        if not con.execute("SELECT 1 FROM information_schema.tables WHERE table_name = 'indicator_observations'").fetchone():
+            return []
+        out = []
+        for ad, olcu, konu_en in konu:
+            yillar = defaultdict(dict)
+            for ulke, yil, ham in con.execute("SELECT region, period, payload FROM indicator_observations WHERE metric = ?", [olcu]).fetchall():
+                p = json.loads(ham)
+                if p.get("subject") == konu_en and p.get("unit") in ("kg/ha", "kg/An") and "faostat" in str(p.get("source")):
+                    yillar[yil][ulke] = float(p["value"])
+            yil = max((y for y, v in yillar.items() if len(v) >= EN_AZ_ULKE and "Türkiye" in v), default=None)
+            if yil is None:
+                continue
+            bolen, birim = (10, "dekara {} kilogram") if olcu == "crop_yield" else (1, "inek başına yılda {} kilogram")
+            sirali = sorted(yillar[yil].items(), key=lambda x: -x[1])
+            out.append({"tur": "Dünya verimi", "baslik": f"FAOSTAT üretim istatistikleri: {ad} verimi", "yil": yil, "kaynak": FAOSTAT,
+                        "metin": f"{yil} yılında ortalama {ad} verimi: " + ", ".join(f"{u} {birim.format(f'{v / bolen:.0f}')}" for u, v in sirali) + "."})
     return out
 
 
@@ -289,8 +316,9 @@ def hazineden(sorgu: str, hafiza, haric=(), en_cok: int = EN_COK_HAZINE, sart=No
     return out
 
 
-def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None, sart=None) -> list[dict]:
-    """Numaralı kaynaklar: ana araştırma, benzer denemeler, hazinedeki ilgili bilgi, Türkiye'nin üretimi, iklimi ve senaryosu."""
+def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None, sart=None, db=None) -> list[dict]:
+    """Numaralı kaynaklar: ana araştırma, benzer denemeler, hazinedeki ilgili bilgi, ürünün dünyadaki verimi (db: hazine), Türkiye'nin
+    üretimi, iklimi ve senaryosu."""
     gorulen = {str(k["kaynak"]).lower() for k in ana}
     try:
         benzer = benzer_denemeler(arama, istemci, gorulen, sart=sart) if arama else []
@@ -298,7 +326,7 @@ def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemc
         print(f"::warning::uygulanabilirlik araması yapılamadı: {type(h).__name__}: {str(h)[:160]}")
         benzer = []
     gorulen |= {b["kaynak"].lower() for b in benzer}
-    kaynaklar = [*ana, *benzer, *hazineden(arama, hafiza, gorulen, sart=sart), *turkiye_haritasi(urun_metni)]
+    kaynaklar = [*ana, *benzer, *hazineden(arama, hafiza, gorulen, sart=sart), *dunya_verimi(urun_metni, db), *turkiye_haritasi(urun_metni)]
     kaynaklar = [{"no": i, **k} for i, k in enumerate(kaynaklar, 1)]
     senaryo = turkiye_senaryosu(kaynaklar, urun_metni)
     return [*kaynaklar, {"no": len(kaynaklar) + 1, **senaryo}] if senaryo else kaynaklar

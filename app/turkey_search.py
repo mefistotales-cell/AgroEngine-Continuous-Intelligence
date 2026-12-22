@@ -325,7 +325,7 @@ def candidates(payload, limit=PER_GAP, filters=None):
 
 def select(gaps, limit=MAX_GAPS):
     open_gaps = [g for g in gaps if g.get("type") == "practice_absent" and g.get("status") == "open" and g.get("subjects")]
-    open_gaps.sort(key=lambda g: (not g.get("cukurova_priority"), -g.get("evidence_domains", 0), g["id"]))
+    open_gaps.sort(key=lambda g: (-g.get("evidence_domains", 0), g["id"]))
     return open_gaps[:limit]
 
 

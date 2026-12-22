@@ -64,7 +64,7 @@ GENERAL_RISKS = [
     "Kim kazanır, kim kaybeder? Küçük üretici, tüketici fiyatı ve kamu bütçesi etkisi nedir?",
 ]
 TOPIC_RISKS = {
-    "technology": ["Bakım, yedek parça ve teknik servis Çukurova'da bulunuyor mu?",
+    "technology": ["Bakım, yedek parça ve teknik servis üretim bölgesinde bulunuyor mu?",
                    "Veri ve bağlantı altyapısı (internet, GPS düzeltme sinyali) tarlada yeterli mi?",
                    "Teknoloji tek bir tedarikçiye bağımlılık yaratıyor mu?"],
     "machinery": ["Parsel büyüklüğü ve arazi eğimi makineye uygun mu?",
@@ -83,7 +83,7 @@ TOPIC_RISKS = {
                 "Teminat şartları küçük üreticiyi dışarıda bırakıyor mu?",
                 "Kötü hasat yılında borç yapılandırma seçeneği var mı?"],
     "science": ["Araştırma sonucu tek bir deneme alanına mı dayanıyor; tekrarlandı mı?",
-                "Deneme koşulları Çukurova iklim ve toprağına benziyor mu?",
+                "Deneme koşulları Türkiye'nin hangi bölgesinin iklim ve toprağına benziyor?",
                 "Çıkar çatışması (finansman kaynağı) var mı?"],
     "production": ["Yöntem iş gücü ihtiyacını artırıyor mu; mevsimlik işçi bulunur mu?",
                    "Su kullanımı havzanın su bütçesine uygun mu?",

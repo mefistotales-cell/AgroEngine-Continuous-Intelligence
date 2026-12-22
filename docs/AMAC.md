@@ -8,6 +8,9 @@ Editör yönü, 22 Aralık 2026. Bütün motorlar, yapay zekâ adımları ve yaz
 - Neden ithal ediyoruz? Tarım ve hayvancılık neden gelişmiyor? Bilgi neden dağınık?
 - Her sorunun nedeni, çözümü ve denenebilir projesi yazılır. Çiftçi bilinçlenir, yetkiliye ne istendiği açıkça söylenir.
 
+**Kapsam (editör yönü, 22 Aralık 2026): dünya geneli ve bütün Türkiye.** Araştırma tek bir ülkeye ya da yöreye bağlanmaz. Çözüm dünyanın
+her yerinde aranır; Türkiye'nin hangi bölgesinde nasıl işe yarayacağı yazılır. Hiçbir bölgeye sıralamada öncelik verilmez.
+
 ## Uzun vadeli hedef: başvuru kurumu
 
 Editör yönü, 22 Aralık 2026. AgroEngine üniversitelerin, bankaların, kamunun ve çiftçinin başvurduğu, kaynak gösterebildiği

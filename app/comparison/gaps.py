@@ -19,7 +19,7 @@ TYPES = ("practice_absent", "indicator_behind", "data_missing")
 # ayrıca bitkisel üretim ve hayvancılık gelişmeleri (piyasa ve dış ticaret haberleri hariç).
 PRACTICE_TOPICS = {"technology", "machinery", "policy", "inputs", "feed", "finance", "science", "production",
                    "crops", "livestock"}
-# Çukurova öncelikli ürünler (comparison.match anahtarları).
+# Çukurova'da yetişen ürünler (comparison.match anahtarları). Yalnız etikettir; sıralamada öncelik vermez (editör yönü, 22 Aralık 2026).
 CUKUROVA = {"citrus", "cotton", "maize", "wheat", "peanut", "watermelon", "tomato", "pepper",
             "potato", "banana", "avocado", "olive", "grape", "soy", "sunflower"}
 BEHIND_THRESHOLD = Decimal("10")  # yüzde; daha küçük farklar eksik sayılmaz
@@ -385,7 +385,7 @@ def merge(existing, found, day):
         rank = {"düşük": 0, "orta": 1, "yüksek": 2}
         if rank[g["confidence"]] > rank[old["confidence"]]:
             old["confidence"] = g["confidence"]
-    return sorted(registry.values(), key=lambda g: (not g["cukurova_priority"], -g["evidence_domains"], g["id"]))
+    return sorted(registry.values(), key=lambda g: (-g["evidence_domains"], g["id"]))
 
 
 def run(output, observations=None, existing=None, day=None, known=None):

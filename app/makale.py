@@ -49,7 +49,7 @@ _TURKIYE = "; ilk yıl, izleyen yıllar ve yaygınlaştıkça sonucun nasıl gel
 PLANLAR = {
     "arastirma": {
         "neden": "Girişte anlatılan sorun neden doğuyor, neden sürüyor: olayların zinciri, hangisi ötekini doğuruyor",
-        "cozum": "Yöntem ne yapıyor, hangi nedeni ortadan kaldırıyor, denendiği yerde ne değişti; başka yerlerdeki denemeler bunu nasıl tamamlıyor ve "
+        "cozum": "Yöntem ne yapıyor, hangi nedeni ortadan kaldırıyor, dünyada denendiği yerlerde ne değişti; başka ülkelerdeki denemeler bunu nasıl tamamlıyor ve "
                  "yöntem en çok hangi koşulda işe yarıyor",
         "turkiye": "Yöntemin Türkiye'de uygulanması hâlinde çiftçinin tarlasında ve kesesinde ne değişeceği: hangi üründe, hangi illerde, ne ölçüde" + _TURKIYE,
         "uygulama": "Çiftçinin, birliğin ve kurumun sırayla atabileceği adımlar: kim, nereden başlar, ne yapar, ne kazanır",
@@ -62,7 +62,7 @@ PLANLAR = {
     },
     "sorun": {
         "neden": "Sorunun nedenleri zincir hâlinde: hangi neden hangi sonucu doğuruyor",
-        "cozum": "Çözümler, denendiği yerde ne değiştirdiği ve her birinin zincirin hangi halkasını kırdığı; benzer sorunun başka ülke ya da üründe nasıl aşıldığı",
+        "cozum": "Çözümler, denendiği yerde ne değiştirdiği ve her birinin zincirin hangi halkasını kırdığı; aynı sorunu dünyada hangi ülkelerin nasıl aştığı",
         "turkiye": "Çözümlerin Türkiye'de uygulanması hâlinde üreticide, tüketicide ve üretimde ne olacağı" + _TURKIYE,
         "uygulama": "Çiftçinin, birliğin ve kurumun sırayla atabileceği adımlar ve örnek proje: kim, nereden başlar, ne yapar, ne kazanır",
     },
@@ -99,6 +99,10 @@ SISTEM = (
     "- Kaynak bir ilişki bildiriyorsa neden-sonuç diye yazma. Laboratuvar ya da sera sonucunu tarla sonucu gibi yazma. Abartma.\n"
     "- Kaynak cümlesini çevirip aktarma, kendi cümlenle anlat. notlar içinde \"öneri\" diye işaretlenen madde araştırma sonucu değildir; "
     "yalnız olasılık kipiyle ve araştırmaya mal etmeden yaz.\n"
+    "KAPSAM\n"
+    "- Yazı dünyadan başlar, Türkiye'ye varır: yöntem hangi ülkelerde, hangi iklimde işe yaradı, orada ne değişti. Kaynaklarda birden çok ülke varsa en az "
+    "ikisini karşılaştır. \"Dünya verimi\" kaynağı verilmişse Türkiye'nin öteki ülkelere göre yerini bir cümleyle söyle.\n"
+    "- Türkiye'yi tek bir yöreyle anlatma: kaynaktaki üretim payına ve yağışa göre farklı bölge ve illeri an.\n"
     "TÜRKİYE\n"
     "- turkiye bölümü beklenen sonuçla başlar ve sonuçları anlatır: hangi üründe, hangi illerde, ne ölçüde, hangi soruna çözüm. Araştırmada ölçülen "
     "etkiyi Türkiye üretim ve iklim bilgisiyle buluştur. \"Türkiye senaryosu\" kaynağı verilmişse içindeki hesabı kullan.\n"
@@ -360,7 +364,7 @@ def _kaynak_sorunlari(y, kaynaklar, notlar) -> list[str]:
     hepsi = " ".join([*metinler.values(), notlar])
     if set(atiflar(govde(y))) - set(metinler):
         sorun.append(f"Verilmeyen kaynak numarası kullanılmış; kaynaklar 1-{len(metinler)} arasında")
-    yayin = {k["no"] for k in kaynaklar if not k["tur"].startswith(("Türkiye", ANA_VERI)) and k["no"] not in y["ilgisiz_kaynak"]}
+    yayin = {k["no"] for k in kaynaklar if not k["tur"].startswith(("Türkiye", "Dünya", ANA_VERI)) and k["no"] not in y["ilgisiz_kaynak"]}
     if len(yayin) > 1 and len(yayin & {n for b in y["bolumler"] for n in b["kaynak"]}) < 2:
         sorun.append("Yazı tek araştırmaya dayanıyor; en az iki araştırmayı birbirine bağla")
     kaynaksiz = [b["tur"] for b in y["bolumler"] if b["tur"] in KAYNAKLI and not b["kaynak"]]
@@ -385,7 +389,7 @@ def _kanit(y, kaynaklar, bolumler=None) -> dict:
     turler = {b["tur"] for b in y["bolumler"]} if bolumler is None else set(bolumler)
     anilan = {1, *(n for b in y["bolumler"] if b["tur"] in turler for n in b["kaynak"])}
     turkiye = bolumler is None or turler & {"turkiye", "uygulama", "bulgular"}
-    parca = [(k, m[i:i + 1900]) for k in kaynaklar if k["no"] in anilan or (turkiye and k["tur"].startswith("Türkiye"))
+    parca = [(k, m[i:i + 1900]) for k in kaynaklar if k["no"] in anilan or (turkiye and k["tur"].startswith(("Türkiye", "Dünya")))
              for m in [_kaynak_metni(k)] for i in range(0, len(m), 1900)]
     return {"sources": [{"url": k["kaynak"], "excerpt": f"[{k['no']}] {m}"} for k, m in parca]}
 
