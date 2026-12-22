@@ -279,9 +279,28 @@ GERCEK_YASAK = "robots.txt okundu"  # robots yasağı: yeniden keşif istek gön
 ONARIM_SINIRI = 40
 
 
-def basarisizlar(arsiv, gun_sayisi=3, sinir=ONARIM_SINIRI):
+def kapalilar(kayit=None):
+    """Kayıtta kapalı duran, onarılabilir kaynaklar. OpenAlex'ten zaten okunan (mükerrer), 403/402 veren ve robots
+    yasağı olan kaynak denenmez: engel aşılmaz."""
+    if kayit is None:
+        from app.research_network import registry
+        kayit = registry()
+    disla = re.compile(r"zaten aktif|\b40[23]\b|robots[^|]*(engel|yasa)", re.I)
+    return [s["name"] for s in kayit if s.get("enabled") is False and not disla.search(s.get("access_note") or "")]
+
+
+def gunun_dilimi(adlar, gun, sinir=ONARIM_SINIRI):
+    """Her gün sıradaki `sinir` ad. Önceden hep alfabedeki ilk 40 deneniyordu; sonrakilere sıra gelmiyordu."""
+    adlar = sorted(set(adlar))
+    if len(adlar) <= sinir:
+        return adlar
+    bas = gun.toordinal() * sinir % len(adlar)
+    return (adlar + adlar)[bas:bas + sinir]
+
+
+def basarisizlar(arsiv, gun_sayisi=3, sinir=None):
     """Sunucuda son `gun_sayisi` günde hiç başarılı okunmamış kayıt kaynakları (onarım keşfi için). Gerçek robots
-    yasağı olanlar dışarıda kalır; sonuç ada göre sıralı ve sınırlıdır."""
+    yasağı olanlar dışarıda kalır; sonuç ada göre sıralıdır (`gunun_dilimi` günlük parçayı seçer)."""
     import duckdb
     try:
         with open_archive_db(str(arsiv), read_only=True) as db:
@@ -309,7 +328,8 @@ def main(argv=None, simdi=None):
         return None
     ek = {k: v for k, v in (("dosya", x.dosya), ("okuma", x.okuma)) if v != {"dosya": "kaynak-kesfi.json", "okuma": False}[k]}
     if x.basarisiz:
-        adlar = tuple(basarisizlar(x.basarisiz))
+        gun = (simdi or datetime.now(timezone.utc)).date()
+        adlar = tuple(gunun_dilimi(basarisizlar(x.basarisiz) + kapalilar(), gun))
         rapor = run(x.cikti, adlar, [], **ek) if adlar else None
         if rapor is None:
             print(json.dumps({"atlandi": "onarım bekleyen kaynak yok"}, ensure_ascii=False))

@@ -229,6 +229,23 @@ def test_onarim_listesi_sunucuda_okunamayanlar_robots_yasagi_haric(tmp_path):
     assert kk.basarisizlar(tmp_path / "yok.duckdb") == []
 
 
+def test_onarim_her_gun_siradaki_dilimi_dener():
+    from datetime import date, timedelta
+    adlar = [f"K{i:03}" for i in range(95)]
+    gunler = [kk.gunun_dilimi(adlar, date(2026, 12, 22) + timedelta(days=i)) for i in range(3)]
+    assert all(len(set(g)) == 40 for g in gunler) and set().union(*gunler) == set(adlar)  # üç günde hepsi denenir
+    assert kk.gunun_dilimi(["B", "A", "A"], date(2026, 12, 22)) == ["A", "B"]
+
+
+def test_kapali_kaynak_onarima_girer_engel_asilmaz():
+    k = lambda ad, notu, acik=False: {"name": ad, "enabled": acik, "access_note": notu}
+    assert kk.kapalilar([k("Akis", "makine okunur RSS bulunamadı"), k("Tls", "TLS/sertifika hatası"), k("Acik", "", True),
+                         k("Cift", "kurum OpenAlex üzerinden zaten aktif"), k("Yasak", "canlı denetim (http_403) | HTTP 403 erişim"),
+                         k("Robots", "robots.txt engeli (aşılmaz)")]) == ["Akis", "Tls"]
+    gercek = kk.kapalilar()
+    assert "Letonya Gıda ve Veterinerlik Servisi (PVD)" in gercek and "Western Producer" not in gercek and "Fransa CIRAD" not in gercek
+
+
 def test_onarim_adaylari_resmi_alternatif_kanal_engel_asilmaz():
     """Alternatif kanal yalnız kayıttaki, okunamayan bir kaynağın kendi resmî giriş noktasıdır; robots yasağı ve
     403/402 veren kaynak için aday yoktur; aday adı kayıtta yoktur (ölçümde kayıt kaynağı yerine geçmez)."""
