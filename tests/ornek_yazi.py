@@ -27,7 +27,7 @@ _METIN = {
                 "müdürlükleri de gün gün sulama çizelgesi hazırlayabilir. Çukurova'da sıra arası geniş ürünler bu düzene kolay uyum sağlayabilir. "
                 "Sonuç hasatta tartılıp komşu çiftçilerle paylaşıldığında yöntem köyden köye yayılabilir.",
 }
-_PLAN = {"arastirma": ("arastirma", "isleyis", "baglanti", "fayda", "uygulama"), "sorun": ("neden", "cozum", "baglanti", "fayda", "uygulama")}
+_PLAN = {**dict.fromkeys(("arastirma", "kesif"), ("arastirma", "isleyis", "baglanti", "fayda", "uygulama")), "sorun": ("neden", "cozum", "baglanti", "fayda", "uygulama")}
 _BASLIK = {"arastirma": "Aynı tarla, daha az su", "isleyis": "Su kökün yanında kalıyor", "neden": "Ürün pazara aynı haftada iniyor",
            "cozum": "Ortak depo satışı yıla yayıyor", "baglanti": "Kurak bölgede kazanç büyüyor", "fayda": "Pompa daha az çalışıyor",
            "uygulama": "Boruyla sulayan ovalar ilk aday"}

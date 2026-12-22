@@ -141,6 +141,19 @@ def paketle_tablolar(state, beats, surum):
 KESIF_SINIRI = 400_000
 
 
+# Döngü raporları: durum dosyasındaki ad → çıktı klasöründeki dosya. Buraya yazılmayan rapor sunucudan dışarı çıkmaz.
+RAPORLAR = {
+    "kaynak_kesfi": "kaynak-kesfi.json", "hedef_tazeleme": "hedef-tazeleme.json", "kuresel_kesif": "kuresel-kesif.json",
+    "onarim_kesfi": "onarim-kesfi.json", "onarim_adaylari": "onarim-adaylari.json", "derin_arastirma": "derin-arastirma.json",
+    "v7_dogrulama": "v7-dogrulama.json", "patent_kanallari": "patent-kanallari.json", "tob_erisim": "tob-erisim.json",
+    "tob_belge": "tob-belge.json", "devir_matrisi": "devir-matrisi.json", "ai_drafts": "drafts-report.json",
+    "analysis_queue": "analysis-queue.json", "oz_onarim": "oz-onarim.json", "ogren_uret": "ogren-uret.json",
+    "soru_taramasi": "soru-taramasi.json", "sorun_avcisi": "sorun-avcisi.json", "cozum_uretici": "cozum-uretici.json",
+    "kesif_motoru": "kesif-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json",
+    "motor_bekcisi": "motor-bekcisi.json", "varsayim": "varsayim.json",
+}
+
+
 def son_kesif(state, beats, dosya="kaynak-kesfi.json"):
     """Son çalışmanın kaynak keşfi (app.kaynak_kesfi) ya da aynı biçimdeki başka çıktı (app.hedef_tazeleme);
     yoksa ya da çok büyükse None."""
@@ -239,28 +252,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     paketle_son_calisma(state, beats, code_version or "")
     paketler, kutu = tp.kutudakiler(state)
     bundle["paketler"], bundle["kutu"] = paketler, kutu
-    bundle["kaynak_kesfi"] = son_kesif(state, beats)
-    bundle["hedef_tazeleme"] = son_kesif(state, beats, "hedef-tazeleme.json")
-    bundle["kuresel_kesif"] = son_kesif(state, beats, "kuresel-kesif.json")
-    bundle["onarim_kesfi"] = son_kesif(state, beats, "onarim-kesfi.json")
-    bundle["onarim_adaylari"] = son_kesif(state, beats, "onarim-adaylari.json")
-    bundle["derin_arastirma"] = son_kesif(state, beats, "derin-arastirma.json")
-    bundle["v7_dogrulama"] = son_kesif(state, beats, "v7-dogrulama.json")
-    bundle["patent_kanallari"] = son_kesif(state, beats, "patent-kanallari.json")
-    bundle["tob_erisim"] = son_kesif(state, beats, "tob-erisim.json")
-    bundle["tob_belge"] = son_kesif(state, beats, "tob-belge.json")
-    bundle["devir_matrisi"] = son_kesif(state, beats, "devir-matrisi.json")
-    bundle["ai_drafts"] = son_kesif(state, beats, "drafts-report.json")
-    bundle["analysis_queue"] = son_kesif(state, beats, "analysis-queue.json")
-    bundle["oz_onarim"] = son_kesif(state, beats, "oz-onarim.json")
-    bundle["ogren_uret"] = son_kesif(state, beats, "ogren-uret.json")
-    bundle["soru_taramasi"] = son_kesif(state, beats, "soru-taramasi.json")
-    bundle["sorun_avcisi"] = son_kesif(state, beats, "sorun-avcisi.json")
-    bundle["cozum_uretici"] = son_kesif(state, beats, "cozum-uretici.json")
-    bundle["kesif_motoru"] = son_kesif(state, beats, "kesif-motoru.json")
-    bundle["hafiza_raporu"] = son_kesif(state, beats, "hafiza-raporu.json")
-    bundle["dongu_hafizasi"] = son_kesif(state, beats, "dongu-hafizasi.json")
-    bundle["motor_bekcisi"] = son_kesif(state, beats, "motor-bekcisi.json")
+    bundle |= {ad: son_kesif(state, beats, dosya) for ad, dosya in RAPORLAR.items()}
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -430,27 +422,8 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
     status["server_outbox"] = bundle.get("kutu")
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
-    status["kaynak_kesfi"] = bundle.get("kaynak_kesfi") or (onceki_durum(status_path).get("kaynak_kesfi"))
-    status["hedef_tazeleme"] = bundle.get("hedef_tazeleme") or (onceki_durum(status_path).get("hedef_tazeleme"))
-    status["kuresel_kesif"] = bundle.get("kuresel_kesif") or (onceki_durum(status_path).get("kuresel_kesif"))
-    status["onarim_kesfi"] = bundle.get("onarim_kesfi") or (onceki_durum(status_path).get("onarim_kesfi"))
-    status["onarim_adaylari"] = bundle.get("onarim_adaylari") or (onceki_durum(status_path).get("onarim_adaylari"))
-    status["derin_arastirma"] = bundle.get("derin_arastirma") or (onceki_durum(status_path).get("derin_arastirma"))
-    status["v7_dogrulama"] = bundle.get("v7_dogrulama") or (onceki_durum(status_path).get("v7_dogrulama"))
-    status["patent_kanallari"] = bundle.get("patent_kanallari") or (onceki_durum(status_path).get("patent_kanallari"))
-    status["tob_erisim"] = bundle.get("tob_erisim") or (onceki_durum(status_path).get("tob_erisim"))
-    status["tob_belge"] = bundle.get("tob_belge") or (onceki_durum(status_path).get("tob_belge"))
-    status["ai_drafts"] = bundle.get("ai_drafts") or (onceki_durum(status_path).get("ai_drafts"))
-    status["analysis_queue"] = bundle.get("analysis_queue") or (onceki_durum(status_path).get("analysis_queue"))
-    status["oz_onarim"] = bundle.get("oz_onarim") or (onceki_durum(status_path).get("oz_onarim"))
-    status["ogren_uret"] = bundle.get("ogren_uret") or (onceki_durum(status_path).get("ogren_uret"))
-    status["soru_taramasi"] = bundle.get("soru_taramasi") or (onceki_durum(status_path).get("soru_taramasi"))
-    status["sorun_avcisi"] = bundle.get("sorun_avcisi") or (onceki_durum(status_path).get("sorun_avcisi"))
-    status["kesif_motoru"] = bundle.get("kesif_motoru") or (onceki_durum(status_path).get("kesif_motoru"))
-    status["hafiza_raporu"] = bundle.get("hafiza_raporu") or (onceki_durum(status_path).get("hafiza_raporu"))
-    status["cozum_uretici"] = bundle.get("cozum_uretici") or (onceki_durum(status_path).get("cozum_uretici"))
-    status["dongu_hafizasi"] = bundle.get("dongu_hafizasi") or (onceki_durum(status_path).get("dongu_hafizasi"))
-    status["motor_bekcisi"] = bundle.get("motor_bekcisi") or (onceki_durum(status_path).get("motor_bekcisi"))
+    onceki = onceki_durum(status_path)
+    status |= {ad: bundle.get(ad) or onceki.get(ad) for ad in RAPORLAR}  # bu pakette yoksa son bilinen rapor kalır
     tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
     if isinstance(tuik_rep, dict):
         status["tuik_sdmx"] = {

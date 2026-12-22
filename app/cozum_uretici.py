@@ -21,7 +21,7 @@ from pathlib import Path
 import re
 import time
 
-from app import arastirma_kuyrugu, knowledge, makale, uygulanabilirlik
+from app import ai_kopru, arastirma_kuyrugu, knowledge, makale, uygulanabilirlik
 from app.analysis_queue import Queue
 from app.comparison.draft import foreign_script
 from app.hafiza import Hafiza
@@ -29,6 +29,7 @@ from app.yenilik_takibi import _json, kaynaksiz_sayilar
 
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR = "cozum"
+COZUM_CAGRISI = 4  # bir sorunun olağan yapay zekâ çağrısı: çözümleme, yazım ve düzeltmeleri (app/ai_kopru.py payı)
 EN_AZ_BULGU, EN_COK_BULGU, EN_AZ_COZUM, EN_COK_EK = 3, 16, 3, 2
 ONERI = "öneri"
 LISTELER = ("nedenler", "cozumler")
@@ -95,7 +96,7 @@ def suzgec(y, bulgular, kaynak_metin) -> list[str]:
         sorun.append(f"En az {EN_AZ_COZUM} çözüm gerekli")
     for k in LISTELER:
         if not any(x.get("kaynak") for x in y[k]):
-            sorun.append(f"{k}: en az bir madde bulguya dayanmalı")
+            sorun.append(f"En az bir madde bulguya dayanmalı: {k}")
     icerik = {k: v for k, v in y.items() if k not in (*LISTELER, "bilinmeyenler")}
     icerik["maddeler"] = [{"ad": x["ad"], "aciklama": x["aciklama"]} for x in maddeler]  # kaynak numarası sayı iddiası değildir
     icerik["sorular"] = [b["soru"] for b in y["bilinmeyenler"]]
@@ -149,6 +150,7 @@ def cozumle(sorun, bulgu, rota, onceki=None) -> dict:
             raise RuntimeError("model çözüm JSON'u vermedi")
         y["bilinmeyenler"] = y["bilinmeyenler"][:EN_COK_EK]
         sorunlar = suzgec(y, bulgu, kaynak_metin)
+        ai_kopru.bildir(rota, not sorunlar, sorunlar)
         if not sorunlar:
             return y
         yuk = {**yuk, "onceki_yazi": y, "duzeltmeler": sorunlar}
@@ -162,11 +164,18 @@ def notlar(sorun, y) -> dict:
     return {"ciftci_sorunu": sorun["sorun"], **{k: [madde(x) for x in y[k]] for k in LISTELER}, **{k: y[k] for k in MADDELER}, "ornek_proje": y["proje"]}
 
 
-def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None) -> dict:
-    """Çözümleme + yazı. Süzgeçten ya da denetimden geçmezse ValueError, sağlayıcı yoksa RuntimeError."""
-    y = cozumle(sorun, bulgu, rota, onceki)
-    kaynaklar = uygulanabilirlik.dosya(bulgu, f"{sorun['urun'] or ''} {sorun['sorun']}")  # bulgu numaraları değişmez, Türkiye bilgisi sona eklenir
-    return {**makale.yaz("sorun", kaynaklar, notlar(sorun, y), rota, denetci, bitis), "cozumleme": y, "kaynaklar": kaynaklar}
+def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None) -> dict:
+    """Çözümleme + yazı. Geçmezse ValueError, sağlayıcı ya da süre yetmezse RuntimeError; yarım kalan yazı hatanın `kalan` alanındadır."""
+    if kalan:
+        ek = {k: kalan[k] for k in ("cozumleme", "kaynaklar")}
+    else:
+        ek = {"cozumleme": cozumle(sorun, bulgu, rota, onceki),  # bulgu numaraları değişmez, Türkiye bilgisi sona eklenir
+              "kaynaklar": uygulanabilirlik.dosya(bulgu, f"{sorun['urun'] or ''} {sorun['sorun']}")}
+    try:
+        return {**makale.yaz("sorun", ek["kaynaklar"], notlar(sorun, ek["cozumleme"]), rota, denetci, bitis, kalan), **ek}
+    except (makale.YaziReddi, makale.YaziBekliyor) as h:
+        h.kalan.update(ek)
+        raise
 
 
 def sonuc_kaydi(sorun, cikti, ay) -> dict:
@@ -190,8 +199,7 @@ def ek_gorevler(sorun, ay, bilinmeyenler) -> list[dict]:
 
 
 def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, rota=None, denetci=None, simdi=None) -> dict:
-    from app import model_router
-    rota = rota or model_router.route
+    rota = ai_kopru.ac("cozum_uretici", rota)
     ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
     kuyruk = Queue.load(kuyruk_db)
     rapor = {"sorun": 0, "aday": 0, "cozum": 0, "yenilenen": 0, "guncel": 0, "kaynak_bekliyor": [], "denetimden_gecmedi": 0,
@@ -214,19 +222,21 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
             rapor["guncel"] += 1
             continue
         if (kuyruk.blocked(TUR, s["id"], girdi) or kuyruk.cooling(TUR, s["id"], girdi) is not None
-                or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s):
+                or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s or not rota.yeter(COZUM_CAGRISI)):
             rapor["bekleyen"] += 1
             continue
         rapor["aday"] += 1
-        eski = (kuyruk.get(TUR, s["id"]) or {}).get("result") or {}
+        gorev = kuyruk.get(TUR, s["id"]) or {}
+        eski = {k: v for k, v in (gorev.get("result") or {}).items() if k != "kalan"}
         try:
-            cikti = uret(s, bulgu, rota, denetci, onceki=(eski.get("govde") or "")[:6000], bitis=basla + butce_s)
+            cikti = uret(s, bulgu, rota, denetci, (eski.get("govde") or "")[:6000], basla + butce_s, makale.kalan_yazi(gorev, girdi))
         except ValueError as h:
-            kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="quality", partial=eski or None)
+            kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="quality", partial={**eski, "kalan": getattr(h, "kalan", None)})
             rapor["denetimden_gecmedi"] += 1
             continue
         except RuntimeError as h:
-            if kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="ai", partial=eski or None) is None:
+            if kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind=getattr(h, "tur", "ai"),
+                           partial={**eski, "kalan": getattr(h, "kalan", None)}) is None:
                 rapor["bekleyen"] += 1
                 break  # sağlayıcı tanımlı değil
             rapor["hata"] += 1

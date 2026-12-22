@@ -182,23 +182,25 @@ def ana_arastirma(ozet: dict, adres: str) -> dict:
     return {"tur": "ana araştırma", "baslik": ozet["baslik"], "yil": ozet.get("yil"), **ek, "metin": _metin(ozet["ozet"]), "kaynak": adres}
 
 
-def _en_az_ortak(kok: set) -> int:
-    """Yayının konuya yakın sayılması için başlığında geçmesi gereken arama sözcüğü: kısa aramada iki, uzun aramada üç."""
-    return min(3, max(2, len(kok) // 2))
+def _yakinlik(kok: set, baslik: str, sart=None) -> int:
+    """Başlıktaki arama sözcüğü sayısı; konuya uzaksa 0. Kısa aramada en az iki, uzun aramada üç sözcük geçmelidir. sart: başlıkta
+    ayrıca geçmesi gereken desen (keşif yazısında yağış ya da sıcaklık)."""
+    n = len(kok & cozum_kesfi._kokler([baslik]))
+    return n if n >= min(3, max(2, len(kok) // 2)) and (sart is None or sart.search(baslik)) else 0
 
 
-def benzer_denemeler(arama: str, istemci=None, haric=(), en_cok: int = EN_COK_BENZER) -> list[dict]:
+def benzer_denemeler(arama: str, istemci=None, haric=(), en_cok: int = EN_COK_BENZER, sart=None) -> list[dict]:
     """Aynı yöntemin başka yerdeki sonuçları, başlığı konuya en yakın olan önce. Başlığı konuya uzak kalan ve sonuç bildirmeyen
     yayın alınmaz."""
     if len(arama.split()) < 2:
         return []
     r = cozum_kesfi.kesfet(arama, "", None, istemci=istemci or mp.Istemci(), saglayicilar=SAGLAYICILAR, n=10, metin_ust=0, arama=arama)
     kok = cozum_kesfi._kokler([arama])
-    yakin = sorted(((len(kok & cozum_kesfi._kokler([a["baslik"]])), a) for a in r["adaylar"]), key=lambda x: -x[0])
+    yakin = sorted(((_yakinlik(kok, a["baslik"], sart), a) for a in r["adaylar"]), key=lambda x: -x[0])
     out = []
     for baslikta, a in yakin:
         adres = f"https://doi.org/{a['doi']}" if a["doi"] else a["url"]
-        if (baslikta < _en_az_ortak(kok) or not adres or adres.lower() in haric or len(a["ozet"] or "") < EN_AZ_OZET
+        if (not baslikta or not adres or adres.lower() in haric or len(a["ozet"] or "") < EN_AZ_OZET
                 or a["ilgi"]["sorun_terimi"] < len(kok) // 2 or not bulgu_kapisi.sec(a["cozumler"])):
             continue
         ek = {k: v for k, v in (("dergi", a.get("dergi")), ("ulkeler", ", ".join(a["ulkeler"]))) if v}
@@ -209,7 +211,7 @@ def benzer_denemeler(arama: str, istemci=None, haric=(), en_cok: int = EN_COK_BE
     return out
 
 
-def hazineden(sorgu: str, hafiza, haric=(), en_cok: int = EN_COK_HAZINE) -> list[dict]:
+def hazineden(sorgu: str, hafiza, haric=(), en_cok: int = EN_COK_HAZINE, sart=None) -> list[dict]:
     """Hazinedeki ilgili araştırmalardan bulgusu bilinenler: sistemin eski bilgisi yeni yazıya bağlanır."""
     if hafiza is None or not sorgu:
         return []
@@ -218,8 +220,7 @@ def hazineden(sorgu: str, hafiza, haric=(), en_cok: int = EN_COK_HAZINE) -> list
     for x in hafiza.cagir(sorgu, ("research",), limit=20):
         p = kayit[x["anahtar"]]["payload"]
         adres = (x["kaynaklar"] or [""])[0]
-        yakin = len(kok & cozum_kesfi._kokler([p.get("title") or ""])) >= _en_az_ortak(kok)
-        if not adres or adres.lower() in haric or not yakin or not bulgu_kapisi.sinifla(p.get("finding"))[0]:
+        if not adres or adres.lower() in haric or not _yakinlik(kok, p.get("title") or "", sart) or not bulgu_kapisi.sinifla(p.get("finding"))[0]:
             continue
         out.append({"tur": "bağlantılı araştırma", "baslik": p.get("title") or x["ozet"], "yil": p.get("year"),
                     "metin": _metin(str(p["finding"]), METIN_SINIRI), "kaynak": adres})
@@ -228,14 +229,14 @@ def hazineden(sorgu: str, hafiza, haric=(), en_cok: int = EN_COK_HAZINE) -> list
     return out
 
 
-def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None) -> list[dict]:
+def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None, sart=None) -> list[dict]:
     """Numaralı kaynaklar: ana araştırma, benzer denemeler, hazinedeki ilgili bilgi, Türkiye'nin üretimi ve iklimi."""
     gorulen = {str(k["kaynak"]).lower() for k in ana}
     try:
-        benzer = benzer_denemeler(arama, istemci, gorulen) if arama else []
+        benzer = benzer_denemeler(arama, istemci, gorulen, sart=sart) if arama else []
     except Exception as h:  # noqa: BLE001 — arama sitesi yanıt vermezse yazı eldeki kaynakla yazılır
         print(f"::warning::uygulanabilirlik araması yapılamadı: {type(h).__name__}: {str(h)[:160]}")
         benzer = []
     gorulen |= {b["kaynak"].lower() for b in benzer}
-    kaynaklar = [*ana, *benzer, *hazineden(arama, hafiza, gorulen), *turkiye_haritasi(urun_metni)]
+    kaynaklar = [*ana, *benzer, *hazineden(arama, hafiza, gorulen, sart=sart), *turkiye_haritasi(urun_metni)]
     return [{"no": i, **k} for i, k in enumerate(kaynaklar, 1)]

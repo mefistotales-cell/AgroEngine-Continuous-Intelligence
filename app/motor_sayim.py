@@ -69,6 +69,7 @@ ADIM_MOTOR = {
     "yazi_masasi": ["turkiye_uyarlama"],
     "analysis_queue": ["gorev_yonetimi"],
     "kesif_motoru": ["iklim", "arge_proje"],
+    "varsayim": ["iklim", "arge_proje"],
     "hafiza_raporu": ["kalici_hafiza"],
     "oz_onarim": ["gorev_yonetimi"],
     "auto_inventory": ["kalici_hafiza"],
@@ -93,7 +94,7 @@ ADIM_ADI = {
     "github_watch": "GitHub işleri bekçisi", "tuik_sdmx": "TÜİK verisi", "sorun_avcisi": "Çiftçi sorunu avcısı",
     "soru_taramasi": "Günlük soru taraması", "ogren_uret": "Öğrenilenlerin hafızaya yazılması", "ai_draft": "Yapay zekâ taslağı",
     "yenilik_takibi": "Yenilik takibi", "cozum_uretici": "Çözüm üretici", "yazi_masasi": "Yazı masası",
-    "analysis_queue": "Yapay zekâ iş kuyruğu", "kesif_motoru": "Keşif motoru", "hafiza_raporu": "Hafıza raporu",
+    "analysis_queue": "Yapay zekâ iş kuyruğu", "kesif_motoru": "Keşif motoru", "varsayim": "Varsayım motoru", "hafiza_raporu": "Hafıza raporu",
     "oz_onarim": "Kendini onarma", "auto_inventory": "Otomatik envanter", "motor_bekcisi": "Motor bekçisi",
 }
 

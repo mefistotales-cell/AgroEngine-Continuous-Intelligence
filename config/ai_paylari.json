@@ -1,0 +1,17 @@
+{
+  "note": "Yapay zekânın günlük ücretli çağrısının motorlara dağılımı (app/ai_kopru.py). Payların toplamı günlük sınırı (DeepSeek 300 çağrı) aşamaz. Pay güne yayılarak açılır; ortak_saat'ten (UTC) sonra kullanılmayan pay bütün motorlara açılır. Harcama sınırını yükseltmez.",
+  "publish_enabled": false,
+  "gunluk_pay": {
+    "yazi_masasi": 90,
+    "cozum_uretici": 80,
+    "yenilik_takibi": 60,
+    "denetim": 20,
+    "bilgi_bekcisi": 20,
+    "ai_draft": 15,
+    "sorun_avcisi": 6,
+    "varsayim": 4
+  },
+  "tanimsiz_pay": 5,
+  "acilis_saat": 4,
+  "ortak_saat": 20
+}

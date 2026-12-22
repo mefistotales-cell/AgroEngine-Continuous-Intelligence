@@ -29,7 +29,7 @@ V2_KATMAN = "Ortak bilgi hazinesi"
 
 # Sunucunun kendi çalışma hafızası. Değer: satır sonradan güncelleniyorsa "en yeni kazanır" sütunu, yoksa None.
 SUNUCUNUN = {"analysis_queue": "updated_at", "erisim_hafizasi": "last_try", "model_usage": None, "source_yield": None,
-             "run_ledger": None, "defect_log": None, "motor_olcum": None, **TAZELENEN}
+             "run_ledger": None, "defect_log": None, "motor_olcum": None, "ai_cagri": None, **TAZELENEN}
 # Doğrusu arşivdeki hâli olan tablolar: GitHub'daki birleştirme ve denetim işleri yazar.
 ARSIVIN = frozenset({"audit_results", "comparisons", "cross_verifications", "decisions", "feasibility_studies",
                      "intake_sightings", "intake_versions", "kaynak_ortam_basari", "review_queue_listings", "search_engine_runs",

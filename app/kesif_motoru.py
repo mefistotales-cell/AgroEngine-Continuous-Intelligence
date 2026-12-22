@@ -28,6 +28,7 @@ import json
 import math
 from pathlib import Path
 import random
+import re
 
 from app import arastirma_kuyrugu, knowledge
 from app.consistency import open_archive_db
@@ -36,7 +37,7 @@ V2_KATMAN = "Uzman araştırma motorları"
 KOK = Path(__file__).resolve().parents[1]
 URUNLER = KOK / "config" / "sebep_sonuc.json"
 IKLIM = KOK / "datasets" / "iklim"
-SURUM = "1"
+SURUM = "2"
 ILK_YIL = 2004
 MEVSIM = {"önceki güz": (-1, (10, 11, 12)), "kış": (0, (1, 2, 3)), "ilkbahar": (0, (4, 5, 6)), "yaz": (0, (7, 8, 9))}
 OLCU = {"yağış": ("mm", 100), "sıcaklık": ("°C", 1)}
@@ -47,6 +48,10 @@ EN_COK_GOREV = 5
 EKSIK_ETKEN = ["sulama", "toprak", "çeşit", "ekim ve hasat tarihi", "gübre", "hastalık ve zararlı"]
 ETIKET = "istatistiksel ilişki, neden kanıtı değil"
 KAYNAKLAR = {"tuik": "https://data.tuik.gov.tr", "yağış": "https://www.chc.ucsb.edu/data/chirps", "sıcaklık": "https://power.larc.nasa.gov"}
+VERI_ADI = {"yağış": "CHIRPS uydu yağış verisi", "sıcaklık": "NASA POWER sıcaklık verisi"}
+# Aynı ilişkiyi işleyen yayının başlığında geçmesi gereken sözcük (araştırma yazısının bağlantılı araştırmaları).
+BASLIKTA = {"yağış": re.compile(r"\b(?:rain(?:fall)?|precipitation|drought\w*|soil moisture|water (?:stress|deficit)|climat\w+|weather|yağış\w*|kurak\w*)\b", re.I),
+            "sıcaklık": re.compile(r"\b(?:temperatures?|heat|warm\w*|cold|frost|climat\w+|weather|sıcak\w*)\b", re.I)}
 INGILIZCE = {"yağış": "rainfall", "sıcaklık": "temperature", "önceki güz": "autumn", "kış": "winter", "ilkbahar": "spring", "yaz": "summer"}
 
 
@@ -90,9 +95,10 @@ def verim_oku(tuik_db, dosya=URUNLER) -> tuple[dict, dict]:
 
 
 def mevsimlik(iklim, olcu, il, yil, mevsim, kaydir=0):
-    """Mevsimin yağış toplamı ya da sıcaklık ortalaması; ayı eksikse None."""
-    k, aylar = MEVSIM[mevsim]
-    v = [iklim.get((olcu, il, yil + k + kaydir, a)) for a in aylar]
+    """Mevsimin (ya da (yıl kayması, aylar) penceresinin) yağış toplamı veya sıcaklık ortalaması; ayı eksikse None. Ay 13 ertesi
+    yılın ocağıdır (app/varsayim.py: kasım-şubat penceresi)."""
+    k, aylar = MEVSIM.get(mevsim, mevsim)
+    v = [iklim.get((olcu, il, yil + k + kaydir + (a - 1) // 12, (a - 1) % 12 + 1)) for a in aylar]
     return None if None in v else sum(v) if olcu == "yağış" else sum(v) / len(v)
 
 
@@ -152,7 +158,7 @@ def _hazirla(seri, iklim, urun, olcu, mevsim, yillar, kaydir=0):
         if u != urun:
             continue
         ys = [y for y in yillar if y in s and mevsimlik(iklim, olcu, il, y, mevsim, kaydir) is not None]
-        if len(ys) >= len(yillar) - EN_COK_EKSIK_YIL - bool(kaydir):
+        if len(ys) >= len(yillar) - EN_COK_EKSIK_YIL - kaydir:
             out[il] = (ys, [s[y] for y in ys], [mevsimlik(iklim, olcu, il, y, mevsim, kaydir) for y in ys])
     return out
 
@@ -230,7 +236,8 @@ def _bulgu(s, seri, iklim, yillar) -> dict:
     # Tek ilde |r| > 0,42 yaklaşık %5 düzeyidir (22 yıl); onlarca ilden biri tesadüfen de geçebilir, bu yüzden soru olur, bulgu değil.
     uymayan = sorted((il for il, r in rler.items() if r * yon < -0.42), key=lambda il: rler[il] * yon)
     kazanc = tahmin_kazanci(h.values())
-    return {"urun": s["urun"], "olcu": s["olcu"], "mevsim": s["mevsim"], "r": round(s["r"], 2), "p_ortak": round(s["p"], 4),
+    kayma, aylar = MEVSIM.get(s["mevsim"], s["mevsim"])
+    return {"urun": s["urun"], "olcu": s["olcu"], "mevsim": s["mevsim"], "aylar": [12 * kayma + a for a in aylar], "r": round(s["r"], 2), "p_ortak": round(s["p"], 4),
             "etki_yuzde": round(100 * (math.exp(ust / alt * adim) - 1), 1), "etki_birimi": f"+{adim} {birim}", "il_sayisi": len(rler),
             "ayni_yon_yuzde": round(100 * sum(r * yon > 0 for r in rler.values()) / len(rler)),
             "r_oteki_sabit": round(sum(m[i][i] for i in range(len(yillar))), 2) if kismi else None, "oteki": oteki,
@@ -253,13 +260,40 @@ def hafizada(kayitlar, urun, ingilizce, olcu) -> int:
     return sum((urun in m or ingilizce in m) and any(o in m for o in olculer) for m in kayitlar)
 
 
-def kayit(b, yillar, ozet, sorular=()) -> dict:
+def anlat(b, yillar) -> str:
+    """Bulgunun ölçüleri düz cümleyle; araştırma yazısının ana kaynağı budur (app/yazi_masasi.py)."""
+    def s(v):
+        return f"{abs(v):g}".replace(".", ",")
+    yuksek = "yüksek" if b["r"] > 0 else "düşük"
+    kosul = f"{b['mevsim']} yağışı {OLCU['yağış'][1]} mm fazla" if b["olcu"] == "yağış" else f"{b['mevsim']} ortalama sıcaklığı 1 derece yüksek"
+    kosul = ("İ" if kosul[0] == "i" else kosul[0].upper()) + kosul[1:]
+    c = [f"{yillar[0]}-{yillar[1]} yıllarında {b['il_sayisi']} ilin {b['urun']} verimi (Türkiye İstatistik Kurumu) ile {b['mevsim']} {b['olcu']} kayıtları "
+         f"({VERI_ADI[b['olcu']]}) karşılaştırıldı; ikisinin de yıllar içindeki genel eğilimi çıkarıldı.",
+         f"{kosul} olan yıllarda verim ortalama yüzde {s(b['etki_yuzde'])} daha {yuksek} çıktı. İllerin yüzde {b['ayni_yon_yuzde']} kadarında yön aynıydı.",
+         "İlişkinin en belirgin olduğu iller: " + ", ".join(b["guclu_iller"]) + "."]
+    if b.get("uymayan_iller"):
+        c.append("Ters yön gösteren iller: " + ", ".join(b["uymayan_iller"][:5]) + ".")
+    if b.get("r_oteki_sabit") is not None and b["r_oteki_sabit"] * b["r"] > 0:
+        c.append(f"Aynı dönemin {b['oteki']} farkı hesaba katıldığında da ilişkinin yönü değişmedi.")
+    if (b.get("tahmin_kazanci_yuzde") or 0) > 0:
+        c.append(f"Yalnız önceki yıllara bakılarak yapılan verim tahmininin hatası, {b['olcu']} bilgisi eklenince yüzde {s(b['tahmin_kazanci_yuzde'])} azaldı.")
+    c.append("Hesap, birlikte değişimi gösterir; sulama, toprak, çeşit ve ekim tarihinin payını ayırmaz. Bu yüzden ilişkidir, neden değildir.")
+    return " ".join(c)
+
+
+def kayit(b, yillar, ozet, sorular=(), kaynak="kesif_motoru", ek=None) -> dict:
     anahtar = f"kesif:{b['urun']}|{b['olcu']}|{b['mevsim']}"
     return knowledge.entry("discovery", anahtar, {
         "title": f"{b['urun']}: {b['mevsim']} {b['olcu']} ile verim ilişkisi", "subjects": [b["urun"], b["olcu"]],
         "finding": cumle(b, yillar), "evidence": ETIKET, "measures": b, "missing_factors": EKSIK_ETKEN, "questions": list(sorular),
-        "reproduce": {"yontem_surumu": SURUM, "veri_ozeti": ozet, "komut": "python -m app.kesif_motoru"}},
-        [KAYNAKLAR["tuik"], KAYNAKLAR[b["olcu"]]], origin="kesif_motoru")
+        "reproduce": {"yontem_surumu": SURUM, "veri_ozeti": ozet, "komut": f"python -m app.{kaynak}"}, "years": yillar, **(ek or {})},
+        [KAYNAKLAR["tuik"], KAYNAKLAR[b["olcu"]]], origin=kaynak)
+
+
+def arama_metni(urunler, olcu, dosya=URUNLER) -> str:
+    """Aynı ilişkinin başka yerlerdeki sonucunu bulacak İngilizce arama. Mevsim adı yazılmaz: "spring barley" ürünün adıdır."""
+    ing = {u[0]: u[1] for u in json.loads(Path(dosya).read_text(encoding="utf-8"))["urunler"]}
+    return " ".join([*(ing[u] for u in urunler[:2] if u in ing), "yield", {"yağış": "precipitation"}.get(olcu, "temperature"), "variability"])
 
 
 def gorevler(bulgular, ingilizce) -> list[dict]:

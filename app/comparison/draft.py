@@ -304,18 +304,19 @@ REVIEW_SYSTEM = ("You are an independent reviewer of a Turkish agricultural rese
                  "Return only JSON: {\"verdict\": \"uygun\" or \"düzeltilmeli\", \"issues\": [short Turkish sentences]}.")
 
 
-def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8):
+def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8, rota=None):
     """Taslağı yazan modelden farklı bir sağlayıcı denetler (bağımsız doğrulama). Sonuç bilgi amaçlıdır;
     taslak yine editöre gider. Başka sağlayıcı yoksa ya da hata olursa 'yapılamadı' yazılır.
     writer: kuyruktan yeniden denenen denetimde taslağı yazan sağlayıcı (bu çalışmada yazılmadıysa).
-    system: denetçinin yönergesi (makalenin denetimi karar notununkinden farklıdır, app/makale.py)."""
-    from app import model_router
+    system: denetçinin yönergesi (makalenin denetimi karar notununkinden farklıdır, app/makale.py).
+    rota: yazan motorun köprüsü; denetim çağrısı da onun üzerinden kaydedilir (app/ai_kopru.py)."""
+    from app import ai_kopru, model_router
+    sor = rota.denetci() if isinstance(rota, ai_kopru.Kopru) else model_router.route
     writer = writer or model_router.LAST_PROVIDER.get("name")
     if reviewer is None:
         # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı ücretsiz model.
-        reviewer = lambda payload, system, validate: model_router.route(payload, system=system, validate=validate,
-                                                                          _names=model_router.review_order(),
-                                                                          exclude=(writer,) if writer else ())
+        reviewer = lambda payload, system, validate: sor(payload, system=system, validate=validate,
+                                                         _names=model_router.review_order(), exclude=(writer,) if writer else ())
 
     def valid(text):
         try:
@@ -345,12 +346,14 @@ def draft(brief_doc, evidence, provider=None):
     if len(covered) < 2:
         return {"status": "blocked", "reason": "Alıntılar eksiğin kanıtlarından en az iki yayıncıyı kapsamalı",
                 "publishable": False}
-    payload_evidence = {**evidence, "category": brief_doc["category"]}
-    result = model_draft.generate(payload_evidence, provider, brief=brief_doc)
+    from app import ai_kopru
+    payload_evidence, rota = {**evidence, "category": brief_doc["category"]}, provider or ai_kopru.ac("ai_draft")
+    result = model_draft.generate(payload_evidence, rota, brief=brief_doc)
     problems = check_draft(result, brief_doc, evidence)
+    ai_kopru.bildir(rota, not problems, problems)
     if problems:
         return {"status": "rejected", "problems": problems, "publishable": False}
-    review = independent_review(result, brief_doc, evidence) if provider is None else None
+    review = independent_review(result, brief_doc, evidence, rota=rota) if provider is None else None
     return {**result, "gap_id": brief_doc["gap_id"], "checks": "geçti", "publishable": False,
             **({"independent_review": review} if review else {})}
 

@@ -24,7 +24,7 @@ import statistics
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from app import dongu_hafizasi, kusur_kaydi
+from app import ai_kopru, dongu_hafizasi, kusur_kaydi
 from app.consistency import open_archive_db
 from app.motor_sayim import ADIM_ADI, adim_satirlari
 
@@ -38,6 +38,7 @@ SON_KOSU = 60            # adım başarısı bu kadar döngüde ölçülür (saa
 KIRILGAN_ORAN, KIRILGAN_HATA = 0.4, 2
 ART_ARDA = 3
 UYKU_PAYI_SAAT = 6
+AI_EN_AZ = 5              # bir günde bu kadar istek gidip hiç cevap gelmediyse kesintidir
 TEKRAR_GUN, TEKRAR_ORAN, TEKRAR_EN_AZ = 2, 0.2, 20
 AGIR_SN, UZUN_DONGU_SN = 300, 3 * 3600  # döngü servisi 4 saatte kesilir (deploy/systemd/agroengine-cycle.service)
 
@@ -52,6 +53,7 @@ URETIM = {
     "cozum_uretici": ("cozum-uretici.json", "aday", ("cozum",), 8, 1),
     "yazi_masasi": ("yazi-masasi.json", "aday", ("yazi",), 8, 1),
     "tob_belge": ("tob-belge.json", "calisma.secilen", ("calisma.islenen",), 12, 1),
+    "varsayim": ("varsayim.json", "oneri", ("yeni",), 4, 4),
 }
 # Hafızaya düzenli yazması beklenen bilgi türleri ve en uzun sessizlik (gün). Listede olmayan tür kendi geçmişiyle ölçülür.
 BEKLENEN_GUN = {"development": 2, "research": 2, "source_reliability": 2, "technology": 3}
@@ -253,6 +255,25 @@ def gunluk_sinir(b):
     return out
 
 
+def yapay_zeka(b):
+    """Motorla yapay zekânın birlikte işi: cevapların çoğu geri çevriliyorsa ya da yapay zekâ hiç cevap vermiyorsa."""
+    if "ai_cagri" not in b.tablolar:
+        return []
+    out = []
+    son_gun = ai_kopru.ozet(b.db, b.simdi, 1)["motorlar"].values()
+    istek, cevapsiz = sum(m["cagri"] for m in son_gun), sum(m["cevapsiz"] for m in son_gun)
+    if istek >= AI_EN_AZ and cevapsiz == istek:
+        out.append(bulgu("yapay_zeka", "kesinti", "P1", "Yapay zekâ bir gündür cevap vermiyor; yazı ve yorum işleri bekliyor, veri motorları çalışıyor.",
+                         f"son 24 saatte {istek} istek, hiç cevap yok", "Sağlayıcı anahtarı, bakiye ve günlük sınır denetlenmeli."))
+    for motor, m in ai_kopru.ozet(b.db, b.simdi)["motorlar"].items():
+        if ai_kopru.dusuk_verim(m["kabul"], m["ret"]):
+            out.append(bulgu("yapay_zeka", motor, "P2", f"{b.ad(motor)}: yapay zekâ cevaplarının çoğu denetimden geçmiyor.",
+                             f"son {ai_kopru.VERIM_GUN} günde {m['kabul'] + m['ret']} cevabın {m['ret']} tanesi geri çevrildi"
+                             + (f"; en sık neden: {m['sik_hata'][0]}" if m["sik_hata"] else ""),
+                             "Motorun günlük payı kendiliğinden yarıya indi ve sık hata yönergeye eklendi; düzelmezse yönerge incelenmeli."))
+    return out
+
+
 def adim_kirilgan(b):
     """Denendiğinde sık düşen adım. Döngü 'ok' görünse de o motor çalışmıyordur."""
     out = []
@@ -370,7 +391,7 @@ def yavas_adim(b):
     return out
 
 
-KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, tekrar_is, gunluk_sinir, adim_kirilgan, adim_uykuda, sifir_uretim,
+KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim,
             uretim_durdu, sessiz_kaynak, kuyruk, yavas_adim)
 
 
@@ -422,7 +443,8 @@ def calistir(out, arsiv, kosu, onceki=None, kosular=None, dongu=DONGU, simdi=Non
         bulgular = denetle(b, kurallar)
         ozet = _isle(db, bulgular, b.kosu, b.olcum, b.simdi)
         rapor = {"ts": b.simdi.strftime("%Y%m%dT%H%M%SZ"), "kosu": b.kosu, "denetlenen_kural": len(kurallar), "denetlenen_adim": len(b.adimlar),
-                 "bulgular": bulgular, "duzelen": ozet["duzelen"], "olcum": b.olcum, "publish_enabled": False}
+                 "bulgular": bulgular, "duzelen": ozet["duzelen"], "olcum": b.olcum, "yapay_zeka": ai_kopru.ozet(db, b.simdi),
+                 "publish_enabled": False}
         db.execute(RAPOR_DDL)
         db.execute("DELETE FROM bekci_raporu")  # yalnız son rapor; geçmiş defect_log içindedir
         db.execute("INSERT INTO bekci_raporu VALUES (?, ?)", [b.kosu, json.dumps(rapor, ensure_ascii=False)])

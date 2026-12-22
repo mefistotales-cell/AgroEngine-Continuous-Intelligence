@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from app import knowledge, makale, uygulanabilirlik, yazi_masasi as ym, yenilik_takibi as yt
+from app import kesif_motoru as km, knowledge, makale, uygulanabilirlik, yazi_masasi as ym, yenilik_takibi as yt
 from app.analysis_queue import Queue
 from tests.ornek_yazi import UYGUN, yazi
 from tests.test_yenilik_takibi import CIKTI, _hazine, _opener, _rota as _sirali
@@ -91,6 +91,51 @@ def test_denetim_kesintisinde_yazi_bekler_saglayici_yoksa_gorev_acilmaz(tmp_path
     db = _hazir(tmp_path / "b")
     r = ym.calistir(None, db, db, rota=yok, opener=_opener())
     assert r["bekleyen"] == 1 and r["hata"] == 0 and not [t for t in Queue.load(db).tasks.values() if t["kind"] == "yazi"]
+
+
+def test_denetimi_kalan_yazi_sonraki_dongude_yeniden_yazilmaz(tmp_path):
+    def hata(*a, **k):
+        raise RuntimeError("HTTP 429")
+    db = _hazir(tmp_path)
+    _calis(db, denetci=hata)
+    q = Queue.load(db)
+    gorev = next(t for t in q.tasks.values() if t["kind"] == "yazi")
+    assert gorev["result"]["kalan"]["duzeltmeler"] == [] and gorev["result"]["kalan"]["kaynaklar"][0]["kaynak"] == "https://doi.org/10.1234/drip.0"
+    gorev["updated_at"] = "2026-12-01T00:00:00"  # bekleme süresi doldu
+    q.save()
+    r, cagri = _calis(db)
+    assert r["yazi"] == 1 and cagri == [], "yalnız denetim yapılır"
+
+
+def _kesif(urun, olcu, mevsim, aylar, r, gun, **ek):
+    olcum = {"urun": urun, "olcu": olcu, "mevsim": mevsim, "aylar": aylar, "r": r, "p_ortak": .001, "etki_yuzde": 12.5 if r > 0 else -4.0, "etki_birimi": "+1", "il_sayisi": 30,
+             "ayni_yon_yuzde": 90, "oteki": "sıcaklık" if olcu == "yağış" else "yağış", "r_oteki_sabit": r, "tahmin_kazanci_yuzde": 3.0,
+             "guclu_iller": ["Konya", "Yozgat"], "uymayan_iller": []}
+    return gun, km.kayit(olcum, [2004, 2025], "o", kaynak="varsayim" if ek else "kesif_motoru", ek=ek)
+
+
+def test_sistemin_kendi_bulgulari_tek_yazida_birbirine_baglanir(tmp_path):
+    db = tmp_path / "research.duckdb"
+    for gun, k in (_kesif("arpa", "yağış", "ilkbahar", [4, 5, 6], .34, "2026-12-20"), _kesif("buğday", "yağış", "ilkbahar", [4, 5, 6], .23, "2026-12-20"),
+                   _kesif("çavdar", "yağış", "nisan–mayıs", [4, 5], .33, "2026-12-21", proposed_reason="Sapa kalkmada su ister."),
+                   _kesif("buğday", "sıcaklık", "mayıs–haziran", [5, 6], -.22, "2026-12-21", proposed_reason="Sıcak taneyi küçültür."),
+                   _kesif("buğday", "yağış", "nisan", [4], .2, "2026-12-21"), _kesif("pamuk", "yağış", "yaz", [7, 8, 9], .3, "2026-12-21")):
+        knowledge.store(db, [k], gun)
+    konular = {k["anahtar"]: k for k in ym._kesif_konulari(knowledge.latest(db, ["discovery"]))}
+    assert set(konular) == {"kesif:arpa|yağış|ilkbahar", "kesif:buğday|sıcaklık|mayıs–haziran", "kesif:pamuk|yağış|yaz"}, "yön ve dönem ayrıysa yazı da ayrıdır"
+    k = konular["kesif:arpa|yağış|ilkbahar"]
+    assert [x["tur"] for x in k["ana"]] == ["ana araştırma", "bağlantılı araştırma", "bağlantılı araştırma", makale.ANA_VERI]
+    assert k["ana"][1]["baslik"].startswith("buğday verimi ve ilkbahar") and k["urun_metni"] == "arpa buğday çavdar" and k["arama"] == "barley wheat yield precipitation variability"
+    assert "yüzde 12,5 daha yüksek" in k["notlar"]["bulgu"] and "neden değildir" in k["notlar"]["bulgu"]
+    assert konular["kesif:buğday|sıcaklık|mayıs–haziran"]["notlar"]["olasi_neden"] == "öneri: Sıcak taneyi küçültür."
+
+    uyari = "Bu birlikte değişim, neden olduğunu tek başına göstermez."
+    r, cagri = _calis(db, yazi("kesif", kaynak=(1, 2), ek=uyari), denetci=(UYGUN,) * 3)
+    assert r["yazi"] == 3 and any(c["kaynaklar"][0]["baslik"].startswith("arpa verimi") for c in cagri)
+    s = next(t for t in Queue.load(db).tasks.values() if t["subject"] == "kesif:arpa|yağış|ilkbahar")["result"]
+    assert "AgroEngine çözümlemesi (2004-2025 TÜİK il verimi)" in s["govde"] and "chirps" in s["govde"], "veri kaynağı kaynakçada durur"
+    knowledge.store(db, [_kesif("tritikale", "yağış", "mart–nisan", [3, 4], .2, "2026-12-22")[1]], "2026-12-22")
+    assert _calis(db, denetci=())[0]["aday"] == 0, "yazılmış konuya yeni ürün eklenince yazı baştan yazılmaz"
 
 
 def _kart(sorun="", sonuclar=(), **r):

@@ -852,6 +852,12 @@ async function loadHealth() {
   const body = $('health-body');
   body.replaceChildren();
   (d.warnings || []).forEach(w => body.append(el('div', w, 'warn-box')));
+  const ai = (d.motor_bekcisi || {}).yapay_zeka || [];
+  if (ai.length) {
+    body.append(el('h3', 'Yapay zekâ ve motorlar (son 7 gün)'));
+    body.append(renderTable(['Motor', 'Çağrı', 'Kabul', 'Geri çevrilen', 'En sık hata'],
+      ai.map(m => [m.motor, m.cagri, m.kabul, m.ret, m.sik_hata[0] || '-'])));
+  }
   const dbKeys = Object.keys(d.db_sizes_bytes || {});
   if (dbKeys.length) {
     body.append(el('h3', 'Veritabanı Boyutları'));

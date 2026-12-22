@@ -19,7 +19,7 @@ from pathlib import Path
 import re
 import time
 
-from app import knowledge, makale, uygulanabilirlik
+from app import ai_kopru, kesif_motoru, knowledge, makale, uygulanabilirlik
 from app.analysis_queue import Queue
 from app.cozum_kesfi import _kucuk
 from app.hafiza import Hafiza
@@ -27,7 +27,9 @@ from app.yenilik_takibi import EN_AZ_OZET, KAYNAK, ozet_getir
 
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR = "yazi"
-EN_AZ_DEGER, EN_COK_YAYIN = 3, 3
+YAZI_CAGRISI = 3  # bir yazının olağan yapay zekâ çağrısı: yazım ve düzeltmeleri (app/ai_kopru.py payı)
+EN_AZ_DEGER, EN_COK_YAYIN, KESIF_PUANI, EN_COK_BAGLI = 3, 3, 7, 4
+KESIF_MOTORLARI = ("kesif_motoru", "varsayim")
 ALANLAR = ("name", "problem", "principle", "use_area", "species", "field_trial", "climate_land", "negative_results")
 BILINMIYOR = re.compile(r"bilinmiyor|özette|belirtilm|yazmıyor|bilgi yok|kanıt gerek")
 SAHA = re.compile(r"\bsaha|\btarla|\bsera(?:\b|da|lar)|\bparsel|\bçiftlik|\bbahçe|\bahır|\bişletme")
@@ -91,9 +93,45 @@ def _taslak_konulari(kuyruk: Queue, incelenen) -> list[dict]:
     return out
 
 
+def _ayni_iliski(a: dict, b: dict) -> bool:
+    return a["olcu"] == b["olcu"] and a["r"] * b["r"] > 0 and bool(set(a["aylar"]) & set(b["aylar"]))
+
+
+def _kesif_konulari(kayitlar: list[dict]) -> list[dict]:
+    """Sistemin kendi bulguları: keşif ve varsayım motorunun veride bulduğu ilişkiler (app/kesif_motoru.py, app/varsayim.py). Aynı
+    dönemin havasıyla aynı yönde değişen ürünler tek yazıda birbirine bağlanır (buğday, arpa ve çavdarda bahar yağışı): ilk
+    bulunanların en çok ilde görüleni ana konudur, ötekiler bağlantılı araştırma olur. Yeni bilgi olduğu için sırada öndedir."""
+    kumeler = []
+    bulgular = [e for e in kayitlar if e["kind"] == "discovery" and e["origin"] in KESIF_MOTORLARI and (e["payload"].get("measures") or {}).get("aylar")]
+    for e in sorted(bulgular, key=lambda e: (str(e["recorded"]), -e["payload"]["measures"]["il_sayisi"], e["key"])):
+        b = e["payload"]["measures"]
+        kume = next((k for k in kumeler if _ayni_iliski(k[0]["payload"]["measures"], b)), None)
+        if kume is None:
+            kumeler.append([e])
+        elif b["urun"] not in {x["payload"]["measures"]["urun"] for x in kume}:  # aynı ürünün yakın dönemi aynı bulgudur
+            kume.append(e)
+    return [_kesif_konusu(k[0], k[1:][:EN_COK_BAGLI]) for k in kumeler]
+
+
+def _kesif_konusu(ana: dict, bagli: list[dict]) -> dict:
+    p, olcu, urunler = ana["payload"], ana["payload"]["measures"]["olcu"], [e["payload"]["measures"]["urun"] for e in [ana, *bagli]]
+
+    def kaynak(e, tur):
+        b, yillar = e["payload"]["measures"], e["payload"]["years"]
+        return {"tur": tur, "baslik": f"{b['urun']} verimi ve {b['mevsim']} {b['olcu']} ilişkisi, AgroEngine çözümlemesi ({yillar[0]}-{yillar[1]} TÜİK il verimi)",
+                "yil": yillar[1], "metin": kesif_motoru.anlat(b, yillar), "kaynak": kesif_motoru.KAYNAKLAR["tuik"]}
+    kaynaklar = [kaynak(ana, "ana araştırma"), *(kaynak(e, "bağlantılı araştırma") for e in bagli),
+                 {"tur": makale.ANA_VERI, "baslik": kesif_motoru.VERI_ADI[olcu], "metin": f"Çözümlemede kullanılan {olcu} kayıtları", "kaynak": kesif_motoru.KAYNAKLAR[olcu]}]
+    # Neden önerisi yapay zekânındır; yazara "öneri" etiketiyle gider: olasılık kipiyle yazılır, bulguya mal edilmez.
+    neden = {"olasi_neden": "öneri: " + p["proposed_reason"]} if p.get("proposed_reason") else {}
+    return {"anahtar": ana["key"], "plan": "kesif", "puan": KESIF_PUANI, "tarih": str(ana["recorded"]), "doi": [], "ana": kaynaklar,
+            "notlar": {"bulgu": kaynaklar[0]["metin"], **neden}, "arama": kesif_motoru.arama_metni(urunler, olcu),
+            "sart": kesif_motoru.BASLIKTA[olcu], "urun_metni": " ".join(urunler), "ulke": "Türkiye", "iliski": {}}
+
+
 def _ana_kaynaklar(konu: dict, opener) -> list[dict]:
     """Konunun kendi yayınları, özetiyle. Özet yoksa ValueError (yapay zekâ çağrılmaz)."""
-    out = []
+    out = list(konu.get("ana") or [])
     for doi in konu["doi"]:
         ozet = ozet_getir(doi, opener=opener)
         if len(ozet["ozet"]) >= EN_AZ_OZET:
@@ -104,12 +142,11 @@ def _ana_kaynaklar(konu: dict, opener) -> list[dict]:
 
 
 def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, denetci=None, opener=None, istemci=None, incelenen=None) -> dict:
-    from app import model_router
-    rota = rota or model_router.route
+    rota = ai_kopru.ac("yazi_masasi", rota)
     kuyruk = Queue.load(kuyruk_db)
     rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "publish_enabled": False}
-    kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research"])
-    konular = _arastirma_konulari(kayitlar) + _taslak_konulari(kuyruk, incelenen)
+    kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research", "discovery"])
+    konular = _arastirma_konulari(kayitlar) + _taslak_konulari(kuyruk, incelenen) + _kesif_konulari(kayitlar)
     konular.sort(key=lambda k: (k["puan"], k["tarih"], k["anahtar"]), reverse=True)
     rapor["konu"] = len(konular)
     hafiza, basla = None, time.monotonic()
@@ -118,23 +155,33 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
         if kuyruk.stored(TUR, k["anahtar"], girdi) is not None:
             continue
         if (kuyruk.blocked(TUR, k["anahtar"], girdi) or kuyruk.cooling(TUR, k["anahtar"], girdi) is not None
-                or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s):
+                or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s or not rota.yeter(YAZI_CAGRISI)):
             rapor["bekleyen"] += 1
             continue
         rapor["aday"] += 1
+        kalan = makale.kalan_yazi(kuyruk.get(TUR, k["anahtar"]), girdi)
+        if kalan:  # önceki döngüde yarım kalan yazı aynı kaynaklarla sürer
+            kaynaklar = kalan["kaynaklar"]
+        else:
+            try:
+                ana = _ana_kaynaklar(k, opener)
+            except Exception as h:  # ağ ya da özet: yapay zekâ çağrılmadı
+                kuyruk.fail(TUR, k["anahtar"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="quality" if isinstance(h, ValueError) else "network")
+                rapor["hata"] += 1
+                continue
+            hafiza = hafiza or Hafiza.ac(hazine_db)
+            kaynaklar = uygulanabilirlik.dosya(ana, k["urun_metni"], k["arama"] or uygulanabilirlik.arama_metni(ana[0]["baslik"]), hafiza, istemci,
+                                               k.get("sart"))
         try:
-            ana = _ana_kaynaklar(k, opener)
-        except Exception as h:  # ağ ya da özet: yapay zekâ çağrılmadı
-            kuyruk.fail(TUR, k["anahtar"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="quality" if isinstance(h, ValueError) else "network")
-            rapor["hata"] += 1
-            continue
-        hafiza = hafiza or Hafiza.ac(hazine_db)
-        kaynaklar = uygulanabilirlik.dosya(ana, k["urun_metni"], k["arama"] or uygulanabilirlik.arama_metni(ana[0]["baslik"]), hafiza, istemci)
-        try:
-            cikti = makale.yaz("arastirma", kaynaklar, k["notlar"], rota, denetci, bitis=basla + butce_s)
-        except ValueError as h:
-            kuyruk.fail(TUR, k["anahtar"], girdi, str(h)[:300], error_kind="quality")
+            cikti = makale.yaz(k.get("plan", "arastirma"), kaynaklar, k["notlar"], rota, denetci, basla + butce_s, kalan)
+        except makale.YaziReddi as h:
+            kuyruk.fail(TUR, k["anahtar"], girdi, str(h)[:300], error_kind="quality", partial={"kalan": {**h.kalan, "kaynaklar": kaynaklar}})
             rapor["denetimden_gecmedi"] += 1
+            continue
+        except makale.YaziBekliyor as h:
+            kuyruk.fail(TUR, k["anahtar"], girdi, str(h)[:300], error_kind=h.tur, partial={"kalan": {**h.kalan, "kaynaklar": kaynaklar}})
+            rapor["hata"] += h.tur == "ai"
+            rapor["bekleyen"] += h.tur == "time"
             continue
         except RuntimeError as h:
             if kuyruk.fail(TUR, k["anahtar"], girdi, str(h)[:300], error_kind="ai") is None:
@@ -142,8 +189,8 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
                 break  # sağlayıcı tanımlı değil
             rapor["hata"] += 1
             continue
-        kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı", ulke=k["ulke"] or ana[0].get("ulkeler") or "",
-                                                                yil=ana[0].get("yil"), iliski=k["iliski"]))
+        kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı", ulke=k["ulke"] or kaynaklar[0].get("ulkeler") or "",
+                                                                yil=kaynaklar[0].get("yil"), iliski=k["iliski"]))
         kuyruk.save()  # adım süre sınırında kesilirse yazılmış yazı kaybolmaz
         rapor["yazi"] += 1
     kuyruk.save()

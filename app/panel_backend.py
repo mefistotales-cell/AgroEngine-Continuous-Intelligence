@@ -21,6 +21,7 @@ import duckdb
 
 from app.consistency import open_archive_db
 from app.engine_registry import registry as engine_registry
+from app.motor_sayim import ADIM_ADI
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_DBS = ("research", "consistency", "tuik")
@@ -1067,7 +1068,9 @@ def get_system_health() -> dict[str, Any]:
         },
         "mza_snapshot": snap,
         "motor_bekcisi": {"ts": bekci["ts"], "bulgu": len(bekci["bulgular"]), "duzelen": len(bekci["duzelen"]),
-                          "denetlenen_kural": bekci["denetlenen_kural"]} if bekci else None,
+                          "denetlenen_kural": bekci["denetlenen_kural"],
+                          "yapay_zeka": [{"motor": ADIM_ADI.get(ad, "Bağımsız denetim" if ad == "denetim" else ad), **m}
+                                         for ad, m in (bekci.get("yapay_zeka") or {}).get("motorlar", {}).items()]} if bekci else None,
         "registered_engines_count": len(engines),
         "warnings": warnings,
     }
