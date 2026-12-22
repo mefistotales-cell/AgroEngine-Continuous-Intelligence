@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 import json
 import os
 from pathlib import Path
@@ -8,12 +9,23 @@ from urllib.parse import urlsplit
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import HTMLResponse
 
-from app import panel_backend, panel_cf_access, panel_rbac
+from app import panel_backend, panel_besleme, panel_cf_access, panel_rbac
 from app.core import CONFIG
 from app.panel_rbac import Actor, RbacError
 from app.workflow import audit, export_archive, ingest, records, transition
 
-app = FastAPI(title="Çukurova Defteri Research Pro", version="0.4", docs_url=None, redoc_url=None)
+
+@asynccontextmanager
+async def _yasam(_app: FastAPI):
+    dur = panel_besleme.baslat()  # yapay zekâ kayıtları onay kuyruğuna (PANEL_OTOMATIK_BESLEME=1)
+    try:
+        yield
+    finally:
+        if dur:
+            dur.set()
+
+
+app = FastAPI(title="Çukurova Defteri Research Pro", version="0.4", docs_url=None, redoc_url=None, lifespan=_yasam)
 
 SESSION_COOKIE_NAME = "agro_session"
 CSRF_COOKIE_NAME = "agro_csrf"
