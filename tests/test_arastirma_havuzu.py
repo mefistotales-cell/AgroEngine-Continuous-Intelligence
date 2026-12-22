@@ -110,6 +110,52 @@ def test_iki_okuyucu_ayri_karar_verirse_yayin_sayilmaz(kur):
     assert (h["okunan"], h["yayin"], h["okuyucular_uyusmadi"]) == (7, 6, 1)
 
 
+def test_ikinci_okuyucu_yayinlarin_tamamini_gorur_eksik_cevap_sessiz_gecmez(kur):
+    """İstek düz metin gittiği için sağlayıcı uzun isteği ilk 1.500 karaktere kesiyordu: 20 yayının 2-5'i kalıyordu."""
+    calis, _, db, _ = kur
+    from app.model_draft import shrink
+    kesen = Model()
+    r = calis(Model(), lambda p, *a, **ek: kesen(shrink(p, 1500), *a, **ek))
+    assert r["yeni_sonuc"] == 1 and len(kesen.yuk["oku"][0]["yayinlar"]) == 7
+    assert r["okumalar"] == [{"konu": "Mısırda kısıntılı sulama", "okunan": 7, "sayilan": 7, "uyusmadi": 0, "ilk_okuyucu": {"olumlu": 7}, "ikinci_okuyucu": {"olumlu": 7}}]
+
+
+def test_hazineye_ulasmayan_yayin_kotu_arama_sayilmaz(kur):
+    """22 Aralık 2026: 40 yayını kayıtlı konu okuyucuya 0 yayınla ulaştı; "az yayın" sayılıp iyi çalışan araması değiştirildi."""
+    calis, _, db, durum = kur
+    assert calis(Model(), Model(), en_cok_konu=0)["yeni_bulgu"] == 7 and _konu(durum)["durum"] == "okunacak"
+    db.unlink()                                                                  # sonraki döngü eşitlemeden önceki hazineyle başlar
+    m = Model()
+    r = calis(m, Model(), en_cok_toplama=0)
+    assert r["eksik_hazine"] == [{"konu": "Mısırda kısıntılı sulama", "kayitli": 7, "ulasan": 0}]
+    assert (r["degistirilen_arama"], r["okunan_konu"]) == (0, 0) and not m.yuk.get("oku")
+    assert _konu(durum)["aramalar"] == ["deficit irrigation maize yield"] and _konu(durum)["durum"] == "aranacak"
+    r = calis(Model(), Model())                                                  # aynı aramayla toplar ve bu kez okur
+    assert (r["yeni_bulgu"], r["yeni_sonuc"], r["eksik_hazine"]) == (7, 1, [])
+
+
+def test_kisaltma_json_metninin_sonunu_atmaz():
+    from app.model_draft import shrink
+    istek = {"yayinlar": [{"no": i, "cumleler": ["Yield rose. " * 200]} for i in range(20)]}
+    kisa = json.loads(shrink(json.dumps(istek), 700))
+    assert [y["no"] for y in kisa["yayinlar"]] == list(range(20)) and all(len(y["cumleler"][0]) <= 702 for y in kisa["yayinlar"])
+    assert shrink("{bozuk " + "a " * 800, 700).endswith("…")
+
+
+def test_ikinci_okuyucunun_eksik_cevabi_bir_kez_daha_istenir_sonra_gorunur(kur):
+    calis, _, db, _ = kur
+    az = Model(okuma=lambda p: {"yayinlar": _okuma(p)["yayinlar"][:2]})
+    r = calis(Model(), az)
+    assert r["denetimden_gecmedi"] == 1 and "7 yayının yalnız 2 tanesine" in r["hatalar"][0] and len(az.yuk["oku"]) == 2 and _sentez(db) == []
+
+
+def test_ikinci_okuyucunun_alintisindaki_fark_oyu_dusurmez(kur):
+    calis, _, db, _ = kur
+    farkli = Model(okuma=lambda p: {"yayinlar": [{**y, "alinti": "verim arttı"} for y in _okuma(p)["yayinlar"]]})
+    calis(Model(), farkli)
+    assert _sentez(db)[0]["payload"]["measures"]["yayin"] == 7 and all("significantly" in s["quote"] for s in _sentez(db)[0]["payload"]["studies"])
+
+
 def test_ikinci_saglayici_yoksa_sonuc_yazilmaz_nedeni_gorunur(kur):
     calis, _, db, _ = kur
     r = calis(Model(), Model(okuma=lambda p: RuntimeError(ah.NOT_CONFIGURED)))
@@ -120,7 +166,7 @@ def test_ikinci_saglayici_yoksa_sonuc_yazilmaz_nedeni_gorunur(kur):
     ({"sonuc": "Verim yüzde 87 artmıştır."}, "Yayınlarda geçmeyen sayı: 87"),
     ({"nedenler": [{"boyut": "iklim", "metin": "Su azdı.", "kaynak": [99]}]}, "Verilmeyen kaynak numarası"),
     ({"nedenler": [{"boyut": "iklim", "metin": "Su azdı.", "kaynak": []}]}, "en az bir yayına dayanmalı"),
-    ({"turkiye": "Türkiye'de uygulanır mı?"}, "Metinde soru var"),
+    ({"turkiye": "Türkiye'de uygulanır mı?"}, "alanları dolu olmalı"),
     ({"oneriler": _sonuc()["oneriler"][:1]}, "En az iki öneri"),
     ({"malzeme": _sonuc()["malzeme"][:1]}, "bir makale ve bir haber")])
 def test_suzgec_hatali_sonucu_reddeder(kur, degis, neden):
@@ -183,6 +229,56 @@ def test_konu_yenilenince_onceki_sonuc_gider_ve_surum_artar(kur):
     assert calis(m, Model(), gun=date(2027, 3, 1))["yeni_sonuc"] == 0
     assert calis(m, Model(), gun=date(2027, 3, 25))["yeni_sonuc"] == 1
     assert m.yuk["uret"][0]["onceki_sonuc"]["result"] == _sonuc()["sonuc"] and _sentez(db)[0]["payload"]["revision"] == 2
+
+
+def _hafizaya(db, numaralar, gun, cumle=CUMLE):
+    """Başka bir motorun hafızaya koyduğu yayınlar (havuz aramasından gelmez)."""
+    kayit = [knowledge.entry("research", f"baska:{i}", {"title": f"Deficit irrigation maize yield study {i}", "subjects": ["mısır"], "finding": cumle.format(n=i), "location": "-",
+                             "design": "özet", "verification": "künye", "doi": f"10.9999/b{i}", "year": 2026}, [f"https://doi.org/10.9999/b{i}"], origin="science") for i in numaralar]
+    knowledge.store(db, kayit, gun.isoformat())
+
+
+def test_yeni_yayin_gelince_biten_konu_yeniden_ogrenilir(kur):
+    """Editör isteği (22 Aralık 2026): "sürekli öğrenen, öğrendiklerinden tekrar tekrar sonuçlar çıkarmalı"."""
+    calis, _, db, durum = kur
+    calis(Model(), Model())
+    m, sekiz, bitis = Model(okuma=lambda p: {"yayinlar": [{**y, "yon": "olumlu" if "trial" in p["yayinlar"][i]["baslik"] else "olumsuz"}
+                                             for i, y in enumerate(_okuma(p)["yayinlar"])]}), date(2026, 12, 30), date(2027, 1, 12)
+    d = Model(okuma=m.okuma)
+    _hafizaya(db, [50, 51], sekiz)
+    assert calis(m, d, gun=sekiz)["yeniden_acilan"] == 0, "iki yayın sonucu yeniden açmaya yetmez"
+    _hafizaya(db, [52, 53, 54, 55], sekiz)
+    assert calis(m, d, gun=date(2026, 12, 25))["yeniden_acilan"] == 0, "konu haftada birden sık açılmaz"
+    r = calis(m, d, gun=sekiz)
+    assert (r["yeniden_acilan"], r["yeni_sonuc"]) == (1, 1), r
+    p = _sentez(db)[0]["payload"]
+    assert p["change"] == {"onceki_karar": "tutarlı", "yeni_karar": "koşula bağlı", "karar_degisti": True, "eklenen_yayin": 6} and p["revision"] == 2
+    assert m.yuk["uret"][0]["onceki_sonuc"]["finding"] and r["sonuclar"][0]["degisim"]["karar_degisti"]
+    assert calis(m, d, gun=bitis)["yeniden_acilan"] == 0 and "yenileme" not in _konu(durum), "okunan yayın yeniden saymaz"
+
+
+def test_sinir_dolu_konuda_yeni_yayina_yer_acilir_disarida_kalan_yeniden_acmaz():
+    kayit = lambda i: {"kind": "research", "key": f"k{i:03}", "recorded": "2026-12-22", "sources": [f"https://doi.org/10.1/{i}"],
+                       "payload": {"doi": f"10.1/{i}", "title": "maize deficit irrigation yield", "finding": "Yield rose."}}
+    k = {"aramalar": ["deficit irrigation maize yield"], "durum": "bitti", "toplandi": "2026-12-22", "okundu": {f"10.1/{i}": True for i in range(40)}}
+    hepsi = [kayit(i) for i in range(60)]
+    secilen = [y["doi"] for y in ah.havuz("x", k, hepsi)]
+    assert len(secilen) == ah.EN_COK_YAYIN and sum(d not in k["okundu"] for d in secilen) == ah.YENI_YER
+    assert ah.ogrenilecek("x", k, hepsi, date(2027, 1, 5)) == 20
+    k["disarida"] = [f"10.1/{i}" for i in range(40, 60)]
+    assert ah.ogrenilecek("x", k, hepsi, date(2027, 1, 5)) == 0
+
+
+def test_yenileme_yeni_konularin_sirasini_yemez(kur, monkeypatch):
+    calis, _, db, durum = kur
+    calis(Model(), Model())
+    d = json.loads(durum.read_text(encoding="utf-8"))
+    ilk = next(iter(d["konular"].values()))
+    d["konular"] = {f"k{i}": {**ilk, "ad": f"Konu {i}", "durum": "okunacak", **({"yenileme": 5} if i < 5 else {})} for i in range(10)}
+    durum.write_text(json.dumps(d), encoding="utf-8")
+    m = Model()
+    calis(m, Model(), en_cok_konu=3)
+    assert [y["konu"] for y in m.yuk["uret"]] == ["Konu 5", "Konu 6", "Konu 0"]
 
 
 @pytest.mark.parametrize("olumlu,olumsuz,degismedi,karar", [(18, 2, 0, "tutarlı"), (1, 3, 12, "faydasız"), (6, 6, 1, "koşula bağlı"), (4, 1, 0, "koşula bağlı")])
@@ -251,3 +347,28 @@ def test_dongu_kesme_siniri_adimin_suresinden_genis():
     satir = (Path(__file__).resolve().parents[1] / "scripts/server/cycle.sh").read_text(encoding="utf-8").split("step arastirma_havuzu ")[1][:400]
     kesme, butce = int(re.search(r"timeout (\d+)", satir)[1]), int(re.search(r"--butce-sn (\d+)", satir)[1])
     assert kesme - butce >= 250, "son çağrı (90 sn cevap + 65 sn hız sınırı beklemesi + 90 sn yeniden deneme) sığmalı"
+
+
+def test_yeni_fikir_kaydedilir_sinanir_ve_sonraki_uretime_girer(kur):
+    """Editör yönü (22 Aralık 2026): "Denenmişlerden daha iyi şeyler çıkarmak, öğrenerek, tecrübe ederek"."""
+    calis, _, db, _ = kur
+    fikir = {"fikir": "Kısıntılı sulamayı malçla birleştir", "neden_daha_iyi": "Toprak nemi daha uzun kalabilir", "deneme": "Bir köşede nem ve verim ölçülür",
+             "arama": "deficit irrigation mulch combined maize", "kaynak": [1, 2]}
+    tek = {**fikir, "fikir": "Tek yayına dayanan fikir", "kaynak": [1]}
+    r = calis(Model(sonuc=_sonuc(gelistirme=[fikir, tek])), Model())
+    p = _sentez(db)[0]["payload"]
+    assert [x["fikir"] for x in p["improvement"]] == [fikir["fikir"]] and p["improvement"][0]["status"] == ah.YENI_FIKIR and len(p["improvement"][0]["sources"]) == 2
+    assert r["yeni_sonuc"] == 1 and r["yeni_konu"] >= 1, "fikri sınayan arama yeni konu olur"
+    m = Model()
+    calis(m, Model(), gun=date(2027, 3, 1))
+    calis(m, Model(), gun=date(2027, 3, 25))
+    assert any((y["onceki_sonuc"] or {}).get("improvement") for y in m.yuk["uret"])
+
+
+def test_soru_ve_hatali_cumle_kodla_cikar_bosalan_madde_duser():
+    y = _sonuc(turkiye="Peki Türkiye'de olur mu? Uygulanması hâlinde su giderinin azalması beklenir. Karadeniz çok bulutludur.")
+    y.setdefault("gelistirme", [])
+    y["nedenler"] = [*y["nedenler"], {"boyut": "teknik", "metin": "Bu neden doğru mu?", "kaynak": [1]}]
+    t = ah.cumle_at(y, ["Karadeniz çok bulutludur."])
+    assert t["turkiye"] == "Uygulanması hâlinde su giderinin azalması beklenir." and len(t["nedenler"]) == 1
+    assert not ah._kalan(t, ["Karadeniz çok bulutludur."]) and ah._kalan(y, ["Karadeniz çok bulutludur."])

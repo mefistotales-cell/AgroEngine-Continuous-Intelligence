@@ -15,6 +15,9 @@ Bu adım arşiv tazelendikten hemen sonra, taban kopyasından önce çalışır:
 eklenir. Güncellenebilen satırda en yeni sürüm kazanır; kayıt defterlerinde yalnız eksik satır eklenir. Hiçbir satır silinmez.
 Doğrusu arşivdeki hâli olan (ARSIVIN) ve her döngüde baştan hesaplanan (HESAPLANAN) tablolar taşınmaz. Listede olmayan yeni tablo varsayılan olarak taşınır ve raporda
 `tanimsiz` diye görünür: sonradan eklenen motorun kaydı da kaybolmaz.
+
+Bilgi kayıtlarının doğrusu arşivdedir ama arşive ulaşmaları eşitlemeyi bekler. Giden kutusunda bekleyen paketler (`--state`) bu yüzden döngünün
+kopyasına işlenir; böylece bir döngünün topladığı bulguyu sonraki döngü okuyabilir.
 """
 from __future__ import annotations
 
@@ -23,7 +26,7 @@ import json
 from pathlib import Path
 
 from app.consistency import open_archive_db
-from app.toplama_paketi import TABLO_TURLERI, TAZELENEN
+from app.toplama_paketi import TABLO_TURLERI, TAZELENEN, bekleyenleri_isle
 
 V2_KATMAN = "Ortak bilgi hazinesi"
 
@@ -132,10 +135,13 @@ def main(argv=None):
     p.add_argument("--onceki", help="son tamamlanan döngünün arşivi")
     p.add_argument("--kosular", help="koşu klasörü; en yeni koşunun veritabanı da okunur")
     p.add_argument("--kosu", default="", help="bu koşunun klasörü")
+    p.add_argument("--state", help="sunucu klasörü; giden kutusunda bekleyen paketler de işlenir")
     p.add_argument("--rapor")
     a = p.parse_args(argv)
     kaynaklar = [a.onceki, son_kosu(a.kosular, a.kosu) if a.kosular else None]
     rapor = devral(a.arsiv, kaynaklar)
+    if a.state:
+        rapor["bekleyen_paket"] = bekleyenleri_isle(a.state, a.arsiv)
     if a.rapor:
         Path(a.rapor).write_text(json.dumps(rapor, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("DONGU_HAFIZASI " + json.dumps(rapor, ensure_ascii=False))

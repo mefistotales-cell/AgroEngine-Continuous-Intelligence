@@ -18,10 +18,12 @@ def test_week_title_iso():
     assert week_title("2026-12-06") == "Türkiye eksikler raporu — 2026-H49"
 
 
-def test_ranking_prefers_evidence_then_cukurova_and_skips_closed():
+def test_ranking_prefers_evidence_gives_no_region_priority_and_skips_closed():
     closed = dict(gap("rice", 3), status="closed")
     order = [g["subjects"][0] for g in ranked([gap("tomato", 1), gap("wheat", 2), gap("dairy", 2, cukurova=False), closed])]
-    assert order == ["wheat", "dairy", "tomato"]
+    assert order[2] == "tomato"
+    ters = [g["subjects"][0] for g in ranked([gap("tomato", 1), gap("wheat", 2, cukurova=False), gap("dairy", 2), closed])]
+    assert ters == order, "bölge etiketi sırayı değiştirmez"
 
 
 def test_render_includes_card_status_and_missing():

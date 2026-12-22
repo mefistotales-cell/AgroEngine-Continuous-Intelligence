@@ -33,7 +33,6 @@ MEDAS = KOK / "datasets" / "official" / "medas_il.csv.gz"
 YAGIS = KOK / "datasets" / "iklim" / "chirps_il_normal_1991_2020.csv.gz"
 URUNLER = KOK / "config" / "sebep_sonuc.json"
 TUIK, CHIRPS = "https://data.tuik.gov.tr", "https://doi.org/10.15780/G2JQ0P"
-CUKUROVA = ("Adana", "Mersin", "Osmaniye", "Hatay")
 ARASTIRMA_TURLERI = ("ana araştırma", "bağlantılı araştırma", "araştırma bulgusu")
 SAGLAYICILAR = ("openalex", "europepmc")
 EN_COK_BENZER, EN_COK_HAZINE, EN_COK_URUN, METIN_SINIRI, EN_AZ_OZET = 4, 2, 2, 2100, 300
@@ -162,7 +161,7 @@ def buyukluk(v: float, birim: str = "ton") -> str:
 
 
 def turkiye_haritasi(metin: str, dosya: Path = MEDAS) -> list[dict]:
-    """Yazının ürünü Türkiye'de nerede yetişiyor: üretim, önde gelen iller, Çukurova'nın payı, bu illerin yağışı."""
+    """Yazının ürünü Türkiye'de nerede yetişiyor: üretim, önde gelen iller, bu illerin yağışı."""
     harita, out, onde_iller = _harita(str(dosya)), [], {}
     for u in urunler(metin)[:EN_COK_URUN]:
         h = harita.get(u)
@@ -171,13 +170,10 @@ def turkiye_haritasi(metin: str, dosya: Path = MEDAS) -> list[dict]:
         pay = [(il, plaka, round(100 * v / h["toplam"])) for (il, plaka), v in h["iller"][:5]]
         onde = [x for x in pay if x[2] >= 1]
         onde_iller.update({il: plaka for il, plaka, _ in onde[:3]})
-        cukurova = round(100 * sum(v for (il, _), v in h["iller"] if il in CUKUROVA) / h["toplam"])
         satir = f"Türkiye'de {h['yil']} yılında {buyukluk(h['toplam'])} {u} üretildi."
         if h["hasat"]:
             satir += f" Hasat edilen alan {buyukluk(h['hasat'], 'dekar')}, ortalama verim dekara {1000 * h['toplam'] / h['hasat']:.0f} kilogram."
         satir += " Üretimdeki paylarıyla önde gelen iller: " + ", ".join(f"{il} yüzde {p}" for il, _, p in onde) + "."
-        if cukurova >= 1:
-            satir += f" Çukurova illerinin ({', '.join(CUKUROVA)}) toplam payı yüzde {cukurova}."
         out.append({"tur": "Türkiye üretimi", "baslik": f"TÜİK bitkisel üretim istatistikleri: {u}", "yil": h["yil"], "metin": satir, "kaynak": TUIK})
     yagis = [f"{il} {_yagis()[plaka]:.0f} mm" for il, plaka in onde_iller.items() if plaka in _yagis()]
     if yagis:

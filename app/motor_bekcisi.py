@@ -344,6 +344,16 @@ def sifir_uretim(b):
     return out
 
 
+def eksik_hazine(b):
+    """Havuz yayın topladı ama kayıt okuyucuya ulaşmadı: arama kötü değil, kayıt yolda kaybolmuş."""
+    r = (_oku(b.out / "arastirma-havuzu.json") or {}).get("eksik_hazine") or []
+    if not r:
+        return []
+    return [bulgu("eksik_hazine", "arastirma_havuzu", "P1", "Araştırma havuzunun topladığı yayınlar hazinede bulunamadı.",
+                  "; ".join(f"{x['konu']}: {x['kayitli']} kayıtlı, {x['ulasan']} ulaştı" for x in r)[:300],
+                  "Konular aynı aramayla yeniden toplanır; tekrarlarsa giden kutusu ve döngü hafızası adımı incelenmeli.")]
+
+
 def kismi_hata(b):
     """Adım 'ok' bitiyor ama işinin bir bölümü üst üste hata veriyor."""
     out = []
@@ -430,7 +440,7 @@ def yavas_adim(b):
     return out
 
 
-KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, kismi_hata,
+KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
             uretim_durdu, sessiz_kaynak, kuyruk, yavas_adim)
 
 

@@ -2,18 +2,19 @@
 """Yapay zekâ ortam dosyasını (systemd EnvironmentFile) standart çıktıya yazar; Server bootstrap iş akışı bunu ssh'nin
 standart girdisine bağlar, sunucuda /etc/agroengine/ai.env (640 root:agroengine) olur.
 
-Değerler hiçbir zaman loga yazılmaz: standart hataya yalnız ad listesi gider. Ücretli ya da kapalı sağlayıcılar
-(Anthropic/Claude, Mistral, SambaNova, Ollama) taşınmaz. DeepSeek sınırları kodda kalır: günlük 300 çağrı ve 2 USD taban
+Değerler hiçbir zaman loga yazılmaz: standart hataya yalnız ad listesi gider. Kapalı sağlayıcılar (Mistral, SambaNova,
+Ollama) taşınmaz; Claude anahtarı yalnız denetim için taşınır. Günlük çağrı sınırı yoktur, DeepSeek'in 2 USD bakiye tabanı kodda kalır
 (MODEL_DAILY_LIMITS / DEEPSEEK_MIN_BALANCE_USD yalnız GitHub değişkeni tanımlıysa taşınır; yükseltme yapılmaz).
 """
 import os
 import re
 import sys
 
-ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "GEMINI_API_KEY"]
+ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"]
 # Sıra ve DeepSeek sınırları GitHub değişkenlerinden alınmaz; sunucuda sabit yazılır (editör, 14 Aralık 2026 15.56 TSİ):
-# DeepSeek önce, Groq ikinci, sonra OpenRouter ücretsiz modelleri. DeepSeek günlük 300 çağrı (21 Aralık 2026'ya dek 60) ve 2 USD bakiye tabanı kodda
-# kalır (app/model_router.py); sınır ya da taban dolunca sıra Groq'a geçer. MODEL_PROVIDER yazılmaz (sırayı değiştirir).
+# 22 Aralık 2026: yazan DeepSeek, denetleyen Claude; Groq ve OpenRouter kodda kapalı (app/model_router.py KAPALI).
+# DeepSeek önce, Groq ikinci, sonra OpenRouter ücretsiz modelleri. DeepSeek'in 2 USD bakiye tabanı kodda
+# kalır (app/model_draft.py). MODEL_PROVIDER yazılmaz (sırayı değiştirir).
 # Dış kaynak anahtarları (yapay zekâ değil; ücretsiz): aynı ortam dosyasına taşınır, yokluğu kurulumu durdurmaz.
 DIS_KAYNAK = ["OPENALEX_API_KEY"]
 AYARLAR = ["PAID_PROVIDERS",

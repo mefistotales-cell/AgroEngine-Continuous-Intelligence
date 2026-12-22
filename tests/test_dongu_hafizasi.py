@@ -182,6 +182,51 @@ def test_yarida_kesilen_kosunun_kayitlari_sonraki_pakette_gider(tmp_path):
     assert not (yarim / "baseline.duckdb").exists() and not (biten / "baseline.duckdb").exists()
 
 
+def _bulgu(n):
+    from app import knowledge
+    return knowledge.entry("research", f"havuz:deneme:{n}", {"title": f"Yayın {n}", "subjects": ["Sağım robotu"], "finding": f"Yield rose {n}.", "location": "Çin", "design": "tarla denemesi"}, [f"https://x.example.org/{n}"], "havuz")
+
+
+def test_esitlemeyi_bekleyen_bulgu_sonraki_dongude_gorunur(tmp_path):
+    """22 Aralık 2026: havuz 430 bulgu topladı; eşitleme gelmeden başlayan döngü onları görmedi, aynı konulara yeniden arama açtı."""
+    from app import knowledge, server_sync
+    arsiv = tmp_path / "arsiv.duckdb"
+    knowledge.store(str(arsiv), [_bulgu(0)], "2026-12-21")
+    k1 = tmp_path / "runs" / "20261222T140000Z"
+    (k1 / "pilot-output").mkdir(parents=True)
+    for y in (k1 / "baseline.duckdb", k1 / "pilot-output" / "research.duckdb"):
+        y.write_bytes(arsiv.read_bytes())
+    knowledge.store(str(k1 / "pilot-output" / "research.duckdb"), [_bulgu(n) for n in range(1, 41)], "2026-12-22")
+    server_sync.paketle_tablolar(tmp_path, [{"ts": k1.name, "run": str(k1)}], "v")
+
+    d2, d3, gec = (tmp_path / x for x in ("d2.duckdb", "d3.duckdb", "gec.duckdb"))
+    for y in (d2, gec):
+        y.write_bytes(arsiv.read_bytes())
+    say = lambda y: len(knowledge.latest(str(y), kinds=["research"]))
+    dh.devral(d2, [k1 / "pilot-output" / "research.duckdb"])
+    assert say(d2) == 1                                                          # düzeltmeden önceki hâl: 40 bulgu görünmüyordu
+    (tmp_path / "outbox" / ("0" * 32 + ".json.gz")).write_bytes(b"bozuk")
+    dh.main([str(d2), "--state", str(tmp_path), "--rapor", str(tmp_path / "r.json")])
+    r = json.loads((tmp_path / "r.json").read_text(encoding="utf-8"))["bekleyen_paket"]
+    assert say(d2) == 41 and r["tablolar"] == {"knowledge_entries": 40} and len(r["hatalar"]) == 1
+    assert tp.bekleyenleri_isle(tmp_path, d2)["satir"] == 0                      # tekrar güvenli
+    assert len(tp.kutudakiler(tmp_path)[0]) == 1                                 # paket kutuda kalır, bozuk dosya kenara ayrılır
+    d3.write_bytes(d2.read_bytes())
+    assert tp.tablo_farki(d2, d3) == {}                                          # tabana girdi: ikinci kez paketlenmez
+    assert tp.bekleyenleri_isle(tmp_path, gec, sure=0)["kalan"] == 1 and say(gec) == 1
+
+
+def test_hazineye_ulasan_paket_yeniden_islenmez(tmp_path):
+    from app import knowledge
+    taban, yeni = tmp_path / "t.duckdb", tmp_path / "y.duckdb"
+    knowledge.store(str(taban), [_bulgu(0)], "2026-12-21")
+    yeni.write_bytes(taban.read_bytes())
+    knowledge.store(str(yeni), [_bulgu(1)], "2026-12-22")
+    pid, = tp.tablo_paketleri(tmp_path, taban, yeni, "20261222T140000Z", "2026-12-22", "v")
+    _db(taban, tp.PKG_DDL, ("INSERT INTO server_packages (paket_id, sha256) VALUES (?, 'x')", [pid]))
+    assert tp.bekleyenleri_isle(tmp_path, taban)["islenen"] == 0
+
+
 def test_arsive_yazan_her_tablo_siniflandi():
     """Yeni bir motor arşive tablo eklerse kalıcılığı kararlaştırılmadan birleşemez (22 Aralık 2026 hatasının tekrarını önler)."""
     BASKA_DOSYADA = {  # araştırma arşivi dışındaki veritabanları: kuyruk/erişim belleği (sqlite), panel, TÜİK, tutarlılık, eski pilotlar
@@ -207,6 +252,7 @@ def test_arsive_yazan_her_tablo_siniflandi():
 
 
 def test_dongu_hafizayi_tabandan_once_devralir():
+    assert re.search(r'step dongu_hafizasi .*--state "\$STATE"', DONGU), "bekleyen paketler de işlenmeli"
     assert DONGU.index("step dongu_hafizasi ") < DONGU.index("step baseline cp")
     assert DONGU.index("refresh_archive; then") < DONGU.index("step dongu_hafizasi ")
     assert re.search(r'export AGROENGINE_ARSIV="\$OUT/research\.duckdb"', DONGU)

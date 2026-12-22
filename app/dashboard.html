@@ -772,8 +772,9 @@ function renderAutoInventory(ai) {
     ' · Güncellenen: ' + (d.guncellenen ?? 0) +
     ' · Pasifleşen: ' + (d.pasiflesen ?? 0)
   ));
-  const types = (ai.bilgi_kirilimlari && ai.bilgi_kirilimlari.record_type) || [];
-  if (types.length) {
+  const kir = ai.bilgi_kirilimlari || {};
+  for (const types of [kir.alanlar || [], kir.record_type || []]) {
+    if (!types.length) continue;
     const list = el('div', null, 'inv-chips');
     list.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px';
     for (const r of types) {
@@ -1122,9 +1123,10 @@ async function loadApprovalQueue() {
     cardEl.append(
       hdr,
       fg,
-      ...(item.source_verification_note ? [el('p', 'Doğrulama notu: ' + item.source_verification_note)] : []),
       el('p', item.summary || '—', 'cok-satir'),
-      el('p', 'Türkiye için beklenen sonuçlar: ' + (item.tr_cukurova_eval || '—'), 'cok-satir'),
+      ...(item.tr_cukurova_eval ? [el('p', 'Türkiye için beklenen sonuçlar: ' + item.tr_cukurova_eval, 'cok-satir')] : []),
+      ...(item.source_verification_note ? [el('small', 'Editör notu: ' + item.source_verification_note, 'cok-satir')] : []),
+      el('br'),
       el('small', 'Önceki sürüm ve değişiklik geçmişi: ' + (item.versions ? item.versions.length + ' sürüm' : '1 sürüm'))
     );
     const actions = el('div', '');

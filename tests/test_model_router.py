@@ -107,7 +107,7 @@ def test_openrouter_free_model_only():
 
 
 def test_paid_provider_has_default_daily_budget(monkeypatch):
-    assert r.limits({})["claude"] == r.DEFAULT_PAID_DAILY_LIMIT
+    assert r.limits({}) == {}  # editör kararı: hiçbir sağlayıcıda günlük çağrı sınırı yok
     assert r.limits({"MODEL_DAILY_LIMITS": "claude=50"})["claude"] == 50
 
 
@@ -123,8 +123,9 @@ def test_zero_spend_default_blocks_billable_even_when_requested(monkeypatch):
 def test_claude_is_manager_only_final_review():
     env = {"ANTHROPIC_API_KEY": "c", "GROQ_API_KEY": "q", "GEMINI_API_KEY": "g"}
     assert "claude" not in r.order(env)              # yazma ve sınıflandırma: yalnızca ücretsizler
-    assert r.review_order(env) == ["groq"]  # maliyet izni yok: Claude denetlemez (Gemini varsayılan sırada değil)
-    assert r.review_order(env | {"CLAUDE_REVIEW": "1"}) == ["claude", "groq"]  # izinle son denetim Claude
+    assert "gemini" not in r.order(env)
+    assert r.review_order(env | {"CLAUDE_REVIEW": "0"}) == ["groq"]
+    assert r.review_order(env) == ["claude", "groq"]  # izinle son denetim Claude
     assert r.review_order({"GROQ_API_KEY": "q"}) == ["groq"]
 
 
@@ -194,3 +195,75 @@ def test_breaker_reads_persisted_history(monkeypatch, tmp_path):
 def test_daily_free_quota_is_not_retried_as_rate_limit():
     assert not r.rate_limited("Model çağrısı başarısız: HTTP 429 Rate limit exceeded: free-models-per-day. Add 10 credits")
     assert r.rate_limited("Model çağrısı başarısız: HTTP 429 Rate limit reached ... tokens per minute")
+
+
+DOLU = "Model çağrısı başarısız: HTTP 429 Rate limit reached on tokens per minute (TPM): Limit 8000, Used 5462, Requested 6089. Please try again in %s."
+
+
+def test_dakikalik_kota_soylenen_sure_kadar_beklenir(monkeypatch):
+    """22 Aralık 2026: bir kez denenip bırakılan denetim yüzünden süzgeci geçmiş yazılar panele ulaşmadı."""
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    beklenen, hatalar = [], [DOLU % "26.6s", DOLU % "850ms", DOLU % "2m5s"]
+    monkeypatch.setattr(r.time, "sleep", beklenen.append)
+
+    def groq(p):
+        if hatalar:
+            raise RuntimeError(hatalar.pop(0))
+        return GOOD
+    assert r.route({}, {"groq": groq}) == GOOD
+    assert beklenen == [27.6, 1.85, r.RETRY_WAIT_S]
+
+
+def test_dakikalik_kotasi_dolan_model_yerine_oteki_beklemeden_denenir():
+    from app import model_draft as md
+    denenen = []
+
+    def dene(model):
+        denenen.append(model)
+        if model != "b":
+            raise RuntimeError(DOLU % "20s")
+        return GOOD
+    md.EXHAUSTED.pop("deneme", None)
+    assert md._rotate("deneme", ["a", "b", "zayif"], dene, yedek=("a", "b")) == GOOD and denenen == ["a", "b"]
+    with pytest.raises(RuntimeError, match="try again in 20s"):
+        md._rotate("deneme", ["a", "zayif"], dene, yedek=("a", "b"))
+    assert "zayif" not in denenen and not md.EXHAUSTED["deneme"], "kalitesi ölçülmemiş modele kayılmaz, model gün boyu elenmez"
+
+
+def test_bekleme_suresi_uzun_hesap_adiyla_kesilmez(monkeypatch):
+    import io
+    import urllib.error
+    from app import model_draft as md
+    ileti = ("Rate limit reached for model `openai/gpt-oss-20b` in organization `org_00000000000000000000000000` service tier `on_demand` on tokens per minute (TPM): "
+             "Limit 8000, Used 5462, Requested 6089. Please try again in 26.632499999s.")
+
+    def ac(istek, timeout):
+        raise urllib.error.HTTPError(istek.full_url, 429, "x", {}, io.BytesIO(json.dumps({"error": {"message": ileti}}).encode()))
+    monkeypatch.setattr(md.urllib.request, "urlopen", ac)
+    with pytest.raises(RuntimeError) as h:
+        md._post("https://ornek.test", {}, {})
+    assert "org_" not in str(h.value) and 27 < r.bekleme_suresi(str(h.value)) < 28 and md.DAKIKALIK.search(str(h.value))
+
+
+def test_editorun_kapattigi_saglayici_hicbir_sirada_yok(monkeypatch):
+    monkeypatch.delenv("MODEL_KAPALI")
+    env = {"ANTHROPIC_API_KEY": "c", "GROQ_API_KEY": "q", "OPENROUTER_API_KEY": "o", "DEEPSEEK_API_KEY": "d", "PAID_PROVIDERS": "deepseek",
+           "MODEL_ORDER": "deepseek,groq,openrouter"}
+    assert r.order(env) == ["deepseek"] and r.review_order(env) == ["claude", "deepseek"]
+
+
+@pytest.mark.parametrize("sira, claude_calisir, beklenen", [
+    (["claude", "deepseek"], True, ("claude", True)), (["claude", "deepseek"], False, ("deepseek", False)), (["deepseek"], True, ("deepseek", False))])
+def test_denetci_once_baska_saglayici_yoksa_yazanin_ikinci_bakisi(monkeypatch, sira, claude_calisir, beklenen):
+    monkeypatch.setattr(r, "review_order", lambda env=None: sira)
+    yonerge = {}
+
+    def sor(yuk, system=None, validate=None, _names=(), exclude=()):
+        ad = [n for n in _names if n not in exclude][0]
+        yonerge[ad] = system
+        if ad == "claude" and not claude_calisir:
+            raise RuntimeError("HTTP 529")
+        return ad
+    assert r.denet(sor, {}, "yönerge", None, "deepseek") == beklenen
+    assert "savunmuyorsun" in yonerge["deepseek"] if "deepseek" in yonerge else True
+

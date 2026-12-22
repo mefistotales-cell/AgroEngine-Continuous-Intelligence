@@ -47,9 +47,9 @@ def test_urunler_turkce_ve_ingilizce_adla_bulunur():
 def test_turkiye_haritasi_resmi_veriden():
     uretim, yagis = u.turkiye_haritasi("cotton fields")
     assert uretim["kaynak"] == u.TUIK and "Şanlıurfa yüzde" in uretim["metin"] and "ortalama verim dekara" in uretim["metin"]
-    assert "Çukurova illerinin" in uretim["metin"] and re.search(r"\d,\d milyon ton pamuk", uretim["metin"])
+    assert "Çukurova" not in uretim["metin"], "bütün Türkiye anlatılır, bir yöreye ayrıca yer verilmez"
+    assert re.search(r"\d,\d milyon ton pamuk", uretim["metin"])
     assert yagis["kaynak"] == u.CHIRPS and re.search(r"Şanlıurfa \d{3} mm", yagis["metin"])
-    assert "Çukurova" not in u.turkiye_haritasi("tea leaves")[0]["metin"], "üretilmeyen bölge yazılmaz"
     assert u.turkiye_haritasi("salmon farming") == []
     assert [u.buyukluk(v) for v in (8_500_000, 2_000_000, 84_300, 950)] == ["8,5 milyon ton", "2 milyon ton", "84 bin ton", "950 ton"]
 

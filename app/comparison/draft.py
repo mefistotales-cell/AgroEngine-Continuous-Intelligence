@@ -114,7 +114,7 @@ def brief(card, gap):
                         f"brief.facts iklim bölgelerine ({', '.join(REGIONS)}) göre uygunluk bilgisi veriyorsa bölge "
                         f"adı geçen her cümleye kendi [n] atfını koy (aynı bölümdeki başka cümlenin atfı yetmez); "
                         f"vermiyorsa bölge tablosu, bölge uygunluğu ya da öncelik "
-                        f"sırası yazma, '{NO_SOURCE.capitalize()}' de. Çukurova için de aynı kural geçerli: üretici yapısı, "
+                        f"sırası yazma, '{NO_SOURCE.capitalize()}' de. Her bölge için aynı kural geçerli: üretici yapısı, "
                         f"işletme büyüklüğü, ekim nöbeti, mevzuat, girdi, pazar ve finansman yalnızca kaynak varsa yazılır, "
                         f"yoksa '{NO_SOURCE}' denir. Ardından gereken veriyi (TÜİK, MGM iklim verisi, Bakanlık, TAGEM, "
                         f"ziraat odaları) belirt."),
@@ -123,12 +123,12 @@ def brief(card, gap):
                           f"hangisinde sınırlı ve neden; bölge adı geçen her cümlede [n] atfı) ve ülkeye "
                           f"(üretim, ithalat, su, iklim, istihdam) faydaları ve olası olumsuz etkileri. Her beklenen sonucu "
                           f"'senaryo:' ile başlat; dünyadaki örnekte ölçülen sonucu kaynağıyla ver ve Türkiye'de hangi "
-                          f"koşulda benzer sonuç beklenebileceğini yaz. Bölgeye ya da Çukurova'ya özgü sonuç için kaynak "
+                          f"koşulda benzer sonuç beklenebileceğini yaz. Bölgeye özgü sonuç için kaynak "
                           f"yoksa uydurma, '{NO_SOURCE}' de. Sayı yalnızca kaynaklardan, brief.facts'ten ya da "
                           f"decision_support'taki hesaplanan ekonomik analizden gelir; yeni sayı uydurma."),
         "conclusion_rule": (f"'{CONCLUSION}' bölümü zorunludur ve şu etiketli maddeleri içerir: Bulgu: Türkiye için ne anlama "
                             f"geldiği. Bölgesel öncelik: yalnızca '{TURKEY}' bölümünde kaynaklı "
-                            f"bölge değerlendirmesi varsa yaz; yoksa 'Bölgesel öncelik: {NO_SOURCE}' de. Önerilen karar: şimdi atılabilecek somut adım (ör. Çukurova'da "
+                            f"bölge değerlendirmesi varsa yaz; yoksa 'Bölgesel öncelik: {NO_SOURCE}' de. Önerilen karar: şimdi atılabilecek somut adım (ör. en uygun bölgede "
                             f"deneme tasarımı, ardından diğer uygun bölgelere yayılım, veri toplama, kurum görüşmesi); brief.recommendation'a dayan, yeni sayı uydurma. "
                             f"Beklenen fayda özeti: '{EXPECTED}' bölümünden en önemli senaryolar. Karar için eksik "
                             f"kanıt: en önemlileri ve nereden alınacağı. Güven düzeyi: "
@@ -254,8 +254,8 @@ def check_draft(result, brief_doc, evidence):
         if has_turkey and len(named) < MIN_REGIONS and NO_SOURCE not in turkey:
             problems.append(f"Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok ({len(named)} bölge) ve "
                             f"'{NO_SOURCE}' de yazılmamış")
-        if "çukurova" not in flat.lower():
-            problems.append("Çukurova üzerinden somut örnek yok")
+        if not named_regions(flat.lower()) and "çukurova" not in flat.lower() and NO_SOURCE not in turkey:
+            problems.append("Türkiye'nin bir bölgesinden somut örnek yok")
     expected = section(draft, EXPECTED, brief_doc["outline"])
     # Kaynak yoksa "kaynak bulunamadı" demek yeterlidir; uzunluk ya da senaryo şartı uydurmaya itmemeli.
     expected_ok = NO_SOURCE in expected.lower() or ("senaryo" in expected.lower() and len(expected.strip()) >= MIN_CONCLUSION_CHARS)
@@ -304,19 +304,23 @@ REVIEW_SYSTEM = ("You are an independent reviewer of a Turkish agricultural rese
                  "Return only JSON: {\"verdict\": \"uygun\" or \"düzeltilmeli\", \"issues\": [short Turkish sentences]}.")
 
 
-def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8, rota=None):
+def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, system=REVIEW_SYSTEM, en_cok_kaynak=8, rota=None, cikti=None):
     """Taslağı yazan modelden farklı bir sağlayıcı denetler (bağımsız doğrulama). Sonuç bilgi amaçlıdır;
     taslak yine editöre gider. Başka sağlayıcı yoksa ya da hata olursa 'yapılamadı' yazılır.
     writer: kuyruktan yeniden denenen denetimde taslağı yazan sağlayıcı (bu çalışmada yazılmadıysa).
     system: denetçinin yönergesi (makalenin denetimi karar notununkinden farklıdır, app/makale.py).
+    cikti: denetçinin cevabı için ayrılan en çok çıktı (dakikalık kotadan düşer).
     rota: yazan motorun köprüsü; denetim çağrısı da onun üzerinden kaydedilir (app/ai_kopru.py)."""
     from app import ai_kopru, model_router
     sor = rota.denetci() if isinstance(rota, ai_kopru.Kopru) else model_router.route
     writer = writer or model_router.LAST_PROVIDER.get("name")
+    bagimsiz = True
     if reviewer is None:
-        # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı ücretsiz model.
-        reviewer = lambda payload, system, validate: sor(payload, system=system, validate=validate,
-                                                         _names=model_router.review_order(), exclude=(writer,) if writer else ())
+        # Son denetim: Claude yönetici olarak önce (bütçe içinde), yoksa yazandan farklı model; o da yoksa yazan sağlayıcının ikinci bakışı.
+        def reviewer(payload, system, validate):
+            nonlocal bagimsiz
+            metin, bagimsiz = model_router.denet(sor, payload, system, validate, writer)
+            return metin
 
     def valid(text):
         try:
@@ -325,14 +329,16 @@ def independent_review(result, brief_doc, evidence, reviewer=None, writer=None, 
             return False
         return isinstance(data, dict) and data.get("verdict") in ("uygun", "düzeltilmeli") and isinstance(data.get("issues"), list)
 
-    payload = {"draft": result.get("draft", "")[:12000], "brief_facts": brief_doc.get("facts"),
-               "sources": [{"id": i + 1, "url": s["url"], "excerpt": s["excerpt"][:2000]} for i, s in enumerate(evidence["sources"][:en_cok_kaynak])]}
+    payload = {"draft": result.get("draft", "")[:20000], "brief_facts": brief_doc.get("facts"),
+               "sources": [{"id": i + 1, "url": s["url"], "excerpt": s["excerpt"][:2000]} for i, s in enumerate(evidence["sources"][:en_cok_kaynak])],
+               **({model_draft.CIKTI: cikti} if cikti else {})}
     try:
         data = json.loads(reviewer(payload, system, valid))
     except Exception as e:
         return {"verdict": "yapılamadı", "reason": f"{type(e).__name__}: {str(e)[:160]}", "writer": writer}
+    cumleler = data.get("sentences") if isinstance(data.get("sentences"), list) else []
     return {"verdict": data["verdict"], "issues": [str(x)[:300] for x in data["issues"][:10]], "writer": writer,
-            "reviewer": model_router.LAST_PROVIDER.get("name")}
+            "reviewer": model_router.LAST_PROVIDER.get("name"), **({} if bagimsiz else {"bagimsiz": False}), **({"cumleler": [str(x) for x in cumleler[:10]]} if cumleler else {})}
 
 
 def draft(brief_doc, evidence, provider=None):

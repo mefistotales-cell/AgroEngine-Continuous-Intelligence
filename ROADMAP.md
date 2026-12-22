@@ -1,7 +1,7 @@
 # Amaç
 **Sistemin amacı (22 Aralık 2026): [docs/AMAC.md](docs/AMAC.md).** Türkiye tarım ve hayvancılıkta dünyanın neresinde, neden ilerisinde değil ve ne yapılırsa ilerler?
 
-Çukurova Defteri bir haber sitesi değil, **tarımsal araştırma ve karar destek platformudur**. Her öneri altı soruyu cevaplar: Hangi sorunu, hangi nedeni çözüyor? Türkiye'de neden uygulanmıyor? Çiftçiye ne kazandırabilir? Hangi kurumlar sorumluluk almalı? Çukurova'da nasıl denenebilir? Başarısız olma ihtimali nedir?
+Çukurova Defteri bir haber sitesi değil, **tarımsal araştırma ve karar destek platformudur**. Her öneri altı soruyu cevaplar: Hangi sorunu, hangi nedeni çözüyor? Türkiye'de neden uygulanmıyor? Çiftçiye ne kazandırabilir? Hangi kurumlar sorumluluk almalı? Türkiye'nin hangi bölgesinde, nasıl denenebilir? Başarısız olma ihtimali nedir?
 
 Dünya ve Türkiye tarım/hayvancılık haberlerini sunmak; dünyadaki uygulamaları Türkiye ile karşılaştırmak; Türkiye'deki eksikleri görünür kılmak ve uygulanabilir, kanıta dayalı öneriler geliştirmek. Her modül bu amaca hangi adımda katkı verdiğini MODULES.md'de belirtir.
 

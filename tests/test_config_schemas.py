@@ -24,6 +24,7 @@ CONFIGS.append("bulgu_sinavi")
 CONFIGS.append("arsiv_azalma_izni")
 CONFIGS.append("ai_paylari")
 CONFIGS.append("arastirma_havuzu")
+CONFIGS.append("alanlar")
 CONFIGS.append("konu_sinavi")
 
 @pytest.mark.parametrize("name", CONFIGS)

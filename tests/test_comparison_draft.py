@@ -126,7 +126,7 @@ def test_run_requires_inputs(tmp_path):
 def test_outline_is_six_decision_questions():
     assert OUTLINE == ["Dünyada ne oluyor", "Türkiye'ye uyarlama", "Uyarlanırsa beklenen sonuçlar",
                        "Hangi sorunu, hangi nedeni çözüyor?", "Türkiye'de neden uygulanmıyor?", "Çiftçiye ne kazandırabilir?",
-                       "Hangi kurumlar sorumluluk almalı?", "Çukurova'da nasıl denenebilir?",
+                       "Hangi kurumlar sorumluluk almalı?", "Türkiye'nin hangi bölgesinde, nasıl denenebilir?",
                        "Başarısız olma ihtimali nedir?", "Sonuç ve karar önerisi", "Kaynaklar"]
 
 
@@ -253,14 +253,14 @@ def test_list_numbers_are_not_unsourced_numbers():
     assert not any(p.startswith("Kaynaksız") for p in problems)
 
 
-def test_turkey_by_climate_region_detail_and_cukurova_required():
+def test_turkey_by_climate_region_detail_required():
     from app.comparison.draft import check_draft
     gap = practice_gap()
     b = brief(card(gap, {"target": TARGET}), gap)
     thin = body_for(OUTLINE).replace(REGION_TEXT * 4, "Türkiye'de uygulanabilir [1]. ")
     problems = check_draft({"seo_title": "Domates robotu", "draft": thin.replace("Çukurova", "bölge")}, b, evidence())
     joined = " ".join(problems)
-    assert "kaynaklı bölge değerlendirmesi yok" in joined and "Çukurova üzerinden" in joined
+    assert "kaynaklı bölge değerlendirmesi yok" in joined and "bölgesinden somut örnek yok" in joined
     short = check_draft({"seo_title": "Domates robotu", "draft": "\n".join(f"## {h}\n{REGION_TEXT}" for h in OUTLINE)}, b, evidence())
     assert any(p.startswith("Taslak yeterince ayrıntılı değil") for p in short)
 

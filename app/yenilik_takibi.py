@@ -55,7 +55,7 @@ SISTEM_CIKARIM = (
     '"saha_denemesi": "saha/sera/laboratuvar; özette yazıyorsa", "kanit_duzeyi": "...", '
     '"fayda": "çiftçiye ve üretime faydası", "cozdugu_sorunlar": ["bu yöntemin çözüm getirebileceği çiftçi sorunu"], '
     '"nasil_uygulanir": "özette yazan uygulama biçimi, zamanı ve koşulu", '
-    '"turkiye_uygunlugu": "Türkiye\'de ve Çukurova\'da hangi ürün, koşul ve işletmede işe yarayabileceği; olasılık kipiyle '
+    '"turkiye_uygunlugu": "Türkiye\'nin hangi bölgelerinde, hangi ürün, koşul ve işletmede işe yarayabileceği; olasılık kipiyle '
     '(-abilir, -ebilir). Bilgi eksikliğinden söz etme", "belirsizlikler": "...", '
     '"arama": "aynı yöntemin başka yerlerdeki sonuçlarını bulmak için İngilizce 3-7 anahtar sözcük", '
     '"olumsuz_sonuclar": "özette varsa", "sonuclar": [{"iddia": "...", "sayi": "özette geçen sayı", "birim": "..."}], '

@@ -316,3 +316,33 @@ def test_cycle_ve_bootstrap_parquet_sozlesmesi():
     assert c.index("FAIL archive_refresh") < c.index("skip outbox_ack")
     src = (ROOT / "scripts/server/hazine_indir.py").read_text(encoding="utf-8")
     assert '"--max-filesize"' in src and "SINIR = 90_000_000" in src and "hazine_store.kur" in src
+
+
+def test_haber_disi_veritabanlari_da_iner(ortam):
+    """22 Aralık 2026: haber tabloları TÜİK ve tutarlılık dosyasında da arandığı için ikisi hiç kurulamıyordu."""
+    tmp, kok, s = ortam
+    for ad, tablolar in (("tuik", ("regional_statistics", "tuik_observations")), ("consistency", ("consistency_checks",))):
+        con = duckdb.connect(str(kok / f"{ad}.duckdb"))
+        for tablo in tablolar:
+            con.execute(f"CREATE TABLE {tablo} (a INTEGER)")
+        con.close()
+        assert hazine_indir.tazele(f"{s.url}/archive", tmp / f"yeni-{ad}.duckdb", ad)["tablo"] == len(tablolar)
+        con = duckdb.connect(str(kok / f"{ad}.duckdb"))
+        con.execute(f"ALTER TABLE {tablolar[0]} RENAME TO baska")
+        con.close()
+        with pytest.raises(ValueError, match="zorunlu tablolar yok"):
+            hazine_indir.tazele(f"{s.url}/archive", tmp / f"yeni-{ad}.duckdb", ad)
+
+
+@pytest.mark.parametrize("dosya_var", [True, False])
+def test_tuik_dosyasi_motorlardan_once_iner_yoksa_atlama_kayda_duser(tmp_path, dosya_var):
+    """Dört motor $STATE/tuik.duckdb okuyordu, dosyayı sunucuya getiren adım yoktu ve atlandıkları hiçbir yerde görünmüyordu."""
+    cycle = CYCLE.read_text(encoding="utf-8")
+    blok = cycle[cycle.index("periyot tuik_tazele"):cycle.index("# Resmî belge okuyucu")]
+    indirme = 'touch "$STATE/tuik.duckdb"' if dosya_var else "false"
+    script = (f'set -uo pipefail; STATE="{tmp_path}"; RUN="{tmp_path}"; OUT="{tmp_path}"; PY=python; HAZINE_INDIR=x; ARCHIVE_BASE_URL=y\n'
+              f'periyot() {{ echo "kos $1" >>"$RUN/steps.txt"; if [ "$1" = tuik_tazele ]; then {indirme}; fi; }}\n' + blok)
+    subprocess.run(["bash", "-c", script], check=False)
+    motorlar = ["kesif_motoru", "varsayim", "bulgu_dogrulama", "ongoru_defteri"]
+    beklenen = [f"kos {m}" for m in motorlar] if dosya_var else [f"skip {m} (tuik.duckdb yok)" for m in motorlar]
+    assert (tmp_path / "steps.txt").read_text(encoding="utf-8").splitlines() == ["kos tuik_tazele", *beklenen]

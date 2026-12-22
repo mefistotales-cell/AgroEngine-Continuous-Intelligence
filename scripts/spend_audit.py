@@ -1,8 +1,8 @@
 """Kesin sıfır API harcaması denetimi: arşivdeki model_usage tablosundan ücretlendirilebilir çağrıları bulur.
 
-- Claude yalnızca son denetçidir (yönetici rolü): --since sonrasında günde --review-limit çağrıyı aşarsa ihlaldir.
-- DeepSeek ön ödemeli bütçeyle izinlidir (editör, 11 Aralık 2026, pilot dönemi): günlük sınırı (DEFAULT_DAILY_LIMIT)
-  aşan çağrı ihlaldir. Harcamanın üst sınırı ayrıca bakiye tabanıyla koddadır (app.model_draft.deepseek).
+- Claude yalnızca son denetçidir (yönetici rolü): günlük sınırı yoktur; --review-limit verilirse aşan çağrı ihlaldir.
+- DeepSeek ön ödemeli bütçeyle izinlidir (editör, 11 Aralık 2026, pilot dönemi); günlük çağrı sınırı
+  22 Aralık 2026'da kalktı. Harcamanın üst sınırı bakiye tabanıyla koddadır (app.model_draft.deepseek).
 - Diğer ücretlendirilebilir sağlayıcılara (Ollama bulut) --since sonrasında yapılan HER çağrı ihlaldir (çıkış 1).
 - OpenRouter'da ":free" ile bitmeyen model adı uyarıdır (otomatik seçim fiyatı 0 olan modeli seçer; adı yine de kontrol edilir).
 - Groq, Gemini ve SambaNova ücretsiz katmanda çağrılır; hesapta ödeme yöntemi tanımlı değilse harcama oluşamaz.
@@ -17,26 +17,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.model_router import BILLABLE, DEFAULT_DAILY_LIMIT, DEFAULT_PAID_DAILY_LIMIT, REVIEWER  # noqa: E402
+from app.model_router import BILLABLE, REVIEWER  # noqa: E402
 
-BUTCELI = dict(DEFAULT_DAILY_LIMIT)  # editör izinli, ön ödemeli ücretli sağlayıcılar → günlük çağrı sınırı
+BUTCELI = {"deepseek"}  # editör izinli, ön ödemeli ücretli sağlayıcı; günlük çağrı sınırı yok (editör, 22 Aralık 2026)
 
 
-def audit(rows, since, review_limit=DEFAULT_PAID_DAILY_LIMIT):
-    """rows: (day, provider, model, ok) demetleri. Saf işlev."""
+def audit(rows, since, review_limit=None):
+    """rows: (day, provider, model, ok) demetleri. Saf işlev. review_limit: Claude'un günlük üst sınırı; None ise sınır yok."""
     after = [r for r in rows if str(r[0]) >= since]
     violations = [r for r in after if r[1] in BILLABLE and r[1] != REVIEWER and r[1] not in BUTCELI]
     butceli = {}
     for r in after:
         if r[1] in BUTCELI:
             butceli.setdefault((r[1], str(r[0])), []).append(r)
-    for (p, _), v in butceli.items():
-        violations += v[BUTCELI[p]:]
     per_day = {}
     for r in after:
         if r[1] == REVIEWER:
             per_day.setdefault(str(r[0]), []).append(r)
-    over = {d: len(v) for d, v in per_day.items() if len(v) > review_limit}
+    over = {d: len(v) for d, v in per_day.items() if review_limit is not None and len(v) > review_limit}
     violations += [r for d in over for r in per_day[d][review_limit:]]
     warnings = [r for r in after if r[1] == "openrouter" and r[3] and not str(r[2]).endswith(":free")]
     by_provider = {}
@@ -71,7 +69,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Sıfır API harcaması denetimi (yalnızca okur)")
     ap.add_argument("--db", required=True)
     ap.add_argument("--since", required=True, help="Sıfır harcama kipinin başladığı gün (YYYY-AA-GG)")
-    ap.add_argument("--review-limit", type=int, default=DEFAULT_PAID_DAILY_LIMIT, help="Claude son denetim günlük üst sınırı")
+    ap.add_argument("--review-limit", type=int, default=None, help="Claude son denetim günlük üst sınırı (verilmezse sınır yok)")
     a = ap.parse_args(argv)
     result = audit(load(a.db), a.since, a.review_limit)
     print("SPEND " + json.dumps(result, ensure_ascii=False))

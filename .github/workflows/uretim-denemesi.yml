@@ -1,0 +1,56 @@
+name: Üretim denemesi
+# Yazı motorlarını gerçek yapay zekâyla, hazinenin kopyası üzerinde dener (scripts/uretim_denemesi.py). Yalnız okur: data dalına,
+# sunucuya, panele ve siteye yazmaz. Süzgeç ya da yönerge değişince, sunucuya kurulmadan önce elle başlatılır.
+on:
+  workflow_dispatch:
+    inputs:
+      motorlar:
+        description: talep, havuz, cozum, yazi (virgülle)
+        default: talep,havuz,cozum,yazi
+      en_cok:
+        description: Motor başına en çok iş
+        default: '20'
+permissions:
+  contents: read
+concurrency:
+  group: uretim-denemesi
+  cancel-in-progress: false
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Hazinenin geçici kopyası
+        run: |
+          mkdir -p deneme
+          python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef deneme/hazine.duckdb
+      - name: Yazı motorları
+        env:
+          # Denetçi Claude (günlük çağrı sınırı kodda); anahtarı yoksa DeepSeek'in ikinci bakışı.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          CLAUDE_REVIEW: ${{ vars.CLAUDE_REVIEW }}
+          # Ücretli DeepSeek yalnız PAID_PROVIDERS izniyle, bakiye tabanı ve günlük sınır içinde (source-intake ile aynı).
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_KEY }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          DEEPSEEK_MIN_BALANCE_USD: ${{ vars.DEEPSEEK_MIN_BALANCE_USD }}
+          PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
+          MODEL_ORDER: ${{ vars.MODEL_ORDER }}
+          MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
+          ZERO_SPEND: ${{ vars.ZERO_SPEND }}
+          MOTORLAR: ${{ inputs.motorlar || 'talep,havuz,cozum,yazi' }}
+          EN_COK: ${{ inputs.en_cok || '20' }}
+        run: python scripts/uretim_denemesi.py deneme/hazine.duckdb deneme/cikti --motorlar "$MOTORLAR" --en-cok "$EN_COK"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: uretim-denemesi-${{ github.run_id }}
+          retention-days: 14
+          path: deneme/cikti

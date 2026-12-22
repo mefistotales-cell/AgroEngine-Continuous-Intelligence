@@ -23,7 +23,8 @@ def db(tmp_path, monkeypatch):
     yol = tmp_path / "research.duckdb"
     for ad in ("MODEL_PROVIDER", "MODEL_DAILY_LIMITS", "ZERO_SPEND", "CLAUDE_REVIEW", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY"):
         monkeypatch.delenv(ad, raising=False)
-    for ad, deger in {"MODEL_USAGE_DB": yol, "MODEL_ORDER": "deepseek,groq", "PAID_PROVIDERS": "deepseek", "DEEPSEEK_API_KEY": "x", "GROQ_API_KEY": "x"}.items():
+    for ad, deger in {"MODEL_USAGE_DB": yol, "MODEL_ORDER": "deepseek,groq", "PAID_PROVIDERS": "deepseek", "DEEPSEEK_API_KEY": "x", "GROQ_API_KEY": "x",
+                      "MODEL_DAILY_LIMITS": "deepseek=300"}.items():
         monkeypatch.setenv(ad, str(deger))
     return yol
 
@@ -69,6 +70,8 @@ def test_pay_beklemenin_anlami_yoksa_motor_durmaz(db, monkeypatch):
     monkeypatch.setenv("MODEL_DAILY_LIMITS", "deepseek=0")
     assert _kopru(12).yeter(), "günlük sınır dolduysa ücretsiz modeller denenir"
     monkeypatch.delenv("MODEL_DAILY_LIMITS")
+    assert _kopru(12).yeter(), "günlük sınır yoksa pay beklenmez"
+    monkeypatch.setenv("MODEL_DAILY_LIMITS", "deepseek=300")
     monkeypatch.setenv("PAID_PROVIDERS", "")
     assert _kopru(12).yeter(), "ücretli sağlayıcı yoksa pay beklenmez"
 

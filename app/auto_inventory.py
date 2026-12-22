@@ -38,7 +38,7 @@ from urllib.parse import urlparse
 import duckdb
 import jsonschema
 
-from app import source_inventory
+from app import alan_siniflama, source_inventory
 from app.consistency import open_archive_db
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +87,8 @@ RECORD_TYPE_TR = {
     "document": "Kurumsal belge",
 }
 
+# Tablonun kendisi alanı söyler: satırda yalnız tür ve gösterge kodu vardır.
+TUR_ALANI = {"hayvancilik": "hayvancılık", "maliyet": "maliyet", "agtech": "teknoloji"}
 PASSIVE_STATUSES = frozenset({"manual_review", "disabled", "passive", "inactive", "archived", "rejected"})
 
 # Sıfır-PII ve sır sızıntı kuralları (fail-closed)
@@ -241,6 +243,7 @@ def classify_incoming_record(
     default_status: str = "observed",
     canonical_hint: str = "",
     content_digest: str = "",
+    satir: dict[str, Any] | None = None,
 ) -> tuple[str, dict[str, Any]] | None:
     """Ham bir giren kaydı yalnız izinli sınıflandırma alanlarına projekte eder.
 
@@ -334,7 +337,9 @@ def classify_incoming_record(
         *((str(content_digest),) if content_digest else ()),
     )
 
+    # Alan sınıfı parmak izine girmez: tanım değişince bütün kayıtlar "güncellendi" görünmesin.
     summary = {
+        "alanlar": alan_siniflama.kayit_alanlari(raw, payload, satir or {}, {"tur": TUR_ALANI.get(record_type)}),
         "fingerprint": fingerprint,
         "record_type": record_type,
         "source_id": source_id,
@@ -696,6 +701,7 @@ def _tablo_oku(db, tablo: str, spec: dict[str, Any], out: list[tuple[str, dict[s
             default_status=spec["durum"],
             canonical_hint=ipucu,
             content_digest=str(ozet),
+            satir=satir,
         )
         if res is not None:
             out.append(res)
@@ -750,6 +756,7 @@ def _collect_from_archive_kapsamli(
                             default_status="observed",
                             canonical_hint=f"tuik.{tablo}|{k1}|{k2}",
                             content_digest=str(ozet),
+                            satir={"title": f"{k1} {k2} {kind}"},
                         )
                         if res is not None:
                             out.append(res)
@@ -834,7 +841,7 @@ def _compute_map_delta(prev_map: dict[str, str], curr_map: dict[str, str]) -> di
 
 
 def _build_record_breakdowns(records: dict[str, dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
-    dims = ("record_type", "kind", "region", "topics", "language", "discovery_method", "status")
+    dims = ("alanlar", "record_type", "kind", "region", "topics", "language", "discovery_method", "status")
     result: dict[str, list[dict[str, Any]]] = {}
     for dim in dims:
         counts: Counter[str] = Counter()

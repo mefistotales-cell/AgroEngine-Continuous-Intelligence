@@ -59,6 +59,7 @@ GECIS = {
 }
 EN_COK_DENEME = 5
 BEKLEME_UST_H = 168
+COZUM_BEKLEME_GUN = 30  # çözüm adayı bulunan görev bu süre yeniden araştırılmaz
 KIRA_DK = 60
 # Öncelik bileşenleri (V7 §5): envanter önceliği, veri eksikliği, talep (kaç araştırma bildirdi), sorun odağı
 ONCELIK_TEMEL = {"P0": 40, "P1": 30, "P2": 20, "P3": 10}
@@ -385,7 +386,7 @@ def sorun_gorevleri(simdi=None, dosya=SORUN_DOSYASI):
     """Çiftçi sorunları → "neden ve çözüm" görevleri. Ayda bir yeniden açılır ki yeni çözümler izlensin."""
     ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
     return [{"gorev_id": f"sor-{s['id']}-{ay}", "kaynak": "sorun", "kaynak_kimligi": s["id"], "konu": s["konu"],
-             "urun": s["urun"], "kapsam": "Çukurova", "eksik": s["sorun"],
+             "urun": s["urun"], "kapsam": "Türkiye", "eksik": s["sorun"],
              "gerekce": "Nedenler: " + " ".join(s["neden_sorulari"]) + " Çözüm yönleri: " + "; ".join(s["cozum_yonleri"]),
              "oncelik": "P0", "eksiklik": "baslanmadi", "onerilen_kaynaklar": [], "talep_eden": "editor",
              "basari_olcutu": "Sorunun nedenini açıklayan ve denenmiş çözüm gösteren kaynaklı kayıt"}
@@ -489,15 +490,19 @@ def gundem_doldur(c):
 
 def al(db, sahip, simdi=None, kira_dk=KIRA_DK, konu=None, program=None):
     """En yüksek puanlı alınabilir görevi `sahip`e kiralar (researching). Kirası dolmuş çalışan görev de alınabilir
-    (sahibi düşmüş sayılır). Alınacak görev yoksa None."""
+    (sahibi düşmüş sayılır). Alınacak görev yoksa None.
+
+    Keşfi bitmiş, çözüm adayı kaydedilmiş görev (kesif_adaylari) yarım kalmış iş değildir: COZUM_BEKLEME_GUN boyunca yeniden verilmez.
+    22 Aralık 2026: 60 dakika sonra yine en yüksek puanla başa geçiyor, her döngü aynı birkaç görev araştırılıyordu."""
     if not sahip.strip():
         raise ValueError("sahip gerekli")
     now = simdi or datetime.now(timezone.utc)
     t = _simdi(now)
     with baglan(db) as c:
         q = ("SELECT * FROM gorevler WHERE ((durum IN ('pending','retry') AND (sonraki_deneme IS NULL OR sonraki_deneme<=?)) "
-             "OR (durum IN ('researching','processing','verifying') AND kira_bitis<=?))")
-        p = [t, t]
+             "OR (durum IN ('researching','processing','verifying') AND kira_bitis<=? AND NOT (durum='processing' AND EXISTS("
+             "SELECT 1 FROM kesif_adaylari a WHERE a.gorev_id=gorevler.gorev_id AND a.cozumler<>'[]' AND a.zaman>?))))")
+        p = [t, t, _simdi(now - timedelta(days=COZUM_BEKLEME_GUN))]
         if konu:
             q += " AND konu=?"
             p.append(konu)

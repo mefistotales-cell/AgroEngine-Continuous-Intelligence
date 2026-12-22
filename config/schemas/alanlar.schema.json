@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["note", "publish_enabled", "alanlar"],
+  "additionalProperties": false,
+  "properties": {
+    "note": {"type": "string"},
+    "publish_enabled": {"const": false},
+    "alanlar": {
+      "type": "object", "required": ["tarim", "hayvancilik", "teknoloji", "ekipman", "arge", "finansman", "iklim"], "additionalProperties": false,
+      "patternProperties": {"^[a-z_]+$": {
+        "type": "object", "required": ["ad", "kokler"], "additionalProperties": false,
+        "properties": {"ad": {"type": "string", "minLength": 5}, "kokler": {"type": "array", "minItems": 5, "uniqueItems": true, "items": {"type": "string", "pattern": "^[^A-Z0-9$]+\\$?$"}}}
+      }}
+    }
+  }
+}

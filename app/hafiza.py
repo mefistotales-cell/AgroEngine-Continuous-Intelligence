@@ -195,7 +195,7 @@ class Hafiza:
                 continue
             gorulen.add(ozet)
             out.append({"tur": e["kind"], "tur_adi": knowledge.KIND_TR.get(e["kind"], e["kind"]), "anahtar": e["key"],
-                        "ozet": _kisa(e.get("payload") or {}), "kaynaklar": list(e.get("sources") or [])[:3],
+                        "ozet": ozet, "baslik": str((e.get("payload") or {}).get("title") or ""), "kaynaklar": list(e.get("sources") or [])[:3],
                         "kayit_tarihi": str(e.get("recorded") or ""), "skor": round(-float(skor), 3)})
             if len(out) >= limit:
                 break

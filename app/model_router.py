@@ -25,8 +25,8 @@ from app import model_draft as md
 # Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini (kota) geçici
 # olarak devre dışı; MODEL_ORDER ile yeniden eklenebilir. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
 # DeepSeek (ücretli, ön ödemeli 12 USD; pilot dönemi): editör kararıyla (11 Aralık 2026) İLK sırada. Yalnız
-# PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ve günlük 300 çağrı sınırı (21 Aralık 2026'ya dek 60) ayrıca uygulanır,
-# sınır dolunca ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
+# PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ayrıca uygulanır,
+# taban altında ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
 # Mistral varsayılan sıradan çıkarıldı (11 Aralık 2026, editör): hesap bütün modellerde HTTP 402 veriyor;
 # MODEL_ORDER ile yeniden eklenebilir.
 DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
@@ -36,23 +36,28 @@ PAID = {"claude", "deepseek"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.
 BILLABLE = PAID | {"ollama", "sambanova"}
-DEFAULT_PAID_DAILY_LIMIT = 10
-# Editör kararı (21 Aralık 2026, "sıfır harcamayı esnet; sistem her şeyi yapsın"): günlük 60 → 300 çağrı. 2 USD bakiye
-# tabanı değişmedi: taban altında istek yok, sıra ücretsiz sağlayıcılara geçer; hesap sıfırlanmaz.
-DEFAULT_DAILY_LIMIT = {"deepseek": 300}
+# Günlük çağrı sınırı yok (editör kararı, 22 Aralık 2026: "10 limiti kaldır", "sınır koyma, hiçbirine"). İstenirse MODEL_DAILY_LIMITS ile konur.
+# DeepSeek'in 2 USD bakiye tabanı ayrı bir korumadır ve durur (app/model_draft.py).
 
 
 # Claude "yönetici" rolündedir: yazma ve sınıflandırma yapmaz, yalnızca son bağımsız denetimi yapar (günlük bütçeyle).
 REVIEWER = "claude"
+# Editör kararı (22 Aralık 2026: "Claude kullan ya da DeepSeek", "Groq kullanma şimdi"): ücretsiz sağlayıcılar kapalı. Aynı günün denemesinde
+# süzgeci geçen dört yazının dördü, denetçi Groq'un kotası dolduğu için beklemişti. MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
+KAPALI = "groq,openrouter"
+
+
+def kapali() -> set[str]:
+    return {n.strip().lower() for n in os.environ.get("MODEL_KAPALI", KAPALI).split(",") if n.strip()}
 
 
 def review_order(env=None):
-    """Son denetim sırası: Claude (anahtar varsa ve CLAUDE_REVIEW=1 ile maliyet izni verildiyse) önce, sonra ücretsizler.
+    """Son denetim sırası: Claude (anahtar varsa; CLAUDE_REVIEW=0 kapatır) önce, sonra ötekiler.
     Sıfır harcama kipinde bile Claude'a yalnızca bu rolde ve günlük bütçe içinde izin verilir."""
     env = os.environ if env is None else env
     free = order(env)
-    # Maliyet izni şartı: Claude denetimi yalnızca CLAUDE_REVIEW=1 (açık izin) girildiyse çalışır.
-    allowed = (env.get("CLAUDE_REVIEW") or "").strip().lower() in ("1", "true", "evet", "yes", "on")
+    # Maliyet izni: editör 22 Aralık 2026'da Claude'un kullanılmasını istedi ve günlük sınırı kaldırdı.
+    allowed = (env.get("CLAUDE_REVIEW") or "1").strip().lower() in ("1", "true", "evet", "yes", "on")
     if not allowed or not env.get(KEYS[REVIEWER][0]):
         return free
     return [REVIEWER] + [n for n in free if n != REVIEWER]
@@ -77,6 +82,7 @@ def last_provider():
     return getattr(_LAST_PROVIDER_LOCAL, "name", None) or LAST_PROVIDER.get("name") or "bilinmiyor"
 
 RETRY_WAIT_S = int(os.environ.get("MODEL_RETRY_WAIT_S", "65"))
+EN_COK_BEKLEME = 3  # aynı istek için dakikalık kota en çok bu kadar beklenir
 
 
 def providers():
@@ -110,7 +116,7 @@ def order(env=None):
     if zero_spend(env):
         izinli = paid_allowed(env)
         names = [n for n in names if n not in BILLABLE or n in izinli]
-    return [n for n in names if any(env.get(k) for k in KEYS[n])]
+    return [n for n in names if n not in kapali() and any(env.get(k) for k in KEYS[n])]
 
 
 def paid_allowed(env=None):
@@ -121,9 +127,9 @@ def paid_allowed(env=None):
 
 
 def limits(env=None):
-    """Günlük çağrı sınırları. Ücretli sağlayıcıya, açıkça başka değer verilmedikçe varsayılan bütçe uygulanır."""
+    """Günlük çağrı sınırları: yalnız MODEL_DAILY_LIMITS ile açıkça konanlar; varsayılan sınır yok."""
     env = os.environ if env is None else env
-    out = {name: DEFAULT_DAILY_LIMIT.get(name, DEFAULT_PAID_DAILY_LIMIT) for name in PAID}
+    out: dict[str, int] = {}
     for part in (env.get("MODEL_DAILY_LIMITS") or "").split(","):
         if "=" in part:
             name, value = part.split("=", 1)
@@ -214,6 +220,24 @@ def record(provider, ok, error=None):
     return row
 
 
+IKINCI_BAKIS = ("\nBu metni başka biri yazdı; sen onu savunmuyorsun. Her cümleyi kaynağıyla tek tek karşılaştır, dayanağı olmayanı bildir; şüphede kalırsan "
+                "hatalı say.")
+
+
+def denet(sor, yuk, system, validate, yazar=None) -> tuple[str, bool]:
+    """Yazıyı denetletir. Dönüş: (cevap, bağımsız mı). Önce yazandan farklı sağlayıcı; yoksa ya da cevap vermiyorsa yazan sağlayıcı, yazıyı
+    görmemiş yeni bir oturumda ve daha sıkı yönergeyle bakar. Bu durum gizlenmez: karara "bagimsiz: false" yazılır, editör görür."""
+    sira = review_order()
+    baska = [n for n in sira if n != yazar]
+    if baska or yazar not in sira:
+        try:
+            return sor(yuk, system=system, validate=validate, _names=baska or sira, exclude=(yazar,) if yazar else ()), True
+        except RuntimeError:
+            if yazar not in sira:
+                raise
+    return sor(yuk, system=(system or "") + IKINCI_BAKIS, validate=validate, _names=[yazar]), False
+
+
 def _valid(text):
     try:
         parsed = json.loads(text)
@@ -222,7 +246,7 @@ def _valid(text):
     return isinstance(parsed, dict) and all(isinstance(parsed.get(k), str) and parsed[k].strip() for k in ("seo_title", "draft"))
 
 
-def route(payload, call=None, _names=None, _retrying=False, system=None, validate=None, exclude=()):
+def route(payload, call=None, _names=None, _retrying=0, system=None, validate=None, exclude=()):
     """Sıradaki ilk çalışan sağlayıcının JSON metnini döndürür; hepsi başarısızsa RuntimeError.
 
     system/validate verilirse taslak dışı görevler (ör. olay eşleştirme) aynı sıra, kota ve geçişle çalışır."""
@@ -256,15 +280,25 @@ def route(payload, call=None, _names=None, _retrying=False, system=None, validat
         LAST_PROVIDER["name"] = name
         _LAST_PROVIDER_LOCAL.name = name
         return text
-    # Dakikalık hız sınırı (günlük kota değil) geçicidir: bir kez bekleyip yalnızca o sağlayıcıları yeniden dene.
-    retry = [n for n, e in failed.items() if rate_limited(e)] if not _retrying else []
+    # Dakikalık hız sınırı (günlük kota değil) geçicidir: sağlayıcının söylediği süre kadar bekleyip yalnızca onlar yeniden denenir.
+    # 22 Aralık 2026: bir kez denenip bırakılıyordu; süzgeci geçmiş dört yazı ve çözüm denetçi kotası yüzünden panele ulaşmadı.
+    retry = [n for n, e in failed.items() if rate_limited(e)] if _retrying < EN_COK_BEKLEME else []
     if retry and RETRY_WAIT_S >= 0:
-        time.sleep(RETRY_WAIT_S)
+        time.sleep(min(bekleme_suresi(failed[n]) for n in retry))
         try:
-            return route(payload, {n: table[n] for n in retry}, _names=retry, _retrying=True, system=system, validate=validate)
+            return route(payload, {n: table[n] for n in retry}, _names=retry, _retrying=_retrying + 1, system=system, validate=validate)
         except RuntimeError as e:
             errors.append(f"yeniden deneme: {e}")
     raise RuntimeError("Tüm sağlayıcılar başarısız — " + " | ".join(errors))
+
+
+def bekleme_suresi(hata: str) -> float:
+    """Sağlayıcının söylediği bekleme ("try again in 26.6s"); söylemiyorsa ya da uzunsa RETRY_WAIT_S."""
+    m = re.search(r"try again in (?:(\d+)m)?\s*(\d+(?:\.\d+)?)(ms|s)\b", hata)
+    if not m:
+        return RETRY_WAIT_S
+    sn = int(m.group(1) or 0) * 60 + float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+    return min(sn + 1, RETRY_WAIT_S)
 
 
 def rate_limited(error):

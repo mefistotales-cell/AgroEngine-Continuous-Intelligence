@@ -8,7 +8,7 @@ import pytest
 
 from app import arastirma_kuyrugu as aq, cozum_kesfi, cozum_uretici as cu, knowledge, makale, multilingual_pilot as mp, panel_besleme as pb
 from app.analysis_queue import Queue
-from tests.ornek_yazi import UYGUN, yazi
+from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 
 T0 = datetime(2026, 12, 22, 10, 0, tzinfo=timezone.utc)
 UZUN = "Üretici ürünü aynı dönemde ve tek alıcıya sattığı için pazarlık gücü zayıf kalıyor. " * 3
@@ -56,7 +56,7 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     r, cagri = _calis(tmp_path, db, _cevap())
     assert r["cozulen"] == ["biber-para-etmiyor"] and r["cozum"] == 1 and r["yeni_arastirma"] == 1 and "yem-pahali-sut" in r["kaynak_bekliyor"]
     s = Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]
-    assert s["bicim"] == makale.BICIM and "ortak depoda bekleten üretici satışı yıla yaymış" in s["govde"] and "Pepper study 612 " in s["govde"]
+    assert s["bicim"] == makale.BICIM and "kökün dibine damlatmak oldu" in s["govde"] and "Pepper study 612 " in s["govde"]
     assert "?" not in s["govde"] and s["oneriler"] == ["Tek alıcı", "Köy kurutma birimi"] and s["cozumler"][0] == "Ortak depo"
     yuk = cagri.yazi[0]
     assert [k["tur"] for k in yuk["kaynaklar"]] == ["araştırma bulgusu"] * 3 + ["Türkiye üretimi", "Türkiye iklimi"], "biber haritası eklenir"
@@ -71,7 +71,7 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     knowledge.store(db, [_bulgu(9, g["gorev_id"])], "2026-12-23")
     r, cagri = _calis(tmp_path, db, _cevap())
     assert r["cozum"] == r["yenilenen"] == 1 and r["yeni_arastirma"] == 0  # yazı yenilenir, döngü sonsuza gitmez
-    assert cagri[0]["bulgular"][0]["metin"].endswith("by 38%.") and "ortak depoda bekleten" in cagri[0]["onceki_cozum"]
+    assert cagri[0]["bulgular"][0]["metin"].endswith("by 38%.") and "kökün dibine damlatmak" in cagri[0]["onceki_cozum"]
 
 
 def test_yenileme_basarisizsa_onceki_yazi_unutulmaz(tmp_path):
@@ -81,7 +81,7 @@ def test_yenileme_basarisizsa_onceki_yazi_unutulmaz(tmp_path):
     knowledge.store(db, [_bulgu(9, g["gorev_id"])], "2026-12-23")
     r, _ = _calis(tmp_path, db, _cevap(), denetci={"verdict": "düzeltilmeli", "issues": ["abartı"]})
     assert r["denetimden_gecmedi"] == 1 and r["cozulen"] == ["biber-para-etmiyor"]
-    assert "ortak depoda" in Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]["govde"]
+    assert "kökün dibine" in Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]["govde"]
 
 
 def test_bulgu_yetmezse_yapay_zeka_cagrilmaz(tmp_path):
@@ -97,7 +97,7 @@ def test_uydurma_sayi_ve_kaynak_duzeltmeye_gider(tmp_path):
 
 def test_yazidaki_uydurma_sayi_duzeltmeye_gider_cozumleme_yeniden_yapilmaz(tmp_path):
     r, cagri = _calis(tmp_path, _hazine(tmp_path), _cevap(),
-                      makaleler=(yazi("sorun", kaynak=(1, 2), ek="Gelir yüzde 77 arttı."), yazi("sorun", kaynak=(1, 2), ek="Depo geliri yüzde 38 artırdı.")))
+                      makaleler=(yazi("sorun", kaynak=(1, 2), ek=COK_UYDURMA), yazi("sorun", kaynak=(1, 2), ek="Depo geliri yüzde 38 artırdı.")))
     assert r["cozum"] == 1 and len(cagri) == 1 and len(cagri.yazi) == 2 and "77" in cagri.yazi[1]["duzeltmeler"][0]
 
 
@@ -143,3 +143,18 @@ def test_gosterim_olmayan_ya_da_olmayan_bulguyu_gosteren_sayi_yine_reddedilir(cu
 def test_sirasi_tutmayan_adim_numarasi_atilmaz():
     y = cu.kaynaklari_ayir(_cevap(ciftci_ne_yapabilir=["5. sulamadan sonra gübre verir"]), 3)
     assert y["ciftci_ne_yapabilir"] == ["5. sulamadan sonra gübre verir"]
+
+
+def test_talep_masasinin_one_aldigi_sorun_once_cozulur(tmp_path, monkeypatch):
+    from app import cozum_uretici as cu
+    sira = []
+    monkeypatch.setattr(cu, "bulgular", lambda s, *a: (sira.append(s["id"]), ([], set()))[1])
+    son = [s["id"] for s in cu.arastirma_kuyrugu.tum_sorunlar()][-1]
+    cu.calistir(None, _hazine(tmp_path), tmp_path / "k.duckdb", rota=lambda *a, **k: "", oncelik=[son])
+    assert sira[0] == son
+
+
+def test_arama_adresi_ve_basliksiz_kayit_kaynakcaya_girmez():
+    from app import cozum_uretici as cu
+    assert cu.ARAMA_ADRESI.fullmatch("https://api.openalex.org/works") and cu.ARAMA_ADRESI.fullmatch("https://api.openalex.org/works?search=x")
+    assert not cu.ARAMA_ADRESI.fullmatch("https://doi.org/10.1111/agec.12764")

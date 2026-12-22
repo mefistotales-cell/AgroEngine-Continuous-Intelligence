@@ -441,10 +441,10 @@ def eligible(gaps):
 
 
 def select(gaps, hour=None, queue=None, skip=()):
-    """Bekleyen (kuyruktaki) eksikler önce; sonra Çukurova önceliği ve saatlik dönüşüm. Tamamlananlar (skip) atlanır."""
+    """Bekleyen (kuyruktaki) eksikler önce; sonra saatlik dönüşüm. Tamamlananlar (skip) atlanır."""
     cands = [g for g in eligible(gaps) if g["id"] not in skip]
     hour = hour or time.strftime("%Y%m%d%H", time.gmtime())
-    cands.sort(key=lambda g: (not g.get("cukurova_priority"), hashlib.sha256((hour + g["id"]).encode()).hexdigest()))
+    cands.sort(key=lambda g: hashlib.sha256((hour + g["id"]).encode()).hexdigest())
     if queue is not None:
         cands = queue.order("science", cands, lambda g: g["id"])
     return cands[:MAX_GAPS]

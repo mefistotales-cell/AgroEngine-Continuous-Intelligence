@@ -47,11 +47,12 @@ periyot() {
   local name=$1 saat=$2; shift 2
   local damga="$STATE/stamps/$name" once=${#failed[@]}
   mkdir -p "$STATE/stamps"
-  if [ -f "$damga" ] && [ $(( $(date -u +%s) - $(stat -c %Y "$damga") )) -lt $(( saat * 3600 - 1800 )) ]; then
+  # Talep masası (app/talep_masasi.py) istemişse motor saatini beklemez; istek yalnız başarıda silinir.
+  if [ ! -f "$STATE/talepler/$name" ] && [ -f "$damga" ] && [ $(( $(date -u +%s) - $(stat -c %Y "$damga") )) -lt $(( saat * 3600 - 1800 )) ]; then
     echo "skip $name (son başarılı çalışma $saat saatten yeni)" >>"$RUN/steps.txt"; return 0
   fi
   step "$name" "$@"
-  [ ${#failed[@]} -eq "$once" ] && touch "$damga"
+  [ ${#failed[@]} -eq "$once" ] && touch "$damga" && rm -f "$STATE/talepler/$name"
   return 0
 }
 
@@ -84,9 +85,10 @@ fi
 # Yerel hazineye düşüldüğünde de toplayıcıların yeni satırları için aynı tabanı sakla.
 # Döngü hafızası (22 Aralık 2026): yapay zekâ kuyruğu, günlük çağrı sayacı, erişim hafızası, dosya değişim kaydı, kaynak
 # verimi ve çalışma defteri yalnız sunucuda üretilir; önceki döngüden devralınmazsa her döngü sıfırdan başlar. Tabandan
-# önce çalışır: devralınan satır yeni sayılmaz, ikinci kez paketlenmez.
+# önce çalışır: devralınan satır yeni sayılmaz, ikinci kez paketlenmez. Giden kutusunda eşitlemeyi bekleyen bulgular da işlenir
+# (22 Aralık 2026: havuzun 430 bulgusunu sonraki döngü görmedi).
 if [ -f "$OUT/research.duckdb" ]; then
-  step dongu_hafizasi "$PY" -m app.dongu_hafizasi "$OUT/research.duckdb" --onceki "$ARCHIVE" --kosular "$STATE/runs" --kosu "$RUN" --rapor "$OUT/dongu-hafizasi.json"
+  step dongu_hafizasi "$PY" -m app.dongu_hafizasi "$OUT/research.duckdb" --onceki "$ARCHIVE" --kosular "$STATE/runs" --kosu "$RUN" --state "$STATE" --rapor "$OUT/dongu-hafizasi.json"
   export AGROENGINE_ARSIV="$OUT/research.duckdb"  # bilinen iyi adres onarımı (app/erisim_onarim) bu kopyayı okur
   step baseline cp "$OUT/research.duckdb" "$RUN/baseline.duckdb"
 else
@@ -162,6 +164,11 @@ step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-ara
 # listeye ekler. Görev üretimi ve çözüm üretici bu listeyi BULUNAN_SORUNLAR ile okur. Haber kanıt sayılmaz. Yayın yok.
 export BULUNAN_SORUNLAR="$STATE/bulunan-sorunlar.json"
 export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_bekcisi yazar, soru_taramasi okur
+# Talep masası (22 Aralık 2026; 4 saatte bir): yapay zekâ bütün tabloya bakar, eksik olanı motorlardan ister; konu listesi kapalı değildir.
+# Aşağıdaki motorlar bu isteklere göre çalışır. Yayın yok.
+periyot talep_masasi 4 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
+  --durum "$STATE/talep-masasi.json" --havuz "$STATE/arastirma-havuzu.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3" \
+  --istekler "$STATE/talepler" --liste "$BULUNAN_SORUNLAR"
 periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.sorun_avcisi "$OUT" --hazine "$OUT/research.duckdb" --liste "$BULUNAN_SORUNLAR"
 # Ek kanallar (22 Aralık 2026; haftada bir): soru taramasının cevap bulamadığı sorular sekiz açık katalogda aranır (yalnız üstveri).
@@ -188,7 +195,7 @@ step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -
 # Araştırma havuzu (22 Aralık 2026): yapay zekâ konu ister, motor konu başına onlarca yayın toplar, iki sağlayıcı yayınları bağımsız
 # okur; nedenleriyle öneri, makale ve haber malzemesi çıkar. Boşa giden arama değiştirilip sürdürülür. Yayın yok.
 step arastirma_havuzu timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.arastirma_havuzu "$OUT" \
-  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 3 --butce-sn 500
+  --hazine "$OUT/research.duckdb" --kuyruk "$OUT/research.duckdb" --durum "$STATE/arastirma-havuzu.json" --en-cok 50 --butce-sn 500
 # Otonom AI bilgi ve proje taslağı üretimi (editör kararı: DeepSeek → Claude sırası, bütçeli, publish_enabled=false).
 # /etc/agroengine/ai.env yoksa ya da anahtar tanımlı değilse model_router güvenli atlar, analysis_queue kesinti saymaz.
 step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,openrouter}" \
@@ -198,18 +205,18 @@ step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,o
 # çözebileceği sorun, uygulanışı) çıkarır. Her sayı özette geçmelidir. Çalışma başına en çok 15 makale
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
 step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
-  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 15 --butce-sn 600
+  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600
 # Çözüm üretici (22 Aralık 2026 editör yönü): config/sorunlar.json içindeki her çiftçi sorunu için hazinedeki bulgulardan
 # neden, çözüm ve proje; bilmediği noktayı araştırma kuyruğuna yazar, cevap gelince yazıyı yeniler. Yayın yok.
 step cozum_uretici timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --en-cok 3 --butce-sn 500
+  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --talepler "$STATE/talep-masasi.json" --en-cok 50 --butce-sn 500
 # Yazı masası (22 Aralık 2026): haber değeri yüksek araştırmadan, uygulanabilirliği de araştırılarak (app/uygulanabilirlik.py)
 # bilimsel Türkçe makale (app/makale.py). Kod süzgecinden ve yazandan farklı modelin denetiminden geçmeyen yazı
 # kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
 step yazi_masasi timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yazi_masasi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
-  --incelenen "$APP/reviewed-evidence" --en-cok 5 --butce-sn 500
+  --incelenen "$APP/reviewed-evidence" --en-cok 50 --butce-sn 500
 step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$OUT/analysis-queue.json"
 # Uluslararası açık veri (open-data.yml'nin sunucu karşılığı; salt okur): USDA PSD günlük, FAOSTAT haftalık, Eurostat
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
@@ -240,6 +247,9 @@ step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" -
 step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator devir --cikti "$OUT" --kosu "$TS" --es-zamanli 5 --bellek "$STATE/ortak-bellek.sqlite" --kok "$APP"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
+# TÜİK il verisi (22 Aralık 2026; günde bir): keşif, varsayım, doğrulama ve öngörü motorları $STATE/tuik.duckdb okur. Dosyayı GitHub
+# hazineye yazar, sunucuya getiren adım yoktu; dört motor hiç çalışmadı ve kayda da düşmedi. İndirme başarısızsa eski dosya kalır.
+periyot tuik_tazele 24 timeout 600 "$PY" "$HAZINE_INDIR" --taban-url "$ARCHIVE_BASE_URL" --hedef "$STATE/tuik.duckdb" --ad tuik
 # Keşif motoru (22 Aralık 2026, editör yönü; günde bir): il verimi ile iklim arasındaki ilişkiyi kendi arar, tesadüfe karşı
 # sınar, bulguyu hafızaya, yeni soruyu araştırma kuyruğuna yazar. Yapay zekâ kullanmaz; veri değişmedikçe yeniden hesaplamaz.
 if [ -f "$STATE/tuik.duckdb" ]; then
@@ -254,6 +264,8 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   periyot bulgu_dogrulama 24 timeout 300 "$PY" -m app.bulgu_dogrulama "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
   # Öngörü defteri (22 Aralık 2026; günde bir): datasets/ongoru içindeki dondurulmuş tahminleri, o yılın TÜİK il verimi arşive girince puanlar.
   periyot ongoru_defteri 24 timeout 120 "$PY" -m app.ongoru_defteri puanla "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
+else  # sessiz atlama yok: motor bekçisi ve sunucu kaydı nedenini görür
+  for ad in kesif_motoru varsayim bulgu_dogrulama ongoru_defteri; do echo "skip $ad (tuik.duckdb yok)" >>"$RUN/steps.txt"; done
 fi
 # Resmî belge okuyucu (22 Aralık 2026; haftada bir): nedeni bilinmeyen toplu değişimler için Bakanlık PDF'lerinde neden cümlesi arar.
 # En çok 8 belge; robots.txt kapısı ve indirme kuralı tob_belge ile aynı. Kanıtı $STATE/neden/resmi-kanit.json içinde tutar, hafızaya yazmaz.

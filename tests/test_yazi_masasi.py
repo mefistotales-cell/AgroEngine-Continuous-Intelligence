@@ -7,7 +7,7 @@ import pytest
 
 from app import kesif_motoru as km, knowledge, makale, uygulanabilirlik, yazi_masasi as ym, yenilik_takibi as yt
 from app.analysis_queue import Queue
-from tests.ornek_yazi import UYGUN, yazi
+from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 from tests.test_yenilik_takibi import CIKTI, _hazine, _opener, _rota as _sirali
 
 DUZELT = {"verdict": "düzeltilmeli", "issues": ["Kesinlik abartılı"]}
@@ -67,7 +67,7 @@ def test_eski_bicimdeki_yazi_yeniden_yazilir(tmp_path):
 
 
 def test_uydurma_sayi_duzeltmeye_gider(tmp_path):
-    r, cagri = _calis(_hazir(tmp_path), yazi(ek="Gelir yüzde 77 arttı."), yazi())
+    r, cagri = _calis(_hazir(tmp_path), yazi(ek=COK_UYDURMA), yazi())
     assert r["yazi"] == 1 and "77" in cagri[1]["duzeltmeler"][0] and cagri[1]["onceki_yazi"]
 
 

@@ -8,6 +8,14 @@ Editör yönü, 22 Aralık 2026. Bütün motorlar, yapay zekâ adımları ve yaz
 - Neden ithal ediyoruz? Tarım ve hayvancılık neden gelişmiyor? Bilgi neden dağınık?
 - Her sorunun nedeni, çözümü ve denenebilir projesi yazılır. Çiftçi bilinçlenir, yetkiliye ne istendiği açıkça söylenir.
 
+**Kapsam (editör yönü, 22 Aralık 2026): dünya geneli ve bütün Türkiye.** Araştırma tek bir ülkeye ya da yöreye bağlanmaz. Çözüm dünyanın
+her yerinde aranır; Türkiye'nin hangi bölgesinde nasıl işe yarayacağı yazılır. Hiçbir bölgeye sıralamada öncelik verilmez.
+Yazıda ülke ya da bölge karşılaştırması yapılmaz; uygulanabilirlik anlatılır: nerede, kim, nasıl.
+
+**Ezber değil, araştırma (editör yönü, 22 Aralık 2026).** İnsan genel cevabı herhangi bir yapay zekâya sorup alabilir; bunun için bu sisteme gerek
+yoktur. Yapay zekâ burada kendi sorusunu sorar, cevabı için motorlardan araştırma ve veri ister (`app/talep_masasi.py`), gelen sonuçtan yeni neden ve
+yeni çözüm çıkarır. Değer, sistemin topladığı kaynaklı bulguların bir araya gelmesindedir. Konu listesi kapalı değildir.
+
 ## Uzun vadeli hedef: başvuru kurumu
 
 Editör yönü, 22 Aralık 2026. AgroEngine üniversitelerin, bankaların, kamunun ve çiftçinin başvurduğu, kaynak gösterebildiği
@@ -29,7 +37,7 @@ bağımsız bir tarım bilgi kurumu olacak.
 
 1. **Araştır:** motorlar `config/sorunlar.json` sorunlarını arar (`arastirma_kuyrugu`, `cozum_kesfi`).
 2. **Öğren:** bulunan her bilgi kaynağıyla tek yerde, bilgi hazinesinde birikir (`knowledge`, `hafiza`).
-3. **Üret:** yapay zekâ neden, çözüm ve projeyi çözümler (`cozum_uretici`); bundan bilimsel makale çıkar (`makale`,
+3. **Üret:** yapay zekâ neden, çözüm ve projeyi çözümler (`cozum_uretici`); bundan sorun, neden, çözüm ve öneri sırasıyla akan bir yazı çıkar (`makale`,
    `yazi_masasi`). Makale soru sormaz, konuları bağlar, uygulanabilirliği araştırır (`uygulanabilirlik`) ve çözümün Türkiye'de uygulanması
    hâlinde ne olacağını, nasıl gelişeceğini anlatır; kaynak ya da kanıt yokluğundan söz etmez.
 4. **Eksiğini gör:** bilmediği noktayı yeni araştırma görevi yapar, motorlar yeniden çalışır.

@@ -1,7 +1,7 @@
 """Son halka: yapay zekânın yazdığı ve denetimden geçen yazılar panelin onay kuyruğuna kendiliğinden düşer.
 
 Panel süreci, döngünün arşivinden 15 dakikada bir alınan salt okunur anlık görüntüyü okur (döngü kullanıcısı panel
-veritabanına yazamaz; yetki ayrımı korunur). Kuyruğa yalnız güncel biçimdeki bilimsel makale girer (app/makale.py):
+veritabanına yazamaz; yetki ayrımı korunur). Kuyruğa yalnız güncel biçimdeki yazı girer (app/makale.py):
 
 - yazi: hazinedeki bir araştırmanın yazısı (app/yazi_masasi.py);
 - cozum: bir çiftçi sorununun yazısı (app/cozum_uretici.py).
@@ -53,7 +53,8 @@ def _json(deger):
 def _denetim_notu(denetim) -> str:
     d = denetim or {}
     sorunlar = "; ".join(str(x) for x in d.get("issues") or [])
-    return f"Bağımsız yapay zekâ denetimi: {d.get('verdict') or 'yapılmadı'}" + (f" ({sorunlar})" if sorunlar else "") + "."
+    ad = "Yapay zekâ denetimi (yazan sağlayıcının ikinci bakışı, bağımsız değil)" if d.get("bagimsiz") is False else "Bağımsız yapay zekâ denetimi"
+    return f"{ad}: {d.get('verdict') or 'yapılmadı'}" + (f" ({sorunlar})" if sorunlar else "") + "."
 
 
 def _icerik(tur, konu, surum, **alanlar) -> dict:
@@ -66,7 +67,7 @@ def _kurum(kaynaklar) -> str:
 
 
 def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "yazi") -> dict | None:
-    """Süzgeç ve bağımsız denetimden geçen bilimsel makale. Başka biçimdeki sonuç panele girmez."""
+    """Süzgeç ve bağımsız denetimden geçen yazı. Başka biçimdeki sonuç panele girmez."""
     kaynaklar = [k for k in sonuc.get("kaynaklar") or [] if isinstance(k, str)]
     if (sonuc.get("bicim") != makale.BICIM or sonuc.get("status") != "editor_review"
             or not sonuc.get("govde") or not sonuc.get("baslik") or not kaynaklar):
@@ -75,11 +76,14 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
     celiski = iliski.get("durum") == "celisiyor"
     notlar = [f"Hazinedeki önceki bilgiyle çelişiyor: {iliski.get('aciklama') or 'ayrıntı yok'}."] if celiski else []
     notlar += [_denetim_notu(sonuc.get("denetim")), makale.OZET_NOTU]
+    if sonuc.get("cikarilan_cumleler"):
+        notlar.append(f"Denetimden geçmediği için çıkarılan cümle: {len(sonuc['cikarilan_cumleler'])}; geçişleri okurken kontrol edin.")
+    notlar += [f"Üslup: {x}." for x in sonuc.get("uslup_notu") or []]
     if sonuc.get("oneriler"):
         notlar.append("Araştırmaya dayanmayan, yapay zekânın önerdiği maddeler: " + "; ".join(map(str, sonuc["oneriler"])) + ".")
-    bolum = [f"{b}: {', '.join(k)}" for b, k in sonuc.get("bolum_kaynaklari") or [] if k]
+    bolum = [f"{b} {', '.join(map(str, k))}" for b, k in sonuc.get("bolum_kaynaklari") or [] if k]
     if bolum:
-        notlar.append("Bölümlerin kaynağı: " + " | ".join(bolum) + ".")
+        notlar.append("Bölümlerin kaynak numaraları: " + "; ".join(bolum) + ".")
     return _icerik(tur, anahtar, girdi, title=str(sonuc["baslik"])[:300], country=str(sonuc.get("ulke") or ""),
                    source_org=_kurum(kaynaklar), source_url=kaynaklar[0], published_date=str(sonuc.get("yil") or ""),
                    category=str(sonuc.get("kategori") or "Araştırma yazısı"), screen="research", summary=sonuc["govde"],

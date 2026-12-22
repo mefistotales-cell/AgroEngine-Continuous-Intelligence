@@ -23,8 +23,7 @@ def week_title(day):
 
 def ranked(gaps, limit=10):
     open_gaps = [g for g in gaps if g.get("status") == "open"]
-    return sorted(open_gaps, key=lambda g: (-g.get("evidence_domains", 0), not g.get("cukurova_priority"),
-                                            g.get("first_seen", ""), g["id"]))[:limit]
+    return sorted(open_gaps, key=lambda g: (-g.get("evidence_domains", 0), g.get("first_seen", ""), g["id"]))[:limit]
 
 
 def render(registry, cards, day):
