@@ -1080,6 +1080,7 @@ def get_system_health() -> dict[str, Any]:
                           "denetlenen_kural": bekci["denetlenen_kural"],
                           "yapay_zeka": [{"motor": ADIM_ADI.get(ad, "Bağımsız denetim" if ad == "denetim" else ad), **m}
                                          for ad, m in (bekci.get("yapay_zeka") or {}).get("motorlar", {}).items()]} if bekci else None,
+        "kaynak_arama": (server_status.get("kaynak_arama") or None) if isinstance(server_status, dict) else None,
         "registered_engines_count": len(engines),
         "warnings": warnings,
     }
