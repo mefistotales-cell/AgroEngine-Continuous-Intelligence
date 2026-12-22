@@ -176,3 +176,13 @@ def test_editorun_onayladigi_eksik_soru_cevap_degil_yazi_olur(tmp_path):
     r, cagri = _calis(db, incelenen=inceleme)
     assert (r["konu"], r["yazi"]) == (1, 1) and cagri[0]["notlar"]["dunyadaki_gelisme"].startswith("Drip")
     assert _gorev(db)["subject"] == "taslak|a1"
+
+
+def test_ayni_yayinlardan_ikinci_yazi_cikmaz():
+    """Son denemede aynı süt ve sıcak stresi yayınlarından iki ayrı yazı çıktı."""
+    konu = {"anahtar": "havuz|b|0", "doi": [], "ana": [{"tur": "ana araştırma", "kaynak": f"https://doi.org/10.1/{i}"} for i in range(5)]}
+    adres = lambda *n: {f"https://doi.org/10.1/{i}" for i in n}
+    assert ym._ayni_yazi(konu, {"havuz|a|0": adres(0, 1, 2, 3)}) and not ym._ayni_yazi(konu, {"havuz|a|0": adres(0, 1, 2)})
+    assert not ym._ayni_yazi(konu, {"havuz|b|0": adres(0, 1, 2, 3, 4)}), "konunun kendi yazısı yenilenebilir"
+    assert not ym._ayni_yazi({**konu, "plan": "kesif"}, {"havuz|a|0": adres(0, 1, 2, 3, 4)})
+    assert ym._ayni_yazi({"anahtar": "t", "doi": ["10.1/A"]}, {"x": {"https://doi.org/10.1/a"}})

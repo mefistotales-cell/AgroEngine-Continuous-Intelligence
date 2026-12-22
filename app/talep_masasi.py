@@ -9,6 +9,7 @@ en çok EN_COK_TALEP iş ister. Konu listesi kapalı değildir. İşi motorlar y
   yayin    → araştırma havuzu yeni bir konunun yayınlarını toplar (app/arastirma_havuzu.py)
   soru     → bilinen bir sorunun cevapsız noktası altı dilde aranır (app/arastirma_kuyrugu.py)
   sorun    → listede olmayan bir sorun listeye girer; motorlar araştırır, çözüm üretici yazar (app/sorun_avcisi.py listesi)
+  birlestir → sistemin en az iki farklı çıktısından doğan yeni fikir, onu sınayacak yayınlarla havuza girer (app/arastirma_havuzu.py)
   coz      → çözüm üretici bu sorunu öne alır
   calistir → saatini bekleyen motor sıradaki döngüde çalışır (scripts/server/cycle.sh `periyot`)
 
@@ -24,13 +25,14 @@ import json
 from pathlib import Path
 import sqlite3
 
-from app import ai_kopru, alan_siniflama, arastirma_havuzu, arastirma_kuyrugu, cozum_uretici, knowledge, sorun_avcisi
+from app import ai_kopru, alan_siniflama, arastirma_havuzu, arastirma_kuyrugu, cozum_uretici, knowledge, sorun_avcisi, yazi_masasi
 from app.analysis_queue import Queue, not_configured
 from app.cozum_kesfi import terimler
 from app.yenilik_takibi import _json
 
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 EN_COK_TALEP, SORUN_PAYI, GUNLUK_SORUN, GECMIS = 8, 2, 2, 60
+EN_COK_CIKTI, CIKTI_BOYU = 80, 320  # yapay zekânın her turda gördüğü kendi çıktıları
 AMAC = "acik"  # config/arastirma_havuzu.json: konu sınırı olmayan amaç
 KAYNAKLAR = Path(__file__).resolve().parents[1] / "config" / "global_sources.json"
 MOTORLAR = {
@@ -53,6 +55,9 @@ SISTEM = (
     "çözümü, bir alandan ötekine aktarılabilecek yöntemi ara.\n"
     "- Çözümü dünyanın her yerinde ara; Türkiye'de uygulanabilecek olanı iste.\n"
     "- Denenmişle yetinme: yeni_fikirler sistemin kendi tasarımlarıdır; onları sınayacak ya da daha iyisine götürecek araştırmayı iste.\n"
+    "- urettiklerimiz sistemin kendi yazıları, çözümleri ve karşılaştırma sonuçlarıdır; kanıt değil, düşünme malzemesidir. Farklı konulardaki en az ikisini yan yana "
+    "koy: birinin çözümü ötekinin sorununu açıyor mu, ikisi birlikte hiçbirinde yazmayan bir sonucu mu düşündürüyor, birbiriyle çelişiyorlar mı? Her turda en az iki "
+    "birlestir talebi ver. Yazılmış sonucu başka sözle yineleme; ortaya yeni bir neden, yeni bir düzen ya da yeni bir uygulama çıkmalı.\n"
     "- Önceki talebin sonucuna göre ilerle: getirdiyse bir adım ilerisini, boş döndüyse başka yoldan iste. Aynı talebi yineleme.\n"
     "- arama: akademik arama için üç-altı İngilizce sözcük, rakamsız.\n"
     "Talep türleri:\n"
@@ -60,6 +65,8 @@ SISTEM = (
     "{\"tur\": \"soru\", \"sorun_id\": \"...\", \"soru\": \"Türkçe soru\", \"arama\": \"english terms\", \"neden\": \"...\"}: listedeki bir sorunun eksik cevabı aransın\n"
     "{\"tur\": \"sorun\", \"sorun\": \"neden sorusu, ? ile biter\", \"konu\": \"izinli konulardan biri\", \"urun\": \"izinli ürünlerden biri ya da null\", "
     "\"neden_sorulari\": [\"...?\"], \"cozum_yonleri\": [\"...\"], \"neden\": \"...\"}: listede olmayan sorun eklensin\n"
+    "{\"tur\": \"birlestir\", \"ad\": \"Türkçe konu\", \"dayanak\": [\"Ç1\", \"Ç7\"], \"fikir\": \"bu çıktılar birlikte ne düşündürüyor, bir iki cümle, sayısız\", "
+    "\"arama\": \"english terms\", \"boyut\": \"izinli boyutlardan biri\", \"neden\": \"...\"}: kendi çıktılarımızdan doğan yeni sonuç yayınlarla sınansın\n"
     "{\"tur\": \"coz\", \"sorun_id\": \"...\", \"neden\": \"...\"}: yeterli bulgusu olan sorunun çözümü öne alınsın\n"
     "{\"tur\": \"calistir\", \"motor\": \"izinli motorlardan biri\", \"neden\": \"...\"}: motor sırasını beklemeden çalışsın\n"
     "Cevabı yalnız JSON olarak ver: {\"tespit\": \"nerede tıkandık, en çok üç cümle\", \"talepler\": [...]}")
@@ -92,6 +99,24 @@ def bagli_kaynaklar(kayitlar: list[dict]) -> dict:
     return {b: "; ".join(ad) for b, ad in sorted(out.items(), key=lambda x: (x[0] != "Türkiye", -len(x[1]), x[0]))}
 
 
+def urettiklerimiz(kayitlar: list[dict], kuyruk: Queue) -> list[dict]:
+    """Sistemin çıktıları, yeniden eskiye: panele giden yazı ve çözümler ile havuzun karşılaştırma sonuçları. Yapay zekâ bunları birleştirir."""
+    out = [(str(t.get("updated_at") or ""), "çözüm" if t["kind"] == cozum_uretici.TUR else "yazı", t["subject"], r["baslik"], _oz(r.get("govde")))
+           for t in kuyruk.tasks.values() if t["kind"] in (cozum_uretici.TUR, yazi_masasi.TUR) for r in [t.get("result") or {}]
+           if r.get("status") == "editor_review" and r.get("baslik")]
+    out += [(str(e["recorded"]), "karşılaştırma", e["key"], e["payload"]["title"], e["payload"]["result"]) for e in kayitlar
+            if e["kind"] == "synthesis" and e["payload"].get("result")]
+    out.sort(key=lambda x: (x[0], x[2]), reverse=True)
+    return [{"no": f"Ç{i}", "tur": tur, "kimlik": kimlik, "baslik": baslik, "oz": " ".join(str(oz).split())[:CIKTI_BOYU]}
+            for i, (_, tur, kimlik, baslik, oz) in enumerate(out[:EN_COK_CIKTI], 1)]
+
+
+def _oz(govde) -> str:
+    """Yazının çözüm bölümü: başka bir konuya taşınabilecek bilgi oradadır."""
+    _, ayrac, kalan = str(govde or "").partition("\nÇözüm\n")
+    return kalan if ayrac else str(govde or "")
+
+
 def _gorev_durumu(db, gorev_id) -> str:
     if not db or not Path(db).exists():
         return "bekliyor"
@@ -102,7 +127,7 @@ def _gorev_durumu(db, gorev_id) -> str:
 
 def sonuc(t: dict, havuz: dict, gorev_db, cozulen: set, istek_dizini: Path) -> str:
     """Talebin ne getirdiği: yapay zekâ sonraki turda bunu görür."""
-    if t["tur"] == "yayin":
+    if t["tur"] in ("yayin", "birlestir"):
         k = havuz["konular"].get(t["hedef"]) or {}
         return f"{k.get('durum') or 'bekliyor'}, {k.get('yayin') or 0} yayın"
     if t["tur"] == "soru":
@@ -117,6 +142,24 @@ def _yayin(t, ortam) -> tuple[str | None, str]:
     ret = arastirma_havuzu.ekle(ortam["havuz"], [t], AMAC, "talep masası", ortam["simdi"].date())
     yeni = set(ortam["havuz"]["konular"]) - once
     return (yeni.pop(), "") if yeni else (None, "; ".join(ret) or "biçim")
+
+
+def _birlestir(t, ortam) -> tuple[str | None, str]:
+    """Dayanak en az iki farklı çıktı olmalı; fikir yayınlarla sınanır, sistemin kendi yazısı kanıt sayılmaz."""
+    cikti = {c["no"]: c for c in ortam["ciktilar"]}
+    dayanak = [cikti[n] for n in dict.fromkeys(map(str, t.get("dayanak") if isinstance(t.get("dayanak"), list) else [])) if n in cikti]
+    fikir = " ".join(str(t.get("fikir") or "").split())
+    if len(dayanak) < 2:
+        return None, "en az iki çıktıya dayanmalı"
+    if len(fikir) < 30:
+        return None, "fikir yazılmamış"
+    ayni = {c["kimlik"] for c in dayanak}
+    if any(ayni == set(k["dayanak"]) for k in ortam["havuz"]["konular"].values() if k.get("dayanak")):
+        return None, "bu çıktılar daha önce birleştirildi"
+    hedef, neden = _yayin(t, ortam)
+    if hedef:
+        ortam["havuz"]["konular"][hedef].update(fikir=fikir[:500], dayanak=sorted(ayni), dayanak_basliklari=[c["baslik"] for c in dayanak])
+    return hedef, neden
 
 
 def _soru(t, ortam):
@@ -161,7 +204,7 @@ def _calistir(t, ortam):
     return motor, ""
 
 
-TURLER = {"yayin": _yayin, "soru": _soru, "sorun": _sorun, "coz": _coz, "calistir": _calistir}
+TURLER = {"yayin": _yayin, "birlestir": _birlestir, "soru": _soru, "sorun": _sorun, "coz": _coz, "calistir": _calistir}
 
 
 def calistir(out, hazine_db, durum_yolu, havuz_yolu, gorev_db, istek_dizini, liste_yolu, rota=None, simdi=None) -> dict:
@@ -179,8 +222,9 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, gorev_db, istek_dizini, lis
     yeni_gun = (simdi.date() - timedelta(days=14)).isoformat()
     ortam = {"simdi": simdi, "havuz": havuz, "sorunlar": sorunlar, "gorevler": [], "istek": istek, "liste": Path(liste_yolu), "gecmis": gecmis,
              "oncelik": durum["oncelik"], "eski": {t["hedef"] for t in gecmis}, "yeni_sorun": sum(t["tur"] == "sorun" and t["gun"] == gun for t in gecmis)}
-    t_ = terimler()
-    yuk = {"sorunlar": [{"id": k, "sorun": s["sorun"], "bulgu": bulgu[k], "cozum": "yazıldı" if k in cozulen else "yok"} for k, s in sorunlar.items()],
+    t_, ortam["ciktilar"] = terimler(), urettiklerimiz(kayitlar, kuyruk)
+    yuk = {"urettiklerimiz": [{a: c[a] for a in ("no", "tur", "baslik", "oz")} for c in ortam["ciktilar"]],
+           "sorunlar": [{"id": k, "sorun": s["sorun"], "bulgu": bulgu[k], "cozum": "yazıldı" if k in cozulen else "yok"} for k, s in sorunlar.items()],
            "alanlar": alan_durumu(kayitlar, gecmis), "bagli_kaynaklar": bagli_kaynaklar(kayitlar),
            "sonuclar": [f"{e['payload']['title']}: {e['payload']['measures']['karar']}" for e in kayitlar if e["kind"] == "synthesis"][-40:],
            "yeni_fikirler": [f"{x['fikir']} (sınama: {x['deneme']})" for e in kayitlar if e["kind"] == "synthesis" for x in e["payload"].get("improvement") or []][-20:],
@@ -190,7 +234,7 @@ def calistir(out, hazine_db, durum_yolu, havuz_yolu, gorev_db, istek_dizini, lis
            "onceki_talepler": [{a: t[a] for a in ("tur", "ne", "sonuc")} for t in gecmis[-30:]],
            "izinli_boyutlar": arastirma_havuzu.ayar()["boyutlar"], "izinli_konular": sorted(t_["sorunlar"]), "izinli_urunler": sorted(t_["urunler"]),
            "izinli_motorlar": MOTORLAR, "en_cok_talep": EN_COK_TALEP}
-    r = {"durum": "tamam", "tespit": "", "istenen": [], "elenen": [], "onceki": Counter(t["sonuc"].split(",")[0] for t in gecmis), "cozulen_sorun": len(cozulen),
+    r = {"durum": "tamam", "urettiklerimiz": len(ortam["ciktilar"]), "tespit": "", "istenen": [], "elenen": [], "onceki": Counter(t["sonuc"].split(",")[0] for t in gecmis), "cozulen_sorun": len(cozulen),
          "sorun": len(sorunlar), "publish_enabled": False}
     try:
         cevap = coz(rota(json.dumps(yuk, ensure_ascii=False), system=SISTEM, validate=lambda m: coz(m) is not None))

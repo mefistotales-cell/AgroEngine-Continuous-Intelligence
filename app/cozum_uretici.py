@@ -170,7 +170,7 @@ def bulgular(sorun, kayitlar, hafiza) -> tuple[list[dict], set[str]]:
     ek = [e for e in dogrudan if "-e" in e["payload"]["gorev_id"][-10:]]
     for e in ek[:6] + dogrudan:  # sistemin kendi sorduğu soruların cevabı kesin girer
         if len(out) < EN_COK_BULGU - 4:
-            ekle(_kunye(e), e["sources"], e["payload"].get("title"), e["payload"].get("year"))
+            ekle(_kunye(e), e["sources"], e["payload"].get("title") or e["payload"].get("name"), e["payload"].get("year"))
     sorgu = " ".join([sorun["sorun"], *sorun["cozum_yonleri"]])
     for k in hafiza.cagir(sorgu, ("research", "technology", "policy", "institutional_gap"), limit=8) if dogrudan else []:
         ekle(k["ozet"], k["kaynaklar"], k.get("baslik"))

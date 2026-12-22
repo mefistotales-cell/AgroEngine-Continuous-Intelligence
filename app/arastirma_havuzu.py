@@ -44,6 +44,7 @@ AYAR = Path(__file__).resolve().parents[1] / "config" / "arastirma_havuzu.json"
 TUR, KAYNAK, BICIM = "havuz", "arastirma_havuzu", "havuz-1"
 YILDAN, ARANAN, EN_COK_YAYIN, EN_AZ_YAYIN = 2010, 100, 40, 5
 ORAN = 0.6  # aramanın sözcük köklerinden en az bu kadarı yayında geçer
+ISTEYEN = "talep masası"
 EN_COK_ARAMA, YENILE_GUN, ISTEK, OBEK, CUMLE = 4, 90, 8, 10, 5
 YENI_ESIK, YENI_ORAN, OGREN_GUN = 3, 0.1, 7  # biten konuyu yeniden açan yeni yayın sayısı, okunanlara oranı ve en kısa ara
 YENI_YER = 10  # yayın sınırı dolu konuda okunmamış yayınlara ayrılan yer: yeni bilgi eskinin arkasında beklemesin
@@ -93,6 +94,8 @@ URET = (
     "düzen kur; en çok iki fikir. fikir: ne yapılır; neden_daha_iyi: hangi eksiği kapatır; deneme: küçük alanda nasıl sınanır, ne ölçülür; arama: bu fikrin "
     "sınandığı yayını bulacak iki-altı İngilizce sözcük, rakamsız. Beklenti kipiyle yaz; denenmiş gibi gösterme. onceki_sonuc içinde fikir varsa yeni "
     "yayınlar onu destekliyor mu, çürütüyor mu bak: tutanı geliştir, tutmayanı bırak ve bunu yenilik alanında söyle.\n"
+    "- sinanan_fikir verilmişse sistemin kendi sonuçlarını birleştirerek kurduğu bir düşüncedir, kanıt değildir. Yayınlar onu destekliyor mu, sınırlıyor mu, "
+    "çürütüyor mu? Bunu yenilik alanında açıkça söyle; destekliyorsa öneri ve gelistirme maddelerini bu yeni düzene göre kur.\n"
     "- malzeme: bu sonuçtan çıkacak makale ve haber başlıkları; en az bir makale ve bir haber.\n"
     "- eksik: sonucu ilerletmek için araştırılacak en çok iki yeni konu; arama iki-altı İngilizce sözcük, rakamsız.\n"
     "Her maddede dayandığı yayın numaralarını kaynak alanına yaz, cümlenin içine yazma. Yayınlarda ve sayımda geçmeyen hiçbir sayı yazma. "
@@ -444,7 +447,8 @@ def uret(konu: dict, secilen: list[dict], h: dict, rota, denetci=None, onceki: d
     yuk = {"konu": konu["ad"], "amac": a["amaclar"][konu["amac"]], "boyutlar": a["boyutlar"], "sayim": cumle(konu["ad"], h),
            "yayinlar": [{"no": i, "baslik": y["baslik"], "yil": y["yil"], "ulke": y["ulke"], "sonuc": y["yon"], "alinti": y["alinti"], "cumleler": y["cumleler"]}
                         for i, y in enumerate(secilen, 1)],
-           "onceki_sonuc": {k: onceki["payload"].get(k) for k in ("finding", "result", "advice", "improvement")} if onceki else ""}
+           "onceki_sonuc": {k: onceki["payload"].get(k) for k in ("finding", "result", "advice", "improvement")} if onceki else "",
+           **({"sinanan_fikir": {"fikir": konu["fikir"], "ciktigi_sonuclar": konu["dayanak_basliklari"]}} if konu.get("fikir") else {})}
     kaynak_metin = json.dumps(yuk, ensure_ascii=False)
     sorun: list[str] = []
     for _ in range(3):
@@ -487,6 +491,7 @@ def kayit(kimlik: str, konu: dict, secilen: list[dict], h: dict, y: dict, onceki
         "dimension": konu["boyut"], "result": y["sonuc"], "reasons": kaynakli(y["nedenler"]), "advice": kaynakli(y["oneriler"]), "turkey": y["turkiye"],
         "novelty": y["yenilik"], "improvement": [{**x, "status": YENI_FIKIR} for x in kaynakli(y["gelistirme"])], "material": kaynakli(y["malzeme"]), "review": {k: y["denetim"].get(k) for k in ("verdict", "writer", "reviewer")},
         "studies": [{"doi": s["doi"], "effect": s["yon"], "quote": s["alinti"]} for s in secilen],
+        **({"idea": {"fikir": konu["fikir"], "derived_from": konu["dayanak"], "titles": konu["dayanak_basliklari"], "status": YENI_FIKIR}} if konu.get("fikir") else {}),
         **({"change": degisim} if degisim else {}), "revision": int(eski.get("revision") or 0) + 1}, [s["kaynak"] for s in secilen], origin=KAYNAK)
 
 
@@ -529,7 +534,10 @@ def calistir(out, hazine_db, kuyruk_db=None, durum_yolu=None, en_cok_toplama=12,
 
     def sirali(kosul):
         gruplar = [[i for i, k in d["konular"].items() if k["amac"] == a and kosul(k)] for a in _amac_sirasi(d)]
-        return [g[n] for n in range(max(map(len, gruplar), default=0)) for g in gruplar if n < len(g)]
+        sira = [g[n] for n in range(max(map(len, gruplar), default=0)) for g in gruplar if n < len(g)]
+        # Yapay zekânın bütün tabloya bakıp istediği konu, kendiliğinden biriken konuların arkasında beklemez: birer birer alınır.
+        istenen, oteki = [i for i in sira if d["konular"][i]["isteyen"] == ISTEYEN], [i for i in sira if d["konular"][i]["isteyen"] != ISTEYEN]
+        return [x[n] for n in range(max(len(istenen), len(oteki))) for x in (istenen, oteki) if n < len(x)]
     tum = {e["key"]: bool(e["payload"].get("geri_cekildi")) for e in knowledge.latest(hazine_db, kinds=["research"], include_withdrawn=True)} if Path(hazine_db).exists() else {}
     kuyrukta = sirali(lambda k: k["durum"] == "aranacak" or _yenilenecek(k, gun))
     while kuyrukta and r["aranan"] < en_cok_toplama and sure():

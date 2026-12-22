@@ -28,6 +28,7 @@ from app.yenilik_takibi import EN_AZ_OZET, KAYNAK, ozet_getir
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 TUR = "yazi"
 YAZI_CAGRISI = 3  # bir yazının olağan yapay zekâ çağrısı: yazım ve düzeltmeleri (app/ai_kopru.py payı)
+AYNI_YAZI = 0.8  # ana yayınlarının bu kadarı bitmiş bir yazınınkiyle aynıysa yeni yazı aynı şeyi söyler
 EN_AZ_DEGER, EN_COK_YAYIN, KESIF_PUANI, EN_COK_BAGLI, HAVUZ_YAYINI = 3, 3, 7, 4, 8
 KESIF_MOTORLARI = ("kesif_motoru", "varsayim")
 ALANLAR = ("name", "problem", "principle", "use_area", "species", "field_trial", "climate_land", "negative_results")
@@ -150,6 +151,8 @@ def _havuz_konulari(kayitlar: list[dict]) -> list[dict]:
                       "oneriler": [{a: x[a] for a in ("ne", "kim", "nasil", "kazanc")} for x in p["advice"]], "turkiye": p["turkey"]}
             if p.get("improvement"):  # yazara "öneri" etiketiyle gider: olasılık kipiyle yazılır, araştırmaya mal edilmez
                 notlar["yeni_fikir"] = [{"dayanak": "öneri", **{a: x[a] for a in ("fikir", "neden_daha_iyi", "deneme")}} for x in p["improvement"]]
+            if p.get("idea"):  # iki ayrı sonucun birleşmesinden doğan düşünce; dayanağı yayınlardır, sistemin yazıları değil
+                notlar["birlesen_sonuclar"] = {"dayanak": "öneri", "fikir": p["idea"]["fikir"], "ne_oldu": p.get("novelty") or ""}
             out.append({"anahtar": f"havuz|{e['key']}|{i}", "puan": p["measures"]["yayin"], "tarih": str(e["recorded"]), "doi": [], "ana": ana, "notlar": notlar,
                         "arama": p.get("query") or "", "urun_metni": p["title"], "ulke": "Türkiye", "iliski": {}})
     return out
@@ -158,6 +161,16 @@ def _havuz_konulari(kayitlar: list[dict]) -> list[dict]:
 def _donusumlu(*listeler) -> list[dict]:
     """Listelerden birer birer alır: havuz yazıları öteki araştırma yazılarını bekletmez, onlar da havuzu."""
     return [x[i] for i in range(max(map(len, listeler), default=0)) for x in listeler if i < len(x)]
+
+
+def _ana_adresler(konu: dict) -> set[str]:
+    return {str(k["kaynak"]).lower() for k in konu.get("ana") or [] if k["tur"] != makale.ANA_VERI} | {"https://doi.org/" + d.lower().removeprefix("https://doi.org/") for d in konu["doi"]}
+
+
+def _ayni_yazi(konu: dict, yazilanlar: dict[str, set[str]]) -> bool:
+    """Bitmiş başka bir yazı bu konunun yayınlarının çoğunu zaten anlattı mı? Veri çözümlemesi (kesif) aynı veriyi kullanır, sayılmaz."""
+    ana = _ana_adresler(konu)
+    return konu.get("plan") != "kesif" and bool(ana) and any(a != konu["anahtar"] and len(ana & k) >= AYNI_YAZI * len(ana) for a, k in yazilanlar.items())
 
 
 def _ana_kaynaklar(konu: dict, opener) -> list[dict]:
@@ -175,16 +188,21 @@ def _ana_kaynaklar(konu: dict, opener) -> list[dict]:
 def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, denetci=None, opener=None, istemci=None, incelenen=None) -> dict:
     rota = ai_kopru.ac("yazi_masasi", rota)
     kuyruk = Queue.load(kuyruk_db)
-    rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "publish_enabled": False}
+    rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "ayni_yazi": 0, "publish_enabled": False}
     kayitlar = knowledge.latest(hazine_db, kinds=["technology", "research", "discovery", "synthesis"])
     konular = _arastirma_konulari(kayitlar) + _taslak_konulari(kuyruk, incelenen) + _kesif_konulari(kayitlar)
     deger = lambda k: (k["puan"], k["tarih"], k["anahtar"])
     konular = _donusumlu(sorted(_havuz_konulari(kayitlar), key=deger, reverse=True), sorted(konular, key=deger, reverse=True))
     rapor["konu"] = len(konular)
     hafiza, basla = None, time.monotonic()
+    yazilanlar = {t["subject"]: {str(u).lower() for u in (t.get("result") or {}).get("kaynaklar") or []} for t in kuyruk.tasks.values()
+                  if t["kind"] == TUR and (t.get("result") or {}).get("status") == "editor_review"}
     for k in konular:
         girdi = hashlib.sha256(json.dumps([makale.BICIM, k["doi"], k["notlar"]], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]
         if kuyruk.stored(TUR, k["anahtar"], girdi) is not None:
+            continue
+        if _ayni_yazi(k, yazilanlar):
+            rapor["ayni_yazi"] += 1
             continue
         if (kuyruk.blocked(TUR, k["anahtar"], girdi) or kuyruk.cooling(TUR, k["anahtar"], girdi) is not None
                 or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s or not rota.yeter(YAZI_CAGRISI)):
@@ -223,6 +241,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
             continue
         kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı", ulke=k["ulke"] or kaynaklar[0].get("ulkeler") or "",
                                                                 yil=kaynaklar[0].get("yil"), iliski=k["iliski"]))
+        yazilanlar[k["anahtar"]] = {str(u["kaynak"]).lower() for u in kaynaklar}
         kuyruk.save()  # adım süre sınırında kesilirse yazılmış yazı kaybolmaz
         rapor["yazi"] += 1
     kuyruk.save()

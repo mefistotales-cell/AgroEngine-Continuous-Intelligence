@@ -372,3 +372,31 @@ def test_soru_ve_hatali_cumle_kodla_cikar_bosalan_madde_duser():
     t = ah.cumle_at(y, ["Karadeniz çok bulutludur."])
     assert t["turkiye"] == "Uygulanması hâlinde su giderinin azalması beklenir." and len(t["nedenler"]) == 1
     assert not ah._kalan(t, ["Karadeniz çok bulutludur."]) and ah._kalan(y, ["Karadeniz çok bulutludur."])
+
+
+def test_birlesen_fikir_yayinlarla_sinanir_ve_kayda_girer(kur):
+    """Editör yönü (22 Aralık 2026): "ürettiklerinden farklı sonuçlar çıkarmaya devam etsin"."""
+    calis, _, db, durum = kur
+    fikir = {"fikir": "Az su ile malç birlikte çalışır", "dayanak": ["a", "b"], "dayanak_basliklari": ["Az su", "Malç"]}
+    d = ah.durum_oku(durum, GUN)
+    next(iter(d["konular"].values())).update(fikir)
+    ah.durum_yaz(durum, d)
+    m = Model()
+    calis(m, Model())
+    assert m.yuk["uret"][0]["sinanan_fikir"] == {"fikir": fikir["fikir"], "ciktigi_sonuclar": ["Az su", "Malç"]} and "sinanan_fikir" in ah.URET
+    s = _sentez(db)[0]
+    assert s["payload"]["idea"]["derived_from"] == ["a", "b"] and s["payload"]["idea"]["status"] == ah.YENI_FIKIR
+    assert all(k.startswith("https://doi.org/") for k in s["sources"]), "dayanak yayınlardır, sistemin kendi yazısı kaynak olmaz"
+    assert yazi_masasi._havuz_konulari(knowledge.latest(db))[0]["notlar"]["birlesen_sonuclar"]["fikir"] == fikir["fikir"]
+
+
+def test_yapay_zekanin_istedigi_konu_birikenlerin_arkasinda_beklemez(kur, monkeypatch):
+    calis, _, _, durum = kur
+    d = ah.durum_oku(durum, GUN)
+    for i, ad in enumerate(["soil cover crop", "goat feed barley", "olive pruning timing"]):
+        ah.ekle(d, [{"ad": ad, "arama": ad, "boyut": "iklim"}], "cozum", ah.ISTEYEN if i == 2 else "önceki sonuç", GUN)
+    ah.durum_yaz(durum, d)
+    sira = []
+    monkeypatch.setattr(ah.mp, "openalex_ara", lambda ist, arama, n, yildan: sira.append(arama) or [])
+    calis(Model(), Model())
+    assert sira[0] == "olive pruning timing"

@@ -323,3 +323,41 @@ def test_cikan_cumleye_baglanan_cumle_de_cikar():
     y = {"giris": "Gelir yüzde 40 arttı. Bu, yayımın gücünü gösterir. Toprak suyu tutar.", "bolumler": [], "sonuc": "Bu, bir başlangıçtır."}
     yeni, cikan = m._cikar(y, lambda alan, c: "" if "40" in c else c)
     assert yeni["giris"] == "Toprak suyu tutar." and yeni["sonuc"] == "Bu, bir başlangıçtır." and len(cikan) == 2
+
+
+# --- Boşluk: onarım yazıda delik bırakırsa yazar tamamlar --------------------------------------------------------------------
+
+YARIM = "Üçüncü çözüm sürü yönetimidir."
+
+
+def _yarim():
+    y = yazi()
+    y["bolumler"][1]["metin"] += "\n\n" + YARIM
+    return y
+
+
+def test_yarim_kalan_paragraf_yazara_tamamlatilir_ve_yeniden_denetlenir():
+    """22 Aralık 2026: denetçi cümleleri çıkarınca geriye tek başına "Üçüncü çözüm sürü yönetimidir." kalıyordu."""
+    rota, denetci = _rota(_yarim(), yazi()), _denetci(UYGUN, UYGUN)
+    c = m.yaz("arastirma", KAYNAK, {}, rota, denetci)
+    assert YARIM in rota.cagri[1][0]["duzeltmeler"][0] and len(denetci.cagri) == 2
+    assert YARIM not in m.govde(c["yazi"]) and m.sonuc_kaydi(c, KAYNAK)["tamamlandi"] is True
+
+
+def test_cok_cumlesi_cikan_yazi_tamamlanir_az_cikan_oldugu_gibi_kalir():
+    y = m.coz(json.dumps(yazi()))
+    assert m.bosluk(y, ["a"] * m.EN_COK_BOSLUK) == [] and "boşluğu" in m.bosluk(y, ["a"] * (m.EN_COK_BOSLUK + 1))[-1]
+    rota = _rota(yazi())
+    assert "tamamlandi" not in m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN)) and len(rota.cagri) == 1
+
+
+def test_tamamlama_olmazsa_denetlenmis_yazi_durur_yarim_paragraf_okura_gitmez():
+    def kesilen(yuk, system=None, validate=None):
+        if "duzeltmeler" in json.loads(yuk):
+            raise RuntimeError("sağlayıcı yok")
+        return json.dumps(_yarim())
+    for rota, denetci in ((kesilen, _denetci(UYGUN)), (_rota(_yarim(), yazi(ek=COK_UYDURMA)), _denetci(UYGUN))):
+        c = m.yaz("arastirma", KAYNAK, {}, rota, denetci)
+        assert c["denetim"]["verdict"] == "uygun" and YARIM not in m.govde(c["yazi"]) and "77" not in m.govde(c["yazi"]) and "tamamlandi" not in c
+    tek = {"tur": "cozum", "metin": YARIM, "kaynak": []}
+    assert m._dolu_bolum(tek) == tek, "bölümün tek paragrafı silinmez"

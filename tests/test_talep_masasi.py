@@ -10,8 +10,8 @@ import subprocess
 
 import pytest
 
-from app import arastirma_kuyrugu as aq, knowledge, talep_masasi as tm
-from app.analysis_queue import NOT_CONFIGURED
+from app import arastirma_havuzu, arastirma_kuyrugu as aq, knowledge, talep_masasi as tm
+from app.analysis_queue import NOT_CONFIGURED, Queue
 from app.engine_registry import LAYERS
 
 T0 = datetime(2026, 12, 23, 6, 0, tzinfo=timezone.utc)
@@ -119,3 +119,40 @@ def test_butun_kaynaklari_ve_alanlarin_durumunu_gorur(ortam):
     _, rota = _calis(ortam, SORU, simdi=T0 + timedelta(hours=4))
     finans = next(a for a in rota.yuk["alanlar"] if "finansman" in a["alan"])
     assert finans["talep"] == 1, "önceki talep hangi alana yapıldıysa orada sayılır"
+
+
+def _ciktilar(db):
+    q = Queue.load(db)
+    q.done("yazi", "y1", "g", {"status": "editor_review", "baslik": "Az suyla mısır", "govde": "Giriş.\n\nÇözüm\nSu çiçeklenmeye ayrıldı.\n\nÖneriler\nBaşla."})
+    q.done("cozum", "c1", "g", {"status": "editor_review", "baslik": "Kaba yem açığı", "govde": "Yem pahalı."})
+    q.done("yazi", "y2", "g", {"status": "reddedildi", "baslik": "Gitmeyen", "govde": "x"})
+    q.save()
+
+
+BIRLES = {"tur": "birlestir", "ad": "Az suyla silajlık yem", "dayanak": ["Ç1", "Ç2"], "fikir": "Az suyla yetişen silajlık ürün kaba yem açığını kapatabilir.",
+          "arama": "deficit irrigation silage forage", "boyut": "uretim", "neden": "iki sonuç birleşiyor"}
+
+
+def test_kendi_urettiklerini_gorur_ve_birlestirip_yeni_sonuc_ister(ortam):
+    """Editör yönü (22 Aralık 2026): "ürettiklerinden farklı sonuçlar çıkarmaya devam etsin"."""
+    _ciktilar(ortam / "h.duckdb")
+    r, rota = _calis(ortam, BIRLES)
+    gorulen = rota.yuk["urettiklerimiz"]
+    assert {c["baslik"] for c in gorulen} == {"Az suyla mısır", "Kaba yem açığı"} and [c["no"] for c in gorulen] == ["Ç1", "Ç2"]
+    assert next(c["oz"] for c in gorulen if c["tur"] == "yazı").startswith("Su çiçeklenmeye ayrıldı"), "yazının çözüm bölümü taşınır"
+    konu = json.loads((ortam / "havuz.json").read_text(encoding="utf-8"))["konular"][r["istenen"][0]["hedef"]]
+    assert konu["dayanak"] == ["c1", "y1"] and konu["fikir"] == BIRLES["fikir"] and konu["durum"] == "aranacak" and konu["isteyen"] == arastirma_havuzu.ISTEYEN
+    r, rota = _calis(ortam, {**BIRLES, "arama": "sorghum drought feed", "dayanak": ["Ç2", "Ç1"]}, simdi=T0 + timedelta(hours=2))
+    assert r["elenen"][0]["neden"] == "bu çıktılar daha önce birleştirildi" and rota.yuk["onceki_talepler"][0]["sonuc"] == "aranacak, 0 yayın"
+
+
+@pytest.mark.parametrize("degis, neden", [({"dayanak": ["Ç1", "Ç1"]}, "en az iki"), ({"dayanak": ["Ç1", "Ç99"]}, "en az iki"), ({"dayanak": "Ç1"}, "en az iki"),
+                                          ({"fikir": "olur"}, "fikir yazılmamış")])
+def test_birlestirme_iki_gercek_ciktiya_dayanir(ortam, degis, neden):
+    _ciktilar(ortam / "h.duckdb")
+    r, _ = _calis(ortam, {**BIRLES, **degis})
+    assert r["istenen"] == [] and neden in r["elenen"][0]["neden"]
+
+
+def test_talep_masasi_her_dongude_calisir():
+    assert re.search(r"^periyot talep_masasi 1 ", (KOK / "scripts/server/cycle.sh").read_text(encoding="utf-8"), re.M)
