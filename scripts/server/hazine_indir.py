@@ -34,7 +34,10 @@ if str(KOK) not in sys.path:
 SINIR = 90_000_000
 BOYUT_ASIMI = 63
 MANIFEST = "MANIFEST.json"
-ZORUNLU_TABLOLAR = {"intake_versions", "intake_sightings"}
+# Her veritabanının kendi zorunlu tablosu vardır. 22 Aralık 2026: haber tabloları tutarlılık ve TÜİK dosyasında da arandığı için
+# bu ikisi hiç kurulamıyordu. Listede olmayan veritabanı en az bir tabloyla geçer.
+ZORUNLU_TABLOLAR = {"research": {"intake_versions", "intake_sightings"}, "consistency": {"consistency_checks"},
+                    "tuik": {"regional_statistics", "tuik_observations"}}
 _DOSYA = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\.parquet")
 _TABLO = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 
@@ -93,7 +96,7 @@ def parquet_yollari(manifest, ad):
     return yollar
 
 
-def _dogrula_duckdb(yol):
+def _dogrula_duckdb(yol, ad="research"):
     import duckdb
     yol = Path(yol)
     if not yol.is_file() or yol.stat().st_size == 0:
@@ -105,7 +108,9 @@ def _dogrula_duckdb(yol):
         tablolar = {r[0] for r in c.execute("SHOW TABLES").fetchall()}
     finally:
         c.close()
-    eksik = ZORUNLU_TABLOLAR - tablolar
+    if not tablolar:
+        raise ValueError(f"{yol.name}: hiç tablo yok")
+    eksik = ZORUNLU_TABLOLAR.get(ad, set()) - tablolar
     if eksik:
         raise ValueError(f"arşivde zorunlu tablolar yok: {sorted(eksik)}")
     return len(tablolar)
@@ -127,7 +132,7 @@ def tazele(taban_url, hedef, ad="research", *, zaman_asimi=180):
             d2 = indir(f"{taban}/{ad}.duckdb", eski, zaman_asimi=zaman_asimi)
             if d2 != 200:
                 raise IndirmeHatasi(f"eski {ad}.duckdb indirilemedi (HTTP {d2})")
-            tablo = _dogrula_duckdb(eski)
+            tablo = _dogrula_duckdb(eski, ad)
             os.replace(eski, hedef)
             return {"kaynak": "eski_duckdb", "manifest_http": 404, "tablo": tablo}
         if durum != 200:
@@ -147,7 +152,7 @@ def tazele(taban_url, hedef, ad="research", *, zaman_asimi=180):
             kurulan = hazine_store.kur(gecici / "hazine", kurulan_yol, ad)
         except Exception as e:  # kur tutmazsa yarım dosya bırakmaz; hedef zaten değişmedi
             raise IndirmeHatasi(f"kur başarısız: {type(e).__name__}: {e}") from None
-        tablo = _dogrula_duckdb(kurulan_yol)
+        tablo = _dogrula_duckdb(kurulan_yol, ad)
         os.replace(kurulan_yol, hedef)
         return {"kaynak": "parquet", "manifest_http": 200, "parquet_dosya": len(yollar),
                 "tablo": kurulan["tablo"], "satir": kurulan["satir"], "dogrulanan_tablo": tablo}
