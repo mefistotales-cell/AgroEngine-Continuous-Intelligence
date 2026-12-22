@@ -13,13 +13,15 @@ hazineyi indirir; `onaylari_uygula` yalnız `server_packages`'ta kimliği ve öz
 siler. Onaylanmayan paket kalır ve sonraki dışa aktarımda yeniden gönderilir (kontrollü yeniden deneme). Okunurken
 özeti tutmayan dosya silinmez, `outbox/bozuk/` klasörüne alınır.
 
-Hazineye tek yazar GitHub'daki birleştirme sürecidir; sunucu hazineye yazmaz.
+Hazineye tek yazar GitHub'daki birleştirme sürecidir; sunucu hazineye yazmaz. Onayı gelmemiş paketler sunucunun döngü kopyasına
+işlenir (`bekleyenleri_isle`): bir döngünün bulgusu, eşitleme gelmeden başlayan sonraki döngüde de görünür.
 """
 from app.consistency import open_archive_db
 import gzip
 import hashlib
 import json
 import os
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -83,6 +85,7 @@ TABLO_TURLERI = {"knowledge_entries": "bilimsel", "indicator_observations": "ist
                  "bilgi_onarim": "istatistik", "bilgi_olcum": "istatistik", "bilgi_yargi": "istatistik"}
 # Aynı anahtarın satırı sonradan değişen tablo: arşivdeki eskiyse yeni gelen onu tazeler (değer: karşılaştırılan zaman sütunu).
 TAZELENEN = {"source_files": "last_seen", "cost_doc_progress": "updated"}
+BEKLEYEN_SURE = 300  # saniye; eşitleme günlerce gelmezse biriken paketler döngüyü tıkamaz (ölçüm: 10 bin satır 46 sn)
 TABLO_SINIRI = 50_000  # paket başına satır; aşılırsa bölünür
 
 
@@ -392,6 +395,38 @@ def onaylari_uygula(state, arsiv):
             p.unlink()
             silinen += 1
     return silinen
+
+
+def bekleyenleri_isle(state, arsiv, sure=BEKLEYEN_SURE):
+    """Hazineye henüz ulaşmamış tablo paketlerini döngünün kendi kopyasına işler; paket kutuda kalır, yine gönderilir.
+
+    22 Aralık 2026: araştırma havuzu 430 bulgu topladı, sonraki döngü eşitlemeden önceki arşivle başladığı için onları görmedi ve
+    aynı konulara yeniden arama açtı. Eşitleme birkaç saatte bir gelir; bu arada bulgu kaybolmuş gibi davranılmaz.
+    → {"islenen", "satir", "kalan", "tablolar", "hatalar"}. Süre dolarsa kalan paket sayısı yazılır. İşlenemeyen paket ötekileri durdurmaz, nedeni yazılır."""
+    basla = time.monotonic()
+    r = {"islenen": 0, "satir": 0, "kalan": 0, "tablolar": {}, "hatalar": []}
+    with open_archive_db(str(arsiv), read_only=True) as db:
+        var = {x[0] for x in db.execute("SHOW TABLES").fetchall()}
+        onayli = {x[0] for x in db.execute("SELECT paket_id FROM server_packages").fetchall()} if "server_packages" in var else set()
+    for p in sorted(_kutu(state).glob("*.json.gz"), key=lambda p: (p.stat().st_mtime, p.name)):
+        if p.name.split(".")[0] in onayli:
+            continue
+        if time.monotonic() - basla >= sure:
+            r["kalan"] += 1
+            continue
+        try:
+            with gzip.open(p, "rt", encoding="utf-8") as f:
+                z = dogrula(json.load(f))
+            if not (z.get("ek") or {}).get("tablo"):
+                continue  # haber ve kaynak durumu: tablo satırı değildir, birleştirme GitHub'da yapılır
+            s = tablo_birlestir(z, arsiv)
+        except Exception as h:
+            r["hatalar"].append(f"{p.name.split('.')[0]}: {type(h).__name__}: {str(h)[:160]}")
+            continue
+        r["islenen"] += 1
+        r["satir"] += s["yeni"]
+        r["tablolar"][s["tablo"]] = r["tablolar"].get(s["tablo"], 0) + s["yeni"]
+    return r
 
 
 # --- Kaynak erişim hafızası: ortam başına başarı ---------------------------------------------------------------
