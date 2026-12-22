@@ -1,0 +1,172 @@
+"""Hafıza raporu: sistem gerçekten yeni bilgi üretiyor mu? (editör isteği, 22 Aralık 2026)
+
+Her gün, biten son gün, son 7 gün ve son 30 gün için altı soruyu hazinedeki kayıtlardan cevaplar; biten her haftanın raporunu
+saklar. Yapay zekâ kullanmaz, tahmin etmez; ölçüsü olmayan alan boş (None) kalır.
+
+  1 kaynak    : sunucunun başarıyla okuduğu kaynak, ilk kez okunan kaynak, ilk kez görülen belge
+  2 bilgi     : bulgusu yazılı yeni araştırma ve teknoloji kaydı. Haber başlığı, künye ve sistem kaydı ayrı sayılır, bilgi sayılmaz
+  3 destek    : bu bilgilerden DOI'li olan ve en az iki ayrı siteden kaynağı olan; bağımsız doğrulanmış kayıt ayrıca yazılır.
+                DOI yayının varlığını gösterir, bulgunun doğrulandığını göstermez
+  4 ilişki    : önceki bilgiyle ortak konusu olan yeni bilgi (konu bağı, neden-sonuç değildir) ve yapay zekânın gerekçesiyle
+                yazdığı ilişki
+  5 süreklilik: döngü sayısı, hatalı döngü, hatadan sonra hatasız döngüye dönüş, en uzun ara
+  6 büyüme    : hafızadaki tekil bilgi, dönem başı ve sonu
+
+`uretim`: editörün istediği 12 bilgi üretim çıktısı. Kaydı olmayan çıktı None'dır: henüz üretilmiyor ya da ölçülmüyor.
+Yayın yok (publish_enabled=false).
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import date, datetime, timedelta, timezone
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from app.consistency import open_archive_db
+
+V2_KATMAN = "Raporlama ve görselleştirme"
+BILGI_TURLERI = ("research", "technology")
+CIKTILAR = ("yeni bulgu", "ilişki keşfi", "araştırma sentezi", "çelişki raporu", "bilgi boşluğu", "yeni hipotez", "neden analizi",
+            "eğilim analizi", "risk analizi", "senaryo", "tahmin", "yeni araştırma gündemi")
+SAKLANAN_HAFTA = 60
+
+
+def _gun(ts) -> date | None:
+    """'20261222T052230Z', '2026-12-22…' ya da tarih → gün."""
+    s = str(ts or "").replace("-", "")[:8]
+    return date(int(s[:4]), int(s[4:6]), int(s[6:])) if len(s) == 8 and s.isdigit() else None
+
+
+def _bilgi_mi(tur, payload) -> bool:
+    if tur not in BILGI_TURLERI or payload.get("geri_cekildi"):
+        return False
+    return tur == "technology" or not str(payload.get("finding") or "künye").lower().startswith("künye")
+
+
+def _oku(db) -> dict:
+    """Raporun kullandığı kayıtlar; tablo yoksa liste boş kalır."""
+    tablolar = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
+    al = lambda tablo, sorgu: db.execute(sorgu).fetchall() if tablo in tablolar else []
+    v = {"bilgi": [], "haber": [], "kunye": [], "bosluk": []}
+    for tur, anahtar, ilk, payload, kaynak in al("knowledge_entries", (
+            "SELECT kind, key, min(recorded), arg_max(payload, recorded), arg_max(sources, recorded) FROM knowledge_entries "
+            "WHERE kind IN ('research', 'technology') GROUP BY kind, key")):
+        p = json.loads(payload)
+        v["bilgi" if _bilgi_mi(tur, p) else "kunye"].append({
+            "anahtar": f"{tur}|{anahtar}", "gun": _gun(ilk), "konular": {str(k).casefold() for k in p.get("subjects") or []},
+            "kaynaklar": json.loads(kaynak or "[]"), "iliski": bool((p.get("onceki_ile_iliski") or {}).get("ilgili"))})
+    for tur, ilk in al("knowledge_entries", "SELECT kind, min(recorded) FROM knowledge_entries "
+                                            "WHERE kind IN ('development', 'institutional_gap') GROUP BY kind, key"):
+        v["haber" if tur == "development" else "bosluk"].append(_gun(ilk))
+    v["belge"] = [_gun(r[0]) for r in al("intake_versions", "SELECT min(first_seen) FROM intake_versions GROUP BY identity")]
+    v["okuma"] = [(ad, _gun(g)) for ad, g in al("server_source_status",
+                                                "SELECT DISTINCT name, left(ts, 8) FROM server_source_status WHERE status = 'ok'")]
+    v["dongu"] = al("server_runs", "SELECT ts, status FROM server_runs ORDER BY ts")
+    v["celiski"] = [r[0] for r in al("cross_verifications", "SELECT count(*) FROM cross_verifications WHERE status = 'çelişkili'")]
+    v["dogrulanan"] = {_gun(g): (json.loads(r).get("status_counts") or {}).get("doğrulandı")
+                       for g, r in al("target_progress", "SELECT day, report FROM target_progress")}
+    v["cozum"] = [_gun(r[0]) for r in al("analysis_queue", "SELECT updated_at FROM analysis_queue "
+                                                           "WHERE kind = 'cozum' AND status = 'done'")]
+    return v
+
+
+def _siteler(kaynaklar) -> set[str]:
+    return {(urlsplit(k).hostname or "").removeprefix("www.") for k in kaynaklar} - {""}
+
+
+def _zaman(ts) -> datetime:
+    return datetime.strptime(ts, "%Y%m%dT%H%M%SZ")
+
+
+def _sureklilik(dongu, icinde) -> dict | None:
+    d = [(_zaman(ts), durum) for ts, durum in dongu if icinde(_gun(ts))]
+    if not d:
+        return None
+    hatali = [i for i, (_, durum) in enumerate(d) if durum != "ok"]
+    ara = [(b[0] - a[0]).total_seconds() / 3600 for a, b in zip(d, d[1:])]
+    return {"dongu": len(d), "hatasiz": len(d) - len(hatali), "hatali": len(hatali),
+            "hatadan_donus": sum(any(durum == "ok" for _, durum in d[i + 1:]) for i in hatali),
+            "en_uzun_ara_saat": round(max(ara), 1) if ara else None}
+
+
+def donem(v, bas: date, son: date) -> dict:
+    """bas ve son dahil dönemin raporu."""
+    icinde = lambda g: g is not None and bas <= g <= son
+    say = lambda gunler: sum(map(icinde, gunler))
+    yeni = [b for b in v["bilgi"] if icinde(b["gun"])]
+    onceki = [b for b in v["bilgi"] if b["gun"] and b["gun"] < bas]
+    onceki_konu = set().union(*(b["konular"] for b in onceki)) if onceki else set()
+    doi = {b["anahtar"] for b in yeni if "doi.org" in _siteler(b["kaynaklar"])}
+    cok = {b["anahtar"] for b in yeni if len(_siteler(b["kaynaklar"])) >= 2}
+    konu_bagi, yazili = sum(bool(b["konular"] & onceki_konu) for b in yeni), sum(b["iliski"] for b in yeni)
+    ilk_okuma = {}
+    for ad, g in v["okuma"]:
+        ilk_okuma[ad] = min(g, ilk_okuma.get(ad, g))
+    okuma_basi = min(ilk_okuma.values(), default=None)
+    gunler = [g for g in [*v["belge"], *(b["gun"] for b in v["bilgi"])] if g]
+    veri_basi = min(gunler, default=None)
+    dogrulanan = lambda sinir: next((n for g, n in sorted(v["dogrulanan"].items(), reverse=True) if g <= sinir), None)
+    d0, d1 = dogrulanan(bas - timedelta(days=1)), dogrulanan(son)
+    r = {"bas": bas.isoformat(), "son": son.isoformat(), "gun": (son - bas).days + 1,
+         "olculen_gun": max(0, (son - max(bas, veri_basi)).days + 1) if veri_basi else 0,
+         "kaynak": {"okunan": len({ad for ad, g in v["okuma"] if icinde(g)}) if okuma_basi else None,
+                    # Ölçümün ilk gününde her kaynak "ilk kez" görünür; o gün yeni sayılmaz.
+                    "ilk_kez": sum(icinde(g) and g > okuma_basi for g in ilk_okuma.values()) if okuma_basi else None,
+                    "yeni_belge": say(v["belge"])},
+         "bilgi": {"yeni": len(yeni), "haber": say(v["haber"]), "kunye": say(b["gun"] for b in v["kunye"])},
+         "destek": {"doi": len(doi), "cok_kaynak": len(cok), "destekli": len(doi | cok), "dogrulanan_toplam": d1,
+                    "dogrulanan_artis": d1 - d0 if None not in (d0, d1) else None},
+         "iliski": {"konu_bagi": konu_bagi, "yazili": yazili},
+         "sureklilik": _sureklilik(v["dongu"], icinde),
+         "buyume": {"once": len(onceki), "sonra": len(onceki) + len(yeni)}}
+    uretim = dict.fromkeys(CIKTILAR)
+    uretim.update({"yeni bulgu": len(yeni), "ilişki keşfi": yazili, "çelişki raporu": sum(v["celiski"]) if v["celiski"] else None,
+                   "bilgi boşluğu": say(v["bosluk"]), "neden analizi": say(v["cozum"])})
+    r["uretim"] = uretim
+    r["sonuc"] = ("destekli bilgi eklendi" if r["destek"]["destekli"] else "bilgi eklendi, desteği zayıf" if yeni else
+                  "yalnız ham kayıt eklendi" if r["kaynak"]["yeni_belge"] or r["bilgi"]["haber"] else "büyüme yok")
+    return r
+
+
+def rapor(arsiv, bugun: date | None = None) -> dict:
+    """Biten son gün, son 7 gün, son 30 gün ve biten son hafta (pazartesi-pazar)."""
+    bugun = bugun or datetime.now(timezone.utc).date()
+    dun, pazar = bugun - timedelta(days=1), bugun - timedelta(days=bugun.isoweekday())
+    with open_archive_db(str(arsiv), read_only=True) as db:
+        db.execute("SET memory_limit='200MB'")
+        db.execute("SET threads=1")
+        v = _oku(db)
+    return {"hazirlandi": bugun.isoformat(), "gun": donem(v, dun, dun), "hafta": donem(v, dun - timedelta(days=6), dun),
+            "ay": donem(v, dun - timedelta(days=29), dun), "biten_hafta": donem(v, pazar - timedelta(days=6), pazar),
+            "publish_enabled": False}
+
+
+def yaz(arsiv, out, gecmis, bugun: date | None = None) -> dict:
+    """Raporu yazar; biten haftayı bir kez geçmişe ekler (sonradan değişmez)."""
+    r = rapor(arsiv, bugun)
+    gecmis = Path(gecmis)
+    haftalar = json.loads(gecmis.read_text(encoding="utf-8")) if gecmis.exists() else []
+    hafta = r.pop("biten_hafta")
+    if hafta["olculen_gun"] and hafta["bas"] not in {h["bas"] for h in haftalar}:
+        haftalar = [*haftalar, hafta][-SAKLANAN_HAFTA:]
+        gecici = gecmis.with_suffix(".tmp")
+        gecici.write_text(json.dumps(haftalar, ensure_ascii=False), encoding="utf-8")
+        gecici.replace(gecmis)
+    r["haftalar"] = haftalar
+    Path(out, "hafiza-raporu.json").write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+    return r
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("out")
+    p.add_argument("--arsiv", required=True)
+    p.add_argument("--gecmis", required=True)
+    a = p.parse_args(argv)
+    r = yaz(a.arsiv, a.out, a.gecmis)
+    print(json.dumps({k: r[k]["sonuc"] for k in ("gun", "hafta", "ay")}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

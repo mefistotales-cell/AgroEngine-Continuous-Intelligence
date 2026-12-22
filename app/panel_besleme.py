@@ -12,6 +12,8 @@ Onay bekleyen otomatik kayıt sayısı sınırlıdır; kalanlar editör kuyruğu
 """
 from __future__ import annotations
 
+from datetime import date, datetime, timezone
+from functools import lru_cache
 import hashlib
 import json
 import logging
@@ -19,7 +21,7 @@ import os
 import threading
 from urllib.parse import urlsplit
 
-from app import panel_backend, panel_rbac
+from app import hafiza_raporu, panel_backend, panel_rbac
 from app.arastirma_kuyrugu import SORUN_DOSYASI
 from app.consistency import open_archive_db
 
@@ -167,6 +169,23 @@ def cozum_hedefi() -> dict:
                                "WHERE b.tur = 'cozum' AND b.konu NOT LIKE 'cozum|bulunan-%'").fetchall()
     return {"sorun": toplam, "yazi": len({k for k, _ in satirlar}),
             "onayli": len({k for k, durum in satirlar if durum in ("onaylandi", "yayimlandi")})}
+
+
+@lru_cache(maxsize=1)
+def _hafiza_raporu(arsiv: str, damga: int, bugun: date) -> dict:
+    return hafiza_raporu.rapor(arsiv, bugun)
+
+
+def hafiza() -> dict | None:
+    """Hafıza raporu (app/hafiza_raporu.py), panelin anlık görüntüsünden; görüntü ya da gün değişince yeniden hesaplanır."""
+    arsiv = panel_backend._research_db_path()
+    if not arsiv.is_file():
+        return None
+    try:
+        return _hafiza_raporu(str(arsiv), arsiv.stat().st_mtime_ns, datetime.now(timezone.utc).date())
+    except Exception as e:  # rapor hatası paneli düşürmez; panelde "hazırlanamadı" görünür
+        log.warning("HAFIZA_RAPORU hata: %s: %s", type(e).__name__, str(e)[:200])
+        return None
 
 
 def _dongu(dur: threading.Event) -> None:
