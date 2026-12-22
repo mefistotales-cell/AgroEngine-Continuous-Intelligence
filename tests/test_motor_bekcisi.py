@@ -311,3 +311,20 @@ def test_panel_bekcinin_bulgusunu_gosterir(s, monkeypatch):
     assert r["motor_bekcisi"]["bulgu"] == 1 and any("yeni_tablo" in w for w in r["warnings"])
     s.yaz("DROP TABLE bekci_raporu")
     assert panel_backend.get_system_health()["motor_bekcisi"] is None
+
+
+def test_ust_uste_kismi_hata_bildirilir(s):
+    """Teknoloji taraması kısmi hatada 'ok' biter; üst üste gelirse bekçi söyler."""
+    (s.out / "agtech").mkdir()
+    s.adimlar("ok agtech", "ok motor_bekcisi")
+    s.cikti("agtech/discovery.json", {"queries": 20, "errors": [[3, "HTTP 503"]], "records": [{}]})
+    onceki = lambda saat, hata: (("INSERT INTO motor_olcum VALUES (?, ?)", [_ts(s.simdi - timedelta(hours=saat)), json.dumps({"kismi": {"agtech": [hata, 20]}})]))
+    s.yaz(mb.OLCUM_DDL, onceki(24, 1))
+    assert not s.calis(mb.kismi_hata)[0]
+    s.yaz(onceki(48, 2))
+    b, _ = s.calis(mb.kismi_hata)
+    assert [x["konu"] for x in b.values()] == ["agtech"]
+    assert "üst üste 3 çalışmada" in next(iter(b.values()))["kanit"]
+    # Son çalışma hatasızsa kapanır
+    s.cikti("agtech/discovery.json", {"queries": 20, "errors": [], "records": [{}]})
+    assert not s.calis(mb.kismi_hata)[0]

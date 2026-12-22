@@ -13,6 +13,7 @@ from app.consistency import open_archive_db
 import argparse
 import hashlib
 import json
+import re
 from contextlib import closing
 from datetime import date, timedelta
 from pathlib import Path
@@ -225,6 +226,60 @@ def from_agtech():
     except Exception as e:  # veri dosyası bozuksa öteki kayıtlar yine yazılır
         print(f"::warning::Teknoloji kartları üretilemedi: {type(e).__name__}: {str(e)[:160]}")
         return []
+
+
+KUNYE_BULGU = "künye: bulgu metni okunmadı; özet incelemesi bekliyor"
+DOI_DESENI = re.compile(r"10\.\d{4,9}/[^\s|]+")
+
+
+def doi_sade(metin):
+    """Metindeki DOI'nin tek biçimi: küçük harf, adres öneki yok. DOI yoksa boş metin."""
+    m = DOI_DESENI.search(str(metin or "").lower())
+    return m.group(0) if m else ""
+
+
+def hafizadaki_doiler(db_path):
+    """Hazinedeki bütün araştırma sürümlerinin DOI'leri (geri çekilenler dahil: çekilen yayın yeniden girmez)."""
+    if not Path(db_path).exists():
+        return set()
+    with open_archive_db(str(db_path)) as db:
+        db.execute(DDL)
+        rows = db.execute("SELECT DISTINCT payload->>'doi', key FROM knowledge_entries WHERE kind = 'research'").fetchall()
+    return {d for satir in rows for d in map(doi_sade, satir) if d}
+
+
+def from_agtech_kesfi(path, db_path, en_cok=100):
+    """Günlük teknoloji taramasının (app.agtech_discovery) yayınları 'research' künyesi olur. Yalnız DOI'si olan, hazinede
+    bulunmayan ve tarımsal konudaki yayın girer; çalışma başına en çok `en_cok`. Bulgu yazılmaz: metin okunmamıştır.
+    Döner: (kayıtlar, sayım); giren + elenen = okunan."""
+    from app.agtech_discovery import QUERIES
+    veri = json.loads(Path(path).read_text(encoding="utf-8"))
+    var, out = hafizadaki_doiler(db_path), []
+    say = {"okunan": 0, "yeni": 0, "hafizada": 0, "konu_disi": 0, "eksik_alan": 0, "sinir_asan": 0}
+    for r in veri.get("records") or []:
+        say["okunan"] += 1
+        doi, baslik = doi_sade(r.get("doi")), str(r.get("title") or "").strip()
+        if not doi or not baslik:
+            say["eksik_alan"] += 1
+        elif doi in var:
+            say["hafizada"] += 1
+        elif not konu_kapisi.tarimsal(baslik, "", r.get("venue") or ""):
+            say["konu_disi"] += 1
+        elif len(out) >= en_cok:
+            say["sinir_asan"] += 1
+        else:
+            var.add(doi)
+            payload = {"title": baslik, "subjects": ["teknoloji"], "finding": KUNYE_BULGU, "location": "belirtilmedi",
+                       "design": "bibliyografik kayıt (OpenAlex teknoloji taraması)", "doi": doi, "venue": r.get("venue"),
+                       "year": int(str(r.get("publication_date") or "")[:4] or 0) or None, "verification": "künye",
+                       "sorgular": [QUERIES[i - 1] for i in r.get("pilot_ids") or [] if 0 < i <= len(QUERIES)]}
+            e = entry("research", f"agtech:{doi}", payload, [f"https://doi.org/{doi}"], origin="science")
+            if konu_kapisi.konu_disi(e):
+                say["konu_disi"] += 1
+                continue
+            out.append(e)
+    say["yeni"] = len(out)
+    return out, say
 
 
 FEED_FILE = Path(__file__).resolve().parents[1] / "datasets" / "hayvancilik" / "yem_besin_degerleri.csv"
@@ -816,8 +871,16 @@ def main(argv=None):
     a.add_argument("--db")
     a.add_argument("--curated", default="config/knowledge_entries.json")
     a.add_argument("--reviewed", default="reviewed-evidence")
+    a.add_argument("--agtech-kesfi", help="yalnız teknoloji taramasının (discovery.json) yayınlarını künye olarak --db hazinesine yaz")
     a.add_argument("--kesif-besle", action="store_true", help="kuyruk_kesfi adaylarını bilgi hazinesine işleyip ogren-uret.json yaz")
     args = a.parse_args(argv)
+    if args.agtech_kesfi:
+        if not args.db:
+            a.error("--agtech-kesfi için --db gerekir")
+        kayitlar, say = from_agtech_kesfi(args.agtech_kesfi, args.db)
+        store(args.db, kayitlar, date.today().isoformat())
+        print("AGTECH_KUNYE " + json.dumps(say, ensure_ascii=False))
+        return say
     return run(args.output, args.db, args.curated, args.reviewed, kesif_besle=args.kesif_besle)
 
 

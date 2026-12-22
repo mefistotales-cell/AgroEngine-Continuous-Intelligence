@@ -200,8 +200,8 @@ step analysis_queue "$PY" -m app.analysis_queue "$OUT/research.duckdb" --out "$O
 # aylık; değişmeyen dosya ayrıştırılmaz. Yeni satırlar open_data_records'a, oradan sunucu paketiyle GitHub'a gelir.
 step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son-dizin "$STATE"
 # Tarım teknolojisi taraması (agtech-research.yml'nin sunucu karşılığı; günde bir): son 30 günün yayınları, editör
-# inceleme dosyaları $OUT/agtech altında. Yayın yok.
-periyot agtech 24 bash -c '"$0" -m app.agtech_discovery "$1/agtech/discovery.json" --since "$(date -u -d "29 days ago" +%F)" && "$0" -m app.agtech_catalog "$1/agtech/discovery.json" "$1/agtech" && "$0" -m app.agtech "$1/agtech"' "$PY" "$OUT"
+# inceleme dosyaları $OUT/agtech altında. Yeni DOI'ler hazineye künye olarak girer. Tek sorgunun hatası günü düşürmez. Yayın yok.
+periyot agtech 24 bash -c '"$0" -m app.agtech_discovery "$1/agtech/discovery.json" --since "$(date -u -d "29 days ago" +%F)" && "$0" -m app.knowledge --db "$1/research.duckdb" --agtech-kesfi "$1/agtech/discovery.json" && "$0" -m app.agtech_catalog "$1/agtech/discovery.json" "$1/agtech" && "$0" -m app.agtech "$1/agtech"' "$PY" "$OUT"
 # Beş soru (ağsız): teknoloji kaydı ve Türkiye boyutu. Eksik soru kanıt gerekli kalır. Karar dosyası yazılmaz.
 step bes_soru "$PY" -m app.bes_soru "$OUT/bes-soru"
 # Kaynak keşfi (source-discovery.yml'nin sunucu karşılığı; haftada bir): yeni kaynak adayları $OUT/kaynak-arama altında.
