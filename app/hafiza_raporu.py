@@ -4,7 +4,7 @@ Her gün, biten son gün, son 7 gün ve son 30 gün için altı soruyu hazinedek
 saklar. Yapay zekâ kullanmaz, tahmin etmez; ölçüsü olmayan alan boş (None) kalır.
 
   1 kaynak    : sunucunun başarıyla okuduğu kaynak, ilk kez okunan kaynak, ilk kez görülen belge
-  2 bilgi     : bulgusu yazılı yeni araştırma ve teknoloji kaydı. Haber başlığı, künye ve sistem kaydı ayrı sayılır, bilgi sayılmaz
+  2 bilgi     : bulgusu yazılı yeni araştırma ve teknoloji kaydı, sistemin veriden çıkardığı kendi bulgusu (app/kesif_motoru.py). Haber başlığı, künye ve sistem kaydı ayrı sayılır, bilgi sayılmaz
   3 destek    : bu bilgilerden DOI'li olan ve en az iki ayrı siteden kaynağı olan; bağımsız doğrulanmış kayıt ayrıca yazılır.
                 DOI yayının varlığını gösterir, bulgunun doğrulandığını göstermez
   4 ilişki    : önceki bilgiyle ortak konusu olan yeni bilgi (konu bağı, neden-sonuç değildir) ve yapay zekânın gerekçesiyle
@@ -26,7 +26,7 @@ from urllib.parse import urlsplit
 from app.consistency import open_archive_db
 
 V2_KATMAN = "Raporlama ve görselleştirme"
-BILGI_TURLERI = ("research", "technology")
+BILGI_TURLERI = ("research", "technology", "discovery")
 CIKTILAR = ("yeni bulgu", "ilişki keşfi", "araştırma sentezi", "çelişki raporu", "bilgi boşluğu", "yeni hipotez", "neden analizi",
             "eğilim analizi", "risk analizi", "senaryo", "tahmin", "yeni araştırma gündemi")
 SAKLANAN_HAFTA = 60
@@ -41,7 +41,7 @@ def _gun(ts) -> date | None:
 def _bilgi_mi(tur, payload) -> bool:
     if tur not in BILGI_TURLERI or payload.get("geri_cekildi"):
         return False
-    return tur == "technology" or not str(payload.get("finding") or "künye").lower().startswith("künye")
+    return tur != "research" or not str(payload.get("finding") or "künye").lower().startswith("künye")
 
 
 def _oku(db) -> dict:
@@ -51,11 +51,12 @@ def _oku(db) -> dict:
     v = {"bilgi": [], "haber": [], "kunye": [], "bosluk": []}
     for tur, anahtar, ilk, payload, kaynak in al("knowledge_entries", (
             "SELECT kind, key, min(recorded), arg_max(payload, recorded), arg_max(sources, recorded) FROM knowledge_entries "
-            "WHERE kind IN ('research', 'technology') GROUP BY kind, key")):
+            "WHERE kind IN ('research', 'technology', 'discovery') GROUP BY kind, key")):
         p = json.loads(payload)
         v["bilgi" if _bilgi_mi(tur, p) else "kunye"].append({
             "anahtar": f"{tur}|{anahtar}", "gun": _gun(ilk), "konular": {str(k).casefold() for k in p.get("subjects") or []},
-            "kaynaklar": json.loads(kaynak or "[]"), "iliski": bool((p.get("onceki_ile_iliski") or {}).get("ilgili"))})
+            "kaynaklar": json.loads(kaynak or "[]"), "iliski": bool((p.get("onceki_ile_iliski") or {}).get("ilgili")),
+            "kendi": tur == "discovery", "soru": len(p.get("questions") or []) if tur == "discovery" else 0})
     for tur, ilk in al("knowledge_entries", "SELECT kind, min(recorded) FROM knowledge_entries "
                                             "WHERE kind IN ('development', 'institutional_gap') GROUP BY kind, key"):
         v["haber" if tur == "development" else "bosluk"].append(_gun(ilk))
@@ -97,8 +98,11 @@ def donem(v, bas: date, son: date) -> dict:
     yeni = [b for b in v["bilgi"] if icinde(b["gun"])]
     onceki = [b for b in v["bilgi"] if b["gun"] and b["gun"] < bas]
     onceki_konu = set().union(*(b["konular"] for b in onceki)) if onceki else set()
-    doi = {b["anahtar"] for b in yeni if "doi.org" in _siteler(b["kaynaklar"])}
-    cok = {b["anahtar"] for b in yeni if len(_siteler(b["kaynaklar"])) >= 2}
+    kendi = [b for b in yeni if b["kendi"]]
+    # Sistemin kendi bulgusunun kaynağı kullandığı veridir, bulguyu destekleyen ayrı bir yayın değildir.
+    disaridan = [b for b in yeni if not b["kendi"]]
+    doi = {b["anahtar"] for b in disaridan if "doi.org" in _siteler(b["kaynaklar"])}
+    cok = {b["anahtar"] for b in disaridan if len(_siteler(b["kaynaklar"])) >= 2}
     konu_bagi, yazili = sum(bool(b["konular"] & onceki_konu) for b in yeni), sum(b["iliski"] for b in yeni)
     ilk_okuma = {}
     for ad, g in v["okuma"]:
@@ -114,15 +118,17 @@ def donem(v, bas: date, son: date) -> dict:
                     # Ölçümün ilk gününde her kaynak "ilk kez" görünür; o gün yeni sayılmaz.
                     "ilk_kez": sum(icinde(g) and g > okuma_basi for g in ilk_okuma.values()) if okuma_basi else None,
                     "yeni_belge": say(v["belge"])},
-         "bilgi": {"yeni": len(yeni), "haber": say(v["haber"]), "kunye": say(b["gun"] for b in v["kunye"])},
+         "bilgi": {"yeni": len(yeni), "kendi_bulgusu": len(kendi), "haber": say(v["haber"]), "kunye": say(b["gun"] for b in v["kunye"])},
          "destek": {"doi": len(doi), "cok_kaynak": len(cok), "destekli": len(doi | cok), "dogrulanan_toplam": d1,
                     "dogrulanan_artis": d1 - d0 if None not in (d0, d1) else None},
          "iliski": {"konu_bagi": konu_bagi, "yazili": yazili},
          "sureklilik": _sureklilik(v["dongu"], icinde),
          "buyume": {"once": len(onceki), "sonra": len(onceki) + len(yeni)}}
     uretim = dict.fromkeys(CIKTILAR)
-    uretim.update({"yeni bulgu": len(yeni), "ilişki keşfi": yazili, "çelişki raporu": sum(v["celiski"]) if v["celiski"] else None,
+    uretim.update({"yeni bulgu": len(yeni), "ilişki keşfi": yazili + len(kendi), "çelişki raporu": sum(v["celiski"]) if v["celiski"] else None,
                    "bilgi boşluğu": say(v["bosluk"]), "neden analizi": say(v["cozum"])})
+    if any(b["kendi"] for b in v["bilgi"]):
+        uretim["yeni araştırma gündemi"] = sum(b["soru"] for b in kendi)
     r["uretim"] = uretim
     r["sonuc"] = ("destekli bilgi eklendi" if r["destek"]["destekli"] else "bilgi eklendi, desteği zayıf" if yeni else
                   "yalnız ham kayıt eklendi" if r["kaynak"]["yeni_belge"] or r["bilgi"]["haber"] else "büyüme yok")

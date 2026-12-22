@@ -221,6 +221,12 @@ step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" -
 step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator devir --cikti "$OUT" --kosu "$TS" --es-zamanli 5 --bellek "$STATE/ortak-bellek.sqlite" --kok "$APP"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
+# Keşif motoru (22 Aralık 2026, editör yönü; günde bir): il verimi ile iklim arasındaki ilişkiyi kendi arar, tesadüfe karşı
+# sınar, bulguyu hafızaya, yeni soruyu araştırma kuyruğuna yazar. Yapay zekâ kullanmaz; veri değişmedikçe yeniden hesaplamaz.
+if [ -f "$STATE/tuik.duckdb" ]; then
+  periyot kesif_motoru 24 timeout 600 "$PY" -m app.kesif_motoru "$OUT" --tuik "$STATE/tuik.duckdb" \
+    --hazine "$OUT/research.duckdb" --durum "$STATE/kesif-motoru.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3"
+fi
 # Hafıza raporu (22 Aralık 2026, editör isteği; günde bir): son gün, hafta ve ayda kaç kaynak, bilgi, destekli bulgu, ilişki,
 # hata; hafıza büyüdü mü? Biten her haftanın raporu saklanır. Yalnız okur, yapay zekâ kullanmaz.
 periyot hafiza_raporu 24 "$PY" -m app.hafiza_raporu "$OUT" --arsiv "$OUT/research.duckdb" --gecmis "$STATE/hafiza-raporlari.json"

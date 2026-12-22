@@ -249,6 +249,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["soru_taramasi"] = son_kesif(state, beats, "soru-taramasi.json")
     bundle["sorun_avcisi"] = son_kesif(state, beats, "sorun-avcisi.json")
     bundle["cozum_uretici"] = son_kesif(state, beats, "cozum-uretici.json")
+    bundle["kesif_motoru"] = son_kesif(state, beats, "kesif-motoru.json")
     bundle["hafiza_raporu"] = son_kesif(state, beats, "hafiza-raporu.json")
     if version_error:
         bundle["code_version_error"] = version_error
@@ -435,6 +436,7 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["ogren_uret"] = bundle.get("ogren_uret") or (onceki_durum(status_path).get("ogren_uret"))
     status["soru_taramasi"] = bundle.get("soru_taramasi") or (onceki_durum(status_path).get("soru_taramasi"))
     status["sorun_avcisi"] = bundle.get("sorun_avcisi") or (onceki_durum(status_path).get("sorun_avcisi"))
+    status["kesif_motoru"] = bundle.get("kesif_motoru") or (onceki_durum(status_path).get("kesif_motoru"))
     status["hafiza_raporu"] = bundle.get("hafiza_raporu") or (onceki_durum(status_path).get("hafiza_raporu"))
     status["cozum_uretici"] = bundle.get("cozum_uretici") or (onceki_durum(status_path).get("cozum_uretici"))
     tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
