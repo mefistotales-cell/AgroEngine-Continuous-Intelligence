@@ -26,7 +26,7 @@ import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
-from app import arastirma_dersleri as dersler
+from app import arastirma_dersleri as dersler, bulgu_kapisi
 from app import multilingual_pilot as mp
 
 V2_KATMAN = "Uzman araştırma motorları"  # motor envanteri (V2 §12) katmanı
@@ -113,16 +113,18 @@ def duz_metin(metin):
 
 def cumleler(metin):
     """Cümleler; paragraf/başlık satır sonları da sınırdır (\"Figure 1\" gibi başlık bir sonraki cümleye yapışmaz)."""
-    parcalar = re.split(r"(?<=[.!?])\s+(?=[^\W\d_]|\d)|\s*\n\s*", duz_metin(metin))
+    parcalar = []
+    for satir in re.split(r"\s*\n\s*", duz_metin(metin)):
+        for p in re.split(r"(?<=[.!?])\s+(?=[^\W\d_]|\d)", satir):
+            # "R. solani", "cv. Grande Naine", "36.7% vs. 12%": kısaltmanın noktası cümle sonu değildir.
+            if parcalar and parcalar[-1] is not None and bulgu_kapisi.kisaltmada_kesildi(parcalar[-1], p):
+                parcalar[-1] += " " + p
+            else:
+                parcalar.append(p)
+        parcalar.append(None)  # satır sonu her zaman cümle sınırıdır
     return [c.strip() for c in parcalar if c and len(c.strip()) > 25]
 
 
-# Kaynakça satırı ya da atıf girdisi: çözüm cümlesi sayılmaz (sayılar cilt/sayfa numarasıdır, bulgu değil).
-KAYNAKCA = re.compile(r"doi\.org/|https?://|\bdoi:\s*10\.|\b\d+\s*\(\d+\)\s*[:,]\s*\d+|\b(?:vol|pp)\.\s*\d+|"
-                      r"(?:\b[A-ZÇĞİÖŞÜ][\w'-]+,\s+(?:[A-Z]\.\s*){1,3}[,&]?\s*){2,}", re.I)
-# Başka çalışmaya atıfla aktarılan bulgu (et al., "(Yazar, 2019)", "Yazar (2019)") okunan yayının sonucu değildir.
-ATIF_CUMLE = re.compile(r"\bet al\b|\bve ark\b|\([A-ZÇĞİÖŞÜ][^()]{0,60}?,?\s(?:19|20)\d{2}[a-z]?\s*[;)]|"
-                        r"\b[A-ZÇĞİÖŞÜ][\w'-]+(?:\s(?:and|&|ve|y|e|und)\s[A-ZÇĞİÖŞÜ][\w'-]+)?\s\((?:19|20)\d{2}[a-z]?\)")
 # Şekil/tablo/kaynak numarası ölçüm değildir.
 ATIF_NO = re.compile(r"\b(?:fig(?:ure|ura)?s?|tab(?:le|la|ela|lo)?s?|şekil|cuadro|abb(?:ildung)?|eq(?:uation)?)\.?\s*"
                      r"\d+[a-z]?|\[\d+(?:\s*[,–-]\s*\d+)*\]", re.I)
@@ -138,20 +140,25 @@ SONUC = re.compile(r"\b(result\w*|show\w*|found|indicat\w*|demonstrat\w*|conclu\
                    r"was|were|fue|foi|ont|wurde\w*)\b", re.I)
 
 
+EN_UZUN_CUMLE = 600
+
+
 def cozum_cumleleri(metin, t, en_cok=EN_COK_CUMLE):
     """Özetteki aday çözüm cümleleri: (etki fiili VE sayı) ya da öneri kalıbı; dil fark etmeksizin tüm kalıplar denenir."""
     etki = [re.compile(p, re.I) for p in t["etki_kaliplari"].values()]
     oneri = [re.compile(p, re.I) for p in t["oneri_kaliplari"].values()]
     out = []
     for c in cumleler(metin):
-        if KAYNAKCA.search(c) or ATIF_CUMLE.search(c):
+        sinif, _ = bulgu_kapisi.sinifla(c)
+        if sinif is None or len(c) > EN_UZUN_CUMLE:  # kesilen cümle yarım cümledir; uzun olan atlanır
             continue
         sayi = SAYI.search(ATIF_NO.sub(" ", c))
         etkili = any(p.search(c) for p in etki)
-        tur = "olculmus_etki" if sayi and etkili else "oneri" if any(p.search(c) for p in oneri) else \
-              "nitel_etki" if etkili and SONUC.search(c) else None
+        # "Results suggest that X increased Y" öneri değil sonuçtur; öneri olup olmadığına kapı karar verir.
+        tur = "oneri" if sinif == "öneri" else "olculmus_etki" if sayi and etkili else \
+              "nitel_etki" if (etkili and SONUC.search(c)) or any(p.search(c) for p in oneri) else None
         if tur:
-            out.append({"cumle": c[:600], "tur": tur})
+            out.append({"cumle": c, "tur": tur})
     sira = {"olculmus_etki": 0, "oneri": 1, "nitel_etki": 2}
     return sorted(out, key=lambda x: sira[x["tur"]])[:en_cok]
 

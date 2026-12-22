@@ -138,7 +138,7 @@ Makine-okunur kaynak: `config/bilgi_hazinesi_eksikleri.json` (şema `config/sche
 | yem-04 | Alternatif yem hammaddeleri (yan ürünler, böcek proteini, narenciye posası) | baslanmadi | bilimsel_deney | Feedipedia (künye), EFSA, DergiPark | Pilot 'alternatif-yem'. |
 | yem-05 | Yem işleme teknolojilerinin besin değerine etkisi (peletleme, flake, silaj katkısı) | baslanmadi | bilimsel_deney | Europe PMC, DergiPark | Bilim motoru (science_fulltext) üzerinden; yeni motor yok. |
 | yem-06 | Mikotoksin (aflatoksin, DON, zearalenon) araştırmaları ve Türkiye örnek sonuçları | baslanmadi | olcum | EFSA, DergiPark, RASFF | Depoda hiç kayıt yok (grep: 0). |
-| yem-07 | Yem fiyatlarının tarihsel değişimi (karma yem, arpa, mısır, saman, yonca) *(mevcut: USK yem fiyatları (hayvancılık arşivi))* | kismi | resmi_istatistik | USK yem fiyat grafikleri, TÜRKİYEM-BİR, ticaret borsaları, TÜİK Tarım-GFE | USK serisine borsa fiyatları eklenmesi. |
+| yem-07 | Yem fiyatlarının tarihsel değişimi (karma yem, arpa, mısır, saman, yonca) *(mevcut: USK yem fiyatları (hayvancılık arşivi))* | kismi | resmi_istatistik | USK yem fiyat grafikleri, TÜRKİYEM-BİR, TÜİK Tarım-GFE | USK serisine TÜİK Tarım-GFE yem endeksinin eklenmesi. |
 | yem-08 | Yem maliyeti ile süt/et verimi ilişkisi (süt-yem paritesi ötesi) *(mevcut: USK 138 parite)* | kismi | karma | USK parite, DergiPark | USK 138 parite kaydı var; verim tarafı hay-01'e bağlı. |
 | yem-09 | Türkiye'de karşılaştırmalı besleme deneyleri | baslanmadi | bilimsel_deney | DergiPark, YÖK Tez, Europe PMC | Bilim hazinesinde 'deneme' etiketi + kontrol grubu çıkarımı (bil-02). |
 
@@ -271,7 +271,7 @@ Makine-okunur kaynak: `config/bilgi_hazinesi_eksikleri.json` (şema `config/sche
 
 | Kimlik | Eksik | Durum | Gereken kanıt | Aday kaynaklar | Sonraki adım |
 |---|---|---|---|---|---|
-| paz-01 | Üretici, toptancı (hal) ve perakende fiyatları aynı ürün-tarih-il için *(mevcut: TÜİK producer_price)* | kismi | resmi_istatistik | Hal Kayıt Sistemi, belediye hal bültenleri, TÜİK TÜFE madde fiyatları | Hal Kayıt Sistemi depoda hiç yok (grep: 0); tarimdapusula-brecete Mersin/Adana hal listeleri ayrı depoda (yayın deposu, yazılmaz). |
+| paz-01 | Üreticinin eline geçen fiyat ile toptancı (hal) ve perakende fiyatı arasındaki farkın büyüklüğü ve nedenleri *(mevcut: TÜİK producer_price)* | kismi | resmi_istatistik | TÜİK TÜFE madde fiyatları, fiyat farkı ve pazarlama marjı araştırmaları (DergiPark, OpenAlex), TEPGE pazar raporları | Marj ve aracı zinciri araştırmalarını okumak. Günlük borsa ve hal fiyatı toplanmaz: Çukurova Defteri deposunun işidir (22 Aralık 2026). |
 | paz-02 | Ürün bazında ihracat ve ithalat (HS6) | baslanmadi | resmi_istatistik | UN Comtrade, TÜİK dış ticaret, ITC Trade Map | Comtrade ücretsiz API kotası; ücretli servis yok. |
 | paz-03 | Ülke bazında ihracat pazarları | baslanmadi | resmi_istatistik | UN Comtrade, ITC | — |
 | paz-04 | Arz fazlası/açığı (arz-kullanım dengesi) | baslanmadi | resmi_istatistik | TÜİK bitkisel ürün denge tabloları, USDA PSD (A2'de kullanılıyor) | — |
@@ -279,8 +279,8 @@ Makine-okunur kaynak: `config/bilgi_hazinesi_eksikleri.json` (şema `config/sche
 | paz-06 | Lisanslı depo ve silo kapasitesi | baslanmadi | resmi_istatistik | Ticaret Bakanlığı lisanslı depo listesi, TMO, TÜRİB | — |
 | paz-07 | Nakliye ve lojistik maliyetleri | baslanmadi | karma | UND, ticaret borsaları, Dünya Bankası LPI | eko-05 ile ortak kayıt. |
 | paz-08 | Hasat sonrası ürün kayıpları | baslanmadi | bilimsel_deney | FAO Food Loss Index, DergiPark | — |
-| paz-09 | Üretici–tüketici fiyat makası | baslanmadi | karma | TÜİK, Hal Kayıt Sistemi, TZOB fiyat farkı açıklamaları | Aynı ürün-dönem eşleşmesi olmadan hesap yok. |
-| paz-10 | Mevsimsel fiyat değişimi *(mevcut: TÜİK SDMX)* | kismi | resmi_istatistik | TÜİK producer_price aylık, hal fiyatları | Mevcut seriden mevsimsellik çıkarımı (hesap, ayrı etiket). |
+| paz-09 | Üretici–tüketici fiyat makası | baslanmadi | karma | TÜİK, TZOB fiyat farkı açıklamaları, pazarlama marjı araştırmaları | Aynı ürün-dönem eşleşmesi olmadan hesap yok. |
+| paz-10 | Mevsimsel fiyat değişimi *(mevcut: TÜİK SDMX)* | kismi | resmi_istatistik | TÜİK producer_price aylık | Mevcut seriden mevsimsellik çıkarımı (hesap, ayrı etiket). |
 
 ### P3 — Tarımsal destek ve politika (`politika`)
 

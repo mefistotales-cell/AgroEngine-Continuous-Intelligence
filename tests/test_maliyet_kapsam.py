@@ -28,7 +28,7 @@ def test_production_status_never_invents_zero(tmp_path):
     p = tmp_path / "p.csv"
     p.write_text("il,urun_anahtari,tuik_yil,tuik_uretim_ton,uretim_durumu\nA,wheat,2025,10,uretim_var\nA,orange,2025,5,uretim_var\n"
                  "B,orange,2025,0,tuik_sifir_uretim\n", encoding="utf-8")
-    pz = mk.pazar(p)
+    pz = mk.uretim_matrisi(p)
     assert mk.uretim(pz, "A", "wheat") == ("uretim_var", "2025", "10")
     assert mk.uretim(pz, "A", "maize") == ("tuik_kaydi_yok", "", "")  # kayıt yok ≠ sıfır üretim
     assert mk.uretim(pz, "A", "citrus")[0].startswith("uretim_var (alt ürün: orange")
@@ -52,7 +52,7 @@ def test_committed_matrix_matches_engine_for_sample_cells():
     """Gerçek veri regresyonu: dosyadaki hücreler motorun bugünkü sonucuyla aynı (betik yeniden çalıştırılmadan değişiklik girerse yakalanır)."""
     by = {(x["il"], x["urun_anahtari"]): x for x in rows()}
     data = ah.load()
-    pz = mk.pazar()
+    pz = mk.uretim_matrisi()
     names = {}
     for il, key in [("Çanakkale", "rice"), ("Edirne", "wheat"), ("Aydın", "olive"), ("İzmir", "potato"), ("Hatay", "avocado"),
                     ("Adana", "citrus"), ("Mersin", "citrus"), ("Ankara", "wheat")]:

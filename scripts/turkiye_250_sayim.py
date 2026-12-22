@@ -2,7 +2,7 @@
 
 Durum elle yazılmaz; şu kaynaklardan hesaplanır:
 - config/global_sources.json: hedefin `kayit` adları (source_intake okur, sunucu ve GitHub).
-- `kanal`: kayıt dışı sürekli kanallar (app.open_data borsa/uyari adımları, app.tuik_sdmx).
+- `kanal`: kayıt dışı sürekli kanallar (app.open_data uyari adımı, app.tuik_sdmx). Borsa bültenleri Çukurova Defteri deposundadır.
 - --sunucu archive/server-status.json (data dalı): sunucunun son döngüde okuyamadığı kayıtlar (`server_sources.failed`).
 
 Sınıflar: "kanalda" (en az bir kaydı ya da kanalı var), "sunucuda okunamadı" (kayıtlı ama son döngüde hepsi başarısız),
@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
-KANALLAR = {"adanatb", "gtb", "ptb", "mtb", "mgm", "mgm_zirai", "tuik_sdmx"}
+KANALLAR = {"mgm", "mgm_zirai", "tuik_sdmx"}
 
 
 def odalari_yukle(yol=None):

@@ -7,7 +7,7 @@ sunucudan çalıştır."
 
 | Ortam | Ne yapar | Ne yapmaz |
 |---|---|---|
-| Sunucu (`scripts/server/cycle.sh`, sürekli: bitince 15 dk sonra yeniden, en geç 4 saatte bir) | Kaynak okuma, açık veri toplama, borsa/MGM/piyasa, teknoloji taraması, kaynak keşfi, derin araştırma, hafıza, karşılaştırma, bilim, bilgi birikimi | Siteye ya da GitHub'a yazmaz; yalnız paket üretir |
+| Sunucu (`scripts/server/cycle.sh`, sürekli: bitince 15 dk sonra yeniden, en geç 4 saatte bir) | Kaynak okuma, açık veri toplama, MGM/AB piyasası, teknoloji taraması, kaynak keşfi, derin araştırma, hafıza, karşılaştırma, bilim, bilgi birikimi | Siteye ya da GitHub'a yazmaz; yalnız paket üretir |
 | GitHub | Sunucu paketini hazineye (`data` dalı) işler (`server-sync.yml`), inceleme kuyruğu, taslak, sağlık kontrolü, yedek, testler | Sunucu ilkesi açıkken kaynak sorgulamaz |
 
 Sitede otomatik yayın yine kapalıdır (`publish_enabled: false`). Her içerik editör onayından geçer.
@@ -42,7 +42,7 @@ Sitede otomatik yayın yine kapalıdır (`publish_enabled: false`). Her içerik 
 | `agtech-research.yml` | `periyot agtech 24` | **Yeni.** Sunucuda, günde bir; çıktı `$OUT/agtech` |
 | `source-discovery.yml` | `periyot kaynak_arama 168` | **Yeni.** Sunucuda, haftada bir; çıktı `$OUT/kaynak-arama` |
 | — (V7 §26) | `step derin_arastirma` | **Yeni.** Sunucuda, günde bir |
-| Borsa, MGM, AB piyasası, TÜİK SDMX, hedef tazeleme, küresel keşif | `step borsa/uyari/piyasa/tuik_sdmx/...` | Zaten sunucuda |
+| MGM, AB piyasası, TÜİK SDMX, hedef tazeleme, küresel keşif | `step uyari/piyasa/tuik_sdmx/...` | Zaten sunucuda |
 | `server-sync.yml`, `health-check.yml`, `backup.yml`, `test.yml`, `main-guard.yml`, `*-smoke.yml`, `pilot-report.yml` | — | GitHub'da kalır: yayın, denetim, yedek |
 | `iklim-arsiv-topla.yml`, `chirps-il.yml`, `agera5-*.yml`, `era5-land-*.yml`, `nasa-power-*.yml`, `faostat-toplu.yml`, `tuik-sdmx-*.yml` (toplu arşivler) | — | GitHub'da kalır. Büyük netCDF ve toplu indirmeler 4 GB RAM sunucuda ölçülmeden taşınmaz; ERA5/AgERA5 için CDS anahtarının sunucuda olması gerekir |
 | `pdf-tables.yml` (PyTorch'lu tablo çıkarma) | — | GitHub'da kalır. CPU torch kurulumu sunucu belleğini zorlar; ölçüm gerekli |

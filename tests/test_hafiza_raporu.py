@@ -1,0 +1,115 @@
+"""Hafıza raporu: haber ve künye bilgi sayılmaz, ölçülmeyen alan boş kalır, biten hafta bir kez saklanır."""
+from datetime import date
+import json
+
+import duckdb
+import pytest
+
+from app import hafiza_raporu as hr, panel_backend, panel_besleme
+
+
+def _arsiv(tmp_path):
+    db = tmp_path / "r.duckdb"
+    c = duckdb.connect(str(db))
+    c.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, sources JSON, origin VARCHAR, recorded DATE)")
+
+    def ekle(tur, anahtar, gun, payload, kaynak, surum="1"):
+        c.execute("INSERT INTO knowledge_entries VALUES (?, ?, ?, ?, ?, 'x', ?)",
+                  [tur, anahtar, surum, json.dumps(payload), json.dumps(kaynak), gun])
+    ekle("research", "eski", "2026-12-08", {"finding": "Verim %10 arttı", "subjects": ["Buğday"]}, ["https://a.org/1"])
+    ekle("research", "yeni", "2026-12-16", {"finding": "Su %20 azaldı", "subjects": ["buğday"]}, ["https://doi.org/10.1/x"])
+    ekle("research", "yeni", "2026-12-17", {"finding": "Su %21 azaldı", "subjects": ["buğday"]}, ["https://doi.org/10.1/x"], "2")
+    ekle("research", "kunye", "2026-12-16", {"finding": "künye: bulgu metni okunmadı", "subjects": ["buğday"]}, ["https://doi.org/10.1/y"])
+    ekle("research", "cekilen", "2026-12-16", {"finding": "Yanlış", "subjects": [], "geri_cekildi": True}, ["https://doi.org/10.1/z"])
+    ekle("technology", "t1", "2026-12-17", {"name": "Sensör", "onceki_ile_iliski": {"ilgili": ["eski"]}}, ["https://a.org/1", "https://www.a.org/2"])
+    ekle("development", "haber", "2026-12-16", {"title": "Haber"}, ["https://b.org"])
+    c.execute("CREATE TABLE server_runs (ts VARCHAR, status VARCHAR)")
+    c.executemany("INSERT INTO server_runs VALUES (?, ?)", [("20261216T000000Z", "ok"), ("20261216T010000Z", "degraded"),
+                                                          ("20261216T060000Z", "ok"), ("20261220T060000Z", "degraded")])
+    c.execute("CREATE TABLE server_source_status (ts VARCHAR, name VARCHAR, status VARCHAR)")
+    c.executemany("INSERT INTO server_source_status VALUES (?, ?, ?)", [
+        ("20261213T000000Z", "A", "ok"), ("20261216T000000Z", "A", "ok"), ("20261216T000000Z", "B", "ok"), ("20261216T000000Z", "C", "failed")])
+    c.close()
+    return db
+
+
+def test_alti_soru_kayittan_cevaplanir(tmp_path):
+    h = hr.rapor(_arsiv(tmp_path), date(2026, 12, 21))["hafta"]
+    assert (h["bas"], h["son"], h["olculen_gun"]) == ("2026-12-14", "2026-12-20", 7)
+    assert h["kaynak"] == {"okunan": 2, "ilk_kez": 1, "yeni_belge": 0}
+    assert h["bilgi"] == {"yeni": 2, "kendi_bulgusu": 0, "haber": 1, "olculmus": 1, "oneri": 0, "kunye": 1, "geri_cekilen": 1}, "sürüm ikinci kez sayılmaz"
+    assert h["destek"] == {"doi": 1, "cok_kaynak": 0, "destekli": 1, "dogrulanan_toplam": None, "dogrulanan_artis": None}
+    assert h["iliski"] == {"konu_bagi": 1, "yazili": 1}
+    assert h["sureklilik"] == {"dongu": 4, "hatasiz": 2, "hatali": 2, "hatadan_donus": 1, "en_uzun_ara_saat": 96.0}
+    assert h["buyume"] == {"once": 1, "sonra": 3} and h["sonuc"] == "destekli bilgi eklendi"
+    assert list(h["uretim"]) == list(hr.CIKTILAR) and h["uretim"]["tahmin"] is None
+
+
+def test_eksik_ay_ve_bos_gun_acikca_yazilir(tmp_path):
+    r = hr.rapor(_arsiv(tmp_path), date(2026, 12, 21))
+    assert (r["ay"]["gun"], r["ay"]["olculen_gun"]) == (30, 13)
+    assert r["gun"]["sonuc"] == "büyüme yok" and r["gun"]["bilgi"]["yeni"] == 0
+    bos = tmp_path / "bos.duckdb"
+    duckdb.connect(str(bos)).close()
+    b = hr.rapor(bos, date(2026, 12, 21))["ay"]
+    assert b["olculen_gun"] == 0 and b["kaynak"]["okunan"] is None and b["sureklilik"] is None
+
+
+def test_biten_hafta_bir_kez_saklanir(tmp_path):
+    db, gecmis = _arsiv(tmp_path), tmp_path / "gecmis.json"
+    for gun in (21, 22, 23):
+        r = hr.yaz(db, tmp_path, gecmis, date(2026, 12, gun))
+    assert [h["bas"] for h in r["haftalar"]] == ["2026-12-14"] == [h["bas"] for h in json.loads(gecmis.read_text())]
+    assert [h["bas"] for h in hr.yaz(db, tmp_path, gecmis, date(2026, 12, 28))["haftalar"]] == ["2026-12-14", "2026-12-21"]
+    assert json.loads((tmp_path / "hafiza-raporu.json").read_text())["publish_enabled"] is False
+
+
+def test_panel_raporu_gosterir_bozuk_arsivde_dusmez(tmp_path, monkeypatch):
+    db = _arsiv(tmp_path)
+    monkeypatch.setattr(panel_backend, "_research_db_path", lambda: db)
+    assert set(panel_besleme.hafiza()) >= {"gun", "hafta", "ay", "biten_hafta"}
+    bozuk = tmp_path / "bozuk.duckdb"
+    bozuk.write_bytes(b"x" * 100)
+    monkeypatch.setattr(panel_backend, "_research_db_path", lambda: bozuk)
+    assert panel_besleme.hafiza() is None
+    monkeypatch.setattr(panel_backend, "_research_db_path", lambda: tmp_path / "yok.duckdb")
+    assert panel_besleme.hafiza() is None
+
+
+def _bilgi(tmp_path, *satirlar):
+    db = tmp_path / "b.duckdb"
+    c = duckdb.connect(str(db))
+    c.execute("CREATE TABLE knowledge_entries (kind VARCHAR, key VARCHAR, digest VARCHAR, payload JSON, sources JSON, origin VARCHAR, recorded DATE)")
+    for i, (anahtar, gun, payload) in enumerate(satirlar):
+        c.execute("INSERT INTO knowledge_entries VALUES ('research', ?, ?, ?, ?, 'science', ?)",
+                  [anahtar, str(i), json.dumps({"revision": i, **payload}), json.dumps(["https://doi.org/" + payload.get("doi", "10.1/a")]), gun])
+    c.close()
+    return db
+
+
+def test_sonradan_okunan_kunye_okundugu_gun_yeni_bilgidir(tmp_path):
+    db = _bilgi(tmp_path, ("k", "2026-12-10", {"doi": "10.1/A", "finding": "künye: okunmadı"}),
+                ("k", "2026-12-20", {"doi": "10.1/A", "finding": "Verim %12 arttı"}),
+                ("baska-soru", "2026-12-20", {"doi": "10.1/a", "finding": "Verim %12 arttı"}))
+    r = hr.rapor(db, date(2026, 12, 21))
+    assert r["gun"]["bilgi"]["yeni"] == 1 and r["okunmayi_bekleyen"] == 0, "aynı DOI tek yayındır"
+    assert hr.rapor(db, date(2026, 12, 11))["gun"]["bilgi"]["kunye"] == 0, "okunan yayın artık künye değildir"
+
+
+def test_oneri_cumlesi_bilgi_sayilmaz(tmp_path):
+    db = _bilgi(tmp_path, ("k", "2026-12-20", {"finding": "Farmers should apply compost.", "finding_type": "oneri"}))
+    assert {k: v for k, v in hr.rapor(db, date(2026, 12, 21))["gun"]["bilgi"].items() if v} == {"oneri": 1}
+
+
+def test_geri_cekilen_bilgi_dusulur(tmp_path):
+    db = _bilgi(tmp_path, ("k", "2026-12-18", {"finding": "Yanlış cümle"}), ("k", "2026-12-20", {"finding": "Yanlış cümle", "geri_cekildi": True}))
+    g = hr.rapor(db, date(2026, 12, 21))["gun"]
+    assert g["bilgi"]["geri_cekilen"] == 1 and g["buyume"] == {"once": 0, "sonra": 0}
+
+
+@pytest.mark.parametrize("onceki, bugunku, sonuc", [
+    ([1, 1, 1], (2, 2), "ilerledi"), ([1, 1, 1], (2, 0), "çoğaldı, ölçülmüş oranı düştü"), ([3, 3, 3], (1, 1), "geriledi"),
+    ([1, 1, 1], (1, 1), "değişmedi"), ([0, 9, 0], (1, 1), "ilerledi"), ([0, 0, 0], (0, 0), "üretim yok"), ([], (4, 4), "kıyaslanacak dönem yok")])
+def test_gun_onceki_gunlerle_kiyaslanir(onceki, bugunku, sonuc):
+    d = lambda n, olc: {"gun": 1, "olculen_gun": 1, "bilgi": {"yeni": n, "olculmus": olc}, "destek": {"destekli": n}}
+    assert hr.kiyasla(d(*bugunku), [d(n, n) for n in onceki])["sonuc"] == sonuc

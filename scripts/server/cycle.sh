@@ -143,9 +143,6 @@ step onarim_kesfi "$PY" -m app.kaynak_kesfi "$OUT" --basarisiz "$OUT/research.du
 # Resmî alternatif kanallar (günde bir, salt okur): taşınan alan adı, haber ajansı alt alanı, www ya da dil sürümü
 # (config/kaynak_onarim_adaylari.json). 403/402 ve robots yasağı için başka uç denenmez.
 step onarim_adaylari "$PY" -m app.kaynak_kesfi "$OUT" --adaylar config/kaynak_onarim_adaylari.json --dosya onarim-adaylari.json --okuma --son "$STATE/onarim-adaylari-son.json"
-# Ticaret borsası bültenleri (Adana, Gaziantep, Polatlı; salt okur, en çok 24 saatte bir, son 5 gün): fiyatlar
-# open_data_records'a yazılır, yeni satırlar sunucu paketiyle (istatistik) GitHub'a gelir.
-step borsa "$PY" -m app.open_data borsa --archive "$OUT/research.duckdb" --out "$OUT/open-data" --son "$STATE/borsa-son.json"
 # MGM günlük tahmin ve uyarı bülteni + aylık Zirai Meteoroloji Bülteni (salt okur, her döngü; ETag değişmediyse
 # ayrıştırılmaz): uyarı metinleri ve aylık yağış/sıcaklık
 # open_data_records'a yazılır, yeni satırlar sunucu paketiyle GitHub'a gelir.
@@ -226,6 +223,15 @@ step hazine_duzen "$PY" -m app.hazine_duzen "$OUT" --db "$OUT/research.duckdb" -
 step agroengine_orchestrator "$PY" -m app.agroengine_orchestrator devir --cikti "$OUT" --kosu "$TS" --es-zamanli 5 --bellek "$STATE/ortak-bellek.sqlite" --kok "$APP"
 step run_ledger "$PY" -m app.run_ledger "$OUT"
 step motor_sayim "$PY" -m app.motor_sayim "$OUT" --adimlar "$RUN/steps.txt" --kosu "$TS"
+# Keşif motoru (22 Aralık 2026, editör yönü; günde bir): il verimi ile iklim arasındaki ilişkiyi kendi arar, tesadüfe karşı
+# sınar, bulguyu hafızaya, yeni soruyu araştırma kuyruğuna yazar. Yapay zekâ kullanmaz; veri değişmedikçe yeniden hesaplamaz.
+if [ -f "$STATE/tuik.duckdb" ]; then
+  periyot kesif_motoru 24 timeout 600 "$PY" -m app.kesif_motoru "$OUT" --tuik "$STATE/tuik.duckdb" \
+    --hazine "$OUT/research.duckdb" --durum "$STATE/kesif-motoru.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3"
+fi
+# Hafıza raporu (22 Aralık 2026, editör isteği; günde bir): son gün, hafta ve ayda kaç kaynak, bilgi, destekli bulgu, ilişki,
+# hata; hafıza büyüdü mü? Biten her haftanın raporu saklanır. Yalnız okur, yapay zekâ kullanmaz.
+periyot hafiza_raporu 24 "$PY" -m app.hafiza_raporu "$OUT" --arsiv "$OUT/research.duckdb" --gecmis "$STATE/hafiza-raporlari.json"
 # GitHub zamanlayıcısı bekçisi: yalnızca okur; sonucu (ok / gecikme / bilinmiyor) döngü kaydına ve pakete yazar.
 step github_watch "$PY" -m app.github_watch "$OUT"
 # Öz-onarım (Seviye 1+2): üst üste hata veren adım ve arama motorlarını soğuma penceresine alır, düzelince geri açar,

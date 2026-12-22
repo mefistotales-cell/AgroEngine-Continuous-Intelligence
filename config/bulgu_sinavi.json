@@ -1,0 +1,2115 @@
+{
+ "aciklama": "Bulgu kapısının (app/bulgu_kapisi.py) sınavı: yayın özetlerinden rastgele seçilip elle etiketlenmiş cümleler. \"bulgu\" çalışmanın sonucudur. Kapıdan kaçan her yeni hata, cümlesi ve doğru etiketiyle buraya eklenir; aynı hata bir daha birleştirilemez.",
+ "etiketleyen": "Etiketleri yapay zekâ verdi, uzman onayı yok. Uzman düzeltmesi geldikçe etiket güncellenir.",
+ "yarilar": {
+  "kural": "Kurallar bu cümlelere bakılarak yazıldı; doğruluk ölçüsü sayılmaz.",
+  "sinav": "İlk sürüm bu yarıyı görmeden sınandı (isabet 0,863); hatalarına bakılıp kural düzeltildi.",
+  "taze": "Düzeltilmiş kapının seçtiği ve hiç bakılmamış 90 cümle; ilk görüşte isabet 0,93 (71 cümle, ±6 puan). Sonra iki kural düzeltildi."
+ },
+ "alt_sinir": {
+  "isabet": 0.93,
+  "yakalama": 0.96
+ },
+ "cumleler": [
+  {
+   "no": 1,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.56093/potatoj.v53i1.183906",
+   "cumle": "The findings suggest that strengthening rural ICTinfrastructure, improving digital literacy, and enhancing affordability, along with reinforcing digitalagricultural extension services, are essential for promoting ICT adoption and reducing the digitaldivide among farmers."
+  },
+  {
+   "no": 2,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.4236/abb.2021.1212027",
+   "cumle": "chebula and Piper nigrum; flower buds of Syzygium aromaticum and cloves of Allium sativum were used at 5% (w/v) concentration for evaluation."
+  },
+  {
+   "no": 3,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.6090/jarq.24s23",
+   "cumle": "UH2-1A exhibited significantly reduced pathogenicity after 20 and 40 subcultures, with RCR symptom scores of 0.8 and 1.0, respectively, compared to 3.0 and 4.0 for UH2-1."
+  },
+  {
+   "no": 4,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.24425/jwld.2024.150265",
+   "cumle": "These findings demonstrate the benefits of laser levelling for enhancing rice cultivation through improved agronomic performance and water savings."
+  },
+  {
+   "no": 5,
+   "yari": "kural",
+   "etiket": "tartışmalı",
+   "doi": "10.1016/j.wsif.2021.102492",
+   "cumle": "However, by improving access to markets and technologies, household membership in POs often results in commercialization of smallholder farming, leading to women disempowerment as men take over control of the farm."
+  },
+  {
+   "no": 6,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.48165/ijapm.2023.37.3.14",
+   "cumle": "Radiographic density of Tibia medulla was found to be significantly higher (p<0.01) in low SD treatment than the other two SD treatments."
+  },
+  {
+   "no": 7,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.1016/j.agee.2022.108109",
+   "cumle": "Earlier flowering and budburst could result in phenological mismatches between plant and pollinators, alter agricultural spraying regimes, increase risk of frost exposure and exacerbate impacts of pest populations within an agroecosystem, thus it is vital to monitor advancements in flowering phenology."
+  },
+  {
+   "no": 8,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3329/bjar.v44i4.45696",
+   "cumle": "BARI Badam-9 had the highest pod geometric mean diameter and BARI Badam-8 had the highest kernel geometric mean diameter."
+  },
+  {
+   "no": 9,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.22161/ijeab.102.16",
+   "cumle": "The dietary treatments were arranged in complete randomized design and analysed for the carcass traits and economics of rearing turkey poults."
+  },
+  {
+   "no": 10,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.65822/j.pcl/2025.27",
+   "cumle": "The findings demonstrate that both RDI and SDI are highly effective strategies for sustainable olive production in water-scarce regions.RDI offers a low-cost, management-based solution, whereas SDI, despite a higher initial investment, provides superior physical water savings."
+  },
+  {
+   "no": 11,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.agwat.2026.111018",
+   "cumle": "Comparison with FAO-56 evapotranspiration estimates yielded Pearson’s r values of 0.65–0.80 and RMSE values of 1.25–2.16 mm day⁻¹, while seasonal SWL totals were close to cumulative rainfall and irrigation inputs."
+  },
+  {
+   "no": 12,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.indcrop.2026.125000",
+   "cumle": "Irrigation quota exerted the dominant positive effect on cotton yield: increasing the irrigation quota from 18 to 63 mm enhanced yield by 31.10%."
+  },
+  {
+   "no": 13,
+   "yari": "kural",
+   "etiket": "tartışmalı",
+   "doi": "10.1590/1984-70332025v25n1c10",
+   "cumle": "‘BRS 427 OL’ is a high-yield, runner-type peanut cultivar with high oleic acid content. ‘BRS 427 OL’ is recommended for cultivation in the main peanut-producing regions in Brazil."
+  },
+  {
+   "no": 14,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3126/aej.v10i0.2127",
+   "cumle": "Among the cost components, per unit cost on female labor and organic fertilizer were found to be higher in organic production system where as higher per unit cost on seed, tillage operation and male labor were found in inorganic production system."
+  },
+  {
+   "no": 15,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.22161/ijeab.92.16",
+   "cumle": "The tools used in this research included Microsoft Excel 2013, CORDEX, ArcMap 10.8, and NASA POWER software."
+  },
+  {
+   "no": 16,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/plants15172734",
+   "cumle": "The N1I2 treatment consistently produced the highest green forage yield (109,520 and 112,330 kg ha-1 in 2022 and 2023, respectively) while using approximately half the irrigation water applied to I1."
+  },
+  {
+   "no": 17,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/foods12142806",
+   "cumle": "A two-minute blanching step allowed for the reduction of pesticides content ranging from -41% to -4% with respect to the washed sample."
+  },
+  {
+   "no": 18,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.5455/faa.277118",
+   "cumle": "Percentage of spikelet sterility increased under drought stress (40% FC) especially at the panicle initiation stage resulting low grain yield."
+  },
+  {
+   "no": 19,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.atech.2026.102833",
+   "cumle": "Drought significantly reduced grain yield and biomass, while cultivar-level yield retention ranged from 0.35 to 0.63."
+  },
+  {
+   "no": 20,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3389/fsufs.2023.1052392",
+   "cumle": "Although there was no significant variation in maize yield when applied N2 and N3, however, nitrogen use efficiency (NUE) was significant (P ≤ 0.05) higher in N2 than N3 by 18.34%."
+  },
+  {
+   "no": 21,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1186/s12870-026-08503-z",
+   "cumle": "When years and cultivars were evaluated together, the highest increase in yield compared to the control group was 72.5% with the F4 application, followed by F3 (62.3%), F1 (30.3%), and F2 (30%)."
+  },
+  {
+   "no": 22,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1038/s41598-022-18905-2",
+   "cumle": "Greenhouse soil inoculation tests showed that application of OFT2, OFT5, and Cab57 cultures around soybean seeds after seed sowing significantly reduced the severity of RCR, as shown by up to 40% reduction in C."
+  },
+  {
+   "no": 23,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.33202/comuagri.1529581",
+   "cumle": "In this study, qualitative and quantitative land evaluation tools were implemented to assess the lands and to suggest the most suitable rootstocks and varieties to winemakers."
+  },
+  {
+   "no": 24,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1093/pcp/pcag170",
+   "cumle": "Furthermore, Novosphingobium strains isolated from soybean roots exhibited the ability to degrade soyasaponin Bb, suggesting that this trait confers a competitive advantage in the rhizosphere."
+  },
+  {
+   "no": 25,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.61538/huria.v33i2.2120",
+   "cumle": "Furthermore, given the negative influence of world prices, the study recommends establishing price stabilisation and risk management mechanisms such as improved market information systems, forward contracts, and export price monitoring to help producers and exporters mitigate adverse global price fluctuations and enhance the stability of export earnings."
+  },
+  {
+   "no": 26,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/ani16213390",
+   "cumle": "Among the temporal features, rise time of feeding-area goat count (RTFGC), fall time of feeding-area goat count (FTFGC), and feeding-area goat count increase rate (FGCIR) were the most informative features for distinguishing HFA from LFA."
+  },
+  {
+   "no": 27,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1094/pdis-11-16-1660-re",
+   "cumle": "In 5 of 6 years, SDS incidence and severity were lower and yield higher in the 3- and 4-year systems than in the 2-year system."
+  },
+  {
+   "no": 28,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1002/agj2.21647",
+   "cumle": "Hybrid cultivars consistently yielded higher grain yields (9.81 t ha−1) than population cultivars (7.90 t ha−1), with increase of 24.9%."
+  },
+  {
+   "no": 29,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/antiox13091132",
+   "cumle": "All juices contain bioactive compounds in considerable concentrations, indicating beverages with high antioxidant activity and, consequently, high biological potential, with the use of high trellis in vine cultivation potentially increasing concentrations."
+  },
+  {
+   "no": 30,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1186/s40793-024-00629-7",
+   "cumle": "The average yield of tobacco significantly increased by 36.16% compared to CK (P < 0.05)."
+  },
+  {
+   "no": 31,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1186/s12870-026-10305-2",
+   "cumle": "Significant positive correlations (P < 0.001) among yield, vitamin C, and K suggest that productivity can be improved without necessarily compromising these nutritional attributes, whereas negative correlations between starch/dry matter and micronutrient concentrations indicate potential compositional trade-offs."
+  },
+  {
+   "no": 32,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1002/ird.2897",
+   "cumle": "In addition, having a low additional cost (only 13.9%) in comparison with conventional subsurface drip irrigation together with a higher yield (3475 kg ha−1), WP (0.9 kg m−3) and shoot growth (35 cm), SVGTSD is more economical and feasible compared to other irrigation methods and can be extensively applied in pistachio orchards."
+  },
+  {
+   "no": 33,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1017/wet.2026.10189",
+   "cumle": "Mulch deterioration was zero for PE mulch, and GG formulations were the most durable hydromulch, with only 2-3% soil exposure at the end of the growing season."
+  },
+  {
+   "no": 34,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1002/agj2.70213",
+   "cumle": "Our findings reveal a 34% and 32% decline in planted and harvested area, respectively, alongside a 22% reduction in total production across all market segments."
+  },
+  {
+   "no": 35,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.7717/peerj.11463",
+   "cumle": "The highest P rate (52.5 kg ha-1) resulted in a significant reduction in Na+ in shoot and root of common bean."
+  },
+  {
+   "no": 36,
+   "yari": "kural",
+   "etiket": "tartışmalı",
+   "doi": "10.1017/s0031182024000519",
+   "cumle": "The Aysen Region of Chile has also reported encouraging preliminary results in reducing cyst prevalence in vaccinated sheep after 3 years of vaccination."
+  },
+  {
+   "no": 37,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.jfca.2026.109756",
+   "cumle": "Results revealed that FC9 generated a spirit with high intensity but lower complexity due to the effective synthesis of fruity esters (ethyl decanoate)."
+  },
+  {
+   "no": 38,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.1186/s12917-026-05807-y",
+   "cumle": "This study aimed to evaluate the effects of adding hemp seed meal at different levels (5%, 10%, 15%) to lamb rations on fattening performance and certain blood characteristics."
+  },
+  {
+   "no": 39,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.sajb.2024.04.049",
+   "cumle": "The bell pepper treated with 10 μM BRs significantly reduced respiration rate (∼2.3 fold), delayed weight loss (∼2.2 fold), and retained higher firmness (∼2.5 fold), total phenolic (∼1.7 fold), flavonoid (∼1.7 fold), proline (∼2 fold) and ascorbic acid content (∼2 fold) over the control fruit at the end of cold storage."
+  },
+  {
+   "no": 40,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/vetsci13050488",
+   "cumle": "Lactic acid bacteria (LAB) were 1.2 × 1012 cfu/mL in PFJM, and Lactiplantibacillus plantarum was the predominant species."
+  },
+  {
+   "no": 41,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.59331/jasd.v6i4.593",
+   "cumle": "The study therefore suggests adequate funding through cooperative farming and formal credit arrangements as this would create more opportunity for land expansion and technologically advanced water melon production in the study area."
+  },
+  {
+   "no": 42,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.1111/j.1439-037x.2007.00256.x",
+   "cumle": "In this study, the effects of Zn deficiency and drought stress on grain yield of 20 wheat cultivars (16 bread wheat, Triticum aestivum; four durum wheat, Triticum durum cultivars) were investigated over 2 years under rainfed and irrigated conditions in Central Anatolia where drought and Zn deficiency cause substantial yield reductions."
+  },
+  {
+   "no": 43,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/agronomy11020261",
+   "cumle": "The highly-consumptive and productive ‘Rabida’ and ‘Rociera’, reduced yields by DI (<40%) but were still profitable; the low-water-consumptive but still productive ‘Fortuna’, ‘Splendor’ and ‘Primoris’ represent significant water-savings (<20%) in strawberry cultivation."
+  },
+  {
+   "no": 44,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.3390/agriculture13010184",
+   "cumle": "The results reveal the following: (1) Producers and processors should manage the traceability costs for adopting blockchains to improve their brand image and gain more benefits. (2) The government should encourage supply chain agents to participate in traceability by establishing an effective reward-and-punishment mechanism."
+  },
+  {
+   "no": 45,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3389/fhort.2024.1383013",
+   "cumle": "Results indicated that the combination of Bacillus velezensis and inorganic fertilization significantly improved soil nutrient availability and enhanced plant growth, surpassing both negative (water) and positive (inorganic fertilization) controls."
+  },
+  {
+   "no": 46,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.26599/fshw.2022.9250202",
+   "cumle": "The results support the need to consider the extent of FJBs processing in future studies to adjust official nutritional recommendations for beverage consumption."
+  },
+  {
+   "no": 47,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1017/wet.2023.75",
+   "cumle": "At 14 and 28 DAP, oxyfluorfen, S–metolachlor fb oxyfluorfen, and the high rate of sulfentrazone reduced total monocotyledonous and dicotyledonous weed densities by 62% and 100%, respectively, relative to the nontreated control."
+  },
+  {
+   "no": 48,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3389/fpls.2026.1940378",
+   "cumle": "Although overall DEG numbers were similar, more candidate radiation source-associated DEGs were identified under gamma ray (373) than under electron beam irradiation (164)."
+  },
+  {
+   "no": 49,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.32717/0131-0062-2025-78-96-111",
+   "cumle": "The strategic development of seed production should be based on the principles of climate adaptability and institutional transformation, including the digitalization of varietal resource accounting and the harmonization of certification with EU requirements."
+  },
+  {
+   "no": 50,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.1016/j.agsy.2026.105119",
+   "cumle": "Subsequently, the spatial environmental potential for mitigation under the optimal substitution ratio was quantified using an extensive database of farmer survey, which encompassed 12,233 sites across the NCP."
+  },
+  {
+   "no": 51,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1186/s12870-026-09713-1",
+   "cumle": "Most macromineral concentrations met ruminant requirements, with K reaching 4.30% at Kayseri; Mg, however, declined to ~ 0.09% by the third year at Kayseri, falling below the commonly accepted adequacy threshold and indicating a possible need for supplementation."
+  },
+  {
+   "no": 52,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.1002/agg2.70502",
+   "cumle": "In this research, we used a SPAD‐502 chlorophyll meter to measure in‐season foliar symptoms of iron deficiency chlorosis (IDC) in a soybean field in south‐central Minnesota."
+  },
+  {
+   "no": 53,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.5194/aab-69-251-2026",
+   "cumle": "Dietary supplementation with organic Cr resulted in higher apparent digestibility (AD) of organic matter (OM; P < 0.05 ) and crude protein (CP; P < 0.01 ), while Cr levels ( P < 0.01 ) affected AD of OM, CP, and ether extract (EE), with the best values observed at 200 and 400 ppb of Cr."
+  },
+  {
+   "no": 54,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.2134/cftm2017.04.0025",
+   "cumle": "Core Ideas Irrigation water management practices reduced total water use 21%."
+  },
+  {
+   "no": 55,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.33545/2664844x.2025.v7.i12d.1056",
+   "cumle": "Results showed that while India’s pomegranate production increased substantially—from 587,000 tons in 2008-09 to 3,097,722 tons in 2022-23—exports fluctuated greatly, resulting in a declining share of exports relative to production."
+  },
+  {
+   "no": 56,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3906/tar-0810-15",
+   "cumle": "As a result, although yield mostly decreased and nut weight increased, especially in the 2^{nd} year ('off' year), considerable interactions among fertilizer rates were determined for only nut weight, auxin, gibberellic acid, and zeatin concentrations (P"
+  },
+  {
+   "no": 57,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.3390/crops5050059",
+   "cumle": "The PPI was defined at a 5% yield reduction threshold, which is a commonly accepted benchmark in weed science to determine the beginning of the critical period of weed interference."
+  },
+  {
+   "no": 58,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.31015/2025.4.23",
+   "cumle": "Growing maize as the second crop in Mardin province should be considered as an advantage."
+  },
+  {
+   "no": 59,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.36495/2312-0614.2022.2.15-20",
+   "cumle": "Of the 13 potato varieties tested, all (100%) were rated resistant to the usual pathotype of the cancer agent; up to 11 (Mizhhirya) and 22 (Bystrets) pathotypes, 6 varieties (46.1%) of resistant varieties were selected; 8 varieties (61.5%) resistant to 13 (Rakhiv) aggressive pathotype were found; to 18 (Yasinya) — 5 varieties of potatoes (38.4%)."
+  },
+  {
+   "no": 60,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.agwat.2015.07.005",
+   "cumle": "At Site 2, with similar soil and climatic conditions, the irrigation treatments did not affect yield and the matric potential-based management decreased WUE relative to common practices."
+  },
+  {
+   "no": 61,
+   "yari": "kural",
+   "etiket": "genel",
+   "doi": "10.1093/af/vfag042",
+   "cumle": "However, in recent years, tallow has been classified as a high-efficiency feedstock for producing sustainable aviation fuel (SAF; Calderon et al., 2024) and thus the market for tallow has skyrocketed (Figure 1)."
+  },
+  {
+   "no": 62,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/ijms21041322",
+   "cumle": "As the only the FLC gene in soybean, GmFLC-like was meaningfully retained in the soybean genome over the course of evolution, and this gene may play an important role in delaying flowering time and providing protective mechanisms against sporadic and extremely low temperatures."
+  },
+  {
+   "no": 63,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.25308/aduziraat.1906803",
+   "cumle": "The data show that global cotton production has remained around 24–25 million tons, while cultivated areas remained relatively stable and production growth was mainly driven by yield increases."
+  },
+  {
+   "no": 64,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1094/pdis-08-26-1653-pdn",
+   "cumle": "Soybean plants exhibiting stem canker-like symptoms, including brown to dark-brown stem lesions accompanied by foliar necrosis and dieback were observed in 10 of the 25 surveyed fields."
+  },
+  {
+   "no": 65,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.59128/bojans.1384971",
+   "cumle": "The results of the study showed that shading treatments possessed a protective effect on short term salinity in cherry plants."
+  },
+  {
+   "no": 66,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.5296/jas.v11i1.20437",
+   "cumle": "Seasonal price indices are higher than 100, which is the annual average index, from September to January and lower than 100 from February to August."
+  },
+  {
+   "no": 67,
+   "yari": "kural",
+   "etiket": "genel",
+   "doi": "10.1093/jipm/pmab030",
+   "cumle": "Our ability to research hemp has only recently been allowed as production was largely suspended following World War II and, as such, there has been limited opportunity to develop information for empirically-based pest management recommendations."
+  },
+  {
+   "no": 68,
+   "yari": "kural",
+   "etiket": "tartışmalı",
+   "doi": "10.1007/s13593-025-01055-w",
+   "cumle": "The higher greenhouse gas emissions of vertical farming technology systems (on average, 2.9 kg CO 2 kg −1 FW) as compared with traditional systems are discussed and compared to impacts associated with transport in longer supply chains or those caused by energy-intensive greenhouse technologies that enable cultivation in harsh environments."
+  },
+  {
+   "no": 69,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1007/s11250-026-05546-0",
+   "cumle": "Condensed tannins reduced feed conversion ratio at 21 and 28 days and abdominal fat at 42 days."
+  },
+  {
+   "no": 70,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3389/fmicb.2021.789034",
+   "cumle": "The pepper yield was increased in the WR and WB in 2019 and 2020, and in the WRB in 2020."
+  },
+  {
+   "no": 71,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.1016/j.psj.2024.104475",
+   "cumle": "The trial lasted for 7 days from d 17 to d 23, comprising 4 days of acclimatization followed by 3 days of sample collection."
+  },
+  {
+   "no": 72,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.japr.2024.100449",
+   "cumle": "Results show that for each 1% increase in SBM crude protein (CP) from 44.0% to 48.0%, SBM value increases over $19 per metric ton while reducing GHG emissions by 5.5% in poultry diets, and SBM value increases almost $16 per metric ton while reducing GHG emissions 4.8% in swine diets."
+  },
+  {
+   "no": 73,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1093/jee/toad201",
+   "cumle": "The thrips populations were not significantly reduced compared to the control, but necrotic damage was reduced significantly in spinosad-treated plots."
+  },
+  {
+   "no": 74,
+   "yari": "kural",
+   "etiket": "tartışmalı",
+   "doi": "10.1094/pdis-07-25-1494-re",
+   "cumle": "These results suggest a complex interplay of factors influencing disease dynamics, further compounded by potential interactions among the main pathogenic species."
+  },
+  {
+   "no": 75,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.1038/s41598-025-94950-x",
+   "cumle": "At the end of the study, several recommendations for the sustainable use of drinking fountains water were provided."
+  },
+  {
+   "no": 76,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.47070/ayushdhara.v11i2.1543",
+   "cumle": "The findings of the study suggested that the consumption of oranges (whether juiced or eaten whole) is safe and well tolerable for diabetics and does not substantially raise the blood glucose levels in the average diabetic, however, individualized dietary modification would be the optimal practice to achieve desired health outcomes."
+  },
+  {
+   "no": 77,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.japr.2025.100643",
+   "cumle": "Overall, greater nutrient digestion with protease supplementation may explain the transient growth improvement observed between d7-14."
+  },
+  {
+   "no": 78,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/s2095-3119(13)60247-6",
+   "cumle": "avenae was found to be lower in garlic oil blend treatment (GOB), diallyl disulfide treatment (DD) and wheat-garlic intercropping treatment (WGI) when compared to the control plots for both two varieties (P<0.01)."
+  },
+  {
+   "no": 79,
+   "yari": "kural",
+   "etiket": "genel",
+   "doi": "10.1094/pdis-93-6-0672c",
+   "cumle": "A significant reduction in yield and quality due to virus infection is now a serious economic problem (1)."
+  },
+  {
+   "no": 80,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.55885/jprsp.v4i3.446",
+   "cumle": "In addition, this research aims to formulate policy recommendations and concrete actions that can be taken by the government and other stakeholders to reduce the negative impact of El Niño."
+  },
+  {
+   "no": 81,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.55730/1300-008x.2750",
+   "cumle": "The results revealed that orange and yellow colored carrot cultivars exhibited the least decline in physiological functioning (relative water contents and dry matter) that assisted in maintaining higher yield and quality attributes in contrast to purple and black carrot cultivars."
+  },
+  {
+   "no": 82,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.21548/40-2-2770",
+   "cumle": "The total contents of anthocyanins in skins and total contents of phenolics in seeds were selected as two important indices to evaluate the maturity of polyphenols, in order to better improve the quality of grape and wine."
+  },
+  {
+   "no": 83,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.atech.2025.101276",
+   "cumle": "The study suggested Red-edge and NIR-based indices were best for predicting plant height, stomatal conductance, and yield, while chlorophyll-related indices were more effective for LAI and chlorophyll content."
+  },
+  {
+   "no": 84,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/agriculture16212400",
+   "cumle": "Decadal projections (2026–2035) across four CMIP6 models under the SSP245 and SSP585 pathways reveal that warmer conditions and elevated CO2 generally enhance yields (by 9–22%), whereas compound radiation and rainfall anomalies trigger severe water stress (>110 days) and yield penalties."
+  },
+  {
+   "no": 85,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1111/agec.12656",
+   "cumle": "Despite the high market share of wheat exporters in the Black Sea region and Russia in particular, tests on weak exogeneity suggest a leading role of the French wheat export price."
+  },
+  {
+   "no": 86,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.sjbs.2021.05.010",
+   "cumle": "The S concentration in flag leaf samples varied between 0.18 and 0.67%, 0.11-0.59% and 0.17-0.82% for central Anatolia, Çukurova and GAP regions, respectively."
+  },
+  {
+   "no": 87,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.9734/jabb/2026/v29i104454",
+   "cumle": "The findings show that combining mulching with timely hand weeding reduces crop–weed interference while improving watermelon productivity and nutrient uptake."
+  },
+  {
+   "no": 88,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3389/fpls.2017.01563",
+   "cumle": "At 28 days after harvest maturity (delayed harvest), the content of seed protein, oleic acid, sugars, seed coat boron, and seed coat lignin were higher in some of the HG lines compared with the checks, indicating a possible involvement of these seed constituents, especially seed coat boron and seed coat lignin, in maintaining seed coat integrity and protecting seed coat against physical damage."
+  },
+  {
+   "no": 89,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1017/s0021859626100914",
+   "cumle": "Among all models, the Light Gradient Boosting Machine (LightGBM) performed best in every region, with the highest accuracy in the South (R 2 = 0.79) and lower but still robust skill in the North (R 2 = 0.62)."
+  },
+  {
+   "no": 90,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1038/s41598-025-92358-1",
+   "cumle": "The study suggests that many lesser burnet genotypes have the potential to be cultivated in field agriculture and could contribute to animal nutrition in the future due to their superior characteristics."
+  },
+  {
+   "no": 91,
+   "yari": "kural",
+   "etiket": "yöntem",
+   "doi": "10.61838/kman.jpsad.3.3.1",
+   "cumle": "Introduced at 17 weeks and maintained until approximately 70% egg production, the Hybrid Feed features reduced energy density, elevated amino acids, moderate fiber, and a high proportion of coarse calcium."
+  },
+  {
+   "no": 92,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1111/jfpe.70912",
+   "cumle": "During storage at 4°C and 25°C, the film delayed increases in venison pH, total volatile basic nitrogen (TVB‐N), total viable counts, and thiobarbituric acid reactive substances."
+  },
+  {
+   "no": 93,
+   "yari": "kural",
+   "etiket": "yarım",
+   "doi": "10.15414/afz.2020.23.mi-fpap.105-111",
+   "cumle": "Poultry Science, 99(1), 2-10."
+  },
+  {
+   "no": 94,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.1016/j.heliyon.2024.e33819",
+   "cumle": "To optimize the effectiveness of agricultural subsidy policy, three methods and recommendations are proposed: increasing the overall amount of subsidies, expanding and diversifying the types of subsidies, and refining the process of disbursing subsidies."
+  },
+  {
+   "no": 95,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1007/s12571-024-01437-0",
+   "cumle": "The results suggest that small-scale farmers in eastern India experience enhanced crop commercialization when they have access to groundwater irrigation."
+  },
+  {
+   "no": 96,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.33462/jotaf.1480031",
+   "cumle": "During the harvest period, the wet basis moisture value of the upper region was 7.69%, the moisture value of the middle region was 7.56%, the moisture value of the lower region was 8.03%, and the average moisture value of the poppy stalk was calculated as 7.76%."
+  },
+  {
+   "no": 97,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.35808/ersj/3796",
+   "cumle": "Findings: The study showed that (1) rapeseed prices reacted with stronger increases than oil prices to Russia's invasion of Ukraine; (2) the volatility of rapeseed prices was significantly higher after the outbreak of war than before it, while the volatility of oil prices decreased during the same period."
+  },
+  {
+   "no": 98,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/horticulturae7110462",
+   "cumle": "Overall, the results revealed that the performance of grapevine cv. ‘Flame Seedless’ growing in agroclimatic conditions of the Pothwar region was improved as a result of the foliar application of Fe, Zn and B at 200 ppm."
+  },
+  {
+   "no": 99,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.22034/jon.2020.573890.1050",
+   "cumle": "The results show an increasing of the average soil salinity in pots to 32 dS m-1."
+  },
+  {
+   "no": 100,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/ani14101420",
+   "cumle": "Compared with the CON group, the broilers in the ZBM-2 group showed improved ADG and ADFI during the 1-21 d, 22-42 d, and 1-42 d periods (p < 0.05)."
+  },
+  {
+   "no": 101,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1038/s41598-026-67584-w",
+   "cumle": "Results revealed that 2,2-diphenyl-1-picrylhydrazyl antioxidant capacity in bas1 seeds was significantly lower than that in controls."
+  },
+  {
+   "no": 102,
+   "yari": "kural",
+   "etiket": "öneri",
+   "doi": "10.26480/sfna.01.2020.48.54",
+   "cumle": "Wheat, being a chief staple food crop for most of the underdeveloped countries, should be given emphasized to make it enriched with nutrients and minerals as in many cases, it constitutes a low level of nutritional elements."
+  },
+  {
+   "no": 103,
+   "yari": "kural",
+   "etiket": "genel",
+   "doi": "10.3390/agriculture12091333",
+   "cumle": "The evolution of agriculture was based on a compulsion to feed the growing population, and, importantly, maintain the quality and traceability of food, prevent counterfeit products, and modernize and optimize yield."
+  },
+  {
+   "no": 104,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.3390/horticulturae9040519",
+   "cumle": "The obtained results show that the spraying of HA, Brs, and SWE positively increased the shoot length, leaf area, leaf chlorophyll content, fruit set, fruit yields, and fruit physical and chemical characteristics, as well as leaf macro- or micronutrients contents compared with those untreated trees during both study years."
+  },
+  {
+   "no": 105,
+   "yari": "kural",
+   "etiket": "bulgu",
+   "doi": "10.1590/1678-992x-2017-0258",
+   "cumle": "Partial root-zone drying saves 50 % of irrigation water and increases water use efficiency of banana cv."
+  },
+  {
+   "no": 106,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.agwat.2026.110687",
+   "cumle": "Raising the lower-limit irrigation threshold during the flowering and boll-setting stage from 50% field capacity (FC) to 60% FC significantly improved root-zone soil moisture status, SPAD values, yield, and IWP."
+  },
+  {
+   "no": 107,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.55446/ije.2025.2945",
+   "cumle": "The results revealed maximum occurrence of coccinellid and spider predators in untreated control and all the treatments recorded less than 50% reduction and proved moderately safer to natural enemies."
+  },
+  {
+   "no": 108,
+   "yari": "sinav",
+   "etiket": "öneri",
+   "doi": "10.1016/j.polgeo.2020.102193",
+   "cumle": "This account demonstrates the need for greater understanding of the socio-cultural basis of ostensibly economically oriented migration regimes, the legitimation of stratification and the role of identity in negotiating temporally constrained labour migration."
+  },
+  {
+   "no": 109,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3329/pa.v30i4.46887",
+   "cumle": "The results of this study confirm the beneficial effects of compost to increase the yield and sweetness of strawberry and combination of compost and compost tea to increase the yield of tomato."
+  },
+  {
+   "no": 110,
+   "yari": "sinav",
+   "etiket": "öneri",
+   "doi": "10.1017/wsc.2024.5",
+   "cumle": "In conclusion, we suggest the inclusion of globe artichoke into crop rotation schemes in Mediterranean agroecosystems as a sustainable tool for reducing both the soil weed seedbank and aboveground weeds, thus reducing the requirement of direct weed control methods and preserving the environment."
+  },
+  {
+   "no": 111,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/agriengineering7060180",
+   "cumle": "The effectiveness of these models was evaluated using root mean square error, demonstrating an improvement in prediction accuracy of up to 20% with the inclusion of elevation data, illustrating their capability to effectively capture yield variations across different orchards."
+  },
+  {
+   "no": 112,
+   "yari": "sinav",
+   "etiket": "öneri",
+   "doi": "10.1016/s2095-3119(20)63395-0",
+   "cumle": "Meanwhile, our observations suggest that the fruits subjected to juice processing should be harvested at the late maturity stage to alleviate the “delayed bitterness” problem without compromising the antioxidant capacity and the flavonoid content in the juice."
+  },
+  {
+   "no": 113,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.still.2026.107373",
+   "cumle": "Manure substitution proves highly effective in achieving synergistic gains in soil nutrients and crop yields, particularly in soils with higher initial C:N ratio (11.6–12.8) under humid climates (MAP, 1119–1237 mm)."
+  },
+  {
+   "no": 114,
+   "yari": "sinav",
+   "etiket": "genel",
+   "doi": "10.1542/gr.51-5-57",
+   "cumle": "In an era when pediatric obesity is increasing5 and more than 50% of children ingest at least 1 serving of 100% fruit juice,6 the implication of their finding is to eliminate 100% fruit juice altogether."
+  },
+  {
+   "no": 115,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.13287/j.1001-9332.202605.016",
+   "cumle": "T4 significantly increased soil organic carbon, light fraction organic carbon, particulate organic carbon, mineral-associated organic carbon, and easily oxidizable organic carbon by 127.4%, 76.3%, 375.8%, 63.2%, and 208.2%, respectively."
+  },
+  {
+   "no": 116,
+   "yari": "sinav",
+   "etiket": "tartışmalı",
+   "doi": "10.9734/aprj/2024/v12i3251",
+   "cumle": "Thus, mechanically planted and harvested system can be recommended for potato production since it can reduce 52% labour requirement than manual method and can give higher BCR among the tested production methods."
+  },
+  {
+   "no": 117,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1002/agj2.20535",
+   "cumle": "Partial net return was increased by US$26.74 ha–1 and US$65.43 ha–1 with the middle planting date over the early and late planting dates."
+  },
+  {
+   "no": 118,
+   "yari": "sinav",
+   "etiket": "genel",
+   "doi": "10.1093/af/vfag042",
+   "cumle": "From a circular economy standpoint, rendering is critical and prevents around 60 billion pounds of material from ending up in landfills, adding over $10 billion USD to the economy annually (NARA, 2026)."
+  },
+  {
+   "no": 119,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3382/ps/pev330",
+   "cumle": "Replacement of soybean meal with CSG severely inhibited BW gain, decreased feed intake, and increased FCR in broilers during the experimental period (P ≤ 0.01)."
+  },
+  {
+   "no": 120,
+   "yari": "sinav",
+   "etiket": "yarım",
+   "doi": "10.1111/een.13395",
+   "cumle": "This study suggests that the density and damage caused by Ps."
+  },
+  {
+   "no": 121,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1186/s12870-026-08335-x",
+   "cumle": "Overall, the results indicate that early season deficit irrigation (VE-VT) combined with potassium supplementation and bacterial inoculation represents an effective integrated strategy to improve forage biomass production and water productivity in maize; however, these practices may also increase fiber fractions, potentially reducing digestibility and voluntary intake, and therefore require careful balancing of yield gains with forage quality."
+  },
+  {
+   "no": 122,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.4236/as.2020.114022",
+   "cumle": "Seven treatments included five treatments (90 kg nitrogen “N” + 30 m3 farm yard manure “FYM”/fad, 80 kg N +30 m3 FYM/fad, 70 kg N +30 m3 FYM/fad and 400 g of Cerealine + 30 m3 FYM/fad for intercropping faba bean cultivar Spanish with sugar beet cultivar Gloria) and two treatments (90 and 20 kg N/fad for solid culture of sugar beet and faba bean, respectively, as recommended mineral N fertilizer ra"
+  },
+  {
+   "no": 123,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1002/jsfa.2373",
+   "cumle": "Visual quality decreased during storage in most cases, and was correlated to initial ascorbic acid and dry matter contents."
+  },
+  {
+   "no": 124,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1007/s11250-026-05109-3",
+   "cumle": "In conclusion, replacing 50% of the diet with mulberry leaves may offer a sustainable and cost-effective strategy to improve goat productivity by supporting rumen function, fat yield, offspring weaning performance, postpartum reproductive responses, and economic returns."
+  },
+  {
+   "no": 125,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.1016/j.eja.2026.128450",
+   "cumle": "The resulting N recommendations were subsequently refined using 35-year precipitation records, preceding crop history, and tillage practices."
+  },
+  {
+   "no": 126,
+   "yari": "sinav",
+   "etiket": "tartışmalı",
+   "doi": "10.1186/s12870-026-08275-6",
+   "cumle": "Herbicidal research indicated a significant decrease of germination and seedling development in R."
+  },
+  {
+   "no": 127,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1038/s41598-026-38545-0",
+   "cumle": "These findings suggest that natural nanoemulsions, either alone or combined with MEL, may provide effective, eco-friendly approaches for reducing post-harvest losses and improving the microbiological safety of raspberry fruits."
+  },
+  {
+   "no": 128,
+   "yari": "sinav",
+   "etiket": "tartışmalı",
+   "doi": "10.1038/s41598-026-69283-y",
+   "cumle": "Foliar treatments increased fruit diameter and individual fruit weight, with T2 producing the highest total yield (36.7% increase vs."
+  },
+  {
+   "no": 129,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1038/s41598-019-52858-3",
+   "cumle": "Further, Musa-miR397 overexpression in banana significantly increased plant growth by 2-3 fold compared with wild-type but did not compromise tolerance towards Cu deficiency and NaCl stress."
+  },
+  {
+   "no": 130,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1007/s44187-026-01096-4",
+   "cumle": "Physical characteristics such as spread ratio, diameter, thickness, and weight were also affected by the inclusion of hog plum by-products, with notable decreases in spread ratio at higher substitution levels."
+  },
+  {
+   "no": 131,
+   "yari": "sinav",
+   "etiket": "genel",
+   "doi": "10.3390/agronomy11091829",
+   "cumle": "The initial change from distribution networks to pressurized ones and the shift towards drip irrigation systems was followed by improvements in irrigation scheduling, based on agrometeorological data, soil water content sensors, and remote sensing."
+  },
+  {
+   "no": 132,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.4236/ajps.2016.76091",
+   "cumle": "The maturity advanced at lower altitude with 50 percent yellow orange rind colour, 10.98 TSS/acid ratio and 4 kg/cm2 firmness from 10th November at lower altitudes whereas it was appeared in 20th November at higher altitudes."
+  },
+  {
+   "no": 133,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.32734/jocai.v5.i2-5674",
+   "cumle": "The comparative results revealed that the Hybrid-LM model with 8 neurons in the hidden layer and 3 time delays yielded higher accuracy than the NARNN-LM model with 8 neurons in the hidden layer and 3 time delays, and the SARIMA, ARIMA(0,1,3)(0,0,2)12, model, according to its lowest MSE in this study."
+  },
+  {
+   "no": 134,
+   "yari": "sinav",
+   "etiket": "öneri",
+   "doi": "10.13128/ahs-21978",
+   "cumle": "Independent of the temperature in which the ‘Lucy Brown’ iceberg lettuce will be stored, hydro cooling is recommended to prolong quality and shelf life."
+  },
+  {
+   "no": 135,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/agriculture11100966",
+   "cumle": "The results indicated that seeds primed with HA for 5 h was able to reinstate the CAT activities (25%), POD activities (50%) and reduced EC (51%) and MDA content (40%) compared with non-primed seeds, reduced the MET (from 4.3 to 3.5 days), increased FG% (from 62 to 71%), GRI (15.6–21.1) and SEP (from 35 to 54%) and (from 60 to 72%) at 50% FC level and 80% FC level, respectively."
+  },
+  {
+   "no": 136,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1111/tesg.12323",
+   "cumle": "Concomitant with the increase in total output, private agri‐food industry came to control 90 per cent of total production by 2010."
+  },
+  {
+   "no": 137,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.62029/jmaps.v38i1.khatik",
+   "cumle": "The experimental result for heterosis revealed that out of 28 hybrids, 16 hybrids recorded significant positive heterosis for latex yield per plant, nine and six hybrids recorded significant positive heterobeltiosis and economic heterosis for latex yield per plant, respectively."
+  },
+  {
+   "no": 138,
+   "yari": "sinav",
+   "etiket": "tartışmalı",
+   "doi": "10.3390/ruminants6040094",
+   "cumle": "Of the 24 participating farms, 22 used semi-intensive production systems and 2 used extensive systems."
+  },
+  {
+   "no": 139,
+   "yari": "sinav",
+   "etiket": "genel",
+   "doi": "10.3390/su11072063",
+   "cumle": "The research results can provide a scientific basis for the water and fertilizer management and drip irrigation technology of drip irrigation in seedless white grape fields in extremely arid areas and it is of great significance for the efficient use of regional water and fertilizer resources and the realization of sustainable socio-economic development in the region."
+  },
+  {
+   "no": 140,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.4081/ijas.2013.e11",
+   "cumle": "Furthermore, increasing the stocking density from 28 to 40 kg/m2 induced a state of hemodilution in higher density rate broilers, which might explain the noticeable decrease in packed cell volume (PCV)."
+  },
+  {
+   "no": 141,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.47191/etj/v10i12.30",
+   "cumle": "The yield of cutting almonds for diced products increased by 4.97% (from 80.37% to 85.34%), and slice products increased by 1.85% (from 83.35% to 85.20%)."
+  },
+  {
+   "no": 142,
+   "yari": "sinav",
+   "etiket": "yarım",
+   "doi": "10.7717/peerj.20276",
+   "cumle": "plantarum (23.20%) applied pre-harvest (p < 0.001)."
+  },
+  {
+   "no": 143,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/su132011539",
+   "cumle": "In sterile water agar-containing flasks, Bra6 + Pse2 treatment significantly (p < 0.05) increased the number of nodules, fresh weight, and dry weight of both root and shoot."
+  },
+  {
+   "no": 144,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1093/erae/jbab045",
+   "cumle": "A counterfactual analysis performed on unit labour costs between farms employing and non-employing immigrants suggests the essential role of foreign farmworkers on dairy farms’ competitiveness, which provide a cheaper source of labour."
+  },
+  {
+   "no": 145,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.9734/jabb/2026/v29i124795",
+   "cumle": "Among the treatments, α-tocopherol (1%) exhibited the most pronounced beneficial effects, improving seed germination, seedling length and amylase activity while reducing electrical conductivity, peroxidase activity, malondialdehyde content, total soluble sugars, seed coat-to-seed proportion and seed coat mechanical strength compared with the untreated aged control."
+  },
+  {
+   "no": 146,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.5958/0976-4666.2017.00023.7",
+   "cumle": "Findings revealed that organic onion production has potential to increase income by 9 percent and employment by 18 percent."
+  },
+  {
+   "no": 147,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/vetsci6020057",
+   "cumle": "AFB2 was observed in six maize samples and in one feed sample, with a maximum value of 0.5 μg/kg."
+  },
+  {
+   "no": 148,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.29303/jipp.v10i1.2843",
+   "cumle": "Findings are categorized into three main themes: (1) Entrepreneurship Education and Economic Empowerment—the program provided participants with practical skills in sheep farming and business management, leading to increased economic independence and a reported 30% rise in household income for some participants; (2) Community Collaboration and Engagement—the initiative fostered unity and collective responsibility, enhancing social cohesion through shared decision-making and mutual support; and (3) Challenges in Sustaining the Initiative—issues such as limited funding, environmental factors affe"
+  },
+  {
+   "no": 149,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.agwat.2025.109808",
+   "cumle": "Beyond this threshold, yield losses increased progressively, reaching 25 % or more at higher water deficits."
+  },
+  {
+   "no": 150,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1002/agg2.70495",
+   "cumle": "Among different irrigation techniques, drip irrigation emitted 68% less N 2 O on average than furrow or flood irrigation."
+  },
+  {
+   "no": 151,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.22271/27889289.2026.v6.i2b.358",
+   "cumle": "These results confirm that UAV-based N management is technically feasible and economically beneficial for smallholder bean production in Rwanda's precision agriculture programme."
+  },
+  {
+   "no": 152,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.agee.2026.110863",
+   "cumle": "Scenario analysis showed near-neutral or positive aboveground partial nitrogen balances achieved only under combined improvements in biomass accumulation, biological nitrogen fixation, and residue retention."
+  },
+  {
+   "no": 153,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.21423/bovine-vol55no1p26-36",
+   "cumle": "Three-hundred eight surveys (24%) were returned."
+  },
+  {
+   "no": 154,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.psj.2022.102393",
+   "cumle": "Moderate heritability estimates for FCR (h2 = 0.31) and RFI (h2 = 0.52) were observed, suggesting that proper selection programs can directly improve feed efficiency."
+  },
+  {
+   "no": 155,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.30466/vrf.2024.2024105.4229",
+   "cumle": "These findings highlighted the potential of MOS as an alternative to AGP, offering benefits such as improved feed intake, egg quality and intestinal health in laying hens at 400 ppm."
+  },
+  {
+   "no": 156,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1186/s12870-026-10584-9",
+   "cumle": "The strongest and most consistent associations occurred in a chromosome 3 region containing multiple CYP450 genes Four significant markers within this interval exhibited low-to-moderate pairwise linkage disequilibrium, suggesting that they did not collectively represent a single high-LD marker block."
+  },
+  {
+   "no": 157,
+   "yari": "sinav",
+   "etiket": "genel",
+   "doi": "10.1186/s12903-026-08289-4",
+   "cumle": "Experimental studies suggest that saliva contamination may alter the physicochemical properties of titanium surfaces, impair early cellular responses, and adversely affect the initial phase of osseointegration."
+  },
+  {
+   "no": 158,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.47163/agrociencia.v61i1.3716",
+   "cumle": "The experimental line AO-03-19-04 showed the highest green and dry forage yields across the evaluated growth stages, surpassing the commercial varieties Chihuahua and Turquesa used as controls."
+  },
+  {
+   "no": 159,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.22456/2175-2745.151469",
+   "cumle": "Tests with unseen images demonstrated significant improvements, achieving accuracies of 98.04% for \"sitting,\" 83.33% for \"standing,\" and 67.65% for \"feeding.\" The model showed effective generalization in real farm environments, supporting its potential for continuous behavioral monitoring, early welfare assessments, and decision-making in precision poultry farming."
+  },
+  {
+   "no": 160,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1080/13669870500042990",
+   "cumle": "The findings indicate that economic benefits, safety concerns, and accountability are most salient to Indian farmers' perception of the risks and benefits of Bt eggplant."
+  },
+  {
+   "no": 161,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.5281/zenodo.23479439",
+   "cumle": "The review concludes that banana peel fertilizer is a viable component of sustainable nutrient management, and identifies standardization of production protocols, field scale validation beyond the seedling stage, and economic evaluation as priority areas for future research."
+  },
+  {
+   "no": 162,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.smallrumres.2026.107960",
+   "cumle": "P lasma glucose and the activities of gamma-glutamyl transferase, alanine aminotransferase, and aspartate aminotransferase were not affected by treatment ( P > 0.05); thus, no changes were detected in the measured indicators of hepatic function."
+  },
+  {
+   "no": 163,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.36495/phss.2023.69.301-313",
+   "cumle": "Experiments were conducted with propamocarb hydrochloride 722 SC g/l, metalaxyl M + fludioxonil 10 + 25 g/l, gimexazole 360 g/l, tolklofos methyl + thiram 30 + 30%, dimethomorph + cuproxy chloride 6 + 40WP, famoxadone + cymoxanil 22.5 + 30%, Mandipropamide + Mancoceb 5 + 60%, Zoxamide + Mancoceb 8.3 + 66.7% in the growth chamber and field conditions — showed that Famoxadone + Cimoxanil 22.5 + 30% is able to protect against the disease by 100% in both experimental conditions."
+  },
+  {
+   "no": 164,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.fuel.2024.133458",
+   "cumle": "Recovering biogas through AD showed potential GHG reductions of 64 % (2.21 t CO 2 -eq/cow·year) and 69 % (0.27 t CO 2 -eq/goat·year) compared to conventional manure management practices."
+  },
+  {
+   "no": 165,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/ani16244025",
+   "cumle": "Overall, moderate CLM addition (12%) increased breast muscle development and meat taurine content in Jiaji ducks, associated with transcriptional changes in mitochondrial energy metabolism, breast muscle structure, and protein homeostasis."
+  },
+  {
+   "no": 166,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1371/journal.pclm.0000464",
+   "cumle": "The findings projected slight decreases (2%) in the Buffalo River catchment’s total water demands towards the end of the 21st century, mainly due to changes in land suitability for agriculture."
+  },
+  {
+   "no": 167,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.7160/aol.2019.110109",
+   "cumle": "The results suggest that contract farming may enable rice farmers to raise their rice income as well as household income."
+  },
+  {
+   "no": 168,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3389/fenvs.2023.1067008",
+   "cumle": "Conclusion: This study showed a declining trend in yield for future climate projections from RCP2.6 to RCP8.5, indicating that the possible impacts of higher temperatures and reduced rainfall in the projected future climate will slightly decrease wheat production in the eastern Free State."
+  },
+  {
+   "no": 169,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1017/wet.2026.10189",
+   "cumle": "Hydromulches effectively reduced weed dry biomass, except 6% CM, compared to weedy check."
+  },
+  {
+   "no": 170,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3389/fsufs.2021.676776",
+   "cumle": "Application of Bioplant at the manufacturer's recommended rate in combination with compost amended at 40 parts to 60 parts soil (v/v) saw a 47 and 90% respective significant yield increases in fresh weight and dry matter when only Bioplant was applied at the manufacturer's recommended rate."
+  },
+  {
+   "no": 171,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/agriculture14071011",
+   "cumle": "In the mAP@0.5 and F1-score, the YOLOv8n-DDA-SAM achieved 85.90% and 86.13% respectively."
+  },
+  {
+   "no": 172,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.indcrop.2026.125000",
+   "cumle": "During the flower–bell stage, a moderately extended frequency with an adequate irrigation quota (27 mm every 7 d) met peak crop water demand while limiting deep percolation losses."
+  },
+  {
+   "no": 173,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.47115/bsagriculture.1511604",
+   "cumle": "According to the overall average of the potato varieties, by the end of storage compared to pre-storage, the dry matter content of potato tubers increased by 2.72%, chip yield by 0.48%, French fries yield by 5.09%, and the a* value by 55.37%."
+  },
+  {
+   "no": 174,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.18619/2072-9146-2025-4-119-125",
+   "cumle": "In the 2024 conditions, which were more extreme for the head’s formation, the yield was lower and the losses in marketability of the products, both duringthe first harvest and during overmature standing, were more noticeable, namely, the marketability of the crop was 58.3-81.1% and 50.6-76%, respectively."
+  },
+  {
+   "no": 175,
+   "yari": "sinav",
+   "etiket": "öneri",
+   "doi": "10.1111/jpn.13257",
+   "cumle": "Ultimate long-term solution should be well-planned breeding for fertility improvement and HS tolerance."
+  },
+  {
+   "no": 176,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/horticulturae9040432",
+   "cumle": "The SSC: Acid ratio and reducing sugars were recorded as the highest with an application of SWE dip at 3000 ppm 10 DAFS."
+  },
+  {
+   "no": 177,
+   "yari": "sinav",
+   "etiket": "tartışmalı",
+   "doi": "10.71317/kjard.2.12.2026.1303",
+   "cumle": "Cotton, on the hand, takes very little nitrogen until the early square stage and its nitrogen uptake peaks between 49 and 71 days after planting."
+  },
+  {
+   "no": 178,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.22161/ijeab.92.16",
+   "cumle": "This research aims to project an increase in atmospheric temperature until 2100 in two production center areas based on climate projection models in three Representative Concentration Pathways (RCP) scenarios, as well as projecting potato crop productivity in these two locations based on climate projection results."
+  },
+  {
+   "no": 179,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/agronomy12091986",
+   "cumle": "The number of applications, active ingredients used, and residue levels in fruit were reduced very significantly with this New IPM without affecting the effectiveness in the control of the main cherry diseases (brown rot, shot-hole, and leaf-spot) and pests (European cherry fly, spotted wing drosophila, and black cherry aphid)."
+  },
+  {
+   "no": 180,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1111/jbg.70089",
+   "cumle": "For live weights a 1% increase in inbreeding was associated with 0.19% (FHom) to 1.40% (FKal old) reductions in traits mean, depending on the metric used."
+  },
+  {
+   "no": 181,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1002/agg2.70515",
+   "cumle": "Mean maize grain yield increased from 2798 kg ha − 1 under farmer practice to 4987 and 4693 kg ha − 1 under site‐specific fertilizer recommendations for sole maize and maize–cowpea intercropping, respectively, representing yield gains of 78% and 68%."
+  },
+  {
+   "no": 182,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.51258/rjh.2026.14",
+   "cumle": "Shoots and inflorescences were counted in early June on 21 vines; the yields were compared with the planned yields of the station and with the losses estimated immediately after the frost, and ripening was followed from 21 August until harvest."
+  },
+  {
+   "no": 183,
+   "yari": "sinav",
+   "etiket": "yarım",
+   "doi": "10.15414/afz.2020.23.mi-fpap.105-111",
+   "cumle": "The Journal of Nutrition, 130(10), 2409-2412."
+  },
+  {
+   "no": 184,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.3389/fagro.2026.1971898",
+   "cumle": "In-season canopy reflectance spectra, weather-derived stress indicators, and radiative transfer model (RTM)-based biophysical parameters were evaluated to determine the extent to which each information layer enhances predictive accuracy."
+  },
+  {
+   "no": 185,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.1016/j.aninu.2026.04.008",
+   "cumle": "Medium and low/nil SBM inclusion levels represented reductions of 25% and 50%, 50% and 75%, and 75% and 100% of SBM inclusions for three phases, respectively."
+  },
+  {
+   "no": 186,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.71317/kjard.2.11.2026.1137",
+   "cumle": "Eight treatments comprised an untreated control, individual bacterial inoculations, foliar application of tryptamine at 10-5 M, combined bacterial inoculation, and combinations of tryptamine with either or both bacterial strains."
+  },
+  {
+   "no": 187,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.3389/fsufs.2025.1641032",
+   "cumle": "The .csv file is saved using utf-8 encoding."
+  },
+  {
+   "no": 188,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.1007/s11250-026-05546-0",
+   "cumle": "The treatments were: PC: positive control with a growth promoter and anticoccidials; NC: negative control without growth promoter or anticoccidials; CT: NC + 0.4 g/kg condensed tannins; CT + SL: NC + CT + 0.025 g/kg of soybean lecithin; CT + SO: NC + CT + 0.075 g/kg of soybean oil."
+  },
+  {
+   "no": 189,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1017/aae.2026.10058",
+   "cumle": "Projections indicate that future climate conditions will increase rice yields by about 10% relative to 1987–2016."
+  },
+  {
+   "no": 190,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.34133/plantphenomics.0163",
+   "cumle": "The results of the experiment showed that the detection performance of DC2Net dominated state-of-the-art methods, reaching an overall accuracy at 96.73%."
+  },
+  {
+   "no": 191,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.scitotenv.2018.08.349",
+   "cumle": "Our findings show that by combining evaporative cooling practice with precision irrigation technique the heads yield can be optimized also leading to a relevant water saving (-34%)."
+  },
+  {
+   "no": 192,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1094/php-rs-14-0025",
+   "cumle": "OXTP, Zampro, Forum, V-10208, Presidio rotated with Revus, and Actigard rotated with Revus applied in the field provided extended postharvest protection compared to nontreated control."
+  },
+  {
+   "no": 193,
+   "yari": "sinav",
+   "etiket": "yarım",
+   "doi": "10.1093/af/vfab059",
+   "cumle": "To the best of our knowledge, no studies the effects of periconceptional heat stress on metabolism and immune In studies that late-gestation IUHT calves have lower concentrations of and insulin-like growth but no in or concentrations within 2 h after birth."
+  },
+  {
+   "no": 194,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.agsy.2018.11.005",
+   "cumle": "Environmental intensities expressed per kg of carcass weight produced were 21.3 ± 2.3 kg CO 2 e, 155 ± 12 g N, 50.0 ± 4.7 MJ, and 2034 ± 309 L, respectively."
+  },
+  {
+   "no": 195,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3389/frai.2026.1954661",
+   "cumle": "However, the elevated and temporally structured activity in BH colonies suggests potential advantages under cooler or otherwise suboptimal conditions, supporting the value of precision-apiculture technologies for maintaining strong, balanced colonies after pollination."
+  },
+  {
+   "no": 196,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/su17104252",
+   "cumle": "The northern case systems exhibited 67.45% higher production costs but 96.99% greater profitability per ton compared to the southern case, alongside 2.13 × 10−2 greater environmental impact."
+  },
+  {
+   "no": 197,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.14202/vetworld.2026.29-38",
+   "cumle": "T4 decreased significantly in young and middle-aged goats, with the sharpest decline in middle-aged goats (92.96 to 61.82 nmol/L; p < 0.01)."
+  },
+  {
+   "no": 198,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.3390/agriculture12122074",
+   "cumle": "Aiming at reducing seed loss rate, breakage rate and impurity rate of Chinese milk vetch during the mechanical harvesting process, through multi-parameter optimization, the best combination of working parameters was obtained: machine forward speed was 3 km·h−1, rotation speed of the threshing drum was 550 r·min−1, rotation speed of the cleaning fan was 990 r·min−1 and the scale sieve’s opening was"
+  },
+  {
+   "no": 199,
+   "yari": "sinav",
+   "etiket": "öneri",
+   "doi": "10.1007/s00335-026-10213-8",
+   "cumle": "The high level of genetic variability observed in native Anatolian sheep breeds should be conserved to support diverse breeding strategies and to mitigate potential future challenges, particularly genetic bottlenecks."
+  },
+  {
+   "no": 200,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1093/jas/skag409",
+   "cumle": "Principal component 1, PC2, PC3, and PC4 explained 39.9%, 26.3%, 19.3%, and 14.5% of the variance, respectively; PC1 was primarily associated with TDF (31.4%) and ash (29.9%), with negative contributions from CP (22.4%) and starch (16.4%), whereas PC2 was primarily associated with starch (42.4%) and CP (27.3%)."
+  },
+  {
+   "no": 201,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.soilad.2026.100111",
+   "cumle": "The results showed that the first harvester traffic substantially degraded soil physical quality, particularly in the 0.00–0.10 m layer, with increases in soil bulk density of up to 49% and reductions of 35% in saturated soil hydraulic conductivity, 28% in mesoporosity, 44% in macroporosity and 55% in relative soil aeration capacity, compared with non-trafficked soil, irrespective of the cover cro"
+  },
+  {
+   "no": 202,
+   "yari": "sinav",
+   "etiket": "genel",
+   "doi": "10.48198/njpas/26.a39",
+   "cumle": "These findings, which should be confirmed with larger sample sizes, provide useful data for nutritionists, food technologists, plant breeders and policymakers promoting Bambara groundnut in food security and nutrition interventions across Africa."
+  },
+  {
+   "no": 203,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.agee.2017.05.008",
+   "cumle": "Locally sourced varieties obtained a larger %Ndfa (65%) than the 'improved' variety Nasoko (53%)."
+  },
+  {
+   "no": 204,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.33545/2618060x.2026.v9.i9d.6502",
+   "cumle": "Grain yield increased progressively and significantly (P ≤ 0.01) with BSRN level, from 725 kg ha⁻¹ (0% recommended dose of nitrogen, RDN) to 1076 kg ha⁻¹ (100% RDN), and with nZnO concentration, peaking at 1001 kg ha⁻¹ at 50 ppm."
+  },
+  {
+   "no": 205,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.3390/ani13122043",
+   "cumle": "Breast tissues were collected for determining the expression of target genes by real-time quantitative PCR using the 2-ΔΔCt method."
+  },
+  {
+   "no": 206,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.17358/jma.17.1.42",
+   "cumle": "Augmented Dickey-Fuller (ADF) test and the Johansen cointegration technique were utilized to test the stationarity and the long-run relationship between three variables respectively."
+  },
+  {
+   "no": 207,
+   "yari": "sinav",
+   "etiket": "genel",
+   "doi": "10.3390/s24051504",
+   "cumle": "Livestock's live body dimensions are a pivotal indicator of economic output."
+  },
+  {
+   "no": 208,
+   "yari": "sinav",
+   "etiket": "tartışmalı",
+   "doi": "10.1177/0309133315598725",
+   "cumle": "Although farmers have shown an increased understanding of the soil erosion problem, SWC efforts face a host of barriers related to limited access to capital, limited benefits, land tenure insecurity, limited technology choices and technical support, and poor community participation."
+  },
+  {
+   "no": 209,
+   "yari": "sinav",
+   "etiket": "yöntem",
+   "doi": "10.1016/j.jafr.2026.103524",
+   "cumle": "This study quantified gaseous emissions from a naturally ventilated Irish dairy barn and evaluated the performance of a low-cost wireless sensor system (OTICE) against a photoacoustic gas analyser (PGA) during 90 days of winter housing."
+  },
+  {
+   "no": 210,
+   "yari": "sinav",
+   "etiket": "bulgu",
+   "doi": "10.21273/hortsci.41.4.1084c",
+   "cumle": "Drip irrigation reduced irrigation water consumption by 74% relative to microsprinkler during the entire season from May to September."
+  },
+  {
+   "no": 301,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.9734/jeai/2026/v48i44142",
+   "cumle": "Therefore, application of 20 t FYM ha-¹ yr-¹ combined with 125% RDF and foliar spray of POSHAN (T8) was found to be the most economically viable nutrient management practice for bivoltine seed crop production under tree mulberry cultivation."
+  },
+  {
+   "no": 302,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.5713/ajas.17.0834",
+   "cumle": "RESULTS: pH level decreased in the cumin groups compared to CON (p<0.05), thus inhibiting proteolytic enzymes from breaking down proteins into ammonia."
+  },
+  {
+   "no": 303,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1590/1678-4324-2023220265",
+   "cumle": "Density planting of gliricidia up to 4,348 plants ha -1 increases its photochemical efficiency and yield, but reduces light energy capture by prickly pear in intercropping, whereas its yield is not influenced by cultivation density."
+  },
+  {
+   "no": 304,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3389/fpls.2021.763525",
+   "cumle": "Compared with CF treatment, the combined application of organic liquid fertilizer and CF treatments (F0.6-F1.2) speeded the growth period of cotton by 2-7 days with increased plant height, stem diameter, functional leaf width, and more number of branches, with 9.7-23.5 and 8.4-28.5% higher total plant biomass (TPB) and reproductive organs biomass (ROB), respectively."
+  },
+  {
+   "no": 305,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.2141/jpsa.2026016",
+   "cumle": "However, from days 28 to 42, the offspring of older parents showed an increased feed intake (P < 0.05)."
+  },
+  {
+   "no": 306,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3389/fpls.2021.627313",
+   "cumle": "A 15N tracer test showed that, compared with traditional fertilizer, BCRF nitrogen utilization efficiency increased by 37.73% in peach trees under BCRF treatment significantly."
+  },
+  {
+   "no": 307,
+   "yari": "taze",
+   "etiket": "genel",
+   "doi": "10.33545/26174693.2026.v10.i1q.7285",
+   "cumle": "The review also identifies current limitations and future research needs to enhance the practical implementation of biological control in temperate fruit orchards."
+  },
+  {
+   "no": 308,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/ani16244058",
+   "cumle": "Growth performance was not significantly affected (p > 0.05), although Gain:feed (G: F) tended to decrease during days 15–28 (p = 0.06)."
+  },
+  {
+   "no": 309,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/su182111065",
+   "cumle": "The decoupling of maize yield and household income suggests intensification pathways are context-specific."
+  },
+  {
+   "no": 310,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.18697/ajfand.121.22280",
+   "cumle": "The static coefficient of friction of seeds and pods increased from 0.15 to 0.19 and 0.29 to 0.31, respectively."
+  },
+  {
+   "no": 311,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.mlwa.2021.100140",
+   "cumle": "As the first study of the issue concentrating on prices of hundreds of spatially dispersed markets for a commodity of indubitable economic significance, empirical findings show that the degree of comovements is generally higher after November 2006 but no persistent increase is observed."
+  },
+  {
+   "no": 312,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.20289/zfdergi.1140350",
+   "cumle": "In addition, seaweed applications increased the yield per tree by 11.18% in the ‘Texas’ variety and 12.12% in the ‘Nonpareil’ variety because of increasing the fruit set in almond trees."
+  },
+  {
+   "no": 313,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/agronomy16080778",
+   "cumle": "Total N content in leaves was higher in N fertilized treatments (control and P deficiency)."
+  },
+  {
+   "no": 314,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.24247/ijasrapr20189",
+   "cumle": "It is recommended that government should; strengthened technology advocacy to increase farmers participation in the programme."
+  },
+  {
+   "no": 315,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.vas.2026.100729",
+   "cumle": "Noticeable reductions were also observed in milk composition parameters, specifically for milk fat (d = -0.633), milk protein (d = -0.555), and milk lactose (d = -0.404)."
+  },
+  {
+   "no": 316,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.7896/j.3118",
+   "cumle": "However, the AKIS goes beyond the CAP support, as several additional actions and incentives under national competence are needed for a modern, knowledge-based agricultural economy and well-functioning AKIS."
+  },
+  {
+   "no": 317,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.japr.2023.100337",
+   "cumle": "The results showed that for each 1% increase in SBM CP concentration from 44.0 to 48.0% (or each 0.065% increase in total lysine from 2.75 to 3.01%) the SBM value increased on average $10.27 for swine and $12.62 for poultry per metric ton of feed."
+  },
+  {
+   "no": 318,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1038/s41598-021-91273-5",
+   "cumle": "The areas of \"Most suitable\" and \"Suitable\" areas for potato cultivation in Jilin Province were increasing, with increasing rates of 0.37 × 1,000 km2 decade-1 (R2 = 0.58, P < 0.01) and 0.20 × 1,000 km2 decade-1 (R2 = 0.28, P < 0.01), respectively, while the extent of \"Sub-suitable\" areas is decreasing, with a decreasing rate of 0.58 × 1,000 km2 decade-1 (R2 = 0.53, P < 0.05)."
+  },
+  {
+   "no": 319,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1007/s10705-021-10154-5",
+   "cumle": "Both amendments increased soil inorganic N at the sandy loam (GWC: 194%; MWC: 114%) and loamy sand (GWC: 277%; MWC: 114%) sites the month following application, but soil inorganic N concentrations quickly decreased to values similar to those of control plots."
+  },
+  {
+   "no": 320,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.3389/frai.2022.884192",
+   "cumle": "Although AI offers many benefits in farming, AI systems may raise ethical issues and risks that should be assessed and proactively managed."
+  },
+  {
+   "no": 321,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/agriculture13112111",
+   "cumle": "A considerable reduction in cereal yields was obtained in Spain which exceeded 30%."
+  },
+  {
+   "no": 322,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.7717/peerj.4001",
+   "cumle": "RESULTS: MCFAs in the form of a coconut oil increased feed intake, growth rates and the surface of nutrient absorption, promoting the anabolic action of the somatotropic axis."
+  },
+  {
+   "no": 323,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1139/cjps-2025-0064",
+   "cumle": "The combined application of vermicompost and hot compost significantly improved shoot height ( p = 0.027) and carrot root weight ( p = 0.039)."
+  },
+  {
+   "no": 324,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1111/j.1570-7458.2008.00759.x",
+   "cumle": "However, after 15 weeks, the presence of B. bassiana as an endophyte in banana tissues greatly reduced banana weevil populations and their damage to plants."
+  },
+  {
+   "no": 325,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1590/1413-7054202246002622",
+   "cumle": "The results showed that between 2011 and 2019 water erosion was reduced by 27.5%, while carbon losses were reduced by 32.7%."
+  },
+  {
+   "no": 326,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.1016/j.psj.2024.103475",
+   "cumle": "In light of increased productivity in commercial laying hens over the last few decades, the much longer lay cycle lengths already implemented in other countries, extending lay cycle lengths in Canada, should be considered with careful attention to potential environmental, economic, and animal welfare implications."
+  },
+  {
+   "no": 327,
+   "yari": "taze",
+   "etiket": "genel",
+   "doi": "10.1111/ajae.12226",
+   "cumle": "The European Union protects over 1,000 Geographical Indications for distinctive regional foods such as Parma ham and Feta cheese."
+  },
+  {
+   "no": 328,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1017/s0043933918000909",
+   "cumle": "This litter has approximately 50% lower NH3 production compared to other materials like sand and hulls, and has multiple environment-friendly disposal options."
+  },
+  {
+   "no": 329,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.jafr.2024.101171",
+   "cumle": "There were linear relationships between storage duration and WL, thermal time above a threshold temperature of 0 °C and DC and thermal time below 10 °C and CI, with higher WL, DC and CI resulting from longer storage duration and larger number of thermal times."
+  },
+  {
+   "no": 330,
+   "yari": "taze",
+   "etiket": "tartışmalı",
+   "doi": "10.5772/intechopen.113249",
+   "cumle": "The available information does not allow robust comparisons of CEA and field-based production for any of these indicators, which suggests the need for expanded and improved crop-specific data collection from existing operations and the usefulness of alternative approaches such as economic engineering."
+  },
+  {
+   "no": 331,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1111/j.1745-4530.2008.00253.x",
+   "cumle": "The first order kinetics modeling for S. cerevisiae inactivation proved that D uv values (i.e., ultraviolet decimal reduction time) ranged from 61.7 to 113.7 (R2 > 0.900), 12.2 to 40.7 (R2 > 0.930) and 12.5 to 20.7 (R2 > 0.860) min for grape, cranberry and grapefruit juices, respectively."
+  },
+  {
+   "no": 332,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.5958/2349-4433.2022.00100.3",
+   "cumle": "Further, data also showed that 75.83% respondents explained the problem of unavailability of sufficient quantity of organic manures whereas 60.0 per cent respondents faced the problem of unavailability of soil testing facility in nearby village due to interior hilly tribal areas as major constraints in adoption of soil test based fertilizer recommendation."
+  },
+  {
+   "no": 333,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.1111/ppl.12841",
+   "cumle": "Apart from seed yield, assessing the seed quality traits of concern for the stakeholders and/or consumers should be an integral part of breeding programs for developing new barley varieties with improved heat and drought stress tolerance."
+  },
+  {
+   "no": 334,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1111/pbi.14349",
+   "cumle": "Our findings demonstrate that overexpression of either GmNF-YC9 or GmSQE1 significantly enhances soybean stress tolerance, while the inhibition of SQE weakens this tolerance."
+  },
+  {
+   "no": 335,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/ani11041063",
+   "cumle": "The results showed that the incorporation of novel plant extracts and essential oils increased the milk production per ewe."
+  },
+  {
+   "no": 336,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.4067/s0718-95162018005001001",
+   "cumle": "It was concluded that the genotypes with high values for desired quality traits could be used in further oat breeding programs to improve new cultivars with stable grain yield and high quality."
+  },
+  {
+   "no": 337,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1590/rbz4720170215",
+   "cumle": "Between the months April and June, the cost of production for feedlot beef cattle showed reductions of 1.48 and 1.40% for the average and large feedlots in the State of São Paulo and 9.13% for the Goiás feedlot by the Konüs Exact Index, respectively."
+  },
+  {
+   "no": 338,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.5713/ajas.16.0508",
+   "cumle": "CONCLUSION: The results indicated that the BEO tested in the present study have shown potential to reduce enteric methane production without compromising the nutrient utilization and animal performance and could be further explored for its use as feed additive to mitigate enteric methane production in livestock."
+  },
+  {
+   "no": 339,
+   "yari": "taze",
+   "etiket": "tartışmalı",
+   "doi": "10.3390/agronomy11050855",
+   "cumle": "Se application at 25–50 mg L−1 may find, in the future, a potential application as anti-abiotic stresses for improving plant growth and productivity under saline soil condition."
+  },
+  {
+   "no": 340,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/ani12223196",
+   "cumle": "Males showed higher dry matter intake (DMI), average daily gain (ADG), mid-test metabolic weight (BW0.75), rib eye area, and rump fat thickness than females, besides spending more time drinking and eating."
+  },
+  {
+   "no": 341,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.3390/land8040070",
+   "cumle": "Hence, our findings suggest that not only is it necessary to pay greater attention to the complex question of land tenure, but that also the impact of policies implemented in the past should be examined in detail in order to develop and implement more effective measures that are sensitive to the different national and regional contexts."
+  },
+  {
+   "no": 342,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1080/09064710.2014.960889",
+   "cumle": "The results of amino acid analysis revealed that inoculation with R. sphaeroides, L. plantarum, and S. cerevisiae generally increased the contents of 17 amino acids, namely, aspartic acid, threonine, serine, glutamic acid, glycine, alanine, cysteine, valine, methionine, isoleucine, leucine, tyrosine, phenylalanine, lysine, histidine, arginine, and proline."
+  },
+  {
+   "no": 343,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.4013/base.2021.181.03",
+   "cumle": "The results showed that net margin, basic purchasing power, investment in fixed assets, circulating assets X sales margin, fixed asset turnover, net revenue, and number of members are the economic value drivers for Brazilian agricultural cooperatives."
+  },
+  {
+   "no": 344,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.5281/zenodo.7215311",
+   "cumle": "Application of 180 kg N ha-1 along with 24 t FYM ha-1gave significantly higher yield."
+  },
+  {
+   "no": 345,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1626/pps.12.168",
+   "cumle": "With increasing irrigation salinity beyond threshold (1.5 dS m-1), deficit irrigation resulted in significantly higher number of spikelets per panicle compared with flooding irrigation."
+  },
+  {
+   "no": 346,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.plaphy.2026.112062",
+   "cumle": "Correlation analysis suggested coordinated variation between anthocyanin biosynthetic gene expression and metabolite accumulation."
+  },
+  {
+   "no": 347,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.agwat.2022.108087",
+   "cumle": "Soybean yields were increased with application of irrigation either as ERI or ARI as compared to NI in all three years ranging from 20% to 79%."
+  },
+  {
+   "no": 348,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.1094/pdis-11-19-2473-sr",
+   "cumle": "However, new apple cultivars carrying durable resistances should be developed to prevent or at least slow the breakdown of resistance against races of V. inaequalis."
+  },
+  {
+   "no": 349,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/nu16060909",
+   "cumle": "At 180 min, the glucose concentration was lowered after the consumption of ABSG (p = 0.010) and FBSG (p = 0.012) compared to the Control."
+  },
+  {
+   "no": 350,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/agronomy13061644",
+   "cumle": "Seed cotton yield, WUE and IWUE were also observed to significantly increase (p < 0.05)."
+  },
+  {
+   "no": 351,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.1186/s40066-025-00599-0",
+   "cumle": "To successfully incorporate insects into livestock nutrition and optimize their use as a valuable protein source, it is important to properly understand these factors, associated challenges, as well as opportunities for optimization."
+  },
+  {
+   "no": 352,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.25303/216rjbt2080213",
+   "cumle": "The results revealed nearly a 47.71% increase in the profit of groundnuts per hectare and an excellent increase in the protein content (36.4 gm/100 gm) of the seeds."
+  },
+  {
+   "no": 353,
+   "yari": "taze",
+   "etiket": "genel",
+   "doi": "10.3390/agriengineering8120525",
+   "cumle": "Overall, the results provide a theoretical and experimental basis for evaluating spindle tooth geometry and improving the agrotechnical performance of vertical-spindle cotton harvesters."
+  },
+  {
+   "no": 354,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.vas.2026.100741",
+   "cumle": "At day 42, among the intestinal morphology parameters (duodenum, jejunum, and ileum), villus height and width increased in the groups supplemented with feed additives compared with the C group, whereas crypt depth decreased (P < 0.001)."
+  },
+  {
+   "no": 355,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.1016/j.heliyon.2023.e15222",
+   "cumle": "This needs to be addressed adequately in order to enfold the smallholders in the ambit of contracting system."
+  },
+  {
+   "no": 356,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1186/s12870-026-09911-x",
+   "cumle": "The highest grain yield was recorded in the Nonius variety (6.33 t ha- 1), while the lowest was observed in the Altıkat variety (5.17 t ha- 1), compared to the control, glycine betaine and zeatin applications increased average grain yield by 3.64% and 8.01%, respectively."
+  },
+  {
+   "no": 357,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.5338/kjea.2024.43.39",
+   "cumle": "Except for the high occurrence of ladybugs in the covered plots in early June 2018, the occurrence of ladybugs was higher in the control plots."
+  },
+  {
+   "no": 358,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.56454/vhuw7771",
+   "cumle": "Reducing irrigation levels from 5 mm per day to 2.5 mm per day at flowering produced a range of stress levels of Fv/Fm from 0.28 to 0.54."
+  },
+  {
+   "no": 359,
+   "yari": "taze",
+   "etiket": "genel",
+   "doi": "10.52783/jisem.v10i35s.9061",
+   "cumle": "Once a disease is detected, the system will provide useful suggestions such as pesticide recommendations and preventive actions in a user-friendly format."
+  },
+  {
+   "no": 360,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.33545/26180723.2026.v9.i3h.3441",
+   "cumle": "In the present study, NDVI was correlated with several remote sensing–based vegetation indices, including the Soil Adjusted Vegetation Index (SAVI), Enhanced Vegetation Index (EVI), Leaf Area Index (LAI), Difference Vegetation Index (DVI), Green Difference Vegetation Index (GDVI), Transformed Difference Vegetation Index (TDVI), and Renormalized Difference Vegetation Index (RDVI), to evaluate their"
+  },
+  {
+   "no": 361,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.22067/jam.v11i1.83466",
+   "cumle": "The economic analysis revealed that production costs for sweet-cherry were higher than sour-cherry but sweet-cherry was more profitable than sour-cherry because of premium prices for sweet-cherry."
+  },
+  {
+   "no": 362,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.31015/2025.si.7",
+   "cumle": "With decreasing plant density, yield decreased by 23.9%, quality grade index by 18.5%, gross income by 34.7%, and reducing sugars by 79.4%, while nicotine increased by 93.4%."
+  },
+  {
+   "no": 363,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1111/jfs.12206",
+   "cumle": "Propolis improved visual quality extending the sensory shelf life of celery and butternut squash at 5C."
+  },
+  {
+   "no": 364,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.20885/jielariba.vol12.iss2.art18",
+   "cumle": "ImplicationsRegional price stabilization should combine improved production planning, shorter distribution chains, stronger logistics and storage, market operations, digital price information, and coordinated action among farmers, traders, distributors, and government agencies."
+  },
+  {
+   "no": 365,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/agronomy12112606",
+   "cumle": "Cover crops sequester up to 1 t/ha/year of carbon but do not increase soil organic carbon, nor soil total nitrogen."
+  },
+  {
+   "no": 366,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.5194/aab-69-477-2026",
+   "cumle": "Caprylic acid reduced caecal C. jejuni by a pooled - 1.46 log10 CFU g-1 (95 % confidence interval (CI) - 2.50 to - 0.41 ; P = 0.006 ), with substantial heterogeneity ( I 2 = 88.1 %)."
+  },
+  {
+   "no": 367,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/plants14101465",
+   "cumle": "The results of this study indicated that, compared to XN 999, JJ 88 has a higher content of the photosynthetic pigments."
+  },
+  {
+   "no": 368,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.20546/ijcmas.2020.912.010",
+   "cumle": "Based on higher yield, CWUE, FUE and water saving, drip irrigation at 0.8 ET0 with 100% RDF was found to be the best treatment combination which may be advocated to the farmers of the Indo-Gangetic plains."
+  },
+  {
+   "no": 369,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/plants8080254",
+   "cumle": "ZnO NPs at a concentration of 1000 mg L-1 positively affected plant height, stem diameter, and chlorophyll content, and increased fruit yield and biomass accumulation compared to control and ZnSO4 treatments."
+  },
+  {
+   "no": 370,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.foodqual.2025.105577",
+   "cumle": "There were no significant differences in the economic valuation of the different oils in either experiment, indicating a dissonance between participants' declared preferences for the oils and their economic valuation."
+  },
+  {
+   "no": 371,
+   "yari": "taze",
+   "etiket": "genel",
+   "doi": "10.1515/bog-2017-0002",
+   "cumle": "The development was enhanced by European Union’s efforts to increase the proportion of energy produced from renewable sources."
+  },
+  {
+   "no": 372,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1002/agj2.21005",
+   "cumle": "The negative effects of climate change could be mitigated by early sowing, with an increased sowing density of 25% and fertilizer rate of 50% more than what is recommended."
+  },
+  {
+   "no": 373,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.13031/aea.13911",
+   "cumle": "Highlights Over the last 40 years the amount of irrigation water used by cotton in the United States has decreased while yields have increased leading to a large increase in crop water productivity (CWP)."
+  },
+  {
+   "no": 374,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.11648/j.wros.20251403.11",
+   "cumle": "Results revealed that CFI at 85%ETc achieved the highest garlic yield among deficit treatments (82.68 q/ha), while AFI at 100%ETc provided a comparable yield with significantly reduced water use."
+  },
+  {
+   "no": 375,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1038/s41598-019-44567-8",
+   "cumle": "For milk fat, benefits of organic rather than conventional management (+39% PUFA, +24% long chain omega-3 and +12% conjugated linoleic acid (CLA)) appear complementary to those from feeding rape (+43% MUFA, +10% PUFA, +40% CLA), combining to produce milk 16% lower SFA and higher in MUFA (43%), PUFA (55%) and CLA (59%)."
+  },
+  {
+   "no": 376,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.21273/hortsci.40.1.106",
+   "cumle": "These data suggest that planting date and cultivar effects on total glucosinolate concentrations in cabbage are largely independent."
+  },
+  {
+   "no": 377,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3389/fpls.2026.1951690",
+   "cumle": "Within this panel and under the conditions tested, POWR1 -Hap-1 was significantly associated with higher seed protein content and lower seed oil content."
+  },
+  {
+   "no": 378,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.psj.2025.104987",
+   "cumle": "Our findings suggest that the AS provides better welfare outcomes for hens than the CS, offering critical insights for improving both animal welfare and productivity in future housing systems."
+  },
+  {
+   "no": 379,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.21273/hortsci.41.3.509a",
+   "cumle": "When GA 3 was applied (12.5 to 125 ppm) on a naturally vernalized crop from autumn planting, early yield was substantially increased without affecting earliness."
+  },
+  {
+   "no": 380,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.3390/su9081492",
+   "cumle": "Therefore, strategies for their processing and value-added reuse are needed to enable a sustainable utilization of feedstocks and reduce the environmental burden."
+  },
+  {
+   "no": 381,
+   "yari": "taze",
+   "etiket": "yöntem",
+   "doi": "10.1016/s2095-3119(14)60867-4",
+   "cumle": "To investigate the effects of different N management practices on wheat yields and soil N2O emissions, we conducted field trials with 5 treatments of no N fertilizer (CK), farmers common N rate (AN), optimal N rate (ON), 20% reduction in optimal rate+dicyandiamide (ON80%+DCD), 20% reduction in optimal rate+nano-carbon (ON80%+NC)."
+  },
+  {
+   "no": 382,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1016/j.jplph.2018.03.001",
+   "cumle": "The results indicate that the root dry weight, boll weight, and cotton yield increased in both the drought-resistant cultivar (CCRI-45) and the drought-sensitive cultivar (CCRI-60)."
+  },
+  {
+   "no": 383,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.1111/jbg.12759",
+   "cumle": "A different landscape was observed in recent inbreeding (ROH >8 Mb), with significant increases in CHI6, CHI11 and CHI28."
+  },
+  {
+   "no": 384,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.22175/mmb.26539",
+   "cumle": "Increasing PC level elevated pH at each processing step and increased marination and cook yields (P < 0.05)."
+  },
+  {
+   "no": 385,
+   "yari": "taze",
+   "etiket": "tartışmalı",
+   "doi": "10.1590/1809-6891v22e-69609",
+   "cumle": "The production of beef cattle in tropical pastures has a high response potential with regard to the adoption of technologies to increase productivity indices."
+  },
+  {
+   "no": 386,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3390/agriculture15242619",
+   "cumle": "The findings indicate that when the tractor’s plowing speed is maintained at 5.7 km/h, both the average fuel consumption and the fuel consumption per unit area increase as the plowing depth increases."
+  },
+  {
+   "no": 387,
+   "yari": "taze",
+   "etiket": "genel",
+   "doi": "10.13080/z-a.2016.103.034",
+   "cumle": "In the 20 th century, grain yield of winter barley has increased due to advances in both breeding and crop management practices."
+  },
+  {
+   "no": 388,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.14202/vetworld.2016.1242-1247",
+   "cumle": "CONCLUSION: Ketosis and subclinical ketosis is highly prevalent metabolic disorder and has severe effect on the production status of affected animal and needs to be prevented, rather than treated, by maintaining cows in good and healthy conditions."
+  },
+  {
+   "no": 389,
+   "yari": "taze",
+   "etiket": "öneri",
+   "doi": "10.3390/ani14131908",
+   "cumle": "We recommend the wider implementation of such technologies in animal disease trials to refine experiments and guarantee the quality of experimental results."
+  },
+  {
+   "no": 390,
+   "yari": "taze",
+   "etiket": "bulgu",
+   "doi": "10.3389/fpls.2023.1215394",
+   "cumle": "Among landraces, \"751\" and \"746\" showed better performance, as evidenced by higher seed germination and seedling growth potential even at high stress levels (-0.47 and - 0.73 MPa), whereas \"747\" was the most sensitive landrace to drought stress at both tested stages."
+  }
+ ]
+}
