@@ -258,3 +258,14 @@ def test_editor_choice_label_and_reasons():
     from app import review_queue as rq
     assert rq.category_label(None) == "Editör seçsin" and rq.category_label("sorunlar") == "Sorunlar"
     assert rq.REASON_LABELS["editor_choice"].endswith("editör seçsin") and "market" in rq.REASON_LABELS["market"]
+
+
+def test_her_baslik_bir_kez_bolunur(monkeypatch):
+    """22 Aralık 2026: başlık her karşılaştırmada yeniden bölünüyordu; aday sayısının karesiyle büyüyen süre 132 saniyeye çıktı."""
+    from app import review_queue as rq
+    sayac, asil = [], rq.title_words
+    monkeypatch.setattr(rq, "title_words", lambda i: sayac.append(1) or asil(i))
+    items = {f"https://a.example/{n}": {"url": f"https://a.example/{n}", "title": f"Pamuk hasadı bölge{n} verim{n} rapor{n}", "region": "Türkiye"} for n in range(60)}
+    items["https://b.example/x"] = {"url": "https://b.example/x", "title": "Pamuk hasadı bölge7 verim7 rapor7", "region": "Türkiye"}
+    _, _, katlanan, _ = rq.select([{"url": u} for u in items], items, set())
+    assert len(sayac) == 61 and katlanan == [rq.canonical("https://b.example/x")]

@@ -184,6 +184,80 @@ def test_complete_citations_limit_and_missing_archive(tmp_path):
     assert got["completed"] == 2 and got["remaining"] == 1
 
 
+def _yazarsiz_arsiv(tmp_path, dois):
+    from app import knowledge as kn
+    db = tmp_path / "research.duckdb"
+    kn.store(db, [kn.entry("research", f"talimat:{d}|g", {"doi": d, "title": "Wheat zinc trial", "subjects": ["wheat"], "finding": "künye",
+                                                        "location": "belirtilmedi", "design": "yayın özeti"}, [f"https://doi.org/{d}"], origin="science")
+                  for d in dois], "2026-12-22")
+    return db
+
+
+def _toplu_crossref(istekler, bildirim=(), eksik=(), toplam=None):
+    """Crossref'in toplu cevabını taklit eder; tek tek sorguyu da sayar."""
+    from urllib.parse import parse_qs, urlsplit
+
+    def f(url):
+        istekler.append(url)
+        u = urlsplit(url)
+        if u.path != "/works":
+            raise ValueError("404")
+        deger = [x.split(":", 1) for x in parse_qs(u.query)["filter"][0].split(",")]
+        if deger[0][0] == "updates":
+            return {"message": {"items": list(bildirim), "total-results": len(bildirim) if toplam is None else toplam}}
+        return {"message": {"items": [{"DOI": d.upper(), "title": ["Wheat zinc trial"], "author": [{"name": "X"}]} for _, d in deger if d not in eksik]}}
+    return f
+
+
+def test_toplu_kunye_az_istekle_tamamlar(tmp_path):
+    """22 Aralık 2026: 6.655 yazarsız kayıtta DOI başına iki istek 7-8 dakika sürüyor, `intake` işini iptale götürüyordu."""
+    pytest.importorskip("duckdb")
+    db, istekler = _yazarsiz_arsiv(tmp_path, [f"10.1/n{i}" for i in range(90)]), []
+    got = sc.complete_citations(db, _toplu_crossref(istekler, [{"DOI": "10.1/geri", "update-to": [{"DOI": "10.1/N7", "type": "retraction"}]}]))
+    assert got["completed"] == 89 and got["failed"] == {"geri çekilmiş": 1} and got["remaining"] == 0
+    assert len(istekler) == 10  # 5 öbek, öbek başına 2 istek
+    assert "talimat:10.1/n7|g" not in {e["key"] for e in got["entries"]}
+
+
+def test_toplu_kunyede_donmeyen_doi_tek_tek_sorulur(tmp_path):
+    pytest.importorskip("duckdb")
+    db, istekler = _yazarsiz_arsiv(tmp_path, ["10.1/a", "10.1/b", "10.1/c,d"]), []
+    got = sc.complete_citations(db, _toplu_crossref(istekler, eksik=("10.1/b",)))
+    assert got["completed"] == 1 and got["failed"] == {"Crossref'te bulunamadı": 2}
+    assert not any("c%2Cd" in u and "/works?" in u for u in istekler)  # virgüllü DOI toplu süzgeci bozmaz
+
+
+def test_toplu_kunye_bildirim_eksikse_temiz_saymaz(tmp_path):
+    """Geri çekilme bildirimi eksik okunan öbek onaylanmaz; kayıtlar sonraki çalışmaya kalır."""
+    pytest.importorskip("duckdb")
+    got = sc.complete_citations(_yazarsiz_arsiv(tmp_path, ["10.1/a", "10.1/b"]), _toplu_crossref([], toplam=700))
+    assert not got["entries"] and got["remaining"] == 2 and "eksik geldi" in got["error"]
+
+
+@pytest.mark.parametrize("kod,kalan,istek", [(429, 90, 2), (400, 0, None)])
+def test_toplu_kunye_hatasi(tmp_path, kod, kalan, istek):
+    """Hız sınırında bir kez denenip bırakılır; bozuk DOI'li öbek (400) tek tek sorulur."""
+    pytest.importorskip("duckdb")
+    from urllib.error import HTTPError
+    db, istekler = _yazarsiz_arsiv(tmp_path, [f"10.1/n{i}" for i in range(90)]), []
+
+    def f(url):
+        istekler.append(url)
+        if "/works?" in url and "doi%3A" in url:
+            raise HTTPError(url, kod, "x", {}, None)
+        return {"message": {"items": []}} if "/works?" in url else {"message": {"title": ["Wheat zinc trial"], "author": [{"name": "X"}]}}
+    got = sc.complete_citations(db, f)
+    assert got["remaining"] == kalan and got["completed"] == 90 - kalan
+    assert istek is None or len(istekler) == istek
+
+
+def test_toplu_kunye_sure_sinirinda_durur(tmp_path):
+    pytest.importorskip("duckdb")
+    istekler = []
+    got = sc.complete_citations(_yazarsiz_arsiv(tmp_path, ["10.1/a"]), _toplu_crossref(istekler), butce_s=0)
+    assert not istekler and got["remaining"] == 1
+
+
 def test_from_citations_skips_broken_entry():
     from app.knowledge import from_citations
     good = {"kind": "research", "key": "k", "sources": ["https://doi.org/10.1/x"], "payload": {
