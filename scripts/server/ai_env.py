@@ -12,14 +12,14 @@ import sys
 
 ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"]
 # Sıra ve DeepSeek sınırları GitHub değişkenlerinden alınmaz; sunucuda sabit yazılır (editör, 14 Aralık 2026 15.56 TSİ):
-# 22 Aralık 2026: yazan DeepSeek, denetleyen Claude; Groq ve OpenRouter kodda kapalı (app/model_router.py KAPALI).
-# DeepSeek önce, Groq ikinci, sonra OpenRouter ücretsiz modelleri. DeepSeek'in 2 USD bakiye tabanı kodda
+# 22 Aralık 2026: yazan DeepSeek, denetleyen Gemini; Claude (kredisi bitti), Groq ve OpenRouter kodda kapalı (app/model_router.py KAPALI).
+# DeepSeek'in 2 USD bakiye tabanı kodda
 # kalır (app/model_draft.py). MODEL_PROVIDER yazılmaz (sırayı değiştirir).
 # Dış kaynak anahtarları (yapay zekâ değil; ücretsiz): aynı ortam dosyasına taşınır, yokluğu kurulumu durdurmaz.
 DIS_KAYNAK = ["OPENALEX_API_KEY"]
 AYARLAR = ["PAID_PROVIDERS",
            "GROQ_MODEL", "OPENROUTER_MODEL", "DEEPSEEK_MODEL", "GEMINI_MODEL", "ZERO_SPEND"]
-SABIT = {"MODEL_USAGE_DB": "/var/lib/agroengine/model-usage.duckdb", "MODEL_ORDER": "deepseek,groq,openrouter",
+SABIT = {"MODEL_USAGE_DB": "/var/lib/agroengine/model-usage.duckdb", "MODEL_ORDER": "deepseek,gemini",
          "PAID_PROVIDERS": "deepseek"}
 GECERLI = re.compile(r"^[A-Za-z0-9._:/@+=,-]+$")
 

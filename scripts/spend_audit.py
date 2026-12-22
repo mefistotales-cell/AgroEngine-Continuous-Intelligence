@@ -17,7 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.model_router import BILLABLE, REVIEWER  # noqa: E402
+from app.model_router import BILLABLE  # noqa: E402
+
+REVIEWER = "claude"  # ücretli denetçi (22 Aralık 2026'dan beri kapalı; açılırsa ihlal sayılmaz)
 
 BUTCELI = {"deepseek"}  # editör izinli, ön ödemeli ücretli sağlayıcı; günlük çağrı sınırı yok (editör, 22 Aralık 2026)
 

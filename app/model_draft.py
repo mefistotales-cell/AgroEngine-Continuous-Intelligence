@@ -44,6 +44,16 @@ def _announce(provider,model):
 
 HESAP_ADI=re.compile(r" in organization `[^`]*`(?: service tier `[^`]*`)?")
 
+def google_dakikalik(hata):
+    """Gemini dakikalık sınırda da "exceeded your current quota" der; ayrım yalnız ayrıntıdaki quotaId'dedir. Dakikalıksa yönlendiricinin
+    beklemesi için ortak biçimde yazılır, değilse None (günlük kota: model bu çalışmada atlanır)."""
+    ayrinti=[a for a in hata.get("details") or [] if isinstance(a,dict)]
+    kota=[str(i.get("quotaId") or "") for a in ayrinti for i in a.get("violations") or [] if isinstance(i,dict)]
+    if not kota or not all("PerMinute" in k for k in kota):
+        return None
+    sn=next((str(a["retryDelay"]) for a in ayrinti if re.fullmatch(r"\d+(?:\.\d+)?s",str(a.get("retryDelay") or ""))),"30s")
+    return f"Rate limit per minute. Please try again in {sn}"
+
 def _post(url,body,headers,timeout=60):
     req=urllib.request.Request(url,data=json.dumps(body).encode(),headers=headers|{"content-type":"application/json"},method="POST")
     try:
@@ -52,7 +62,7 @@ def _post(url,body,headers,timeout=60):
     except urllib.error.HTTPError as e:  # durum kodu ve sağlayıcının kısa hata iletisi (anahtar içermez)
         try:
             detail=json.loads(e.read(20_000)).get("error",{})
-            detail=detail.get("message","") if isinstance(detail,dict) else str(detail)
+            detail=google_dakikalik(detail) or detail.get("message","") if isinstance(detail,dict) else str(detail)
         except Exception:
             detail=""
         # Kuruluş ve hizmet adı atılır: 200 harflik ileti onlarla doluyor, "try again in 26.6s" bölümü kesiliyordu (22 Aralık 2026).
