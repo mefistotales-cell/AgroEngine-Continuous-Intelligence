@@ -144,7 +144,7 @@ def _kunye(e):
 
 def bulgular(sorun, kayitlar, hafiza) -> tuple[list[dict], set[str]]:
     """Sorun için araştırılmış yayınlar önce, sonra hazinenin bütününden ilgili kayıtlar. Dönüş: (bulgu, cevaplanan görev)."""
-    desen = re.compile(rf"sor-{re.escape(sorun['id'])}-\d{{6}}(-e[0-9a-f]{{8}})?")
+    desen = re.compile(rf"sor-{re.escape(sorun['id'])}-\d{{6}}(-e[0-9a-f]{{8}}|-q\d{{3}})?")
     dogrudan = [e for e in kayitlar if e["kind"] == "research" and e["sources"] and desen.fullmatch(str(e["payload"].get("gorev_id") or ""))]
     dogrudan.sort(key=lambda e: (e["payload"].get("measured_effects") or 0, str(e["recorded"]), e["key"]), reverse=True)
     out, gorulen = [], set()
@@ -222,7 +222,7 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
     kuyruk = Queue.load(kuyruk_db)
     rapor = {"sorun": 0, "aday": 0, "cozum": 0, "yenilenen": 0, "guncel": 0, "kaynak_bekliyor": [], "denetimden_gecmedi": 0,
              "hata": 0, "bekleyen": 0, "yeni_arastirma": 0, "publish_enabled": False}
-    sorunlar = json.loads(arastirma_kuyrugu.SORUN_DOSYASI.read_text(encoding="utf-8"))["sorunlar"]
+    sorunlar = arastirma_kuyrugu.tum_sorunlar()
     rapor["sorun"] = len(sorunlar)
     kayitlar, hafiza = knowledge.latest(hazine_db, kinds=["research"]), Hafiza.ac(hazine_db)
     basla, ek = time.monotonic(), []
@@ -264,8 +264,11 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
             ek += ek_gorevler(s, ay, cikti["yazi"]["bilinmeyenler"])
     # Hedef ölçüsü (config/targets.json, solved_problems): denetimden geçmiş yazısı olan sorunlar. Yenileme denemesi başarısız
     # olursa önceki yazı görevde kalır, sorun yeniden "çözülmemiş" sayılmaz.
-    rapor["cozulen"] = sorted(s["id"] for s in sorunlar
-                              if ((kuyruk.get(TUR, s["id"]) or {}).get("result") or {}).get("status") == "editor_review")
+    # Sistemin sonradan bulduğu sorunlar 31'lik hedefe karışmaz, ayrı sayılır.
+    cozulen = sorted(s["id"] for s in sorunlar
+                     if ((kuyruk.get(TUR, s["id"]) or {}).get("result") or {}).get("status") == "editor_review")
+    rapor["cozulen"] = [x for x in cozulen if not x.startswith("bulunan-")]
+    rapor["cozulen_bulunan"] = [x for x in cozulen if x.startswith("bulunan-")]
     kuyruk.save()
     if gorev_db and ek:
         rapor["yeni_arastirma"] = arastirma_kuyrugu.uret(gorev_db, ek, simdi)["yeni"]

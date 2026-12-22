@@ -164,7 +164,7 @@ def cozum_hedefi() -> dict:
     with panel_rbac.rbac_db() as con:
         con.execute(DDL)
         satirlar = con.execute("SELECT b.konu, c.status FROM otomatik_besleme b LEFT JOIN contents c ON c.id = b.icerik_id "
-                               "WHERE b.tur = 'cozum'").fetchall()
+                               "WHERE b.tur = 'cozum' AND b.konu NOT LIKE 'cozum|bulunan-%'").fetchall()
     return {"sorun": toplam, "yazi": len({k for k, _ in satirlar}),
             "onayli": len({k for k, durum in satirlar if durum in ("onaylandi", "yayimlandi")})}
 

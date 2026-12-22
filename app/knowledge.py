@@ -355,10 +355,16 @@ def store(db_path, entries, day):
         before = db.execute("SELECT count(*) FROM knowledge_entries").fetchone()[0]
         db.execute("BEGIN TRANSACTION")
         try:
+            # Toplu yazım: binlerce kayıt tek tek yazılınca bir dakikayı buluyordu. Aynı kimlikte ilk kayıt kalır.
+            tekil = {}
             for e in entries:
-                db.execute("INSERT OR IGNORE INTO knowledge_entries VALUES (?,?,?,?,?,?,?)",
-                           [e["kind"], e["key"], e["digest"], json.dumps(e["payload"], ensure_ascii=False),
-                            json.dumps(e["sources"]), e["origin"], day])
+                tekil.setdefault((e["kind"], e["key"], e["digest"]), e)
+            if tekil:
+                satir = [(*k, json.dumps(e["payload"], ensure_ascii=False), json.dumps(e["sources"]), e["origin"])
+                         for k, e in tekil.items()]
+                db.execute("INSERT OR IGNORE INTO knowledge_entries SELECT unnest(?::VARCHAR[]), unnest(?::VARCHAR[]), "
+                           "unnest(?::VARCHAR[]), unnest(?::VARCHAR[])::JSON, unnest(?::VARCHAR[])::JSON, unnest(?::VARCHAR[]), "
+                           "?::DATE", [*map(list, zip(*satir)), day])
             db.execute("COMMIT")
         except Exception:
             db.execute("ROLLBACK")
@@ -752,6 +758,16 @@ def from_cozum_kesfi(output, en_cok_gorev=5):
     return out
 
 
+def yeni_olanlar(db_path, kayitlar):
+    """Hazinede aynı sürümü bulunmayan kayıtlar: binlerce kayıtlık sabit veri kümesi her döngüde yeniden yazılmaz."""
+    if not kayitlar or not Path(db_path).exists():
+        return kayitlar
+    with open_archive_db(str(db_path)) as db:
+        db.execute(DDL)
+        var = set(db.execute("SELECT key, digest FROM knowledge_entries WHERE kind = 'research'").fetchall())
+    return [e for e in kayitlar if (e["key"], e["digest"]) not in var]
+
+
 def run(output, db_path=None, curated=None, reviewed=None, day=None, kesif_besle=False):
     p = Path(output)
     day = day or date.today().isoformat()
@@ -774,6 +790,8 @@ def run(output, db_path=None, curated=None, reviewed=None, day=None, kesif_besle
         closures, rejected = closures + more, list(rejected) + list(more_rejected)
     hazine = db_path or p / "research.duckdb"
     cekilen = geri_cekilenler()
+    from app import soru_talimati
+    entries += yeni_olanlar(hazine, soru_talimati.kayitlar())
     entries = [e for e in entries if (e["kind"], e["key"]) not in cekilen] + from_withdrawals(hazine)
     result = store(hazine, entries + closures, day)
     inv = inventory()

@@ -27,6 +27,7 @@ Ağ, yapay zekâ ya da yayın yoktur.
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
 import sys
 from contextlib import contextmanager
@@ -371,6 +372,16 @@ def kesif_kaydet(db, gorev_id, sahip, sonuc, simdi=None):
     return {"durum": durum_, "deneme": o["deneme"], "aday": min(len(sonuc["adaylar"]), KESIF_ADAY_UST)}
 
 
+def tum_sorunlar(dosya=SORUN_DOSYASI) -> list[dict]:
+    """Editörün 31 sorunu ve sistemin haberlerden bulduğu yeni sorunlar (app/sorun_avcisi.py; BULUNAN_SORUNLAR ortam değişkeni)."""
+    liste = json.loads(Path(dosya).read_text(encoding="utf-8"))["sorunlar"]
+    ek = os.environ.get("BULUNAN_SORUNLAR")
+    if ek and Path(ek).exists():
+        var = {s["id"] for s in liste}
+        liste += [s for s in json.loads(Path(ek).read_text(encoding="utf-8"))["sorunlar"] if s["id"] not in var]
+    return liste
+
+
 def sorun_gorevleri(simdi=None, dosya=SORUN_DOSYASI):
     """Çiftçi sorunları → "neden ve çözüm" görevleri. Ayda bir yeniden açılır ki yeni çözümler izlensin."""
     ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
@@ -379,7 +390,7 @@ def sorun_gorevleri(simdi=None, dosya=SORUN_DOSYASI):
              "gerekce": "Nedenler: " + " ".join(s["neden_sorulari"]) + " Çözüm yönleri: " + "; ".join(s["cozum_yonleri"]),
              "oncelik": "P0", "eksiklik": "baslanmadi", "onerilen_kaynaklar": [], "talep_eden": "editor",
              "basari_olcutu": "Sorunun nedenini açıklayan ve denenmiş çözüm gösteren kaynaklı kayıt"}
-            for s in json.loads(Path(dosya).read_text(encoding="utf-8"))["sorunlar"]]
+            for s in tum_sorunlar(dosya)]
 
 
 def yurutucu_gorevleri(kayit):
