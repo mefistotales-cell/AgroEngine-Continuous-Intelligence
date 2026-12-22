@@ -143,6 +143,20 @@ def coverage(results, active_count):
             "failure_reasons": dict(Counter(r["reason"].split(":")[0].split(" (")[0] for r in results if r["status"] != "verified"))}
 
 
+OZET_ADAY = 20
+
+
+def ozet(report):
+    """Sunucu paketine ve panele giden kısa özet (`ozet.json`): kaç aday doğrulandı, en yeni yayınlayan ilk 20 aday.
+    Kaynak kendiliğinden açılmaz; kayda ekleme PR ile olur."""
+    ok = sorted((r for r in report["results"] if r["status"] == "verified"), key=lambda r: r.get("latest") or "", reverse=True)
+    c = report["coverage"]
+    return {"date": report["date"], "bakilan": c["checked"], "dogrulanan": c["verified"], "elenen": c["failed"],
+            "elenme_nedenleri": c["failure_reasons"],
+            "adaylar": [{k: r.get(k) for k in ("name", "homepage", "feed_url", "country", "language", "kind", "items", "latest")}
+                        for r in ok[:OZET_ADAY]], "publish_enabled": False}
+
+
 def run(output, candidates_path=None, registry_path=None, workers=12):
     candidates_path = candidates_path or ROOT / "config/source_candidates.json"
     registry_path = registry_path or ROOT / "config/global_sources.json"
@@ -153,6 +167,7 @@ def run(output, candidates_path=None, registry_path=None, workers=12):
     p = Path(output)
     p.mkdir(parents=True, exist_ok=True)
     (p / "source-verification.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    (p / "ozet.json").write_text(json.dumps(ozet(report), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"coverage": report["coverage"]}, ensure_ascii=False))
     for r in results:  # iş akışı kaydından PR'a aktarılabilsin diye tek satır
         if r["status"] == "verified":

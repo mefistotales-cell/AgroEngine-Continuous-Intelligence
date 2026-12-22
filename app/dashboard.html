@@ -847,7 +847,8 @@ async function loadHealth() {
     card('Veri Gecikmesi', d.data_lag_hours === null ? 'Ölçülmedi' : d.data_lag_hours + ' saat'),
     card('Kayıtlı Motor', d.registered_engines_count),
     card('MZA Snapshot', d.mza_snapshot.ready ? 'Hazır' : 'Hazır değil'),
-    card('Motor Bekçisi', !d.motor_bekcisi ? 'Veri yok' : d.motor_bekcisi.bulgu ? d.motor_bekcisi.bulgu + ' kusur' : 'Kusur yok')
+    card('Motor Bekçisi', !d.motor_bekcisi ? 'Veri yok' : d.motor_bekcisi.bulgu ? d.motor_bekcisi.bulgu + ' kusur' : 'Kusur yok'),
+    card('Yeni Kaynak Adayı', d.kaynak_arama ? d.kaynak_arama.dogrulanan : 'Veri yok')
   );
   const body = $('health-body');
   body.replaceChildren();
@@ -857,6 +858,12 @@ async function loadHealth() {
     body.append(el('h3', 'Yapay zekâ ve motorlar (son 7 gün)'));
     body.append(renderTable(['Motor', 'Çağrı', 'Kabul', 'Geri çevrilen', 'En sık hata'],
       ai.map(m => [m.motor, m.cagri, m.kabul, m.ret, m.sik_hata[0] || '-'])));
+  }
+  const adaylar = (d.kaynak_arama || {}).adaylar || [];
+  if (adaylar.length) {
+    body.append(el('h3', 'Doğrulanan yeni kaynak adayları (' + d.kaynak_arama.date + ')'));
+    body.append(renderTable(['Kaynak', 'Ülke', 'Adres', 'Son yayın'],
+      adaylar.map(a => [a.name, a.country || '-', a.homepage, a.latest ? a.latest.slice(0, 10) : '-'])));
   }
   const dbKeys = Object.keys(d.db_sizes_bytes || {});
   if (dbKeys.length) {

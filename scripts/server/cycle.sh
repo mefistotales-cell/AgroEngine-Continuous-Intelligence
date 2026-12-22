@@ -202,9 +202,8 @@ step acik_veri "$PY" -m app.open_data kuresel --archive "$OUT/research.duckdb" -
 # Tarım teknolojisi taraması (agtech-research.yml'nin sunucu karşılığı; günde bir): son 30 günün yayınları, editör
 # inceleme dosyaları $OUT/agtech altında. Yayın yok.
 periyot agtech 24 bash -c '"$0" -m app.agtech_discovery "$1/agtech/discovery.json" --since "$(date -u -d "29 days ago" +%F)" && "$0" -m app.agtech_catalog "$1/agtech/discovery.json" "$1/agtech" && "$0" -m app.agtech "$1/agtech"' "$PY" "$OUT"
-# Beş soru (ağsız): teknoloji kaydı ve Türkiye boyutu. Eksik soru kanıt gerekli kalır. Karar dosyası yazılmaz.
-step bes_soru "$PY" -m app.bes_soru "$OUT/bes-soru"
-# Kaynak keşfi (source-discovery.yml'nin sunucu karşılığı; haftada bir): yeni kaynak adayları $OUT/kaynak-arama altında.
+# Kaynak keşfi (source-discovery.yml'nin sunucu karşılığı; haftada bir): yeni kaynak adayları $OUT/kaynak-arama altında,
+# özeti sunucu paketiyle panele gelir. Kaynak kendiliğinden açılmaz.
 periyot kaynak_arama 168 "$PY" -m app.source_discovery "$OUT/kaynak-arama"
 # V7 sunucu doğrulaması (haftada bir, salt okur): eksik ürünlerin AGROVOC kavramı ve talimat dergilerinin OpenAlex kaydı;
 # rapor sunucu paketiyle gelir, yapılandırmaya ekleme editör PR'ıyla.
