@@ -39,6 +39,7 @@ BASLIK_SINIRI = (20, 160)
 TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sayısı: üstündeyse aynı bilgi yineleniyordur
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
 AZ_CIKARMA, EN_COK_CIKARMA = 2, 0.2
+EN_COK_BOSLUK, BOS_PARAGRAF = 4, 90  # bundan çok cümlesi çıkan ya da tek kısa cümlelik paragrafı kalan yazı tamamlanır (bosluk)
 USLUP = ("Rapor dili var", '"-mıştır, -maktadır"')  # doğruluk değil üslup kusuru: son turda yazıyı düşürmez, editöre not olur
 DENETIM_BOYU, DENETIM_CIKTI = 20000, 2500  # denetçinin yazıyı kesilmeden okuduğu istek (karakter) ve cevap payı
 OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
@@ -108,6 +109,7 @@ SISTEM = (
     "UYGULANABİLİRLİK\n"
     "- Okur yazıyı bitirdiğinde ne yapacağını bilmeli: yöntem hangi üründe, hangi illerde, hangi koşulda uygulanır; işe kim başlar, ne gerekir, hangi "
     "sırayla ne yapılır, sonuç nerede görülür. Kaynaktaki uygulama biçimini, zamanını ve koşulunu günlük dille ver.\n"
+    "- notlar içinde birlesen_sonuclar varsa yazının ipi odur: iki ayrı bilginin birleşince neyi açtığını anlat; bunu araştırma sonucu gibi değil, olasılık kipiyle yaz.\n"
     "- notlar içinde yeni_fikir varsa öneriler bölümünde onu anlat: denenmişlerin birleşmesinden doğan yeni yol, neyi iyileştirebilir, küçük alanda nasıl sınanır.\n"
     "- Küçük işletmenin de yapabileceği yolu göster: küçük alanda deneme, ortak makine, birlik ya da kooperatifle uygulama.\n"
     "TÜRKİYE\n"
@@ -482,7 +484,52 @@ def kalan_yazi(gorev: dict | None, girdi: str) -> dict | None:
     return kalan if coz(json.dumps(kalan["yazi"])) else None
 
 
+def _bos_paragraf(metin: str) -> bool:
+    """Cümleleri çıkmış, yalnız bağlantısı kalmış paragraf: "Üçüncü çözüm sürü yönetimidir." """
+    c = sentences(metin)
+    return len(c) == 1 and len(atifsiz(metin)) < BOS_PARAGRAF
+
+
+def _bos_paragraflar(y: dict) -> list[str]:
+    return [p.strip() for b in y["bolumler"] for p in b["metin"].split("\n") if p.strip() and _bos_paragraf(p)]
+
+
+def bosluk(y: dict, cikan: list[str]) -> list[str]:
+    """Onarımın bıraktığı boşluklar, yazara düzeltme olarak. Az cümle çıkmış ve paragraflar doluysa boş."""
+    bos = _bos_paragraflar(y)
+    if len(cikan) <= EN_COK_BOSLUK and not bos:
+        return []
+    return [*(f"Bu paragraf yarım kaldı; kaynaklardaki bilgiyle tamamla ya da bir önceki paragrafa bağla: {p}" for p in bos),
+            "Yazıdan şu hatalı cümleler çıkarıldı, bıraktıkları boşluğu kaynaklarda gerçekten yazan bilgiyle doldur ve akışı yeniden bağla; bu cümleleri yineleme: "
+            + " | ".join(c[:200] for c in cikan[:15])]
+
+
+def _dolu_bolum(b: dict) -> dict:
+    """Bölümü yarım paragraf olmadan verir; bölümde başka paragraf yoksa dokunmaz (başlık boş kalmasın)."""
+    dolu = [p for p in b["metin"].split("\n") if p.strip() and not _bos_paragraf(p)]
+    if not dolu or not any(p.strip() and _bos_paragraf(p) for p in b["metin"].split("\n")):
+        return b
+    return {**b, "metin": "\n".join(dolu), "kaynak": atiflar("\n".join(dolu))}
+
+
 def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None) -> dict:
+    """Yazı üretir (_yaz). Onarım yazıda boşluk bıraktıysa yazar bir kez tamamlar, süzgeç ve denetçi yeniden bakar. Tamamlanan hâli geçmezse
+    ilk hâli durur; yarım paragraf iki durumda da okura gitmez (22 Aralık 2026: 21 yazının altısında yediden çok cümle çıkmıştı)."""
+    ilk = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, kalan)
+    eksik = bosluk(ilk["yazi"], ilk["cikan"])
+    if eksik and not (bitis and time.monotonic() > bitis):
+        try:
+            yeni = _yaz(plan, kaynaklar, notlar, rota, denetci, bitis, {"yazi": ilk["yazi"], "duzeltmeler": eksik, "yazar": ilk["denetim"].get("writer")})
+            if len(bosluk(yeni["yazi"], yeni["cikan"])) < len(eksik) or len(yeni["cikan"]) < len(ilk["cikan"]):
+                ilk = {**yeni, "tamamlandi": True}
+        except RuntimeError:
+            pass  # süre ya da sağlayıcı: denetimden geçmiş ilk hâli elde
+        except YaziReddi:
+            pass
+    return {**ilk, "yazi": {**ilk["yazi"], "bolumler": [_dolu_bolum(b) for b in ilk["yazi"]["bolumler"]]}}
+
+
+def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None) -> dict:
     """Yazı üretir; geçmezse YaziReddi, sağlayıcı ya da süre yetmezse YaziBekliyor (ilk çağrı hiç cevap vermediyse RuntimeError).
     bitis (time.monotonic): bu andan sonra yeni düzeltme turu başlamaz. kalan: önceki döngüde yarım kalan yazı (aynı kaynaklarla)."""
     not_metni = _sayi_metni(notlar)
@@ -564,4 +611,4 @@ def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
             "govde": atifsiz(govde(y)) + "\n\nKaynaklar\n" + "\n".join(f"{i}. {kunye(k)}" for i, k in enumerate(kullanilan.values(), 1)),
             "kaynaklar": list(kullanilan),
             "bolum_kaynaklari": [[BASLIKLAR[b["tur"]], sorted({sira[adres[n]] for n in b["kaynak"] if n in adres})] for b in y["bolumler"]],
-            "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [], "uslup_notu": cikti.get("uslup") or [], "publish_enabled": False, **ek}
+            "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [], "tamamlandi": bool(cikti.get("tamamlandi")), "uslup_notu": cikti.get("uslup") or [], "publish_enabled": False, **ek}

@@ -164,9 +164,9 @@ step derin_arastirma "$PY" -m app.derin_arastirma "$OUT" --son "$STATE/derin-ara
 # listeye ekler. Görev üretimi ve çözüm üretici bu listeyi BULUNAN_SORUNLAR ile okur. Haber kanıt sayılmaz. Yayın yok.
 export BULUNAN_SORUNLAR="$STATE/bulunan-sorunlar.json"
 export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_bekcisi yazar, soru_taramasi okur
-# Talep masası (22 Aralık 2026; 4 saatte bir): yapay zekâ bütün tabloya bakar, eksik olanı motorlardan ister; konu listesi kapalı değildir.
+# Talep masası (22 Aralık 2026; her döngüde): yapay zekâ bütün tabloya ve sistemin kendi ürettiklerine bakar, onları birleştirir, eksik olanı motorlardan ister; konu listesi kapalı değildir.
 # Aşağıdaki motorlar bu isteklere göre çalışır. Yayın yok.
-periyot talep_masasi 4 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
+periyot talep_masasi 1 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
   --durum "$STATE/talep-masasi.json" --havuz "$STATE/arastirma-havuzu.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3" \
   --istekler "$STATE/talepler" --liste "$BULUNAN_SORUNLAR"
 periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
