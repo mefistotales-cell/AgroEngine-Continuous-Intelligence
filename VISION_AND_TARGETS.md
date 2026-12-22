@@ -61,7 +61,8 @@ Türkiye’nin tarım ve hayvancılık alanındaki sorunlarını belirleyen, dü
 
 7 Ocak 2027 — Sağlam altyapı
 
-* 5.000 doğrulanmış, benzersiz bilgi kaydı.
+* **Asıl hedef (editör kararı, 22 Aralık 2026):** 31 çiftçi sorununun (`config/sorunlar.json`) her biri için nedeni, çözümü ve projesi olan, bağımsız denetimden geçmiş yazı. Editör onayı ayrıca sayılır.
+* 5.000 resmî kaynakla eşleşen ve tutarlı Türkiye kaydı (ölçü 22 Aralık 2026'da netleşti; iki bağımsız kaynakla doğrulanan ve editör onaylı sayı ayrı gösterilir).
 * 150 güvenilir ve aktif veri kaynağı.
 * Türkiye’nin 81 ili için kaynak keşif altyapısı.
 * Kaynak sağlık ve erişim hafızası.

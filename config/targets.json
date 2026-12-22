@@ -1,5 +1,5 @@
 {
-  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz. 8 Aralık 2026 editör kararı: 7 Ocak 2027 hedefi A türü için iki ayrı hedefe bölündü (A1 kaynakla eşleşti ve tutarlı: kapsam, 81 il × 23 ürün (editör onaylı) × 2015–2025; A2 bağımsız doğrulandı 300, ilk ölçümden sonra birlikte gözden geçirilir); B türü taslaklar için haftalık kalite hedefi (10–20 onaylı taslak). Aktarım tutarlılığı hiçbir hedefe sayılmaz.",
+  "note": "VISION_AND_TARGETS.md hedeflerinin ölçülebilir karşılığı. Başlangıç 2026-12-07. Hedefler gerekçesiz değiştirilmez; sayısal hedefler ilk 30 günlük ölçümle gözden geçirilir (editör kararıyla). 'doğrulanmış kayıt' = durum 'doğrulandı' veya 'editör onaylı', kaynaklı, mükerrer olmayan kayıt; aday ve künye sayılmaz. 8 Aralık 2026 editör kararı: 7 Ocak 2027 hedefi A türü için iki ayrı hedefe bölündü (A1 kaynakla eşleşti ve tutarlı: kapsam, 81 il × 23 ürün (editör onaylı) × 2015–2025; A2 bağımsız doğrulandı 300, ilk ölçümden sonra birlikte gözden geçirilir); B türü taslaklar için haftalık kalite hedefi (10–20 onaylı taslak). Aktarım tutarlılığı hiçbir hedefe sayılmaz. 22 Aralık 2026 editör kararı: asıl hedef çözülen çiftçi sorunudur (solved_problems, 31 sorun); 7 Ocak 2027'nin 5.000 kayıt hedefi resmî kaynakla eşleşen ve tutarlı Türkiye kaydıyla (a1_consistent_records) ölçülür. İki bağımsız kaynaklı ve editör onaylı sayı (verified_records) ayrı satırda kalır, bununla toplanmaz.",
   "start": "2026-12-07",
   "milestones": [
     {
@@ -28,6 +28,24 @@
     }
   ],
   "metrics": [
+    {
+      "id": "solved_problems",
+      "name": "Asıl hedef: nedeni, çözümü ve projesi yazılıp bağımsız denetimden geçen çiftçi sorunu (31 sorundan)",
+      "kind": "count",
+      "targets": {
+        "2027-01-07": 31
+      },
+      "note": "Editör kararı 22 Aralık 2026 (docs/AMAC.md). Payda config/sorunlar.json. Sayılan yazı yayına hazır taslaktır; editör onayı panelde ayrıca gösterilir."
+    },
+    {
+      "id": "a1_consistent_records",
+      "name": "5.000 hedefi: resmî kaynakla eşleşen ve tutarlı Türkiye kaydı (tek köken; bağımsız doğrulama değildir)",
+      "kind": "count",
+      "targets": {
+        "2027-01-07": 5000
+      },
+      "note": "Editör kararı 22 Aralık 2026. 8 Aralık kararındaki 'kayıt sayısı hedef değil' kuralı bu satır için kaldırıldı; kapsam hedefleri sürer."
+    },
     {
       "id": "a2_independent_verified",
       "name": "A2 doğrulandı: bağımsız iki kökende tutan sayısal kayıt (Türkiye için pratikte USDA PSD; tolerans raporda)",
@@ -218,9 +236,9 @@
   ],
   "not_measured": [
     {
-      "id": "solutions",
-      "name": "Uygulanabilir çözüm önerisi",
-      "reason": "Öneri kartları hazineye yazılmıyor; editör kararı (recommendation_outcome) birikince ölçülecek."
+      "id": "approved_solutions",
+      "name": "Editörün onayladığı çözüm yazısı",
+      "reason": "Onay kaydı panelin kendi veritabanındadır (döngü kullanıcısı okuyamaz); sayı panelin Genel Bakış ekranında gösterilir."
     },
     {
       "id": "backup_success",

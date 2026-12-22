@@ -20,6 +20,7 @@ import threading
 from urllib.parse import urlsplit
 
 from app import panel_backend, panel_rbac
+from app.arastirma_kuyrugu import SORUN_DOSYASI
 from app.consistency import open_archive_db
 
 BOT = panel_rbac.Actor(user_id="sistem", username="agroengine-otomatik", full_name="AgroEngine (otomatik)",
@@ -155,6 +156,17 @@ def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
             acik.append(c["konu"])
             rapor["eklenen"] += 1
     return rapor
+
+
+def cozum_hedefi() -> dict:
+    """Asıl hedef (config/targets.json, solved_problems): kaç çiftçi sorununun yazısı panele geldi, kaçını editör onayladı."""
+    toplam = len(json.loads(SORUN_DOSYASI.read_text(encoding="utf-8"))["sorunlar"])
+    with panel_rbac.rbac_db() as con:
+        con.execute(DDL)
+        satirlar = con.execute("SELECT b.konu, c.status FROM otomatik_besleme b LEFT JOIN contents c ON c.id = b.icerik_id "
+                               "WHERE b.tur = 'cozum'").fetchall()
+    return {"sorun": toplam, "yazi": len({k for k, _ in satirlar}),
+            "onayli": len({k for k, durum in satirlar if durum in ("onaylandi", "yayimlandi")})}
 
 
 def _dongu(dur: threading.Event) -> None:

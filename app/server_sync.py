@@ -246,6 +246,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     bundle["analysis_queue"] = son_kesif(state, beats, "analysis-queue.json")
     bundle["oz_onarim"] = son_kesif(state, beats, "oz-onarim.json")
     bundle["ogren_uret"] = son_kesif(state, beats, "ogren-uret.json")
+    bundle["cozum_uretici"] = son_kesif(state, beats, "cozum-uretici.json")
     if version_error:
         bundle["code_version_error"] = version_error
     out = Path(out)
@@ -429,6 +430,7 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["analysis_queue"] = bundle.get("analysis_queue") or (onceki_durum(status_path).get("analysis_queue"))
     status["oz_onarim"] = bundle.get("oz_onarim") or (onceki_durum(status_path).get("oz_onarim"))
     status["ogren_uret"] = bundle.get("ogren_uret") or (onceki_durum(status_path).get("ogren_uret"))
+    status["cozum_uretici"] = bundle.get("cozum_uretici") or (onceki_durum(status_path).get("cozum_uretici"))
     tuik_rep = (bundle.get("tuik") or {}).get("report") if isinstance(bundle.get("tuik"), dict) else None
     if isinstance(tuik_rep, dict):
         status["tuik_sdmx"] = {
