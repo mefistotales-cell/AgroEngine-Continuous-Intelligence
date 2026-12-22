@@ -29,7 +29,7 @@ bağımsız bir tarım bilgi kurumu olacak.
 
 1. **Araştır:** motorlar `config/sorunlar.json` sorunlarını arar (`arastirma_kuyrugu`, `cozum_kesfi`).
 2. **Öğren:** bulunan her bilgi kaynağıyla tek yerde, bilgi hazinesinde birikir (`knowledge`, `hafiza`).
-3. **Üret:** yapay zekâ neden, çözüm ve projeyi çözümler (`cozum_uretici`); bundan bilimsel makale çıkar (`makale`,
+3. **Üret:** yapay zekâ neden, çözüm ve projeyi çözümler (`cozum_uretici`); bundan sorun, neden, çözüm ve öneri sırasıyla akan bir yazı çıkar (`makale`,
    `yazi_masasi`). Makale soru sormaz, konuları bağlar, uygulanabilirliği araştırır (`uygulanabilirlik`) ve çözümün Türkiye'de uygulanması
    hâlinde ne olacağını, nasıl gelişeceğini anlatır; kaynak ya da kanıt yokluğundan söz etmez.
 4. **Eksiğini gör:** bilmediği noktayı yeni araştırma görevi yapar, motorlar yeniden çalışır.

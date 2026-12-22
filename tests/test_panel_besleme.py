@@ -15,7 +15,7 @@ YONETICI = panel_rbac.Actor("u1", "mustafa", "Yönetici", "yonetici", "session")
 def _yazi(baslik, **ek):
     return {"status": "editor_review", "bicim": makale.BICIM, "baslik": baslik, "govde": "Giriş\n\nAra başlık\nMetin", "turkiye": "Türkiye'de suyu azaltabilir.",
             "kaynaklar": ["https://doi.org/10.1/x"], "ulke": "Türkiye", "yil": "2026", "denetim": {"verdict": "uygun", "issues": []},
-            "bolum_kaynaklari": [["Ara başlık", ["https://doi.org/10.1/x"]]], **ek}
+            "bolum_kaynaklari": [["Ara başlık", [1]]], **ek}
 
 
 def _arsiv(tmp_path, n=1):
@@ -47,7 +47,7 @@ def test_yazilar_onay_bekler_ve_bir_kez_girer(tmp_path):
     assert all(c["status"] == "onay_bekliyor" and not c["approver"] for c in kuyruk.values())
     ilk = kuyruk["Damla sulama 0"]
     assert ilk["source_verification"] == "bekliyor" and ilk["tr_cukurova_eval"] == "Türkiye'de suyu azaltabilir."
-    assert "Yalnız yayın özetleri okundu" in ilk["source_verification_note"] and "Ara başlık: https://doi.org/10.1/x" in ilk["source_verification_note"]
+    assert "Yalnız yayın özetleri okundu" in ilk["source_verification_note"] and "Bölümlerin kaynak numaraları: Ara başlık 1" in ilk["source_verification_note"]
     assert "özetleri okundu" not in ilk["summary"], "çalışma notu yazıya girmez"
     assert kuyruk["Damla sulama 1"]["source_verification"] == "uyari"
     assert pb.besle(db) == {"eklenen": 0, "zaten_var": 2, "sirada": 0, "silinen": 0, "publish_enabled": False}

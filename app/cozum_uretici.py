@@ -7,7 +7,7 @@ gider, gelen bilgiyle yazı tamamlanır. Döngü (`config/sorunlar.json` içinde
   2. Bu modül hazinedeki bulguları toplar. Bulgu yetmiyorsa yazı üretmez, "kaynak bekliyor" der.
   3. Yapay zekâ önce sorunu çözümler: neden, çözüm, proje. Bulguya dayanan madde kaynak numarası taşır, kaynaksız madde
      "öneri" diye ayrılır. Bulguda geçmeyen sayı kabul edilmez.
-  4. Çözümlemeden ve bulgulardan bilimsel makale çıkar (app/makale.py): soru sormaz, konuları bağlar, çözümün Türkiye'de
+  4. Çözümlemeden ve bulgulardan akıcı bir anlatı çıkar (app/makale.py): soru sormaz, sorundan nedene ve çözüme akar, çözümün Türkiye'de
      uygulanması hâlinde beklenen sonuçları anlatır. Yazandan farklı model denetler; geçen yazı panel onay kuyruğuna gider. Yayın yok.
   5. Yapay zekânın bilmediği noktalar yazıya girmez, yeni araştırma görevi olur. Cevap gelince yazı yenilenir (ayda en çok EN_COK_EK).
 """

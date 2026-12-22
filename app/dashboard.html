@@ -1122,9 +1122,10 @@ async function loadApprovalQueue() {
     cardEl.append(
       hdr,
       fg,
-      ...(item.source_verification_note ? [el('p', 'Doğrulama notu: ' + item.source_verification_note)] : []),
       el('p', item.summary || '—', 'cok-satir'),
-      el('p', 'Türkiye için beklenen sonuçlar: ' + (item.tr_cukurova_eval || '—'), 'cok-satir'),
+      ...(item.tr_cukurova_eval ? [el('p', 'Türkiye için beklenen sonuçlar: ' + item.tr_cukurova_eval, 'cok-satir')] : []),
+      ...(item.source_verification_note ? [el('small', 'Editör notu: ' + item.source_verification_note, 'cok-satir')] : []),
+      el('br'),
       el('small', 'Önceki sürüm ve değişiklik geçmişi: ' + (item.versions ? item.versions.length + ' sürüm' : '1 sürüm'))
     );
     const actions = el('div', '');

@@ -1,4 +1,4 @@
-"""Makale yazarı: bilimsel derleme düzeni, kod süzgeci, bağımsız denetim ve düzeltme turları (ağ ve model yok)."""
+"""Yazı ustası: akıcı anlatı, kod süzgeci, bağımsız denetim ve düzeltme turları (ağ ve model yok)."""
 from __future__ import annotations
 
 import copy
@@ -29,13 +29,36 @@ def test_elle_yazilmis_ornek_gecer_ve_kaynaklari_bagli():
     y = m.coz(json.dumps(ORNEK["yazi"]))
     s = m.sonuc_kaydi({"yazi": y, "denetim": UYGUN, "tur": 1}, ORNEK["kaynaklar"], kategori="Araştırma yazısı")
     assert s["bicim"] == m.BICIM and s["publish_enabled"] is False and s["kategori"] == "Araştırma yazısı"
-    assert "?" not in s["govde"] and "yapay zek" not in s["govde"].lower() and "[" not in s["turkiye"]
+    assert "?" not in s["govde"] and "yapay zek" not in s["govde"].lower() and "[" not in s["govde"] and "turkiye" not in s
     basliklar = [p.split("\n")[0] for p in s["govde"].split("\n\n") if "\n" in p]
-    assert basliklar == ["Öz", "Giriş", "Materyal ve yöntem", "Bulgular", "Tartışma", "Türkiye'de uygulanması hâlinde beklenen sonuçlar", "Uygulama önerileri",
-                         "Sonuç", "Kaynaklar"]
-    assert "\nAnahtar kelimeler: mısır, azot yönetimi" in s["govde"] and "https://data.tuik.gov.tr" in s["kaynaklar"]
-    assert "Kaynaklar\n[1] Precision Nitrogen Management" in s["govde"] and "\n[5] TÜİK" in s["govde"]
-    assert s["bolum_kaynaklari"][0] == ["Materyal ve yöntem", [k["kaynak"] for k in ORNEK["kaynaklar"][:4]]]
+    assert basliklar == ["Sorunun nedenleri", "Çözüm", "Türkiye'de uygulanırsa", "Öneriler", "Kaynaklar"], "giriş ve kapanış başlıksız akar"
+    metin, kaynakca = s["govde"].split("\n\nKaynaklar\n")
+    assert metin.startswith("Mısır haziranda") and "http" not in metin and "Precision" not in metin, "kaynaklar yalnız en sonda durur"
+    assert [x[:2] for x in kaynakca.split("\n")] == ["1.", "2.", "3.", "4.", "5.", "6."] and "\n5. TÜİK" in kaynakca
+    assert s["bolum_kaynaklari"][1] == ["Çözüm", [2, 3, 4]]
+
+
+def test_ayni_kaynak_kaynakcada_bir_kez_durur():
+    """Editör (22 Aralık 2026): "Kaynaklar sayfanın ortasında ve tekrar edip durmuş"."""
+    ayni = [KAYNAK[0], {**KAYNAK[1], "metin": "Şanlıurfa yüzde 42."}, {**KAYNAK[1], "no": 3, "baslik": "TÜİK pamuk alanı"}]
+    s = m.sonuc_kaydi({"yazi": m.coz(json.dumps(yazi(kaynak=(1, 2, 3)))), "denetim": UYGUN, "tur": 1}, ayni)
+    assert s["govde"].count("https://data.tuik.gov.tr") == 1 and s["kaynaklar"] == ["https://doi.org/10.1/a", "https://data.tuik.gov.tr"]
+    assert s["bolum_kaynaklari"][0] == ["Sorunun nedenleri", [1, 2]]
+
+
+@pytest.mark.parametrize("cumle, beklenen", [
+    ("Borulu parsellerde su tüketimi azaldı, hasat miktarı ise yerinde kaldı.", "Aynı bilgi birden çok kez"),
+    ("Bu makalede sulama ele alındı.", "Rapor dili"), ("Bir çalışmada su azaldı.", "Rapor dili"), ("Araştırmacılara göre su azaldı.", "Rapor dili")])
+def test_tekrar_ve_rapor_dili_gecmez(cumle, beklenen):
+    assert beklenen in _sorun(yazi(ek=cumle))
+
+
+def test_kuru_rapor_kipi_gecmez():
+    y = yazi()
+    assert _sorun(yazi(ek="Ark onarılmıştır.")) == "", "tek tük geçmesi yazıyı bozmaz"
+    y["bolumler"][1]["metin"] = "Su azalmıştır [1]. Ürün korunmuştur. Pompa daha az çalışmıştır. Kuyu düzeyi yükselmiştir. Toprak nemi artmıştır. " \
+                                "Yaprak canlı kalmıştır. Meyve irileşmiştir. Hasat erkene alınmıştır. Depo dolmuştur. Gelir artmaktadır."
+    assert "yalın dille yaz" in _sorun(y)
 
 
 def test_ortak_yazi_her_planda_gecer():
@@ -43,15 +66,15 @@ def test_ortak_yazi_her_planda_gecer():
 
 
 def test_kaynak_numarasi_kaynakcaya_gore_verilir():
-    """Yazıda anılmayan kaynak kaynakçaya girmez; metindeki numaralar yeni sıraya göre yazılır."""
+    """Yazıda anılmayan kaynak kaynakçaya girmez; bölümlerin kaynak kaydı yeni sıraya göredir."""
     kaynak = [KAYNAK[0], {**KAYNAK[0], "no": 2, "tur": "bağlantılı araştırma", "baslik": "Unused", "kaynak": "https://doi.org/10.1/b"},
               {**KAYNAK[0], "no": 3, "tur": "bağlantılı araştırma", "baslik": "Saline water", "kaynak": "https://doi.org/10.1/c"}, {**KAYNAK[1], "no": 4}]
     y = yazi(kaynak=(1, 3))
-    y["bolumler"][3]["metin"] += " Üretimin yüzde 42'si Şanlıurfa'dadır [4]."
+    y["bolumler"][2]["metin"] += " Üretimin yüzde 42'si Şanlıurfa'dadır [4]."
     assert _sorun(y, kaynak) == ""
     s = m.sonuc_kaydi({"yazi": m.coz(json.dumps(y)), "denetim": UYGUN, "tur": 1}, kaynak)
-    assert "[1, 2]" in s["govde"] and "Şanlıurfa'dadır [3]." in s["govde"] and "Unused" not in s["govde"]
-    assert s["govde"].endswith("[2] Saline water, 2026. https://doi.org/10.1/c\n[3] TÜİK pamuk, 2025. https://data.tuik.gov.tr")
+    assert "Şanlıurfa'dadır." in s["govde"] and "Unused" not in s["govde"] and s["bolum_kaynaklari"][2] == ["Türkiye'de uygulanırsa", [3]]
+    assert s["govde"].endswith("2. Saline water, 2026. https://doi.org/10.1/c\n3. TÜİK pamuk, 2025. https://data.tuik.gov.tr")
     assert m.atiflar("a [2-4], b [1; 6]") == [1, 2, 3, 4, 6] and m.atifsiz("Su azalmıştır [1, 3].") == "Su azalmıştır."
 
 
@@ -72,7 +95,7 @@ def test_soru_cevap_bicimi_gecmez():
 def test_kaynak_ya_da_kanit_yoklugu_makalede_gecmez(cumle):
     """Editör isteği (22 Aralık 2026): "kaynak yok ya da kanıtı yok diye makalede bir şey geçmesin"."""
     assert "yokluğundan" in _sorun(yazi(ek=cumle))
-    assert "yokluğundan" in _sorun(yazi(turkiye_ozeti=yazi()["turkiye_ozeti"] + " " + cumle)), "panelin Türkiye alanında da geçmez"
+    assert "yokluğundan" in _sorun(yazi(sonuc=yazi()["sonuc"] + " " + cumle))
 
 
 @pytest.mark.parametrize("cumle", [
@@ -93,7 +116,7 @@ def test_arastirmanin_olumsuz_sonucu_bilgidir_gecer(cumle):
     ("\n- birinci adım", "Madde işareti"),
     ("Türkiye'de verimi artıracaktır.", "kesin hüküm"),
     ("Deneme 水 ile yapıldı.", "Yabancı alfabe"),
-    ("Koşullar değişse de sonucun yönü aynı kalmıştır.", "birden çok kez"),
+    ("Geri kalanın bir kısmı da köklerin yetişemediği derinliğe iner.", "birden çok kez"),
 ])
 def test_kod_suzgeci(cumle, beklenen):
     assert beklenen in _sorun(yazi(ek=cumle))
@@ -127,10 +150,10 @@ def test_yazi_konulari_baglar(monkeypatch):
     iki = [KAYNAK[0], {**KAYNAK[0], "no": 2, "tur": "bağlantılı araştırma", "kaynak": "https://doi.org/10.1/b"}]
     assert "tek araştırmaya dayanıyor" in _sorun(yazi(), iki) and _sorun(yazi(kaynak=(1, 2)), iki) == ""
     assert _sorun(yazi(ilgisiz_kaynak=[2]), iki) == "", "konuyla ilgisi olmayan yayın zorla bağlanmaz"
-    monkeypatch.setattr(m, "EN_AZ_YAZI", 1500)
+    monkeypatch.setattr(m, "EN_AZ_YAZI", 1000)
     y = yazi()
-    y["bolumler"] = [b for b in y["bolumler"] if b["tur"] not in ("tartisma", "uygulama")]
-    assert _sorun(y) == "Eksik bölüm türü: tartisma, uygulama"
+    y["bolumler"] = [b for b in y["bolumler"] if b["tur"] not in ("neden", "uygulama")]
+    assert _sorun(y) == "Eksik bölüm türü: neden, uygulama"
 
 
 def _bolum(tur, **degis):
@@ -142,28 +165,27 @@ def _bolum(tur, **degis):
 
 def test_turkiye_bolumu_beklenen_sonucla_baslar():
     """Editör isteği (22 Aralık 2026): "uygulansa böyle olur ya da böyle gelişir diye olsun"."""
-    ilk = "Yöntemin Türkiye'de suyu kısıtlı ovalarda uygulanması hâlinde ürün korunurken sulama suyunun azalması beklenir."
+    ilk = "Aynı düzen Türkiye'de suyu kısıtlı ovalarda uygulanırsa ürün korunurken sulama suyunun azalması beklenir."
     for baslangic in ("Türkiye geniş ovalara sahiptir.", "Uygulama suyu azaltır."):
         assert "ilk cümlesi beklenen sonucu söylemeli" in _sorun(_bolum("turkiye", eski=ilk, yeni=baslangic + " " + ilk))
     for baslangic in ("Yöntem Türkiye'de uygulanırsa sulama suyu azalır.", "Türkiye'de sulu ovalarda benimsenmesi durumunda su kullanımı düşer."):
         assert _sorun(_bolum("turkiye", eski=ilk, yeni=baslangic + " Ürünün korunması beklenir. Kazanç kurak ovada büyür.")) == ""
-    gelisme = "İlk yıl en belirgin sonuç enerji giderinde görülür; izleyen yıllarda kuyu seviyesindeki düşüşün yavaşlaması beklenir. Yöntem yaygınlaştıkça"
+    gelisme = "İlk yıl fark sayaçta okunur; izleyen yıllarda kuyudaki düşüşün yavaşlaması beklenir. Yöntem yaygınlaştıkça"
     assert "nasıl gelişeceğini de anlat" in _sorun(_bolum("turkiye", eski=gelisme, yeni="Enerji giderinin azalması beklenir. Böylece"))
     duz = "Yöntem ovalarda uygulanır ve suyu korur. Boruyu sulama birliği serer, çiftçi yalnız vanayı açar. Çizelgeyi il müdürlüğü verir. Ziraat odası makineyi getirir, " \
           "komşu üreticiler sırayla kullanır ve hasatta ürün tartılır."
     assert "olasılık kipiyle yaz" in _sorun(_bolum("uygulama", metin=duz))
-    assert "turkiye_ozeti" in _sorun(yazi(turkiye_ozeti="Kısa."))
 
 
 def test_arastirma_bolumu_atifsiz_olmaz():
-    assert "olmayan bölüm: yontem" in _sorun(_bolum("yontem", eski=" [1]", yeni=""))
-    assert "Verilmeyen kaynak numarası" in _sorun(_bolum("yontem", eski="[1]", yeni="[9]"))
+    assert "olmayan bölüm: cozum" in _sorun(_bolum("cozum", eski=" [1]", yeni=""))
+    assert "Verilmeyen kaynak numarası" in _sorun(_bolum("cozum", eski="[1]", yeni="[9]"))
 
 
 def test_uzunluk_ve_bicim():
     y = yazi()
     y["bolumler"][1]["metin"] = "Kısa."
-    assert "Çok kısa bölüm" in _sorun(y) and "Başlık 20-160" in _sorun(yazi(baslik="Kısa")) and "anahtar kelime" in _sorun(yazi(anahtar_kelimeler=["su"]))
+    assert "Çok kısa bölüm" in _sorun(y) and "Başlık 20-160" in _sorun(yazi(baslik="Kısa"))
     assert m.coz("bozuk") is None and m.coz(json.dumps({**y, "bolumler": []})) is None and m.coz(json.dumps({**y, "giris": ""})) is None
     assert m.coz(json.dumps({**y, "bolumler": [{"tur": "turkiye"}]})) is None
     y["bolumler"][0]["baslik"] = "Sorun ne, neden oluyor"
@@ -199,7 +221,7 @@ def test_duzeltme_turu_sorunlari_yazara_verir():
     assert "77" in rota.cagri[1][0]["duzeltmeler"][0] and rota.cagri[1][0]["onceki_yazi"]["bolumler"]
     assert rota.cagri[2][0]["duzeltmeler"] == DUZELT["issues"]
     ilk, sistem = rota.cagri[0]
-    assert "kaynak" not in ilk["kaynaklar"][0] and "soru sormaz" in sistem and "- turkiye: Yöntemin Türkiye'de uygulanması hâlinde ne olacağı" in sistem
+    assert "kaynak" not in ilk["kaynaklar"][0] and "hikâye gibi akan" in sistem and "- turkiye: Yöntemin Türkiye'de uygulanması hâlinde çiftçinin tarlasında" in sistem
     yuk, denetim_sistemi = denetci.cagri[0]
     assert denetim_sistemi == m.DENETIM and "they are allowed" in denetim_sistemi
     assert yuk["sources"][0]["excerpt"].startswith("[1] Drip irrigation") and yuk["sources"][1]["excerpt"].startswith("[2] TÜİK")

@@ -56,7 +56,7 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     r, cagri = _calis(tmp_path, db, _cevap())
     assert r["cozulen"] == ["biber-para-etmiyor"] and r["cozum"] == 1 and r["yeni_arastirma"] == 1 and "yem-pahali-sut" in r["kaynak_bekliyor"]
     s = Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]
-    assert s["bicim"] == makale.BICIM and "ortak depoda bekleten üretici satışı yıla yaymış" in s["govde"] and "Pepper study 612 " in s["govde"]
+    assert s["bicim"] == makale.BICIM and "kökün dibine damlatmak oldu" in s["govde"] and "Pepper study 612 " in s["govde"]
     assert "?" not in s["govde"] and s["oneriler"] == ["Tek alıcı", "Köy kurutma birimi"] and s["cozumler"][0] == "Ortak depo"
     yuk = cagri.yazi[0]
     assert [k["tur"] for k in yuk["kaynaklar"]] == ["araştırma bulgusu"] * 3 + ["Türkiye üretimi", "Türkiye iklimi"], "biber haritası eklenir"
@@ -71,7 +71,7 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     knowledge.store(db, [_bulgu(9, g["gorev_id"])], "2026-12-23")
     r, cagri = _calis(tmp_path, db, _cevap())
     assert r["cozum"] == r["yenilenen"] == 1 and r["yeni_arastirma"] == 0  # yazı yenilenir, döngü sonsuza gitmez
-    assert cagri[0]["bulgular"][0]["metin"].endswith("by 38%.") and "ortak depoda bekleten" in cagri[0]["onceki_cozum"]
+    assert cagri[0]["bulgular"][0]["metin"].endswith("by 38%.") and "kökün dibine damlatmak" in cagri[0]["onceki_cozum"]
 
 
 def test_yenileme_basarisizsa_onceki_yazi_unutulmaz(tmp_path):
@@ -81,7 +81,7 @@ def test_yenileme_basarisizsa_onceki_yazi_unutulmaz(tmp_path):
     knowledge.store(db, [_bulgu(9, g["gorev_id"])], "2026-12-23")
     r, _ = _calis(tmp_path, db, _cevap(), denetci={"verdict": "düzeltilmeli", "issues": ["abartı"]})
     assert r["denetimden_gecmedi"] == 1 and r["cozulen"] == ["biber-para-etmiyor"]
-    assert "ortak depoda" in Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]["govde"]
+    assert "kökün dibine" in Queue.load(db).get("cozum", "biber-para-etmiyor")["result"]["govde"]
 
 
 def test_bulgu_yetmezse_yapay_zeka_cagrilmaz(tmp_path):
