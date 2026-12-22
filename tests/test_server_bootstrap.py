@@ -214,3 +214,59 @@ def test_key_normalization_rejects_unicode_instead_of_silently_mutating():
         raw = f"{nk.BEGIN}\n{body[:20]}{injected}{body[20:]}\n{nk.END}\n"
         with pytest.raises(ValueError, match="U\+"):
             nk.normalize(raw)
+
+
+# Kesintisiz kurulum (22 Aralık 2026): sahte systemctl/git/systemd-run ile davranış sınanır; sunucuya dokunulmaz.
+def _sahte_ortam(tmp_path, dongu_durumu, apt_hata=False):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    kayit = tmp_path / "kayit.txt"
+    stublar = {
+        "systemctl": f'echo "systemctl $*" >> {kayit}; [ "$1" = is-active ] && echo {dongu_durumu}; exit 0',
+        "git": f'echo "git $*" >> {kayit}; case "$*" in *rev-parse*) echo oncekikod ;; *show*) echo "echo betik" ;; esac; exit 0',
+        "systemd-run": f'echo "systemd-run $*" >> {kayit}; exit 0',
+        "apt-get": f'echo "apt-get $*" >> {kayit}; exit {1 if apt_hata else 0}',
+    }
+    for ad, govde in stublar.items():
+        yol = bin_dir / ad
+        yol.write_text("#!/bin/bash\n" + govde + "\n", encoding="utf-8")
+        yol.chmod(0o755)
+    return bin_dir, kayit
+
+
+def _deploy_calistir(tmp_path, bin_dir):
+    import os
+    env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "DEPLOY_REF": "a" * 40,
+           "KURULUM_DIR": str(tmp_path / "kurulum")}
+    return subprocess.run(["bash", str(ROOT / "scripts/server/bootstrap.sh"), "deploy"], env=env,
+                          capture_output=True, text=True, timeout=60)
+
+
+def test_dongu_surerken_kurulum_ertelenir_hata_vermez(tmp_path):
+    bin_dir, kayit = _sahte_ortam(tmp_path, "activating")
+    sonuc = _deploy_calistir(tmp_path, bin_dir)
+    assert sonuc.returncode == 0, sonuc.stderr
+    log = kayit.read_text()
+    assert "systemctl stop agroengine-cycle.timer" in log
+    assert "systemd-run" in log and "deploy-bekleyen" in log
+    # Kod değişmez, paket kurulmaz, zamanlayıcı bekleyen kurulum bitene kadar kapalı kalır.
+    assert "checkout" not in log and "apt-get" not in log
+    assert "systemctl start agroengine-cycle.timer" not in log
+    assert (tmp_path / "kurulum/bekleyen-ref").read_text().strip() == "a" * 40
+    assert (tmp_path / "kurulum/bootstrap.sh").exists()
+
+
+def test_kurulum_yarida_kalirsa_kod_geri_doner_zamanlayici_acilir(tmp_path):
+    bin_dir, kayit = _sahte_ortam(tmp_path, "inactive", apt_hata=True)
+    sonuc = _deploy_calistir(tmp_path, bin_dir)
+    assert sonuc.returncode != 0
+    log = kayit.read_text()
+    assert "checkout --quiet --force oncekikod" in log
+    assert log.rindex("systemctl start agroengine-cycle.timer") > log.index("systemctl stop agroengine-cycle.timer")
+
+
+def test_bekleyen_kurulum_main_betigiyle_ve_sure_sinirli():
+    blok = SCRIPT[SCRIPT.index("kurulumu_ertele() {"):SCRIPT.index("deploy() {")]
+    assert "fetch --quiet origin main" in blok and "FETCH_HEAD:scripts/server/bootstrap.sh" in blok
+    assert "bash -n" in blok and "18000" in blok and "KURULUM_BEKLE=1 deploy" in blok
+    assert "deploy-bekleyen) deploy_bekleyen ;;" in SCRIPT
