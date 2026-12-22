@@ -125,8 +125,8 @@ def test_run_requires_inputs(tmp_path):
 
 def test_outline_is_six_decision_questions():
     assert OUTLINE == ["Dünyada ne oluyor", "Türkiye'ye uyarlama", "Uyarlanırsa beklenen sonuçlar",
-                       "Türkiye'de neden uygulanmıyor?", "Çiftçiye ne kazandırabilir?",
-                       "Yatırım maliyeti nedir?", "Hangi kurumlar sorumluluk almalı?", "Çukurova'da nasıl denenebilir?",
+                       "Hangi sorunu, hangi nedeni çözüyor?", "Türkiye'de neden uygulanmıyor?", "Çiftçiye ne kazandırabilir?",
+                       "Hangi kurumlar sorumluluk almalı?", "Çukurova'da nasıl denenebilir?",
                        "Başarısız olma ihtimali nedir?", "Sonuç ve karar önerisi", "Kaynaklar"]
 
 

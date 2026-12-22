@@ -174,6 +174,11 @@ step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek,claude,groq,o
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
 step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 15 --butce-sn 600
+# Çözüm üretici (22 Aralık 2026 editör yönü): config/sorunlar.json içindeki her çiftçi sorunu için hazinedeki bulgulardan
+# neden, çözüm ve proje; bilmediği noktayı araştırma kuyruğuna yazar, cevap gelince yazıyı yeniler. Yayın yok.
+step cozum_uretici timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \
+  "$PY" -m app.cozum_uretici "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" \
+  --gorevler "$STATE/arastirma-kuyrugu.sqlite3" --en-cok 3 --butce-sn 500
 # Yazı masası (22 Aralık 2026): önerisi olan yenilik kaydından bölümlü Türkçe yazı; kod süzgeci ve yazandan farklı
 # modelin denetiminden geçmeyen yazı kuyrukta kalır. Geçen yazıyı panel onay kuyruğuna alır (app/panel_besleme.py). Yayın yok.
 step yazi_masasi timeout 800 env MODEL_USAGE_DB="$OUT/research.duckdb" \

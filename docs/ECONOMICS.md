@@ -1,6 +1,6 @@
 # Ekonomik analiz motoru (`app/economics.py`)
 
-Altı sorudan "Çiftçiye ne kazandırabilir?" ve "Yatırım maliyeti nedir?" sorularını kaynaklı girdilerle hesaplar. Bağımlılıksızdır (Python standart kütüphanesi), 4 GB sunucuda rahat çalışır.
+"Çiftçiye ne kazandırabilir?" sorusunu ve isteğe bağlı `economics` alanını kaynaklı girdilerle hesaplar; hesabın olmaması öneriyi eksik yapmaz. Bağımlılıksızdır (Python standart kütüphanesi), 4 GB sunucuda rahat çalışır.
 
 ## Hesaplar
 - Yıllık net fayda = verim artışı × fiyat + maliyet tasarrufu − ek işletme gideri

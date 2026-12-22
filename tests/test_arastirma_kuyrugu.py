@@ -50,14 +50,14 @@ def test_baska_soru_ayni_eksik_talep_ve_puan_artirir(db):
         env = c.execute("SELECT talep, puan, talep_edenler FROM gorevler WHERE gorev_id='eks-eko-02'").fetchone()
     assert arg["talep"] == 2 and json.loads(arg["puan_bilesenleri"])["talep"] == aq.TALEP_PUAN
     assert env["talep"] == 3 and json.loads(env["talep_edenler"]) == ["envanter", "s1", "s2"]
-    assert env["puan"] == 40 + 10 + 2 * aq.TALEP_PUAN + aq.EKONOMIK_PUAN
+    assert env["puan"] == 40 + 10 + 2 * aq.TALEP_PUAN + aq.MALIYET_VERISI_PUAN
 
 
 def test_puan_bilesenleri():
     p, b = aq.puanla("P1", "kismi", 1, "su kaynakları")
-    assert p == 35 and b["ekonomik_onem"] == 0 and b["talep"] == 0
+    assert p == 35 and b["sorun_odagi"] == 0 and b["talep"] == 0
     p, _ = aq.puanla("P2", "baslanmadi", 99, "pazar fiyatı")
-    assert p == 20 + 10 + aq.TALEP_UST + aq.EKONOMIK_PUAN
+    assert p == 20 + 10 + aq.TALEP_UST + aq.MALIYET_VERISI_PUAN
 
 
 def test_envanter_bagi_eslemesi():
@@ -150,7 +150,7 @@ def test_cli_gercek_envanter(db, capsys):
     assert aq.main(["uret", "--db", db]) == 0
     out = capsys.readouterr().out
     s = json.loads(out.split("\n", 1)[0].removeprefix("KUYRUK "))
-    assert s["yeni"] == len(knowledge.queue()) and s["ayni"] == 0
+    assert s["yeni"] == len(knowledge.queue()) + len(aq.sorun_gorevleri()) and s["ayni"] == 0
     assert aq.main(["uret", "--db", db]) == 0
     s2 = json.loads(capsys.readouterr().out.split("\n", 1)[0].removeprefix("KUYRUK "))
     assert s2["yeni"] == 0 and s2["ayni"] == s["yeni"]

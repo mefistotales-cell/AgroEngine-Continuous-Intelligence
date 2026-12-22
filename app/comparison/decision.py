@@ -1,12 +1,15 @@
 """Karar destek: her öneri altı soruya cevap verir. Cevap kanıtla gelir; kanıt yoksa "kanıt gerekli" yazılır.
 
 Sorular:
-  1. Türkiye'de neden uygulanmıyor?
-  2. Çiftçiye ne kazandırabilir?
-  3. Yatırım maliyeti nedir?
+  1. Hangi sorunu, hangi nedeni çözüyor?
+  2. Türkiye'de neden uygulanmıyor?
+  3. Çiftçiye ne kazandırabilir?
   4. Hangi kurumlar sorumluluk almalı?
   5. Çukurova'da nasıl denenebilir?
   6. Başarısız olma ihtimali nedir?
+
+Maliyet zorunlu soru değildir (editör yönü, 22 Aralık 2026): zamana ve yere göre değişir. Kaynaklı hesap varsa "economics"
+alanında gösterilir; olmaması öneriyi eksik ya da riskli yapmaz.
 
 Başarısızlık ihtimali sayısal olasılık olarak uydurulmaz; kanıt durumuna göre belirsizlik düzeyi ve gerekçeleri verilir.
 """
@@ -15,9 +18,9 @@ from decimal import Decimal, InvalidOperation
 from app.comparison.gaps import valid_source
 
 QUESTIONS = [
+    ("problem", "Hangi sorunu, hangi nedeni çözüyor?"),
     ("why_not", "Türkiye'de neden uygulanmıyor?"),
     ("farmer_gain", "Çiftçiye ne kazandırabilir?"),
-    ("investment", "Yatırım maliyeti nedir?"),
     ("institutions", "Hangi kurumlar sorumluluk almalı?"),
     ("cukurova_pilot", "Çukurova'da nasıl denenebilir?"),
     ("failure", "Başarısız olma ihtimali nedir?"),
@@ -94,7 +97,7 @@ def payback(inv, sim):
     return {"status": "hesaplandı", "years": str(years), "basis": "orta senaryo, iskontosuz basit geri ödeme"}
 
 
-def uncertainty(gap, answered_count, independence_confirmed, has_target, has_investment):
+def uncertainty(gap, answered_count, independence_confirmed, has_target):
     """Başarısızlık riski için belirsizlik düzeyi; olasılık sayısı üretmez."""
     reasons = []
     if not independence_confirmed:
@@ -105,8 +108,6 @@ def uncertainty(gap, answered_count, independence_confirmed, has_target, has_inv
         reasons.append("Türkiye'de uygulama olmadığı yalnızca bulunamamaya dayanıyor")
     if not has_target:
         reasons.append("sayısal başarı hedefi yok")
-    if not has_investment:
-        reasons.append("yatırım maliyeti bilinmiyor")
     if answered_count < 4:
         reasons.append(f"altı sorudan yalnızca {answered_count} tanesi kanıtla cevaplandı")
     level = "yüksek" if len(reasons) >= 3 else "orta" if reasons else "düşük"
@@ -119,6 +120,14 @@ def answers(gap, assumptions, sim, goal, actors, region, independence_confirmed)
     inv = investment(a.get("investment"))
     failure_note = _sourced(a.get("failure_note"), ("text",))
     out = {}
+
+    problem = _sourced(a.get("problem"), ("text",))
+    if problem:
+        out["problem"] = {"status": ANSWERED, "answer": problem["text"], "source": problem["source"]}
+    elif gap.get("type") == "indicator_behind":
+        out["problem"] = {"status": ANSWERED, "answer": gap["title"], "source": gap["evidence"]}
+    else:
+        out["problem"] = {"status": NEEDS, "needed": "Çiftçinin yaşadığı sorunu ve nedenini gösteren kaynak"}
 
     if why:
         out["why_not"] = {"status": ANSWERED, "answer": why["text"], "source": why["source"]}
@@ -134,8 +143,9 @@ def answers(gap, assumptions, sim, goal, actors, region, independence_confirmed)
                                         f"aralık {sim['levels']['low']['net_saving']}–{sim['levels']['high']['net_saving']} {sim['unit']}",
                               "label": "varsayım — gerçek tahmin değildir", "source": sim["source"]}
     else:
-        out["farmer_gain"] = {"status": NEEDS, "needed": "Kaynaklı maliyet ve azalma varsayımı (assumptions.scenario)"}
+        out["farmer_gain"] = {"status": NEEDS, "needed": "Verim, kalite, su, iş gücü, kayıp ya da gider etkisini gösteren kaynak (assumptions.scenario)"}
 
+    ekonomi = None
     econ = a.get("economics")
     if econ:
         from app.economics import analyze
@@ -143,7 +153,7 @@ def answers(gap, assumptions, sim, goal, actors, region, independence_confirmed)
         r, u = result["result"], result["uncertainty"]
         irr_text = "hesaplanamadı" if r["irr"] is None else f"%{r['irr'] * 100:.1f}"
         pb_text = "ömür içinde geri ödemez" if r["payback_years"] is None else f"{r['payback_years']} yıl"
-        out["investment"] = {
+        ekonomi = {
             "status": ANSWERED,
             "answer": (f"İlk yatırım {result['inputs']['capex']['value']:g} {result['currency']}/{result['unit']}; "
                        f"yıllık net fayda {r['annual_benefit']:g}; NBD {r['npv']:g}; İVO {irr_text}; geri ödeme {pb_text} "
@@ -155,15 +165,13 @@ def answers(gap, assumptions, sim, goal, actors, region, independence_confirmed)
                                   "answer": f"Yıllık net fayda {r['annual_benefit']:g} {result['currency']}/{result['unit']} (hesaplanan)",
                                   "label": "ölçülmüş: " + (", ".join(result["measured_inputs"]) or "yok") +
                                            "; varsayım: " + (", ".join(result["assumed_inputs"]) or "yok"),
-                                  "source": out["investment"]["source"]}
+                                  "source": ekonomi["source"]}
     elif inv:
         pb = payback(inv, sim)
-        out["investment"] = {"status": ANSWERED,
-                             "answer": f"İlk yatırım {inv['capex']} {inv['currency']}/{inv['unit']}, yıllık işletme gideri "
-                                       f"{inv['opex_per_year']} {inv['currency']}/{inv['unit']} ({inv['period']})",
-                             "payback": pb, "source": inv["source"]}
-    else:
-        out["investment"] = {"status": NEEDS, "needed": "Kaynaklı yatırım ve işletme maliyeti (assumptions.investment)"}
+        ekonomi = {"status": ANSWERED,
+                   "answer": f"İlk yatırım {inv['capex']} {inv['currency']}/{inv['unit']}, yıllık işletme gideri "
+                             f"{inv['opex_per_year']} {inv['currency']}/{inv['unit']} ({inv['period']})",
+                   "payback": pb, "source": inv["source"]}
 
     out["institutions"] = {"status": TEMPLATE, "answer": actors,
                            "needed": "Kurum yetkisinin güncel resmi kaynakla doğrulanması"}
@@ -178,7 +186,7 @@ def answers(gap, assumptions, sim, goal, actors, region, independence_confirmed)
         out["cukurova_pilot"] = {"status": NEEDS, "needed": "Eksik: " + ", ".join(missing)}
 
     answered_count = sum(v["status"] == ANSWERED for v in out.values())
-    level, reasons = uncertainty(gap, answered_count, independence_confirmed, bool(goal), bool(inv or econ))
+    level, reasons = uncertainty(gap, answered_count, independence_confirmed, bool(goal))
     failure = {"status": ANSWERED, "answer": f"Belirsizlik düzeyi: {level}", "reasons": reasons,
                "note": "Sayısal olasılık verilmez; düzey kanıt durumundan çıkarılır."}
     if failure_note:
@@ -188,4 +196,5 @@ def answers(gap, assumptions, sim, goal, actors, region, independence_confirmed)
     ordered = [{"key": key, "question": question, **out[key]} for key, question in QUESTIONS]
     complete = sum(item["status"] == ANSWERED for item in ordered)
     return {"questions": ordered, "answered": complete, "total": len(QUESTIONS),
-            "unanswered": [item["question"] for item in ordered if item["status"] != ANSWERED]}
+            "unanswered": [item["question"] for item in ordered if item["status"] != ANSWERED],
+            **({"economics": ekonomi} if ekonomi else {})}

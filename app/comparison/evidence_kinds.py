@@ -32,7 +32,7 @@ def classify(gap, card=None):
         event, turkey = [], evidence + turkey_primary
     else:
         event, turkey = evidence, turkey_primary
-    economic = _answered(ds, "investment") + _answered(ds, "farmer_gain")
+    economic = _answered(ds, "economics") + _answered(ds, "farmer_gain")
     turkey += _answered(ds, "why_not")
     dedup = lambda xs: list(dict.fromkeys(xs))
     return {"olay": dedup(event), "bilimsel": science, "ekonomik": dedup(economic), "türkiye": dedup(turkey)}

@@ -152,6 +152,86 @@
       "pt": "política de apoio agrícola impacto",
       "fr": "politique de soutien agricole impact",
       "de": "Agrarförderung Wirkung"
+    },
+    "fiyat_makasi": {
+      "en": "marketing margin farmer retail price",
+      "tr": "üretici tüketici fiyat farkı",
+      "es": "margen comercialización precio productor",
+      "pt": "margem comercialização preço produtor",
+      "fr": "marge prix producteur détail",
+      "de": "Marktspanne Erzeugerpreis"
+    },
+    "fiyat_dususu": {
+      "en": "producer price volatility oversupply farmer income",
+      "tr": "üretici fiyatı dalgalanması arz fazlası gelir",
+      "es": "volatilidad de precios sobreoferta ingreso productor",
+      "pt": "volatilidade de preços excesso de oferta renda produtor",
+      "fr": "volatilité des prix surproduction revenu producteur",
+      "de": "Preisschwankung Überangebot Erzeugereinkommen"
+    },
+    "kayip": {
+      "en": "postharvest loss reduction",
+      "tr": "hasat sonrası kayıp azaltma",
+      "es": "reducción pérdidas poscosecha",
+      "pt": "redução perdas pós-colheita",
+      "fr": "réduction pertes post-récolte",
+      "de": "Nachernteverluste Verringerung"
+    },
+    "gelisim": {
+      "en": "agricultural productivity growth technology adoption constraints",
+      "tr": "tarımsal verimlilik artışı teknoloji benimseme engelleri",
+      "es": "crecimiento productividad agrícola adopción tecnología",
+      "pt": "crescimento produtividade agrícola adoção tecnologia",
+      "fr": "croissance productivité agricole adoption technologie",
+      "de": "Produktivitätswachstum Landwirtschaft Technologieadoption"
+    },
+    "araci": {
+      "en": "farmer bargaining power intermediaries producer organization",
+      "tr": "çiftçi pazarlık gücü aracı üretici örgütü",
+      "es": "poder de negociación agricultores intermediarios cooperativa",
+      "pt": "poder de barganha agricultores intermediários cooperativa",
+      "fr": "pouvoir de négociation agriculteurs intermédiaires coopérative",
+      "de": "Verhandlungsmacht Landwirte Zwischenhandel Genossenschaft"
+    },
+    "ithalat": {
+      "en": "agricultural import dependence self-sufficiency domestic production",
+      "tr": "tarımsal ithalat bağımlılığı kendine yeterlilik",
+      "es": "dependencia importaciones agrícolas autosuficiencia",
+      "pt": "dependência importações agrícolas autossuficiência",
+      "fr": "dépendance importations agricoles autosuffisance",
+      "de": "Importabhängigkeit Agrar Selbstversorgung"
+    },
+    "bilgi": {
+      "en": "agricultural extension farmer knowledge information access",
+      "tr": "tarımsal yayım çiftçi bilgiye erişim",
+      "es": "extensión agrícola acceso información agricultores",
+      "pt": "extensão rural acesso informação agricultores",
+      "fr": "vulgarisation agricole accès information agriculteurs",
+      "de": "landwirtschaftliche Beratung Wissen Landwirte"
+    },
+    "mazot": {
+      "en": "diesel fuel consumption reduction conservation tillage farm machinery",
+      "tr": "mazot yakıt tüketimi azaltma toprak işleme",
+      "es": "reducción consumo combustible labranza maquinaria agrícola",
+      "pt": "redução consumo combustível preparo solo máquinas agrícolas",
+      "fr": "réduction consommation carburant travail du sol",
+      "de": "Kraftstoffverbrauch Bodenbearbeitung Reduzierung"
+    },
+    "gubre": {
+      "en": "fertilizer reduction nutrient use efficiency organic substitution",
+      "tr": "gübre azaltma besin kullanım etkinliği",
+      "es": "reducción fertilizantes eficiencia uso nutrientes",
+      "pt": "redução fertilizantes eficiência uso nutrientes",
+      "fr": "réduction engrais efficience nutriments",
+      "de": "Düngemittel Reduzierung Nährstoffeffizienz"
+    },
+    "iscilik": {
+      "en": "farm labor shortage mechanization",
+      "tr": "tarım işçisi eksikliği makineleşme",
+      "es": "escasez mano de obra agrícola mecanización",
+      "pt": "escassez mão de obra agrícola mecanização",
+      "fr": "pénurie main-d'œuvre agricole mécanisation",
+      "de": "Arbeitskräftemangel Landwirtschaft Mechanisierung"
     }
   },
   "urunler": {
@@ -346,6 +426,14 @@
       "pt": "apicultura",
       "fr": "apiculture",
       "de": "Imkerei"
+    },
+    "vegetable": {
+      "en": "vegetable",
+      "tr": "sebze",
+      "es": "hortalizas",
+      "pt": "hortaliças",
+      "fr": "légumes",
+      "de": "Gemüse"
     }
   },
   "etki_kaliplari": {
@@ -555,6 +643,124 @@
       "Förder",
       "destek",
       "politika"
+    ],
+    "fiyat_makasi": [
+      "price",
+      "precio",
+      "preço",
+      "prix",
+      "preis",
+      "fiyat",
+      "margin",
+      "margen",
+      "margem",
+      "marge",
+      "marj"
+    ],
+    "fiyat_dususu": [
+      "price",
+      "precio",
+      "preço",
+      "prix",
+      "preis",
+      "fiyat",
+      "margin",
+      "margen",
+      "margem",
+      "marge",
+      "marj"
+    ],
+    "kayip": [
+      "postharvest",
+      "post-harvest",
+      "loss",
+      "poscosecha",
+      "pérdida",
+      "pós-colheita",
+      "perda",
+      "post-récolte",
+      "perte",
+      "nachernte",
+      "verlust",
+      "hasat sonrası",
+      "kayıp"
+    ],
+    "gelisim": [
+      "productiv",
+      "adoption",
+      "adopción",
+      "adoção",
+      "verimlilik",
+      "benimse",
+      "produktivität"
+    ],
+    "araci": [
+      "bargain",
+      "intermediar",
+      "middlem",
+      "cooperativ",
+      "negocia",
+      "barganha",
+      "coopérativ",
+      "producer organi",
+      "farmer organi",
+      "aracı",
+      "kooperatif",
+      "genossenschaft"
+    ],
+    "ithalat": [
+      "import",
+      "self-suffic",
+      "autosufic",
+      "autossufic",
+      "autosuffis",
+      "ithal",
+      "yeterlilik",
+      "selbstversorg"
+    ],
+    "bilgi": [
+      "extension",
+      "extensión",
+      "extensão",
+      "advisory",
+      "information",
+      "información",
+      "informação",
+      "knowledge",
+      "yayım",
+      "danışman",
+      "vulgarisation",
+      "beratung"
+    ],
+    "mazot": [
+      "diesel",
+      "fuel",
+      "combustible",
+      "combustível",
+      "carburant",
+      "kraftstoff",
+      "yakıt",
+      "mazot"
+    ],
+    "gubre": [
+      "fertili",
+      "manure",
+      "engrais",
+      "dünge",
+      "gübre",
+      "nutrient use"
+    ],
+    "iscilik": [
+      "labor",
+      "labour",
+      "mano de obra",
+      "mão de obra",
+      "main-d",
+      "arbeitskr",
+      "işçi",
+      "işgücü",
+      "mechani",
+      "mecani"
     ]
   }
 }

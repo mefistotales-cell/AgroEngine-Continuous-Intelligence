@@ -290,8 +290,9 @@ def test_watch_and_discovery(tmp_path):
     assert report["publish_enabled"] is False
     projects = js.loads((agtech.DATA / "projects.json").read_text())
     sheet = decision_sheet(projects[0])
-    investment = next(item for item in sheet["questions"] if item["key"] == "investment")
-    assert investment["status"] == "kanıt gerekli"
+    assert "investment" not in {item["key"] for item in sheet["questions"]}  # maliyet zorunlu soru değildir
+    sorun = next(item for item in sheet["questions"] if item["key"] == "problem")
+    assert sorun["status"] == "kanıt gerekli"
     from app.agtech_ip import cost_change
     from app.agtech_records import institution_channels
 

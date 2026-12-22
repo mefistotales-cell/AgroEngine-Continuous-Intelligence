@@ -1,0 +1,468 @@
+{
+  "note": "Editör yönü (22 Aralık 2026): sistemin işi nedenler ve çözümlerdir; maliyet rakamı toplamak değildir. Her sorun ayda bir yeniden araştırılır (neden, denenmiş çözüm, proje). neden_sorulari ve cozum_yonleri araştırma yönüdür; bulgu ya da kanıt değildir.",
+  "publish_enabled": false,
+  "sorunlar": [
+    {
+      "id": "turkiye-dunyanin-neresinde",
+      "sorun": "Türkiye tarım ve hayvancılıkta dünyanın neresinde, neden ilerisinde değil?",
+      "konu": "gelisim",
+      "urun": null,
+      "neden_sorulari": [
+        "Verimlilik neden yavaş artıyor?",
+        "Teknoloji neden tarlaya ve ahıra inmiyor?",
+        "Küçük ve parçalı arazi ne kadar engel?"
+      ],
+      "cozum_yonleri": [
+        "yayım ve danışmanlık",
+        "ortak makine ve teknoloji kullanımı",
+        "Ar-Ge sonuçlarını tarlaya taşımak"
+      ]
+    },
+    {
+      "id": "ciftci-neden-kazanamiyor",
+      "sorun": "Girdi pahalıyken çiftçi neden ucuza satıyor, aracı neden daha çok kazanıyor?",
+      "konu": "araci",
+      "urun": null,
+      "neden_sorulari": [
+        "Çiftçinin pazarlık gücü neden düşük?",
+        "Kazanç zincirin hangi halkasında toplanıyor?",
+        "Örgütlenme neden zayıf?"
+      ],
+      "cozum_yonleri": [
+        "güçlü üretici örgütü",
+        "sözleşmeli üretim",
+        "doğrudan satış",
+        "fiyat şeffaflığı"
+      ]
+    },
+    {
+      "id": "neden-ithal-ediyoruz",
+      "sorun": "Üretebileceğimiz tarım ürünlerini neden ithal ediyoruz?",
+      "konu": "ithalat",
+      "urun": null,
+      "neden_sorulari": [
+        "Üretim neden ihtiyacı karşılamıyor?",
+        "Destek ve planlama neden sonuç vermiyor?"
+      ],
+      "cozum_yonleri": [
+        "ürün planlaması",
+        "yerli tohum ve yem",
+        "ithalatı azaltan ekim nöbeti"
+      ]
+    },
+    {
+      "id": "bilgi-neden-dagitik",
+      "sorun": "Tarım bilgisi neden dağınık, çiftçiye neden ulaşmıyor?",
+      "konu": "bilgi",
+      "urun": null,
+      "neden_sorulari": [
+        "Kurumlar veriyi neden ortak yerde toplamıyor?",
+        "Yayım hizmeti çiftçiye neden ulaşmıyor?"
+      ],
+      "cozum_yonleri": [
+        "ortak tarım veri tabanı",
+        "çiftçi okulu",
+        "dijital danışmanlık"
+      ]
+    },
+    {
+      "id": "mazot-pahali",
+      "sorun": "Çiftçi mazota neden bu kadar bağımlı, nasıl azaltılır?",
+      "konu": "mazot",
+      "urun": null,
+      "neden_sorulari": [
+        "Fazla sürüm neden sürüyor?",
+        "Makineler neden verimsiz kullanılıyor?"
+      ],
+      "cozum_yonleri": [
+        "azaltılmış toprak işleme",
+        "ortak makine kullanımı",
+        "güneş enerjili sulama",
+        "elektrikli ve küçük makine"
+      ]
+    },
+    {
+      "id": "gubre-pahali",
+      "sorun": "Gübreye neden bağımlıyız, daha az gübreyle nasıl üretiriz?",
+      "konu": "gubre",
+      "urun": null,
+      "neden_sorulari": [
+        "Toprak analizi neden yaygın değil?",
+        "Hayvan gübresi neden değerlendirilmiyor?"
+      ],
+      "cozum_yonleri": [
+        "toprak analizine göre gübreleme",
+        "baklagilli ekim nöbeti",
+        "kompost ve biyogaz gübresi",
+        "mikrobiyal gübre"
+      ]
+    },
+    {
+      "id": "iscilik-pahali",
+      "sorun": "Tarımda işçi neden bulunamıyor, işçilik yükü nasıl azalır?",
+      "konu": "iscilik",
+      "urun": null,
+      "neden_sorulari": [
+        "Gençler tarımdan neden uzaklaşıyor?",
+        "İş neden mevsimlik ve ağır?"
+      ],
+      "cozum_yonleri": [
+        "uygun ölçekli makineleşme",
+        "ortak makine havuzu",
+        "robotik hasat",
+        "iş koşullarını iyileştirme"
+      ]
+    },
+    {
+      "id": "biber-para-etmiyor",
+      "sorun": "Biber çiftçide neden para etmiyor?",
+      "konu": "fiyat_dususu",
+      "urun": "pepper",
+      "neden_sorulari": [
+        "Hasat aynı haftalara mı yığılıyor?",
+        "Üretici tek alıcıya mı bağlı?",
+        "Ürün depolanamadığı için mi ucuza gidiyor?"
+      ],
+      "cozum_yonleri": [
+        "ekim takvimini yaymak",
+        "sözleşmeli üretim",
+        "kurutma ve salça gibi işleme",
+        "üretici birliğiyle satış"
+      ]
+    },
+    {
+      "id": "biber-pahali-satiliyor",
+      "sorun": "Biber, domates gibi sebzeler tarlada ucuzken tüketiciye neden pahalıya satılıyor?",
+      "konu": "fiyat_makasi",
+      "urun": "vegetable",
+      "neden_sorulari": [
+        "Fiyat zincirin hangi halkasında artıyor?",
+        "Fire ve nakliye payı ne?",
+        "Üreticinin pazarlık gücü neden düşük?",
+        "Hal kayıtları farkın nerede oluştuğunu gösteriyor mu?"
+      ],
+      "cozum_yonleri": [
+        "kısa tedarik zinciri",
+        "üretici pazarı ve kooperatif satışı",
+        "fireyi azaltan paketleme",
+        "dijital hal ve doğrudan satış",
+        "soğuk zincir"
+      ]
+    },
+    {
+      "id": "narenciye-dalinda-kaliyor",
+      "sorun": "Narenciye neden dalında kalıyor?",
+      "konu": "pazar",
+      "urun": "citrus",
+      "neden_sorulari": [
+        "Çeşitler aynı dönemde mi olgunlaşıyor?",
+        "İhracat hangi nedenle aksıyor?",
+        "Hasat işçiliği toplamayı mı engelliyor?"
+      ],
+      "cozum_yonleri": [
+        "erkenci ve geççi çeşit",
+        "meyve suyu ve kabuk yağı işleme",
+        "pazar çeşitlendirme"
+      ]
+    },
+    {
+      "id": "sut-ureticisi-kazanmiyor",
+      "sorun": "Süt üreticisi neden kazanamıyor?",
+      "konu": "ekonomi",
+      "urun": "dairy",
+      "neden_sorulari": [
+        "Yem gideri neden süt fiyatından hızlı artıyor?",
+        "Sürü verimi neden düşük kalıyor?"
+      ],
+      "cozum_yonleri": [
+        "kaba yemi işletmede üretmek",
+        "rasyonu ihtiyaca göre gruplamak",
+        "üretici birliğiyle süt işleme"
+      ]
+    },
+    {
+      "id": "yem-pahali-sut",
+      "sorun": "Süt sığırında yem neden pahalı, nasıl azaltılır?",
+      "konu": "yem",
+      "urun": "dairy",
+      "neden_sorulari": [
+        "Hammaddenin ne kadarı dışarıdan geliyor?",
+        "Kaba yem kalitesi neden düşük?"
+      ],
+      "cozum_yonleri": [
+        "yerel baklagil yem bitkileri",
+        "silaj kalitesi",
+        "tarımsal yan ürün yemleri",
+        "hassas yemleme"
+      ]
+    },
+    {
+      "id": "yem-pahali-besi",
+      "sorun": "Besi sığırında yem gideri neden yüksek?",
+      "konu": "yem",
+      "urun": "cattle",
+      "neden_sorulari": [
+        "Yemden yararlanma neden düşük?",
+        "Yerel yem kaynakları neden kullanılmıyor?"
+      ],
+      "cozum_yonleri": [
+        "alternatif yerel yemler",
+        "narenciye posası ve pamuk küspesi",
+        "yemden yararlanmayı artırma"
+      ]
+    },
+    {
+      "id": "yem-pahali-kanatli",
+      "sorun": "Kanatlıda soyaya bağımlılık neden kırılamıyor?",
+      "konu": "yem",
+      "urun": "poultry",
+      "neden_sorulari": [
+        "Yerli protein kaynağı neden yetersiz?"
+      ],
+      "cozum_yonleri": [
+        "böcek proteini",
+        "yerli baklagil ve küspeler",
+        "enzim kullanımı"
+      ]
+    },
+    {
+      "id": "kucukbas-kaba-yem",
+      "sorun": "Küçükbaşta mera ve kaba yem neden yetmiyor?",
+      "konu": "yem",
+      "urun": "sheep",
+      "neden_sorulari": [
+        "Mera neden zayıfladı?"
+      ],
+      "cozum_yonleri": [
+        "dönüşümlü otlatma",
+        "mera ıslahı",
+        "kuraklığa dayanıklı yem bitkisi"
+      ]
+    },
+    {
+      "id": "sut-sicak-stresi",
+      "sorun": "Yazın süt verimi neden düşüyor?",
+      "konu": "sicak_stresi",
+      "urun": "dairy",
+      "neden_sorulari": [
+        "Barınak mı, yemleme saati mi etkili?"
+      ],
+      "cozum_yonleri": [
+        "gölge, fan ve ıslatma",
+        "gece yemlemesi",
+        "dayanıklı ırk seçimi"
+      ]
+    },
+    {
+      "id": "buzagi-kaybi",
+      "sorun": "Buzağılar neden ölüyor?",
+      "konu": "hayvan_sagligi",
+      "urun": "cattle",
+      "neden_sorulari": [
+        "Ağız sütü zamanında veriliyor mu?",
+        "Barınak ve aşılama eksik mi?"
+      ],
+      "cozum_yonleri": [
+        "ağız sütü yönetimi",
+        "bireysel buzağı kulübesi",
+        "erken uyarı takibi"
+      ]
+    },
+    {
+      "id": "mastitis",
+      "sorun": "Süt sürülerinde meme iltihabı neden önlenemiyor?",
+      "konu": "hayvan_sagligi",
+      "urun": "dairy",
+      "neden_sorulari": [
+        "Sağım hijyeni mi, geç teşhis mi?"
+      ],
+      "cozum_yonleri": [
+        "sağım rutini",
+        "erken teşhis sensörleri",
+        "kuru dönem yönetimi"
+      ]
+    },
+    {
+      "id": "misir-su",
+      "sorun": "Mısırda su neden boşa gidiyor?",
+      "konu": "su",
+      "urun": "maize",
+      "neden_sorulari": [
+        "Sulama neden bitkinin ihtiyacına göre yapılmıyor?"
+      ],
+      "cozum_yonleri": [
+        "toprak nemine göre sulama",
+        "damla sulama",
+        "kısıntılı sulama"
+      ]
+    },
+    {
+      "id": "pamuk-su",
+      "sorun": "Pamukta sulama verimi neden düşük?",
+      "konu": "su",
+      "urun": "cotton",
+      "neden_sorulari": [
+        "Karık sulama neden bırakılamıyor?"
+      ],
+      "cozum_yonleri": [
+        "toprak altı damla sulama",
+        "sulama programı"
+      ]
+    },
+    {
+      "id": "narenciye-don",
+      "sorun": "Narenciyede don zararı neden önlenemiyor?",
+      "konu": "don",
+      "urun": "citrus",
+      "neden_sorulari": [
+        "Uyarı üreticiye zamanında ulaşıyor mu?"
+      ],
+      "cozum_yonleri": [
+        "rüzgâr makinesi ve yağmurlama",
+        "dayanıklı anaç",
+        "erken uyarı"
+      ]
+    },
+    {
+      "id": "pamuk-zararli",
+      "sorun": "Pamukta zararlılar ilaca rağmen neden artıyor?",
+      "konu": "zararli",
+      "urun": "cotton",
+      "neden_sorulari": [
+        "Direnç mi gelişti?",
+        "Doğal düşmanlar mı azaldı?"
+      ],
+      "cozum_yonleri": [
+        "entegre mücadele",
+        "biyolojik mücadele",
+        "tuzak ve eşik takibi"
+      ]
+    },
+    {
+      "id": "narenciye-zararli",
+      "sorun": "Narenciyede zararlılar ihracatı neden engelliyor?",
+      "konu": "zararli",
+      "urun": "citrus",
+      "neden_sorulari": [
+        "Bahçe temizliği ve toplu mücadele neden yetersiz?"
+      ],
+      "cozum_yonleri": [
+        "kitle tuzaklama",
+        "kısır böcek salımı",
+        "biyolojik mücadele"
+      ]
+    },
+    {
+      "id": "domates-zararli",
+      "sorun": "Serada domates güvesi neden kontrol edilemiyor?",
+      "konu": "zararli",
+      "urun": "tomato",
+      "neden_sorulari": [
+        "Direnç ve geç teşhis etkili mi?"
+      ],
+      "cozum_yonleri": [
+        "biyolojik mücadele",
+        "feromon tuzak",
+        "görüntüyle erken teşhis"
+      ]
+    },
+    {
+      "id": "biber-hastalik",
+      "sorun": "Biberde kök ve toprak hastalıkları neden tekrarlıyor?",
+      "konu": "hastalik",
+      "urun": "pepper",
+      "neden_sorulari": [
+        "Aynı tarlaya üst üste ekim mi yapılıyor?"
+      ],
+      "cozum_yonleri": [
+        "aşılı fide",
+        "ekim nöbeti",
+        "solarizasyon"
+      ]
+    },
+    {
+      "id": "bugday-hastalik",
+      "sorun": "Buğdayda pas hastalığı neden verimi düşürüyor?",
+      "konu": "hastalik",
+      "urun": "wheat",
+      "neden_sorulari": [
+        "Dayanıklı çeşit neden yaygın değil?"
+      ],
+      "cozum_yonleri": [
+        "dayanıklı çeşit",
+        "erken uyarı",
+        "doğru ilaçlama zamanı"
+      ]
+    },
+    {
+      "id": "toprak-organik-madde",
+      "sorun": "Toprağın organik maddesi neden azalıyor?",
+      "konu": "toprak",
+      "urun": "wheat",
+      "neden_sorulari": [
+        "Anız yakma ve yoğun sürüm mü etkili?"
+      ],
+      "cozum_yonleri": [
+        "azaltılmış toprak işleme",
+        "örtü bitkisi",
+        "kompost ve biyokömür"
+      ]
+    },
+    {
+      "id": "misir-aflatoksin",
+      "sorun": "Mısırda aflatoksin neden oluşuyor?",
+      "konu": "aflatoksin",
+      "urun": "maize",
+      "neden_sorulari": [
+        "Hasat nemi mi, depo mu belirleyici?"
+      ],
+      "cozum_yonleri": [
+        "zamanında hasat ve kurutma",
+        "biyolojik rakip mantar",
+        "depo havalandırma"
+      ]
+    },
+    {
+      "id": "bugday-kuraklik",
+      "sorun": "Kuraklıkta buğday verimi neden çöküyor?",
+      "konu": "iklim",
+      "urun": "wheat",
+      "neden_sorulari": [
+        "Çeşit ve ekim zamanı uygun mu?"
+      ],
+      "cozum_yonleri": [
+        "dayanıklı çeşit",
+        "ekim zamanı ayarı",
+        "toprak nemini koruyan işleme"
+      ]
+    },
+    {
+      "id": "soya-verim-acigi",
+      "sorun": "Yağlı tohumda neden dışarıya bağımlıyız?",
+      "konu": "verim_acigi",
+      "urun": "soy",
+      "neden_sorulari": [
+        "Üretici soyadan neden kaçıyor?"
+      ],
+      "cozum_yonleri": [
+        "ikinci ürün soya",
+        "uygun çeşit",
+        "ekim nöbetine katma"
+      ]
+    },
+    {
+      "id": "hasat-kaybi-domates",
+      "sorun": "Yaş sebzenin bir bölümü neden sofraya ulaşmadan çürüyor?",
+      "konu": "kayip",
+      "urun": "tomato",
+      "neden_sorulari": [
+        "Hasat, taşıma ve depoda kayıp nerede oluyor?"
+      ],
+      "cozum_yonleri": [
+        "soğuk zincir",
+        "uygun kasa ve paketleme",
+        "işleme tesisi"
+      ]
+    }
+  ]
+}

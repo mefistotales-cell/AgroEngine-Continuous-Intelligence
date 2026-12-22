@@ -59,14 +59,18 @@ GECIS = {
 EN_COK_DENEME = 5
 BEKLEME_UST_H = 168
 KIRA_DK = 60
-# Öncelik bileşenleri (V7 §5): envanter önceliği, veri eksikliği, talep (kaç araştırma bildirdi), ekonomik önem
+# Öncelik bileşenleri (V7 §5): envanter önceliği, veri eksikliği, talep (kaç araştırma bildirdi), sorun odağı
 ONCELIK_TEMEL = {"P0": 40, "P1": 30, "P2": 20, "P3": 10}
 EKSIKLIK = {"baslanmadi": 10, "kismi": 5, "devam_ediyor": 0}
 TALEP_PUAN, TALEP_UST = 5, 20
-EKONOMIK_PUAN = 10
-EKONOMIK_KONU = ("ekonomi", "maliyet", "fiyat", "pazar")
+# Editör yönü (22 Aralık 2026): iş, sorunların nedeni ve çözümüdür. Çiftçi sorunu (config/sorunlar.json) öne geçer;
+# maliyet ve fiyat rakamı arayan görev silinmez ama geriye düşer (önceden +10 alıyordu).
+SORUN_PUAN, MALIYET_VERISI_PUAN = 40, -20
+MALIYET_VERISI_KONU = ("ekonomi", "maliyet", "fiyat")
+ARAMA_ONEKI = "arama:"  # çözüm üreticinin sorduğu görevde İngilizce arama metni (onerilen_kaynaklar)
+SORUN_DOSYASI = Path(__file__).resolve().parents[1] / "config" / "sorunlar.json"
 # Araştırma yürütücüsü eksiklerinin P düzeyi (envanterde karşılığı olmayanlar için; konu adına göre)
-YURUTUCU_ONCELIK = {"ekonomi": "P0", "uretim": "P1", "hayvancilik": "P1", "yem": "P1", "bilim": "P1", "su": "P2",
+YURUTUCU_ONCELIK = {"ekonomi": "P2", "uretim": "P1", "hayvancilik": "P1", "yem": "P1", "bilim": "P1", "su": "P2",
                     "iklim": "P2", "don": "P2", "toprak": "P2", "thi": "P2", "teknoloji": "P2", "pazar": "P3"}
 
 # Yürütücü eksiği → envanterdeki genel eksik (konu, nedende geçen ifade, envanter kimliği). Sıra önemlidir: ilk eşleşen.
@@ -181,11 +185,12 @@ def _kimlik(*parca):
     return hashlib.sha256(json.dumps(parca, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def puanla(oncelik, eksiklik, talep, konu):
+def puanla(oncelik, eksiklik, talep, konu, kaynak=None):
     """Öncelik puanı ve bileşenleri. Her bileşen kaynaktan gelir; ağırlıklar bu modülde sabittir."""
     b = {"envanter_onceligi": ONCELIK_TEMEL.get(oncelik, 0), "veri_eksikligi": EKSIKLIK.get(eksiklik, 0),
          "talep": min(TALEP_PUAN * max(talep - 1, 0), TALEP_UST),
-         "ekonomik_onem": EKONOMIK_PUAN if any(k in (konu or "").lower() for k in EKONOMIK_KONU) else 0}
+         "sorun_odagi": SORUN_PUAN if kaynak == "sorun" else
+         MALIYET_VERISI_PUAN if any(k in (konu or "").lower() for k in MALIYET_VERISI_KONU) else 0}
     return sum(b.values()), b
 
 
@@ -366,6 +371,17 @@ def kesif_kaydet(db, gorev_id, sahip, sonuc, simdi=None):
     return {"durum": durum_, "deneme": o["deneme"], "aday": min(len(sonuc["adaylar"]), KESIF_ADAY_UST)}
 
 
+def sorun_gorevleri(simdi=None, dosya=SORUN_DOSYASI):
+    """Çiftçi sorunları → "neden ve çözüm" görevleri. Ayda bir yeniden açılır ki yeni çözümler izlensin."""
+    ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
+    return [{"gorev_id": f"sor-{s['id']}-{ay}", "kaynak": "sorun", "kaynak_kimligi": s["id"], "konu": s["konu"],
+             "urun": s["urun"], "kapsam": "Çukurova", "eksik": s["sorun"],
+             "gerekce": "Nedenler: " + " ".join(s["neden_sorulari"]) + " Çözüm yönleri: " + "; ".join(s["cozum_yonleri"]),
+             "oncelik": "P0", "eksiklik": "baslanmadi", "onerilen_kaynaklar": [], "talep_eden": "editor",
+             "basari_olcutu": "Sorunun nedenini açıklayan ve denenmiş çözüm gösteren kaynaklı kayıt"}
+            for s in json.loads(Path(dosya).read_text(encoding="utf-8"))["sorunlar"]]
+
+
 def yurutucu_gorevleri(kayit):
     """Araştırma yürütücüsü kaydının eksikleri → görev tanımları. Aynı (konu, ürün, il, neden) tek görevdir."""
     soru = kayit.get("soru") or {}
@@ -384,6 +400,20 @@ def yurutucu_gorevleri(kayit):
     return out
 
 
+def _yeniden_puanla(c):
+    """Eski formülle (ekonomik_onem +10) puanlanmış açık görevleri yeni yöne göre bir kez yeniden puanlar."""
+    for r in c.execute("SELECT gorev_id, oncelik, konu, eksik, kaynak, talep, puan_bilesenleri FROM gorevler "
+                       "WHERE durum NOT IN ('completed','archived')").fetchall():
+        eski = json.loads(r["puan_bilesenleri"] or "{}")
+        if "ekonomik_onem" not in eski:
+            continue
+        eksiklik = next((k for k, v in EKSIKLIK.items() if v == eski.get("veri_eksikligi")), "kismi")
+        oncelik = "P2" if r["kaynak"] == "arastirma" and r["konu"] == "ekonomi" else r["oncelik"]
+        puan, b = puanla(oncelik, eksiklik, r["talep"], r["konu"] + " " + r["eksik"], r["kaynak"])
+        c.execute("UPDATE gorevler SET oncelik=?, puan=?, puan_bilesenleri=? WHERE gorev_id=?",
+                  (oncelik, puan, json.dumps(b), r["gorev_id"]))
+
+
 def uret(db, tanimlar, simdi=None):
     """Görev tanımlarını kuyruğa ekler. Var olan görev yeniden açılmaz: yeni talep eden varsa talep artar ve puan
     yenilenir. Dönüş: {'yeni': n, 'talep_artti': n, 'ayni': n}."""
@@ -391,20 +421,21 @@ def uret(db, tanimlar, simdi=None):
     say = {"yeni": 0, "talep_artti": 0, "ayni": 0, "envanter_talebi": 0}
 
     def talep_ekle(c, gid, eden, eksiklik):
-        r = c.execute("SELECT talep_edenler, oncelik, konu, eksik FROM gorevler WHERE gorev_id=?", (gid,)).fetchone()
+        r = c.execute("SELECT talep_edenler, oncelik, konu, eksik, kaynak FROM gorevler WHERE gorev_id=?", (gid,)).fetchone()
         if not r:
             return None
         edenler = json.loads(r["talep_edenler"])
         if eden in edenler:
             return False
         edenler.append(eden)
-        puan, b = puanla(r["oncelik"], eksiklik, len(edenler), r["konu"] + " " + r["eksik"])
+        puan, b = puanla(r["oncelik"], eksiklik, len(edenler), r["konu"] + " " + r["eksik"], r["kaynak"])
         c.execute("UPDATE gorevler SET talep=?, talep_edenler=?, puan=?, puan_bilesenleri=?, guncelleme=? WHERE gorev_id=?",
                   (len(edenler), json.dumps(edenler, ensure_ascii=False), puan, json.dumps(b), t, gid))
         return True
 
     with baglan(db) as c:
         gundem_doldur(c)
+        _yeniden_puanla(c)
         # envanter görevleri önce: yürütücü eksikleri onlara bağlanır
         for d in sorted(tanimlar, key=lambda d: d["kaynak"] != "envanter"):
             bag = d.get("envanter_bagi")
@@ -419,7 +450,7 @@ def uret(db, tanimlar, simdi=None):
             if r:
                 say["talep_artti" if talep_ekle(c, d["gorev_id"], d["talep_eden"], d["eksiklik"]) else "ayni"] += 1
                 continue
-            puan, b = puanla(d["oncelik"], d["eksiklik"], 1, d["konu"] + " " + d["eksik"])
+            puan, b = puanla(d["oncelik"], d["eksiklik"], 1, d["konu"] + " " + d["eksik"], d["kaynak"])
             c.execute("INSERT INTO gorevler(gorev_id,kaynak,kaynak_kimligi,konu,urun,kapsam,eksik,gerekce,oncelik,puan,"
                       "puan_bilesenleri,onerilen_kaynaklar,basari_olcutu,envanter_bagi,talep_edenler,olusturma,guncelleme,"
                       "gundem_alani,gundem_puani,program) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -587,7 +618,7 @@ def main(argv=None):
     pl.add_argument("--gorev", required=True)
     a = p.parse_args(argv)
     if a.komut == "uret":
-        tanim = []
+        tanim = sorun_gorevleri()
         if not a.envanter_yok:
             from app import knowledge
             tanim += envanter_gorevleri(knowledge.queue())

@@ -71,15 +71,16 @@ def test_varsayilan_kapali_birimde_acik(tmp_path, monkeypatch):
 
 
 def test_api_acilinca_besleme_baslar(tmp_path, monkeypatch):
-    import time
-    from fastapi.testclient import TestClient
-    from app.api import app
+    import asyncio
+    from app.api import _yasam, app
     monkeypatch.setenv("AGROENGINE_RESEARCH_DB", str(_arsiv(tmp_path)))
     monkeypatch.setenv("PANEL_OTOMATIK_BESLEME", "1")
-    with TestClient(app) as istemci:
-        assert istemci.get("/health").status_code == 200
-        for _ in range(50):
-            if panel_rbac.get_approval_queue(YONETICI):
-                break
-            time.sleep(0.1)
+
+    async def ac():
+        async with _yasam(app):
+            for _ in range(50):
+                if panel_rbac.get_approval_queue(YONETICI):
+                    break
+                await asyncio.sleep(0.1)
+    asyncio.run(ac())
     assert len(panel_rbac.get_approval_queue(YONETICI)) == 2

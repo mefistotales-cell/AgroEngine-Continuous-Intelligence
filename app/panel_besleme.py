@@ -58,7 +58,7 @@ def _kurum(kaynaklar) -> str:
     return ", ".join(sorted({urlsplit(k).hostname or "" for k in kaynaklar} - {""}))[:240]
 
 
-def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str) -> dict | None:
+def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "yazi") -> dict | None:
     """Yazı masasının süzgeç ve bağımsız denetimden geçen yazısı; altı sorunun cevabı yanında gelir."""
     kaynaklar = [k for k in sonuc.get("kaynaklar") or [] if isinstance(k, str)]
     if sonuc.get("status") != "editor_review" or not sonuc.get("govde") or not sonuc.get("baslik") or not kaynaklar:
@@ -70,14 +70,18 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str) -> dict | No
             gerekli = f"\n(Gereken bilgi: {c['gerekli']})" if c.get("gerekli") else ""
             bolum.append(f"{c.get('soru')}\n{c.get('cevap') or 'kanıt gerekli'}{gerekli}")
     bolum.append(f"Çukurova deneme önerisi: {oneri.get('cukurova_pilot_onerisi') or 'kanıt gerekli'}")
+    proje = oneri.get("proje") or {}
+    if proje.get("adimlar"):
+        bolum.append(f"Proje: {proje.get('ad')}\nAmaç: {proje.get('amac')}\n" + "\n".join(f"- {a}" for a in proje["adimlar"])
+                     + "\nÖlçülecek: " + ", ".join(proje.get("olculecek") or ["kanıt gerekli"]))
     iliski = sonuc.get("iliski") or {}
     celiski = iliski.get("durum") == "celisiyor"
-    dogrulama = f"{_denetim_notu(sonuc.get('denetim'))} Yalnız makale özeti okundu; kaynağı açıp doğrulayın."
+    dogrulama = f"{_denetim_notu(sonuc.get('denetim'))} Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
     if celiski:
         dogrulama = f"Hazinedeki önceki bilgiyle çelişiyor: {iliski.get('aciklama') or 'ayrıntı yok'}. " + dogrulama
-    return _icerik("yazi", anahtar, girdi, title=str(sonuc["baslik"])[:300], country=str(sonuc.get("ulke") or ""),
+    return _icerik(tur, anahtar, girdi, title=str(sonuc["baslik"])[:300], country=str(sonuc.get("ulke") or ""),
                    source_org=_kurum(kaynaklar), source_url=kaynaklar[0], published_date=str(sonuc.get("yil") or ""),
-                   category="Yenilik yazısı", screen="research", summary=sonuc["govde"], tr_cukurova_eval="\n\n".join(bolum),
+                   category=str(sonuc.get("kategori") or "Yenilik yazısı"), screen="research", summary=sonuc["govde"], tr_cukurova_eval="\n\n".join(bolum),
                    source_verification="uyari" if celiski else "bekliyor", source_verification_note=dogrulama,
                    ingested_at=tarih)
 
@@ -104,10 +108,11 @@ def adaylar(arsiv) -> list[dict]:
         if "analysis_queue" in tablolar:
             for tur, konu, girdi, sonuc, tarih in db.execute(
                     "SELECT kind, subject, input_key, result, updated_at FROM analysis_queue "
-                    "WHERE kind IN ('draft', 'yazi') AND status='done'").fetchall():
+                    "WHERE kind IN ('draft', 'yazi', 'cozum') AND status='done'").fetchall():
                 sonuc = _json(sonuc)
                 if isinstance(sonuc, dict):
-                    cikti.append((yazi_icerigi if tur == "yazi" else taslak_icerigi)(konu, girdi, sonuc, str(tarih)))
+                    cikti.append(taslak_icerigi(konu, girdi, sonuc, str(tarih)) if tur == "draft"
+                                 else yazi_icerigi(konu, girdi, sonuc, str(tarih), tur))
     return sorted((c for c in cikti if c), key=lambda c: (c["ingested_at"], c["id"]), reverse=True)
 
 

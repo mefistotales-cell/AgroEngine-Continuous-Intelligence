@@ -32,7 +32,9 @@ def test_without_evidence_questions_say_what_is_needed():
     q = by_key(card(gap()))
     assert q["why_not"]["status"] == NEEDS and "yüksek ilk yatırım" in q["why_not"]["hypotheses_to_verify"]
     assert q["farmer_gain"]["status"] == NEEDS and "scenario" in q["farmer_gain"]["needed"]
-    assert q["investment"]["status"] == NEEDS
+    assert q["problem"]["status"] == NEEDS
+    assert "economics" not in card(gap())["decision_support"]
+    assert not any("maliyet" in r for r in q["failure"]["reasons"])  # maliyetin bilinmemesi risk sayılmaz
     assert q["cukurova_pilot"]["status"] == NEEDS and "sayısal hedef" in q["cukurova_pilot"]["needed"]
     assert q["failure"]["answer"] == "Belirsizlik düzeyi: yüksek"
     assert "Türkiye'de uygulama olmadığı yalnızca bulunamamaya dayanıyor" in q["failure"]["reasons"]
@@ -40,11 +42,12 @@ def test_without_evidence_questions_say_what_is_needed():
 
 
 def test_full_evidence_answers_all_with_payback():
-    c = card(gap(), {"scenario": SCENARIO, "target": TARGET, "investment": INVEST, "why_not": WHY, "independence": INDEP})
+    c = card(gap(), {"scenario": SCENARIO, "target": TARGET, "investment": INVEST, "why_not": WHY, "independence": INDEP,
+                      "problem": {"text": "Hasatta işçi bulunamıyor, ürün tarlada kalıyor.", "source": "https://kaynak.example/sorun"}})
     q = by_key(c)
     assert all(item["status"] in (ANSWERED, "taslak (şablon)") for item in q.values())
     assert "40 TRY/da (2026)" in q["farmer_gain"]["answer"]
-    assert q["investment"]["payback"] == {"status": "hesaplandı", "years": "6.7", "basis": "orta senaryo, iskontosuz basit geri ödeme"}
+    assert c["decision_support"]["economics"]["payback"] == {"status": "hesaplandı", "years": "6.7", "basis": "orta senaryo, iskontosuz basit geri ödeme"}
     assert "Çukurova" in q["cukurova_pilot"]["answer"] and "12 → 9" in q["cukurova_pilot"]["answer"]
     assert q["failure"]["answer"] == "Belirsizlik düzeyi: orta"
     assert c["decision_support"]["unanswered"] == ["Hangi kurumlar sorumluluk almalı?"]
@@ -81,6 +84,7 @@ def test_economics_case_answers_investment_and_gain():
     g = gap()
     res = answers(g, {"economics": CASE}, None, None, ["TAGEM"], "Çukurova", False)
     q = {x["key"]: x for x in res["questions"]}
-    assert q["investment"]["status"] == "cevaplandı" and "NBD" in q["investment"]["answer"] and "hesaplanan" in q["investment"]["answer"]
+    e = res["economics"]
+    assert e["status"] == "cevaplandı" and "NBD" in e["answer"] and "hesaplanan" in e["answer"]
     assert q["farmer_gain"]["status"] == "cevaplandı" and "ölçülmüş: capex, price" in q["farmer_gain"]["label"]
-    assert q["investment"]["economics"]["uncertainty"]["runs"] == 5000
+    assert e["economics"]["uncertainty"]["runs"] == 5000

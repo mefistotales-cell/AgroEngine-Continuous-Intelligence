@@ -39,6 +39,7 @@ def test_denetimden_gecen_yazi_kaydedilir_ve_tekrar_yazilmaz(tmp_path):
         cagri.append(json.loads(p))
         return json.dumps(_yazi(" Su kullanımı yüzde 38 azaldı."))
     r = ym.calistir(tmp_path / "o", db, db, rota=rota, denetci=_denetci(UYGUN), opener=_opener())
+    assert "Yatırım maliyeti" not in ym.BOLUMLER and "Sorun ne, neden oluyor" in ym.BOLUMLER
     assert r["yazi"] == 1 and r["publish_enabled"] is False
     s = next(t for t in Queue.load(db).tasks.values() if t["kind"] == "yazi")["result"]
     assert "Çukurova'da nasıl denenir" in s["govde"] and ym.OZET_NOTU in s["govde"] and "https://doi.org/" in s["govde"]

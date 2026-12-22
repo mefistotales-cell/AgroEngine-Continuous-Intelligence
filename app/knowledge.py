@@ -744,6 +744,8 @@ def from_cozum_kesfi(output, en_cok_gorev=5):
                 "verification": "künye",
                 "gorev_id": gorev_id,
                 "measured_effects": olculmus,
+                **({"doi": doi} if doi else {}),  # yenilik takibi özeti DOI ile bulur
+                **({"sorun": str(veri.get("sorun") or "")[:300]} if gorev_id.startswith("sor-") else {}),
             }
             out.append(entry("research", anahtar, payload, kaynaklar, origin="science"))
             eklenen += 1

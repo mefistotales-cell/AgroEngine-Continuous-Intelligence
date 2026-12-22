@@ -284,11 +284,13 @@ def acik_metinden(ist, adaylar, t, en_cok=10):
 
 
 def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8, t=None, il=None, metin_ust=10, ders_dislama=True,
-           atla=None):
+           atla=None, arama=None):
     """Sorun için çok dilli keşif. Ağa yalnız `istemci` (multilingual_pilot.Istemci) üzerinden çıkar.
 
     `atla`: {(sağlayıcı, dil): neden} — deneyim hafızasına göre verimsiz birleşimler istenmez; denemede
     `atlandi` durumuyla kayda geçer (sessizce düşmez).
+
+    `arama`: çözüm üreticinin İngilizce arama metni; sözlük sorgusunun yerine geçer, en az iki kök eşleşmesi istenir.
 
     `ders_dislama`: ders kaydının etkin ortak dışlama dersleri (D01) başlık + özete uygulanır; elenen yayın sayısı
     denemede `ders_dislanan` olarak yazılır. Ham adayları kendi denetimiyle süzen ölçüm betikleri False geçer."""
@@ -300,6 +302,9 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
     urun_kok = _kokler((t["urunler"].get(urun or "") or {}).values())
     sorun_kok = _kokler((t["sorunlar"].get(s) or {}).values()) if s else _kokler([sorun or konu])
     cekirdek = cekirdek_desen((t.get("cekirdek") or {}).get(s)) if s else None
+    if arama:
+        qs, urun_kok, sorun_kok, cekirdek = [("en", arama)], set(), _kokler([arama]), None
+    en_az_terim = min(2, len(sorun_kok - _GENEL)) if arama else 1
     denemeler, adaylar, basliklar = [], {}, {}
     for dil, q in qs:
         for ad in saglayicilar:
@@ -328,7 +333,7 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
                 anahtar = basliklar.get(bkey) or (k["kimlik"] if k["doi"] else bkey)
                 basliklar.setdefault(bkey, anahtar)
                 g = ilgi(k, urun_kok, sorun_kok, cekirdek)
-                if not g["ilgili"]:
+                if not g["ilgili"] or g["sorun_terimi"] < en_az_terim:
                     continue
                 if ders_dislama and dersler.dislama_eslesmesi(k["baslik"] + " " + (k.get("ozet") or "")):
                     d["ders_dislanan"] = d.get("ders_dislanan", 0) + 1
@@ -471,6 +476,14 @@ def gorev_sorunu(g):
     return g["konu"] if any(x in eksik for x in GENEL_EKSIK) else eksik
 
 
+def gorev_aramasi(g):
+    """Çözüm üreticinin görevindeki özel arama metni; yoksa None."""
+    from app.arastirma_kuyrugu import ARAMA_ONEKI
+    k = g.get("onerilen_kaynaklar") or []
+    k = json.loads(k) if isinstance(k, str) else k
+    return next((x[len(ARAMA_ONEKI):] for x in k if isinstance(x, str) and x.startswith(ARAMA_ONEKI)), None)
+
+
 def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, butce_sn=None, saat=time.monotonic, **kw):
     """Kuyruktan en çok `en_cok` görev alır, keşfeder, kaydeder ve durumunu ilerletir. `butce_sn` verilirse süre
     dolunca yeni görev alınmaz (alınmış görev yarıda kesilmez; sunucu döngüsü bütçesi). Bu çalıştırmadaki en uzun
@@ -492,7 +505,7 @@ def kuyruktan(db, sahip, en_cok, out, istemci=None, simdi=None, butce_sn=None, s
         g = aq.al(db, sahip, simdi)
         if not g:
             break
-        sonuc = kesfet(gorev_sorunu(g), g["konu"], g["urun"], istemci=istemci, t=t, il=g["kapsam"], **kw)
+        sonuc = kesfet(gorev_sorunu(g), g["konu"], g["urun"], istemci=istemci, t=t, il=g["kapsam"], arama=gorev_aramasi(g), **kw)
         kayit = aq.kesif_kaydet(db, g["gorev_id"], sahip, sonuc, simdi=simdi)
         d = Path(out) / g["gorev_id"]
         d.mkdir(parents=True, exist_ok=True)

@@ -34,7 +34,7 @@ Puan dört bileşenin toplamıdır. Bileşenler görevde saklanır:
 - **Envanter önceliği:** P0 40, P1 30, P2 20, P3 10.
 - **Veri eksikliği:** başlanmadı 10, kısmi 5.
 - **Talep:** aynı eksiği bildiren her ek soru için +5, en çok 20.
-- **Ekonomik önem:** konu ekonomi, maliyet, fiyat ya da pazar içeriyorsa +10.
+- **Sorun odağı (editör yönü, 22 Aralık 2026):** çiftçi sorunu (`config/sorunlar.json`, "neden ve çözüm" görevi) +40. Yalnız maliyet ya da fiyat rakamı arayan görev -20: silinmez, sona kalır.
 
 V7'nin saydığı "üreticiye fayda, güncellik, bilimsel belirsizlik ve Türkiye önemi" etkenleri henüz ölçülmüyor. Bunlar için kaynaklı bir gösterge yok; uydurma ağırlık konmadı.
 

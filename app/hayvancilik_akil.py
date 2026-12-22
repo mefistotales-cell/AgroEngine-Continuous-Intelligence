@@ -16,9 +16,9 @@ KOK_NEDEN = (
     ("uygulanabilir_secenekler", "Uygulanabilir seçenek"),
 )
 ALTI_SORU = (
+    ("problem", "Hangi sorunu, hangi nedeni çözüyor?", "Çiftçinin yaşadığı sorunu ve nedenini gösteren kaynak"),
     ("why_not", "Türkiye'de neden uygulanmıyor?", "Engeli gösteren kurum raporu, saha araştırması ya da üretici kaydı"),
-    ("farmer_gain", "Çiftçiye ne kazandırabilir?", "Kaynaklı maliyet azalması ya da gelir artışı"),
-    ("investment", "Yatırım maliyeti nedir?", "Kaynaklı ilk yatırım ve işletme gideri"),
+    ("farmer_gain", "Çiftçiye ne kazandırabilir?", "Kaynaklı verim, kalite, kayıp, iş gücü ya da gelir etkisi"),
     ("institutions", "Hangi kurumlar sorumluluk almalı?", "Güncel görev tanımı olan resmî metin"),
     ("cukurova_pilot", "Çukurova'da nasıl denenebilir?", "İl, süre ve sayısal hedef"),
     ("failure", "Başarısız olma ihtimali nedir?", "Sayısal olasılık yazılmaz. Kaynaklı risk kaydı gerekir"),

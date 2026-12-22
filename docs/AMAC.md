@@ -1,0 +1,34 @@
+# Sistemin amacı
+
+Editör yönü, 22 Aralık 2026. Bütün motorlar, yapay zekâ adımları ve yazılar bu amaca hizmet eder.
+
+**Türkiye tarım ve hayvancılıkta dünyanın neresinde, neden ilerisinde değil ve ne yapılırsa ilerler?**
+
+- Çiftçi neden kazanamıyor, halk neden pahalı yiyor, kazanç zincirin hangi halkasında toplanıyor?
+- Neden ithal ediyoruz? Tarım ve hayvancılık neden gelişmiyor? Bilgi neden dağınık?
+- Her sorunun nedeni, çözümü ve denenebilir projesi yazılır. Çiftçi bilinçlenir, yetkiliye ne istendiği açıkça söylenir.
+
+## Ne değildir
+
+- Fiyat ya da maliyet rakamı toplamak amaç değildir. Maliyet her yıl değişir; kaydedilir ama hedef, zorunlu soru ya da engel
+  olmaz. Yüksek girdi fiyatı çözülecek bir sorundur.
+- "Dünyada böyle, Türkiye'de böyle değil" demek yetmez; neden böyle olduğu ve ne yapılacağı yazılır.
+
+## Çalışma döngüsü
+
+1. **Araştır:** motorlar `config/sorunlar.json` sorunlarını arar (`arastirma_kuyrugu`, `cozum_kesfi`).
+2. **Öğren:** bulunan her bilgi kaynağıyla tek yerde, bilgi hazinesinde birikir (`knowledge`, `hafiza`).
+3. **Üret:** yapay zekâ neden, çözüm ve proje yazar (`cozum_uretici`).
+4. **Eksiğini gör:** bilmediği noktayı yeni araştırma görevi yapar, motorlar yeniden çalışır.
+5. **Tamamla:** cevap gelince yazıyı yeniler; ertesi ay önceki çözümün üstüne koyarak ilerler.
+
+## Hibrit otonom ve az masraf
+
+- Arama, süzgeç ve hafıza yapay zekâsız ve ücretsiz çalışır. Yapay zekâ yalnız yeni bulgu varken çağrılır; aynı girdiyle
+  ikinci kez çağrılmaz, bütçe ve günlük sınır `model_router` içindedir.
+- Yazı kod süzgecinden ve yazandan farklı modelin denetiminden geçer. Son karar editöründür; otomatik yayın kapalıdır.
+
+## Dürüstlük kuralları
+
+- Kaynaksız sayı yazılmaz. Yapay zekânın kaynaksız çözümü "yapay zekâ önerisi, kanıt gerekli" diye ayrılır.
+- Kişi ya da şirket adı vererek suçlama yazılmaz.
