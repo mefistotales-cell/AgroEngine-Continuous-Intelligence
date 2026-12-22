@@ -361,3 +361,38 @@ def test_tamamlama_olmazsa_denetlenmis_yazi_durur_yarim_paragraf_okura_gitmez():
         assert c["denetim"]["verdict"] == "uygun" and YARIM not in m.govde(c["yazi"]) and "77" not in m.govde(c["yazi"]) and "tamamlandi" not in c
     tek = {"tur": "cozum", "metin": YARIM, "kaynak": []}
     assert m._dolu_bolum(tek) == tek, "bölümün tek paragrafı silinmez"
+
+
+# --- Üslup: kısaltma, aynı düşüncenin yinelenmesi, büyük harfli yayın adı (editör, 22 Aralık 2026) -------------------------------
+
+def test_acilmamis_kisaltma_yazara_geri_gider_acilmis_olan_gecer():
+    assert "LSTM" in _sorun(yazi(ek="LSTM gibi modeller fiyatı önceden sezdirebilir."))
+    assert _sorun(yazi(ek="Pamuk çekirdeği yan ürünü (CSB) ucuzdur. CSB'nin rasyona girmesi masrafı düşürür. ABD'de ve TÜİK kayıtlarında da geçer.")) == "" and m.acilmamis("Havadaki CO2 arttı.") == []
+    rota = _rota(yazi(ek="LSTM gibi modeller fiyatı önceden sezdirebilir."), yazi())
+    assert m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))["tur"] == 2 and "LSTM" in rota.cagri[1][0]["duzeltmeler"][0]
+    kalan = m.yaz("arastirma", KAYNAK, {}, _rota(yazi(ek="LSTM gibi modeller fiyatı önceden sezdirebilir.")), _denetci(UYGUN))
+    assert kalan["uslup"][0].startswith("Açılmamış kısaltma"), "üslup kusuru yazıyı düşürmez, editöre not olur"
+
+
+def test_bir_kez_gecen_ayracli_kisaltma_silinir_kullanilan_kalir():
+    c = m.yaz("arastirma", KAYNAK, {}, _rota(yazi(ek="Artık bırakılan parsellerde (PBB+R) toprak nemli kaldı. Yan ürün (CSB) ucuzdur. CSB masrafı düşürür.")), _denetci(UYGUN))
+    metin = m.govde(c["yazi"])
+    assert "parsellerde toprak nemli" in metin and "PBB" not in metin and "(CSB)" in metin and c["cikan"] == []
+
+
+@pytest.mark.parametrize("ad, beklenen", [
+    ("LAW RELATING TO CONTRACT FARMING: RIGHTS AND PROTECTION OF THE FARMER", "Law Relating to Contract Farming: Rights and Protection of the Farmer"),
+    ("FARMERS’ PERCEPTION IN TURKEY: THE CASE OF MERSIN", "Farmers’ Perception in Turkey: The Case of Mersin"),
+    ("ISPARTA İLİNDE ELMA ÜRETİMİ VE SORUNLARI", "Isparta İlinde Elma Üretimi ve Sorunları"),
+    ("Performance evaluation of NSPRI parabolic solar dryer", "Performance evaluation of NSPRI parabolic solar dryer"), ("PLOS ONE", "PLOS ONE")])
+def test_buyuk_harfli_yayin_adi_olagan_yazilir(ad, beklenen):
+    assert m.baslik_bicimi(ad) == beklenen
+    assert m.kunye({"baslik": ad, "yil": 2020, "kaynak": "https://doi.org/10.1/A"}) == beklenen + ", 2020. https://doi.org/10.1/A"
+
+
+def test_ayni_dusunceyi_yineleyen_cumleyi_denetci_gosterir_kod_cikarir():
+    """Sözcük benzerliği sağlam cümleyi de yakalıyordu (mısır ve buğday rakamları); tekrarı anlamdan okuyan denetçi bulur."""
+    assert "only repeats" in m.DENETIM and "tek cümlede birleştir" in m.sistem("arastirma")
+    tekrar = "Boruyla sulanan tarla aynı ürünü daha az suyla verdi."
+    c = m.yaz("arastirma", KAYNAK, {}, _rota(yazi(ek=tekrar)), _denetci({"verdict": "düzeltilmeli", "issues": ["Aynı düşünce yinelenmiş"], "sentences": [tekrar]}))
+    assert c["cikan"] == [tekrar] and c["denetim"]["verdict"] == "uygun"

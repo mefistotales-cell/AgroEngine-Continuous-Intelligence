@@ -22,6 +22,7 @@ sorunları). Yayın yoktur.
 """
 from __future__ import annotations
 
+from collections import Counter
 import json
 import re
 import time
@@ -40,7 +41,7 @@ TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sa
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
 AZ_CIKARMA, EN_COK_CIKARMA = 2, 0.2
 EN_COK_BOSLUK, BOS_PARAGRAF = 4, 90  # bundan çok cümlesi çıkan ya da tek kısa cümlelik paragrafı kalan yazı tamamlanır (bosluk)
-USLUP = ("Rapor dili var", '"-mıştır, -maktadır"')  # doğruluk değil üslup kusuru: son turda yazıyı düşürmez, editöre not olur
+USLUP = ("Rapor dili var", "Açılmamış kısaltma var", '"-mıştır, -maktadır"')  # doğruluk değil üslup kusuru: son turda yazıyı düşürmez, editöre not olur
 DENETIM_BOYU, DENETIM_CIKTI = 20000, 2500  # denetçinin yazıyı kesilmeden okuduğu istek (karakter) ve cevap payı
 OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
 
@@ -81,6 +82,8 @@ SISTEM = (
     "HİKÂYE\n"
     "- Yazının tek bir ipi vardır: bir sorun ortaya çıkar, nedenleri birbirini doğurur, çözüm bu zinciri bir yerinden kırar, Türkiye'de ne "
     "değişeceği görülür, yapılacaklar sıralanır. Her paragraf öncekinin bıraktığı yerden başlar; bölümler çıkarılsa bile yazı kopmadan okunur.\n"
+    "- Aynı düşünceyi iki kaynak destekliyorsa tek cümlede birleştir ve ikisine de atıf ver [1, 3]; ardışık iki cümlede aynı şeyi söyleme.\n"
+    "- Kaynaklardaki kısaltmayı (CSB, PSM, LSTM gibi) metne taşıma; Türkçe adını yaz. Çok geçecekse ilk seferde adının yanında ayraç içinde ver.\n"
     "- Giriş tarladan, ahırdan ya da pazardan somut bir durumla açılır ve sorunu hissettirir. Hayalî kişi, köy, tarih ve konuşma uydurma.\n"
     "- Sade ve canlı dil: kısa cümlelerle orta boy cümleleri karıştır, \"azaldı, arttı, çıktı\" gibi yalın geçmiş zaman kullan. \"-mıştır, "
     "-maktadır\" ile biten rapor dili, övgü ve ünlem yok. Teknik terimi günlük sözle anlat.\n"
@@ -136,7 +139,8 @@ DENETIM = (
     "describes the results expected if the method were applied in Turkey. Compare the draft with the numbered source excerpts. Report ONLY these errors: (1) a "
     "statement about the research, a number, a place or a crop that the excerpts contradict or do not contain; (2) a result attributed to the wrong "
     "study; (3) a correlation written as a cause, or a laboratory or greenhouse result written as a field result; (4) a definite statement "
-    "about Turkey (current practice, institutional decisions, prices, guaranteed results) that no excerpt supports; (5) an invented person, visit, meeting or conversation told as if it happened. Conditional or expected results for "
+    "about Turkey (current practice, institutional decisions, prices, guaranteed results) that no excerpt supports; (5) an invented person, visit, meeting or conversation told as if it happened; "
+    "(6) a sentence that only repeats, in other words or from another source, an idea an earlier sentence already gave and adds no new number, condition, place or crop: list the later sentence. Conditional or expected results for "
     "Turkey ('uygulanması hâlinde', 'uygulanırsa', 'beklenir', 'öngörülür', -abilir/-ebilir), how they would develop over the years as the method spreads, and "
     "general explanations of how a method works, scene-setting and everyday farming knowledge are the author's assessment: they are allowed, do not report them. Do not ask for evidence, risks, limitations, "
     "missing information or more detail. "
@@ -144,6 +148,13 @@ DENETIM = (
     "{\"verdict\": \"uygun\" or \"düzeltilmeli\", \"issues\": [short Turkish sentences], \"sentences\": [every erroneous sentence, copied exactly from the draft]}. "
     "The draft may be one part of a longer article; do not report missing parts, missing citations or missing references."
 )
+
+# Okurun bildiği kısaltmalar; ötekiler ilk geçtiği yerde Türkçe adıyla yazılır: "pamuk çekirdeği yan ürünü (CSB)".
+KISALTMA = re.compile(r"(?<![\w-])[A-ZÇĞİÖŞÜ]{2,}(?![\w-])")  # rakamlılar (CO2, çeşit adı) kısaltma sayılmaz
+BILINEN = frozenset("ABD AB BM TÜİK TMO DSİ TARSİM ÇKS TKDK TİGEM TAGEM TZOB TÜBİTAK KOBİ KDV ÖTV GAP FAO OECD NASA TL USD GPS UV LED DNA RNA GDO İHA SMS "
+                    "NPK II III IV".split())
+AYRAC_KISALTMA = re.compile(r"\s*\(([A-ZÇĞİÖŞÜ]{2,})(?:\s*[+/-]\s*[A-ZÇĞİÖŞÜ]+\d*)*\)")
+KUCUK_SOZCUK = frozenset("a an and as at by for from in into of on or the to under with via ve ile için".split())
 
 # Süzgeç desenleri küçük harfe çevrilmiş metinde aranır (Türkçe İ/I).
 SORU_SOZCUGU = re.compile(r"(?<!\w)(?:ne|neler|neden(?! ol)|niçin|niye|nasıl|hangi|hangisi|nerede|nereden|nereye|kim|kimler|kime|kimin|kaç|"
@@ -231,6 +242,39 @@ def coz(metin):
 def govde(y) -> str:
     """Yazının tamamı: giriş ve kapanış başlıksız akar, bölüm başlıkları sabittir."""
     return "\n\n".join([y["giris"], *(f"{BASLIKLAR.get(b['tur'], b['tur'])}\n{b['metin']}" for b in y["bolumler"]), y["sonuc"]])
+
+
+def acilmamis(metin: str) -> list[str]:
+    """Türkçe adı verilmeden kullanılan kısaltmalar: ilk geçtiği yer ayraç içi değilse okur ne olduğunu bilemez."""
+    ilk = {}
+    for m in KISALTMA.finditer(metin):
+        ilk.setdefault(m.group(0), m.start())
+    return [k for k, i in ilk.items() if k not in BILINEN and not (i and metin[i - 1] == "(")]
+
+
+def _gereksiz_kisaltma(y: dict) -> dict:
+    """Ayraç içinde bir kez geçip bir daha kullanılmayan kısaltmayı siler: "artık bırakılan parsellerde (PBB+R)"."""
+    say = Counter(KISALTMA.findall(re.sub(r"[+/-]", " ", govde(y))))
+    sil = lambda metin: AYRAC_KISALTMA.sub(lambda m: "" if m.group(1) not in BILINEN and say[m.group(1)] == 1 else m.group(0), metin)
+    return {**y, "giris": sil(y["giris"]), "sonuc": sil(y["sonuc"]), "bolumler": [{**b, "metin": sil(b["metin"])} for b in y["bolumler"]]}
+
+
+def baslik_bicimi(ad: str) -> str:
+    """TAMAMI BÜYÜK HARF yayın adını olağan yazıma çevirir; öteki adlara dokunmaz. Yer adları okunur kalsın diye her sözcük büyük başlar."""
+    harf = [c for c in ad if c.isalpha()]
+    if len(ad.split()) < 3 or not harf or sum(c.isupper() for c in harf) < 0.8 * len(harf):
+        return ad
+    turkce = bool(re.search("[ĞŞİ]", ad))
+
+    def cevir(m):
+        s = m.group(0)
+        if s in BILINEN:
+            return s
+        kucuk = _kucuk(s) if turkce else s.lower()
+        if kucuk in KUCUK_SOZCUK and ad[:m.start()].rstrip()[-1:] not in ("", ":", ".", "—"):
+            return kucuk
+        return (("İ" if turkce and kucuk[0] == "i" else kucuk[0].upper()) + kucuk[1:])
+    return re.sub(r"[^\W\d_]+(?:[’'][^\W\d_]+)?", cevir, ad)
 
 
 def tekrarlar(metin: str) -> list[str]:
@@ -344,6 +388,9 @@ def suzgec(y, plan: str, kaynaklar: list[dict], notlar: str = "") -> list[str]:
     tekrar = tekrarlar(metin)
     if tekrar:
         sorun.append("Aynı bilgi birden çok kez yazılmış; yinelenen cümleyi çıkar: " + " | ".join(c[:140] for c in tekrar[:3]))
+    kisa_ad = acilmamis(metin)
+    if kisa_ad:
+        sorun.append("Açılmamış kısaltma var; Türkçe adını yaz, kısaltmayı ancak sonra da kullanacaksan ayraç içinde ver: " + ", ".join(kisa_ad[:6]))
     rapor = [c for c in cumle if RAPOR_DILI.search(_kucuk(c))]
     if rapor:
         sorun.append("Rapor dili var; yayını değil olayı anlat: " + " | ".join(c[:140] for c in rapor[:3]))
@@ -561,7 +608,7 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
                 raise (YaziBekliyor(str(h), simdiki()) if y else h) from None
             if yeni is None:
                 raise RuntimeError("model yazı JSON'u vermedi")
-            y, yazar, cikan = yeni, model_router.last_provider(), []
+            y, yazar, cikan = _gereksiz_kisaltma(yeni), model_router.last_provider(), []
         sorunlar = suzgec(y, plan, kaynaklar, not_metni)
         uslup = []
         if sorunlar and azsa(*onar(y, plan, kaynaklar, not_metni), tur):
@@ -592,7 +639,7 @@ def _yalniz_uslup(sorunlar: list[str], tur: int) -> bool:
 
 def kunye(k: dict) -> str:
     """Kaynakça satırı."""
-    parca = [str(k.get("kunye") or k["baslik"]).rstrip("."), *(str(k[a]) for a in ("dergi", "yil") if k.get(a))]
+    parca = [baslik_bicimi(str(k.get("kunye") or k["baslik"])).rstrip("."), *(baslik_bicimi(str(k[a])) for a in ("dergi", "yil") if k.get(a))]
     return ", ".join(parca) + f". {k['kaynak']}"
 
 
