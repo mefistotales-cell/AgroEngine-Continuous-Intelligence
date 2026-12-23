@@ -23,15 +23,15 @@ def test_cycle_sh_syntax_and_autonomous_step_order():
     i_oz = text.index("step oz_onarim ")
     i_sync = text.index("app.server_sync export")
     assert i_kesif < i_ogren < i_draft < i_queue < i_oz < i_sync
-    assert "MODEL_ORDER=\"${MODEL_ORDER:-deepseek,gemini}\"" in text
+    assert "MODEL_ORDER=\"${MODEL_ORDER:-deepseek}\"" in text
     assert "DRAFT_TIME_BUDGET_S=\"${DRAFT_TIME_BUDGET_S:-180}\"" in text
     assert "timeout 300" in text
     assert '"publish_enabled":false' in text
 
 
-def test_autonomous_model_order_deepseek_then_gemini_and_safe_without_keys():
-    """Editör kararı: otonom sırada DeepSeek -> Gemini öncelikli (22 Aralık 2026); anahtar yoksa boş liste (çökmez)."""
-    assert mr.AUTONOMOUS_ORDER[:2] == ("deepseek", "gemini")
+def test_autonomous_model_order_deepseek_first_without_gemini_and_safe_without_keys():
+    """Editör kararı: otonom sırada DeepSeek ilk, Gemini hiç yok (23 Aralık 2026); anahtar yoksa boş liste (çökmez)."""
+    assert mr.AUTONOMOUS_ORDER[0] == "deepseek" and "gemini" not in mr.AUTONOMOUS_ORDER
     env_full = {
         "DEEPSEEK_API_KEY": "d",
         "ANTHROPIC_API_KEY": "c",
@@ -40,7 +40,7 @@ def test_autonomous_model_order_deepseek_then_gemini_and_safe_without_keys():
         "OPENROUTER_API_KEY": "o",
         "ZERO_SPEND": "0",
     }
-    assert mr.autonomous_order(env_full) == ["deepseek", "gemini", "claude", "groq", "openrouter"]
+    assert mr.autonomous_order(env_full) == ["deepseek", "claude", "groq", "openrouter"]
     assert mr.autonomous_order({"DEEPSEEK_API_KEY": "d", "PAID_PROVIDERS": "deepseek"}) == ["deepseek"]
     assert mr.autonomous_order({}) == []
     # Açık MODEL_ORDER varsa ona saygı gösterir

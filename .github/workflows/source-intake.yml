@@ -161,9 +161,6 @@ jobs:
           # Taslak yalnızca reviewed-evidence/ altında editör onaylı alıntı varsa yazılır; anahtar yoksa "blocked".
           ANTHROPIC_API_KEY: ${{ github.event_name != 'pull_request' && secrets.ANTHROPIC_API_KEY || '' }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
-          # Alternatif: Gemini. Hangi anahtar tanımlıysa o kullanılır; ikisi de varsa MODEL_PROVIDER seçer.
-          GEMINI_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GEMINI_API_KEY || '' }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GROQ_API_KEY: ${{ github.event_name != 'pull_request' && secrets.GROQ_API_KEY || '' }}
           MISTRAL_API_KEY: ${{ github.event_name != 'pull_request' && secrets.MISTRAL_API_KEY || '' }}
           MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
@@ -181,7 +178,7 @@ jobs:
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
           DEEPSEEK_MIN_BALANCE_USD: ${{ vars.DEEPSEEK_MIN_BALANCE_USD }}
           PAID_PROVIDERS: ${{ vars.PAID_PROVIDERS }}
-          # Yönlendirici: sıra, ilk tercih ve günlük kota (ör. gemini=40,groq=200); kullanım arşivde kalıcı.
+          # Yönlendirici: sıra, ilk tercih ve günlük kota (ör. groq=200); kullanım arşivde kalıcı.
           MODEL_ORDER: ${{ vars.MODEL_ORDER }}
           MODEL_DAILY_LIMITS: ${{ vars.MODEL_DAILY_LIMITS }}
           MODEL_USAGE_DB: pilot-output/research.duckdb

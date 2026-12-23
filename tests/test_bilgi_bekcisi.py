@@ -155,12 +155,42 @@ def test_6_gunde_en_cok_20_bulgu_once_yeniler_ve_kararsizlar(h, monkeypatch):
     assert h.calis(T0 + timedelta(days=1), rota=y)["yargic"]["sorulan"] == 20
 
 
-def test_6_ikinci_saglayici_yoksa_karar_verilmez(h, monkeypatch):
+def test_6_saglayici_yoksa_karar_verilmez_ve_cagri_yapilmaz(h, monkeypatch):
     h.yaz(_e(1), gun="2026-12-21")
     assert "sağlayıcı yok" in h.calis()["yargic"]["hata"]
+    cagri = []
+    monkeypatch.setattr(model_router, "route", lambda *a, **k: cagri.append(a))
     monkeypatch.setattr(model_router, "order", lambda: ["deepseek"])
-    assert "iki ayrı" in h.calis(T0 + timedelta(hours=1), rota=None)["yargic"]["hata"]
+    monkeypatch.setattr(model_router, "cooling", lambda ad: (T0, "HTTP 402 ödeme"))
+    assert "çağrı yapılmadı" in h.calis(T0 + timedelta(hours=1), rota=None)["yargic"]["hata"] and cagri == []
     assert h.sor("SELECT count(*) FROM bilgi_yargi") == [(0,)] and "1" in h.canli()
+
+
+@pytest.mark.parametrize("sira", [["deepseek"], ["deepseek", "groq"]])
+def test_6_tek_saglayici_varsa_ikinci_bakis_yapar_ve_gizlemez(h, monkeypatch, sira):
+    """23 Aralık 2026: ikinci sağlayıcı yok ya da ödeme beklemesindeyken DeepSeek'in cevabı alınıp atılıyordu; artık ikinci kez kendisi bakar."""
+    c = {n: f"Mulching raised {n} yield by 1{i}% over bare soil in both seasons." for i, n in enumerate(("maize", "wheat", "barley"))}
+    h.yaz(*(_e(n, x) for n, x in c.items()), gun="2026-12-21")
+    cagri = []
+
+    def route(yuk, system=None, validate=None, _names=None, exclude=()):
+        ikinci = system.endswith(model_router.IKINCI_BAKIS)
+        cagri.append((ikinci, _names, exclude))
+        ret = ("maize", "wheat") if ikinci else ("maize",)
+        metin = json.dumps({"cevaplar": [{"no": y["no"], "bulgu": not any(k in y["cumle"] for k in ret), "tarim": True} for y in yuk["yayinlar"]]})
+        assert validate(metin)
+        return metin
+    monkeypatch.setattr(model_router, "route", route)
+    monkeypatch.setattr(model_router, "order", lambda: sira)
+    monkeypatch.setattr(model_router, "cooling", lambda ad: (T0, "HTTP 402 ödeme") if ad == "groq" else None)
+    monkeypatch.setattr(model_router, "last_provider", lambda: "deepseek")
+    r = h.calis(rota=None)["yargic"]
+    assert (r["sorulan"], r["geri_cekilen"], r["ayrisan"]) == (3, 1, 1) and "hata" not in r
+    assert cagri == [(False, None, ()), (True, ["deepseek"], ())]  # cevap boşa gitmez, beklemedeki sağlayıcı denenmez
+    assert set(h.canli()) == {"wheat", "barley"}
+    assert {k for (x,) in h.sor("SELECT cevaplar FROM bilgi_yargi") for k in json.loads(x)} == {"deepseek", "deepseek (ikinci bakış)"}
+    (neden,), = h.sor("SELECT neden FROM bilgi_onarim WHERE kural = 'yargic'")
+    assert "iki bakışta da" in neden and "bağımsız" not in neden
 
 
 def test_7_uretim_dusunce_soru_sayisi_artar_duzelince_iner(h):

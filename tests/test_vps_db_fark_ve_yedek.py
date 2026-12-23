@@ -238,6 +238,14 @@ def test_mode2_readonly_inventory_when_idle(tmp_path: Path):
     assert {t["table"]: t["rows"] for t in d["tables"]} == {"livestock_versions": 3, "news": 2}
 
 
+def test_prop_okuyucusu_erken_cikmaz():
+    """23 Aralık 2026: awk ilk eşleşmede çıkınca printf SIGPIPE aldı, betik çıktısız bitti. Büyük girdi yarışı kesinleştirir."""
+    satir = next(x for x in SCRIPT_PATH.read_text(encoding="utf-8").splitlines() if x.startswith("prop() {"))
+    betik = f'set -euo pipefail\n{satir}\nblob="$(printf "A=x=y\\nA=2\\n"; seq 60000)"\nv="$(prop "$blob" A)"\necho "$v"\n'
+    res = subprocess.run(["bash", "-c", betik], capture_output=True, text=True)
+    assert (res.returncode, res.stdout) == (0, "x=y\n"), res.stderr
+
+
 # --- İşlem ortası değişiklik (Mod 2 ve Mod 3) ---
 
 MIDOP = [

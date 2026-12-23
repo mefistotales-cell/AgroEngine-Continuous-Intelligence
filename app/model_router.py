@@ -1,12 +1,12 @@
 """Model yönlendirici (LiteLLM benzeri, bağımlılıksız): sağlayıcı sırası, otomatik geçiş, günlük kota.
 
-- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan DEFAULT_ORDER (deepseek, gemini, groq, openrouter, claude).
+- Sıra: MODEL_ORDER (virgüllü) ya da varsayılan DEFAULT_ORDER (deepseek, groq, openrouter, claude).
   Ollama varsayılan sırada değildir (bulut kredisi gerekir, 4 GB sunucuda yerel model çalışmaz);
   MODEL_ORDER ya da MODEL_PROVIDER ile açıkça seçilebilir.
   MODEL_PROVIDER verilirse o sağlayıcı başa alınır; diğerleri yedek kalır.
 - Yalnızca anahtarı tanımlı sağlayıcılar denenir.
 - Bir sağlayıcı hata, zaman aşımı, kota (HTTP 429) ya da geçersiz JSON döndürürse sıradakine geçilir.
-- Günlük kota: MODEL_DAILY_LIMITS="gemini=40,groq=200". Kullanım MODEL_USAGE_DB (DuckDB) içinde
+- Günlük kota: MODEL_DAILY_LIMITS="groq=200". Kullanım MODEL_USAGE_DB (DuckDB) içinde
   model_usage tablosunda tutulur ve data dalında kalıcıdır.
 Anahtarlar kayda yazılmaz.
 """
@@ -23,15 +23,15 @@ from app import model_draft as md
 # Ücretsiz modeller önce; Claude (ücretli) yalnızca ücretsizler başarısız olunca ve günlük bütçe içinde.
 # SambaNova artık ödeme yöntemi istiyor (HTTP 402, 7 Aralık 2026): ücretlendirilebilir sayılır, varsayılan sırada değil.
 # Editör kararı (7 Aralık 2026): Groq ana ücretsiz motor, OpenRouter model bazında yedek. Gemini
-# 22 Aralık 2026'da geri alındı: DeepSeek'in denetçisi ve yazımda yedeği. Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
+# 23 Aralık 2026'da bütünüyle çıkarıldı (editör). Ollama sunucu kapasitesi ve erişim doğrulanana kadar kapalı.
 # DeepSeek (ücretli, ön ödemeli 12 USD; pilot dönemi): editör kararıyla (11 Aralık 2026) İLK sırada. Yalnız
 # PAID_PROVIDERS=deepseek ve anahtar varsa çağrılır; bakiye tabanı (2 USD) ayrıca uygulanır,
 # taban altında ya da bakiye okunamazsa sıra ücretsiz sağlayıcılara geçer.
 # Mistral varsayılan sıradan çıkarıldı (11 Aralık 2026, editör): hesap bütün modellerde HTTP 402 veriyor;
 # MODEL_ORDER ile yeniden eklenebilir.
-DEFAULT_ORDER = ("deepseek", "gemini", "groq", "openrouter", "claude")
-# Otonom sunucu döngüsü sırası (editör kararı, 22 Aralık 2026): DeepSeek → Gemini, ardından açılırsa ötekiler.
-AUTONOMOUS_ORDER = ("deepseek", "gemini", "claude", "groq", "openrouter")
+DEFAULT_ORDER = ("deepseek", "groq", "openrouter", "claude")
+# Otonom sunucu döngüsü sırası (editör kararı, 23 Aralık 2026): DeepSeek, ardından açılırsa ötekiler. Gemini hiçbir sırada yok.
+AUTONOMOUS_ORDER = ("deepseek", "claude", "groq", "openrouter")
 PAID = {"claude", "deepseek"}
 # Kredi ya da kartla ücretlendirilebilen sağlayıcılar: sıfır harcama kipinde, PAID_PROVIDERS ile tek tek izin
 # verilmedikçe hiç çağrılmaz.
@@ -40,12 +40,13 @@ BILLABLE = PAID | {"ollama", "sambanova"}
 # DeepSeek'in 2 USD bakiye tabanı ayrı bir korumadır ve durur (app/model_draft.py).
 
 
-# Denetçiler yazandan önce denenir, sırayla. Editör kararı (22 Aralık 2026): "Claude bitmiş, kullanma; DeepSeek ve Gemini'ye geç." Yazan DeepSeek,
-# denetleyen Gemini. Claude'un kredisi yüklenince MODEL_KAPALI'dan çıkarmak yeter: Gemini'nin arkasında yine denetler, yazmaz.
-DENETCILER = ("gemini", "claude")
+# Denetçiler yazandan önce denenir, sırayla. Editör kararı (23 Aralık 2026): "Gemini'yi tamamen çıkar" (kredisi bitti, HTTP 402). Açık denetçi yoksa
+# DeepSeek yazıyı görmemiş yeni oturumda ikinci kez okur (denet) ve karara "bagimsiz: false" yazılır. Claude'un kredisi yüklenirse MODEL_KAPALI'dan
+# çıkarmak yeter: denetler, yazmaz.
+DENETCILER = ("claude",)
 # Kapalı sağlayıcılar hiç çağrılmaz. Groq ve OpenRouter: "Groq kullanma şimdi" (22 Aralık 2026; denetçi Groq'un kotası dolduğu için dört yazı
 # beklemişti). MODEL_KAPALI ile değiştirilir (boş değer hepsini açar).
-KAPALI = "groq,openrouter,claude"
+KAPALI = "groq,openrouter,claude,gemini"
 
 
 def kapali() -> set[str]:
@@ -88,7 +89,7 @@ def providers():
 
 
 def autonomous_order(env=None):
-    """Otonom döngü sağlayıcı sırası: MODEL_ORDER verilmediyse DeepSeek → Gemini → ötekiler.
+    """Otonom döngü sağlayıcı sırası: MODEL_ORDER verilmediyse DeepSeek → ötekiler.
 
     Anahtar ya da maliyet izni yoksa boş/yedek liste döner (asla çökmez)."""
     base_env = dict(os.environ if env is None else env)
