@@ -475,5 +475,5 @@ def test_yonerge_uretimin_nerede_artip_nerede_azalacagini_ister(plan):
     """Editör (23 Aralık 2026): Türkiye'den yayın olmasa da nasıl uygulanacağı, faydası, üretimin nerede artıp nerede azalacağı ve sulamanın etkisi yazılır."""
     y = m.sistem(plan)
     assert "hangi koşulda artacağı ve nerede etkisiz kalacağı ya da azalacağı" in m.PLANLAR[plan]["turkiye"]
-    assert "sulu tarımda ve kuru tarımda" in y and "azalma uydurma" in y and "deneme olmaması bu bölümü kısaltmaz" in y
+    assert "sulu tarımda ve kuru tarımda" in y and "azalma uydurma" in y and "serada, ahırda ve kümeste kuru tarım" in y and "deneme olmaması bu bölümü kısaltmaz" in y
     assert "sulama düzeninde" in arastirma_havuzu.URET and "azalma uydurma" in arastirma_havuzu.URET

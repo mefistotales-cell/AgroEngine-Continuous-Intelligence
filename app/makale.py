@@ -125,7 +125,7 @@ SISTEM = (
     "- Kaynaklarda Türkiye'de yapılmış deneme olmaması bu bölümü kısaltmaz: dünyadaki denemelerin toprak, iklim ve sulama koşulunu Türkiye'de bu koşulları taşıyan bölgelere "
     "taşı ve yöntemin orada nasıl uygulanacağını anlat.\n"
     "- Üretimin nerede artmasının, nerede değişmemesinin ya da azalmasının beklendiğini nedeniyle yaz: hangi toprakta, hangi iklimde, sulu tarımda ve kuru tarımda. "
-    "Sulama yöntemin sonucunu değiştiriyorsa nasıl değiştirdiğini söyle. Bunu kaynaktaki koşullardan çıkar; kaynak yalnız artışı gösteriyorsa azalma uydurma. "
+    "Sulama yöntemin sonucunu değiştiriyorsa nasıl değiştirdiğini söyle. Bunu kaynaktaki koşullardan çıkar; kaynak yalnız artışı gösteriyorsa azalma uydurma. Konuya uymayan ayrımı yazma: serada, ahırda ve kümeste kuru tarım, toprak ayrımı olmaz. "
     "Örnek: \"Kumlu toprakta ve az yağış alan yerde ürünün artması beklenir; suyu ve besini zaten yeterli olan tarlada fark küçük kalabilir.\"\n"
     "- Sonra gelişmeyi anlat: ilk üretim yılında ne görülür, izleyen yıllarda ne değişir, yöntem yaygınlaştıkça sonuç bölge ölçeğinde nasıl büyür. "
     "Örnek: \"İlk yıl gübre gideri düşer; izleyen yıllarda toprakta biriken azotun azalmasıyla yeraltı suyunun da temizlenmesi beklenir.\"\n"

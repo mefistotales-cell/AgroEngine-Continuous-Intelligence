@@ -440,6 +440,11 @@ def _kalan(y: dict, hatali) -> bool:
     return any(_duz(c) in metin for c in hatali)
 
 
+# Türkiye bölümü önceki cümlesi silinmiş gibi başlıyor ya da yalnız yayın yokluğunu söylüyor (23 Aralık 2026: 25 sonucun 5'i).
+KOPUK = re.compile(r"\s*(?:ancak|fakat|ayrıca|bununla birlikte|böylece|bu (?:bölge|beklenti|koşul|sonuç|neden)\w*)\b", re.I)
+YAYIN_YOK = re.compile(r"Türkiye'(?:den|ye|de)[^.]*(?:yayın|veri|çalışma|araştırma)[^.]*(?:yok|bulunma|desteklenme)", re.I)
+
+
 def suzgec(y: dict, yayin_sayisi: int, kaynak_metin: str) -> list[str]:
     sorun, metin = [], _metinler(y)
     maddeler = [x for ad in ("nedenler", "oneriler", "gelistirme", "malzeme") for x in y[ad]]
@@ -449,6 +454,8 @@ def suzgec(y: dict, yayin_sayisi: int, kaynak_metin: str) -> list[str]:
         sorun.append("Her neden, öneri ve malzeme en az bir yayına dayanmalı")
     if not all(y[a] for a in ("sonuc", "turkiye", "yenilik", "nedenler")):
         sorun.append("Sonuç, neden, Türkiye ve yenilik alanları dolu olmalı; soru cümlesi yazma")
+    if KOPUK.match(y["turkiye"]) or YAYIN_YOK.search(y["turkiye"]):
+        sorun.append("turkiye alanı kendi başına okunmalı: beklenen sonuçla başla, uygun bölgeleri, üretimin nerede artıp nerede değişmeyeceğini yaz; yayın yokluğundan söz etme")
     if len(y["oneriler"]) < 2:
         sorun.append("En az iki öneri gerekli")
     if {"makale", "haber"} - {x["tur"] for x in y["malzeme"]}:

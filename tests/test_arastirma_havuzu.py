@@ -167,6 +167,9 @@ def test_ikinci_saglayici_yoksa_sonuc_yazilmaz_nedeni_gorunur(kur):
     ({"nedenler": [{"boyut": "iklim", "metin": "Su azdı.", "kaynak": [99]}]}, "Verilmeyen kaynak numarası"),
     ({"nedenler": [{"boyut": "iklim", "metin": "Su azdı.", "kaynak": []}]}, "en az bir yayına dayanmalı"),
     ({"turkiye": "Türkiye'de uygulanır mı?"}, "alanları dolu olmalı"),
+    ({"turkiye": "Ancak yüksek dozda verim düşüşü riski var. Kompostla birlikte uygulama öne çıkmalı."}, "kendi başına okunmalı"),
+    ({"turkiye": "Bu bölgeler, İspanya gibi ülkelerin iklimine benziyor."}, "kendi başına okunmalı"),
+    ({"turkiye": "Su giderinin azalması beklenir. Kaynaklarda Türkiye'den yayın bulunmamaktadır."}, "yayın yokluğundan söz etme"),
     ({"oneriler": _sonuc()["oneriler"][:1]}, "En az iki öneri"),
     ({"malzeme": _sonuc()["malzeme"][:1]}, "bir makale ve bir haber")])
 def test_suzgec_hatali_sonucu_reddeder(kur, degis, neden):
