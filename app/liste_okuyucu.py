@@ -10,6 +10,8 @@ Akış:
      haberin KENDİ kutusunda yazan tek tarih (`kart_tarihleri`). Tarih bulunamayan makale atılır; tarih tahmin edilmez, `lastmod` kullanılmaz. (Türkiye kamu sitelerinin çoğu tarihi işaretlemeden yazar:
      13 Aralık 2026 ölçümünde Ticaret, Enerji, TÜRKPATENT, YÖK.)
   3. Başlık JSON-LD `headline`, `<h1>`, `og:title` ya da `<title>`; öğe `source_intake.build_item` yolundan geçer (süzgeç, sınıf, tarih penceresi).
+Bir kez okunmuş makale sayfası yeniden indirilmez (`hafiza`): 23 Aralık 2026'ya kadar her döngü aynı sayfaları baştan indiriyordu,
+site başına günde 150'ye yakın istek. Hiç tarihli haber çıkmazsa nedeni (bağlantı yok, sayfa açılmadı) `error` alanına yazılır.
 Engel aşılmaz: 403/Cloudflare sayfası hata olarak kalır. İstek sayısı kaynak başına 1 + MAKALE_SINIRI ile sınırlıdır (30 öğe sınırı akışlarla aynı).
 """
 import re
@@ -21,6 +23,7 @@ from urllib.parse import urljoin, urlsplit
 
 V2_KATMAN = "Veri toplama"
 MAKALE_SINIRI = 10
+HAFIZA_BASLIK, HAFIZA_GUN = 12, 40  # sayfa başına saklanan başlık adayı; listede bu kadar gün görünmeyen sayfa unutulur
 URL_TARIHI = re.compile(r"/(20\d\d)/(\d\d)/(\d\d)/")
 _BAGLANTI = re.compile(r'href="([^"#]+)"')
 _TARIH_DESENLERI = (
@@ -226,11 +229,24 @@ def basliklar(govde):
 
 def baslik(govde, genel=()):
     """İlk uygun aday; `genel` (aynı kaynağın birden çok sayfasında aynen geçen site adı) atlanır."""
-    return next((ad for ad in basliklar(govde) if ad not in genel), "")
+    return _ilk_baslik(basliklar(govde), genel)
 
 
-def oku(source, day, robots, hosts, fetch, accept, agent, build_item):
-    """`source_intake.read_once` içinden çağrılır; bağımlılıklar parametre (sınamada sahte ağ)."""
+def _ilk_baslik(adaylar, genel=()):
+    return next((ad for ad in adaylar if ad not in genel), "")
+
+
+def _bos_nedeni(adres, okunan, hatalar):
+    if not adres:
+        return "liste_tarihli_haber_yok: listede haber bağlantısı bulunamadı (sayfa değişmiş ya da engel sayfası geliyor)"
+    if hatalar:
+        return f"liste_tarihli_haber_yok: {okunan} haber sayfasının {len(hatalar)} tanesi açılmadı: {hatalar[0]}"[:200]
+    return f"liste_tarihli_haber_yok: {okunan} haber sayfasında açık tarih bulunamadı"
+
+
+def oku(source, day, robots, hosts, fetch, accept, agent, build_item, hafiza=None):
+    """`source_intake.read_once` içinden çağrılır; bağımlılıklar parametre (sınamada sahte ağ).
+    hafiza: {adres: {"t": tarih, "b": başlık adayları, "g": son görüldüğü gün}}; yalnız tarihi ve başlığı bulunan sayfa girer."""
     liste = source["liste_url"]
     if not robots.can_fetch(agent, liste):
         raise ValueError("robots disallows list page")
@@ -238,25 +254,33 @@ def oku(source, day, robots, hosts, fetch, accept, agent, build_item):
     liste_govde = raw.decode("utf-8", "replace")
     adresler = baglantilar(liste_govde, son, source["liste_deseni"], hosts)
     kart = kart_tarihleri(liste_govde, son, source["liste_deseni"], hosts, source.get("language") != "en")
-    sayfalar, okunan = [], 0
+    hafiza = {} if hafiza is None else hafiza
+    sayfalar, okunan, hatalar = [], 0, []  # sayfalar: (adres, sayfadaki tarih, başlık adayları)
     for u in adresler:
         if okunan >= MAKALE_SINIRI:
             break
         if not robots.can_fetch(agent, u):
             continue
         okunan += 1  # başlık makale sayfasından okunur (liste bağlantı metni güvenilir değil)
-        try:
-            sayfalar.append((u, fetch(u, hosts, accept=accept, truncate=True)[0].decode("utf-8", "replace")))
-        except Exception:
+        if u in hafiza:
+            sayfalar.append((u, hafiza[u]["t"], hafiza[u]["b"]))
             continue
-    ilk = Counter(baslik(g) for _, g in sayfalar)
+        try:
+            g = fetch(u, hosts, accept=accept, truncate=True)[0].decode("utf-8", "replace")
+        except Exception as e:
+            hatalar.append(f"{type(e).__name__}: {str(e)[:80]}")
+            continue
+        sayfalar.append((u, adres_tarihi(u) or sayfa_tarihi(g) or gorunur_tarih(g), list(basliklar(g))))
+    ilk = Counter(_ilk_baslik(b) for _, _, b in sayfalar)
     genel = {ad for ad, n in ilk.items() if n > 1 and ad}  # farklı makalelerde aynı "başlık" = site adı
     items, tarihli = [], 0
-    for u, g in sayfalar:
-        tarih, ad = adres_tarihi(u) or sayfa_tarihi(g) or gorunur_tarih(g) or kart.get(u), baslik(g, genel)
+    for u, tarih, adaylar in sayfalar:
+        tarih, ad = tarih or kart.get(u), _ilk_baslik(adaylar, genel)
         if not tarih or not ad or len(items) >= 30:
+            hafiza.pop(u, None)  # tarihi ya da başlığı çıkmayan sayfa (engel sayfası olabilir) sonraki döngüde yeniden okunur
             continue
         tarihli += 1
+        hafiza[u] = {"t": tarih, "b": adaylar[:HAFIZA_BASLIK], "g": day}
         try:
             item = build_item(source, day, u, ad, tarih, "")
         except (ValueError, TypeError):
@@ -266,4 +290,5 @@ def oku(source, day, robots, hosts, fetch, accept, agent, build_item):
     # Tarihli haber bulunup süzgeçte (agri_only, 30 gün penceresi) elendiyse kaynak çalışıyordur: akışlardaki gibi "ok"
     # ve 0 öğe. Onarım zinciri yalnız gerçekten tarihli haber okunamadığında devreye girer.
     return {"name": source["name"], "status": "ok" if items or tarihli else "liste_tarihli_haber_yok", "method": "liste",
+            **({} if items or tarihli else {"error": _bos_nedeni(len(adresler), okunan, hatalar)}),
             "feed_url": liste, "adres_sayisi": len(adresler), "tarihli": tarihli, "items": items}

@@ -339,6 +339,7 @@ def bos_onar(source,day,ilk):
         return r if r["status"]!="ok" or r["items"] else {**r,"status":"bos","items":None}
     r=erisim_onarim.onar(source,day,{**ilk,"status":"bos","error":"akış okundu, işe yarar madde yok"},okuyucu)
     return {**(r if r["status"]=="ok" else ilk),"bos_onarim":True}
+SAYFA_HAFIZASI={}  # okunmuş haber sayfaları (app/liste_okuyucu.py); `run` nöbet kaydının yanındaki dosyadan doldurur ve oraya yazar
 GUNLER=("pazartesi","sali","carsamba","persembe","cuma","cumartesi","pazar")
 GUNLUK="gunluk"
 GUNLUK_SAAT=range(4,8)  # UTC; sunucu döngüsü 00/4:17'de: günde tek döngü (04.17 UTC = 07.17 TSİ) bu aralığa düşer
@@ -373,7 +374,7 @@ def read_once(source,day):
             except Exception as e:return {"name":source["name"],"status":"robots_unavailable_or_disallowed","error":str(e)[:180],"items":[]}
             if source.get("liste_url"):
                 from app import liste_okuyucu
-                return liste_okuyucu.oku(source,day,rp,hosts,fetch,ACCEPT_HTML,AGENT,build_item)
+                return liste_okuyucu.oku(source,day,rp,hosts,fetch,ACCEPT_HTML,AGENT,build_item,SAYFA_HAFIZASI)
             if source.get("sitemap_url"):
                 return discover_sitemap(source,day,rp,hosts,fetch,allowed,date_value,AGENT)
             raw,final=fetch(home,hosts,accept=ACCEPT_HTML,truncate=True);parser=Links();parser.feed(raw.decode("utf-8",errors="replace"))
@@ -467,7 +468,8 @@ def run(output,onbellek=None,nobet=None):
     """onbellek: OpenAlex kanallarının o günkü sonuçları. Haftalık kanal kendi gününde her döngüde yeniden soruluyordu: 22 Aralık 2026
     salı günü 291 kanal, on döngüden fazla; ücretsiz günlük hak akşam bitti, haber sayısı 7.460'tan 1.762'ye düştü. Bir kez okunan
     kanal o gün saklanan sonucuyla gelir, okunamayan sonraki döngüde yeniden sorulur.
-    nobet: kaynak başına son gerçek okuma kaydı (app/kaynak_nobeti.py). Verilirse günü kaçan ya da hiç okunmamış kaynak gününü beklemez."""
+    nobet: kaynak başına son gerçek okuma kaydı (app/kaynak_nobeti.py). Verilirse günü kaçan ya da hiç okunmamış kaynak gününü beklemez,
+    bizi kabul etmeyen site dinlendirilir ve okunmuş haber sayfaları (haber-sayfalari.json) yeniden indirilmez."""
     from app import kaynak_nobeti
     p=Path(output);p.mkdir(parents=True,exist_ok=True);day=datetime.now(timezone.utc).date().isoformat()
     inv=p/"inventory.json";rows=read_inventory(inv) if inv.exists() else None
@@ -476,6 +478,8 @@ def run(output,onbellek=None,nobet=None):
     yon,sunucu_adaylari=sunucu_durumu()
     sakli,yeni=_onbellek_oku(onbellek),{}
     kayit=kaynak_nobeti.oku(nobet) if nobet else None
+    sayfa_yolu=Path(nobet).with_name("haber-sayfalari.json") if nobet else None
+    SAYFA_HAFIZASI.clear();SAYFA_HAFIZASI.update(kaynak_nobeti.sayfalari_oku(sayfa_yolu,day))
     erken,bitti=kaynak_nobeti.sirasi_gelen(sources,kayit,day) if nobet else (set(),set())
     def oku(s):
         # Dağıtık toplama: sunucunun düzenli okuduğu kaynak GitHub'da yeniden sorgulanmaz; sunucunun okuduğu adaylar
@@ -489,6 +493,8 @@ def run(output,onbellek=None,nobet=None):
         if s["name"] in bitti:
             return {"name":s["name"],"status":"ok","method":"gunluk","atlandi":"günlük kaynak: bugün okundu","items":[],"homepage":s["homepage"]}
         if nobet:
+            dinlenen=kaynak_nobeti.dinleniyor(kayit,s,day)
+            if dinlenen:return {**dinlenen,"homepage":s["homepage"]}
             s={**s,**({"okuma_gunu":None} if s["name"] in erken else {}),"_bos_onar":kaynak_nobeti.onarilacak(kayit,s["name"],day)}
         r=read_source(s,day)
         if anahtar and r["status"]=="ok" and r.get("method")=="api":yeni[anahtar]=dict(r)
@@ -498,11 +504,12 @@ def run(output,onbellek=None,nobet=None):
         gecici=Path(str(onbellek)+".yeni")
         gecici.write_text(json.dumps(yeni,ensure_ascii=False),encoding="utf-8")
         gecici.replace(onbellek)
-    for r in results:r["item_count"]=None if r.get("atlandi") else len(r["items"])
+    for r in results:r["item_count"]=None if r.get("atlandi") or r.get("dinleniyor") else len(r["items"])
     ozet=None
     if nobet:
         ozet={**kaynak_nobeti.isle(kayit,results,day),"erken_okunan":len(erken)}
         kaynak_nobeti.yaz(nobet,kayit)
+        kaynak_nobeti.yaz(sayfa_yolu,SAYFA_HAFIZASI)
     seen=set();items=[]
     for r in results:
         for item in r.pop("items"):

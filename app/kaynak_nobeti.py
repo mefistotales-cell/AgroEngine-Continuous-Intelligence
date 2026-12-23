@@ -7,7 +7,10 @@ ama bütün maddeleri eleniyordu. Burada her kaynağın son gerçek okuması, so
   1. sırası gelen   Hiç okunmamış ya da günü kaçmış haftalık kaynak gününü beklemez (döngü başına ERKEN_SINIR). Günlük kaynak o gün
                     okunmadıysa hangi saatte olursa olsun okunur; başarısızsa günde en çok GUNLUK_DENEME kez.
   2. boş dönen      Akışı okunup hiç işe yarar madde vermeyen kaynak günde bir kez onarım yollarından geçirilir (app/erisim_onarim.py).
-  3. tetikleyici    Yeni haber, okunamayan belge ya da çoğalan sessiz kaynak, saatini bekleyen motoru aynı döngüde çalıştırır:
+  3. kapalı kapı    DINLENME_HATA kez üst üste okunamayan site günde bir, yedi günü geçince üç günde bir denenir. Her döngüde dokuza kadar yolla
+                    yeniden denemek engeli büyütür: 15 Aralık'ta değişen sunucu adresini on beş site o günden beri geri çeviriyordu. Dinlenen
+                    kaynak son hatasıyla "okunamıyor" sayılmayı sürdürür; açılınca o gün olağan düzene döner. Engel aşılmaz.
+  4. tetikleyici    Yeni haber, okunamayan belge ya da çoğalan sessiz kaynak, saatini bekleyen motoru aynı döngüde çalıştırır:
                     `$STATE/talepler/<motor>` dosyası, talep masasıyla aynı yol (scripts/server/cycle.sh `periyot`).
 
 Sessiz yayıncı arıza değildir: maddeleri okunuyor ama hepsi eskiyse yayıncı yeni şey yazmamış olabilir. Ama hiç haber vermemiş ya da OLU_GUN
@@ -25,6 +28,7 @@ V2_KATMAN = "Veri toplama"
 ERKEN_SINIR, GUNLUK_DENEME, HAFTA = 15, 3, 8  # OpenAlex'in ücretsiz günlük hakkı ortaktır; ilk okumalar döngülere yayılır
 GORULEN_GUN, OLU_GUN, OLU_OKUMA = 40, 30, 3
 YENI_HABER, HABER_ARA_SAAT, KANIT_ARA_SAAT, SESSIZ_ESIK, ARAMA_ARA_SAAT = 10, 3, 24, 25, 72
+DINLENME_HATA, DINLENME_UZUN, DINLENME_ARA = 12, 7, 3  # üst üste hata (yaklaşık bir gün); gün; gün
 ARIZA_NEDENLERI = ("boş akış", "tarihsiz", "adres", "diğer")
 
 
@@ -62,6 +66,26 @@ def sirasi_gelen(sources, durum, day) -> tuple[set, set]:
     return gunluk | set((hic + geciken)[:ERKEN_SINIR]), bitti
 
 
+def dinleniyor(durum, source, day) -> dict | None:
+    """Üst üste okunamayan sitenin bu döngüde denenmeyecek hâli (son durumu ve hatasıyla); denenecekse None.
+    OpenAlex kanalları dışarıdadır: hataları sitenin değil ortak günlük hakkın hatasıdır ve gün içinde düzelir."""
+    k = durum["kaynak"].get(source["name"], {})
+    if k.get("hata", 0) < DINLENME_HATA or str(source.get("api") or "").startswith("openalex"):
+        return None
+    gun = date.fromisoformat(day)
+    ara = DINLENME_ARA if gun - date.fromisoformat(k["hata_ilk"]) >= timedelta(days=DINLENME_UZUN) else 1
+    if gun - date.fromisoformat(k["deneme_gun"]) >= timedelta(days=ara):
+        return None
+    return {"name": source["name"], "status": k["hata_durum"], "error": k.get("hata_metni"), "dinleniyor": True, "items": []}
+
+
+def sayfalari_oku(yol, day) -> dict:
+    """Okunmuş haber sayfaları (app/liste_okuyucu.py); listede uzun süredir görünmeyenler unutulur. Dosya bozuksa boş."""
+    from app.liste_okuyucu import HAFIZA_GUN
+    d, sinir = _json(yol) if yol else {}, (date.fromisoformat(day) - timedelta(days=HAFIZA_GUN)).isoformat()
+    return {u: s for u, s in d.items() if isinstance(s, dict) and s.get("t") and s.get("b") and str(s.get("g") or "") >= sinir}
+
+
 def _olu(k, day) -> bool:
     """Üç ayrı günde okundu, bütün maddeleri eskiydi ve ya hiç haber vermedi ya da OLU_GUN gündür vermiyor."""
     return (k.get("neden") == "eski" and k.get("okuma", 0) >= OLU_OKUMA
@@ -89,12 +113,15 @@ def neden(sayac) -> str:
 
 def isle(durum, results, day) -> dict:
     """Bu döngünün okumalarını kayda geçirir; döner: rapor özeti."""
-    r = {"gun": day, "okunan": 0, "atlanan": 0, "haber_veren": 0, "okunamayan": 0, "bos_onarilan": []}
+    r = {"gun": day, "okunan": 0, "atlanan": 0, "haber_veren": 0, "okunamayan": 0, "dinlenen": 0, "bos_onarilan": []}
     for s in results:
         if s.get("status") == "sunucuda" or s.get("onbellek"):
             continue
         if s.get("atlandi"):
             r["atlanan"] += 1
+            continue
+        if s.get("dinleniyor"):
+            r["dinlenen"] += 1
             continue
         k = durum["kaynak"].setdefault(s["name"], {})
         k["deneme"] = k.get("deneme", 0) + 1 if k.get("deneme_gun") == day else 1
@@ -103,8 +130,13 @@ def isle(durum, results, day) -> dict:
             k["onarim"], k["onarildi"] = day, bool(s["status"] == "ok" and s.get("item_count"))
         if s["status"] != "ok":
             r["okunamayan"] += 1
+            k["hata"] = k.get("hata", 0) + 1
+            k.setdefault("hata_ilk", day)
+            k["hata_durum"], k["hata_metni"] = s["status"], str(s.get("error") or "")[:200]
             continue
         r["okunan"] += 1
+        for a in ("hata", "hata_ilk", "hata_durum", "hata_metni"):
+            k.pop(a, None)
         if k.get("son") != day:
             k["okuma"] = k.get("okuma", 0) + 1  # okunan gün sayısı
         k.setdefault("ilk", day)

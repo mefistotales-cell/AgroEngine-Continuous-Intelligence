@@ -183,3 +183,27 @@ def test_makalede_tarih_yoksa_liste_kutusu_kullanilir():
 
     r = lo.oku(kaynak, "2026-12-23", rp, {"a.org"}, fetch, "*/*", "x", build_item)
     assert r["status"] == "ok" and r["tarihli"] == 2 and len(r["items"]) == 2      # makaledeki tarih varsa o geçerlidir
+
+
+def test_okunmus_haber_sayfasi_yeniden_indirilmez():
+    hafiza, ilk, ikinci = {}, [], []
+    a = lo.oku(SRC, "2026-12-13", Robots(), HOSTS, kur(ilk), "text/html", "Ajan", build_item, hafiza)
+    b = lo.oku(SRC, "2026-12-14", Robots(), HOSTS, kur(ikinci), "text/html", "Ajan", build_item, hafiza)
+    assert a["items"] == b["items"] and len(a["items"]) == 2
+    assert ikinci == ["https://www.ornek.org/haberler", "https://www.ornek.org/detail/tarihsiz-haber"], "yalnız liste ve tarihi çıkmayan sayfa"
+    assert {s["g"] for s in hafiza.values()} == {"2026-12-14"}
+
+
+def test_haber_cikmayinca_nedeni_yazilir():
+    def fetch(kod):
+        def ac(url, hosts, accept=None, truncate=False):
+            if url.endswith("haberler"):
+                return (LISTE if kod != "bos" else "<p>Bir dakika</p>").encode(), url
+            if kod == "red":
+                raise OSError("HTTP Error 403: Forbidden")
+            return b"<h1>Tarihsiz uzun bir baslik</h1>", url
+        return ac
+    kaynak = {**SRC, "liste_deseni": r"^/detail/[a-z-]+$"}
+    metin = {k: lo.oku(kaynak, "2026-12-13", Robots(), HOSTS, fetch(k), "text/html", "Ajan", build_item)["error"] for k in ("bos", "red", "tarihsiz")}
+    assert "bağlantısı bulunamadı" in metin["bos"] and "2 tanesi açılmadı" in metin["red"] and "403" in metin["red"]
+    assert "açık tarih bulunamadı" in metin["tarihsiz"]
