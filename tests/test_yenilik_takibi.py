@@ -140,6 +140,35 @@ def test_islenen_makale_icin_model_ikinci_kez_cagrilmaz(tmp_path):
     assert rapor["aday"] == 0
 
 
+def test_hazine_kaydi_varken_kuyruk_bos_olsa_da_yeniden_yazilmaz(tmp_path):
+    """Kuyruk unutulunca aynı 9 yenilik kaydı model yeniden yazdığı için çoğalıyordu."""
+    db = _hazine(tmp_path)
+    yt.calistir(tmp_path / "out", db, db, rota=_rota(CIKTI), opener=_opener())
+    from app.consistency import open_archive_db
+    with open_archive_db(str(db)) as con:
+        con.execute("DELETE FROM analysis_queue")
+        n1 = con.execute("SELECT count(*) FROM knowledge_entries WHERE kind = 'technology'").fetchone()[0]
+
+    def patlar(*a, **k):
+        raise AssertionError("hazine kaydı varken model çağrıldı")
+    rapor = yt.calistir(tmp_path / "out", db, db, rota=patlar, opener=_opener())
+    with open_archive_db(str(db)) as con:
+        n2 = con.execute("SELECT count(*) FROM knowledge_entries WHERE kind = 'technology'").fetchone()[0]
+    assert rapor["aday"] == 0 and n1 == n2 == 1
+
+
+def test_bos_sorun_alani_yeni_surum_yazmaz(tmp_path):
+    db = _hazine(tmp_path)
+    yt.calistir(tmp_path / "out", db, db, rota=_rota(CIKTI), opener=_opener())
+    mevcut = [e for e in knowledge.latest(db, kinds=["technology"]) if e["origin"] == yt.KAYNAK][0]
+    ayni = knowledge.entry("technology", mevcut["key"], {**mevcut["payload"], "sorun": None}, mevcut["sources"], yt.KAYNAK)
+    assert yt.degismeyenleri_ayikla(db, [ayni]) == []
+    knowledge.store(db, yt.degismeyenleri_ayikla(db, [ayni]), "2026-12-23")
+    from app.consistency import open_archive_db
+    with open_archive_db(str(db), read_only=True) as con:
+        assert con.execute("SELECT count(*) FROM knowledge_entries WHERE kind = 'technology'").fetchone()[0] == 1
+
+
 def test_kisa_ozetten_cikarim_yapilmaz(tmp_path):
     db = _hazine(tmp_path)
 

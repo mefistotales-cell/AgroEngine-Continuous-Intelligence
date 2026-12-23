@@ -141,9 +141,11 @@ def _oku(db) -> dict:
     """Raporun kullandığı kayıtlar; tablo yoksa liste boş kalır."""
     tablolar = {r[0] for r in db.execute("SHOW TABLES").fetchall()}
     al = lambda tablo, sorgu: db.execute(sorgu).fetchall() if tablo in tablolar else []
+    # Son sürüm knowledge.latest ile aynıdır: gün, revizyon, sonra küçük digest.
+    # digest ASC ile yürünürse aynı gün+revizyonda büyük digest sonda kalır; ikinci sayım küçük digest'i seçer.
     v = {"haber": [], "bosluk": [], **_bilgiler(al("knowledge_entries", (
         "SELECT kind, key, recorded, payload, sources FROM knowledge_entries WHERE kind IN "
-        f"({', '.join(repr(t) for t in BILGI_TURLERI)}) ORDER BY recorded, TRY_CAST(payload->>'revision' AS INTEGER) NULLS FIRST, digest")))}
+        f"({', '.join(repr(t) for t in BILGI_TURLERI)}) ORDER BY recorded, TRY_CAST(payload->>'revision' AS INTEGER) NULLS FIRST, digest DESC")))}
     v["dogrulama"] = _dogrulamalar(al("knowledge_entries", "SELECT key, recorded, payload FROM knowledge_entries WHERE kind = 'verification' "
                                       "ORDER BY recorded, TRY_CAST(payload->>'revision' AS INTEGER) NULLS FIRST, digest"))
     v["havuz"] = [_gun(r[0]) for r in al("knowledge_entries", "SELECT min(recorded) FROM knowledge_entries WHERE kind = 'synthesis' GROUP BY key "
