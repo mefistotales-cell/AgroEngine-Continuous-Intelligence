@@ -240,7 +240,7 @@ step ai_draft timeout 300 env MODEL_ORDER="${MODEL_ORDER:-deepseek}" \
 # çözebileceği sorun, uygulanışı) çıkarır. Her sayı özette geçmelidir. Çalışma başına en çok 15 makale
 # (DeepSeek günlük sınırı taslak üreticisiyle paylaşılır); sağlayıcı yoksa güvenli atlar. Yayın yok.
 step yenilik_takibi timeout 900 env MODEL_USAGE_DB="$OUT/research.duckdb" \
-  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600
+  "$PY" -m app.yenilik_takibi "$OUT" --knowledge "$OUT/research.duckdb" --queue "$OUT/research.duckdb" --en-cok 100 --butce-sn 600 --isci 5
 # Yazar DeepSeek V4 Pro (NanoGPT paketi), denetçi DeepSeek (editör, 23 Aralık 2026). V4 Pro cevap vermezse DeepSeek yazar, V4 Pro denetler.
 YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"
 # Çözüm üretici (22 Aralık 2026 editör yönü): config/sorunlar.json içindeki her çiftçi sorunu için hazinedeki bulgulardan
