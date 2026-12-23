@@ -12,6 +12,11 @@ Durumlar:
                 Sistem sağlığı issue'sunda görünür; editör girdiyi düzeltince (yeni input_key) görev yeniden başlar.
   obsolete      Konu artık geçerli değil (eksik kapandı, haber akıştan düştü). Silinmez, iz kalır.
 
+Aşama (editör isteği, 23 Aralık 2026) bu durumlardan okunur, ayrıca saklanmaz; saklanan durum adları değişmez:
+  pending (bekliyor) · retry_wait (servis kesildi, sonraki denemeyi bekliyor) · verification (taslağı var, kanıt denetiminden geçmedi,
+  düzeltiliyor) · approved (kontrolleri geçti; yayın değildir, editör onayı bekler) · rejected (üst üste geçemedi ya da sonucu elendi) ·
+  closed (konu artık yok). Yerel model kurulu olmadığı için local_processing aşaması yoktur; hangi sağlayıcının işlediği ai_cagri tablosundadır.
+
 Sağlayıcı hiç tanımlı değilse (ör. anahtarsız sunucu döngüsü, PR kontrolü) bu kesinti sayılmaz: görev açılmaz,
 var olan bekleyen görevlere dokunulmaz. Böylece kuyruk anahtarlı ana çalışmalarda tamamlanır.
 Tablo research.duckdb içindedir ve data dalında kalıcıdır. Anahtar ya da model metni dışında gizli bilgi yazılmaz.
@@ -47,6 +52,16 @@ def key(value):
 
 def not_configured(error):
     return NOT_CONFIGURED in str(error)
+
+
+def asama(t: dict) -> str:
+    """Görevin aşaması; saklanan durumdan, hatanın türünden ve sonuçtan okunur."""
+    if t["status"] == "done":
+        r = t.get("result") if isinstance(t.get("result"), dict) else {}
+        return "rejected" if r.get("status") in ("red", "rejected") or r.get("yenilik") is False or r.get("sonuc") == "az yayın" else "approved"
+    if t["status"] == "pending":
+        return "retry_wait" if t.get("error_kind") in BACKOFF_KINDS else "verification" if t.get("error_kind") == "quality" else "pending"
+    return {"needs_editor": "rejected", "obsolete": "closed"}.get(t["status"], t["status"])
 
 
 def now():
@@ -201,16 +216,20 @@ class Queue:
         for t in self.tasks.values():
             counts.setdefault(t["kind"], {}).setdefault(t["status"], 0)
             counts[t["kind"]][t["status"]] += 1
+        asamalar = {}
+        for t in self.tasks.values():
+            asamalar[asama(t)] = asamalar.get(asama(t), 0) + 1
         waiting = [t for t in self.tasks.values() if t["status"] in ("pending", "needs_editor")]
         age = lambda t: (at - t["created_at"]).total_seconds() / 3600
         stale = [t for t in waiting if t["status"] == "pending" and age(t) > STALE_PENDING_H]
         return {
             "counts": counts,
+            "asama": asamalar,
             "pending": sum(t["status"] == "pending" for t in waiting),
             "needs_editor": sum(t["status"] == "needs_editor" for t in waiting),
             "stale_pending": len(stale),
             "oldest_pending_hours": round(max((age(t) for t in waiting if t["status"] == "pending"), default=0), 1),
-            "waiting": [{"task": t["task_id"], "status": t["status"], "attempts": t["attempts"], "error_kind": t["error_kind"],
+            "waiting": [{"task": t["task_id"], "status": t["status"], "asama": asama(t), "attempts": t["attempts"], "error_kind": t["error_kind"],
                          "last_error": t["last_error"], "hours": round(age(t), 1)}
                         for t in sorted(waiting, key=lambda t: t["created_at"])][:50],
             "this_run": {e: sum(1 for x, _ in self.events if x == e)
