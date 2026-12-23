@@ -133,3 +133,20 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o bilgi.parquet "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/data/archive/hazine/research/knowledge_entries.parquet"
           python scripts/yargic_kiyas.py bilgi.parquet --parca "$PARCA"
+
+  nanogpt_yokla:
+    # NanoGPT anahtarı çalışıyor mu, model fiyatları. Anahtar ve bakiye yazılmaz; hiçbir yere yazmaz.
+    if: inputs.motorlar == 'nanogpt_yokla'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 scripts/nanogpt_yokla.py
+        env:
+          NANOGPT_API_KEY: ${{ secrets.NANOGPT_API_KEY }}
+          NANO_GPT_API_KEY: ${{ secrets.NANO_GPT_API_KEY }}
+          NANOGPT_KEY: ${{ secrets.NANOGPT_KEY }}
+          NANO_API_KEY: ${{ secrets.NANO_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
