@@ -216,8 +216,8 @@ step kunye_okuyucu timeout 600 "$PY" -m app.kunye_okuyucu "$OUT" --hazine "$OUT/
 # Öğren → Üret halkası (otonom): kuyruk_kesfi ile bulunan doğrulanmış https:// aday çözümleri bilgi hazinesine
 # (knowledge_entries, verification=künye) işler ve AI taslak adımına güncel bağlam sağlar. Yayın yok.
 step ogren_uret "$PY" -m app.knowledge "$OUT" --curated config/knowledge_entries.json --reviewed "$APP/reviewed-evidence" --kesif-besle
-# Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, bağımsız yargıç (günde en çok
-# 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
+# Bilgi bekçisi (22 Aralık 2026): hafızadaki bilginin kalitesini denetler; kapı sınavı, ikinci sayım, yapay zekâsız kaynak karşılaştırması
+# (döngüde 50 bulgu, tek OpenAlex isteği), bağımsız yargıç (günde en çok 20 bulgu, iki sağlayıcı). Güvenli onarımı kendisi yapar ve kaydeder, kalanı bildirir. Veri silmez. Yayın yok.
 step bilgi_bekcisi timeout 600 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.bilgi_bekcisi "$OUT" \
   --hazine "$OUT/research.duckdb" --kota "$SORU_KOTASI"
 # Hipotez motoru (23 Aralık 2026, editör yönü: ana iş): yapay zekâ hazinenin her turda başka bir diliminden, sistemin sonuçlarından ve önceki
@@ -343,9 +343,10 @@ step auto_inventory "$PY" -m app.auto_inventory \
   --json-out "$STATE/auto-inventory.json" \
   --summary-out "$OUT/auto-inventory-summary.json"
 
-# Olgunluk karnesi (23 Aralık 2026, editör isteği): kararlılık, yazı kalitesi, saha kanıtı ve yayın; hedefe göre ne eksik. Yalnız okur.
+# Olgunluk karnesi (23 Aralık 2026, editör isteği): kararlılık, yazı kalitesi, saha kanıtı ve yayın; hedefe göre ne eksik; fikir halkası ve son 24 saat. Yalnız okur.
 if [ -f "$OUT/research.duckdb" ]; then
-  step olgunluk "$PY" -m app.olgunluk "$OUT" --arsiv "$OUT/research.duckdb" --kosu "$RUN" --kosular "$STATE/runs"
+  step olgunluk "$PY" -m app.olgunluk "$OUT" --arsiv "$OUT/research.duckdb" --kosu "$RUN" --kosular "$STATE/runs" \
+    --havuz "$STATE/arastirma-havuzu.json" --gecmis "$STATE/gun-izleme.json"
 fi
 
 # Motor bekçisi (22 Aralık 2026, editör isteği): her döngünün sonunda motorların kusurunu arar; kopan hafıza satırını geri
