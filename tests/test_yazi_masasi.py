@@ -140,6 +140,20 @@ def _kesif(urun, olcu, mevsim, aylar, r, gun, **ek):
     return gun, km.kayit(olcum, [2004, 2025], "o", kaynak="varsayim" if ek else "kesif_motoru", ek=ek)
 
 
+def test_turkiyeye_uymayan_ve_sayisiz_arastirma_icin_yapay_zeka_cagrilmaz(tmp_path):
+    db = _hazir(tmp_path, ad="Moringa yaprağıyla pamukta tasarruf")
+    r, cagri = _calis(db)
+    assert (r["uymayan"], r["yazi"]) == (1, 0) and cagri == []
+    ana = {"tur": "ana araştırma", "baslik": "Cotton", "yil": 2025, "metin": "Water use fell.", "kaynak": "https://doi.org/10.1/a"}
+    konu = {"doi": [], "ana": [ana]}
+    with pytest.raises(ValueError, match="ölçülmüş sayı yok"):
+        ym._ana_kaynaklar(konu, None)
+    with pytest.raises(ValueError, match="yılı bilinmiyor"):
+        ym._ana_kaynaklar({**konu, "ana": [{**ana, "yil": None}]}, None)
+    with pytest.raises(ValueError, match="moringa"):
+        ym._ana_kaynaklar({**konu, "ana": [{**ana, "baslik": "Moringa oleifera leaf meal"}]}, None)
+
+
 def test_sistemin_kendi_bulgulari_tek_yazida_birbirine_baglanir(tmp_path):
     db = tmp_path / "research.duckdb"
     for gun, k in (_kesif("arpa", "yağış", "ilkbahar", [4, 5, 6], .34, "2026-12-20"), _kesif("buğday", "yağış", "ilkbahar", [4, 5, 6], .23, "2026-12-20"),
@@ -156,7 +170,8 @@ def test_sistemin_kendi_bulgulari_tek_yazida_birbirine_baglanir(tmp_path):
     assert konular["kesif:buğday|sıcaklık|mayıs–haziran"]["notlar"]["olasi_neden"] == "öneri: Sıcak taneyi küçültür."
 
     uyari = "Bu birlikte değişim, neden olduğunu tek başına göstermez."
-    r, cagri = _calis(db, yazi("kesif", kaynak=(1, 2), ek=uyari), denetci=(UYGUN,) * 3)
+    ornek = json.loads(json.dumps(yazi("kesif", kaynak=(1, 2), ek=uyari), ensure_ascii=False).replace("yüzde 38", "yüzde 90"))
+    r, cagri = _calis(db, ornek, denetci=(UYGUN,) * 3)
     assert r["yazi"] == 3 and any(c["kaynaklar"][0]["baslik"].startswith("arpa verimi") for c in cagri)
     s = next(t for t in Queue.load(db).tasks.values() if t["subject"] == "kesif:arpa|yağış|ilkbahar")["result"]
     assert "AgroEngine çözümlemesi (2004-2025 TÜİK il verimi)" in s["govde"] and "chirps" in s["govde"], "veri kaynağı kaynakçada durur"

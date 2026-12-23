@@ -26,7 +26,7 @@ def _cevap(**degis):
 
 def _bulgu(i, gorev="sor-biber-para-etmiyor-202612"):
     return knowledge.entry("research", f"kesif:{gorev}:{i}", {
-        "title": f"Pepper study {gorev[-3:]} {i}", "subjects": ["pepper"], "finding": "Storage raised income by 38%.", "location": "-",
+        "title": f"Pepper study {gorev[-3:]} {i}", "subjects": ["pepper"], "year": 2025, "finding": "Storage raised income by 38%.", "location": "-",
         "design": "d", "gorev_id": gorev, "sorun": "s"}, [f"https://doi.org/10.1234/{gorev[-3:]}{i}"], "science")
 
 

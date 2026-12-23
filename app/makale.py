@@ -27,7 +27,7 @@ import re
 import time
 
 from app.analysis_queue import not_configured
-from app import ai_kopru, kaynak_eslesme, model_router, yazi_kurallari
+from app import ai_kopru, kaynak_eslesme, model_router, yazi_kurallari, yazi_suzgeci
 from app.comparison.draft import foreign_script, independent_review, sentences
 from app.cozum_kesfi import _kucuk
 from app.yenilik_takibi import _json, kaynaksiz_sayilar
@@ -40,8 +40,9 @@ TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sa
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
 AZ_CIKARMA, EN_COK_CIKARMA = 2, 0.2
 EN_COK_BOSLUK, BOS_PARAGRAF = 4, 90  # bundan çok cümlesi çıkan ya da tek kısa cümlelik paragrafı kalan yazı tamamlanır (bosluk)
+AKIS = "Akış kopuk"  # son turda tamamlamaya bırakılır (bosluk); tamamlanamazsa yazı editöre gitmez (teslim)
 # Son turda yazıyı düşürmeyen kusurlar: editöre not olur.
-USLUP = ('"-mıştır, -maktadır"', yazi_kurallari.KISA_TUR, yazi_kurallari.UYARI, yazi_kurallari.BASLIK_IDDIASI)
+USLUP = (AKIS, '"-mıştır, -maktadır"', yazi_kurallari.KISA_TUR, yazi_kurallari.UYARI, yazi_kurallari.BASLIK_IDDIASI)
 DENETIM_BOYU, DENETIM_CIKTI = 20000, 2500  # denetçinin yazıyı kesilmeden okuduğu istek (karakter) ve cevap payı
 OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
 
@@ -300,7 +301,8 @@ def kisaltmalar(metin: str) -> list[str]:
 
 def _ayrac_kisaltmasiz(y: dict) -> dict:
     """Türkçe adın yanına konan kısaltmayı siler ("yükseltilmiş sırt (RB)" → "yükseltilmiş sırt"), çeviri sözcüğünü ve başlık yazımını düzeltir."""
-    sil = lambda metin: yazi_kurallari.cevir(AYRAC_KISALTMA.sub(lambda m: m.group(0) if m.group(1) in BILINEN else "", metin))
+    tam = f"{y['baslik']} {govde(y)}"
+    sil = lambda metin: yazi_kurallari.cevir(AYRAC_KISALTMA.sub(lambda m: m.group(0) if m.group(1) in BILINEN else "", metin), tam)
     return {**y, "baslik": yazi_kurallari.baslik_duzeni(sil(y["baslik"]), govde(y)), "giris": sil(y["giris"]), "sonuc": sil(y["sonuc"]), "bolumler": [{**b, "metin": sil(b["metin"])} for b in y["bolumler"]]}
 
 
@@ -499,6 +501,10 @@ def suzgec(y, plan: str, kaynaklar: list[dict], notlar: str = "") -> list[str]:
     az = [t for t in ("turkiye", "uygulama") if t in bolum and len(BEKLENTI.findall(bolum[t])) < 2]
     if az:
         sorun.append(f"Koşul, beklenti ya da olasılık kipiyle yaz (uygulanması hâlinde, beklenir, -abilir): {', '.join(az)}")
+    if not yazi_suzgeci.sayi_var(metin):
+        sorun.append("Yazıda ölçülmüş hiçbir sayı yok; kaynaktaki somut sonucu sayısıyla ver")
+    if kopuk := yazi_kurallari.kopukluk(y):
+        sorun.append(f"{AKIS}; eksik düşünceyi kaynaktaki bilgiyle anlat ya da cümleyi öncesine bağla: " + " | ".join(kopuk[:3]))
     sorun += yazi_kurallari.kusurlar(y, metin) + _kaynak_sorunlari(y, kaynaklar, notlar)
     yabanci = foreign_script(tam, " ".join(_kaynak_metni(k) for k in kaynaklar))
     if yabanci:
@@ -672,7 +678,32 @@ def yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, biti
             pass  # süre ya da sağlayıcı: denetimden geçmiş ilk hâli elde
         except YaziReddi:
             pass
-    return {**ilk, "yazi": {**ilk["yazi"], "bolumler": [_dolu_bolum(b) for b in ilk["yazi"]["bolumler"]]}}
+    return teslim(ilk, bitis)
+
+
+def teslim(cikti: dict, bitis: float | None = None) -> dict:
+    """Editöre gidecek son hâl. Silinen cümle yazıyı hâlâ kopuk bırakıyorsa (kayıp madde, girişi silinmiş öneri, kısalmış bölüm, sayısız kalan
+    gövde) yazı kuyruğa girmez: kalan metniyle sonraki denemede yeniden yazılır. Ruhsat uyarısı burada eklenir."""
+    y = {**cikti["yazi"], "bolumler": [_dolu_bolum(b) for b in cikti["yazi"]["bolumler"]]}
+    kusur = [f"{AKIS}, {k}. Eksik düşünceyi kaynaklardaki bilgiyle anlat ya da cümleyi öncesine bağla" for k in yazi_kurallari.kopukluk(y)]
+    kusur += [f"{BASLIKLAR[b['tur']]} bölümü silinen cümlelerle kısaldı; kaynaklardaki bilgiyle tamamla" for b in y["bolumler"] if len(b["metin"]) < EN_AZ_BOLUM]
+    if not yazi_suzgeci.sayi_var(atifsiz(govde(y))):
+        kusur.append("Yazıda ölçülmüş hiçbir sayı kalmadı; kaynaktaki somut sonucu sayısıyla ver")
+    if kusur:
+        kalan = {"yazi": y, "duzeltmeler": kusur, "yazar": cikti["denetim"].get("writer"), "cikan": [], "yinelenen": []}
+        if bitis and time.monotonic() > bitis:
+            raise YaziBekliyor("süre doldu; akışı kopan yazı sonraki döngüde tamamlanır", kalan, "time")
+        raise YaziReddi(kalan)
+    return {**cikti, "yazi": ruhsat_uyarisi(y)}
+
+
+def ruhsat_uyarisi(y: dict) -> dict:
+    """İlaç, yem katkısı ya da biyolojik ürün geçen yazıda ruhsat uyarısı zorunludur (editör, 23 Aralık 2026). Cümle sabittir, model yazmaz."""
+    metin = _kucuk(atifsiz(govde(y)))
+    if not yazi_kurallari.RUHSATLI.search(metin) or yazi_kurallari.RUHSAT_TEYIDI.search(metin):
+        return y
+    *once, son = y["bolumler"]
+    return {**y, "bolumler": [*once, {**son, "metin": f"{son['metin']} {yazi_suzgeci.RUHSAT_UYARISI}"}]}
 
 
 def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bitis: float | None = None, kalan: dict | None = None, editor: dict | None = None) -> dict:
@@ -753,16 +784,20 @@ def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
     kaynağa dayandığı `bolum_kaynaklari` alanında editör için durur."""
     y = cikti["yazi"]
     anilan = set(atiflar(govde(y)))
-    kullanilan = {}
+    kullanilan, adres, anahtar = {}, {}, {}
     for k in kaynaklar:
+        # Aynı yayın iki adresle (ön baskı ve dergi, büyük-küçük harf) gelebilir: kaynakçaya bir kez girer.
+        ayni = next((anahtar[a] for a in yazi_suzgeci.yayin_anahtari(k) if a in anahtar), k["kaynak"])
+        adres[k["no"]] = ayni
         if k["no"] in anilan or k["no"] == 1 or k["tur"] == ANA_VERI:
-            kullanilan.setdefault(k["kaynak"], k)
+            kullanilan.setdefault(ayni, k)
+            anahtar.update(dict.fromkeys(yazi_suzgeci.yayin_anahtari(k), ayni))
     sira = {url: i for i, url in enumerate(kullanilan, 1)}
-    adres = {k["no"]: k["kaynak"] for k in kaynaklar}
     return {"status": "editor_review", "bicim": BICIM, "baslik": y["baslik"],
             "govde": atifsiz(govde(y)) + "\n\nKaynaklar\n" + "\n".join(f"{i}. {kunye(k)}" for i, k in enumerate(kullanilan.values(), 1)),
             "kaynaklar": list(kullanilan),
             "bolum_kaynaklari": [[BASLIKLAR[b["tur"]], sorted({sira[adres[n]] for n in b["kaynak"] if n in adres})] for b in y["bolumler"]],
             "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [],
             "yinelenen_cumleler": cikti.get("yinelenen") or [], "tamamlandi": bool(cikti.get("tamamlandi")), "uslup_notu": cikti.get("uslup") or [],
-            "editor_notlari": yazi_kurallari.editor_notlari(y, atifsiz(govde(y)), list(kullanilan.values())), "publish_enabled": False, **ek}
+            "editor_notlari": yazi_kurallari.editor_notlari(y, atifsiz(govde(y)), list(kullanilan.values())), "publish_enabled": False, **ek,
+            "suzgec": yazi_suzgeci.SURUM, "ulke": yazi_suzgeci.yazi_ulkesi(list(kullanilan.values()), str(ek.get("ulke") or ""))}

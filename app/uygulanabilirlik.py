@@ -405,16 +405,19 @@ def hazineden(sorgu: str, hafiza, haric=(), en_cok: int = EN_COK_HAZINE, sart=No
     return out
 
 
-def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None, sart=None, hazine_db=None) -> list[dict]:
-    """Numaralı kaynaklar: ana araştırma, benzer denemeler, hazinedeki ilgili bilgi, Türkiye'nin üretimi, dış ticareti, iklimi ve senaryosu."""
-    gorulen = {str(k["kaynak"]).lower() for k in ana}
+def dosya(ana: list[dict], urun_metni: str, arama: str = "", hafiza=None, istemci=None, sart=None, hazine_db=None, haric=()) -> list[dict]:
+    """Numaralı kaynaklar: ana araştırma, benzer denemeler, hazinedeki ilgili bilgi, Türkiye'nin üretimi, dış ticareti, iklimi ve senaryosu.
+    haric: aynı konudaki bitmiş yazıların yayınları; yeni yazı onları yineleyen değil, başka kanıt getiren yazı olsun."""
+    from app import yazi_suzgeci  # döngüsel içe aktarma olmasın
+    gorulen = {str(k["kaynak"]).lower() for k in ana} | {f"https://doi.org/{d}" for d in haric}
     try:
         benzer = benzer_denemeler(arama, istemci, gorulen, sart=sart) if arama else []
     except Exception as h:  # noqa: BLE001 — arama sitesi yanıt vermezse yazı eldeki kaynakla yazılır
         print(f"::warning::uygulanabilirlik araması yapılamadı: {type(h).__name__}: {str(h)[:160]}")
         benzer = []
     gorulen |= {b["kaynak"].lower() for b in benzer}
-    kaynaklar = [*ana, *benzer, *hazineden(arama, hafiza, gorulen, sart=sart), *turkiye_haritasi(urun_metni, ikinci=bagimsiz(hazine_db))]
+    ek = yazi_suzgeci.tekil_yayinlar([*benzer, *hazineden(arama, hafiza, gorulen, sart=sart)], ana)  # yılı olmayan ve ikinci kez gelen yayın alınmaz
+    kaynaklar = [*ana, *ek, *turkiye_haritasi(urun_metni, ikinci=bagimsiz(hazine_db))]
     kaynaklar = [{"no": i, **k} for i, k in enumerate(kaynaklar, 1)]
     senaryo = turkiye_senaryosu(kaynaklar, urun_metni)
     return [*kaynaklar, {"no": len(kaynaklar) + 1, **senaryo}] if senaryo else kaynaklar

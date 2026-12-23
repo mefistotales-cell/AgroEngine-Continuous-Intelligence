@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "turkiyede_yok": [
+    {"ad": "Çin narenciye meyve sineği", "tur": "zararlı", "adlar": ["bactrocera minax", "çin narenciye meyve sine", "çin narenciye sine", "çin turunçgil meyve sine", "chinese citrus fly"]},
+    {"ad": "moringa", "tur": "bitki", "adlar": ["moringa"]},
+    {"ad": "manyok", "tur": "bitki", "adlar": ["manyok", "cassava", "manihot esculenta"]},
+    {"ad": "gliricidia", "tur": "bitki", "adlar": ["gliricidia"]},
+    {"ad": "Brezilya savan ağaçları", "tur": "bitki", "adlar": ["brezilya savan", "savan ağa", "cerrado ağa", "savanna tree", "cerrado tree"]},
+    {"ad": "alpin çim kırpıntısı", "tur": "bitki", "adlar": ["alpin çim", "alp çimi", "alpine turf", "alpine grass clipping"]},
+    {"ad": "şeker kamışı", "tur": "bitki", "adlar": ["şeker kamışı", "sugarcane", "sugar cane"]},
+    {"ad": "kakao", "tur": "bitki", "adlar": ["kakao", "cocoa", "theobroma cacao"]},
+    {"ad": "yağ palmiyesi", "tur": "bitki", "adlar": ["hurma yağı", "palmiye yağı", "palm yağı", "yağ palmiyesi", "oil palm", "palm kernel"]},
+    {"ad": "hindistan cevizi", "tur": "bitki", "adlar": ["hindistan cevizi", "coconut"]}
+  ],
+  "terimler": [
+    {"baglam": "pamu", "yanlis": "kozalak", "dogru": "koza", "cekimler": {
+      "kozalakların": "kozaların", "kozalakları": "kozaları", "kozalaklarda": "kozalarda", "kozalaklar": "kozalar", "kozalağının": "kozasının", "kozalağın": "kozanın",
+      "kozalağı": "kozası", "kozalağa": "kozaya", "kozalakta": "kozada", "kozalaktan": "kozadan", "kozalaklı": "kozalı", "kozalak": "koza"}}
+  ],
+  "agir_terimler": [
+    {"adlar": ["rastgele orman", "random forest", "gradyan art", "xgboost", "karar ağacı algoritma"], "sade": "geçmiş kayıtlardan öğrenen tahmin yöntemi"},
+    {"adlar": ["f1-skor", "f1 skor", "f1-score", "f1 puan"], "sade": "doğru bulma başarısı"},
+    {"adlar": ["yolo"], "sade": "görüntüden tanıyan yazılım"},
+    {"adlar": ["destek vektör", "evrişimli sinir", "sinir ağı mimari", "transformatör mimari", "öz-denetimli", "ön eğitim"], "sade": "görüntüden ya da kayıttan öğrenen yazılım"},
+    {"adlar": ["önem düzeyi", "önem seviyesi", "anlamlılık düzeyi", "anlamlılık seviyesi", "p değeri"], "sade": "rastlantıyla açıklanamayacak fark"},
+    {"adlar": ["ortalama karesel hata", "kök ortalama kare", "belirleme katsayısı", "determinasyon katsayısı", "korelasyon katsayısı", "regresyon katsayısı"], "sade": "tahminin gerçeğe yakınlığı"}
+  ],
+  "veri_doi": ["10.15780/", "10.24381/", "10.5067/"]
+}

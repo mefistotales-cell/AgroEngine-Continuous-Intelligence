@@ -53,6 +53,12 @@ def _durum(kimlik, durum):
         con.execute("UPDATE contents SET status = ? WHERE id = ?", (durum, kimlik))
 
 
+def test_yazinin_yeri_ulkesidir_degismesi_acik_taslagi_yeniden_yazdirmaz():
+    yazi = {"title": "Buğdayda pas", "summary": METIN}
+    yer = lambda ulke: yk.yazi_kaydi({**yazi, "country": ulke}, "2026-12-23")["yer"]
+    assert (yer("CZ"), yer("Mısır"), yer("")) == ("Çekya", "Mısır", "Uluslararası")
+
+
 class Sahte:
     """Site deposunun küçük kopyası; izin denetimi gerçek sınıfta kalır."""
 

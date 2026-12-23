@@ -8,6 +8,7 @@ veritabanına yazamaz; yetki ayrımı korunur). Kuyruğa yalnız güncel biçimd
 
 Kurallar: kayıt her zaman "onay_bekliyor" ve kaynak doğrulaması "bekliyor" (çelişki varsa "uyari") girer; hiçbir kayıt
 kendiliğinden onaylanmaz ya da yayımlanmaz. Aynı kayıt bir kez girer: editör reddetse ya da silse de geri gelmez.
+Bekleyen, onaylanan ya da yayımlanan bir yazıyla aynı konuda en az iki ortak yayını olan yazı girmez (23 Aralık 2026).
 Onay bekleyen otomatik kayıt sayısı sınırlıdır; kalanlar editör kuyruğu boşalttıkça girer (kayıt kaybolmaz).
 Eski soru-cevap biçimindeki otomatik yazılar panelden silinir (editör isteği, 22 Aralık 2026). Onaylanan, yayımlanan ya da editörün
 düzelttiği yazıya ve elle eklenen kayda ilişilmez; silinen metnin kopyası `silinen_yazilar` tablosunda kalır, panelde görünmez.
@@ -20,10 +21,11 @@ import hashlib
 import json
 import logging
 import os
+import re
 import threading
 from urllib.parse import urlsplit
 
-from app import hafiza_raporu, makale, model_router, panel_backend, panel_rbac
+from app import hafiza_raporu, makale, model_router, panel_backend, panel_rbac, yazi_suzgeci
 from app.arastirma_kuyrugu import SORUN_DOSYASI
 from app.consistency import open_archive_db
 
@@ -31,6 +33,7 @@ BOT = panel_rbac.Actor(user_id="sistem", username="agroengine-otomatik", full_na
                        role="sistem", auth_type="internal")
 ACIK_SINIR = 50
 ARALIK_SN = 300
+KAYNAK_SATIRI = re.compile(r"https?://\S+")
 log = logging.getLogger("agroengine.panel_besleme")
 
 SILME_NEDENI = "Editör isteği (22 ve 23 Aralık 2026): eski biçimdeki yazılar (soru-cevap; öz, anahtar kelime ve yöntem bölümlü) panelden silindi"
@@ -93,7 +96,7 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
     bolum = [f"{b} {', '.join(map(str, k))}" for b, k in sonuc.get("bolum_kaynaklari") or [] if k]
     if bolum:
         notlar.append("Bölümlerin kaynak numaraları: " + "; ".join(bolum) + ".")
-    return _icerik(tur, anahtar, girdi, title=str(sonuc["baslik"])[:300], country=str(sonuc.get("ulke") or ""),
+    return _icerik(tur, anahtar, girdi, title=str(sonuc["baslik"])[:300], country=yazi_suzgeci.ulke_adi(sonuc.get("ulke")),
                    source_org=_kurum(kaynaklar), source_url=kaynaklar[0], published_date=str(sonuc.get("yil") or ""),
                    category=str(sonuc.get("kategori") or "Araştırma yazısı"), screen="research", summary=_akici(sonuc["govde"]),
                    tr_cukurova_eval=str(sonuc.get("turkiye") or ""), source_verification="uyari" if celiski else "bekliyor",
@@ -168,7 +171,7 @@ def _oncekini_arsivle(con, konu: str, simdi: str) -> None:
 def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
     """Yeni kayıtları onay kuyruğuna ekler. Tekrar çalıştırmak güvenlidir."""
     arsiv = arsiv or panel_backend._research_db_path()
-    rapor = {"eklenen": 0, "zaten_var": 0, "sirada": 0, "silinen": 0, "basliksiz": 0, "publish_enabled": False}
+    rapor = {"eklenen": 0, "zaten_var": 0, "sirada": 0, "tekrar": 0, "silinen": 0, "basliksiz": 0, "publish_enabled": False}
     if not os.path.isfile(arsiv):
         return {**rapor, "durum": "arşiv yok"}
     hazir = adaylar(arsiv)
@@ -180,12 +183,19 @@ def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
         # Aynı konunun önceki sürümü hâlâ karar bekliyorsa yenisi sırada kalır.
         acik = [r[0] for r in con.execute("SELECT b.konu FROM otomatik_besleme b JOIN contents c ON c.id = b.icerik_id "
                                           "WHERE c.status = 'onay_bekliyor'")]
+        yazilar = [(r["id"], r["title"], KAYNAK_SATIRI.findall(r["summary"] or ""), r["konu"]) for r in con.execute(
+            "SELECT c.id, c.title, c.summary, b.konu FROM contents c LEFT JOIN otomatik_besleme b ON b.icerik_id = c.id "
+            "WHERE c.status NOT IN ('reddedildi', 'arsivlendi')").fetchall()]
         for c in hazir:
             if c["id"] in gorulen:
                 rapor["zaten_var"] += 1
                 continue
             if c["konu"] in acik or len(acik) >= acik_sinir:
                 rapor["sirada"] += 1
+                continue
+            # Editörün istediği düzeltme kendi eski sürümüyle çakışmaz.
+            if yazi_suzgeci.cakisan(c["title"], KAYNAK_SATIRI.findall(c["summary"]), [y[:3] for y in yazilar if not (c["duzeltme"] and y[3] == c["konu"])]):
+                rapor["tekrar"] += 1
                 continue
             simdi = panel_rbac._iso_utc()
             con.execute(
@@ -202,6 +212,7 @@ def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
             if c["duzeltme"]:
                 _oncekini_arsivle(con, c["konu"], simdi)
             acik.append(c["konu"])
+            yazilar.append((c["id"], c["title"], KAYNAK_SATIRI.findall(c["summary"]), c["konu"]))
             rapor["eklenen"] += 1
     return rapor
 

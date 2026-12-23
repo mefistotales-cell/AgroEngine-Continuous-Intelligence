@@ -55,12 +55,12 @@ def test_yazi_masasi_kuyrugu_paralel_bitirir(tmp_path, monkeypatch, isci):
     """Altı konu, biri ötekinin yayınlarıyla aynı, biri geçmiyor: sonuç işçi sayısına bağlı değildir; süre kısalır."""
     db = str(tmp_path / "h.duckdb")
     konu = [{"anahtar": f"k{i}", "puan": 9, "tarih": "2026-12-23", "doi": [], "notlar": {"n": i}, "arama": "x", "urun_metni": "", "ulke": "", "iliski": {},
-             "ana": [{"no": 1, "tur": "ana araştırma", "baslik": "b", "kaynak": f"https://doi.org/10.1/{0 if i == 1 else i}"}]} for i in range(6)]
+             "ana": [{"no": 1, "tur": "ana araştırma", "baslik": "b", "yil": 2025, "metin": "Yield rose by 12%.", "kaynak": f"https://doi.org/10.1/{0 if i == 1 else i}"}]} for i in range(6)]
     monkeypatch.setattr(ym.knowledge, "latest", lambda *a, **k: [])
     monkeypatch.setattr(ym, "_havuz_konulari", lambda k: konu)
     monkeypatch.setattr(ym.Hafiza, "ac", lambda db: object())
-    monkeypatch.setattr(ym.uygulanabilirlik, "dosya", lambda ana, *a: ana)
-    monkeypatch.setattr(ym.makale, "sonuc_kaydi", lambda c, k, **ek: {"status": "editor_review", "kaynaklar": [x["kaynak"] for x in k], "govde": c})
+    monkeypatch.setattr(ym.uygulanabilirlik, "dosya", lambda ana, *a, **k: ana)
+    monkeypatch.setattr(ym.makale, "sonuc_kaydi", lambda c, k, **ek: {"status": "editor_review", "baslik": "b", "kaynaklar": [x["kaynak"] for x in k], "govde": c})
     kopruler = []
 
     def yaz(plan, kaynaklar, notlar, rota, *a):
