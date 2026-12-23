@@ -141,11 +141,19 @@ def _db():
     if not path:
         return None
     try:
-        import duckdb  # noqa: F401
+        import duckdb
     except ImportError:
         return None
     from app.consistency import connect_archive_db
-    return connect_archive_db(path)
+    # Kullanım kaydı yazarı durdurmaz: dosya o an açılamıyorsa kısa beklenir, yine açılamazsa çağrı yalnız bellekte sayılır.
+    for bekle in (.2, .5, 1, 0):
+        try:
+            return connect_archive_db(path)
+        except duckdb.Error as h:
+            if not bekle:
+                print(f"::warning::yapay zekâ kullanım kaydı açılamadı: {type(h).__name__}: {str(h)[:160]}")
+            time.sleep(bekle)
+    return None
 
 
 def used_today(provider, day):

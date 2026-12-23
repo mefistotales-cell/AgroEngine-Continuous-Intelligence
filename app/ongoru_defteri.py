@@ -27,7 +27,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from app import kesif_motoru as km, knowledge
+from app import kesif_motoru as km, knowledge, veri_tazele
 
 V2_KATMAN = "Uzman araştırma motorları"
 SURUM = "1"
@@ -43,7 +43,7 @@ TUTTU, TUTMADI, BEKLIYOR = "öngörü tuttu", "öngörü tutmadı", "veri beklen
 def yagis_oku(gunluk=None) -> dict:
     """{("yağış", il, yıl, ay): mm}; NASA POWER, ilin ağırlık merkezi. `gunluk`: yeni yılın günlük dosyası (scripts/nasa_power_indir.py)."""
     out, gun = {}, defaultdict(list)
-    with gzip.open(km.IKLIM / "nasa_power_nokta_aylik.csv.gz", "rt", encoding="utf-8") as f:
+    with gzip.open(veri_tazele.dosya(km.IKLIM, "nasa_power_nokta_aylik.csv.gz"), "rt", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["nokta_turu"] == "il_agirlik_merkezi" and r["yagis_mm_top"]:
                 out["yağış", r["il"], int(r["yil"]), int(r["ay"])] = float(r["yagis_mm_top"])

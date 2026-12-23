@@ -28,7 +28,7 @@ import re
 from app import bulgu_kapisi, cozum_kesfi, ticaret_aynasi
 from app import multilingual_pilot as mp
 from app.comparison.draft import sentences
-from app.consistency import open_archive_db
+from app.consistency import archive_write_lock, open_archive_db
 
 V2_KATMAN = "Uzman araştırma motorları"
 KOK = Path(__file__).resolve().parents[1]
@@ -206,10 +206,13 @@ def buyukluk(v: float, birim: str = "ton") -> str:
 
 
 @lru_cache(maxsize=4)
-def _bagimsiz(hazine_db: str, _damga: float) -> dict:
-    """Hazinedeki TÜİK dışı sayılar: {"uretim": {(konu, yıl): ton}, "ticaret": {(konu, bölge): {yıl: {ölçü: ton}}}}."""
+def _bagimsiz(hazine_db: str) -> dict:
+    """Hazinedeki TÜİK dışı sayılar: {"uretim": {(konu, yıl): ton}, "ticaret": {(konu, bölge): {yıl: {ölçü: ton}}}}.
+
+    Süreç boyunca bir kez, yazım kilidi altında okunur: yazarlar aynı anda yapay zekâ kullanımını aynı dosyaya yazar ve DuckDB aynı süreçte
+    okuma ile yazma bağlantısını birlikte açmaz (23 Aralık 2026: yazı masası bu yüzden yarıda kaldı)."""
     uretim, ticaret = {}, defaultdict(lambda: defaultdict(dict))
-    with open_archive_db(hazine_db, read_only=True) as db:
+    with archive_write_lock(hazine_db), open_archive_db(hazine_db, read_only=True) as db:
         if "open_data_records" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
             return {"uretim": {}, "ticaret": {}}
         for kaynak, konu, bolge, donem, olcu, deger, birim in db.execute(
@@ -226,7 +229,7 @@ def _bagimsiz(hazine_db: str, _damga: float) -> dict:
 def bagimsiz(hazine_db) -> dict | None:
     """Hazine okunamazsa yazı TÜİK sayısıyla yazılır."""
     try:
-        return _bagimsiz(str(hazine_db), Path(hazine_db).stat().st_mtime) if hazine_db else None
+        return _bagimsiz(str(hazine_db)) if hazine_db else None
     except Exception as h:  # noqa: BLE001
         print(f"::warning::ikinci kaynak okunamadı: {type(h).__name__}: {str(h)[:160]}")
         return None

@@ -22,7 +22,9 @@ def test_bes_bin_tekil_soru_ve_her_sorun_kapsanir():
     assert [x["no"] for x in q] == list(range(1, st.SORU_SAYISI + 1))
     assert len({x["soru"] for x in q}) == len({x["arama"].lower() for x in q}) == st.SORU_SAYISI
     assert all(x["soru"].endswith("?") and "{" not in x["soru"] + x["arama"] for x in q)
-    assert {x["sorun"] for x in q if x["sorun"]} == {s["id"] for s in SORUNLAR}
+    ek = st.ek_sorular()
+    assert {x["sorun"] for x in q + ek if x["sorun"]} == {s["id"] for s in SORUNLAR}
+    assert not {x["arama"].lower() for x in q} & {x["arama"].lower() for x in ek}
 
 
 def test_eleme_konu_disini_ve_turkiye_disini_almaz():
@@ -58,7 +60,7 @@ def test_derle_hazineye_girer_ve_cozum_yazisini_besler(tmp_path):
     (ham / "kol-0.jsonl").write_text(json.dumps({"no": q["no"], "aday": [
         _aday("Pepper: " + q["arama"], cumle=f"Result: {q['arama']} changed by 20%.")]}) + "\n")
     ozet = st.derle(ham, tmp_path / "veri")
-    assert ozet["durum"] == {"var": 1, "aranmadı": st.SORU_SAYISI + st.SEBEP_SONUC_SAYISI - 1} and ozet["bulgu"] == 1
+    assert ozet["durum"] == {"var": 1, "aranmadı": len(st.tum_sorular()) - 1} and ozet["bulgu"] == 1
     (k,) = st.kayitlar(tmp_path / "veri")
     assert k["payload"]["verification"] == "künye" and k["sources"] == ["https://doi.org/10.1/x"]
     db = tmp_path / "h.duckdb"
