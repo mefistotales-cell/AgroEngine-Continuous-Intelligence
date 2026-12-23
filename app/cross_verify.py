@@ -30,6 +30,9 @@ Köken ve sınıflar (editör kararı, 8 Aralık 2026; aynı gün düzeltme: ba�
 Verim: USDA verimi (hasat alanı başına) yalnız hasat alanı verimiyle kıyaslanır. FAOSTAT QCL element 5412
 (yöntem metninde "hasat alanı") budur. Alan türü yazılmayan verim (TEPGE "üretim / alan") bu gruba girmez.
 PSD satırında tahmin işareti yok (Month son güncelleme ayıdır); tahmin etiketi üretilmez.
+Dış ticaret (app/ticaret_aynasi.py): Türkiye'nin bildirdiği ihracat (köken TÜİK) ile alıcının bildirdiği ithalat (köken alıcının
+gümrüğü) aynı ülke kümesi, ürün ve yılda miktar olarak karşılaştırılır. Açık veri kaydının yalnız son okunan değeri alınır:
+yayıncının düzelttiği eski sayı ne doğrulamaya ne çelişkiye girer.
 Tolerans (config/cross_verify.json → tolerance_pct): varsayılan %1. Tahmin kurumu yayıncılarında (USDA: kendi
 ataşe tahmini) karşılaştırmaya giren çiftin toleransı o kurumun toleransıdır (varsayılan %5, ürün bazında
 değiştirilebilir); kullanılan tolerans her kayda yazılır. USDA PSD ve Eurostat kayıtları `open_data_records`
@@ -37,6 +40,7 @@ tablosundan okunur.
 
 Kullanım (GitHub, server-sync; tek yazar): python -m app.cross_verify --archive memory-data/archive/research.duckdb
 """
+from app import ticaret_aynasi
 from app.consistency import open_archive_db
 import argparse
 import json
@@ -72,6 +76,10 @@ HARVEST_YIELD_MARK = ("hasat alanı", "element=5412")
 # Açık veri kayıtları (app/open_data.py → open_data_records): ölçü adı → (gösterge, birim yazımı tek biçime)
 OPEN_MEASURES = {"Production": "crop_production", "Area Harvested": "crop_area", "Yield": "crop_yield",
                  "PR_HU_EU": "crop_production", "AR": "crop_area", "YI_HU_EU": "crop_yield"}
+# Dış ticaret ölçüsü → (yayıncı, köken): Comtrade adresi iki tarafın bildirimini de taşır, yayıncı bildiren idaredir.
+ALICI_GUMRUK, AB_GUMRUK = "alıcı ülke gümrükleri", "AB gümrükleri"
+TRADE_MEASURES = {ticaret_aynasi.TR_BILDIRIM: ("un.org", "TÜİK"), ticaret_aynasi.ALICI_BILDIRIM: (ALICI_GUMRUK, ALICI_GUMRUK),
+                  ticaret_aynasi.AB_BILDIRIM: (AB_GUMRUK, AB_GUMRUK)}
 REGION_ALIASES = {"turkey": "türkiye", "turkiye": "türkiye", "tr": "türkiye", "türkiye": "türkiye"}
 
 
@@ -199,8 +207,8 @@ def collect(db):
     facts = []
     crops = harvest_crops()
 
-    def add(domain, metric, subject, region, period, unit, raw, source, primary=None, basis=""):
-        v, pub = _num(raw), publisher(source)
+    def add(domain, metric, subject, region, period, unit, raw, source, primary=None, basis="", pub=None):
+        v, pub = _num(raw), pub or publisher(source)
         if v is None or not pub or not unit or not period or str(period).startswith("belirtil"):
             return
         period = normalize_period(period, subject, crops)
@@ -225,7 +233,11 @@ def collect(db):
         # USDA Area Harvested ve Yield hasat alanına göredir. Eurostat AR / YI_HU_EU alan türü dosyada yazılmadığı
         # için hasat sayılmaz (USDA hasat alanıyla aynı gruba girmez).
         for subject, region, period, measure, value, unit, url in db.execute(
-                "SELECT DISTINCT subject, region, period, measure, value, unit, source_url FROM open_data_records").fetchall():
+                "SELECT subject, region, period, measure, value, unit, source_url FROM open_data_records "
+                "QUALIFY row_number() OVER (PARTITION BY source, series, region, period, measure ORDER BY first_seen DESC, value) = 1").fetchall():
+            if measure in TRADE_MEASURES:
+                pub, koken = TRADE_MEASURES[measure]
+                add("trade", "export_quantity", subject, region, period, unit, value, url, koken, pub=pub)
             if measure in OPEN_MEASURES:
                 basis = HARVEST if measure in ("Area Harvested", "Yield") else ""
                 add("indicator", OPEN_MEASURES[measure], subject, region, period, unit, value, url, basis=basis)
@@ -426,7 +438,10 @@ def neden_sinifla(results, facts, prov=None, tol=None):
         primary = fact[4] if len(fact) > 4 else None
         base = (key[0], key[1], key[2], key[3], key[5], key[6] if len(key) > 6 else "")
         seri.setdefault(base, {}).setdefault(key[4], []).append((v, pub, origin(pub, key[3], primary, prov)))
-    cel = [r for r in results if r["status"] == "çelişkili"]
+    for r in results:
+        if r["status"] == "çelişkili" and r["domain"] == "trade":
+            r["neden"], r["neden_kanit"] = NEDEN_ACIKLANAMADI, "iki gümrük bildirimi arasında fark; nedeni kayıtta yazmaz"
+    cel = [r for r in results if r["status"] == "çelişkili" and r["domain"] != "trade"]
     parca = {}
     for r in cel:
         k = r["key"].split("|")

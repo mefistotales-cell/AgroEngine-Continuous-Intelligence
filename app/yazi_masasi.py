@@ -227,7 +227,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
                     continue
                 hafiza = hafiza or Hafiza.ac(hazine_db)
                 kaynaklar = uygulanabilirlik.dosya(ana, k["urun_metni"], k["arama"] or uygulanabilirlik.arama_metni(ana[0]["baslik"]), hafiza, istemci,
-                                                   k.get("sart"))
+                                                   k.get("sart"), hazine_db)
             suren[k["anahtar"]] = {str(u["kaynak"]).lower() for u in kaynaklar}
             yield k, girdi, kaynaklar, kalan
 

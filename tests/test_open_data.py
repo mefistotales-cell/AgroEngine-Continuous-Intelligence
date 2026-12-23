@@ -266,7 +266,7 @@ def test_piyasa_hic_okunamazsa_damga_yazilmaz(tmp_path):
 
 
 def test_kuresel_acik_veri_sunucuda_araligina_gore_okunur(tmp_path, monkeypatch):
-    """Sunucu ilkesi: USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık; damga yalnız başarıda, kaynak başına."""
+    """Sunucu ilkesi: USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık, dış ticaret 6 saatte bir; damga yalnız başarıda, kaynak başına."""
     cagri = []
 
     def collect(k, archive, out, opener=None, now=None):
@@ -276,8 +276,27 @@ def test_kuresel_acik_veri_sunucuda_araligina_gore_okunur(tmp_path, monkeypatch)
     monkeypatch.setattr(od, "persist", lambda rep, archive: {"new": 1, "total": 1})
     t0 = datetime(2026, 12, 13, 8, tzinfo=timezone.utc)
     r = od.kuresel(tmp_path / "a.duckdb", None, tmp_path, now=t0)
-    assert cagri == ["psd", "fao", "eurostat"] and r["psd"]["new"] == 1 and r["eurostat"]["durum"] == "failed"
+    assert cagri == ["psd", "fao", "eurostat", "ticaret"] and r["psd"]["new"] == 1 and r["eurostat"]["durum"] == "failed"
     assert not (tmp_path / "acik-veri-eurostat-son.json").exists()  # başarısız: sonraki döngü yeniden dener
     cagri.clear()
     r = od.kuresel(tmp_path / "a.duckdb", None, tmp_path, now=t0 + timedelta(hours=25))
-    assert cagri == ["psd", "eurostat"] and r["fao"]["durum"] == "atlandi"  # FAOSTAT haftada bir
+    assert cagri == ["psd", "eurostat", "ticaret"] and r["fao"]["durum"] == "atlandi"  # FAOSTAT haftada bir
+
+
+def test_ticaret_payi_arsivdeki_okuma_sayisindan_ilerler(tmp_path, monkeypatch):
+    """Her okuma listenin sıradaki bölümünü alır; hiçbir şey okunamazsa kaynak "erişilemedi" olur ve sıra ilerlemez."""
+    db, gorulen = tmp_path / "a.duckdb", []
+
+    def topla(getir, konular, yillar, erisim, bekle=None):
+        gorulen.append((tuple(konular), yillar))
+        return ([] if len(gorulen) == 2 else [{**od.ticaret_aynasi._kayit(konular[0], yillar[0], "b", "ö", 5, "n", "https://x", erisim)}]), ["limon: HTTPError 429"]
+    monkeypatch.setattr(od.ticaret_aynasi, "topla", topla)
+    now = datetime(2026, 12, 23, tzinfo=timezone.utc)
+    durum = []
+    for i in range(4):
+        rep = od.collect("ticaret", db, now=now + timedelta(hours=6 * i))
+        durum.append(rep["status"])
+        if rep["status"] == "ok":
+            assert od.persist(rep, db)["new"] == 1 and "429" in rep["note"]
+    assert durum == ["ok", "erişilemedi", "ok", "ok"]
+    assert gorulen[1] == gorulen[2] and len({k for k, _ in gorulen}) == 3 and {y for _, y in gorulen} == {(2024, 2025)}
