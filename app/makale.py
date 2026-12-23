@@ -322,6 +322,32 @@ def tekrarlar(metin: str) -> list[str]:
     return out
 
 
+def tekrarsiz(y: dict) -> tuple[dict, list[str]]:
+    """Söyleneni yineleyen cümleyi yazara geri göndermeden çıkarır. Dönüş: (yazı, çıkan cümleler).
+
+    Yinelenen cümle bilgi taşımadığı için onarım sınırına (AZ_CIKARMA) sayılmaz. Öncekinde geçmeyen bir sayı taşıyan cümle yineleme
+    sayılmaz, burada çıkmaz. Türkiye bölümünün zorunlu ilk cümlesi durur, onu yineleyen çıkar. Çıkarma başka bir cümleyi de düşürecek ya da
+    girişi, bölümü veya kapanışı boşaltacaksa yazıya dokunulmaz; yazar düzeltir."""
+    kok = lambda c: {s[:5] for s in re.findall(r"\w+", _kucuk(atifsiz(c))) if len(s) > 3 or s.isdigit()}
+    sayi = lambda c: set(re.findall(r"\d+(?:[.,]\d+)*", atifsiz(c)))
+    zorunlu = next((c for b in y["bolumler"] if b["tur"] == "turkiye" for c in sentences(b["metin"])[:1]), None)
+    onceki, yinelenen = [(kok(zorunlu), sayi(zorunlu))] if zorunlu else [], set()
+
+    def islem(alan, c):
+        if c == zorunlu and alan == "turkiye":
+            return c
+        k, n = kok(c), sayi(c)
+        if any(len(k & o) >= max(TEKRAR_SOZCUK, TEKRAR_ORANI * min(len(k), len(o))) and n <= m for o, m in onceki):
+            yinelenen.add(atifsiz(c))
+            return ""
+        onceki.append((k, n))
+        return c
+    yeni, cikan = _cikar(y, islem)
+    if not cikan or set(cikan) - yinelenen or not all([yeni["giris"], yeni["sonuc"], *(b["metin"] for b in yeni["bolumler"])]):
+        return y, []
+    return yeni, cikan
+
+
 def _cumle_onar(c: str, plan: str, izinli: str, onceki: list, son: bool = False) -> str:
     """Kusurlu cümle için boş metin, sağlam cümle için kendisi."""
     kucuk, duz = _kucuk(c), atifsiz(c)
@@ -622,9 +648,10 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
     y, sorunlar, yazar = (kalan["yazi"], kalan["duzeltmeler"], kalan.get("yazar")) if kalan else (None, [], None)
 
     cikan: list[str] = list(kalan.get("cikan") or []) if kalan else []
+    yinelenen: list[str] = list(kalan.get("yinelenen") or []) if kalan else []
 
     def simdiki():
-        return {"yazi": y, "duzeltmeler": sorunlar, "yazar": yazar, "cikan": cikan}
+        return {"yazi": y, "duzeltmeler": sorunlar, "yazar": yazar, "cikan": cikan, "yinelenen": yinelenen}
 
     def azsa(yeni, atilan, tur):
         """Onarılmış yazı, çıkarılan cümle azsa kabul edilir: iki cümleye kadar hemen, son turda yazının beşte birine kadar."""
@@ -647,6 +674,7 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
             if yeni is None:
                 raise RuntimeError("model yazı JSON'u vermedi")
             y, yazar, cikan = _ayrac_kisaltmasiz(yeni), model_router.last_provider(), []
+            y, yinelenen = tekrarsiz(y)
         sorunlar = suzgec(y, plan, kaynaklar, not_metni)
         uslup = []
         if sorunlar and azsa(*onar(y, plan, kaynaklar, not_metni, tur == EN_COK_TUR), tur):
@@ -665,7 +693,7 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
                 if len(atilan) >= len(gosterilen) >= len(denetim["issues"]) and azsa(yeni, atilan, tur):
                     denetim = {**denetim, "verdict": "uygun", "issues": [], "giderilen": denetim["issues"]}
             if denetim["verdict"] != "düzeltilmeli" or not denetim["issues"]:
-                return {"yazi": y, "denetim": denetim, "tur": tur, "cikan": cikan, "uslup": uslup}
+                return {"yazi": y, "denetim": denetim, "tur": tur, "cikan": cikan, "yinelenen": yinelenen, "uslup": uslup}
             sorunlar = denetim["issues"]
             ai_kopru.bildir(rota, False, sorunlar, ai_kopru.DENETCI)
     raise YaziReddi(simdiki())
@@ -696,4 +724,5 @@ def sonuc_kaydi(cikti: dict, kaynaklar: list[dict], **ek) -> dict:
             "govde": atifsiz(govde(y)) + "\n\nKaynaklar\n" + "\n".join(f"{i}. {kunye(k)}" for i, k in enumerate(kullanilan.values(), 1)),
             "kaynaklar": list(kullanilan),
             "bolum_kaynaklari": [[BASLIKLAR[b["tur"]], sorted({sira[adres[n]] for n in b["kaynak"] if n in adres})] for b in y["bolumler"]],
-            "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [], "tamamlandi": bool(cikti.get("tamamlandi")), "uslup_notu": cikti.get("uslup") or [], "publish_enabled": False, **ek}
+            "denetim": cikti["denetim"], "duzeltme_turu": cikti["tur"], "cikarilan_cumleler": cikti.get("cikan") or [],
+            "yinelenen_cumleler": cikti.get("yinelenen") or [], "tamamlandi": bool(cikti.get("tamamlandi")), "uslup_notu": cikti.get("uslup") or [], "publish_enabled": False, **ek}
