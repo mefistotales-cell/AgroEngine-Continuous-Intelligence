@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deneme:
-    if: inputs.motorlar != 'son_denetci' && inputs.motorlar != 'yargic'
+    if: inputs.motorlar != 'son_denetci' && inputs.motorlar != 'yargic' && !startsWith(inputs.motorlar, 'nanogpt')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -150,3 +150,62 @@ jobs:
           NANOGPT_KEY: ${{ secrets.NANOGPT_KEY }}
           NANO_API_KEY: ${{ secrets.NANO_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+  nanogpt_denetim:
+    # Hata yakalama sınavı: yeri bilinen hatalı metinler (scripts/denetci_kiyas.py). Hiçbir yere yazmaz.
+    if: inputs.motorlar == 'nanogpt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [openai/gpt-6-luna, openai/gpt-5.4-nano, openai/gpt-oss-120b, anthropic/claude-haiku-5.5, z-ai/glm-5.3-flash]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt
+      - run: |
+          for k in kolay zor uzun; do python scripts/denetci_kiyas.py --saglayici nanogpt --ad "$NANOGPT_MODEL" --kume $k & done; wait
+        env:
+          MODEL_KAPALI: ''
+          PAID_PROVIDERS: nanogpt
+          NANOGPT_API_KEY: ${{ secrets.NANOGPT_API_KEY }}
+          NANOGPT_MODEL: ${{ matrix.model }}
+
+  nanogpt_yazi:
+    # Aynı kuyruktan aynı yazılar, farklı yazar. Denetçi her zaman DeepSeek. Hazinenin kopyasında çalışır, hiçbir yere yazmaz.
+    if: inputs.motorlar == 'nanogpt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {yazar: openai/gpt-6-luna, sira: 'nanogpt,deepseek'}
+          - {yazar: anthropic/claude-haiku-5.5, sira: 'nanogpt,deepseek'}
+          - {yazar: deepseek, sira: deepseek}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -q -r requirements.txt
+      - run: |
+          mkdir -p deneme
+          python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef deneme/hazine.duckdb
+      - run: python scripts/uretim_denemesi.py deneme/hazine.duckdb deneme/cikti --motorlar yazi --en-cok 8 --butce-sn 1200
+        env:
+          MODEL_KAPALI: ''
+          PAID_PROVIDERS: nanogpt,deepseek
+          MODEL_ORDER: ${{ matrix.sira }}
+          NANOGPT_API_KEY: ${{ secrets.NANOGPT_API_KEY }}
+          NANOGPT_MODEL: ${{ matrix.yazar }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY || secrets.DEEPSEEK_KEY }}
+          DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL }}
+          DEEPSEEK_MIN_BALANCE_USD: ${{ vars.DEEPSEEK_MIN_BALANCE_USD }}
