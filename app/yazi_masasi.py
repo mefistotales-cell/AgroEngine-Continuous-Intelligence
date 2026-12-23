@@ -239,7 +239,7 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
                 break  # sağlayıcı tanımlı değil
             rapor["hata"] += 1
             continue
-        kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı", ulke=k["ulke"] or kaynaklar[0].get("ulkeler") or "",
+        kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, {"plan": k.get("plan", "arastirma"), "notlar": k["notlar"]}, kategori="Araştırma yazısı", ulke=k["ulke"] or kaynaklar[0].get("ulkeler") or "",
                                                                 yil=kaynaklar[0].get("yil"), iliski=k["iliski"]))
         yazilanlar[k["anahtar"]] = {str(u["kaynak"]).lower() for u in kaynaklar}
         kuyruk.save()  # adım süre sınırında kesilirse yazılmış yazı kaybolmaz

@@ -251,9 +251,9 @@ def test_uzun_ozetin_sonu_da_denetlenir():
 
 def test_notlarin_kaynak_numarasi_sayi_izni_vermez():
     notlar = {"cozumler": [{"ad": "Ortak depo", "aciklama": "Satış yayılır", "dayanak": [77]}]}
-    assert "77" not in m._sayi_metni(notlar)
+    assert "77" not in m.sayi_metni(notlar)
     y = copy.deepcopy(yazi(ek="Gelir yüzde 77 arttı."))
-    assert "77" in _sorun(y, notlar=m._sayi_metni(notlar))
+    assert "77" in _sorun(y, notlar=m.sayi_metni(notlar))
 
 
 # --- Onarım: birkaç kusurlu cümle bütün yazıyı düşürmez ------------------------------------------------------------------
@@ -330,7 +330,7 @@ def test_buyuk_yazi_kesilmeden_parca_parca_denetlenir(monkeypatch):
     buyuk = [{**KAYNAK[0], "metin": "Water use fell by 38 percent. " * 120}, KAYNAK[1], {**KAYNAK[0], "no": 3, "metin": "Yield kept. " * 300, "kaynak": "https://doi.org/10.1/c"}]
     y = m.coz(json.dumps(yazi(kaynak=(1, 3))))
     monkeypatch.setattr(m, "DENETIM_BOYU", 7000)
-    parcalar = m._denetim_parcalari(y, buyuk)
+    parcalar = m.denetim_parcalari(y, buyuk)
     assert len(parcalar) > 1
     birlesik = "\n\n".join(p for p, _ in parcalar)
     assert all(b["metin"] in birlesik for b in y["bolumler"]) and y["giris"] in birlesik and y["sonuc"] in birlesik
