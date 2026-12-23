@@ -96,6 +96,8 @@ refresh_archive() {
   done
   return 1
 }
+# Durum dosyası bekçisi (23 Aralık 2026): yarım ya da bozuk kalmış hafıza dosyası motorlardan önce son sağlam kopyayla değiştirilir.
+step durum_bekcisi "$PY" -m app.durum_bekcisi "$OUT" --state "$STATE"
 if refresh_archive; then
   echo "ok archive_refresh" >>"$RUN/steps.txt"
 else

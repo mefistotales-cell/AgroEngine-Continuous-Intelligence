@@ -391,6 +391,20 @@ def eksik_hazine(b):
                   "Konular aynı aramayla yeniden toplanır; tekrarlarsa giden kutusu ve döngü hafızası adımı incelenmeli.")]
 
 
+def bozuk_durum(b):
+    """Bir motorun kalıcı hafıza dosyası bozulmuştu (app/durum_bekcisi.py). Onarıldıysa bilgi, kopyası yoksa uyarı."""
+    r = _oku(b.out / "durum-bekcisi.json") or {}
+    out = []
+    for alan, oncelik, cumle, ne in (
+            ("onarilan", "P2", "Bozulan hafıza dosyası son sağlam kopyayla değiştirildi.", "Tekrarlarsa sunucunun diski ve ani kapanmalar incelenmeli."),
+            ("yedeksiz", "P1", "Bozulan hafıza dosyasının sağlam kopyası yoktu; motor baştan kuruyor.",
+             "Bozuk dosya bozuk-dosyalar klasöründe duruyor; içindeki bilgi oradan kurtarılabilir."),
+            ("kopya_hatasi", "P2", "Hafıza dosyasının sağlam kopyası alınamadı.", "Sunucuda boş yer olup olmadığı denetlenmeli.")):
+        if x := r.get(alan):
+            out.append(bulgu("bozuk_durum", alan, oncelik, cumle, "; ".join(f"{y['dosya']}: {y['neden']}" for y in x)[:300], ne))
+    return out
+
+
 def kismi_hata(b):
     """Adım 'ok' bitiyor ama işinin bir bölümü üst üste hata veriyor."""
     out = []
@@ -519,7 +533,7 @@ def panel_onayi(b):
                   "Panelin çalıştığı ve güncel sürümde olduğu denetlenmeli.")]
 
 
-KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_dustu, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
+KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_dustu, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, bozuk_durum, kismi_hata,
             uretim_durdu, sessiz_kaynak, susan_kaynak, donmus_veri, kuyruk, yavas_adim, panel_onayi)
 
 
