@@ -63,14 +63,13 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include:
-          - {yazar: openai/gpt-6-luna, sira: 'nanogpt,deepseek'}
           - {yazar: z-ai/glm-5.3, sira: 'nanogpt,deepseek'}
-          - {yazar: z-ai/glm-5.4, sira: 'nanogpt,deepseek'}
           - {yazar: deepseek/deepseek-v4-pro-0813, sira: 'nanogpt,deepseek'}
-          - {yazar: moonshotai/kimi-k2.6, sira: 'nanogpt,deepseek'}
-          - {yazar: mistralai/mistral-5-flash, sira: 'nanogpt,deepseek'}
+          - {yazar: openai/gpt-6-luna, sira: 'nanogpt,deepseek'}
+          - {yazar: deepseek, sira: deepseek}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -82,7 +81,7 @@ jobs:
       - run: |
           mkdir -p deneme
           python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef deneme/hazine.duckdb
-      - run: python scripts/uretim_denemesi.py deneme/hazine.duckdb deneme/cikti --motorlar yazi --en-cok 12 --butce-sn 500 --isci 5
+      - run: python scripts/uretim_denemesi.py deneme/hazine.duckdb deneme/cikti --motorlar yazi --en-cok 24 --butce-sn 700 --isci 5
         env:
           MODEL_KAPALI: ''
           PAID_PROVIDERS: nanogpt,deepseek
