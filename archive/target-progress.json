@@ -1,15 +1,15 @@
 {
   "day": "2026-12-23",
   "status_counts": {
-    "aday": 31330,
-    "künye": 11660,
+    "aday": 31741,
+    "künye": 12229,
     "doğrulandı": 78,
     "editör onaylı": 15
   },
   "by_table": {
     "knowledge_entries": {
-      "aday": 23966,
-      "künye": 11660,
+      "aday": 24361,
+      "künye": 12229,
       "doğrulandı": 0,
       "editör onaylı": 9
     },
@@ -35,18 +35,18 @@
       "editör onaylı": 0
     },
     "turkey_candidates": {
-      "aday": 2097
+      "aday": 2113
     }
   },
   "metrics": {
-    "scientific_publications": 1014,
-    "technology_records": 399,
-    "scientific_publications_eksik_kunye": 10684,
+    "scientific_publications": 1049,
+    "technology_records": 470,
+    "scientific_publications_eksik_kunye": 11217,
     "technology_records_eksik_kunye": 0,
     "eksik_kunye_nedenleri": {
       "research": {
-        "atıf": 10684,
-        "yıl": 114
+        "atıf": 11217,
+        "yıl": 136
       },
       "technology": {}
     },
@@ -156,9 +156,9 @@
     "cross_transfer": 310,
     "cross_incomparable": 59,
     "feasibility_studies": 1,
-    "active_sources": 251,
-    "cycle_success_rate": 93.1,
-    "_cycles": 116,
+    "active_sources": 271,
+    "cycle_success_rate": 92.4,
+    "_cycles": 118,
     "contract_compliance": 100.0,
     "accuracy_sample": 100.0,
     "_audited": 20,
@@ -166,9 +166,9 @@
     "duplicate_rate": 0.17,
     "duplicate_rate_eski_yontem": 0.17,
     "duplicate_detail": {
-      "satır": 608430,
-      "tekil": 607390,
-      "mükerrer": 1040,
+      "satır": 609392,
+      "tekil": 608350,
+      "mükerrer": 1042,
       "çelişkili_anahtar": 210,
       "çelişkiler": [
         {
@@ -414,9 +414,9 @@
       ],
       "tablo_bazında": {
         "knowledge_entries": {
-          "satır": 35570,
-          "tekil": 35463,
-          "mükerrer": 107,
+          "satır": 36532,
+          "tekil": 36423,
+          "mükerrer": 109,
           "çelişkili anahtar": 0,
           "oran": 0.3
         },
@@ -632,18 +632,18 @@
       "AB gümrükleri": 5.0
     },
     "b_approved_drafts_week": 11,
-    "solved_problems": 31,
+    "solved_problems": 32,
     "panel_approved_articles": 9
   },
   "targets": [
     {
       "id": "solved_problems",
       "name": "Asıl hedef: nedeni, çözümü ve projesi yazılıp bağımsız denetimden geçen çiftçi sorunu (42 sorundan)",
-      "value": 31,
+      "value": 32,
       "target": 42,
       "due": "2027-01-07",
       "expected_by_now": 22,
-      "percent_of_target": 73.8,
+      "percent_of_target": 76.2,
       "status": "yolunda"
     },
     {
@@ -711,31 +711,31 @@
     {
       "id": "active_sources",
       "name": "Aktif veri kaynağı (son 7 günde okunan alan adı)",
-      "value": 251,
+      "value": 271,
       "target": 150,
       "due": "2027-01-07",
       "expected_by_now": 77,
-      "percent_of_target": 167.3,
+      "percent_of_target": 180.7,
       "status": "yolunda"
     },
     {
       "id": "scientific_publications",
       "name": "Bilimsel yayın kaydı (künye)",
-      "value": 1014,
+      "value": 1049,
       "target": 1000,
       "due": "2027-03-07",
       "expected_by_now": 178,
-      "percent_of_target": 101.4,
+      "percent_of_target": 104.9,
       "status": "yolunda"
     },
     {
       "id": "technology_records",
       "name": "Tarımsal teknoloji ve uygulama kaydı",
-      "value": 399,
+      "value": 470,
       "target": 250,
       "due": "2027-03-07",
       "expected_by_now": 44,
-      "percent_of_target": 159.6,
+      "percent_of_target": 188.0,
       "status": "yolunda"
     },
     {
@@ -791,7 +791,7 @@
     {
       "id": "cycle_success_rate",
       "name": "Araştırma döngüsü başarı oranı (son 7 gün, sunucu)",
-      "value": 93.1,
+      "value": 92.4,
       "target": 98,
       "due": "2027-01-07",
       "status": "geride"
@@ -841,9 +841,9 @@
   ],
   "growth_7d": {
     "verified_records": 10,
-    "scientific_publications": 766,
-    "technology_records": 379,
-    "active_sources": 74,
+    "scientific_publications": 801,
+    "technology_records": 450,
+    "active_sources": 94,
     "cost_products": 0
   },
   "not_measured": [
