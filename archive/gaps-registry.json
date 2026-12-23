@@ -8269,6 +8269,67 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "027129941de8e522",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "Yield response of grafted hazelnut orchards to water availability and planting density: seasonal dynamics of physiological, vegetative, and thermal traits — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "hazelnut"
+      ],
+      "evidence": [
+        "https://doi.org/10.3389/fpls.2026.2009331"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.3389/fpls.2026.2009331",
+      "development_title": "Yield response of grafted hazelnut orchards to water availability and planting density: seasonal dynamics of physiological, vegetative, and thermal traits",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-17",
+      "world_titles": [
+        "Yield response of grafted hazelnut orchards to water availability and planting density: seasonal dynamics of physiological, vegetative, and thermal traits"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/pub/bahce/article/1809431",
+          "domain": "dergipark.org.tr",
+          "title": "Anadolu Coğrafyasında Geçmişten Günümüze Fındık - Bahçe",
+          "turkish_domain": true,
+          "last_seen": "20261223T025143Z"
+        },
+        {
+          "url": "https://hektas.com.tr/blog/findik-nasil-sulanmali",
+          "domain": "hektas.com.tr",
+          "title": "Fındık Nasıl Sulanmalı? Sulama Zamanı ve Yöntemleri - Hektaş",
+          "turkish_domain": true,
+          "last_seen": "20261223T025143Z"
+        },
+        {
+          "url": "https://www.gursoy.com.tr/findik-yetistiriciligi.html",
+          "domain": "gursoy.com.tr",
+          "title": "Fındık Yetiştiriciliği - GÜRSOY",
+          "turkish_domain": true,
+          "last_seen": "20261223T025143Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
       "id": "028daf3b9fe4ec66",
       "agrovoc": [
         "c_14477"
@@ -8781,7 +8842,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.71317/kjard.2.11.2026.1137",
@@ -8817,14 +8878,14 @@
           "domain": "anadolusaglik.org",
           "title": "Yulafın Faydaları Nelerdir? Yulaf Neye İyi Gelir?",
           "turkish_domain": false,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         },
         {
           "url": "https://www.etietieti.com/tr-tr/eti-ansiklopedi/yulaf-nedir",
           "domain": "etietieti.com",
           "title": "Yulaf Nedir? Besin Değeri, Etkileri ve ETİ Ürünlerindeki Kullanımı",
           "turkish_domain": false,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -10202,21 +10263,21 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://tarimmemleketi.com/findik-cesitleri",
           "domain": "tarimmemleketi.com",
           "title": "Fındık Çeşitleri: Türk ve Yabancı 36 Fındık Çeşidi",
           "turkish_domain": false,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         },
         {
           "url": "https://www.findiktv.com/urunler/findik/fiyatlari",
           "domain": "findiktv.com",
           "title": "Fındık Fiyatları 22 Aralık 2026 - FINDIK TV",
           "turkish_domain": false,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -10728,7 +10789,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.1111/jbg.70089",
@@ -10758,21 +10819,21 @@
           "domain": "esk.gov.tr",
           "title": "Etçi Koyun Irkları - Kırmızı Et - Et ve Süt Kurumu",
           "turkish_domain": true,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         },
         {
           "url": "https://www.sabah.com.tr/tarim/hayvancilik/koyun-irklari-ve-ozellikleri-turkiyede-yetisen-en-iyi-yerli-koyun-cesitleri-5931232",
           "domain": "sabah.com.tr",
           "title": "Koyun Irkları ve Özellikleri - Türkiye’deki En Verimli Yerli Koyun ...",
           "turkish_domain": true,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         },
         {
           "url": "https://www.tigem.gov.tr/Bilgi/Detay/Damizlik/Koyunculuk",
           "domain": "tigem.gov.tr",
           "title": "Tarım İşletmeleri Genel Müdürlüğü",
           "turkish_domain": true,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -11461,7 +11522,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://cukobirlik.com.tr/sayfa/yer-fistigi-yetistiriciligi",
@@ -16019,6 +16080,45 @@
       "last_seen": "2026-12-07"
     },
     {
+      "id": "5e33e8a845ca9acc",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "Genetic Variability and Multivariate Study in Indica Rice (Oryza sativa L.) Germplasm of the Tungabhadra Basin, Karnataka, India — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.56557/joban/2026/v18i211535"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.56557/joban/2026/v18i211535",
+      "development_title": "Genetic Variability and Multivariate Study in Indica Rice (Oryza sativa L.) Germplasm of the Tungabhadra Basin, Karnataka, India",
+      "development_region": "Asya",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "Genetic Variability and Multivariate Study in Indica Rice (Oryza sativa L.) Germplasm of the Tungabhadra Basin, Karnataka, India"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23"
+    },
+    {
       "id": "5e7d7b10870d32a7",
       "agrovoc": [
         "c_14727",
@@ -16818,6 +16918,45 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "60c511e3cd7518d1",
+      "agrovoc": [
+        "c_7805"
+      ],
+      "type": "practice_absent",
+      "title": "QuEChERS–LC-MS/MS determination of SDHI and METI pesticides in fruits and vegetables: method validation, tomato dissipation and preliminary dietary exposure assessment — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "tomato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1080/23311932.2026.2763202"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1080/23311932.2026.2763202",
+      "development_title": "QuEChERS–LC-MS/MS determination of SDHI and METI pesticides in fruits and vegetables: method validation, tomato dissipation and preliminary dietary exposure assessment",
+      "development_region": "Afrika",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "QuEChERS–LC-MS/MS determination of SDHI and METI pesticides in fruits and vegetables: method validation, tomato dissipation and preliminary dietary exposure assessment"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23"
     },
     {
       "id": "633d24381eb5fea8",
@@ -18411,7 +18550,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.ecolmodel.2026.111944",
@@ -19283,7 +19422,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.5897/ijlp2026.0888",
@@ -19585,21 +19724,21 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "https://hasata.com.tr/mercimek",
           "domain": "hasata.com.tr",
           "title": "Mercimek Fiyatları & Çeşitleri - Aslını Korumuş Lezzetler | Hasata",
           "turkish_domain": true,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         },
         {
           "url": "https://www.mercimek.net.tr/",
           "domain": "mercimek.net.tr",
           "title": "MERCİMEK",
           "turkish_domain": true,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -19769,7 +19908,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.3390/jof12120944",
@@ -19858,7 +19997,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.9787/kjbs.2026.58.4.501",
@@ -20011,7 +20150,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.59122/ejwst908",
@@ -20321,7 +20460,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.14719/pst.16037",
@@ -20354,14 +20493,14 @@
           "domain": "patates.net.tr",
           "title": "Patates",
           "turkish_domain": true,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         },
         {
           "url": "https://wikifarmer.com/library/tr/article/patates",
           "domain": "wikifarmer.com",
           "title": "Patates - Wikifarmer",
           "turkish_domain": false,
-          "last_seen": "20261223T010420Z"
+          "last_seen": "20261223T025143Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -21018,7 +21157,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.3390/agriculture16232692",
@@ -21038,6 +21177,118 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7247555741"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "91b23344de73c059",
+      "agrovoc": [
+        "c_6599"
+      ],
+      "type": "practice_absent",
+      "title": "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa — Türkiye karşılığı bulunamadı",
+      "topic": "finance",
+      "metric": null,
+      "subjects": [
+        "rice"
+      ],
+      "evidence": [
+        "https://doi.org/10.1038/s41467-024-44950-8",
+        "https://doi.org/10.1080/1343943x.2023.2241712",
+        "https://www.africarice.org/news/2026/12/aisw-2026-strategy-action-week-charted-future-rice-africa"
+      ],
+      "evidence_publishers": [
+        "africarice.org",
+        "doi.org"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.africarice.org/news/2026/12/aisw-2026-strategy-action-week-charted-future-rice-africa",
+      "development_title": "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa",
+      "development_region": "Afrika",
+      "development_published": "2026-12-22",
+      "world_titles": [
+        "AISW 2026: From Strategy to Action — A Week That Charted the Future of Rice in Africa"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://celtik.com.tr/",
+          "domain": "celtik.com.tr",
+          "title": "Çeltik Meat & Chicken Bowl | Lezzetli ve Sağlıklı Kaseler",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://islamansiklopedisi.org.tr/celtik",
+          "domain": "islamansiklopedisi.org.tr",
+          "title": "ÇELTİK - TDV İslâm Ansiklopedisi",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        },
+        {
+          "url": "https://sozluk.gov.tr/kelime/%C3%87eltik",
+          "domain": "sozluk.gov.tr",
+          "title": "çeltik ne demek? | TDK Güncel Türkçe Sözlük",
+          "turkish_domain": true,
+          "last_seen": "20261222T131923Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1038/s41467-024-44950-8",
+          "url": "https://doi.org/10.1038/s41467-024-44950-8",
+          "title": "Intensifying rice production to reduce imports and land conversion in Africa",
+          "year": 2024,
+          "venue": "Nature Communications",
+          "authors": [
+            "Yuan, Shen",
+            "Saito, Kazuki",
+            "van Oort, Pepijn A. J.",
+            "van Ittersum, Martin K.",
+            "Peng, Shaobing",
+            "Grassini, Patricio"
+          ],
+          "cited_by": 121,
+          "term_overlap": 3,
+          "open_access": "https://www.nature.com/articles/s41467-024-44950-8.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4391282980"
+        },
+        {
+          "doi": "10.1080/1343943x.2023.2241712",
+          "url": "https://doi.org/10.1080/1343943x.2023.2241712",
+          "title": "Status quo and challenges of rice production in sub-Saharan Africa",
+          "year": 2023,
+          "venue": "Plant Production Science",
+          "authors": [
+            "Saito, K.",
+            "Senthilkumar, K.",
+            "Dossou-Yovo, E. R.",
+            "Ali, I.",
+            "Johnson, J-M.",
+            "Mujawamariya, G.",
+            "Rodenburg, J."
+          ],
+          "cited_by": 91,
+          "term_overlap": 3,
+          "open_access": "https://www.tandfonline.com/doi/pdf/10.1080/1343943X.2023.2241712?needAccess=true&role=button",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4385548189"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -21834,7 +22085,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.1080/10942912.2022.2087674",
@@ -22013,6 +22264,60 @@
           "title": "2026 Yılı Besilik Sığır İthalatı Hak Ediş Listeleri Yayınlandı",
           "turkish_domain": true,
           "last_seen": "20261208T012024Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
+    },
+    {
+      "id": "9b7575fcb2558fac",
+      "agrovoc": [],
+      "type": "practice_absent",
+      "title": "Application of numerical and graphical multivariate statistics to analyze genotype-by-environment interaction and root yield stability in sugar beet genotypes under different environmental conditions — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "sugar_beet"
+      ],
+      "evidence": [
+        "https://doi.org/10.1186/s12870-026-10259-5"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1186/s12870-026-10259-5",
+      "development_title": "Application of numerical and graphical multivariate statistics to analyze genotype-by-environment interaction and root yield stability in sugar beet genotypes under different environmental conditions",
+      "development_region": "Afrika",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "Application of numerical and graphical multivariate statistics to analyze genotype-by-environment interaction and root yield stability in sugar beet genotypes under different environmental conditions"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.sekerbank.com.tr/",
+          "domain": "sekerbank.com.tr",
+          "title": "Şekerbank | Bireysel, Tarım ve KOBİ Bankacılığı",
+          "turkish_domain": true,
+          "last_seen": "20261222T182839Z"
+        },
+        {
+          "url": "https://bilgisozlugu.com/detay/seker-nedir-nasil-uretilir-faydalari-ve-zararlari-nelerdir-2664.html",
+          "domain": "bilgisozlugu.com",
+          "title": "Şeker nedir? Nasıl üretilir? Faydaları ve zararları nelerdir?",
+          "turkish_domain": false,
+          "last_seen": "20261222T182839Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -22752,7 +23057,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.3390/agriengineering8120531",
@@ -22855,7 +23160,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.heliyon.2026.e45793",
@@ -23387,7 +23692,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.35381/r.k.v5i9.625",
@@ -24255,7 +24560,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
           "url": "http://www.itimatsut.com.tr/",
@@ -24318,7 +24623,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.sajb.2026.12.023",
@@ -26366,7 +26671,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.3389/fsufs.2026.1997231",
@@ -27136,6 +27441,45 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "d2f660f5e306cae9",
+      "agrovoc": [
+        "c_15277"
+      ],
+      "type": "practice_absent",
+      "title": "The Physicochemical Changes in Watermelon Puree During Pasteurize: A Temperature-Based Study — Türkiye karşılığı bulunamadı",
+      "topic": "science",
+      "metric": null,
+      "subjects": [
+        "watermelon"
+      ],
+      "evidence": [
+        "https://doi.org/10.36877/aafrj.a0000636"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.36877/aafrj.a0000636",
+      "development_title": "The Physicochemical Changes in Watermelon Puree During Pasteurize: A Temperature-Based Study",
+      "development_region": "Asya",
+      "development_published": "2026-12-04",
+      "world_titles": [
+        "The Physicochemical Changes in Watermelon Puree During Pasteurize: A Temperature-Based Study"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23"
+    },
+    {
       "id": "d3606eed44019223",
       "agrovoc": [
         "c_1391"
@@ -27779,7 +28123,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.47163/agrociencia.v61i1.3716",
@@ -28032,6 +28376,45 @@
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "deb62d2d0911bdb1",
+      "agrovoc": [
+        "c_12926"
+      ],
+      "type": "practice_absent",
+      "title": "Exploring the brewing potential of olive-derived Pichia isolates for non-alcoholic beer with distinct volatile and sensory profiles — Türkiye karşılığı bulunamadı",
+      "topic": "technology",
+      "metric": null,
+      "subjects": [
+        "olive"
+      ],
+      "evidence": [
+        "https://doi.org/10.1038/s41598-026-81907-x"
+      ],
+      "evidence_publishers": [
+        "doi.org"
+      ],
+      "evidence_domains": 1,
+      "confidence": "düşük",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": true,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://doi.org/10.1038/s41598-026-81907-x",
+      "development_title": "Exploring the brewing potential of olive-derived Pichia isolates for non-alcoholic beer with distinct volatile and sensory profiles",
+      "development_region": "Asya",
+      "development_published": "2026-12-16",
+      "world_titles": [
+        "Exploring the brewing potential of olive-derived Pichia isolates for non-alcoholic beer with distinct volatile and sensory profiles"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23"
     },
     {
       "id": "debe612648d6a866",
@@ -29107,7 +29490,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.5219/1941",
@@ -29395,7 +29778,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17",
+      "last_seen": "2026-12-23",
       "scientific_evidence": [
         {
           "doi": "10.3389/frai.2026.1954661",
@@ -29848,7 +30231,7 @@
     }
   ],
   "counts": {
-    "practice_absent": 330,
+    "practice_absent": 337,
     "indicator_behind": 10,
     "data_missing": 1,
     "superseded": 19
