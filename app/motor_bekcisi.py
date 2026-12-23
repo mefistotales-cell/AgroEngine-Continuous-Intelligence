@@ -74,6 +74,7 @@ BUYUYEN = ("knowledge_entries", "indicator_observations", "open_data_records", "
            "intake_versions", "turkey_candidates", "world_candidates", "run_ledger", "defect_log", "model_usage")
 # Kural → config/kusurlar.json kaydı: düzeltilmiş kusur geri gelirse raporda numarasıyla görünür.
 KUSUR = {"hafiza_kaybi": "K-021", "tekrar_is:technology": "K-021"}
+PANEL_KLASORU = Path("/var/lib/agroengine-panel")  # yalnız panelin kurulu olduğu sunucuda vardır
 
 
 def _naif(t):
@@ -440,8 +441,17 @@ def yavas_adim(b):
     return out
 
 
+def panel_onayi(b):
+    """Editörün paneldeki onayı hedef sayacına ulaşıyor mu? 23 Aralık 2026'ya kadar hiç ulaşmıyordu ve kimse fark etmedi."""
+    from app import server_sync
+    if not PANEL_KLASORU.exists() or server_sync.panel_onay():
+        return []
+    return [bulgu("panel_onayi", "", "P1", "Panelde verilen onaylar hedefe sayılamıyor.", "panel onay sayısını vermedi",
+                  "Panelin çalıştığı ve güncel sürümde olduğu denetlenmeli.")]
+
+
 KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
-            uretim_durdu, sessiz_kaynak, kuyruk, yavas_adim)
+            uretim_durdu, sessiz_kaynak, kuyruk, yavas_adim, panel_onayi)
 
 
 # --- Çalıştırma --------------------------------------------------------------------------------------------------------

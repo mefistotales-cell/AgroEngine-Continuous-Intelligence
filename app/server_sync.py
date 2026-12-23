@@ -40,8 +40,9 @@ import re
 import subprocess
 import sys
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
+import urllib.request
 
 SCHEMA = 1
 RUNS_IN_BUNDLE = 6
@@ -139,6 +140,7 @@ def paketle_tablolar(state, beats, surum):
 
 
 KESIF_SINIRI = 400_000
+PANEL_ONAY = "http://127.0.0.1:8790/onay-sayisi"
 
 
 # Döngü raporları: durum dosyasındaki ad → çıktı klasöründeki dosya. Buraya yazılmayan rapor sunucudan dışarı çıkmaz.
@@ -266,6 +268,16 @@ def resolve_code_version(version_file=None, app_dir=None):
     return None, err
 
 
+def panel_onay(adres=PANEL_ONAY):
+    """Paneldeki editör onaylarının gün gün sayısı; panel kapalıysa None. Döngü kullanıcısı panel veritabanını okuyamaz, sayıyı panelden ister."""
+    try:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(adres, timeout=5) as r:
+            d = json.loads(r.read(100_000))
+        return {"gunler": {str(date.fromisoformat(g)): int(n) for g, n in d["gunler"].items()}, "bekleyen": int(d["bekleyen"])}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def export(state, out, code_version=None, version_file=None, app_dir=None):
     """Son çalışmaların paketini atomik olarak yazar (sunucuda, döngü sonunda)."""
     state = Path(state)
@@ -288,7 +300,7 @@ def export(state, out, code_version=None, version_file=None, app_dir=None):
     watch = read_watch(state / "watch" / "github-watch.json")  # saatlik bekçi; döngü 4 saatte bir kopyalar
     from app import tuik_sdmx
     bundle = {"schema": SCHEMA, "exported_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
-              "code_version": code_version, "resources": olcu, "runs": runs, "calisma_kaydi": kayit_ozeti, "github_watch": watch,
+              "code_version": code_version, "resources": olcu, "runs": runs, "calisma_kaydi": kayit_ozeti, "github_watch": watch, "panel_onay": panel_onay(),
               "tuik": tuik_sdmx.bundle(state), "publish_enabled": False}
     from app import toplama_paketi as tp
     paketle_tablolar(state, beats, code_version or "")
@@ -467,6 +479,7 @@ def _ingest_locked(bundle, archive, status_path=None):
     status["sunucu_adaylari"] = sunucu_adaylari(bundle.get("paketler") or [], yon, status_path, now)
     status["server_outbox"] = bundle.get("kutu")
     status["calisma_kaydi"] = bundle.get("calisma_kaydi")  # hazineye ulaşmayı bekleyen çalışma sayısı
+    status["panel_onay"] = bundle.get("panel_onay") or onceki_durum(status_path).get("panel_onay")  # panel o an kapalıysa son bilinen sayı
     status["server_package_summary"] = {k: v for k, v in news.items() if k != "sources"}
     onceki = onceki_durum(status_path)
     # Üst denetçi döngüden bağımsızdır; özeti saatlik bekçi dosyasıyla gelir (app/github_watch.py), RAPORLAR'da değildir.

@@ -205,6 +205,20 @@ def cozum_hedefi() -> dict:
             "onayli": len({k for k, durum in satirlar if durum in ("onaylandi", "yayimlandi")})}
 
 
+def onay_sayisi() -> dict:
+    """Editörün onayladığı otomatik yazılar, gün gün sayı (metin, kimlik ve kullanıcı adı yok). Yazının son kararı onaysa sayılır.
+    Döngü bunu okur, hedef raporu haftalık onayı buradan sayar (app/target_progress.py)."""
+    with panel_rbac.rbac_db() as con:
+        _hazirla(con)
+        gunler = con.execute("SELECT substr(at, 1, 10), count(*) FROM (SELECT a.action_type AS tur, a.created_at AS at, "
+                             "row_number() OVER (PARTITION BY a.content_id ORDER BY a.rowid DESC) AS sira FROM audit_log a "
+                             "JOIN otomatik_besleme b ON b.icerik_id = a.content_id "
+                             "WHERE a.action_type IN ('content_approve', 'content_reject', 'content_request_revision', 'content_delete')) "
+                             "WHERE sira = 1 AND tur = 'content_approve' GROUP BY 1 ORDER BY 1").fetchall()
+        bekleyen = con.execute("SELECT count(*) FROM contents WHERE status = 'onay_bekliyor'").fetchone()[0]
+    return {"gunler": {g: n for g, n in gunler}, "bekleyen": bekleyen}
+
+
 @lru_cache(maxsize=1)
 def _hafiza_raporu(arsiv: str, damga: int, bugun: date) -> dict:
     return hafiza_raporu.rapor(arsiv, bugun)

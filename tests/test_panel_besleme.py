@@ -177,3 +177,67 @@ def test_api_acilinca_besleme_baslar(tmp_path, monkeypatch):
                 await asyncio.sleep(0.1)
     asyncio.run(ac())
     assert len(panel_rbac.get_approval_queue(YONETICI)) == 1
+
+
+def test_panel_onayi_sunucu_paketiyle_haftalik_hedefe_ulasir(tmp_path, monkeypatch):
+    """23 Aralık 2026: panelde verilen onay hedef raporuna hiç yazılmıyordu. Panel → sunucu paketi → durum dosyası → hedef."""
+    from datetime import date, timedelta
+    from fastapi.testclient import TestClient
+    from app import api, server_sync as ss, target_progress as tp
+    db = _arsiv(tmp_path, 3)
+    pb.besle(db)
+    kimlikler = [x["id"] for x in panel_rbac.get_approval_queue(YONETICI)]
+    for k in kimlikler:
+        panel_rbac.approve_content(YONETICI, k, source_verification="dogrulandi")
+    panel_rbac.request_revision(YONETICI, kimlikler[0], "düzeltilmeli")  # son karar onay değil: sayılmaz
+    istemci = TestClient(api.app)
+    yanit = istemci.get("/onay-sayisi")
+    bugun = date.fromisoformat(next(iter(yanit.json()["gunler"])))
+    assert yanit.json() == {"gunler": {bugun.isoformat(): 2}, "bekleyen": 0}
+    assert all(istemci.get("/onay-sayisi", headers={b: "x"}).status_code == 404 for b in ("cf-ray", "cf-connecting-ip", "x-forwarded-for")), "tünelden okunamaz"
+
+    monkeypatch.setattr(ss, "panel_onay", lambda: yanit.json())
+    (tmp_path / "durum").mkdir()
+    paket = ss.export(tmp_path / "durum", tmp_path / "paket.json", code_version="abc1234")
+    ss.ingest(paket, tmp_path / "hazine.duckdb", tmp_path / "server-status.json")
+    ss.ingest({**paket, "panel_onay": None}, tmp_path / "hazine.duckdb", tmp_path / "server-status.json")  # panel kapalı: son bilinen kalır
+    hafta = (bugun - timedelta(days=7)).isoformat()
+    assert tp.panel_onaylari(tmp_path / "hazine.duckdb", hafta) == 2
+    assert tp.panel_onaylari(tmp_path / "hazine.duckdb", (bugun + timedelta(days=1)).isoformat()) == 0, "eski onay haftaya sayılmaz"
+    assert tp.panel_onaylari(tmp_path / "yok" / "a.duckdb") == tp.panel_onaylari(None) == 0
+
+
+def test_panel_onayi_panel_kapaliyken_none_yanlis_yanitta_none():
+    import http.server
+    import threading
+    from app import server_sync as ss
+    assert ss.panel_onay("http://127.0.0.1:9/onay-sayisi") is None
+    govde = [b'{"gunler": {"2026-12-23": 2}, "bekleyen": 1}', b'{"gunler": {"<b>": 2}, "bekleyen": 1}', b"[]"]
+
+    class Yanit(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(govde.pop(0))
+
+        def log_message(self, *a):
+            pass
+    s = http.server.HTTPServer(("127.0.0.1", 0), Yanit)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    try:
+        adres = f"http://127.0.0.1:{s.server_port}/"
+        assert ss.panel_onay(adres) == {"gunler": {"2026-12-23": 2}, "bekleyen": 1}
+        assert ss.panel_onay(adres) is None and ss.panel_onay(adres) is None
+    finally:
+        s.shutdown()
+
+
+def test_bekci_panel_onayi_kopunca_haber_verir(tmp_path, monkeypatch):
+    from app import motor_bekcisi as mb, server_sync as ss
+    monkeypatch.setattr(ss, "panel_onay", lambda: None)
+    monkeypatch.setattr(mb, "PANEL_KLASORU", tmp_path / "yok")
+    assert mb.panel_onayi(None) == [], "panel kurulu değilse bulgu yok"
+    monkeypatch.setattr(mb, "PANEL_KLASORU", tmp_path)
+    assert [(x["kimlik"], x["oncelik"]) for x in mb.panel_onayi(None)] == [("M-panel_onayi", "P1")] and mb.panel_onayi in mb.KURALLAR
+    monkeypatch.setattr(ss, "panel_onay", lambda: {"gunler": {}, "bekleyen": 0})
+    assert mb.panel_onayi(None) == [], "onay sıfır olabilir; önemli olan sayının okunması"
