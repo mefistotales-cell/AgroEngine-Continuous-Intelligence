@@ -4,9 +4,21 @@
 use_default_settings:
   engines:
     remove:
+      # Alt motorlar ana motorun ağ tanımını kullanır (network: brave). Ana motor çıkıp alt motor kalırsa SearXNG açılmaz (KeyError).
       - brave
+      - brave.images
+      - brave.videos
+      - brave.news
       - duckduckgo
+      - duckduckgo web
+      - duckduckgo images
+      - duckduckgo videos
+      - duckduckgo news
+      - duckduckgo weather
       - qwant
+      - qwant news
+      - qwant images
+      - qwant videos
 engines:
   - name: bing
     disabled: false

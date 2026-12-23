@@ -3,6 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (ROOT / "scripts/server/bootstrap.sh").read_text(encoding="utf-8")
 WORKFLOW = (ROOT / ".github/workflows/server-bootstrap.yml").read_text(encoding="utf-8")
@@ -97,9 +99,49 @@ def test_searxng_local_only_and_verified():
     assert "name: bing" in settings and "disabled: false" in settings
     services = SCRIPT[SCRIPT.index("services() {"):SCRIPT.index("status() {")]
     # Sıra: açık port denetimi ve deneme araması; başarısızlıkta kapsayıcı durdurulur.
-    assert services.index("up -d") < services.index("searx_exposed") < services.index("format=json")
+    assert services.index("searx_baslat") < services.index("searx_exposed") < services.index("searx_dene")
+    assert "--force-recreate" in SCRIPT[SCRIPT.index("searx_baslat() {"):SCRIPT.index("searx_dene() {")]
     assert services.count("searx_stop") >= 2 and "scrapy version" in services
     assert "services) services ;;" in SCRIPT and "services" in WORKFLOW
+
+
+def test_searxng_cikan_motorun_alt_motorlari_da_cikar():
+    """23 Aralık 2026: brave ve qwant çıkarılıp brave.images, qwant news bırakılınca SearXNG 2026.12.20 açılışta KeyError ile düşüyordu
+    (alt motor `network: qwant` ile ana motorun ağını ister). Liste, sabitlenen sürümün varsayılan motorlarındandır."""
+    import yaml
+    cikan = yaml.safe_load((ROOT / "deploy/searxng/settings.yml").read_text(encoding="utf-8"))["use_default_settings"]["engines"]["remove"]
+    bagli = {"brave": ["brave.images", "brave.videos", "brave.news"], "qwant": ["qwant news", "qwant images", "qwant videos"]}
+    for ana, alt in bagli.items():
+        assert ana not in cikan or set(alt) <= set(cikan), ana
+
+
+@pytest.mark.parametrize("onceki,yeni_calisir,eski_calisir,kod,son_ayar,durdu", [
+    (True, True, True, 0, "yeni", False), (True, False, True, 1, "eski", False), (True, False, False, 1, "eski", True), (False, False, False, 1, "yeni", True)])
+def test_searxng_yeni_ayar_calismazsa_oncekine_doner(tmp_path, onceki, yeni_calisir, eski_calisir, kod, son_ayar, durdu):
+    """Betiğin arama bölümü gerçek kabukta, sahte docker ve curl ile koşar."""
+    (tmp_path / "bin").mkdir()
+    ayar, uyg = tmp_path / "searxng", tmp_path / "app"
+    ayar.mkdir()
+    uyg.mkdir()
+    (uyg / "settings.yml").write_text('  secret_key: "__AGROENGINE_SECRET__"\n# yeni\n')
+    (uyg / "compose.yaml").write_text("x")
+    if onceki:
+        (ayar / "settings.yml").write_text('  secret_key: "' + "b" * 64 + '"\n# eski\n')
+    kos = {"docker": 'echo "$*" >> "$KAYIT"', "ss": 'echo "LISTEN 0 1 127.0.0.1:8888 x"', "sleep": ":", "seq": "echo 1",
+           "curl": 'grep -q "# yeni" "$AYAR/settings.yml" && [ "$YENI" = 1 ] || { grep -q "# eski" "$AYAR/settings.yml" && [ "$ESKI" = 1 ]; } || exit 7\necho \'{"results":[1]}\''}
+    for ad, govde in kos.items():
+        (tmp_path / "bin" / ad).write_text("#!/bin/bash\n" + govde + "\n")
+        (tmp_path / "bin" / ad).chmod(0o755)
+    blok = SCRIPT[SCRIPT.index("SEARX_DIR=/etc"):SCRIPT.index('  say "Scrapy (sunucu')] + "}\nservices\n"
+    blok = blok.replace("/etc/agroengine/searxng", str(ayar)).replace("/opt/agroengine/app/deploy/searxng", str(uyg))
+    r = subprocess.run(["bash", "-c", 'set -euo pipefail\nsay() { echo "== $*"; }\n' + blok], capture_output=True, text=True, timeout=60,
+                       env={"PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin", "KAYIT": str(tmp_path / "docker.log"), "AYAR": str(ayar), "YENI": str(int(yeni_calisir)), "ESKI": str(int(eski_calisir))})
+    kayit = (tmp_path / "docker.log").read_text()
+    assert r.returncode == kod, r.stderr
+    assert f"# {son_ayar}" in (ayar / "settings.yml").read_text() and ("down" in kayit) is durdu
+    assert kayit.count("up -d --force-recreate") == (2 if onceki and not yeni_calisir else 1)
+    if onceki:
+        assert "b" * 64 in (ayar / "settings.yml").read_text(), "gizli anahtar korunur"
 
 
 def test_status_shows_watchdog_without_printing_token():
