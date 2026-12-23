@@ -154,7 +154,7 @@ RAPORLAR = {
     "kesif_motoru": "kesif-motoru.json", "hafiza_raporu": "hafiza-raporu.json", "dongu_hafizasi": "dongu-hafizasi.json",
     "motor_bekcisi": "motor-bekcisi.json", "varsayim": "varsayim.json", "bulgu_dogrulama": "bulgu-dogrulama.json", "ongoru_defteri": "ongoru-defteri.json",
     "kaynak_arama": "kaynak-arama/ozet.json", "yazi_masasi": "yazi-masasi.json", "arastirma_havuzu": "arastirma-havuzu.json", "yenilik_takibi": "yenilik-takibi.json",
-    "motor_sayim": "motor-sayim.json",
+    "motor_sayim": "motor-sayim.json", "kaynak_nobeti": "kaynak-nobeti.json",
 }
 # Raporu durum dosyasına girmeyen döngü adımı → nedeni. Her adım ya RAPORLAR'da ya buradadır (tests/test_raporsuz_adimlar.py);
 # sonucu hiçbir yere ulaşmayan adım döngüye girmez.

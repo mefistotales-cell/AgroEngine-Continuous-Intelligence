@@ -105,7 +105,8 @@ fi
 # kontrolü ve eşleştirme içindir; bunlar GitHub'daki işleme zincirinde yapılır.
 echo "skip inventory (site, toplama yükünden ayrıldı)" >>"$RUN/steps.txt"
 # İkinci yol: OpenAlex kanalları günde bir kez okunur, gün içinde saklanan sonuç kullanılır (22 Aralık 2026: günlük hak akşam bitti).
-step source_intake "$PY" -m app.source_intake "$OUT" "$STATE/openalex-gunluk.json"
+# Üçüncü yol: kaynak nöbeti. Hiç okunmamış ya da günü kaçmış kaynak gününü beklemez, boş dönen akış onarılır (23 Aralık 2026).
+step source_intake "$PY" -m app.source_intake "$OUT" "$STATE/openalex-gunluk.json" "$STATE/kaynak-nobeti.json"
 step content_intake "$PY" -m app.content_intake "$OUT"
 step corroboration "$PY" -m app.corroboration "$OUT"
 step research_scoring "$PY" -m app.research_scoring "$OUT"
@@ -170,6 +171,9 @@ export SORU_KOTASI="$STATE/soru-kotasi.json"  # günlük soru sayısı: bilgi_be
 periyot talep_masasi 1 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" "$PY" -m app.talep_masasi "$OUT" --hazine "$OUT/research.duckdb" \
   --durum "$STATE/talep-masasi.json" --havuz "$STATE/arastirma-havuzu.json" --gorevler "$STATE/arastirma-kuyrugu.sqlite3" \
   --istekler "$STATE/talepler" --liste "$BULUNAN_SORUNLAR"
+# Kaynak nöbeti (23 Aralık 2026): yeni haber, yeni kanıt ya da çoğalan sessiz kaynak, saatini bekleyen motoru bu döngüde çalıştırır.
+step kaynak_nobeti "$PY" -m app.kaynak_nobeti "$OUT" --durum "$STATE/kaynak-nobeti.json" --talepler "$STATE/talepler" \
+  --resmi-kanit "$STATE/neden/resmi-kanit.json"
 periyot sorun_avcisi 6 timeout 300 env MODEL_USAGE_DB="$OUT/research.duckdb" \
   "$PY" -m app.sorun_avcisi "$OUT" --hazine "$OUT/research.duckdb" --liste "$BULUNAN_SORUNLAR"
 # Ek kanallar (22 Aralık 2026; haftada bir): soru taramasının cevap bulamadığı sorular sekiz açık katalogda aranır (yalnız üstveri).
