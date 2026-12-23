@@ -7,6 +7,7 @@ import json
 import pytest
 
 from app import arastirma_kuyrugu as aq, cozum_kesfi, cozum_uretici as cu, knowledge, makale, multilingual_pilot as mp, panel_besleme as pb
+from app.hafiza import Hafiza
 from app.analysis_queue import Queue
 from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 
@@ -152,6 +153,15 @@ def test_talep_masasinin_one_aldigi_sorun_once_cozulur(tmp_path, monkeypatch):
     son = [s["id"] for s in cu.arastirma_kuyrugu.tum_sorunlar()][-1]
     cu.calistir(None, _hazine(tmp_path), tmp_path / "k.duckdb", rota=lambda *a, **k: "", oncelik=[son])
     assert sira[0] == son
+
+
+def test_dort_haneli_soru_numarasi_bulguya_girer(tmp_path):
+    """23 Aralık 2026 ek soruları 7.001'den numaralanır; üç haneli kalıp bu görev kimliğini görmüyordu."""
+    db = tmp_path / "h.duckdb"
+    knowledge.store(db, [_bulgu(i, "sor-bugday-verim-acigi-202612-q7001") for i in range(3)], "2026-12-23")
+    sorun = next(s for s in aq.tum_sorunlar() if s["id"] == "bugday-verim-acigi")
+    bulgu, _ = cu.bulgular(sorun, knowledge.latest(db, kinds=["research"]), Hafiza.ac(db))
+    assert len(bulgu) == 3
 
 
 def test_arama_adresi_ve_basliksiz_kayit_kaynakcaya_girmez():

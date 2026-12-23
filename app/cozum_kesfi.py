@@ -307,6 +307,9 @@ def kesfet(sorun, konu, urun, istemci=None, saglayicilar=None, diller=None, n=8,
     qs = sorgular(konu, urun, t, serbest=sorun, diller=diller)
     s = sorun_anahtari(konu, t)
     urun_kok = _kokler((t["urunler"].get(urun or "") or {}).values())
+    # Narenciye yayınları çoğu zaman citrus yerine orange/lemon/mandarin yazar; kök eşleşmesi bunları da alsın.
+    if urun == "citrus":
+        urun_kok |= _kokler(["orange", "lemon", "mandarin", "grapefruit", "portakal", "limon", "mandalina"])
     sorun_kok = _kokler((t["sorunlar"].get(s) or {}).values()) if s else _kokler([sorun or konu])
     cekirdek = cekirdek_desen((t.get("cekirdek") or {}).get(s)) if s else None
     if arama:

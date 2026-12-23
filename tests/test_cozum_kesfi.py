@@ -98,6 +98,16 @@ def test_cozum_cumleleri_cok_dilli_ve_sirali():
     assert ck.cozum_cumleleri("Frost is a major risk for citrus growers worldwide and in Turkey.", T) == []
 
 
+def test_narenciye_portakal_limon_basligini_da_alir():
+    """Yayın başlığında citrus yok, orange/lemon varsa ürün eşleşmesi kaçmasın."""
+    urun = ck._kokler(T["urunler"]["citrus"].values()) | ck._kokler(["orange", "lemon", "mandarin", "grapefruit"])
+    s = ck.sorun_anahtari("verim_acigi", T)
+    sorun = ck._kokler(T["sorunlar"][s].values())
+    cek = ck.cekirdek_desen(T["cekirdek"][s])
+    k = {"baslik": "Salinity reduces orange orchard yield", "ozet": "Fruit yield fell under saline irrigation."}
+    assert ck.ilgi(k, urun, sorun, cek)["urun"]
+
+
 def test_ilgi_cekirdek_terim_zorunlu():
     s = ck.sorun_anahtari("don", T)
     urun = ck._kokler(T["urunler"]["citrus"].values())

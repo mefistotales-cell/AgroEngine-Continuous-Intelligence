@@ -157,7 +157,8 @@ def _kunye(e):
 
 def bulgular(sorun, kayitlar, hafiza) -> tuple[list[dict], set[str]]:
     """Sorun için araştırılmış yayınlar önce, sonra hazinenin bütününden ilgili kayıtlar. Dönüş: (bulgu, cevaplanan görev)."""
-    desen = re.compile(rf"sor-{re.escape(sorun['id'])}-\d{{6}}(-e[0-9a-f]{{8}}|-q\d{{3}})?")
+    # 7.001'den numaralanan ek sorular dört hanelidir; üç hane kalıbı bu bulguları dışarıda bırakıyordu.
+    desen = re.compile(rf"sor-{re.escape(sorun['id'])}-\d{{6}}(-e[0-9a-f]{{8}}|-q\d{{3,}})?")
     dogrudan = [e for e in kayitlar if e["kind"] == "research" and e["sources"] and desen.fullmatch(str(e["payload"].get("gorev_id") or ""))]
     dogrudan.sort(key=lambda e: (e["payload"].get("measured_effects") or 0, str(e["recorded"]), e["key"]), reverse=True)
     out, gorulen = [], set()
