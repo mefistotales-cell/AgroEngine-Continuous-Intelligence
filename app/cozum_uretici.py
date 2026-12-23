@@ -254,7 +254,7 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
     # Önce hiç çözülmemiş ya da en eski çözülen sorun: liste sırasında arkada kalan aç kalmaz.
     sira = {s["id"]: i for i, s in enumerate(sorunlar)}
     sorunlar.sort(key=lambda s: (f"{TUR}|{s['id']}" not in istekler, s["id"] not in oncelik, str((kuyruk.get(TUR, s["id"]) or {}).get("updated_at") or ""), sira[s["id"]]))
-    dur, ek_ = False, {}
+    dur, ek_, beklenmedik = False, {}, None
 
     def adaylar():
         for s in sorunlar:
@@ -298,8 +298,10 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
                 dur = True  # sağlayıcı tanımlı değil
             else:
                 rapor["hata"] += 1
-        elif h:
-            raise h
+        elif h:  # beklenmedik hata yalnız bu sorunu durdurur; öteki yazılar kaybolmaz
+            print(f"::warning::çözüm üretici, {s['id']}: {type(h).__name__}: {str(h)[:200]}")
+            kuyruk.fail(TUR, s["id"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="network", partial=eski)
+            rapor["hata"], beklenmedik = rapor["hata"] + 1, h
         else:
             kuyruk.done(TUR, s["id"], girdi, {**sonuc_kaydi(s, cikti, ay), **ek_[s["id"]][0]})
             rapor["duzeltme_istegi"] += bool(ek_[s["id"]][0])
@@ -321,6 +323,8 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
     if out:
         Path(out).mkdir(parents=True, exist_ok=True)
         (Path(out) / "cozum-uretici.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=2), encoding="utf-8")
+    if beklenmedik and not rapor["cozum"]:
+        raise beklenmedik  # hiç yazı çıkmadıysa arıza geneldir: adım başarısız görünür
     return rapor
 
 
