@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 
+from app import analysis_queue
 from app.analysis_queue import MAX_QUALITY_FAILURES, NOT_CONFIGURED, Queue, key, problems
 
 
@@ -149,3 +150,47 @@ def test_cooling_tasks_do_not_take_the_front_of_the_queue():
         q.fail("draft", "soguyan", "k1", "HTTP 429")
     q.fail("draft", "sirada", "k2", "Süre bütçesi doldu", error_kind="time")
     assert q.order("draft", ["yeni", "soguyan", "sirada"], lambda s: s) == ["sirada", "yeni", "soguyan"]
+
+
+def test_kesintide_bin_gorev_kaybolmaz_ve_servis_donunce_tamamlanir(tmp_path):
+    """Editör isteği, 23 Aralık 2026: servis kesildiğinde 1.000 araştırma görevi durumuyla kalır, dönünce hepsi biter."""
+    clock, yol = Clock(), tmp_path / "a.duckdb"
+    q = Queue(yol, clock=clock)
+    for i in range(1000):
+        q.fail("yazi", f"konu-{i}", f"girdi-{i}", "deepseek: HTTP 503", error_kind="ai")
+    q.save()
+    for _ in range(2):  # kesinti sürüyor: her döngü yeni süreçtir, dosyadan okur
+        clock.t += timedelta(hours=2)
+        q = Queue.load(yol, clock=clock)
+        assert q.summary()["asama"] == {"retry_wait": 1000}
+        for i in range(0, 1000, 50):
+            if q.cooling("yazi", f"konu-{i}", f"girdi-{i}") is None:
+                q.fail("yazi", f"konu-{i}", f"girdi-{i}", "deepseek: HTTP 503", error_kind="ai")
+        q.save()
+    clock.t += timedelta(hours=24)
+    q = Queue.load(yol, clock=clock)
+    sira = q.order("yazi", [f"konu-{i}" for i in range(1000)], lambda s: s)
+    assert len(sira) == len(set(sira)) == 1000 and not any(q.cooling("yazi", s, s.replace("konu", "girdi")) for s in sira)
+    for s in sira:
+        q.done("yazi", s, s.replace("konu", "girdi"), {"status": "editor_review"})
+    q.save()
+    son = Queue.load(yol, clock=clock).summary()
+    assert son["asama"] == {"approved": 1000} and son["pending"] == 0 and son["this_run"]["queued"] == 0
+
+
+def test_asama_saklanan_durumdan_okunur():
+    q = Queue(clock=Clock())
+    q.fail("yazi", "a", "k", "süre doldu", error_kind="time")
+    q.fail("yazi", "b", "k", "bağlantı koptu", error_kind="network")
+    q.fail("yazi", "c", "k", "kaynaksız sayı", error_kind="quality", partial={"kalan": {}})
+    for _ in range(6):
+        q.fail("yazi", "d", "k", "kaynaksız sayı", error_kind="quality")
+    q.done("yazi", "e", "k", {"status": "editor_review"})
+    q.done("yenilik", "f", "k", {"yenilik": False, "neden": "özet yok"})
+    q.done("havuz", "g", "k", {"sonuc": "az yayın"})
+    q.done("havuz", "h", "k", {"sonuc": "tutarlı"})
+    q.fail("eski", "i", "k", "HTTP 503")
+    q.obsolete("eski", set())
+    assert {t["subject"]: analysis_queue.asama(t) for t in q.tasks.values()} == {
+        "a": "pending", "b": "retry_wait", "c": "verification", "d": "rejected", "e": "approved", "f": "rejected", "g": "rejected", "h": "approved", "i": "closed"}
+    assert {t["status"] for t in q.tasks.values()} <= {"pending", "done", "needs_editor", "obsolete"}, "saklanan durum adları değişmez"
