@@ -47,7 +47,7 @@ def test_yazi_uygulanabilirlik_dosyasiyla_yazilir_ve_tekrar_yazilmaz(tmp_path):
     db = _hazir(tmp_path)
     r, cagri = _calis(db, yazi(ek="Su kullanımı yüzde 38 azaldı."))
     assert r["yazi"] == 1 and r["publish_enabled"] is False
-    assert [k["tur"] for k in cagri[0]["kaynaklar"]] == ["ana araştırma", "Türkiye üretimi", "Türkiye iklimi", "Türkiye senaryosu"], "pamuk haritası dosyada"
+    assert [k["tur"] for k in cagri[0]["kaynaklar"]] == ["ana deneme", "Türkiye üretimi", "Türkiye iklimi", "Türkiye senaryosu"], "yazara tarla dilinde tür adı gider"
     notlar = cagri[0]["notlar"]
     assert notlar["fayda"] == CIKTI["fayda"] and notlar["nasil_uygulanir"] == CIKTI["nasil_uygulanir"]
     assert "bilinmiyor" not in json.dumps(notlar, ensure_ascii=False) and "turkey_fit" not in notlar["yenilik"]
@@ -140,6 +140,20 @@ def _kesif(urun, olcu, mevsim, aylar, r, gun, **ek):
     return gun, km.kayit(olcum, [2004, 2025], "o", kaynak="varsayim" if ek else "kesif_motoru", ek=ek)
 
 
+def test_derleme_konusu_yazi_olmaz_yapay_zeka_cagrilmaz(tmp_path):
+    """Derleme yazarı rapor diline çeker; tarla denemesi yazılır, derleme çağrı yapılmadan elenir."""
+    assert ym.derleme_mi("A systematic review of drip irrigation") and ym.derleme_mi("Kısıntılı sulama literatür taraması")
+    assert not ym.derleme_mi("Drip irrigation in cotton") and not ym.derleme_mi("peer-reviewed field trial")
+    db = _hazir(tmp_path, ad="Pamukta damla sulama derlemesi")
+    r, cagri = _calis(db)
+    assert r["yazi"] == 0 and r["konu"] == 0 and cagri == [], "adı derleme olan yenilik konu listesine girmez"
+    ana = {"tur": "ana araştırma", "baslik": "A meta-analysis of deficit irrigation", "yil": 2025, "metin": "Water use fell by 12 percent.", "kaynak": "https://doi.org/10.1/a"}
+    with pytest.raises(ValueError, match="derleme"):
+        ym._ana_kaynaklar({"doi": [], "ana": [ana]}, None)
+    with pytest.raises(ValueError, match="derleme"):
+        ym._ana_kaynaklar({"doi": [], "ana": [{**ana, "baslik": "Review of cotton irrigation"}]}, None)
+
+
 def test_turkiyeye_uymayan_ve_sayisiz_arastirma_icin_yapay_zeka_cagrilmaz(tmp_path):
     db = _hazir(tmp_path, ad="Moringa yaprağıyla pamukta tasarruf")
     r, cagri = _calis(db)
@@ -192,6 +206,8 @@ def _kart(sorun="", sonuclar=(), **r):
     (_kart(species="soya", principle="transgenic soybean line", field_trial="tarla denemesi"), False),
     (_kart(species="böcek unu"), False),
     (_kart(species="şarap", field_trial="Saha veya sera denemesi belirtilmemiş"), False),
+    (_kart(species="pamuk", name="Damla sulama derlemesi", field_trial="iki sezon tarla denemesi", sonuclar=[{"sayi": "38"}]), False),
+    (_kart(species="buğday", name="Yield under deficit irrigation", principle="systematic review of trials", field_trial="tarla denemesi", sonuclar=[{"sayi": "12"}]), False),
 ])
 def test_haber_degeri(kart, secilir):
     assert (ym.haber_degeri(kart) is not None) is secilir
