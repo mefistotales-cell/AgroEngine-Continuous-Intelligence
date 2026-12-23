@@ -45,7 +45,8 @@ SISTEM = (
     "ve miktarları rakamsız anlat. Fiyatın kaç lira olduğu konu değildir: neden pahalı, neden ucuz ve ne düzeltir sorusuna "
     "cevap ver. Kazancın zincirin hangi halkasında toplandığını anlatabilirsin; kişi ya da şirket adı vererek suçlama "
     "yazma. onceki_cozum verilmişse onu tekrarlama, yeni bulgularla ilerlet. editor_istegi verilmişse editörün önceki yazı için istediği düzeltmedir; nedenleri ve çözümleri ona göre seç. duzeltmeler verilmişse onceki_yazi metnini "
-    "hepsine göre düzelt. Sade ve akıcı Türkçe kullan.\n"
+    "hepsine göre düzelt. Sade ve akıcı Türkçe kullan. Bu not yazara gider: \"bu çalışmada\", \"bir araştırmada\", \"literatürde\" "
+    "diye yazma; tarlada ne olduğunu söyle.\n"
     "Bu çözümleme yayımlanmaz; yazarın notudur. Kısa ve kesin yaz.\n"
     "bilinmeyenler alanına çözümü kesinleştirmek için araştırılması gereken en önemli noktaları yaz; arama alanı akademik "
     "arama için İngilizce, en çok sekiz sözcük olsun.\n"
@@ -201,7 +202,9 @@ def notlar(sorun, y) -> dict:
     """Yazara giden çözümleme; kaynaksız madde "öneri" diye ayrılır, bilinmeyenler gitmez."""
     def madde(x):
         return {"ad": x["ad"], "aciklama": x["aciklama"], "dayanak": sorted(set(x.get("kaynak", []))) or ONERI}
-    return {"ciftci_sorunu": sorun["sorun"], **{k: [madde(x) for x in y[k]] for k in LISTELER}, **{k: y[k] for k in MADDELER}, "ornek_proje": y["proje"]}
+    p = y["proje"]
+    return {"ciftci_sorunu": sorun["sorun"], **{k: [madde(x) for x in y[k]] for k in LISTELER}, **{k: y[k] for k in MADDELER},
+            "baslangic_denemesi": {"ad": p["ad"], "ne_icin": p["amac"], "kim_ne_yapar": p["adimlar"], "ne_olculur": p["olculecek"]}}
 
 
 def uret(sorun, bulgu, rota, denetci=None, onceki=None, bitis=None, kalan=None, hazine_db=None, istek=None) -> dict:

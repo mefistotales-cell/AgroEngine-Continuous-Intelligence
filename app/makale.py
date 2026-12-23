@@ -92,6 +92,14 @@ SISTEM = (
     "- Her bilgi yazıda bir kez geçer. Aynı sonucu girişte, bölümde ve kapanışta yineleme; kapanış yeni bir düşünceyle bitirir.\n"
     "- Yazı araştırmaları değil olayı anlatır. Yayınları, yazarları ve dergileri anma; \"bir çalışmada, bu makalede, araştırmacılara göre\" diye "
     "cümle kurma. Sonucu doğrudan söyle, denendiği ülkeyi cümlenin içinde ver.\n"
+    "RAPOR DİLİ YASAĞI (süzgeç bunları geri çevirir; baştan yazma)\n"
+    "- Şu kalıplar yazıda geçmez: \"bu makale\", \"bir çalışma\", \"bu derleme\", \"söz konusu araştırma\", \"incelenen yayın\", \"ilk çalışma\", "
+    "\"araştırmacılara göre\", \"literatür\", \"meta-analiz\", \"amaçlandı\", \"amaçlanmıştır\". Kaynakların tür adı (ana deneme, tarla bulgusu), "
+    "İngilizce başlığı ve özetteki \"this study\", \"we evaluated\", \"the present work\" cümleleri yazıya taşınmaz.\n"
+    "- notlar içindeki alan adlarını (amac, adimlar, sayim, kanit_duzeyi, ornek_proje) etiket olarak yazma; kim nerede ne yaptı, tarlada ne değişti diye anlat.\n"
+    "- Yanlış: \"Bu çalışmada damla sulama incelenmiş ve su kullanımı yüzde 38 azalmıştır.\" Doğru: \"Borulu parsellerde su yüzde 38 azaldı, "
+    "hasat yerinde kaldı [1].\" Yanlış: \"Bir derlemede araştırmacılar literatürü taramıştır.\" Doğru: \"Suyu kökün dibine veren tarlada ürün "
+    "ayakta kaldı [2].\" Yanlış: \"Söz konusu araştırma amaçlanmıştır.\" Doğru: \"Adana'daki pamuk tarlasında karık yerine boru döşendi [1].\"\n"
     "- Soru sorma, soruya cevap verir gibi ilerleme.\n"
     "Örnek anlatım (başka konu, yalnız üslup için; bilgisini kullanma): \"Soğan depoya sağlam girer, ocakta çürümeye başlar. Suçlu çoğu zaman "
     "soğan değil, deponun nemidir. Nem düşürülünce çürüme de azaldı [1]. Sarımsakta aynı kapıyı başka bir anahtar açtı: hava akımı [2]. Demek "
@@ -226,8 +234,23 @@ EN_COK_RESMI = 0.2  # rapor kipiyle biten cümle payı
 INGILIZCE = re.compile(r"(?<!\w)(?:the|and|with|from|of|study|results)(?!\w)")
 
 
+# Yazara giden tür adı: "araştırma" sözcüğü modeli "bu araştırmada" kalıbına çeker. Denetim ve kaynakça iç türü kullanır.
+YAZAR_TUR = {"ana araştırma": "ana deneme", "bağlantılı araştırma": "bağlantılı deneme", "araştırma bulgusu": "tarla bulgusu"}
+
+
 def sistem(plan: str) -> str:
     return SISTEM % "\n".join(f"- {t}: {a}." for t, a in PLANLAR[plan].items()) + EK_KURAL.get(plan, "")
+
+
+def yazar_kaynaklari(kaynaklar: list[dict]) -> list[dict]:
+    """Yazara giden kaynak: adres yok, tür adı tarla dilinde. Sayı ve eşleşme denetimi özgün kaydı kullanır."""
+    out = []
+    for k in kaynaklar:
+        d = {a: v for a, v in k.items() if a != "kaynak" and v}
+        if d.get("tur") in YAZAR_TUR:
+            d["tur"] = YAZAR_TUR[d["tur"]]
+        out.append(d)
+    return out
 
 
 def atiflar(metin: str) -> list[int]:
@@ -711,7 +734,7 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
     bitis (time.monotonic): bu andan sonra yeni düzeltme turu başlamaz. kalan: önceki döngüde yarım kalan yazı (aynı kaynaklarla).
     editor: panelden gelen düzeltme isteği (app/duzeltme_istegi.py yazara); sayı iznine katılmaz."""
     not_metni = _sayi_metni(notlar)
-    yuk = {"kaynaklar": [{a: v for a, v in k.items() if a != "kaynak" and v} for k in kaynaklar], "notlar": notlar, **(editor or {})}
+    yuk = {"kaynaklar": yazar_kaynaklari(kaynaklar), "notlar": notlar, **(editor or {})}
     y, sorunlar, yazar = (kalan["yazi"], kalan["duzeltmeler"], kalan.get("yazar")) if kalan else (None, [], None)
 
     cikan: list[str] = list(kalan.get("cikan") or []) if kalan else []

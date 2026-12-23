@@ -59,7 +59,7 @@ def test_arastir_uret_sor_yeniden_arastir_ve_yenile(tmp_path):
     assert s["bicim"] == makale.BICIM and "kökün dibine damlatmak oldu" in s["govde"] and "Pepper study 612 " in s["govde"]
     assert "?" not in s["govde"] and s["oneriler"] == ["Tek alıcı", "Köy kurutma birimi"] and s["cozumler"][0] == "Ortak depo"
     yuk = cagri.yazi[0]
-    assert [k["tur"] for k in yuk["kaynaklar"]] == ["araştırma bulgusu"] * 3 + ["Türkiye üretimi", "Türkiye iklimi"], "biber haritası eklenir"
+    assert [k["tur"] for k in yuk["kaynaklar"]] == ["tarla bulgusu"] * 3 + ["Türkiye üretimi", "Türkiye iklimi"], "yazara tarla dilinde tür adı gider"
     assert yuk["notlar"]["cozumler"][0]["dayanak"] == [2] and yuk["notlar"]["cozumler"][2]["dayanak"] == cu.ONERI
     assert "bilinmeyenler" not in yuk["notlar"], "bilinmeyen nokta yazıya değil araştırmaya gider"
     (panel,) = pb.adaylar(db)
@@ -130,7 +130,7 @@ def test_cumle_icindeki_kaynak_numarasi_sayi_iddiasi_sayilmaz(tmp_path):
     assert r["cozum"] == 1 and len(cagri) == 1, "düzeltme istenmez"
     n = cagri.yazi[0]["notlar"]
     assert n["nedenler"][1] == {"ad": "Tek alıcı", "aciklama": "Bulgu göre tek alıcı fiyatı düşürüyor. Depo eksikliği bunu ağırlaştırıyor.", "dayanak": [1, 2, 3]}
-    assert n["ornek_proje"]["adimlar"] == ["Grubu kur", "Depoyu kirala"]
+    assert n["baslangic_denemesi"]["kim_ne_yapar"] == ["Grubu kur", "Depoyu kirala"] and "ornek_proje" not in n and "amac" not in n["baslangic_denemesi"]
 
 
 @pytest.mark.parametrize("cumle", ["Verim 14 kat arttı.", "Bulgu 9 bunu gösteriyor.", "Kayıp azaldı [12].", "Bulgu 2,5 kat artış gösteriyor.",
