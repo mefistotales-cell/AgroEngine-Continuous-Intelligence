@@ -4539,6 +4539,71 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
+      "id": "809dfb6f4c4c6a8d",
+      "agrovoc": [
+        "c_1391"
+      ],
+      "type": "practice_absent",
+      "title": "La France peut-elle engraisser davantage de bovins ? — Türkiye karşılığı bulunamadı",
+      "topic": "inputs",
+      "metric": null,
+      "subjects": [
+        "cattle"
+      ],
+      "evidence": [
+        "https://doi.org/10.1016/j.agsy.2017.09.006",
+        "https://www.lafranceagricole.fr/vache-allaitante/article/907816/la-france-peut-elle-engraisser-davantage-de-bovins"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "lafranceagricole.fr"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": false,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.lafranceagricole.fr/vache-allaitante/article/907816/la-france-peut-elle-engraisser-davantage-de-bovins",
+      "development_title": "La France peut-elle engraisser davantage de bovins ?",
+      "development_region": "Avrupa",
+      "development_published": "2026-12-23",
+      "world_titles": [
+        "La France peut-elle engraisser davantage de bovins ?"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agsy.2017.09.006",
+          "url": "https://doi.org/10.1016/j.agsy.2017.09.006",
+          "title": "Yield gap analysis of feed-crop livestock systems: The case of grass-based beef production in France",
+          "year": 2017,
+          "venue": "Agricultural Systems",
+          "authors": [
+            "van der Linden, Aart",
+            "Oosting, Simon J.",
+            "van de Ven, Gerrie W.J.",
+            "Veysset, Patrick",
+            "de Boer, Imke J.M.",
+            "van Ittersum, Martin K."
+          ],
+          "cited_by": 13,
+          "term_overlap": 3,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2763568045"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
       "id": "817c883d799aeb4e",
       "agrovoc": [
         "c_4826"
@@ -20027,71 +20092,6 @@
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
-    },
-    {
-      "id": "809dfb6f4c4c6a8d",
-      "agrovoc": [
-        "c_1391"
-      ],
-      "type": "practice_absent",
-      "title": "La France peut-elle engraisser davantage de bovins ? — Türkiye karşılığı bulunamadı",
-      "topic": "inputs",
-      "metric": null,
-      "subjects": [
-        "cattle"
-      ],
-      "evidence": [
-        "https://doi.org/10.1016/j.agsy.2017.09.006",
-        "https://www.lafranceagricole.fr/vache-allaitante/article/907816/la-france-peut-elle-engraisser-davantage-de-bovins"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "lafranceagricole.fr"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": false,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.lafranceagricole.fr/vache-allaitante/article/907816/la-france-peut-elle-engraisser-davantage-de-bovins",
-      "development_title": "La France peut-elle engraisser davantage de bovins ?",
-      "development_region": "Avrupa",
-      "development_published": "2026-12-23",
-      "world_titles": [
-        "La France peut-elle engraisser davantage de bovins ?"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
-      "scientific_evidence": [
-        {
-          "doi": "10.1016/j.agsy.2017.09.006",
-          "url": "https://doi.org/10.1016/j.agsy.2017.09.006",
-          "title": "Yield gap analysis of feed-crop livestock systems: The case of grass-based beef production in France",
-          "year": 2017,
-          "venue": "Agricultural Systems",
-          "authors": [
-            "van der Linden, Aart",
-            "Oosting, Simon J.",
-            "van de Ven, Gerrie W.J.",
-            "Veysset, Patrick",
-            "de Boer, Imke J.M.",
-            "van Ittersum, Martin K."
-          ],
-          "cited_by": 13,
-          "term_overlap": 3,
-          "open_access": null,
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W2763568045"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "80df3ba1cb824bb2",
