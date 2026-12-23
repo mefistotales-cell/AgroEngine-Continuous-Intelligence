@@ -303,8 +303,12 @@ if [ -f "$STATE/tuik.duckdb" ]; then
   periyot bulgu_dogrulama 24 timeout 300 "$PY" -m app.bulgu_dogrulama "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
   # Öngörü defteri (22 Aralık 2026; günde bir): datasets/ongoru içindeki dondurulmuş tahminleri, o yılın TÜİK il verimi arşive girince puanlar.
   periyot ongoru_defteri 24 timeout 120 "$PY" -m app.ongoru_defteri puanla "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb"
+  # Konu ve hipotez keşfi (23 Aralık 2026, editör isteği; günde bir): hafızadaki yayınlardan kaynaklı konu ve hipotez kurar, veriyle
+  # sınar. Hazineyi yalnız okur, kendi dosyasına yazar. Yapay zekâ, ağ ve yayın yok.
+  periyot hipotez_kesfi 24 timeout 600 "$PY" -m app.hipotez_kesfi "$OUT" --tuik "$STATE/tuik.duckdb" --hazine "$OUT/research.duckdb" \
+    --durum "$STATE/hipotez-kesfi.sqlite3"
 else  # sessiz atlama yok: motor bekçisi ve sunucu kaydı nedenini görür
-  for ad in kesif_motoru varsayim bulgu_dogrulama ongoru_defteri; do echo "skip $ad (tuik.duckdb yok)" >>"$RUN/steps.txt"; done
+  for ad in kesif_motoru varsayim bulgu_dogrulama ongoru_defteri hipotez_kesfi; do echo "skip $ad (tuik.duckdb yok)" >>"$RUN/steps.txt"; done
 fi
 # Resmî belge okuyucu (22 Aralık 2026; haftada bir): nedeni bilinmeyen toplu değişimler için Bakanlık PDF'lerinde neden cümlesi arar.
 # En çok 8 belge; robots.txt kapısı ve indirme kuralı tob_belge ile aynı. Kanıtı $STATE/neden/resmi-kanit.json içinde tutar, hafızaya yazmaz.

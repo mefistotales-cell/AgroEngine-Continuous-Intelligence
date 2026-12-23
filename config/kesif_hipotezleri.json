@@ -1,0 +1,1150 @@
+{
+ "note": "Hipotez keşfinin araştırma kuralları (app/hipotez_kesfi.py, editör isteği, 23 Aralık 2026). kurallar: ürün grubu × iklim ölçüsü × dönem için sınamadan ÖNCE yazılmış beklenen yön, gerekçe ve öteki açıklamalar. bolgesel: etkinin illere göre değişmesi beklenen bağlar. kosul: yayınların çeliştiği konuda denenecek ayırıcı koşul. kume: birbirine aktarılabilecek ürünler. Hepsi beklentidir; bulgu ya da kanıt değildir. Ay 13 hasat yılının ocağıdır (kayma -1).",
+ "publish_enabled": false,
+ "hedef": 300,
+ "gruplar": {
+  "kislik_tahil": [
+   "buğday",
+   "makarnalık buğday",
+   "arpa",
+   "yulaf",
+   "çavdar",
+   "tritikale"
+  ],
+  "ilkbahar_baklagil": [
+   "nohut",
+   "mercimek"
+  ],
+  "cok_yillik_yem": [
+   "yonca",
+   "korunga",
+   "fiğ"
+  ],
+  "kislik_yag": [
+   "kanola",
+   "aspir"
+  ],
+  "yazlik_sulanan": [
+   "mısır",
+   "silajlık mısır",
+   "çeltik",
+   "pamuk",
+   "soya",
+   "yer fıstığı"
+  ],
+  "yazlik_yari_kuru": [
+   "ayçiçeği",
+   "susam",
+   "tütün",
+   "şeker pancarı",
+   "patates"
+  ],
+  "yaz_sebzesi": [
+   "domates",
+   "biber",
+   "patlıcan",
+   "hıyar",
+   "karpuz",
+   "kavun",
+   "taze fasulye"
+  ],
+  "sogansi": [
+   "kuru soğan",
+   "sarımsak"
+  ],
+  "kis_sebzesi": [
+   "ıspanak",
+   "lahana",
+   "marul",
+   "pırasa",
+   "havuç"
+  ],
+  "erken_cicekli": [
+   "badem",
+   "kayısı",
+   "şeftali",
+   "erik"
+  ],
+  "gec_cicekli": [
+   "elma",
+   "armut",
+   "kiraz",
+   "vişne",
+   "ayva",
+   "ceviz"
+  ],
+  "kabuklu": [
+   "fındık",
+   "Antep fıstığı",
+   "kestane"
+  ],
+  "sicak_iklim": [
+   "zeytin",
+   "incir",
+   "nar"
+  ],
+  "narenciye": [
+   "portakal",
+   "limon",
+   "mandalina"
+  ]
+ },
+ "kurallar": [
+  {
+   "grup": "kislik_tahil",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": 1,
+   "neden": "Sapa kalkma ve başaklanma döneminde su ihtiyacı en yüksektir",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Yağışlı yıllar aynı zamanda serin yıllardır",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  },
+  {
+   "grup": "kislik_tahil",
+   "olcu": "yağış",
+   "kayma": -1,
+   "aylar": [
+    10,
+    11
+   ],
+   "yon": 1,
+   "neden": "Güz yağışı düzgün çıkış ve kardeşlenme sağlar",
+   "alternatif": [
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir",
+    "Toprakta kalan önceki yıl nemi"
+   ]
+  },
+  {
+   "grup": "kislik_tahil",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": -1,
+   "neden": "Sıcak hava tane dolum süresini kısaltır",
+   "alternatif": [
+    "Yağışlı yıllar aynı zamanda serin yıllardır",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "kislik_tahil",
+   "olcu": "yağış düzensizliği",
+   "kayma": -1,
+   "aylar": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "yon": -1,
+   "neden": "Aynı miktar yağış birkaç aya yığılırsa bitki arada susuz kalır",
+   "alternatif": [
+    "Toplam yağış ile düzensizlik birlikte değişir",
+    "Sulanan alan payı ilden ile değişir"
+   ]
+  },
+  {
+   "grup": "kislik_tahil",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    4
+   ],
+   "yon": -1,
+   "neden": "Sapa kalkma sonrasındaki don başak taslağını öldürür",
+   "alternatif": [
+    "Donlu nisan genelde kurudur",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "ilkbahar_baklagil",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": 1,
+   "neden": "Sulanmayan baklagil çiçeklenmeyi bahar yağışıyla geçirir",
+   "alternatif": [
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz",
+    "Verimsiz alanların ekimden çıkması ortalamayı yükseltebilir"
+   ]
+  },
+  {
+   "grup": "ilkbahar_baklagil",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": -1,
+   "neden": "Sıcak hava çiçek ve bakla dökümünü artırır",
+   "alternatif": [
+    "Yağışlı yıllar aynı zamanda serin yıllardır",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "ilkbahar_baklagil",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    6
+   ],
+   "yon": -1,
+   "neden": "Hasada yakın yağış yanıklık ve dane kaybını artırır",
+   "alternatif": [
+    "Yağışlı yıllar aynı zamanda serin yıllardır",
+    "Haziran yağışı geç ekilen alanda fayda sağlayabilir"
+   ]
+  },
+  {
+   "grup": "cok_yillik_yem",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": 1,
+   "neden": "İlk biçimin ot miktarını bahar nemi belirler",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Biçim sayısı yıllara göre değişir"
+   ]
+  },
+  {
+   "grup": "cok_yillik_yem",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "yon": -1,
+   "neden": "Sıcak yaz ikinci ve üçüncü biçimi zayıflatır",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Biçim sayısı yıllara göre değişir"
+   ]
+  },
+  {
+   "grup": "cok_yillik_yem",
+   "olcu": "yağış düzensizliği",
+   "kayma": 0,
+   "aylar": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "yon": -1,
+   "neden": "Düzensiz yağış biçimler arasında büyümeyi durdurur",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Toplam yağış ile düzensizlik birlikte değişir"
+   ]
+  },
+  {
+   "grup": "kislik_yag",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": 1,
+   "neden": "Çiçeklenme ve tane bağlama suya duyarlıdır",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  },
+  {
+   "grup": "kislik_yag",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": -1,
+   "neden": "Tane dolumunda sıcaklık yağlı tohum ağırlığını düşürür",
+   "alternatif": [
+    "Yağışlı yıllar aynı zamanda serin yıllardır",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "kislik_yag",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    3,
+    4
+   ],
+   "yon": -1,
+   "neden": "Uzayan bitki geç dona duyarlıdır",
+   "alternatif": [
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir",
+    "Verimsiz alanların ekimden çıkması ortalamayı yükseltebilir"
+   ]
+  },
+  {
+   "grup": "yazlik_sulanan",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "yon": -1,
+   "neden": "Çiçeklenmede yüksek sıcaklık döllenmeyi bozar",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "yazlik_sulanan",
+   "olcu": "en yüksek sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "yon": -1,
+   "neden": "Aşırı sıcak günler polen canlılığını düşürür",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Tek günlük uç değer ilin tamamını temsil etmeyebilir"
+   ]
+  },
+  {
+   "grup": "yazlik_sulanan",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": 1,
+   "neden": "Ilık bahar erken ve düzgün çıkış sağlar",
+   "alternatif": [
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir",
+    "Sıcak bahar kurak da olabilir"
+   ]
+  },
+  {
+   "grup": "yazlik_sulanan",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    9,
+    10
+   ],
+   "yon": -1,
+   "neden": "Hasat dönemindeki yağış ürün ve kalite kaybı yapar",
+   "alternatif": [
+    "Hasat tarihi illere göre değişir",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "yazlik_yari_kuru",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": 1,
+   "neden": "Büyüme başındaki nem kök ve yaprak gelişimini belirler",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  },
+  {
+   "grup": "yazlik_yari_kuru",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "yon": -1,
+   "neden": "Sıcak yaz su açığını büyütür ve büyümeyi kısaltır",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Yağışlı yıllar aynı zamanda serin yıllardır"
+   ]
+  },
+  {
+   "grup": "yazlik_yari_kuru",
+   "olcu": "en yüksek sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    6,
+    7,
+    8
+   ],
+   "yon": -1,
+   "neden": "Aşırı sıcak günler fotosentezi durdurur",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Tek günlük uç değer ilin tamamını temsil etmeyebilir"
+   ]
+  },
+  {
+   "grup": "yaz_sebzesi",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "yon": -1,
+   "neden": "Yüksek sıcaklık çiçek dökümüne yol açar",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Üretim örtü altına kaymış olabilir"
+   ]
+  },
+  {
+   "grup": "yaz_sebzesi",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": 1,
+   "neden": "Ilık bahar erken dikim ve uzun hasat dönemi sağlar",
+   "alternatif": [
+    "Üretim örtü altına kaymış olabilir",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "yaz_sebzesi",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": -1,
+   "neden": "Yağışlı dönem mantar hastalıklarını artırır",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  },
+  {
+   "grup": "sogansi",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": 1,
+   "neden": "Baş bağlama öncesi nem yaprak sayısını artırır",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  },
+  {
+   "grup": "sogansi",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": -1,
+   "neden": "Erken sıcak baş büyümesini kısaltır",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "kis_sebzesi",
+   "olcu": "don günü",
+   "kayma": -1,
+   "aylar": [
+    12,
+    13,
+    14
+   ],
+   "yon": -1,
+   "neden": "Don yaprak dokusuna zarar verir",
+   "alternatif": [
+    "Ekim zamanı illere göre değişir",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "kis_sebzesi",
+   "olcu": "yağış",
+   "kayma": -1,
+   "aylar": [
+    10,
+    11
+   ],
+   "yon": 1,
+   "neden": "Güz yağışı çıkışı ve ilk büyümeyi destekler",
+   "alternatif": [
+    "Sulanan alan payı ilden ile değişir",
+    "Ekim zamanı illere göre değişir"
+   ]
+  },
+  {
+   "grup": "erken_cicekli",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    3
+   ],
+   "yon": -1,
+   "neden": "Mart donu açan çiçeği öldürür",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Bahçenin yükseltisi ilin ortalamasından farklıdır"
+   ]
+  },
+  {
+   "grup": "erken_cicekli",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    2,
+    3
+   ],
+   "yon": -1,
+   "neden": "Ilık kış sonu çiçeği erken açtırır ve dona açık bırakır",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Ilık kış zararlıyı da artırır"
+   ]
+  },
+  {
+   "grup": "erken_cicekli",
+   "olcu": "sıcaklık",
+   "kayma": -1,
+   "aylar": [
+    12,
+    13,
+    14
+   ],
+   "yon": -1,
+   "neden": "Soğuklama yetmezse çiçek düzensiz açar",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "erken_cicekli",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    3,
+    4
+   ],
+   "yon": -1,
+   "neden": "Çiçek döneminde yağış tozlaşmayı azaltır",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  },
+  {
+   "grup": "gec_cicekli",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    4
+   ],
+   "yon": -1,
+   "neden": "Nisan donu çiçek ve küçük meyveyi öldürür",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Bahçenin yükseltisi ilin ortalamasından farklıdır"
+   ]
+  },
+  {
+   "grup": "gec_cicekli",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    2,
+    3
+   ],
+   "yon": -1,
+   "neden": "Ilık kış sonu çiçeği erken açtırır ve dona açık bırakır",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Ilık kış zararlıyı da artırır"
+   ]
+  },
+  {
+   "grup": "gec_cicekli",
+   "olcu": "sıcaklık",
+   "kayma": -1,
+   "aylar": [
+    12,
+    13,
+    14
+   ],
+   "yon": -1,
+   "neden": "Soğuklama yetmezse çiçek düzensiz açar",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "gec_cicekli",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": -1,
+   "neden": "Çiçek döneminde yağış tozlaşmayı azaltır",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  },
+  {
+   "grup": "kabuklu",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    4
+   ],
+   "yon": -1,
+   "neden": "Nisan donu sürgün ve çiçeğe zarar verir",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Bahçenin yükseltisi ilin ortalamasından farklıdır"
+   ]
+  },
+  {
+   "grup": "kabuklu",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": 1,
+   "neden": "Bahar sonu nemi iç dolumunu destekler",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  },
+  {
+   "grup": "kabuklu",
+   "olcu": "sıcaklık",
+   "kayma": -1,
+   "aylar": [
+    12,
+    13,
+    14
+   ],
+   "yon": -1,
+   "neden": "Soğuklama yetmezse çiçek düzensiz açar",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Çeşit ve ekim tarihi yıllar içinde değişmiş olabilir"
+   ]
+  },
+  {
+   "grup": "sicak_iklim",
+   "olcu": "en düşük sıcaklık",
+   "kayma": -1,
+   "aylar": [
+    12,
+    13,
+    14
+   ],
+   "yon": 1,
+   "neden": "Sert kış sürgünü ve gözü öldürür",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Tek günlük uç değer ilin tamamını temsil etmeyebilir"
+   ]
+  },
+  {
+   "grup": "sicak_iklim",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": -1,
+   "neden": "Çiçek ve küçük meyve döneminde sıcak döküm yapar",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Sulanan alan payı ilden ile değişir"
+   ]
+  },
+  {
+   "grup": "sicak_iklim",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": 1,
+   "neden": "Bahar nemi sürgün ve meyve tutumunu destekler",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Sulanan alan payı ilden ile değişir"
+   ]
+  },
+  {
+   "grup": "narenciye",
+   "olcu": "en düşük sıcaklık",
+   "kayma": -1,
+   "aylar": [
+    12,
+    13,
+    14
+   ],
+   "yon": 1,
+   "neden": "Kış donu meyveyi ve sürgünü yakar",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Tek günlük uç değer ilin tamamını temsil etmeyebilir"
+   ]
+  },
+  {
+   "grup": "narenciye",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "yon": -1,
+   "neden": "Haziran dökümü sıcakta artar",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Sulanan alan payı ilden ile değişir"
+   ]
+  },
+  {
+   "grup": "narenciye",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "yon": -1,
+   "neden": "Çiçek döneminde yağış tutumu azaltır",
+   "alternatif": [
+    "Meyve ağaçları bir yıl çok, bir yıl az verebilir",
+    "Aynı havanın getirdiği hastalık ve zararlı etkisi ayrılamaz"
+   ]
+  }
+ ],
+ "bolgesel": [
+  {
+   "urun": "buğday",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "makarnalık buğday",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "arpa",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "nohut",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "mercimek",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "yulaf",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "fiğ",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    4,
+    5
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "ayçiçeği",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "şeker pancarı",
+   "olcu": "yağış",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "ayrac": "uzun yıllar yağışı",
+   "guclu": "düşük",
+   "neden": "Yağışı az olan ilde her milimetre su verime daha çok yansır"
+  },
+  {
+   "urun": "buğday",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Zaten sıcak olan ilde ek sıcaklık dayanma sınırını aşar"
+  },
+  {
+   "urun": "arpa",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    5,
+    6
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Zaten sıcak olan ilde ek sıcaklık dayanma sınırını aşar"
+  },
+  {
+   "urun": "mısır",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Zaten sıcak olan ilde ek sıcaklık dayanma sınırını aşar"
+  },
+  {
+   "urun": "ayçiçeği",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Zaten sıcak olan ilde ek sıcaklık dayanma sınırını aşar"
+  },
+  {
+   "urun": "domates",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Zaten sıcak olan ilde ek sıcaklık dayanma sınırını aşar"
+  },
+  {
+   "urun": "patates",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Zaten sıcak olan ilde ek sıcaklık dayanma sınırını aşar"
+  },
+  {
+   "urun": "pamuk",
+   "olcu": "sıcaklık",
+   "kayma": 0,
+   "aylar": [
+    7,
+    8
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Zaten sıcak olan ilde ek sıcaklık dayanma sınırını aşar"
+  },
+  {
+   "urun": "elma",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    4
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Ilık ilde ağaç erken uyanır, aynı don daha çok zarar verir"
+  },
+  {
+   "urun": "kiraz",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    4
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Ilık ilde ağaç erken uyanır, aynı don daha çok zarar verir"
+  },
+  {
+   "urun": "ceviz",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    4
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Ilık ilde ağaç erken uyanır, aynı don daha çok zarar verir"
+  },
+  {
+   "urun": "armut",
+   "olcu": "don günü",
+   "kayma": 0,
+   "aylar": [
+    4
+   ],
+   "ayrac": "uzun yıllar sıcaklığı",
+   "guclu": "yüksek",
+   "neden": "Ilık ilde ağaç erken uyanır, aynı don daha çok zarar verir"
+  }
+ ],
+ "kosul": {
+  "iklim": [
+   "bölgenin uzun yıllar yağışı",
+   "kurak bölgede etki daha büyük, yağışlı bölgede daha küçüktür"
+  ],
+  "toprak": [
+   "toprağın başlangıçtaki organik maddesi",
+   "organik maddesi düşük toprakta etki daha büyüktür"
+  ],
+  "besleme": [
+   "toprağın başlangıçtaki besin düzeyi",
+   "besini yetersiz toprakta etki artış yönünde, yeterli toprakta sıfıra yakındır"
+  ],
+  "koruma": [
+   "zararlı ya da hastalığın başlangıç yoğunluğu",
+   "yoğunluk yüksekken etki büyük, düşükken küçüktür"
+  ],
+  "sulama": [
+   "mevsim yağışı ve toprağın su tutması",
+   "su açığı büyük olan yerde etki daha büyüktür"
+  ],
+  "tahil": [
+   "toprak nemi ve bölgenin yağışı",
+   "nemi yetersiz bölgede etki daha büyüktür"
+  ],
+  "bahce": [
+   "çeşit ve uygulama zamanı",
+   "erken uygulamada etki daha büyüktür"
+  ],
+  "ekonomi": [
+   "işletme büyüklüğü",
+   "küçük işletmede etki daha büyüktür"
+  ],
+  "uzaktan": [
+   "parsel büyüklüğü ve bulutluluk",
+   "büyük ve açık parselde başarı daha yüksektir"
+  ],
+  "cesitlilik": [
+   "çevredeki doğal alan payı",
+   "doğal alanı az olan yerde etki daha büyüktür"
+  ],
+  "hayvan": [
+   "hayvanın başlangıç verimi ve mevsim",
+   "sıcak mevsimde ve yüksek verimli hayvanda etki daha büyüktür"
+  ],
+  "teknoloji": [
+   "işletme ve parsel büyüklüğü",
+   "büyük parselde etki daha büyüktür"
+  ]
+ },
+ "kume": {
+  "tahıl": [
+   "bugday",
+   "arpa",
+   "misir",
+   "celtik",
+   "sorgum",
+   "yulaf",
+   "cavdar",
+   "tritikale"
+  ],
+  "baklagil": [
+   "nohut",
+   "mercimek",
+   "fasulye",
+   "bakla",
+   "soya",
+   "yerfistigi"
+  ],
+  "yağ ve sanayi bitkisi": [
+   "aycicegi",
+   "kanola",
+   "pamuk",
+   "pancar",
+   "patates",
+   "susam",
+   "aspir"
+  ],
+  "meyvesi yenen sebze": [
+   "domates",
+   "biber",
+   "patlican",
+   "hiyar",
+   "karpuz",
+   "kavun"
+  ],
+  "yaprak ve soğan sebzesi": [
+   "sogan",
+   "sarimsak",
+   "marul",
+   "ispanak",
+   "lahana",
+   "havuc"
+  ],
+  "yumuşak ve sert çekirdekli meyve": [
+   "elma",
+   "armut",
+   "seftali",
+   "kayisi",
+   "kiraz",
+   "badem"
+  ],
+  "sert kabuklu meyve": [
+   "findik",
+   "ceviz",
+   "badem",
+   "antepfistigi"
+  ],
+  "sıcak iklim meyvesi": [
+   "zeytin",
+   "incir",
+   "nar",
+   "narenciye",
+   "uzum",
+   "muz"
+  ],
+  "geviş getiren hayvan": [
+   "sut_sigiri",
+   "besi_sigiri",
+   "buzagi",
+   "koyun",
+   "keci",
+   "manda"
+  ],
+  "kanatlı": [
+   "etlik",
+   "yumurta"
+  ]
+ }
+}

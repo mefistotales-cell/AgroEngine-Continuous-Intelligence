@@ -236,7 +236,7 @@ def test_arsive_yazan_her_tablo_siniflandi():
         "discovery_versions", "docs", "dogrulama", "dosya", "editorial_archive", "engine_test_evidence", "engines",
         "eslesme_inceleme", "evidence", "feedback", "gelis_budanan", "gelis_gecmisi", "gelis_kosulari", "gelis_ozeti",
         "gorev_eslesme", "gorev_gecmisi", "gorevler", "gorulme_gecmisi", "hipotez", "hipotez_sayac", "inceleme_eslesme",
-        "inceleme_kuyrugu", "islenen", "jobs", "kesif", "kesif_adaylari", "kosu", "kosular", "kunye", "login_attempts", "m", "news",
+        "inceleme_kuyrugu", "islenen", "jobs", "kesif", "kesif_adaylari", "kesif_bilgi", "kesif_hipotez", "kesif_konu", "kosu", "kosular", "kunye", "login_attempts", "m", "news",
         "observations", "orchestration_audit", "orchestration_runs", "orchestration_steps", "ortak_bellek", "otomatik_besleme",
         "ozet_bilgi", "profil", "proposals", "records", "regional_statistics", "research", "routes", "sayfa", "sayisal", "series",
         "sessions", "silinen_yazilar", "sinif_gecmisi", "site", "site_versions", "sozluk_onerisi", "system_settings", "t", "tuik_flows",
