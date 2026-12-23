@@ -20041,18 +20041,20 @@
         "cattle"
       ],
       "evidence": [
+        "https://doi.org/10.1016/j.agsy.2017.09.006",
         "https://www.lafranceagricole.fr/vache-allaitante/article/907816/la-france-peut-elle-engraisser-davantage-de-bovins"
       ],
       "evidence_publishers": [
+        "doi.org",
         "lafranceagricole.fr"
       ],
-      "evidence_domains": 1,
-      "confidence": "düşük",
+      "evidence_domains": 2,
+      "confidence": "orta",
       "confidence_if_independence_confirmed": "düşük",
       "independence": "editör doğrulamalı",
       "producer_groups": "belirlenmedi",
       "cukurova_priority": false,
-      "weak_evidence": true,
+      "weak_evidence": false,
       "status": "open",
       "requires_editor": true,
       "publishable": false,
@@ -20065,7 +20067,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-23",
+      "scientific_evidence": [
+        {
+          "doi": "10.1016/j.agsy.2017.09.006",
+          "url": "https://doi.org/10.1016/j.agsy.2017.09.006",
+          "title": "Yield gap analysis of feed-crop livestock systems: The case of grass-based beef production in France",
+          "year": 2017,
+          "venue": "Agricultural Systems",
+          "authors": [
+            "van der Linden, Aart",
+            "Oosting, Simon J.",
+            "van de Ven, Gerrie W.J.",
+            "Veysset, Patrick",
+            "de Boer, Imke J.M.",
+            "van Ittersum, Martin K."
+          ],
+          "cited_by": 13,
+          "term_overlap": 3,
+          "open_access": null,
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W2763568045"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
     },
     {
       "id": "80df3ba1cb824bb2",
