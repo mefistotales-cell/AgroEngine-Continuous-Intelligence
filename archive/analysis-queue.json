@@ -8,29 +8,29 @@
       "done": 13
     },
     "science": {
-      "done": 334,
-      "pending": 12
+      "done": 335,
+      "pending": 11
     }
   },
   "asama": {
     "rejected": 7,
-    "verification": 2,
-    "approved": 347,
-    "retry_wait": 12
+    "retry_wait": 12,
+    "verification": 1,
+    "approved": 348
   },
-  "pending": 14,
+  "pending": 13,
   "needs_editor": 7,
   "stale_pending": 0,
-  "oldest_pending_hours": 19.7,
+  "oldest_pending_hours": 24.0,
   "waiting": [
     {
       "task": "science|1ef797d10be274ce",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 7,
+      "attempts": 8,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 19.7
+      "hours": 24.0
     },
     {
       "task": "draft|033f344de45cc8fb",
@@ -39,7 +39,7 @@
       "attempts": 6,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; 'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da 'kaynak bulunamadı' yazılmalı; Sonuç bölümü yetersiz (53 karakter; en az 600): bulgu, önerilen karar, ek",
-      "hours": 19.6
+      "hours": 23.9
     },
     {
       "task": "draft|053f310590be999b",
@@ -48,7 +48,7 @@
       "attempts": 6,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; 'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da 'kaynak bulunamadı' yazılmalı; Sonuç bölümü yetersiz (230 karakter; en az 600): bulgu, önerilen karar, e",
-      "hours": 19.6
+      "hours": 23.9
     },
     {
       "task": "draft|1903d7a87452e7e6",
@@ -57,7 +57,7 @@
       "attempts": 6,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; 'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da 'kaynak bulunamadı' yazılmalı; Sonuç bölümü yetersiz (268 karakter; en az 600): bulgu, önerilen karar, e",
-      "hours": 19.6
+      "hours": 23.9
     },
     {
       "task": "draft|45e41d3a2d7547fb",
@@ -66,25 +66,25 @@
       "attempts": 6,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (393 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı",
-      "hours": 19.6
+      "hours": 23.9
     },
     {
       "task": "draft|6500564cb7308b64",
       "status": "pending",
-      "asama": "verification",
-      "attempts": 5,
-      "error_kind": "quality",
-      "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; 'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da 'kaynak bulunamadı' yazılmalı; Sonuç bölümü yetersiz (400 karakter; en az 600): bulgu, önerilen karar, e",
-      "hours": 19.6
+      "asama": "retry_wait",
+      "attempts": 6,
+      "error_kind": "ai",
+      "last_error": "Tüm sağlayıcılar başarısız — deepseek: deepseek deepseek-chat: geçersiz JSON",
+      "hours": 23.9
     },
     {
       "task": "draft|67b967853778f7f6",
       "status": "pending",
       "asama": "verification",
-      "attempts": 5,
+      "attempts": 6,
       "error_kind": "quality",
-      "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; 'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da 'kaynak bulunamadı' yazılmalı; Sonuç bölümü yetersiz (42 karakter; en az 600): bulgu, önerilen karar, ek",
-      "hours": 19.6
+      "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; 'Uyarlanırsa beklenen sonuçlar' bölümü yetersiz: kaynaklı 'senaryo:' etiketli sonuçlar ya da 'kaynak bulunamadı' yazılmalı; Sonuç bölümü yetersiz (9 karakter; en az 600): bulgu, önerilen karar, eks",
+      "hours": 23.9
     },
     {
       "task": "draft|6eb8f8b6d6911011",
@@ -93,7 +93,7 @@
       "attempts": 6,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (174 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi)",
-      "hours": 19.6
+      "hours": 23.9
     },
     {
       "task": "draft|ec4bfe301de68447",
@@ -102,7 +102,7 @@
       "attempts": 6,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Sonuç bölümü yetersiz (273 karakter; en az 600): bulgu, önerilen karar, eksik kanıt ve güven düzeyi yazılmalı; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi)",
-      "hours": 19.6
+      "hours": 23.9
     },
     {
       "task": "draft|fb998a44afad7f0e",
@@ -111,106 +111,97 @@
       "attempts": 7,
       "error_kind": "quality",
       "last_error": "Türkiye uyarlaması: kaynaklı bölge değerlendirmesi yok (0 bölge) ve 'kaynak bulunamadı' de yazılmamış; Türkiye uyarlaması: bölge adı geçen cümlede atıf yok (kaynaksız bölge değerlendirmesi): Bu nedenle Akdeniz, Ege, Marmara, Karadeniz, İç Anadolu, Doğu Anadolu ve Güneydoğu Anadolu bölgeleri için ayr",
-      "hours": 19.6
+      "hours": 23.9
     },
     {
       "task": "science|5e33e8a845ca9acc",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 5,
+      "attempts": 6,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 13.2
+      "hours": 17.5
     },
     {
       "task": "science|60c511e3cd7518d1",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 5,
+      "attempts": 6,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 13.2
+      "hours": 17.5
     },
     {
       "task": "science|9b7575fcb2558fac",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 5,
+      "attempts": 6,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 13.2
+      "hours": 17.5
     },
     {
       "task": "science|d2f660f5e306cae9",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 5,
+      "attempts": 6,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 13.2
+      "hours": 17.5
     },
     {
       "task": "science|deb62d2d0911bdb1",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 5,
+      "attempts": 6,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 13.2
+      "hours": 17.5
     },
     {
       "task": "science|19d71ce3698dd5ba",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 1,
+      "attempts": 2,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 0.2
-    },
-    {
-      "task": "science|89dd8211aa09b939",
-      "status": "pending",
-      "asama": "retry_wait",
-      "attempts": 1,
-      "error_kind": "network",
-      "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 0.2
-    },
-    {
-      "task": "science|79e87c6cfcdc80f9",
-      "status": "pending",
-      "asama": "retry_wait",
-      "attempts": 1,
-      "error_kind": "network",
-      "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 0.2
+      "hours": 4.5
     },
     {
       "task": "science|39abe53b4ef83c3f",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 1,
+      "attempts": 2,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 0.2
+      "hours": 4.5
+    },
+    {
+      "task": "science|79e87c6cfcdc80f9",
+      "status": "pending",
+      "asama": "retry_wait",
+      "attempts": 2,
+      "error_kind": "network",
+      "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
+      "hours": 4.5
     },
     {
       "task": "science|a2ff2761e8559394",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 1,
+      "attempts": 2,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 0.2
+      "hours": 4.5
     },
     {
       "task": "science|dcec6d8cd0c7fa29",
       "status": "pending",
       "asama": "retry_wait",
-      "attempts": 1,
+      "attempts": 2,
       "error_kind": "network",
       "last_error": "RuntimeError: OpenAlex: kalan günlük hak araştırma havuzuna ayrıldı, istek gönderilmedi",
-      "hours": 0.2
+      "hours": 4.5
     }
   ],
   "this_run": {

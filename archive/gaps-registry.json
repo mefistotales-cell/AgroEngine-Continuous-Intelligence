@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "gaps": [
     {
       "id": "30ef8733814997a7",
@@ -1181,7 +1181,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dhgm.meb.gov.tr/yayimlar/dergiler/Milli_Egitim_Dergisi/186.pdf",
@@ -1573,7 +1573,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-07",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.3389/fspas.2021.747821",
@@ -3153,7 +3153,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "turkey_pdf_check": "doğrulandı"
     },
     {
@@ -3780,7 +3780,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "6f2c912fe8e47633",
@@ -4559,7 +4559,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://emekyem.com.tr/buyukbas-yemleri-2/",
@@ -4643,7 +4643,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.agsy.2017.09.006",
@@ -5001,7 +5001,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://zeytin.org.tr/",
@@ -6552,6 +6552,110 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W3047527154"
+        }
+      ],
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+    },
+    {
+      "id": "c87ab1506e766a9f",
+      "agrovoc": [
+        "c_13551"
+      ],
+      "type": "practice_absent",
+      "title": "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues — Türkiye karşılığı bulunamadı",
+      "topic": "production",
+      "metric": null,
+      "subjects": [
+        "potato"
+      ],
+      "evidence": [
+        "https://doi.org/10.1007/s13399-023-03782-0",
+        "https://doi.org/10.1016/j.wasman.2023.07.032",
+        "https://www.potatopro.com/news/2026/chaincraft-secures-eur-158-million-financing-circular-fatty-acid-plant-using-potato"
+      ],
+      "evidence_publishers": [
+        "doi.org",
+        "potatopro.com"
+      ],
+      "evidence_domains": 2,
+      "confidence": "orta",
+      "confidence_if_independence_confirmed": "düşük",
+      "independence": "editör doğrulamalı",
+      "producer_groups": "belirlenmedi",
+      "cukurova_priority": true,
+      "weak_evidence": false,
+      "status": "open",
+      "requires_editor": true,
+      "publishable": false,
+      "development_url": "https://www.potatopro.com/news/2026/chaincraft-secures-eur-158-million-financing-circular-fatty-acid-plant-using-potato",
+      "development_title": "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues",
+      "development_region": "Dünya",
+      "development_published": "2026-12-20",
+      "world_titles": [
+        "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues"
+      ],
+      "absence_signal_only": true,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261223T121348Z"
+        },
+        {
+          "url": "https://wikifarmer.com/library/tr/article/patates",
+          "domain": "wikifarmer.com",
+          "title": "Patates - Wikifarmer",
+          "turkish_domain": false,
+          "last_seen": "20261223T121348Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
+      "scientific_evidence": [
+        {
+          "doi": "10.1007/s13399-023-03782-0",
+          "url": "https://doi.org/10.1007/s13399-023-03782-0",
+          "title": "Towards maximum value creation from potato protein liquor: volatile fatty acids production from fungal cultivation effluent",
+          "year": 2023,
+          "venue": "Biomass Conversion and Biorefinery",
+          "authors": [
+            "Sapmaz, Tugba",
+            "Uwineza, Clarisse",
+            "Mahboubi, Amir",
+            "De Wever, Heleen",
+            "Koseoglu-Imer, Derya Y.",
+            "Taherzadeh, Mohammad J."
+          ],
+          "cited_by": 6,
+          "term_overlap": 3,
+          "open_access": "https://link.springer.com/content/pdf/10.1007/s13399-023-03782-0.pdf",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4316127574"
+        },
+        {
+          "doi": "10.1016/j.wasman.2023.07.032",
+          "url": "https://doi.org/10.1016/j.wasman.2023.07.032",
+          "title": "Membrane bioreactor assisted volatile fatty acids production from agro-industrial residues for ruminant feed application",
+          "year": 2023,
+          "venue": "Waste Management",
+          "authors": [
+            "Parchami, Milad",
+            "Uwineza, Clarisse",
+            "Ibeabuchi, Onyinyechi H.",
+            "Rustas, Bengt-Ove",
+            "Taherzadeh, Mohammad J.",
+            "Mahboubi, Amir"
+          ],
+          "cited_by": 28,
+          "term_overlap": 3,
+          "open_access": "https://doi.org/10.1016/j.wasman.2023.07.032",
+          "crossref_verified": true,
+          "correction_notice": false,
+          "openalex": "https://openalex.org/W4385603499"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -8572,7 +8676,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/tr/pub/bahce/article/1809431",
@@ -9183,7 +9287,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.71317/kjard.2.11.2026.1137",
@@ -10604,7 +10708,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://tarimmemleketi.com/findik-cesitleri",
@@ -11130,7 +11234,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.1111/jbg.70089",
@@ -11863,7 +11967,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/223192",
@@ -12039,7 +12143,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "2379bd368076790d",
@@ -12523,7 +12627,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "2a14fa10bdc5f86b",
@@ -13550,7 +13654,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/download/article-file/3698712",
@@ -13752,7 +13856,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.patates.net.tr/patates",
@@ -13955,7 +14059,7 @@
       "publishable": false,
       "known_data_gap": true,
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "3df5c0edadf14a5d",
@@ -16520,7 +16624,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://dergipark.org.tr/en/pub/adyusbd/article/16506",
@@ -16911,7 +17015,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "5f87bf78768e59fd",
@@ -17384,7 +17488,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.cropscience.bayer.com.tr/turkiye/urunlerimiz/urun-ayrintisi.html/fungicides/lusen_sc_500.html",
@@ -18404,7 +18508,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "69b56ca2056fc726",
@@ -19002,7 +19106,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.ecolmodel.2026.111944",
@@ -19884,7 +19988,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.5897/ijlp2026.0888",
@@ -20059,7 +20163,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.segmen.com.tr/bal",
@@ -20242,7 +20346,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://hasata.com.tr/mercimek",
@@ -20426,7 +20530,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.3390/jof12120944",
@@ -20515,7 +20619,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.9787/kjbs.2026.58.4.501",
@@ -20547,25 +20651,25 @@
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
       "possible_turkey_counterparts": [
         {
-          "url": "https://dergipark.org.tr/en/download/article-file/253443",
+          "url": "https://dergipark.org.tr/en/download/article-file/223192",
           "domain": "dergipark.org.tr",
-          "title": "türkiye'de yerfıstığı tarımında teknik ve ekonomik etkinlik - DergiPark",
+          "title": "Türkiye'de Yerfıstığı (Arachis hypogaea L.) - DergiPark",
           "turkish_domain": true,
-          "last_seen": "20261223T161843Z"
-        },
-        {
-          "url": "https://tazehayat.com.tr/yer-fistigi-yetistiriciligi/",
-          "domain": "tazehayat.com.tr",
-          "title": "Yer Fıstığı Yetiştiriciliği: Ekim, Bakım ve Hasat - Taze Hayat",
-          "turkish_domain": true,
-          "last_seen": "20261223T161843Z"
+          "last_seen": "20261223T173736Z"
         },
         {
           "url": "https://tyhm.cu.edu.tr/cu/brosurler/yerfistigi-yetistiriciligi",
           "domain": "tyhm.cu.edu.tr",
           "title": "Yerfıstığı Yetiştiriciliği",
           "turkish_domain": true,
-          "last_seen": "20261223T161843Z"
+          "last_seen": "20261223T173736Z"
+        },
+        {
+          "url": "https://www.osmaniye.gov.tr/basinda-osmaniye-yer-fistigi",
+          "domain": "osmaniye.gov.tr",
+          "title": "Basında Osmaniye Yer Fıstığı",
+          "turkish_domain": true,
+          "last_seen": "20261223T173736Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
@@ -20692,7 +20796,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.59122/ejwst908",
@@ -21002,7 +21106,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.14719/pst.16037",
@@ -21084,7 +21188,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.patates.net.tr/patates",
@@ -21755,7 +21859,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.3390/agriculture16232692",
@@ -21981,7 +22085,7 @@
         }
       ],
       "first_seen": "2026-12-06",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "94c93ad5e968a188",
@@ -22595,7 +22699,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.1080/10942912.2022.2087674",
@@ -22813,7 +22917,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://www.sekerbank.com.tr/",
@@ -23350,7 +23454,31 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://dergipark.org.tr/tr/pub/derim/article/339252",
+          "domain": "dergipark.org.tr",
+          "title": "Edranol, Ettinger ve Wurtz avokado çeşitlerinin hasat dönemleri ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T203648Z"
+        },
+        {
+          "url": "https://www.akdenizhazinesi.com.tr/turkiyede-avokado-hasat-takvimi-7-cesit-12-ay-gazipasadan-dogru-bilgi/",
+          "domain": "akdenizhazinesi.com.tr",
+          "title": "Türkiye'de Avokado Hasat Takvimi: 7 Çeşit, 12 Ay, Gazipaşa'dan ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T203648Z"
+        },
+        {
+          "url": "https://www.alanyapostasi.com.tr/avokado-hasat-tarihleri-tek-tek-acikladi-alanyada-bunu-yapan-yandi",
+          "domain": "alanyapostasi.com.tr",
+          "title": "Avokado hasat tarihleri tek tek açıkladı, Alanya'da bunu yapan yandı",
+          "turkish_domain": true,
+          "last_seen": "20261223T203648Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "a44cfc232cb3c4a0",
@@ -23541,7 +23669,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://devo.com.tr/kategori/posterler",
@@ -23606,7 +23734,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.3390/agriengineering8120531",
@@ -23719,7 +23847,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.heliyon.2026.e45793",
@@ -24251,7 +24379,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.35381/r.k.v5i9.625",
@@ -25015,7 +25143,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "b80e2d51b28ec99c",
@@ -25143,7 +25271,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "http://www.itimatsut.com.tr/",
@@ -25206,7 +25334,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.1016/j.sajb.2026.12.023",
@@ -27290,7 +27418,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "c63561296267033e",
@@ -27327,7 +27455,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.3389/fsufs.2026.1997231",
@@ -27536,110 +27664,6 @@
           "crossref_verified": true,
           "correction_notice": false,
           "openalex": "https://openalex.org/W7242645611"
-        }
-      ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
-    },
-    {
-      "id": "c87ab1506e766a9f",
-      "agrovoc": [
-        "c_13551"
-      ],
-      "type": "practice_absent",
-      "title": "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues — Türkiye karşılığı bulunamadı",
-      "topic": "production",
-      "metric": null,
-      "subjects": [
-        "potato"
-      ],
-      "evidence": [
-        "https://doi.org/10.1007/s13399-023-03782-0",
-        "https://doi.org/10.1016/j.wasman.2023.07.032",
-        "https://www.potatopro.com/news/2026/chaincraft-secures-eur-158-million-financing-circular-fatty-acid-plant-using-potato"
-      ],
-      "evidence_publishers": [
-        "doi.org",
-        "potatopro.com"
-      ],
-      "evidence_domains": 2,
-      "confidence": "orta",
-      "confidence_if_independence_confirmed": "düşük",
-      "independence": "editör doğrulamalı",
-      "producer_groups": "belirlenmedi",
-      "cukurova_priority": true,
-      "weak_evidence": false,
-      "status": "open",
-      "requires_editor": true,
-      "publishable": false,
-      "development_url": "https://www.potatopro.com/news/2026/chaincraft-secures-eur-158-million-financing-circular-fatty-acid-plant-using-potato",
-      "development_title": "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues",
-      "development_region": "Dünya",
-      "development_published": "2026-12-20",
-      "world_titles": [
-        "ChainCraft Secures EUR 158 Million in Financing for Circular Fatty Acid Plant Using Potato Residues"
-      ],
-      "absence_signal_only": true,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
-      "possible_turkey_counterparts": [
-        {
-          "url": "https://www.patates.net.tr/patates",
-          "domain": "patates.net.tr",
-          "title": "Patates",
-          "turkish_domain": true,
-          "last_seen": "20261223T121348Z"
-        },
-        {
-          "url": "https://wikifarmer.com/library/tr/article/patates",
-          "domain": "wikifarmer.com",
-          "title": "Patates - Wikifarmer",
-          "turkish_domain": false,
-          "last_seen": "20261223T121348Z"
-        }
-      ],
-      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
-      "scientific_evidence": [
-        {
-          "doi": "10.1007/s13399-023-03782-0",
-          "url": "https://doi.org/10.1007/s13399-023-03782-0",
-          "title": "Towards maximum value creation from potato protein liquor: volatile fatty acids production from fungal cultivation effluent",
-          "year": 2023,
-          "venue": "Biomass Conversion and Biorefinery",
-          "authors": [
-            "Sapmaz, Tugba",
-            "Uwineza, Clarisse",
-            "Mahboubi, Amir",
-            "De Wever, Heleen",
-            "Koseoglu-Imer, Derya Y.",
-            "Taherzadeh, Mohammad J."
-          ],
-          "cited_by": 6,
-          "term_overlap": 3,
-          "open_access": "https://link.springer.com/content/pdf/10.1007/s13399-023-03782-0.pdf",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4316127574"
-        },
-        {
-          "doi": "10.1016/j.wasman.2023.07.032",
-          "url": "https://doi.org/10.1016/j.wasman.2023.07.032",
-          "title": "Membrane bioreactor assisted volatile fatty acids production from agro-industrial residues for ruminant feed application",
-          "year": 2023,
-          "venue": "Waste Management",
-          "authors": [
-            "Parchami, Milad",
-            "Uwineza, Clarisse",
-            "Ibeabuchi, Onyinyechi H.",
-            "Rustas, Bengt-Ove",
-            "Taherzadeh, Mohammad J.",
-            "Mahboubi, Amir"
-          ],
-          "cited_by": 28,
-          "term_overlap": 3,
-          "open_access": "https://doi.org/10.1016/j.wasman.2023.07.032",
-          "crossref_verified": true,
-          "correction_notice": false,
-          "openalex": "https://openalex.org/W4385603499"
         }
       ],
       "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
@@ -28254,7 +28278,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "d3606eed44019223",
@@ -28900,7 +28924,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.47163/agrociencia.v61i1.3716",
@@ -29081,7 +29105,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://afyondomates.com/",
@@ -29257,7 +29281,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "possible_turkey_counterparts": [
         {
           "url": "https://zeytin.org.tr/",
@@ -30208,7 +30232,7 @@
         }
       ],
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-24"
     },
     {
       "id": "f3873712fa35c6ae",
@@ -30357,7 +30381,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.5219/1941",
@@ -30645,7 +30669,7 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
       "scientific_evidence": [
         {
           "doi": "10.3389/frai.2026.1954661",
