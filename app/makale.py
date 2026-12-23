@@ -4,7 +4,7 @@ Editör isteği (22 Aralık 2026, son hâli): "Kaynaklar sayfanın ortasında ve
 sorunlar, nedenler, çözümler, öneriler." Yazı bir sorunla açılır, nedenlerini izler, çözüme ve Türkiye'ye varır, önerilerle biter.
 Öz, anahtar kelime, yöntem bölümü ve ayrı Türkiye özeti yoktur: hepsi aynı bilgiyi yineliyordu.
 
-Düzen: giriş, plana göre bölümler, kapanış, Kaynaklar. Bölüm başlıklarını kod koyar (BASLIKLAR). Model, araştırma bilgisi veren cümleye
+Düzen: giriş, plana göre bölümler, kapanış, Kaynaklar. Okura ara başlıksız, kesintisiz gider; başlık, etiket ve anahtar kelime satırını kod siler (basliksiz). Model, araştırma bilgisi veren cümleye
 kaynağını [n] ile yazar; kod bunu denetimde kullanır, okura giden metinden siler. Kaynaklar yalnız en sonda ve birer kez durur.
 
 Doğruluk sınırı:
@@ -22,7 +22,6 @@ sorunları). Yayın yoktur.
 """
 from __future__ import annotations
 
-from collections import Counter
 import json
 import re
 import time
@@ -35,16 +34,17 @@ from app.yenilik_takibi import _json, kaynaksiz_sayilar
 
 V2_KATMAN = "Yapay zekâ analiz katmanı"
 BICIM = "anlati-1"  # yazı biçimi kuyruk anahtarına girer: biçim değişince eski biçimdeki yazılar yeniden yazılır
-EN_AZ_YAZI, EN_COK_YAZI, EN_AZ_BOLUM, EN_COK_TUR = 2500, 9000, 200, 3
+EN_AZ_YAZI, EN_COK_YAZI, EN_AZ_BOLUM, EN_COK_TUR = 2400, 9000, 200, 3
 BASLIK_SINIRI = (20, 160)
 TEKRAR_ORANI, TEKRAR_SOZCUK = 0.7, 6  # iki cümlenin ortak sözcük payı ve sayısı: üstündeyse aynı bilgi yineleniyordur
 # Onarım: birkaç kusurlu cümle yüzünden yazının tamamı atılmaz, cümle çıkarılır (onar). Çok cümle kusurluysa yazar yeniden yazar.
 AZ_CIKARMA, EN_COK_CIKARMA = 2, 0.2
 EN_COK_BOSLUK, BOS_PARAGRAF = 4, 90  # bundan çok cümlesi çıkan ya da tek kısa cümlelik paragrafı kalan yazı tamamlanır (bosluk)
-USLUP = ("Rapor dili var", "Açılmamış kısaltma var", '"-mıştır, -maktadır"')  # doğruluk değil üslup kusuru: son turda yazıyı düşürmez, editöre not olur
+USLUP = ('"-mıştır, -maktadır"')  # doğruluk değil üslup kusuru: son turda yazıyı düşürmez, editöre not olur
 DENETIM_BOYU, DENETIM_CIKTI = 20000, 2500  # denetçinin yazıyı kesilmeden okuduğu istek (karakter) ve cevap payı
 OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
 
+# Bölüm adları yazıya girmez; yalnız editör notunda, hangi bölümün hangi kaynağa dayandığını söylerken geçer.
 BASLIKLAR = {"bulgular": "Kayıtların gösterdiği", "neden": "Sorunun nedenleri", "cozum": "Çözüm", "turkiye": "Türkiye'de uygulanırsa", "uygulama": "Öneriler"}
 _TURKIYE = "; ilk yıl, izleyen yıllar ve yaygınlaştıkça sonucun nasıl gelişeceği"
 # Yazı planı: bölüm türü → ne anlatılır. Bütün bölümler zorunludur ve bu sırayla yazılır.
@@ -83,7 +83,7 @@ SISTEM = (
     "- Yazının tek bir ipi vardır: bir sorun ortaya çıkar, nedenleri birbirini doğurur, çözüm bu zinciri bir yerinden kırar, Türkiye'de ne "
     "değişeceği görülür, yapılacaklar sıralanır. Her paragraf öncekinin bıraktığı yerden başlar; bölümler çıkarılsa bile yazı kopmadan okunur.\n"
     "- Aynı düşünceyi iki kaynak destekliyorsa tek cümlede birleştir ve ikisine de atıf ver [1, 3]; ardışık iki cümlede aynı şeyi söyleme.\n"
-    "- Kaynaklardaki kısaltmayı (CSB, PSM, LSTM gibi) metne taşıma; Türkçe adını yaz. Çok geçecekse ilk seferde adının yanında ayraç içinde ver.\n"
+    "- Kaynaklardaki kısaltmayı (WP, RB, DI, CSB gibi) yazıya taşıma, ayraç içinde de verme; her seferinde Türkçe adını yaz: su verimliliği, yükseltilmiş sırt, kısıntılı sulama.\n"
     "- Giriş tarladan, ahırdan ya da pazardan somut bir durumla açılır ve sorunu hissettirir. Hayalî kişi, köy, tarih ve konuşma uydurma.\n"
     "- Sade ve canlı dil: kısa cümlelerle orta boy cümleleri karıştır, \"azaldı, arttı, çıktı\" gibi yalın geçmiş zaman kullan. \"-mıştır, "
     "-maktadır\" ile biten rapor dili, övgü ve ünlem yok. Teknik terimi günlük sözle anlat.\n"
@@ -97,7 +97,9 @@ SISTEM = (
     "- Araştırma bilgisi veren cümlenin sonuna, noktadan önce, dayandığı kaynağın numarasını yaz: [1] ya da [1, 3]. Bu işaret yalnız denetim "
     "içindir, sistem okura göstermeden siler; cümleyi işaret olmadan da okunacak biçimde kur.\n"
     "- İngilizce sözcük ve yayın başlığı yazma. Hektar yerine dekar kullan; kaynakta verilen birim karşılığını aynen al, kendin hesap yapma.\n"
-    "- Düz paragraf yaz; madde işareti, liste ve tablo kullanma. Bölüm başlığı yazma, başlıkları sistem koyar.\n"
+    "- Düz paragraf yaz; madde işareti, liste ve tablo kullanma. Yazı okura başlıksız, kesintisiz gider: bölüm başlığı ve etiket yazma. \"Giriş\", \"Özet\", "
+    "\"Anahtar kelimeler\", \"Materyal ve yöntem\", \"Bulgular\", \"Sonuç\", \"Öneriler\", \"Türkiye'de uygulanırsa\" yazının hiçbir yerinde geçmez. Kaynak özetindeki "
+    "anahtar kelime listesini taşıma. Her bölümün ilk cümlesi önceki bölümün son düşüncesinden doğar.\n"
     "DOĞRULUK\n"
     "- Araştırmayla ilgili her bilgi ve her sayı kaynaklarda geçmeli. Kaynakta olmayan sayı, ülke, ürün, kurum kararı ve fiyat yazma.\n"
     "- Kaynak bir ilişki bildiriyorsa neden-sonuç diye yazma. Laboratuvar ya da sera sonucunu tarla sonucu gibi yazma. Abartma.\n"
@@ -149,11 +151,11 @@ DENETIM = (
     "The draft may be one part of a longer article; do not report missing parts, missing citations or missing references."
 )
 
-# Okurun bildiği kısaltmalar; ötekiler ilk geçtiği yerde Türkçe adıyla yazılır: "pamuk çekirdeği yan ürünü (CSB)".
+# Okurun bildiği kısaltmalar; ötekilerin yerine her zaman Türkçe adı yazılır: "pamuk çekirdeği yan ürünü".
 KISALTMA = re.compile(r"(?<![\w-])[A-ZÇĞİÖŞÜ]{2,}(?![\w-])")  # rakamlılar (CO2, çeşit adı) kısaltma sayılmaz
 BILINEN = frozenset("ABD AB BM TÜİK TMO DSİ TARSİM ÇKS TKDK TİGEM TAGEM TZOB TÜBİTAK KOBİ KDV ÖTV GAP FAO OECD NASA TL USD GPS UV LED DNA RNA GDO İHA SMS "
                     "NPK II III IV".split())
-AYRAC_KISALTMA = re.compile(r"\s*\(([A-ZÇĞİÖŞÜ]{2,})(?:\s*[+/-]\s*[A-ZÇĞİÖŞÜ]+\d*)*\)")
+AYRAC_KISALTMA = re.compile(r"\s*\(([A-ZÇĞİÖŞÜ]{2,})(?:\s*[+/,;-]\s*[A-ZÇĞİÖŞÜ]+\d*)*\)")
 KUCUK_SOZCUK = frozenset("a an and as at by for from in into of on or the to under with via ve ile için".split())
 
 # Süzgeç desenleri küçük harfe çevrilmiş metinde aranır (Türkçe İ/I).
@@ -195,7 +197,18 @@ MADDE = re.compile(r"^\s*(?:[-•*–]|\d+[.)])\s", re.M)
 ABARTI = re.compile(r"mucize|devrim (?:niteliğ|yarat)|çığır aç|kesin çözüm|garanti ed")
 # Yayını anlatan rapor cümlesi ("bu makalede incelenmiştir"): yazı olayı anlatır.
 RAPOR_DILI = re.compile(r"(?<!\w)(?:bu|bir|söz konusu|incelenen|ana|ilk|ikinci|başka bir) (?:makale|derleme|çalışma|araştırma|inceleme|yayın)(?:da|de|nın|nin|ya|ye|ın|sında)?(?!\w)|"
-                        r"araştırmacılara göre|literatür|anahtar kelime|materyal ve yöntem|meta-?analiz|amaçlan(?:mış|dı)")
+                        r"araştırmacılara göre|literatür|meta-?analiz|amaçlan(?:mış|dı)")
+# Tez kalıbı (editör, 23 Aralık 2026: "Anahtar kelimeler yazının arasında çıkıyor", "materyal yöntem falan yazmasın"): kod satırı ve etiketi
+# siler, cümlenin içinde anılıyorsa cümle çıkar.
+_ANAHTAR = r"(?:anahtar (?:kelime|sözcük|söz)(?:ler)?|key\s?words?)"
+_ETIKET = (r"(?:giriş|özet|amaç|kapsam|(?:materyal|malzeme|gereç)(?:ler)?(?: ve |/)(?:metot|metod|yöntem)(?:lar|ler)?|materyal|metot|metod|yöntem(?:ler)?|bulgular(?: ve tartışma)?|"
+           r"kayıtların gösterdiği|tartışma(?: ve sonuç)?|sonuç(?:lar)?(?: ve (?:öneriler|tartışma|değerlendirme))?|(?:sorunun )?nedenler(?:i)?|sorun|çözüm(?:ler)?|öneri(?:ler)?|"
+           r"türkiye['’]de uygulan(?:ırsa|ması|abilirlik)|uygulanabilirlik|uygulama|kapanış|değerlendirme|kaynaklar|kaynakça|abstract|introduction|materials? and methods?|methods?|"
+           r"results?(?: and discussion)?|discussion|conclusions?)")
+_ANAHTAR_SATIRI = re.compile(rf"(?:(?<=^)|(?<=[\n.!?;:)\]])\s*)[ \t#*_]*{_ANAHTAR}[*_ ]*[:：][^\n]*", re.I)
+_BASLIK_SATIRI = re.compile(rf"^[ \t#*_]*(?:(?:\d+(?:\.\d+)*|[ivx]+)[.)]\s*)?{_ETIKET}[ \t*_:：.]*$\n?", re.I | re.M)
+_ONDEKI_ETIKET = re.compile(rf"(?P<once>^|[\n.!?]\s+)[#*_]*(?:(?:\d+(?:\.\d+)*|[ivx]+)[.)]\s*)?{_ETIKET}[*_ ]*[:：][*_ ]*(?P<harf>\w)", re.I)
+TEZ_SOZU = re.compile(rf"(?<!\w)(?:{_ANAHTAR}(?!\w)|(?:materyal|gereç)(?:ler)?(?: ve |/)(?:metot|metod|yöntem))")
 RESMI_KIP = re.compile(r"(?:m[ıiuü]ş|makta|mekte)[dt][ıiuü]r\W*$")
 EN_COK_RESMI = 0.2  # rapor kipiyle biten cümle payı
 INGILIZCE = re.compile(r"(?<!\w)(?:the|and|with|from|of|study|results)(?!\w)")
@@ -222,8 +235,27 @@ def atifsiz(metin: str) -> str:
 METINLER = ("baslik", "giris", "sonuc")
 
 
+def basliksiz(metin: str) -> str:
+    """Yazıyı bölen satırları siler: "Anahtar kelimeler: ..." satırı, tek başına duran bölüm başlığı, "Giriş:" gibi etiket. Cümleler kalır."""
+    # I/İ büyük harfli başlıkta da tanınsın diye arama, uzunluğu değişmeyen küçük harfli kopyada yapılır.
+    kucuk = lambda t: "".join({"I": "ı", "İ": "i"}.get(c, c.lower() if len(c.lower()) == 1 else c) for c in t)
+
+    def sil(desen, t, yerine=lambda m, t: ""):
+        parca, son = [], 0
+        for m in desen.finditer(kucuk(t)):
+            parca += [t[son:m.start()], yerine(m, t)]
+            son = m.end()
+        return "".join([*parca, t[son:]])
+
+    def etiket(m, t):
+        harf = t[m.start("harf"):m.end("harf")]
+        return t[m.start("once"):m.end("once")] + ("İ" if harf == "i" else harf.upper())
+    metin = sil(_ONDEKI_ETIKET, sil(_BASLIK_SATIRI, sil(_ANAHTAR_SATIRI, metin)), etiket)
+    return re.sub(r"\n{3,}", "\n\n", re.sub(r"[ \t]+\n", "\n", metin)).strip()
+
+
 def coz(metin):
-    """Model cevabının biçimi; içeriği suzgec denetler."""
+    """Model cevabının biçimi; içeriği suzgec denetler. Bölüm başlığı, etiket ve anahtar kelime satırı burada silinir (basliksiz)."""
     v = _json(metin)
     if not v or not all(isinstance(v.get(k), str) and v[k].strip() for k in METINLER):
         return None
@@ -234,29 +266,31 @@ def coz(metin):
     for x in b:
         if not isinstance(x, dict) or not all(isinstance(x.get(a), str) and x[a].strip() for a in ("tur", "metin")):
             return None
-        bolumler.append({**{a: x[a].strip() for a in ("tur", "metin")}, "kaynak": atiflar(x["metin"])})
+        duz = basliksiz(x["metin"])
+        if not duz:
+            return None
+        bolumler.append({"tur": x["tur"].strip(), "metin": duz, "kaynak": atiflar(duz)})
     ilgisiz = v.get("ilgisiz_kaynak") if isinstance(v.get("ilgisiz_kaynak"), list) else []
-    return {**{k: v[k].strip() for k in METINLER}, "bolumler": bolumler, "ilgisiz_kaynak": sorted({n for n in ilgisiz if type(n) is int})}
+    giris, sonuc = basliksiz(v["giris"]), basliksiz(v["sonuc"])
+    if not giris or not sonuc:
+        return None
+    return {"baslik": v["baslik"].strip(), "giris": giris, "sonuc": sonuc, "bolumler": bolumler, "ilgisiz_kaynak": sorted({n for n in ilgisiz if type(n) is int})}
 
 
 def govde(y) -> str:
-    """Yazının tamamı: giriş ve kapanış başlıksız akar, bölüm başlıkları sabittir."""
-    return "\n\n".join([y["giris"], *(f"{BASLIKLAR.get(b['tur'], b['tur'])}\n{b['metin']}" for b in y["bolumler"]), y["sonuc"]])
+    """Yazının tamamı, baştan sona kesintisiz akar: ara başlık yoktur (editör, 23 Aralık 2026)."""
+    return "\n\n".join([y["giris"], *(b["metin"] for b in y["bolumler"]), y["sonuc"]])
 
 
-def acilmamis(metin: str) -> list[str]:
-    """Türkçe adı verilmeden kullanılan kısaltmalar: ilk geçtiği yer ayraç içi değilse okur ne olduğunu bilemez."""
-    ilk = {}
-    for m in KISALTMA.finditer(metin):
-        ilk.setdefault(m.group(0), m.start())
-    return [k for k, i in ilk.items() if k not in BILINEN and not (i and metin[i - 1] == "(")]
+def kisaltmalar(metin: str) -> list[str]:
+    """Okurun bilmediği kısaltmalar (WP, RB, DI). Editör (23 Aralık 2026): Türkçe adı verilmiş olsa da yazıda geçmez."""
+    return [k for k in dict.fromkeys(KISALTMA.findall(metin)) if k not in BILINEN]
 
 
-def _gereksiz_kisaltma(y: dict) -> dict:
-    """Ayraç içinde bir kez geçip bir daha kullanılmayan kısaltmayı siler: "artık bırakılan parsellerde (PBB+R)"."""
-    say = Counter(KISALTMA.findall(re.sub(r"[+/-]", " ", govde(y))))
-    sil = lambda metin: AYRAC_KISALTMA.sub(lambda m: "" if m.group(1) not in BILINEN and say[m.group(1)] == 1 else m.group(0), metin)
-    return {**y, "giris": sil(y["giris"]), "sonuc": sil(y["sonuc"]), "bolumler": [{**b, "metin": sil(b["metin"])} for b in y["bolumler"]]}
+def _ayrac_kisaltmasiz(y: dict) -> dict:
+    """Türkçe adın yanına konan kısaltmayı siler: "yükseltilmiş sırt (RB)" → "yükseltilmiş sırt"."""
+    sil = lambda metin: AYRAC_KISALTMA.sub(lambda m: m.group(0) if m.group(1) in BILINEN else "", metin)
+    return {**y, "baslik": sil(y["baslik"]), "giris": sil(y["giris"]), "sonuc": sil(y["sonuc"]), "bolumler": [{**b, "metin": sil(b["metin"])} for b in y["bolumler"]]}
 
 
 def baslik_bicimi(ad: str) -> str:
@@ -288,10 +322,10 @@ def tekrarlar(metin: str) -> list[str]:
     return out
 
 
-def _cumle_onar(c: str, plan: str, izinli: str, onceki: list) -> str:
+def _cumle_onar(c: str, plan: str, izinli: str, onceki: list, son: bool = False) -> str:
     """Kusurlu cümle için boş metin, sağlam cümle için kendisi."""
     kucuk, duz = _kucuk(c), atifsiz(c)
-    if ("?" in c or EKSIK.search(kucuk) or KIYAS.search(kucuk) or INGILIZCE.search(kucuk) or (TURKIYE.search(kucuk) and TURKIYE_HUKUM.search(kucuk))
+    if ("?" in c or TEZ_SOZU.search(kucuk) or (son and (RAPOR_DILI.search(kucuk) or kisaltmalar(duz))) or EKSIK.search(kucuk) or KIYAS.search(kucuk) or INGILIZCE.search(kucuk) or (TURKIYE.search(kucuk) and TURKIYE_HUKUM.search(kucuk))
             or (plan == "kesif" and NEDEN_HUKMU.search(kucuk)) or kaynaksiz_sayilar([duz], izinli) or tekrarlar("\n".join([*onceki, duz]))[-1:] == [duz]):
         return ""
     onceki.append(duz)
@@ -323,15 +357,16 @@ def _cikar(y: dict, islem) -> tuple[dict, list[str]]:
     return {**y, "giris": giris, "bolumler": bolumler, "sonuc": metin("sonuc", y["sonuc"])}, cikan
 
 
-def onar(y: dict, plan: str, kaynaklar: list[dict], notlar: str = "") -> tuple[dict, list[str]]:
+def onar(y: dict, plan: str, kaynaklar: list[dict], notlar: str = "", son: bool = False) -> tuple[dict, list[str]]:
     """Kusuru cümlede duran yazıyı kod onarır: kaynaksız sayı, soru, kaynak yokluğu, kesin hüküm ve yineleme taşıyan cümle çıkar; sayısı
-    tek bir kaynakta geçen cümleye o kaynağın numarası eklenir (denetçi eşleşmeyi ayrıca denetler). Hiçbir cümle eklenmez ya da değişmez."""
+    tek bir kaynakta geçen cümleye o kaynağın numarası eklenir (denetçi eşleşmeyi ayrıca denetler). Hiçbir cümle eklenmez ya da değişmez.
+    son: son düzeltme turu; yazarın düzeltmediği "bu derleme ... inceledi" cümlesi ve kısaltmalı cümle de çıkar (önceki turlarda yazar kendisi düzeltir)."""
     metinler = {k["no"]: _kaynak_metni(k) for k in kaynaklar}
     izinli, onceki = " ".join([*metinler.values(), notlar]), []
     anilan = {b["tur"]: " ".join([*(metinler.get(n, "") for n in b["kaynak"]), notlar]) for b in y["bolumler"]}
 
     def islem(alan, c):
-        c = _cumle_onar(c, plan, izinli, onceki)
+        c = _cumle_onar(c, plan, izinli, onceki, son)
         if c and alan in anilan and (baska := kaynaksiz_sayilar([atifsiz(c)], anilan[alan])):
             nerede = [n for n, m in metinler.items() if not kaynaksiz_sayilar(baska, m)]
             if len(nerede) == 1:
@@ -388,9 +423,12 @@ def suzgec(y, plan: str, kaynaklar: list[dict], notlar: str = "") -> list[str]:
     tekrar = tekrarlar(metin)
     if tekrar:
         sorun.append("Aynı bilgi birden çok kez yazılmış; yinelenen cümleyi çıkar: " + " | ".join(c[:140] for c in tekrar[:3]))
-    kisa_ad = acilmamis(metin)
+    kisa_ad = kisaltmalar(tam)
     if kisa_ad:
-        sorun.append("Açılmamış kısaltma var; Türkçe adını yaz, kısaltmayı ancak sonra da kullanacaksan ayraç içinde ver: " + ", ".join(kisa_ad[:6]))
+        sorun.append("Kısaltma var; her geçtiği yerde Türkçe adını yaz: " + ", ".join(kisa_ad[:6]))
+    tez = [c for c in cumle if TEZ_SOZU.search(_kucuk(c))]
+    if tez:
+        sorun.append("Tez kalıbı var (anahtar kelime, materyal ve yöntem); çıkar, olayı anlat: " + " | ".join(c[:140] for c in tez[:3]))
     rapor = [c for c in cumle if RAPOR_DILI.search(_kucuk(c))]
     if rapor:
         sorun.append("Rapor dili var; yayını değil olayı anlat: " + " | ".join(c[:140] for c in rapor[:3]))
@@ -473,7 +511,7 @@ def _denetim_parcalari(y, kaynaklar) -> list[tuple[str, dict]]:
     parcalar, grup = [], []
 
     def parca(turler):
-        metin = [BASLIKLAR[b["tur"]] + "\n" + b["metin"] for b in y["bolumler"] if b["tur"] in turler]
+        metin = [b["metin"] for b in y["bolumler"] if b["tur"] in turler]
         ilk, son = y["bolumler"][0]["tur"] in turler, y["bolumler"][-1]["tur"] in turler
         return "\n\n".join([*([y["baslik"], y["giris"]] if ilk else []), *metin, *([y["sonuc"]] if son else [])]), _kanit(y, kaynaklar, turler)
     for b in y["bolumler"]:
@@ -608,10 +646,10 @@ def _yaz(plan: str, kaynaklar: list[dict], notlar: dict, rota, denetci=None, bit
                 raise (YaziBekliyor(str(h), simdiki()) if y else h) from None
             if yeni is None:
                 raise RuntimeError("model yazı JSON'u vermedi")
-            y, yazar, cikan = _gereksiz_kisaltma(yeni), model_router.last_provider(), []
+            y, yazar, cikan = _ayrac_kisaltmasiz(yeni), model_router.last_provider(), []
         sorunlar = suzgec(y, plan, kaynaklar, not_metni)
         uslup = []
-        if sorunlar and azsa(*onar(y, plan, kaynaklar, not_metni), tur):
+        if sorunlar and azsa(*onar(y, plan, kaynaklar, not_metni, tur == EN_COK_TUR), tur):
             uslup, sorunlar = suzgec(y, plan, kaynaklar, not_metni), []
         elif _yalniz_uslup(sorunlar, tur):
             uslup, sorunlar = sorunlar, []

@@ -13,7 +13,7 @@ YONETICI = panel_rbac.Actor("u1", "mustafa", "Yönetici", "yonetici", "session")
 
 
 def _yazi(baslik, **ek):
-    return {"status": "editor_review", "bicim": makale.BICIM, "baslik": baslik, "govde": "Giriş\n\nAra başlık\nMetin", "turkiye": "Türkiye'de suyu azaltabilir.",
+    return {"status": "editor_review", "bicim": makale.BICIM, "baslik": baslik, "govde": "Tarla kurudu.\n\nMetin", "turkiye": "Türkiye'de suyu azaltabilir.",
             "kaynaklar": ["https://doi.org/10.1/x"], "ulke": "Türkiye", "yil": "2026", "denetim": {"verdict": "uygun", "issues": []},
             "bolum_kaynaklari": [["Ara başlık", [1]]], **ek}
 
@@ -50,7 +50,7 @@ def test_yazilar_onay_bekler_ve_bir_kez_girer(tmp_path):
     assert "Yalnız yayın özetleri okundu" in ilk["source_verification_note"] and "Bölümlerin kaynak numaraları: Ara başlık 1" in ilk["source_verification_note"]
     assert "özetleri okundu" not in ilk["summary"], "çalışma notu yazıya girmez"
     assert kuyruk["Damla sulama 1"]["source_verification"] == "uyari"
-    assert pb.besle(db) == {"eklenen": 0, "zaten_var": 2, "sirada": 0, "silinen": 0, "publish_enabled": False}
+    assert pb.besle(db) == {"eklenen": 0, "zaten_var": 2, "sirada": 0, "silinen": 0, "basliksiz": 0, "publish_enabled": False}
 
 
 def _eski_panel():
@@ -80,10 +80,43 @@ def test_eski_bicim_silinir_yeni_yazi_gelir_editorun_kaydina_dokunulmaz(tmp_path
                      "Suyu kökün yanına veren tarla": "onay_bekliyor"}
     with panel_rbac.rbac_db() as con:
         kopya = {r["icerik_id"]: json.loads(r["icerik"]) for r in con.execute("SELECT * FROM silinen_yazilar")}
-    assert set(kopya) == {eski["Damla sulama 0"], eski["Damla sulama 2"]} and kopya[eski["Damla sulama 0"]]["summary"].startswith("Giriş")
+    assert set(kopya) == {eski["Damla sulama 0"], eski["Damla sulama 2"]} and kopya[eski["Damla sulama 0"]]["summary"].startswith("Tarla")
     assert pb.SILME_NEDENI in str(panel_rbac.list_audit_log(YONETICI, content_id=eski["Damla sulama 0"]))
     r = pb.besle(db)
     assert (r["silinen"], r["eklenen"]) == (0, 0), "silinen yazı geri gelmez"
+
+
+def test_oz_ve_anahtar_kelimeli_makale_silinir_ayni_konunun_yeni_yazisi_girer(tmp_path, monkeypatch):
+    """Editör (23 Aralık 2026): "Anahtar kelimeler yazının arasında çıkıyor". 22 Aralık öğlenki biçim panelde kalmış, yenisini de bekletiyordu."""
+    db = _arsiv(tmp_path)
+    with monkeypatch.context() as mp:
+        mp.setattr(makale, "BICIM", "makale-2")
+        k = Queue.load(db)
+        k.done("yazi", "yenilik|0", "g1", _yazi("Malç", govde="Öz\nBu derleme inceledi.\n\nAnahtar kelimeler: malç, verim\n\nMateryal ve yöntem\nMetin"))
+        k.save()
+        assert pb.besle(db)["eklenen"] == 1
+    k = Queue.load(db)
+    k.done("yazi", "yenilik|0", "g2", _yazi("Suyu tutan örtü"))
+    k.save()
+    r = pb.besle(db)
+    assert (r["silinen"], r["eklenen"]) == (1, 1)
+    assert [c["title"] for c in panel_rbac.get_approval_queue(YONETICI)] == ["Suyu tutan örtü"]
+
+
+def test_bekleyen_yazinin_ara_basliklari_silinir_duzenlenene_dokunulmaz(tmp_path, monkeypatch):
+    db, govde = _arsiv(tmp_path), "Giriş cümlesi.\n\nÖneriler\nBir köşe ayrılır.\n\nKaynaklar\n1. Yayın. https://doi.org/10.1/x"
+    k = Queue.load(db)
+    for i in (0, 1):
+        k.done("yazi", f"yenilik|{i}", "g1", _yazi(f"Yazı {i}", govde=govde))
+    k.save()
+    with monkeypatch.context() as mp:
+        mp.setattr(pb, "_akici", lambda metin: metin)
+        assert pb.besle(db)["eklenen"] == 2
+    kimlik = {c["title"]: c["id"] for c in panel_rbac.get_approval_queue(YONETICI)}
+    panel_rbac.request_revision(YONETICI, kimlik["Yazı 1"], "kısalt")
+    assert pb.besle(db)["basliksiz"] == 1 and pb.besle(db)["basliksiz"] == 0
+    metin = {c["title"]: c["summary"] for c in panel_rbac.list_contents(YONETICI, include_history=True)}
+    assert metin["Yazı 0"] == "Giriş cümlesi.\n\nBir köşe ayrılır.\n\nKaynaklar\n1. Yayın. https://doi.org/10.1/x" and metin["Yazı 1"] == govde
 
 
 def test_yonetici_onaylar_reddedilen_ve_silinen_geri_gelmez(tmp_path):

@@ -33,7 +33,7 @@ ACIK_SINIR = 50
 ARALIK_SN = 300
 log = logging.getLogger("agroengine.panel_besleme")
 
-SILME_NEDENI = "Editör isteği (22 Aralık 2026): eski soru-cevap biçimindeki yazılar panelden silindi"
+SILME_NEDENI = "Editör isteği (22 ve 23 Aralık 2026): eski biçimdeki yazılar (soru-cevap; öz, anahtar kelime ve yöntem bölümlü) panelden silindi"
 DDL = ("CREATE TABLE IF NOT EXISTS otomatik_besleme (icerik_id TEXT PRIMARY KEY, konu TEXT NOT NULL, "
        "tur TEXT NOT NULL, eklendi TEXT NOT NULL, bicim TEXT NOT NULL DEFAULT '')",
        "CREATE TABLE IF NOT EXISTS silinen_yazilar (icerik_id TEXT PRIMARY KEY, silindi TEXT NOT NULL, icerik TEXT NOT NULL)")
@@ -66,6 +66,12 @@ def _kurum(kaynaklar) -> str:
     return ", ".join(sorted({urlsplit(k).hostname or "" for k in kaynaklar} - {""}))[:240]
 
 
+def _akici(metin: str) -> str:
+    """Ara başlıksız metin; en sondaki kaynakça olduğu gibi kalır."""
+    govde, ayrac, kaynakca = metin.partition("\n\nKaynaklar\n")
+    return makale.basliksiz(govde) + ayrac + kaynakca
+
+
 def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "yazi") -> dict | None:
     """Süzgeç ve bağımsız denetimden geçen yazı. Başka biçimdeki sonuç panele girmez."""
     kaynaklar = [k for k in sonuc.get("kaynaklar") or [] if isinstance(k, str)]
@@ -86,7 +92,7 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
         notlar.append("Bölümlerin kaynak numaraları: " + "; ".join(bolum) + ".")
     return _icerik(tur, anahtar, girdi, title=str(sonuc["baslik"])[:300], country=str(sonuc.get("ulke") or ""),
                    source_org=_kurum(kaynaklar), source_url=kaynaklar[0], published_date=str(sonuc.get("yil") or ""),
-                   category=str(sonuc.get("kategori") or "Araştırma yazısı"), screen="research", summary=sonuc["govde"],
+                   category=str(sonuc.get("kategori") or "Araştırma yazısı"), screen="research", summary=_akici(sonuc["govde"]),
                    tr_cukurova_eval=str(sonuc.get("turkiye") or ""), source_verification="uyari" if celiski else "bekliyor",
                    source_verification_note=" ".join(notlar), ingested_at=tarih, bicim=sonuc["bicim"])
 
@@ -120,10 +126,10 @@ def _hazirla(con) -> None:
 
 
 def _eskileri_sil(con) -> int:
-    """Soru-cevap biçimindeki otomatik yazılar silinir; kopyası ve denetim kaydı kalır. Metni değiştirilen (version > 1), onaylanan ve
+    """Bugünkü biçimde olmayan otomatik yazılar silinir (soru-cevap; "Öz, Anahtar kelimeler, Materyal ve yöntem" bölümlü makale); kopyası ve denetim kaydı kalır. Metni değiştirilen (version > 1), onaylanan ve
     yayımlanan yazı kalır. Silinen yazı `otomatik_besleme` kaydı durduğu için geri gelmez."""
-    eski = con.execute("SELECT c.* FROM otomatik_besleme b JOIN contents c ON c.id = b.icerik_id WHERE b.bicim = '' AND c.version = 1 "
-                       "AND c.status NOT IN ('onaylandi', 'yayimlandi')").fetchall()
+    eski = con.execute("SELECT c.* FROM otomatik_besleme b JOIN contents c ON c.id = b.icerik_id WHERE b.bicim != ? AND c.version = 1 "
+                       "AND c.status NOT IN ('onaylandi', 'yayimlandi')", [makale.BICIM]).fetchall()
     for r in eski:
         con.execute("INSERT OR IGNORE INTO silinen_yazilar VALUES (?, ?, ?)", (r["id"], panel_rbac._iso_utc(), json.dumps(dict(r), ensure_ascii=False)))
         con.execute("DELETE FROM contents WHERE id = ?", (r["id"],))
@@ -132,17 +138,33 @@ def _eskileri_sil(con) -> int:
     return len(eski)
 
 
+def _basliklari_sil(con) -> int:
+    """Onay bekleyen, elle düzenlenmemiş otomatik yazının ara başlıkları silinir (editör, 23 Aralık 2026). Önceki metin sürüm geçmişinde kalır."""
+    n = 0
+    for r in con.execute("SELECT c.* FROM otomatik_besleme b JOIN contents c ON c.id = b.icerik_id WHERE b.bicim = ? AND c.version = 1 "
+                         "AND c.status = 'onay_bekliyor'", [makale.BICIM]).fetchall():
+        yeni = _akici(r["summary"])
+        if yeni == r["summary"]:
+            continue
+        con.execute("UPDATE contents SET summary = ?, version = 2, updated_at = ? WHERE id = ?", (yeni, panel_rbac._iso_utc(), r["id"]))
+        panel_rbac._save_version(con, con.execute("SELECT * FROM contents WHERE id = ?", (r["id"],)).fetchone(), BOT, "Ara başlıklar silindi; cümleler değişmedi")
+        panel_rbac._record_audit(con, actor=BOT, action_type="content_edit", content_id=r["id"], previous_state=r["status"], new_state=r["status"],
+                                 reason="Ara başlıklar silindi (editör isteği, 23 Aralık 2026)")
+        n += 1
+    return n
+
+
 def besle(arsiv=None, acik_sinir: int = ACIK_SINIR) -> dict:
     """Yeni kayıtları onay kuyruğuna ekler. Tekrar çalıştırmak güvenlidir."""
     arsiv = arsiv or panel_backend._research_db_path()
-    rapor = {"eklenen": 0, "zaten_var": 0, "sirada": 0, "silinen": 0, "publish_enabled": False}
+    rapor = {"eklenen": 0, "zaten_var": 0, "sirada": 0, "silinen": 0, "basliksiz": 0, "publish_enabled": False}
     if not os.path.isfile(arsiv):
         return {**rapor, "durum": "arşiv yok"}
     hazir = adaylar(arsiv)
     with panel_rbac.rbac_db() as con:
         _hazirla(con)
         con.execute("BEGIN IMMEDIATE")
-        rapor["silinen"] = _eskileri_sil(con)
+        rapor["silinen"], rapor["basliksiz"] = _eskileri_sil(con), _basliklari_sil(con)
         gorulen = {r[0] for r in con.execute("SELECT icerik_id FROM otomatik_besleme")}
         # Aynı konunun önceki sürümü hâlâ karar bekliyorsa yenisi sırada kalır.
         acik = [r[0] for r in con.execute("SELECT b.konu FROM otomatik_besleme b JOIN contents c ON c.id = b.icerik_id "
@@ -178,7 +200,7 @@ def cozum_hedefi() -> dict:
         _hazirla(con)
         satirlar = con.execute("SELECT b.konu, c.status FROM otomatik_besleme b LEFT JOIN contents c ON c.id = b.icerik_id "
                                "WHERE b.tur = 'cozum' AND b.konu NOT LIKE 'cozum|bulunan-%' "
-                               "AND (b.bicim != '' OR c.id IS NOT NULL)").fetchall()
+                               "AND (b.bicim = ? OR c.id IS NOT NULL)", [makale.BICIM]).fetchall()
     return {"sorun": toplam, "yazi": len({k for k, _ in satirlar}),
             "onayli": len({k for k, durum in satirlar if durum in ("onaylandi", "yayimlandi")})}
 

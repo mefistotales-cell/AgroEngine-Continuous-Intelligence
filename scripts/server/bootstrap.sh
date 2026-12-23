@@ -313,6 +313,9 @@ deploy() {
   systemctl enable agroengine-cycle.timer && systemctl restart agroengine-cycle.timer  # değişen zamanlayıcı ayarı hemen geçerli
   systemctl enable --now agroengine-watch.timer
   systemctl enable --now agroengine-denetci.timer
+  # Panel açıksa yeni kodla yeniden başlar. 23 Aralık 2026: panel 13 saat eski kodla çalıştı; yeni biçimdeki yazıları tanımadığı için
+  # gece üretilen 23 yazının hiçbiri onay kuyruğuna girmedi. Kapalı panel açılmaz.
+  systemctl try-restart agroengine-panel.service || echo "panel yeniden başlatılamadı (panel-status adımına bakın)"
   systemctl start --no-block agroengine-denetci.service || true  # ilk rapor, zamanlayıcının ilk saatini beklemesin
   KURULUM_TAMAM=1
   if [ ! -f /var/lib/agroengine/service-start ]; then
