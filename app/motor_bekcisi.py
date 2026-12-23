@@ -245,14 +245,16 @@ def temizlik_durdu(b):
 
 
 def tekrar_is(b):
-    """Aynı kaydın iki gün içinde yeniden yeniden yazılması: iş boşa tekrarlanıyor."""
+    """Aynı kaydın iki gün içinde yeniden yeniden yazılması: iş boşa tekrarlanıyor. Yeni alan ekleyen sürüm (yazar, tam metin, bulgu)
+    tekrar değildir: 23 Aralık 2026'da 2.484 araştırma kaydı bu yüzden yanlış uyarı verdi, hiçbiri boşa yazılmamıştı."""
     if "knowledge_entries" not in b.tablolar:
         return []
     basla = (b.simdi - timedelta(days=TEKRAR_GUN - 1)).date()
     out = []
     for tur, n, iki, uc in b.db.execute(
             "SELECT kind, count(*), sum(CASE WHEN n >= 2 THEN 1 ELSE 0 END), sum(CASE WHEN n >= 3 THEN 1 ELSE 0 END) FROM "
-            "(SELECT kind, key, count(*) n FROM knowledge_entries WHERE recorded >= ? AND recorded <= ? GROUP BY kind, key) "
+            "(SELECT kind, key, max(s) n FROM (SELECT kind, key, count(*) s FROM knowledge_entries WHERE recorded >= ? AND recorded <= ? "
+            "GROUP BY kind, key, list_sort(json_keys(payload))) GROUP BY kind, key) "
             "GROUP BY kind ORDER BY kind", [basla, b.simdi.date()]).fetchall():
         # Yapay zekâ kaydı (yenilik) bir kez üretilir: iki sürüm bile aynı işin yeniden ödendiğini gösterir.
         if (tur == "technology" and iki >= 3) or (uc >= TEKRAR_EN_AZ and uc / n >= TEKRAR_ORAN):

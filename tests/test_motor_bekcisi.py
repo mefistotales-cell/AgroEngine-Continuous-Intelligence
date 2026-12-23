@@ -152,6 +152,19 @@ def test_ayni_yenilik_ikinci_kez_uretilirse_gorulur(s):
     assert x["oncelik"] == "P1" and "3 kaydın 3 tanesi" in x["kanit"]
 
 
+def test_yeni_alan_ekleyen_surum_tekrar_sayilmaz(s):
+    """23 Aralık 2026: künyeye sırayla yazar, tam metin ve bulgu eklenmesi 2.484 kayıtta 'boşa tekrar' diye bildirildi."""
+    def yaz(ek):
+        knowledge.store(s.arsiv, [knowledge.entry("research", f"doi:10.1/{i}", {"title": f"Başlık {i}", "finding": "f", "subjects": ["x"], "location": "TR", "design": "deneme", **ek}, [f"https://doi.org/10.1/{i}"], "test")
+                                  for i in range(mb.TEKRAR_EN_AZ)], T0.date().isoformat())
+    for ek in ({}, {"authors": ["A"]}, {"authors": ["A"], "fulltext": {"is_oa": True}}):
+        yaz(ek)
+    assert s.calis(mb.tekrar_is)[0] == {}
+    for metin in ("g", "h"):
+        yaz({"finding": metin})
+    assert "M-tekrar_is-research" in s.calis(mb.tekrar_is)[0], "aynı alanları değiştirip duran motor yine görünür"
+
+
 def test_gunluk_yapay_zeka_siniri_asilirsa_gorulur(s, monkeypatch):
     monkeypatch.setattr(model_router, "limits", lambda *a, **k: {"deepseek": 2})
     s.yaz("CREATE TABLE model_usage (ts TIMESTAMP, day DATE, provider VARCHAR, model VARCHAR, ok BOOLEAN, error VARCHAR)",
