@@ -221,7 +221,7 @@ def test_duzeltme_turu_sorunlari_yazara_verir():
     assert "77" in rota.cagri[1][0]["duzeltmeler"][0] and rota.cagri[1][0]["onceki_yazi"]["bolumler"]
     assert rota.cagri[2][0]["duzeltmeler"] == DUZELT["issues"]
     ilk, sistem = rota.cagri[0]
-    assert "kaynak" not in ilk["kaynaklar"][0] and "hikâye gibi akan" in sistem and "- turkiye: Yöntemin Türkiye'de uygulanması hâlinde çiftçinin tarlasında" in sistem
+    assert "kaynak" not in ilk["kaynaklar"][0] and ilk["kaynaklar"][0]["tur"] == "ana deneme" and "hikâye gibi akan" in sistem and "- turkiye: Yöntemin Türkiye'de uygulanması hâlinde çiftçinin tarlasında" in sistem
     yuk, denetim_sistemi = denetci.cagri[0]
     assert denetim_sistemi == m.DENETIM and "they are allowed" in denetim_sistemi
     assert yuk["sources"][0]["excerpt"].startswith("[1] Drip irrigation") and yuk["sources"][1]["excerpt"].startswith("[2] TÜİK")
@@ -468,6 +468,16 @@ def test_saglam_yazida_hicbir_sey_silinmez():
     for y in (ORNEK["yazi"], yazi(), yazi("kesif")):
         y = m.coz(json.dumps(y))
         assert m.tekrarsiz(y) == (y, [])
+
+
+def test_yazar_yonergesi_rapor_dilini_ornekle_yasaklar():
+    """Süzgeç rapor dilini geri çevirir; yazar yönergesi kalıbı ve doğru karşılığını baştan verir. Denetim kuralı değişmez."""
+    y = m.sistem("arastirma")
+    assert "RAPOR DİLİ YASAĞI" in y and "bu derleme" in y and "meta-analiz" in y and "this study" in y
+    assert "Borulu parsellerde su yüzde 38 azaldı" in y and "Bu çalışmada damla sulama incelenmiş" in y
+    assert m.RAPOR_DILI.search("bu çalışmada damla sulama incelendi") and "Rapor dili" in _sorun(yazi(ek="Bu çalışmada su azaldı."))
+    assert m.yazar_kaynaklari(KAYNAK)[0]["tur"] == "ana deneme" and "kaynak" not in m.yazar_kaynaklari(KAYNAK)[0]
+    assert KAYNAK[0]["tur"] == "ana araştırma"
 
 
 @pytest.mark.parametrize("plan", list(m.PLANLAR))

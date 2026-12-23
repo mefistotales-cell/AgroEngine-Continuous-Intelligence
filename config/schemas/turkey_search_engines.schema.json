@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Türkiye karşılığı araması: izinli motorlar, engelli motorlar ve API yedekleri",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aciklama",
+    "engelli_motorlar",
+    "izinli_searxng_motorlari",
+    "api_yedek",
+    "api_yedek_aday_esigi"
+  ],
+  "properties": {
+    "aciklama": {
+      "type": "string",
+      "minLength": 10
+    },
+    "engelli_motorlar": {
+      "$ref": "#/$defs/engineList"
+    },
+    "izinli_searxng_motorlari": {
+      "$ref": "#/$defs/engineList"
+    },
+    "api_yedek": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["crossref", "europepmc", "doaj", "openalex"]
+      }
+    },
+    "api_yedek_aday_esigi": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    }
+  },
+  "$defs": {
+    "engineList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9 ._-]{0,39}$"
+      }
+    }
+  }
+}

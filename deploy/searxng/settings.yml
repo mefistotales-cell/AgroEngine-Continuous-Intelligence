@@ -1,5 +1,15 @@
 # SearXNG ayarları (şablon). Gizli anahtar sunucuda üretilir ve korunur; bu dosyada gerçek anahtar yoktur.
-use_default_settings: true
+# Engelli motorlar `remove` ile yüklenmez: `disabled` yalnız varsayılanı kapatır, istemci adı verince motor yine çalışır.
+# Bing varsayılanda kapalıdır; izinli genel arama için açılır. google cse varsayılanda açıktır.
+use_default_settings:
+  engines:
+    remove:
+      - brave
+      - duckduckgo
+      - qwant
+engines:
+  - name: bing
+    disabled: false
 general:
   instance_name: "AgroEngine"
   enable_metrics: false
