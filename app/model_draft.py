@@ -493,6 +493,23 @@ def deepseek(payload,system=None,get=None,post=None):
         raise RuntimeError("DeepSeek yanıtında metin yok") from None
     return _json_object(text,"deepseek",model)
 
+NANOGPT_URL="https://nano-gpt.com/api/v1"
+
+def nanogpt(payload,system=None,post=None):
+    """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata
+    satar, varsayılan seçilmez. Kapalı durur (app/model_router.py KAPALI); metinler aracıdan geçer."""
+    key,model=os.environ.get("NANOGPT_API_KEY"),os.environ.get("NANOGPT_MODEL")
+    if not key or not model:raise RuntimeError("NanoGPT API key or model not configured")
+    _announce("nanogpt",model)
+    body={"model":model,"max_tokens":8000,"temperature":0.3,"response_format":{"type":"json_object"},
+          "messages":[{"role":"system","content":system or SYSTEM},{"role":"user","content":_metin(payload)}]}
+    data=(post or _post)(NANOGPT_URL+"/chat/completions",body,{"Authorization":"Bearer "+key,"User-Agent":"AgroEngine"},timeout=180)
+    try:
+        text=data["choices"][0]["message"]["content"] or ""
+    except (KeyError,IndexError,TypeError):
+        raise RuntimeError("NanoGPT yanıtında metin yok") from None
+    return _json_object(text,"nanogpt",model)
+
 def ollama(payload,system=None):
     """Ollama: OLLAMA_HOST (varsayılan Ollama bulut hizmeti) + isteğe bağlı OLLAMA_API_KEY.
     GitHub Actions bilgisayarınızdaki yerel Ollama'ya erişemez; erişilebilir bir sunucu ya da Ollama bulut gerekir."""
