@@ -8,7 +8,7 @@ import time
 
 import pytest
 
-from app import makale as m
+from app import arastirma_havuzu, makale as m
 from app.engine_registry import LAYERS
 from tests.ornek_yazi import COK_UYDURMA, UYGUN, yazi
 
@@ -468,3 +468,12 @@ def test_saglam_yazida_hicbir_sey_silinmez():
     for y in (ORNEK["yazi"], yazi(), yazi("kesif")):
         y = m.coz(json.dumps(y))
         assert m.tekrarsiz(y) == (y, [])
+
+
+@pytest.mark.parametrize("plan", list(m.PLANLAR))
+def test_yonerge_uretimin_nerede_artip_nerede_azalacagini_ister(plan):
+    """Editör (23 Aralık 2026): Türkiye'den yayın olmasa da nasıl uygulanacağı, faydası, üretimin nerede artıp nerede azalacağı ve sulamanın etkisi yazılır."""
+    y = m.sistem(plan)
+    assert "hangi koşulda artacağı ve nerede etkisiz kalacağı ya da azalacağı" in m.PLANLAR[plan]["turkiye"]
+    assert "sulu tarımda ve kuru tarımda" in y and "azalma uydurma" in y and "deneme olmaması bu bölümü kısaltmaz" in y
+    assert "sulama düzeninde" in arastirma_havuzu.URET and "azalma uydurma" in arastirma_havuzu.URET
