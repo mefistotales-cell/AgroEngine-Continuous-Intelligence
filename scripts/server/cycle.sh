@@ -339,9 +339,10 @@ step auto_inventory "$PY" -m app.auto_inventory \
   --json-out "$STATE/auto-inventory.json" \
   --summary-out "$OUT/auto-inventory-summary.json"
 
-# Olgunluk karnesi (23 Aralık 2026, editör isteği): kararlılık, yazı kalitesi, saha kanıtı ve yayın; hedefe göre ne eksik. Yalnız okur.
+# Olgunluk karnesi (23 Aralık 2026, editör isteği): kararlılık, yazı kalitesi, saha kanıtı ve yayın; hedefe göre ne eksik; fikir halkası ve son 24 saat. Yalnız okur.
 if [ -f "$OUT/research.duckdb" ]; then
-  step olgunluk "$PY" -m app.olgunluk "$OUT" --arsiv "$OUT/research.duckdb" --kosu "$RUN" --kosular "$STATE/runs"
+  step olgunluk "$PY" -m app.olgunluk "$OUT" --arsiv "$OUT/research.duckdb" --kosu "$RUN" --kosular "$STATE/runs" \
+    --havuz "$STATE/arastirma-havuzu.json" --gecmis "$STATE/gun-izleme.json"
 fi
 
 # Motor bekçisi (22 Aralık 2026, editör isteği): her döngünün sonunda motorların kusurunu arar; kopan hafıza satırını geri

@@ -60,3 +60,35 @@ def test_karne_dongude_yazilir_yazi_metni_girmez(tmp_path, monkeypatch):
     assert "GİZLİ" not in metin and json.loads(metin)["publish_enabled"] is False
     monkeypatch.setattr(o.server_sync, "panel_onay", lambda: None)
     assert o.calistir(tmp_path / "o", db, kosu, simdi=T0)["yayin"]["onaylanan"] is None, "panel kapalıyken sıfır yazılmaz"
+
+
+def test_fikir_halkasi_fikirden_yaziya_ve_yeni_fikre_izlenir():
+    fikir = lambda durum="bitti", toplandi="2026-12-22", dayanak=("s1", "s2"): {"fikir": "GİZLİ FİKİR", "durum": durum, "toplandi": toplandi, "dayanak": list(dayanak)}
+    konular = {"f1": fikir(), "f2": fikir(), "f3": fikir("az yayın"), "f4": fikir("aranacak", None, ("havuz|f1|0", "sorun-x")), "f5": fikir("aranacak", None, ("f2", "s3")),
+               "duz": {"durum": "bitti", "toplandi": "2026-12-22"}}
+    sentez = {"f1": {"idea": {}, "measures": {"karar": "tutarlı"}}, "f2": {"idea": {"fikir": "x"}, "measures": {"karar": "koşula bağlı"}}, "duz": {"measures": {"karar": "tutarlı"}}}
+    sentez["f1"]["idea"] = {"fikir": "x"}
+    r = o.ogrenme(konular, sentez, {"havuz|f1|0", "havuz|f1|1", "havuz|duz|0", "talimat:10.1/a|genel"})
+    assert r == {"fikir": 5, "aranan": 3, "yayini_yetmeyen": 1, "sinanan": 2, "kararlar": {"tutarlı": 1, "koşula bağlı": 1}, "desteklenen": 1,
+                 "desteklenen_yuzde": None, "yaziya_donen": 1, "yeni_fikre_dayanak": 2}
+    assert o.ogrenme(None, sentez, set()) is None, "havuz okunamadıysa sıfır yazılmaz"
+
+
+def test_halka_ve_son_gun_karneye_girer(tmp_path):
+    from app import knowledge
+    kosu = tmp_path / "runs" / _ts(0)
+    (kosu / "pilot-output").mkdir(parents=True)
+    (kosu / "steps.txt").write_text("ok a\n", encoding="utf-8")
+    db, havuz = kosu / "pilot-output" / "research.duckdb", tmp_path / "havuz.json"
+    q = Queue.load(db)
+    q.done("yazi", "havuz|f1|0", "k", _yazi())
+    q.done("yazi", "havuz|f2|0", "k", _yazi(status="red"))
+    q.save()
+    for n, karar in enumerate(("koşula bağlı", "tutarlı"), 1):
+        knowledge.store(db, [knowledge.entry("synthesis", "f1", {"title": "t", "subjects": ["t"], "advice": [{"ne": "x"}], "finding": "f", "evidence": "e", "limits": "l", "measures": {"karar": karar}, "studies": [],
+                                                                 "idea": {"fikir": "GİZLİ FİKİR"}, "revision": n}, ["https://doi.org/10.1/a"], origin="arastirma_havuzu")], "2026-12-23")
+    havuz.write_text(json.dumps({"konular": {k: {"fikir": "GİZLİ FİKİR", "dayanak": [], "toplandi": "x", "durum": "bitti"} for k in ("f1", "f2")}}), encoding="utf-8")
+    r = o.calistir(tmp_path / "o", db, kosu, simdi=T0, panel=PANEL, havuz=havuz, gecmis_yolu=tmp_path / "gun.json")
+    assert r["ogrenme"]["kararlar"] == {"tutarlı": 1} and (r["ogrenme"]["fikir"], r["ogrenme"]["yaziya_donen"]) == (2, 1), "son sürümün kararı sayılır"
+    assert r["son_gun"]["durum"] == "sürüyor" and r["son_gun"]["panel"]["son"] == 35 and (tmp_path / "gun.json").is_file()
+    assert "GİZLİ" not in (tmp_path / "o" / "olgunluk.json").read_text(encoding="utf-8")
