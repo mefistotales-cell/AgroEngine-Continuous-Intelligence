@@ -173,7 +173,7 @@ def bulgular(sorun, kayitlar, hafiza) -> tuple[list[dict], set[str]]:
             ekle(_kunye(e), e["sources"], e["payload"].get("title") or e["payload"].get("name"), e["payload"].get("year"))
     sorgu = " ".join([sorun["sorun"], *sorun["cozum_yonleri"]])
     for k in hafiza.cagir(sorgu, ("research", "technology", "policy", "institutional_gap"), limit=8) if dogrudan else []:
-        ekle(k["ozet"], k["kaynaklar"], k.get("baslik"))
+        ekle(k["ozet"], k["kaynaklar"], k.get("baslik"), k.get("yil"))
     return out, {e["payload"]["gorev_id"] for e in ek}
 
 

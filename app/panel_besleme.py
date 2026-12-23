@@ -84,7 +84,7 @@ def yazi_icerigi(anahtar: str, girdi: str, sonuc: dict, tarih: str, tur: str = "
     notlar += [_denetim_notu(sonuc.get("denetim")), makale.OZET_NOTU]
     if sonuc.get("cikarilan_cumleler"):
         notlar.append(f"Denetimden geçmediği için çıkarılan cümle: {len(sonuc['cikarilan_cumleler'])}; geçişleri okurken kontrol edin.")
-    notlar += [f"Üslup: {x}." for x in sonuc.get("uslup_notu") or []]
+    notlar += [f"Üslup: {x}." for x in sonuc.get("uslup_notu") or []] + [f"{x.rstrip('.')}." for x in sonuc.get("editor_notlari") or []]
     if sonuc.get("oneriler"):
         notlar.append("Araştırmaya dayanmayan, yapay zekânın önerdiği maddeler: " + "; ".join(map(str, sonuc["oneriler"])) + ".")
     bolum = [f"{b} {', '.join(map(str, k))}" for b, k in sonuc.get("bolum_kaynaklari") or [] if k]
