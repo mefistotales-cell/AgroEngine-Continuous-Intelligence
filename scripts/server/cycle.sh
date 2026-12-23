@@ -28,8 +28,16 @@ cd "$APP"
 OZ_DURUM="$STATE/oz-onarim-durum.json"
 export VERI_TAZE="$STATE/veri-taze"  # depodaki veri dosyasının sunucuda tazelenen kopyası (app/veri_tazele.py)
 failed=()
-step() {  # step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hata zinciri durdurmaz, kaydedilir
-  local name=$1 neden rc bas=$SECONDS; shift
+# hata_yaz <ad> <deneme> <çıkış kodu> <günlüğün başlangıç baytı>: adımın kendi son hata satırı. Motor bekçisi gizli bilgiyi ayıklayıp rapora koyar.
+hata_yaz() {
+  local satir
+  satir=$(tail -c +"$(( $4 + 1 ))" "$RUN/log.txt" 2>/dev/null | grep -aE '^[A-Za-z_][A-Za-z0-9_.]*(Error|Exception|Exit|Interrupt|Timeout)\b' | tail -n 1 | tr '\t' ' ' | cut -c1-400)
+  printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$satir" >>"$RUN/hatalar.txt"
+}
+# step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hata zinciri durdurmaz, kaydedilir. Düşen adım aynı döngüde bir kez daha
+# denenir (23 Aralık 2026: bozuk 16 döngünün 15'inde tek adım düşmüştü). Süre sınırına takılan (124) ya da 5 dakikadan uzun süren denenmez.
+step() {
+  local name=$1 neden rc kayma bas=$SECONDS; shift
   if [ -f "$OZ_DURUM" ] && [ "$name" != "oz_onarim" ]; then
     neden=$("$PY" -m app.oz_onarim --durum "$OZ_DURUM" --adim-kontrol "$name" 2>/dev/null); rc=$?
     if [ "$rc" -eq 42 ]; then
@@ -38,7 +46,19 @@ step() {  # step <ad> <komut...>: öz-onarım devre kesicisi açıksa atlar; hat
       return 0
     fi
   fi
-  if "$@" >>"$RUN/log.txt" 2>&1; then echo "ok $name" >>"$RUN/steps.txt"
+  kayma=$(stat -c %s "$RUN/log.txt" 2>/dev/null || echo 0)
+  "$@" >>"$RUN/log.txt" 2>&1; rc=$?
+  if [ "$rc" -ne 0 ]; then
+    hata_yaz "$name" 1 "$rc" "$kayma"
+    if [ "$rc" -ne 124 ] && [ $((SECONDS - bas)) -le 300 ]; then
+      sleep "${ADIM_BEKLE:-20}"
+      echo "$name: ikinci deneme" >>"$RUN/log.txt"
+      kayma=$(stat -c %s "$RUN/log.txt")
+      "$@" >>"$RUN/log.txt" 2>&1; rc=$?
+      hata_yaz "$name" 2 "$rc" "$kayma"
+    fi
+  fi
+  if [ "$rc" -eq 0 ]; then echo "ok $name" >>"$RUN/steps.txt"
   else echo "FAIL $name" >>"$RUN/steps.txt"; failed+=("$name"); fi
   echo "$name $((SECONDS - bas))" >>"$RUN/sureler.txt"  # adım süresi (sn): motor bekçisi yavaşlayan adımı buradan görür
 }
