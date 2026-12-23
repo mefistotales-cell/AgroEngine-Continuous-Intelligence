@@ -26,6 +26,7 @@ CONFIGS.append("ai_paylari")
 CONFIGS.append("arastirma_havuzu")
 CONFIGS.append("alanlar")
 CONFIGS.append("konu_sinavi")
+CONFIGS.append("veri_takvimi")
 
 @pytest.mark.parametrize("name", CONFIGS)
 def test_config_matches_schema(name):
