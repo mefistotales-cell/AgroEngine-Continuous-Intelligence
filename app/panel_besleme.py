@@ -222,13 +222,15 @@ def onay_sayisi() -> dict:
     Döngü bunu okur, hedef raporu haftalık onayı buradan sayar (app/target_progress.py)."""
     with panel_rbac.rbac_db() as con:
         _hazirla(con)
-        gunler = con.execute("SELECT substr(at, 1, 10), count(*) FROM (SELECT a.action_type AS tur, a.created_at AS at, "
-                             "row_number() OVER (PARTITION BY a.content_id ORDER BY a.rowid DESC) AS sira FROM audit_log a "
-                             "JOIN otomatik_besleme b ON b.icerik_id = a.content_id "
-                             "WHERE a.action_type IN ('content_approve', 'content_reject', 'content_request_revision', 'content_delete')) "
-                             "WHERE sira = 1 AND tur = 'content_approve' GROUP BY 1 ORDER BY 1").fetchall()
+        kararlar = con.execute("SELECT tur, substr(at, 1, 10) AS gun, count(*) AS n FROM (SELECT a.action_type AS tur, a.created_at AS at, "
+                               "row_number() OVER (PARTITION BY a.content_id ORDER BY a.rowid DESC) AS sira FROM audit_log a "
+                               "JOIN otomatik_besleme b ON b.icerik_id = a.content_id "
+                               "WHERE a.action_type IN ('content_approve', 'content_reject', 'content_request_revision', 'content_delete')) "
+                               "WHERE sira = 1 GROUP BY 1, 2 ORDER BY 2").fetchall()
         bekleyen = con.execute("SELECT count(*) FROM contents WHERE status = 'onay_bekliyor'").fetchone()[0]
-    return {"gunler": {g: n for g, n in gunler}, "bekleyen": bekleyen}
+    say = lambda tur: sum(n for t, _, n in kararlar if t == tur)
+    return {"gunler": {g: n for t, g, n in kararlar if t == "content_approve"}, "bekleyen": bekleyen,
+            "kararlar": {"onay": say("content_approve"), "duzeltme": say("content_request_revision"), "ret": say("content_reject")}}
 
 
 def duzeltme_istekleri() -> list[dict]:

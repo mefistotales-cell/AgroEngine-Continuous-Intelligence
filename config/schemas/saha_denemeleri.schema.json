@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["note", "publish_enabled", "denemeler"],
+  "additionalProperties": false,
+  "properties": {
+    "note": {"type": "string"},
+    "publish_enabled": {"const": false},
+    "denemeler": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kimlik", "sorun", "yeni", "alisilmis", "olcu", "birim", "il", "ortak", "ortak_turu", "durum"],
+        "additionalProperties": false,
+        "properties": {
+          "kimlik": {"type": "string", "pattern": "^[a-z0-9-]{4,60}$"},
+          "sorun": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "yeni": {"type": "string", "minLength": 5},
+          "alisilmis": {"type": "string", "minLength": 5},
+          "olcu": {"type": "string", "minLength": 3},
+          "birim": {"type": "string", "minLength": 1},
+          "il": {"type": "string", "minLength": 3},
+          "ortak": {"type": "string", "pattern": "^ortak-[0-9]{1,3}$", "description": "Adsız sıra numarası; kimin olduğu burada yazılmaz."},
+          "ortak_turu": {"enum": ["çiftçi", "kooperatif", "kurum", "üniversite", "şirket"]},
+          "durum": {"enum": ["plan", "suruyor", "bitti", "birakildi"]},
+          "baslangic": {"type": "string", "format": "date"},
+          "bitis": {"type": "string", "format": "date"},
+          "sonuc": {"type": "object"}
+        },
+        "allOf": [{"if": {"properties": {"durum": {"const": "bitti"}}}, "then": {"required": ["baslangic", "bitis", "sonuc"]}}]
+      }
+    }
+  }
+}

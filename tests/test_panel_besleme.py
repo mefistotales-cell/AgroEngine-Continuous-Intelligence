@@ -196,7 +196,7 @@ def test_panel_onayi_sunucu_paketiyle_haftalik_hedefe_ulasir(tmp_path, monkeypat
     assert [r.endpoint for r in api.app.routes if r.path == "/onay-sayisi"] == [api.onay_sayisi]
     yanit = istek("host")
     bugun = date.fromisoformat(next(iter(yanit["gunler"])))
-    assert yanit == {"gunler": {bugun.isoformat(): 2}, "bekleyen": 0}
+    assert yanit == {"gunler": {bugun.isoformat(): 2}, "bekleyen": 0, "kararlar": {"onay": 2, "duzeltme": 1, "ret": 0}}
     for baslik in ("cf-ray", "cf-connecting-ip", "x-forwarded-for"):
         with pytest.raises(HTTPException) as h:
             istek("host", baslik)
