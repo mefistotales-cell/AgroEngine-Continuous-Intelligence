@@ -4849,25 +4849,25 @@
       "last_seen": "2026-12-23",
       "possible_turkey_counterparts": [
         {
-          "url": "https://mku.edu.tr/departments/124/news-post/15799",
-          "domain": "mku.edu.tr",
-          "title": "Bölümümüzde Zeytincilik ve Zeytin İşleme Teknolojisi Programı Açıldı",
+          "url": "https://zeytin.org.tr/",
+          "domain": "zeytin.org.tr",
+          "title": "zeytin.org.tr – zeytinist",
           "turkish_domain": true,
-          "last_seen": "20261219T193343Z"
+          "last_seen": "20261222T233237Z"
+        },
+        {
+          "url": "http://www.adtarim.com.tr/uretim",
+          "domain": "adtarim.com.tr",
+          "title": "Sofralık Zeytin Üretim Teknolojisi ve İşleme Prosesi - AD Tarım",
+          "turkish_domain": true,
+          "last_seen": "20261222T215424Z"
         },
         {
           "url": "https://ulusem.uludag.edu.tr/gida-tarim-ve-hayvancilik-egitimleri/zeytin-yetistiriciligi-ve-zeytin-isleme-teknolojisi-egitim-programi",
           "domain": "ulusem.uludag.edu.tr",
           "title": "Zeytin Yetiştiriciliği ve Zeytin İşleme Teknolojisi Eğitim Programı",
           "turkish_domain": true,
-          "last_seen": "20261219T193343Z"
-        },
-        {
-          "url": "https://www.mipeviviani.com.tr/",
-          "domain": "mipeviviani.com.tr",
-          "title": "Mipe Viviani Türkiye - Zeytin Hasat Makinesi ve Ekipmanları",
-          "turkish_domain": true,
-          "last_seen": "20261219T193343Z"
+          "last_seen": "20261222T215424Z"
         }
       ],
       "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler.",
@@ -8810,7 +8810,24 @@
           "openalex": "https://openalex.org/W7240244615"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.anadolusaglik.org/saglikli-yasam/yulafin-faydalari-nelerdir-yulaf-neye-iyi-gelir",
+          "domain": "anadolusaglik.org",
+          "title": "Yulafın Faydaları Nelerdir? Yulaf Neye İyi Gelir?",
+          "turkish_domain": false,
+          "last_seen": "20261223T010420Z"
+        },
+        {
+          "url": "https://www.etietieti.com/tr-tr/eti-ansiklopedi/yulaf-nedir",
+          "domain": "etietieti.com",
+          "title": "Yulaf Nedir? Besin Değeri, Etkileri ve ETİ Ürünlerindeki Kullanımı",
+          "turkish_domain": false,
+          "last_seen": "20261223T010420Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "093f26c2b6902710",
@@ -10185,7 +10202,24 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22"
+      "last_seen": "2026-12-22",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://tarimmemleketi.com/findik-cesitleri",
+          "domain": "tarimmemleketi.com",
+          "title": "Fındık Çeşitleri: Türk ve Yabancı 36 Fındık Çeşidi",
+          "turkish_domain": false,
+          "last_seen": "20261223T010420Z"
+        },
+        {
+          "url": "https://www.findiktv.com/urunler/findik/fiyatlari",
+          "domain": "findiktv.com",
+          "title": "Fındık Fiyatları 22 Aralık 2026 - FINDIK TV",
+          "turkish_domain": false,
+          "last_seen": "20261223T010420Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "16c853234e98f256",
@@ -10717,7 +10751,31 @@
           "openalex": "https://openalex.org/W7239890314"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.esk.gov.tr/tr/11005/Etci-Koyun-Irklari",
+          "domain": "esk.gov.tr",
+          "title": "Etçi Koyun Irkları - Kırmızı Et - Et ve Süt Kurumu",
+          "turkish_domain": true,
+          "last_seen": "20261223T010420Z"
+        },
+        {
+          "url": "https://www.sabah.com.tr/tarim/hayvancilik/koyun-irklari-ve-ozellikleri-turkiyede-yetisen-en-iyi-yerli-koyun-cesitleri-5931232",
+          "domain": "sabah.com.tr",
+          "title": "Koyun Irkları ve Özellikleri - Türkiye’deki En Verimli Yerli Koyun ...",
+          "turkish_domain": true,
+          "last_seen": "20261223T010420Z"
+        },
+        {
+          "url": "https://www.tigem.gov.tr/Bilgi/Detay/Damizlik/Koyunculuk",
+          "domain": "tigem.gov.tr",
+          "title": "Tarım İşletmeleri Genel Müdürlüğü",
+          "turkish_domain": true,
+          "last_seen": "20261223T010420Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "1c71614adf46e1ea",
@@ -19527,7 +19585,24 @@
       ],
       "absence_signal_only": true,
       "first_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "last_seen": "2026-12-17",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://hasata.com.tr/mercimek",
+          "domain": "hasata.com.tr",
+          "title": "Mercimek Fiyatları & Çeşitleri - Aslını Korumuş Lezzetler | Hasata",
+          "turkish_domain": true,
+          "last_seen": "20261223T010420Z"
+        },
+        {
+          "url": "https://www.mercimek.net.tr/",
+          "domain": "mercimek.net.tr",
+          "title": "MERCİMEK",
+          "turkish_domain": true,
+          "last_seen": "20261223T010420Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "7acc9efafd6c770f",
@@ -19958,7 +20033,31 @@
           "openalex": "https://openalex.org/W7240932336"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.bigjoy.com.tr/blog/soya-nedir",
+          "domain": "bigjoy.com.tr",
+          "title": "Soya Nedir? Soya İçeren Besinler ve Faydaları - bigjoy.com.tr",
+          "turkish_domain": true,
+          "last_seen": "20261223T010420Z"
+        },
+        {
+          "url": "https://www.esraaktan.com/soya-nedir-soya-urunleri-ve-faydalari-nelerdir",
+          "domain": "esraaktan.com",
+          "title": "Soya: Nedir, Soya Ürünleri ve Faydaları Nelerdir?",
+          "turkish_domain": false,
+          "last_seen": "20261223T010420Z"
+        },
+        {
+          "url": "https://www.soyanetwork.com/",
+          "domain": "soyanetwork.com",
+          "title": "Soya Network - Kaliteyi Hissedeceksinizz..",
+          "turkish_domain": false,
+          "last_seen": "20261223T010420Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "857e67798358c5bd",
@@ -20248,7 +20347,24 @@
           "openalex": "https://openalex.org/W4417348981"
         }
       ],
-      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir."
+      "scientific_note": "Yayınlar aynı konudaki araştırmayı gösterir; haberdeki gelişmenin kendisini doğrulamaz. Editör değerlendirir.",
+      "possible_turkey_counterparts": [
+        {
+          "url": "https://www.patates.net.tr/patates",
+          "domain": "patates.net.tr",
+          "title": "Patates",
+          "turkish_domain": true,
+          "last_seen": "20261223T010420Z"
+        },
+        {
+          "url": "https://wikifarmer.com/library/tr/article/patates",
+          "domain": "wikifarmer.com",
+          "title": "Patates - Wikifarmer",
+          "turkish_domain": false,
+          "last_seen": "20261223T010420Z"
+        }
+      ],
+      "possible_turkey_counterparts_note": "Sunucu SearXNG araması; eşleşme kanıtı değildir, editör inceler."
     },
     {
       "id": "8b38db3a51aa1999",
