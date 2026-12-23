@@ -262,7 +262,7 @@ def test_notlarin_kaynak_numarasi_sayi_izni_vermez():
 def test_kusurlu_cumle_cikarilir_yazi_bastan_yazilmaz(cumle):
     """22 Aralık 2026: tek cümle yüzünden yazı geri çevriliyor, 15 cevabın 12'si çöpe gidiyordu."""
     rota = _rota(yazi(ek=cumle))
-    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
+    c = m._yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
     assert len(rota.cagri) == 1 and c["cikan"] == [cumle]
     kayit = m.sonuc_kaydi(c, KAYNAK)
     assert cumle not in kayit["govde"] and kayit["cikarilan_cumleler"] == [cumle] and "arktan gelir" in kayit["govde"]
@@ -284,17 +284,17 @@ def test_sayinin_kaynagi_tekse_numarasi_eklenir():
 def test_denetcinin_gosterdigi_cumle_cikar_gosteremedigi_yazara_gider():
     hatali = "Fark en çok Nebraska'da açıldı."
     rota = _rota(yazi(ek=hatali))
-    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci({**DUZELT, "sentences": [hatali]}))
+    c = m._yaz("arastirma", KAYNAK, {}, rota, _denetci({**DUZELT, "sentences": [hatali]}))
     assert len(rota.cagri) == 1 and c["cikan"] == [hatali] and c["denetim"]["verdict"] == "uygun" and c["denetim"]["giderilen"] == DUZELT["issues"]
     rota = _rota(yazi(ek=hatali), yazi())
-    m.yaz("arastirma", KAYNAK, {}, rota, _denetci({**DUZELT, "sentences": ["Yazıda olmayan bir cümle burada duruyor."]}, UYGUN))
+    m._yaz("arastirma", KAYNAK, {}, rota, _denetci({**DUZELT, "sentences": ["Yazıda olmayan bir cümle burada duruyor."]}, UYGUN))
     assert rota.cagri[1][0]["duzeltmeler"] == DUZELT["issues"]
 
 
 def test_yazarin_duzeltmedigi_rapor_cumlesi_son_turda_cikar():
     """Editör (23 Aralık 2026): "Bu derleme ... inceleyen araştırmaları, böyle yazıyor"."""
     rota = _rota(yazi(ek="Bu derleme, kısıntılı sulamanın etkilerini inceleyen araştırmaları özetledi. Bu makalede hasat korundu. Bu çalışmada masraf geriledi."))
-    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
+    c = m._yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
     assert len(rota.cagri) == m.EN_COK_TUR and len(c["cikan"]) == 3 and not m.RAPOR_DILI.search(m.govde(c["yazi"]).lower())
 
 
@@ -371,11 +371,34 @@ def test_yarim_kalan_paragraf_yazara_tamamlatilir_ve_yeniden_denetlenir():
     assert YARIM not in m.govde(c["yazi"]) and m.sonuc_kaydi(c, KAYNAK)["tamamlandi"] is True
 
 
-def test_cok_cumlesi_cikan_yazi_tamamlanir_az_cikan_oldugu_gibi_kalir():
+def test_cumlesi_cikan_yazi_tamamlanir_cikmayan_oldugu_gibi_kalir():
     y = m.coz(json.dumps(yazi()))
     assert m.bosluk(y, ["a"] * m.EN_COK_BOSLUK) == [] and "boşluğu" in m.bosluk(y, ["a"] * (m.EN_COK_BOSLUK + 1))[-1]
     rota = _rota(yazi())
     assert "tamamlandi" not in m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN)) and len(rota.cagri) == 1
+
+
+@pytest.mark.parametrize("yeni, sonuc", [
+    ({}, True), ({"cikan": ["a", "b"]}, False), ({"uslup": ["Üslup: x"]}, False), ({"yazi": _yarim()}, False)])
+def test_tamamlanan_yazi_yalniz_gercekten_iyilestiyse_secilir(yeni, sonuc):
+    ilk = {"yazi": yazi(), "cikan": ["a", "b"], "uslup": []}
+    assert m._daha_dolu({"yazi": yazi(), "cikan": [], "uslup": [], **yeni}, ilk) is sonuc
+    assert m._daha_dolu({**ilk, "uslup": ["Üslup: x"]}, {**ilk, "yazi": _yarim()}), "kapanan delik üslup notundan önemlidir"
+
+
+def test_tek_cumlesi_cikan_yazi_tamamlanir_editore_notsuz_gider():
+    """23 Aralık 2026: 65 yazının 36'sı "çıkarılan cümle, geçişleri kontrol edin" notuyla panele gidiyordu."""
+    cumle = "Verim öteki ülkelere göre düşük kaldı."
+    rota, denetci = _rota(yazi(ek=cumle), yazi()), _denetci(UYGUN, UYGUN)
+    c = m.yaz("arastirma", KAYNAK, {}, rota, denetci)
+    assert cumle in rota.cagri[1][0]["duzeltmeler"][-1] and len(denetci.cagri) == 2, "tamamlanan yazı yeniden denetlenir"
+    kayit = m.sonuc_kaydi(c, KAYNAK)
+    assert kayit["tamamlandi"] is True and kayit["cikarilan_cumleler"] == [] and cumle not in m.govde(c["yazi"])
+    # Yazar aynı hatayı yineliyorsa ilk hâl durur ve editör notu görmeyi sürdürür; az boşluk için tek tur harcanır.
+    rota = _rota(yazi(ek=cumle))
+    c = m.yaz("arastirma", KAYNAK, {}, rota, _denetci(UYGUN))
+    assert len(rota.cagri) == 2
+    assert m.sonuc_kaydi(c, KAYNAK)["cikarilan_cumleler"] == [cumle] and "tamamlandi" not in c
 
 
 def test_tamamlama_olmazsa_denetlenmis_yazi_durur_yarim_paragraf_okura_gitmez():
