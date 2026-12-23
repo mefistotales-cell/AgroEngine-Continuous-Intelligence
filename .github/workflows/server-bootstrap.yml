@@ -177,6 +177,23 @@ jobs:
               'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/tuik-api-key.new && \
                chgrp agroengine /etc/agroengine/tuik-api-key.new && chmod 640 /etc/agroengine/tuik-api-key.new && \
                mv /etc/agroengine/tuik-api-key.new /etc/agroengine/tuik-api-key && echo tuik-anahtari-kuruldu'
+      - name: Yayın köprüsü ayarını sunucuya kur (deploy)
+        # Yalnız site deposuna taslak istek açabilen süreli anahtar (docs/PUBLISH_BRIDGE.md). Secret boşsa köprü kapalı yazılır.
+        # Değer ssh'nin standart girdisinden gider; komut satırına ve loga yazılmaz.
+        if: inputs.step == 'deploy' && github.ref == 'refs/heads/main'
+        env:
+          SITE_TASLAK_TOKEN: ${{ secrets.SITE_TASLAK_TOKEN }}
+          PUBLISH_BRIDGE: ${{ vars.PUBLISH_BRIDGE }}
+        run: |
+          durum=off
+          if [ "$PUBLISH_BRIDGE" = "on" ] && [ -n "${SITE_TASLAK_TOKEN//[[:space:]]/}" ]; then durum=on; fi
+          echo "yayın köprüsü: $durum"
+          printf 'PUBLISH_BRIDGE=%s\nSITE_TASLAK_TOKEN=%s\n' "$durum" "${SITE_TASLAK_TOKEN//[[:space:]]/}" | \
+            ssh -i ~/.ssh/id_deploy -p "$PORT" -o BatchMode=yes -o PasswordAuthentication=no \
+              -o StrictHostKeyChecking=yes "$USER_NAME@$HOST" \
+              'install -d -m 755 /etc/agroengine && umask 077 && cat > /etc/agroengine/yayin-koprusu.env.new && \
+               chmod 600 /etc/agroengine/yayin-koprusu.env.new && \
+               mv /etc/agroengine/yayin-koprusu.env.new /etc/agroengine/yayin-koprusu.env && echo yayin-koprusu-ayari-kuruldu'
       - name: İş başlatma anahtarını sunucuya kur (yalnızca dispatch-token)
         if: inputs.step == 'dispatch-token' && github.ref == 'refs/heads/main'
         env:

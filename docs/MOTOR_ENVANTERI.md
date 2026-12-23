@@ -8,12 +8,12 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 
 | Ölçü | Değer |
 |---|---|
-| app modülü | 208 |
+| app modülü | 209 |
 | Motor kaydında olan | 28 (kayıtta 31 motor) |
 | Sunucu döngüsünde doğrudan çağrılan | 64 |
 | Sunucuda yüklü (doğrudan ya da içe aktarılarak) | 163 |
 | GitHub iş akışında yüklü | 121 |
-| Hiçbir otomatik çalıştırıcıya ulaşmayan | 22 |
+| Hiçbir otomatik çalıştırıcıya ulaşmayan | 23 |
 | Birebir aynı gövdeli işlev grubu | 4 |
 | Kayıt ile kod çelişkisi | 0 |
 
@@ -30,7 +30,7 @@ Katman ataması bir öneridir; editör onayı bekliyor. Katmanlar yeni servis ya
 | Yapay zekâ analiz katmanı | 16 |
 | Türkiye uyarlama katmanı | 7 |
 | Ekonomik hesaplama | 4 |
-| Raporlama ve görselleştirme | 18 |
+| Raporlama ve görselleştirme | 19 |
 | Saha doğrulaması ve geri bildirim | 3 |
 
 ## Modüller (katmana göre)
@@ -291,6 +291,7 @@ Sütunlar kodda yazandan çıkarılır. *Yer*: sunucu döngüsü, GitHub iş ak�
 | `site_memory` | yok | sunucu GitHub betik | — | — | category_map | www.cukurovadefteri.com | — | 0 | kayıtta yok | ölçülmedi | Read-only site inventory and conservative duplicate/series suggestions. |
 | `source_inventory` | yok | sunucu | — | global_sources.json | — | — | — | 0 | kayıtta yok | ölçülmedi | Kaynak sınıflandırma envanteri (salt okunur). |
 | `visual_intelligence` | yok | sunucu GitHub betik | — | — | — | — | — | 0 | kayıtta yok | ölçülmedi | Editorial visual plans and deterministic calculations; no downloading or publishing. |
+| `yayin_koprusu` | yok | otomatik çalıştırıcı yok | — | — | comparison.draft, panel_rbac | api.github.com | — | 0 | kayıtta yok | ölçülmedi | Yayın köprüsü: panelde onaylanan yazıyı site deposuna TASLAK istek olarak gönderir (editör kararı, 23 Aralık 2 |
 
 ### Saha doğrulaması ve geri bildirim
 
@@ -351,6 +352,7 @@ Sunucu döngüsü, GitHub iş akışı, betik ya da başka bir modül tarafında
 | `mza_tasks` | yok | yok | MZA research requests: durable proposal registry using existing orchestration graph. |
 | `staging` | yok | yok | Verisi henüz olmayan resmî kaynaklar için DuckDB staging tabloları (`config/staging_tablolari.json`). |
 | `tum_kaynaklar` | yok | yok | Birleşik tüm tarım kaynakları tarama, sıkı veri sınırı ve öğrenme hattı köprüsü. |
+| `yayin_koprusu` | yok | var | Yayın köprüsü: panelde onaylanan yazıyı site deposuna TASLAK istek olarak gönderir (editör kararı, 23 Aralık 2 |
 | `zirai_don` | yok | var | 2025 zirai don (Karar 10396) için olayla uyumlu kanıt adayları (K2). |
 
 ## MODULES.md ile kod
