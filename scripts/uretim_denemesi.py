@@ -29,6 +29,17 @@ def main(argv=None):
     p.add_argument("--isci", type=int, default=1)
     a = p.parse_args(argv)
     os.environ["MODEL_USAGE_DB"] = a.hazine
+    from app import model_draft as md
+    asil, harcanan = md._post, Counter()
+
+    def olc(url, body, headers, *ek, **kw):
+        d = asil(url, body, headers, *ek, **kw)
+        u, ad = d.get("usage") or {}, str(body.get("model"))
+        harcanan[ad + " çağrı"] += 1
+        harcanan[ad + " giden"] += u.get("prompt_tokens") or 0
+        harcanan[ad + " gelen"] += u.get("completion_tokens") or 0
+        return d
+    md._post = olc
     from app import ai_kopru, arastirma_havuzu, cozum_uretici, model_router, talep_masasi, yazi_masasi
     from app.analysis_queue import Queue
     from contextlib import closing
@@ -63,6 +74,7 @@ def main(argv=None):
         rapor["yapay_zeka"] = ai_kopru.ozet(db)
     rapor["yazi_sayisi"] = len(yazilar)
     print("\n===== yapay zekâ =====\n" + json.dumps(rapor["yapay_zeka"], ensure_ascii=False, indent=1))
+    print("TOKEN " + json.dumps(harcanan, ensure_ascii=False))
     print("SAĞLAYICI " + json.dumps(model_router.report(), ensure_ascii=False))
     # Cevap vermeyen sağlayıcının nedeni (anahtar içermez): 22 Aralık 2026'da Gemini 28 çağrının 28'inde sustu, neden çıktıda yoktu.
     for (ad, hata), n in Counter((u["provider"], u["error"]) for u in model_router.USAGE if not u["ok"]).most_common(10):

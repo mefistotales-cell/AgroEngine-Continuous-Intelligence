@@ -65,8 +65,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {yazar: deepseek, sira: deepseek}
           - {yazar: openai/gpt-6-luna, sira: 'nanogpt,deepseek'}
+          - {yazar: z-ai/glm-5.3, sira: 'nanogpt,deepseek'}
+          - {yazar: z-ai/glm-5.4, sira: 'nanogpt,deepseek'}
+          - {yazar: deepseek/deepseek-v4-pro-0813, sira: 'nanogpt,deepseek'}
+          - {yazar: moonshotai/kimi-k2.6, sira: 'nanogpt,deepseek'}
+          - {yazar: mistralai/mistral-5-flash, sira: 'nanogpt,deepseek'}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
