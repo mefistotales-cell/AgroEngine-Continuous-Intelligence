@@ -426,6 +426,20 @@ def sessiz_kaynak(b):
     return out
 
 
+def susan_kaynak(b):
+    """Haber kaynağı okunuyor ama bilgi vermiyor (app/kaynak_nobeti.py). Yalnız yeni yazmayan yayıncı burada sayılmaz."""
+    r = _oku(b.out / "kaynak-nobeti.json") or {}
+    s = r.get("susan") or []
+    if not s:
+        return []
+    say = {}
+    for x in s:
+        say[x["neden"]] = say.get(x["neden"], 0) + 1
+    return [bulgu("susan_kaynak", "kaynaklar", "P2", f"{len(s)} kaynak okunuyor ama bilgi vermiyor.",
+                  ", ".join(f"{n}: {a}" for n, a in sorted(say.items())) + ". " + "; ".join(x["ad"] for x in s[:12]),
+                  "Kaynağın akış adresi ya da biçimi değişmiş olabilir; izinli başka yolu aranmalı.")]
+
+
 def donmus_veri(b):
     """Yenilenmesi gereken gün geçtiği hâlde yenilenmeyen veri (config/veri_takvimi.json). Okuma hatası olmasa da görünür."""
     from app import veri_tazele
@@ -478,7 +492,7 @@ def panel_onayi(b):
 
 
 KURALLAR = (hafiza_kaybi, tanimsiz_tablo, arsiv_azaldi, temizlik_durdu, tekrar_is, gunluk_sinir, yapay_zeka, adim_kirilgan, adim_uykuda, sifir_uretim, eksik_hazine, kismi_hata,
-            uretim_durdu, sessiz_kaynak, donmus_veri, kuyruk, yavas_adim, panel_onayi)
+            uretim_durdu, sessiz_kaynak, susan_kaynak, donmus_veri, kuyruk, yavas_adim, panel_onayi)
 
 
 # --- Çalıştırma --------------------------------------------------------------------------------------------------------

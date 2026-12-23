@@ -181,24 +181,60 @@ def kendi_https(link,source):
     ev=(urllib.parse.urlsplit(source.get("homepage") or "").hostname or "").removeprefix("www.")
     h=(urllib.parse.urlsplit(link).hostname or "").removeprefix("www.")
     return https_upgrade(link) if ev and h==ev else link
-def parse_feed(raw,source,day):
+def _elenme(e):
+    """Elenen maddenin nedeni (app/kaynak_nobeti.py): sessiz yayıncı ile okunamayan akış birbirinden ayrılır."""
+    m=str(e)
+    if "Outside date window" in m:return "eski"
+    if "HTTPS" in m or "Missing url" in m:return "adres"
+    if "Tarih" in m or "date" in m.lower() or "tarih" in m:return "tarihsiz"
+    return "diğer"
+def _say(sayac,neden):
+    if sayac is not None:sayac.setdefault("elenen",{})[neden]=sayac.get("elenen",{}).get(neden,0)+1
+def parse_feed(raw,source,day,sayac=None,tarihsiz=None):
+    """sayac: görülen, alınan ve nedeniyle elenen madde sayıları. tarihsiz: tarihi akışta yazmayan maddeler (link, başlık, özet)."""
     root=feed_root(raw);out=[]
+    if sayac is not None:sayac.update(gorulen=0,kabul=0,elenen={})
     if root.tag.split("}")[-1] not in ("rss","feed","RDF"):raise ValueError("Not RSS/Atom")
     for e in list(root.iter()):
         if e.tag.split("}")[-1] not in ("item","entry"):continue
         fields={x.tag.split("}")[-1]:x for x in e}
         def val(k):return "".join(fields[k].itertext()).strip() if k in fields else ""
+        if sayac is not None:sayac["gorulen"]+=1
         try:
             link=val("link")
             if "link" in fields and not link:link=fields["link"].get("href","")
             link=kendi_https(link,source)
-            stamp=val("published") or val("pubDate") or val("date")
+            stamp=val("published") or val("pubDate") or val("date") or val("issued")
+            # Atom'da yayın tarihi isteğe bağlı, güncelleme tarihi zorunludur (RFC 4287 §4.2.15); GOV.UK yalnız onu yazar.
+            guncelleme=not stamp and val("updated")
             title=val("title")
             summary=val("description") or val("summary") or val("content")
-            item=build_item(source,day,link,title,stamp,summary)
-            if item:out.append(item)
-        except (ValueError,TypeError,AttributeError,IndexError):continue
+            if not stamp and not guncelleme:
+                if tarihsiz is not None:tarihsiz.append((link,title,summary))
+                raise ValueError("Tarih yok")
+            item=build_item(source,day,link,title,stamp or guncelleme,summary)
+            if item:out.append({**item,"date_confidence":"orta"} if guncelleme else item)
+            else:_say(sayac,"konu dışı")
+        except (ValueError,TypeError,AttributeError,IndexError) as e:
+            _say(sayac,_elenme(e));continue
         if len(out)>=30:break
+    if sayac is not None:sayac["kabul"]=len(out)
+    return out
+TARIHSIZ_SAYFA=5
+def tarihi_sayfadan(source,day,maddeler,hosts,sayac=None):
+    """Akışında tarih yazmayan yayıncı: haberin kendi sayfasındaki yayın tarihi okunur (en çok TARIHSIZ_SAYFA sayfa, robots izniyle)."""
+    from app import liste_okuyucu as lo, robots_gate
+    out=[]
+    for link,title,summary in maddeler[:TARIHSIZ_SAYFA]:
+        try:
+            if not allowed(link,hosts) or not robots_gate.rules_for(link,fetch_robots).can_fetch(AGENT,link):continue
+            g=fetch(link,hosts,accept=ACCEPT_HTML,truncate=True)[0].decode("utf-8","replace")
+            stamp=lo.adres_tarihi(link) or lo.sayfa_tarihi(g) or lo.gorunur_tarih(g)
+            item=build_item(source,day,link,title,stamp,summary) if stamp else None
+        except Exception as e:
+            _say(sayac,"sayfadan "+_elenme(e));continue
+        if item:out.append({**item,"date_confidence":"orta"})
+    if sayac is not None:sayac["sayfadan"]=len(out);sayac["kabul"]=sayac.get("kabul",0)+len(out)
     return out
 EUROSTAT_TARIM=re.compile(r"^(APRO|AACT|AEI|AGR|EF|ORG|TAG\d|FOOD|SDG_02)[A-Z0-9_]*\b")
 def build_item(source,day,link,title,stamp,summary):
@@ -271,22 +307,38 @@ def read_api(source,day,hosts):
     req_url=dis_kaynak_erisim.openalex_url(url) if host==dis_kaynak_erisim.OPENALEX_HOST else url
     gizliler=[v for v in (dis_kaynak_erisim.anahtar("OPENALEX_API_KEY"),dis_kaynak_erisim.anahtar("OPENALEX_MAILTO")) if v] if host==dis_kaynak_erisim.OPENALEX_HOST else ()
     raw,_=_fetch_api(req_url,hosts|{host},accept=api_kanallari.ACCEPT_JSON,host=host,gizliler=gizliler)
-    out=[]
+    out=[];sayac={"gorulen":0,"kabul":0,"elenen":{}}
     for r in api_kanallari.satirlar(source["api"],raw):
+        sayac["gorulen"]+=1
         try:
             item=build_item(source,day,r["link"],r["title"],r["stamp"],r["summary"])
-        except (ValueError,TypeError):continue
+        except (ValueError,TypeError) as e:
+            _say(sayac,_elenme(e));continue
         if item:out.append(item)
+        else:_say(sayac,"konu dışı")
         if len(out)>=30:break
-    return {"name":source["name"],"status":"ok","feed_url":url,"method":"api","items":out}
+    sayac["kabul"]=len(out)
+    return {"name":source["name"],"status":"ok","feed_url":url,"method":"api","sayac":sayac,"items":out}
 def read_source(source,day):
     """Kaynağı okur; başarısızsa güvenli onarım zincirini dener (app.erisim_onarim). Bilgi akışı tek hatayla kopmaz."""
     first=read_once(source,day)
     if first["status"]!="ok":
         from app import erisim_onarim
         first=erisim_onarim.onar(source,day,first,read_once)
+    elif source.get("_bos_onar") and first.get("sayac") and first.get("method")!="api" and not first["items"]:
+        first=bos_onar(source,day,first)
     first.setdefault("homepage",source["homepage"])
     return first
+def bos_onar(source,day,ilk):
+    """Akış okunuyor ama işe yarar madde vermiyor (boş ya da tarihsiz): aynı yayıncının öteki yolları denenir. Maddeleri yalnız eski ya
+    da konu dışı olan kaynağa, nöbet kaydı "olu" demedikçe dokunulmaz. Yol bulunamazsa ilk sonuç aynen döner."""
+    from app import erisim_onarim,kaynak_nobeti
+    if source["_bos_onar"]!="olu" and kaynak_nobeti.neden(ilk["sayac"]) not in kaynak_nobeti.ARIZA_NEDENLERI:return ilk
+    def okuyucu(s,g):
+        r=read_once(s,g)
+        return r if r["status"]!="ok" or r["items"] else {**r,"status":"bos","items":None}
+    r=erisim_onarim.onar(source,day,{**ilk,"status":"bos","error":"akış okundu, işe yarar madde yok"},okuyucu)
+    return {**(r if r["status"]=="ok" else ilk),"bos_onarim":True}
 GUNLER=("pazartesi","sali","carsamba","persembe","cuma","cumartesi","pazar")
 GUNLUK="gunluk"
 GUNLUK_SAAT=range(4,8)  # UTC; sunucu döngüsü 00/4:17'de: günde tek döngü (04.17 UTC = 07.17 TSİ) bu aralığa düşer
@@ -333,8 +385,10 @@ def read_once(source,day):
             from app import robots_gate
             rp=robots_gate.rules_for(feed,fetch_robots)
             if not rp.can_fetch(AGENT,feed):raise ValueError("robots disallows guessed feed: "+rp.reason)
-        raw,_=fetch(feed,hosts,truncate=True);items=parse_feed(raw,source,day)  # kesik akış: truncated_feed son tam öğeye kadar kurtarır (Crossref blog >2 MB)
-        return {"name":source["name"],"status":"ok","feed_url":feed,"items":items}
+        sayac,tarihsiz={},[]
+        raw,_=fetch(feed,hosts,truncate=True);items=parse_feed(raw,source,day,sayac,tarihsiz)  # kesik akış: truncated_feed son tam öğeye kadar kurtarır (Crossref blog >2 MB)
+        if not items and tarihsiz:items=tarihi_sayfadan(source,day,tarihsiz,hosts,sayac)
+        return {"name":source["name"],"status":"ok","feed_url":feed,"sayac":sayac,"items":items}
     except Exception as e:return {"name":source["name"],"status":"failed","feed_url":feed,"error":str(e)[:200],"items":[]}
 YONLENDIRME_URL="https://raw.githubusercontent.com/mefistotales-cell/AgroEngine-Continuous-Intelligence/data/archive/server-status.json"
 def sunucu_durumu(url=YONLENDIRME_URL,simdi=None,getir=None):
@@ -409,16 +463,20 @@ def _onbellek_anahtari(source,day):
 def _onbellek_oku(yol):
     try:return json.loads(Path(yol).read_text(encoding="utf-8")) if yol else {}
     except (OSError,ValueError):return {}
-def run(output,onbellek=None):
+def run(output,onbellek=None,nobet=None):
     """onbellek: OpenAlex kanallarının o günkü sonuçları. Haftalık kanal kendi gününde her döngüde yeniden soruluyordu: 22 Aralık 2026
     salı günü 291 kanal, on döngüden fazla; ücretsiz günlük hak akşam bitti, haber sayısı 7.460'tan 1.762'ye düştü. Bir kez okunan
-    kanal o gün saklanan sonucuyla gelir, okunamayan sonraki döngüde yeniden sorulur."""
+    kanal o gün saklanan sonucuyla gelir, okunamayan sonraki döngüde yeniden sorulur.
+    nobet: kaynak başına son gerçek okuma kaydı (app/kaynak_nobeti.py). Verilirse günü kaçan ya da hiç okunmamış kaynak gününü beklemez."""
+    from app import kaynak_nobeti
     p=Path(output);p.mkdir(parents=True,exist_ok=True);day=datetime.now(timezone.utc).date().isoformat()
     inv=p/"inventory.json";rows=read_inventory(inv) if inv.exists() else None
     sources=registry()
     sunucu_durumu.saglik=None
     yon,sunucu_adaylari=sunucu_durumu()
     sakli,yeni=_onbellek_oku(onbellek),{}
+    kayit=kaynak_nobeti.oku(nobet) if nobet else None
+    erken,bitti=kaynak_nobeti.sirasi_gelen(sources,kayit,day) if nobet else (set(),set())
     def oku(s):
         # Dağıtık toplama: sunucunun düzenli okuduğu kaynak GitHub'da yeniden sorgulanmaz; sunucunun okuduğu adaylar
         # (server-status.json) işleme zincirine buradan girer, hazineye ayrıca paketle yazılır.
@@ -428,6 +486,10 @@ def run(output,onbellek=None):
         if anahtar in sakli:
             yeni[anahtar]=sakli[anahtar]
             return {**sakli[anahtar],"onbellek":True}
+        if s["name"] in bitti:
+            return {"name":s["name"],"status":"ok","method":"gunluk","atlandi":"günlük kaynak: bugün okundu","items":[],"homepage":s["homepage"]}
+        if nobet:
+            s={**s,**({"okuma_gunu":None} if s["name"] in erken else {}),"_bos_onar":kaynak_nobeti.onarilacak(kayit,s["name"],day)}
         r=read_source(s,day)
         if anahtar and r["status"]=="ok" and r.get("method")=="api":yeni[anahtar]=dict(r)
         return r
@@ -436,6 +498,11 @@ def run(output,onbellek=None):
         gecici=Path(str(onbellek)+".yeni")
         gecici.write_text(json.dumps(yeni,ensure_ascii=False),encoding="utf-8")
         gecici.replace(onbellek)
+    for r in results:r["item_count"]=None if r.get("atlandi") else len(r["items"])
+    ozet=None
+    if nobet:
+        ozet={**kaynak_nobeti.isle(kayit,results,day),"erken_okunan":len(erken)}
+        kaynak_nobeti.yaz(nobet,kayit)
     seen=set();items=[]
     for r in results:
         for item in r.pop("items"):
@@ -446,7 +513,7 @@ def run(output,onbellek=None):
             items.append({**item,"site_review":inspect(candidate,rows) if rows is not None else None})
     durum=source_execution_status(results,getattr(sunucu_durumu,"saglik",None))
     report={"date":day,"registered_sources":len(sources),"sources":results,"candidates":items,"inventory_available":rows is not None,
-            "source_execution_status":durum,"publish_enabled":False}
+            "source_execution_status":durum,**({"nobet":ozet} if ozet else {}),"publish_enabled":False}
     (p/"source-intake.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     from app import erisim_onarim  # onarılanlar (kayıt önerisiyle) ve onarılamayanlar (çözüm önerisiyle); kayıt değişmez
     (p/"erisim-onarim.json").write_text(json.dumps(erisim_onarim.rapor(results,day),ensure_ascii=False,indent=2))
@@ -454,4 +521,4 @@ def run(output,onbellek=None):
     return report
 if __name__=="__main__":
     import sys
-    run(sys.argv[1] if len(sys.argv)>1 else "pilot-output",sys.argv[2] if len(sys.argv)>2 else None)
+    run(sys.argv[1] if len(sys.argv)>1 else "pilot-output",sys.argv[2] if len(sys.argv)>2 else None,sys.argv[3] if len(sys.argv)>3 else None)
