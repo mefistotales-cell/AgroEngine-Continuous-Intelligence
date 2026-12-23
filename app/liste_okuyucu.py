@@ -6,8 +6,8 @@ Akış:
   2. Makale sayfası (robots izniyle, en çok MAKALE_SINIRI sayfa) okunur. Tarih AÇIK olmalıdır: adresteki
      /YYYY/MM/DD/ kalıbı, yoksa JSON-LD `datePublished`, `article:published_time` ya da ilk `<time datetime>`; bunlar
      da yoksa sayfa metninde yazılı TEK tarih (`gorunur_tarih`: "11.12.2026" ya da "11 Aralık 2026"; sayfada birden
-     çok farklı tarih varsa hangisinin haber tarihi olduğu belirsizdir ve kullanılmaz). Tarih bulunamayan makale
-     atılır; tarih tahmin edilmez, `lastmod` kullanılmaz. (Türkiye kamu sitelerinin çoğu tarihi işaretlemeden yazar:
+     çok farklı tarih varsa hangisinin haber tarihi olduğu belirsizdir ve kullanılmaz); o da yoksa liste sayfasında
+     haberin KENDİ kutusunda yazan tek tarih (`kart_tarihleri`). Tarih bulunamayan makale atılır; tarih tahmin edilmez, `lastmod` kullanılmaz. (Türkiye kamu sitelerinin çoğu tarihi işaretlemeden yazar:
      13 Aralık 2026 ölçümünde Ticaret, Enerji, TÜRKPATENT, YÖK.)
   3. Başlık JSON-LD `headline`, `<h1>`, `og:title` ya da `<title>`; öğe `source_intake.build_item` yolundan geçer (süzgeç, sınıf, tarih penceresi).
 Engel aşılmaz: 403/Cloudflare sayfası hata olarak kalır. İstek sayısı kaynak başına 1 + MAKALE_SINIRI ile sınırlıdır (30 öğe sınırı akışlarla aynı).
@@ -15,6 +15,7 @@ Engel aşılmaz: 403/Cloudflare sayfası hata olarak kalır. İstek sayısı kay
 import re
 from collections import Counter
 import html
+from html.parser import HTMLParser
 import json
 from urllib.parse import urljoin, urlsplit
 
@@ -94,6 +95,115 @@ def gorunur_tarih(govde):
     return next(iter(bulunan), None)
 
 
+_AYLAR_YABANCI = {ad: i for i, adlar in enumerate(
+    ("jan january ene enero janeiro", "feb february febrero fevereiro", "mar march marzo março", "apr april abr abril",
+     "may mayo maio", "jun june junio junho", "jul july julio julho", "aug august ago agosto",
+     "sep sept september septiembre setembro", "oct october octubre out outubro",
+     "nov november noviembre novembro", "dec december dic diciembre dez dezembro"), 1) for ad in adlar.split()}
+_KART_ISO = re.compile(r"(?<!\d)(20\d\d)-(\d\d)-(\d\d)(?!\d)|(20\d\d)年(\d{1,2})月(\d{1,2})日")
+_KART_SAYI = re.compile(r"(?<![\d./])(\d{1,2})[./](\d{1,2})[./](20\d\d)(?![\d./])")
+_KART_GUN_AY = re.compile(r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s+(?:de\s+)?([^\W\d_]{3,})\.?,?\s+(?:de\s+)?(20\d\d)(?!\d)", re.I)
+_KART_AY_GUN = re.compile(r"\b([^\W\d_]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)(?!\d)", re.I)
+_BOS_ETIKET = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+def metin_tarihleri(metin, gun_once=True):
+    """Kısa bir metindeki yazılı tarihler (ISO kümesi). `gun_once` False ise 05/06/2026 gibi iki türlü okunabilen
+    sayısal tarih alınmaz: gün ile ayın sırası bilinmiyordur."""
+    from datetime import date
+    adaylar = [tuple(int(x) for x in m.groups() if x) for m in _KART_ISO.finditer(metin)]
+    for m in _KART_SAYI.finditer(metin):
+        g, a, y = (int(x) for x in m.groups())
+        if gun_once or g > 12 or g == a:
+            adaylar.append((y, a, g))
+        elif a > 12:
+            adaylar.append((y, g, a))
+    for rx, gi, ai in ((_KART_GUN_AY, 1, 2), (_KART_AY_GUN, 2, 1)):
+        for m in rx.finditer(metin):
+            ay = _ay(m.group(ai)) or _AYLAR_YABANCI.get(m.group(ai).lower())
+            if ay:
+                adaylar.append((int(m.group(3)), ay, int(m.group(gi))))
+    out = set()
+    for y, a, g in adaylar:
+        try:
+            out.add(date(y, a, g).isoformat())
+        except ValueError:
+            continue
+    return out
+
+
+class _Agac(HTMLParser):
+    """Sayfanın sade ağacı: her düğüm [üst, haber adresleri, metin parçaları, <time datetime> değerleri]."""
+
+    def __init__(self, coz):
+        super().__init__(convert_charrefs=True)
+        self.coz, self.kok = coz, [None, set(), [], []]
+        self.yigin, self.gizli, self.dugumler = [("", self.kok)], 0, []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script", "style", "noscript"):
+            self.gizli += 1
+        dugum = [self.yigin[-1][1], set(), [], []]
+        self.dugumler.append(dugum)
+        if tag == "a" and a.get("href"):
+            u = self.coz(a["href"])
+            if u:
+                dugum[1].add(u)
+        if tag == "time" and a.get("datetime"):
+            dugum[3].append(a["datetime"][:10])
+        if tag not in _BOS_ETIKET:
+            self.yigin.append((tag, dugum))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in _BOS_ETIKET:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"):
+            self.gizli = max(0, self.gizli - 1)
+        for i in range(len(self.yigin) - 1, 0, -1):
+            if self.yigin[i][0] == tag:
+                del self.yigin[i:]
+                return
+
+    def handle_data(self, data):
+        if not self.gizli and data.strip():
+            self.yigin[-1][1][2].append(data)
+
+
+def kart_tarihleri(govde, son_adres, desen, hosts, gun_once=True):
+    """Liste sayfasında her haberin kendi kutusunda yazan tarih: {adres: ISO}.
+
+    Kutu, içinde yalnız o haberin bağlantısı olan en geniş öğedir; komşu haberin tarihi bu yüzden karışamaz. Kutuda
+    birden çok farklı tarih varsa ya da listede tek haber varsa (kutunun sınırı bilinemez) tarih verilmez."""
+    rx = re.compile(desen)
+
+    def coz(h):
+        u = urljoin(son_adres, h)
+        p = urlsplit(u)
+        return u.split("?")[0].split("#")[0] if p.scheme == "https" and p.hostname in hosts and rx.search(p.path) else None
+
+    agac = _Agac(coz)
+    agac.feed(govde)
+    for d in reversed(agac.dugumler):                     # çocuklar üstlerinden sonra gelir: tersten toplanır
+        for i in (1, 2, 3):
+            if i == 1:
+                d[0][1].update(d[1])
+            else:
+                d[0][i][:0] = d[i]
+    if len(agac.kok[1]) < 2:
+        return {}
+    bulunan = {}
+    for d in agac.dugumler:
+        if len(d[1]) == 1 and len(d[0][1]) > 1:
+            u = next(iter(d[1]))
+            isaretli = set().union(*(metin_tarihleri(x) for x in d[3])) if d[3] else set()
+            bulunan.setdefault(u, set()).update(isaretli or metin_tarihleri(" ".join(d[2]), gun_once))
+    return {u: next(iter(s)) for u, s in bulunan.items() if len(s) == 1}
+
+
 _HEADLINE = r'"headline"\s*:\s*"((?:[^"\\]|\\.)+)"'
 
 
@@ -125,7 +235,9 @@ def oku(source, day, robots, hosts, fetch, accept, agent, build_item):
     if not robots.can_fetch(agent, liste):
         raise ValueError("robots disallows list page")
     raw, son = fetch(liste, hosts, accept=accept, truncate=True)
-    adresler = baglantilar(raw.decode("utf-8", "replace"), son, source["liste_deseni"], hosts)
+    liste_govde = raw.decode("utf-8", "replace")
+    adresler = baglantilar(liste_govde, son, source["liste_deseni"], hosts)
+    kart = kart_tarihleri(liste_govde, son, source["liste_deseni"], hosts, source.get("language") != "en")
     sayfalar, okunan = [], 0
     for u in adresler:
         if okunan >= MAKALE_SINIRI:
@@ -141,7 +253,7 @@ def oku(source, day, robots, hosts, fetch, accept, agent, build_item):
     genel = {ad for ad, n in ilk.items() if n > 1 and ad}  # farklı makalelerde aynı "başlık" = site adı
     items, tarihli = [], 0
     for u, g in sayfalar:
-        tarih, ad = adres_tarihi(u) or sayfa_tarihi(g) or gorunur_tarih(g), baslik(g, genel)
+        tarih, ad = adres_tarihi(u) or sayfa_tarihi(g) or gorunur_tarih(g) or kart.get(u), baslik(g, genel)
         if not tarih or not ad or len(items) >= 30:
             continue
         tarihli += 1
