@@ -46,7 +46,7 @@ OZET_NOTU = "Yalnız yayın özetleri okundu; kaynağı açıp doğrulayın."
 
 # Bölüm adları yazıya girmez; yalnız editör notunda, hangi bölümün hangi kaynağa dayandığını söylerken geçer.
 BASLIKLAR = {"bulgular": "Kayıtların gösterdiği", "neden": "Sorunun nedenleri", "cozum": "Çözüm", "turkiye": "Türkiye'de uygulanırsa", "uygulama": "Öneriler"}
-_TURKIYE = "; ilk yıl, izleyen yıllar ve yaygınlaştıkça sonucun nasıl gelişeceği"
+_TURKIYE = "; faydası, üretimin hangi koşulda artacağı ve nerede etkisiz kalacağı ya da azalacağı (toprak, iklim, sulu ya da kuru tarım); ilk yıl, izleyen yıllar ve yaygınlaştıkça sonucun nasıl gelişeceği"
 # Yazı planı: bölüm türü → ne anlatılır. Bütün bölümler zorunludur ve bu sırayla yazılır.
 PLANLAR = {
     "arastirma": {
@@ -122,6 +122,11 @@ SISTEM = (
     "etkiyi Türkiye üretim ve iklim bilgisiyle buluştur. \"Türkiye senaryosu\" kaynağı verilmişse içindeki hesabı kullan.\n"
     "Yanlış başlangıç: \"Türkiye'de uygulanmasına ilişkin veri yoktur.\" Doğru başlangıç: \"Aynı yöntem Türkiye'de sulu mısırda uygulanırsa "
     "verim yerinde kalırken gübre faturasının küçülmesi beklenir.\"\n"
+    "- Kaynaklarda Türkiye'de yapılmış deneme olmaması bu bölümü kısaltmaz: dünyadaki denemelerin toprak, iklim ve sulama koşulunu Türkiye'de bu koşulları taşıyan bölgelere "
+    "taşı ve yöntemin orada nasıl uygulanacağını anlat.\n"
+    "- Üretimin nerede artmasının, nerede değişmemesinin ya da azalmasının beklendiğini nedeniyle yaz: hangi toprakta, hangi iklimde, sulu tarımda ve kuru tarımda. "
+    "Sulama yöntemin sonucunu değiştiriyorsa nasıl değiştirdiğini söyle. Bunu kaynaktaki koşullardan çıkar; kaynak yalnız artışı gösteriyorsa azalma uydurma. "
+    "Örnek: \"Kumlu toprakta ve az yağış alan yerde ürünün artması beklenir; suyu ve besini zaten yeterli olan tarlada fark küçük kalabilir.\"\n"
     "- Sonra gelişmeyi anlat: ilk üretim yılında ne görülür, izleyen yıllarda ne değişir, yöntem yaygınlaştıkça sonuç bölge ölçeğinde nasıl büyür. "
     "Örnek: \"İlk yıl gübre gideri düşer; izleyen yıllarda toprakta biriken azotun azalmasıyla yeraltı suyunun da temizlenmesi beklenir.\"\n"
     "- Koşul, beklenti ve olasılık kipiyle yaz: uygulanması hâlinde, uygulanırsa, beklenir, öngörülür, sağlayabilir. Kesin gelecek (-acaktır, "
