@@ -4,11 +4,11 @@ Aynı malı iki ayrı idare tartar: Türkiye'nin sayısı TÜİK kökenlidir, al
 bildirim birbirinden bağımsızdır ve çapraz doğrulamada (app/cross_verify.py) iki ayrı köken sayılır.
 
   - BM Comtrade (comtradeapi.un.org, anahtarsız önizleme): Türkiye'nin ihracatı ve ülkelerin Türkiye'den ithalatı. Yalnız
-    iki tarafın da bildirdiği ülkeler toplanır; alıcının miktarı tahminse (isNetWgtEstimated) o ülke karşılaştırmaya girmez.
+    iki tarafın da bildirdiği ülkeler toplanır; miktarı tahminse (isNetWgtEstimated) o ülke karşılaştırmaya girmez.
   - Eurostat Comext (DS-045409, giriş gerektirmez): AB-27'nin Türkiye'den ithalatı; Türkiye'nin AB-27'ye bildirimiyle kıyaslanır.
 
 Yalnız toplamlar kaydedilir, ülke satırları saklanmaz. Fark düzeltilmez ve nedeni tahmin edilmez: yıl sonu sevkiyatı, aktarma
-ya da menşe farkı olabilir. Son iki tamamlanmış yıl okunur; her gün listenin bir bölümü. Toplayan ve kaydeden: app/open_data.py ("ticaret").
+ya da menşe farkı olabilir. Son altı tamamlanmış yıl okunur; her okumada listenin bir bölümü (`sira`). Toplayan ve kaydeden: app/open_data.py ("ticaret").
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ URUNLER = {
 TR_BILDIRIM, ALICI_BILDIRIM, AB_BILDIRIM = "ihracat (Türkiye bildirimi)", "ithalat (alıcı ülke bildirimi)", "ithalat (AB bildirimi)"
 BOLGE_DUNYA, BOLGE_ORTAK, BOLGE_AB = "Türkiye → dünya", "Türkiye → ortak alıcılar", "Türkiye → AB-27"
 ONIZLEME_SINIRI, EN_AZ_ULKE, PAKET, DENEME = 500, 5, 3, 4
-GUNLUK = 15  # Comtrade yavaş ve sınırlıdır: her gün listenin bir bölümü okunur, liste bir haftada döner
+PAY, YIL_CIFTI = 10, 3  # Comtrade yavaştır (istek başına ~10 sn): her okumada 10 ürünün iki yılı; 27 okumada bütün ürünlerin son altı yılı
 
 
 def _oku(getir, adres, bekle):
@@ -71,7 +71,7 @@ def _comtrade_adresi(yil, kodlar, ihracat):
 
 
 def comtrade(getir, yil, kodlar, ihracat, bekle=time.sleep):
-    """{HS kodu: {ülke: ton}}. Önizleme 500 satırda kesilir: sınıra dayanan istek ikiye bölünür, tek kodda kesilen sonuç kullanılmaz."""
+    """{HS kodu: {ülke: (ton, miktar tahmini mi)}}. Önizleme 500 satırda kesilir: sınıra dayanan istek ikiye bölünür, tek kodda kesilen sonuç kullanılmaz."""
     veri = _oku(getir, _comtrade_adresi(yil, kodlar, ihracat), bekle)
     satirlar = veri.get("data")
     if not isinstance(satirlar, list):
@@ -86,8 +86,8 @@ def comtrade(getir, yil, kodlar, ihracat, bekle=time.sleep):
     for r in satirlar:
         if r.get("cmdCode") not in out or r.get("partner2Code") or r.get("motCode") or r.get("customsCode") not in (None, "C00"):
             continue  # alt kırılım satırı toplamla birlikte sayılmaz
-        if r.get("netWgt") and not r.get("isNetWgtEstimated"):
-            out[r["cmdCode"]][r["partnerCode" if ihracat else "reporterCode"]] = float(r["netWgt"]) / 1000
+        if r.get("netWgt"):
+            out[r["cmdCode"]][r["partnerCode" if ihracat else "reporterCode"]] = float(r["netWgt"]) / 1000, bool(r.get("isNetWgtEstimated"))
     return out
 
 
@@ -115,13 +115,14 @@ def kayitlar(konu, yil, tr, alici, ab, erisim):
     kod, out = URUNLER[konu][1], []
     giden, gelen = _comtrade_adresi(yil, [kod], True), _comtrade_adresi(yil, [kod], False)
     if tr.get(DUNYA):
-        out.append(_kayit(konu, yil, BOLGE_DUNYA, TR_BILDIRIM, tr[DUNYA], "Türkiye'nin bildirdiği toplam ihracat", giden, erisim))
-    ortak = sorted(c for c in alici if c != DUNYA and c in tr)
+        out.append(_kayit(konu, yil, BOLGE_DUNYA, TR_BILDIRIM, tr[DUNYA][0], "Türkiye'nin bildirdiği toplam ihracat", giden, erisim))
+    # Miktarı BM'nin değerden tahmin ettiği ülke ikili karşılaştırmaya girmez; toplamlardan ise düşürülmez (düşürmek yapay fark yaratır).
+    ortak = sorted(c for c, (_, tahmin) in alici.items() if c != DUNYA and not tahmin and c in tr and not tr[c][1])
     if len(ortak) >= EN_AZ_ULKE:
         not_ = f"iki tarafın da bildirdiği {len(ortak)} ülke"
-        out.append(_kayit(konu, yil, BOLGE_ORTAK, TR_BILDIRIM, sum(tr[c] for c in ortak), not_, giden, erisim))
-        out.append(_kayit(konu, yil, BOLGE_ORTAK, ALICI_BILDIRIM, sum(alici[c] for c in ortak), not_, gelen, erisim))
-    ab_tr = sum(v for c, v in tr.items() if c in AB27)
+        out.append(_kayit(konu, yil, BOLGE_ORTAK, TR_BILDIRIM, sum(tr[c][0] for c in ortak), not_, giden, erisim))
+        out.append(_kayit(konu, yil, BOLGE_ORTAK, ALICI_BILDIRIM, sum(alici[c][0] for c in ortak), not_, gelen, erisim))
+    ab_tr = sum(ton for c, (ton, _) in tr.items() if c in AB27)
     if ab and ab_tr:
         out.append(_kayit(konu, yil, BOLGE_AB, TR_BILDIRIM, ab_tr, "Türkiye'nin 27 AB ülkesine bildirdiği ihracat", giden, erisim))
         out.append(_kayit(konu, yil, BOLGE_AB, AB_BILDIRIM, ab, "AB-27'nin Türkiye'den ithalatı", COMEXT + urllib.parse.urlencode(
@@ -129,16 +130,16 @@ def kayitlar(konu, yil, tr, alici, ab, erisim):
     return out
 
 
-def gunun_konulari(gun):
-    """Listenin o güne düşen bölümü (gün: date.toordinal). Ardışık günler bütün listeyi dolaşır."""
-    konular = list(URUNLER)
-    bolum = -(-len(konular) // GUNLUK)
-    return konular[gun % bolum::bolum]
+def sira(kacinci, bu_yil):
+    """(konular, yıllar): kacinci okumanın payı. Önce bütün ürünlerin son iki yılı, sonra önceki yıllar; bitince başa döner."""
+    bolum = -(-len(URUNLER) // PAY)
+    geri = 2 * (kacinci // bolum % YIL_CIFTI)
+    return list(URUNLER)[kacinci % bolum::bolum], (bu_yil - 2 - geri, bu_yil - 1 - geri)
 
 
-def topla(getir, bu_yil, erisim, bekle=time.sleep, konular=None):
-    """(kayıtlar, hatalar): son iki tamamlanmış yıl. Bir istek düşerse o ürünler atlanır, diğerleri okunur."""
-    konular, yillar, hata = list(URUNLER) if konular is None else list(konular), (bu_yil - 2, bu_yil - 1), []
+def topla(getir, konular, yillar, erisim, bekle=time.sleep):
+    """(kayıtlar, hatalar). Bir istek düşerse o ürünler atlanır, diğerleri okunur."""
+    hata = []
     kod = {k: URUNLER[k][1] for k in konular}
 
     def dene(ad, is_, bos):

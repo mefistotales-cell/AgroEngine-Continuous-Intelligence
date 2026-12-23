@@ -24,7 +24,7 @@
   çevrilmez, vadeli işlem fiyatı değildir). Küresel 1000 haftalık programı: cuma, haftada bir.
 
 - Dış ticaret aynası (app/ticaret_aynasi.py; BM Comtrade ve Eurostat Comext, giriş gerektirmez): Türkiye'nin bildirdiği
-  ihracat ile alıcıların bildirdiği ithalat, miktar olarak; bütün ürünler bir haftada döner. Çapraz doğrulamada iki ayrı köken.
+  ihracat ile alıcıların bildirdiği ithalat, miktar olarak; bütün ürünlerin son altı yılı bir haftada döner. Çapraz doğrulamada iki ayrı köken.
 
 Borsa ve hal fiyatı bu depoda toplanmaz (editör kararı, 22 Aralık 2026): Çukurova Defteri deposundadır.
 
@@ -55,10 +55,7 @@ from pathlib import Path
 AGENT = "AgroEngineResearch (https://github.com/mefistotales-cell/AgroEngine-Continuous-Intelligence)"
 PSD_URL = "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"
 PSD_COMMODITIES = {410000: "wheat", 430000: "barley", 440000: "maize", 2224000: "sunflower", 2631000: "cotton",
-                   2222000: "soy", 422110: "rice", 2221000: "peanut", 571120: "orange", 571220: "mandarin", 572120: "lemon",
-                   572220: "grapefruit", 574000: "apple", 577907: "pistachio", 579220: "pear", 451000: "rye", 452000: "oats",
-                   2226000: "rapeseed", 579305: "cherry_total", 579309: "peach_nectarine", 575100: "table_grape", 577901: "walnut",
-                   577400: "almond_shelled", 4235000: "olive_oil", 612000: "sugar", 115000: "chicken_meat"}  # kod sayı olarak karşılaştırılır (baştaki sıfır dosyada olmayabilir)
+                   2222000: "soy", 422110: "rice"}  # kod sayı olarak karşılaştırılır (baştaki sıfır dosyada olmayabilir)
 TURKEY_NAMES = {"turkey", "türkiye", "turkiye"}
 PSD_ATTRIBUTES = {"Area Harvested", "Production", "Yield", "Beginning Stocks", "Imports", "Exports", "Domestic Consumption",
                   "Ending Stocks", "Feed Dom. Consumption"}
@@ -331,23 +328,21 @@ def _collect_ab(archive, opener, accessed, now):
     return _tekil(kayit), [], ("okunamayan: " + "; ".join(hata)) if hata else ""
 
 
-def _collect_ticaret(opener, accessed, now, bekle=time.sleep):
-    kayit, hata = ticaret_aynasi.topla(lambda u: _fetch(u, HOSTS["ticaret"], None, opener=opener)["data"], now.year, accessed, bekle,
-                                       ticaret_aynasi.gunun_konulari(now.toordinal()))
+def _okuma_sayisi(kaynak, archive):
+    if not archive or not Path(archive).is_file():
+        return 0
+    with open_archive_db(str(archive), read_only=True) as db:
+        if "source_yield" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
+            return 0
+        return db.execute("SELECT count(*) FROM source_yield WHERE source = ? AND status = 'ok'", [kaynak]).fetchone()[0]
+
+
+def _collect_ticaret(archive, opener, accessed, now, bekle=time.sleep):
+    konular, yillar = ticaret_aynasi.sira(_okuma_sayisi("ticaret", archive), now.year)
+    kayit, hata = ticaret_aynasi.topla(lambda u: _fetch(u, HOSTS["ticaret"], None, opener=opener)["data"], konular, yillar, accessed, bekle)
     if not kayit:
         raise OSError("dış ticaret okunamadı: " + "; ".join(hata))
     return _tekil(kayit), [], ("okunamayan: " + "; ".join(hata)) if hata else ""
-
-
-def _psd_urunu_eksik(archive):
-    """Listeye yeni ürün eklendiyse dosya değişmemiş olsa da bir kez yeniden okunur."""
-    if not archive or not Path(archive).is_file():
-        return False
-    with open_archive_db(str(archive), read_only=True) as db:
-        if "open_data_records" not in {r[0] for r in db.execute("SHOW TABLES").fetchall()}:
-            return False
-        var = {r[0] for r in db.execute("SELECT DISTINCT subject FROM open_data_records WHERE source = 'USDA PSD'").fetchall()}
-    return bool(var) and not set(PSD_COMMODITIES.values()) <= var
 
 
 def _tekil(kayitlar):
@@ -380,7 +375,7 @@ def collect(source, archive=None, out=None, opener=None, now=None):
     accessed = now.date().isoformat()
     url = {"psd": PSD_URL, "eurostat": EUROSTAT_URL, "fao": FAO_BULK, "mgm": MGM_SOA, "mgm_zirai": MGM_ZIRAI,
            "ab_piyasa": AB_API, "ticaret": ticaret_aynasi.COMTRADE}[source]
-    meta = None if source == "psd" and _psd_urunu_eksik(archive) else source_files.load_meta(archive).get(url)
+    meta = source_files.load_meta(archive).get(url)
     rep = {"source": source, "run_at": now.strftime("%Y%m%dT%H%M%SZ"), "status": "ok", "file": None, "records": [], "note": ""}
     try:
         if source == "ab_piyasa":
@@ -388,8 +383,8 @@ def collect(source, archive=None, out=None, opener=None, now=None):
             rep["file_status"] = f"{AB_GUN} gün"
             raise _Bitti
         if source == "ticaret":
-            rep["records"], rep["files"], rep["note"] = _collect_ticaret(opener, accessed, now)
-            rep["file_status"] = "son iki yıl"
+            rep["records"], rep["files"], rep["note"] = _collect_ticaret(archive, opener, accessed, now)
+            rep["file_status"] = "listenin bir bölümü"
             raise _Bitti
         got = _fetch(url, HOSTS[source], meta, head_only=(source == "fao"), opener=opener)
         rep["file"] = got["meta"]
@@ -439,9 +434,9 @@ def persist(rep, archive):
 
 
 # Sunucu ilkesi (13 Aralık 2026): GitHub'ın open-data iş akışındaki uluslararası açık veriler sunucuda da okunur.
-# Aralıklar iş akışı zamanlamasıyla aynı (USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık, dış ticaret her gün listenin bir bölümü); dosya değişmediyse
+# Aralıklar iş akışı zamanlamasıyla aynı (USDA PSD günlük, FAOSTAT haftalık, Eurostat aylık, dış ticaret 6 saatte bir listenin bir bölümü); dosya değişmediyse
 # (ETag / Last-Modified) ayrıştırılmaz. Yeni satırlar sunucu paketiyle GitHub'a gelir, yayın GitHub'dan.
-KURESEL_ARALIK_SAAT = {"psd": 24, "fao": 24 * 7, "eurostat": 24 * 28, "ticaret": 24}
+KURESEL_ARALIK_SAAT = {"psd": 24, "fao": 24 * 7, "eurostat": 24 * 28, "ticaret": 6}
 
 
 def _damga_yas_saat(dosya, now):
