@@ -237,6 +237,14 @@ def health():
     }
 
 
+@app.get("/onay-sayisi")
+def onay_sayisi(request: Request):
+    """Yalnız sunucunun kendi döngüsü içindir (app/server_sync.py): gün başına onay sayısı. Tünelden gelen istek 404 alır."""
+    if any(b.startswith("cf-") or b == "x-forwarded-for" for b in request.headers):
+        raise HTTPException(status_code=404)
+    return panel_besleme.onay_sayisi()
+
+
 # --- Kimlik Doğrulama & Oturum Yönetimi ---
 
 

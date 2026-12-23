@@ -359,6 +359,15 @@ def cozulen_sorun(archive):
         return None
 
 
+def panel_onaylari(archive, since=None):
+    """Panelde onaylanan otomatik yazı sayısı (app/panel_besleme.py `onay_sayisi`; sunucu paketiyle gelir). since verilirse o günden bu yana."""
+    try:
+        gunler = json.loads((Path(archive).parent / "server-status.json").read_text(encoding="utf-8"))["panel_onay"]["gunler"]
+        return sum(n for g, n in gunler.items() if since is None or g >= since)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return 0
+
+
 def evaluate(measured, targets, today):
     """Her metrik için sıradaki kilometre taşı, beklenen hız ve durum (yolunda / geride / ölçülmüyor)."""
     start = date.fromisoformat(targets["start"])
@@ -394,6 +403,10 @@ def report(db, targets=None, today=None, previous=None, archive=None):
     today = today or datetime.now(timezone.utc).date()
     measured = measure(db, today, archive=archive)
     measured["metrics"]["solved_problems"] = cozulen_sorun(archive)
+    # Haftalık onay iki yerden gelir: eski taslak issue'ları (measure) ve panelin onay kuyruğu.
+    measured["metrics"]["b_approved_drafts_week"] = measured["metrics"].get("b_approved_drafts_week", 0) + panel_onaylari(
+        archive, (today - timedelta(days=7)).isoformat())
+    measured["metrics"]["panel_approved_articles"] = panel_onaylari(archive)
     rows = evaluate(measured, targets, today)
     growth = None
     if previous:
@@ -495,7 +508,8 @@ def render(rep):
              + (" (" + ", ".join(f"{k} {v}" for k, v in rep["metrics"]["a1_untested_reasons"].items()) + ")"
                 if rep["metrics"].get("a1_untested_reasons") else ""),
              f"**B türü (yorumlu taslaklar; otomatik onay yok):** son 7 günde editör onaylı taslak "
-             f"{rep['metrics'].get('b_approved_drafts_week', 0)} (haftalık kalite hedefi 10–20 sağlam taslak)", "",
+             f"{rep['metrics'].get('b_approved_drafts_week', 0)} (haftalık kalite hedefi 10–20 sağlam taslak; panel onayları dahil)",
+             f"Panelde onaylanan yazı (tüm zamanlar; aşağıdaki 'editör onaylı' kayıt sayısına katılmaz): {rep['metrics'].get('panel_approved_articles', 0)}", "",
              f"Doğrulandı (çapraz, eski ölçü; A2 ile aynı): {rep['metrics'].get('cross_verified', 0)}",
              f"Editör onaylı: {rep['status_counts'].get('editör onaylı', 0)}",
              "Çukurova il istatistikleri (TÜİK MEDAS: alan, üretim, verim, ağaç): "
