@@ -1,5 +1,6 @@
-"""NanoGPT bağlantısı: kapalı durur, model adı açıkça istenir, izinsiz çağrılmaz (ağ yok)."""
+"""NanoGPT bağlantısı (GPT-6 Luna): yazar Luna, denetçi DeepSeek; model adı açıkça istenir, izinsiz çağrılmaz (ağ yok)."""
 import json
+from pathlib import Path
 
 import pytest
 
@@ -8,13 +9,49 @@ from app import model_draft as md, model_router as r
 ENV = {"DEEPSEEK_API_KEY": "d", "NANOGPT_API_KEY": "gizli", "MODEL_ORDER": "deepseek,nanogpt"}
 
 
-def test_kapali_durur_acilsa_da_izin_ister(monkeypatch):
+def test_izinsiz_ve_anahtarsiz_cagrilmaz(monkeypatch):
     monkeypatch.delenv("MODEL_KAPALI", raising=False)
-    assert r.order(ENV | {"PAID_PROVIDERS": "deepseek,nanogpt"}) == ["deepseek"]
-    monkeypatch.setenv("MODEL_KAPALI", "")
+    assert r.order(ENV | {"PAID_PROVIDERS": "deepseek,nanogpt", "NANOGPT_API_KEY": ""}) == ["deepseek"]
     assert r.order(ENV | {"PAID_PROVIDERS": "deepseek"}) == ["deepseek"]
     assert r.order(ENV | {"PAID_PROVIDERS": "deepseek,nanogpt"}) == ["deepseek", "nanogpt"]
     assert "nanogpt" not in r.DEFAULT_ORDER + r.AUTONOMOUS_ORDER + r.DENETCILER
+
+
+def _sunucu(monkeypatch, sira):
+    """Sunucudaki yazı adımının ortamı; cevap(ad) sağlayıcının davranışıdır."""
+    monkeypatch.delenv("MODEL_KAPALI", raising=False)
+    for ad, deger in (ENV | {"PAID_PROVIDERS": "deepseek,nanogpt", "MODEL_ORDER": sira}).items():
+        monkeypatch.setenv(ad, deger)
+    monkeypatch.setattr(r, "USAGE", [])
+
+
+def test_luna_yazar_deepseek_denetler(monkeypatch):
+    dongu = (Path(__file__).parents[1] / "scripts" / "server" / "cycle.sh").read_text(encoding="utf-8")
+    assert 'YAZI_SIRASI="${YAZI_SIRASI:-nanogpt,deepseek}"' in dongu
+    for adim in ("cozum_uretici", "yazi_masasi"):
+        assert f'step {adim} timeout 800 env MODEL_ORDER="$YAZI_SIRASI"' in dongu
+    _sunucu(monkeypatch, "nanogpt,deepseek")
+    giden = []
+    monkeypatch.setattr(r, "providers", lambda: {ad: lambda *a, ad=ad: giden.append(ad) or '{"x": 1}' for ad in r.KEYS})
+    r.route("{}", validate=lambda t: True)
+    assert r.last_provider() == "nanogpt"
+    assert r.denet(r.route, "{}", "s", lambda t: True, "nanogpt")[1] is True and giden == ["nanogpt", "deepseek"]
+
+
+def test_luna_bakiyesi_bitince_deepseek_surdurur(monkeypatch):
+    _sunucu(monkeypatch, "nanogpt,deepseek")
+    giden = []
+
+    def luna(*a):
+        giden.append("nanogpt")
+        raise RuntimeError("HTTP 402: insufficient balance")
+    monkeypatch.setattr(r, "providers", lambda: {"nanogpt": luna, "deepseek": lambda *a: giden.append("deepseek") or '{"x": 1}'})
+    for _ in range(2):
+        r.route("{}", validate=lambda t: True)
+        assert r.last_provider() == "deepseek"
+    assert giden == ["nanogpt", "deepseek", "deepseek"], "bakiyesi biten sağlayıcı beklemeye alınır, her yazıda yeniden denenmez"
+    cevap, bagimsiz = r.denet(r.route, "{}", "s", lambda t: True, "deepseek")
+    assert cevap == '{"x": 1}' and bagimsiz is False, "Luna susunca DeepSeek ikinci bakışla denetler ve bu yazılır"
 
 
 def test_model_adi_yoksa_istek_gitmez(monkeypatch):

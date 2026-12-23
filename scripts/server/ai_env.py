@@ -10,18 +10,20 @@ import os
 import re
 import sys
 
-ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "ANTHROPIC_API_KEY"]
+ANAHTARLAR = ["GROQ_API_KEY", "OPENROUTER_API_KEY", "DEEPSEEK_API_KEY", "NANOGPT_API_KEY", "ANTHROPIC_API_KEY"]
 # Sıra ve DeepSeek sınırları GitHub değişkenlerinden alınmaz; sunucuda sabit yazılır (editör, 14 Aralık 2026 15.56 TSİ):
 # 23 Aralık 2026: yazan ve ikinci bakışla denetleyen DeepSeek. Gemini çıkarıldı, anahtarı sunucuya taşınmaz; Claude, Groq ve OpenRouter kodda
 # kapalı (app/model_router.py KAPALI).
+# NanoGPT üstünden GPT-6 Luna (editör, 23 Aralık 2026: "luna olsun"): yazı ve çözüm adımlarında yazar, DeepSeek denetler (cycle.sh
+# YAZI_SIRASI); öteki adımlarda DeepSeek ilk, Luna ikinci okuyucu ve yedektir. Anahtar yoksa ya da bakiye biterse (HTTP 402) DeepSeek sürdürür.
 # DeepSeek'in 2 USD bakiye tabanı kodda
 # kalır (app/model_draft.py). MODEL_PROVIDER yazılmaz (sırayı değiştirir).
 # Dış kaynak anahtarları (yapay zekâ değil; ücretsiz): aynı ortam dosyasına taşınır, yokluğu kurulumu durdurmaz.
 DIS_KAYNAK = ["OPENALEX_API_KEY"]
 AYARLAR = ["PAID_PROVIDERS",
            "GROQ_MODEL", "OPENROUTER_MODEL", "DEEPSEEK_MODEL", "ZERO_SPEND"]
-SABIT = {"MODEL_USAGE_DB": "/var/lib/agroengine/model-usage.duckdb", "MODEL_ORDER": "deepseek",
-         "PAID_PROVIDERS": "deepseek"}
+SABIT = {"MODEL_USAGE_DB": "/var/lib/agroengine/model-usage.duckdb", "MODEL_ORDER": "deepseek,nanogpt",
+         "PAID_PROVIDERS": "deepseek,nanogpt", "NANOGPT_MODEL": "openai/gpt-6-luna"}
 GECERLI = re.compile(r"^[A-Za-z0-9._:/@+=,-]+$")
 
 

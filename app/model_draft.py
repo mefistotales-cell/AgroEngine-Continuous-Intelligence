@@ -497,7 +497,7 @@ NANOGPT_URL="https://nano-gpt.com/api/v1"
 
 def nanogpt(payload,system=None,post=None):
     """NanoGPT (nano-gpt.com, OpenAI uyumlu aracı; ön ödemeli). Model adı NANOGPT_MODEL ile açıkça verilir: aracı yüzlerce modeli farklı fiyata
-    satar, varsayılan seçilmez. Kapalı durur (app/model_router.py KAPALI); metinler aracıdan geçer."""
+    satar, varsayılan seçilmez; sunucuda GPT-6 Luna (scripts/server/ai_env.py). Metinler aracıdan geçer."""
     key,model=os.environ.get("NANOGPT_API_KEY"),os.environ.get("NANOGPT_MODEL")
     if not key or not model:raise RuntimeError("NanoGPT API key or model not configured")
     _announce("nanogpt",model)
