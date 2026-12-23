@@ -185,7 +185,8 @@ def _ana_kaynaklar(konu: dict, opener) -> list[dict]:
     return out
 
 
-def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, denetci=None, opener=None, istemci=None, incelenen=None) -> dict:
+def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, denetci=None, opener=None, istemci=None, incelenen=None,
+             isci=1) -> dict:
     rota = ai_kopru.ac("yazi_masasi", rota)
     kuyruk = Queue.load(kuyruk_db)
     rapor = {"konu": 0, "aday": 0, "yazi": 0, "denetimden_gecmedi": 0, "hata": 0, "bekleyen": 0, "ayni_yazi": 0, "publish_enabled": False}
@@ -197,53 +198,66 @@ def calistir(out, hazine_db, kuyruk_db=None, en_cok=5, butce_s=500, rota=None, d
     hafiza, basla = None, time.monotonic()
     yazilanlar = {t["subject"]: {str(u).lower() for u in (t.get("result") or {}).get("kaynaklar") or []} for t in kuyruk.tasks.values()
                   if t["kind"] == TUR and (t.get("result") or {}).get("status") == "editor_review"}
-    for k in konular:
-        girdi = hashlib.sha256(json.dumps([makale.BICIM, k["doi"], k["notlar"]], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]
-        if kuyruk.stored(TUR, k["anahtar"], girdi) is not None:
-            continue
-        if _ayni_yazi(k, yazilanlar):
-            rapor["ayni_yazi"] += 1
-            continue
-        if (kuyruk.blocked(TUR, k["anahtar"], girdi) or kuyruk.cooling(TUR, k["anahtar"], girdi) is not None
-                or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s or not rota.yeter(YAZI_CAGRISI)):
-            rapor["bekleyen"] += 1
-            continue
-        rapor["aday"] += 1
-        kalan = makale.kalan_yazi(kuyruk.get(TUR, k["anahtar"]), girdi)
-        if kalan:  # önceki döngüde yarım kalan yazı aynı kaynaklarla sürer
-            kaynaklar = kalan["kaynaklar"]
-        else:
-            try:
-                ana = _ana_kaynaklar(k, opener)
-            except Exception as h:  # ağ ya da özet: yapay zekâ çağrılmadı
-                kuyruk.fail(TUR, k["anahtar"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="quality" if isinstance(h, ValueError) else "network")
-                rapor["hata"] += 1
+    suren, dur = {}, False
+
+    def adaylar():
+        """Sıradaki yazılar, kaynağıyla. Süre, adet ve aynı yazı denetimi iş alınırken yapılır."""
+        nonlocal hafiza
+        for k in konular:
+            girdi = hashlib.sha256(json.dumps([makale.BICIM, k["doi"], k["notlar"]], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]
+            if kuyruk.stored(TUR, k["anahtar"], girdi) is not None:
                 continue
-            hafiza = hafiza or Hafiza.ac(hazine_db)
-            kaynaklar = uygulanabilirlik.dosya(ana, k["urun_metni"], k["arama"] or uygulanabilirlik.arama_metni(ana[0]["baslik"]), hafiza, istemci,
-                                               k.get("sart"))
-        try:
-            cikti = makale.yaz(k.get("plan", "arastirma"), kaynaklar, k["notlar"], rota, denetci, basla + butce_s, kalan)
-        except makale.YaziReddi as h:
+            if _ayni_yazi(k, yazilanlar):
+                rapor["ayni_yazi"] += 1
+                continue
+            if (dur or kuyruk.blocked(TUR, k["anahtar"], girdi) or kuyruk.cooling(TUR, k["anahtar"], girdi) is not None or _ayni_yazi(k, suren)
+                    or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s or not rota.yeter(YAZI_CAGRISI)):
+                rapor["bekleyen"] += 1
+                continue
+            rapor["aday"] += 1
+            kalan = makale.kalan_yazi(kuyruk.get(TUR, k["anahtar"]), girdi)
+            if kalan:  # önceki döngüde yarım kalan yazı aynı kaynaklarla sürer
+                kaynaklar = kalan["kaynaklar"]
+            else:
+                try:
+                    ana = _ana_kaynaklar(k, opener)
+                except Exception as h:  # ağ ya da özet: yapay zekâ çağrılmadı
+                    kuyruk.fail(TUR, k["anahtar"], girdi, f"{type(h).__name__}: {h}"[:300], error_kind="quality" if isinstance(h, ValueError) else "network")
+                    rapor["hata"] += 1
+                    continue
+                hafiza = hafiza or Hafiza.ac(hazine_db)
+                kaynaklar = uygulanabilirlik.dosya(ana, k["urun_metni"], k["arama"] or uygulanabilirlik.arama_metni(ana[0]["baslik"]), hafiza, istemci,
+                                                   k.get("sart"))
+            suren[k["anahtar"]] = {str(u["kaynak"]).lower() for u in kaynaklar}
+            yield k, girdi, kaynaklar, kalan
+
+    def yaz(is_):
+        k, _, kaynaklar, kalan = is_
+        return makale.yaz(k.get("plan", "arastirma"), kaynaklar, k["notlar"], rota.kopya() if isci > 1 else rota, denetci, basla + butce_s, kalan)
+
+    for (k, girdi, kaynaklar, _), cikti, h in ai_kopru.es_zamanli(adaylar(), yaz, isci):
+        adresler = suren.pop(k["anahtar"])
+        if isinstance(h, makale.YaziReddi):
             kuyruk.fail(TUR, k["anahtar"], girdi, str(h)[:300], error_kind="quality", partial={"kalan": {**h.kalan, "kaynaklar": kaynaklar}})
             rapor["denetimden_gecmedi"] += 1
-            continue
-        except makale.YaziBekliyor as h:
+        elif isinstance(h, makale.YaziBekliyor):
             kuyruk.fail(TUR, k["anahtar"], girdi, str(h)[:300], error_kind=h.tur, partial={"kalan": {**h.kalan, "kaynaklar": kaynaklar}})
             rapor["hata"] += h.tur == "ai"
             rapor["bekleyen"] += h.tur == "time"
-            continue
-        except RuntimeError as h:
+        elif isinstance(h, RuntimeError):
             if kuyruk.fail(TUR, k["anahtar"], girdi, str(h)[:300], error_kind="ai") is None:
                 rapor["bekleyen"] += 1
-                break  # sağlayıcı tanımlı değil
-            rapor["hata"] += 1
-            continue
-        kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı", ulke=k["ulke"] or kaynaklar[0].get("ulkeler") or "",
-                                                                yil=kaynaklar[0].get("yil"), iliski=k["iliski"]))
-        yazilanlar[k["anahtar"]] = {str(u["kaynak"]).lower() for u in kaynaklar}
-        kuyruk.save()  # adım süre sınırında kesilirse yazılmış yazı kaybolmaz
-        rapor["yazi"] += 1
+                dur = True  # sağlayıcı tanımlı değil
+            else:
+                rapor["hata"] += 1
+        elif h:
+            raise h
+        else:
+            kuyruk.done(TUR, k["anahtar"], girdi, makale.sonuc_kaydi(cikti, kaynaklar, kategori="Araştırma yazısı",
+                                                                    ulke=k["ulke"] or kaynaklar[0].get("ulkeler") or "", yil=kaynaklar[0].get("yil"), iliski=k["iliski"]))
+            yazilanlar[k["anahtar"]] = adresler
+            rapor["yazi"] += 1
+        kuyruk.save()  # adım süre sınırında kesilirse yazılmış yazı ve yarım kalan taslak kaybolmaz
     kuyruk.save()
     if out:
         Path(out).mkdir(parents=True, exist_ok=True)
@@ -259,8 +273,9 @@ def main(argv=None):
     p.add_argument("--incelenen", help="editörün onayladığı alıntılar (reviewed-evidence)")
     p.add_argument("--en-cok", type=int, default=5)
     p.add_argument("--butce-sn", type=int, default=500)
+    p.add_argument("--isci", type=int, default=1, help="aynı anda yazılan yazı")
     a = p.parse_args(argv)
-    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.en_cok, a.butce_sn, incelenen=a.incelenen), ensure_ascii=False))
+    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.en_cok, a.butce_sn, incelenen=a.incelenen, isci=a.isci), ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -237,7 +237,7 @@ def ek_gorevler(sorun, ay, bilinmeyenler) -> list[dict]:
     return out
 
 
-def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, rota=None, denetci=None, simdi=None, oncelik=()) -> dict:
+def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, rota=None, denetci=None, simdi=None, oncelik=(), isci=1) -> dict:
     """oncelik: talep masasının öne aldığı sorunlar (app/talep_masasi.py)."""
     rota = ai_kopru.ac("cozum_uretici", rota)
     ay = (simdi or datetime.now(timezone.utc)).strftime("%Y%m")
@@ -251,42 +251,52 @@ def calistir(out, hazine_db, kuyruk_db, gorev_db=None, en_cok=3, butce_s=500, ro
     # Önce hiç çözülmemiş ya da en eski çözülen sorun: liste sırasında arkada kalan aç kalmaz.
     sira = {s["id"]: i for i, s in enumerate(sorunlar)}
     sorunlar.sort(key=lambda s: (s["id"] not in oncelik, str((kuyruk.get(TUR, s["id"]) or {}).get("updated_at") or ""), sira[s["id"]]))
-    for s in sorunlar:
-        bulgu, cevaplanan = bulgular(s, kayitlar, hafiza)
-        if len(bulgu) < EN_AZ_BULGU:
-            rapor["kaynak_bekliyor"].append(s["id"])
-            continue
-        bu_ay = sorted(g for g in cevaplanan if g.startswith(f"sor-{s['id']}-{ay}-"))[:EN_COK_EK]
-        girdi = hashlib.sha256(json.dumps([makale.BICIM, ay, s, bu_ay], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]
-        if kuyruk.stored(TUR, s["id"], girdi) is not None:
-            rapor["guncel"] += 1
-            continue
-        if (kuyruk.blocked(TUR, s["id"], girdi) or kuyruk.cooling(TUR, s["id"], girdi) is not None
-                or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s or not rota.yeter(COZUM_CAGRISI)):
-            rapor["bekleyen"] += 1
-            continue
-        rapor["aday"] += 1
-        gorev = kuyruk.get(TUR, s["id"]) or {}
-        eski = {k: v for k, v in (gorev.get("result") or {}).items() if k != "kalan"}
-        try:
-            cikti = uret(s, bulgu, rota, denetci, (eski.get("govde") or "")[:6000], basla + butce_s, makale.kalan_yazi(gorev, girdi))
-        except ValueError as h:
+    dur = False
+
+    def adaylar():
+        for s in sorunlar:
+            bulgu, cevaplanan = bulgular(s, kayitlar, hafiza)
+            if len(bulgu) < EN_AZ_BULGU:
+                rapor["kaynak_bekliyor"].append(s["id"])
+                continue
+            bu_ay = sorted(g for g in cevaplanan if g.startswith(f"sor-{s['id']}-{ay}-"))[:EN_COK_EK]
+            girdi = hashlib.sha256(json.dumps([makale.BICIM, ay, s, bu_ay], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]
+            if kuyruk.stored(TUR, s["id"], girdi) is not None:
+                rapor["guncel"] += 1
+                continue
+            if (dur or kuyruk.blocked(TUR, s["id"], girdi) or kuyruk.cooling(TUR, s["id"], girdi) is not None
+                    or rapor["aday"] >= en_cok or time.monotonic() - basla > butce_s or not rota.yeter(COZUM_CAGRISI)):
+                rapor["bekleyen"] += 1
+                continue
+            rapor["aday"] += 1
+            gorev = kuyruk.get(TUR, s["id"]) or {}
+            eski = {k: v for k, v in (gorev.get("result") or {}).items() if k != "kalan"}
+            yield s, girdi, bulgu, bu_ay, eski, makale.kalan_yazi(gorev, girdi)
+
+    def yaz(is_):
+        s, _, bulgu, _, eski, kalan = is_
+        return uret(s, bulgu, rota.kopya() if isci > 1 else rota, denetci, (eski.get("govde") or "")[:6000], basla + butce_s, kalan)
+
+    for (s, girdi, _, bu_ay, eski, _), cikti, h in ai_kopru.es_zamanli(adaylar(), yaz, isci):
+        if isinstance(h, ValueError):
             kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind="quality", partial={**eski, "kalan": getattr(h, "kalan", None)})
             rapor["denetimden_gecmedi"] += 1
-            continue
-        except RuntimeError as h:
+        elif isinstance(h, RuntimeError):
             if kuyruk.fail(TUR, s["id"], girdi, str(h)[:300], error_kind=getattr(h, "tur", "ai"),
                            partial={**eski, "kalan": getattr(h, "kalan", None)}) is None:
                 rapor["bekleyen"] += 1
-                break  # sağlayıcı tanımlı değil
-            rapor["hata"] += 1
-            continue
-        kuyruk.done(TUR, s["id"], girdi, sonuc_kaydi(s, cikti, ay))
-        kuyruk.save()  # adım süre sınırında kesilirse yazılmış yazı kaybolmaz
-        rapor["cozum"] += 1
-        rapor["yenilenen"] += 1 if eski else 0
-        if not bu_ay:  # ayda bir kez yeni soru: döngü sonsuza gitmez
-            ek += ek_gorevler(s, ay, cikti["cozumleme"]["bilinmeyenler"])
+                dur = True  # sağlayıcı tanımlı değil
+            else:
+                rapor["hata"] += 1
+        elif h:
+            raise h
+        else:
+            kuyruk.done(TUR, s["id"], girdi, sonuc_kaydi(s, cikti, ay))
+            rapor["cozum"] += 1
+            rapor["yenilenen"] += 1 if eski else 0
+            if not bu_ay:  # ayda bir kez yeni soru: döngü sonsuza gitmez
+                ek += ek_gorevler(s, ay, cikti["cozumleme"]["bilinmeyenler"])
+        kuyruk.save()  # adım süre sınırında kesilirse yazılmış yazı ve yarım kalan taslak kaybolmaz
     # Hedef ölçüsü (config/targets.json, solved_problems): denetimden geçmiş yazısı olan sorunlar. Yenileme denemesi başarısız
     # olursa önceki yazı görevde kalır, sorun yeniden "çözülmemiş" sayılmaz.
     # Sistemin sonradan bulduğu sorunlar 31'lik hedefe karışmaz, ayrı sayılır.
@@ -311,10 +321,11 @@ def main(argv=None):
     p.add_argument("--gorevler", help="araştırma kuyruğu (sqlite)")
     p.add_argument("--en-cok", type=int, default=3)
     p.add_argument("--butce-sn", type=int, default=500)
+    p.add_argument("--isci", type=int, default=1, help="aynı anda yazılan çözüm")
     p.add_argument("--talepler", help="talep masasının durum dosyası")
     a = p.parse_args(argv)
     oncelik = json.loads(Path(a.talepler).read_text(encoding="utf-8"))["oncelik"] if a.talepler and Path(a.talepler).exists() else ()
-    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.gorevler, a.en_cok, a.butce_sn, oncelik=oncelik), ensure_ascii=False))
+    print(json.dumps(calistir(a.output, a.knowledge, a.queue, a.gorevler, a.en_cok, a.butce_sn, oncelik=oncelik, isci=a.isci), ensure_ascii=False))
 
 
 if __name__ == "__main__":
