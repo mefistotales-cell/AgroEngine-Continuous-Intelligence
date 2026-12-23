@@ -189,8 +189,9 @@ class Bekci:
             bugun = db.execute("SELECT count(*) FROM bilgi_yargi WHERE ts >= ?", [datetime(self.gun.year, self.gun.month, self.gun.day)]).fetchone()[0]
         r = {"bugun": bugun, "sorulan": 0, "geri_cekilen": 0, "ayrisan": 0}
         adaylar = self._yargi_adaylari(GUNLUK_YARGI - bugun) if bugun < GUNLUK_YARGI else []
-        if self.rota is None and len(model_router.order()) < 2:
-            return {**r, "hata": "iki ayrı yapay zekâ sağlayıcısı tanımlı değil"}
+        # İkinci yargıç yoksa birincisi de çağrılmaz: 22-23 Aralık 2026'da Gemini ödeme beklemesindeyken her döngüde bir ücretli DeepSeek cevabı çöpe gitti.
+        if self.rota is None and len([n for n in model_router.order() if not model_router.cooling(n)]) < 2:
+            return {**r, "hata": "iki ayrı yapay zekâ sağlayıcısı yok; çağrı yapılmadı"}
         rota = ai_kopru.ac(MOTOR, self.rota)
         for i in range(0, len(adaylar), GRUP):
             grup = adaylar[i:i + GRUP]

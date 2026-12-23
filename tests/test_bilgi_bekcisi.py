@@ -163,6 +163,16 @@ def test_6_ikinci_saglayici_yoksa_karar_verilmez(h, monkeypatch):
     assert h.sor("SELECT count(*) FROM bilgi_yargi") == [(0,)] and "1" in h.canli()
 
 
+def test_6_ikinci_yargic_beklemedeyse_birincisine_para_odenmez(h, monkeypatch):
+    """23 Aralık 2026: Gemini HTTP 402 beklemesindeyken her döngüde bir DeepSeek cevabı alınıp atılıyordu."""
+    h.yaz(_e(1), gun="2026-12-21")
+    cagri = []
+    monkeypatch.setattr(model_router, "order", lambda: ["deepseek", "groq"])
+    monkeypatch.setattr(model_router, "cooling", lambda ad: (T0, "HTTP 402 ödeme") if ad == "groq" else None)
+    monkeypatch.setattr(model_router, "route", lambda *a, **k: cagri.append(a))
+    assert "çağrı yapılmadı" in h.calis(rota=None)["yargic"]["hata"] and cagri == []
+
+
 def test_7_uretim_dusunce_soru_sayisi_artar_duzelince_iner(h):
     for g in range(14, 21):
         h.yaz(*(_e(f"{g}-{i}", IYI.replace("20", str(i + 11))) for i in range(4)), gun=f"2026-12-{g}")

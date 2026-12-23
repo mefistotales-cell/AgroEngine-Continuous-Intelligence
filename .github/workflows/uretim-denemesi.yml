@@ -33,9 +33,7 @@ jobs:
           python scripts/server/hazine_indir.py --taban-url "https://raw.githubusercontent.com/${{ github.repository }}/data/archive" --hedef deneme/hazine.duckdb
       - name: Yazı motorları
         env:
-          # Denetçi Gemini; kotası dolarsa DeepSeek'in ikinci bakışı. Claude kodda kapalı (app/model_router.py KAPALI).
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          # Denetim DeepSeek'in ikinci bakışıdır. Gemini ve Claude kodda kapalı (app/model_router.py KAPALI).
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           CLAUDE_REVIEW: ${{ vars.CLAUDE_REVIEW }}
