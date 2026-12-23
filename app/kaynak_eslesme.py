@@ -3,6 +3,7 @@
 23 Aralık 2026'da siteye giden dokuz taslak yayın özetleriyle elle karşılaştırıldı. Sayıların hepsi kaynakta vardı, yani sayı denetimi
 geçiyordu; ama kimi sayı başka bir ürünün ya da öteki uygulamanın sonucuydu: kışlık buğdayda ölçülen buharlaşma mısır yazısında ürün adı
 verilmeden, tam sulamanın su miktarı "kısıntılı sulama" diye yazılmıştı. Bu modül o iki hatayı sayının geçtiği kaynak cümlesinden bulur.
+Üçüncüsü yerdir: bir pamuk denemesine, yayının özetinde geçmeyen "Çanakkale'de" yazılmıştı; Çanakkale yazarın üniversitesiydi.
 
 Yalnız sayı taşıyan cümleye bakar ve emin olduğunda konuşur: sayı kaynakta birden çok yerde geçiyorsa hepsi aynı şeyi söylemelidir. Etkinin
 yönü, "fark bulunmadı" sonucunun etki gibi yazılması ve aşırı genelleme dil işidir; onları bağımsız denetçi arar (yazi_kurallari.ESLESME_DENETIMI).
@@ -36,6 +37,14 @@ TABAN_EN = re.compile(r"(?:compared (?:to|with)|relative to|than|versus|vs\.?|ov
 # "full irrigation (FWR)": yayın sonra yalnız kısaltmayı yazar.
 TANIM = re.compile(r"([A-Za-z][a-z-]+(?: [A-Za-z][a-z-]+){0,3}) \(([A-Z][A-Za-z]{1,6})\)")
 ESANLAMLI = {"mantar"}  # yazılarda çoğu zaman hastalık etmenidir, ürün değil
+ILLER = ("Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın Batman Bayburt Bilecik Bingöl Bitlis "
+         "Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce Edirne Elazığ Erzincan Erzurum Eskişehir Gaziantep Giresun Gümüşhane Hakkari "
+         "Hatay Iğdır Isparta İstanbul İzmir Kahramanmaraş Karabük Karaman Kars Kastamonu Kayseri Kilis Kırıkkale Kırklareli Kırşehir Kocaeli Konya "
+         "Kütahya Malatya Manisa Mardin Mersin Muğla Muş Nevşehir Niğde Ordu Osmaniye Rize Sakarya Samsun Siirt Sinop Sivas Şanlıurfa Şırnak Tekirdağ "
+         "Tokat Trabzon Tunceli Uşak Van Yalova Yozgat Zonguldak").split()
+IL = re.compile(rf"(?<!\w)({'|'.join(ILLER)})['’](?=[a-zçğıöşü])")  # kesme işareti şart: "ordu", "van" gibi sözcükler il sayılmaz
+OLASILIK = re.compile(r"\w[ae]bil(?:ir|ecek)|\bbeklen|\buygulanırsa\b|\buygulansa\b")  # "Konya'da ... beklenir" deneme yeri değildir
+_HARF = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
 _EK = r"(?:l[ae]r)?(?:[ıiuü]|[sy][ıiuü]|y?[ae]|n?[ıiuü]n|n?[dt][ae](?:n|ki)?|y?l[ae])?"
 
 
@@ -81,7 +90,7 @@ def kusur(cumle: str, kaynaklar: list[dict], konu: str = "", onceki: str = "") -
     olcum = [(str(k.get("baslik") or ""), _acik(str(k.get("metin") or ""))) for k in kaynaklar]
     olcum = [(b, m, _gecen(sayilar, m)) for b, m in olcum if not kaynaksiz_sayilar(sayilar, f"{b} {m}")]
     olcum = [x for x in olcum if x[2]]
-    return (_urun(cumle, olcum, konu, onceki) or _uygulama(cumle, [c for *_, g in olcum for c in g])) if olcum else ""
+    return (_urun(cumle, olcum, konu, onceki) or _uygulama(cumle, [c for *_, g in olcum for c in g]) or _yer(cumle, olcum)) if olcum else ""
 
 
 def _urun(cumle: str, olcum: list, konu: str, onceki: str) -> str:
@@ -93,6 +102,15 @@ def _urun(cumle: str, olcum: list, konu: str, onceki: str) -> str:
         return ""
     ad = ", ".join(list(dict.fromkeys(b for u in olculen for b in u))[:3])
     return f"sayı kaynakta {ad} için ölçülmüş, cümle " + (f"{', '.join(anilan[:3])} diyor" if anilan else "bunu söylemiyor")
+
+
+def _yer(cumle: str, olcum: list) -> str:
+    """Sonucun ölçüldüğü yer diye yazılan il, sayıyı veren yayınların başlığında ya da özetinde geçmiyorsa."""
+    if OLASILIK.search(cumle):
+        return ""
+    metin = " ".join(f"{b} {m}" for b, m, _ in olcum).translate(_HARF).lower()
+    yok = [il for il in dict.fromkeys(IL.findall(cumle)) if not re.search(rf"(?<!\w){il.translate(_HARF).lower()}", metin)]
+    return f"cümle sonucu {', '.join(yok)} iline bağlıyor, yayının özetinde bu yer geçmiyor" if yok else ""
 
 
 def _ayni(a: str, b: str) -> bool:

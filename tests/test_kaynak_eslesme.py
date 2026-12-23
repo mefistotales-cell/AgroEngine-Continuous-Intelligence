@@ -84,3 +84,24 @@ def test_turkiye_bugday_uretimi_makarnalik_bugdayi_da_sayar():
     h = u._harita(str(u.MEDAS))
     durum = h["makarnalık buğday"]["toplam"]
     assert h["buğday"]["yil"] == h["makarnalık buğday"]["yil"] and durum > 3_000_000 and h["buğday"]["toplam"] - durum > 10_000_000
+
+
+def test_ozette_gecmeyen_deneme_yeri_yakalanir():
+    """#208: Çanakkale yazarın üniversitesiydi, deneme yeri diye yazılmıştı."""
+    k = [{"baslik": "Strip Tillage in Mediterranean Cotton", "metin": "Soil moisture loss in cotton was lower under strip tillage (43% in 2024 and 52% in 2025)."}]
+    cumle = "{}pamukta şeritsel işlemede nem kaybı 2024'te %43, 2025'te %52 daha az ölçüldü."
+    assert "Çanakkale" in e.kusur(cumle.format("Çanakkale'de "), k, "Pamukta şeritsel toprak işleme")
+    assert e.kusur(cumle.format(""), k, "Pamukta şeritsel toprak işleme") == ""
+    k[0]["metin"] += " The trial was run in Canakkale."
+    assert e.kusur(cumle.format("Çanakkale'de "), k, "Pamukta şeritsel toprak işleme") == ""
+
+
+def test_uygulama_onerisindeki_il_deneme_yeri_sayilmaz():
+    k = [{"baslik": "Strip tillage in cotton", "metin": "Strip tillage in cotton reduced fuel use by 66%."}]
+    assert e.kusur("Pamukta şeritsel işleme Şanlıurfa'da uygulanırsa yakıt %66 azalabilir.", k, "Pamuk") == ""
+
+
+def test_ornek_proje_kalibi_yaziya_girmez():
+    for c in ("Örnek proje kapsamında deneme alanları kurulabilir.", "Örnek bir proje kapsamında ırklar belirlenir.", "Örnek proje, Konya'da seçilecek tarlalarda başlar."):
+        assert yazi_kurallari.cumle_kusurlu(c), c
+    assert not yazi_kurallari.cumle_kusurlu("Kooperatif sulama projesine başvurabilir.")
