@@ -1,5 +1,5 @@
 """Opt-in model draft generation from reviewed evidence; never publishes."""
-import json,os,re,time,urllib.error,urllib.parse,urllib.request
+import http.client,json,os,re,time,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
 from app.category_map import CATEGORIES
 
@@ -67,7 +67,7 @@ def _post(url,body,headers,timeout=60):
             detail=""
         # Kuruluş ve hizmet adı atılır: 200 harflik ileti onlarla doluyor, "try again in 26.6s" bölümü kesiliyordu (22 Aralık 2026).
         raise RuntimeError(f"Model çağrısı başarısız: HTTP {e.code} {HESAP_ADI.sub('',detail)[:200]}".strip()) from None
-    except (OSError,ValueError) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez
+    except (OSError,ValueError,http.client.HTTPException) as e:  # ağ hatası taslağı "blocked" yapar, iş akışını düşürmez; yarıda kesilen yanıt da ağ hatasıdır
         raise RuntimeError(f"Model çağrısı başarısız: {type(e).__name__}") from None
 
 # Model döndürme: bir sağlayıcıda günlük kotası dolan, isteği büyük bulan ya da geçersiz yanıt veren model bu
@@ -462,13 +462,15 @@ def deepseek_balance(key,get=None):
                 return json.loads(r.read(200_000))
     try:
         data=get(DEEPSEEK_URL+"/user/balance",{"Authorization":"Bearer "+key,"Accept":"application/json","User-Agent":"AgroEngine"})
-    except (OSError,ValueError) as e:
+        usd=None
+        if data.get("is_available"):
+            for b in data.get("balance_infos") or []:
+                if b.get("currency")=="USD":
+                    usd=float(b.get("total_balance") or 0)
+    except urllib.error.HTTPError as e:  # anahtar reddi ilk burada görülür; kod yazılmazsa devre kesici nedeni bilemez
+        raise RuntimeError(f"DeepSeek bakiyesi okunamadı: HTTP {e.code}") from None
+    except (OSError,ValueError,TypeError,AttributeError,http.client.HTTPException) as e:
         raise RuntimeError(f"DeepSeek bakiyesi okunamadı: {type(e).__name__}") from None
-    usd=None
-    if data.get("is_available"):
-        for b in data.get("balance_infos") or []:
-            if b.get("currency")=="USD":
-                usd=float(b.get("total_balance") or 0)
     DEEPSEEK_BALANCE["usd"]=usd
     return usd
 
